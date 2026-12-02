@@ -1,6 +1,6 @@
 # Management Team: domain models
 
-**Start here:** [`domain-map.md`](domain-map.md) groups the Management Team's 13 subdomains into five domains.
+**Start here:** [`domain-map.md`](domain-map.md) groups the Management Team's 13 subdomains into five domains, and [`context-map.md`](context-map.md) shows how they connect and where anti-corruption layers keep domains apart.
 
 One Markdown file per area, named after its slug (for example `strategy-and-governance.md`). Start from [`../../_templates/domain-model.md`](../../_templates/domain-model.md).
 
