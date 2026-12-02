@@ -1,2 +1,19 @@
 # durion-organization
 A repository for the Ontologies of Durion Support Services
+
+## Organization & Product Ontology poster
+
+![Durion Organization & Product Ontology poster: the product ontology's four capabilities (RAG, Knowledge Graph, Knowledge Catalog, Tools/MCP), the Management, Product, Business Support and Technical teams, and the team principles](poster/v2-vector/durion-organization-ontology-v2.png)
+
+The poster is printed at 27 × 40 in. There are two versions.
+
+| Version | What it is | Files |
+| --- | --- | --- |
+| **v2: vector (current)** | Rebuilt in the Durion Positivity design system with the official Durion Support Services logo. All text and shapes are vector, so it prints sharply at full size. | [Print PDF](poster/v2-vector/durion-organization-ontology-v2-27x40.pdf) · [PNG preview](poster/v2-vector/durion-organization-ontology-v2.png) · [HTML source](poster/v2-vector/source/poster.html) |
+| v1: original | The first version, a single raster image placed in a PDF. Kept for reference. | [PDF](poster/v1-original/durion-organization-ontology-v1-27x40.pdf) · [PNG](poster/v1-original/durion-organization-ontology-v1.png) |
+
+### Editing v2
+
+`poster/v2-vector/source/poster.html` is a standalone page at 2592 × 3840 px (27 × 40 in at 96 px/in). It loads its fonts from `source/fonts/` and the logo from `durion-primary.svg`, so it works offline. To make a new PDF, open it in Chrome and print to PDF with a 27 × 40 in custom paper size, no margins and background graphics turned on.
+
+Fonts: Barlow Semi Condensed and Noto Sans (SIL Open Font License), and Material Symbols Rounded (Apache 2.0). The logo is Durion Support Services artwork. Place it as supplied: don't redraw it or recolour it.
