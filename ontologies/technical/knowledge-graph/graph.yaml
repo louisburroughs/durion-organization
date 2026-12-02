@@ -1,0 +1,48 @@
+graph: technical
+prefix: tech
+version: 0.1.0
+
+nodes:
+  - id: tech:team
+    type: Team
+    label: Technical Team
+    props:
+      subtitle: Platform & Product Engineering
+  - id: tech:capability/architecture-and-platform-services
+    type: Capability
+    label: "Architecture & platform services"
+  - id: tech:capability/ai-data-and-knowledge-engineering
+    type: Capability
+    label: "AI, data & knowledge engineering"
+  - id: tech:capability/devops-ci-cd-and-reliability
+    type: Capability
+    label: "DevOps, CI/CD & reliability"
+  - id: tech:capability/tooling-automation-and-agents
+    type: Capability
+    label: "Tooling, automation & agents"
+  - id: tech:capability/security-identity-and-compliance
+    type: Capability
+    label: "Security, identity & compliance"
+  - id: tech:capability/reusable-frameworks-and-standards
+    type: Capability
+    label: "Reusable frameworks & standards"
+
+edges:
+  - from: tech:capability/architecture-and-platform-services
+    to: tech:team
+    type: owned_by
+  - from: tech:capability/ai-data-and-knowledge-engineering
+    to: tech:team
+    type: owned_by
+  - from: tech:capability/devops-ci-cd-and-reliability
+    to: tech:team
+    type: owned_by
+  - from: tech:capability/tooling-automation-and-agents
+    to: tech:team
+    type: owned_by
+  - from: tech:capability/security-identity-and-compliance
+    to: tech:team
+    type: owned_by
+  - from: tech:capability/reusable-frameworks-and-standards
+    to: tech:team
+    type: owned_by

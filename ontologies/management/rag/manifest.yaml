@@ -1,0 +1,12 @@
+# RAG source manifest for the Management Team. One entry per document.
+# Fields:
+#   id        stable id, "mgmt:rag/<slug>"
+#   title     document title
+#   kind      manual | standard | regulation | certification-guide | interview | observation | practitioner-note | other
+#   path      file under sources/ (omit if only linked)
+#   url       original location (optional)
+#   area      responsibility slug, e.g. strategy-and-governance
+#   owner     person or role responsible for keeping it current
+#   licence   how we may store and use it
+#   reviewed  date last checked, YYYY-MM-DD
+sources: []

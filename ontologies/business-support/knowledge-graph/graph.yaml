@@ -1,0 +1,54 @@
+graph: business-support
+prefix: bss
+version: 0.1.0
+
+nodes:
+  - id: bss:team
+    type: Team
+    label: Business Support Team
+    props:
+      subtitle: Shared Services
+  - id: bss:capability/finance-accounting-and-operations
+    type: Capability
+    label: "Finance, accounting & operations"
+  - id: bss:capability/people-and-talent-enablement
+    type: Capability
+    label: "People & talent enablement"
+  - id: bss:capability/legal-privacy-and-contracts
+    type: Capability
+    label: "Legal, privacy & contracts"
+  - id: bss:capability/data-management-and-security
+    type: Capability
+    label: "Data management & security"
+  - id: bss:capability/procurement-and-vendor-relations
+    type: Capability
+    label: "Procurement & vendor relations"
+  - id: bss:capability/marketing-services-and-brand
+    type: Capability
+    label: "Marketing services & brand"
+  - id: bss:capability/business-analytics-and-reporting
+    type: Capability
+    label: "Business analytics & reporting"
+
+edges:
+  - from: bss:capability/finance-accounting-and-operations
+    to: bss:team
+    type: owned_by
+  - from: bss:capability/people-and-talent-enablement
+    to: bss:team
+    type: owned_by
+  - from: bss:capability/legal-privacy-and-contracts
+    to: bss:team
+    type: owned_by
+  - from: bss:capability/data-management-and-security
+    to: bss:team
+    type: owned_by
+  - from: bss:capability/procurement-and-vendor-relations
+    to: bss:team
+    type: owned_by
+  - from: bss:capability/marketing-services-and-brand
+    to: bss:team
+    type: owned_by
+  - from: bss:capability/business-analytics-and-reporting
+    to: bss:team
+    type: owned_by
