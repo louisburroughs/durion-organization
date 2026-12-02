@@ -1,0 +1,47 @@
+digraph G {
+  graph [rankdir=TB, splines=true, nodesep=1.1, ranksep=1.3, newrank=true, compound=true, pad=0.6, fontname="Helvetica", fontsize=34, labelloc=t, label="Management Team domain map\n ", fontcolor="#1c2e48"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=22, margin="0.3,0.15", penwidth=2, width=3.2];
+  edge [color="#2b4c78", penwidth=2, arrowhead=none];
+  MT [label="Management Team", fillcolor="#1c2e48", color="#1c2e48", fontcolor="#ffffff", fontsize=28];
+  subgraph cluster_SG { label="Strategy & Governance"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2.5; margin=30;
+    ST [label="Strategy", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    GV [label="Governance", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PM [label="Product portfolio
+management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    ST -> GV [style=invis];
+    GV -> PM [style=invis];
+  }
+  MT -> ST [lhead=cluster_SG];
+  subgraph cluster_FI { label="Finance & Investor Relations"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2.5; margin=30;
+    CP [label="Capital planning", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    NIR [label="New investor
+relations", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    EIR [label="Existing investor
+relations", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    CP -> NIR [style=invis];
+    NIR -> EIR [style=invis];
+  }
+  MT -> CP [lhead=cluster_FI];
+  subgraph cluster_HR { label="Human Resources"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2.5; margin=30;
+    TA [label="Talent acquisition", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TR [label="Talent retention", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    OW [label="Organizational
+well-being", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TA -> TR [style=invis];
+    TR -> OW [style=invis];
+  }
+  MT -> TA [lhead=cluster_HR];
+  subgraph cluster_RC { label="Risk & Compliance"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2.5; margin=30;
+    ER [label="Enterprise risk", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    CO [label="Compliance", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    ER -> CO [style=invis];
+  }
+  MT -> ER [lhead=cluster_RC];
+  subgraph cluster_SO { label="Shared Operations"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2.5; margin=30;
+    SD [label="Standards", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    SSM [label="Shared services
+management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    SD -> SSM [style=invis];
+  }
+  MT -> SD [lhead=cluster_SO];
+}

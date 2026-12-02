@@ -1,0 +1,58 @@
+digraph G {
+  graph [rankdir=LR, splines=true, nodesep=0.5, ranksep=1.8, newrank=true, pad=0.6, bgcolor="#ffffff", fontname="Helvetica", fontsize=34, labelloc=t, label="Management Team: subdomain connections\n ", fontcolor="#1c2e48"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=20, margin="0.25,0.12", penwidth=2];
+  edge [fontname="Helvetica", fontsize=15, arrowsize=0.9, penwidth=1.8];
+  subgraph cluster_SG { label="Strategy & Governance"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    ST [label="Strategy", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    GV [label="Governance", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PM [label="Product portfolio
+management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_FI { label="Finance & Investor Relations"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    CP [label="Capital planning", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    NIR [label="New investor
+relations", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    EIR [label="Existing investor
+relations", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_HR { label="Human Resources"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    TA [label="Talent acquisition", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TR [label="Talent retention", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    OW [label="Organizational
+well-being", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_RC { label="Risk & Compliance"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    ER [label="Enterprise risk", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    CO [label="Compliance", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_SO { label="Shared Operations"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    SD [label="Standards", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    SSM [label="Shared services
+management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  GV -> ST [label="decision rights", color="#2b4c78", fontcolor="#1c2e48"];
+  ST -> PM [label="strategic themes", color="#2b4c78", fontcolor="#1c2e48"];
+  ST -> CP [label="strategic priorities", color="#2b4c78", fontcolor="#1c2e48"];
+  PM -> CP [label="investment cases ⇄
+funding envelopes", color="#2b4c78", fontcolor="#1c2e48", dir=both];
+  CP -> NIR [label="funding needs", color="#2b4c78", fontcolor="#1c2e48"];
+  NIR -> EIR [label="investor handover", color="#2b4c78", fontcolor="#1c2e48"];
+  CP -> EIR [label="use of capital", color="#2b4c78", fontcolor="#1c2e48"];
+  PM -> EIR [label="portfolio progress", color="#2b4c78", fontcolor="#1c2e48"];
+  EIR -> ST [label="investor feedback", color="#2b4c78", fontcolor="#1c2e48"];
+  GV -> EIR [label="disclosure policy", color="#2b4c78", fontcolor="#1c2e48"];
+  PM -> TA [label="capacity needs", color="#2b4c78", fontcolor="#1c2e48"];
+  TA -> TR [label="new-hire handover", color="#2b4c78", fontcolor="#1c2e48"];
+  OW -> TR [label="engagement signals", color="#2b4c78", fontcolor="#1c2e48", dir=both];
+  OW -> ER [label="aggregate people risk", color="#2b4c78", fontcolor="#1c2e48"];
+  PM -> ER [label="delivery risk", color="#2b4c78", fontcolor="#1c2e48"];
+  CP -> ER [label="financial exposure", color="#2b4c78", fontcolor="#1c2e48"];
+  ER -> CO [label="obligations ⇄
+control status", color="#2b4c78", fontcolor="#1c2e48", dir=both];
+  ER -> GV [label="risk appetite", color="#2b4c78", fontcolor="#1c2e48"];
+  CO -> SD [label="regulatory requirements", color="#2b4c78", fontcolor="#1c2e48"];
+  GV -> SD [label="approves standards", color="#2b4c78", fontcolor="#1c2e48"];
+  SD -> SSM [label="service standards", color="#2b4c78", fontcolor="#1c2e48"];
+  CO -> TA [label="employment rules", color="#2b4c78", fontcolor="#1c2e48"];
+  CO -> NIR [label="offering rules", color="#2b4c78", fontcolor="#1c2e48"];
+}

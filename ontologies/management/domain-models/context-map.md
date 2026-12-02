@@ -6,7 +6,7 @@ owner: TBD
 
 # Management Team context map
 
-How the Management Team's subdomains depend on each other, and how each pair of domains integrates. The domains and subdomains are defined in [`domain-map.md`](domain-map.md).
+How the Management Team's subdomains depend on each other, how each pair of domains integrates, and how the team connects to external parties and the other Durion teams. The domains and subdomains are defined in [`domain-map.md`](domain-map.md).
 
 **The rule:** subdomains *inside* a domain may share a model and work closely together. *Between* domains, nothing crosses except an agreed, published message, and the receiving domain translates it into its own terms through an anti-corruption layer (ACL) wherever its meaning or data must not leak.
 
@@ -14,56 +14,9 @@ How the Management Team's subdomains depend on each other, and how each pair of 
 
 Arrows point from the subdomain that provides something (upstream) to the one that relies on it (downstream). A two-headed arrow is a two-way partnership.
 
-```mermaid
-flowchart LR
-    subgraph SG["Strategy & Governance"]
-        ST["Strategy"]
-        GV["Governance"]
-        PM["Product portfolio management"]
-    end
-    subgraph FI["Finance & Investor Relations"]
-        CP["Capital planning"]
-        NIR["New investor relations"]
-        EIR["Existing investor relations"]
-    end
-    subgraph HR["Human Resources"]
-        TA["Talent acquisition"]
-        TR["Talent retention"]
-        OW["Organizational well-being"]
-    end
-    subgraph RC["Risk & Compliance"]
-        ER["Enterprise risk"]
-        CO["Compliance"]
-    end
-    subgraph SO["Shared Operations"]
-        SD["Standards"]
-        SSM["Shared services management"]
-    end
+<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Management Team subdomain connections: 23 links between the 13 subdomains across five domains" width="100%"></a>
 
-    GV -->|"decision rights, approvals"| ST
-    ST -->|"strategic themes"| PM
-    ST -->|"strategic priorities"| CP
-    PM <-->|"investment cases / funding envelopes"| CP
-    CP -->|"funding needs"| NIR
-    NIR -->|"investor handover"| EIR
-    CP -->|"use of capital, returns"| EIR
-    PM -->|"portfolio progress"| EIR
-    EIR -->|"investor feedback"| ST
-    GV -->|"disclosure policy"| EIR
-    PM -->|"team capacity needs"| TA
-    TA -->|"new-hire handover"| TR
-    OW <-->|"engagement signals"| TR
-    OW -->|"aggregate people risk"| ER
-    PM -->|"product and delivery risk"| ER
-    CP -->|"financial exposure"| ER
-    ER <-->|"obligations / control status"| CO
-    ER -->|"risk appetite reporting"| GV
-    CO -->|"regulatory requirements"| SD
-    GV -->|"approves standards"| SD
-    SD -->|"service standards"| SSM
-    CO -->|"employment rules"| TA
-    CO -->|"securities and offering rules"| NIR
-```
+Click the diagram to open it full size.
 
 | From | To | What flows | Why |
 | --- | --- | --- | --- |
@@ -94,32 +47,7 @@ flowchart LR
 
 ## 2. Domain integration: tight coupling or anti-corruption layer
 
-```mermaid
-flowchart LR
-    SG["Strategy & Governance"]
-    FI["Finance & Investor Relations"]
-    HR["Human Resources"]
-    RC["Risk & Compliance"]
-    SO["Shared Operations"]
-    EXT(["Investors and regulators"])
-    TEAMS(["Business Support and Technical Teams"])
-
-    SG -->|"customer-supplier · ACL in Finance"| FI
-    SG -->|"published capacity requests · ACL in HR"| HR
-    SG -->|"conformist: approved standards"| SO
-    FI -->|"ACL in Risk"| RC
-    HR -->|"aggregates only · ACL in Risk"| RC
-    SG -->|"ACL in Risk"| RC
-    RC -->|"open host: published obligations"| SG
-    RC -->|"open host: published obligations"| HR
-    RC -->|"open host: published obligations"| FI
-    RC -->|"open host: published obligations"| SO
-    FI -->|"ACL: disclosure gate"| EXT
-    SO -->|"open host · ACL at team boundary"| TEAMS
-
-    classDef ext fill:#ffffff,stroke:#727986,stroke-dasharray:6 4,color:#121213
-    class EXT,TEAMS ext
-```
+<a href="diagrams/domain-coupling.svg"><img src="diagrams/domain-coupling.svg" alt="Domain coupling: integration pattern between each pair of Management Team domains" width="100%"></a>
 
 ### Inside each domain: tightly coupled
 
@@ -152,8 +80,72 @@ flowchart LR
 - **Open host service and published language:** the upstream side publishes one stable, documented interface for many consumers.
 - **Anti-corruption layer (ACL):** the downstream side translates incoming messages into its own model, so foreign terms and data never enter it.
 
+## 3. External parties and other Durion teams
+
+<a href="diagrams/context-map.svg"><img src="diagrams/context-map.svg" alt="Management Team context map: external parties on the left, Management Team domains and subdomains in the centre, other Durion teams on the right" width="100%"></a>
+
+Click the diagram to open it full size. Blue arrows are external interfaces, and teal arrows are interfaces with the other Durion teams. Links between Management Team subdomains are in section 1.
+
+### External parties
+
+Every external interface goes through an anti-corruption layer. Outside models (a bank's covenant terms, a regulator's filing schema, a client's contract language) are translated at the edge and never become Management Team terms. Anything leaving the company passes the disclosure gate in Governance and Compliance.
+
+| External party | Subdomain | What flows | Direction |
+| --- | --- | --- | --- |
+| Board of directors & advisors | Governance | Oversight, approvals, board reporting | Two-way |
+| Banks & lenders | Capital planning | Credit facilities, covenants, covenant reporting | Two-way |
+| Prospective investors | New investor relations | Pitches, due diligence, term sheets | Two-way |
+| Existing investors & shareholders | Existing investor relations | Reports, votes, feedback | Two-way |
+| Securities regulators | New investor relations | Offering filings | Two-way |
+| Securities regulators | Existing investor relations | Periodic disclosures | Two-way |
+| Regulators & government agencies | Compliance | Filings, inspections, notices | Two-way |
+| External auditors | Governance | Audit findings, management letters | Two-way |
+| External auditors | Compliance | Control testing | Two-way |
+| External legal counsel | Governance | Legal advice | Two-way |
+| External legal counsel | Compliance | Regulatory advice | Two-way |
+| Insurers | Enterprise risk | Coverage, claims, risk surveys | Two-way |
+| Large clients & key accounts | Strategy | Strategic account input | Into the team |
+| Large clients & key accounts | Product portfolio management | Roadmap commitments | Two-way |
+| Large clients & key accounts | Enterprise risk | Revenue concentration risk | Into the team |
+| Strategic partners | Strategy | Alliances, joint plans | Two-way |
+| Industry analysts & associations | Strategy | Market intelligence | Into the team |
+| Recruiters & candidates | Talent acquisition | Sourcing, interviews, offers | Two-way |
+| Benefits & wellness providers | Organizational well-being | Benefits and well-being programmes | Two-way |
+| Benefits & wellness providers | Talent retention | Rewards | Two-way |
+| Standards & certification bodies | Standards | Certifications, audits | Two-way |
+
+### Other Durion teams
+
+The Management Team publishes stable services and messages for the other teams. Each team translates them into its own ontology at the team boundary, so no team's model leaks into another's.
+
+| Team | Subdomain | What flows | Direction |
+| --- | --- | --- | --- |
+| Product Teams (Positivity, Product B, Product C) | Product portfolio management | Portfolio decisions, funding, capacity; product results back | Two-way |
+| Product Teams | Strategy | Strategic themes | Out to the team |
+| Product Teams | Standards | Standards | Out to the team |
+| Product Teams | Enterprise risk | Delivery risk | Into the Management Team |
+| Business Support Team | Shared services management | Service agreements | Two-way |
+| Business Support Team | Capital planning | Financial actuals | Into the Management Team |
+| Business Support Team | Existing investor relations | Financial statements | Into the Management Team |
+| Business Support Team | Talent acquisition | Hiring requests (Business Support runs hiring) | Out to the team |
+| Business Support Team | Compliance | Legal and privacy obligations | Two-way |
+| Technical Team | Shared services management | Platform service agreements | Two-way |
+| Technical Team | Standards | Technical standards | Out to the team |
+| Technical Team | Product portfolio management | Platform priorities | Out to the team |
+| Technical Team | Enterprise risk | Security and reliability risk | Into the Management Team |
+
+## Editing the diagrams
+
+The diagrams are generated from the Graphviz sources in [`diagrams/`](diagrams/). Edit a `.dot` file, then regenerate its SVG from this folder:
+
+```sh
+dot -Tsvg diagrams/context-map.dot -o diagrams/context-map.svg
+```
+
+Keep the tables in this file in step with the `.dot` files.
+
 ## Next steps
 
 When this map is agreed:
-1. Add the domains, subdomains and the connections above to [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml).
+1. Add the domains, subdomains, external parties and the connections above to [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml).
 2. Define each published message (investment case, capacity request, risk report, obligation) as a knowledge-catalog entry.

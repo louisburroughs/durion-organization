@@ -8,59 +8,7 @@ owner: TBD
 
 The Management Team's 13 subdomains, grouped into five domains.
 
-```mermaid
-flowchart TB
-    MT(["Management Team"])
-
-    subgraph HR["Human Resources"]
-        direction TB
-        TA["Talent acquisition"]
-        TR["Talent retention"]
-        OW["Organizational well-being"]
-    end
-
-    subgraph SG["Strategy & Governance"]
-        direction TB
-        ST["Strategy"]
-        GV["Governance"]
-        PM["Product portfolio management"]
-    end
-
-    subgraph RC["Risk & Compliance"]
-        direction TB
-        ER["Enterprise risk"]
-        CO["Compliance"]
-    end
-
-    subgraph FI["Finance & Investor Relations"]
-        direction TB
-        CP["Capital planning"]
-        NIR["New investor relations"]
-        EIR["Existing investor relations"]
-    end
-
-    subgraph SO["Shared Operations"]
-        direction TB
-        SD["Standards"]
-        SSM["Shared services management"]
-    end
-
-    MT --- HR
-    MT --- SG
-    MT --- RC
-    MT --- FI
-    MT --- SO
-
-    classDef team fill:#1c2e48,stroke:#1c2e48,color:#ffffff,font-weight:bold
-    classDef sub fill:#ffffff,stroke:#2bbbad,stroke-width:2px,color:#121213
-    class MT team
-    class TA,TR,OW,ST,GV,ER,CO,PM,CP,NIR,EIR,SD,SSM sub
-    style HR fill:#f4f8fe,stroke:#2b4c78,stroke-width:2px,color:#1c2e48
-    style SG fill:#f4f8fe,stroke:#2b4c78,stroke-width:2px,color:#1c2e48
-    style RC fill:#f4f8fe,stroke:#2b4c78,stroke-width:2px,color:#1c2e48
-    style FI fill:#f4f8fe,stroke:#2b4c78,stroke-width:2px,color:#1c2e48
-    style SO fill:#f4f8fe,stroke:#2b4c78,stroke-width:2px,color:#1c2e48
-```
+<a href="diagrams/domain-map.svg"><img src="diagrams/domain-map.svg" alt="Management Team domain map: 13 subdomains grouped into five domains" width="100%"></a>
 
 ## Domains and subdomains
 
