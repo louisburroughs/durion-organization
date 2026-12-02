@@ -9,4 +9,19 @@
 #   owner     person or role responsible for keeping it current
 #   licence   how we may store and use it
 #   reviewed  date last checked, YYYY-MM-DD
-sources: []
+#   text      plain-text or Markdown copy used for retrieval (optional)
+#   notes     anything a reader should know (optional)
+sources:
+  - id: mgmt:rag/organizational-operating-model
+    title: "Durion Organizational and Operating Model (Rev 7)"
+    kind: other
+    path: sources/Durion_Organizational_Operating_Model_Rev7.docx
+    text: sources/Durion_Organizational_Operating_Model_Rev7.md
+    area: strategy-and-governance
+    owner: TBD
+    licence: Internal Durion document
+    reviewed: 2026-12-02
+    notes: >-
+      Working draft, not yet ratified corporate policy. Rev 7 replaces "Pod" with "Team"
+      throughout (and PMLU with TMLU), uses the current poster as Figure 1 and a
+      redrawn Figure 2. The .md file is a text copy for retrieval.
