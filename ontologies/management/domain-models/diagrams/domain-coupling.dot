@@ -1,0 +1,24 @@
+digraph G {
+  graph [rankdir=LR, splines=true, nodesep=0.5, ranksep=2.4, newrank=true, pad=0.6, bgcolor="#ffffff", fontname="Helvetica", fontsize=34, labelloc=t, label="Management Team: domain coupling\n ", fontcolor="#1c2e48"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=20, margin="0.25,0.12", penwidth=2];
+  edge [fontname="Helvetica", fontsize=15, arrowsize=0.9, penwidth=1.8];
+  SG [label="Strategy & Governance", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
+  FI [label="Finance & Investor Relations", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
+  HR [label="Human Resources", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
+  RC [label="Risk & Compliance", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
+  SO [label="Shared Operations", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
+  EXT [label="Investors and regulators", style="rounded,dashed", color="#727986", fontcolor="#121213"];
+  TEAMS [label="Business Support and\nTechnical Teams", style="rounded,filled", fillcolor="#d7f3f0", color="#158f83", fontcolor="#121213"];
+  SG -> FI [label="customer-supplier\nACL in Finance", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4];
+  SG -> HR [label="published capacity requests\nACL in HR", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4];
+  SG -> SO [label="conformist:\napproved standards", color="#727986", fontcolor="#727986", penwidth=2.4];
+  SG -> RC [label="ACL in Risk", color="#158f83", fontcolor="#158f83", penwidth=2.4];
+  FI -> RC [label="ACL in Risk", color="#158f83", fontcolor="#158f83", penwidth=2.4];
+  HR -> RC [label="aggregates only\nACL in Risk", color="#158f83", fontcolor="#158f83", penwidth=2.4];
+  FI -> EXT [label="ACL: disclosure gate", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.4];
+  SO -> TEAMS [label="open host\nACL at team boundary", color="#158f83", fontcolor="#158f83", penwidth=2.4];
+  RC -> SG [label="open host:\npublished obligations", color="#a06a1a", fontcolor="#a06a1a", style=dashed, penwidth=2.4, constraint=false];
+  RC -> HR [label="published obligations", color="#a06a1a", fontcolor="#a06a1a", style=dashed, constraint=false];
+  RC -> FI [label="published obligations", color="#a06a1a", fontcolor="#a06a1a", style=dashed, constraint=false];
+  RC -> SO [label="published obligations", color="#a06a1a", fontcolor="#a06a1a", style=dashed];
+}

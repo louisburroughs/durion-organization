@@ -1,5 +1,7 @@
 # Management Team: domain models
 
+**Start here:** [`domain-map.md`](domain-map.md) groups the Management Team's 13 subdomains into five domains, and [`context-map.md`](context-map.md) shows how they connect and where anti-corruption layers keep domains apart.
+
 One Markdown file per area, named after its slug (for example `strategy-and-governance.md`). Start from [`../../_templates/domain-model.md`](../../_templates/domain-model.md).
 
 A domain model describes what exists in an area: its concepts, actors, entities and how they relate. It is where a model is worked out and discussed. When the meaning is agreed:
