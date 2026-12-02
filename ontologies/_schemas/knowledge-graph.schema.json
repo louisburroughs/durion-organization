@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/louisburroughs/durion-organization/ontologies/_schemas/knowledge-graph.schema.json",
+  "title": "Durion lightweight knowledge graph",
+  "type": "object",
+  "required": [
+    "graph",
+    "prefix",
+    "version",
+    "nodes",
+    "edges"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "graph": {
+      "type": "string"
+    },
+    "prefix": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "version": {
+      "type": "string"
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "label"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9/_-]*$"
+          },
+          "type": {
+            "enum": [
+              "Team",
+              "Capability",
+              "Concept",
+              "Actor",
+              "Entity",
+              "Rule",
+              "Activity",
+              "Document"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "props": {
+            "type": "object"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "from",
+          "to",
+          "type"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "from": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9/_-]*$"
+          },
+          "to": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9/_-]*$"
+          },
+          "type": {
+            "enum": [
+              "owned_by",
+              "part_of",
+              "is_a",
+              "relates_to",
+              "requires",
+              "triggers",
+              "precedes",
+              "parallel_with",
+              "governed_by",
+              "uses",
+              "documented_by"
+            ]
+          },
+          "props": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

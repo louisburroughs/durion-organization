@@ -1,6 +1,16 @@
 # durion-organization
 A repository for the Ontologies of Durion Support Services
 
+## Ontologies
+
+The team ontologies live in [`ontologies/`](ontologies/). Each has domain models, RAG documents, knowledge-graph data, knowledge-catalog documents and tools (to be decided).
+
+- [Management Team](ontologies/management/)
+- [Business Support Team](ontologies/business-support/)
+- [Technical Team](ontologies/technical/)
+
+Check the knowledge graphs with `python3 scripts/validate_graphs.py`.
+
 ## Organization & Product Ontology poster
 
 ![Durion Organization & Product Ontology poster: the product ontology's four capabilities (RAG, Knowledge Graph, Knowledge Catalog, Tools/MCP), the Management, Product, Business Support and Technical teams, and the team principles](poster/v2-vector/durion-organization-ontology-v2.png)

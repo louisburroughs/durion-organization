@@ -1,0 +1,48 @@
+graph: management
+prefix: mgmt
+version: 0.1.0
+
+nodes:
+  - id: mgmt:team
+    type: Team
+    label: Management Team
+    props:
+      subtitle: Corporate
+  - id: mgmt:capability/strategy-and-governance
+    type: Capability
+    label: "Strategy & governance"
+  - id: mgmt:capability/investor-relations
+    type: Capability
+    label: "Investor relations"
+  - id: mgmt:capability/portfolio-and-capital-planning
+    type: Capability
+    label: "Portfolio & capital planning"
+  - id: mgmt:capability/enterprise-risk-and-compliance
+    type: Capability
+    label: "Enterprise risk & compliance"
+  - id: mgmt:capability/talent-and-organizational-health
+    type: Capability
+    label: "Talent & organizational health"
+  - id: mgmt:capability/standards-and-shared-services
+    type: Capability
+    label: "Standards & shared services"
+
+edges:
+  - from: mgmt:capability/strategy-and-governance
+    to: mgmt:team
+    type: owned_by
+  - from: mgmt:capability/investor-relations
+    to: mgmt:team
+    type: owned_by
+  - from: mgmt:capability/portfolio-and-capital-planning
+    to: mgmt:team
+    type: owned_by
+  - from: mgmt:capability/enterprise-risk-and-compliance
+    to: mgmt:team
+    type: owned_by
+  - from: mgmt:capability/talent-and-organizational-health
+    to: mgmt:team
+    type: owned_by
+  - from: mgmt:capability/standards-and-shared-services
+    to: mgmt:team
+    type: owned_by
