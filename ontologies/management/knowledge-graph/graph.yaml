@@ -912,6 +912,13 @@ nodes:
     props:
       status: candidate
       basis: proposal
+  - id: mgmt:capability/profit-share-allocation
+    type: Capability
+    label: "Profit-share allocation"
+    description: "Allocating the Management Team's share of corporate profits."
+    props:
+      status: candidate
+      basis: map
 
 edges:
   - from: mgmt:domain/human-resources
@@ -2063,3 +2070,21 @@ edges:
     type: relates_to
     props:
       role: "buys for the corporation what the team decides to purchase"
+  - from: mgmt:capability/profit-share-allocation
+    to: mgmt:subdomain/team-budget
+    type: part_of
+  - from: mgmt:capability/profit-share-allocation
+    to: mgmt:subdomain/accounting-financial-reporting
+    type: relates_to
+    props:
+      role: "sets the profit participation rules the allocation follows"
+  - from: mgmt:capability/profit-share-allocation
+    to: mgmt:subdomain/payroll-benefits
+    type: relates_to
+    props:
+      role: "pays out what the team allocates"
+  - from: mgmt:capability/profit-share-allocation
+    to: bss:subdomain/product-economics-profit-participation
+    type: relates_to
+    props:
+      role: "calculates the team's profit participation under Management's rules"

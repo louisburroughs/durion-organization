@@ -9,7 +9,7 @@ sources: [mgmt:model/domain-map]
 
 # Management Team capability map
 
-A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 105 capabilities, of which 30 are proposals, with 147 links to other subdomains and domains (50 of them in other teams).
+A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 106 capabilities, of which 30 are proposals, with 150 links to other subdomains and domains (51 of them in other teams).
 
 The domain agents proposed these in December 2026 for breadth, not depth. **None is agreed.** A capability belongs to one subdomain and may span others, in this team or another.
 
@@ -268,3 +268,4 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Operating budget planning** | Setting the Management Team's own operating budget. | map | **Project management**: supplies the planned work to be costed |
 | **Budget spend tracking** | Following the Management Team's spending against its operating budget and adjusting plans when it drifts. | proposal | **Accounting & financial reporting**: supplies the team's actuals from the books |
 | **Team spending decisions** | Deciding what the Management Team spends its own operating budget on, as distinct from corporate retained funds, which belong to Capital planning. | proposal | **Procurement**: buys for the corporation what the team decides to purchase |
+| **Profit-share allocation** | Allocating the Management Team's share of corporate profits. | map | **Accounting & financial reporting**: sets the profit participation rules the allocation follows<br>**Payroll & benefits**: pays out what the team allocates<br>**Product economics & profit participation, Business Support Team**: calculates the team's profit participation under Management's rules |
