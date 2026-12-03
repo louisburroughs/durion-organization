@@ -16,7 +16,7 @@ Product Teams run their own pipelines and operations. The Technical Team provide
 
 | Subdomain | Responsibility |
 | --- | --- |
-| CI/CD practices & pipeline tooling | Pipeline tooling and practices, including checks that reject missing or stale documentation and permissions and that refresh the MCP catalog |
+| CI/CD practices & pipeline tooling | Pipeline tooling and practices, including checks that reject missing or stale documentation and permissions and that refresh the MCP catalog. Also the tooling for a mandatory change that every team must make by a fixed date. |
 | Reliability & observability practices | Reliability practices and monitoring tooling that teams operate themselves |
 | API documentation & contract tooling | Swagger/OpenAPI documentation standards, generation of `OpenAPI.yaml`, and contract compatibility checks |
 

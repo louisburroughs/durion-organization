@@ -17,7 +17,7 @@ Sales and marketing. The team produces its own marketing and analysis using Busi
 | Subdomain | Responsibility |
 | --- | --- |
 | Marketing | The team's own positioning, materials and campaigns, grounded in the product ontology |
-| Sales & customer contracts | Winning customers and agreeing terms. Business Support drafts contracts; contracts within delegated limits are signed under that authority, and the Management Team signs above them. |
+| Sales & customer contracts | Winning customers and agreeing terms. Business Support drafts contracts; contracts within delegated limits are signed under that authority, and the Management Team signs above them. The contract register includes the service levels promised to each customer. |
 | Pricing & subscriptions | Setting prices and plans within the Management Team's pricing limits. Billing runs through the standard billing service embedded in the product; the Management Team collects revenue centrally. |
 | Business analytics | The team's own analysis of usage, customers and results |
 

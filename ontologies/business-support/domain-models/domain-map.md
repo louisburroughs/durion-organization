@@ -82,9 +82,9 @@ Company-wide data and security, for every team including the Technical Team.
 
 | Subdomain | Responsibility |
 | --- | --- |
-| Data governance & stewardship | Business data ownership, data catalog and quality (product ontologies stay with their teams) |
-| Privacy & data protection | Privacy requirements, data protection impact checks and breach notification |
-| Records management & retention | Retention rules and restricted repositories for company records |
+| Data governance & stewardship | Business data ownership, data catalog and quality (product ontologies stay with their teams). Also helping a Product Team when customer data is lost or corrupted without a security breach. |
+| Privacy & data protection | Privacy requirements, data protection impact checks and breach notification. It joins the work on a non-breach data loss when personal data is involved. |
+| Records management & retention | Retention rules and restricted repositories for company records. The retention schedule and legal holds reach everything Durion holds (customer data inside a product, workplace mail and chat, AI agent logs, team-kept records); whoever holds the record carries out the rule. Legal, Disputes & claims and Compliance may each request a hold. |
 | Security policy & risk | Security policies, standards and security risk assessment |
 | Security operations & incident response | Monitoring and handling security incidents |
 | Identity & access management | Granting, reviewing and revoking access across Durion |
@@ -95,8 +95,8 @@ How the Business Support Team runs itself. The same TMLU framework applies to ev
 | Subdomain | Responsibility |
 | --- | --- |
 | Consensus decisions & escalation | Making the team's own collective decisions by consensus. Unresolved issues go to the Management Team. |
-| Membership & hiring | Selecting and hiring the team's own members within corporate personnel and budget procedures |
-| Responsibilities & TMLUs | Allocating responsibilities and negotiating, recording and reviewing each member's TMLU. The team keeps its own TMLU records. |
+| Membership & hiring | Selecting and hiring the team's own members within corporate personnel and budget procedures. Also receiving a member's resignation and passing it to Employment & separation. |
+| Responsibilities & TMLUs | Allocating responsibilities and negotiating, recording and reviewing each member's TMLU. The team keeps its own TMLU records. In a member's long absence it reallocates the responsibilities and plans cover. |
 | Project management | Planning and coordinating the team's own work, matching it to members' commitments and tracking progress |
 | Team budget & profit-share allocation | The team's operating budget, and allocating its agreed percentage of total company profits |
 
@@ -141,6 +141,13 @@ How the Business Support Team runs itself. The same TMLU framework applies to ev
 | Who organizes the kaizen and gemba walks through which teams share process improvements? | Business Support's **Coaching & Mediation** domain, in **Team & individual coaching**. |
 | Which subdomains hold customer off-boarding in each team? | Product Team: **Customer success & accounts** carries it out, with DevOps closing the customer's environment and Pricing & subscriptions ending the subscription. Technical Team: **Automation & agent tooling** builds the tools. Business Support: **Contract support** develops the process, with Records management & retention supplying the data rules. |
 | Which Coaching & Mediation subdomain organizes the kaizen and gemba walks? | **Team & individual coaching.** |
+| Which Product Team subdomain decides a service credit or refund for a customer? | **Customer success & accounts.** Revenue collection & billing operations issues it through central billing and Business Support advises, as already decided. |
+| Is there a separate delegated limit for service credits and refunds? | **No.** Credits and refunds fall under the **team pricing limit** that Governance already sets and Business Support publishes in the service catalog. |
+| Who receives a team member's resignation? | **The team**, in its Membership & hiring subdomain. It passes the resignation to **Employment & separation**, which handles the employment side. |
+| Who handles a team member's long absence? | **Split.** **Payroll & benefits** administers the leave. **The team**, in Responsibilities & TMLUs, reallocates the absent member's responsibilities and plans cover. |
+| Who may request a legal hold? | Business Support's **Legal** domain, **Disputes & claims** and **Compliance** may each request one directly from Records management & retention. **Tax & statutory filings** goes through Compliance. |
+| How far do legal holds and the retention schedule reach? | **Everything Durion holds**: company records, customer data inside a product, workplace mail and chat, AI agent logs and the records each team keeps itself. **Records management & retention** sets the rules and whoever holds the record carries them out. |
+| Which Business Support subdomain helps a Product Team when customer data is lost or corrupted without a security breach? | **Data governance & stewardship** leads. **Privacy & data protection** joins when personal data is involved. |
 
 There are no open questions left from review. New ones will be added here as the model is used.
 

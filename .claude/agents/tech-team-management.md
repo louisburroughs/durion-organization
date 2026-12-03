@@ -17,8 +17,8 @@ How the Technical Team runs itself. The same TMLU framework applies to every tea
 | Subdomain | Responsibility |
 | --- | --- |
 | Consensus decisions & escalation | Making the team's own collective decisions by consensus. Unresolved issues go to the Management Team. |
-| Membership & hiring | Selecting and hiring the team's own members within corporate personnel and budget procedures |
-| Responsibilities & TMLUs | Allocating responsibilities and negotiating, recording and reviewing each member's TMLU. The team keeps its own TMLU records. |
+| Membership & hiring | Selecting and hiring the team's own members within corporate personnel and budget procedures. Also receiving a member's resignation and passing it to Employment & separation. |
+| Responsibilities & TMLUs | Allocating responsibilities and negotiating, recording and reviewing each member's TMLU. The team keeps its own TMLU records. In a member's long absence it reallocates the responsibilities and plans cover. |
 | Project management | Planning and coordinating the team's own work, matching it to members' commitments and tracking progress |
 | Team budget & profit-share allocation | The team's operating budget, and allocating its agreed percentage of total company profits |
 

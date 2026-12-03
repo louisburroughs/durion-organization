@@ -30,7 +30,7 @@ The innovation lifecycle from the operating model: discover, share, experiment, 
 | Technology research & experiments | Investigating new technologies, tools and methods through practical experiments, including innovations Product Teams discover |
 | Generalization & validation | Turning a team-specific innovation into something general, and testing that it works beyond its origin |
 | Packaging & dissemination | Packaging validated innovations, documenting them and helping other teams adopt them |
-| Technology portability & migration methods | Ways to transfer applications between technologies without losing their ontology |
+| Technology portability & migration methods | Ways to transfer applications between technologies without losing their ontology. Also the method for a mandatory change that every team must make by a fixed date. |
 | Tools-development sandboxes | The non-production environments where the Technical Team develops and tests tools. Product Teams keep their own sandboxes for product development. |
 
 ### Knowledge Engineering
@@ -42,7 +42,7 @@ Methods and tooling for building product ontologies. Each Product Team remains a
 | Shared semantic model registry | A registry of semantic models and domain knowledge that can be reused where products' domains and meanings are compatible, with the methods for reusing them. **The team that built a model governs it**; the Technical Team keeps the registry and helps others adopt it. |
 | Practitioner research methods | Methods and safeguards for AI-assisted interviews and observation of domain practitioners |
 | Specification & contract methods | User stories into capabilities, Gherkin acceptance criteria, capability and cross-domain contracts, ADR and DDR practice |
-| Ontology quality & validation tooling | Tooling that measures product ontologies' coverage, freshness and consistency |
+| Ontology quality & validation tooling | Tooling that measures product ontologies' coverage, freshness and consistency. Also the method a catalog steward uses to check that a rule is right. |
 
 ### AI & Agent Engineering
 
@@ -50,7 +50,7 @@ Methods and tooling for building product ontologies. Each Product Team remains a
 | --- | --- |
 | Domain agent methods | How domain agents research, find ambiguities and propose rules, with human stewards deciding meaning |
 | MCP tool generation | Portable generators that turn OpenAPI and `permissions.yaml` into the MCP tool catalog, and validation of generators for other languages |
-| Automation & agent tooling | Agent frameworks, automation tools and their integration with models |
+| Automation & agent tooling | Agent frameworks, automation tools and their integration with models. Also the tools that automate customer off-boarding, and watching AI model providers for model changes and end of support. |
 
 ### Architecture & Standards
 
@@ -58,8 +58,8 @@ Methods and tooling for building product ontologies. Each Product Team remains a
 | --- | --- |
 | Reference architectures & patterns | Proven architectures and patterns teams can adopt, including how to observe them |
 | Architecture decision practice (ADRs) | How architecture decisions are recorded and linked to the business decisions they implement |
-| Technical standards | Proposing architectural and coding standards. The Management Team's Standards subdomain approves them; only approved standards bind teams. |
-| Reusable frameworks & components | Maintained shared frameworks and components that products embed |
+| Technical standards | Proposing architectural and coding standards. The Management Team's Standards subdomain approves them; only approved standards bind teams. The Technical Team also proposes the retirement of a standard and advises on exceptions. |
+| Reusable frameworks & components | Maintained shared frameworks and components that products embed. Also the one register of what the Technical Team has recommended (components and packaged innovations) and who adopted it. |
 | Component sourcing (build or buy) | Deciding whether to source or build components. Billing stays **standardized** across products, most likely as a third-party service so that card data (PCI compliance) and sales-tax handling stay with the provider. |
 | Design systems & UX practices | Design methods, reusable design systems and accessibility practice that teams can adopt. Each Product Team designs its own product. |
 
@@ -68,7 +68,7 @@ Product Teams run their own pipelines and operations. The Technical Team provide
 
 | Subdomain | Responsibility |
 | --- | --- |
-| CI/CD practices & pipeline tooling | Pipeline tooling and practices, including checks that reject missing or stale documentation and permissions and that refresh the MCP catalog |
+| CI/CD practices & pipeline tooling | Pipeline tooling and practices, including checks that reject missing or stale documentation and permissions and that refresh the MCP catalog. Also the tooling for a mandatory change that every team must make by a fixed date. |
 | Reliability & observability practices | Reliability practices and monitoring tooling that teams operate themselves |
 | API documentation & contract tooling | Swagger/OpenAPI documentation standards, generation of `OpenAPI.yaml`, and contract compatibility checks |
 
@@ -87,8 +87,8 @@ How the Technical Team runs itself. The same TMLU framework applies to every tea
 | Subdomain | Responsibility |
 | --- | --- |
 | Consensus decisions & escalation | Making the team's own collective decisions by consensus. Unresolved issues go to the Management Team. |
-| Membership & hiring | Selecting and hiring the team's own members within corporate personnel and budget procedures |
-| Responsibilities & TMLUs | Allocating responsibilities and negotiating, recording and reviewing each member's TMLU. The team keeps its own TMLU records. |
+| Membership & hiring | Selecting and hiring the team's own members within corporate personnel and budget procedures. Also receiving a member's resignation and passing it to Employment & separation. |
+| Responsibilities & TMLUs | Allocating responsibilities and negotiating, recording and reviewing each member's TMLU. The team keeps its own TMLU records. In a member's long absence it reallocates the responsibilities and plans cover. |
 | Project management | Planning and coordinating the team's own work, matching it to members' commitments and tracking progress |
 | Team budget & profit-share allocation | The team's operating budget, and allocating its agreed percentage of total company profits |
 
@@ -124,6 +124,14 @@ How the Technical Team runs itself. The same TMLU framework applies to every tea
 | Who holds the company-wide view of key-person dependency? | Nobody centrally. **Each team manages its own**, including the Management, Business Support and Technical Teams. |
 | Who organizes the kaizen and gemba walks through which teams share process improvements? | Business Support's **Coaching & Mediation** domain, in **Team & individual coaching**. |
 | Which subdomains hold customer off-boarding in each team? | Product Team: **Customer success & accounts** carries it out, with DevOps closing the customer's environment and Pricing & subscriptions ending the subscription. Technical Team: **Automation & agent tooling** builds the tools. Business Support: **Contract support** develops the process, with Records management & retention supplying the data rules. |
+| Who receives a team member's resignation? | **The team**, in its Membership & hiring subdomain. It passes the resignation to **Employment & separation**, which handles the employment side. |
+| Who handles a team member's long absence? | **Split.** **Payroll & benefits** administers the leave. **The team**, in Responsibilities & TMLUs, reallocates the absent member's responsibilities and plans cover. |
+| How far do legal holds and the retention schedule reach? | **Everything Durion holds**: company records, customer data inside a product, workplace mail and chat, AI agent logs and the records each team keeps itself. **Records management & retention** sets the rules and whoever holds the record carries them out. |
+| Who proposes retiring an approved standard, and who decides an exception to one? | Same path as approval. The **Technical Team** proposes a retirement, and any team may ask it to; **Standards** approves. A team asks **Standards** for an exception, and Standards decides after the Technical Team's advice. |
+| Who watches the risk from AI agents and from the AI model providers they depend on? | **Split by ownership.** Each **Product Team** reports its own agents' risk to **Enterprise risk**, as it does other product risk. The Technical Team's **Automation & agent tooling** watches model providers and tells the teams when a model changes or is ending. |
+| Who provides the method for checking that an ontology rule is right, not only consistent? | The Technical Team's **Ontology quality & validation tooling** supplies the method. The Product Team's catalog steward (**Catalog stewardship & change control**) does the review. |
+| Which Technical Team subdomain supplies the method and tooling for a mandatory change that every team must make by a fixed date? | **Technology portability & migration methods** supplies the method and **CI/CD practices & pipeline tooling** supplies the tooling. |
+| How many registers does the Technical Team keep of what it has recommended and who adopted it? | **One**, in Architecture & Standards (**Reusable frameworks & components**), covering components and packaged innovations. Shared semantic models stay a separate record in the **Shared semantic model registry**, because the team that built a model governs it. |
 
 There are no open questions left from review.
 
