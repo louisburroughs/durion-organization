@@ -1589,6 +1589,239 @@ nodes:
       status: candidate
       basis: map
 
+  # Candidate roles of the Management Team
+  - id: mgmt:role/treasurer
+    type: Actor
+    label: "Treasurer"
+    description: "Responsibility for the corporation's capital allocation proposals, funding envelopes for the product portfolio, cash flow, treasury, credit facilities and the scheduling of payment runs."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/investor-relations-officer
+    type: Actor
+    label: "Investor relations officer"
+    description: "Responsibility for the corporation's relationship with prospective and existing investors, from capital-raising materials and due diligence to reporting under the disclosure policy."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/financial-controller
+    type: Actor
+    label: "Financial controller"
+    description: "Responsibility for the integrity of the books, the period close, per-team and consolidated financial statements, the profit participation rules, fraud controls and the configuration and data of the finance system."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/billing-operations-specialist
+    type: Actor
+    label: "Billing operations specialist"
+    description: "Responsibility for running billing through the standard billing service, central revenue collection, service suspension and resumption for non-payment, routine card chargebacks and the billing service's configuration and data."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/payables-specialist
+    type: Actor
+    label: "Payables specialist"
+    description: "Responsibility for paying suppliers for the corporation's and Product Teams' purchases, reimbursing employee expenses, issuing and controlling company cards, and reporting spend back to each team against its budget."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/people-and-pay-framework-steward
+    type: Actor
+    label: "People and pay framework steward"
+    description: "Responsibility for the company's role and base-pay frameworks, their publication on the intranet, people strategy and workforce planning, and the hiring procedures teams hire within."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/reward-and-retention-specialist
+    type: Actor
+    label: "Reward and retention specialist"
+    description: "Responsibility for pay and reward decisions within the published pay rates, the yearly inflation adjustment and the use of engagement and advancement signals to keep people."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/well-being-and-safety-coordinator
+    type: Actor
+    label: "Well-being and safety coordinator"
+    description: "Responsibility for benefits and well-being programmes, day-to-day workplace health and safety, protection and support of people who raise a complaint, and aggregate people-risk signals."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/payroll-and-benefits-administrator
+    type: Actor
+    label: "Payroll and benefits administrator"
+    description: "Responsibility for running payroll and benefits, paying team-allocated bonuses, recording time worked and leave, and the configuration and data of the HR/payroll system."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/employee-relations-investigator
+    type: Actor
+    label: "Employee relations investigator"
+    description: "Responsibility for receiving conduct and wage complaints, investigating them and deciding outcomes short of termination, including reports about Governance and complaints about non-C-level Management Team members."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/employment-and-separation-officer
+    type: Actor
+    label: "Employment and separation officer"
+    description: "Responsibility for employment agreements, the work-location record, carrying out terminations the Management Team decides, the employment side of resignations, collective measures, outplacement and offboarding."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/enterprise-risk-officer
+    type: Actor
+    label: "Enterprise risk officer"
+    description: "Responsibility for the corporation's enterprise risk picture, risk appetite reporting and insurance cover, drawing delivery, financial, technical, security and aggregate people risk from every domain and team."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/continuity-and-emergency-coordinator
+    type: Actor
+    label: "Continuity and emergency coordinator"
+    description: "Responsibility for the corporation's own continuity plan and for declaring and coordinating an emergency that crosses teams or cannot wait for consensus."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/compliance-officer
+    type: Actor
+    label: "Compliance officer"
+    description: "Responsibility for the corporation's register of legal and regulatory obligations and the controls that meet them, its filings, inspections and control testing, health and safety reporting, the fraud-prevention strategy, and acting as single point of contact for any government inquiry or audit."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/trade-compliance-officer
+    type: Actor
+    label: "Trade compliance officer"
+    description: "Responsibility for the trade-compliance programme, covering sanctions screening and export control, with each Product Team classifying its own product."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/disputes-and-claims-coordinator
+    type: Actor
+    label: "Disputes and claims coordinator"
+    description: "Responsibility for every dispute and claim by or against the corporation, from receiving lawsuits and claims to directing the defence, instructing outside counsel and pursuing claims against suppliers."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/standards-steward
+    type: Actor
+    label: "Standards steward"
+    description: "Responsibility for bringing proposed technical standards, retirements and exception requests to an approval decision, and for keeping the approved standards published in one stable, versioned form."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/shared-services-agreement-owner
+    type: Actor
+    label: "Shared services agreement owner"
+    description: "Responsibility for the service agreements with the Business Support and Technical Teams, their performance review and their alignment with the approved service standards."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/workplace-technology-administrator
+    type: Actor
+    label: "Workplace technology administrator"
+    description: "Responsibility for the corporation's workplace devices, company software and internal systems platforms through their life, within Business Support's security and access policies."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/workplace-support-agent
+    type: Actor
+    label: "Workplace support agent"
+    description: "Responsibility for helping the corporation's remote people when their devices, software or services fail or they need assistance."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/workplace-technology-planner
+    type: Actor
+    label: "Workplace technology planner"
+    description: "Responsibility for the plan of the corporation's workplace technology and internal systems, and for reviewing those systems against it."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/corporate-buyer
+    type: Actor
+    label: "Corporate buyer"
+    description: "Responsibility for the corporation's own purchases and for the relationship with and performance of its vendors."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/chief-executive-officer
+    type: Actor
+    label: "Chief executive officer (CEO)"
+    description: "Responsibility for the corporate strategy and for the decisions Governance lists as belonging to the CEO, within a Management Team that otherwise decides by consensus."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:role/chief-technology-officer
+    type: Actor
+    label: "Chief technology officer (CTO)"
+    description: "Responsibility for the corporation's technology direction and for the decisions Governance lists as belonging to the CTO, within a Management Team that otherwise decides by consensus."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:role/corporate-secretary
+    type: Actor
+    label: "Corporate secretary"
+    description: "Responsibility for the corporation's own records and authority to act: the register of directors and officers, board minutes and resolutions, the registered agent and official mail, the list of signatories and the bank mandate, and board reporting."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/governance-rules-steward
+    type: Actor
+    label: "Governance rules steward"
+    description: "Responsibility for the operating rules: the outside-buying, delegated-signature and team-pricing limits, the TMLU procedures, the disclosure policy, the code of conduct and conflict-of-interest rule, the proposed constitution, and this organization ontology repository."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/portfolio-steward
+    type: Actor
+    label: "Portfolio steward"
+    description: "Responsibility for the product portfolio: investment cases, new ventures, succession, transfer, retirement, sale or spin-off of products, judging whether a team is failing, arranging cover and forming or rebuilding Product Teams, and Durion's intellectual property."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/brand-communications-steward
+    type: Actor
+    label: "Brand and communications steward"
+    description: "Responsibility for the Durion Support Services corporate brand (logos, design system, style guide and their rules) and for corporate communications, leaving product brands with their Product Teams."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/management-consensus-facilitator
+    type: Actor
+    label: "Management Team consensus facilitator"
+    description: "Responsibility for running the Management Team's own consensus process, without authority over members: preparing proposals, facilitating the decision, recording the outcome and preparing any deadlock for whatever resolution path is agreed."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/management-membership-steward
+    type: Actor
+    label: "Management Team membership steward"
+    description: "Responsibility for the team's side of its own membership: coordinating selection and hiring of new Management Team members within corporate personnel and budget procedures, and receiving a member's resignation before handing it to Employment & separation."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/management-responsibilities-steward
+    type: Actor
+    label: "Management Team responsibilities steward"
+    description: "Responsibility for keeping the allocation of responsibilities among Management Team members current, including reallocation and cover planning for a member's long absence, and for the team's own TMLUs once the TMLU is ratified for Management Team members."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/management-work-coordinator
+    type: Actor
+    label: "Management Team work coordinator"
+    description: "Responsibility for planning and coordinating the Management Team's own work, matching it to members' commitments and tracking its progress."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/management-budget-steward
+    type: Actor
+    label: "Management Team budget steward"
+    description: "Responsibility for preparing and tracking the Management Team's own operating budget and the corporation's own capital spending plan, and for preparing the team's profit-share allocation decision for board approval."
+    props:
+      status: candidate
+      basis: proposal
+
 edges:
   - from: mgmt:domain/human-resources
     to: mgmt:team
@@ -4735,3 +4968,302 @@ edges:
     type: relates_to
     props:
       role: "the configuration and data of the separate finance system"
+
+  # Candidate roles: the domains each works in
+  - from: mgmt:role/treasurer
+    to: mgmt:domain/finance-investor-relations
+    type: relates_to
+    props:
+      home: true
+      role: "Planning of capital allocation and funding envelopes, cash and liquidity management, credit facilities and payment runs"
+      subdomains: [mgmt:subdomain/capital-planning]
+  - from: mgmt:role/investor-relations-officer
+    to: mgmt:domain/finance-investor-relations
+    type: relates_to
+    props:
+      home: true
+      role: "Preparation of pitches, due-diligence material, term sheets and offering filings; investor and shareholder reporting, votes and feedback"
+      subdomains: [mgmt:subdomain/new-investor-relations, mgmt:subdomain/existing-investor-relations]
+  - from: mgmt:role/financial-controller
+    to: mgmt:domain/finance-investor-relations
+    type: relates_to
+    props:
+      home: true
+      role: "Keeping of the per-team and consolidated accounts, period close, financial statements, profit participation rules, fraud prevention and detection, and oversight of tax returns and statutory financial filings"
+      subdomains: [mgmt:subdomain/accounting-financial-reporting, mgmt:subdomain/tax-statutory-filings]
+  - from: mgmt:role/billing-operations-specialist
+    to: mgmt:domain/finance-investor-relations
+    type: relates_to
+    props:
+      home: true
+      role: "Operation of billing and collection, non-payment suspension and customer notices, chargeback handling and hand-off of legal claims to Disputes & claims"
+      subdomains: [mgmt:subdomain/revenue-collection-billing-operations]
+  - from: mgmt:role/payables-specialist
+    to: mgmt:domain/finance-investor-relations
+    type: relates_to
+    props:
+      home: true
+      role: "Supplier payment, expense reimbursement, company card issuance and control, and spend reporting to teams"
+      subdomains: [mgmt:subdomain/payables]
+  - from: mgmt:role/people-and-pay-framework-steward
+    to: mgmt:domain/human-resources
+    type: relates_to
+    props:
+      home: true
+      role: "Definition and publication of roles and base pay rates, hiring procedures, workforce planning and the taking-on of people a team has selected"
+      subdomains: [mgmt:subdomain/talent-acquisition]
+  - from: mgmt:role/reward-and-retention-specialist
+    to: mgmt:domain/human-resources
+    type: relates_to
+    props:
+      home: true
+      role: "Pay and reward decisions within published rates, the yearly inflation adjustment and retention measures informed by engagement signals and Technical Team advancement outcomes"
+      subdomains: [mgmt:subdomain/talent-retention]
+  - from: mgmt:role/well-being-and-safety-coordinator
+    to: mgmt:domain/human-resources
+    type: relates_to
+    props:
+      home: true
+      role: "Running of well-being programmes and workplace health and safety, protection of complainants and supply of aggregate (never individual) people-risk signals to enterprise risk"
+      subdomains: [mgmt:subdomain/organizational-well-being]
+  - from: mgmt:role/payroll-and-benefits-administrator
+    to: mgmt:domain/human-resources
+    type: relates_to
+    props:
+      home: true
+      role: "Payroll runs, benefits administration, payment of profit-participation bonuses, time and leave records including long absences, and HR/payroll system configuration"
+      subdomains: [mgmt:subdomain/payroll-benefits]
+  - from: mgmt:role/employee-relations-investigator
+    to: mgmt:domain/human-resources
+    type: relates_to
+    props:
+      home: true
+      role: "Complaint intake, investigation against the Governance code of conduct and outcomes short of termination, with hand-off of complainant protection to well-being"
+      subdomains: [mgmt:subdomain/employment-separation, mgmt:subdomain/organizational-well-being]
+  - from: mgmt:role/employment-and-separation-officer
+    to: mgmt:domain/human-resources
+    type: relates_to
+    props:
+      home: true
+      role: "Employment agreements, work-location records, execution of terminations drawing on the original TMLUs held by Governance, resignations, collective measures, outplacement and offboarding"
+      subdomains: [mgmt:subdomain/employment-separation]
+  - from: mgmt:role/enterprise-risk-officer
+    to: mgmt:domain/risk-compliance
+    type: relates_to
+    props:
+      home: true
+      role: "Upkeep of the enterprise risk register, risk appetite reporting, receipt of Product Teams' AI-agent risk reports and data-loss reports, and placement of insurance"
+      subdomains: [mgmt:subdomain/enterprise-risk]
+  - from: mgmt:role/continuity-and-emergency-coordinator
+    to: mgmt:domain/risk-compliance
+    type: relates_to
+    props:
+      home: true
+      role: "Maintenance and exercising of the corporate continuity plan, and declaration and coordination of cross-team emergencies"
+      subdomains: [mgmt:subdomain/enterprise-risk]
+  - from: mgmt:role/compliance-officer
+    to: mgmt:domain/risk-compliance
+    type: relates_to
+    props:
+      home: true
+      role: "Publication of obligations and controls for every domain, control testing, regulator and auditor liaison, health and safety tracking, fraud-prevention strategy, and requests for legal holds"
+      subdomains: [mgmt:subdomain/compliance]
+  - from: mgmt:role/trade-compliance-officer
+    to: mgmt:domain/risk-compliance
+    type: relates_to
+    props:
+      home: true
+      role: "Running of the sanctions-screening and export-control programme and help to Product Teams with product classification"
+      subdomains: [mgmt:subdomain/compliance]
+  - from: mgmt:role/disputes-and-claims-coordinator
+    to: mgmt:domain/risk-compliance
+    type: relates_to
+    props:
+      home: true
+      role: "Intake of lawsuits and claims, direction of the defence, instruction of outside counsel, pursuit of supplier claims, takeover of chargebacks that become legal claims, and requests for legal holds"
+      subdomains: [mgmt:subdomain/disputes-claims]
+  - from: mgmt:role/standards-steward
+    to: mgmt:domain/shared-operations
+    type: relates_to
+    props:
+      home: true
+      role: "Intake of the Technical Team's proposed standards, retirements and teams' exception requests, preparation of each for approval after the Technical Team's advice, and publication and versioning of the approved standards"
+      subdomains: [mgmt:subdomain/standards]
+  - from: mgmt:role/standards-steward
+    to: mgmt:domain/risk-compliance
+    type: relates_to
+    props:
+      role: "Translation of the regulatory requirements published in Compliance into working standards"
+      subdomains: [mgmt:subdomain/compliance]
+  - from: mgmt:role/shared-services-agreement-owner
+    to: mgmt:domain/shared-operations
+    type: relates_to
+    props:
+      home: true
+      role: "Agreement, review and renewal of the service agreements, service performance review, and tracking of mandatory cross-team changes to their dates"
+      subdomains: [mgmt:subdomain/shared-services-management, mgmt:subdomain/standards]
+  - from: mgmt:role/workplace-technology-administrator
+    to: mgmt:domain/shared-operations
+    type: relates_to
+    props:
+      home: true
+      role: "Device provisioning and disposal, joiner and leaver setup, administration of company software and of the HR/payroll, finance and billing-console accounts, the asset register, and custody of break-glass access"
+      subdomains: [mgmt:subdomain/workplace-technology-support]
+  - from: mgmt:role/workplace-technology-administrator
+    to: mgmt:domain/human-resources
+    type: relates_to
+    props:
+      role: "Device recovery and account closure when a person leaves"
+      subdomains: [mgmt:subdomain/employment-separation]
+  - from: mgmt:role/workplace-support-agent
+    to: mgmt:domain/shared-operations
+    type: relates_to
+    props:
+      home: true
+      role: "Receipt, resolution and recording of support requests, and reporting on support performance"
+      subdomains: [mgmt:subdomain/workplace-technology-support]
+  - from: mgmt:role/workplace-technology-planner
+    to: mgmt:domain/shared-operations
+    type: relates_to
+    props:
+      home: true
+      role: "Gathering of needs, the add, refresh and retire plan for devices and systems, internal systems review, and input on what to buy"
+      subdomains: [mgmt:subdomain/workplace-technology-support, mgmt:subdomain/procurement]
+  - from: mgmt:role/corporate-buyer
+    to: mgmt:domain/shared-operations
+    type: relates_to
+    props:
+      home: true
+      role: "Sourcing and selection of suppliers, placement of the corporation's orders, vendor management and renewal and licence tracking"
+      subdomains: [mgmt:subdomain/procurement]
+  - from: mgmt:role/corporate-buyer
+    to: mgmt:domain/finance-investor-relations
+    type: relates_to
+    props:
+      role: "Hand-off of the corporation's orders and invoices for payment"
+      subdomains: [mgmt:subdomain/payables]
+  - from: mgmt:role/chief-executive-officer
+    to: mgmt:domain/strategy-governance
+    type: relates_to
+    props:
+      home: true
+      role: "Leadership of corporate strategy, the decisions named for the CEO in Governance's list, and decisions on complaints about members below C-level together with the CTO"
+      subdomains: [mgmt:subdomain/strategy, mgmt:subdomain/governance, mgmt:subdomain/product-portfolio-management]
+  - from: mgmt:role/chief-executive-officer
+    to: mgmt:domain/finance-investor-relations
+    type: relates_to
+    props:
+      role: "Representation of the company to investors and strategic partners (Proposal)"
+      subdomains: [mgmt:subdomain/new-investor-relations, mgmt:subdomain/existing-investor-relations]
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:domain/strategy-governance
+    type: relates_to
+    props:
+      home: true
+      role: "Technology input to corporate strategy and the portfolio, the decisions named for the CTO in Governance's list, and decisions on complaints about members below C-level together with the CEO"
+      subdomains: [mgmt:subdomain/strategy, mgmt:subdomain/governance, mgmt:subdomain/product-portfolio-management]
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:domain/shared-operations
+    type: relates_to
+    props:
+      role: "Technical judgement on standards proposed by the Technical Team (Proposal)"
+      subdomains: [mgmt:subdomain/standards]
+  - from: mgmt:role/corporate-secretary
+    to: mgmt:domain/strategy-governance
+    type: relates_to
+    props:
+      home: true
+      role: "Keeping of the corporate records, the signatory list and Governance's list of CEO and CTO decisions; preparation of board reporting; arrangement of the outside auditor's engagement with the board"
+      subdomains: [mgmt:subdomain/governance]
+  - from: mgmt:role/governance-rules-steward
+    to: mgmt:domain/strategy-governance
+    type: relates_to
+    props:
+      home: true
+      role: "Drafting, upkeep and publication of the operating rules and limits, and stewardship of the durion-organization repository and its tooling"
+      subdomains: [mgmt:subdomain/governance]
+  - from: mgmt:role/governance-rules-steward
+    to: mgmt:domain/team-management
+    type: relates_to
+    props:
+      role: "Alignment of the Management Team's own TMLU practice with the TMLU procedures (Proposal)"
+      subdomains: [mgmt:subdomain/responsibilities-tmlus]
+  - from: mgmt:role/portfolio-steward
+    to: mgmt:domain/strategy-governance
+    type: relates_to
+    props:
+      home: true
+      role: "Preparation of portfolio decisions against the corporate strategy, and approval of IP assignments prepared by Business Support"
+      subdomains: [mgmt:subdomain/product-portfolio-management, mgmt:subdomain/strategy]
+  - from: mgmt:role/portfolio-steward
+    to: mgmt:domain/finance-investor-relations
+    type: relates_to
+    props:
+      role: "Linking of portfolio investment cases to capital planning (Proposal)"
+      subdomains: [mgmt:subdomain/capital-planning]
+  - from: mgmt:role/brand-communications-steward
+    to: mgmt:domain/strategy-governance
+    type: relates_to
+    props:
+      home: true
+      role: "Upkeep of the corporate brand assets and rules, and preparation of corporate communications"
+      subdomains: [mgmt:subdomain/brand-corporate-communications]
+  - from: mgmt:role/management-consensus-facilitator
+    to: mgmt:domain/team-management
+    type: relates_to
+    props:
+      home: true
+      role: "Facilitation and record-keeping of the Management Team's own consensus decisions and preparation of deadlocks for resolution"
+      subdomains: [mgmt:subdomain/consensus-decisions-escalation]
+  - from: mgmt:role/management-consensus-facilitator
+    to: mgmt:domain/strategy-governance
+    type: relates_to
+    props:
+      role: "Application of Governance's conflict-of-interest rule and its list of decisions reserved to the CEO or CTO when framing a team decision"
+      subdomains: [mgmt:subdomain/governance]
+  - from: mgmt:role/management-membership-steward
+    to: mgmt:domain/team-management
+    type: relates_to
+    props:
+      home: true
+      role: "Coordination of the team's selection and hiring of its own members and intake of a member's resignation"
+      subdomains: [mgmt:subdomain/membership-hiring]
+  - from: mgmt:role/management-membership-steward
+    to: mgmt:domain/human-resources
+    type: relates_to
+    props:
+      role: "Hand-over of hiring needs to Talent acquisition and of a resignation to Employment & separation"
+      subdomains: [mgmt:subdomain/talent-acquisition, mgmt:subdomain/employment-separation]
+  - from: mgmt:role/management-responsibilities-steward
+    to: mgmt:domain/team-management
+    type: relates_to
+    props:
+      home: true
+      role: "Maintenance of the team's allocation of responsibilities, reallocation and cover planning for long absences"
+      subdomains: [mgmt:subdomain/responsibilities-tmlus]
+  - from: mgmt:role/management-responsibilities-steward
+    to: mgmt:domain/strategy-governance
+    type: relates_to
+    props:
+      role: "Use of Governance's TMLU procedures and hand-over of originals needed for termination cases"
+      subdomains: [mgmt:subdomain/governance]
+  - from: mgmt:role/management-work-coordinator
+    to: mgmt:domain/team-management
+    type: relates_to
+    props:
+      home: true
+      role: "Planning, scheduling against members' commitments and progress tracking of the team's own work"
+      subdomains: [mgmt:subdomain/project-management]
+  - from: mgmt:role/management-budget-steward
+    to: mgmt:domain/team-management
+    type: relates_to
+    props:
+      home: true
+      role: "Preparation and tracking of the team's operating budget and corporate capital spending plan, and preparation of the profit-share allocation for the board"
+      subdomains: [mgmt:subdomain/team-budget]
+  - from: mgmt:role/management-budget-steward
+    to: mgmt:domain/finance-investor-relations
+    type: relates_to
+    props:
+      role: "Liaison with Capital planning on retained funds and with Accounting & financial reporting on profit participation figures and spend reports"
+      subdomains: [mgmt:subdomain/capital-planning, mgmt:subdomain/accounting-financial-reporting]

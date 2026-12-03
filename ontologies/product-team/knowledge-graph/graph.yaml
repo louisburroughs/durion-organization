@@ -1317,6 +1317,225 @@ nodes:
       status: candidate
       basis: map
 
+  # Candidate roles of the Product Team
+  - id: pt:role/support-specialist
+    type: Actor
+    label: "Support specialist"
+    description: "Responsibility for answering customer questions and guiding each support case to resolution, using the product ontology to interpret what the customer asks."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:role/customer-success-partner
+    type: Actor
+    label: "Customer success partner"
+    description: "Responsibility for keeping assigned customer accounts successful, including renewals, expansion, service credits and refunds within the team pricing limit, and customer off-boarding."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:role/onboarding-specialist
+    type: Actor
+    label: "Onboarding specialist"
+    description: "Responsibility for bringing a new customer into productive use, including leading customer-specific setup (configuration, data migration, integration) through to customer acceptance."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:role/education-content-author
+    type: Actor
+    label: "Education content author"
+    description: "Responsibility for the user guides, help content and training customers learn the product from, written from the product ontology and kept current with it."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:role/customer-insight-steward
+    type: Actor
+    label: "Customer insight steward"
+    description: "Responsibility for turning customer questions, complaints and signals into stated customer needs and carrying them to the team's roadmap discussions, without authority over roadmap decisions."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:role/team-finance-steward
+    type: Actor
+    label: "Team finance steward"
+    description: "Responsibility for keeping the team's operating budget, forecast and product P&L current and understood, so the team can decide on them by consensus, without authority over members' decisions."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:role/profit-participation-steward
+    type: Actor
+    label: "Profit participation steward"
+    description: "Responsibility for preparing the team's consensus decision on how its share of net subscription profits is split between marketing, bonuses and R&D, and for passing the agreed bonus structure and allocations on to be paid within corporate rules."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:role/team-purchasing-coordinator
+    type: Actor
+    label: "Team purchasing coordinator"
+    description: "Responsibility for buying goods and outside services for the product within the team's buying limits and budget, managing the team's own vendors, and passing confirmed purchases to the Management Team's Payables."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:role/product-marketer
+    type: Actor
+    label: "Product marketer"
+    description: "Responsibility for the product's positioning, marketing materials and campaigns, grounded in the product ontology and using Business Support's marketing methods."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:role/account-executive
+    type: Actor
+    label: "Account executive"
+    description: "Responsibility for winning customers, negotiating terms and keeping the contract register, including the service levels promised to each customer."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:role/pricing-steward
+    type: Actor
+    label: "Pricing steward"
+    description: "Responsibility for proposing and maintaining the product's prices and subscription plans within the Management Team's pricing limits, for the team to agree."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:role/business-analyst
+    type: Actor
+    label: "Business analyst"
+    description: "Responsibility for the team's own analysis of product usage, customers, channels and results, using Business Support's analytics methods."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:role/consensus-facilitator
+    type: Actor
+    label: "Consensus facilitator"
+    description: "Responsibility for running the team's consensus process, keeping the record of its decisions and preparing an escalation when consensus fails, without any authority over members or decisions."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:role/membership-coordinator
+    type: Actor
+    label: "Membership coordinator"
+    description: "Responsibility for coordinating the team's hiring, selection from the Technical Team, member exchanges, removals and the team's side of a resignation within corporate personnel and budget procedures."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:role/tmlu-steward
+    type: Actor
+    label: "TMLU steward"
+    description: "Responsibility for keeping the team's TMLU records and responsibility allocation current, scheduling TMLU negotiation and review, and planning cover when a member is absent for a long time."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:role/work-coordinator
+    type: Actor
+    label: "Work coordinator"
+    description: "Responsibility for turning roadmap items into planned work, matching it to members' commitments and making progress and trade-offs visible for the team's decisions, without any project manager authority."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:role/team-governance-liaison
+    type: Actor
+    label: "Team governance liaison"
+    description: "Responsibility for acting as the team's agreed point of contact for requests and notices that cross into the Management Team's and Business Support's governance channels, carrying out what the team has decided."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:role/product-designer
+    type: Actor
+    label: "Product designer"
+    description: "Responsibility for the product's user experience, interface and the product's own design system."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:role/product-engineer
+    type: Actor
+    label: "Product engineer"
+    description: "Responsibility for building, coding and testing the product to the approved catalog and contracts within the approved standards."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:role/delivery-engineer
+    type: Actor
+    label: "Delivery engineer"
+    description: "Responsibility for the product's deployment pipelines, production releases and embedded billing integration."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:role/site-reliability-engineer
+    type: Actor
+    label: "Site reliability engineer"
+    description: "Responsibility for the product's reliability, its incident handling with Business Support's security operations, and the team's non-production sandboxes."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:role/incident-coordinator
+    type: Actor
+    label: "Incident coordinator"
+    description: "Responsibility for coordinating a live product incident, its communication and its blameless review, held in rotation without authority over members."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:role/roadmap-steward
+    type: Actor
+    label: "Roadmap steward"
+    description: "Responsibility for keeping the product roadmap, preparing its prioritization for the team's consensus decision, and reviewing whether improvements achieved what was intended, without authority over members or the final decision."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:role/innovation-liaison
+    type: Actor
+    label: "Innovation liaison"
+    description: "Responsibility for capturing innovations discovered in the team, running small local trials of them, and handing them to the Technical Team to generalize and reuse."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:role/venture-proposer
+    type: Actor
+    label: "Venture proposer"
+    description: "Responsibility for assembling and submitting a new product or ontology proposal for the Management Team's authorization decision, and for handing it over once authorized."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:role/continuity-steward
+    type: Actor
+    label: "Continuity steward"
+    description: "Responsibility for keeping a successful product supported as its team changes: continuity planning, product health and key-person dependency tracking, preparation of succession cases for the Management Team, and product handover once a transfer is decided."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:role/retirement-coordinator
+    type: Actor
+    label: "Retirement coordinator"
+    description: "Responsibility for coordinating the team's execution of a product retirement that the Management Team has decided, from customer notice through data return or deletion and ending contracts to switch-off."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:role/domain-modeler
+    type: Actor
+    label: "Domain modeler"
+    description: "Responsibility for the product's strategic domain model: its subdomains, bounded contexts and the relationships between them, kept consistent with the product ontology guidelines."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:role/practitioner-researcher
+    type: Actor
+    label: "Practitioner researcher"
+    description: "Responsibility for gathering the evidence the product ontology rests on: RAG sources with their provenance, and AI-assisted interviews and observation of practitioners under the privacy safeguards."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:role/catalog-steward
+    type: Actor
+    label: "Catalog steward"
+    description: "Responsibility for the integrity of the product's authoritative knowledge catalog: bringing proposed meaning to the team for agreement, updating the catalog before behaviour changes, tracing the impact of each change, and reviewing that a rule is right using the Technical Team's method."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:role/contract-and-tool-curator
+    type: Actor
+    label: "Contract and tool curator"
+    description: "Responsibility for the product's capability and cross-domain contracts, their API documentation, the permissions.yaml catalog and the generated MCP tool catalog, kept in step with the knowledge catalog."
+    props:
+      status: candidate
+      basis: proposal
+
 edges:
   - from: pt:domain/product-development
     to: pt:team
@@ -3726,3 +3945,462 @@ edges:
     type: relates_to
     props:
       role: "destination of the effect on the product's continuity"
+
+  # Candidate roles: the domains each works in
+  - from: pt:role/support-specialist
+    to: pt:domain/customer-experience
+    type: relates_to
+    props:
+      home: true
+      role: "Case intake, answers and resolution, and passing recurring questions and complaints on as feedback signals"
+      subdomains: [pt:subdomain/customer-support, pt:subdomain/customer-feedback-discovery]
+  - from: pt:role/support-specialist
+    to: pt:domain/product-development
+    type: relates_to
+    props:
+      role: "Customer-facing communication during product incidents the team handles itself"
+      subdomains: [pt:subdomain/sre]
+  - from: pt:role/customer-success-partner
+    to: pt:domain/customer-experience
+    type: relates_to
+    props:
+      home: true
+      role: "Account health, renewal and expansion work, service credit and refund decisions within the team pricing limit, and carrying out off-boarding"
+      subdomains: [pt:subdomain/customer-success-accounts]
+  - from: pt:role/customer-success-partner
+    to: pt:domain/go-to-market
+    type: relates_to
+    props:
+      role: "Renewal and expansion hand-offs into the contract register and the ending of subscriptions at off-boarding"
+      subdomains: [pt:subdomain/sales-customer-contracts, pt:subdomain/pricing-subscriptions]
+  - from: pt:role/onboarding-specialist
+    to: pt:domain/customer-experience
+    type: relates_to
+    props:
+      home: true
+      role: "Onboarding plans, customer-specific configuration and coordination of setup through customer acceptance"
+      subdomains: [pt:subdomain/customer-onboarding-education]
+  - from: pt:role/onboarding-specialist
+    to: pt:domain/product-development
+    type: relates_to
+    props:
+      role: "Coordination of customer integrations, data migration and the customer environment with engineering and DevOps"
+      subdomains: [pt:subdomain/product-engineering, pt:subdomain/devops]
+  - from: pt:role/education-content-author
+    to: pt:domain/customer-experience
+    type: relates_to
+    props:
+      home: true
+      role: "Writing and maintaining user guides, help content and training, and reusable answers for support"
+      subdomains: [pt:subdomain/customer-onboarding-education, pt:subdomain/customer-support]
+  - from: pt:role/education-content-author
+    to: pt:domain/product-ontology
+    type: relates_to
+    props:
+      role: "Tracking accepted catalog changes that require updates to customer-facing content"
+      subdomains: [pt:subdomain/catalog-stewardship-change-control]
+  - from: pt:role/customer-insight-steward
+    to: pt:domain/customer-experience
+    type: relates_to
+    props:
+      home: true
+      role: "Collection and synthesis of customer signals, discovery interviews and the record of customer needs"
+      subdomains: [pt:subdomain/customer-feedback-discovery]
+  - from: pt:role/customer-insight-steward
+    to: pt:domain/product-evolution
+    type: relates_to
+    props:
+      role: "Presentation of evidenced customer needs as input to consensus roadmap decisions"
+      subdomains: [pt:subdomain/product-roadmap-improvement]
+  - from: pt:role/customer-insight-steward
+    to: pt:domain/go-to-market
+    type: relates_to
+    props:
+      role: "Use of usage and customer analysis to support feedback findings"
+      subdomains: [pt:subdomain/business-analytics]
+  - from: pt:role/team-finance-steward
+    to: pt:domain/finance
+    type: relates_to
+    props:
+      home: true
+      role: "Drafting of the operating budget and forecast with Business Support's advice, reading of the P&L from the Management Team's books, tracking of variances and reporting of financial risks to Enterprise risk"
+      subdomains: [pt:subdomain/team-budget-pl]
+  - from: pt:role/team-finance-steward
+    to: pt:domain/management
+    type: relates_to
+    props:
+      role: "Preparation of budget, forecast and variance questions for the team's consensus decisions"
+      subdomains: [pt:subdomain/consensus-decisions-escalation]
+  - from: pt:role/team-finance-steward
+    to: pt:domain/go-to-market
+    type: relates_to
+    props:
+      role: "Intake of prices, subscription numbers and revenue targets into the forecast"
+      subdomains: [pt:subdomain/pricing-subscriptions, pt:subdomain/business-analytics]
+  - from: pt:role/profit-participation-steward
+    to: pt:domain/finance
+    type: relates_to
+    props:
+      home: true
+      role: "Reconciliation of the profit share calculated by Business Support, preparation of allocation options and the bonus structure for the team, and handover of agreed bonus allocations for payment"
+      subdomains: [pt:subdomain/profit-participation-allocation]
+  - from: pt:role/profit-participation-steward
+    to: pt:domain/management
+    type: relates_to
+    props:
+      role: "Presentation of the allocation options for the team's consensus decision"
+      subdomains: [pt:subdomain/consensus-decisions-escalation]
+  - from: pt:role/profit-participation-steward
+    to: pt:domain/go-to-market
+    type: relates_to
+    props:
+      role: "Handover of the committed marketing fund"
+      subdomains: [pt:subdomain/marketing]
+  - from: pt:role/profit-participation-steward
+    to: pt:domain/product-evolution
+    type: relates_to
+    props:
+      role: "Handover of the committed R&D fund"
+      subdomains: [pt:subdomain/local-innovation, pt:subdomain/product-roadmap-improvement]
+  - from: pt:role/team-purchasing-coordinator
+    to: pt:domain/finance
+    type: relates_to
+    props:
+      home: true
+      role: "Selection and ordering with Business Support's sourcing advice, agreement of terms with contract support and routing above delegated limits for signature, vendor performance, renewals and exit planning, confirmation of receipt for payment, and reporting of spend against the budget"
+      subdomains: [pt:subdomain/purchasing-outside-services, pt:subdomain/team-budget-pl]
+  - from: pt:role/team-purchasing-coordinator
+    to: pt:domain/product-evolution
+    type: relates_to
+    props:
+      role: "Continuity of the team's vendor arrangements when the product changes hands"
+      subdomains: [pt:subdomain/product-succession-continuity]
+  - from: pt:role/product-marketer
+    to: pt:domain/go-to-market
+    type: relates_to
+    props:
+      home: true
+      role: "Positioning, marketing content and campaign planning and delivery for the product"
+      subdomains: [pt:subdomain/marketing]
+  - from: pt:role/product-marketer
+    to: pt:domain/product-ontology
+    type: relates_to
+    props:
+      role: "Use of the approved catalog as the published language of marketing material"
+      subdomains: [pt:subdomain/catalog-stewardship-change-control]
+  - from: pt:role/product-marketer
+    to: pt:domain/finance
+    type: relates_to
+    props:
+      role: "Proposals for the use of the profit share committed to marketing, for the team to agree"
+      subdomains: [pt:subdomain/profit-participation-allocation]
+  - from: pt:role/account-executive
+    to: pt:domain/go-to-market
+    type: relates_to
+    props:
+      home: true
+      role: "Lead qualification, opportunity work to a won or lost outcome, term negotiation with Business Support's contract drafting, and upkeep of the contract register"
+      subdomains: [pt:subdomain/sales-customer-contracts]
+  - from: pt:role/account-executive
+    to: pt:domain/customer-experience
+    type: relates_to
+    props:
+      role: "Handover of newly signed customers and their agreed terms to onboarding"
+      subdomains: [pt:subdomain/customer-onboarding-education]
+  - from: pt:role/pricing-steward
+    to: pt:domain/go-to-market
+    type: relates_to
+    props:
+      home: true
+      role: "Price and plan proposals within the pricing limits, plan configuration in the embedded billing service, and subscription changes including ending a subscription on off-boarding"
+      subdomains: [pt:subdomain/pricing-subscriptions]
+  - from: pt:role/pricing-steward
+    to: pt:domain/finance
+    type: relates_to
+    props:
+      role: "Input on expected subscription revenue to the team's product P&L"
+      subdomains: [pt:subdomain/team-budget-pl]
+  - from: pt:role/business-analyst
+    to: pt:domain/go-to-market
+    type: relates_to
+    props:
+      home: true
+      role: "Usage, customer, marketing-effectiveness and channel-performance analysis, and reporting of findings to the team"
+      subdomains: [pt:subdomain/business-analytics, pt:subdomain/marketing, pt:subdomain/sales-customer-contracts]
+  - from: pt:role/business-analyst
+    to: pt:domain/product-evolution
+    type: relates_to
+    props:
+      role: "Analysis that informs roadmap and improvement choices"
+      subdomains: [pt:subdomain/product-roadmap-improvement]
+  - from: pt:role/consensus-facilitator
+    to: pt:domain/management
+    type: relates_to
+    props:
+      home: true
+      role: "Facilitation of consensus meetings, the decision record and the preparation of escalations to Business Support mediation or the Management Team"
+      subdomains: [pt:subdomain/consensus-decisions-escalation]
+  - from: pt:role/membership-coordinator
+    to: pt:domain/management
+    type: relates_to
+    props:
+      home: true
+      role: "Coordination of the team's selection and hiring work, exchanges and removals, and intake of a member's resignation before it passes to Employment & separation"
+      subdomains: [pt:subdomain/membership-hiring]
+  - from: pt:role/membership-coordinator
+    to: pt:domain/finance
+    type: relates_to
+    props:
+      role: "Checking of a planned hire against the team's operating budget"
+      subdomains: [pt:subdomain/team-budget-pl]
+  - from: pt:role/tmlu-steward
+    to: pt:domain/management
+    type: relates_to
+    props:
+      home: true
+      role: "Custody of the team's TMLU records, the schedule of TMLU reviews, the map of who holds which responsibility, and cover planning in a long absence"
+      subdomains: [pt:subdomain/responsibilities-tmlus]
+  - from: pt:role/work-coordinator
+    to: pt:domain/management
+    type: relates_to
+    props:
+      home: true
+      role: "Planning and tracking of the team's work and presentation of trade-offs to the team's consensus decisions"
+      subdomains: [pt:subdomain/project-management]
+  - from: pt:role/work-coordinator
+    to: pt:domain/product-evolution
+    type: relates_to
+    props:
+      role: "Translation of agreed roadmap items into planned work"
+      subdomains: [pt:subdomain/product-roadmap-improvement]
+  - from: pt:role/team-governance-liaison
+    to: pt:domain/management
+    type: relates_to
+    props:
+      home: true
+      role: "Submission of the team's agreed requests (such as a standards exception) and receipt and routing of governance notices to the team"
+      subdomains: [pt:subdomain/consensus-decisions-escalation]
+  - from: pt:role/product-designer
+    to: pt:domain/product-development
+    type: relates_to
+    props:
+      home: true
+      role: "Design of the product's user experience and interface, and upkeep of its design system"
+      subdomains: [pt:subdomain/product-design-ux]
+  - from: pt:role/product-designer
+    to: pt:domain/customer-experience
+    type: relates_to
+    props:
+      role: "Use of customer feedback and discovery findings as design input"
+      subdomains: [pt:subdomain/customer-feedback-discovery]
+  - from: pt:role/product-engineer
+    to: pt:domain/product-development
+    type: relates_to
+    props:
+      home: true
+      role: "Building, coding and testing of product features with the team's chosen architectures and frameworks"
+      subdomains: [pt:subdomain/product-engineering]
+  - from: pt:role/product-engineer
+    to: pt:domain/product-ontology
+    type: relates_to
+    props:
+      role: "Implementation of the contracts and MCP tools in the product"
+      subdomains: [pt:subdomain/contracts-mcp-tool-catalog]
+  - from: pt:role/delivery-engineer
+    to: pt:domain/product-development
+    type: relates_to
+    props:
+      home: true
+      role: "Operation of the pipelines, production deployment and the embedded billing integration"
+      subdomains: [pt:subdomain/devops]
+  - from: pt:role/delivery-engineer
+    to: pt:domain/go-to-market
+    type: relates_to
+    props:
+      role: "Configuration of plans and subscriptions in the embedded billing integration"
+      subdomains: [pt:subdomain/pricing-subscriptions]
+  - from: pt:role/site-reliability-engineer
+    to: pt:domain/product-development
+    type: relates_to
+    props:
+      home: true
+      role: "Reliability objectives, monitoring, incident response and provision of development and test sandboxes"
+      subdomains: [pt:subdomain/sre, pt:subdomain/devops]
+  - from: pt:role/site-reliability-engineer
+    to: pt:domain/product-evolution
+    type: relates_to
+    props:
+      role: "Operational continuity input for the product's succession and continuity plans"
+      subdomains: [pt:subdomain/product-succession-continuity]
+  - from: pt:role/incident-coordinator
+    to: pt:domain/product-development
+    type: relates_to
+    props:
+      home: true
+      role: "Coordination of incident response, liaison with security operations and running of post-incident reviews"
+      subdomains: [pt:subdomain/sre]
+  - from: pt:role/incident-coordinator
+    to: pt:domain/customer-experience
+    type: relates_to
+    props:
+      role: "Status updates to customer support during an incident"
+      subdomains: [pt:subdomain/customer-support]
+  - from: pt:role/roadmap-steward
+    to: pt:domain/product-evolution
+    type: relates_to
+    props:
+      home: true
+      role: "Upkeep of the roadmap, preparation of prioritization for consensus, scope change initiation, product results reporting and improvement outcome review"
+      subdomains: [pt:subdomain/product-roadmap-improvement]
+  - from: pt:role/roadmap-steward
+    to: pt:domain/management
+    type: relates_to
+    props:
+      role: "Presentation of roadmap options for consensus and handoff of agreed roadmap items into planned work"
+      subdomains: [pt:subdomain/consensus-decisions-escalation, pt:subdomain/project-management]
+  - from: pt:role/roadmap-steward
+    to: pt:domain/customer-experience
+    type: relates_to
+    props:
+      role: "Intake of synthesized customer needs and return of roadmap outcomes for feedback loop closure"
+      subdomains: [pt:subdomain/customer-feedback-discovery]
+  - from: pt:role/roadmap-steward
+    to: pt:domain/go-to-market
+    type: relates_to
+    props:
+      role: "Intake of usage insights and post-release results for the roadmap"
+      subdomains: [pt:subdomain/business-analytics]
+  - from: pt:role/innovation-liaison
+    to: pt:domain/product-evolution
+    type: relates_to
+    props:
+      home: true
+      role: "Innovation capture, local innovation trials, sharing with the Technical Team, and referral of out-of-scope ideas as new product ideas"
+      subdomains: [pt:subdomain/local-innovation, pt:subdomain/new-product-ontology-proposals]
+  - from: pt:role/innovation-liaison
+    to: pt:domain/product-development
+    type: relates_to
+    props:
+      role: "Collection of discoveries made while building and running the product"
+      subdomains: [pt:subdomain/product-engineering]
+  - from: pt:role/venture-proposer
+    to: pt:domain/product-evolution
+    type: relates_to
+    props:
+      home: true
+      role: "Opportunity assessment, business model outline, submission of the venture proposal, and authorized venture handover"
+      subdomains: [pt:subdomain/new-product-ontology-proposals]
+  - from: pt:role/venture-proposer
+    to: pt:domain/product-ontology
+    type: relates_to
+    props:
+      role: "Drafting of the proposed ontology a new product would start from"
+      subdomains: [pt:subdomain/domain-modeling-context-mapping]
+  - from: pt:role/venture-proposer
+    to: pt:domain/management
+    type: relates_to
+    props:
+      role: "Bringing the proposal to the team for its consensus to propose"
+      subdomains: [pt:subdomain/consensus-decisions-escalation]
+  - from: pt:role/venture-proposer
+    to: pt:domain/go-to-market
+    type: relates_to
+    props:
+      role: "Drawing on plan and pricing experience for the business model outline"
+      subdomains: [pt:subdomain/pricing-subscriptions]
+  - from: pt:role/continuity-steward
+    to: pt:domain/product-evolution
+    type: relates_to
+    props:
+      home: true
+      role: "Product continuity planning, product health assessment, key dependency tracking, succession case preparation and product handover"
+      subdomains: [pt:subdomain/product-succession-continuity]
+  - from: pt:role/continuity-steward
+    to: pt:domain/management
+    type: relates_to
+    props:
+      role: "Use of responsibility allocation to spread single-holder dependencies, and the continuity effect of departures, long absences and successor recruitment"
+      subdomains: [pt:subdomain/responsibilities-tmlus, pt:subdomain/membership-hiring]
+  - from: pt:role/continuity-steward
+    to: pt:domain/product-ontology
+    type: relates_to
+    props:
+      role: "Assurance that the product knowledge and model decision records are complete enough to hand over"
+      subdomains: [pt:subdomain/catalog-stewardship-change-control]
+  - from: pt:role/retirement-coordinator
+    to: pt:domain/product-evolution
+    type: relates_to
+    props:
+      home: true
+      role: "Coordination of product retirement execution once decided by Product portfolio management"
+      subdomains: [pt:subdomain/product-succession-continuity]
+  - from: pt:role/retirement-coordinator
+    to: pt:domain/customer-experience
+    type: relates_to
+    props:
+      role: "Coordination of customer notice and off-boarding of each customer"
+      subdomains: [pt:subdomain/customer-success-accounts]
+  - from: pt:role/retirement-coordinator
+    to: pt:domain/go-to-market
+    type: relates_to
+    props:
+      role: "Coordination of ending signed contracts and the product's plans and subscriptions"
+      subdomains: [pt:subdomain/sales-customer-contracts, pt:subdomain/pricing-subscriptions]
+  - from: pt:role/retirement-coordinator
+    to: pt:domain/product-development
+    type: relates_to
+    props:
+      role: "Coordination of return or deletion of production data and switch-off of the product"
+      subdomains: [pt:subdomain/devops]
+  - from: pt:role/domain-modeler
+    to: pt:domain/product-ontology
+    type: relates_to
+    props:
+      home: true
+      role: "Drafting and maintaining the domain model and context map of the product"
+      subdomains: [pt:subdomain/domain-modeling-context-mapping]
+  - from: pt:role/domain-modeler
+    to: pt:domain/product-evolution
+    type: relates_to
+    props:
+      role: "Modelling input to new ontology proposals and to roadmap items that change the product's domain boundaries"
+      subdomains: [pt:subdomain/new-product-ontology-proposals, pt:subdomain/product-roadmap-improvement]
+  - from: pt:role/practitioner-researcher
+    to: pt:domain/product-ontology
+    type: relates_to
+    props:
+      home: true
+      role: "Selection and recording of RAG sources, and the conduct of practitioner interviews and observation with privacy safeguards"
+      subdomains: [pt:subdomain/knowledge-acquisition-practitioner-research]
+  - from: pt:role/practitioner-researcher
+    to: pt:domain/customer-experience
+    type: relates_to
+    props:
+      role: "Turning customer discovery findings into ontology evidence"
+      subdomains: [pt:subdomain/customer-feedback-discovery]
+  - from: pt:role/catalog-steward
+    to: pt:domain/product-ontology
+    type: relates_to
+    props:
+      home: true
+      role: "Change control, impact tracing and rule-correctness review for the knowledge catalog"
+      subdomains: [pt:subdomain/catalog-stewardship-change-control]
+  - from: pt:role/catalog-steward
+    to: pt:domain/management
+    type: relates_to
+    props:
+      role: "Preparation of catalog changes for the team's consensus decision, without authority to approve them alone"
+      subdomains: [pt:subdomain/consensus-decisions-escalation]
+  - from: pt:role/contract-and-tool-curator
+    to: pt:domain/product-ontology
+    type: relates_to
+    props:
+      home: true
+      role: "Definition and upkeep of contracts, API documentation, permissions and the MCP tool catalog"
+      subdomains: [pt:subdomain/contracts-mcp-tool-catalog]
+  - from: pt:role/contract-and-tool-curator
+    to: pt:domain/product-development
+    type: relates_to
+    props:
+      role: "Alignment of implemented interfaces and generated artifacts with the agreed contracts"
+      subdomains: [pt:subdomain/product-engineering]
