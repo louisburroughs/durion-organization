@@ -140,6 +140,7 @@ Product Teams are where innovation is discovered and where everything the Techni
 | CI/CD practices & pipeline tooling | pipeline tooling, CI checks | Out to the team |
 | Reliability & observability practices | observability practices & tooling | Out to the team |
 | Advancement & transfer pathways | members available for selection | Out to the team |
+| Automation & agent tooling | Tools that automate customer off-boarding | Out to the team |
 
 ### Business Support Team
 
@@ -153,6 +154,8 @@ Business Support sets the security and privacy policies the Technical Team build
 | Automation & agent tooling | access requests | Two-way |
 | Mentoring & skill growth | coaching | Into the Technical Team |
 | Packaging & dissemination | service catalog | Two-way |
+| Automation & agent tooling | The customer off-boarding process the tools automate | Into the Technical Team |
+| Project management | Kaizen and gemba walks for sharing process improvements between teams | Two-way |
 
 ### Management Team
 
@@ -167,6 +170,11 @@ The Management Team approves standards, receives technical priorities and risk, 
 | Architecture decision practice (ADRs) | technical risk | Out to the team |
 | Onboarding & capability assessment | new hires placed | Into the Technical Team |
 | Advancement & transfer pathways | advancement & transfer outcomes | Out to the team |
+| Technical standards | AI agent and backup-and-recovery requirements proposed for approval | Out to the team |
+| Component sourcing (build or buy) | Selection of vendors every product depends on | Out to the team |
+| Consensus decisions & escalation | Emergency referrals to the Management Team; its emergency declaration and coordination back | Two-way |
+| Consensus decisions & escalation | Code of conduct and conflict-of-interest rule | Into the Technical Team |
+| Team budget & profit-share allocation | Expense and company-card spend reported against the team's budget | Into the Technical Team |
 
 ## Editing the diagrams
 

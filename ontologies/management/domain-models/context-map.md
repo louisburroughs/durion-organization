@@ -14,7 +14,7 @@ How the Management Team's subdomains depend on each other, how each pair of doma
 
 Arrows point from the subdomain that provides something (upstream) to the one that relies on it (downstream). A two-headed arrow is a two-way partnership.
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Management Team subdomain connections: 37 links between the 28 subdomains across six domains" width="100%"></a>
+<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Management Team subdomain connections: 45 links between the 28 subdomains across six domains" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -58,8 +58,16 @@ Click the diagram to open it full size.
 | Governance | Employment & separation | Original TMLUs for termination cases | A termination case draws on the original TMLU |
 | Procurement | Payables | Purchases for payment | The corporation's purchases are paid through Payables |
 | Procurement | Workplace technology & support | Devices and software | Workplace technology is bought through Procurement |
+| Compliance | Accounting & financial reporting | Fraud-prevention strategy | Finance operates the fraud controls under Compliance's strategy |
+| Compliance | Organizational well-being | Health and safety obligations; reporting back | Well-being runs health and safety day to day; Compliance tracks the obligations |
+| Governance | Capital planning | Signing authority and the bank mandate | Capital planning operates the bank controls under the authority Governance records |
+| Governance | Employment & separation | Code of conduct | Investigations measure conduct against the code Governance sets |
+| Revenue collection & billing operations | Disputes & claims | Chargebacks the billing provider hands back | A chargeback handed back becomes a legal claim |
+| Enterprise risk | Brand & corporate communications | Declared emergencies | Communications coordinates what Durion says outside during a declared emergency |
+| Tax & statutory filings | Compliance | Facts and records for a government inquiry | Compliance leads every inquiry as the single contact |
+| Payroll & benefits | Compliance | Facts and records for a government inquiry | Compliance leads every inquiry as the single contact |
 
-Brand & corporate communications, Disputes & claims and the five Team Management subdomains have no recorded links yet.
+The five Team Management subdomains have no recorded links yet.
 
 ## 2. Domain integration: tight coupling or anti-corruption layer
 
@@ -140,6 +148,8 @@ Every external interface goes through an anti-corruption layer. Outside models (
 | External auditors | Accounting & financial reporting | Financial audits | Two-way |
 | Suppliers | Payables | Invoices, payments | Two-way |
 | Suppliers | Procurement | Quotes, orders, renewals | Two-way |
+| External legal counsel | Disputes & claims | Instructions on disputes and litigation; advice and representation back | Two-way |
+| External auditors | Governance | The audit engagement Governance arranges; findings reported to the board | Two-way |
 
 ### Other Durion teams
 
@@ -157,6 +167,16 @@ The Management Team publishes stable services and messages for the other teams. 
 | Product Teams | Payroll & benefits | Bonus allocations from the team's profit participation | Into the Management Team |
 | Product Teams | Talent acquisition | Hiring procedures out; hires the team has selected back | Two-way |
 | Product Teams | Payables | Purchases the team has made within its limits, for payment | Into the Management Team |
+| Product Teams | Enterprise risk | Emergency referrals in; emergency declaration and coordination out | Two-way |
+| Product Teams | Enterprise risk | Report of actions taken after customer data is lost or corrupted without a security breach | Into the Management Team |
+| Product Teams | Product portfolio management | Cover for a product whose team cannot run it | Out to the team |
+| Product Teams | Brand & corporate communications | Approved outside messages in a declared emergency, which the team delivers to its own customers | Out to the team |
+| Product Teams | Shared services management | Mandatory cross-team changes and their dates out; progress back | Two-way |
+| Product Teams | Procurement | Contracts with vendors every product depends on | Out to the team |
+| Product Teams | Compliance | Trade-compliance programme and screening out; each product's classification back | Two-way |
+| Product Teams | Revenue collection & billing operations | Status of service stopped or resumed for non-payment, for the team to see | Out to the team |
+| Product Teams | Governance | Code of conduct and conflict-of-interest rule | Out to the team |
+| Product Teams | Payables | Expense and company-card spend reported against the team's budget | Out to the team |
 | Business Support Team | Shared services management | Service agreements | Two-way |
 | Business Support Team | Accounting & financial reporting | Team books and actuals, so Business Support can explain each team's numbers | Out to the team |
 | Business Support Team | Accounting & financial reporting | Profit participation rules out; calculated allocations back | Two-way |
@@ -171,6 +191,12 @@ The Management Team publishes stable services and messages for the other teams. 
 | Business Support Team | Talent acquisition | Role and pay frameworks out; people-practice training, candidate screening and recruiting-partner support back. Hiring decisions stay with the Product Teams. | Two-way |
 | Business Support Team | Compliance | Legal obligations | Two-way |
 | Business Support Team | Compliance | Privacy obligations | Two-way |
+| Business Support Team | Disputes & claims | Legal advice and case support on disputes and litigation | Into the Management Team |
+| Business Support Team | Procurement | Contract drafting for vendors every product depends on | Into the Management Team |
+| Business Support Team | Enterprise risk | Emergency referrals in; emergency declaration and coordination out | Two-way |
+| Business Support Team | Governance | Code of conduct and conflict-of-interest rule | Out to the team |
+| Business Support Team | Payables | Expense and company-card spend reported against the team's budget | Out to the team |
+| Business Support Team | Project management | Kaizen and gemba walks for sharing process improvements between teams | Two-way |
 | Technical Team | Shared services management | Service agreements for research, tools and methods (the Technical Team runs nothing in production) | Two-way |
 | Technical Team | Revenue collection & billing operations | Billing requirements out; the standard billing service back | Two-way |
 | Technical Team | Standards | Technical standards | Out to the team |
@@ -178,6 +204,11 @@ The Management Team publishes stable services and messages for the other teams. 
 | Technical Team | Enterprise risk | Technical risk (security is Business Support's; each product runs and owns its own reliability) | Into the Management Team |
 | Technical Team | Talent acquisition | New hires and developing employees placed in the Technical Team | Out to the team |
 | Technical Team | Talent retention | Advancement and transfer outcomes | Into the Management Team |
+| Technical Team | Standards | AI agent and backup-and-recovery requirements proposed for approval | Into the Management Team |
+| Technical Team | Procurement | Selection of vendors every product depends on | Into the Management Team |
+| Technical Team | Enterprise risk | Emergency referrals in; emergency declaration and coordination out | Two-way |
+| Technical Team | Governance | Code of conduct and conflict-of-interest rule | Out to the team |
+| Technical Team | Payables | Expense and company-card spend reported against the team's budget | Out to the team |
 
 ## Editing the diagrams
 

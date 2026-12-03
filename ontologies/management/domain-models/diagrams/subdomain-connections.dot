@@ -90,4 +90,12 @@ control status", color="#2b4c78", fontcolor="#1c2e48", dir=both];
   GV -> ES [label="original TMLUs for\ntermination cases", color="#2b4c78", fontcolor="#1c2e48"];
   PRC -> PY [label="purchases for payment", color="#2b4c78", fontcolor="#1c2e48"];
   PRC -> WT [label="devices & software", color="#2b4c78", fontcolor="#1c2e48"];
+  CO -> AC [label="fraud-prevention strategy", color="#2b4c78", fontcolor="#1c2e48"];
+  CO -> OW [label="health & safety obligations;\nreporting back", color="#2b4c78", fontcolor="#1c2e48"];
+  GV -> CP [label="signing authority,\nbank mandate", color="#2b4c78", fontcolor="#1c2e48"];
+  GV -> ES [label="code of conduct", color="#2b4c78", fontcolor="#1c2e48"];
+  RV -> DC [label="chargebacks handed back", color="#2b4c78", fontcolor="#1c2e48"];
+  ER -> BC [label="declared emergencies", color="#2b4c78", fontcolor="#1c2e48"];
+  TX -> CO [label="inquiry facts & records", color="#2b4c78", fontcolor="#1c2e48", constraint=false];
+  PB -> CO [label="inquiry facts & records", color="#2b4c78", fontcolor="#1c2e48"];
 }

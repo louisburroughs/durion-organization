@@ -107,6 +107,14 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   AD -> MT [label="technical risk", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   OA -> MT [label="new hires placed", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   AP -> MT [label="advancement & transfer outcomes", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  AU -> PTM [label="tools that automate customer off-boarding", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  AU -> BST [label="customer off-boarding process the tools automate", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
+  TMP -> BST [label="kaizen and gemba walks between teams", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
+  TS -> MT [label="AI agent and backup-and-recovery requirements proposed", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  CO -> MT [label="selection of vendors every product depends on", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  TMC -> MT [label="emergency referrals ⇄ declaration and coordination", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
+  TMC -> MT [label="code of conduct and conflict-of-interest rule", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
+  TMB -> MT [label="expense and company-card spend against the team's budget", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   { rank=same; TR GV PK PO LB OM SM PR SC OQ DA MG AU }
   { rank=same; RA AD TS RF CO CI OB AC OA MS AP DX TMC TMM TMR TMP TMB }
   { rank=max; PTM BST MT }
