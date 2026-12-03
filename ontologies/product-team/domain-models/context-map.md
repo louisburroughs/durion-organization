@@ -21,7 +21,7 @@ Every interface with another Durion team here mirrors a link in that team's own 
 
 ## 1. Subdomain connections
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Product Team subdomain connections: 32 links between 24 subdomains in seven domains" width="100%"></a>
+<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Product Team subdomain connections: 35 links between 25 subdomains in seven domains" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -54,7 +54,10 @@ Click the diagram to open it full size.
 | Profit participation allocation | Marketing | marketing fund | The profit share can fund marketing |
 | Profit participation allocation | Product roadmap & improvement | R&D fund | The profit share can fund R&D |
 | Profit participation allocation | Responsibilities & TMLUs | bonus structure | The team sets its bonus structure within corporate rules |
-| Product roadmap & improvement | Product engineering | priorities | The roadmap sets development priorities |
+| Product roadmap & improvement | Project management | roadmap items | Roadmap items are planned into work |
+| Project management | Product engineering | planned work | The team plans and coordinates its own engineering work |
+| Responsibilities & TMLUs | Project management | who does what | Plans follow the responsibilities members have committed to |
+| Project management | Consensus decisions & escalation | progress & trade-offs | Progress and trade-offs inform collective decisions |
 | Product engineering | Local innovation | discoveries | Innovation is often discovered while building |
 | Local innovation | New product & ontology proposals | new product ideas | Some innovations become new products |
 | New product & ontology proposals | Domain modeling & context mapping | proposed ontology | A new product starts with a proposed ontology |
@@ -74,7 +77,7 @@ Click the diagram to open it full size.
 | Go-to-Market | Shared kernel | Customer, lead, plan, price |
 | Customer Experience | Shared kernel | Customer, account, request, feedback |
 | Product Ontology | Shared kernel | The product ontology itself: catalog, graph, RAG, contracts |
-| Management | Partnership | Member, responsibility, commitment, decision |
+| Management | Partnership | Member, responsibility, commitment, work item, decision |
 | Finance | Shared kernel | Budget, P&L, profit share, purchase |
 | Product Evolution | Partnership | Roadmap item, innovation, proposal |
 

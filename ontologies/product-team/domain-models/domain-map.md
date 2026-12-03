@@ -15,7 +15,7 @@ This model applies to every Product Team. It describes how a team runs, not what
 
 Autonomy has edges. The Management Team holds reserved decisions; Business Support and the Technical Team enable without gating; and a team accepts as given only approved standards, security and privacy policy, and legal and financial obligations.
 
-<a href="diagrams/domain-map.svg"><img src="diagrams/domain-map.svg" alt="Product Team domain map: 24 subdomains grouped into seven domains" width="100%"></a>
+<a href="diagrams/domain-map.svg"><img src="diagrams/domain-map.svg" alt="Product Team domain map: 25 subdomains grouped into seven domains" width="100%"></a>
 
 ## Domains and subdomains
 
@@ -65,6 +65,7 @@ How a team without managers governs itself. This is the team's own self-manageme
 | Consensus decisions & escalation | Making collective decisions by consensus. When consensus fails, Business Support can facilitate and mediate; unresolved issues go to the Management Team. |
 | Membership & hiring | Selecting and hiring members within corporate personnel and budget procedures, selecting members from the Technical Team, arranging exchanges, and removing a member from the team (which does not end their employment) |
 | Responsibilities & TMLUs | Allocating responsibilities and negotiating, recording and reviewing each member's TMLU. The team keeps its own TMLU records. |
+| Project management | Planning and coordinating the team's own work: turning roadmap items into planned work, matching it to members' commitments, and tracking progress and trade-offs for the team's decisions. The team manages its own projects; there is no project manager role above it. |
 
 ### Finance
 

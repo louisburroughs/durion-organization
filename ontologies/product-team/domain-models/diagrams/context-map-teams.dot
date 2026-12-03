@@ -39,6 +39,7 @@ MCP tool catalog", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     MB [label="Membership & hiring", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     RT [label="Responsibilities
 & TMLUs", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PJ [label="Project management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   subgraph cluster_EC { label="Finance"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
     BU [label="Team budget & P&L", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
@@ -106,7 +107,7 @@ ontology proposals", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   RI -> TT [label="observability practices & tooling", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=back];
   MB -> TT [label="members available for selection", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=back];
   { rank=same; PD DO RI MK SA PS BA SU CS FD DM KA CA CT }
-  { rank=same; CD MB RT BU PP PU RM LI NP SC }
+  { rank=same; CD MB RT PJ BU PP PU RM LI NP SC }
   { rank=max; MT BST TT }
   subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;
     lg [shape=plain, style="", fillcolor="#ffffff", label=<<table border="0" cellpadding="6" cellspacing="0"><tr><td align="left"><font color="#158f83" point-size="18">━━  Technical Team</font></td></tr><tr><td align="left"><font color="#6a4fa0" point-size="18">━━  Business Support Team</font></td></tr><tr><td align="left"><font color="#a06a1a" point-size="18">━━  Management Team</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Arrow points from provider to consumer; two heads = two-way</font></td></tr></table>>];

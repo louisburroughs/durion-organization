@@ -39,6 +39,7 @@ MCP tool catalog", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     MB [label="Membership & hiring", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     RT [label="Responsibilities
 & TMLUs", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PJ [label="Project management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   subgraph cluster_EC { label="Finance"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
     BU [label="Team budget & P&L", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
@@ -72,6 +73,7 @@ ontology proposals", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   BSTN -> DM [lhead=cluster_ON, color="#2b4c78", penwidth=2, arrowhead=none];
   CD -> MB [style=invis];
   MB -> RT [style=invis];
+  RT -> PJ [style=invis];
   BSTN -> CD [lhead=cluster_SG, color="#2b4c78", penwidth=2, arrowhead=none];
   BU -> PP [style=invis];
   PP -> PU [style=invis];

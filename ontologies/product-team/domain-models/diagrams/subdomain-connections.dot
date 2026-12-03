@@ -38,6 +38,7 @@ MCP tool catalog", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     MB [label="Membership & hiring", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     RT [label="Responsibilities
 & TMLUs", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PJ [label="Project management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   subgraph cluster_EC { label="Finance"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
     BU [label="Team budget & P&L", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
@@ -82,7 +83,10 @@ ontology proposals", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   PP -> MK [label="marketing fund", color="#2b4c78", fontcolor="#1c2e48"];
   PP -> RM [label="R&D fund", color="#2b4c78", fontcolor="#1c2e48"];
   PP -> RT [label="bonus structure", color="#2b4c78", fontcolor="#1c2e48"];
-  RM -> PD [label="priorities", color="#2b4c78", fontcolor="#1c2e48"];
+  RM -> PJ [label="roadmap items", color="#2b4c78", fontcolor="#1c2e48"];
+  PJ -> PD [label="planned work", color="#2b4c78", fontcolor="#1c2e48"];
+  RT -> PJ [label="who does what", color="#2b4c78", fontcolor="#1c2e48"];
+  PJ -> CD [label="progress & trade-offs", color="#2b4c78", fontcolor="#1c2e48"];
   PD -> LI [label="discoveries", color="#2b4c78", fontcolor="#1c2e48"];
   LI -> NP [label="new product ideas", color="#2b4c78", fontcolor="#1c2e48"];
   NP -> DM [label="proposed ontology", color="#2b4c78", fontcolor="#1c2e48"];
