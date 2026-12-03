@@ -173,13 +173,13 @@ OPERATING MODEL / 08
 
 Entrepreneurial teams with end-to-end responsibility.
 
-Each Product Team owns the operational and commercial lifecycle of a particular application: development and DevOps, sales and marketing, and customer support. There are no traditional managers within the team. Members collectively organize the work and use AI across these functions. Each team approximates an autonomous enterprise and runs seven domains: Product Development, Go-to-Market, Customer Experience, Product Ontology, Management (its own self-management), Finance and Product Evolution.
+Each Product Team owns the operational and commercial lifecycle of a particular application: design, development and DevOps, sales and marketing, and customer support and onboarding. There are no traditional managers within the team. Members collectively organize the work and use AI across these functions. Each team approximates an autonomous enterprise and runs seven domains: Product Development, Go-to-Market, Customer Experience, Product Ontology, Management (its own self-management), Finance and Product Evolution.
 
 | Delegated to the Product Team                                                                                       | Reserved outside the Product Team                                                               |
 |---------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------|
 | Select and hire team members within corporate personnel and budget procedures.                                      | Terminate employment; sign external contracts above delegated limits or assign intellectual property.                  |
 | Remove a member from the team (not the company); recruit available members or arrange exchanges.                    | Unilaterally decide matters outside the team or exercise corporate/C-suite signature authority. |
-| Allocate responsibilities; decide marketing approach and product pricing within limits.                             | Replace the existing product mandate with an entirely new product; declare a team failing.      |
+| Allocate responsibilities; decide marketing, pricing and its own purchases and vendors within limits.                             | Replace the existing product mandate with an entirely new product; declare a team failing.      |
 | Allocate its profit participation to marketing, bonuses and R&D; decide its bonus structure within corporate rules. | Abandon a product or materially change corporate obligations without approval.                  |
 
 ## Product evolution and succession
@@ -203,7 +203,7 @@ Shared expertise is a service to teams, not an additional management layer.
 
 ## Business Support Team
 
-The Business Support Team is the back office that Product Teams use as customers. Its service catalog brings together financial advice, legal support, coaching and mediation, people enablement, marketing and analytics methods, procurement advice, and data management and security. Its role is to help Product Teams achieve their objectives in financially sound and legally compliant ways, not to restrict or review them by default. It advises and the Product Team decides: finance transactions, payroll and benefits belong to the Management Team, hiring decisions stay with the Product Teams and the Management Team, and each team produces its own marketing and analytics. Its ontology captures reusable financial, legal, coaching and organizational knowledge. Creative problem-solving is central to its mission.
+The Business Support Team is the back office that Product Teams use as customers. Its service catalog brings together financial advice, legal support, coaching and mediation, people enablement, marketing and analytics methods, procurement advice, and data management and security. Its role is to help Product Teams achieve their objectives in financially sound and legally compliant ways, not to restrict or review them by default. It advises and the Product Team decides: finance transactions, payroll and benefits belong to the Management Team, hiring decisions stay with the Product Teams and the Management Team, each team produces its own marketing and analytics, and each Product Team places its own orders and manages its own vendors within its limits. Its ontology captures reusable financial, legal, coaching and organizational knowledge. Creative problem-solving is central to its mission.
 
 | Instead of…                               | Enablement means…                                                                  |
 |-------------------------------------------|------------------------------------------------------------------------------------|
@@ -219,7 +219,7 @@ The Technical Team demonstrates what is possible. It does not police, and it run
 
 ## Technical Team
 
-The Technical Team is Durion’s experimentation laboratory and talent development environment. It welcomes new hires and developing employees whose capabilities are still being assessed. Members learn to work with ontologies through practical experiments, research and develop tools, AI-assisted practitioner research and knowledge engineering methods, and support product architecture, including portable OpenAPI-to-MCP generation. The team owns practices and tooling, not execution: it runs nothing in production, and Product Teams build, deploy and run their own products.
+The Technical Team is Durion’s experimentation laboratory and talent development environment. It welcomes new hires and developing employees whose capabilities are still being assessed. Members learn to work with ontologies through practical experiments, research and develop tools, AI-assisted practitioner research and knowledge engineering methods, and support product architecture and design, including design systems, UX practices and portable OpenAPI-to-MCP generation. The team owns practices and tooling, not execution: it runs nothing in production, and Product Teams build, deploy and run their own products.
 
 Rather than policing architectural choices, the team demonstrates technical possibilities. Adoption is driven by demonstrated value; only standards approved by the Management Team are binding. It investigates reusable domain knowledge, common semantic models and methods, and ways to transfer applications between technologies. Its ontology captures reusable technical, AI and knowledge-engineering practices. Innovation begins anywhere; the Technical Team helps make it reusable.
 
@@ -241,7 +241,7 @@ OPERATING MODEL / 12
 
 The Team Member Letter of Understanding is a commitment to the team, not a job description.
 
-The TMLU adapts Morning Star’s Colleague Letter of Understanding to Durion. The same framework applies to Product and Transverse Teams; it is also proposed for Management Team members. Professional specialization describes capabilities, while the TMLU describes how those capabilities contribute to the collective mission.
+The TMLU adapts Morning Star’s Colleague Letter of Understanding to Durion. The same framework applies to Product and Transverse Teams; it is also proposed for Management Team members. The Management, Business Support and Technical Teams each run themselves through a Team Management domain that mirrors a Product Team’s self-management: consensus decisions, membership and hiring, responsibilities and TMLUs, project management and the team’s budget. Professional specialization describes capabilities, while the TMLU describes how those capabilities contribute to the collective mission.
 
 | Process                             | Purpose                                                                                      |
 |-------------------------------------|----------------------------------------------------------------------------------------------|
@@ -341,7 +341,7 @@ The Management Team holds reserved authority. It is not a line-management layer.
 
 ## Management Team
 
-Ownership/executive stewardship retains corporate strategy, governance, product portfolio management, investor relations, capital allocation, new-product and retirement approvals, failure determination, employment termination, external contracts above delegated limits and IP assignment. It handles finance transactions (revenue collection, accounting, payables, tax and cash flow), payroll and benefits, enterprise risk and insurance, and compliance. It approves the technical standards the Technical Team proposes and sets the limits for pricing, outside buying and delegated contract signature. It resolves issues escalated when teams cannot reach consensus. In certain circumstances, the Management Team will take actions to maintain each Team’s autonomy and performance. Corporate board and officer approvals continue to apply.
+Ownership/executive stewardship retains corporate strategy, governance, product portfolio management, investor relations, capital allocation, new-product and retirement approvals, failure determination, employment agreements and termination, external contracts above delegated limits, and the ownership and assignment of intellectual property. It owns the corporate brand and corporate communications, and runs the corporation’s own operations: workplace technology and corporate procurement. Activities for the corporation belong to the Management Team; advice and guidance for Product Teams belong to Business Support. It handles finance transactions (revenue collection, accounting, payables, tax and cash flow), payroll and benefits, enterprise risk and insurance, and compliance. It owns the profit participation rules that Business Support applies. It approves the technical standards the Technical Team proposes and sets the limits for pricing, outside buying and delegated contract signature. It resolves issues escalated when teams cannot reach consensus. In certain circumstances, the Management Team will take actions to maintain each Team’s autonomy and performance. Corporate board and officer approvals continue to apply.
 
 ## Management ontology and corporate constitution
 
