@@ -139,12 +139,11 @@ Product Teams are where innovation is discovered and where everything the Techni
 
 ### Business Support Team
 
-Business Support sets the security and privacy policies the Technical Team builds into its standards and tooling, and it states the billing requirements the billing component must meet. The Technical Team is also a customer of Business Support's services.
+Business Support sets the security and privacy policies the Technical Team builds into its standards and tooling. The Technical Team is also a customer of Business Support's services.
 
 | Subdomain | What flows | Direction |
 | --- | --- | --- |
 | Advancement & transfer pathways | members available for selection | Out to the team |
-| Component sourcing (build or buy) | billing requirements ⇄ standard billing service | Two-way |
 | Technical standards | security policies | Into the Technical Team |
 | Shared semantic model registry | data catalog, stewardship | Two-way |
 | Automation & agent tooling | access requests | Two-way |
@@ -153,8 +152,11 @@ Business Support sets the security and privacy policies the Technical Team build
 
 ### Management Team
 
+The Management Team approves standards, receives technical priorities and risk, and, because it runs revenue collection, sets the billing requirements the standard billing service must meet.
+
 | Subdomain | What flows | Direction |
 | --- | --- | --- |
+| Component sourcing (build or buy) | billing requirements ⇄ standard billing service | Two-way |
 | Packaging & dissemination | service agreements: research, tools, methods | Two-way |
 | Technical standards | proposed ⇄ approved standards (Standards) | Two-way |
 | Technology research & experiments | technical priorities | Into the Technical Team |

@@ -86,7 +86,7 @@ The operating model's safeguard: enough experienced mentors, and clear advanceme
 | --- | --- |
 | Architecture & platform services | Practices and tooling only. Product Teams carry out the work for their own products. |
 | DevOps, CI/CD & reliability | Practices and tooling only. Product Teams build, deploy and run their own products. |
-| Billing | One standard billing service for every product, most likely a third party to keep PCI compliance and sales-tax handling out of Durion. The Technical Team sources it and provides the integration each product embeds. Business Support Finance collects revenue centrally. |
+| Billing | One standard billing service for every product, most likely a third party to keep PCI compliance and sales-tax handling out of Durion. The Technical Team sources it and provides the integration each product embeds. The Management Team collects revenue centrally. |
 | Security, identity & compliance | Moved to the Business Support Team (Data Management & Security). The Technical Team applies its policies in standards and tooling. |
 | Production operations | None. The Technical Team runs only its own tools-development sandboxes. |
 

@@ -3,7 +3,7 @@ digraph G {
   node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=20, margin="0.25,0.12", penwidth=2];
   edge [fontname="Helvetica", fontsize=15, arrowsize=0.9, penwidth=1.8];
   SV [label="Service Management", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
-  FN [label="Finance", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
+  FN [label="Financial Advisory", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
   LG [label="Legal", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
   CM [label="Coaching & Mediation", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
   PN [label="People Enablement", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
@@ -13,8 +13,7 @@ Enablement", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize
   DS [label="Data Management & Security", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
   PTM [label="Product Teams\n(customers)", fillcolor="#d7f3f0", color="#158f83", fontcolor="#121213", fontsize=24, penwidth=3];
   SV -> PTM [label="open host: service catalog\nProduct Teams are customers", color="#158f83", fontcolor="#158f83", penwidth=2.4];
-  PTM -> FN [label="published language:\nautomated billing, central collection", color="#158f83", fontcolor="#158f83", penwidth=2.4];
-  FN -> SV [label="funding: agreed share\nof total profits", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4];
+  FN -> PTM [label="open host: pricing, expense\nand budget advice; teams decide", color="#158f83", fontcolor="#158f83", penwidth=2.4];
   MA -> PTM [label="open host: methods & training\nteams produce their own", color="#158f83", fontcolor="#158f83", penwidth=2.4];
   LG -> PR [label="partnership:\nvendor contracts", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4, dir=both];
   FN -> PR [label="customer-supplier:\napproved spend", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4];
