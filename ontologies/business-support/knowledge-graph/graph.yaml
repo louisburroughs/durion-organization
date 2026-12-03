@@ -322,6 +322,13 @@ nodes:
     props:
       status: candidate
       basis: proposal
+  - id: bss:capability/contract-ending-and-transfer-support
+    type: Capability
+    label: "Contract ending and transfer support"
+    description: "Preparing the notices, terminations and assignments of customer and vendor contracts when a product is retired, sold or spun off, for the Product Team or the Management Team to carry out."
+    props:
+      status: candidate
+      basis: proposal
 
   # Capabilities of Regulatory & compliance advisory
   - id: bss:capability/legal-constraint-explanation
@@ -373,6 +380,13 @@ nodes:
     props:
       status: candidate
       basis: proposal
+  - id: bss:capability/trade-compliance-advice
+    type: Capability
+    label: "Trade compliance advice"
+    description: "Advising the Management Team's compliance owner and Product Teams on the sanctions and export-control constraints that apply, including how a team classifies its own product."
+    props:
+      status: candidate
+      basis: map
 
   # Capabilities of Intellectual property support
   - id: bss:capability/ip-recording
@@ -805,6 +819,13 @@ nodes:
     props:
       status: candidate
       basis: proposal
+  - id: bss:capability/data-loss-recovery-support
+    type: Capability
+    label: "Data loss recovery support"
+    description: "Helps a Product Team establish what customer data was lost or corrupted inside its product without a security breach, who owns it and what state it should be restored to, and helps prepare the account of actions taken that goes back to the Management Team."
+    props:
+      status: candidate
+      basis: proposal
 
   # Capabilities of Privacy & data protection
   - id: bss:capability/privacy-requirements-publication
@@ -869,6 +890,20 @@ nodes:
     type: Capability
     label: "Legal hold handling"
     description: "Suspends disposal of records that must be preserved for a dispute, investigation or audit."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:capability/subscription-end-data-handling
+    type: Capability
+    label: "Subscription-end data handling"
+    description: "Develops the data part of the customer off-boarding process: what is returned to the customer, what is kept as a company record and what is deleted, with evidence, when a subscription ends or a product is retired."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:capability/records-production
+    type: Capability
+    label: "Records production"
+    description: "Finds and hands over, from the retained records and restricted repositories, the company records that a government inquiry, an audit or a dispute calls for, and keeps a record of what was handed over."
     props:
       status: candidate
       basis: proposal
@@ -1135,6 +1170,20 @@ nodes:
     type: Capability
     label: "Team risk reporting"
     description: "Identifying the risks to the Business Support Team's own delivery and budget and reporting them to the Management Team's enterprise risk owner."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:capability/team-process-improvement
+    type: Capability
+    label: "Team process improvement"
+    description: "Measuring and improving the Business Support Team's own working processes, with the team itself deciding and carrying out the changes."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:capability/cross-team-improvement-sharing
+    type: Capability
+    label: "Cross-team improvement sharing"
+    description: "Taking part in kaizen and gemba walks with the other teams, showing the Business Support Team's own process improvements and bringing back those of other teams."
     props:
       status: candidate
       basis: proposal
@@ -2843,3 +2892,164 @@ edges:
     type: relates_to
     props:
       role: "supplies the team's budget risks"
+  - from: bss:capability/contract-ending-and-transfer-support
+    to: bss:subdomain/contract-support
+    type: part_of
+  - from: bss:capability/contract-ending-and-transfer-support
+    to: pt:subdomain/product-succession-continuity
+    type: relates_to
+    props:
+      role: "carries out the retirement, including customer notice and ending contracts"
+  - from: bss:capability/contract-ending-and-transfer-support
+    to: mgmt:subdomain/product-portfolio-management
+    type: relates_to
+    props:
+      role: "decides the retirement, sale or spin-off of a product"
+  - from: bss:capability/contract-ending-and-transfer-support
+    to: pt:subdomain/sales-customer-contracts
+    type: relates_to
+    props:
+      role: "owns the register of signed customer contracts affected"
+  - from: bss:capability/contract-ending-and-transfer-support
+    to: pt:subdomain/purchasing-outside-services
+    type: relates_to
+    props:
+      role: "owns the team's vendor contracts affected"
+  - from: bss:capability/contract-ending-and-transfer-support
+    to: bss:subdomain/intellectual-property-support
+    type: relates_to
+    props:
+      role: "prepares the IP assignments a sale or spin-off needs"
+  - from: bss:capability/trade-compliance-advice
+    to: bss:subdomain/regulatory-compliance-advisory
+    type: part_of
+  - from: bss:capability/trade-compliance-advice
+    to: mgmt:subdomain/compliance
+    type: relates_to
+    props:
+      role: "owns the trade-compliance programme and the screening; receives the advice"
+  - from: bss:capability/trade-compliance-advice
+    to: pt:domain/product-development
+    type: relates_to
+    props:
+      role: "classifies its own product and asks for advice on the classification"
+  - from: bss:capability/trade-compliance-advice
+    to: pt:subdomain/sales-customer-contracts
+    type: relates_to
+    props:
+      role: "asks what the constraints mean for a customer or deal"
+  - from: bss:capability/trade-compliance-advice
+    to: bss:subdomain/contract-support
+    type: relates_to
+    props:
+      role: "carries the trade-compliance terms into contracts"
+  - from: bss:capability/data-loss-recovery-support
+    to: bss:subdomain/data-governance-stewardship
+    type: part_of
+  - from: bss:capability/data-loss-recovery-support
+    to: pt:subdomain/sre
+    type: relates_to
+    props:
+      role: "restores the data and owns the incident in its product"
+  - from: bss:capability/data-loss-recovery-support
+    to: bss:subdomain/security-operations-incident-response
+    type: relates_to
+    props:
+      role: "confirms that no security incident lies behind the loss, or takes it over if one does"
+  - from: bss:capability/data-loss-recovery-support
+    to: bss:subdomain/privacy-data-protection
+    type: relates_to
+    props:
+      role: "checks whether the loss of personal data triggers a notification duty"
+  - from: bss:capability/data-loss-recovery-support
+    to: pt:subdomain/customer-support
+    type: relates_to
+    props:
+      role: "tells the affected customers what happened"
+  - from: bss:capability/subscription-end-data-handling
+    to: bss:subdomain/records-management-retention
+    type: part_of
+  - from: bss:capability/subscription-end-data-handling
+    to: pt:subdomain/customer-success-accounts
+    type: relates_to
+    props:
+      role: "carries out the off-boarding for its customer"
+  - from: bss:capability/subscription-end-data-handling
+    to: pt:subdomain/product-succession-continuity
+    type: relates_to
+    props:
+      role: "carries out data return or deletion when a product is retired"
+  - from: bss:capability/subscription-end-data-handling
+    to: bss:subdomain/privacy-data-protection
+    type: relates_to
+    props:
+      role: "supplies the privacy requirements for returning and deleting personal data"
+  - from: bss:capability/subscription-end-data-handling
+    to: bss:subdomain/contract-support
+    type: relates_to
+    props:
+      role: "supplies the data-return and deletion terms the customer contract carries"
+  - from: bss:capability/subscription-end-data-handling
+    to: tech:subdomain/automation-agent-tooling
+    type: relates_to
+    props:
+      role: "assumed builder of the tools that automate the process; the Technical subdomain is not yet named"
+  - from: bss:capability/records-production
+    to: bss:subdomain/records-management-retention
+    type: part_of
+  - from: bss:capability/records-production
+    to: mgmt:subdomain/compliance
+    type: relates_to
+    props:
+      role: "leads the inquiry, is the single point of contact and receives the records"
+  - from: bss:capability/records-production
+    to: mgmt:subdomain/disputes-claims
+    type: relates_to
+    props:
+      role: "receives the records a dispute or claim needs"
+  - from: bss:capability/records-production
+    to: mgmt:subdomain/governance
+    type: relates_to
+    props:
+      role: "keeps the corporation's own records and arranges the independent audit"
+  - from: bss:capability/records-production
+    to: bss:subdomain/regulatory-compliance-advisory
+    type: relates_to
+    props:
+      role: "advises on what must and need not be handed over"
+  - from: bss:capability/records-production
+    to: bss:subdomain/identity-access-management
+    type: relates_to
+    props:
+      role: "grants the time-limited access the handover needs"
+  - from: bss:capability/team-process-improvement
+    to: bss:subdomain/project-management
+    type: part_of
+  - from: bss:capability/team-process-improvement
+    to: bss:subdomain/service-usage-demand-reporting
+    type: relates_to
+    props:
+      role: "supplies service usage and demand figures that show where a process needs improving"
+  - from: bss:capability/team-process-improvement
+    to: bss:subdomain/consensus-decisions-escalation
+    type: relates_to
+    props:
+      role: "decides by consensus which process changes the team adopts"
+  - from: bss:capability/cross-team-improvement-sharing
+    to: bss:subdomain/project-management
+    type: part_of
+  - from: bss:capability/cross-team-improvement-sharing
+    to: mgmt:domain/team-management
+    type: relates_to
+    props:
+      role: "shares and receives process improvements as a peer team"
+  - from: bss:capability/cross-team-improvement-sharing
+    to: tech:domain/team-management
+    type: relates_to
+    props:
+      role: "shares and receives process improvements as a peer team"
+  - from: bss:capability/cross-team-improvement-sharing
+    to: pt:domain/management
+    type: relates_to
+    props:
+      role: "shares and receives process improvements as a peer team"

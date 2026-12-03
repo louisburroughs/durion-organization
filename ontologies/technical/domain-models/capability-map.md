@@ -9,7 +9,7 @@ sources: [tech:model/domain-map]
 
 # Technical Team capability map
 
-A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 149 capabilities, of which 67 are proposals, with 219 links to other subdomains and domains (125 of them in other teams).
+A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 153 capabilities, of which 71 are proposals, with 225 links to other subdomains and domains (130 of them in other teams).
 
 The domain agents proposed these in December 2026 for breadth, not depth. **None is agreed.** A capability belongs to one subdomain and may span others, in this team or another.
 
@@ -152,6 +152,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Agent confirmation and halt controls** | Provides reusable mechanisms that let a Product Team set its agent's autonomy level, require human confirmation before an action and halt the agent. | proposal | **SRE, Product Team**: operates the controls on its own product's agent<br>**Contracts & MCP tool catalog, Product Team**: applies the controls to the tools its agent may call |
 | **Agent action trail tooling** | Provides tooling that records what a product's agent did, with which tool and on which ontology rule, so the Product Team can trace and review its actions. | proposal | **Reliability & observability practices**: supplies the monitoring tooling the trail fits into<br>**Records management & retention, Business Support Team**: sets the retention requirements the trail must allow for<br>**SRE, Product Team**: keeps and reviews the trail for its own product |
 | **Agent tooling fault notification** | Warns the teams that adopted an agent framework, automation tool or model integration when it is found faulty, and supplies the corrected version. | proposal | **Packaging & dissemination**: helps adopting teams take up the corrected version<br>**Product engineering, Product Team**: receives the warning and applies the correction in its product |
+| **Customer off-boarding automation tooling** | Builds the tools that automate the end of a customer subscription, following the process Business Support develops, for each Product Team to run on its own product. | proposal | **Customer Experience (domain), Product Team**: carries out off-boarding for its product and runs the tools (subdomain not yet named) |
 
 ## Architecture & Standards
 
@@ -292,6 +293,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Escalation to Management** | Taking issues the team cannot resolve by consensus to the Management Team for resolution. | map | **Governance, Management Team**: receives and resolves escalated issues<br>**Consensus facilitation & escalation support, Business Support Team**: supports the escalation and the steps before it |
 | **Team decision record keeping** | Recording the team's collective decisions so members can find and revisit them. | proposal | – |
 | **Emergency referral and response** | Referring to the Management Team a matter that crosses teams or cannot wait for the team's consensus, and carrying out the binding decisions Management makes in a declared emergency. | proposal | – |
+| **Conduct and conflict-of-interest application** | Applying the code of conduct and the conflict-of-interest rule in the Technical Team's own consensus decisions, including a member declaring an interest and standing aside. | proposal | **Governance, Management Team**: sets the code of conduct and the conflict-of-interest rule<br>**Employment & separation, Management Team**: receives conduct complaints and uses the code in investigations |
 
 ### Membership & hiring
 
@@ -321,6 +323,8 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Progress tracking** | Tracking the progress of the team's work and making it visible to its members. | map | – |
 | **Work coordination** | Coordinating work across the team's domains so dependencies and hand-offs are met. | map | – |
 | **Team risk reporting** | Identifying the risks to the Technical Team's own work, commitments and budget and reporting them to the Management Team. | proposal | **Enterprise risk, Management Team**: receives the team's delivery and financial risk<br>**Team budget & profit-share allocation**: supplies budget risk |
+| **Team process improvement** | Measuring and improving the Technical Team's own working processes, as each team does for itself. | proposal | **Consensus decisions & escalation**: agrees changes to how the team works |
+| **Cross-team improvement sharing** | Sharing the Technical Team's process improvements with the other teams, and learning from theirs, through kaizen and gemba walks. | proposal | **Project management, Management Team**: the Management Team's own side of the exchange (placement there not decided)<br>**Project management, Business Support Team**: the Business Support Team's own side of the exchange (placement there not decided) |
 
 ### Team budget & profit-share allocation
 

@@ -618,6 +618,13 @@ nodes:
     props:
       status: candidate
       basis: proposal
+  - id: tech:capability/customer-off-boarding-automation-tooling
+    type: Capability
+    label: "Customer off-boarding automation tooling"
+    description: "Builds the tools that automate the end of a customer subscription, following the process Business Support develops, for each Product Team to run on its own product."
+    props:
+      status: candidate
+      basis: proposal
 
   # Capabilities of Reference architectures & patterns
   - id: tech:capability/reference-architecture-publication
@@ -1113,6 +1120,13 @@ nodes:
     props:
       status: candidate
       basis: proposal
+  - id: tech:capability/conduct-and-conflict-of-interest-application
+    type: Capability
+    label: "Conduct and conflict-of-interest application"
+    description: "Applying the code of conduct and the conflict-of-interest rule in the Technical Team's own consensus decisions, including a member declaring an interest and standing aside."
+    props:
+      status: candidate
+      basis: proposal
 
   # Capabilities of Membership & hiring
   - id: tech:capability/member-selection
@@ -1214,6 +1228,20 @@ nodes:
     type: Capability
     label: "Team risk reporting"
     description: "Identifying the risks to the Technical Team's own work, commitments and budget and reporting them to the Management Team."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/team-process-improvement
+    type: Capability
+    label: "Team process improvement"
+    description: "Measuring and improving the Technical Team's own working processes, as each team does for itself."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/cross-team-improvement-sharing
+    type: Capability
+    label: "Cross-team improvement sharing"
+    description: "Sharing the Technical Team's process improvements with the other teams, and learning from theirs, through kaizen and gemba walks."
     props:
       status: candidate
       basis: proposal
@@ -2895,3 +2923,45 @@ edges:
     type: relates_to
     props:
       role: "supplies budget risk"
+  - from: tech:capability/customer-off-boarding-automation-tooling
+    to: tech:subdomain/automation-agent-tooling
+    type: part_of
+  - from: tech:capability/customer-off-boarding-automation-tooling
+    to: pt:domain/customer-experience
+    type: relates_to
+    props:
+      role: "carries out off-boarding for its product and runs the tools (subdomain not yet named)"
+  - from: tech:capability/conduct-and-conflict-of-interest-application
+    to: tech:subdomain/consensus-decisions-escalation
+    type: part_of
+  - from: tech:capability/conduct-and-conflict-of-interest-application
+    to: mgmt:subdomain/governance
+    type: relates_to
+    props:
+      role: "sets the code of conduct and the conflict-of-interest rule"
+  - from: tech:capability/conduct-and-conflict-of-interest-application
+    to: mgmt:subdomain/employment-separation
+    type: relates_to
+    props:
+      role: "receives conduct complaints and uses the code in investigations"
+  - from: tech:capability/team-process-improvement
+    to: tech:subdomain/project-management
+    type: part_of
+  - from: tech:capability/team-process-improvement
+    to: tech:subdomain/consensus-decisions-escalation
+    type: relates_to
+    props:
+      role: "agrees changes to how the team works"
+  - from: tech:capability/cross-team-improvement-sharing
+    to: tech:subdomain/project-management
+    type: part_of
+  - from: tech:capability/cross-team-improvement-sharing
+    to: mgmt:subdomain/project-management
+    type: relates_to
+    props:
+      role: "the Management Team's own side of the exchange (placement there not decided)"
+  - from: tech:capability/cross-team-improvement-sharing
+    to: bss:subdomain/project-management
+    type: relates_to
+    props:
+      role: "the Business Support Team's own side of the exchange (placement there not decided)"
