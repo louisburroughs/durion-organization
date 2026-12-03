@@ -1,0 +1,106 @@
+digraph G {
+  graph [rankdir=LR, splines=true, nodesep=0.45, ranksep=1.8, newrank=true, compound=true, pad=0.6, bgcolor="#ffffff", fontname="Helvetica", fontsize=34, labelloc=t, label="Business Support Team: subdomain connections\n ", fontcolor="#1c2e48"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=20, margin="0.25,0.12", penwidth=2];
+  edge [fontname="Helvetica", fontsize=15, arrowsize=0.9, penwidth=1.8];
+  subgraph cluster_SV { label="Service Management"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    SC [label="Service catalog
+& service levels", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    IC [label="Service usage
+& demand reporting", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_FN { label="Finance"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    BC [label="Billing, collections
+& revenue reporting", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TA [label="Team accounting
+& financial reporting", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PE [label="Product economics &
+profit participation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    FA [label="Budgeting &
+financial advisory", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PX [label="Payables &
+expense management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TX [label="Tax & statutory
+filings", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_LG { label="Legal"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    CS [label="Contract support", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    RA [label="Regulatory &
+compliance advisory", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    IP [label="Intellectual
+property support", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_CM { label="Coaching & Mediation"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    TC [label="Team & individual
+coaching", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    MD [label="Mediation &
+conflict resolution", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    CF [label="Consensus facilitation
+& escalation support", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TF [label="TMLU facilitation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_PN { label="People Enablement"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    PT [label="People-practice
+training & materials", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    SS [label="Candidate
+screening support", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    RP [label="Recruiting partner
+sourcing", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_MA { label="Marketing & Analytics
+Enablement"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    MM [label="Marketing methods
+& training", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    AN [label="Business analytics
+methods & training", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_PR { label="Procurement & Vendors"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    SP [label="Sourcing
+& purchasing", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    VM [label="Vendor management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_DS { label="Data Management & Security"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    DG [label="Data governance
+& stewardship", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PV [label="Privacy &
+data protection", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    RM [label="Records management
+& retention", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    SR [label="Security policy
+& risk", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    SO [label="Security operations
+& incident response", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    AM [label="Identity &
+access management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  SC -> IC [label="service usage", color="#2b4c78", fontcolor="#1c2e48"];
+  IC -> SC [label="demand for capacity planning", color="#2b4c78", fontcolor="#1c2e48"];
+  BC -> TA [label="revenue by team", color="#2b4c78", fontcolor="#1c2e48"];
+  SC -> TC [label="coaching and mediation services", color="#2b4c78", fontcolor="#1c2e48"];
+  TA -> PE [label="ledger actuals per team", color="#2b4c78", fontcolor="#1c2e48"];
+  TA -> FA [label="actuals vs budget", color="#2b4c78", fontcolor="#1c2e48"];
+  PX -> TA [label="payables, expenses", color="#2b4c78", fontcolor="#1c2e48"];
+  TA -> TX [label="financial records", color="#2b4c78", fontcolor="#1c2e48"];
+  PE -> FA [label="product results", color="#2b4c78", fontcolor="#1c2e48"];
+  RA -> CS [label="regulatory terms", color="#2b4c78", fontcolor="#1c2e48"];
+  CS -> IP [label="IP clauses", color="#2b4c78", fontcolor="#1c2e48"];
+  RA -> PV [label="legal requirements", color="#2b4c78", fontcolor="#1c2e48"];
+  TF -> MD [label="unfulfilled commitments", color="#2b4c78", fontcolor="#1c2e48"];
+  MD -> CF [label="unresolved collective issues", color="#2b4c78", fontcolor="#1c2e48"];
+  TC -> MD [label="anonymised patterns", color="#2b4c78", fontcolor="#1c2e48", dir=both];
+  PT -> TC [label="people-practice coaching", color="#2b4c78", fontcolor="#1c2e48", dir=both];
+  PT -> SS [label="screening guides", color="#2b4c78", fontcolor="#1c2e48"];
+  AN -> TA [label="reporting standards", color="#2b4c78", fontcolor="#1c2e48"];
+  PT -> MM [label="training approach", color="#2b4c78", fontcolor="#1c2e48", dir=both];
+  RP -> SP [label="partner requirements", color="#2b4c78", fontcolor="#1c2e48"];
+  FA -> SP [label="approved spend", color="#2b4c78", fontcolor="#1c2e48"];
+  SP -> PX [label="purchase orders", color="#2b4c78", fontcolor="#1c2e48"];
+  SP -> VM [label="new vendors", color="#2b4c78", fontcolor="#1c2e48"];
+  SP -> CS [label="vendor contracts", color="#2b4c78", fontcolor="#1c2e48", dir=both];
+  SR -> VM [label="vendor security requirements", color="#2b4c78", fontcolor="#1c2e48"];
+  DG -> PV [label="data inventory", color="#2b4c78", fontcolor="#1c2e48"];
+  PV -> RM [label="retention rules", color="#2b4c78", fontcolor="#1c2e48"];
+  SR -> SO [label="security policies", color="#2b4c78", fontcolor="#1c2e48"];
+  SR -> AM [label="access policies", color="#2b4c78", fontcolor="#1c2e48"];
+  AM -> RM [label="access to restricted records", color="#2b4c78", fontcolor="#1c2e48"];
+  SO -> PV [label="breach notification triggers", color="#2b4c78", fontcolor="#1c2e48"];
+}

@@ -13,6 +13,19 @@
 | Security, identity & compliance | `tech:capability/security-identity-and-compliance` |
 | Reusable frameworks & standards | `tech:capability/reusable-frameworks-and-standards` |
 
+## Practices and tooling, not execution
+
+Decided in review: **the Technical Team owns practices and tooling, not execution. It runs nothing in production.** The teams that run products and services carry out the work using what the Technical Team provides. The table above comes from the poster; this is how it now reads.
+
+| Area | The Technical Team owns | Carried out by |
+| --- | --- | --- |
+| Architecture & platform services | Architecture practices, reference architectures and the tooling that supports them | Product Teams, for their own products |
+| DevOps, CI/CD & reliability | DevOps, CI/CD and reliability practices, and the pipeline and monitoring tooling | Product Teams, which build, deploy and run their own products |
+| Billing component | Sourcing or building the billing component embedded in each product | Each product runs its own billing; Business Support Finance collects revenue centrally |
+| Security, identity & compliance | Moved to the Business Support Team ([Data Management & Security](../business-support/domain-models/domain-map.md)) | Business Support Team |
+
+The graph node ids above stay as they are. Their labels and the security node will be updated once the Technical Team domain model is agreed.
+
 ## Layout
 
 | Folder | What goes in it |

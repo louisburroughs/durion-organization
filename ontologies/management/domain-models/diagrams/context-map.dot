@@ -46,6 +46,8 @@ relations", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
       TR [label="Talent retention", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
       OW [label="Organizational
 well-being", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+      PB [label="Payroll &
+benefits", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     }
     subgraph cluster_RC { label="Risk & Compliance"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#aac4e4"; penwidth=2; margin=26;
       ER [label="Enterprise risk", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
@@ -87,6 +89,8 @@ Positivity · Product B · Product C", fillcolor="#ffffff", color="#158f83", fon
   REC -> TA [label="sourcing, offers", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   BEN -> OW [label="benefits, programmes", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   BEN -> TR [label="rewards", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  BEN -> PB [label="benefit plans, enrolment", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  BANK -> PB [label="payroll payments", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   CERT -> SD [label="certifications, audits", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   PM -> PT [label="portfolio decisions, funding,
 capacity ⇄ product results", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
@@ -94,14 +98,17 @@ capacity ⇄ product results", color="#158f83", fontcolor="#0f6b62", penwidth=2.
   SD -> PT [label="standards", color="#158f83", fontcolor="#0f6b62", penwidth=2.2];
   ER -> PT [label="delivery risk", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   SSM -> BST [label="service agreements", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
-  CP -> BST [label="financial actuals", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
-  TA -> BST [label="hiring requests", color="#158f83", fontcolor="#0f6b62", penwidth=2.2];
+  CP -> BST [label="financial actuals, cash receipts", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  GV -> BST [label="delegated limits", color="#158f83", fontcolor="#0f6b62", penwidth=2.2];
+  PB -> BST [label="payroll costs by team", color="#158f83", fontcolor="#0f6b62", penwidth=2.2];
+  TA -> BST [label="role & pay frameworks ⇄
+screening support", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   CO -> BST [label="legal & privacy obligations", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   EIR -> BST [label="financial statements", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
-  SSM -> TT [label="platform service agreements", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
+  SSM -> TT [label="service agreements: research, tools, methods", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   SD -> TT [label="technical standards", color="#158f83", fontcolor="#0f6b62", penwidth=2.2];
-  ER -> TT [label="security & reliability risk", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
-  PM -> TT [label="platform priorities", color="#158f83", fontcolor="#0f6b62", penwidth=2.2];
+  ER -> TT [label="technical risk", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  PM -> TT [label="technical priorities", color="#158f83", fontcolor="#0f6b62", penwidth=2.2];
   subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;
     lg [shape=plain, style="", fillcolor="#ffffff", label=<<table border="0" cellpadding="6" cellspacing="0"><tr><td align="left"><font color="#2b4c78" point-size="18">━━  External interface (always through an anti-corruption layer)</font></td></tr><tr><td align="left"><font color="#158f83" point-size="18">━━  Interface with another Durion team (published service, ACL at the team boundary)</font></td></tr><tr><td align="left"><font color="#727986" point-size="18">Links between Management Team subdomains: see section 1 of context-map.md</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Arrow points from provider to consumer; two heads = two-way</font></td></tr></table>>];
   }

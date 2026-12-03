@@ -6,9 +6,9 @@ owner: TBD
 
 # Management Team domain map
 
-The Management Team's 13 subdomains, grouped into five domains.
+The Management Team's 14 subdomains, grouped into five domains.
 
-<a href="diagrams/domain-map.svg"><img src="diagrams/domain-map.svg" alt="Management Team domain map: 13 subdomains grouped into five domains" width="100%"></a>
+<a href="diagrams/domain-map.svg"><img src="diagrams/domain-map.svg" alt="Management Team domain map: 14 subdomains grouped into five domains" width="100%"></a>
 
 ## Domains and subdomains
 
@@ -17,6 +17,7 @@ The Management Team's 13 subdomains, grouped into five domains.
 | **Human Resources** | Talent acquisition | Talent & organizational health |
 | | Talent retention | Talent & organizational health |
 | | Organizational well-being | Talent & organizational health |
+| | Payroll & benefits | Talent & organizational health |
 | **Strategy & Governance** | Strategy | Strategy & governance |
 | | Governance | Strategy & governance |
 | | Product portfolio management | Portfolio & capital planning |
@@ -36,6 +37,16 @@ The last column links each subdomain to the Management Team responsibility it be
 - **Investor relations is part of Finance.** New and existing investor relations sit with capital planning because all three are about raising and accounting for capital. If investor relations should report on its own, it can become a sixth domain.
 - **Standards goes with shared services, not governance.** The poster pairs them ("Standards & shared services"), and both are services the Management Team provides to every other team. Moving Standards under Strategy & Governance would also make sense if standards are mainly a governance tool.
 - **Strategy and governance are separate subdomains in one domain.** The poster treats them as one responsibility area.
+
+## Responsibilities confirmed in review
+
+| Responsibility | Subdomain |
+| --- | --- |
+| Payroll and benefits administration | Payroll & benefits |
+| Cash flow and treasury | Capital planning |
+| Insurance | Enterprise risk |
+| Setting limits for outside buying, delegated contract signature and team pricing | Governance |
+| Holding original TMLUs for cases that lead to termination (teams keep their own records otherwise) | Governance |
 
 ## Connections and coupling
 
