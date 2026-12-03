@@ -193,6 +193,8 @@ The team is Business Support's customer. Everything here is a service the team r
 | Project management | Kaizen and gemba walks for sharing process improvements between teams | Two-way |
 | SRE | Help when customer data is lost or corrupted without a security breach | Into the Product Team |
 | SRE | Help with a non-breach data loss when personal data is involved | Into the Product Team |
+| Customer success & accounts | Advice on what a contract obliges when a service credit or refund is considered | Into the Product Team |
+| Customer success & accounts | Advice on the financial effect of a service credit or refund | Into the Product Team |
 
 ### Technical Team
 

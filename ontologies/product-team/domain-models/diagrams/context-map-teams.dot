@@ -112,6 +112,8 @@ ontology proposals", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   PJ -> BST [label="kaizen & gemba walks", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   RI -> BST [label="help with non-breach loss or corruption of customer data", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
   RI -> BST [label="help with a non-breach data loss involving personal data", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
+  CS -> BST [label="advice on what a contract obliges for a service credit or refund", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
+  CS -> BST [label="advice on the financial effect of a service credit or refund", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
   LI -> TT [label="innovations discovered locally", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
   PD -> TT [label="packaged reusable assets", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=back];
   PD -> TT [label="technology transfer support", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];

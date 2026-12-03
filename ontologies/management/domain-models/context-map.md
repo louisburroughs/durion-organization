@@ -14,7 +14,7 @@ How the Management Team's subdomains depend on each other, how each pair of doma
 
 Arrows point from the subdomain that provides something (upstream) to the one that relies on it (downstream). A two-headed arrow is a two-way partnership.
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Management Team subdomain connections: 50 links between the 28 subdomains across six domains" width="100%"></a>
+<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Management Team subdomain connections: 51 links between the 28 subdomains across six domains" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -71,6 +71,7 @@ Click the diagram to open it full size.
 | Tax & statutory filings | Compliance | The need for a legal hold | Tax requests a legal hold through Compliance |
 | Workplace technology & support | Payroll & benefits | Platform administration of the HR/payroll system (accounts, integrations, vendor contact) | Payroll & benefits owns the configuration and data; Workplace technology & support administers the platform |
 | Workplace technology & support | Accounting & financial reporting | Platform administration of the finance system (accounts, integrations, vendor contact) | Accounting & financial reporting owns the configuration and data; Workplace technology & support administers the platform |
+| Workplace technology & support | Revenue collection & billing operations | Staff accounts and access to the billing provider's console | The billing service is separate from the finance system; staff access to any company system sits in Workplace technology & support |
 
 Four of the five Team Management subdomains have no recorded links yet (all but Membership & hiring).
 
@@ -122,7 +123,7 @@ Every external interface goes through an anti-corruption layer. Outside models (
 
 | External party | Subdomain | What flows | Direction |
 | --- | --- | --- | --- |
-| Board of directors & advisors | Governance | Oversight, approvals, board reporting | Two-way |
+| Board of directors & advisors | Governance | Oversight, approvals, board reporting; complaints about a C-level executive, for which the board manages an external investigator | Two-way |
 | Banks & lenders | Capital planning | Credit facilities, covenants, covenant reporting | Two-way |
 | Prospective investors | New investor relations | Pitches, due diligence, term sheets | Two-way |
 | Existing investors & shareholders | Existing investor relations | Reports, votes, feedback | Two-way |
@@ -155,7 +156,7 @@ Every external interface goes through an anti-corruption layer. Outside models (
 | Suppliers | Procurement | Quotes, orders, renewals | Two-way |
 | External legal counsel | Disputes & claims | Instructions on disputes and litigation; advice and representation back | Two-way |
 | External auditors | Governance | The audit engagement Governance arranges; findings reported to the board | Two-way |
-| Outside investigators | Governance | Investigation of a complaint about a C-level executive, arranged by Governance; findings back | Two-way |
+| Board of directors & advisors | Team budget & profit-share allocation | Larger items of the corporation's own capital spending, for approval | Two-way |
 
 ### Other Durion teams
 

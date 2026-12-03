@@ -149,6 +149,8 @@ Product Teams are Business Support's customers. Every interface is a service the
 | Team & individual coaching | Kaizen and gemba walks for sharing process improvements between teams | Two-way |
 | Data governance & stewardship | Help when customer data is lost or corrupted without a security breach | Out to the team |
 | Privacy & data protection | Help with a non-breach data loss when personal data is involved | Out to the team |
+| Contract support | Advice on what a contract obliges when a service credit or refund is considered | Out to the team |
+| Pricing, budgeting & expense advisory | Advice on the financial effect of a service credit or refund | Out to the team |
 
 ### Technical Team
 

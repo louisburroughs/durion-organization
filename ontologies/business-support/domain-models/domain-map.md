@@ -31,14 +31,14 @@ Advice that helps each Product Team run its business; the Product Team decides. 
 | Subdomain | Responsibility |
 | --- | --- |
 | Product economics & profit participation | Explaining each team's numbers: product-level P&L with consistent cost allocation, built from the books the Management Team keeps, and calculating each team's profit participation under the Management Team's rules |
-| Pricing, budgeting & expense advisory | Advice on pricing within limits, expenses, budgets and funding, phasing or cost alternatives when a plan doesn't fit |
+| Pricing, budgeting & expense advisory | Advice on pricing within limits, expenses, budgets and funding, phasing or cost alternatives when a plan doesn't fit. Also advising on the financial effect of a service credit or refund. |
 
 ### Legal
 Helps teams design compliant paths. External contracts are signed, and IP assigned, by the Management Team.
 
 | Subdomain | Responsibility |
 | --- | --- |
-| Contract support | Drafting and negotiating customer, partner and vendor contracts. Contracts within delegated limits are signed under that authority; those above go to the Management Team for signature. Also developing the customer off-boarding process that Product Teams carry out, with Records management & retention supplying the data rules. |
+| Contract support | Drafting and negotiating customer, partner and vendor contracts. Contracts within delegated limits are signed under that authority; those above go to the Management Team for signature. Also developing the customer off-boarding process that Product Teams carry out, with Records management & retention supplying the data rules. Also advising on what a contract obliges when a team considers a service credit or refund. |
 | Regulatory & compliance advisory | Explaining legal constraints and designing compliant alternatives with teams |
 | Intellectual property support | Recording IP and preparing assignments and registrations for Management Team approval |
 
@@ -148,6 +148,7 @@ How the Business Support Team runs itself. The same TMLU framework applies to ev
 | Who may request a legal hold? | Business Support's **Legal** domain, **Disputes & claims** and **Compliance** may each request one directly from Records management & retention. **Tax & statutory filings** goes through Compliance. |
 | How far do legal holds and the retention schedule reach? | **Everything Durion holds**: company records, customer data inside a product, workplace mail and chat, AI agent logs and the records each team keeps itself. **Records management & retention** sets the rules and whoever holds the record carries them out. |
 | Which Business Support subdomain helps a Product Team when customer data is lost or corrupted without a security breach? | **Data governance & stewardship** leads. **Privacy & data protection** joins when personal data is involved. |
+| Where does Business Support's advice on service credits and refunds sit? | **In two places, by question.** **Contract support** advises on what the contract obliges; **Pricing, budgeting & expense advisory** advises on the financial effect. |
 
 There are no open questions left from review. New ones will be added here as the model is used.
 

@@ -321,7 +321,7 @@ nodes:
     description: "Advising a team on what a signed contract obliges Durion and the other party to do, including notice, service level, credit, refund and liability terms."
     props:
       status: candidate
-      basis: proposal
+      basis: map
   - id: bss:capability/contract-ending-and-transfer-support
     type: Capability
     label: "Contract ending and transfer support"
@@ -2707,6 +2707,11 @@ edges:
     type: relates_to
     props:
       role: "publishes the team pricing limit that credits and refunds fall under"
+  - from: bss:capability/credit-and-refund-advice
+    to: bss:subdomain/contract-support
+    type: relates_to
+    props:
+      role: "advises on what the contract obliges for the same service credit or refund"
   - from: bss:capability/contract-obligation-advice
     to: bss:subdomain/contract-support
     type: part_of
@@ -2730,6 +2735,11 @@ edges:
     type: relates_to
     props:
       role: "asks what a signed vendor contract requires"
+  - from: bss:capability/contract-obligation-advice
+    to: bss:subdomain/pricing-budgeting-expense-advisory
+    type: relates_to
+    props:
+      role: "where the advice on the financial effect of the same service credit or refund sits"
   - from: bss:capability/dispute-case-support
     to: bss:subdomain/regulatory-compliance-advisory
     type: part_of

@@ -132,6 +132,7 @@ From the operating model:
 | Where does customer-specific setup sit when a new customer starts (configuration, data migration, integration, customer acceptance)? | In **Customer onboarding & education**, with the integrations in **Product engineering** and the data migration and environment in **DevOps**. |
 | Which Product Team subdomain keeps the record of service levels promised to customers? | **Sales & customer contracts**, as part of the contract register. SRE and Pricing & subscriptions read from it. |
 | Which Business Support subdomain helps a Product Team when customer data is lost or corrupted without a security breach? | **Data governance & stewardship** leads. **Privacy & data protection** joins when personal data is involved. |
+| Where does Business Support's advice on service credits and refunds sit? | **In two places, by question.** **Contract support** advises on what the contract obliges; **Pricing, budgeting & expense advisory** advises on the financial effect. |
 
 ## Open questions
 

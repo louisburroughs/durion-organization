@@ -103,4 +103,5 @@ control status", color="#2b4c78", fontcolor="#1c2e48", dir=both];
   TX -> CO [label="need for a legal hold", color="#2b4c78", fontcolor="#1c2e48", constraint=false];
   WT -> PB [label="HR/payroll system\nplatform administration", color="#2b4c78", fontcolor="#1c2e48"];
   WT -> AC [label="finance system\nplatform administration", color="#2b4c78", fontcolor="#1c2e48"];
+  WT -> RV [label="staff accounts & access to the\nbilling provider's console", color="#2b4c78", constraint=false, fontcolor="#1c2e48"];
 }

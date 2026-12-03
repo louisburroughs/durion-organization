@@ -101,6 +101,8 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   TC -> PTM [label="kaizen and gemba walks", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
   DG -> PTM [label="help with non-breach loss or corruption of customer data", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
   PV -> PTM [label="help with non-breach loss of personal data", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  CS -> PTM [label="advice on contract obligations for a service credit or refund", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  FA -> PTM [label="advice on the financial effect of a service credit or refund", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
   SC -> TT [label="service catalog", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   PE -> TT [label="profit participation", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
   SR -> TT [label="security policies", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];

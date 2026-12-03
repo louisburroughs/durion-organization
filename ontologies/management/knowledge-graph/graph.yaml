@@ -349,7 +349,7 @@ nodes:
   - id: mgmt:capability/complaint-investigation
     type: Capability
     label: "Complaint investigation"
-    description: "Investigates the conduct and wage complaints it has received, and complaints about Management Team members other than C-level executives, and establishes what happened."
+    description: "Investigates conduct and wage complaints, and complaints about Management Team members other than C-level executives, whose complaints go to an external investigator managed by the board, and establishes what happened, with nobody investigating a complaint about themselves."
     props:
       status: candidate
       basis: map
@@ -384,7 +384,7 @@ nodes:
   - id: mgmt:capability/governance-report-handling
     type: Capability
     label: "Governance report handling"
-    description: "Receives and investigates reports about Governance, so that a complaint about Governance is not handled by Governance itself, and passes the findings to whoever decides the outcome for a Management Team member."
+    description: "Receives reports about Governance and investigates them, other than a report about a C-level executive, which goes to an external investigator managed by the board, so that a complaint about Governance is not handled in Governance itself, and passes the findings to whoever decides the outcome for a Management Team member."
     props:
       status: candidate
       basis: map
@@ -570,7 +570,7 @@ nodes:
   - id: mgmt:capability/management-member-complaint-intake
     type: Capability
     label: "Management member complaint intake"
-    description: "Receives complaints about Management Team members, arranges an outside investigator when the complaint is about a C-level executive, and takes each one to whoever decides its outcome: the C-level executives for a member below C-level, and the board for a C-level executive."
+    description: "Receives complaints about Management Team members and takes each one to whoever decides its outcome: the C-level executives for a member below C-level, and the board, which manages an external investigator, for a C-level executive."
     props:
       status: candidate
       basis: map
@@ -982,6 +982,13 @@ nodes:
     props:
       status: candidate
       basis: map
+  - id: mgmt:capability/billing-service-configuration
+    type: Capability
+    label: "Billing service configuration"
+    description: "Configures the standard billing service and looks after the data in it, as a system separate from the finance system."
+    props:
+      status: candidate
+      basis: map
 
   # Capabilities of Accounting & financial reporting
   - id: mgmt:capability/team-and-consolidated-bookkeeping
@@ -1242,7 +1249,7 @@ nodes:
   - id: mgmt:capability/company-software-administration
     type: Capability
     label: "Company software administration"
-    description: "Running the company software and services people use for work, and administering the platform of the HR/payroll and finance systems (accounts, integrations, vendor contact), within Business Support's security and access policies."
+    description: "Running the company software and services people use for work, and administering the platform of the HR/payroll and finance systems (accounts, integrations, vendor contact) and staff accounts and access to the billing provider's console, within Business Support's security and access policies."
     props:
       status: candidate
       basis: map
@@ -1534,7 +1541,7 @@ nodes:
   - id: mgmt:capability/corporate-capital-spending-planning
     type: Capability
     label: "Corporate capital spending planning"
-    description: "Planning the corporation's own capital spending within the Management Team's own budget, apart from the portfolio capital that Capital planning allocates."
+    description: "Planning the corporation's own capital spending within the Management Team's own budget, deciding routine spending inside the team and taking larger items to the board, apart from the portfolio capital allocated in Capital planning."
     props:
       status: candidate
       basis: map
@@ -1946,7 +1953,7 @@ edges:
     to: bss:subdomain/pricing-budgeting-expense-advisory
     type: relates_to
     props:
-      role: "advises teams within the limits"
+      role: "advises teams within the limits, including on the financial effect of a service credit or refund"
   - from: mgmt:capability/delegated-limit-setting
     to: pt:subdomain/pricing-subscriptions
     type: relates_to
@@ -1962,6 +1969,11 @@ edges:
     type: relates_to
     props:
       role: "decides service credits and refunds within the team pricing limit"
+  - from: mgmt:capability/delegated-limit-setting
+    to: bss:subdomain/contract-support
+    type: relates_to
+    props:
+      role: "advises teams on what the contract obliges for a service credit or refund"
   - from: mgmt:capability/above-limit-contract-signature
     to: mgmt:subdomain/governance
     type: part_of
@@ -2677,6 +2689,11 @@ edges:
     type: relates_to
     props:
       role: "sets the retention rules and legal holds carried out on workplace mail and chat"
+  - from: mgmt:capability/company-software-administration
+    to: mgmt:subdomain/revenue-collection-billing-operations
+    type: relates_to
+    props:
+      role: "holds the configuration and data of the standard billing service whose console access is administered"
   - from: mgmt:capability/workplace-user-support
     to: mgmt:subdomain/workplace-technology-support
     type: part_of
@@ -2980,7 +2997,7 @@ edges:
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "supplies the code of conduct investigations use, passes on the complaints it receives about Management Team members, and arranges an outside investigator for a complaint about a C-level executive"
+      role: "supplies the code of conduct investigations use, passes on the complaints received there about Management Team members, and is the link to the board, which manages the external investigator for a complaint about a C-level executive"
   - from: mgmt:capability/corrective-outcome-decisions
     to: mgmt:subdomain/employment-separation
     type: part_of
@@ -3347,11 +3364,6 @@ edges:
     to: mgmt:subdomain/revenue-collection-billing-operations
     type: part_of
   - from: mgmt:capability/refund-and-credit-issuance
-    to: bss:domain/financial-advisory
-    type: relates_to
-    props:
-      role: "advises the Product Team on the credit or refund"
-  - from: mgmt:capability/refund-and-credit-issuance
     to: mgmt:subdomain/accounting-financial-reporting
     type: relates_to
     props:
@@ -3366,6 +3378,16 @@ edges:
     type: relates_to
     props:
       role: "sets the team pricing limit that credits and refunds fall under"
+  - from: mgmt:capability/refund-and-credit-issuance
+    to: bss:subdomain/pricing-budgeting-expense-advisory
+    type: relates_to
+    props:
+      role: "advises the Product Team on the financial effect of the credit or refund"
+  - from: mgmt:capability/refund-and-credit-issuance
+    to: bss:subdomain/contract-support
+    type: relates_to
+    props:
+      role: "advises the Product Team on what the contract obliges for the credit or refund"
   - from: mgmt:capability/payment-dispute-handling
     to: mgmt:subdomain/revenue-collection-billing-operations
     type: part_of
@@ -3645,7 +3667,7 @@ edges:
     to: mgmt:subdomain/revenue-collection-billing-operations
     type: relates_to
     props:
-      role: "works with the billing provider day to day"
+      role: "holds the configuration and data of the standard billing service and works with the billing provider day to day"
   - from: mgmt:capability/shared-vendor-contract-ownership
     to: pt:subdomain/devops
     type: relates_to
@@ -3656,6 +3678,11 @@ edges:
     type: relates_to
     props:
       role: "takes over a claim against a shared vendor, with the contract facts supplied"
+  - from: mgmt:capability/shared-vendor-contract-ownership
+    to: mgmt:subdomain/workplace-technology-support
+    type: relates_to
+    props:
+      role: "handles staff accounts and access to the billing provider's console"
   - from: mgmt:capability/supplier-risk-and-exit-planning
     to: mgmt:subdomain/procurement
     type: part_of
@@ -4086,7 +4113,7 @@ edges:
     to: mgmt:subdomain/employment-separation
     type: relates_to
     props:
-      role: "investigates complaints about Management Team members by default, and takes reports about Governance itself"
+      role: "investigates complaints about Management Team members other than C-level executives by default, and takes reports about Governance itself"
   - from: mgmt:capability/management-member-complaint-intake
     to: mgmt:subdomain/organizational-well-being
     type: relates_to
@@ -4557,7 +4584,7 @@ edges:
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "sets the code of conduct, receives complaints about Management Team members and arranges an outside investigator for a complaint about a C-level executive"
+      role: "sets the code of conduct and receives complaints about Management Team members; the external investigator for a complaint about a C-level executive is managed by the board, not here"
   - from: mgmt:capability/code-of-conduct-application
     to: mgmt:subdomain/employment-separation
     type: relates_to
@@ -4690,3 +4717,21 @@ edges:
     type: relates_to
     props:
       role: "buys for the corporation what the plan provides for"
+  - from: mgmt:capability/billing-service-configuration
+    to: mgmt:subdomain/revenue-collection-billing-operations
+    type: part_of
+  - from: mgmt:capability/billing-service-configuration
+    to: mgmt:subdomain/workplace-technology-support
+    type: relates_to
+    props:
+      role: "handles staff accounts and access to the billing provider's console"
+  - from: mgmt:capability/billing-service-configuration
+    to: mgmt:subdomain/procurement
+    type: relates_to
+    props:
+      role: "keeps the vendor relationship with the billing provider"
+  - from: mgmt:capability/billing-service-configuration
+    to: mgmt:subdomain/accounting-financial-reporting
+    type: relates_to
+    props:
+      role: "holds the configuration and data of the separate finance system"

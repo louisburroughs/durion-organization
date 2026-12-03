@@ -18,7 +18,7 @@ What the Management Team provides to, or runs for, the whole corporation.
 | --- | --- |
 | Standards | Approving the technical standards the Technical Team proposes, and turning regulatory requirements into working standards. Only approved standards bind teams. It also approves the retirement of a standard and decides a team's request for an exception, after the Technical Team's advice. |
 | Shared services management | The service agreements with the Business Support and Technical Teams for the services they provide |
-| Workplace technology & support | The corporation's workplace technology for a remote workforce: devices, company software and services, and support for the people who use them, within Business Support's security and access policies. Also planning and reviewing the company's internal systems, and disposing of old equipment. It administers the platform of the HR/payroll and finance systems (accounts, integrations, vendor contact). |
+| Workplace technology & support | The corporation's workplace technology for a remote workforce: devices, company software and services, and support for the people who use them, within Business Support's security and access policies. Also planning and reviewing the company's internal systems, and disposing of old equipment. It administers the platform of the HR/payroll and finance systems (accounts, integrations, vendor contact), and staff accounts and access to the billing provider's console. |
 | Procurement | Buying for the corporation and managing its vendors, for example workplace devices and company software. Product Teams buy for themselves within their limits, with Business Support's advice. |
 
 ## Read before answering
