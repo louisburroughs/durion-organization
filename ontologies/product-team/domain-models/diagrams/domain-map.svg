@@ -135,9 +135,8 @@
 <!-- DO -->
 <g id="node3" class="node">
 <title>DO</title>
-<path fill="#ffffff" stroke="#158f83" stroke-width="2" d="M234.5,-412C234.5,-412 95.5,-412 95.5,-412 89.5,-412 83.5,-406 83.5,-400 83.5,-400 83.5,-362 83.5,-362 83.5,-356 89.5,-350 95.5,-350 95.5,-350 234.5,-350 234.5,-350 240.5,-350 246.5,-356 246.5,-362 246.5,-362 246.5,-400 246.5,-400 246.5,-406 240.5,-412 234.5,-412"/>
-<text text-anchor="middle" x="165" y="-387" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Deployment</text>
-<text text-anchor="middle" x="165" y="-365" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">&amp; operations</text>
+<path fill="#ffffff" stroke="#158f83" stroke-width="2" d="M210.5,-401C210.5,-401 119.5,-401 119.5,-401 113.5,-401 107.5,-395 107.5,-389 107.5,-389 107.5,-373 107.5,-373 107.5,-367 113.5,-361 119.5,-361 119.5,-361 210.5,-361 210.5,-361 216.5,-361 222.5,-367 222.5,-373 222.5,-373 222.5,-389 222.5,-389 222.5,-395 216.5,-401 210.5,-401"/>
+<text text-anchor="middle" x="165" y="-376" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">DevOps</text>
 </g>
 <!-- PD&#45;&gt;DO -->
 <!-- RI -->

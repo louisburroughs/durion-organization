@@ -28,8 +28,8 @@ Click the diagram to open it full size.
 | From | To | What flows | Why |
 | --- | --- | --- | --- |
 | Product-development sandboxes | Product engineering | tested changes | Changes are tried in the team's own sandboxes first |
-| Product engineering | Deployment & operations | releases | The team deploys what it builds |
-| Deployment & operations | Reliability & incident response | operational signals | Running the product shows how reliable it is |
+| Product engineering | DevOps | releases | The team deploys what it builds |
+| DevOps | Reliability & incident response | operational signals | Running the product shows how reliable it is |
 | Reliability & incident response | Product engineering | fixes | Incidents become fixes |
 | Marketing | Sales & customer contracts | leads | Marketing creates demand for sales |
 | Pricing & subscriptions | Sales & customer contracts | plans & prices | Sales sells the plans and prices the team set |
@@ -117,7 +117,7 @@ Click the diagram to open it full size.
 | Outside service providers | Purchasing & outside services | services within limits | Two-way |
 | Candidates | Membership & hiring | applications, interviews | Two-way |
 | Billing service provider | Pricing & subscriptions | subscriptions, invoices | Two-way |
-| Cloud & technology providers | Deployment & operations | hosting, services | Two-way |
+| Cloud & technology providers | DevOps | hosting, services | Two-way |
 
 ## 4. Other Durion teams
 
@@ -134,7 +134,7 @@ The Management Team sets direction, limits and standards, keeps the books, and h
 | Product roadmap & improvement | product results ⇄ portfolio decisions, funding, capacity | Two-way |
 | Product roadmap & improvement | strategic themes | Into the Product Team |
 | Product engineering | approved standards | Into the Product Team |
-| Deployment & operations | delivery risk | Out to the Management Team |
+| DevOps | delivery risk | Out to the Management Team |
 | Pricing & subscriptions | billing data | Out to the Management Team |
 | New product & ontology proposals | proposals ⇄ venture, succession & failure decisions | Two-way |
 | Consensus decisions & escalation | limits, contract signature, escalations | Two-way |
@@ -160,7 +160,7 @@ The team is Business Support's customer. Everything here is a service the team r
 | Responsibilities & TMLUs | TMLU negotiation & reviews | Two-way |
 | Purchasing & outside services | purchase requests | Two-way |
 | Product engineering | security policies | Into the Product Team |
-| Deployment & operations | access requests | Two-way |
+| DevOps | access requests | Two-way |
 | Knowledge acquisition & practitioner research | privacy requirements | Into the Product Team |
 | Marketing | marketing methods, training | Into the Product Team |
 | Business analytics | analytics methods, training | Into the Product Team |
@@ -185,7 +185,7 @@ The Technical Team runs nothing for the team. It provides practices, tooling, re
 | Product engineering | technical standards | Into the Product Team |
 | Product engineering | frameworks, standard billing integration | Into the Product Team |
 | Domain modeling & context mapping | shared model registry; originating team governs | Two-way |
-| Deployment & operations | pipeline tooling, CI checks | Into the Product Team |
+| DevOps | pipeline tooling, CI checks | Into the Product Team |
 | Reliability & incident response | observability practices & tooling | Into the Product Team |
 | Membership & hiring | members available for selection | Into the Product Team |
 
