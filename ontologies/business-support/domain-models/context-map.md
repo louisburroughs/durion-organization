@@ -82,7 +82,7 @@ Click the diagram to open it full size.
 | Upstream → downstream | Pattern | Why |
 | --- | --- | --- |
 | Service Management → Product Teams | **Open host service**, Product Teams are customers | One published catalog and set of service levels for every team. Each team uses it in its own terms. |
-| Product Teams → Finance | **Published language** | Billing is automated inside each product, using a billing component the Technical Team sources or builds, and all revenue is collected centrally. Every team reports in the same published format, so central collection and comparable books are possible. Teams keep their own customer relationships and pricing within limits. |
+| Product Teams → Finance | **Published language** | Billing is automated inside each product through one standard billing service the Technical Team sources, and all revenue is collected centrally. Every team reports in the same published format, so central collection and comparable books are possible. Teams keep their own customer relationships and pricing within limits. |
 | Finance → Service Management | Funding | Business Support is funded by an agreed share of total profits. Usage is reported, not charged. |
 | Marketing & Analytics Enablement → Product Teams and Management Team | **Open host service** | Methods, templates and training are published once. Each team produces its own marketing and analysis with them. |
 | Finance → Procurement & Vendors | Customer–supplier | Purchases stay within approved spend. |
@@ -98,7 +98,7 @@ Click the diagram to open it full size.
 
 Every external interface goes through an anti-corruption layer: an outside party's terms (a tax authority's forms, a law firm's templates, a vendor's contract) are translated at the edge and never become Business Support's model.
 
-<a href="diagrams/context-map-external.svg"><img src="diagrams/context-map-external.svg" alt="Business Support external parties: 13 external parties and the subdomains they deal with" width="100%"></a>
+<a href="diagrams/context-map-external.svg"><img src="diagrams/context-map-external.svg" alt="Business Support external parties: 14 external parties and the subdomains they deal with" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -109,6 +109,7 @@ Click the diagram to open it full size.
 | Banks & payment providers | Payables & expense management | payments, statements | Two-way |
 | Banks & payment providers | Billing, collections & revenue reporting | receipts, statements | Two-way |
 | Customers | Billing, collections & revenue reporting | invoices, payments | Two-way |
+| Billing service provider | Billing, collections & revenue reporting | invoicing, card payments, sales tax | Two-way |
 | Training & coaching providers | Marketing methods & training | external programmes | Two-way |
 | External law firms | Contract support | specialist drafting | Two-way |
 | External law firms | Regulatory & compliance advisory | specialist advice | Two-way |
@@ -167,7 +168,7 @@ The Technical Team builds or sources components and runs nothing in production. 
 | Product economics & profit participation | profit participation | Out to the team |
 | Security policy & risk | security policies | Out to the team |
 | Identity & access management | access requests | Two-way |
-| Billing, collections & revenue reporting | billing requirements ⇄ billing component | Two-way |
+| Billing, collections & revenue reporting | billing requirements ⇄ standard billing service | Two-way |
 | Data governance & stewardship | data catalog, stewardship | Two-way |
 | Team & individual coaching | coaching | Two-way |
 

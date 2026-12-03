@@ -1,0 +1,107 @@
+digraph G {
+  graph [rankdir=LR, splines=true, nodesep=0.4, ranksep=3.4, newrank=true, compound=true, pad=0.6, bgcolor="#ffffff", fontname="Helvetica", fontsize=34, labelloc=t, label="Technical Team: interfaces with other Durion teams\n ", fontcolor="#1c2e48"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=20, margin="0.25,0.12", penwidth=2];
+  edge [fontname="Helvetica", fontsize=15, arrowsize=0.9, penwidth=1.8];
+  subgraph cluster_bst { label="Technical Team"; fontsize=28; fontcolor="#ffffff"; style="rounded,filled"; fillcolor="#1c2e48"; color="#1c2e48"; margin=28;
+  subgraph cluster_EX { label="Experimentation & Innovation"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    TR [label="Technology research
+& experiments", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    GV [label="Generalization
+& validation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PK [label="Packaging &
+dissemination", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PO [label="Technology portability
+& migration methods", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    LB [label="Tools-development
+sandboxes", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_KE { label="Knowledge Engineering"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    OM [label="Ontology engineering
+methods", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    SM [label="Shared semantic
+model registry", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PR [label="Practitioner research
+methods", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    SC [label="Specification &
+contract methods", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    OQ [label="Ontology quality
+& validation tooling", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_AI { label="AI & Agent Engineering"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    DA [label="Domain agent
+methods", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    MG [label="MCP tool generation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    AU [label="Automation &
+agent tooling", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_AR { label="Architecture & Standards"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    RA [label="Reference architectures
+& patterns", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    AD [label="Architecture decision
+practice (ADRs)", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TS [label="Technical standards", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    RF [label="Reusable frameworks
+& components", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    CO [label="Component sourcing
+(build or buy)", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_DL { label="Delivery Practices
+& Tooling"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    CI [label="CI/CD practices
+& pipeline tooling", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    OB [label="Reliability &
+observability practices", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    AC [label="API documentation
+& contract tooling", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_TD { label="Talent Development"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    OA [label="Onboarding &
+capability assessment", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    MS [label="Mentoring &
+skill growth", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    AP [label="Advancement &
+transfer pathways", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  }
+  subgraph cluster_teams { label="Other Durion teams"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#d7f3f0"; color="#158f83"; penwidth=2; margin=40;
+    PTM [label="Product Teams
+autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#121213", fontsize=26, penwidth=3, margin="0.5,0.6"];
+    BST [label="Business Support Team", fillcolor="#ffffff", color="#158f83", fontcolor="#121213", fontsize=26, penwidth=3, margin="0.5,0.6"];
+    MT [label="Management Team", fillcolor="#ffffff", color="#158f83", fontcolor="#121213", fontsize=26, penwidth=3, margin="0.5,0.6"];
+  }
+  TR -> PTM [label="innovations discovered locally", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=back];
+  PK -> PTM [label="packaged reusable assets", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  PO -> PTM [label="technology transfer support", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
+  OM -> PTM [label="ontology methods, coaching", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  PR -> PTM [label="practitioner research methods", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  SC -> PTM [label="specification & contract templates", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  OQ -> PTM [label="ontology validation tooling", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  DA -> PTM [label="domain agent methods", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  MG -> PTM [label="MCP generators", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  RA -> PTM [label="reference architectures", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  TS -> PTM [label="technical standards", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  RF -> PTM [label="frameworks, standard billing integration", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  SM -> PTM [label="shared model registry; originating team governs", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
+  CI -> PTM [label="pipeline tooling, CI checks", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  OB -> PTM [label="observability practices & tooling", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  AP -> PTM [label="members available for selection", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  AP -> BST [label="members available for selection", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
+  CO -> BST [label="billing requirements ⇄ standard billing service", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
+  TS -> BST [label="security policies", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
+  SM -> BST [label="data catalog, stewardship", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
+  AU -> BST [label="access requests", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
+  MS -> BST [label="coaching", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
+  PK -> BST [label="service catalog", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
+  PK -> MT [label="service agreements: research, tools, methods", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
+  TS -> MT [label="proposed ⇄ approved standards (Standards)", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
+  TR -> MT [label="technical priorities", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
+  AD -> MT [label="technical risk", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  OA -> MT [label="new hires placed", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
+  AP -> MT [label="advancement & transfer outcomes", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  { rank=same; TR GV PK PO LB OM SM PR SC OQ DA MG AU }
+  { rank=same; RA AD TS RF CO CI OB AC OA MS AP }
+  { rank=max; PTM BST MT }
+  subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;
+    lg [shape=plain, style="", fillcolor="#ffffff", label=<<table border="0" cellpadding="6" cellspacing="0"><tr><td align="left"><font color="#158f83" point-size="18">━━  Product Teams</font></td></tr><tr><td align="left"><font color="#6a4fa0" point-size="18">━━  Business Support Team</font></td></tr><tr><td align="left"><font color="#a06a1a" point-size="18">━━  Management Team</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Arrow points from provider to consumer; two heads = two-way</font></td></tr></table>>];
+  }
+}

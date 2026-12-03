@@ -1,0 +1,89 @@
+digraph G {
+  graph [rankdir=TB, splines=true, nodesep=1.1, ranksep=1.3, newrank=true, compound=true, pad=0.6, bgcolor="#ffffff", fontname="Helvetica", fontsize=34, labelloc=t, label="Technical Team domain map\n ", fontcolor="#1c2e48"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=20, margin="0.25,0.12", penwidth=2];
+  edge [fontname="Helvetica", fontsize=15, arrowsize=0.9, penwidth=1.8];
+  BSTN [label="Technical Team", fillcolor="#1c2e48", color="#1c2e48", fontcolor="#ffffff", fontsize=28];
+  subgraph cluster_EX { label="Experimentation & Innovation"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
+    TR [label="Technology research
+& experiments", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    GV [label="Generalization
+& validation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PK [label="Packaging &
+dissemination", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PO [label="Technology portability
+& migration methods", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    LB [label="Tools-development
+sandboxes", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_KE { label="Knowledge Engineering"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
+    OM [label="Ontology engineering
+methods", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    SM [label="Shared semantic
+model registry", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PR [label="Practitioner research
+methods", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    SC [label="Specification &
+contract methods", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    OQ [label="Ontology quality
+& validation tooling", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_AI { label="AI & Agent Engineering"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
+    DA [label="Domain agent
+methods", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    MG [label="MCP tool generation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    AU [label="Automation &
+agent tooling", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_AR { label="Architecture & Standards"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
+    RA [label="Reference architectures
+& patterns", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    AD [label="Architecture decision
+practice (ADRs)", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TS [label="Technical standards", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    RF [label="Reusable frameworks
+& components", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    CO [label="Component sourcing
+(build or buy)", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_DL { label="Delivery Practices
+& Tooling"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
+    CI [label="CI/CD practices
+& pipeline tooling", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    OB [label="Reliability &
+observability practices", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    AC [label="API documentation
+& contract tooling", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_TD { label="Talent Development"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
+    OA [label="Onboarding &
+capability assessment", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    MS [label="Mentoring &
+skill growth", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    AP [label="Advancement &
+transfer pathways", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  TR -> GV [style=invis];
+  GV -> PK [style=invis];
+  PK -> PO [style=invis];
+  PO -> LB [style=invis];
+  BSTN -> TR [lhead=cluster_EX, color="#2b4c78", penwidth=2, arrowhead=none];
+  OM -> SM [style=invis];
+  SM -> PR [style=invis];
+  PR -> SC [style=invis];
+  SC -> OQ [style=invis];
+  BSTN -> OM [lhead=cluster_KE, color="#2b4c78", penwidth=2, arrowhead=none];
+  DA -> MG [style=invis];
+  MG -> AU [style=invis];
+  BSTN -> DA [lhead=cluster_AI, color="#2b4c78", penwidth=2, arrowhead=none];
+  RA -> AD [style=invis];
+  AD -> TS [style=invis];
+  TS -> RF [style=invis];
+  RF -> CO [style=invis];
+  BSTN -> RA [lhead=cluster_AR, color="#2b4c78", penwidth=2, arrowhead=none];
+  CI -> OB [style=invis];
+  OB -> AC [style=invis];
+  BSTN -> CI [lhead=cluster_DL, color="#2b4c78", penwidth=2, arrowhead=none];
+  OA -> MS [style=invis];
+  MS -> AP [style=invis];
+  BSTN -> OA [lhead=cluster_TD, color="#2b4c78", penwidth=2, arrowhead=none];
+}

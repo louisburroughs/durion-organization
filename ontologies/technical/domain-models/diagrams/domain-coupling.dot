@@ -1,0 +1,26 @@
+digraph G {
+  graph [rankdir=LR, splines=true, nodesep=0.45, ranksep=2.2, newrank=true, compound=true, pad=0.6, bgcolor="#ffffff", fontname="Helvetica", fontsize=34, labelloc=t, label="Technical Team: domain coupling\n ", fontcolor="#1c2e48"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=20, margin="0.25,0.12", penwidth=2];
+  edge [fontname="Helvetica", fontsize=15, arrowsize=0.9, penwidth=1.8];
+  EX [label="Experimentation & Innovation", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
+  KE [label="Knowledge Engineering", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
+  AI [label="AI & Agent Engineering", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
+  AR [label="Architecture & Standards", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
+  DL [label="Delivery Practices
+& Tooling", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
+  TD [label="Talent Development", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
+  PTM [label="Product Teams", fillcolor="#d7f3f0", color="#158f83", fontcolor="#121213", fontsize=24, penwidth=3];
+  GOVN [label="Management Team\n(approves standards)", fillcolor="#fbf3e4", color="#a06a1a", fontcolor="#121213", fontsize=22];
+  PTM -> EX [label="local innovations\nACL: generalize into reusable assets", color="#158f83", fontcolor="#158f83", penwidth=2.4];
+  EX -> PTM [label="open host: packaged assets\nadoption by demonstrated value", color="#158f83", fontcolor="#158f83", penwidth=2.4];
+  KE -> AI [label="partnership:\nagents apply KE methods", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4, dir=both];
+  KE -> DL [label="customer-supplier:\nontology checks, contracts", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4];
+  AI -> DL [label="customer-supplier:\nMCP generation in pipelines", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4];
+  AR -> DL [label="customer-supplier:\nstandards checks", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4];
+  EX -> AR [label="packaged components", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4];
+  TD -> EX [label="partnership:\nlearning through experiments", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4, dir=both];
+  AR -> GOVN [label="proposed standards", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.4];
+  GOVN -> PTM [label="conformist: only approved\nstandards are binding", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.4, style=dashed];
+  KE -> PTM [label="open host: methods,\ntemplates, coaching", color="#158f83", fontcolor="#158f83", penwidth=2.4];
+  DL -> PTM [label="open host: tooling\nteams run it themselves", color="#158f83", fontcolor="#158f83", penwidth=2.4];
+}

@@ -12,6 +12,8 @@ payment providers", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
     IPO [label="Patent & trademark
 offices", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
     CUST [label="Customers", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
+    BPRV [label="Billing service
+provider", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
     REC [label="Recruiting partners
 & agencies", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
     CAND [label="Candidates", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
@@ -101,6 +103,7 @@ access management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   BANK -> PX [label="payments, statements", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   BANK -> BC [label="receipts, statements", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   CUST -> BC [label="invoices, payments", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  BPRV -> BC [label="invoicing, card payments, sales tax", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   TRN -> MM [label="external programmes", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   LAW -> CS [label="specialist drafting", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   LAW -> RA [label="specialist advice", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
@@ -115,7 +118,7 @@ access management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   VEN -> VM [label="performance, renewals", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   DPA -> PV [label="notifications, inquiries", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   SEC -> SO [label="monitoring, incident response", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
-  { rank=min; ACC TAXA BANK LAW IPO CUST REC CAND TRN MED VEN DPA SEC }
+  { rank=min; ACC TAXA BANK LAW IPO CUST BPRV REC CAND TRN MED VEN DPA SEC }
   { rank=same; SC IC BC TA PE FA PX TX CS RA IP TC MD CF TF }
   { rank=same; PT SS RP MM AN SP VM DG PV RM SR SO AM }
   subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;
