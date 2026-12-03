@@ -20,11 +20,11 @@ One rule separates it from the Business Support Team: **activities for the corpo
 ### Human Resources
 The Management Team owns employment, payroll and benefits. Hiring decisions stay with the teams, and Business Support equips them. Personal data stays inside this domain.
 
-The hiring and pay model: the Management Team determines the roles and their base pay and publishes them on the company intranet. Every role has a known, published pay rate, based on the South Carolina (US) market and adjusted yearly for inflation. Team members can add to their earnings through profit sharing, both team and corporate. The same hiring and pay model applies in other countries.
+The hiring and pay model: the Management Team determines the roles and their base pay and publishes them on the company intranet. Every role has a known, published pay rate, based on the South Carolina (US) market and adjusted yearly for inflation. Team members can add to their earnings through profit sharing, both team and corporate. The same hiring and pay model applies in other countries, but the South Carolina rates do not carry over: there, base pay is based on the market of Durion's corporate headquarters in that country or region.
 
 | Subdomain | Responsibility |
 | --- | --- |
-| Talent acquisition | The hiring procedures and the role and pay frameworks that teams hire within: determining the roles and their base pay rates (based on the South Carolina, US, market) and publishing them on the company intranet. Also taking on the people a team has selected, and placing new hires and developing employees in the Technical Team |
+| Talent acquisition | The hiring procedures and the role and pay frameworks that teams hire within: determining the roles and their base pay rates (based on the South Carolina market in the US, and on the market of the corporate headquarters in each other country or region) and publishing them on the company intranet. Also taking on the people a team has selected, and placing new hires and developing employees in the Technical Team |
 | Talent retention | Keeping people: pay and reward decisions within the published pay rates, including the yearly inflation adjustment, informed by engagement signals and by the Technical Team's advancement and transfer outcomes |
 | Organizational well-being | Benefits and well-being programmes, and aggregate people-risk signals for enterprise risk (never individual data) |
 | Payroll & benefits | Payroll and benefits administration, including paying the bonuses teams allocate from their profit participation |
@@ -102,6 +102,7 @@ How the Management Team runs itself. The same TMLU framework applies to every te
 | How are roles and base pay set? | The **Management Team** determines the roles and their base pay and publishes them on the company intranet (**Talent acquisition** keeps the role and pay frameworks). Every role has a known, published pay rate based on the **South Carolina (US) market**, adjusted yearly for inflation. South Carolina is the pay benchmark; it does not say where people work. |
 | How can team members earn more than base pay? | Through **profit sharing, team and corporate**. Base pay stays the published rate for the role. |
 | Does the hiring and pay model change by country? | No. Durion uses the **same hiring and pay model in other countries**. |
+| Do the South Carolina rates carry over to other countries? | **No.** In another country or region, base pay is based on the market of Durion's **corporate headquarters in that country or region**. The South Carolina benchmark is for the US only. |
 
 ## Responsibilities confirmed in review
 
@@ -126,7 +127,6 @@ How the Management Team runs itself. The same TMLU framework applies to every te
 3. Which Management subdomain uses Business Support's analytics methods. The context map places it in Strategy until decided.
 4. Whether there are pay adjustment bands for employees in high-wage areas of the US (to be decided).
 5. What corporate profit sharing covers and who takes part. The operating model gives each transverse team a percentage of total company profits, and this map gives the Management Team no profit share; neither says whether Product Team or Management Team members share in corporate profits.
-6. How the South Carolina-based rates carry over to other countries (currency, local market and local inflation), given that the same model applies there.
 
 ## Connections and coupling
 
