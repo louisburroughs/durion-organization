@@ -17,19 +17,16 @@ These rules come from decisions made for this repository's own agents (December 
 | **Domain agent** | Allowed, but only to answer the question put to it and only inside its own domain. Invented material is labelled as a **proposal**, kept apart from facts, with what it builds on and what must be decided to adopt it. |
 | **Support agents, skills, tooling and general sessions** | Not allowed. They work only from the ontology and cited sources. A gap is reported as an open question, or a design question is passed to the domain agent that owns it. |
 
-Nobody invents facts, figures, laws, citations, quotations or decisions. A proposal becomes knowledge only when a person decides it, as the next section says, and it is recorded in the catalog or as a decision ([guide 3](03-knowledge-authority.md)). This puts rule 6 into practice: a plausible AI-generated rule is never treated as an established fact.
+Nobody invents facts, figures, laws, citations, quotations or decisions. A proposal becomes knowledge only when a steward approves it, and it is recorded in the catalog or as a decision ([guide 3](03-knowledge-authority.md)). This puts rule 6 into practice: a plausible AI-generated rule is never treated as an established fact.
 
 ## Who decides
 
-A domain agent usually knows more about its domain than the Product Team, so it is the **final authority in the sense of the last expert word**: it makes the recommendation the team decides on. It never has the last word on its own. For each recommendation, a person chooses one of three outcomes ([guide 8, step 13](08-how-to-build.md#step-13-scope-the-domain-agents)):
+For most domains, the domain agent is the foremost expert. A human steward still makes the decisions:
 
-| Outcome | Who | Result |
-| --- | --- | --- |
-| **Accept** | The domain's steward, or whoever the team's decision rights name | Recorded as accepted and human-reviewed |
-| **Reject** | The same | Stays a proposal or is retired; the reason is recorded |
-| **Defer for the session** | Any team member | Recorded as accepted under delegation, with who deferred and in which session. It is not human-reviewed until a steward verifies it, and it comes back for review. |
+- **While a document or specification is being written,** the agent asks the steward to choose whenever a decision is needed. It gives a short set of options and says which one it recommends and why.
+- **When a document is approved,** the steward decides. The steward may approve a large batch of documents at once.
 
-A deferral can't cover external constraints, new invariants, anything that changes permissions, security, privacy or the flow of money, anything hard to reverse, or anything that contradicts human-reviewed knowledge. Those always need a person to accept or reject them. The person who defers stays accountable for what the agent decides.
+Documents go through several rounds of review, so a first version doesn't need to be perfect. Approve what is good enough and improve it in the next round ([guide 8, step 13](08-how-to-build.md#step-13-scope-the-domain-agents)).
 
 ## Agents on the same topic cross-reference each other
 
@@ -64,6 +61,6 @@ Domain agents answer under the same headings, so answers can be compared across 
 2. From the ontology (with paths)
 3. From research (cited, with jurisdiction)
 4. Related agents consulted
-5. Proposals (only when design was asked for), each with its sources, the options rejected and the agent's confidence
+5. Proposals (only when design was asked for), as options with a recommendation
 6. Cross-team conflicts
 7. Open questions and knock-on effects
