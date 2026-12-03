@@ -5,7 +5,7 @@ AI agents: start with [`CLAUDE.md`](CLAUDE.md). Domain agents, skills and the re
 
 ## Product ontology guidelines
 
-The rules every Durion product ontology follows are in [`guidelines/product-ontology/`](guidelines/product-ontology/README.md): structure, building lifecycle, knowledge authority, practitioner research, contracts and MCP tools, quality, and domain agents.
+The rules every Durion product ontology follows are in [`guidelines/product-ontology/`](guidelines/product-ontology/README.md): structure, building lifecycle, knowledge authority, practitioner research, contracts and MCP tools, quality, and domain agents, with a step-by-step guide to building one.
 
 ## Ontologies
 
