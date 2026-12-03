@@ -40,6 +40,8 @@ Words like *must* and *should* are used in their ordinary sense: *must* for esta
 | [4. Practitioner research](04-practitioner-research.md) | AI-assisted interviews and observation, and their safeguards |
 | [5. Contracts and MCP tools](05-contracts-and-tools.md) | Capability and cross-domain contracts, API documentation, `permissions.yaml`, and keeping the MCP catalog in sync |
 | [6. Quality and safeguards](06-quality.md) | Provenance, coverage, freshness, consistency and the checks to run |
+| [7. How to build a product ontology](07-how-to-build.md) | A step-by-step guide, from naming the ontology to change control, writing it as an Open Knowledge Format (OKF) v0.3 bundle |
+| [Appendix: durion reference map](appendix-durion-reference-map.md) | What reverse engineering the Positivity workspace found: where its artifacts would go, what to keep and what to avoid |
 
 ## The rules on one page
 
