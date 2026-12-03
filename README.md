@@ -5,7 +5,7 @@ AI agents: start with [`CLAUDE.md`](CLAUDE.md). Domain agents, skills and the re
 
 ## Product ontology guidelines
 
-The rules every Durion product ontology follows are in [`guidelines/product-ontology/`](guidelines/product-ontology/README.md): structure, building lifecycle, knowledge authority, practitioner research, contracts and MCP tools, and quality.
+The rules every Durion product ontology follows are in [`guidelines/product-ontology/`](guidelines/product-ontology/README.md): structure, building lifecycle, knowledge authority, practitioner research, contracts and MCP tools, quality, and domain agents.
 
 ## Ontologies
 
@@ -25,7 +25,7 @@ The poster is printed at 27 × 40 in. There are two versions.
 
 | Version | What it is | Files |
 | --- | --- | --- |
-| **v2: vector (current)** | Rebuilt in the Durion Positivity design system with the official Durion Support Services logo. All text and shapes are vector, so it prints sharply at full size. | [Print PDF](poster/v2-vector/durion-organization-ontology-v2-27x40.pdf) · [PNG preview](poster/v2-vector/durion-organization-ontology-v2.png) · [HTML source](poster/v2-vector/source/poster.html) |
+| **v2: vector (current)** | Rebuilt in the Durion Positivity design system with the official Durion Support Services logo. All text and shapes are vector, so it prints sharply at full size. Updated in December 2026 to match the agreed domain maps: the team responsibilities, the Product Team's seven domains, and each team's role. | [Print PDF](poster/v2-vector/durion-organization-ontology-v2-27x40.pdf) · [PNG preview](poster/v2-vector/durion-organization-ontology-v2.png) · [HTML source](poster/v2-vector/source/poster.html) |
 | v1: original | The first version, a single raster image placed in a PDF. Kept for reference. | [PDF](poster/v1-original/durion-organization-ontology-v1-27x40.pdf) · [PNG](poster/v1-original/durion-organization-ontology-v1.png) |
 
 ### Editing v2

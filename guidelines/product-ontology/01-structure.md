@@ -44,6 +44,7 @@ A product ontology should use the same layers as the team ontologies in this rep
     decisions/              DDRs (business decisions)
   contracts/                capability and cross-domain contracts
   tools/                    OpenAPI.yaml, permissions.yaml, generated MCP catalog
+  agents/                   one domain agent per domain (generated), topic registry, research sources (guide 7)
 adr/                        architecture decisions, linked from the catalog
 ```
 
