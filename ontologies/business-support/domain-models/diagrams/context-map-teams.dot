@@ -6,10 +6,12 @@ digraph G {
   subgraph cluster_SV { label="Service Management"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
     SC [label="Service catalog
 & service levels", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
-    IC [label="Internal charging
-& service accounts", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    IC [label="Service usage
+& demand reporting", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   subgraph cluster_FN { label="Finance"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    BC [label="Billing, collections
+& revenue reporting", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     TA [label="Team accounting
 & financial reporting", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     PE [label="Product economics &
@@ -45,6 +47,13 @@ screening support", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     RP [label="Recruiting partner
 sourcing", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
+  subgraph cluster_MA { label="Marketing & Analytics
+Enablement"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    MM [label="Marketing methods
+& training", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    AN [label="Business analytics
+methods & training", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
   subgraph cluster_PR { label="Procurement & Vendors"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
     SP [label="Sourcing
 & purchasing", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
@@ -72,8 +81,11 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
     MT [label="Management Team", fillcolor="#ffffff", color="#158f83", fontcolor="#121213", fontsize=26, penwidth=3, margin="0.5,0.6"];
   }
   SC -> PTM [label="service catalog, service levels", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
-  IC -> PTM [label="service statements", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
-  TA -> PTM [label="team books, billing & revenue data", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
+  IC -> PTM [label="usage reports", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  BC -> PTM [label="prices, subscriptions, sales", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=back];
+  MM -> PTM [label="marketing methods, training", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  AN -> PTM [label="analytics methods, training", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  TA -> PTM [label="team books", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
   PE -> PTM [label="team P&L, profit participation", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
   FA -> PTM [label="funding, phasing, pricing options", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
   CS -> PTM [label="contract drafts for deals", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
@@ -98,15 +110,18 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   TA -> MT [label="financial statements & actuals", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   PE -> MT [label="profit rules ⇄ allocations", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   CF -> MT [label="escalated deadlocks", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
-  CS -> MT [label="contracts for signature", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  CS -> MT [label="contracts above delegated limits", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  TA -> MT [label="payroll costs by team", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
+  MM -> MT [label="marketing methods, training", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  AN -> MT [label="analytics methods, training", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   IP -> MT [label="IP assignments for approval", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   RA -> MT [label="obligations", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   PT -> MT [label="role & pay frameworks", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   TF -> MT [label="TMLU procedures", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   SR -> MT [label="security risk", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   PV -> MT [label="privacy obligations", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
-  { rank=same; SC IC TA PE FA PX TX CS RA IP TC MD CF TF }
-  { rank=same; PT SS RP SP VM DG PV RM SR SO AM }
+  { rank=same; SC IC BC TA PE FA PX TX CS RA IP TC MD CF TF }
+  { rank=same; PT SS RP MM AN SP VM DG PV RM SR SO AM }
   { rank=max; PTM TT MT }
   subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;
     lg [shape=plain, style="", fillcolor="#ffffff", label=<<table border="0" cellpadding="6" cellspacing="0"><tr><td align="left"><font color="#158f83" point-size="18">━━  Product Teams</font></td></tr><tr><td align="left"><font color="#6a4fa0" point-size="18">━━  Technical Team</font></td></tr><tr><td align="left"><font color="#a06a1a" point-size="18">━━  Management Team</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Arrow points from provider to consumer; two heads = two-way</font></td></tr></table>>];

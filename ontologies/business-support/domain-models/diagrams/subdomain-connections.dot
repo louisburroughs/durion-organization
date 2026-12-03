@@ -5,10 +5,12 @@ digraph G {
   subgraph cluster_SV { label="Service Management"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
     SC [label="Service catalog
 & service levels", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
-    IC [label="Internal charging
-& service accounts", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    IC [label="Service usage
+& demand reporting", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   subgraph cluster_FN { label="Finance"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    BC [label="Billing, collections
+& revenue reporting", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     TA [label="Team accounting
 & financial reporting", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     PE [label="Product economics &
@@ -44,6 +46,13 @@ screening support", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     RP [label="Recruiting partner
 sourcing", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
+  subgraph cluster_MA { label="Marketing & Analytics
+Enablement"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    MM [label="Marketing methods
+& training", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    AN [label="Business analytics
+methods & training", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
   subgraph cluster_PR { label="Procurement & Vendors"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
     SP [label="Sourcing
 & purchasing", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
@@ -64,7 +73,8 @@ data protection", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
 access management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   SC -> IC [label="service usage", color="#2b4c78", fontcolor="#1c2e48"];
-  IC -> TA [label="service charges", color="#2b4c78", fontcolor="#1c2e48"];
+  IC -> SC [label="demand for capacity planning", color="#2b4c78", fontcolor="#1c2e48"];
+  BC -> TA [label="revenue by team", color="#2b4c78", fontcolor="#1c2e48"];
   SC -> TC [label="coaching and mediation services", color="#2b4c78", fontcolor="#1c2e48"];
   TA -> PE [label="ledger actuals per team", color="#2b4c78", fontcolor="#1c2e48"];
   TA -> FA [label="actuals vs budget", color="#2b4c78", fontcolor="#1c2e48"];
@@ -80,6 +90,8 @@ access management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   PT -> TC [label="people-practice coaching", color="#2b4c78", fontcolor="#1c2e48", dir=both];
   TF -> RM [label="TMLU records (restricted)", color="#2b4c78", fontcolor="#1c2e48"];
   PT -> SS [label="screening guides", color="#2b4c78", fontcolor="#1c2e48"];
+  AN -> TA [label="reporting standards", color="#2b4c78", fontcolor="#1c2e48"];
+  PT -> MM [label="training approach", color="#2b4c78", fontcolor="#1c2e48", dir=both];
   RP -> SP [label="partner requirements", color="#2b4c78", fontcolor="#1c2e48"];
   FA -> SP [label="approved spend", color="#2b4c78", fontcolor="#1c2e48"];
   SP -> PX [label="purchase orders", color="#2b4c78", fontcolor="#1c2e48"];

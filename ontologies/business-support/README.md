@@ -4,7 +4,7 @@
 
 ## Responsibilities
 
-> **Scope under revision.** The table below comes from the poster. The draft [domain map](domain-models/domain-map.md) narrows and restructures it: marketing services & brand and business analytics & reporting are removed, and coaching & mediation and service management are added. The graph nodes will be updated once the domain map is agreed.
+> **Scope under revision.** The table below comes from the poster. The draft [domain map](domain-models/domain-map.md) restructures it: marketing and business analytics become methods and training only (teams produce their own), and service management, central billing and collection, and coaching & mediation are added. The graph nodes will be updated once the domain map is agreed.
 
 | Area | Graph node |
 | --- | --- |

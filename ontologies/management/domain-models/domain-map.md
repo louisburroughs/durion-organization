@@ -6,9 +6,9 @@ owner: TBD
 
 # Management Team domain map
 
-The Management Team's 13 subdomains, grouped into five domains.
+The Management Team's 14 subdomains, grouped into five domains.
 
-<a href="diagrams/domain-map.svg"><img src="diagrams/domain-map.svg" alt="Management Team domain map: 13 subdomains grouped into five domains" width="100%"></a>
+<a href="diagrams/domain-map.svg"><img src="diagrams/domain-map.svg" alt="Management Team domain map: 14 subdomains grouped into five domains" width="100%"></a>
 
 ## Domains and subdomains
 
@@ -17,6 +17,7 @@ The Management Team's 13 subdomains, grouped into five domains.
 | **Human Resources** | Talent acquisition | Talent & organizational health |
 | | Talent retention | Talent & organizational health |
 | | Organizational well-being | Talent & organizational health |
+| | Payroll & benefits | Talent & organizational health |
 | **Strategy & Governance** | Strategy | Strategy & governance |
 | | Governance | Strategy & governance |
 | | Product portfolio management | Portfolio & capital planning |

@@ -27,6 +27,9 @@ relations", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     TR [label="Talent retention", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     OW [label="Organizational
 well-being", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PB [label="Payroll &
+benefits", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    OW -> PB [style=invis];
     TA -> TR [style=invis];
     TR -> OW [style=invis];
   }

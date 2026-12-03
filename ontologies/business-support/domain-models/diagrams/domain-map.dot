@@ -6,10 +6,12 @@ digraph G {
   subgraph cluster_SV { label="Service Management"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
     SC [label="Service catalog
 & service levels", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
-    IC [label="Internal charging
-& service accounts", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    IC [label="Service usage
+& demand reporting", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   subgraph cluster_FN { label="Finance"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
+    BC [label="Billing, collections
+& revenue reporting", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     TA [label="Team accounting
 & financial reporting", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     PE [label="Product economics &
@@ -45,6 +47,13 @@ screening support", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     RP [label="Recruiting partner
 sourcing", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
+  subgraph cluster_MA { label="Marketing & Analytics
+Enablement"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
+    MM [label="Marketing methods
+& training", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    AN [label="Business analytics
+methods & training", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
   subgraph cluster_PR { label="Procurement & Vendors"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
     SP [label="Sourcing
 & purchasing", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
@@ -66,11 +75,12 @@ access management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   SC -> IC [style=invis];
   BSTN -> SC [lhead=cluster_SV, color="#2b4c78", penwidth=2, arrowhead=none];
+  BC -> TA [style=invis];
   TA -> PE [style=invis];
   PE -> FA [style=invis];
   FA -> PX [style=invis];
   PX -> TX [style=invis];
-  BSTN -> TA [lhead=cluster_FN, color="#2b4c78", penwidth=2, arrowhead=none];
+  BSTN -> BC [lhead=cluster_FN, color="#2b4c78", penwidth=2, arrowhead=none];
   CS -> RA [style=invis];
   RA -> IP [style=invis];
   BSTN -> CS [lhead=cluster_LG, color="#2b4c78", penwidth=2, arrowhead=none];
@@ -81,6 +91,8 @@ access management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   PT -> SS [style=invis];
   SS -> RP [style=invis];
   BSTN -> PT [lhead=cluster_PN, color="#2b4c78", penwidth=2, arrowhead=none];
+  MM -> AN [style=invis];
+  BSTN -> MM [lhead=cluster_MA, color="#2b4c78", penwidth=2, arrowhead=none];
   SP -> VM [style=invis];
   BSTN -> SP [lhead=cluster_PR, color="#2b4c78", penwidth=2, arrowhead=none];
   DG -> PV [style=invis];

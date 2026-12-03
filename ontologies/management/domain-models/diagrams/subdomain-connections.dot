@@ -20,6 +20,8 @@ relations", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     TR [label="Talent retention", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     OW [label="Organizational
 well-being", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PB [label="Payroll &
+benefits", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   subgraph cluster_RC { label="Risk & Compliance"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
     ER [label="Enterprise risk", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
@@ -54,5 +56,7 @@ control status", color="#2b4c78", fontcolor="#1c2e48", dir=both];
   GV -> SD [label="approves standards", color="#2b4c78", fontcolor="#1c2e48"];
   SD -> SSM [label="service standards", color="#2b4c78", fontcolor="#1c2e48"];
   CO -> TA [label="employment rules", color="#2b4c78", fontcolor="#1c2e48"];
+  TR -> PB [label="pay & reward decisions", color="#2b4c78", fontcolor="#1c2e48"];
+  CO -> PB [label="payroll tax & employment rules", color="#2b4c78", fontcolor="#1c2e48"];
   CO -> NIR [label="offering rules", color="#2b4c78", fontcolor="#1c2e48"];
 }

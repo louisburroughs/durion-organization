@@ -1,6 +1,6 @@
 # Business Support Team: domain models
 
-**Start here:** [`domain-map.md`](domain-map.md) sets out the team's 25 subdomains in seven domains, and [`context-map.md`](context-map.md) shows how they connect, where anti-corruption layers sit, and the interfaces with external parties and the other Durion teams.
+**Start here:** [`domain-map.md`](domain-map.md) sets out the team's 28 subdomains in eight domains, and [`context-map.md`](context-map.md) shows how they connect, where anti-corruption layers sit, and the interfaces with external parties and the other Durion teams.
 
 One Markdown file per area, named after its slug (for example `finance-accounting-and-operations.md`). Start from [`../../_templates/domain-model.md`](../../_templates/domain-model.md).
 

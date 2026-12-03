@@ -14,7 +14,7 @@ How the Management Team's subdomains depend on each other, how each pair of doma
 
 Arrows point from the subdomain that provides something (upstream) to the one that relies on it (downstream). A two-headed arrow is a two-way partnership.
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Management Team subdomain connections: 23 links between the 13 subdomains across five domains" width="100%"></a>
+<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Management Team subdomain connections: 25 links between the 14 subdomains across five domains" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -43,6 +43,8 @@ Click the diagram to open it full size.
 | Governance | Standards | Approval of standards | Standards carry governance authority |
 | Standards | Shared services management | Service standards | Shared services are run to the standards |
 | Compliance | Talent acquisition | Employment rules | Hiring must be lawful |
+| Talent retention | Payroll & benefits | Pay and reward decisions | Payroll pays what retention decides |
+| Compliance | Payroll & benefits | Payroll tax and employment rules | Pay must be lawful |
 | Compliance | New investor relations | Securities and offering rules | Raising capital is regulated |
 
 ## 2. Domain integration: tight coupling or anti-corruption layer
@@ -112,6 +114,8 @@ Every external interface goes through an anti-corruption layer. Outside models (
 | Recruiters & candidates | Talent acquisition | Sourcing, interviews, offers | Two-way |
 | Benefits & wellness providers | Organizational well-being | Benefits and well-being programmes | Two-way |
 | Benefits & wellness providers | Talent retention | Rewards | Two-way |
+| Benefits & wellness providers | Payroll & benefits | Benefit plans, enrolment | Two-way |
+| Banks & lenders | Payroll & benefits | Payroll payments | Two-way |
 | Standards & certification bodies | Standards | Certifications, audits | Two-way |
 
 ### Other Durion teams
@@ -127,6 +131,7 @@ The Management Team publishes stable services and messages for the other teams. 
 | Business Support Team | Shared services management | Service agreements | Two-way |
 | Business Support Team | Capital planning | Financial actuals | Into the Management Team |
 | Business Support Team | Existing investor relations | Financial statements | Into the Management Team |
+| Business Support Team | Payroll & benefits | Payroll costs by team, for the books | Out to the team |
 | Business Support Team | Talent acquisition | Role and pay frameworks out; people-practice training, candidate screening and recruiting-partner support back. Hiring decisions stay with the Product Teams. | Two-way |
 | Business Support Team | Compliance | Legal and privacy obligations | Two-way |
 | Technical Team | Shared services management | Platform service agreements | Two-way |

@@ -9,28 +9,29 @@ sources: [mgmt:rag/organizational-operating-model]
 
 ## Purpose
 
-Durion's Product Teams are meant to approximate **autonomous enterprises**: each runs its own product end to end, bills its own customers, keeps its own profit-and-loss view and makes its own operational and commercial decisions. The Business Support Team is the shared back office those enterprises draw on. It brings finance, legal support, coaching and mediation, people enablement, procurement, and data management and security together as **services that Product Teams consume as customers**.
+Durion's Product Teams are meant to approximate **autonomous enterprises**: each runs its own product end to end, bills its own customers, keeps its own profit-and-loss view and makes its own operational and commercial decisions. The Business Support Team is the shared back office those enterprises draw on. It brings finance (including central billing and collection), legal support, coaching and mediation, people enablement, marketing and analytics methods, procurement, and data management and security together as **services that Product Teams consume as customers**.
 
 Its stance comes from the operating model: help teams achieve their objectives in financially sound and legally compliant ways, *not* restrict or review them by default. "If a path is blocked, help find a viable path forward. Do not simply say no." Enablers explain non-negotiable constraints and help teams meet them, but they do not gain routine veto authority by providing expertise.
 
-<a href="diagrams/domain-map.svg"><img src="diagrams/domain-map.svg" alt="Business Support Team domain map: 25 subdomains grouped into seven domains" width="100%"></a>
+<a href="diagrams/domain-map.svg"><img src="diagrams/domain-map.svg" alt="Business Support Team domain map: 28 subdomains grouped into eight domains" width="100%"></a>
 
 ## Domains and subdomains
 
 ### Service Management
-How Product Teams find, request and pay for Business Support services. This is what lets Product Teams act as customers rather than reports.
+How Product Teams find and request Business Support services. This is what lets Product Teams act as customers rather than reports. Business Support is funded by an agreed percentage of total company profits, so teams are **not charged** for services.
 
 | Subdomain | Responsibility |
 | --- | --- |
-| Service catalog & service levels | The published list of services, how to request them, and the service levels teams can expect |
-| Internal charging & service accounts | What each team uses and is charged for, on transparent and consistent terms |
+| Service catalog & service levels | The published list of services, how to request them, the service levels teams can expect, and the limits within which a team may buy a service from outside instead |
+| Service usage & demand reporting | What each team uses, reported transparently, to plan Business Support's capacity (not to charge teams) |
 
 ### Finance
-Each Product Team's books and economics, plus the company-wide financial obligations.
+Each Product Team's books and economics, central billing and collection, and the company-wide financial obligations.
 
 | Subdomain | Responsibility |
 | --- | --- |
-| Team accounting & financial reporting | Per-team books and the consolidated ledger, the period close, and the financial statements and actuals sent to the Management Team. Product Teams bill their own customers; Finance records the results. |
+| Billing, collections & revenue reporting | Automated billing from each team's prices and subscriptions; collecting all revenue centrally; reporting revenue by team. Product Teams own pricing (within limits) and their customer relationships. |
+| Team accounting & financial reporting | Per-team books and the consolidated ledger, including payroll costs reported by the Management Team; the period close; and the financial statements and actuals sent to the Management Team |
 | Product economics & profit participation | Product-level P&L with consistent cost allocation; calculating each team's profit participation under rules set by the Management Team |
 | Budgeting & financial advisory | Operating budgets and, in the enablement spirit, finding funding, phasing, pricing or cost alternatives when a plan doesn't fit |
 | Payables & expense management | Paying suppliers and handling expenses |
@@ -41,7 +42,7 @@ Helps teams design compliant paths. External contracts are signed, and IP assign
 
 | Subdomain | Responsibility |
 | --- | --- |
-| Contract support | Drafting and negotiating customer, partner and vendor contracts, ready for Management Team signature |
+| Contract support | Drafting and negotiating customer, partner and vendor contracts. Contracts within delegated limits are signed under that authority; those above go to the Management Team for signature. |
 | Regulatory & compliance advisory | Explaining legal constraints and designing compliant alternatives with teams |
 | Intellectual property support | Recording IP and preparing assignments and registrations for Management Team approval |
 
@@ -63,6 +64,14 @@ People decisions stay with the Product Teams and the Management Team. Business S
 | People-practice training & materials | Training and materials on hiring, interviewing, onboarding and feedback, aligned with the Management Team's role and pay frameworks |
 | Candidate screening support | Preliminary filtering of candidates at a team's request; the team makes the hiring decision |
 | Recruiting partner sourcing | Finding and helping to engage outside recruiting partners |
+
+### Marketing & Analytics Enablement
+Business Support supplies the methods and the training. Product Teams, and the Management Team, produce their own marketing and their own analytics.
+
+| Subdomain | Responsibility |
+| --- | --- |
+| Marketing methods & training | Shared marketing methods, templates and training that teams use to run their own marketing |
+| Business analytics methods & training | Shared analytics methods, reporting standards and training that teams use to produce their own analysis |
 
 ### Procurement & Vendors
 
@@ -88,24 +97,24 @@ Company-wide data and security, for every team including the Technical Team.
 | Area | Decision |
 | --- | --- |
 | Finance, legal, coaching, mediation | In scope (from the operating model) |
-| People enablement | In scope, limited to training, materials, preliminary screening and finding recruiting partners. Hiring stays with Product Teams; role and pay frameworks and terminations stay with the Management Team. |
+| Billing and collection | Billing is automated. All revenue is reported and collected centrally by Finance. Product Teams set prices within limits and own their customers. |
+| People enablement | In scope, limited to training, materials, preliminary screening and finding recruiting partners. Hiring stays with Product Teams. |
+| Payroll and benefits | **Management Team**, not Business Support. Finance receives payroll costs by team for the books. |
+| Marketing and business analytics | Business Support provides **methods and training** only. Product Teams and the Management Team produce their own marketing and analytics. |
 | Procurement & vendor relations | In scope |
 | Data management & security | In scope, all of it. The Technical Team's poster entry "Security, identity & compliance" moves here. |
-| Customer billing, collections and subscription revenue | Stays with each Product Team. Finance records the results. |
-| Marketing services & brand, business analytics & reporting | **Removed** from Business Support (they were on the poster). Where they belong is an open question below. |
+| Funding | An agreed percentage of total company profits. No charges to teams. |
+| Buying services from outside | Allowed, within limits. |
+| Contract signature | Delegated authority within limits; above the limits, Management Team signature. |
 
-## Open questions and gaps
+## Open questions
 
-1. **Payroll and benefits administration.** People matters stay with the Product Teams and the Management Team, but someone has to run payroll and administer benefits. Is that Finance (as a payment), the Management Team, or an outside provider that Procurement sources?
-2. **Treasury and cash management.** Day-to-day cash, bank accounts and payment runs: Business Support Finance, or the Management Team's capital planning?
-3. **Billing data standard.** Each Product Team bills its own customers. Finance needs a common minimum set of revenue data from every team to keep comparable books. Who defines it, and can teams choose their own billing tools?
-4. **Buying services outside.** If Product Teams are autonomous enterprises, may they buy a service (for example legal or coaching) from outside instead of from Business Support? If so, under what limits?
-5. **Charging model.** Is Business Support funded only by its agreed percentage of total profits, or does it also charge teams for services? (Internal charging is modelled so usage is visible either way.)
-6. **Contract signature thresholds.** All external contracts go to the Management Team for signature. Should low-value or standard vendor contracts have a delegated threshold?
-7. **Confidentiality on escalation.** When mediation fails and an issue goes to the Management Team, what may be shared from coaching and mediation?
-8. **TMLU record custody.** The operating model says to keep individual TMLUs in an access-controlled repository. This model assumes Business Support's records management holds it. Confirm.
-9. **Removed poster areas.** Marketing services & brand and business analytics & reporting need a home (Product Teams, Management Team or nowhere). The poster and the Business Support knowledge graph still list them.
-10. **Insurance.** Is buying insurance Procurement's job, or the Management Team's enterprise risk?
+1. **The limits.** Who sets, and where are recorded, the limits for buying services outside, for delegated contract signature and for team pricing? (Likely the Management Team's governance, recorded in the knowledge catalog.)
+2. **Who owns the billing automation?** Finance runs billing and collection; is the billing platform built and run by the Technical Team, a Product Team (Positivity?) or an outside provider?
+3. **Treasury and cash management.** Day-to-day cash, bank accounts and payment runs: Business Support Finance, or the Management Team's capital planning?
+4. **Confidentiality on escalation.** When mediation fails and an issue goes to the Management Team, what may be shared from coaching and mediation?
+5. **TMLU record custody.** This model assumes Business Support's records management holds the access-controlled TMLU repository. Confirm.
+6. **Insurance.** Is buying insurance Procurement's job, or the Management Team's enterprise risk?
 
 ## Connections and coupling
 
