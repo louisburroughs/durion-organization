@@ -1,0 +1,29 @@
+# 2. Building lifecycle
+
+A domain-first, iterative knowledge-engineering lifecycle. *(Established)*
+
+**The steps describe a discovery sequence, not a waterfall.** The glossary, graph, specifications, research and rules evolve together as the product matures.
+
+| Step | What to do | Output |
+| --- | --- | --- |
+| **1. Strategic domain modeling** | Define the business scope. Distinguish **core** differentiators from **supporting** and **generic** domains. In Positivity, Work Order and Shop Management are core; Location, Accounting and People are candidates for shared or replaceable implementations. Strategic importance does not set how rigorously knowledge is captured. | `domain-models/domain-map.md` |
+| **2. Domain decomposition and context mapping** | Define subdomains, bounded contexts, ownership and permitted dependencies, using DDD relationships: shared kernel, partnership, customer–supplier, conformist, open host service, published language and anti-corruption layer. APIs and events implement these relationships; they do not define their semantics. | `domain-models/context-map.md` |
+| **3. Structured specifications** | Organize user stories into capabilities with actors, goals, preconditions, exceptions and Gherkin acceptance criteria. Define capability-level backend contracts and cross-domain contracts. Build the ubiquitous-language glossary continuously. | `knowledge-catalog/specifications/`, `contracts/`, `glossary.md` |
+| **4. Knowledge acquisition** | Use gaps in the specifications to find industry manuals, certification guides, standards, regulations and operational examples. Index them in RAG with provenance. Use AI interviews and observation to draw out practitioners' tacit knowledge ([guide 4](04-practitioner-research.md)). Keep evidence separate from approved decisions. | `rag/` |
+| **5. Knowledge graph** | Capture how capabilities **require, enable, precede or trigger** one another, including parallel and loosely coupled activities. Extend the graph to actors, concepts, rules, states and sources, so agents can navigate dependencies and assess change impact. | `knowledge-graph/` |
+| **6. Agent-assisted domain engineering** | Give domain agents scoped knowledge, RAG and specifications. Let them research alternatives, find ambiguities and propose application rules and permitted configuration choices. Human stewards resolve meaning and validate substantive decisions. | Proposals for steward review |
+| **7. Authoritative catalog** | Record accepted definitions, invariants, policies, relationships and decisions in structured Markdown / OKF. Link to sources, specifications and tests. Keep architectural decisions in ADRs. | `knowledge-catalog/` |
+| **8. Implementation and refinement** | Use approved knowledge and backend contracts to guide coding and validation. Keep API annotations and permission mappings current to regenerate the MCP tool catalog. Resolve inconsistent business rules in the catalog first, then revise affected specifications, contracts, code and tests. Feed discoveries back into the ontology. | Code, tests, `tools/` |
+
+## Context-mapping guidance (Proposed)
+
+The team ontologies in this repository are worked examples of step 2. See the [Management](../../ontologies/management/domain-models/context-map.md), [Business Support](../../ontologies/business-support/domain-models/context-map.md) and [Technical](../../ontologies/technical/domain-models/context-map.md) context maps. The same rules of thumb apply to products:
+
+- Subdomains inside one domain may share a model (shared kernel, partnership). Between domains, only agreed messages cross.
+- Put an anti-corruption layer at every external boundary, and wherever one model must not leak into another.
+- Prefer a published language or open host service when many consumers need the same thing.
+- Use conformist only for constraints that genuinely can't be negotiated, such as regulations or approved standards.
+
+## Reuse across products (Established)
+
+Reuse knowledge across products where the underlying domain and its meaning are compatible. The team that built a shared semantic model governs it, and the Technical Team keeps a registry of shared models.

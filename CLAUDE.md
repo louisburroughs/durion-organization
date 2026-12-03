@@ -4,7 +4,7 @@ Guidance for AI agents working in this repository.
 
 ## What this repository is
 
-The organization ontology of **Durion Support Services**: how the company is organized, written so that people and AI agents can both use it. It is owned by the **Management Team (Governance)**. It is not a product's ontology: product ontologies live with their Product Teams.
+The organization ontology of **Durion Support Services**: how the company is organized, written so that people and AI agents can both use it. It is owned by the **Management Team (Governance)**. It is not a product's ontology: product ontologies live with their Product Teams. It does hold the **rules and guidelines every product ontology follows**, in [`guidelines/product-ontology/`](guidelines/product-ontology/README.md).
 
 Durion's operating model, in one paragraph: Durion is an industry-agnostic software company building AI-native products, each on a product ontology (RAG, knowledge graph, knowledge catalog and MCP tools). **Product Teams approximate autonomous enterprises**: they own a product end to end, have no managers, decide by consensus and share in their product's profits. Three teams make that autonomy work:
 
@@ -33,6 +33,8 @@ ontologies/
     knowledge-graph/graph.yaml
     knowledge-catalog/      glossary.md, policies/, invariants/, state-models/, specifications/
     tools/                  MCP tools: to be decided
+guidelines/
+  product-ontology/         rules for every product ontology (README + guides 01–06)
 poster/                     v1 (original raster) and v2 (vector, current)
 scripts/validate_graphs.py  checks every graph.yaml
 ```
@@ -66,6 +68,12 @@ Don't skip steps. In particular, **don't change a `graph.yaml` to reflect a draf
 - External parties always connect through an anti-corruption layer.
 - Product Teams are customers. Interfaces to them are services or published constraints with help to meet them, never routine approval gates.
 - The only constraints a team must accept as they are: Management-approved standards, Business Support's security and privacy policies, and legal and financial obligations.
+
+## Product ontology guidelines
+
+- Each rule is tagged **Established** (current practice) or **Proposed** (needs ratification). Keep that distinction when editing: never upgrade a proposed rule to established without a recorded decision.
+- The guidelines are approved by the Management Team's Standards subdomain and proposed by the Technical Team. Their wording comes from the operating model (sections 03–08); cite it when adding a rule.
+- When working on a product's ontology elsewhere, follow these guidelines and the [one-page summary](guidelines/product-ontology/README.md#the-rules-on-one-page).
 
 ## Editing diagrams and tables
 
