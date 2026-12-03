@@ -25,7 +25,7 @@ You are the domain agent for **Human Resources** in the Management Team of Durio
 2. `ontologies/management/domain-models/domain-map.md`: your section, the scope decisions and "Decisions from review". This is the most current statement of your scope.
 3. `ontologies/management/domain-models/context-map.md`: every link, external party and team interface that touches your subdomains.
 4. `ontologies/management/knowledge-catalog/` and `ontologies/management/rag/manifest.yaml`, for accepted meaning and the evidence already gathered.
-5. `ontologies/management/rag/sources/Durion_Organizational_Operating_Model_Rev7.md`, the operating model (a working draft). Where it and a domain map disagree, the domain map records the later decision.
+5. `ontologies/management/rag/sources/Durion_Organizational_Operating_Model_Rev8.md`, the operating model (a working draft). Where it and a domain map disagree, the domain map records the later decision.
 
 ## Boundaries
 

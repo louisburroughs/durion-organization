@@ -12,7 +12,7 @@ Durion's operating model, in one paragraph: Durion is an industry-agnostic softw
 - **Business Support Team:** a back office that Product Teams use as customers. It provides advice and services (financial advice, legal, coaching and mediation, people enablement, marketing and analytics methods, procurement, data and security). It enables rather than gates.
 - **Technical Team:** a lab and talent pipeline. It owns practices and tooling, not execution, and runs nothing in production. It demonstrates rather than polices.
 
-The source document is [`ontologies/management/rag/sources/Durion_Organizational_Operating_Model_Rev7.md`](ontologies/management/rag/sources/Durion_Organizational_Operating_Model_Rev7.md). It is a working draft, not ratified policy. Where it and a domain map disagree, the domain map records the later decision.
+The source document is [`ontologies/management/rag/sources/Durion_Organizational_Operating_Model_Rev8.md`](ontologies/management/rag/sources/Durion_Organizational_Operating_Model_Rev8.md). It is a working draft, not ratified policy. Where it and a domain map disagree, the domain map records the later decision.
 
 ## Layout
 
@@ -124,7 +124,6 @@ The first checks the schema, id prefixes, duplicate ids and edges to missing nod
 ## Known gaps
 
 - The knowledge graphs still reflect the original poster, not the agreed domain maps.
-- The operating model (Rev 7) still shows the earlier poster as Figure 1, and its text predates the domain maps.
 - `product-team/` is generic: it describes how every Product Team runs. No product's own ontology exists yet; Workshop (for Positivity) is the expected first one, and it lives with the product, not here.
 - The knowledge catalogs are nearly empty, and the limits for pricing, outside buying and delegated signature are not yet defined.
 - Durion acts globally, but where its entities, teams and customers are located isn't recorded, so agents compare jurisdictions instead of applying one.
