@@ -576,7 +576,7 @@ nodes:
   - id: pt:capability/support-issue-pattern-capture
     type: Capability
     label: "Support issue pattern capture"
-    description: "Recording recurring questions and complaints in a form that feedback and discovery can analyze."
+    description: "Recording recurring questions and complaints in a form suited to analysis in feedback and discovery."
     props:
       status: candidate
       basis: proposal
@@ -648,7 +648,7 @@ nodes:
   - id: pt:capability/customer-off-boarding
     type: Capability
     label: "Customer off-boarding"
-    description: "Carrying out the end of a customer's subscription with the customer, following the off-boarding process Business Support's Contract support develops and using the tools the Technical Team's Automation & agent tooling builds to automate it."
+    description: "Carrying out the end of a customer's subscription with the customer, following the off-boarding process developed in Business Support's Contract support and using the tools built in the Technical Team's Automation & agent tooling to automate it."
     props:
       status: candidate
       basis: map
@@ -921,7 +921,7 @@ nodes:
   - id: pt:capability/conflict-of-interest-handling
     type: Capability
     label: "Conflict of interest handling"
-    description: "Recognizing when a member has a personal stake in a team decision, such as a removal, a bonus allocation or a TMLU review, and applying the conflict-of-interest rule Governance sets so the decision can still be made and stand."
+    description: "Recognizing when a member has a personal stake in a team decision, such as a removal, a bonus allocation or a TMLU review, and applying the conflict-of-interest rule set in Governance so the decision can still be made and stand."
     props:
       status: candidate
       basis: map
@@ -972,7 +972,7 @@ nodes:
   - id: pt:capability/team-rebuild-cooperation
     type: Capability
     label: "Team rebuild cooperation"
-    description: "Working with the Management Team's Product portfolio management when it forms the team's first members or rebuilds a team that has lost most of its people, and taking membership back into the team's own hands afterwards."
+    description: "Cooperating with the Management Team when the team's first members are formed, or a team that has lost most of its people is rebuilt, from its Product portfolio management, and taking membership back into the team's own hands afterwards."
     props:
       status: candidate
       basis: proposal
@@ -1083,7 +1083,7 @@ nodes:
   - id: pt:capability/budget-tracking-and-variance
     type: Capability
     label: "Budget tracking and variance"
-    description: "Comparing actual spend and revenue with the budget, including the expense and company-card spend Payables reports back and the cost of service credits and refunds, and flagging variances for the team to decide on."
+    description: "Comparing actual spend and revenue with the budget, including the expense and company-card spend reported back from Payables and the cost of service credits and refunds, and flagging variances for the team to decide on."
     props:
       status: candidate
       basis: proposal
@@ -1427,12 +1427,12 @@ edges:
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
-      role: "receives designs to build"
+      role: "destination of designs to build"
   - from: pt:capability/user-experience-design
     to: tech:subdomain/design-systems-ux-practices
     type: relates_to
     props:
-      role: "supplies design methods"
+      role: "source of design methods"
   - from: pt:capability/product-design-system-upkeep
     to: pt:subdomain/product-design-ux
     type: part_of
@@ -1440,7 +1440,7 @@ edges:
     to: tech:subdomain/design-systems-ux-practices
     type: relates_to
     props:
-      role: "supplies reusable design systems"
+      role: "source of reusable design systems"
   - from: pt:capability/usability-testing
     to: pt:subdomain/product-design-ux
     type: part_of
@@ -1448,7 +1448,7 @@ edges:
     to: pt:subdomain/customer-feedback-discovery
     type: relates_to
     props:
-      role: "supplies customer needs and signals"
+      role: "source of customer needs and signals"
   - from: pt:capability/accessibility-design
     to: pt:subdomain/product-design-ux
     type: part_of
@@ -1459,17 +1459,17 @@ edges:
     to: pt:subdomain/contracts-mcp-tool-catalog
     type: relates_to
     props:
-      role: "supplies contracts and MCP catalog"
+      role: "source of contracts and MCP catalog"
   - from: pt:capability/feature-implementation
     to: pt:subdomain/project-management
     type: relates_to
     props:
-      role: "supplies planned work"
+      role: "source of planned work"
   - from: pt:capability/feature-implementation
     to: pt:subdomain/product-design-ux
     type: relates_to
     props:
-      role: "supplies designs"
+      role: "source of designs"
   - from: pt:capability/automated-testing
     to: pt:subdomain/product-engineering
     type: part_of
@@ -1477,7 +1477,7 @@ edges:
     to: pt:subdomain/contracts-mcp-tool-catalog
     type: relates_to
     props:
-      role: "supplies contracts to test against"
+      role: "source of contracts to test against"
   - from: pt:capability/architecture-and-framework-selection
     to: pt:subdomain/product-engineering
     type: part_of
@@ -1485,17 +1485,17 @@ edges:
     to: tech:subdomain/reference-architectures-patterns
     type: relates_to
     props:
-      role: "supplies reference architectures"
+      role: "source of reference architectures"
   - from: pt:capability/architecture-and-framework-selection
     to: tech:subdomain/technical-standards
     type: relates_to
     props:
-      role: "proposes the technical standards and advises on an exception"
+      role: "proposal of the technical standards; advice on an exception"
   - from: pt:capability/architecture-and-framework-selection
     to: mgmt:subdomain/standards
     type: relates_to
     props:
-      role: "approves the standards and decides an exception the team asks for"
+      role: "approval of the standards; decision on an exception the team asks for"
   - from: pt:capability/secure-coding
     to: pt:subdomain/product-engineering
     type: part_of
@@ -1503,7 +1503,7 @@ edges:
     to: bss:subdomain/security-policy-risk
     type: relates_to
     props:
-      role: "sets the security policies"
+      role: "setting of the security policies"
   - from: pt:capability/release-deployment
     to: pt:subdomain/devops
     type: part_of
@@ -1511,12 +1511,12 @@ edges:
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
-      role: "supplies releases"
+      role: "source of releases"
   - from: pt:capability/release-deployment
     to: mgmt:subdomain/enterprise-risk
     type: relates_to
     props:
-      role: "receives delivery risk"
+      role: "destination of delivery risk"
   - from: pt:capability/delivery-pipeline-operation
     to: pt:subdomain/devops
     type: part_of
@@ -1524,7 +1524,7 @@ edges:
     to: tech:subdomain/ci-cd-practices-pipeline-tooling
     type: relates_to
     props:
-      role: "supplies pipeline tooling and CI checks"
+      role: "source of pipeline tooling and CI checks"
   - from: pt:capability/production-infrastructure-operation
     to: pt:subdomain/devops
     type: part_of
@@ -1532,12 +1532,12 @@ edges:
     to: bss:subdomain/identity-access-management
     type: relates_to
     props:
-      role: "handles access requests"
+      role: "handling of access requests"
   - from: pt:capability/production-infrastructure-operation
     to: pt:subdomain/sre
     type: relates_to
     props:
-      role: "receives operational signals"
+      role: "destination of operational signals"
   - from: pt:capability/billing-integration-operation
     to: pt:subdomain/devops
     type: part_of
@@ -1545,17 +1545,17 @@ edges:
     to: pt:subdomain/pricing-subscriptions
     type: relates_to
     props:
-      role: "supplies plans, prices and subscriptions"
+      role: "source of plans, prices and subscriptions"
   - from: pt:capability/billing-integration-operation
     to: tech:subdomain/reusable-frameworks-components
     type: relates_to
     props:
-      role: "supplies the standard billing integration"
+      role: "source of the standard billing integration"
   - from: pt:capability/billing-integration-operation
     to: mgmt:subdomain/revenue-collection-billing-operations
     type: relates_to
     props:
-      role: "collects revenue from billing data, and stops and resumes service on non-payment"
+      role: "collection of revenue from billing data; stopping and resuming of service on non-payment"
   - from: pt:capability/reliability-monitoring
     to: pt:subdomain/sre
     type: part_of
@@ -1563,17 +1563,17 @@ edges:
     to: pt:subdomain/devops
     type: relates_to
     props:
-      role: "supplies operational signals"
+      role: "source of operational signals"
   - from: pt:capability/reliability-monitoring
     to: tech:subdomain/reliability-observability-practices
     type: relates_to
     props:
-      role: "supplies observability practices and tooling"
+      role: "source of observability practices and tooling"
   - from: pt:capability/reliability-monitoring
     to: pt:subdomain/sales-customer-contracts
     type: relates_to
     props:
-      role: "keeps the record of service levels promised to customers, which SRE reads"
+      role: "the record of service levels promised to customers, read in SRE"
   - from: pt:capability/incident-response
     to: pt:subdomain/sre
     type: part_of
@@ -1581,22 +1581,22 @@ edges:
     to: bss:subdomain/security-operations-incident-response
     type: relates_to
     props:
-      role: "handles security incidents jointly"
+      role: "joint handling of security incidents"
   - from: pt:capability/incident-response
     to: pt:subdomain/customer-support
     type: relates_to
     props:
-      role: "reports incidents from customers"
+      role: "reports of incidents from customers"
   - from: pt:capability/incident-response
     to: pt:subdomain/consensus-decisions-escalation
     type: relates_to
     props:
-      role: "refers the incident to the Management Team as an emergency"
+      role: "referral of the incident to the Management Team as an emergency"
   - from: pt:capability/incident-response
     to: mgmt:subdomain/enterprise-risk
     type: relates_to
     props:
-      role: "declares and coordinates an emergency that crosses teams or cannot wait for consensus"
+      role: "declaration and coordination of an emergency that crosses teams or cannot wait for consensus"
   - from: pt:capability/post-incident-review
     to: pt:subdomain/sre
     type: part_of
@@ -1604,7 +1604,7 @@ edges:
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
-      role: "receives fixes to build"
+      role: "destination of fixes to build"
   - from: pt:capability/sandbox-environment-provisioning
     to: pt:subdomain/sre
     type: part_of
@@ -1612,7 +1612,7 @@ edges:
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
-      role: "uses the sandboxes"
+      role: "use of the sandboxes"
   - from: pt:capability/product-positioning
     to: pt:subdomain/marketing
     type: part_of
@@ -1620,12 +1620,12 @@ edges:
     to: pt:subdomain/catalog-stewardship-change-control
     type: relates_to
     props:
-      role: "supplies the approved catalog that positioning is grounded in"
+      role: "source of the approved catalog that positioning is grounded in"
   - from: pt:capability/product-positioning
     to: mgmt:subdomain/brand-corporate-communications
     type: relates_to
     props:
-      role: "owns the corporate brand the product brand sits beside"
+      role: "the corporate brand the product brand sits beside"
   - from: pt:capability/marketing-materials-production
     to: pt:subdomain/marketing
     type: part_of
@@ -1633,7 +1633,7 @@ edges:
     to: bss:subdomain/marketing-methods-training
     type: relates_to
     props:
-      role: "supplies marketing methods and training"
+      role: "source of marketing methods and training"
   - from: pt:capability/campaign-management
     to: pt:subdomain/marketing
     type: part_of
@@ -1641,12 +1641,12 @@ edges:
     to: pt:subdomain/profit-participation-allocation
     type: relates_to
     props:
-      role: "can supply the marketing fund"
+      role: "possible source of the marketing fund"
   - from: pt:capability/campaign-management
     to: pt:subdomain/business-analytics
     type: relates_to
     props:
-      role: "supplies insights on what works"
+      role: "source of insights on what works"
   - from: pt:capability/lead-generation
     to: pt:subdomain/marketing
     type: part_of
@@ -1654,7 +1654,7 @@ edges:
     to: pt:subdomain/sales-customer-contracts
     type: relates_to
     props:
-      role: "receives the leads"
+      role: "destination of the leads"
   - from: pt:capability/opportunity-management
     to: pt:subdomain/sales-customer-contracts
     type: part_of
@@ -1662,7 +1662,7 @@ edges:
     to: pt:subdomain/marketing
     type: relates_to
     props:
-      role: "supplies the leads"
+      role: "source of the leads"
   - from: pt:capability/customer-terms-negotiation
     to: pt:subdomain/sales-customer-contracts
     type: part_of
@@ -1670,12 +1670,12 @@ edges:
     to: pt:subdomain/pricing-subscriptions
     type: relates_to
     props:
-      role: "supplies the plans and prices"
+      role: "source of the plans and prices"
   - from: pt:capability/customer-terms-negotiation
     to: bss:subdomain/contract-support
     type: relates_to
     props:
-      role: "drafts the contracts for deals"
+      role: "drafting of the contracts for deals"
   - from: pt:capability/contract-signature-routing
     to: pt:subdomain/sales-customer-contracts
     type: part_of
@@ -1683,12 +1683,12 @@ edges:
     to: pt:subdomain/consensus-decisions-escalation
     type: relates_to
     props:
-      role: "carries limits and above-limit signature requests to the Management Team"
+      role: "route for limits and above-limit signature requests to the Management Team"
   - from: pt:capability/contract-signature-routing
     to: mgmt:domain/strategy-governance
     type: relates_to
     props:
-      role: "sets the delegated signature limits"
+      role: "setting of the delegated signature limits"
   - from: pt:capability/new-account-handover
     to: pt:subdomain/sales-customer-contracts
     type: part_of
@@ -1696,12 +1696,12 @@ edges:
     to: pt:subdomain/customer-success-accounts
     type: relates_to
     props:
-      role: "receives the new account"
+      role: "destination of the new account"
   - from: pt:capability/new-account-handover
     to: pt:subdomain/customer-onboarding-education
     type: relates_to
     props:
-      role: "onboards the new customer"
+      role: "onboarding of the new customer"
   - from: pt:capability/price-setting
     to: pt:subdomain/pricing-subscriptions
     type: part_of
@@ -1709,22 +1709,22 @@ edges:
     to: bss:subdomain/pricing-budgeting-expense-advisory
     type: relates_to
     props:
-      role: "advises on pricing; the team decides"
+      role: "advice on pricing, with the decision left to the team"
   - from: pt:capability/price-setting
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "sets the team pricing limit"
+      role: "setting of the team pricing limit"
   - from: pt:capability/price-setting
     to: bss:subdomain/service-catalog-service-levels
     type: relates_to
     props:
-      role: "publishes the team pricing limit in the service catalog"
+      role: "publication of the team pricing limit in the service catalog"
   - from: pt:capability/price-setting
     to: pt:subdomain/customer-success-accounts
     type: relates_to
     props:
-      role: "decides service credits and refunds under the same team pricing limit"
+      role: "decisions on service credits and refunds under the same team pricing limit"
   - from: pt:capability/plan-and-subscription-design
     to: pt:subdomain/pricing-subscriptions
     type: part_of
@@ -1732,7 +1732,7 @@ edges:
     to: pt:subdomain/sales-customer-contracts
     type: relates_to
     props:
-      role: "sells the plans and keeps the record of service levels promised to each customer, which plan design reads"
+      role: "sale of the plans; the record of service levels promised to each customer, which plan design reads"
   - from: pt:capability/billing-service-configuration
     to: pt:subdomain/pricing-subscriptions
     type: part_of
@@ -1740,12 +1740,12 @@ edges:
     to: pt:subdomain/devops
     type: relates_to
     props:
-      role: "runs the embedded billing integration"
+      role: "running of the embedded billing integration"
   - from: pt:capability/billing-service-configuration
     to: mgmt:subdomain/revenue-collection-billing-operations
     type: relates_to
     props:
-      role: "receives billing data and collects revenue centrally"
+      role: "destination of billing data; central collection of revenue"
   - from: pt:capability/revenue-expectation-forecasting
     to: pt:subdomain/pricing-subscriptions
     type: part_of
@@ -1753,7 +1753,7 @@ edges:
     to: pt:subdomain/team-budget-pl
     type: relates_to
     props:
-      role: "receives the revenue expectations"
+      role: "destination of the revenue expectations"
   - from: pt:capability/usage-analysis
     to: pt:subdomain/business-analytics
     type: part_of
@@ -1761,12 +1761,12 @@ edges:
     to: pt:subdomain/product-roadmap-improvement
     type: relates_to
     props:
-      role: "receives the usage insights"
+      role: "destination of the usage insights"
   - from: pt:capability/usage-analysis
     to: bss:subdomain/business-analytics-methods-training
     type: relates_to
     props:
-      role: "supplies analytics methods and training"
+      role: "source of analytics methods and training"
   - from: pt:capability/customer-analysis
     to: pt:subdomain/business-analytics
     type: part_of
@@ -1774,7 +1774,7 @@ edges:
     to: pt:subdomain/customer-success-accounts
     type: relates_to
     props:
-      role: "uses the retention and expansion findings"
+      role: "use of the retention and expansion findings"
   - from: pt:capability/commercial-results-reporting
     to: pt:subdomain/business-analytics
     type: part_of
@@ -1782,7 +1782,7 @@ edges:
     to: pt:subdomain/team-budget-pl
     type: relates_to
     props:
-      role: "uses the results alongside the product P&L"
+      role: "use of the results alongside the product P&L"
   - from: pt:capability/marketing-effectiveness-analysis
     to: pt:subdomain/business-analytics
     type: part_of
@@ -1790,7 +1790,7 @@ edges:
     to: pt:subdomain/marketing
     type: relates_to
     props:
-      role: "receives the insights"
+      role: "destination of the insights"
   - from: pt:capability/support-request-handling
     to: pt:subdomain/customer-support
     type: part_of
@@ -1801,7 +1801,7 @@ edges:
     to: pt:subdomain/catalog-stewardship-change-control
     type: relates_to
     props:
-      role: "supplies the approved catalog that answers are grounded in"
+      role: "source of the approved catalog that answers are grounded in"
   - from: pt:capability/incident-intake-and-reporting
     to: pt:subdomain/customer-support
     type: part_of
@@ -1809,12 +1809,12 @@ edges:
     to: pt:subdomain/sre
     type: relates_to
     props:
-      role: "receives reported incidents and handles them"
+      role: "destination of reported incidents and their handling"
   - from: pt:capability/incident-intake-and-reporting
     to: mgmt:subdomain/brand-corporate-communications
     type: relates_to
     props:
-      role: "approves the outside messages the team delivers to its own customers in a declared emergency"
+      role: "approval of the outside messages the team delivers to its own customers in a declared emergency"
   - from: pt:capability/support-issue-pattern-capture
     to: pt:subdomain/customer-support
     type: part_of
@@ -1822,7 +1822,7 @@ edges:
     to: pt:subdomain/customer-feedback-discovery
     type: relates_to
     props:
-      role: "receives questions and complaints as raw signals"
+      role: "destination of questions and complaints as raw signals"
   - from: pt:capability/account-health-monitoring
     to: pt:subdomain/customer-success-accounts
     type: part_of
@@ -1830,7 +1830,7 @@ edges:
     to: pt:subdomain/business-analytics
     type: relates_to
     props:
-      role: "contributes the team's usage and customer analysis"
+      role: "source of the team's usage and customer analysis"
   - from: pt:capability/renewal-management
     to: pt:subdomain/customer-success-accounts
     type: part_of
@@ -1838,12 +1838,12 @@ edges:
     to: pt:subdomain/sales-customer-contracts
     type: relates_to
     props:
-      role: "agrees the terms and contract of a renewal"
+      role: "agreement of the terms and contract of a renewal"
   - from: pt:capability/renewal-management
     to: pt:subdomain/pricing-subscriptions
     type: relates_to
     props:
-      role: "supplies the plans and prices a renewal is made on"
+      role: "source of the plans and prices a renewal is made on"
   - from: pt:capability/account-expansion
     to: pt:subdomain/customer-success-accounts
     type: part_of
@@ -1851,7 +1851,7 @@ edges:
     to: pt:subdomain/sales-customer-contracts
     type: relates_to
     props:
-      role: "agrees the terms of an expanded contract"
+      role: "agreement of the terms of an expanded contract"
   - from: pt:capability/customer-account-reviews
     to: pt:subdomain/customer-success-accounts
     type: part_of
@@ -1859,7 +1859,7 @@ edges:
     to: pt:subdomain/customer-feedback-discovery
     type: relates_to
     props:
-      role: "receives renewal and expansion signals from reviews"
+      role: "destination of renewal and expansion signals from reviews"
   - from: pt:capability/feedback-collection-and-consolidation
     to: pt:subdomain/customer-feedback-discovery
     type: part_of
@@ -1867,12 +1867,12 @@ edges:
     to: pt:subdomain/customer-support
     type: relates_to
     props:
-      role: "contributes questions and complaints"
+      role: "source of questions and complaints"
   - from: pt:capability/feedback-collection-and-consolidation
     to: pt:subdomain/customer-success-accounts
     type: relates_to
     props:
-      role: "contributes renewal and expansion signals"
+      role: "source of renewal and expansion signals"
   - from: pt:capability/customer-need-synthesis
     to: pt:subdomain/customer-feedback-discovery
     type: part_of
@@ -1880,7 +1880,7 @@ edges:
     to: pt:subdomain/product-roadmap-improvement
     type: relates_to
     props:
-      role: "receives feedback and needs for the roadmap"
+      role: "destination of feedback and needs for the roadmap"
   - from: pt:capability/customer-discovery-research
     to: pt:subdomain/customer-feedback-discovery
     type: part_of
@@ -1888,7 +1888,7 @@ edges:
     to: pt:subdomain/product-design-ux
     type: relates_to
     props:
-      role: "uses discovery findings in product design"
+      role: "use of discovery findings in product design"
   - from: pt:capability/feedback-loop-closure
     to: pt:subdomain/customer-feedback-discovery
     type: part_of
@@ -1896,7 +1896,7 @@ edges:
     to: pt:subdomain/product-roadmap-improvement
     type: relates_to
     props:
-      role: "supplies the roadmap outcome reported back to customers"
+      role: "source of the roadmap outcome reported back to customers"
   - from: pt:capability/customer-onboarding
     to: pt:subdomain/customer-onboarding-education
     type: part_of
@@ -1904,22 +1904,22 @@ edges:
     to: pt:subdomain/sales-customer-contracts
     type: relates_to
     props:
-      role: "hands over new accounts to be onboarded"
+      role: "hand-over of new accounts to be onboarded"
   - from: pt:capability/customer-onboarding
     to: pt:subdomain/customer-success-accounts
     type: relates_to
     props:
-      role: "takes over the ongoing relationship after onboarding"
+      role: "take-over of the ongoing relationship after onboarding"
   - from: pt:capability/customer-onboarding
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
-      role: "does the integrations of a customer-specific setup"
+      role: "the integrations of a customer-specific setup"
   - from: pt:capability/customer-onboarding
     to: pt:subdomain/devops
     type: relates_to
     props:
-      role: "does the data migration and the environment of a customer-specific setup"
+      role: "the data migration and the environment of a customer-specific setup"
   - from: pt:capability/user-guide-and-help-content-authoring
     to: pt:subdomain/customer-onboarding-education
     type: part_of
@@ -1927,7 +1927,7 @@ edges:
     to: pt:subdomain/catalog-stewardship-change-control
     type: relates_to
     props:
-      role: "supplies the approved knowledge the content is written from"
+      role: "source of the approved knowledge the content is written from"
   - from: pt:capability/customer-training-delivery
     to: pt:subdomain/customer-onboarding-education
     type: part_of
@@ -1938,12 +1938,12 @@ edges:
     to: pt:subdomain/catalog-stewardship-change-control
     type: relates_to
     props:
-      role: "signals catalog changes that content must follow"
+      role: "signals of catalog changes that content must follow"
   - from: pt:capability/help-content-currency
     to: pt:subdomain/customer-support
     type: relates_to
     props:
-      role: "reports gaps in help content revealed by support questions"
+      role: "reports of gaps in help content revealed by support questions"
   - from: pt:capability/strategic-domain-modeling
     to: pt:subdomain/domain-modeling-context-mapping
     type: part_of
@@ -1951,12 +1951,12 @@ edges:
     to: tech:subdomain/ontology-engineering-methods
     type: relates_to
     props:
-      role: "supplies ontology methods and coaching"
+      role: "source of ontology methods and coaching"
   - from: pt:capability/strategic-domain-modeling
     to: pt:subdomain/catalog-stewardship-change-control
     type: relates_to
     props:
-      role: "receives the agreed model for the catalog"
+      role: "destination of the agreed model for the catalog"
   - from: pt:capability/bounded-context-mapping
     to: pt:subdomain/domain-modeling-context-mapping
     type: part_of
@@ -1967,7 +1967,7 @@ edges:
     to: tech:subdomain/shared-semantic-model-registry
     type: relates_to
     props:
-      role: "holds the registry; originating team governs its models"
+      role: "the registry; governance of its models by the originating team"
   - from: pt:capability/scope-change-modeling
     to: pt:subdomain/domain-modeling-context-mapping
     type: part_of
@@ -1975,12 +1975,12 @@ edges:
     to: pt:subdomain/product-roadmap-improvement
     type: relates_to
     props:
-      role: "sends scope changes"
+      role: "source of scope changes"
   - from: pt:capability/scope-change-modeling
     to: pt:subdomain/new-product-ontology-proposals
     type: relates_to
     props:
-      role: "sends the proposed ontology"
+      role: "source of the proposed ontology"
   - from: pt:capability/rag-source-curation
     to: pt:subdomain/knowledge-acquisition-practitioner-research
     type: part_of
@@ -1991,12 +1991,12 @@ edges:
     to: tech:subdomain/practitioner-research-methods
     type: relates_to
     props:
-      role: "supplies practitioner research methods"
+      role: "source of practitioner research methods"
   - from: pt:capability/practitioner-interviews-and-observation
     to: tech:subdomain/domain-agent-methods
     type: relates_to
     props:
-      role: "supplies domain agent methods"
+      role: "source of domain agent methods"
   - from: pt:capability/research-privacy-safeguards
     to: pt:subdomain/knowledge-acquisition-practitioner-research
     type: part_of
@@ -2004,12 +2004,12 @@ edges:
     to: bss:subdomain/privacy-data-protection
     type: relates_to
     props:
-      role: "sets privacy requirements, helps meet them"
+      role: "privacy requirements; help to meet them"
   - from: pt:capability/research-privacy-safeguards
     to: bss:subdomain/records-management-retention
     type: relates_to
     props:
-      role: "sets the retention and legal-hold rules the team carries out for the research records it holds"
+      role: "the retention and legal-hold rules the team carries out for the research records it holds"
   - from: pt:capability/evidence-handoff
     to: pt:subdomain/knowledge-acquisition-practitioner-research
     type: part_of
@@ -2017,7 +2017,7 @@ edges:
     to: pt:subdomain/catalog-stewardship-change-control
     type: relates_to
     props:
-      role: "receives evidence for approval"
+      role: "destination of evidence for approval"
   - from: pt:capability/meaning-approval
     to: pt:subdomain/catalog-stewardship-change-control
     type: part_of
@@ -2025,12 +2025,12 @@ edges:
     to: pt:subdomain/domain-modeling-context-mapping
     type: relates_to
     props:
-      role: "supplies the agreed model"
+      role: "source of the agreed model"
   - from: pt:capability/meaning-approval
     to: pt:subdomain/knowledge-acquisition-practitioner-research
     type: relates_to
     props:
-      role: "supplies evidence"
+      role: "source of evidence"
   - from: pt:capability/catalog-change-control
     to: pt:subdomain/catalog-stewardship-change-control
     type: part_of
@@ -2038,12 +2038,12 @@ edges:
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
-      role: "changes behavior only after the catalog"
+      role: "changes to behavior, only after the catalog"
   - from: pt:capability/catalog-change-control
     to: tech:subdomain/ontology-quality-validation-tooling
     type: relates_to
     props:
-      role: "supplies ontology validation tooling"
+      role: "source of ontology validation tooling"
   - from: pt:capability/change-impact-tracing
     to: pt:subdomain/catalog-stewardship-change-control
     type: part_of
@@ -2051,7 +2051,7 @@ edges:
     to: pt:subdomain/contracts-mcp-tool-catalog
     type: relates_to
     props:
-      role: "receives rules to enforce"
+      role: "destination of rules to enforce"
   - from: pt:capability/approved-knowledge-publishing
     to: pt:subdomain/catalog-stewardship-change-control
     type: part_of
@@ -2064,12 +2064,12 @@ edges:
     to: pt:subdomain/marketing
     type: relates_to
     props:
-      role: "positions the product accurately"
+      role: "accurate positioning of the product"
   - from: pt:capability/approved-knowledge-publishing
     to: pt:subdomain/customer-onboarding-education
     type: relates_to
     props:
-      role: "writes guides from approved knowledge"
+      role: "guides written from approved knowledge"
   - from: pt:capability/contract-definition
     to: pt:subdomain/contracts-mcp-tool-catalog
     type: part_of
@@ -2077,17 +2077,17 @@ edges:
     to: pt:subdomain/catalog-stewardship-change-control
     type: relates_to
     props:
-      role: "supplies rules to enforce"
+      role: "source of rules to enforce"
   - from: pt:capability/contract-definition
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
-      role: "builds code to the contracts"
+      role: "code built to the contracts"
   - from: pt:capability/contract-definition
     to: tech:subdomain/specification-contract-methods
     type: relates_to
     props:
-      role: "supplies specification and contract templates"
+      role: "source of specification and contract templates"
   - from: pt:capability/api-documentation
     to: pt:subdomain/contracts-mcp-tool-catalog
     type: part_of
@@ -2095,12 +2095,12 @@ edges:
     to: tech:subdomain/api-documentation-contract-tooling
     type: relates_to
     props:
-      role: "supplies API documentation and contract tooling"
+      role: "source of API documentation and contract tooling"
   - from: pt:capability/api-documentation
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
-      role: "implements the documented API"
+      role: "implementation of the documented API"
   - from: pt:capability/permissions-catalog-maintenance
     to: pt:subdomain/contracts-mcp-tool-catalog
     type: part_of
@@ -2111,12 +2111,12 @@ edges:
     to: tech:subdomain/mcp-tool-generation
     type: relates_to
     props:
-      role: "supplies MCP generators"
+      role: "source of MCP generators"
   - from: pt:capability/mcp-catalog-generation
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
-      role: "receives the generated MCP catalog"
+      role: "destination of the generated MCP catalog"
   - from: pt:capability/consensus-decision-making
     to: pt:subdomain/consensus-decisions-escalation
     type: part_of
@@ -2124,17 +2124,17 @@ edges:
     to: pt:subdomain/product-roadmap-improvement
     type: relates_to
     props:
-      role: "receives team decisions on the roadmap"
+      role: "destination of team decisions on the roadmap"
   - from: pt:capability/consensus-decision-making
     to: pt:subdomain/responsibilities-tmlus
     type: relates_to
     props:
-      role: "supplies commitments and gaps"
+      role: "source of commitments and gaps"
   - from: pt:capability/consensus-decision-making
     to: pt:subdomain/project-management
     type: relates_to
     props:
-      role: "supplies progress and trade-offs"
+      role: "source of progress and trade-offs"
   - from: pt:capability/facilitation-and-mediation-requests
     to: pt:subdomain/consensus-decisions-escalation
     type: part_of
@@ -2142,12 +2142,12 @@ edges:
     to: bss:subdomain/consensus-facilitation-escalation-support
     type: relates_to
     props:
-      role: "provides consensus facilitation"
+      role: "consensus facilitation"
   - from: pt:capability/facilitation-and-mediation-requests
     to: bss:subdomain/mediation-conflict-resolution
     type: relates_to
     props:
-      role: "provides mediation"
+      role: "mediation"
   - from: pt:capability/deadlock-escalation
     to: pt:subdomain/consensus-decisions-escalation
     type: part_of
@@ -2155,12 +2155,12 @@ edges:
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "receives and resolves escalations"
+      role: "receipt and resolution of escalations"
   - from: pt:capability/deadlock-escalation
     to: bss:subdomain/consensus-facilitation-escalation-support
     type: relates_to
     props:
-      role: "supports the escalation"
+      role: "support for the escalation"
   - from: pt:capability/team-decision-record
     to: pt:subdomain/consensus-decisions-escalation
     type: part_of
@@ -2168,7 +2168,7 @@ edges:
     to: bss:subdomain/records-management-retention
     type: relates_to
     props:
-      role: "sets the retention rules and legal holds the team carries out on its own records"
+      role: "the retention rules and legal holds the team carries out on its own records"
   - from: pt:capability/member-selection-and-hiring
     to: pt:subdomain/membership-hiring
     type: part_of
@@ -2176,12 +2176,12 @@ edges:
     to: mgmt:subdomain/talent-acquisition
     type: relates_to
     props:
-      role: "sets hiring procedures, receives hires"
+      role: "hiring procedures; destination of hires"
   - from: pt:capability/member-selection-and-hiring
     to: bss:subdomain/candidate-screening-support
     type: relates_to
     props:
-      role: "supplies screened candidates"
+      role: "source of screened candidates"
   - from: pt:capability/member-selection-and-hiring
     to: pt:subdomain/team-budget-pl
     type: relates_to
@@ -2194,7 +2194,7 @@ edges:
     to: tech:subdomain/advancement-transfer-pathways
     type: relates_to
     props:
-      role: "supplies members available for selection"
+      role: "source of members available for selection"
   - from: pt:capability/member-exchange
     to: pt:subdomain/membership-hiring
     type: part_of
@@ -2205,12 +2205,12 @@ edges:
     to: pt:subdomain/consensus-decisions-escalation
     type: relates_to
     props:
-      role: "makes the removal decision"
+      role: "the removal decision"
   - from: pt:capability/member-removal-from-team
     to: mgmt:subdomain/employment-separation
     type: relates_to
     props:
-      role: "holds the reserved decision on ending employment"
+      role: "the reserved decision on ending employment"
   - from: pt:capability/responsibility-allocation
     to: pt:subdomain/responsibilities-tmlus
     type: part_of
@@ -2218,17 +2218,17 @@ edges:
     to: pt:subdomain/consensus-decisions-escalation
     type: relates_to
     props:
-      role: "receives commitments and gaps"
+      role: "destination of commitments and gaps"
   - from: pt:capability/responsibility-allocation
     to: pt:subdomain/project-management
     type: relates_to
     props:
-      role: "receives who does what"
+      role: "destination of who does what"
   - from: pt:capability/responsibility-allocation
     to: pt:subdomain/product-succession-continuity
     type: relates_to
     props:
-      role: "receives the responsibilities held by one member only for its key dependency tracking"
+      role: "destination of the responsibilities held by one member only, for its key dependency tracking"
   - from: pt:capability/tmlu-negotiation
     to: pt:subdomain/responsibilities-tmlus
     type: part_of
@@ -2236,17 +2236,17 @@ edges:
     to: bss:subdomain/tmlu-facilitation
     type: relates_to
     props:
-      role: "facilitates negotiation"
+      role: "facilitation of negotiation"
   - from: pt:capability/tmlu-negotiation
     to: pt:subdomain/membership-hiring
     type: relates_to
     props:
-      role: "supplies new members"
+      role: "source of new members"
   - from: pt:capability/tmlu-negotiation
     to: pt:subdomain/profit-participation-allocation
     type: relates_to
     props:
-      role: "supplies the bonus structure"
+      role: "source of the bonus structure"
   - from: pt:capability/tmlu-review
     to: pt:subdomain/responsibilities-tmlus
     type: part_of
@@ -2254,12 +2254,12 @@ edges:
     to: bss:subdomain/tmlu-facilitation
     type: relates_to
     props:
-      role: "facilitates reviews"
+      role: "facilitation of reviews"
   - from: pt:capability/tmlu-review
     to: bss:subdomain/team-individual-coaching
     type: relates_to
     props:
-      role: "provides coaching"
+      role: "coaching"
   - from: pt:capability/tmlu-record-keeping
     to: pt:subdomain/responsibilities-tmlus
     type: part_of
@@ -2267,7 +2267,7 @@ edges:
     to: bss:subdomain/records-management-retention
     type: relates_to
     props:
-      role: "sets the retention rules and legal holds the team carries out on its own records"
+      role: "the retention rules and legal holds the team carries out on its own records"
   - from: pt:capability/work-planning
     to: pt:subdomain/project-management
     type: part_of
@@ -2275,12 +2275,12 @@ edges:
     to: pt:subdomain/product-roadmap-improvement
     type: relates_to
     props:
-      role: "supplies roadmap items"
+      role: "source of roadmap items"
   - from: pt:capability/work-planning
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
-      role: "receives planned work"
+      role: "destination of planned work"
   - from: pt:capability/commitment-and-capacity-matching
     to: pt:subdomain/project-management
     type: part_of
@@ -2288,7 +2288,7 @@ edges:
     to: pt:subdomain/responsibilities-tmlus
     type: relates_to
     props:
-      role: "supplies who does what"
+      role: "source of who does what"
   - from: pt:capability/progress-tracking
     to: pt:subdomain/project-management
     type: part_of
@@ -2299,7 +2299,7 @@ edges:
     to: pt:subdomain/consensus-decisions-escalation
     type: relates_to
     props:
-      role: "receives progress and trade-offs"
+      role: "destination of progress and trade-offs"
   - from: pt:capability/operating-budget-planning
     to: pt:subdomain/team-budget-pl
     type: part_of
@@ -2307,17 +2307,17 @@ edges:
     to: bss:subdomain/pricing-budgeting-expense-advisory
     type: relates_to
     props:
-      role: "gives pricing, expense, budget and funding advice"
+      role: "pricing, expense, budget and funding advice"
   - from: pt:capability/operating-budget-planning
     to: pt:subdomain/pricing-subscriptions
     type: relates_to
     props:
-      role: "supplies revenue expectations from prices and plans"
+      role: "source of revenue expectations from prices and plans"
   - from: pt:capability/operating-budget-planning
     to: pt:subdomain/consensus-decisions-escalation
     type: relates_to
     props:
-      role: "the team agrees the budget by consensus"
+      role: "the team's agreement of the budget by consensus"
   - from: pt:capability/product-p-l-review
     to: pt:subdomain/team-budget-pl
     type: part_of
@@ -2325,12 +2325,12 @@ edges:
     to: mgmt:subdomain/accounting-financial-reporting
     type: relates_to
     props:
-      role: "keeps the books the P&L is drawn from"
+      role: "the books the P&L is drawn from"
   - from: pt:capability/product-p-l-review
     to: bss:subdomain/product-economics-profit-participation
     type: relates_to
     props:
-      role: "explains the team P&L and product economics"
+      role: "explanation of the team P&L and product economics"
   - from: pt:capability/budget-tracking-and-variance
     to: pt:subdomain/team-budget-pl
     type: part_of
@@ -2338,27 +2338,27 @@ edges:
     to: pt:subdomain/purchasing-outside-services
     type: relates_to
     props:
-      role: "receives the spend-within-budget constraint and reports purchases"
+      role: "destination of the spend-within-budget constraint; source of purchase reports"
   - from: pt:capability/budget-tracking-and-variance
     to: bss:subdomain/service-usage-demand-reporting
     type: relates_to
     props:
-      role: "sends usage reports on Business Support services"
+      role: "source of usage reports on Business Support services"
   - from: pt:capability/budget-tracking-and-variance
     to: mgmt:subdomain/payables
     type: relates_to
     props:
-      role: "reports expense and company-card spend back against the team's budget"
+      role: "reports of expense and company-card spend back against the team's budget"
   - from: pt:capability/budget-tracking-and-variance
     to: mgmt:subdomain/revenue-collection-billing-operations
     type: relates_to
     props:
-      role: "issues the service credits and refunds whose cost the team tracks"
+      role: "issue of the service credits and refunds whose cost the team tracks"
   - from: pt:capability/budget-tracking-and-variance
     to: pt:subdomain/customer-success-accounts
     type: relates_to
     props:
-      role: "decides the service credits and refunds whose cost the team tracks"
+      role: "decisions on the service credits and refunds whose cost the team tracks"
   - from: pt:capability/revenue-and-cost-forecasting
     to: pt:subdomain/team-budget-pl
     type: part_of
@@ -2366,22 +2366,22 @@ edges:
     to: pt:subdomain/pricing-subscriptions
     type: relates_to
     props:
-      role: "supplies prices, plans and subscription expectations"
+      role: "source of prices, plans and subscription expectations"
   - from: pt:capability/revenue-and-cost-forecasting
     to: pt:subdomain/business-analytics
     type: relates_to
     props:
-      role: "supplies usage and customer analysis"
+      role: "source of usage and customer analysis"
   - from: pt:capability/revenue-and-cost-forecasting
     to: bss:subdomain/pricing-budgeting-expense-advisory
     type: relates_to
     props:
-      role: "advises on the forecast"
+      role: "advice on the forecast"
   - from: pt:capability/revenue-and-cost-forecasting
     to: pt:subdomain/devops
     type: relates_to
     props:
-      role: "supplies production and infrastructure cost forecasts"
+      role: "source of production and infrastructure cost forecasts"
   - from: pt:capability/profit-share-allocation
     to: pt:subdomain/profit-participation-allocation
     type: part_of
@@ -2389,12 +2389,12 @@ edges:
     to: bss:subdomain/product-economics-profit-participation
     type: relates_to
     props:
-      role: "calculates the profit participation under Management's rules"
+      role: "calculation of the profit participation under Management's rules"
   - from: pt:capability/profit-share-allocation
     to: pt:subdomain/consensus-decisions-escalation
     type: relates_to
     props:
-      role: "the team agrees the allocation by consensus"
+      role: "the team's agreement of the allocation by consensus"
   - from: pt:capability/bonus-structure-design
     to: pt:subdomain/profit-participation-allocation
     type: part_of
@@ -2402,17 +2402,17 @@ edges:
     to: pt:subdomain/responsibilities-tmlus
     type: relates_to
     props:
-      role: "receives the bonus structure alongside members' responsibilities"
+      role: "destination of the bonus structure, alongside members' responsibilities"
   - from: pt:capability/bonus-structure-design
     to: mgmt:subdomain/payroll-benefits
     type: relates_to
     props:
-      role: "pays out the bonus allocations"
+      role: "payout of the bonus allocations"
   - from: pt:capability/bonus-structure-design
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "sets the corporate rules the structure must stay within"
+      role: "the corporate rules the structure must stay within"
   - from: pt:capability/marketing-fund-allocation
     to: pt:subdomain/profit-participation-allocation
     type: part_of
@@ -2420,7 +2420,7 @@ edges:
     to: pt:subdomain/marketing
     type: relates_to
     props:
-      role: "receives the marketing fund"
+      role: "destination of the marketing fund"
   - from: pt:capability/r-d-fund-allocation
     to: pt:subdomain/profit-participation-allocation
     type: part_of
@@ -2428,7 +2428,7 @@ edges:
     to: pt:subdomain/product-roadmap-improvement
     type: relates_to
     props:
-      role: "receives the R&D fund"
+      role: "destination of the R&D fund"
   - from: pt:capability/product-purchasing
     to: pt:subdomain/purchasing-outside-services
     type: part_of
@@ -2436,17 +2436,17 @@ edges:
     to: bss:subdomain/sourcing-purchasing
     type: relates_to
     props:
-      role: "gives sourcing and purchasing advice"
+      role: "sourcing and purchasing advice"
   - from: pt:capability/product-purchasing
     to: pt:subdomain/team-budget-pl
     type: relates_to
     props:
-      role: "sets the budget purchases must stay within"
+      role: "the budget purchases must stay within"
   - from: pt:capability/product-purchasing
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "sets the outside-buying limits"
+      role: "the outside-buying limits"
   - from: pt:capability/team-vendor-management
     to: pt:subdomain/purchasing-outside-services
     type: part_of
@@ -2454,12 +2454,12 @@ edges:
     to: bss:subdomain/vendor-management
     type: relates_to
     props:
-      role: "gives vendor-management advice"
+      role: "vendor-management advice"
   - from: pt:capability/team-vendor-management
     to: bss:subdomain/records-management-retention
     type: relates_to
     props:
-      role: "sets the retention and legal-hold rules the team's vendor and purchase records follow"
+      role: "the retention and legal-hold rules the team's vendor and purchase records follow"
   - from: pt:capability/purchase-submission-for-payment
     to: pt:subdomain/purchasing-outside-services
     type: part_of
@@ -2467,7 +2467,7 @@ edges:
     to: mgmt:subdomain/payables
     type: relates_to
     props:
-      role: "pays the suppliers"
+      role: "payment of the suppliers"
   - from: pt:capability/outside-service-contracting
     to: pt:subdomain/purchasing-outside-services
     type: part_of
@@ -2475,17 +2475,17 @@ edges:
     to: bss:subdomain/contract-support
     type: relates_to
     props:
-      role: "supports the vendor contracts"
+      role: "support for the vendor contracts"
   - from: pt:capability/outside-service-contracting
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "sets delegated signature limits and handles contracts above them"
+      role: "the delegated signature limits; handling of contracts above them"
   - from: pt:capability/outside-service-contracting
     to: tech:subdomain/component-sourcing-build-or-buy
     type: relates_to
     props:
-      role: "gives the build-or-buy position for technical components"
+      role: "the build-or-buy position for technical components"
   - from: pt:capability/roadmap-prioritization
     to: pt:subdomain/product-roadmap-improvement
     type: part_of
@@ -2493,27 +2493,27 @@ edges:
     to: pt:subdomain/consensus-decisions-escalation
     type: relates_to
     props:
-      role: "supplies the team's consensus decision"
+      role: "source of the team's consensus decision"
   - from: pt:capability/roadmap-prioritization
     to: pt:subdomain/customer-feedback-discovery
     type: relates_to
     props:
-      role: "supplies feedback and needs"
+      role: "source of feedback and needs"
   - from: pt:capability/roadmap-prioritization
     to: pt:subdomain/business-analytics
     type: relates_to
     props:
-      role: "supplies usage insights"
+      role: "source of usage insights"
   - from: pt:capability/roadmap-prioritization
     to: mgmt:subdomain/strategy
     type: relates_to
     props:
-      role: "supplies strategic themes"
+      role: "source of strategic themes"
   - from: pt:capability/roadmap-prioritization
     to: pt:subdomain/profit-participation-allocation
     type: relates_to
     props:
-      role: "supplies the R&D fund"
+      role: "source of the R&D fund"
   - from: pt:capability/roadmap-item-handoff
     to: pt:subdomain/product-roadmap-improvement
     type: part_of
@@ -2521,7 +2521,7 @@ edges:
     to: pt:subdomain/project-management
     type: relates_to
     props:
-      role: "receives roadmap items to plan"
+      role: "destination of roadmap items to plan"
   - from: pt:capability/scope-change-initiation
     to: pt:subdomain/product-roadmap-improvement
     type: part_of
@@ -2529,7 +2529,7 @@ edges:
     to: pt:subdomain/domain-modeling-context-mapping
     type: relates_to
     props:
-      role: "receives scope changes to model"
+      role: "destination of scope changes to model"
   - from: pt:capability/product-results-reporting
     to: pt:subdomain/product-roadmap-improvement
     type: part_of
@@ -2537,7 +2537,7 @@ edges:
     to: mgmt:subdomain/product-portfolio-management
     type: relates_to
     props:
-      role: "receives results, returns portfolio decisions"
+      role: "destination of results; source of portfolio decisions"
   - from: pt:capability/innovation-capture
     to: pt:subdomain/local-innovation
     type: part_of
@@ -2545,7 +2545,7 @@ edges:
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
-      role: "supplies discoveries made while building"
+      role: "source of discoveries made while building"
   - from: pt:capability/innovation-sharing
     to: pt:subdomain/local-innovation
     type: part_of
@@ -2553,7 +2553,7 @@ edges:
     to: tech:subdomain/generalization-validation
     type: relates_to
     props:
-      role: "receives innovations to generalize"
+      role: "destination of innovations to generalize"
   - from: pt:capability/local-innovation-trials
     to: pt:subdomain/local-innovation
     type: part_of
@@ -2564,7 +2564,7 @@ edges:
     to: pt:subdomain/new-product-ontology-proposals
     type: relates_to
     props:
-      role: "receives new product ideas"
+      role: "destination of new product ideas"
   - from: pt:capability/new-venture-proposal
     to: pt:subdomain/new-product-ontology-proposals
     type: part_of
@@ -2572,12 +2572,12 @@ edges:
     to: mgmt:subdomain/product-portfolio-management
     type: relates_to
     props:
-      role: "receives the proposal, decides on the venture"
+      role: "destination of the proposal; decision on the venture"
   - from: pt:capability/new-venture-proposal
     to: pt:subdomain/consensus-decisions-escalation
     type: relates_to
     props:
-      role: "supplies the team's consensus to propose"
+      role: "source of the team's consensus to propose"
   - from: pt:capability/proposed-ontology-drafting
     to: pt:subdomain/new-product-ontology-proposals
     type: part_of
@@ -2585,7 +2585,7 @@ edges:
     to: pt:subdomain/domain-modeling-context-mapping
     type: relates_to
     props:
-      role: "receives and models the proposed ontology"
+      role: "destination and modeling of the proposed ontology"
   - from: pt:capability/opportunity-assessment
     to: pt:subdomain/new-product-ontology-proposals
     type: part_of
@@ -2599,7 +2599,7 @@ edges:
     to: pt:subdomain/product-roadmap-improvement
     type: relates_to
     props:
-      role: "supplies product health"
+      role: "source of product health"
   - from: pt:capability/succession-case-preparation
     to: pt:subdomain/product-succession-continuity
     type: part_of
@@ -2607,7 +2607,7 @@ edges:
     to: mgmt:subdomain/product-portfolio-management
     type: relates_to
     props:
-      role: "receives the case, makes the reserved decision, and arranges cover or a rebuild"
+      role: "destination of the case; the reserved decision; arrangement of cover or a rebuild"
   - from: pt:capability/product-handover
     to: pt:subdomain/product-succession-continuity
     type: part_of
@@ -2615,17 +2615,17 @@ edges:
     to: pt:domain/product-ontology
     type: relates_to
     props:
-      role: "holds the product knowledge handed over"
+      role: "home of the product knowledge handed over"
   - from: pt:capability/product-handover
     to: pt:subdomain/membership-hiring
     type: relates_to
     props:
-      role: "brings in successor members"
+      role: "bringing in of successor members"
   - from: pt:capability/product-handover
     to: mgmt:subdomain/product-portfolio-management
     type: relates_to
     props:
-      role: "decides the transfer, or arranges the cover that receives the product"
+      role: "decision on the transfer, or arrangement of the cover that receives the product"
   - from: pt:capability/live-product-maintenance
     to: pt:subdomain/product-engineering
     type: part_of
@@ -2633,22 +2633,22 @@ edges:
     to: bss:subdomain/security-operations-incident-response
     type: relates_to
     props:
-      role: "tells the team which vulnerabilities to fix"
+      role: "notice to the team of which vulnerabilities to fix"
   - from: pt:capability/live-product-maintenance
     to: tech:subdomain/reusable-frameworks-components
     type: relates_to
     props:
-      role: "supplies new releases of shared components"
+      role: "source of new releases of shared components"
   - from: pt:capability/live-product-maintenance
     to: pt:subdomain/devops
     type: relates_to
     props:
-      role: "deploys the fixes and upgrades"
+      role: "deployment of the fixes and upgrades"
   - from: pt:capability/live-product-maintenance
     to: tech:subdomain/automation-agent-tooling
     type: relates_to
     props:
-      role: "tells the team when an AI model the product depends on changes or is ending"
+      role: "notice to the team when an AI model the product depends on changes or is ending"
   - from: pt:capability/shipped-component-inventory
     to: pt:subdomain/product-engineering
     type: part_of
@@ -2656,12 +2656,12 @@ edges:
     to: bss:subdomain/security-operations-incident-response
     type: relates_to
     props:
-      role: "uses the inventory to find products affected by a vulnerability"
+      role: "use of the inventory to find products affected by a vulnerability"
   - from: pt:capability/shipped-component-inventory
     to: tech:subdomain/reusable-frameworks-components
     type: relates_to
     props:
-      role: "keeps the one register of recommended components and packaged innovations and who adopted them"
+      role: "the one register of recommended components and packaged innovations and who adopted them"
   - from: pt:capability/release-planning-and-rollback
     to: pt:subdomain/devops
     type: part_of
@@ -2669,17 +2669,17 @@ edges:
     to: pt:subdomain/project-management
     type: relates_to
     props:
-      role: "supplies the planned work a release carries"
+      role: "source of the planned work a release carries"
   - from: pt:capability/release-planning-and-rollback
     to: pt:subdomain/customer-support
     type: relates_to
     props:
-      role: "receives notice of what a release changes"
+      role: "destination of notice of what a release changes"
   - from: pt:capability/release-planning-and-rollback
     to: tech:subdomain/ci-cd-practices-pipeline-tooling
     type: relates_to
     props:
-      role: "supplies release and roll-back practices"
+      role: "source of release and roll-back practices"
   - from: pt:capability/capacity-and-cost-planning
     to: pt:subdomain/devops
     type: part_of
@@ -2687,17 +2687,17 @@ edges:
     to: pt:subdomain/team-budget-pl
     type: relates_to
     props:
-      role: "receives infrastructure cost forecasts for the budget"
+      role: "destination of infrastructure cost forecasts for the budget"
   - from: pt:capability/capacity-and-cost-planning
     to: pt:subdomain/sre
     type: relates_to
     props:
-      role: "supplies load and reliability measurements"
+      role: "source of load and reliability measurements"
   - from: pt:capability/capacity-and-cost-planning
     to: pt:subdomain/business-analytics
     type: relates_to
     props:
-      role: "supplies usage trends"
+      role: "source of usage trends"
   - from: pt:capability/backup-and-restore-operation
     to: pt:subdomain/devops
     type: part_of
@@ -2705,22 +2705,22 @@ edges:
     to: tech:subdomain/technical-standards
     type: relates_to
     props:
-      role: "proposes the backup and recovery requirements"
+      role: "proposal of the backup and recovery requirements"
   - from: pt:capability/backup-and-restore-operation
     to: mgmt:subdomain/standards
     type: relates_to
     props:
-      role: "approves the backup and recovery requirements"
+      role: "approval of the backup and recovery requirements"
   - from: pt:capability/backup-and-restore-operation
     to: pt:subdomain/sre
     type: relates_to
     props:
-      role: "exercises recovery and leads it in an incident or a customer data loss"
+      role: "exercising of recovery; lead of recovery in an incident or a customer data loss"
   - from: pt:capability/backup-and-restore-operation
     to: bss:subdomain/records-management-retention
     type: relates_to
     props:
-      role: "sets the retention schedule and legal holds that the team carries out on the customer data and backups it holds"
+      role: "the retention schedule and legal holds that the team carries out on the customer data and backups it holds"
   - from: pt:capability/recovery-exercising
     to: pt:subdomain/sre
     type: part_of
@@ -2728,17 +2728,17 @@ edges:
     to: pt:subdomain/devops
     type: relates_to
     props:
-      role: "supplies the backups and restore procedure"
+      role: "source of the backups and restore procedure"
   - from: pt:capability/recovery-exercising
     to: mgmt:subdomain/enterprise-risk
     type: relates_to
     props:
-      role: "receives the product's recovery results for the corporate continuity plan"
+      role: "destination of the product's recovery results for the corporate continuity plan"
   - from: pt:capability/recovery-exercising
     to: tech:subdomain/reliability-observability-practices
     type: relates_to
     props:
-      role: "supplies recovery exercise practices"
+      role: "source of recovery exercise practices"
   - from: pt:capability/production-ai-agent-oversight
     to: pt:subdomain/sre
     type: part_of
@@ -2746,32 +2746,32 @@ edges:
     to: tech:subdomain/technical-standards
     type: relates_to
     props:
-      role: "proposes the AI agent standards"
+      role: "proposal of the AI agent standards"
   - from: pt:capability/production-ai-agent-oversight
     to: mgmt:subdomain/standards
     type: relates_to
     props:
-      role: "approves the AI agent standards"
+      role: "approval of the AI agent standards"
   - from: pt:capability/production-ai-agent-oversight
     to: tech:subdomain/automation-agent-tooling
     type: relates_to
     props:
-      role: "supplies agent tooling, watches AI model providers and tells the team when a model changes or is ending"
+      role: "source of agent tooling; watch on AI model providers; notice to the team when a model changes or is ending"
   - from: pt:capability/production-ai-agent-oversight
     to: pt:subdomain/catalog-stewardship-change-control
     type: relates_to
     props:
-      role: "corrects the catalog rule an agent acted on"
+      role: "correction of the catalog rule an agent acted on"
   - from: pt:capability/production-ai-agent-oversight
     to: mgmt:subdomain/enterprise-risk
     type: relates_to
     props:
-      role: "receives the team's report of its own agents' risk"
+      role: "destination of the team's report of its own agents' risk"
   - from: pt:capability/production-ai-agent-oversight
     to: bss:subdomain/records-management-retention
     type: relates_to
     props:
-      role: "sets the retention schedule and legal holds that the agent's logs are kept under"
+      role: "the retention schedule and legal holds that the agent's logs are kept under"
   - from: pt:capability/on-call-and-operating-procedures
     to: pt:subdomain/sre
     type: part_of
@@ -2779,17 +2779,17 @@ edges:
     to: pt:subdomain/responsibilities-tmlus
     type: relates_to
     props:
-      role: "records who has taken on on-call duty"
+      role: "the record of who has taken on on-call duty"
   - from: pt:capability/on-call-and-operating-procedures
     to: tech:subdomain/reliability-observability-practices
     type: relates_to
     props:
-      role: "supplies incident and reliability practices"
+      role: "source of incident and reliability practices"
   - from: pt:capability/on-call-and-operating-procedures
     to: bss:subdomain/security-operations-incident-response
     type: relates_to
     props:
-      role: "is reached through the on-call route for security incidents"
+      role: "point reached through the on-call route for security incidents"
   - from: pt:capability/marketing-goal-setting
     to: pt:subdomain/marketing
     type: part_of
@@ -2797,12 +2797,12 @@ edges:
     to: pt:subdomain/business-analytics
     type: relates_to
     props:
-      role: "supplies the baselines and reports results against the goals"
+      role: "source of the baselines; reporting of results against the goals"
   - from: pt:capability/marketing-goal-setting
     to: pt:subdomain/consensus-decisions-escalation
     type: relates_to
     props:
-      role: "the team agrees the goals by consensus"
+      role: "the team's agreement of the goals by consensus"
   - from: pt:capability/product-launch-coordination
     to: pt:subdomain/marketing
     type: part_of
@@ -2810,22 +2810,22 @@ edges:
     to: pt:subdomain/product-roadmap-improvement
     type: relates_to
     props:
-      role: "supplies what is being released and when"
+      role: "source of what is being released and when"
   - from: pt:capability/product-launch-coordination
     to: pt:subdomain/sales-customer-contracts
     type: relates_to
     props:
-      role: "is made ready to sell the release"
+      role: "readiness to sell the release"
   - from: pt:capability/product-launch-coordination
     to: pt:subdomain/customer-support
     type: relates_to
     props:
-      role: "is made ready to support the release"
+      role: "readiness to support the release"
   - from: pt:capability/product-launch-coordination
     to: pt:subdomain/customer-onboarding-education
     type: relates_to
     props:
-      role: "prepares guides and training for the release"
+      role: "preparation of guides and training for the release"
   - from: pt:capability/product-brand-management
     to: pt:subdomain/marketing
     type: part_of
@@ -2833,7 +2833,7 @@ edges:
     to: mgmt:subdomain/brand-corporate-communications
     type: relates_to
     props:
-      role: "owns the corporate brand and its usage rules"
+      role: "the corporate brand and its usage rules"
   - from: pt:capability/market-and-competitor-analysis
     to: pt:subdomain/marketing
     type: part_of
@@ -2841,17 +2841,17 @@ edges:
     to: pt:subdomain/pricing-subscriptions
     type: relates_to
     props:
-      role: "uses the findings when setting prices and plans"
+      role: "use of the findings when setting prices and plans"
   - from: pt:capability/market-and-competitor-analysis
     to: bss:subdomain/marketing-methods-training
     type: relates_to
     props:
-      role: "supplies marketing methods and training"
+      role: "source of marketing methods and training"
   - from: pt:capability/market-and-competitor-analysis
     to: mgmt:subdomain/strategy
     type: relates_to
     props:
-      role: "gathers corporate-level market intelligence"
+      role: "gathering of corporate-level market intelligence"
   - from: pt:capability/sales-channel-selection
     to: pt:subdomain/sales-customer-contracts
     type: part_of
@@ -2859,12 +2859,12 @@ edges:
     to: pt:subdomain/marketing
     type: relates_to
     props:
-      role: "aligns marketing channels and campaigns with the sales channels"
+      role: "alignment of marketing channels and campaigns with the sales channels"
   - from: pt:capability/sales-channel-selection
     to: pt:subdomain/business-analytics
     type: relates_to
     props:
-      role: "supplies channel performance findings"
+      role: "source of channel performance findings"
   - from: pt:capability/sales-target-setting
     to: pt:subdomain/sales-customer-contracts
     type: part_of
@@ -2872,17 +2872,17 @@ edges:
     to: pt:subdomain/team-budget-pl
     type: relates_to
     props:
-      role: "uses the targets in the budget and forecast"
+      role: "use of the targets in the budget and forecast"
   - from: pt:capability/sales-target-setting
     to: pt:subdomain/consensus-decisions-escalation
     type: relates_to
     props:
-      role: "the team agrees the targets by consensus"
+      role: "the team's agreement of the targets by consensus"
   - from: pt:capability/sales-target-setting
     to: bss:subdomain/business-analytics-methods-training
     type: relates_to
     props:
-      role: "supplies common metric definitions"
+      role: "source of common metric definitions"
   - from: pt:capability/customer-contract-register
     to: pt:subdomain/sales-customer-contracts
     type: part_of
@@ -2890,27 +2890,27 @@ edges:
     to: pt:subdomain/customer-success-accounts
     type: relates_to
     props:
-      role: "uses the register for renewals and account reviews"
+      role: "use of the register for renewals and account reviews"
   - from: pt:capability/customer-contract-register
     to: bss:subdomain/contract-support
     type: relates_to
     props:
-      role: "drafts the contracts and advises on their obligations"
+      role: "drafting of the contracts; advice on their obligations"
   - from: pt:capability/customer-contract-register
     to: bss:subdomain/records-management-retention
     type: relates_to
     props:
-      role: "sets the retention and legal-hold rules the team carries out on its contract records"
+      role: "the retention and legal-hold rules the team carries out on its contract records"
   - from: pt:capability/customer-contract-register
     to: pt:subdomain/sre
     type: relates_to
     props:
-      role: "reads the promised service levels to track reliability against them"
+      role: "reading of the promised service levels to track reliability against them"
   - from: pt:capability/customer-contract-register
     to: pt:subdomain/pricing-subscriptions
     type: relates_to
     props:
-      role: "reads the promised service levels when designing plans"
+      role: "reading of the promised service levels when designing plans"
   - from: pt:capability/subscription-order-handling
     to: pt:subdomain/pricing-subscriptions
     type: part_of
@@ -2918,22 +2918,22 @@ edges:
     to: pt:subdomain/sales-customer-contracts
     type: relates_to
     props:
-      role: "supplies the agreed order and terms"
+      role: "source of the agreed order and terms"
   - from: pt:capability/subscription-order-handling
     to: pt:subdomain/customer-success-accounts
     type: relates_to
     props:
-      role: "starts renewal and expansion changes, and carries out the off-boarding in which the subscription is ended"
+      role: "start of renewal and expansion changes; the off-boarding in which the subscription is ended"
   - from: pt:capability/subscription-order-handling
     to: pt:subdomain/devops
     type: relates_to
     props:
-      role: "runs the embedded billing integration the order passes through"
+      role: "running of the embedded billing integration the order passes through"
   - from: pt:capability/subscription-order-handling
     to: mgmt:subdomain/revenue-collection-billing-operations
     type: relates_to
     props:
-      role: "bills and collects on the active subscription"
+      role: "billing and collection on the active subscription"
   - from: pt:capability/channel-performance-analysis
     to: pt:subdomain/business-analytics
     type: part_of
@@ -2941,12 +2941,12 @@ edges:
     to: pt:subdomain/sales-customer-contracts
     type: relates_to
     props:
-      role: "receives findings on sales channels"
+      role: "destination of findings on sales channels"
   - from: pt:capability/channel-performance-analysis
     to: pt:subdomain/marketing
     type: relates_to
     props:
-      role: "receives findings on marketing channels"
+      role: "destination of findings on marketing channels"
   - from: pt:capability/analytics-data-preparation
     to: pt:subdomain/business-analytics
     type: part_of
@@ -2954,17 +2954,17 @@ edges:
     to: bss:subdomain/business-analytics-methods-training
     type: relates_to
     props:
-      role: "supplies analytics methods and data-use guidance"
+      role: "source of analytics methods and data-use guidance"
   - from: pt:capability/analytics-data-preparation
     to: bss:subdomain/data-governance-stewardship
     type: relates_to
     props:
-      role: "governs the data that may be used"
+      role: "governance of the data that may be used"
   - from: pt:capability/analytics-data-preparation
     to: bss:subdomain/privacy-data-protection
     type: relates_to
     props:
-      role: "sets the privacy requirements for customer data"
+      role: "the privacy requirements for customer data"
   - from: pt:capability/support-service-design
     to: pt:subdomain/customer-support
     type: part_of
@@ -2972,12 +2972,12 @@ edges:
     to: pt:subdomain/sre
     type: relates_to
     props:
-      role: "aligns support escalation procedures with incident handling"
+      role: "alignment of support escalation procedures with incident handling"
   - from: pt:capability/support-service-design
     to: pt:subdomain/customer-onboarding-education
     type: relates_to
     props:
-      role: "supplies the help content used as the self-service channel"
+      role: "source of the help content used as the self-service channel"
   - from: pt:capability/support-performance-measurement
     to: pt:subdomain/customer-support
     type: part_of
@@ -2985,12 +2985,12 @@ edges:
     to: pt:subdomain/customer-feedback-discovery
     type: relates_to
     props:
-      role: "receives satisfaction results as customer signals"
+      role: "destination of satisfaction results as customer signals"
   - from: pt:capability/support-performance-measurement
     to: pt:subdomain/business-analytics
     type: relates_to
     props:
-      role: "contributes the team's analysis of support data"
+      role: "source of the team's analysis of support data"
   - from: pt:capability/support-demand-planning
     to: pt:subdomain/customer-support
     type: part_of
@@ -2998,12 +2998,12 @@ edges:
     to: pt:subdomain/project-management
     type: relates_to
     props:
-      role: "matches the support effort needed to members' commitments"
+      role: "matching of the support effort needed to members' commitments"
   - from: pt:capability/support-demand-planning
     to: pt:subdomain/business-analytics
     type: relates_to
     props:
-      role: "contributes usage and customer analysis to the forecast"
+      role: "source of usage and customer analysis for the forecast"
   - from: pt:capability/customer-experience-design
     to: pt:subdomain/customer-success-accounts
     type: part_of
@@ -3011,22 +3011,22 @@ edges:
     to: pt:subdomain/customer-feedback-discovery
     type: relates_to
     props:
-      role: "supplies the customer needs and signals the design responds to"
+      role: "source of the customer needs and signals the design responds to"
   - from: pt:capability/customer-experience-design
     to: pt:subdomain/customer-support
     type: relates_to
     props:
-      role: "delivers the support part of the designed experience"
+      role: "delivery of the support part of the designed experience"
   - from: pt:capability/customer-experience-design
     to: pt:subdomain/customer-onboarding-education
     type: relates_to
     props:
-      role: "delivers the onboarding and education part of the designed experience"
+      role: "delivery of the onboarding and education part of the designed experience"
   - from: pt:capability/customer-experience-design
     to: pt:subdomain/product-design-ux
     type: relates_to
     props:
-      role: "keeps the in-product experience consistent with the customer experience"
+      role: "consistency of the in-product experience with the customer experience"
   - from: pt:capability/shared-asset-dependency-tracking
     to: pt:subdomain/domain-modeling-context-mapping
     type: part_of
@@ -3034,17 +3034,17 @@ edges:
     to: tech:subdomain/shared-semantic-model-registry
     type: relates_to
     props:
-      role: "holds the shared models and signals changes or faults"
+      role: "the shared models; signals of changes or faults"
   - from: pt:capability/shared-asset-dependency-tracking
     to: tech:subdomain/mcp-tool-generation
     type: relates_to
     props:
-      role: "supplies the generators and signals changes or faults"
+      role: "source of the generators; signals of changes or faults"
   - from: pt:capability/shared-asset-dependency-tracking
     to: pt:subdomain/contracts-mcp-tool-catalog
     type: relates_to
     props:
-      role: "regenerates the MCP catalog when a generator changes"
+      role: "regeneration of the MCP catalog when a generator changes"
   - from: pt:capability/model-decision-record
     to: pt:subdomain/domain-modeling-context-mapping
     type: part_of
@@ -3052,12 +3052,12 @@ edges:
     to: pt:subdomain/product-succession-continuity
     type: relates_to
     props:
-      role: "uses the record when the product and its knowledge are handed over"
+      role: "use of the record when the product and its knowledge are handed over"
   - from: pt:capability/model-decision-record
     to: pt:subdomain/catalog-stewardship-change-control
     type: relates_to
     props:
-      role: "receives the reasoning alongside the agreed model"
+      role: "destination of the reasoning, alongside the agreed model"
   - from: pt:capability/rule-correctness-review
     to: pt:subdomain/catalog-stewardship-change-control
     type: part_of
@@ -3065,12 +3065,12 @@ edges:
     to: pt:subdomain/knowledge-acquisition-practitioner-research
     type: relates_to
     props:
-      role: "supplies practitioner evidence to check the rule against"
+      role: "source of practitioner evidence to check the rule against"
   - from: pt:capability/rule-correctness-review
     to: tech:subdomain/ontology-quality-validation-tooling
     type: relates_to
     props:
-      role: "supplies the method for checking that a rule is right, and the consistency checks"
+      role: "source of the method for checking that a rule is right, and of the consistency checks"
   - from: pt:capability/catalog-error-correction
     to: pt:subdomain/catalog-stewardship-change-control
     type: part_of
@@ -3078,22 +3078,22 @@ edges:
     to: pt:subdomain/contracts-mcp-tool-catalog
     type: relates_to
     props:
-      role: "receives the corrected rule and regenerates contracts and tools"
+      role: "destination of the corrected rule; regeneration of contracts and tools"
   - from: pt:capability/catalog-error-correction
     to: pt:subdomain/sre
     type: relates_to
     props:
-      role: "handles the product incident the wrong rule caused"
+      role: "handling of the product incident the wrong rule caused"
   - from: pt:capability/catalog-error-correction
     to: pt:subdomain/customer-support
     type: relates_to
     props:
-      role: "corrects answers given from the wrong entry"
+      role: "correction of answers given from the wrong entry"
   - from: pt:capability/catalog-error-correction
     to: pt:subdomain/customer-onboarding-education
     type: relates_to
     props:
-      role: "corrects help content written from the wrong entry"
+      role: "correction of help content written from the wrong entry"
   - from: pt:capability/catalog-version-history
     to: pt:subdomain/catalog-stewardship-change-control
     type: part_of
@@ -3101,12 +3101,12 @@ edges:
     to: pt:subdomain/contracts-mcp-tool-catalog
     type: relates_to
     props:
-      role: "ties contract and MCP catalog versions to the catalog version they were generated from"
+      role: "the tie between contract and MCP catalog versions and the catalog version they were generated from"
   - from: pt:capability/catalog-version-history
     to: bss:subdomain/records-management-retention
     type: relates_to
     props:
-      role: "sets the retention and legal-hold rules the team carries out for the catalog history it holds"
+      role: "the retention and legal-hold rules the team carries out for the catalog history it holds"
   - from: pt:capability/agent-tool-exposure
     to: pt:subdomain/contracts-mcp-tool-catalog
     type: part_of
@@ -3114,22 +3114,22 @@ edges:
     to: tech:subdomain/mcp-tool-generation
     type: relates_to
     props:
-      role: "supplies the generators that build the tools"
+      role: "source of the generators that build the tools"
   - from: pt:capability/agent-tool-exposure
     to: tech:subdomain/domain-agent-methods
     type: relates_to
     props:
-      role: "supplies agent methods and proposes the AI standards"
+      role: "source of agent methods; proposal of the AI standards"
   - from: pt:capability/agent-tool-exposure
     to: mgmt:subdomain/standards
     type: relates_to
     props:
-      role: "approves the AI standards the exposure must stay within"
+      role: "approval of the AI standards the exposure must stay within"
   - from: pt:capability/agent-tool-exposure
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
-      role: "implements and enforces the permissions behind each tool"
+      role: "implementation and enforcement of the permissions behind each tool"
   - from: pt:capability/emergency-referral-and-response
     to: pt:subdomain/consensus-decisions-escalation
     type: part_of
@@ -3137,22 +3137,22 @@ edges:
     to: pt:subdomain/sre
     type: relates_to
     props:
-      role: "supplies the product incident that may need referral"
+      role: "source of the product incident that may need referral"
   - from: pt:capability/emergency-referral-and-response
     to: bss:subdomain/security-operations-incident-response
     type: relates_to
     props:
-      role: "handles security incidents jointly below emergency level"
+      role: "joint handling of security incidents below emergency level"
   - from: pt:capability/emergency-referral-and-response
     to: mgmt:subdomain/brand-corporate-communications
     type: relates_to
     props:
-      role: "approves outside messages in a declared emergency; the team delivers them to its own customers"
+      role: "approval of outside messages in a declared emergency; delivery to its own customers by the team"
   - from: pt:capability/emergency-referral-and-response
     to: mgmt:subdomain/enterprise-risk
     type: relates_to
     props:
-      role: "receives the referral, declares and coordinates the emergency and makes the binding decisions"
+      role: "destination of the referral; declaration and coordination of the emergency; the binding decisions"
   - from: pt:capability/conflict-of-interest-handling
     to: pt:subdomain/consensus-decisions-escalation
     type: part_of
@@ -3160,27 +3160,27 @@ edges:
     to: pt:subdomain/membership-hiring
     type: relates_to
     props:
-      role: "brings removal decisions where a decider may be a party"
+      role: "source of removal decisions where a decider may be a party"
   - from: pt:capability/conflict-of-interest-handling
     to: pt:subdomain/responsibilities-tmlus
     type: relates_to
     props:
-      role: "brings TMLU reviews where a decider may be a party"
+      role: "source of TMLU reviews where a decider may be a party"
   - from: pt:capability/conflict-of-interest-handling
     to: pt:subdomain/profit-participation-allocation
     type: relates_to
     props:
-      role: "brings bonus allocations in which the deciders share"
+      role: "source of bonus allocations in which the deciders share"
   - from: pt:capability/conflict-of-interest-handling
     to: bss:subdomain/consensus-facilitation-escalation-support
     type: relates_to
     props:
-      role: "can facilitate a decision in which members have a stake"
+      role: "possible facilitation of a decision in which members have a stake"
   - from: pt:capability/conflict-of-interest-handling
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "sets the conflict-of-interest rule the team applies"
+      role: "the conflict-of-interest rule the team applies"
   - from: pt:capability/new-member-onboarding
     to: pt:subdomain/membership-hiring
     type: part_of
@@ -3188,22 +3188,22 @@ edges:
     to: bss:subdomain/people-practice-training-materials
     type: relates_to
     props:
-      role: "supplies onboarding materials and training"
+      role: "source of onboarding materials and training"
   - from: pt:capability/new-member-onboarding
     to: mgmt:subdomain/workplace-technology-support
     type: relates_to
     props:
-      role: "sets up the joiner's devices and accounts"
+      role: "set-up of the joiner's devices and accounts"
   - from: pt:capability/new-member-onboarding
     to: pt:subdomain/responsibilities-tmlus
     type: relates_to
     props:
-      role: "negotiates the new member's first commitments"
+      role: "negotiation of the new member's first commitments"
   - from: pt:capability/new-member-onboarding
     to: pt:subdomain/product-succession-continuity
     type: relates_to
     props:
-      role: "relies on successors being brought up to speed"
+      role: "reliance on successors being brought up to speed"
   - from: pt:capability/member-departure-handling
     to: pt:subdomain/membership-hiring
     type: part_of
@@ -3211,17 +3211,17 @@ edges:
     to: mgmt:subdomain/employment-separation
     type: relates_to
     props:
-      role: "receives the resignation from the team and handles the employment side"
+      role: "destination of the resignation from the team; handling of the employment side"
   - from: pt:capability/member-departure-handling
     to: pt:subdomain/responsibilities-tmlus
     type: relates_to
     props:
-      role: "reallocates the departing member's responsibilities"
+      role: "reallocation of the departing member's responsibilities"
   - from: pt:capability/member-departure-handling
     to: pt:subdomain/product-succession-continuity
     type: relates_to
     props:
-      role: "receives the effect on the product's continuity"
+      role: "destination of the effect on the product's continuity"
   - from: pt:capability/mandatory-change-planning
     to: pt:subdomain/project-management
     type: part_of
@@ -3229,22 +3229,22 @@ edges:
     to: mgmt:subdomain/shared-services-management
     type: relates_to
     props:
-      role: "declares the change mandatory and tracks it to the date"
+      role: "declaration of the change as mandatory; tracking of it to the date"
   - from: pt:capability/mandatory-change-planning
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
-      role: "does the change in the product"
+      role: "carrying out of the change in the product"
   - from: pt:capability/mandatory-change-planning
     to: pt:subdomain/consensus-decisions-escalation
     type: relates_to
     props:
-      role: "decides the trade-offs against other planned work"
+      role: "decision on the trade-offs against other planned work"
   - from: pt:capability/mandatory-change-planning
     to: tech:subdomain/technology-portability-migration-methods
     type: relates_to
     props:
-      role: "supplies the method for the mandatory change"
+      role: "source of the method for the mandatory change"
   - from: pt:capability/mandatory-change-planning
     to: tech:subdomain/ci-cd-practices-pipeline-tooling
     type: relates_to
@@ -3257,17 +3257,17 @@ edges:
     to: mgmt:subdomain/enterprise-risk
     type: relates_to
     props:
-      role: "receives the team's financial risk for the enterprise risk register"
+      role: "destination of the team's financial risk, for the enterprise risk register"
   - from: pt:capability/financial-risk-reporting
     to: bss:subdomain/pricing-budgeting-expense-advisory
     type: relates_to
     props:
-      role: "advises on the budget and forecast the risks are read from"
+      role: "advice on the budget and forecast the risks are read from"
   - from: pt:capability/financial-risk-reporting
     to: pt:subdomain/consensus-decisions-escalation
     type: relates_to
     props:
-      role: "the team agrees what it reports and how it responds"
+      role: "the team's agreement on what it reports and how it responds"
   - from: pt:capability/team-vendor-exit-planning
     to: pt:subdomain/purchasing-outside-services
     type: part_of
@@ -3275,27 +3275,27 @@ edges:
     to: bss:subdomain/vendor-management
     type: relates_to
     props:
-      role: "gives vendor-management advice"
+      role: "vendor-management advice"
   - from: pt:capability/team-vendor-exit-planning
     to: mgmt:subdomain/procurement
     type: relates_to
     props:
-      role: "holds the vendors every product depends on, with their supplier risk and exit planning"
+      role: "the vendors every product depends on, with their supplier risk and exit planning"
   - from: pt:capability/team-vendor-exit-planning
     to: pt:subdomain/sre
     type: relates_to
     props:
-      role: "supplies which vendor services the product's reliability depends on"
+      role: "source of which vendor services the product's reliability depends on"
   - from: pt:capability/team-vendor-exit-planning
     to: mgmt:subdomain/enterprise-risk
     type: relates_to
     props:
-      role: "receives supplier risk the team reports"
+      role: "destination of supplier risk the team reports"
   - from: pt:capability/team-vendor-exit-planning
     to: tech:subdomain/automation-agent-tooling
     type: relates_to
     props:
-      role: "watches AI model providers and tells the team when a model changes or is ending"
+      role: "watch on AI model providers; notice to the team when a model changes or is ending"
   - from: pt:capability/improvement-outcome-review
     to: pt:subdomain/product-roadmap-improvement
     type: part_of
@@ -3303,17 +3303,17 @@ edges:
     to: pt:subdomain/business-analytics
     type: relates_to
     props:
-      role: "supplies usage and results after release"
+      role: "source of usage and results after release"
   - from: pt:capability/improvement-outcome-review
     to: pt:subdomain/customer-feedback-discovery
     type: relates_to
     props:
-      role: "supplies customer feedback on the change"
+      role: "source of customer feedback on the change"
   - from: pt:capability/improvement-outcome-review
     to: pt:subdomain/devops
     type: relates_to
     props:
-      role: "tells when the release was deployed"
+      role: "notice of when the release was deployed"
   - from: pt:capability/product-business-model-outline
     to: pt:subdomain/new-product-ontology-proposals
     type: part_of
@@ -3321,17 +3321,17 @@ edges:
     to: mgmt:subdomain/product-portfolio-management
     type: relates_to
     props:
-      role: "receives the outline with the proposal and weighs it in the venture decision"
+      role: "destination of the outline with the proposal; weighing of it in the venture decision"
   - from: pt:capability/product-business-model-outline
     to: pt:subdomain/pricing-subscriptions
     type: relates_to
     props:
-      role: "supplies experience of plans, prices and subscriptions"
+      role: "source of experience of plans, prices and subscriptions"
   - from: pt:capability/product-business-model-outline
     to: bss:subdomain/product-economics-profit-participation
     type: relates_to
     props:
-      role: "explains product economics for the outline"
+      role: "explanation of product economics for the outline"
   - from: pt:capability/authorized-venture-handover
     to: pt:subdomain/new-product-ontology-proposals
     type: part_of
@@ -3339,12 +3339,12 @@ edges:
     to: mgmt:subdomain/product-portfolio-management
     type: relates_to
     props:
-      role: "authorizes the venture and forms the first members who take it up"
+      role: "authorization of the venture; formation of the first members who take it up"
   - from: pt:capability/authorized-venture-handover
     to: pt:subdomain/domain-modeling-context-mapping
     type: relates_to
     props:
-      role: "holds the modeled proposed ontology that is handed over"
+      role: "home of the modeled proposed ontology that is handed over"
   - from: pt:capability/key-dependency-tracking
     to: pt:subdomain/product-succession-continuity
     type: part_of
@@ -3352,22 +3352,22 @@ edges:
     to: pt:subdomain/responsibilities-tmlus
     type: relates_to
     props:
-      role: "supplies who holds which responsibility, and reallocates to spread it"
+      role: "source of who holds which responsibility; reallocation to spread it"
   - from: pt:capability/key-dependency-tracking
     to: pt:subdomain/devops
     type: relates_to
     props:
-      role: "supplies which production accounts and provider access exist"
+      role: "source of which production accounts and provider access exist"
   - from: pt:capability/key-dependency-tracking
     to: mgmt:subdomain/workplace-technology-support
     type: relates_to
     props:
-      role: "holds break-glass access to the critical accounts identified"
+      role: "break-glass access to the critical accounts identified"
   - from: pt:capability/key-dependency-tracking
     to: mgmt:subdomain/enterprise-risk
     type: relates_to
     props:
-      role: "receives the product's continuity risk"
+      role: "destination of the product's continuity risk"
   - from: pt:capability/product-trade-classification
     to: pt:subdomain/product-engineering
     type: part_of
@@ -3375,12 +3375,12 @@ edges:
     to: mgmt:subdomain/compliance
     type: relates_to
     props:
-      role: "owns the trade-compliance programme and screening, and receives the classification"
+      role: "the trade-compliance programme and screening; destination of the classification"
   - from: pt:capability/product-trade-classification
     to: bss:subdomain/regulatory-compliance-advisory
     type: relates_to
     props:
-      role: "advises on the classification"
+      role: "advice on the classification"
   - from: pt:capability/customer-environment-closure
     to: pt:subdomain/devops
     type: part_of
@@ -3388,27 +3388,27 @@ edges:
     to: pt:subdomain/customer-success-accounts
     type: relates_to
     props:
-      role: "carries out the off-boarding and calls for the environment to be closed"
+      role: "carrying out of the off-boarding; call for the environment to be closed"
   - from: pt:capability/customer-environment-closure
     to: pt:subdomain/pricing-subscriptions
     type: relates_to
     props:
-      role: "ends the subscription"
+      role: "ending of the subscription"
   - from: pt:capability/customer-environment-closure
     to: bss:subdomain/records-management-retention
     type: relates_to
     props:
-      role: "supplies the data rules for off-boarding"
+      role: "source of the data rules for off-boarding"
   - from: pt:capability/customer-environment-closure
     to: bss:subdomain/contract-support
     type: relates_to
     props:
-      role: "develops the off-boarding process"
+      role: "development of the off-boarding process"
   - from: pt:capability/customer-environment-closure
     to: tech:subdomain/automation-agent-tooling
     type: relates_to
     props:
-      role: "builds the tools that automate off-boarding"
+      role: "building of the tools that automate off-boarding"
   - from: pt:capability/customer-data-loss-handling
     to: pt:subdomain/sre
     type: part_of
@@ -3416,27 +3416,27 @@ edges:
     to: pt:subdomain/devops
     type: relates_to
     props:
-      role: "restores the data from backup"
+      role: "restoration of the data from backup"
   - from: pt:capability/customer-data-loss-handling
     to: pt:subdomain/customer-support
     type: relates_to
     props:
-      role: "keeps affected customers informed"
+      role: "keeping affected customers informed"
   - from: pt:capability/customer-data-loss-handling
     to: mgmt:subdomain/enterprise-risk
     type: relates_to
     props:
-      role: "receives the report of the actions taken"
+      role: "destination of the report of the actions taken"
   - from: pt:capability/customer-data-loss-handling
     to: bss:subdomain/data-governance-stewardship
     type: relates_to
     props:
-      role: "leads Business Support's help with the loss"
+      role: "lead of Business Support's help with the loss"
   - from: pt:capability/customer-data-loss-handling
     to: bss:subdomain/privacy-data-protection
     type: relates_to
     props:
-      role: "joins when personal data is involved"
+      role: "participation when personal data is involved"
   - from: pt:capability/customer-screening-referral
     to: pt:subdomain/sales-customer-contracts
     type: part_of
@@ -3444,12 +3444,12 @@ edges:
     to: mgmt:subdomain/compliance
     type: relates_to
     props:
-      role: "owns the trade compliance programme and does the screening"
+      role: "the trade compliance programme and the screening"
   - from: pt:capability/customer-screening-referral
     to: bss:subdomain/regulatory-compliance-advisory
     type: relates_to
     props:
-      role: "advises on trade compliance"
+      role: "advice on trade compliance"
   - from: pt:capability/customer-dispute-referral
     to: pt:subdomain/sales-customer-contracts
     type: part_of
@@ -3457,22 +3457,22 @@ edges:
     to: mgmt:subdomain/disputes-claims
     type: relates_to
     props:
-      role: "holds the dispute or claim once referred"
+      role: "holding of the dispute or claim once referred"
   - from: pt:capability/customer-dispute-referral
     to: bss:subdomain/contract-support
     type: relates_to
     props:
-      role: "advises on what the contract says"
+      role: "advice on what the contract says"
   - from: pt:capability/customer-dispute-referral
     to: pt:subdomain/customer-success-accounts
     type: relates_to
     props:
-      role: "supplies the history of the account and keeps the relationship going"
+      role: "source of the history of the account; continuation of the relationship"
   - from: pt:capability/customer-dispute-referral
     to: mgmt:subdomain/revenue-collection-billing-operations
     type: relates_to
     props:
-      role: "handles card chargebacks as routine and hands one to Disputes & claims only if it becomes a legal claim"
+      role: "routine handling of card chargebacks; hand-over of one to Disputes & claims only if it becomes a legal claim"
   - from: pt:capability/payment-terms-and-service-suspension
     to: pt:subdomain/pricing-subscriptions
     type: part_of
@@ -3480,22 +3480,22 @@ edges:
     to: mgmt:subdomain/revenue-collection-billing-operations
     type: relates_to
     props:
-      role: "collects the payments, stops and resumes service on non-payment and tells the customer"
+      role: "collection of the payments; stopping and resuming of service on non-payment; notice to the customer"
   - from: pt:capability/payment-terms-and-service-suspension
     to: pt:subdomain/devops
     type: relates_to
     props:
-      role: "runs the embedded billing integration"
+      role: "running of the embedded billing integration"
   - from: pt:capability/payment-terms-and-service-suspension
     to: pt:subdomain/customer-success-accounts
     type: relates_to
     props:
-      role: "can see when an account's service is stopped for non-payment"
+      role: "visibility of when an account's service is stopped for non-payment"
   - from: pt:capability/payment-terms-and-service-suspension
     to: pt:subdomain/customer-support
     type: relates_to
     props:
-      role: "sees the status of service stopped or resumed for non-payment"
+      role: "visibility of the status of service stopped or resumed for non-payment"
   - from: pt:capability/stopped-service-customer-handling
     to: pt:subdomain/customer-support
     type: part_of
@@ -3503,17 +3503,17 @@ edges:
     to: mgmt:subdomain/revenue-collection-billing-operations
     type: relates_to
     props:
-      role: "stops and resumes service, tells the customer and shows the team the status"
+      role: "stopping and resuming of service, notice to the customer and the status shown to the team"
   - from: pt:capability/stopped-service-customer-handling
     to: pt:subdomain/pricing-subscriptions
     type: relates_to
     props:
-      role: "supplies the customer's plan and subscription state"
+      role: "source of the customer's plan and subscription state"
   - from: pt:capability/stopped-service-customer-handling
     to: pt:subdomain/customer-success-accounts
     type: relates_to
     props:
-      role: "is told when an account's service has stopped"
+      role: "recipient of notice when an account's service has stopped"
   - from: pt:capability/customer-off-boarding
     to: pt:subdomain/customer-success-accounts
     type: part_of
@@ -3521,47 +3521,47 @@ edges:
     to: pt:subdomain/pricing-subscriptions
     type: relates_to
     props:
-      role: "carries out the cancellation of the subscription"
+      role: "cancellation of the subscription"
   - from: pt:capability/customer-off-boarding
     to: pt:subdomain/sales-customer-contracts
     type: relates_to
     props:
-      role: "supplies the signed contract and what it obliges at the end"
+      role: "source of the signed contract and what it obliges at the end"
   - from: pt:capability/customer-off-boarding
     to: pt:subdomain/customer-feedback-discovery
     type: relates_to
     props:
-      role: "receives the reasons customers give for leaving"
+      role: "destination of the reasons customers give for leaving"
   - from: pt:capability/customer-off-boarding
     to: pt:subdomain/product-succession-continuity
     type: relates_to
     props:
-      role: "starts off-boarding of every customer when a product is retired"
+      role: "start of off-boarding of every customer when a product is retired"
   - from: pt:capability/customer-off-boarding
     to: mgmt:subdomain/revenue-collection-billing-operations
     type: relates_to
     props:
-      role: "stops billing on the ended subscription"
+      role: "stopping of billing on the ended subscription"
   - from: pt:capability/customer-off-boarding
     to: bss:subdomain/contract-support
     type: relates_to
     props:
-      role: "develops the off-boarding process the team carries out"
+      role: "development of the off-boarding process the team carries out"
   - from: pt:capability/customer-off-boarding
     to: bss:subdomain/records-management-retention
     type: relates_to
     props:
-      role: "supplies the data rules for what is returned, kept or deleted"
+      role: "source of the data rules for what is returned, kept or deleted"
   - from: pt:capability/customer-off-boarding
     to: tech:subdomain/automation-agent-tooling
     type: relates_to
     props:
-      role: "builds the tools that automate off-boarding"
+      role: "building of the tools that automate off-boarding"
   - from: pt:capability/customer-off-boarding
     to: pt:subdomain/devops
     type: relates_to
     props:
-      role: "closes the customer's environment"
+      role: "closure of the customer's environment"
   - from: pt:capability/team-rebuild-cooperation
     to: pt:subdomain/membership-hiring
     type: part_of
@@ -3569,17 +3569,17 @@ edges:
     to: mgmt:subdomain/product-portfolio-management
     type: relates_to
     props:
-      role: "forms the first members and rebuilds the team"
+      role: "formation of the first members and rebuilding of the team"
   - from: pt:capability/team-rebuild-cooperation
     to: pt:subdomain/responsibilities-tmlus
     type: relates_to
     props:
-      role: "negotiates the formed or rebuilt members' TMLUs"
+      role: "negotiation of the formed or rebuilt members' TMLUs"
   - from: pt:capability/team-rebuild-cooperation
     to: pt:subdomain/product-succession-continuity
     type: relates_to
     props:
-      role: "relies on the rebuilt team to keep the product supported"
+      role: "reliance on the rebuilt team to keep the product supported"
   - from: pt:capability/team-process-improvement
     to: pt:subdomain/project-management
     type: part_of
@@ -3587,17 +3587,17 @@ edges:
     to: pt:subdomain/consensus-decisions-escalation
     type: relates_to
     props:
-      role: "the team agrees process changes by consensus"
+      role: "agreement of process changes by the team, by consensus"
   - from: pt:capability/team-process-improvement
     to: pt:subdomain/responsibilities-tmlus
     type: relates_to
     props:
-      role: "receives changes that alter who does what"
+      role: "destination of changes that alter who does what"
   - from: pt:capability/team-process-improvement
     to: bss:subdomain/team-individual-coaching
     type: relates_to
     props:
-      role: "can coach the team on how it works together"
+      role: "possible coaching of the team on how it works together"
   - from: pt:capability/cross-team-improvement-sharing
     to: pt:subdomain/project-management
     type: part_of
@@ -3605,12 +3605,12 @@ edges:
     to: pt:subdomain/local-innovation
     type: relates_to
     props:
-      role: "shares product and technical innovations with the Technical Team; process improvements travel by the walks"
+      role: "sharing of product and technical innovations with the Technical Team, process improvements travelling by the walks"
   - from: pt:capability/cross-team-improvement-sharing
     to: bss:subdomain/team-individual-coaching
     type: relates_to
     props:
-      role: "organizes the kaizen and gemba walks"
+      role: "organization of the kaizen and gemba walks"
   - from: pt:capability/product-retirement-execution
     to: pt:subdomain/product-succession-continuity
     type: part_of
@@ -3618,32 +3618,32 @@ edges:
     to: mgmt:subdomain/product-portfolio-management
     type: relates_to
     props:
-      role: "decides the retirement"
+      role: "the retirement decision"
   - from: pt:capability/product-retirement-execution
     to: pt:subdomain/customer-success-accounts
     type: relates_to
     props:
-      role: "gives customers notice and off-boards each customer through the account relationship"
+      role: "notice to customers and off-boarding of each customer through the account relationship"
   - from: pt:capability/product-retirement-execution
     to: pt:subdomain/sales-customer-contracts
     type: relates_to
     props:
-      role: "supplies the signed contracts to be ended"
+      role: "source of the signed contracts to be ended"
   - from: pt:capability/product-retirement-execution
     to: pt:subdomain/devops
     type: relates_to
     props:
-      role: "returns or deletes production data and switches the product off"
+      role: "return or deletion of production data and switch-off of the product"
   - from: pt:capability/product-retirement-execution
     to: pt:subdomain/pricing-subscriptions
     type: relates_to
     props:
-      role: "ends the product's plans and subscriptions"
+      role: "ending of the product's plans and subscriptions"
   - from: pt:capability/product-retirement-execution
     to: bss:subdomain/records-management-retention
     type: relates_to
     props:
-      role: "supplies the data rules for returning or deleting customer data"
+      role: "source of the data rules for returning or deleting customer data"
   - from: pt:capability/customer-integration-building
     to: pt:subdomain/product-engineering
     type: part_of
@@ -3651,12 +3651,12 @@ edges:
     to: pt:subdomain/customer-onboarding-education
     type: relates_to
     props:
-      role: "leads the customer-specific setup and says which integrations it needs"
+      role: "lead of the customer-specific setup; statement of which integrations it needs"
   - from: pt:capability/customer-integration-building
     to: pt:subdomain/devops
     type: relates_to
     props:
-      role: "provides the customer's environment the integrations run in"
+      role: "provision of the customer's environment the integrations run in"
   - from: pt:capability/customer-environment-and-data-migration
     to: pt:subdomain/devops
     type: part_of
@@ -3664,12 +3664,12 @@ edges:
     to: pt:subdomain/customer-onboarding-education
     type: relates_to
     props:
-      role: "leads the customer-specific setup and the customer's acceptance of it"
+      role: "lead of the customer-specific setup and of the customer's acceptance of it"
   - from: pt:capability/customer-environment-and-data-migration
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
-      role: "builds the integrations for the setup"
+      role: "building of the integrations for the setup"
   - from: pt:capability/service-credit-and-refund-decisions
     to: pt:subdomain/customer-success-accounts
     type: part_of
@@ -3677,37 +3677,37 @@ edges:
     to: mgmt:subdomain/revenue-collection-billing-operations
     type: relates_to
     props:
-      role: "issues the credit or refund through central billing"
+      role: "issue of the credit or refund through central billing"
   - from: pt:capability/service-credit-and-refund-decisions
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "sets the team pricing limit that credits and refunds fall under"
+      role: "setting of the team pricing limit that credits and refunds fall under"
   - from: pt:capability/service-credit-and-refund-decisions
     to: bss:subdomain/service-catalog-service-levels
     type: relates_to
     props:
-      role: "publishes the team pricing limit in the service catalog"
+      role: "publication of the team pricing limit in the service catalog"
   - from: pt:capability/service-credit-and-refund-decisions
     to: bss:subdomain/pricing-budgeting-expense-advisory
     type: relates_to
     props:
-      role: "advises on the financial effect of a credit or refund"
+      role: "advice on the financial effect of a credit or refund"
   - from: pt:capability/service-credit-and-refund-decisions
     to: bss:subdomain/contract-support
     type: relates_to
     props:
-      role: "advises on what the signed contract obliges on credits and refunds"
+      role: "advice on what the signed contract obliges on credits and refunds"
   - from: pt:capability/service-credit-and-refund-decisions
     to: pt:subdomain/sales-customer-contracts
     type: relates_to
     props:
-      role: "supplies the signed contract and the service levels promised, from the contract register"
+      role: "source of the signed contract and the service levels promised, from the contract register"
   - from: pt:capability/service-credit-and-refund-decisions
     to: pt:subdomain/team-budget-pl
     type: relates_to
     props:
-      role: "tracks the cost of credits and refunds against the budget"
+      role: "tracking of the cost of credits and refunds against the budget"
   - from: pt:capability/long-absence-cover
     to: pt:subdomain/responsibilities-tmlus
     type: part_of
@@ -3715,14 +3715,14 @@ edges:
     to: mgmt:subdomain/payroll-benefits
     type: relates_to
     props:
-      role: "administers the leave"
+      role: "administration of the leave"
   - from: pt:capability/long-absence-cover
     to: pt:subdomain/project-management
     type: relates_to
     props:
-      role: "receives the changed commitments for its planned work"
+      role: "destination of the changed commitments, for its planned work"
   - from: pt:capability/long-absence-cover
     to: pt:subdomain/product-succession-continuity
     type: relates_to
     props:
-      role: "receives the effect on the product's continuity"
+      role: "destination of the effect on the product's continuity"

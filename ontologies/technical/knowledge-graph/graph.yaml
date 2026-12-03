@@ -746,7 +746,7 @@ nodes:
   - id: tech:capability/standards-exception-advice
     type: Capability
     label: "Standards exception advice"
-    description: "Advising the Management Team's Standards subdomain on the technical effect of a team's request for an exception to an approved standard, before Standards decides it."
+    description: "Advising the Management Team's Standards subdomain on the technical effect of a team's request for an exception to an approved standard, before the request is decided in Standards."
     props:
       status: candidate
       basis: map
@@ -1412,12 +1412,12 @@ edges:
     to: tech:subdomain/tools-development-sandboxes
     type: relates_to
     props:
-      role: "provides the sandboxes experiments run in"
+      role: "source of the sandboxes experiments run in"
   - from: tech:capability/practical-experimentation
     to: tech:subdomain/mentoring-skill-growth
     type: relates_to
     props:
-      role: "members learn through the experiments"
+      role: "members' learning through the experiments"
   - from: tech:capability/product-team-innovation-intake
     to: tech:subdomain/technology-research-experiments
     type: part_of
@@ -1425,7 +1425,7 @@ edges:
     to: pt:subdomain/local-innovation
     type: relates_to
     props:
-      role: "supplies innovations discovered locally"
+      role: "source of innovations discovered locally"
   - from: tech:capability/research-partnership-coordination
     to: tech:subdomain/technology-research-experiments
     type: part_of
@@ -1436,7 +1436,7 @@ edges:
     to: tech:subdomain/technology-research-experiments
     type: relates_to
     props:
-      role: "supplies promising results"
+      role: "source of promising results"
   - from: tech:capability/cross-context-validation
     to: tech:subdomain/generalization-validation
     type: part_of
@@ -1444,7 +1444,7 @@ edges:
     to: tech:subdomain/tools-development-sandboxes
     type: relates_to
     props:
-      role: "provides the non-production test environments"
+      role: "source of the non-production test environments"
   - from: tech:capability/reuse-readiness-assessment
     to: tech:subdomain/generalization-validation
     type: part_of
@@ -1452,7 +1452,7 @@ edges:
     to: tech:subdomain/packaging-dissemination
     type: relates_to
     props:
-      role: "receives validated innovations"
+      role: "destination of validated innovations"
   - from: tech:capability/innovation-packaging
     to: tech:subdomain/packaging-dissemination
     type: part_of
@@ -1460,12 +1460,12 @@ edges:
     to: tech:subdomain/reusable-frameworks-components
     type: relates_to
     props:
-      role: "takes packaged assets on as maintained components"
+      role: "take-on of packaged assets as maintained components"
   - from: tech:capability/innovation-packaging
     to: tech:subdomain/shared-semantic-model-registry
     type: relates_to
     props:
-      role: "supplies shared models to package for reuse"
+      role: "source of shared models to package for reuse"
   - from: tech:capability/adoption-documentation
     to: tech:subdomain/packaging-dissemination
     type: part_of
@@ -1476,7 +1476,7 @@ edges:
     to: pt:domain/product-evolution
     type: relates_to
     props:
-      role: "receives packaged reusable assets"
+      role: "destination of packaged reusable assets"
   - from: tech:capability/technical-service-offering
     to: tech:subdomain/packaging-dissemination
     type: part_of
@@ -1484,12 +1484,12 @@ edges:
     to: bss:subdomain/service-catalog-service-levels
     type: relates_to
     props:
-      role: "exchanges service catalog entries"
+      role: "exchange of service catalog entries"
   - from: tech:capability/technical-service-offering
     to: mgmt:subdomain/shared-services-management
     type: relates_to
     props:
-      role: "agrees service agreements for research, tools and methods"
+      role: "agreement of service agreements for research, tools and methods"
   - from: tech:capability/migration-method-development
     to: tech:subdomain/technology-portability-migration-methods
     type: part_of
@@ -1500,7 +1500,7 @@ edges:
     to: tech:subdomain/technology-research-experiments
     type: relates_to
     props:
-      role: "runs the transfer experiments"
+      role: "running of the transfer experiments"
   - from: tech:capability/technology-transfer-support
     to: tech:subdomain/technology-portability-migration-methods
     type: part_of
@@ -1508,7 +1508,7 @@ edges:
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
-      role: "carries out the transfer for its product"
+      role: "carrying out of the transfer for the product"
   - from: tech:capability/portability-pattern-capture
     to: tech:subdomain/technology-portability-migration-methods
     type: part_of
@@ -1516,7 +1516,7 @@ edges:
     to: tech:subdomain/reference-architectures-patterns
     type: relates_to
     props:
-      role: "receives portability patterns"
+      role: "destination of portability patterns"
   - from: tech:capability/sandbox-provisioning
     to: tech:subdomain/tools-development-sandboxes
     type: part_of
@@ -1524,7 +1524,7 @@ edges:
     to: tech:subdomain/technology-research-experiments
     type: relates_to
     props:
-      role: "uses the sandboxes for experiments"
+      role: "use of the sandboxes for experiments"
   - from: tech:capability/sandbox-upkeep
     to: tech:subdomain/tools-development-sandboxes
     type: part_of
@@ -1538,12 +1538,12 @@ edges:
     to: pt:subdomain/domain-modeling-context-mapping
     type: relates_to
     props:
-      role: "applies the method to its own product"
+      role: "application of the method to the Product Team's own product"
   - from: tech:capability/domain-modeling-and-context-mapping-method
     to: tech:subdomain/domain-agent-methods
     type: relates_to
     props:
-      role: "domain agents follow the lifecycle"
+      role: "use of the lifecycle by domain agents"
   - from: tech:capability/knowledge-graph-and-catalog-method
     to: tech:subdomain/ontology-engineering-methods
     type: part_of
@@ -1551,12 +1551,12 @@ edges:
     to: pt:subdomain/catalog-stewardship-change-control
     type: relates_to
     props:
-      role: "applies the method to its catalog"
+      role: "application of the method to the product's catalog"
   - from: tech:capability/knowledge-graph-and-catalog-method
     to: tech:subdomain/ontology-quality-validation-tooling
     type: relates_to
     props:
-      role: "receives quality criteria to check"
+      role: "destination of the quality criteria to check"
   - from: tech:capability/ontology-method-coaching
     to: tech:subdomain/ontology-engineering-methods
     type: part_of
@@ -1564,7 +1564,7 @@ edges:
     to: pt:domain/product-ontology
     type: relates_to
     props:
-      role: "receives methods and coaching"
+      role: "destination of methods and coaching"
   - from: tech:capability/product-ontology-guideline-drafting
     to: tech:subdomain/ontology-engineering-methods
     type: part_of
@@ -1572,7 +1572,7 @@ edges:
     to: mgmt:subdomain/standards
     type: relates_to
     props:
-      role: "approves the guidelines as standards"
+      role: "approval of the guidelines as standards"
   - from: tech:capability/semantic-model-registration
     to: tech:subdomain/shared-semantic-model-registry
     type: part_of
@@ -1580,12 +1580,12 @@ edges:
     to: pt:domain/product-ontology
     type: relates_to
     props:
-      role: "contributes and governs its own models"
+      role: "contribution and governance of the Product Team's own models"
   - from: tech:capability/semantic-model-registration
     to: tech:subdomain/ontology-engineering-methods
     type: relates_to
     props:
-      role: "supplies the modeling method"
+      role: "source of the modeling method"
   - from: tech:capability/model-reuse-compatibility-assessment
     to: tech:subdomain/shared-semantic-model-registry
     type: part_of
@@ -1593,7 +1593,7 @@ edges:
     to: pt:subdomain/domain-modeling-context-mapping
     type: relates_to
     props:
-      role: "assesses fit for its product"
+      role: "assessment of fit for the Product Team's product"
   - from: tech:capability/shared-model-adoption-support
     to: tech:subdomain/shared-semantic-model-registry
     type: part_of
@@ -1601,12 +1601,12 @@ edges:
     to: tech:subdomain/packaging-dissemination
     type: relates_to
     props:
-      role: "packages shared models for reuse"
+      role: "packaging of shared models for reuse"
   - from: tech:capability/shared-model-adoption-support
     to: pt:domain/product-ontology
     type: relates_to
     props:
-      role: "adopts registered models"
+      role: "adoption of registered models"
   - from: tech:capability/registry-and-data-catalog-alignment
     to: tech:subdomain/shared-semantic-model-registry
     type: part_of
@@ -1614,7 +1614,7 @@ edges:
     to: bss:subdomain/data-governance-stewardship
     type: relates_to
     props:
-      role: "exchanges data catalog and stewardship"
+      role: "exchange of data catalog and stewardship"
   - from: tech:capability/ai-assisted-interview-method
     to: tech:subdomain/practitioner-research-methods
     type: part_of
@@ -1622,12 +1622,12 @@ edges:
     to: pt:subdomain/knowledge-acquisition-practitioner-research
     type: relates_to
     props:
-      role: "runs interviews with the method"
+      role: "interviews run with the method"
   - from: tech:capability/ai-assisted-interview-method
     to: tech:subdomain/domain-agent-methods
     type: relates_to
     props:
-      role: "provides interview and observation agents"
+      role: "source of interview and observation agents"
   - from: tech:capability/practitioner-observation-method
     to: tech:subdomain/practitioner-research-methods
     type: part_of
@@ -1635,12 +1635,12 @@ edges:
     to: pt:subdomain/knowledge-acquisition-practitioner-research
     type: relates_to
     props:
-      role: "runs observation with the method"
+      role: "observation run with the method"
   - from: tech:capability/practitioner-observation-method
     to: tech:subdomain/ontology-engineering-methods
     type: relates_to
     props:
-      role: "receives practitioner evidence"
+      role: "destination of practitioner evidence"
   - from: tech:capability/practitioner-research-safeguards
     to: tech:subdomain/practitioner-research-methods
     type: part_of
@@ -1648,12 +1648,12 @@ edges:
     to: bss:subdomain/privacy-data-protection
     type: relates_to
     props:
-      role: "sets privacy policy the safeguards apply"
+      role: "the privacy policy applied by the safeguards"
   - from: tech:capability/practitioner-research-safeguards
     to: bss:subdomain/records-management-retention
     type: relates_to
     props:
-      role: "sets the retention and legal-hold rules that whoever holds the research records carries out"
+      role: "the retention and legal-hold rules to be carried out by whoever holds the research records"
   - from: tech:capability/research-method-piloting
     to: tech:subdomain/practitioner-research-methods
     type: part_of
@@ -1664,7 +1664,7 @@ edges:
     to: pt:subdomain/contracts-mcp-tool-catalog
     type: relates_to
     props:
-      role: "applies the templates to its product"
+      role: "application of the templates to the product"
   - from: tech:capability/gherkin-acceptance-criteria-method
     to: tech:subdomain/specification-contract-methods
     type: part_of
@@ -1675,12 +1675,12 @@ edges:
     to: tech:subdomain/api-documentation-contract-tooling
     type: relates_to
     props:
-      role: "turns contracts into documented APIs"
+      role: "conversion of contracts into documented APIs"
   - from: tech:capability/capability-and-cross-domain-contract-method
     to: pt:subdomain/contracts-mcp-tool-catalog
     type: relates_to
     props:
-      role: "writes its product's contracts"
+      role: "writing of the product's contracts"
   - from: tech:capability/adr-and-ddr-practice
     to: tech:subdomain/specification-contract-methods
     type: part_of
@@ -1688,7 +1688,7 @@ edges:
     to: tech:subdomain/architecture-decision-practice-adrs
     type: relates_to
     props:
-      role: "owns the architecture decision record practice"
+      role: "the architecture decision record practice"
   - from: tech:capability/ontology-coverage-measurement
     to: tech:subdomain/ontology-quality-validation-tooling
     type: part_of
@@ -1696,7 +1696,7 @@ edges:
     to: pt:domain/product-ontology
     type: relates_to
     props:
-      role: "runs the tooling on its ontology"
+      role: "running of the tooling on the product's ontology"
   - from: tech:capability/ontology-freshness-measurement
     to: tech:subdomain/ontology-quality-validation-tooling
     type: part_of
@@ -1704,7 +1704,7 @@ edges:
     to: pt:subdomain/catalog-stewardship-change-control
     type: relates_to
     props:
-      role: "acts on stale entries"
+      role: "action on stale entries"
   - from: tech:capability/ontology-consistency-checking
     to: tech:subdomain/ontology-quality-validation-tooling
     type: part_of
@@ -1712,7 +1712,7 @@ edges:
     to: tech:subdomain/ontology-engineering-methods
     type: relates_to
     props:
-      role: "supplies the quality criteria"
+      role: "source of the quality criteria"
   - from: tech:capability/pipeline-ontology-checks
     to: tech:subdomain/ontology-quality-validation-tooling
     type: part_of
@@ -1720,7 +1720,7 @@ edges:
     to: tech:subdomain/ci-cd-practices-pipeline-tooling
     type: relates_to
     props:
-      role: "carries the checks in pipeline tooling"
+      role: "pipeline tooling carrying the checks"
   - from: tech:capability/agent-led-domain-research
     to: tech:subdomain/domain-agent-methods
     type: part_of
@@ -1728,12 +1728,12 @@ edges:
     to: tech:subdomain/ontology-engineering-methods
     type: relates_to
     props:
-      role: "supplies the knowledge-engineering method agents follow"
+      role: "source of the knowledge-engineering method agents follow"
   - from: tech:capability/agent-led-domain-research
     to: pt:subdomain/knowledge-acquisition-practitioner-research
     type: relates_to
     props:
-      role: "receives and applies the agent research methods"
+      role: "receipt and application of the agent research methods"
   - from: tech:capability/ambiguity-detection
     to: tech:subdomain/domain-agent-methods
     type: part_of
@@ -1744,7 +1744,7 @@ edges:
     to: pt:subdomain/catalog-stewardship-change-control
     type: relates_to
     props:
-      role: "human stewards decide which proposals become accepted meaning"
+      role: "decision by human stewards on which proposals become accepted meaning"
   - from: tech:capability/agent-conducted-practitioner-interviews
     to: tech:subdomain/domain-agent-methods
     type: part_of
@@ -1752,7 +1752,7 @@ edges:
     to: tech:subdomain/practitioner-research-methods
     type: relates_to
     props:
-      role: "supplies the interview and observation methods and safeguards"
+      role: "source of the interview and observation methods and safeguards"
   - from: tech:capability/mcp-tool-catalog-generation
     to: tech:subdomain/mcp-tool-generation
     type: part_of
@@ -1760,12 +1760,12 @@ edges:
     to: tech:subdomain/api-documentation-contract-tooling
     type: relates_to
     props:
-      role: "supplies OpenAPI.yaml and permissions.yaml as generator inputs"
+      role: "source of OpenAPI.yaml and permissions.yaml as generator inputs"
   - from: tech:capability/mcp-tool-catalog-generation
     to: pt:subdomain/contracts-mcp-tool-catalog
     type: relates_to
     props:
-      role: "receives the generators and owns the resulting catalog"
+      role: "destination of the generators; ownership of the resulting catalog"
   - from: tech:capability/generator-validation-for-other-languages
     to: tech:subdomain/mcp-tool-generation
     type: part_of
@@ -1776,7 +1776,7 @@ edges:
     to: tech:subdomain/ci-cd-practices-pipeline-tooling
     type: relates_to
     props:
-      role: "runs the catalog refresh as a pipeline step"
+      role: "running of the catalog refresh as a pipeline step"
   - from: tech:capability/mcp-specification-tracking
     to: tech:subdomain/mcp-tool-generation
     type: part_of
@@ -1787,7 +1787,7 @@ edges:
     to: tech:subdomain/technology-research-experiments
     type: relates_to
     props:
-      role: "runs the practical experiments behind an evaluation"
+      role: "the practical experiments behind an evaluation"
   - from: tech:capability/model-integration
     to: tech:subdomain/automation-agent-tooling
     type: part_of
@@ -1798,7 +1798,7 @@ edges:
     to: tech:subdomain/domain-agent-methods
     type: relates_to
     props:
-      role: "supplies the methods the tooling implements"
+      role: "source of the methods the tooling implements"
   - from: tech:capability/pipeline-automation
     to: tech:subdomain/automation-agent-tooling
     type: part_of
@@ -1806,12 +1806,12 @@ edges:
     to: tech:subdomain/ci-cd-practices-pipeline-tooling
     type: relates_to
     props:
-      role: "hosts the automation in pipeline tooling"
+      role: "hosting of the automation in pipeline tooling"
   - from: tech:capability/pipeline-automation
     to: pt:subdomain/devops
     type: relates_to
     props:
-      role: "operates the pipelines where the automation runs"
+      role: "operation of the pipelines where the automation runs"
   - from: tech:capability/reference-architecture-publication
     to: tech:subdomain/reference-architectures-patterns
     type: part_of
@@ -1819,7 +1819,7 @@ edges:
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
-      role: "receives and adopts the architectures by choice"
+      role: "destination of the architectures; adoption by choice"
   - from: tech:capability/pattern-catalog-curation
     to: tech:subdomain/reference-architectures-patterns
     type: part_of
@@ -1827,12 +1827,12 @@ edges:
     to: tech:subdomain/technology-portability-migration-methods
     type: relates_to
     props:
-      role: "contributes portability patterns"
+      role: "source of portability patterns"
   - from: tech:capability/pattern-catalog-curation
     to: tech:subdomain/technical-standards
     type: relates_to
     props:
-      role: "receives proven patterns as candidates for standards"
+      role: "destination of proven patterns as candidates for standards"
   - from: tech:capability/observability-pattern-design
     to: tech:subdomain/reference-architectures-patterns
     type: part_of
@@ -1840,7 +1840,7 @@ edges:
     to: tech:subdomain/reliability-observability-practices
     type: relates_to
     props:
-      role: "receives observability patterns for its practices and tooling"
+      role: "destination of observability patterns for its practices and tooling"
   - from: tech:capability/architecture-demonstration
     to: tech:subdomain/reference-architectures-patterns
     type: part_of
@@ -1851,12 +1851,12 @@ edges:
     to: tech:subdomain/specification-contract-methods
     type: relates_to
     props:
-      role: "also names ADR and DDR practice in its responsibility; overlap to settle"
+      role: "ADR and DDR practice also named in its responsibility; overlap to settle"
   - from: tech:capability/adr-method-and-templates
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
-      role: "records its own architecture decisions with the method"
+      role: "recording of its own architecture decisions with the method"
   - from: tech:capability/business-decision-traceability
     to: tech:subdomain/architecture-decision-practice-adrs
     type: part_of
@@ -1867,7 +1867,7 @@ edges:
     to: mgmt:subdomain/enterprise-risk
     type: relates_to
     props:
-      role: "receives technical risk"
+      role: "destination of technical risk"
   - from: tech:capability/decision-input-to-standards
     to: tech:subdomain/architecture-decision-practice-adrs
     type: part_of
@@ -1875,7 +1875,7 @@ edges:
     to: tech:subdomain/technical-standards
     type: relates_to
     props:
-      role: "receives decisions that inform standards"
+      role: "destination of decisions that inform standards"
   - from: tech:capability/standards-proposal-drafting
     to: tech:subdomain/technical-standards
     type: part_of
@@ -1883,12 +1883,12 @@ edges:
     to: mgmt:subdomain/standards
     type: relates_to
     props:
-      role: "approves or declines the proposed standards, revisions and retirements"
+      role: "approval or decline of the proposed standards, revisions and retirements"
   - from: tech:capability/standards-proposal-drafting
     to: tech:subdomain/reference-architectures-patterns
     type: relates_to
     props:
-      role: "contributes proven patterns"
+      role: "source of proven patterns"
   - from: tech:capability/security-policy-incorporation
     to: tech:subdomain/technical-standards
     type: part_of
@@ -1896,7 +1896,7 @@ edges:
     to: bss:subdomain/security-policy-risk
     type: relates_to
     props:
-      role: "sets the security policies the standards apply"
+      role: "setting of the security policies the standards apply"
   - from: tech:capability/standards-check-definition
     to: tech:subdomain/technical-standards
     type: part_of
@@ -1904,12 +1904,12 @@ edges:
     to: tech:subdomain/ci-cd-practices-pipeline-tooling
     type: relates_to
     props:
-      role: "implements the standards checks in pipeline tooling"
+      role: "implementation of the standards checks in pipeline tooling"
   - from: tech:capability/standards-check-definition
     to: tech:subdomain/api-documentation-contract-tooling
     type: relates_to
     props:
-      role: "receives the API documentation standards"
+      role: "destination of the API documentation standards"
   - from: tech:capability/standards-publication-and-guidance
     to: tech:subdomain/technical-standards
     type: part_of
@@ -1917,7 +1917,7 @@ edges:
     to: pt:domain/product-development
     type: relates_to
     props:
-      role: "works within the approved standards"
+      role: "work within the approved standards"
   - from: tech:capability/component-maintenance-and-release
     to: tech:subdomain/reusable-frameworks-components
     type: part_of
@@ -1925,7 +1925,7 @@ edges:
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
-      role: "embeds the frameworks and components in its product"
+      role: "embedding of the frameworks and components in its product"
   - from: tech:capability/standard-billing-integration
     to: tech:subdomain/reusable-frameworks-components
     type: part_of
@@ -1933,17 +1933,17 @@ edges:
     to: tech:subdomain/component-sourcing-build-or-buy
     type: relates_to
     props:
-      role: "sources the billing service being integrated"
+      role: "sourcing of the billing service being integrated"
   - from: tech:capability/standard-billing-integration
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
-      role: "embeds the integration in the product"
+      role: "embedding of the integration in the product"
   - from: tech:capability/standard-billing-integration
     to: mgmt:subdomain/revenue-collection-billing-operations
     type: relates_to
     props:
-      role: "sets billing requirements and collects the revenue"
+      role: "setting of billing requirements; collection of the revenue"
   - from: tech:capability/component-intake
     to: tech:subdomain/reusable-frameworks-components
     type: part_of
@@ -1951,12 +1951,12 @@ edges:
     to: tech:subdomain/packaging-dissemination
     type: relates_to
     props:
-      role: "contributes packaged reusable components"
+      role: "source of packaged reusable components"
   - from: tech:capability/component-intake
     to: tech:subdomain/component-sourcing-build-or-buy
     type: relates_to
     props:
-      role: "contributes sourced or built components"
+      role: "source of sourced or built components"
   - from: tech:capability/component-adoption-support
     to: tech:subdomain/reusable-frameworks-components
     type: part_of
@@ -1967,12 +1967,12 @@ edges:
     to: bss:subdomain/sourcing-purchasing
     type: relates_to
     props:
-      role: "gives sourcing and purchasing advice"
+      role: "sourcing and purchasing advice"
   - from: tech:capability/build-or-buy-evaluation
     to: tech:subdomain/reusable-frameworks-components
     type: relates_to
     props:
-      role: "receives the sourced or built component"
+      role: "destination of the sourced or built component"
   - from: tech:capability/billing-service-sourcing
     to: tech:subdomain/component-sourcing-build-or-buy
     type: part_of
@@ -1980,17 +1980,17 @@ edges:
     to: mgmt:subdomain/revenue-collection-billing-operations
     type: relates_to
     props:
-      role: "sets the billing requirements and receives the service"
+      role: "setting of the billing requirements; destination of the service"
   - from: tech:capability/billing-service-sourcing
     to: pt:subdomain/pricing-subscriptions
     type: relates_to
     props:
-      role: "uses the provider for subscriptions and invoices"
+      role: "use of the provider for subscriptions and invoices"
   - from: tech:capability/billing-service-sourcing
     to: mgmt:subdomain/procurement
     type: relates_to
     props:
-      role: "holds the contract and the relationship with the billing provider"
+      role: "the contract and the relationship with the billing provider"
   - from: tech:capability/vendor-and-licence-assessment
     to: tech:subdomain/component-sourcing-build-or-buy
     type: part_of
@@ -1998,12 +1998,12 @@ edges:
     to: bss:subdomain/contract-support
     type: relates_to
     props:
-      role: "supports the contracts"
+      role: "support for the contracts"
   - from: tech:capability/vendor-and-licence-assessment
     to: bss:subdomain/vendor-management
     type: relates_to
     props:
-      role: "gives vendor-management advice"
+      role: "vendor-management advice"
   - from: tech:capability/design-system-maintenance
     to: tech:subdomain/design-systems-ux-practices
     type: part_of
@@ -2011,7 +2011,7 @@ edges:
     to: pt:subdomain/product-design-ux
     type: relates_to
     props:
-      role: "adopts the design system; designs its own product"
+      role: "adoption of the design system; design of its own product"
   - from: tech:capability/design-method-guidance
     to: tech:subdomain/design-systems-ux-practices
     type: part_of
@@ -2019,7 +2019,7 @@ edges:
     to: pt:subdomain/product-design-ux
     type: relates_to
     props:
-      role: "receives design methods"
+      role: "destination of design methods"
   - from: tech:capability/accessibility-practice-guidance
     to: tech:subdomain/design-systems-ux-practices
     type: part_of
@@ -2027,7 +2027,7 @@ edges:
     to: pt:subdomain/product-design-ux
     type: relates_to
     props:
-      role: "applies the accessibility practice"
+      role: "application of the accessibility practice"
   - from: tech:capability/pipeline-tooling-provision
     to: tech:subdomain/ci-cd-practices-pipeline-tooling
     type: part_of
@@ -2035,7 +2035,7 @@ edges:
     to: pt:subdomain/devops
     type: relates_to
     props:
-      role: "adopts and runs the pipelines"
+      role: "adoption and running of the pipelines"
   - from: tech:capability/documentation-and-permissions-checks
     to: tech:subdomain/ci-cd-practices-pipeline-tooling
     type: part_of
@@ -2043,17 +2043,17 @@ edges:
     to: tech:subdomain/technical-standards
     type: relates_to
     props:
-      role: "supplies the standards the checks enforce"
+      role: "source of the standards the checks enforce"
   - from: tech:capability/documentation-and-permissions-checks
     to: tech:subdomain/api-documentation-contract-tooling
     type: relates_to
     props:
-      role: "supplies the documentation and permission files checked"
+      role: "source of the documentation and permission files checked"
   - from: tech:capability/documentation-and-permissions-checks
     to: pt:subdomain/devops
     type: relates_to
     props:
-      role: "runs the checks in its pipelines"
+      role: "running of the checks in the team's pipelines"
   - from: tech:capability/mcp-catalog-refresh
     to: tech:subdomain/ci-cd-practices-pipeline-tooling
     type: part_of
@@ -2061,12 +2061,12 @@ edges:
     to: tech:subdomain/mcp-tool-generation
     type: relates_to
     props:
-      role: "supplies the generators the step runs"
+      role: "source of the generators the step runs"
   - from: tech:capability/mcp-catalog-refresh
     to: pt:subdomain/contracts-mcp-tool-catalog
     type: relates_to
     props:
-      role: "receives the refreshed tool catalog"
+      role: "destination of the refreshed tool catalog"
   - from: tech:capability/ontology-check-integration
     to: tech:subdomain/ci-cd-practices-pipeline-tooling
     type: part_of
@@ -2074,12 +2074,12 @@ edges:
     to: tech:subdomain/ontology-quality-validation-tooling
     type: relates_to
     props:
-      role: "supplies the ontology checks"
+      role: "source of the ontology checks"
   - from: tech:capability/ontology-check-integration
     to: tech:subdomain/automation-agent-tooling
     type: relates_to
     props:
-      role: "supplies automation that runs in pipelines"
+      role: "source of automation that runs in pipelines"
   - from: tech:capability/reliability-practice-guidance
     to: tech:subdomain/reliability-observability-practices
     type: part_of
@@ -2087,7 +2087,7 @@ edges:
     to: pt:subdomain/sre
     type: relates_to
     props:
-      role: "applies the practices to its product"
+      role: "application of the practices to the team's product"
   - from: tech:capability/monitoring-tooling-provision
     to: tech:subdomain/reliability-observability-practices
     type: part_of
@@ -2095,7 +2095,7 @@ edges:
     to: pt:subdomain/sre
     type: relates_to
     props:
-      role: "operates the tooling"
+      role: "operation of the tooling"
   - from: tech:capability/observability-pattern-adoption
     to: tech:subdomain/reliability-observability-practices
     type: part_of
@@ -2103,7 +2103,7 @@ edges:
     to: tech:subdomain/reference-architectures-patterns
     type: relates_to
     props:
-      role: "supplies the observability patterns"
+      role: "source of the observability patterns"
   - from: tech:capability/incident-practice-guidance
     to: tech:subdomain/reliability-observability-practices
     type: part_of
@@ -2111,17 +2111,17 @@ edges:
     to: pt:subdomain/sre
     type: relates_to
     props:
-      role: "handles its product's incidents"
+      role: "handling of the product's incidents"
   - from: tech:capability/incident-practice-guidance
     to: bss:subdomain/security-operations-incident-response
     type: relates_to
     props:
-      role: "owns security incident response"
+      role: "security incident response"
   - from: tech:capability/incident-practice-guidance
     to: bss:subdomain/data-governance-stewardship
     type: relates_to
     props:
-      role: "leads Business Support's help when customer data is lost or corrupted without a security breach"
+      role: "lead for Business Support's help when customer data is lost or corrupted without a security breach"
   - from: tech:capability/api-documentation-standards
     to: tech:subdomain/api-documentation-contract-tooling
     type: part_of
@@ -2129,12 +2129,12 @@ edges:
     to: tech:subdomain/technical-standards
     type: relates_to
     props:
-      role: "sets and proposes the documentation standards"
+      role: "setting and proposal of the documentation standards"
   - from: tech:capability/api-documentation-standards
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
-      role: "documents its APIs to the standards"
+      role: "documentation of the team's APIs to the standards"
   - from: tech:capability/openapi-specification-generation
     to: tech:subdomain/api-documentation-contract-tooling
     type: part_of
@@ -2142,12 +2142,12 @@ edges:
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
-      role: "runs the generation for its APIs"
+      role: "running of the generation for the team's APIs"
   - from: tech:capability/openapi-specification-generation
     to: tech:subdomain/mcp-tool-generation
     type: relates_to
     props:
-      role: "receives OpenAPI.yaml as generator input"
+      role: "destination of OpenAPI.yaml as generator input"
   - from: tech:capability/contract-compatibility-checking
     to: tech:subdomain/api-documentation-contract-tooling
     type: part_of
@@ -2155,12 +2155,12 @@ edges:
     to: tech:subdomain/specification-contract-methods
     type: relates_to
     props:
-      role: "supplies capability and cross-domain contracts"
+      role: "source of capability and cross-domain contracts"
   - from: tech:capability/contract-compatibility-checking
     to: tech:subdomain/ci-cd-practices-pipeline-tooling
     type: relates_to
     props:
-      role: "runs the checks in pipelines"
+      role: "running of the checks in pipelines"
   - from: tech:capability/permissions-file-tooling
     to: tech:subdomain/api-documentation-contract-tooling
     type: part_of
@@ -2168,7 +2168,7 @@ edges:
     to: tech:subdomain/mcp-tool-generation
     type: relates_to
     props:
-      role: "receives permissions.yaml as generator input"
+      role: "destination of permissions.yaml as generator input"
   - from: tech:capability/new-hire-onboarding
     to: tech:subdomain/onboarding-capability-assessment
     type: part_of
@@ -2176,12 +2176,12 @@ edges:
     to: mgmt:subdomain/talent-acquisition
     type: relates_to
     props:
-      role: "places new hires with the team"
+      role: "placement of new hires with the team"
   - from: tech:capability/new-hire-onboarding
     to: tech:subdomain/membership-hiring
     type: relates_to
     props:
-      role: "selects the team's own members"
+      role: "selection of the team's own members"
   - from: tech:capability/capability-assessment
     to: tech:subdomain/onboarding-capability-assessment
     type: part_of
@@ -2192,7 +2192,7 @@ edges:
     to: tech:subdomain/mentoring-skill-growth
     type: relates_to
     props:
-      role: "receives the development plan"
+      role: "destination of the development plan"
   - from: tech:capability/graduate-intake
     to: tech:subdomain/onboarding-capability-assessment
     type: part_of
@@ -2200,7 +2200,7 @@ edges:
     to: mgmt:subdomain/talent-acquisition
     type: relates_to
     props:
-      role: "owns hiring of the graduates"
+      role: "hiring of the graduates"
   - from: tech:capability/mentor-matching
     to: tech:subdomain/mentoring-skill-growth
     type: part_of
@@ -2211,7 +2211,7 @@ edges:
     to: tech:subdomain/technology-research-experiments
     type: relates_to
     props:
-      role: "provides the experiments and gains from the learning"
+      role: "source of the experiments; benefit from the learning"
   - from: tech:capability/external-training-and-certification
     to: tech:subdomain/mentoring-skill-growth
     type: part_of
@@ -2219,7 +2219,7 @@ edges:
     to: bss:subdomain/team-individual-coaching
     type: relates_to
     props:
-      role: "provides coaching to members"
+      role: "source of coaching to members"
   - from: tech:capability/mentor-capacity-monitoring
     to: tech:subdomain/mentoring-skill-growth
     type: part_of
@@ -2227,7 +2227,7 @@ edges:
     to: tech:subdomain/membership-hiring
     type: relates_to
     props:
-      role: "acts on mentor shortfalls"
+      role: "action on mentor shortfalls"
   - from: tech:capability/advancement-criteria-definition
     to: tech:subdomain/advancement-transfer-pathways
     type: part_of
@@ -2238,7 +2238,7 @@ edges:
     to: tech:subdomain/mentoring-skill-growth
     type: relates_to
     props:
-      role: "supplies evidence of readiness"
+      role: "source of evidence of readiness"
   - from: tech:capability/transfer-candidate-availability
     to: tech:subdomain/advancement-transfer-pathways
     type: part_of
@@ -2246,12 +2246,12 @@ edges:
     to: pt:subdomain/membership-hiring
     type: relates_to
     props:
-      role: "selects the member"
+      role: "selection of the member"
   - from: tech:capability/transfer-candidate-availability
     to: bss:subdomain/membership-hiring
     type: relates_to
     props:
-      role: "selects the member"
+      role: "selection of the member"
   - from: tech:capability/advancement-and-transfer-reporting
     to: tech:subdomain/advancement-transfer-pathways
     type: part_of
@@ -2259,12 +2259,12 @@ edges:
     to: mgmt:domain/human-resources
     type: relates_to
     props:
-      role: "receives advancement and transfer outcomes"
+      role: "destination of advancement and transfer outcomes"
   - from: tech:capability/advancement-and-transfer-reporting
     to: mgmt:subdomain/talent-retention
     type: relates_to
     props:
-      role: "uses the outcomes in pay and reward decisions"
+      role: "use of the outcomes in pay and reward decisions"
   - from: tech:capability/consensus-decision-making
     to: tech:subdomain/consensus-decisions-escalation
     type: part_of
@@ -2272,7 +2272,7 @@ edges:
     to: bss:subdomain/consensus-facilitation-escalation-support
     type: relates_to
     props:
-      role: "facilitates consensus on request"
+      role: "facilitation of consensus on request"
   - from: tech:capability/escalation-to-management
     to: tech:subdomain/consensus-decisions-escalation
     type: part_of
@@ -2280,12 +2280,12 @@ edges:
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "receives and resolves escalated issues"
+      role: "destination and resolution of escalated issues"
   - from: tech:capability/escalation-to-management
     to: bss:subdomain/consensus-facilitation-escalation-support
     type: relates_to
     props:
-      role: "supports the escalation and the steps before it"
+      role: "support for the escalation and the steps before it"
   - from: tech:capability/team-decision-record-keeping
     to: tech:subdomain/consensus-decisions-escalation
     type: part_of
@@ -2293,7 +2293,7 @@ edges:
     to: bss:subdomain/records-management-retention
     type: relates_to
     props:
-      role: "sets the retention and legal-hold rules the team carries out on the records it keeps"
+      role: "the retention and legal-hold rules the team carries out on the records it keeps"
   - from: tech:capability/member-selection
     to: tech:subdomain/membership-hiring
     type: part_of
@@ -2301,7 +2301,7 @@ edges:
     to: bss:subdomain/candidate-screening-support
     type: relates_to
     props:
-      role: "provides preliminary candidate screening"
+      role: "preliminary candidate screening"
   - from: tech:capability/hiring-within-corporate-procedures
     to: tech:subdomain/membership-hiring
     type: part_of
@@ -2309,17 +2309,17 @@ edges:
     to: mgmt:subdomain/talent-acquisition
     type: relates_to
     props:
-      role: "owns the corporate hiring procedures"
+      role: "the corporate hiring procedures"
   - from: tech:capability/hiring-within-corporate-procedures
     to: bss:subdomain/recruiting-partner-sourcing
     type: relates_to
     props:
-      role: "sources recruiting partners"
+      role: "sourcing of recruiting partners"
   - from: tech:capability/hiring-within-corporate-procedures
     to: tech:subdomain/team-budget-profit-share-allocation
     type: relates_to
     props:
-      role: "confirms budget for the hire"
+      role: "confirmation of budget for the hire"
   - from: tech:capability/staffing-needs-planning
     to: tech:subdomain/membership-hiring
     type: part_of
@@ -2327,12 +2327,12 @@ edges:
     to: tech:domain/talent-development
     type: relates_to
     props:
-      role: "states mentor and capability needs"
+      role: "statement of mentor and capability needs"
   - from: tech:capability/staffing-needs-planning
     to: mgmt:subdomain/talent-acquisition
     type: relates_to
     props:
-      role: "owns people strategy and workforce planning"
+      role: "people strategy and workforce planning"
   - from: tech:capability/membership-change-handling
     to: tech:subdomain/membership-hiring
     type: part_of
@@ -2340,12 +2340,12 @@ edges:
     to: tech:subdomain/advancement-transfer-pathways
     type: relates_to
     props:
-      role: "supplies transfer outcomes"
+      role: "source of transfer outcomes"
   - from: tech:capability/membership-change-handling
     to: mgmt:subdomain/employment-separation
     type: relates_to
     props:
-      role: "receives the resignation from the team and handles the employment side"
+      role: "destination of the resignation from the team; handling of the employment side"
   - from: tech:capability/responsibility-allocation
     to: tech:subdomain/responsibilities-tmlus
     type: part_of
@@ -2353,7 +2353,7 @@ edges:
     to: tech:subdomain/project-management
     type: relates_to
     props:
-      role: "receives commitments to plan work against"
+      role: "destination of commitments to plan work against"
   - from: tech:capability/tmlu-negotiation
     to: tech:subdomain/responsibilities-tmlus
     type: part_of
@@ -2361,7 +2361,7 @@ edges:
     to: bss:subdomain/tmlu-facilitation
     type: relates_to
     props:
-      role: "facilitates TMLU conversations on request"
+      role: "facilitation of TMLU conversations on request"
   - from: tech:capability/tmlu-record-keeping
     to: tech:subdomain/responsibilities-tmlus
     type: part_of
@@ -2369,12 +2369,12 @@ edges:
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "owns TMLU procedures and termination-case originals"
+      role: "the TMLU procedures and termination-case originals"
   - from: tech:capability/tmlu-record-keeping
     to: bss:subdomain/records-management-retention
     type: relates_to
     props:
-      role: "sets the retention and legal-hold rules the team carries out on the records it keeps"
+      role: "the retention and legal-hold rules the team carries out on the records it keeps"
   - from: tech:capability/tmlu-review
     to: tech:subdomain/responsibilities-tmlus
     type: part_of
@@ -2385,22 +2385,22 @@ edges:
     to: tech:subdomain/technology-research-experiments
     type: relates_to
     props:
-      role: "supplies technical priorities and experiment work"
+      role: "source of technical priorities and experiment work"
   - from: tech:capability/team-work-planning
     to: mgmt:subdomain/shared-services-management
     type: relates_to
     props:
-      role: "declares the change mandatory and sets the date the team plans its method and tooling work to"
+      role: "declaration that the change is mandatory; the date the team plans its method and tooling work to"
   - from: tech:capability/team-work-planning
     to: tech:subdomain/technology-portability-migration-methods
     type: relates_to
     props:
-      role: "supplies the method for a mandatory cross-team change, whose work is planned here"
+      role: "source of the method for a mandatory cross-team change, whose work is planned here"
   - from: tech:capability/team-work-planning
     to: tech:subdomain/ci-cd-practices-pipeline-tooling
     type: relates_to
     props:
-      role: "supplies the tooling for a mandatory cross-team change, whose work is planned here"
+      role: "source of the tooling for a mandatory cross-team change, whose work is planned here"
   - from: tech:capability/commitment-matching
     to: tech:subdomain/project-management
     type: part_of
@@ -2408,7 +2408,7 @@ edges:
     to: tech:subdomain/responsibilities-tmlus
     type: relates_to
     props:
-      role: "supplies members' commitments"
+      role: "source of members' commitments"
   - from: tech:capability/progress-tracking
     to: tech:subdomain/project-management
     type: part_of
@@ -2422,7 +2422,7 @@ edges:
     to: bss:subdomain/pricing-budgeting-expense-advisory
     type: relates_to
     props:
-      role: "advises on budgets and expenses"
+      role: "advice on budgets and expenses"
   - from: tech:capability/budget-tracking
     to: tech:subdomain/team-budget-profit-share-allocation
     type: part_of
@@ -2430,7 +2430,7 @@ edges:
     to: mgmt:subdomain/payables
     type: relates_to
     props:
-      role: "reports expense and card spend back to the team against its budget"
+      role: "reports of expense and card spend back to the team against its budget"
   - from: tech:capability/profit-share-allocation
     to: tech:subdomain/team-budget-profit-share-allocation
     type: part_of
@@ -2438,12 +2438,12 @@ edges:
     to: bss:subdomain/product-economics-profit-participation
     type: relates_to
     props:
-      role: "calculates profit participation under Management's rules"
+      role: "calculation of profit participation under Management's rules"
   - from: tech:capability/profit-share-allocation
     to: mgmt:subdomain/payroll-benefits
     type: relates_to
     props:
-      role: "pays out what the team allocates"
+      role: "payout of what the team allocates"
   - from: tech:capability/research-agenda-setting
     to: tech:subdomain/technology-research-experiments
     type: part_of
@@ -2451,17 +2451,17 @@ edges:
     to: mgmt:subdomain/strategy
     type: relates_to
     props:
-      role: "supplies the strategic themes the agenda takes into account"
+      role: "source of the strategic themes the agenda takes into account"
   - from: tech:capability/research-agenda-setting
     to: tech:subdomain/project-management
     type: relates_to
     props:
-      role: "plans the team's work from the agreed agenda"
+      role: "planning of the team's work from the agreed agenda"
   - from: tech:capability/research-agenda-setting
     to: pt:subdomain/local-innovation
     type: relates_to
     props:
-      role: "supplies locally discovered innovations as candidates"
+      role: "source of locally discovered innovations as candidates"
   - from: tech:capability/innovation-adoption-register
     to: tech:subdomain/packaging-dissemination
     type: part_of
@@ -2469,12 +2469,12 @@ edges:
     to: tech:subdomain/reusable-frameworks-components
     type: relates_to
     props:
-      role: "keeps the one register of what the Technical Team recommended and who adopted it"
+      role: "the one register of what the Technical Team recommended and who adopted it"
   - from: tech:capability/innovation-adoption-register
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
-      role: "adopts packaged innovations and confirms what it adopted"
+      role: "adoption of packaged innovations; confirmation of what was adopted"
   - from: tech:capability/adopter-fault-notification
     to: tech:subdomain/packaging-dissemination
     type: part_of
@@ -2482,17 +2482,17 @@ edges:
     to: tech:subdomain/generalization-validation
     type: relates_to
     props:
-      role: "re-tests the innovation and confirms the fault"
+      role: "re-testing of the innovation and confirmation of the fault"
   - from: tech:capability/adopter-fault-notification
     to: tech:subdomain/reusable-frameworks-components
     type: relates_to
     props:
-      role: "keeps the one register that shows which teams adopted the innovation; releases the corrected component"
+      role: "the one register that shows which teams adopted the innovation; release of the corrected component"
   - from: tech:capability/adopter-fault-notification
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
-      role: "receives the warning and acts on it in its product"
+      role: "destination of the warning; action on it in the product"
   - from: tech:capability/tooling-needs-gathering
     to: tech:subdomain/packaging-dissemination
     type: part_of
@@ -2500,17 +2500,17 @@ edges:
     to: pt:subdomain/product-roadmap-improvement
     type: relates_to
     props:
-      role: "states what the product needs from tooling and methods"
+      role: "statement of what the product needs from tooling and methods"
   - from: tech:capability/tooling-needs-gathering
     to: tech:subdomain/technology-research-experiments
     type: relates_to
     props:
-      role: "receives needs as input to what is researched"
+      role: "destination of needs as input to what is researched"
   - from: tech:capability/tooling-needs-gathering
     to: mgmt:subdomain/shared-services-management
     type: relates_to
     props:
-      role: "reviews the agreed services against the stated needs"
+      role: "review of the agreed services against the stated needs"
   - from: tech:capability/cross-team-migration-method
     to: tech:subdomain/technology-portability-migration-methods
     type: part_of
@@ -2518,22 +2518,22 @@ edges:
     to: mgmt:subdomain/shared-services-management
     type: relates_to
     props:
-      role: "declares the change mandatory and tracks it to the date"
+      role: "declaration of the change as mandatory; tracking of it to the date"
   - from: tech:capability/cross-team-migration-method
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
-      role: "carries out the change in its own product"
+      role: "carrying out of the change in the product"
   - from: tech:capability/cross-team-migration-method
     to: tech:subdomain/component-sourcing-build-or-buy
     type: relates_to
     props:
-      role: "selects the replacement vendor or component"
+      role: "selection of the replacement vendor or component"
   - from: tech:capability/cross-team-migration-method
     to: tech:subdomain/ci-cd-practices-pipeline-tooling
     type: relates_to
     props:
-      role: "supplies the tooling for the mandatory change"
+      role: "source of the tooling for the mandatory change"
   - from: tech:capability/ontology-practice-assessment
     to: tech:subdomain/ontology-engineering-methods
     type: part_of
@@ -2541,12 +2541,12 @@ edges:
     to: tech:subdomain/ontology-quality-validation-tooling
     type: relates_to
     props:
-      role: "supplies coverage, freshness and consistency measurements"
+      role: "source of coverage, freshness and consistency measurements"
   - from: tech:capability/ontology-practice-assessment
     to: pt:subdomain/domain-modeling-context-mapping
     type: relates_to
     props:
-      role: "reports how the methods work on its own product"
+      role: "reports on the working of the methods on the Product Team's own product"
   - from: tech:capability/ontology-rule-correction-method
     to: tech:subdomain/ontology-engineering-methods
     type: part_of
@@ -2554,17 +2554,17 @@ edges:
     to: pt:subdomain/catalog-stewardship-change-control
     type: relates_to
     props:
-      role: "applies the method to correct its own catalog"
+      role: "application of the method to correct the product's own catalog"
   - from: tech:capability/ontology-rule-correction-method
     to: tech:subdomain/domain-agent-methods
     type: relates_to
     props:
-      role: "aligns how agents pick up a corrected rule"
+      role: "alignment of agents' pick-up of a corrected rule"
   - from: tech:capability/ontology-rule-correction-method
     to: tech:subdomain/ontology-quality-validation-tooling
     type: relates_to
     props:
-      role: "supplies the method for checking that a rule is right, which finds the rules to correct"
+      role: "source of the method for checking that a rule is right, the means of finding the rules to correct"
   - from: tech:capability/model-adoption-record
     to: tech:subdomain/shared-semantic-model-registry
     type: part_of
@@ -2572,17 +2572,17 @@ edges:
     to: pt:subdomain/domain-modeling-context-mapping
     type: relates_to
     props:
-      role: "reports the models it has adopted"
+      role: "reports of the models adopted by the Product Team"
   - from: tech:capability/model-adoption-record
     to: tech:subdomain/packaging-dissemination
     type: relates_to
     props:
-      role: "packages the shared models whose adoption is recorded"
+      role: "packaging of the shared models whose adoption is recorded"
   - from: tech:capability/model-adoption-record
     to: tech:subdomain/reusable-frameworks-components
     type: relates_to
     props:
-      role: "keeps the one register of recommended components and packaged innovations, from which the shared-model record stays separate"
+      role: "the one register of recommended components and packaged innovations, separate from the shared-model record"
   - from: tech:capability/shared-model-fault-notification
     to: tech:subdomain/shared-semantic-model-registry
     type: part_of
@@ -2590,12 +2590,12 @@ edges:
     to: pt:subdomain/domain-modeling-context-mapping
     type: relates_to
     props:
-      role: "governs the model it built and raises the fault; adopting teams receive the warning"
+      role: "governance of the model by the team that built it and raising of the fault; receipt of the warning by adopting teams"
   - from: tech:capability/shared-model-fault-notification
     to: pt:subdomain/catalog-stewardship-change-control
     type: relates_to
     props:
-      role: "changes its own catalog in response to the warning"
+      role: "changes to the product's own catalog in response to the warning"
   - from: tech:capability/generator-fault-notification
     to: tech:subdomain/mcp-tool-generation
     type: part_of
@@ -2603,12 +2603,12 @@ edges:
     to: tech:subdomain/ci-cd-practices-pipeline-tooling
     type: relates_to
     props:
-      role: "carries the corrected generator into the catalog refresh step"
+      role: "carrying of the corrected generator into the catalog refresh step"
   - from: tech:capability/generator-fault-notification
     to: pt:subdomain/contracts-mcp-tool-catalog
     type: relates_to
     props:
-      role: "receives the warning and regenerates its tool catalog"
+      role: "receipt of the warning and regeneration of its own tool catalog"
   - from: tech:capability/agent-requirements-drafting
     to: tech:subdomain/automation-agent-tooling
     type: part_of
@@ -2616,22 +2616,22 @@ edges:
     to: tech:subdomain/technical-standards
     type: relates_to
     props:
-      role: "puts the drafted requirements forward as a proposed standard"
+      role: "putting forward of the drafted requirements as a proposed standard"
   - from: tech:capability/agent-requirements-drafting
     to: mgmt:subdomain/standards
     type: relates_to
     props:
-      role: "approves the requirements; only approved ones bind teams"
+      role: "approval of the requirements, which bind teams only once approved"
   - from: tech:capability/agent-requirements-drafting
     to: bss:subdomain/security-policy-risk
     type: relates_to
     props:
-      role: "supplies the security and privacy policies the requirements must apply"
+      role: "source of the security and privacy policies the requirements must apply"
   - from: tech:capability/agent-requirements-drafting
     to: pt:subdomain/contracts-mcp-tool-catalog
     type: relates_to
     props:
-      role: "owns the product's agent and tool catalog that must meet the approved requirements"
+      role: "the product's agent and tool catalog that must meet the approved requirements"
   - from: tech:capability/agent-evaluation-tooling
     to: tech:subdomain/automation-agent-tooling
     type: part_of
@@ -2639,17 +2639,17 @@ edges:
     to: tech:subdomain/ontology-quality-validation-tooling
     type: relates_to
     props:
-      role: "supplies the ontology consistency checks the evaluation builds on"
+      role: "source of the ontology consistency checks the evaluation builds on"
   - from: tech:capability/agent-evaluation-tooling
     to: tech:subdomain/ci-cd-practices-pipeline-tooling
     type: relates_to
     props:
-      role: "runs the evaluation as a pipeline step"
+      role: "running of the evaluation as a pipeline step"
   - from: tech:capability/agent-evaluation-tooling
     to: pt:subdomain/sre
     type: relates_to
     props:
-      role: "runs the evaluation and monitoring for its own product's agent"
+      role: "running of the evaluation and monitoring for its own product's agent"
   - from: tech:capability/agent-confirmation-and-halt-controls
     to: tech:subdomain/automation-agent-tooling
     type: part_of
@@ -2657,12 +2657,12 @@ edges:
     to: pt:subdomain/sre
     type: relates_to
     props:
-      role: "operates the controls on its own product's agent"
+      role: "operation of the controls on its own product's agent"
   - from: tech:capability/agent-confirmation-and-halt-controls
     to: pt:subdomain/contracts-mcp-tool-catalog
     type: relates_to
     props:
-      role: "applies the controls to the tools its agent may call"
+      role: "application of the controls to the tools its agent may call"
   - from: tech:capability/agent-action-trail-tooling
     to: tech:subdomain/automation-agent-tooling
     type: part_of
@@ -2670,17 +2670,17 @@ edges:
     to: tech:subdomain/reliability-observability-practices
     type: relates_to
     props:
-      role: "supplies the monitoring tooling the trail fits into"
+      role: "source of the monitoring tooling the trail fits into"
   - from: tech:capability/agent-action-trail-tooling
     to: bss:subdomain/records-management-retention
     type: relates_to
     props:
-      role: "sets the retention and legal-hold rules, which reach AI agent logs, that the trail must allow for"
+      role: "the retention and legal-hold rules, which reach AI agent logs, that the trail must allow for"
   - from: tech:capability/agent-action-trail-tooling
     to: pt:subdomain/sre
     type: relates_to
     props:
-      role: "keeps and reviews the trail for its own product"
+      role: "keeping and review of the trail for its own product"
   - from: tech:capability/agent-tooling-fault-notification
     to: tech:subdomain/automation-agent-tooling
     type: part_of
@@ -2688,17 +2688,17 @@ edges:
     to: tech:subdomain/packaging-dissemination
     type: relates_to
     props:
-      role: "helps adopting teams take up the corrected version"
+      role: "help for adopting teams to take up the corrected version"
   - from: tech:capability/agent-tooling-fault-notification
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
-      role: "receives the warning and applies the correction in its product"
+      role: "receipt of the warning and application of the correction in its product"
   - from: tech:capability/agent-tooling-fault-notification
     to: tech:subdomain/reusable-frameworks-components
     type: relates_to
     props:
-      role: "keeps the one register of what the Technical Team recommended and who adopted it, which shows whom to warn"
+      role: "the one register of what the Technical Team recommended and who adopted it, which shows whom to warn"
   - from: tech:capability/ai-agent-standards-proposal
     to: tech:subdomain/technical-standards
     type: part_of
@@ -2706,22 +2706,22 @@ edges:
     to: mgmt:subdomain/standards
     type: relates_to
     props:
-      role: "approves the proposed AI agent requirements"
+      role: "approval of the proposed AI agent requirements"
   - from: tech:capability/ai-agent-standards-proposal
     to: tech:subdomain/automation-agent-tooling
     type: relates_to
     props:
-      role: "contributes agent framework and tooling knowledge to the requirements"
+      role: "source of agent framework and tooling knowledge for the requirements"
   - from: tech:capability/ai-agent-standards-proposal
     to: tech:subdomain/domain-agent-methods
     type: relates_to
     props:
-      role: "contributes the agent methods the requirements build on"
+      role: "source of the agent methods the requirements build on"
   - from: tech:capability/ai-agent-standards-proposal
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
-      role: "owns and oversees its own product agent within the approved standards"
+      role: "ownership and oversight of its own product agent within the approved standards"
   - from: tech:capability/backup-and-recovery-requirements-proposal
     to: tech:subdomain/technical-standards
     type: part_of
@@ -2729,27 +2729,27 @@ edges:
     to: mgmt:subdomain/standards
     type: relates_to
     props:
-      role: "approves the proposed requirements"
+      role: "approval of the proposed requirements"
   - from: tech:capability/backup-and-recovery-requirements-proposal
     to: mgmt:subdomain/enterprise-risk
     type: relates_to
     props:
-      role: "holds the corporation's own continuity plan the requirements sit beside"
+      role: "the corporation's own continuity plan the requirements sit beside"
   - from: tech:capability/backup-and-recovery-requirements-proposal
     to: tech:subdomain/reliability-observability-practices
     type: relates_to
     props:
-      role: "supplies reliability practices that help teams meet the requirements"
+      role: "source of reliability practices that help teams meet the requirements"
   - from: tech:capability/backup-and-recovery-requirements-proposal
     to: pt:subdomain/sre
     type: relates_to
     props:
-      role: "meets the approved requirements for its product"
+      role: "meeting of the approved requirements for its product"
   - from: tech:capability/backup-and-recovery-requirements-proposal
     to: pt:subdomain/devops
     type: relates_to
     props:
-      role: "runs the product's backups and restores"
+      role: "running of the product's backups and restores"
   - from: tech:capability/recommendation-and-adoption-register
     to: tech:subdomain/reusable-frameworks-components
     type: part_of
@@ -2757,27 +2757,27 @@ edges:
     to: tech:subdomain/component-sourcing-build-or-buy
     type: relates_to
     props:
-      role: "supplies the sourcing recommendations to register"
+      role: "source of the sourcing recommendations to register"
   - from: tech:capability/recommendation-and-adoption-register
     to: tech:subdomain/packaging-dissemination
     type: relates_to
     props:
-      role: "supplies the packaged innovations it recommended and their adoptions to the one register"
+      role: "source of the packaged innovations recommended there and their adoptions, for the one register"
   - from: tech:capability/recommendation-and-adoption-register
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
-      role: "records the components its own product ships and confirms what it adopted"
+      role: "recording of the components its own product ships; confirmation of what it adopted"
   - from: tech:capability/recommendation-and-adoption-register
     to: tech:subdomain/shared-semantic-model-registry
     type: relates_to
     props:
-      role: "keeps shared semantic models as a separate record, governed by the team that built each model"
+      role: "shared semantic models kept as a separate record, governed by the team that built each model"
   - from: tech:capability/recommendation-and-adoption-register
     to: bss:subdomain/records-management-retention
     type: relates_to
     props:
-      role: "sets the retention and legal-hold rules the register follows"
+      role: "setting of the retention and legal-hold rules the register follows"
   - from: tech:capability/component-advisory-and-withdrawal
     to: tech:subdomain/reusable-frameworks-components
     type: part_of
@@ -2785,12 +2785,12 @@ edges:
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
-      role: "receives the advisory and fixes its own product"
+      role: "destination of the advisory; fixing of its own product"
   - from: tech:capability/component-advisory-and-withdrawal
     to: bss:subdomain/security-operations-incident-response
     type: relates_to
     props:
-      role: "tracks vulnerabilities and owns security incident response"
+      role: "tracking of vulnerabilities; security incident response"
   - from: tech:capability/shared-vendor-selection
     to: tech:subdomain/component-sourcing-build-or-buy
     type: part_of
@@ -2798,17 +2798,17 @@ edges:
     to: mgmt:subdomain/procurement
     type: relates_to
     props:
-      role: "holds the contract and relationship, including supplier risk and exit planning"
+      role: "the contract and relationship, including supplier risk and exit planning"
   - from: tech:capability/shared-vendor-selection
     to: bss:subdomain/contract-support
     type: relates_to
     props:
-      role: "drafts the vendor contract"
+      role: "drafting of the vendor contract"
   - from: tech:capability/shared-vendor-selection
     to: tech:subdomain/reusable-frameworks-components
     type: relates_to
     props:
-      role: "provides the integration to the selected vendor's service"
+      role: "provision of the integration to the selected vendor's service"
   - from: tech:capability/recommended-component-watch
     to: tech:subdomain/component-sourcing-build-or-buy
     type: part_of
@@ -2816,17 +2816,17 @@ edges:
     to: bss:subdomain/security-operations-incident-response
     type: relates_to
     props:
-      role: "supplies vulnerability and threat advisories"
+      role: "source of vulnerability and threat advisories"
   - from: tech:capability/recommended-component-watch
     to: bss:subdomain/intellectual-property-support
     type: relates_to
     props:
-      role: "advises on changed licence terms"
+      role: "advice on changed licence terms"
   - from: tech:capability/recommended-component-watch
     to: tech:subdomain/reusable-frameworks-components
     type: relates_to
     props:
-      role: "warns adopters through the register and advisories"
+      role: "warning of adopters through the register and advisories"
   - from: tech:capability/licence-clearance-record-keeping
     to: tech:subdomain/component-sourcing-build-or-buy
     type: part_of
@@ -2834,12 +2834,12 @@ edges:
     to: bss:subdomain/intellectual-property-support
     type: relates_to
     props:
-      role: "gives the open-source licence advice the record cites"
+      role: "the open-source licence advice the record cites"
   - from: tech:capability/licence-clearance-record-keeping
     to: bss:subdomain/records-management-retention
     type: relates_to
     props:
-      role: "sets the retention and legal-hold rules the record follows"
+      role: "setting of the retention and legal-hold rules the record follows"
   - from: tech:capability/component-inventory-tooling
     to: tech:subdomain/ci-cd-practices-pipeline-tooling
     type: part_of
@@ -2847,17 +2847,17 @@ edges:
     to: pt:subdomain/devops
     type: relates_to
     props:
-      role: "runs the tooling in its pipeline and keeps its product's component record"
+      role: "running of the tooling in the team's pipeline and keeping of its product's component record"
   - from: tech:capability/component-inventory-tooling
     to: bss:subdomain/security-operations-incident-response
     type: relates_to
     props:
-      role: "uses the component records to tell teams what needs fixing"
+      role: "use of the component records to tell teams what needs fixing"
   - from: tech:capability/component-inventory-tooling
     to: tech:subdomain/reusable-frameworks-components
     type: relates_to
     props:
-      role: "keeps the one register of what the Technical Team has recommended and who adopted it, used alongside the component records"
+      role: "the one register of what the Technical Team has recommended and who adopted it, used alongside the component records"
   - from: tech:capability/dependency-watch-tooling
     to: tech:subdomain/ci-cd-practices-pipeline-tooling
     type: part_of
@@ -2865,17 +2865,17 @@ edges:
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
-      role: "patches and upgrades its product's dependencies"
+      role: "patching and upgrading of the product's dependencies"
   - from: tech:capability/dependency-watch-tooling
     to: bss:subdomain/security-operations-incident-response
     type: relates_to
     props:
-      role: "tracks vulnerabilities and threat advisories"
+      role: "tracking of vulnerabilities and threat advisories"
   - from: tech:capability/dependency-watch-tooling
     to: bss:subdomain/intellectual-property-support
     type: relates_to
     props:
-      role: "advises on open-source licence terms"
+      role: "advice on open-source licence terms"
   - from: tech:capability/release-and-roll-back-practice
     to: tech:subdomain/ci-cd-practices-pipeline-tooling
     type: part_of
@@ -2883,7 +2883,7 @@ edges:
     to: pt:subdomain/devops
     type: relates_to
     props:
-      role: "plans, deploys and rolls back its own releases"
+      role: "planning, deployment and roll-back of the team's own releases"
   - from: tech:capability/mandatory-change-tooling
     to: tech:subdomain/ci-cd-practices-pipeline-tooling
     type: part_of
@@ -2891,17 +2891,17 @@ edges:
     to: mgmt:subdomain/shared-services-management
     type: relates_to
     props:
-      role: "declares the change mandatory and tracks it to the date"
+      role: "declaration of the change as mandatory and tracking of it to the date"
   - from: tech:capability/mandatory-change-tooling
     to: pt:subdomain/devops
     type: relates_to
     props:
-      role: "does the work in its own product"
+      role: "the work itself, in the team's own product"
   - from: tech:capability/mandatory-change-tooling
     to: tech:subdomain/technology-portability-migration-methods
     type: relates_to
     props:
-      role: "supplies the method for the mandatory change"
+      role: "source of the method for the mandatory change"
   - from: tech:capability/backup-and-recovery-practice
     to: tech:subdomain/reliability-observability-practices
     type: part_of
@@ -2909,17 +2909,17 @@ edges:
     to: tech:subdomain/technical-standards
     type: relates_to
     props:
-      role: "proposes the backup and recovery requirements"
+      role: "proposal of the backup and recovery requirements"
   - from: tech:capability/backup-and-recovery-practice
     to: mgmt:subdomain/standards
     type: relates_to
     props:
-      role: "approves the requirements"
+      role: "approval of the requirements"
   - from: tech:capability/backup-and-recovery-practice
     to: pt:subdomain/sre
     type: relates_to
     props:
-      role: "backs up, restores and exercises recovery for its product"
+      role: "backup, restore and recovery exercises for the team's product"
   - from: tech:capability/capacity-planning-practice
     to: tech:subdomain/reliability-observability-practices
     type: part_of
@@ -2927,17 +2927,17 @@ edges:
     to: pt:subdomain/sre
     type: relates_to
     props:
-      role: "forecasts and monitors its product's load"
+      role: "forecasting and monitoring of the product's load"
   - from: tech:capability/capacity-planning-practice
     to: pt:subdomain/devops
     type: relates_to
     props:
-      role: "plans and runs its product's production capacity"
+      role: "planning and running of the product's production capacity"
   - from: tech:capability/capacity-planning-practice
     to: pt:subdomain/team-budget-pl
     type: relates_to
     props:
-      role: "receives infrastructure cost forecasts"
+      role: "destination of infrastructure cost forecasts"
   - from: tech:capability/agent-action-observability
     to: tech:subdomain/reliability-observability-practices
     type: part_of
@@ -2945,22 +2945,22 @@ edges:
     to: tech:subdomain/automation-agent-tooling
     type: relates_to
     props:
-      role: "supplies the agent frameworks the tooling observes"
+      role: "source of the agent frameworks the tooling observes"
   - from: tech:capability/agent-action-observability
     to: tech:subdomain/technical-standards
     type: relates_to
     props:
-      role: "proposes the requirements for how agents are checked"
+      role: "proposal of the requirements for how agents are checked"
   - from: tech:capability/agent-action-observability
     to: pt:subdomain/sre
     type: relates_to
     props:
-      role: "operates the tooling and oversees its product's agent"
+      role: "operation of the tooling and oversight of the product's agent"
   - from: tech:capability/agent-action-observability
     to: bss:subdomain/records-management-retention
     type: relates_to
     props:
-      role: "sets the retention and legal-hold rules that the Product Team holding the agent logs carries out"
+      role: "the retention and legal-hold rules that the Product Team holding the agent logs carries out"
   - from: tech:capability/technical-skills-framework
     to: tech:subdomain/onboarding-capability-assessment
     type: part_of
@@ -2968,12 +2968,12 @@ edges:
     to: mgmt:subdomain/talent-acquisition
     type: relates_to
     props:
-      role: "owns the role frameworks the skills framework must fit"
+      role: "the role frameworks the skills framework must fit"
   - from: tech:capability/technical-skills-framework
     to: tech:subdomain/advancement-transfer-pathways
     type: relates_to
     props:
-      role: "uses the framework in advancement criteria"
+      role: "use of the framework in advancement criteria"
   - from: tech:capability/learning-effectiveness-review
     to: tech:subdomain/mentoring-skill-growth
     type: part_of
@@ -2981,7 +2981,7 @@ edges:
     to: tech:subdomain/onboarding-capability-assessment
     type: relates_to
     props:
-      role: "supplies the development plans and the assessment method"
+      role: "source of the development plans and the assessment method"
   - from: tech:capability/member-transfer-handover
     to: tech:subdomain/advancement-transfer-pathways
     type: part_of
@@ -2989,17 +2989,17 @@ edges:
     to: pt:subdomain/membership-hiring
     type: relates_to
     props:
-      role: "selects the member and takes them into the team"
+      role: "selection of the member and intake into the team"
   - from: tech:capability/member-transfer-handover
     to: bss:subdomain/membership-hiring
     type: relates_to
     props:
-      role: "selects the member and takes them into the team"
+      role: "selection of the member and intake into the team"
   - from: tech:capability/member-transfer-handover
     to: tech:subdomain/membership-hiring
     type: relates_to
     props:
-      role: "adjusts the Technical Team's membership after the move"
+      role: "adjustment of the Technical Team's membership after the move"
   - from: tech:capability/emergency-referral-and-response
     to: tech:subdomain/consensus-decisions-escalation
     type: part_of
@@ -3007,7 +3007,7 @@ edges:
     to: mgmt:subdomain/enterprise-risk
     type: relates_to
     props:
-      role: "declares and coordinates the emergency and makes the binding decisions"
+      role: "declaration and coordination of the emergency; the binding decisions"
   - from: tech:capability/responsibility-cover-planning
     to: tech:subdomain/responsibilities-tmlus
     type: part_of
@@ -3015,17 +3015,17 @@ edges:
     to: mgmt:subdomain/workplace-technology-support
     type: relates_to
     props:
-      role: "holds break-glass access to critical accounts held by one person or one team"
+      role: "break-glass access to critical accounts held by one person or one team"
   - from: tech:capability/responsibility-cover-planning
     to: tech:subdomain/membership-hiring
     type: relates_to
     props:
-      role: "receives cover gaps that need a new member"
+      role: "destination of cover gaps that need a new member"
   - from: tech:capability/responsibility-cover-planning
     to: mgmt:subdomain/payroll-benefits
     type: relates_to
     props:
-      role: "administers the absent member's leave"
+      role: "administration of the absent member's leave"
   - from: tech:capability/team-risk-reporting
     to: tech:subdomain/project-management
     type: part_of
@@ -3033,12 +3033,12 @@ edges:
     to: mgmt:subdomain/enterprise-risk
     type: relates_to
     props:
-      role: "receives the team's delivery and financial risk"
+      role: "destination of the team's delivery and financial risk"
   - from: tech:capability/team-risk-reporting
     to: tech:subdomain/team-budget-profit-share-allocation
     type: relates_to
     props:
-      role: "supplies budget risk"
+      role: "source of budget risk"
   - from: tech:capability/customer-off-boarding-automation-tooling
     to: tech:subdomain/automation-agent-tooling
     type: part_of
@@ -3046,12 +3046,12 @@ edges:
     to: pt:subdomain/customer-success-accounts
     type: relates_to
     props:
-      role: "carries out off-boarding for its product and runs the tools"
+      role: "carrying out of off-boarding for its product and running of the tools"
   - from: tech:capability/customer-off-boarding-automation-tooling
     to: bss:subdomain/contract-support
     type: relates_to
     props:
-      role: "develops the off-boarding process the tools automate"
+      role: "development of the off-boarding process the tools automate"
   - from: tech:capability/conduct-and-conflict-of-interest-application
     to: tech:subdomain/consensus-decisions-escalation
     type: part_of
@@ -3059,12 +3059,12 @@ edges:
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "sets the code of conduct and the conflict-of-interest rule"
+      role: "the code of conduct and the conflict-of-interest rule"
   - from: tech:capability/conduct-and-conflict-of-interest-application
     to: mgmt:subdomain/employment-separation
     type: relates_to
     props:
-      role: "receives conduct complaints and uses the code in investigations"
+      role: "intake of conduct complaints; use of the code in investigations"
   - from: tech:capability/team-process-improvement
     to: tech:subdomain/project-management
     type: part_of
@@ -3072,7 +3072,7 @@ edges:
     to: tech:subdomain/consensus-decisions-escalation
     type: relates_to
     props:
-      role: "agrees changes to how the team works"
+      role: "agreement of changes to how the team works"
   - from: tech:capability/cross-team-improvement-sharing
     to: tech:subdomain/project-management
     type: part_of
@@ -3090,7 +3090,7 @@ edges:
     to: bss:subdomain/team-individual-coaching
     type: relates_to
     props:
-      role: "organizes the kaizen and gemba walks"
+      role: "organization of the kaizen and gemba walks"
   - from: tech:capability/rule-correctness-review-method
     to: tech:subdomain/ontology-quality-validation-tooling
     type: part_of
@@ -3098,12 +3098,12 @@ edges:
     to: pt:subdomain/catalog-stewardship-change-control
     type: relates_to
     props:
-      role: "its catalog steward does the review with the method"
+      role: "the review done by the product's catalog steward with the method"
   - from: tech:capability/rule-correctness-review-method
     to: tech:subdomain/ontology-engineering-methods
     type: relates_to
     props:
-      role: "supplies the correction method used when the review finds a rule wrong"
+      role: "source of the correction method used when the review finds a rule wrong"
   - from: tech:capability/model-provider-watch
     to: tech:subdomain/automation-agent-tooling
     type: part_of
@@ -3111,12 +3111,12 @@ edges:
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
-      role: "receives the notice of a model change or ending and acts on it in its own product"
+      role: "destination of the notice of a model change or ending, and action on it in its own product"
   - from: tech:capability/model-provider-watch
     to: mgmt:subdomain/enterprise-risk
     type: relates_to
     props:
-      role: "receives each Product Team's report of its own agents' risk, which the provider watch does not replace"
+      role: "destination of each Product Team's report of its own agents' risk, which the provider watch does not replace"
   - from: tech:capability/standards-exception-advice
     to: tech:subdomain/technical-standards
     type: part_of
@@ -3124,9 +3124,9 @@ edges:
     to: mgmt:subdomain/standards
     type: relates_to
     props:
-      role: "receives the request and decides the exception after the advice"
+      role: "intake of the request; decision on the exception after the advice"
   - from: tech:capability/standards-exception-advice
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
-      role: "asks Standards for the exception for its product"
+      role: "request to Standards for the exception for its product"
