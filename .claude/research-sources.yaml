@@ -8,10 +8,10 @@
 #        Prefer regulators and standards bodies for anything that binds Durion. Practitioner
 #        sites are for methods and ideas, never for what the law or a standard requires.
 #
-# Jurisdiction: Durion acts globally. Agents start from international bodies (treaties,
-# model laws, international standards), then compare the jurisdictions that matter. The
-# EU, US and UK are always compared, with others where the question involves them.
-# National sites are examples of those jurisdictions, not a default.
+# Jurisdiction: the US is primary, Canada secondary, and Durion's global goals stay in
+# the background (decided 3 December 2026). Agents apply US sources first, then check
+# Canada. International, EU, UK and other national sites stay on the list for the brief
+# note on where going beyond the US and Canada would change an answer.
 
 hosts:
   # Modelling and diagrams (every agent)
@@ -125,7 +125,7 @@ hosts:
   opentelemetry.io:              {name: "OpenTelemetry", kind: standards-body}
   cucumber.io:                   {name: "Cucumber / Gherkin reference", kind: vendor-docs}
 
-  # International and other national authorities (Durion acts globally)
+  # International and other national authorities (Canada second; the rest for Durion's global goals)
   www.ilo.org:                   {name: "International Labour Organization (labour standards, NATLEX)", kind: standards-body}
   www.wipo.int:                  {name: "World Intellectual Property Organization (WIPO Lex, Madrid, PCT)", kind: standards-body}
   uncitral.un.org:               {name: "UNCITRAL (CISG, e-commerce, Singapore Mediation Convention)", kind: standards-body}

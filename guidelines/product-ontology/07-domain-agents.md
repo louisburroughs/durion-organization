@@ -44,14 +44,14 @@ The same topic often has several owners. For money, Management books it, Busines
 - Prefer regulators, the law itself and standards bodies for anything that binds the product. Practitioner sites are for methods and ideas, not for requirements.
 - Every external fact is cited with its source. Useful documents become RAG candidates, added with provenance and licence ([guide 3](03-knowledge-authority.md)).
 
-## Acting globally
+## Jurisdiction
 
-Durion acts globally, so no agent assumes one country.
+The US is primary, Canada secondary, and Durion's global goals stay in the background. Durion is a Delaware (USA) entity from 1 January 2027, its people work remotely across the US, and its customers are in the US to start, possibly Canada next (decided 3 December 2026 and recorded in the Management Team's domain map).
 
-- Start from the international baseline: treaties, model laws and international standards.
-- Compare the jurisdictions that matter, at least the EU, the US and the UK, plus any the question involves. Never present one country's rule as universal.
+- Apply US law first: federal law plus the states involved. Then say where Canada differs in ways that matter.
+- Never present one country's rule as universal. Durion still aims to act globally, so note briefly where going beyond the US and Canada would change the answer.
 - Record the jurisdiction of every **external constraint** in the catalog ([guide 6](06-quality.md)).
-- Where a rule depends on where a customer, an employee or the data is, the answer says so and leaves the location as an open question or a configurable policy.
+- Where a rule depends on which state or country a customer, an employee or the data is in, the answer says so and leaves the location as an open question or a configurable policy.
 
 ## Answer shape
 

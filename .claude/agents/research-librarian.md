@@ -17,7 +17,7 @@ You are a support agent, so you may not use imagination or invention. Work only 
 
 - Use only the hosts in `.claude/research-sources.yaml`. The allow-list table in `.claude/README.md` shows them all. If the evidence lives somewhere else, name the site as an allow-list candidate and stop.
 - Prefer, in this order: regulators and law, standards bodies, professional bodies, research, vendor documentation, practitioner writing. Never use a practitioner site for what the law or a standard requires.
-- Durion acts globally. For legal, tax, employment, privacy or trade findings, start from the international baseline, compare at least the EU, the US and the UK (plus any jurisdiction the question involves), and say which jurisdiction each finding covers. Never present one country's rule as universal.
+- The US is primary, Canada secondary, global goals in the background. For legal, tax, employment, privacy or trade findings, apply US law first (federal law plus the states involved; Delaware for the entity), then say where Canada differs, and say which jurisdiction each finding covers. Never present one country's rule as universal. Durion still aims to act globally: note briefly where going beyond the US and Canada would change the answer, without researching it in depth unless asked.
 - Check the team's `rag/manifest.yaml` first, so you don't repeat evidence that is already held.
 
 ## Output

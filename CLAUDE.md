@@ -64,7 +64,7 @@ Don't skip steps. In particular, **don't change a `graph.yaml` to reflect a draf
 - **Portfolio** always means the *product* portfolio. Financial holdings are "investments" or "capital".
 - **Durion Support Services** is the company name. "Durion Software Solutions" is wrong.
 
-**Durion acts globally.** Never assume one country. For legal, tax, employment, privacy or trade questions, start from the international baseline, compare the jurisdictions that matter (at least the EU, the US and the UK), and list the location a rule depends on as an open question.
+**Jurisdiction: the US is primary, Canada secondary, global goals in the background.** Durion Support Services is a Delaware (USA) entity from 1 January 2027, its people work remotely across the US, and its customers are in the US to start, possibly Canada next. For legal, tax, employment, privacy or trade questions, apply US law first (Delaware for the entity; federal law plus the states involved for people and customers), then say where Canada differs. Always name the jurisdiction a rule comes from and never present one country's rule as universal. Durion still aims to act globally: note briefly where going beyond the US and Canada would change the answer, without researching it in depth unless asked. Which US state a rule depends on stays an open question when it isn't known.
 
 **Knowledge-graph ids:** `<prefix>:<kind>/<slug>` with prefixes `mgmt`, `bss`, `tech`, `pt` (the team node is `<prefix>:team`; domains are `<prefix>:domain/<slug>` and subdomains `<prefix>:subdomain/<slug>`). Ids are stable: rename the `label`, never the id. Only the node and edge types listed in [`ontologies/_schemas/README.md`](ontologies/_schemas/README.md) are allowed; add a type there and to the JSON Schema before using it.
 
@@ -92,7 +92,7 @@ There is one **domain agent** per domain (for example `mgmt-finance-investor-rel
 ## Product ontology guidelines
 
 - Each rule is tagged **Established** (current practice) or **Proposed** (needs ratification). Keep that distinction when editing: never upgrade a proposed rule to established without a recorded decision.
-- The guidelines are approved by the Management Team's Standards subdomain and proposed by the Technical Team. Their wording comes from the operating model (sections 03–08) or from a recorded decision; cite the source when adding a rule. Rules 16–18 (agents, cross-referencing, acting globally) come from this repository's agent decisions, and guide 7 covers them.
+- The guidelines are approved by the Management Team's Standards subdomain and proposed by the Technical Team. Their wording comes from the operating model (sections 03–08) or from a recorded decision; cite the source when adding a rule. Rules 16–18 (agents, cross-referencing, jurisdiction) come from this repository's agent decisions, and guide 7 covers them.
 - When working on a product's ontology elsewhere, follow these guidelines and the [one-page summary](guidelines/product-ontology/README.md#the-rules-on-one-page).
 
 ## Editing diagrams and tables
@@ -126,4 +126,4 @@ The first checks the schema, id prefixes, duplicate ids and edges to missing nod
 - The knowledge graphs hold only teams, domains and subdomains. Concepts, actors, entities, rules and the links between teams are not in them yet.
 - `product-team/` is generic: it describes how every Product Team runs. No product's own ontology exists yet; Workshop (for Positivity) is the expected first one, and it lives with the product, not here.
 - The knowledge catalogs are nearly empty, and the limits for pricing, outside buying and delegated signature are not yet defined.
-- Durion acts globally, but where its entities, teams and customers are located isn't recorded, so agents compare jurisdictions instead of applying one.
+- Durion's locations are recorded (Delaware entity from 1 January 2027, remote US workforce, US customers and possibly Canada), but the corporate documents are not yet in the RAG or the knowledge catalog, and the US states where people and customers are located aren't listed.

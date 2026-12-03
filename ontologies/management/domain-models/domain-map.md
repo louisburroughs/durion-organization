@@ -44,6 +44,8 @@ The last column shows where each subdomain sat on the original poster. Each doma
 | Does Standards belong with governance or shared services? | With shared services, in **Shared Operations**. Both are services the Management Team provides to every other team. |
 | Are strategy and governance one subdomain? | No. They are separate subdomains in one domain, **Strategy & Governance**. |
 | How are domains and subdomains held in the knowledge graphs? | As `Domain` and `Subdomain` nodes, added to the shared schema: a subdomain is `part_of` its domain, and a domain is `owned_by` its team. This applies to all four team graphs. |
+| Where is Durion located? | The legal entity is incorporated in **Delaware, USA**, from 1 January 2027. Team members work **remotely across the US** to start. Customers are in the **US only** to start, possibly Canada next. Corporate documentation will follow into the RAG and the knowledge catalog. |
+| Which jurisdiction do agents apply? | **The US is primary and Canada secondary; global goals stay in the background.** This replaces always comparing the EU, the US and the UK. |
 | What happens to the original poster's capability nodes? | They are **deleted** from all four graphs. The v1 poster and the git history keep the record. |
 
 ## Responsibilities confirmed in review

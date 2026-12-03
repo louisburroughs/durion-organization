@@ -40,7 +40,7 @@ Words like *must* and *should* are used in their ordinary sense: *must* for esta
 | [4. Practitioner research](04-practitioner-research.md) | AI-assisted interviews and observation, and their safeguards |
 | [5. Contracts and MCP tools](05-contracts-and-tools.md) | Capability and cross-domain contracts, API documentation, `permissions.yaml`, and keeping the MCP catalog in sync |
 | [6. Quality and safeguards](06-quality.md) | Provenance, coverage, freshness, consistency and the checks to run |
-| [7. Domain agents](07-domain-agents.md) | One agent per domain, who may invent, cross-referencing agents on shared topics, research sources and acting globally |
+| [7. Domain agents](07-domain-agents.md) | One agent per domain, who may invent, cross-referencing agents on shared topics, research sources and jurisdiction |
 | [8. How to build a product ontology](08-how-to-build.md) | A step-by-step guide, from naming the ontology to change control, writing it as an Open Knowledge Format (OKF) v0.3 bundle |
 | [Appendix: durion reference map](appendix-durion-reference-map.md) | What reverse engineering the Positivity workspace found: where its artifacts would go, what to keep and what to avoid |
 
@@ -63,7 +63,7 @@ Words like *must* and *should* are used in their ordinary sense: *must* for esta
 15. Treat the curated catalog as proprietary intellectual capital by default. Reuse generic knowledge only where authorized, and don't assume rights to third-party reference material. *(Established)*
 16. **Only domain agents may invent,** only to answer the question put to them and only inside their own domain, and they label it as a proposal. All other agents and tooling work only from the ontology and cited sources. *(Proposed)*
 17. Agents that cover the same topic, in the product or across teams, cross-reference each other and report contradictions for a human to resolve. They don't pick a winner. *(Proposed)*
-18. **Durion acts globally.** Every external constraint records its jurisdiction. Compare at least the EU, the US and the UK, and never present one country's rule as universal. *(Proposed)*
+18. **The US is primary, Canada secondary, global goals in the background.** Every external constraint records its jurisdiction. Apply US law first, say where Canada differs, and never present one country's rule as universal. *(Proposed)*
 
 ## Status
 
