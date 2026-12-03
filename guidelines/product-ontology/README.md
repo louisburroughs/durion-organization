@@ -16,10 +16,10 @@ Every Durion product is built on a **product ontology**: the integrated knowledg
 
 | Role | Responsibility |
 | --- | --- |
-| **Product Team** | Accountable for its product's ontology: builds it, maintains it, approves changes under its own decision rights |
-| **Technical Team** | Owns the methods and tooling in these guidelines and proposes changes to them. Runs nothing; coaches teams. |
+| **Product Team** | Accountable for its product's ontology: builds it, maintains it, approves changes under its own decision rights. This is the [Product Ontology domain](../../ontologies/product-team/domain-models/domain-map.md) of every Product Team: domain modeling, practitioner research, catalog stewardship, and contracts and the MCP tool catalog. |
+| **Technical Team** | Owns the methods and tooling in these guidelines and proposes changes to them, through its Knowledge Engineering and AI & Agent Engineering domains. Runs nothing; coaches teams. |
 | **Management Team (Standards)** | Approves these guidelines. Only approved rules are binding. |
-| **Business Support Team** | Owns the security, privacy and records policies these guidelines refer to |
+| **Business Support Team** | Owns the security, privacy and records policies these guidelines refer to, and advises on contracts, licensing and IP |
 
 ## How to read the rules
 
@@ -40,7 +40,8 @@ Words like *must* and *should* are used in their ordinary sense: *must* for esta
 | [4. Practitioner research](04-practitioner-research.md) | AI-assisted interviews and observation, and their safeguards |
 | [5. Contracts and MCP tools](05-contracts-and-tools.md) | Capability and cross-domain contracts, API documentation, `permissions.yaml`, and keeping the MCP catalog in sync |
 | [6. Quality and safeguards](06-quality.md) | Provenance, coverage, freshness, consistency and the checks to run |
-| [7. How to build a product ontology](07-how-to-build.md) | A step-by-step guide, from naming the ontology to change control, writing it as an Open Knowledge Format (OKF) v0.3 bundle |
+| [7. Domain agents](07-domain-agents.md) | One agent per domain, who may invent, cross-referencing agents on shared topics, research sources and acting globally |
+| [8. How to build a product ontology](08-how-to-build.md) | A step-by-step guide, from naming the ontology to change control, writing it as an Open Knowledge Format (OKF) v0.3 bundle |
 | [Appendix: durion reference map](appendix-durion-reference-map.md) | What reverse engineering the Positivity workspace found: where its artifacts would go, what to keep and what to avoid |
 
 ## The rules on one page
@@ -60,7 +61,12 @@ Words like *must* and *should* are used in their ordinary sense: *must* for esta
 13. Practitioner research needs informed consent, minimal sensitive data, restricted access and defined retention. *(Proposed)*
 14. CI rejects missing or stale API documentation and permission entries, and checks contract compatibility. *(Proposed)*
 15. Treat the curated catalog as proprietary intellectual capital by default. Reuse generic knowledge only where authorized, and don't assume rights to third-party reference material. *(Established)*
+16. **Only domain agents may invent,** only to answer the question put to them and only inside their own domain, and they label it as a proposal. All other agents and tooling work only from the ontology and cited sources. *(Proposed)*
+17. Agents that cover the same topic, in the product or across teams, cross-reference each other and report contradictions for a human to resolve. They don't pick a winner. *(Proposed)*
+18. **Durion acts globally.** Every external constraint records its jurisdiction. Compare at least the EU, the US and the UK, and never present one country's rule as universal. *(Proposed)*
 
 ## Status
 
 Draft, drawn from the [Organizational and Operating Model (Rev 7)](../../ontologies/management/rag/sources/Durion_Organizational_Operating_Model_Rev7.md), sections 03 to 08. The operating model lists these as decisions to ratify before scaling: ontology stewardship, approval and publication boundaries; practitioner research safeguards; DDR adoption; and language-portable API documentation and tool catalog validation practices. The first Product Team's ontology is meant to pilot them.
+
+Rules 16 to 18 don't come from the operating model. They come from decisions made in December 2026 for this repository's own domain agents ([`.claude/README.md`](../../.claude/README.md)), and are proposed here so that product ontologies work the same way.

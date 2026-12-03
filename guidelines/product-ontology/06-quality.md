@@ -12,7 +12,7 @@ Every catalog entry, graph node and contract should record:
 | **Typed relationships** | The graph can answer dependency and impact questions |
 | **Provenance** | Where the knowledge came from (RAG source, interview, decision) |
 | **Status** | `draft`, `proposed`, `accepted` or `retired` |
-| **Scope** | Which product, domain or configuration it applies to |
+| **Scope** | Which product, domain, configuration or jurisdiction it applies to |
 | **Owner / steward** | Who validates changes |
 | **Approval history** | Who approved what, and when |
 
@@ -24,7 +24,7 @@ Track, per product ontology:
 
 - **Coverage:** do capabilities have specifications, contracts, catalog rules and tests? Do API operations have documentation and permission entries?
 - **Freshness:** when was each RAG source last reviewed? Does the tool catalog match the deployed API version?
-- **Consistency:** do the graph, the catalog and the contracts agree? Are there conflicting rules or orphaned ids?
+- **Consistency:** do the graph, the catalog and the contracts agree? Are there conflicting rules or orphaned ids? Do agents on a shared topic, and the product and organization maps, say the same thing about who holds what?
 
 The Technical Team provides tooling for these measures (ontology quality and validation tooling); the Product Team runs it.
 
@@ -48,3 +48,4 @@ A competency question the ontology can't answer is a gap to fill. Where useful, 
 | Contract compatibility | Every build |
 | Coverage, freshness and consistency report | Regularly, and before a release |
 | Competency questions | Before a release |
+| Generated domain agents match the domain map, as in [`scripts/generate_agents.py`](../../scripts/generate_agents.py) `--check` | Every change to the domain map |

@@ -92,7 +92,7 @@ There is one **domain agent** per domain (for example `mgmt-finance-investor-rel
 ## Product ontology guidelines
 
 - Each rule is tagged **Established** (current practice) or **Proposed** (needs ratification). Keep that distinction when editing: never upgrade a proposed rule to established without a recorded decision.
-- The guidelines are approved by the Management Team's Standards subdomain and proposed by the Technical Team. Their wording comes from the operating model (sections 03–08); cite it when adding a rule.
+- The guidelines are approved by the Management Team's Standards subdomain and proposed by the Technical Team. Their wording comes from the operating model (sections 03–08) or from a recorded decision; cite the source when adding a rule. Rules 16–18 (agents, cross-referencing, acting globally) come from this repository's agent decisions, and guide 7 covers them.
 - When working on a product's ontology elsewhere, follow these guidelines and the [one-page summary](guidelines/product-ontology/README.md#the-rules-on-one-page).
 
 ## Editing diagrams and tables
@@ -124,7 +124,7 @@ The first checks the schema, id prefixes, duplicate ids and edges to missing nod
 ## Known gaps
 
 - The knowledge graphs and the team READMEs' responsibility tables still reflect the original poster, not the agreed domain maps.
-- The poster's Business Support and Technical Team boxes are out of date.
+- The operating model (Rev 7) still shows the earlier poster as Figure 1, and its text predates the domain maps.
 - `product-team/` is generic: it describes how every Product Team runs. No product's own ontology exists yet; Workshop (for Positivity) is the expected first one, and it lives with the product, not here.
 - The knowledge catalogs are nearly empty, and the limits for pricing, outside buying and delegated signature are not yet defined.
 - Durion acts globally, but where its entities, teams and customers are located isn't recorded, so agents compare jurisdictions instead of applying one.
