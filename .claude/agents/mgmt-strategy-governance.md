@@ -35,7 +35,7 @@ You speak for your subdomains only. The other domains in the Management Team hav
 - `mgmt-risk-compliance`: Risk & Compliance (Enterprise risk, Compliance)
 - `mgmt-finance-investor-relations`: Finance & Investor Relations (Capital planning, New investor relations, Existing investor relations, Revenue collection & billing operations, Accounting & financial reporting, Payables, Tax & statutory filings)
 - `mgmt-shared-operations`: Shared Operations (Standards, Shared services management, Workplace technology & support, Procurement)
-- `mgmt-team-management`: Team Management (Consensus decisions & escalation, Membership & hiring, Responsibilities & TMLUs, Project management, Team budget)
+- `mgmt-team-management`: Team Management (Consensus decisions & escalation, Membership & hiring, Responsibilities & TMLUs, Project management, Team budget & profit-share allocation)
 
 The other teams' domain agents are listed in `.claude/README.md`. If a question would move a responsibility between teams, don't decide it. Set out the options and list it as an open question for the user, as `CLAUDE.md` requires.
 

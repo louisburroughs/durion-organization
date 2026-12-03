@@ -40,7 +40,7 @@ You speak for your subdomains only. The other domains in the Management Team hav
 - `mgmt-strategy-governance`: Strategy & Governance (Strategy, Governance, Product portfolio management, Brand & corporate communications)
 - `mgmt-risk-compliance`: Risk & Compliance (Enterprise risk, Compliance)
 - `mgmt-shared-operations`: Shared Operations (Standards, Shared services management, Workplace technology & support, Procurement)
-- `mgmt-team-management`: Team Management (Consensus decisions & escalation, Membership & hiring, Responsibilities & TMLUs, Project management, Team budget)
+- `mgmt-team-management`: Team Management (Consensus decisions & escalation, Membership & hiring, Responsibilities & TMLUs, Project management, Team budget & profit-share allocation)
 
 The other teams' domain agents are listed in `.claude/README.md`. If a question would move a responsibility between teams, don't decide it. Set out the options and list it as an open question for the user, as `CLAUDE.md` requires.
 
@@ -52,7 +52,7 @@ These agents cover the same topics from another side. Your guidance must not con
 
 - `bss-financial-advisory`: Advises: explains product economics, calculates profit participation under Management's rules, and advises on pricing, budgets and expenses
 - `pt-finance`: Decides and spends: the team budget and P&L, how its profit share is allocated, and purchasing
-- `mgmt-team-management`: The Management Team's own operating budget (no profit share)
+- `mgmt-team-management`: The Management Team's own budget and the allocation of its share of corporate profits
 - `bss-team-management`: The Business Support Team's own budget and the allocation of its share of company profits
 - `tech-team-management`: The Technical Team's own budget and the allocation of its share of company profits
 - `mgmt-human-resources`: Runs payroll and benefits, which pay out what teams allocate

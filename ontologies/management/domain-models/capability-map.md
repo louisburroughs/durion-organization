@@ -9,7 +9,7 @@ sources: [mgmt:model/domain-map]
 
 # Management Team capability map
 
-A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 105 capabilities, of which 30 are proposals, with 147 links to other subdomains and domains (50 of them in other teams).
+A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 106 capabilities, of which 30 are proposals, with 150 links to other subdomains and domains (51 of them in other teams).
 
 The domain agents proposed these in December 2026 for breadth, not depth. **None is agreed.** A capability belongs to one subdomain and may span others, in this team or another.
 
@@ -24,7 +24,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | Capability | What it does | Basis | Spans |
 | --- | --- | --- | --- |
 | **Hiring procedures** | Defines and publishes the hiring procedures every team follows when it selects and hires its own members. | map | **Membership & hiring, Product Team**: hires within the procedures<br>**Compliance**: supplies employment rules<br>**People Enablement (domain), Business Support Team**: trains and screens within them |
-| **Role and pay frameworks** | Maintains the role definitions and pay frameworks that teams hire within. | map | **Talent retention**: decides pay within the scales<br>**People Enablement (domain), Business Support Team**: receives the frameworks |
+| **Role and pay frameworks** | Determines the roles and their base pay rates, based on the South Carolina market in the US and the corporate headquarters' market in each other country or region, and publishes them on the company intranet for teams to hire within. | map | **Talent retention**: decides pay within the scales<br>**People Enablement (domain), Business Support Team**: receives the frameworks |
 | **New-hire intake** | Takes on the people a team has selected and hands them over as employees. | map | **Membership & hiring, Product Team**: supplies the selected hire<br>**Employment & separation**: provides the employment agreement<br>**Talent retention**: receives the new-hire handover |
 | **Technical Team placement** | Places new hires and developing employees in the Technical Team. | map | **Talent Development (domain), Technical Team**: receives and develops placed people |
 
@@ -32,7 +32,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 
 | Capability | What it does | Basis | Spans |
 | --- | --- | --- | --- |
-| **Pay and reward decisions** | Decides pay and rewards for employees within the published pay scales. | map | **Payroll & benefits**: pays what is decided |
+| **Pay and reward decisions** | Decides pay and rewards for employees within the published pay rates, including the yearly inflation adjustment. | map | **Payroll & benefits**: pays what is decided |
 | **Retention risk review** | Reviews engagement signals to spot where people may leave and what would keep them. | proposal | **Organizational well-being**: exchanges engagement signals |
 | **Advancement outcome intake** | Takes the Technical Team's advancement and transfer outcomes into pay and reward decisions. | map | **Advancement & transfer pathways, Technical Team**: supplies advancement and transfer outcomes |
 
@@ -242,7 +242,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | Capability | What it does | Basis | Spans |
 | --- | --- | --- | --- |
 | **Member selection** | Selecting who joins the Management Team as one of its own members. | map | **Candidate screening support, Business Support Team**: provides preliminary candidate screening |
-| **Team hiring within procedures** | Hiring the team's selected members within corporate personnel and budget procedures. | map | **Talent acquisition**: publishes hiring procedures and takes on selected people<br>**Team budget**: confirms the hire fits the team budget |
+| **Team hiring within procedures** | Hiring the team's selected members within corporate personnel and budget procedures. | map | **Talent acquisition**: publishes hiring procedures and takes on selected people<br>**Team budget & profit-share allocation**: confirms the hire fits the team budget |
 | **Membership needs assessment** | Working out which roles and skills the Management Team lacks before it opens a search for a new member. | proposal | **Responsibilities & TMLUs**: shows which responsibilities are uncovered |
 
 ### Responsibilities & TMLUs
@@ -261,10 +261,11 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Commitment matching** | Matching planned work to the commitments members have made. | map | **Responsibilities & TMLUs**: supplies members' responsibilities and commitments |
 | **Progress tracking** | Tracking progress of the Management Team's own work against its plan. | map | – |
 
-### Team budget
+### Team budget & profit-share allocation
 
 | Capability | What it does | Basis | Spans |
 | --- | --- | --- | --- |
-| **Operating budget planning** | Setting the Management Team's own operating budget, which carries no profit share. | map | **Project management**: supplies the planned work to be costed |
+| **Operating budget planning** | Setting the Management Team's own operating budget. | map | **Project management**: supplies the planned work to be costed |
 | **Budget spend tracking** | Following the Management Team's spending against its operating budget and adjusting plans when it drifts. | proposal | **Accounting & financial reporting**: supplies the team's actuals from the books |
 | **Team spending decisions** | Deciding what the Management Team spends its own operating budget on, as distinct from corporate retained funds, which belong to Capital planning. | proposal | **Procurement**: buys for the corporation what the team decides to purchase |
+| **Profit-share allocation** | Allocating the Management Team's share of corporate profits to whatever the team decides, with the board's approval. | map | **Accounting & financial reporting**: sets the profit participation rules the allocation follows<br>**Payroll & benefits**: pays out what the team allocates<br>**Product economics & profit participation, Business Support Team**: calculates the team's profit participation under Management's rules |

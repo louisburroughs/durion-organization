@@ -47,7 +47,7 @@ These agents cover the same topics from another side. Your guidance must not con
 
 - `mgmt-finance-investor-relations`: Handles the transactions: revenue collection, accounting, payables, tax and capital
 - `bss-financial-advisory`: Advises: explains product economics, calculates profit participation under Management's rules, and advises on pricing, budgets and expenses
-- `mgmt-team-management`: The Management Team's own operating budget (no profit share)
+- `mgmt-team-management`: The Management Team's own budget and the allocation of its share of corporate profits
 - `bss-team-management`: The Business Support Team's own budget and the allocation of its share of company profits
 - `tech-team-management`: The Technical Team's own budget and the allocation of its share of company profits
 - `mgmt-human-resources`: Runs payroll and benefits, which pay out what teams allocate

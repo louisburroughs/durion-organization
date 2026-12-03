@@ -15,7 +15,7 @@ The Management Team holds the decisions that are reserved for the company as a w
 | **Risk & Compliance** | Enterprise risk, Compliance | `mgmt-risk-compliance` |
 | **Finance & Investor Relations** | Capital planning, New investor relations, Existing investor relations, Revenue collection & billing operations, Accounting & financial reporting, Payables, Tax & statutory filings | `mgmt-finance-investor-relations` |
 | **Shared Operations** | Standards, Shared services management, Workplace technology & support, Procurement | `mgmt-shared-operations` |
-| **Team Management** | Consensus decisions & escalation, Membership & hiring, Responsibilities & TMLUs, Project management, Team budget | `mgmt-team-management` |
+| **Team Management** | Consensus decisions & escalation, Membership & hiring, Responsibilities & TMLUs, Project management, Team budget & profit-share allocation | `mgmt-team-management` |
 
 > In certain circumstances, the Management Team will take actions to maintain each Team’s autonomy and performance.
 

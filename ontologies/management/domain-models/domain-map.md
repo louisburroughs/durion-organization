@@ -20,10 +20,12 @@ One rule separates it from the Business Support Team: **activities for the corpo
 ### Human Resources
 The Management Team owns employment, payroll and benefits. Hiring decisions stay with the teams, and Business Support equips them. Personal data stays inside this domain.
 
+The hiring and pay model: the Management Team determines the roles and their base pay and publishes them on the company intranet. Every role has a known, published pay rate, based on the South Carolina (US) market and adjusted yearly for inflation. Team members can add to their earnings through profit sharing, both team and corporate: Product Team members share in their product's profits and not in corporate profits, while the Management Team, like the Business Support and Technical Teams, is included in corporate profit sharing. The same hiring and pay model applies in other countries, but the South Carolina rates do not carry over: there, base pay is based on the market of Durion's corporate headquarters in that country or region.
+
 | Subdomain | Responsibility |
 | --- | --- |
-| Talent acquisition | The hiring procedures and the role and pay frameworks that teams hire within, taking on the people a team has selected, and placing new hires and developing employees in the Technical Team |
-| Talent retention | Keeping people: pay and reward decisions within the published pay scales, informed by engagement signals and by the Technical Team's advancement and transfer outcomes |
+| Talent acquisition | The hiring procedures and the role and pay frameworks that teams hire within: determining the roles and their base pay rates (based on the South Carolina market in the US, and on the market of the corporate headquarters in each other country or region) and publishing them on the company intranet. Also taking on the people a team has selected, and placing new hires and developing employees in the Technical Team |
+| Talent retention | Keeping people: pay and reward decisions within the published pay rates, including the yearly inflation adjustment, informed by engagement signals and by the Technical Team's advancement and transfer outcomes |
 | Organizational well-being | Benefits and well-being programmes, and aggregate people-risk signals for enterprise risk (never individual data) |
 | Payroll & benefits | Payroll and benefits administration, including paying the bonuses teams allocate from their profit participation |
 | Employment & separation | Employment agreements, the decision to terminate employment (reserved to the Management Team) and carrying it out, and offboarding. It draws on the original TMLUs that Governance holds. |
@@ -76,7 +78,7 @@ How the Management Team runs itself. The same TMLU framework applies to every te
 | Membership & hiring | Selecting and hiring the team's own members within corporate personnel and budget procedures |
 | Responsibilities & TMLUs | Allocating responsibilities among Management Team members. The operating model proposes the TMLU for Management Team members too; that is not yet ratified. |
 | Project management | Planning and coordinating the team's own work, matching it to members' commitments and tracking progress |
-| Team budget | The Management Team's own operating budget. The operating model gives it no profit share; corporate retained funds belong to Capital planning. |
+| Team budget & profit-share allocation | The Management Team's own operating budget, and allocating its share of corporate profits to whatever the team decides, with the board's approval. Corporate retained funds belong to Capital planning. |
 
 ## Decisions from review
 
@@ -96,7 +98,15 @@ How the Management Team runs itself. The same TMLU framework applies to every te
 | Who owns the profit participation rules? | **Accounting & financial reporting.** Business Support applies them. |
 | Who owns the corporate brand and corporate communications? | A new Strategy & Governance subdomain, **Brand & corporate communications**. Product brands stay with their Product Teams. |
 | Who runs workplace technology and buys for the corporation? | The **Management Team**, in two new Shared Operations subdomains: **Workplace technology & support** and **Procurement**. The rule: activities for the corporation belong to the Management Team; advice and guidance for Product Teams belong to Business Support. Product Teams place their own orders and manage their own vendors within their limits, and Payables pays. |
-| How do the Management, Business Support and Technical Teams run themselves? | Each gets a **Team Management** domain mirroring the Product Team's self-management: Consensus decisions & escalation, Membership & hiring, Responsibilities & TMLUs, Project management, and Team budget & profit-share allocation (Team budget only for the Management Team, which has no profit share). |
+| How do the Management, Business Support and Technical Teams run themselves? | Each gets a **Team Management** domain mirroring the Product Team's self-management: Consensus decisions & escalation, Membership & hiring, Responsibilities & TMLUs, Project management, and Team budget & profit-share allocation (the Management Team's was first named Team budget; renamed below). |
+| How are roles and base pay set? | The **Management Team** determines the roles and their base pay and publishes them on the company intranet (**Talent acquisition** keeps the role and pay frameworks). Every role has a known, published pay rate based on the **South Carolina (US) market**, adjusted yearly for inflation. South Carolina is the pay benchmark; it does not say where people work. |
+| How can team members earn more than base pay? | Through **profit sharing, team and corporate**. Base pay stays the published rate for the role. |
+| Is the Management Team included in corporate profit sharing? | **Yes.** This replaces the earlier reading that the Management Team has no profit share. Its Team Management subdomain is renamed from Team budget to **Team budget & profit-share allocation**, matching Business Support and the Technical Team. |
+| Do Product Team members share in corporate profits? | **No.** Product Team members share in their own product's profits only. |
+| What may the Management Team's profit share be used for? | **Whatever the team decides.** It is not limited to payments to members. |
+| The Management Team sets the profit rules it is paid under. Is there a check? | **Yes: the board approves.** |
+| Does the hiring and pay model change by country? | No. Durion uses the **same hiring and pay model in other countries**. |
+| Do the South Carolina rates carry over to other countries? | **No.** In another country or region, base pay is based on the market of Durion's **corporate headquarters in that country or region**. The South Carolina benchmark is for the US only. |
 
 ## Responsibilities confirmed in review
 
@@ -119,6 +129,8 @@ How the Management Team runs itself. The same TMLU framework applies to every te
 1. How the Management Team's own deadlocks are resolved.
 2. Whether Management Team members have TMLUs (proposed in the operating model, not ratified).
 3. Which Management subdomain uses Business Support's analytics methods. The context map places it in Strategy until decided.
+4. Whether there are pay adjustment bands for employees in high-wage areas of the US. To be decided once Durion has products.
+5. How the Management Team's share of corporate profits is set and who agrees it. Tabled for now.
 
 ## Connections and coupling
 

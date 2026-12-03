@@ -122,7 +122,7 @@ nodes:
     label: "Project management"
   - id: mgmt:subdomain/team-budget
     type: Subdomain
-    label: "Team budget"
+    label: "Team budget & profit-share allocation"
 
   # Capabilities of Talent acquisition
   - id: mgmt:capability/hiring-procedures
@@ -135,7 +135,7 @@ nodes:
   - id: mgmt:capability/role-and-pay-frameworks
     type: Capability
     label: "Role and pay frameworks"
-    description: "Maintains the role definitions and pay frameworks that teams hire within."
+    description: "Determines the roles and their base pay rates, based on the South Carolina market in the US and the corporate headquarters' market in each other country or region, and publishes them on the company intranet for teams to hire within."
     props:
       status: candidate
       basis: map
@@ -158,7 +158,7 @@ nodes:
   - id: mgmt:capability/pay-and-reward-decisions
     type: Capability
     label: "Pay and reward decisions"
-    description: "Decides pay and rewards for employees within the published pay scales."
+    description: "Decides pay and rewards for employees within the published pay rates, including the yearly inflation adjustment."
     props:
       status: candidate
       basis: map
@@ -890,11 +890,11 @@ nodes:
       status: candidate
       basis: map
 
-  # Capabilities of Team budget
+  # Capabilities of Team budget & profit-share allocation
   - id: mgmt:capability/operating-budget-planning
     type: Capability
     label: "Operating budget planning"
-    description: "Setting the Management Team's own operating budget, which carries no profit share."
+    description: "Setting the Management Team's own operating budget."
     props:
       status: candidate
       basis: map
@@ -912,6 +912,13 @@ nodes:
     props:
       status: candidate
       basis: proposal
+  - id: mgmt:capability/profit-share-allocation
+    type: Capability
+    label: "Profit-share allocation"
+    description: "Allocating the Management Team's share of corporate profits to whatever the team decides, with the board's approval."
+    props:
+      status: candidate
+      basis: map
 
 edges:
   - from: mgmt:domain/human-resources
@@ -2063,3 +2070,21 @@ edges:
     type: relates_to
     props:
       role: "buys for the corporation what the team decides to purchase"
+  - from: mgmt:capability/profit-share-allocation
+    to: mgmt:subdomain/team-budget
+    type: part_of
+  - from: mgmt:capability/profit-share-allocation
+    to: mgmt:subdomain/accounting-financial-reporting
+    type: relates_to
+    props:
+      role: "sets the profit participation rules the allocation follows"
+  - from: mgmt:capability/profit-share-allocation
+    to: mgmt:subdomain/payroll-benefits
+    type: relates_to
+    props:
+      role: "pays out what the team allocates"
+  - from: mgmt:capability/profit-share-allocation
+    to: bss:subdomain/product-economics-profit-participation
+    type: relates_to
+    props:
+      role: "calculates the team's profit participation under Management's rules"

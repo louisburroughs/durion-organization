@@ -79,7 +79,7 @@ management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     TMM [label="Membership & hiring", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     TMR [label="Responsibilities\n& TMLUs", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     TMP [label="Project management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
-    TMB [label="Team budget", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TMB [label="Team budget & profit-\nshare allocation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     }
   }
   subgraph cluster_teams { label="Other Durion teams"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#d7f3f0"; color="#158f83"; penwidth=2; margin=40;
