@@ -1,0 +1,92 @@
+digraph G {
+  graph [rankdir=TB, splines=true, nodesep=1.1, ranksep=1.3, newrank=true, compound=true, pad=0.6, bgcolor="#ffffff", fontname="Helvetica", fontsize=34, labelloc=t, label="Business Support Team domain map\n ", fontcolor="#1c2e48"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=20, margin="0.25,0.12", penwidth=2];
+  edge [fontname="Helvetica", fontsize=15, arrowsize=0.9, penwidth=1.8];
+  BSTN [label="Business Support Team", fillcolor="#1c2e48", color="#1c2e48", fontcolor="#ffffff", fontsize=28];
+  subgraph cluster_SV { label="Service Management"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
+    SC [label="Service catalog
+& service levels", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    IC [label="Internal charging
+& service accounts", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_FN { label="Finance"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
+    TA [label="Team accounting
+& financial reporting", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PE [label="Product economics &
+profit participation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    FA [label="Budgeting &
+financial advisory", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PX [label="Payables &
+expense management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TX [label="Tax & statutory
+filings", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_LG { label="Legal"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
+    CS [label="Contract support", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    RA [label="Regulatory &
+compliance advisory", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    IP [label="Intellectual
+property support", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_CM { label="Coaching & Mediation"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
+    TC [label="Team & individual
+coaching", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    MD [label="Mediation &
+conflict resolution", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    CF [label="Consensus facilitation
+& escalation support", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TF [label="TMLU facilitation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_PN { label="People Enablement"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
+    PT [label="People-practice
+training & materials", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    SS [label="Candidate
+screening support", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    RP [label="Recruiting partner
+sourcing", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_PR { label="Procurement & Vendors"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
+    SP [label="Sourcing
+& purchasing", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    VM [label="Vendor management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_DS { label="Data Management & Security"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
+    DG [label="Data governance
+& stewardship", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PV [label="Privacy &
+data protection", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    RM [label="Records management
+& retention", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    SR [label="Security policy
+& risk", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    SO [label="Security operations
+& incident response", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    AM [label="Identity &
+access management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  SC -> IC [style=invis];
+  BSTN -> SC [lhead=cluster_SV, color="#2b4c78", penwidth=2, arrowhead=none];
+  TA -> PE [style=invis];
+  PE -> FA [style=invis];
+  FA -> PX [style=invis];
+  PX -> TX [style=invis];
+  BSTN -> TA [lhead=cluster_FN, color="#2b4c78", penwidth=2, arrowhead=none];
+  CS -> RA [style=invis];
+  RA -> IP [style=invis];
+  BSTN -> CS [lhead=cluster_LG, color="#2b4c78", penwidth=2, arrowhead=none];
+  TC -> MD [style=invis];
+  MD -> CF [style=invis];
+  CF -> TF [style=invis];
+  BSTN -> TC [lhead=cluster_CM, color="#2b4c78", penwidth=2, arrowhead=none];
+  PT -> SS [style=invis];
+  SS -> RP [style=invis];
+  BSTN -> PT [lhead=cluster_PN, color="#2b4c78", penwidth=2, arrowhead=none];
+  SP -> VM [style=invis];
+  BSTN -> SP [lhead=cluster_PR, color="#2b4c78", penwidth=2, arrowhead=none];
+  DG -> PV [style=invis];
+  PV -> RM [style=invis];
+  RM -> SR [style=invis];
+  SR -> SO [style=invis];
+  SO -> AM [style=invis];
+  BSTN -> DG [lhead=cluster_DS, color="#2b4c78", penwidth=2, arrowhead=none];
+}

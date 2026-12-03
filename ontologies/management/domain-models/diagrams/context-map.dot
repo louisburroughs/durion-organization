@@ -95,7 +95,7 @@ capacity ⇄ product results", color="#158f83", fontcolor="#0f6b62", penwidth=2.
   ER -> PT [label="delivery risk", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   SSM -> BST [label="service agreements", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   CP -> BST [label="financial actuals", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
-  TA -> BST [label="hiring requests", color="#158f83", fontcolor="#0f6b62", penwidth=2.2];
+  TA -> BST [label="role & pay frameworks ⇄\nscreening support", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   CO -> BST [label="legal & privacy obligations", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   EIR -> BST [label="financial statements", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   SSM -> TT [label="platform service agreements", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];

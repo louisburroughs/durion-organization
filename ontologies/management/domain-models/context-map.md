@@ -127,7 +127,7 @@ The Management Team publishes stable services and messages for the other teams. 
 | Business Support Team | Shared services management | Service agreements | Two-way |
 | Business Support Team | Capital planning | Financial actuals | Into the Management Team |
 | Business Support Team | Existing investor relations | Financial statements | Into the Management Team |
-| Business Support Team | Talent acquisition | Hiring requests (Business Support runs hiring) | Out to the team |
+| Business Support Team | Talent acquisition | Role and pay frameworks out; people-practice training, candidate screening and recruiting-partner support back. Hiring decisions stay with the Product Teams. | Two-way |
 | Business Support Team | Compliance | Legal and privacy obligations | Two-way |
 | Technical Team | Shared services management | Platform service agreements | Two-way |
 | Technical Team | Standards | Technical standards | Out to the team |

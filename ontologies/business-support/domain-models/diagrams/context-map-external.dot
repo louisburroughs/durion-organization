@@ -1,0 +1,111 @@
+digraph G {
+  graph [rankdir=LR, splines=true, nodesep=0.4, ranksep=3.2, newrank=true, compound=true, pad=0.6, bgcolor="#ffffff", fontname="Helvetica", fontsize=34, labelloc=t, label="Business Support Team: external parties\n ", fontcolor="#1c2e48"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=20, margin="0.25,0.12", penwidth=2];
+  edge [fontname="Helvetica", fontsize=15, arrowsize=0.9, penwidth=1.8];
+  subgraph cluster_ext { label="External parties"; fontsize=26; fontcolor="#1c2e48"; style="rounded,dashed"; color="#727986"; penwidth=2; margin=24;
+    ACC [label="External accountants
+& auditors", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
+    TAXA [label="Tax authorities", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
+    BANK [label="Banks &
+payment providers", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
+    LAW [label="External law firms", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
+    IPO [label="Patent & trademark
+offices", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
+    REC [label="Recruiting partners
+& agencies", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
+    CAND [label="Candidates", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
+    TRN [label="Training &
+coaching providers", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
+    MED [label="Professional mediators", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
+    VEN [label="Suppliers & vendors", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
+    DPA [label="Data protection
+authorities", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
+    SEC [label="Security vendors &
+incident responders", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
+  }
+  subgraph cluster_bst { label="Business Support Team"; fontsize=28; fontcolor="#ffffff"; style="rounded,filled"; fillcolor="#1c2e48"; color="#1c2e48"; margin=28;
+  subgraph cluster_SV { label="Service Management"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    SC [label="Service catalog
+& service levels", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    IC [label="Internal charging
+& service accounts", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_FN { label="Finance"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    TA [label="Team accounting
+& financial reporting", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PE [label="Product economics &
+profit participation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    FA [label="Budgeting &
+financial advisory", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PX [label="Payables &
+expense management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TX [label="Tax & statutory
+filings", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_LG { label="Legal"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    CS [label="Contract support", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    RA [label="Regulatory &
+compliance advisory", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    IP [label="Intellectual
+property support", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_CM { label="Coaching & Mediation"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    TC [label="Team & individual
+coaching", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    MD [label="Mediation &
+conflict resolution", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    CF [label="Consensus facilitation
+& escalation support", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TF [label="TMLU facilitation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_PN { label="People Enablement"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    PT [label="People-practice
+training & materials", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    SS [label="Candidate
+screening support", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    RP [label="Recruiting partner
+sourcing", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_PR { label="Procurement & Vendors"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    SP [label="Sourcing
+& purchasing", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    VM [label="Vendor management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_DS { label="Data Management & Security"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    DG [label="Data governance
+& stewardship", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PV [label="Privacy &
+data protection", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    RM [label="Records management
+& retention", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    SR [label="Security policy
+& risk", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    SO [label="Security operations
+& incident response", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    AM [label="Identity &
+access management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  }
+  ACC -> TA [label="audits, reviews", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  TAXA -> TX [label="filings, assessments", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  BANK -> PX [label="payments, statements", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  LAW -> CS [label="specialist drafting", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  LAW -> RA [label="specialist advice", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  IPO -> IP [label="registrations", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  REC -> RP [label="partner services", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  REC -> SS [label="candidate shortlists", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=forward];
+  CAND -> SS [label="applications", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=forward];
+  TRN -> PT [label="programmes, materials", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  TRN -> TC [label="external coaching", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  MED -> MD [label="external mediation", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  VEN -> SP [label="quotes, orders", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  VEN -> VM [label="performance, renewals", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  DPA -> PV [label="notifications, inquiries", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  SEC -> SO [label="monitoring, incident response", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  { rank=min; ACC TAXA BANK LAW IPO REC CAND TRN MED VEN DPA SEC }
+  { rank=same; SC IC TA PE FA PX TX CS RA IP TC MD CF TF }
+  { rank=same; PT SS RP SP VM DG PV RM SR SO AM }
+  subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;
+    lg [shape=plain, style="", fillcolor="#ffffff", label=<<table border="0" cellpadding="6" cellspacing="0"><tr><td align="left"><font color="#2b4c78" point-size="18">━━  External interface (always through an anti-corruption layer)</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Arrow points from provider to consumer; two heads = two-way</font></td></tr></table>>];
+  }
+}

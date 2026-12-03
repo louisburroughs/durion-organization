@@ -454,9 +454,11 @@
 <!-- TA&#45;&gt;BST -->
 <g id="edge28" class="edge">
 <title>TA&#45;&gt;BST</title>
-<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1477.08,-504.97C1595.65,-519.44 1780.97,-548.29 1835,-592 1898.57,-643.43 1845.11,-710.24 1910,-760 1932.51,-777.26 1959.89,-787.89 1987.86,-794.21"/>
-<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1987.51,-797.36 1996.96,-796.12 1988.8,-791.19 1987.51,-797.36"/>
-<text text-anchor="middle" x="1735" y="-595.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">hiring requests</text>
+<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1486.35,-501.91C1605.2,-512.38 1782.65,-534.67 1835,-577 1903.35,-632.27 1841.08,-705.44 1910,-760 1932.31,-777.66 1959.68,-788.47 1987.71,-794.83"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1486.43,-498.75 1477.19,-501.11 1485.88,-505.03 1486.43,-498.75"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1987.37,-797.98 1996.82,-796.74 1988.66,-791.81 1987.37,-797.98"/>
+<text text-anchor="middle" x="1735" y="-595.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">role &amp; pay frameworks ⇄</text>
+<text text-anchor="middle" x="1735" y="-580.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">screening support</text>
 </g>
 <!-- ER&#45;&gt;PT -->
 <g id="edge25" class="edge">
@@ -483,16 +485,16 @@
 <!-- SD&#45;&gt;PT -->
 <g id="edge24" class="edge">
 <title>SD&#45;&gt;PT</title>
-<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1441.94,-80.6C1481.53,-83 1530.48,-91.88 1566,-118 1618.7,-156.75 1583.39,-207.81 1635,-248 1707.21,-304.22 1771.52,-231.08 1835,-297 1949.88,-416.29 1793.17,-544.62 1910,-662 1919.42,-671.46 1930.17,-679.32 1941.76,-685.82"/>
-<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1940.49,-688.71 1949.92,-690.11 1943.42,-683.13 1940.49,-688.71"/>
-<text text-anchor="middle" x="1735" y="-300.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">standards</text>
+<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1441.72,-80.9C1481.23,-83.41 1530.18,-92.29 1566,-118 1616.92,-154.54 1585.28,-202.84 1635,-241 1707.77,-296.85 1771.77,-225.54 1835,-292 1950.66,-413.56 1791.79,-542.92 1910,-662 1919.41,-671.47 1930.15,-679.34 1941.74,-685.85"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1940.46,-688.73 1949.89,-690.14 1943.39,-683.16 1940.46,-688.73"/>
+<text text-anchor="middle" x="1735" y="-295.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">standards</text>
 </g>
 <!-- SD&#45;&gt;TT -->
 <g id="edge32" class="edge">
 <title>SD&#45;&gt;TT</title>
-<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1441.55,-89.18C1537.63,-102.35 1715.34,-137.93 1835,-229 1976.19,-336.46 2087.71,-523.66 2127.38,-595.64"/>
-<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="2124.77,-597.45 2131.85,-603.84 2130.3,-594.43 2124.77,-597.45"/>
-<text text-anchor="middle" x="1735" y="-232.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">technical standards</text>
+<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1441.52,-87.99C1537.56,-99.51 1715.23,-132.16 1835,-222 1978.85,-329.9 2089.18,-522.08 2127.94,-595.43"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="2125.34,-597.26 2132.31,-603.77 2130.92,-594.34 2125.34,-597.26"/>
+<text text-anchor="middle" x="1735" y="-225.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">technical standards</text>
 </g>
 <!-- SSM -->
 <g id="node28" class="node">
@@ -504,17 +506,17 @@
 <!-- SSM&#45;&gt;BST -->
 <g id="edge26" class="edge">
 <title>SSM&#45;&gt;BST</title>
-<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1463.88,-200.22C1499.56,-217.9 1538.55,-242.38 1566,-274 1620.81,-337.13 1573.06,-392.85 1635,-449 1703.48,-511.08 1769.33,-440.95 1835,-506 1918.63,-588.84 1821.55,-682.33 1910,-760 1931.83,-779.16 1959.44,-790.55 1987.96,-797"/>
-<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1464.85,-197.19 1455.38,-196.1 1462.1,-202.86 1464.85,-197.19"/>
-<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1987.38,-800.09 1996.83,-798.84 1988.66,-793.93 1987.38,-800.09"/>
-<text text-anchor="middle" x="1735" y="-509.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">service agreements</text>
+<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1463.76,-200.33C1499.42,-218.03 1538.42,-242.49 1566,-274 1619.98,-335.67 1573.3,-391.05 1635,-445 1704.06,-505.38 1769.26,-432.02 1835,-496 1922.41,-581.07 1818.76,-679.05 1910,-760 1931.8,-779.34 1959.47,-790.79 1988.07,-797.24"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1464.73,-197.3 1455.26,-196.2 1461.98,-202.97 1464.73,-197.3"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1987.52,-800.34 1996.98,-799.08 1988.8,-794.17 1987.52,-800.34"/>
+<text text-anchor="middle" x="1735" y="-499.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">service agreements</text>
 </g>
 <!-- SSM&#45;&gt;TT -->
 <g id="edge31" class="edge">
 <title>SSM&#45;&gt;TT</title>
-<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1438.02,-200.71C1475.48,-221.76 1523.61,-249.08 1566,-274 1768.09,-392.79 2006.44,-540.11 2101.16,-598.95"/>
-<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1439.1,-197.7 1429.71,-196.04 1436.01,-203.19 1439.1,-197.7"/>
-<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="2099.77,-601.79 2109.07,-603.87 2103.09,-596.44 2099.77,-601.79"/>
+<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1439.33,-200.42C1529.3,-249.54 1696,-341.85 1835,-426 1933.04,-485.36 2045.51,-559.65 2103.63,-598.51"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1440.81,-197.63 1431.4,-196.09 1437.79,-203.16 1440.81,-197.63"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="2102.23,-601.36 2111.46,-603.75 2105.74,-596.13 2102.23,-601.36"/>
 <text text-anchor="middle" x="1735" y="-429.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">platform service agreements</text>
 </g>
 <!-- lg -->
