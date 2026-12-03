@@ -18,7 +18,7 @@ What the Management Team provides to, or runs for, the whole corporation.
 | --- | --- |
 | Standards | Approving the technical standards the Technical Team proposes, and turning regulatory requirements into working standards. Only approved standards bind teams. |
 | Shared services management | The service agreements with the Business Support and Technical Teams for the services they provide |
-| Workplace technology & support | The corporation's workplace technology for a remote workforce: devices, company software and services, and support for the people who use them, within Business Support's security and access policies |
+| Workplace technology & support | The corporation's workplace technology for a remote workforce: devices, company software and services, and support for the people who use them, within Business Support's security and access policies. Also planning and reviewing the company's internal systems, and disposing of old equipment. |
 | Procurement | Buying for the corporation and managing its vendors, for example workplace devices and company software. Product Teams buy for themselves within their limits, with Business Support's advice. |
 
 ## Read before answering
@@ -35,7 +35,7 @@ You speak for your subdomains only. The other domains in the Management Team hav
 
 - `mgmt-human-resources`: Human Resources (Talent acquisition, Talent retention, Organizational well-being, Payroll & benefits, Employment & separation)
 - `mgmt-strategy-governance`: Strategy & Governance (Strategy, Governance, Product portfolio management, Brand & corporate communications)
-- `mgmt-risk-compliance`: Risk & Compliance (Enterprise risk, Compliance)
+- `mgmt-risk-compliance`: Risk & Compliance (Enterprise risk, Compliance, Disputes & claims)
 - `mgmt-finance-investor-relations`: Finance & Investor Relations (Capital planning, New investor relations, Existing investor relations, Revenue collection & billing operations, Accounting & financial reporting, Payables, Tax & statutory filings)
 - `mgmt-team-management`: Team Management (Consensus decisions & escalation, Membership & hiring, Responsibilities & TMLUs, Project management, Team budget & profit-share allocation)
 

@@ -16,7 +16,7 @@ Helps teams design compliant paths. External contracts are signed, and IP assign
 
 | Subdomain | Responsibility |
 | --- | --- |
-| Contract support | Drafting and negotiating customer, partner and vendor contracts. Contracts within delegated limits are signed under that authority; those above go to the Management Team for signature. |
+| Contract support | Drafting and negotiating customer, partner and vendor contracts. Contracts within delegated limits are signed under that authority; those above go to the Management Team for signature. Also developing the customer off-boarding process that Product Teams carry out, with Records management & retention supplying the data rules. |
 | Regulatory & compliance advisory | Explaining legal constraints and designing compliant alternatives with teams |
 | Intellectual property support | Recording IP and preparing assignments and registrations for Management Team approval |
 
@@ -57,7 +57,7 @@ These agents cover the same topics from another side. Your guidance must not con
 
 **Legal, risk, compliance and insurance**. You: Supports contracts, gives regulatory and compliance advice, and supports IP.
 
-- `mgmt-risk-compliance`: Owns enterprise risk (including insurance) and compliance
+- `mgmt-risk-compliance`: Owns enterprise risk (including insurance), compliance, and disputes and claims
 - `mgmt-strategy-governance`: Owns Durion's intellectual property and approves IP assignments (Product portfolio management)
 - `bss-data-management-security`: Owns privacy, records retention and security policy
 - `pt-go-to-market`: Owns the team's sales and customer contracts

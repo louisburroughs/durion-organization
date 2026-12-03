@@ -167,6 +167,13 @@ nodes:
     props:
       status: candidate
       basis: proposal
+  - id: tech:capability/research-agenda-setting
+    type: Capability
+    label: "Research agenda setting"
+    description: "Choosing which technologies, tools and methods the team investigates next, from scouting results, Product Team innovations and stated needs."
+    props:
+      status: candidate
+      basis: proposal
 
   # Capabilities of Generalization & validation
   - id: tech:capability/innovation-generalization
@@ -220,6 +227,27 @@ nodes:
     props:
       status: candidate
       basis: proposal
+  - id: tech:capability/innovation-adoption-register
+    type: Capability
+    label: "Innovation adoption register"
+    description: "Keeping a record of which packaged innovations the Technical Team has recommended and which teams adopted them."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/adopter-fault-notification
+    type: Capability
+    label: "Adopter fault notification"
+    description: "Warning the teams that adopted a packaged innovation when it is found faulty after adoption, and telling them what to do about it."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/tooling-needs-gathering
+    type: Capability
+    label: "Tooling needs gathering"
+    description: "Finding out from the teams that use the Technical Team's research, tools and methods what they need from them, and keeping that view current."
+    props:
+      status: candidate
+      basis: proposal
 
   # Capabilities of Technology portability & migration methods
   - id: tech:capability/migration-method-development
@@ -247,6 +275,13 @@ nodes:
     type: Capability
     label: "Portability pattern capture"
     description: "Recording the lessons of technology transfers as portability patterns that reference architectures can use."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/cross-team-migration-method
+    type: Capability
+    label: "Cross-team migration method"
+    description: "Supplying the method and tooling for a change that every Product Team must make to its product by a fixed date, such as moving off a shared technology or provider."
     props:
       status: candidate
       basis: proposal
@@ -303,6 +338,20 @@ nodes:
     props:
       status: candidate
       basis: proposal
+  - id: tech:capability/ontology-practice-assessment
+    type: Capability
+    label: "Ontology practice assessment"
+    description: "Assesses how well the ontology engineering methods are working across products and where the knowledge practice itself has gaps, as input to revising the methods."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/ontology-rule-correction-method
+    type: Capability
+    label: "Ontology rule correction method"
+    description: "Provides the method for correcting a catalog or graph entry found to be wrong after acceptance and tracing what was built on it."
+    props:
+      status: candidate
+      basis: proposal
 
   # Capabilities of Shared semantic model registry
   - id: tech:capability/semantic-model-registration
@@ -330,6 +379,20 @@ nodes:
     type: Capability
     label: "Registry and data catalog alignment"
     description: "Keeps the registry's entries and knowledge formats in step with Business Support's data catalog and stewardship."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/model-adoption-record
+    type: Capability
+    label: "Model adoption record"
+    description: "Keeps the record of which teams have adopted each registered model and in which version."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/shared-model-fault-notification
+    type: Capability
+    label: "Shared model fault notification"
+    description: "Passes a warning from the team that governs a registered model to every team recorded as having adopted it when the model is found faulty or is withdrawn."
     props:
       status: candidate
       basis: proposal
@@ -483,6 +546,13 @@ nodes:
     props:
       status: candidate
       basis: proposal
+  - id: tech:capability/generator-fault-notification
+    type: Capability
+    label: "Generator fault notification"
+    description: "Warns the teams using a generator when it is found to produce a wrong MCP tool catalog or permission mapping, and releases a corrected generator."
+    props:
+      status: candidate
+      basis: proposal
 
   # Capabilities of Automation & agent tooling
   - id: tech:capability/agent-framework-evaluation
@@ -513,6 +583,48 @@ nodes:
     props:
       status: candidate
       basis: map
+  - id: tech:capability/agent-requirements-drafting
+    type: Capability
+    label: "Agent requirements drafting"
+    description: "Drafts the requirements for product AI agents' behaviour, autonomy and checks that the Technical Team proposes through the standards path."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/agent-evaluation-tooling
+    type: Capability
+    label: "Agent evaluation tooling"
+    description: "Provides tooling a Product Team can run to evaluate whether its agent's actions are correct, before release and while the agent is in use."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/agent-confirmation-and-halt-controls
+    type: Capability
+    label: "Agent confirmation and halt controls"
+    description: "Provides reusable mechanisms that let a Product Team set its agent's autonomy level, require human confirmation before an action and halt the agent."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/agent-action-trail-tooling
+    type: Capability
+    label: "Agent action trail tooling"
+    description: "Provides tooling that records what a product's agent did, with which tool and on which ontology rule, so the Product Team can trace and review its actions."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/agent-tooling-fault-notification
+    type: Capability
+    label: "Agent tooling fault notification"
+    description: "Warns the teams that adopted an agent framework, automation tool or model integration when it is found faulty, and supplies the corrected version."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/customer-off-boarding-automation-tooling
+    type: Capability
+    label: "Customer off-boarding automation tooling"
+    description: "Builds the tools that automate the end of a customer subscription, following the process Business Support develops, for each Product Team to run on its own product."
+    props:
+      status: candidate
+      basis: proposal
 
   # Capabilities of Reference architectures & patterns
   - id: tech:capability/reference-architecture-publication
@@ -603,6 +715,20 @@ nodes:
     props:
       status: candidate
       basis: proposal
+  - id: tech:capability/ai-agent-standards-proposal
+    type: Capability
+    label: "AI agent standards proposal"
+    description: "Drafting and proposing for approval the requirements for how product AI agents behave, how much autonomy they have and how they are checked."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/backup-and-recovery-requirements-proposal
+    type: Capability
+    label: "Backup and recovery requirements proposal"
+    description: "Drafting and proposing for approval the backup and recovery requirements every product must meet, in a form each Product Team can test against."
+    props:
+      status: candidate
+      basis: map
 
   # Capabilities of Reusable frameworks & components
   - id: tech:capability/component-maintenance-and-release
@@ -633,6 +759,20 @@ nodes:
     props:
       status: candidate
       basis: proposal
+  - id: tech:capability/recommendation-and-adoption-register
+    type: Capability
+    label: "Recommendation and adoption register"
+    description: "Keeping a register of the components, frameworks and other technology the Technical Team has recommended and of which teams adopted each one."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/component-advisory-and-withdrawal
+    type: Capability
+    label: "Component advisory and withdrawal"
+    description: "Warning the teams that adopted a shared component when it is found faulty, and issuing a corrected release or withdrawing it."
+    props:
+      status: candidate
+      basis: proposal
 
   # Capabilities of Component sourcing (build or buy)
   - id: tech:capability/build-or-buy-evaluation
@@ -653,6 +793,27 @@ nodes:
     type: Capability
     label: "Vendor and licence assessment"
     description: "Assessing technology vendors, open-source components and their licences for technical fit before a component is sourced."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/shared-vendor-selection
+    type: Capability
+    label: "Shared vendor selection"
+    description: "Selecting, and when needed reselecting, the vendor for a component every product depends on, and handing the choice over for contracting."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/recommended-component-watch
+    type: Capability
+    label: "Recommended component watch"
+    description: "Watching the components the Technical Team has recommended for vulnerabilities, licence changes and end of support, and reviewing the recommendation when one occurs."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/licence-clearance-record-keeping
+    type: Capability
+    label: "Licence clearance record keeping"
+    description: "Keeping the record of the licence assessment behind each component the Technical Team recommends, so the basis for the recommendation can be shown later."
     props:
       status: candidate
       basis: proposal
@@ -709,6 +870,34 @@ nodes:
     props:
       status: candidate
       basis: proposal
+  - id: tech:capability/component-inventory-tooling
+    type: Capability
+    label: "Component inventory tooling"
+    description: "Provide pipeline tooling with which a Product Team records the third-party and open-source components and versions each release of its product ships."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/dependency-watch-tooling
+    type: Capability
+    label: "Dependency watch tooling"
+    description: "Provide pipeline tooling that tells a Product Team when a component its product ships has a known vulnerability, a licence change or has reached end of support, and helps it upgrade."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/release-and-roll-back-practice
+    type: Capability
+    label: "Release and roll-back practice"
+    description: "Define and demonstrate practices and pipeline tooling for planning a release, judging its deployment risk and rolling it back."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/mandatory-change-tooling
+    type: Capability
+    label: "Mandatory change tooling"
+    description: "Supply the method and pipeline tooling with which each Product Team makes a declared mandatory cross-team change in its own product and shows that it is done."
+    props:
+      status: candidate
+      basis: proposal
 
   # Capabilities of Reliability & observability practices
   - id: tech:capability/reliability-practice-guidance
@@ -736,6 +925,27 @@ nodes:
     type: Capability
     label: "Incident practice guidance"
     description: "Offer incident handling and post-incident review practices for the reliability incidents Product Teams manage themselves."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/backup-and-recovery-practice
+    type: Capability
+    label: "Backup and recovery practice"
+    description: "Define and demonstrate practices and tooling for backing up a product, restoring it and exercising its recovery, so that Product Teams can meet the approved backup and recovery requirements."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/capacity-planning-practice
+    type: Capability
+    label: "Capacity planning practice"
+    description: "Offer practices and tooling for forecasting a product's production load, planning its infrastructure capacity and cost, and comparing actual use with the forecast."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/agent-action-observability
+    type: Capability
+    label: "Agent action observability"
+    description: "Provide practices and monitoring tooling with which a Product Team keeps a trail of its product AI agent's actions and observes them in production."
     props:
       status: candidate
       basis: proposal
@@ -799,6 +1009,13 @@ nodes:
     props:
       status: candidate
       basis: proposal
+  - id: tech:capability/technical-skills-framework
+    type: Capability
+    label: "Technical skills framework"
+    description: "Describes the technical skills and levels that capability assessments, development plans and advancement criteria for people placed in the Technical Team are measured against."
+    props:
+      status: candidate
+      basis: proposal
 
   # Capabilities of Mentoring & skill growth
   - id: tech:capability/mentor-matching
@@ -826,6 +1043,13 @@ nodes:
     type: Capability
     label: "Mentor capacity monitoring"
     description: "Tracks whether the team has enough experienced mentors for the people it is developing and raises shortfalls."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/learning-effectiveness-review
+    type: Capability
+    label: "Learning effectiveness review"
+    description: "Checks whether mentoring, experiments and training are producing the skill growth set out in members' development plans, and adjusts the approach where they are not."
     props:
       status: candidate
       basis: proposal
@@ -859,6 +1083,13 @@ nodes:
     props:
       status: candidate
       basis: proposal
+  - id: tech:capability/member-transfer-handover
+    type: Capability
+    label: "Member transfer handover"
+    description: "Supports a selected member's move out of the Technical Team by handing over, with the member, what the receiving team needs to know about their skills and remaining development needs."
+    props:
+      status: candidate
+      basis: proposal
 
   # Capabilities of Consensus decisions & escalation
   - id: tech:capability/consensus-decision-making
@@ -879,6 +1110,20 @@ nodes:
     type: Capability
     label: "Team decision record keeping"
     description: "Recording the team's collective decisions so members can find and revisit them."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/emergency-referral-and-response
+    type: Capability
+    label: "Emergency referral and response"
+    description: "Referring to the Management Team a matter that crosses teams or cannot wait for the team's consensus, and carrying out the binding decisions Management makes in a declared emergency."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/conduct-and-conflict-of-interest-application
+    type: Capability
+    label: "Conduct and conflict-of-interest application"
+    description: "Applying the code of conduct and the conflict-of-interest rule in the Technical Team's own consensus decisions, including a member declaring an interest and standing aside."
     props:
       status: candidate
       basis: proposal
@@ -942,6 +1187,13 @@ nodes:
     props:
       status: candidate
       basis: map
+  - id: tech:capability/responsibility-cover-planning
+    type: Capability
+    label: "Responsibility cover planning"
+    description: "Identifying responsibilities, knowledge and tool or sandbox access held by a single Technical Team member and arranging a second member able to cover each."
+    props:
+      status: candidate
+      basis: proposal
 
   # Capabilities of Project management
   - id: tech:capability/team-work-planning
@@ -972,6 +1224,27 @@ nodes:
     props:
       status: candidate
       basis: map
+  - id: tech:capability/team-risk-reporting
+    type: Capability
+    label: "Team risk reporting"
+    description: "Identifying the risks to the Technical Team's own work, commitments and budget and reporting them to the Management Team."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/team-process-improvement
+    type: Capability
+    label: "Team process improvement"
+    description: "Measuring and improving the Technical Team's own working processes, as each team does for itself."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/cross-team-improvement-sharing
+    type: Capability
+    label: "Cross-team improvement sharing"
+    description: "Sharing the Technical Team's process improvements with the other teams, and learning from theirs, through kaizen and gemba walks."
+    props:
+      status: candidate
+      basis: proposal
 
   # Capabilities of Team budget & profit-share allocation
   - id: tech:capability/operating-budget-planning
@@ -2095,3 +2368,600 @@ edges:
     type: relates_to
     props:
       role: "pays out what the team allocates"
+  - from: tech:capability/research-agenda-setting
+    to: tech:subdomain/technology-research-experiments
+    type: part_of
+  - from: tech:capability/research-agenda-setting
+    to: mgmt:subdomain/strategy
+    type: relates_to
+    props:
+      role: "supplies the strategic themes the agenda takes into account"
+  - from: tech:capability/research-agenda-setting
+    to: tech:subdomain/project-management
+    type: relates_to
+    props:
+      role: "plans the team's work from the agreed agenda"
+  - from: tech:capability/research-agenda-setting
+    to: pt:subdomain/local-innovation
+    type: relates_to
+    props:
+      role: "supplies locally discovered innovations as candidates"
+  - from: tech:capability/innovation-adoption-register
+    to: tech:subdomain/packaging-dissemination
+    type: part_of
+  - from: tech:capability/innovation-adoption-register
+    to: tech:subdomain/reusable-frameworks-components
+    type: relates_to
+    props:
+      role: "records adoption of the components it maintains"
+  - from: tech:capability/innovation-adoption-register
+    to: tech:subdomain/component-sourcing-build-or-buy
+    type: relates_to
+    props:
+      role: "records the components and vendors it recommended"
+  - from: tech:capability/innovation-adoption-register
+    to: pt:subdomain/product-engineering
+    type: relates_to
+    props:
+      role: "adopts recommendations and records what its own product ships"
+  - from: tech:capability/adopter-fault-notification
+    to: tech:subdomain/packaging-dissemination
+    type: part_of
+  - from: tech:capability/adopter-fault-notification
+    to: tech:subdomain/generalization-validation
+    type: relates_to
+    props:
+      role: "re-tests the innovation and confirms the fault"
+  - from: tech:capability/adopter-fault-notification
+    to: tech:subdomain/reusable-frameworks-components
+    type: relates_to
+    props:
+      role: "releases the corrected component"
+  - from: tech:capability/adopter-fault-notification
+    to: pt:subdomain/product-engineering
+    type: relates_to
+    props:
+      role: "receives the warning and acts on it in its product"
+  - from: tech:capability/tooling-needs-gathering
+    to: tech:subdomain/packaging-dissemination
+    type: part_of
+  - from: tech:capability/tooling-needs-gathering
+    to: pt:subdomain/product-roadmap-improvement
+    type: relates_to
+    props:
+      role: "states what the product needs from tooling and methods"
+  - from: tech:capability/tooling-needs-gathering
+    to: tech:subdomain/technology-research-experiments
+    type: relates_to
+    props:
+      role: "receives needs as input to what is researched"
+  - from: tech:capability/tooling-needs-gathering
+    to: mgmt:subdomain/shared-services-management
+    type: relates_to
+    props:
+      role: "reviews the agreed services against the stated needs"
+  - from: tech:capability/cross-team-migration-method
+    to: tech:subdomain/technology-portability-migration-methods
+    type: part_of
+  - from: tech:capability/cross-team-migration-method
+    to: mgmt:subdomain/shared-services-management
+    type: relates_to
+    props:
+      role: "declares the change mandatory and tracks it to the date"
+  - from: tech:capability/cross-team-migration-method
+    to: pt:subdomain/product-engineering
+    type: relates_to
+    props:
+      role: "carries out the change in its own product"
+  - from: tech:capability/cross-team-migration-method
+    to: tech:subdomain/component-sourcing-build-or-buy
+    type: relates_to
+    props:
+      role: "selects the replacement vendor or component"
+  - from: tech:capability/ontology-practice-assessment
+    to: tech:subdomain/ontology-engineering-methods
+    type: part_of
+  - from: tech:capability/ontology-practice-assessment
+    to: tech:subdomain/ontology-quality-validation-tooling
+    type: relates_to
+    props:
+      role: "supplies coverage, freshness and consistency measurements"
+  - from: tech:capability/ontology-practice-assessment
+    to: pt:subdomain/domain-modeling-context-mapping
+    type: relates_to
+    props:
+      role: "reports how the methods work on its own product"
+  - from: tech:capability/ontology-rule-correction-method
+    to: tech:subdomain/ontology-engineering-methods
+    type: part_of
+  - from: tech:capability/ontology-rule-correction-method
+    to: pt:subdomain/catalog-stewardship-change-control
+    type: relates_to
+    props:
+      role: "applies the method to correct its own catalog"
+  - from: tech:capability/ontology-rule-correction-method
+    to: tech:subdomain/domain-agent-methods
+    type: relates_to
+    props:
+      role: "aligns how agents pick up a corrected rule"
+  - from: tech:capability/model-adoption-record
+    to: tech:subdomain/shared-semantic-model-registry
+    type: part_of
+  - from: tech:capability/model-adoption-record
+    to: pt:subdomain/domain-modeling-context-mapping
+    type: relates_to
+    props:
+      role: "reports the models it has adopted"
+  - from: tech:capability/model-adoption-record
+    to: tech:subdomain/packaging-dissemination
+    type: relates_to
+    props:
+      role: "packages the shared models whose adoption is recorded"
+  - from: tech:capability/shared-model-fault-notification
+    to: tech:subdomain/shared-semantic-model-registry
+    type: part_of
+  - from: tech:capability/shared-model-fault-notification
+    to: pt:subdomain/domain-modeling-context-mapping
+    type: relates_to
+    props:
+      role: "governs the model it built and raises the fault; adopting teams receive the warning"
+  - from: tech:capability/shared-model-fault-notification
+    to: pt:subdomain/catalog-stewardship-change-control
+    type: relates_to
+    props:
+      role: "changes its own catalog in response to the warning"
+  - from: tech:capability/generator-fault-notification
+    to: tech:subdomain/mcp-tool-generation
+    type: part_of
+  - from: tech:capability/generator-fault-notification
+    to: tech:subdomain/ci-cd-practices-pipeline-tooling
+    type: relates_to
+    props:
+      role: "carries the corrected generator into the catalog refresh step"
+  - from: tech:capability/generator-fault-notification
+    to: pt:subdomain/contracts-mcp-tool-catalog
+    type: relates_to
+    props:
+      role: "receives the warning and regenerates its tool catalog"
+  - from: tech:capability/agent-requirements-drafting
+    to: tech:subdomain/automation-agent-tooling
+    type: part_of
+  - from: tech:capability/agent-requirements-drafting
+    to: tech:subdomain/technical-standards
+    type: relates_to
+    props:
+      role: "puts the drafted requirements forward as a proposed standard"
+  - from: tech:capability/agent-requirements-drafting
+    to: mgmt:subdomain/standards
+    type: relates_to
+    props:
+      role: "approves the requirements; only approved ones bind teams"
+  - from: tech:capability/agent-requirements-drafting
+    to: bss:subdomain/security-policy-risk
+    type: relates_to
+    props:
+      role: "supplies the security and privacy policies the requirements must apply"
+  - from: tech:capability/agent-requirements-drafting
+    to: pt:subdomain/contracts-mcp-tool-catalog
+    type: relates_to
+    props:
+      role: "owns the product's agent and tool catalog that must meet the approved requirements"
+  - from: tech:capability/agent-evaluation-tooling
+    to: tech:subdomain/automation-agent-tooling
+    type: part_of
+  - from: tech:capability/agent-evaluation-tooling
+    to: tech:subdomain/ontology-quality-validation-tooling
+    type: relates_to
+    props:
+      role: "supplies the ontology consistency checks the evaluation builds on"
+  - from: tech:capability/agent-evaluation-tooling
+    to: tech:subdomain/ci-cd-practices-pipeline-tooling
+    type: relates_to
+    props:
+      role: "runs the evaluation as a pipeline step"
+  - from: tech:capability/agent-evaluation-tooling
+    to: pt:subdomain/sre
+    type: relates_to
+    props:
+      role: "runs the evaluation and monitoring for its own product's agent"
+  - from: tech:capability/agent-confirmation-and-halt-controls
+    to: tech:subdomain/automation-agent-tooling
+    type: part_of
+  - from: tech:capability/agent-confirmation-and-halt-controls
+    to: pt:subdomain/sre
+    type: relates_to
+    props:
+      role: "operates the controls on its own product's agent"
+  - from: tech:capability/agent-confirmation-and-halt-controls
+    to: pt:subdomain/contracts-mcp-tool-catalog
+    type: relates_to
+    props:
+      role: "applies the controls to the tools its agent may call"
+  - from: tech:capability/agent-action-trail-tooling
+    to: tech:subdomain/automation-agent-tooling
+    type: part_of
+  - from: tech:capability/agent-action-trail-tooling
+    to: tech:subdomain/reliability-observability-practices
+    type: relates_to
+    props:
+      role: "supplies the monitoring tooling the trail fits into"
+  - from: tech:capability/agent-action-trail-tooling
+    to: bss:subdomain/records-management-retention
+    type: relates_to
+    props:
+      role: "sets the retention requirements the trail must allow for"
+  - from: tech:capability/agent-action-trail-tooling
+    to: pt:subdomain/sre
+    type: relates_to
+    props:
+      role: "keeps and reviews the trail for its own product"
+  - from: tech:capability/agent-tooling-fault-notification
+    to: tech:subdomain/automation-agent-tooling
+    type: part_of
+  - from: tech:capability/agent-tooling-fault-notification
+    to: tech:subdomain/packaging-dissemination
+    type: relates_to
+    props:
+      role: "helps adopting teams take up the corrected version"
+  - from: tech:capability/agent-tooling-fault-notification
+    to: pt:subdomain/product-engineering
+    type: relates_to
+    props:
+      role: "receives the warning and applies the correction in its product"
+  - from: tech:capability/ai-agent-standards-proposal
+    to: tech:subdomain/technical-standards
+    type: part_of
+  - from: tech:capability/ai-agent-standards-proposal
+    to: mgmt:subdomain/standards
+    type: relates_to
+    props:
+      role: "approves the proposed AI agent requirements"
+  - from: tech:capability/ai-agent-standards-proposal
+    to: tech:subdomain/automation-agent-tooling
+    type: relates_to
+    props:
+      role: "contributes agent framework and tooling knowledge to the requirements"
+  - from: tech:capability/ai-agent-standards-proposal
+    to: tech:subdomain/domain-agent-methods
+    type: relates_to
+    props:
+      role: "contributes the agent methods the requirements build on"
+  - from: tech:capability/ai-agent-standards-proposal
+    to: pt:subdomain/product-engineering
+    type: relates_to
+    props:
+      role: "owns and oversees its own product agent within the approved standards"
+  - from: tech:capability/backup-and-recovery-requirements-proposal
+    to: tech:subdomain/technical-standards
+    type: part_of
+  - from: tech:capability/backup-and-recovery-requirements-proposal
+    to: mgmt:subdomain/standards
+    type: relates_to
+    props:
+      role: "approves the proposed requirements"
+  - from: tech:capability/backup-and-recovery-requirements-proposal
+    to: mgmt:subdomain/enterprise-risk
+    type: relates_to
+    props:
+      role: "holds the corporation's own continuity plan the requirements sit beside"
+  - from: tech:capability/backup-and-recovery-requirements-proposal
+    to: tech:subdomain/reliability-observability-practices
+    type: relates_to
+    props:
+      role: "supplies reliability practices that help teams meet the requirements"
+  - from: tech:capability/backup-and-recovery-requirements-proposal
+    to: pt:subdomain/sre
+    type: relates_to
+    props:
+      role: "meets the approved requirements for its product"
+  - from: tech:capability/backup-and-recovery-requirements-proposal
+    to: pt:subdomain/devops
+    type: relates_to
+    props:
+      role: "runs the product's backups and restores"
+  - from: tech:capability/recommendation-and-adoption-register
+    to: tech:subdomain/reusable-frameworks-components
+    type: part_of
+  - from: tech:capability/recommendation-and-adoption-register
+    to: tech:subdomain/component-sourcing-build-or-buy
+    type: relates_to
+    props:
+      role: "supplies the sourcing recommendations to register"
+  - from: tech:capability/recommendation-and-adoption-register
+    to: tech:subdomain/packaging-dissemination
+    type: relates_to
+    props:
+      role: "supplies adoptions of packaged innovations"
+  - from: tech:capability/recommendation-and-adoption-register
+    to: pt:subdomain/product-engineering
+    type: relates_to
+    props:
+      role: "records the components its own product ships and confirms what it adopted"
+  - from: tech:capability/component-advisory-and-withdrawal
+    to: tech:subdomain/reusable-frameworks-components
+    type: part_of
+  - from: tech:capability/component-advisory-and-withdrawal
+    to: pt:subdomain/product-engineering
+    type: relates_to
+    props:
+      role: "receives the advisory and fixes its own product"
+  - from: tech:capability/component-advisory-and-withdrawal
+    to: bss:subdomain/security-operations-incident-response
+    type: relates_to
+    props:
+      role: "tracks vulnerabilities and owns security incident response"
+  - from: tech:capability/shared-vendor-selection
+    to: tech:subdomain/component-sourcing-build-or-buy
+    type: part_of
+  - from: tech:capability/shared-vendor-selection
+    to: mgmt:subdomain/procurement
+    type: relates_to
+    props:
+      role: "holds the contract and relationship, including supplier risk and exit planning"
+  - from: tech:capability/shared-vendor-selection
+    to: bss:subdomain/contract-support
+    type: relates_to
+    props:
+      role: "drafts the vendor contract"
+  - from: tech:capability/shared-vendor-selection
+    to: tech:subdomain/reusable-frameworks-components
+    type: relates_to
+    props:
+      role: "provides the integration to the selected vendor's service"
+  - from: tech:capability/recommended-component-watch
+    to: tech:subdomain/component-sourcing-build-or-buy
+    type: part_of
+  - from: tech:capability/recommended-component-watch
+    to: bss:subdomain/security-operations-incident-response
+    type: relates_to
+    props:
+      role: "supplies vulnerability and threat advisories"
+  - from: tech:capability/recommended-component-watch
+    to: bss:subdomain/intellectual-property-support
+    type: relates_to
+    props:
+      role: "advises on changed licence terms"
+  - from: tech:capability/recommended-component-watch
+    to: tech:subdomain/reusable-frameworks-components
+    type: relates_to
+    props:
+      role: "warns adopters through the register and advisories"
+  - from: tech:capability/licence-clearance-record-keeping
+    to: tech:subdomain/component-sourcing-build-or-buy
+    type: part_of
+  - from: tech:capability/licence-clearance-record-keeping
+    to: bss:subdomain/intellectual-property-support
+    type: relates_to
+    props:
+      role: "gives the open-source licence advice the record cites"
+  - from: tech:capability/licence-clearance-record-keeping
+    to: bss:subdomain/records-management-retention
+    type: relates_to
+    props:
+      role: "sets how long the record is kept"
+  - from: tech:capability/component-inventory-tooling
+    to: tech:subdomain/ci-cd-practices-pipeline-tooling
+    type: part_of
+  - from: tech:capability/component-inventory-tooling
+    to: pt:subdomain/devops
+    type: relates_to
+    props:
+      role: "runs the tooling in its pipeline and keeps its product's component record"
+  - from: tech:capability/component-inventory-tooling
+    to: tech:subdomain/component-sourcing-build-or-buy
+    type: relates_to
+    props:
+      role: "uses the records alongside what it has recommended"
+  - from: tech:capability/component-inventory-tooling
+    to: bss:subdomain/security-operations-incident-response
+    type: relates_to
+    props:
+      role: "uses the component records to tell teams what needs fixing"
+  - from: tech:capability/dependency-watch-tooling
+    to: tech:subdomain/ci-cd-practices-pipeline-tooling
+    type: part_of
+  - from: tech:capability/dependency-watch-tooling
+    to: pt:subdomain/product-engineering
+    type: relates_to
+    props:
+      role: "patches and upgrades its product's dependencies"
+  - from: tech:capability/dependency-watch-tooling
+    to: bss:subdomain/security-operations-incident-response
+    type: relates_to
+    props:
+      role: "tracks vulnerabilities and threat advisories"
+  - from: tech:capability/dependency-watch-tooling
+    to: bss:subdomain/intellectual-property-support
+    type: relates_to
+    props:
+      role: "advises on open-source licence terms"
+  - from: tech:capability/release-and-roll-back-practice
+    to: tech:subdomain/ci-cd-practices-pipeline-tooling
+    type: part_of
+  - from: tech:capability/release-and-roll-back-practice
+    to: pt:subdomain/devops
+    type: relates_to
+    props:
+      role: "plans, deploys and rolls back its own releases"
+  - from: tech:capability/mandatory-change-tooling
+    to: tech:subdomain/ci-cd-practices-pipeline-tooling
+    type: part_of
+  - from: tech:capability/mandatory-change-tooling
+    to: mgmt:subdomain/shared-services-management
+    type: relates_to
+    props:
+      role: "declares the change mandatory and tracks it to the date"
+  - from: tech:capability/mandatory-change-tooling
+    to: pt:subdomain/devops
+    type: relates_to
+    props:
+      role: "does the work in its own product"
+  - from: tech:capability/mandatory-change-tooling
+    to: tech:subdomain/technology-portability-migration-methods
+    type: relates_to
+    props:
+      role: "supplies migration methods where the change moves a product to another technology"
+  - from: tech:capability/backup-and-recovery-practice
+    to: tech:subdomain/reliability-observability-practices
+    type: part_of
+  - from: tech:capability/backup-and-recovery-practice
+    to: tech:subdomain/technical-standards
+    type: relates_to
+    props:
+      role: "proposes the backup and recovery requirements"
+  - from: tech:capability/backup-and-recovery-practice
+    to: mgmt:subdomain/standards
+    type: relates_to
+    props:
+      role: "approves the requirements"
+  - from: tech:capability/backup-and-recovery-practice
+    to: pt:subdomain/sre
+    type: relates_to
+    props:
+      role: "backs up, restores and exercises recovery for its product"
+  - from: tech:capability/capacity-planning-practice
+    to: tech:subdomain/reliability-observability-practices
+    type: part_of
+  - from: tech:capability/capacity-planning-practice
+    to: pt:subdomain/sre
+    type: relates_to
+    props:
+      role: "forecasts and monitors its product's load"
+  - from: tech:capability/capacity-planning-practice
+    to: pt:subdomain/devops
+    type: relates_to
+    props:
+      role: "plans and runs its product's production capacity"
+  - from: tech:capability/capacity-planning-practice
+    to: pt:subdomain/team-budget-pl
+    type: relates_to
+    props:
+      role: "receives infrastructure cost forecasts"
+  - from: tech:capability/agent-action-observability
+    to: tech:subdomain/reliability-observability-practices
+    type: part_of
+  - from: tech:capability/agent-action-observability
+    to: tech:subdomain/automation-agent-tooling
+    type: relates_to
+    props:
+      role: "supplies the agent frameworks the tooling observes"
+  - from: tech:capability/agent-action-observability
+    to: tech:subdomain/technical-standards
+    type: relates_to
+    props:
+      role: "proposes the requirements for how agents are checked"
+  - from: tech:capability/agent-action-observability
+    to: pt:subdomain/sre
+    type: relates_to
+    props:
+      role: "operates the tooling and oversees its product's agent"
+  - from: tech:capability/technical-skills-framework
+    to: tech:subdomain/onboarding-capability-assessment
+    type: part_of
+  - from: tech:capability/technical-skills-framework
+    to: mgmt:subdomain/talent-acquisition
+    type: relates_to
+    props:
+      role: "owns the role frameworks the skills framework must fit"
+  - from: tech:capability/technical-skills-framework
+    to: tech:subdomain/advancement-transfer-pathways
+    type: relates_to
+    props:
+      role: "uses the framework in advancement criteria"
+  - from: tech:capability/learning-effectiveness-review
+    to: tech:subdomain/mentoring-skill-growth
+    type: part_of
+  - from: tech:capability/learning-effectiveness-review
+    to: tech:subdomain/onboarding-capability-assessment
+    type: relates_to
+    props:
+      role: "supplies the development plans and the assessment method"
+  - from: tech:capability/member-transfer-handover
+    to: tech:subdomain/advancement-transfer-pathways
+    type: part_of
+  - from: tech:capability/member-transfer-handover
+    to: pt:subdomain/membership-hiring
+    type: relates_to
+    props:
+      role: "selects the member and takes them into the team"
+  - from: tech:capability/member-transfer-handover
+    to: bss:subdomain/membership-hiring
+    type: relates_to
+    props:
+      role: "selects the member and takes them into the team"
+  - from: tech:capability/member-transfer-handover
+    to: tech:subdomain/membership-hiring
+    type: relates_to
+    props:
+      role: "adjusts the Technical Team's membership after the move"
+  - from: tech:capability/emergency-referral-and-response
+    to: tech:subdomain/consensus-decisions-escalation
+    type: part_of
+  - from: tech:capability/responsibility-cover-planning
+    to: tech:subdomain/responsibilities-tmlus
+    type: part_of
+  - from: tech:capability/responsibility-cover-planning
+    to: mgmt:subdomain/workplace-technology-support
+    type: relates_to
+    props:
+      role: "holds break-glass access to critical accounts held by one person or one team"
+  - from: tech:capability/responsibility-cover-planning
+    to: tech:subdomain/membership-hiring
+    type: relates_to
+    props:
+      role: "receives cover gaps that need a new member"
+  - from: tech:capability/team-risk-reporting
+    to: tech:subdomain/project-management
+    type: part_of
+  - from: tech:capability/team-risk-reporting
+    to: mgmt:subdomain/enterprise-risk
+    type: relates_to
+    props:
+      role: "receives the team's delivery and financial risk"
+  - from: tech:capability/team-risk-reporting
+    to: tech:subdomain/team-budget-profit-share-allocation
+    type: relates_to
+    props:
+      role: "supplies budget risk"
+  - from: tech:capability/customer-off-boarding-automation-tooling
+    to: tech:subdomain/automation-agent-tooling
+    type: part_of
+  - from: tech:capability/customer-off-boarding-automation-tooling
+    to: pt:domain/customer-experience
+    type: relates_to
+    props:
+      role: "carries out off-boarding for its product and runs the tools (subdomain not yet named)"
+  - from: tech:capability/conduct-and-conflict-of-interest-application
+    to: tech:subdomain/consensus-decisions-escalation
+    type: part_of
+  - from: tech:capability/conduct-and-conflict-of-interest-application
+    to: mgmt:subdomain/governance
+    type: relates_to
+    props:
+      role: "sets the code of conduct and the conflict-of-interest rule"
+  - from: tech:capability/conduct-and-conflict-of-interest-application
+    to: mgmt:subdomain/employment-separation
+    type: relates_to
+    props:
+      role: "receives conduct complaints and uses the code in investigations"
+  - from: tech:capability/team-process-improvement
+    to: tech:subdomain/project-management
+    type: part_of
+  - from: tech:capability/team-process-improvement
+    to: tech:subdomain/consensus-decisions-escalation
+    type: relates_to
+    props:
+      role: "agrees changes to how the team works"
+  - from: tech:capability/cross-team-improvement-sharing
+    to: tech:subdomain/project-management
+    type: part_of
+  - from: tech:capability/cross-team-improvement-sharing
+    to: mgmt:subdomain/project-management
+    type: relates_to
+    props:
+      role: "the Management Team's own side of the exchange (placement there not decided)"
+  - from: tech:capability/cross-team-improvement-sharing
+    to: bss:subdomain/project-management
+    type: relates_to
+    props:
+      role: "the Business Support Team's own side of the exchange (placement there not decided)"

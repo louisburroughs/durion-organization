@@ -75,6 +75,16 @@ ontology proposals", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   CD -> MT [label="limits, contract signature, escalations", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   PP -> MT [label="bonus allocations", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   MB -> MT [label="hiring procedures ⇄ hires", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
+  CD -> MT [label="emergency referrals ⇄ emergency declaration & coordination", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
+  RI -> MT [label="report of actions after non-breach data loss or corruption", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  SC -> MT [label="cover for a product whose team cannot run it", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
+  SU -> MT [label="approved outside messages in a declared emergency", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
+  PJ -> MT [label="mandatory cross-team changes & dates ⇄ progress", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
+  PU -> MT [label="contracts with vendors every product depends on", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
+  PD -> MT [label="trade-compliance programme & screening ⇄ product classification", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
+  SU -> MT [label="status of service stopped or resumed for non-payment", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
+  CD -> MT [label="code of conduct, conflict-of-interest rule", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
+  BU -> MT [label="expense & company-card spend against the budget", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   PU -> BST [label="service catalog, service levels", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   BU -> BST [label="usage reports", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
   PP -> BST [label="team P&L explained, profit participation", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
@@ -93,6 +103,9 @@ ontology proposals", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   MK -> BST [label="marketing methods, training", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
   BA -> BST [label="analytics methods, training", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
   RI -> BST [label="incident handling", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
+  CS -> BST [label="customer off-boarding process", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
+  CS -> BST [label="data rules for customer off-boarding", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
+  PJ -> BST [label="kaizen & gemba walks", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   LI -> TT [label="innovations discovered locally", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
   PD -> TT [label="packaged reusable assets", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=back];
   PD -> TT [label="technology transfer support", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
@@ -110,6 +123,7 @@ ontology proposals", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   DO -> TT [label="pipeline tooling, CI checks", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=back];
   RI -> TT [label="observability practices & tooling", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=back];
   MB -> TT [label="members available for selection", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=back];
+  CS -> TT [label="tools that automate customer off-boarding", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=back];
   { rank=same; PD DO RI MK SA PS BA SU CS FD DM KA CA CT UX OE }
   { rank=same; CD MB RT PJ BU PP PU RM LI NP SC }
   { rank=max; MT BST TT }

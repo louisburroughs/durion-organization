@@ -35,6 +35,7 @@ benefits", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   subgraph cluster_RC { label="Risk & Compliance"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
     ER [label="Enterprise risk", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     CO [label="Compliance", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    DC [label="Disputes & claims", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   subgraph cluster_SO { label="Shared Operations"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
     SD [label="Standards", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
@@ -89,4 +90,12 @@ control status", color="#2b4c78", fontcolor="#1c2e48", dir=both];
   GV -> ES [label="original TMLUs for\ntermination cases", color="#2b4c78", fontcolor="#1c2e48"];
   PRC -> PY [label="purchases for payment", color="#2b4c78", fontcolor="#1c2e48"];
   PRC -> WT [label="devices & software", color="#2b4c78", fontcolor="#1c2e48"];
+  CO -> AC [label="fraud-prevention strategy", color="#2b4c78", fontcolor="#1c2e48"];
+  CO -> OW [label="health & safety obligations;\nreporting back", color="#2b4c78", fontcolor="#1c2e48"];
+  GV -> CP [label="signing authority,\nbank mandate", color="#2b4c78", fontcolor="#1c2e48"];
+  GV -> ES [label="code of conduct", color="#2b4c78", fontcolor="#1c2e48"];
+  RV -> DC [label="chargebacks handed back", color="#2b4c78", fontcolor="#1c2e48"];
+  ER -> BC [label="declared emergencies", color="#2b4c78", fontcolor="#1c2e48"];
+  TX -> CO [label="inquiry facts & records", color="#2b4c78", fontcolor="#1c2e48", constraint=false];
+  PB -> CO [label="inquiry facts & records", color="#2b4c78", fontcolor="#1c2e48"];
 }

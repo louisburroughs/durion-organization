@@ -38,16 +38,16 @@ Helps teams design compliant paths. External contracts are signed, and IP assign
 
 | Subdomain | Responsibility |
 | --- | --- |
-| Contract support | Drafting and negotiating customer, partner and vendor contracts. Contracts within delegated limits are signed under that authority; those above go to the Management Team for signature. |
+| Contract support | Drafting and negotiating customer, partner and vendor contracts. Contracts within delegated limits are signed under that authority; those above go to the Management Team for signature. Also developing the customer off-boarding process that Product Teams carry out, with Records management & retention supplying the data rules. |
 | Regulatory & compliance advisory | Explaining legal constraints and designing compliant alternatives with teams |
 | Intellectual property support | Recording IP and preparing assignments and registrations for Management Team approval |
 
 ### Coaching & Mediation
-Helps self-managing teams work without managers.
+Helps self-managing teams work without managers. It also organizes the kaizen and gemba walks through which teams share process improvements with each other.
 
 | Subdomain | Responsibility |
 | --- | --- |
-| Team & individual coaching | Management coaching for colleagues and teams, helping them build their own sustainable solutions |
+| Team & individual coaching | Management coaching for colleagues and teams, helping them build their own sustainable solutions. Also organizing the kaizen and gemba walks through which teams share process improvements with each other. |
 | Mediation & conflict resolution | Resolving disagreements, including the mediation step when a TMLU commitment is not fulfilled |
 | Consensus facilitation & escalation support | Helping teams reach consensus. When an issue escalates, the Management Team talks with Business Support first to learn which earlier steps (direct discussion, renegotiation, mediation) have been taken; it learns the process history, not the content of coaching or mediation. |
 | TMLU facilitation | Supporting teams through identifying needs, negotiating commitments and the quarterly reviews of the Team Member Letter of Understanding. Teams keep their own TMLU records; Business Support does not hold them. |
@@ -129,6 +129,18 @@ How the Business Support Team runs itself. The same TMLU framework applies to ev
 | Insurance | Part of the **Management Team's enterprise risk**, not Procurement. |
 | Who buys, and who advises? | Activities for the corporation belong to the **Management Team**; advice and guidance for Product Teams belong to Business Support. Procurement & Vendors becomes **Procurement Advisory**: a Product Team places its own orders and manages its own vendors, with Business Support's advice, and the Management Team's Payables pays. |
 | How does Business Support run itself? | A **Team Management** domain, mirroring the Product Team's self-management, as in the Management and Technical Teams. |
+| Does the Legal domain run disputes and litigation? | No. The **Management Team** owns disputes and litigation as an activity for the corporation. Legal keeps advising Product Teams and supports the case. |
+| Does Business Support lead emergencies that cross teams? | No. The **Management Team** declares and coordinates them and makes the binding decisions. Business Support keeps coordinating security incidents below that level. |
+| Does Identity & access management hold emergency (break-glass) access? | No. The **Management Team** holds it, in Workplace technology & support. |
+| Which Management subdomain holds disputes and litigation? | A new Risk & Compliance subdomain, **Disputes & claims**. Business Support's Legal domain advises and supports. |
+| Who owns the end of a customer subscription (off-boarding)? | **Business Support develops the process, the Product Team carries it out, and the Technical Team builds the tools that automate it.** The subdomain in each team is not yet named. |
+| Who owns trade compliance (sanctions screening, export control, product classification)? | **Compliance** owns the programme and the screening; each **Product Team** classifies its own product. Business Support's Legal domain advises. |
+| Who measures and improves the company's own processes, and is there a company-wide quality system? | **Each team improves its own processes.** Teams share improvements with each other through kaizen and gemba walks. There is no central quality function. Who organizes the walks is an open question. |
+| Who holds the company-wide view of key-person dependency? | Nobody centrally. **Each team manages its own**, including the Management, Business Support and Technical Teams. |
+| Who owns customer data that is lost or corrupted inside a product without a security breach? | The **Product Team, with Business Support**, reporting the actions taken back to the Management Team. |
+| Who organizes the kaizen and gemba walks through which teams share process improvements? | Business Support's **Coaching & Mediation** domain, in **Team & individual coaching**. |
+| Which subdomains hold customer off-boarding in each team? | Product Team: **Customer success & accounts** carries it out, with DevOps closing the customer's environment and Pricing & subscriptions ending the subscription. Technical Team: **Automation & agent tooling** builds the tools. Business Support: **Contract support** develops the process, with Records management & retention supplying the data rules. |
+| Which Coaching & Mediation subdomain organizes the kaizen and gemba walks? | **Team & individual coaching.** |
 
 There are no open questions left from review. New ones will be added here as the model is used.
 

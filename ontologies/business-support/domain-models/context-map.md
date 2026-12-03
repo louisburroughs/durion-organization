@@ -143,6 +143,9 @@ Product Teams are Business Support's customers. Every interface is a service the
 | Security policy & risk | security policies | Out to the team |
 | Identity & access management | access requests | Two-way |
 | Privacy & data protection | privacy requirements | Out to the team |
+| Contract support | The customer off-boarding process the team carries out | Out to the team |
+| Records management & retention | Data rules for customer off-boarding (what is returned, kept or deleted) | Out to the team |
+| Team & individual coaching | Kaizen and gemba walks for sharing process improvements between teams | Two-way |
 
 ### Technical Team
 
@@ -156,6 +159,8 @@ The Technical Team builds or sources components and runs nothing in production. 
 | Identity & access management | access requests | Two-way |
 | Data governance & stewardship | data catalog, stewardship | Two-way |
 | Team & individual coaching | coaching | Two-way |
+| Contract support | The customer off-boarding process the tools automate | Out to the team |
+| Team & individual coaching | Kaizen and gemba walks for sharing process improvements between teams | Two-way |
 
 ### Management Team
 
@@ -177,6 +182,12 @@ The Management Team sets the rules Business Support applies (profit rules, role 
 | TMLU facilitation | TMLU procedures | Into Business Support |
 | Security policy & risk | security risk | Out to the team |
 | Privacy & data protection | privacy obligations | Two-way |
+| Regulatory & compliance advisory | Legal advice and case support on disputes and litigation | Out to the team |
+| Contract support | Contract drafting for vendors every product depends on | Out to the team |
+| Security operations & incident response | Emergency referrals to the Management Team; its emergency declaration and coordination back | Two-way |
+| Consensus decisions & escalation | Code of conduct and conflict-of-interest rule | Into Business Support |
+| Team budget & profit-share allocation | Expense and company-card spend reported against the team's budget | Into Business Support |
+| Team & individual coaching | Kaizen and gemba walks for sharing process improvements between teams | Two-way |
 
 ## Editing the diagrams
 

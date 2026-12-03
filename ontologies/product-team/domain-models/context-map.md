@@ -145,6 +145,16 @@ The Management Team sets direction, limits and standards, keeps the books, and h
 | Profit participation allocation | bonus allocations | Out to the Management Team |
 | Membership & hiring | hiring procedures ⇄ hires | Two-way |
 | Purchasing & outside services | purchases for payment | Out to the Management Team |
+| Consensus decisions & escalation | Emergency referrals to the Management Team; its emergency declaration and coordination back | Two-way |
+| SRE | Report of actions taken after customer data is lost or corrupted without a security breach | Out to the Management Team |
+| Product succession & continuity | Cover for a product whose team cannot run it | Into the Product Team |
+| Customer support | Approved outside messages in a declared emergency, which the team delivers to its own customers | Into the Product Team |
+| Project management | Mandatory cross-team changes and their dates from the Management Team; progress back | Two-way |
+| Purchasing & outside services | Contracts with vendors every product depends on | Into the Product Team |
+| Product engineering | Trade-compliance programme and screening from the Management Team; the product's classification back | Two-way |
+| Customer support | Status of service stopped or resumed for non-payment, for the team to see | Into the Product Team |
+| Consensus decisions & escalation | Code of conduct and conflict-of-interest rule | Into the Product Team |
+| Team budget & P&L | Expense and company-card spend reported against the team's budget | Into the Product Team |
 
 ### Business Support Team
 
@@ -170,6 +180,9 @@ The team is Business Support's customer. Everything here is a service the team r
 | Marketing | marketing methods, training | Into the Product Team |
 | Business analytics | analytics methods, training | Into the Product Team |
 | SRE | incident handling | Two-way |
+| Customer success & accounts | The customer off-boarding process the team carries out | Into the Product Team |
+| Customer success & accounts | Data rules for customer off-boarding (what is returned, kept or deleted) | Into the Product Team |
+| Project management | Kaizen and gemba walks for sharing process improvements between teams | Two-way |
 
 ### Technical Team
 
@@ -194,6 +207,7 @@ The Technical Team runs nothing for the team. It provides practices, tooling, re
 | DevOps | pipeline tooling, CI checks | Into the Product Team |
 | SRE | observability practices & tooling | Into the Product Team |
 | Membership & hiring | members available for selection | Into the Product Team |
+| Customer success & accounts | Tools that automate customer off-boarding | Into the Product Team |
 
 ## Editing the diagrams
 

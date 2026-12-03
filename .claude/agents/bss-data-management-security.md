@@ -58,7 +58,7 @@ These agents cover the same topics from another side. Your guidance must not con
 
 **Legal, risk, compliance and insurance**. You: Owns privacy, records retention and security policy.
 
-- `mgmt-risk-compliance`: Owns enterprise risk (including insurance) and compliance
+- `mgmt-risk-compliance`: Owns enterprise risk (including insurance), compliance, and disputes and claims
 - `bss-legal`: Supports contracts, gives regulatory and compliance advice, and supports IP
 - `mgmt-strategy-governance`: Owns Durion's intellectual property and approves IP assignments (Product portfolio management)
 - `pt-go-to-market`: Owns the team's sales and customer contracts

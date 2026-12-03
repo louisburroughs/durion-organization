@@ -96,12 +96,17 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   SR -> PTM [label="security policies", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
   AM -> PTM [label="access requests", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
   PV -> PTM [label="privacy requirements", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  CS -> PTM [label="customer off-boarding process", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  RM -> PTM [label="data rules for customer off-boarding", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  TC -> PTM [label="kaizen and gemba walks", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
   SC -> TT [label="service catalog", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   PE -> TT [label="profit participation", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
   SR -> TT [label="security policies", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
   AM -> TT [label="access requests", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   DG -> TT [label="data catalog, stewardship", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   TC -> TT [label="coaching", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
+  CS -> TT [label="customer off-boarding process", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
+  TC -> TT [label="kaizen and gemba walks", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   SC -> MT [label="service agreements", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   PE -> MT [label="team books & actuals", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   PE -> MT [label="profit rules ⇄ allocations", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
@@ -116,6 +121,12 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   TF -> MT [label="TMLU procedures", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   SR -> MT [label="security risk", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   PV -> MT [label="privacy obligations", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
+  RA -> MT [label="legal advice and case support on disputes", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  CS -> MT [label="contract drafting for shared vendors", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  SO -> MT [label="emergency referrals, declaration and coordination", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
+  TMC -> MT [label="code of conduct, conflict-of-interest rule", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
+  TMB -> MT [label="expense and company-card spend", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
+  TC -> MT [label="kaizen and gemba walks", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   { rank=same; SC IC PE FA CS RA IP TC MD CF TF }
   { rank=same; PT SS RP MM AN SP VM DG PV RM SR SO AM TMC TMM TMR TMP TMB }
   { rank=max; PTM TT MT }

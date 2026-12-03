@@ -66,6 +66,7 @@ benefits", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     subgraph cluster_RC { label="Risk & Compliance"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#aac4e4"; penwidth=2; margin=26;
       ER [label="Enterprise risk", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
       CO [label="Compliance", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+      DC [label="Disputes & claims", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     }
     subgraph cluster_SO { label="Shared Operations"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#aac4e4"; penwidth=2; margin=26;
       SD [label="Standards", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
@@ -155,6 +156,29 @@ screening support", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both
   TA -> TT [label="new hires placed", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
   TR -> TT [label="advancement & transfer outcomes", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   PY -> PT [label="team purchases for payment", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  LEGAL -> DC [label="dispute & litigation instructions ⇄\nadvice, representation", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  AUD -> GV [label="audit engagement ⇄\nfindings to the board", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  ER -> PT [label="emergency referrals ⇄\ndeclaration & coordination", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
+  ER -> PT [label="actions taken after data loss\nwithout a security breach", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  PM -> PT [label="cover for a product whose\nteam cannot run it", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
+  BC -> PT [label="approved outside messages\nin a declared emergency", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
+  SSM -> PT [label="mandatory cross-team changes\n& dates ⇄ progress", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
+  PRC -> PT [label="contracts with vendors every\nproduct depends on", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
+  CO -> PT [label="trade-compliance programme & screening\n⇄ product classification", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
+  RV -> PT [label="service stopped or resumed\nfor non-payment", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
+  GV -> PT [label="code of conduct,\nconflict-of-interest rule", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
+  PY -> PT [label="expense & card spend\nagainst team budget", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
+  DC -> BST [label="legal advice & case support\non disputes and litigation", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  PRC -> BST [label="contract drafting for vendors\nevery product depends on", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  ER -> BST [label="emergency referrals ⇄\ndeclaration & coordination", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
+  GV -> BST [label="code of conduct,\nconflict-of-interest rule", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
+  PY -> BST [label="expense & card spend\nagainst team budget", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
+  TMP -> BST [label="kaizen & gemba walks", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
+  SD -> TT [label="AI agent & backup-and-recovery\nrequirements for approval", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  PRC -> TT [label="selection of vendors every\nproduct depends on", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  ER -> TT [label="emergency referrals ⇄\ndeclaration & coordination", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
+  GV -> TT [label="code of conduct,\nconflict-of-interest rule", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
+  PY -> TT [label="expense & card spend\nagainst team budget", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
   subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;
     lg [shape=plain, style="", fillcolor="#ffffff", label=<<table border="0" cellpadding="6" cellspacing="0"><tr><td align="left"><font color="#2b4c78" point-size="18">━━  External interface (always through an anti-corruption layer)</font></td></tr><tr><td align="left"><font color="#158f83" point-size="18">━━  Interface with another Durion team (published service, ACL at the team boundary)</font></td></tr><tr><td align="left"><font color="#727986" point-size="18">Links between Management Team subdomains: see section 1 of context-map.md</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Arrow points from provider to consumer; two heads = two-way</font></td></tr></table>>];
   }
