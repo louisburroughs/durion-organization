@@ -9,7 +9,7 @@ sources: [bss:model/domain-map]
 
 # Business Support Team capability map
 
-A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 112 capabilities, of which 33 are proposals, with 158 links to other subdomains and domains (80 of them in other teams).
+A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 137 capabilities, of which 58 are proposals, with 231 links to other subdomains and domains (126 of them in other teams).
 
 The domain agents proposed these in December 2026 for breadth, not depth. **None is agreed.** A capability belongs to one subdomain and may span others, in this team or another.
 
@@ -36,6 +36,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Team usage reporting** | Reporting each team's service usage back to it transparently. | map | **Team budget & P&L, Product Team**: receives the usage reports |
 | **Demand and capacity planning** | Turning usage into a view of demand so Business Support can plan where its capacity is needed. | map | **Service catalog & service levels**: receives demand for capacity planning<br>**Project management**: plans the team's work against the demand |
 | **Service level performance reporting** | Measuring how each service performs against its published service level and reporting the result. | proposal | **Service catalog & service levels**: defines the service levels measured<br>**Shared services management, Management Team**: receives performance against the service agreements |
+| **Service satisfaction measurement** | Asking the teams that used a Business Support service how well their request was handled, and reporting the result alongside usage and service level performance. | proposal | **Service catalog & service levels**: supplies the requests asked about and receives the findings for the catalog and service levels<br>**Purchasing & outside services, Product Team**: gives feedback on the services it requested<br>**Shared services management, Management Team**: receives satisfaction results with performance against the service agreements |
 
 ## Financial Advisory
 
@@ -47,6 +48,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Cost allocation** | Applies one consistent method for assigning shared and direct costs to products so that product results compare like with like. | map | **Business analytics methods & training**: supplies the reporting standards |
 | **Profit participation calculation** | Calculates each team's profit participation under the Management Team's profit rules and issues the result to the team. | map | **Finance & Investor Relations (domain), Management Team**: exchanges profit rules and allocations<br>**Profit participation allocation, Product Team**: receives the amount it allocates<br>**Team budget & profit-share allocation, Technical Team**: receives the amount it allocates<br>**Team budget & profit-share allocation**: receives the amount it allocates |
 | **Product results explanation** | Walks a team through its numbers, explaining what drove the period's results and how its profit participation was derived. | proposal | **Pricing, budgeting & expense advisory**: receives product results to ground advice<br>**Team budget & P&L, Product Team**: receives the explanation |
+| **Cost driver analysis** | Identifies and measures what drives a product's costs, so the team can see which activities and resources move its results. | proposal | **Accounting & financial reporting, Management Team**: supplies the team books and actuals the analysis is built from<br>**Pricing, budgeting & expense advisory**: uses the cost drivers to ground expense and budget advice<br>**Team budget & P&L, Product Team**: receives the analysis for its own budget decisions |
 
 ### Pricing, budgeting & expense advisory
 
@@ -56,6 +58,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Budget planning advice** | Helps a team draft and review its budget against its actual product results. | map | **Team budget & P&L, Product Team**: owns and decides the budget<br>**Product economics & profit participation**: supplies product results |
 | **Expense advice** | Advises a team on planned and recurring expenses and how they affect its product economics and budget. | map | **Sourcing & purchasing advice**: receives the team budget for sourcing advice<br>**Purchasing & outside services, Product Team**: spends within the budget |
 | **Funding and phasing options** | Works out funding, phasing or lower-cost alternatives when a team's plan does not fit its budget, so the team has a viable path forward. | map | **Team budget & P&L, Product Team**: chooses among the options |
+| **Credit and refund advice** | Advises a team on the financial effect of the service credits and refunds it is considering or has promised, leaving the decision to the team. | proposal | **Team budget & P&L, Product Team**: receives the advice; carries the effect in its budget and product P&L<br>**Revenue collection & billing operations, Management Team**: issues the credit or refund through central billing<br>**Product economics & profit participation**: shows the effect on product results and profit participation |
 
 ## Legal
 
@@ -67,6 +70,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Contract negotiation support** | Supporting a team through negotiation of contract terms with customers, partners and vendors. | map | **Sales & customer contracts, Product Team**: leads the customer relationship during negotiation<br>**Purchasing & outside services, Product Team**: leads the vendor relationship during negotiation |
 | **Signature routing** | Checking a contract against the delegated signature limits and sending those above them to the Management Team for signature. | map | **Service catalog & service levels**: publishes the delegated signature limits<br>**Governance, Management Team**: assumed home of Management Team signature above the limits; the maps name only "the Management Team" |
 | **Contract template maintenance** | Keeping standard contract templates and clauses that teams can start from, with outside counsel's drafting translated at the edge. | proposal | **Intellectual property support**: receives the IP clauses that decide who owns what |
+| **Contract obligation advice** | Advising a team on what a signed contract obliges Durion and the other party to do, including notice, service level, credit, refund and liability terms. | proposal | **Sales & customer contracts, Product Team**: owns the register of signed customer contracts and asks what they require<br>**Customer success & accounts, Product Team**: handles the customer's claim for a credit or refund<br>**Revenue collection & billing operations, Management Team**: issues the credit or refund through central billing<br>**Purchasing & outside services, Product Team**: asks what a signed vendor contract requires |
 
 ### Regulatory & compliance advisory
 
@@ -76,6 +80,9 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Compliant-path design** | Designing compliant alternatives with a team when its preferred path is blocked. | map | **Go-to-Market (domain), Product Team**: typical requester; brings the commercial plan to be made compliant |
 | **Legal obligation tracking** | Keeping a current view of the legal obligations that bind Durion and exchanging it with the Management Team's compliance owner. | proposal | **Compliance, Management Team**: owns compliance; exchanges obligations two-way<br>**Privacy & data protection**: receives legal requirements to turn into privacy rules |
 | **Outside counsel engagement** | Obtaining specialist advice from external law firms and translating it into Durion's own terms. | proposal | **Contract support**: uses the same law firms for specialist drafting |
+| **Dispute case support** | Supporting the Management Team on a dispute or claim it runs, by supplying the legal analysis, contract history and earlier advice the case needs. | proposal | **Contract support**: supplies the contract and its negotiation history<br>**Records management & retention**: preserves the records the case needs<br>**Sales & customer contracts, Product Team**: owns the customer relationship the dispute concerns |
+| **Legal hold requests** | Working out which records, systems and people a hold must cover, requesting the hold from Records management and asking for it to be lifted when the matter ends. | proposal | **Records management & retention**: suspends and resumes disposal on Legal's request<br>**Compliance, Management Team**: raises the need for a hold from an inspection or audit<br>**Tax & statutory filings, Management Team**: raises the need for a hold from a tax assessment |
+| **Legal awareness training** | Teaching teams the legal constraints that recur in their work, so they recognise them before asking for advice. | proposal | **People-practice training & materials**: supplies the training format and materials practice<br>**Marketing methods & training**: carries the advertising and consent constraints in its own training |
 
 ### Intellectual property support
 
@@ -85,6 +92,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **IP assignment preparation** | Preparing IP assignments for Management Team approval. | map | **Product portfolio management, Management Team**: approves IP assignments<br>**Contract support**: supplies the IP clauses that decide ownership |
 | **IP registration preparation** | Preparing patent, trademark and similar registrations for Management Team approval and handling the filings with the offices. | map | **Product portfolio management, Management Team**: approves registrations |
 | **Open-source licence advice** | Advising teams on the licence terms of third-party and open-source components they want to use. | proposal | **Component sourcing (build or buy), Technical Team**: decides build or buy for technical components |
+| **Licence clearance recording** | Keeping the record of licence advice given on third-party and open-source components, so a team can show later how a component was cleared. | proposal | **Product engineering, Product Team**: records the components its product ships and asks for licence advice<br>**Component sourcing (build or buy), Technical Team**: keeps the register of recommended components and who adopted them<br>**Reusable frameworks & components, Technical Team**: asks for licence advice on shared components |
 
 ## Coaching & Mediation
 
@@ -96,6 +104,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Team coaching** | Coaches a whole team on working without managers, helping it build its own sustainable ways of working. | map | **Management (domain), Product Team**: receives coaching on self-management<br>**Team Management (domain), Technical Team**: receives coaching on self-management |
 | **External coach engagement** | Brings in an outside coaching provider when a need exceeds in-house coaching, translating the provider's terms at the edge. | proposal | – |
 | **Anonymised pattern sharing** | Distils recurring themes from coaching into anonymised patterns that can cross the confidentiality wall without naming people. | proposal | **Mediation & conflict resolution**: exchanges anonymised patterns both ways<br>**People-practice training & materials**: reinforces coaching with people-practice training |
+| **Complaint route signposting** | Tells a colleague or team who raises a conduct or wage concern in coaching where Human Resources receives such complaints, leaving the decision to report with the person. | proposal | **Employment & separation, Management Team**: receives the complaint if the person chooses to make it<br>**Organizational well-being, Management Team**: protects and supports the person who reports |
 
 ### Mediation & conflict resolution
 
@@ -105,6 +114,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **TMLU commitment mediation** | Runs the mediation step when a TMLU commitment is not fulfilled, after direct discussion and renegotiation. | map | **TMLU facilitation**: hands over unfulfilled commitments<br>**Responsibilities & TMLUs, Product Team**: team whose TMLU commitment is in dispute |
 | **External mediator engagement** | Engages a professional mediator from outside when a case needs independence or specialist skill. | proposal | – |
 | **Unresolved issue handover** | Passes a collective issue that mediation could not settle on to consensus facilitation, without passing on what was said. | proposal | **Consensus facilitation & escalation support**: receives unresolved collective issues |
+| **Mediation suitability screening** | Checks, before and during a mediation, whether the matter is a disagreement mediation can take or a conduct or wage complaint that belongs to Human Resources, and points the parties to that route without passing on what was said. | proposal | **Employment & separation, Management Team**: receives and investigates the complaints mediation does not take<br>**Organizational well-being, Management Team**: protects and supports the people who report<br>**Consensus facilitation & escalation support**: learns that mediation was not the applicable step, for the process history |
 
 ### Consensus facilitation & escalation support
 
@@ -142,6 +152,8 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Screening criteria definition** | Agrees with the requesting team the criteria candidates are filtered against before screening starts. | proposal | **People-practice training & materials**: supplies screening guides<br>**Membership & hiring, Product Team**: sets the role's requirements |
 | **Application intake** | Receives applications from candidates and shortlists from recruiting partners for a team's open role. | proposal | **Recruiting partner sourcing**: engaged partners supply shortlists<br>**Privacy & data protection**: sets privacy requirements for candidate data |
 | **Screened shortlist handover** | Passes screened candidates to the requesting team with the reasons each one passed the filter. | proposal | **Membership & hiring, Product Team**: receives the shortlist and decides |
+| **Applicant record keeping** | Keeps, for each role a team asks to have screened, the record of the applications received, the screening steps taken and their outcomes, outside this repository. | proposal | **Privacy & data protection**: sets the privacy requirements the applicant record must meet<br>**Identity & access management**: controls who can see applicant records<br>**Membership & hiring, Product Team**: requesting team; sees the record for its own role and makes the hiring decision<br>**Talent acquisition, Management Team**: receives the selected candidate's details for new-hire intake |
+| **Non-hire record disposal** | Retains the records of candidates who were not hired for the period the retention schedule sets and then disposes of them in an evidenced way. | proposal | **Records management & retention**: sets the retention schedule and the disposal method; applies legal holds<br>**Privacy & data protection**: supplies the retention rules for candidates' personal data |
 
 ### Recruiting partner sourcing
 
@@ -161,6 +173,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Marketing template provision** | Provides reusable marketing templates (for example plans, briefs and campaign outlines) that teams adapt for their own products. | map | **Marketing, Product Team**: adapts the templates to its product |
 | **Marketing training delivery** | Designs and delivers marketing training for teams, in-house or through external training providers. | map | **Marketing, Product Team**: receives the training<br>**People-practice training & materials**: shares the training approach |
 | **Marketing compliance guidance** | Builds advertising and marketing-consent constraints into the methods and templates so teams' own marketing starts from a compliant pattern. | proposal | **Regulatory & compliance advisory**: supplies the legal constraints<br>**Privacy & data protection**: supplies the privacy requirements |
+| **Market and competitor research methods** | Provides methods teams use to size a market and to analyse competitors and substitute products for their own product. | proposal | **Marketing, Product Team**: carries out its own market and competitor research with the methods<br>**Business analytics, Product Team**: analyses the market and customer data the research produces |
 
 ### Business analytics methods & training
 
@@ -170,6 +183,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Reporting standards definition** | Defines the reporting standards and common metric definitions so that teams report the same way and results compare like with like. | map | **Product economics & profit participation**: relies on the standards to compare products<br>**Business analytics, Product Team**: reports to the standards |
 | **Analytics training delivery** | Designs and delivers analytics training so team members can produce and interpret their own analysis. | map | **Business analytics, Product Team**: receives the training |
 | **Analytics data-use guidance** | Guides teams on using business data in analysis in line with the published data-governance and privacy policies. | proposal | **Data governance & stewardship**: supplies data catalog and quality rules<br>**Privacy & data protection**: supplies the privacy requirements |
+| **Goal and measure-setting methods** | Provides the method teams use to choose their own goals, measures, baselines and targets, and to review performance against them, without setting any goal or target for them. | proposal | **Business analytics, Product Team**: uses the method to set and track the product's measures<br>**Marketing, Product Team**: sets its own marketing goals with the method<br>**Sales & customer contracts, Product Team**: sets its own sales goals and measures with the method<br>**Strategy, Management Team**: assumed user for corporate measures; the using Management subdomain is Management open question 3 |
 
 ## Procurement Advisory
 
@@ -190,6 +204,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Vendor performance review guidance** | Guidance on how a team tracks and reviews how well its vendors are performing. | map | **Purchasing & outside services, Product Team**: manages its own vendors using the guidance |
 | **Renewal and exit advice** | Advice on whether and how to renew, renegotiate or end a vendor relationship. | map | **Contract support**: drafts and negotiates renewal or termination terms<br>**Purchasing & outside services, Product Team**: receives the advice; decides on renewal |
 | **Vendor security requirements guidance** | Explaining the security requirements vendors must meet and helping a team check a vendor against them. | map | **Security policy & risk**: sets the vendor security requirements<br>**Purchasing & outside services, Product Team**: applies the requirements to its vendors |
+| **Vendor dependency advice** | Advising a Product Team on spotting the vendors its product cannot run without and on preparing for the loss of one: a fallback source, the return of its data and a planned way out. | proposal | **Purchasing & outside services, Product Team**: manages its own vendors; receives the advice and decides what to prepare<br>**Procurement, Management Team**: holds supplier risk and exit planning for vendors every product depends on<br>**Contract support**: drafts the exit and data-return terms in the vendor contract |
 
 ## Data Management & Security
 
@@ -210,6 +225,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Data protection impact checks** | Checks a planned product feature, process or vendor for privacy impact and helps the team design a compliant path. | map | **Data governance & stewardship**: supplies the data inventory |
 | **Breach notification** | Decides whether a security incident triggers notification duties and prepares the notices to authorities and affected people. | map | **Security operations & incident response**: supplies breach notification triggers<br>**Regulatory & compliance advisory**: advises on legal duties<br>**Compliance, Management Team**: receives privacy obligations |
 | **Privacy request handling** | Handles requests from individuals about their personal data, and inquiries from data protection authorities. | proposal | – |
+| **Personal data inventory** | Keeps a record of the personal data each product and corporate process holds, whose data it is and which jurisdictions it falls under, so privacy checks and breach decisions start from known facts. | proposal | **Data governance & stewardship**: supplies the business data catalog the inventory builds on<br>**Product Development (domain), Product Team**: declares the personal data its product holds<br>**Security operations & incident response**: uses the inventory to scope an incident |
 
 ### Records management & retention
 
@@ -228,6 +244,8 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Security risk assessment** | Identifies and rates security risks to Durion's data, systems and products and recommends treatment. | map | **Enterprise risk, Management Team**: receives security risk |
 | **Vendor security requirements** | Defines the security requirements vendors must meet and helps assess vendors against them. | map | **Vendor management advice**: applies the requirements in vendor advice |
 | **Security awareness guidance** | Explains the security policies to teams through guidance and awareness material so they can meet them. | proposal | – |
+| **Security testing** | Arranges penetration tests and other independent security tests of Durion's systems and products and turns the findings into rated risks for the owning team to treat. | proposal | **Product engineering, Product Team**: has its product tested and fixes the findings<br>**Security operations & incident response**: tracks the findings alongside known vulnerabilities<br>**Workplace technology & support, Management Team**: has the corporation's own systems tested |
+| **Policy non-conformance handling** | Records where a team cannot yet meet a security or privacy policy, assesses the risk that leaves open and works out with the team a path to meeting it. | proposal | **Product Development (domain), Product Team**: reports the shortfall and carries out the agreed path<br>**Privacy & data protection**: assesses shortfalls against privacy requirements<br>**Enterprise risk, Management Team**: receives the open security risk<br>**Technical standards, Technical Team**: handles the same question for approved technical standards |
 
 ### Security operations & incident response
 
@@ -237,6 +255,8 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Security incident response** | Coordinates containment, investigation and recovery of a security incident with the affected team and outside responders. | map | **SRE, Product Team**: handles product incidents jointly<br>**Privacy & data protection**: receives breach notification triggers |
 | **Post-incident review** | Reviews each incident afterwards and feeds lessons back into policy, risk assessment and team practice. | proposal | **Security policy & risk**: receives lessons for policy and risk |
 | **Vulnerability tracking** | Tracks known vulnerabilities and threat advisories that affect Durion and tells the owning team what needs fixing. | proposal | – |
+| **Security incident escalation** | Recognises when a security incident crosses teams or cannot wait for consensus, hands it to the Management Team to declare and coordinate, and keeps running the security response under that coordination. | proposal | **Brand & corporate communications, Management Team**: coordinates and approves outside messages once an emergency is declared<br>**SRE, Product Team**: escalates product incidents with a security cause<br>**Privacy & data protection**: supplies the notification assessment that informs the escalation |
+| **Out-of-hours security response** | Keeps someone reachable outside working hours to receive a security alert or report and start the incident response. | proposal | **SRE, Product Team**: is reached for incidents in its product<br>**Workplace technology & support, Management Team**: is reached for corporate accounts and break-glass access |
 
 ### Identity & access management
 
@@ -246,6 +266,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Access review** | Periodically checks that each person and agent still needs the access they hold. | map | – |
 | **Access revocation** | Removes access promptly when a role changes, a person leaves or a risk is found. | map | **Employment & separation, Management Team**: signals leavers |
 | **Identity lifecycle management** | Creates, maintains and retires the identities of people, services and agents that access is granted to. | proposal | **Records management & retention**: relies on identities for restricted records |
+| **Privileged access register** | Keeps a record of who holds administrative access to Durion's critical systems, accounts and shared secrets, and flags any held by a single person or team. | proposal | **Workplace technology & support, Management Team**: holds break-glass access for the accounts the register flags<br>**DevOps, Product Team**: declares the production and vendor admin accounts its team holds<br>**Enterprise risk, Management Team**: receives single-holder dependencies as a risk<br>**Security policy & risk**: supplies the access policy for privileged accounts |
 
 ## Team Management
 
@@ -265,6 +286,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Hiring under corporate procedures** | Carrying a selected candidate through hiring within corporate personnel and budget procedures. | map | **Talent acquisition, Management Team**: owns the corporate hiring procedures<br>**Team budget & profit-share allocation**: confirms budget for the hire |
 | **Staffing needs identification** | Working out which skills and roles the team lacks, from service demand and members' commitments. | proposal | **Service usage & demand reporting**: supplies demand for capacity planning<br>**Project management**: shows where work exceeds commitments |
 | **New member onboarding** | Bringing a new member into the team's ways of working and first responsibilities. | proposal | **Responsibilities & TMLUs**: negotiates the first TMLU |
+| **Vacancy definition** | Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. | proposal | **Talent acquisition, Management Team**: owns the corporate hiring procedures and role frameworks the vacancy follows<br>**Candidate screening support**: receives the role's requirements when screening is requested<br>**Team budget & profit-share allocation**: confirms the budget for the vacancy |
 
 ### Responsibilities & TMLUs
 
@@ -274,6 +296,8 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **TMLU negotiation** | Negotiating each member's Team Member Letter of Understanding with the rest of the team. | map | **TMLU facilitation**: facilitates negotiation when asked<br>**Strategy & Governance (domain), Management Team**: sets the TMLU procedures |
 | **TMLU review** | Reviewing each member's TMLU commitments periodically and renegotiating those that no longer fit. | map | **Mediation & conflict resolution**: mediates unfulfilled commitments |
 | **TMLU record keeping** | Keeping the team's own TMLU records, outside this repository. | map | **Strategy & Governance (domain), Management Team**: holds originals for termination cases |
+| **Member departure handover** | Reallocating a departing or long-absent member's responsibilities and commitments among the remaining members and handing over the work in progress. | proposal | **Employment & separation, Management Team**: handles the employment side of the departure<br>**Project management**: replans the team's work around the change<br>**Identity & access management**: revokes or transfers the member's access |
+| **Responsibility cover planning** | Identifying the team's responsibilities that only one member can carry and arranging a second member able to cover each. | proposal | **Project management**: shows where work depends on a single member<br>**Service catalog & service levels**: publishes the service levels that cover protects |
 
 ### Project management
 
@@ -283,6 +307,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Work-to-commitment matching** | Matching planned work to what members have committed to in their TMLUs. | map | **Responsibilities & TMLUs**: supplies members' commitments |
 | **Progress tracking** | Tracking the progress of the team's work items against the plan. | map | – |
 | **Team capacity planning** | Balancing the team's available capacity against expected demand for its services. | proposal | **Service usage & demand reporting**: supplies demand for capacity planning |
+| **Team risk reporting** | Identifying the risks to the Business Support Team's own delivery and budget and reporting them to the Management Team's enterprise risk owner. | proposal | **Enterprise risk, Management Team**: receives the team's risks for the enterprise risk register<br>**Team budget & profit-share allocation**: supplies the team's budget risks |
 
 ### Team budget & profit-share allocation
 

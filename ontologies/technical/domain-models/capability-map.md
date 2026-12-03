@@ -9,7 +9,7 @@ sources: [tech:model/domain-map]
 
 # Technical Team capability map
 
-A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 114 capabilities, of which 37 are proposals, with 129 links to other subdomains and domains (68 of them in other teams).
+A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 149 capabilities, of which 67 are proposals, with 219 links to other subdomains and domains (125 of them in other teams).
 
 The domain agents proposed these in December 2026 for breadth, not depth. **None is agreed.** A capability belongs to one subdomain and may span others, in this team or another.
 
@@ -27,6 +27,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Practical experimentation** | Designing and running hands-on experiments that investigate a new technology, tool or method and record what was learned. | map | **Tools-development sandboxes**: provides the sandboxes experiments run in<br>**Mentoring & skill growth**: members learn through the experiments |
 | **Product Team innovation intake** | Receiving innovations that Product Teams discover locally and investigating them through experiments. | map | **Local innovation, Product Team**: supplies innovations discovered locally |
 | **Research partnership coordination** | Working with universities and the research community on shared research questions and experiments. | proposal | – |
+| **Research agenda setting** | Choosing which technologies, tools and methods the team investigates next, from scouting results, Product Team innovations and stated needs. | proposal | **Strategy, Management Team**: supplies the strategic themes the agenda takes into account<br>**Project management**: plans the team's work from the agreed agenda<br>**Local innovation, Product Team**: supplies locally discovered innovations as candidates |
 
 ### Generalization & validation
 
@@ -44,6 +45,9 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Adoption documentation** | Documenting packaged innovations so that a team can understand and adopt them without the originators. | map | – |
 | **Adoption support** | Helping other teams adopt a packaged innovation, driven by demonstrated value and never as an approval gate. | map | **Product Evolution (domain), Product Team**: receives packaged reusable assets |
 | **Technical service offering** | Describing the research, tools and methods the Technical Team offers, for the service catalog and the service agreements. | proposal | **Service catalog & service levels, Business Support Team**: exchanges service catalog entries<br>**Shared services management, Management Team**: agrees service agreements for research, tools and methods |
+| **Innovation adoption register** | Keeping a record of which packaged innovations the Technical Team has recommended and which teams adopted them. | proposal | **Reusable frameworks & components**: records adoption of the components it maintains<br>**Component sourcing (build or buy)**: records the components and vendors it recommended<br>**Product engineering, Product Team**: adopts recommendations and records what its own product ships |
+| **Adopter fault notification** | Warning the teams that adopted a packaged innovation when it is found faulty after adoption, and telling them what to do about it. | proposal | **Generalization & validation**: re-tests the innovation and confirms the fault<br>**Reusable frameworks & components**: releases the corrected component<br>**Product engineering, Product Team**: receives the warning and acts on it in its product |
+| **Tooling needs gathering** | Finding out from the teams that use the Technical Team's research, tools and methods what they need from them, and keeping that view current. | proposal | **Product roadmap & improvement, Product Team**: states what the product needs from tooling and methods<br>**Technology research & experiments**: receives needs as input to what is researched<br>**Shared services management, Management Team**: reviews the agreed services against the stated needs |
 
 ### Technology portability & migration methods
 
@@ -53,6 +57,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Technology transfer experiments** | Trying application transfers between technologies in practice to learn which methods preserve the ontology. | proposal | **Technology research & experiments**: runs the transfer experiments |
 | **Technology transfer support** | Supporting a Product Team that is moving its own application to another technology, with the team carrying out the work. | proposal | **Product engineering, Product Team**: carries out the transfer for its product |
 | **Portability pattern capture** | Recording the lessons of technology transfers as portability patterns that reference architectures can use. | proposal | **Reference architectures & patterns**: receives portability patterns |
+| **Cross-team migration method** | Supplying the method and tooling for a change that every Product Team must make to its product by a fixed date, such as moving off a shared technology or provider. | proposal | **Shared services management, Management Team**: declares the change mandatory and tracks it to the date<br>**Product engineering, Product Team**: carries out the change in its own product<br>**Component sourcing (build or buy)**: selects the replacement vendor or component |
 
 ### Tools-development sandboxes
 
@@ -72,6 +77,8 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Knowledge graph and catalog method** | Defines how agreed meaning moves from a domain model into the knowledge graph and the authoritative catalog. | map | **Catalog stewardship & change control, Product Team**: applies the method to its catalog<br>**Ontology quality & validation tooling**: receives quality criteria to check |
 | **Ontology method coaching** | Coaches Product Teams in using the ontology engineering methods and templates while each team stays accountable for its own ontology. | proposal | **Product Ontology (domain), Product Team**: receives methods and coaching |
 | **Product-ontology guideline drafting** | Drafts and revises the product-ontology guidelines that are put forward for approval as standards. | proposal | **Standards, Management Team**: approves the guidelines as standards |
+| **Ontology practice assessment** | Assesses how well the ontology engineering methods are working across products and where the knowledge practice itself has gaps, as input to revising the methods. | proposal | **Ontology quality & validation tooling**: supplies coverage, freshness and consistency measurements<br>**Domain modeling & context mapping, Product Team**: reports how the methods work on its own product |
+| **Ontology rule correction method** | Provides the method for correcting a catalog or graph entry found to be wrong after acceptance and tracing what was built on it. | proposal | **Catalog stewardship & change control, Product Team**: applies the method to correct its own catalog<br>**Domain agent methods**: aligns how agents pick up a corrected rule |
 
 ### Shared semantic model registry
 
@@ -81,6 +88,8 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Model reuse compatibility assessment** | Provides the method for judging whether a registered model's domain and meanings are compatible with another product before it is reused. | map | **Domain modeling & context mapping, Product Team**: assesses fit for its product |
 | **Shared model adoption support** | Helps other teams find, adopt and reuse registered models. | map | **Packaging & dissemination**: packages shared models for reuse<br>**Product Ontology (domain), Product Team**: adopts registered models |
 | **Registry and data catalog alignment** | Keeps the registry's entries and knowledge formats in step with Business Support's data catalog and stewardship. | proposal | **Data governance & stewardship, Business Support Team**: exchanges data catalog and stewardship |
+| **Model adoption record** | Keeps the record of which teams have adopted each registered model and in which version. | proposal | **Domain modeling & context mapping, Product Team**: reports the models it has adopted<br>**Packaging & dissemination**: packages the shared models whose adoption is recorded |
+| **Shared model fault notification** | Passes a warning from the team that governs a registered model to every team recorded as having adopted it when the model is found faulty or is withdrawn. | proposal | **Domain modeling & context mapping, Product Team**: governs the model it built and raises the fault; adopting teams receive the warning<br>**Catalog stewardship & change control, Product Team**: changes its own catalog in response to the warning |
 
 ### Practitioner research methods
 
@@ -128,6 +137,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Generator validation for other languages** | Checks that generators written for other languages produce an equivalent MCP tool catalog. | map | – |
 | **Tool-catalog refresh in pipelines** | Packages the generators so the MCP tool catalog is regenerated on every delivery. | map | **CI/CD practices & pipeline tooling**: runs the catalog refresh as a pipeline step |
 | **MCP specification tracking** | Follows changes to the MCP specification and translates them into generator updates. | proposal | – |
+| **Generator fault notification** | Warns the teams using a generator when it is found to produce a wrong MCP tool catalog or permission mapping, and releases a corrected generator. | proposal | **CI/CD practices & pipeline tooling**: carries the corrected generator into the catalog refresh step<br>**Contracts & MCP tool catalog, Product Team**: receives the warning and regenerates its tool catalog |
 
 ### Automation & agent tooling
 
@@ -137,6 +147,11 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Model integration** | Connects agent frameworks and automation tools to AI model providers' models and APIs through an anti-corruption layer. | map | – |
 | **Agent tooling from methods** | Turns the domain agent methods into reusable tooling that teams can run themselves. | map | **Domain agent methods**: supplies the methods the tooling implements |
 | **Pipeline automation** | Provides automation that runs in the delivery pipelines Product Teams operate. | map | **CI/CD practices & pipeline tooling**: hosts the automation in pipeline tooling<br>**DevOps, Product Team**: operates the pipelines where the automation runs |
+| **Agent requirements drafting** | Drafts the requirements for product AI agents' behaviour, autonomy and checks that the Technical Team proposes through the standards path. | map | **Technical standards**: puts the drafted requirements forward as a proposed standard<br>**Standards, Management Team**: approves the requirements; only approved ones bind teams<br>**Security policy & risk, Business Support Team**: supplies the security and privacy policies the requirements must apply<br>**Contracts & MCP tool catalog, Product Team**: owns the product's agent and tool catalog that must meet the approved requirements |
+| **Agent evaluation tooling** | Provides tooling a Product Team can run to evaluate whether its agent's actions are correct, before release and while the agent is in use. | proposal | **Ontology quality & validation tooling**: supplies the ontology consistency checks the evaluation builds on<br>**CI/CD practices & pipeline tooling**: runs the evaluation as a pipeline step<br>**SRE, Product Team**: runs the evaluation and monitoring for its own product's agent |
+| **Agent confirmation and halt controls** | Provides reusable mechanisms that let a Product Team set its agent's autonomy level, require human confirmation before an action and halt the agent. | proposal | **SRE, Product Team**: operates the controls on its own product's agent<br>**Contracts & MCP tool catalog, Product Team**: applies the controls to the tools its agent may call |
+| **Agent action trail tooling** | Provides tooling that records what a product's agent did, with which tool and on which ontology rule, so the Product Team can trace and review its actions. | proposal | **Reliability & observability practices**: supplies the monitoring tooling the trail fits into<br>**Records management & retention, Business Support Team**: sets the retention requirements the trail must allow for<br>**SRE, Product Team**: keeps and reviews the trail for its own product |
+| **Agent tooling fault notification** | Warns the teams that adopted an agent framework, automation tool or model integration when it is found faulty, and supplies the corrected version. | proposal | **Packaging & dissemination**: helps adopting teams take up the corrected version<br>**Product engineering, Product Team**: receives the warning and applies the correction in its product |
 
 ## Architecture & Standards
 
@@ -166,6 +181,8 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Security policy incorporation** | Building Business Support's security and privacy policies into the proposed standards. | map | **Security policy & risk, Business Support Team**: sets the security policies the standards apply |
 | **Standards check definition** | Defining what a standard requires in a form that pipeline checks and API documentation tooling can test. | map | **CI/CD practices & pipeline tooling**: implements the standards checks in pipeline tooling<br>**API documentation & contract tooling**: receives the API documentation standards |
 | **Standards publication and guidance** | Publishing approved standards to teams with help to meet them, and keeping unapproved proposals clearly marked as advice. | proposal | **Product Development (domain), Product Team**: works within the approved standards |
+| **AI agent standards proposal** | Drafting and proposing for approval the requirements for how product AI agents behave, how much autonomy they have and how they are checked. | map | **Standards, Management Team**: approves the proposed AI agent requirements<br>**Automation & agent tooling**: contributes agent framework and tooling knowledge to the requirements<br>**Domain agent methods**: contributes the agent methods the requirements build on<br>**Product engineering, Product Team**: owns and oversees its own product agent within the approved standards |
+| **Backup and recovery requirements proposal** | Drafting and proposing for approval the backup and recovery requirements every product must meet, in a form each Product Team can test against. | map | **Standards, Management Team**: approves the proposed requirements<br>**Enterprise risk, Management Team**: holds the corporation's own continuity plan the requirements sit beside<br>**Reliability & observability practices**: supplies reliability practices that help teams meet the requirements<br>**SRE, Product Team**: meets the approved requirements for its product<br>**DevOps, Product Team**: runs the product's backups and restores |
 
 ### Reusable frameworks & components
 
@@ -175,6 +192,8 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Standard billing integration** | Providing the integration each product embeds to use the one standard billing service. | map | **Component sourcing (build or buy)**: sources the billing service being integrated<br>**Product engineering, Product Team**: embeds the integration in the product<br>**Revenue collection & billing operations, Management Team**: sets billing requirements and collects the revenue |
 | **Component intake** | Taking packaged innovations and sourced or built components into the maintained reusable set. | map | **Packaging & dissemination**: contributes packaged reusable components<br>**Component sourcing (build or buy)**: contributes sourced or built components |
 | **Component adoption support** | Documenting components and helping teams embed and upgrade them. | proposal | – |
+| **Recommendation and adoption register** | Keeping a register of the components, frameworks and other technology the Technical Team has recommended and of which teams adopted each one. | map | **Component sourcing (build or buy)**: supplies the sourcing recommendations to register<br>**Packaging & dissemination**: supplies adoptions of packaged innovations<br>**Product engineering, Product Team**: records the components its own product ships and confirms what it adopted |
+| **Component advisory and withdrawal** | Warning the teams that adopted a shared component when it is found faulty, and issuing a corrected release or withdrawing it. | proposal | **Product engineering, Product Team**: receives the advisory and fixes its own product<br>**Security operations & incident response, Business Support Team**: tracks vulnerabilities and owns security incident response |
 
 ### Component sourcing (build or buy)
 
@@ -183,6 +202,9 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Build-or-buy evaluation** | Deciding, for a technical component, whether to source it or build it. | map | **Sourcing & purchasing advice, Business Support Team**: gives sourcing and purchasing advice<br>**Reusable frameworks & components**: receives the sourced or built component |
 | **Billing service sourcing** | Sourcing the one standard billing service for every product, most likely a third party so card data and sales-tax handling stay with the provider. | map | **Revenue collection & billing operations, Management Team**: sets the billing requirements and receives the service<br>**Pricing & subscriptions, Product Team**: uses the provider for subscriptions and invoices |
 | **Vendor and licence assessment** | Assessing technology vendors, open-source components and their licences for technical fit before a component is sourced. | proposal | **Contract support, Business Support Team**: supports the contracts<br>**Vendor management advice, Business Support Team**: gives vendor-management advice |
+| **Shared vendor selection** | Selecting, and when needed reselecting, the vendor for a component every product depends on, and handing the choice over for contracting. | map | **Procurement, Management Team**: holds the contract and relationship, including supplier risk and exit planning<br>**Contract support, Business Support Team**: drafts the vendor contract<br>**Reusable frameworks & components**: provides the integration to the selected vendor's service |
+| **Recommended component watch** | Watching the components the Technical Team has recommended for vulnerabilities, licence changes and end of support, and reviewing the recommendation when one occurs. | proposal | **Security operations & incident response, Business Support Team**: supplies vulnerability and threat advisories<br>**Intellectual property support, Business Support Team**: advises on changed licence terms<br>**Reusable frameworks & components**: warns adopters through the register and advisories |
+| **Licence clearance record keeping** | Keeping the record of the licence assessment behind each component the Technical Team recommends, so the basis for the recommendation can be shown later. | proposal | **Intellectual property support, Business Support Team**: gives the open-source licence advice the record cites<br>**Records management & retention, Business Support Team**: sets how long the record is kept |
 
 ### Design systems & UX practices
 
@@ -202,6 +224,10 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Documentation and permissions checks** | Provide pipeline checks that reject missing or stale documentation and permissions. | map | **Technical standards**: supplies the standards the checks enforce<br>**API documentation & contract tooling**: supplies the documentation and permission files checked<br>**DevOps, Product Team**: runs the checks in its pipelines |
 | **MCP catalog refresh** | Provide the pipeline step that refreshes the MCP tool catalog on every delivery. | map | **MCP tool generation**: supplies the generators the step runs<br>**Contracts & MCP tool catalog, Product Team**: receives the refreshed tool catalog |
 | **Ontology check integration** | Package ontology quality checks and agent automation so they run as pipeline steps. | proposal | **Ontology quality & validation tooling**: supplies the ontology checks<br>**Automation & agent tooling**: supplies automation that runs in pipelines |
+| **Component inventory tooling** | Provide pipeline tooling with which a Product Team records the third-party and open-source components and versions each release of its product ships. | proposal | **DevOps, Product Team**: runs the tooling in its pipeline and keeps its product's component record<br>**Component sourcing (build or buy)**: uses the records alongside what it has recommended<br>**Security operations & incident response, Business Support Team**: uses the component records to tell teams what needs fixing |
+| **Dependency watch tooling** | Provide pipeline tooling that tells a Product Team when a component its product ships has a known vulnerability, a licence change or has reached end of support, and helps it upgrade. | proposal | **Product engineering, Product Team**: patches and upgrades its product's dependencies<br>**Security operations & incident response, Business Support Team**: tracks vulnerabilities and threat advisories<br>**Intellectual property support, Business Support Team**: advises on open-source licence terms |
+| **Release and roll-back practice** | Define and demonstrate practices and pipeline tooling for planning a release, judging its deployment risk and rolling it back. | proposal | **DevOps, Product Team**: plans, deploys and rolls back its own releases |
+| **Mandatory change tooling** | Supply the method and pipeline tooling with which each Product Team makes a declared mandatory cross-team change in its own product and shows that it is done. | proposal | **Shared services management, Management Team**: declares the change mandatory and tracks it to the date<br>**DevOps, Product Team**: does the work in its own product<br>**Technology portability & migration methods**: supplies migration methods where the change moves a product to another technology |
 
 ### Reliability & observability practices
 
@@ -211,6 +237,9 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Monitoring tooling provision** | Provide monitoring and observability tooling that teams install and operate themselves. | map | **SRE, Product Team**: operates the tooling |
 | **Observability pattern adoption** | Turn the observability patterns in the reference architectures into practices and tooling teams can use. | proposal | **Reference architectures & patterns**: supplies the observability patterns |
 | **Incident practice guidance** | Offer incident handling and post-incident review practices for the reliability incidents Product Teams manage themselves. | proposal | **SRE, Product Team**: handles its product's incidents<br>**Security operations & incident response, Business Support Team**: owns security incident response |
+| **Backup and recovery practice** | Define and demonstrate practices and tooling for backing up a product, restoring it and exercising its recovery, so that Product Teams can meet the approved backup and recovery requirements. | proposal | **Technical standards**: proposes the backup and recovery requirements<br>**Standards, Management Team**: approves the requirements<br>**SRE, Product Team**: backs up, restores and exercises recovery for its product |
+| **Capacity planning practice** | Offer practices and tooling for forecasting a product's production load, planning its infrastructure capacity and cost, and comparing actual use with the forecast. | proposal | **SRE, Product Team**: forecasts and monitors its product's load<br>**DevOps, Product Team**: plans and runs its product's production capacity<br>**Team budget & P&L, Product Team**: receives infrastructure cost forecasts |
+| **Agent action observability** | Provide practices and monitoring tooling with which a Product Team keeps a trail of its product AI agent's actions and observes them in production. | proposal | **Automation & agent tooling**: supplies the agent frameworks the tooling observes<br>**Technical standards**: proposes the requirements for how agents are checked<br>**SRE, Product Team**: operates the tooling and oversees its product's agent |
 
 ### API documentation & contract tooling
 
@@ -231,6 +260,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Capability assessment** | Assesses what a new hire or developing employee can already do and where they need to grow. | map | – |
 | **Development planning** | Turns an assessment into a development plan that mentoring then works from. | proposal | **Mentoring & skill growth**: receives the development plan |
 | **Graduate intake** | Receives graduate hires coming from universities and the research community into onboarding. | proposal | **Talent acquisition, Management Team**: owns hiring of the graduates |
+| **Technical skills framework** | Describes the technical skills and levels that capability assessments, development plans and advancement criteria for people placed in the Technical Team are measured against. | proposal | **Talent acquisition, Management Team**: owns the role frameworks the skills framework must fit<br>**Advancement & transfer pathways**: uses the framework in advancement criteria |
 
 ### Mentoring & skill growth
 
@@ -240,6 +270,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Experiment-based learning** | Develops members' skills by having them work on real experiments alongside mentors. | map | **Technology research & experiments**: provides the experiments and gains from the learning |
 | **External training and certification** | Arranges courses and certifications from training providers where mentoring and experiments do not cover a skill. | proposal | **Team & individual coaching, Business Support Team**: provides coaching to members |
 | **Mentor capacity monitoring** | Tracks whether the team has enough experienced mentors for the people it is developing and raises shortfalls. | proposal | **Membership & hiring**: acts on mentor shortfalls |
+| **Learning effectiveness review** | Checks whether mentoring, experiments and training are producing the skill growth set out in members' development plans, and adjusts the approach where they are not. | proposal | **Onboarding & capability assessment**: supplies the development plans and the assessment method |
 
 ### Advancement & transfer pathways
 
@@ -249,6 +280,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Readiness review** | Judges a member's readiness to advance or transfer against the published criteria, using the growth shown through mentoring. | proposal | **Mentoring & skill growth**: supplies evidence of readiness |
 | **Transfer candidate availability** | Makes members who are ready available for selection by a Product Team or the Business Support Team, which decides the transfer. | map | **Membership & hiring, Product Team**: selects the member<br>**Membership & hiring, Business Support Team**: selects the member |
 | **Advancement and transfer reporting** | Reports advancement and transfer outcomes to the Management Team so the team is seen to be neither second-class nor a holding area. | proposal | **Human Resources (domain), Management Team**: receives advancement and transfer outcomes |
+| **Member transfer handover** | Supports a selected member's move out of the Technical Team by handing over, with the member, what the receiving team needs to know about their skills and remaining development needs. | proposal | **Membership & hiring, Product Team**: selects the member and takes them into the team<br>**Membership & hiring, Business Support Team**: selects the member and takes them into the team<br>**Membership & hiring**: adjusts the Technical Team's membership after the move |
 
 ## Team Management
 
@@ -259,6 +291,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Consensus decision-making** | Making the Technical Team's own collective decisions by consensus among its members. | map | **Consensus facilitation & escalation support, Business Support Team**: facilitates consensus on request |
 | **Escalation to Management** | Taking issues the team cannot resolve by consensus to the Management Team for resolution. | map | **Governance, Management Team**: receives and resolves escalated issues<br>**Consensus facilitation & escalation support, Business Support Team**: supports the escalation and the steps before it |
 | **Team decision record keeping** | Recording the team's collective decisions so members can find and revisit them. | proposal | – |
+| **Emergency referral and response** | Referring to the Management Team a matter that crosses teams or cannot wait for the team's consensus, and carrying out the binding decisions Management makes in a declared emergency. | proposal | – |
 
 ### Membership & hiring
 
@@ -277,6 +310,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **TMLU negotiation** | Negotiating each member's Team Member Letter of Understanding with the team. | map | **TMLU facilitation, Business Support Team**: facilitates TMLU conversations on request |
 | **TMLU record keeping** | Keeping the team's own TMLU records current and accessible to the team. | map | **Governance, Management Team**: owns TMLU procedures and termination-case originals |
 | **TMLU review** | Reviewing each member's TMLU against what was agreed and revising it when responsibilities change. | map | – |
+| **Responsibility cover planning** | Identifying responsibilities, knowledge and tool or sandbox access held by a single Technical Team member and arranging a second member able to cover each. | proposal | **Workplace technology & support, Management Team**: holds break-glass access to critical accounts held by one person or one team<br>**Membership & hiring**: receives cover gaps that need a new member |
 
 ### Project management
 
@@ -286,6 +320,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Commitment matching** | Matching planned work to the commitments members have made in their TMLUs. | map | **Responsibilities & TMLUs**: supplies members' commitments |
 | **Progress tracking** | Tracking the progress of the team's work and making it visible to its members. | map | – |
 | **Work coordination** | Coordinating work across the team's domains so dependencies and hand-offs are met. | map | – |
+| **Team risk reporting** | Identifying the risks to the Technical Team's own work, commitments and budget and reporting them to the Management Team. | proposal | **Enterprise risk, Management Team**: receives the team's delivery and financial risk<br>**Team budget & profit-share allocation**: supplies budget risk |
 
 ### Team budget & profit-share allocation
 

@@ -9,7 +9,7 @@ sources: [mgmt:model/domain-map]
 
 # Management Team capability map
 
-A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 106 capabilities, of which 30 are proposals, with 150 links to other subdomains and domains (51 of them in other teams).
+A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 153 capabilities, of which 63 are proposals, with 282 links to other subdomains and domains (97 of them in other teams).
 
 The domain agents proposed these in December 2026 for breadth, not depth. **None is agreed.** A capability belongs to one subdomain and may span others, in this team or another.
 
@@ -27,6 +27,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Role and pay frameworks** | Determines the roles and their base pay rates, based on the South Carolina market in the US and the corporate headquarters' market in each other country or region, and publishes them on the company intranet for teams to hire within. | map | **Talent retention**: decides pay within the scales<br>**People Enablement (domain), Business Support Team**: receives the frameworks |
 | **New-hire intake** | Takes on the people a team has selected and hands them over as employees. | map | **Membership & hiring, Product Team**: supplies the selected hire<br>**Employment & separation**: provides the employment agreement<br>**Talent retention**: receives the new-hire handover |
 | **Technical Team placement** | Places new hires and developing employees in the Technical Team. | map | **Talent Development (domain), Technical Team**: receives and develops placed people |
+| **Role competency definition** | Defines the competencies each published role requires, as part of the role frameworks teams hire within. | proposal | **Advancement & transfer pathways, Technical Team**: defines advancement criteria against the role competencies<br>**Onboarding & capability assessment, Technical Team**: assesses capability against the role competencies<br>**Candidate screening support, Business Support Team**: uses the competencies in screening criteria |
 
 ### Talent retention
 
@@ -35,6 +36,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Pay and reward decisions** | Decides pay and rewards for employees within the published pay rates, including the yearly inflation adjustment. | map | **Payroll & benefits**: pays what is decided |
 | **Retention risk review** | Reviews engagement signals to spot where people may leave and what would keep them. | proposal | **Organizational well-being**: exchanges engagement signals |
 | **Advancement outcome intake** | Takes the Technical Team's advancement and transfer outcomes into pay and reward decisions. | map | **Advancement & transfer pathways, Technical Team**: supplies advancement and transfer outcomes |
+| **Exit feedback collection** | Gathers the reasons people give for leaving and feeds them into retention work. | proposal | **Employment & separation**: signals a departure during offboarding<br>**Organizational well-being**: receives the feedback as an engagement signal |
 
 ### Organizational well-being
 
@@ -44,6 +46,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Well-being programmes** | Runs well-being programmes for a remote workforce. | map | – |
 | **Engagement measurement** | Gathers engagement signals across the workforce and shares them with retention. | proposal | **Talent retention**: exchanges engagement signals |
 | **Aggregate people-risk reporting** | Reports aggregate people-risk signals, such as burnout or attrition trends, to enterprise risk without any individual data. | map | **Enterprise risk**: receives aggregate people risk |
+| **Complainant protection and support** | Protects and supports people who raise a complaint, during and after its handling. | map | **Employment & separation**: receives and investigates the complaint and decides the outcome |
 
 ### Payroll & benefits
 
@@ -53,6 +56,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Benefits administration** | Administers benefit plans and enrolment with the benefits providers. | map | **Organizational well-being**: designs the programmes |
 | **Bonus payout** | Pays the bonuses teams allocate from their profit participation. | map | **Profit participation allocation, Product Team**: supplies bonus allocations<br>**Team budget & profit-share allocation, Business Support Team**: supplies bonus allocations<br>**Team budget & profit-share allocation, Technical Team**: supplies bonus allocations |
 | **Payroll tax withholding** | Withholds and remits payroll taxes under the payroll tax and employment rules Compliance publishes. | proposal | **Compliance**: supplies payroll tax rules |
+| **Employee HR enquiries** | Answers individual employees' questions about their pay, benefits and employment. | proposal | **Employment & separation**: answers questions about employment agreements and passes on complaints<br>**Organizational well-being**: answers questions about benefits and well-being programmes |
 
 ### Employment & separation
 
@@ -62,6 +66,10 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Termination decision** | Makes the decision to terminate employment, which is reserved to the Management Team. | map | **Governance**: supplies the original TMLU |
 | **Termination execution** | Carries out a termination once it has been decided. | map | **Payroll & benefits**: settles final pay and benefits |
 | **Offboarding** | Closes out a departing employee's employment, including pay, benefits and company equipment. | map | **Payroll & benefits**: ends pay and benefits<br>**Workplace technology & support**: recovers devices and accounts |
+| **Complaint intake** | Receives conduct and wage complaints from employees in any team and records them for handling. | map | **Organizational well-being**: protects and supports the person who raised the complaint<br>**Mediation & conflict resolution, Business Support Team**: mediates peer disagreements separately |
+| **Complaint investigation** | Investigates the conduct and wage complaints it has received and establishes what happened. | map | **Compliance**: supplies the employment rules an investigation works under<br>**Payroll & benefits**: supplies pay records for wage complaints |
+| **Corrective outcome decisions** | Decides and applies the outcome of an investigated complaint where it falls short of termination. | map | **Payroll & benefits**: corrects pay where a wage complaint is upheld<br>**Organizational well-being**: continues protection and support after the outcome |
+| **Employee record keeping** | Keeps each employee's employment record, including where the person works, inside the Human Resources domain. | proposal | **Talent acquisition**: opens the record at new-hire intake<br>**Payroll & benefits**: uses the record to pay and enrol people<br>**Records management & retention, Business Support Team**: sets the retention rules the record follows<br>**Privacy & data protection, Business Support Team**: sets the privacy requirements the record follows |
 
 ## Strategy & Governance
 
@@ -73,6 +81,11 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Market intelligence gathering** | Collects and interprets market intelligence from industry analysts, associations and key accounts to inform strategy. | proposal | **Business analytics methods & training, Business Support Team**: provides analytics methods and training (placement in Strategy is an open question) |
 | **Strategic partnership planning** | Forms alliances and joint plans with strategic partners in support of the corporate goals. | proposal | – |
 | **Investor feedback intake** | Takes investor expectations and feedback into the strategy without letting them bypass the disclosure policy. | proposal | **Existing investor relations**: supplies investor feedback |
+| **Vision and mission stewardship** | Formulates the corporation's vision and mission, keeps them current and aligns the themes and goals with them. | proposal | **Brand & corporate communications**: communicates the vision and mission inside and outside the company<br>**Governance**: takes them to the board for oversight and approval |
+| **Business model development** | Develops the corporate business model and revises it from feedback on how it works in practice. | proposal | **Governance**: defines who may change the business model and how<br>**Accounting & financial reporting**: holds the profit participation rules that are part of the model<br>**New product & ontology proposals, Product Team**: proposes each product's own business model within the corporate one |
+| **Internal capability assessment** | Assesses the corporation's own operations, finances, risks and competencies as an input to strategy. | proposal | **Accounting & financial reporting**: supplies the financial position<br>**Enterprise risk**: supplies the enterprise risk picture<br>**Product portfolio management**: supplies the state of the products and Product Teams |
+| **Corporate performance measurement** | Defines the measures that show progress toward the corporate goals, baselines them and monitors them. | proposal | **Business analytics methods & training, Business Support Team**: provides analytics methods and common metric definitions (placement in Strategy is an open question)<br>**Governance**: receives the measures for board reporting<br>**Accounting & financial reporting**: supplies financial actuals |
+| **Industry and analyst relations** | Maintains the corporation's relationships with industry analysts and its participation in trade and industry groups. | proposal | **Brand & corporate communications**: prepares what is said in the corporation's name<br>**Governance**: sets the disclosure policy that briefings must pass |
 
 ### Governance
 
@@ -85,6 +98,8 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Disclosure policy** | Defines what information may leave the company and to whom. | map | **Existing investor relations**: reports to investors under the policy<br>**Compliance**: shares the disclosure gate |
 | **Board reporting** | Reports to the board of directors and advisors and brings back their oversight and approvals. | map | **Enterprise risk**: supplies risk appetite reporting |
 | **Organization ontology stewardship** | Maintains the operating rules, the proposed constitution and the durion-organization ontology repository with its tooling. | map | **Knowledge Engineering (domain), Technical Team**: provides ontology methods and validation tooling<br>**Standards**: approves the product-ontology guidelines held in the repository |
+| **Reserved authority definition** | Defines which decisions are reserved to the Management Team and which are delegated to teams, including who may change the business model. | map | **Strategy**: receives decision rights over strategy and the business model<br>**Consensus decisions & escalation, Product Team**: decides by consensus within what is delegated<br>**Consensus decisions & escalation, Business Support Team**: decides by consensus within what is delegated<br>**Consensus decisions & escalation, Technical Team**: decides by consensus within what is delegated |
+| **Operating procedure documentation** | Documents and publishes the corporation's operating rules and procedures, with a named owner for each, in the organization ontology's knowledge catalog. | proposal | **Ontology engineering methods, Technical Team**: provides the methods for modelling and cataloguing<br>**Standards**: approves the standards that procedures refer to |
 
 ### Product portfolio management
 
@@ -95,6 +110,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Product succession and retirement** | Decides the succession, transfer and retirement of products in the portfolio. | map | **Product succession & continuity, Product Team**: plans and carries out succession for the product |
 | **Team failure determination** | Determines, from product results and risk signals, whether a Product Team is failing. | map | **Enterprise risk**: receives product and delivery risk |
 | **IP ownership and assignment approval** | Holds Durion's intellectual property and approves the IP assignments Business Support prepares. | map | **Intellectual property support, Business Support Team**: prepares assignments and registrations |
+| **Venture establishment** | Stands up an authorized venture as a product with its mandate, funding envelope and first Product Team, and follows it until the team runs itself. | proposal | **Capital planning**: provides the funding envelope<br>**Talent acquisition**: receives team capacity needs and takes on the people selected<br>**New product & ontology proposals, Product Team**: supplies the proposal the venture is built from<br>**Advancement & transfer pathways, Technical Team**: supplies members available for transfer |
 
 ### Brand & corporate communications
 
@@ -104,6 +120,8 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Brand usage rules** | Sets and applies the rules for using the corporate brand, leaving product brands to their Product Teams. | map | – |
 | **Corporate communications** | Produces communications made in the corporation's name to outside audiences. | map | **Governance**: sets the disclosure policy communications must pass |
 | **Internal corporate announcements** | Communicates corporate decisions and news to all teams. | proposal | – |
+| **Emergency communications coordination** | Coordinates and approves what Durion says to every outside audience during a declared emergency, leaving Product Teams to deliver messages to their own customers. | map | **Governance**: sets the disclosure policy messages must pass<br>**Compliance**: handles regulators and checks messages against obligations<br>**Privacy & data protection, Business Support Team**: prepares breach notices<br>**Security operations & incident response, Business Support Team**: supplies the facts of a security incident<br>**Customer Experience (domain), Product Team**: delivers approved messages to the product's own customers |
+| **Media relations** | Manages the corporation's relationship with journalists, answers media enquiries and prepares its spokespeople. | proposal | **Governance**: sets the disclosure policy statements must pass<br>**Marketing, Product Team**: handles publicity for its own product brand |
 
 ## Risk & Compliance
 
@@ -115,6 +133,10 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Risk appetite reporting** | Reports the corporation's aggregate risk position against the risk appetite that Governance sets and checks. | map | **Governance**: sets and checks risk appetite, receives the report |
 | **Insurance programme management** | Arranges and maintains the corporation's insurance coverage with insurers, including claims and insurers' risk surveys. | map | – |
 | **Revenue concentration monitoring** | Watches the exposure created by dependence on large clients and key accounts and feeds it into the enterprise risk picture. | proposal | – |
+| **Corporate continuity planning** | Prepares and keeps current the corporation's own continuity plan for disruptions such as loss of people, funding, systems or a critical supplier. | map | **Standards**: approves the product backup and recovery requirements the plan relies on<br>**Procurement**: supplies supplier risk and exit planning for vendors every product depends on<br>**Workplace technology & support**: holds the emergency access the plan relies on<br>**Capital planning**: supplies the cash position and financial exposure<br>**Brand & corporate communications**: coordinates outside communication when the plan is in use |
+| **Continuity plan exercising** | Tests and rehearses the corporate continuity plan and feeds what the exercises show back into the plan. | proposal | **Workplace technology & support**: takes part in exercises of emergency access and corporate systems<br>**Governance**: receives exercise results through risk reporting |
+| **Risk assessment and treatment** | Assesses and ranks the risks in the register, agrees with the owning domain or team how each is to be treated, and follows the treatment up until it is done. | proposal | **Governance**: sets the risk appetite the assessment is measured against<br>**Compliance**: supplies control status and takes on obligations a treatment creates<br>**Product portfolio management**: owns treatment of product and delivery risk<br>**Capital planning**: owns treatment of financial exposure<br>**Security policy & risk, Business Support Team**: owns treatment of security risk |
+| **Risk insight sharing** | Shares what the enterprise risk picture shows back with the domains and teams that reported into it, so they can act on risks that reach them from elsewhere. | proposal | **Product portfolio management**: receives risk insight relevant to products and Product Teams<br>**Security policy & risk, Business Support Team**: receives enterprise risk context for security risk |
 
 ### Compliance
 
@@ -124,6 +146,8 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Control testing** | Tests whether the controls that meet each obligation work, including testing by external auditors, and reports control status back to enterprise risk. | map | **Enterprise risk**: receives control status |
 | **Regulatory filings and inspections** | Handles the corporation's compliance filings, inspections and notices with regulators and government agencies. | map | – |
 | **Outbound disclosure compliance check** | Checks material leaving the company against legal and regulatory obligations as the compliance half of the disclosure gate shared with Governance. | proposal | **Governance**: owns the disclosure policy and shares the gate |
+| **Control remediation follow-up** | Records the shortfalls that control testing, audits and inspections find, agrees a fix with the domain that operates the control, and follows it up until the control is retested. | proposal | **Enterprise risk**: receives open shortfalls as control status<br>**Standards**: updates a working standard when a fix requires it |
+| **Regulator relationship management** | Keeps track of which regulators and government agencies the corporation deals with, who its contacts are and the history of its dealings with each, beyond single filings and inspections. | proposal | **Tax & statutory filings**: shares its dealings with tax authorities<br>**Regulatory & compliance advisory, Business Support Team**: advises on legal obligations raised by a regulator |
 
 ## Finance & Investor Relations
 
@@ -135,6 +159,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Cash flow and treasury management** | Forecasts and manages the corporation's cash position, tracking the plan against receipts and actuals. | map | **Revenue collection & billing operations**: provides cash receipts<br>**Accounting & financial reporting**: provides actuals<br>**Enterprise risk**: receives financial exposure |
 | **Credit facility management** | Arranges and maintains credit facilities with banks and lenders, including covenant reporting. | map | – |
 | **Payment run planning** | Schedules and releases payment runs so that payments are made within the cash plan. | map | **Payables**: receives payment runs to execute |
+| **Treasury controls administration** | Maintains the corporation's treasury procedures, bank accounts and payment-release controls, and keeps the record of who may operate the accounts in line with the authority Governance grants. | proposal | **Governance**: grants the delegated authority the bank mandate reflects<br>**Payables**: releases supplier payments under the controls<br>**Payroll & benefits**: releases payroll payments under the controls<br>**Compliance**: tests the controls |
 
 ### New investor relations
 
@@ -162,6 +187,8 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Central revenue collection** | Collects all product revenue centrally and attributes it to the team that earned it. | map | **Accounting & financial reporting**: receives revenue by team<br>**Capital planning**: receives cash receipts |
 | **Overdue payment follow-up** | Follows up unpaid and failed customer payments until they are collected or resolved. | proposal | – |
 | **Billing provider management** | Manages the working relationship with the billing service provider, including its handling of card payments and sales tax. | proposal | **Tax & statutory filings**: relies on the provider's sales tax handling |
+| **Refund and credit issuance** | Issues the service credits and refunds a Product Team has authorized within its delegated limits to the customer through central billing, and passes them to the books. | map | **Product Team, Product Team**: authorizes the credit or refund within delegated limits (owning Product Team subdomain not yet named)<br>**Financial Advisory (domain), Business Support Team**: advises the Product Team on the credit or refund<br>**Accounting & financial reporting**: records the credit or refund against the team's revenue |
+| **Payment dispute handling** | Responds to card chargebacks and other payment disputes raised through the billing provider, gathering the evidence from the Product Team concerned and recording the outcome. | proposal | **Product Team, Product Team**: supplies the facts of the customer's account and service<br>**Accounting & financial reporting**: records reversed revenue and dispute costs |
 
 ### Accounting & financial reporting
 
@@ -171,6 +198,10 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Period close** | Closes the books each period so that actuals are final for planning and reporting. | map | **Capital planning**: receives actuals |
 | **Financial statement preparation** | Produces the company's financial statements and supports their audit by external auditors. | map | **Existing investor relations**: receives financial statements<br>**Tax & statutory filings**: receives financial records |
 | **Profit participation rule-setting** | Defines and maintains the profit participation rules that Business Support applies when it calculates each team's share. | map | **Product economics & profit participation, Business Support Team**: applies the rules, returns calculated allocations<br>**Profit participation allocation, Product Team**: allocates the team's resulting share |
+| **Accounting policy maintenance** | Sets, documents and publishes the accounting policies the per-team and consolidated books follow, and states what the accounting system must do to apply them. | proposal | **Compliance**: supplies the financial reporting obligations the policies must meet<br>**Workplace technology & support**: administers the company software the books run on<br>**Product economics & profit participation, Business Support Team**: explains team numbers prepared under the policies |
+| **Fixed-asset accounting** | Keeps the financial register of the corporation's assets and records their acquisition, depreciation, capitalisation and disposal in the books. | proposal | **Workplace technology & support**: tracks the devices physically and reports those issued, recovered or disposed of<br>**Procurement**: supplies the purchases that create assets<br>**Tax & statutory filings**: receives asset and depreciation records for returns |
+| **Funding envelope accounting** | Tracks each product's and team's spending and results against its funding envelope in the books, giving capital planning and investor reporting the use of capital and returns. | proposal | **Capital planning**: sets the funding envelopes and receives spend and returns against them<br>**Existing investor relations**: reports the use of capital to investors<br>**Product portfolio management**: receives funded-product results for the investment cases |
+| **Provision and liability accounting** | Recognizes and records provisions, penalties and contingent liabilities in the books when claims, assessments or customer commitments give rise to them. | proposal | **Enterprise risk**: supplies known financial exposures and insurance cover<br>**Tax & statutory filings**: supplies tax assessments and penalties<br>**Compliance**: supplies regulatory penalties and obligations |
 
 ### Payables
 
@@ -188,6 +219,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Statutory financial filing** | Prepares and submits the statutory financial filings the corporation must make. | map | **Accounting & financial reporting**: provides financial records |
 | **Tax assessment handling** | Responds to assessments and enquiries from tax authorities. | proposal | – |
 | **Sales tax oversight** | Checks that the sales tax the billing provider handles is reflected correctly in the corporation's tax position. | proposal | **Revenue collection & billing operations**: provides the billing provider's sales tax handling |
+| **Tax planning** | Plans the corporation's tax position ahead of filing, including keeping track of which jurisdictions its people, customers and revenue create tax obligations and registrations in. | proposal | **Compliance**: supplies the tax rules for each jurisdiction<br>**Payroll & benefits**: supplies where employees work and are paid<br>**Revenue collection & billing operations**: supplies where customers are billed<br>**Capital planning**: receives expected tax payments for the cash plan |
 
 ## Shared Operations
 
@@ -200,6 +232,9 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Standards publication and versioning** | Publishing approved standards in one stable, versioned form to the Product Teams, the Technical Team and shared services. | proposal | **Product Development (domain), Product Team**: works within the approved standards<br>**Shared services management**: receives service standards |
 | **Product-ontology guideline approval** | Approving the product-ontology guidelines the Technical Team proposes as standards every product ontology follows. | proposal | **Knowledge Engineering (domain), Technical Team**: proposes the guidelines and methods<br>**Product Ontology (domain), Product Team**: follows the approved guidelines |
 | **Certification and external audits** | Working with standards and certification bodies on certifications and the audits that maintain them. | proposal | – |
+| **AI agent standards approval** | Reviewing and approving the requirements the Technical Team proposes for how product AI agents behave, how much autonomy they have and how they are checked, as standards each Product Team's agent works within. | map | **Technical standards, Technical Team**: proposes the agent requirements for approval<br>**Domain agent methods, Technical Team**: supplies the agent methods the requirements build on<br>**Product engineering, Product Team**: builds and oversees the product's own agent within the approved standards |
+| **Backup and recovery requirements approval** | Reviewing and approving the product backup and recovery requirements the Technical Team proposes, as standards each Product Team meets. | map | **Technical standards, Technical Team**: proposes the backup and recovery requirements<br>**Reliability & observability practices, Technical Team**: supplies the reliability practices the requirements build on<br>**SRE, Product Team**: meets the approved requirements for its product<br>**Enterprise risk**: holds the corporation's own continuity plan that the requirements sit beside |
+| **Standards exception and non-conformance handling** | Receiving requests for an exception to an approved standard and reports that a product or service does not meet one, and deciding what follows. | proposal | **Technical standards, Technical Team**: advises on the technical effect of an exception or shortfall<br>**Product engineering, Product Team**: requests exceptions and corrects shortfalls in its product<br>**Enterprise risk**: receives the risk an accepted exception or open shortfall creates |
 
 ### Shared services management
 
@@ -208,6 +243,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Service agreement management** | Agreeing, maintaining and renewing the service agreements with the Business Support and Technical Teams for the services they provide. | map | **Service catalog & service levels, Business Support Team**: offers the service catalog and service levels |
 | **Service performance review** | Reviewing how the agreed services perform against their agreements, using usage and demand reporting. | proposal | **Service usage & demand reporting, Business Support Team**: supplies usage and demand reports |
 | **Service standards alignment** | Keeping the service agreements in step with the approved service standards that shared services must meet. | proposal | **Standards**: supplies the service standards |
+| **Mandatory cross-team change coordination** | Declaring a change that every Product Team must make by a fixed date as mandatory, and tracking each team's progress to that date. | map | **Technology portability & migration methods, Technical Team**: supplies the method and tooling for the change<br>**Project management, Product Team**: plans and does the work in its own product<br>**Procurement**: signals a shared vendor change or exit that forces the change |
 
 ### Workplace technology & support
 
@@ -217,6 +253,10 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Company software administration** | Running the company software and services people use for work, within Business Support's security and access policies. | map | **Procurement**: buys the software and subscriptions<br>**Identity & access management, Business Support Team**: sets the access policies it works within<br>**Security policy & risk, Business Support Team**: sets the security policies it works within |
 | **Workplace user support** | Helping the people who use the corporation's devices, software and services when something goes wrong or they need assistance. | map | – |
 | **Joiner and leaver setup** | Equipping new people with devices and software when they join, and recovering devices and closing accounts when they leave. | proposal | **Talent acquisition**: signals new hires to equip<br>**Employment & separation**: signals offboarding<br>**Identity & access management, Business Support Team**: sets the access policy for granting and removing access |
+| **Break-glass access custody** | Holding emergency access to critical accounts that one person or one team otherwise controls, and using it to recover them when the holder is unavailable. | map | **Identity & access management, Business Support Team**: sets the access policy the emergency access works within<br>**DevOps, Product Team**: registers the product's critical accounts for emergency access<br>**Enterprise risk**: receives single-holder dependencies as risk |
+| **Workplace asset register** | Keeping the record of the corporation's devices and company software: what exists, who holds it and what state it is in. | proposal | **Accounting & financial reporting**: uses the register for the asset entries in the books<br>**Procurement**: supplies what was bought and tracks its licences and renewals |
+| **Workplace technology planning** | Gathering what the corporation's people and functions need from workplace technology and turning it into a plan for the devices and company systems to add, refresh, maintain and retire. | proposal | **Procurement**: sources and buys what the plan calls for<br>**Security policy & risk, Business Support Team**: sets the security policies the plan works within |
+| **Workplace service management** | Defining how workplace technology support is offered, requested and resolved, and measuring its performance and cost. | proposal | **Shared services management**: shares the practice of reviewing services against what was agreed |
 
 ### Procurement
 
@@ -226,6 +266,9 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Corporate vendor management** | Managing the relationship with, and the performance of, the corporation's own vendors. | map | **Contract support, Business Support Team**: supports the vendor contracts |
 | **Vendor sourcing and selection** | Finding, comparing and choosing suppliers for the corporation's needs from quotes and proposals. | proposal | – |
 | **Renewal and licence tracking** | Tracking the corporation's subscriptions, licences and vendor contract renewals so they are renewed, renegotiated or ended on time. | proposal | **Workplace technology & support**: uses the licences and reports the need |
+| **Shared vendor contract ownership** | Holding the contract and owning the relationship with each vendor that every product depends on, such as the billing provider. | map | **Component sourcing (build or buy), Technical Team**: selects the vendor<br>**Contract support, Business Support Team**: drafts the vendor contract<br>**Revenue collection & billing operations**: works with the billing provider day to day<br>**DevOps, Product Team**: runs the vendor's service inside the product |
+| **Supplier risk and exit planning** | Assessing the risk of losing a vendor the corporation or every product depends on, and preparing how Durion would leave or replace it. | map | **Enterprise risk**: receives supplier risk for the enterprise register and continuity plan<br>**Component sourcing (build or buy), Technical Team**: evaluates replacement vendors<br>**Shared services management**: runs the mandatory cross-team change an exit requires |
+| **Sourcing strategy and spend overview** | Setting how the corporation approaches its buying categories and keeping a company-wide view of what is spent with which vendors. | proposal | **Payables**: supplies what was paid to each supplier<br>**Purchasing & outside services, Product Team**: supplies the team's own purchases and vendors to the overview<br>**Sourcing & purchasing advice, Business Support Team**: draws on the overview when advising Product Teams |
 
 ## Team Management
 
@@ -236,6 +279,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Consensus decision-making** | Making the Management Team's own collective decisions by consensus among its members. | map | **Consensus facilitation & escalation support, Business Support Team**: facilitates consensus on request |
 | **Team decision recording** | Keeping a record of the Management Team's own decisions and the reasoning behind them so members and later work can rely on them. | proposal | **Project management**: receives decisions as work to plan |
 | **Own-deadlock handling** | Recognizing when the Management Team cannot reach consensus and taking the matter to whatever resolution route is eventually decided (the route is an open question in the domain map). | proposal | **Governance**: owns the operating rules a resolution route would sit in<br>**Consensus facilitation & escalation support, Business Support Team**: supports the steps taken before escalation |
+| **Decision conflict handling** | Recognizing when a Management Team member has a personal stake in one of the team's own decisions and handling that member's part in the decision under whatever rule is set. | proposal | **Governance**: owns the operating rules a conflict-of-interest rule would sit in<br>**Consensus facilitation & escalation support, Business Support Team**: facilitates the decision on request |
 
 ### Membership & hiring
 
@@ -244,6 +288,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Member selection** | Selecting who joins the Management Team as one of its own members. | map | **Candidate screening support, Business Support Team**: provides preliminary candidate screening |
 | **Team hiring within procedures** | Hiring the team's selected members within corporate personnel and budget procedures. | map | **Talent acquisition**: publishes hiring procedures and takes on selected people<br>**Team budget & profit-share allocation**: confirms the hire fits the team budget |
 | **Membership needs assessment** | Working out which roles and skills the Management Team lacks before it opens a search for a new member. | proposal | **Responsibilities & TMLUs**: shows which responsibilities are uncovered |
+| **New member onboarding** | Bringing a newly hired Management Team member into the team's own work, decisions and ways of working until they can carry their responsibilities. | proposal | **Responsibilities & TMLUs**: supplies the responsibilities the new member takes on<br>**Workplace technology & support**: sets up the joiner's devices and accounts<br>**People-practice training & materials, Business Support Team**: provides onboarding materials |
 
 ### Responsibilities & TMLUs
 
@@ -252,6 +297,8 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Responsibility allocation** | Allocating the Management Team's responsibilities among its members. | map | – |
 | **Member TMLU agreement** | Agreeing and keeping current a TMLU for each Management Team member, if the operating model's proposal that members have TMLUs is ratified. | proposal | **Governance**: owns the TMLU procedures<br>**TMLU facilitation, Business Support Team**: facilitates TMLU conversations |
 | **Responsibility coverage review** | Checking periodically that every Management Team subdomain has a member responsible for it and that no member is overcommitted. | proposal | **Membership & hiring**: receives gaps that need a new member |
+| **Responsibility deputy cover** | Naming, for each responsibility a Management Team member holds, who steps in when that member is suddenly unavailable, and keeping that cover current. | proposal | **Workplace technology & support**: holds emergency access to critical accounts the deputy may need<br>**Project management**: replans the absent member's work |
+| **Member departure handover** | Reallocating a departing or long-absent Management Team member's responsibilities and handing over the knowledge and open commitments that go with them. | proposal | **Employment & separation**: closes out the departing member's employment<br>**Membership & hiring**: receives the gap that needs a new member<br>**Project management**: receives the open commitments to replan |
 
 ### Project management
 
