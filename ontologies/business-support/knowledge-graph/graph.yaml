@@ -329,6 +329,13 @@ nodes:
     props:
       status: candidate
       basis: proposal
+  - id: bss:capability/off-boarding-process-development
+    type: Capability
+    label: "Off-boarding process development"
+    description: "Developing and maintaining the customer off-boarding process that Product Teams carry out when a subscription ends, in step with what the customer contract provides for its ending."
+    props:
+      status: candidate
+      basis: map
 
   # Capabilities of Regulatory & compliance advisory
   - id: bss:capability/legal-constraint-explanation
@@ -458,6 +465,13 @@ nodes:
     type: Capability
     label: "Complaint route signposting"
     description: "Tells a colleague or team who raises a conduct or wage concern in coaching where Human Resources receives such complaints, leaving the decision to report with the person."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:capability/kaizen-and-gemba-walk-organization
+    type: Capability
+    label: "Kaizen and gemba walk organization"
+    description: "Organizes and hosts the kaizen and gemba walks through which teams show each other their process improvements, leaving each team to decide what it improves and adopts."
     props:
       status: candidate
       basis: proposal
@@ -3053,3 +3067,64 @@ edges:
     type: relates_to
     props:
       role: "shares and receives process improvements as a peer team"
+  - from: bss:capability/off-boarding-process-development
+    to: bss:subdomain/contract-support
+    type: part_of
+  - from: bss:capability/off-boarding-process-development
+    to: pt:subdomain/customer-success-accounts
+    type: relates_to
+    props:
+      role: "carries out the off-boarding for its customer and feeds back how the process works in use"
+  - from: bss:capability/off-boarding-process-development
+    to: bss:subdomain/records-management-retention
+    type: relates_to
+    props:
+      role: "supplies the data rules: what is returned, kept as a record and deleted"
+  - from: bss:capability/off-boarding-process-development
+    to: tech:subdomain/automation-agent-tooling
+    type: relates_to
+    props:
+      role: "builds the tools that automate the process"
+  - from: bss:capability/off-boarding-process-development
+    to: pt:subdomain/devops
+    type: relates_to
+    props:
+      role: "closes the customer's environment as a step of the process"
+  - from: bss:capability/off-boarding-process-development
+    to: pt:subdomain/pricing-subscriptions
+    type: relates_to
+    props:
+      role: "ends the subscription as a step of the process"
+  - from: bss:capability/off-boarding-process-development
+    to: pt:subdomain/sales-customer-contracts
+    type: relates_to
+    props:
+      role: "owns the register of signed customer contracts whose ending terms the process follows"
+  - from: bss:capability/kaizen-and-gemba-walk-organization
+    to: bss:subdomain/team-individual-coaching
+    type: part_of
+  - from: bss:capability/kaizen-and-gemba-walk-organization
+    to: pt:subdomain/project-management
+    type: relates_to
+    props:
+      role: "takes part in the walks, showing its own improvements and bringing back others'"
+  - from: bss:capability/kaizen-and-gemba-walk-organization
+    to: mgmt:subdomain/project-management
+    type: relates_to
+    props:
+      role: "takes part in the walks as a peer team"
+  - from: bss:capability/kaizen-and-gemba-walk-organization
+    to: tech:subdomain/project-management
+    type: relates_to
+    props:
+      role: "takes part in the walks as a peer team"
+  - from: bss:capability/kaizen-and-gemba-walk-organization
+    to: bss:subdomain/project-management
+    type: relates_to
+    props:
+      role: "takes part in the walks as a peer team"
+  - from: bss:capability/kaizen-and-gemba-walk-organization
+    to: bss:subdomain/service-catalog-service-levels
+    type: relates_to
+    props:
+      role: "publishes the walks so teams know how to join or ask for one"
