@@ -316,7 +316,7 @@ Autonomy operates within a common financial and legal framework.
 
 ## Profit participation and compensation
 
-Product Teams receive an agreed percentage of the net subscription profits of their product, supplementing their normal operating budget. They may allocate this fund to supplemental marketing materials, team bonuses or research and development. Roles have published pay scales. Membership in a Product Team is required to participate in defining its bonus structure.
+Product Teams receive an agreed percentage of the net subscription profits of their product, supplementing their normal operating budget. They may allocate this fund to supplemental marketing materials, team bonuses or research and development. Roles have published pay rates. Membership in a Product Team is required to participate in defining its bonus structure.
 
 The handwritten model allocates a percentage of total company profits to each Transverse Team. This aligns their incentives with the company as a whole rather than a single product. Base salary, team profit participation and shareholder equity are distinct.
 
@@ -325,6 +325,7 @@ The handwritten model allocates a percentage of total company profits to each Tr
 | Product Team             | X% of its net subscription profits: marketing, bonuses or R&D.             |
 | Business Support Team    | Agreed percentage of total profits; transverse enablement.                 |
 | Technical Team           | Agreed percentage of total profits; experimentation and shared capability. |
+| Management Team          | Share of total profits; any use the team decides, with board approval.     |
 | Corporate retained funds | Proposed: fund corporate obligations, reserves and new-product incubation. |
 
 Proposed: transparent product-level accounting with consistent cost allocation, payout timing and rules preventing double counting. Define distributable profit, treatment of losses, reserves, shared expenses, and funding for pre-profit products before setting percentages.
