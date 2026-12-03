@@ -22,7 +22,7 @@ ontologies/
   _schemas/                 knowledge-graph format (README) and JSON Schema
   _templates/               domain-model.md, catalog-entry.md
   <team>/                   management | business-support | technical | product-team
-    README.md               team scope; responsibilities table still from the poster
+    README.md               team scope; domains, subdomains and domain agents from the domain map
     domain-models/
       domain-map.md         domains, subdomains, scope decisions, decisions from review
       context-map.md        subdomain links, coupling, external parties, other teams
@@ -112,7 +112,7 @@ python3 scripts/validate_graphs.py         # needs PyYAML; uses jsonschema if in
 python3 scripts/generate_agents.py --check # domain agents match the domain maps
 ```
 
-The first checks the schema, id prefixes, duplicate ids and edges to missing nodes; run it before every commit that touches a graph. The second fails if a domain map changed without regenerating the agents.
+The first checks the schema, id prefixes, duplicate ids and edges to missing nodes; run it before every commit that touches a graph. The second fails if a domain map changed without regenerating the agents. Both run in CI on every pull request and on pushes to `main` (`.github/workflows/checks.yml`).
 
 ## Working agreements
 
@@ -123,7 +123,7 @@ The first checks the schema, id prefixes, duplicate ids and edges to missing nod
 
 ## Known gaps
 
-- The knowledge graphs and the team READMEs' responsibility tables still reflect the original poster, not the agreed domain maps.
+- The knowledge graphs still reflect the original poster, not the agreed domain maps.
 - The operating model (Rev 7) still shows the earlier poster as Figure 1, and its text predates the domain maps.
 - `product-team/` is generic: it describes how every Product Team runs. No product's own ontology exists yet; Workshop (for Positivity) is the expected first one, and it lives with the product, not here.
 - The knowledge catalogs are nearly empty, and the limits for pricing, outside buying and delegated signature are not yet defined.

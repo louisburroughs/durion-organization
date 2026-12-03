@@ -1,20 +1,33 @@
 # Business Support Team ontology
 
-**Business Support Team** (Shared Services). Knowledge-graph prefix: `bss`.
+**Business Support Team.** A back office that Product Teams use as customers. Knowledge-graph prefix: `bss`.
+
+Business Support provides advice and services. It enables rather than gates: "If a path is blocked, help find a viable path forward. Do not simply say no." It is funded by an agreed percentage of total company profits, so teams are not charged.
 
 ## Responsibilities
 
-> **Scope under revision.** The table below comes from the poster. The draft [domain map](domain-models/domain-map.md) restructures it: marketing and business analytics become methods and training only (teams produce their own), finance becomes advice only (the Management Team handles finance transactions), and service management and coaching & mediation are added. The graph nodes will be updated once the domain map is agreed.
+24 subdomains in eight domains, from the [domain map](domain-models/domain-map.md). The domain map says what each subdomain is responsible for, and the [context map](domain-models/context-map.md) shows how they connect. Each domain has a domain agent (see [`.claude/README.md`](../../.claude/README.md)).
 
-| Area | Graph node |
-| --- | --- |
-| Finance, accounting & operations | `bss:capability/finance-accounting-and-operations` |
-| People & talent enablement | `bss:capability/people-and-talent-enablement` |
-| Legal, privacy & contracts | `bss:capability/legal-privacy-and-contracts` |
-| Data management & security | `bss:capability/data-management-and-security` |
-| Procurement & vendor relations | `bss:capability/procurement-and-vendor-relations` |
-| Marketing services & brand | `bss:capability/marketing-services-and-brand` |
-| Business analytics & reporting | `bss:capability/business-analytics-and-reporting` |
+| Domain | Subdomains | Domain agent |
+| --- | --- | --- |
+| **Service Management** | Service catalog & service levels, Service usage & demand reporting | `bss-service-management` |
+| **Financial Advisory** | Product economics & profit participation, Pricing, budgeting & expense advisory | `bss-financial-advisory` |
+| **Legal** | Contract support, Regulatory & compliance advisory, Intellectual property support | `bss-legal` |
+| **Coaching & Mediation** | Team & individual coaching, Mediation & conflict resolution, Consensus facilitation & escalation support, TMLU facilitation | `bss-coaching-mediation` |
+| **People Enablement** | People-practice training & materials, Candidate screening support, Recruiting partner sourcing | `bss-people-enablement` |
+| **Marketing & Analytics Enablement** | Marketing methods & training, Business analytics methods & training | `bss-marketing-analytics-enablement` |
+| **Procurement & Vendors** | Sourcing & purchasing, Vendor management | `bss-procurement-vendors` |
+| **Data Management & Security** | Data governance & stewardship, Privacy & data protection, Records management & retention, Security policy & risk, Security operations & incident response, Identity & access management | `bss-data-management-security` |
+
+What moved since the original poster, each recorded in the [domain map](domain-models/domain-map.md):
+
+- **Finance** is advice only. The Management Team handles finance transactions: revenue collection, accounting, payables and tax.
+- **Marketing and business analytics** are methods and training only. Each team produces its own.
+- **People enablement** is training, materials, preliminary screening and finding recruiting partners. Payroll and benefits belong to the Management Team; hiring decisions stay with the Product Teams and the Management Team.
+- **Service Management** and **Coaching & Mediation** were added.
+- **Data Management & Security** took over the Technical Team's "Security, identity & compliance".
+
+The domain map is a draft until the Management Team agrees it. Until then the [knowledge graph](knowledge-graph/graph.yaml) keeps the seven capability nodes from the original poster; replacing them with these domains and subdomains is a separate, deliberate step.
 
 ## Layout
 

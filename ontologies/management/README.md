@@ -1,19 +1,24 @@
 # Management Team ontology
 
-**Management Team** (Corporate). Knowledge-graph prefix: `mgmt`.
+**Management Team.** Reserved authority, not line management. Knowledge-graph prefix: `mgmt`.
+
+The Management Team holds the decisions that are reserved for the company as a whole: strategy, governance, the product portfolio, capital, finance transactions, investors, risk and compliance, standards approval, and payroll and benefits. It also owns this repository (Governance).
 
 ## Responsibilities
 
-| Area | Graph node |
-| --- | --- |
-| Strategy & governance | `mgmt:capability/strategy-and-governance` |
-| Investor relations | `mgmt:capability/investor-relations` |
-| Portfolio & capital planning | `mgmt:capability/portfolio-and-capital-planning` |
-| Enterprise risk & compliance | `mgmt:capability/enterprise-risk-and-compliance` |
-| Talent & organizational health | `mgmt:capability/talent-and-organizational-health` |
-| Standards & shared services | `mgmt:capability/standards-and-shared-services` |
+18 subdomains in five domains, from the [domain map](domain-models/domain-map.md). The domain map says what each subdomain is responsible for, and the [context map](domain-models/context-map.md) shows how they connect. Each domain has a domain agent (see [`.claude/README.md`](../../.claude/README.md)).
+
+| Domain | Subdomains | Domain agent |
+| --- | --- | --- |
+| **Human Resources** | Talent acquisition, Talent retention, Organizational well-being, Payroll & benefits | `mgmt-human-resources` |
+| **Strategy & Governance** | Strategy, Governance, Product portfolio management | `mgmt-strategy-governance` |
+| **Risk & Compliance** | Enterprise risk, Compliance | `mgmt-risk-compliance` |
+| **Finance & Investor Relations** | Capital planning, New investor relations, Existing investor relations, Revenue collection & billing operations, Accounting & financial reporting, Payables, Tax & statutory filings | `mgmt-finance-investor-relations` |
+| **Shared Operations** | Standards, Shared services management | `mgmt-shared-operations` |
 
 > In certain circumstances, the Management Team will take actions to maintain each Team’s autonomy and performance.
+
+The domain map is a draft until the Management Team agrees it. Until then the [knowledge graph](knowledge-graph/graph.yaml) keeps the six capability nodes from the original poster; replacing them with these domains and subdomains is a separate, deliberate step.
 
 ## Layout
 

@@ -14,9 +14,9 @@ The ontologies of Durion Support Services, one per team. Each team ontology has 
 
 | Team | Folder | Graph prefix |
 | --- | --- | --- |
-| Management Team (Corporate) | [`management/`](management/) | `mgmt` |
-| Business Support Team (Shared Services) | [`business-support/`](business-support/) | `bss` |
-| Technical Team (Platform & Product Engineering) | [`technical/`](technical/) | `tech` |
+| Management Team (reserved authority, not line management) | [`management/`](management/) | `mgmt` |
+| Business Support Team (back office: Product Teams are customers) | [`business-support/`](business-support/) | `bss` |
+| Technical Team (lab and talent pipeline: runs nothing in production) | [`technical/`](technical/) | `tech` |
 | Product Team (generic: how every Product Team runs) | [`product-team/`](product-team/) | `pt` |
 
 ## How the layers relate
