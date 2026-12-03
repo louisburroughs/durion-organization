@@ -42,6 +42,8 @@ edges:
 | `uses` | Depends on a capability, tool or entity |
 | `documented_by` | Evidence or catalog entry for this node |
 
+**Capabilities** are `Capability` nodes with id `<prefix>:capability/<slug>`. Each is `part_of` the one subdomain that owns it, and `relates_to` every other subdomain or domain it spans, in any team, with `props.role` saying what that node contributes or receives. `props.status` is `candidate` until the capability is agreed, and `props.basis` is `map` (it restates the domain map's responsibility text) or `proposal` (a domain agent inferred it). The candidates were proposed by the domain agents in December 2026 for breadth, not depth.
+
 Edges may point at nodes in other teams' graphs by full id. Add a new node or edge type here, and to [`knowledge-graph.schema.json`](knowledge-graph.schema.json), before using it.
 
 Validate every graph with `python3 scripts/validate_graphs.py` (needs PyYAML).

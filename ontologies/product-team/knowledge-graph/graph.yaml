@@ -1,8 +1,10 @@
 # Generated once from domain-models/domain-map.md (December 2026). Ids are stable:
 # when a domain or subdomain is renamed, change its label, never its id.
+# Capability nodes are candidates proposed by the domain agents (props.status: candidate);
+# none is agreed yet. See ../../_schemas/README.md.
 graph: product-team
 prefix: pt
-version: 0.3.0
+version: 0.4.0
 
 nodes:
   - id: pt:team
@@ -127,6 +129,809 @@ nodes:
     type: Subdomain
     label: "Product succession & continuity"
 
+  # Capabilities of Product design & UX
+  - id: pt:capability/user-experience-design
+    type: Capability
+    label: "User experience design"
+    description: "Designing the product's user flows, interactions and interface before they are built."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/product-design-system-upkeep
+    type: Capability
+    label: "Product design system upkeep"
+    description: "Keeping the product's own design system of components, patterns and styles current and consistent."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/usability-testing
+    type: Capability
+    label: "Usability testing"
+    description: "Trying designs and prototypes with users to find usability problems before and after release."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:capability/accessibility-design
+    type: Capability
+    label: "Accessibility design"
+    description: "Designing the interface so that people with disabilities can use the product."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Product engineering
+  - id: pt:capability/feature-implementation
+    type: Capability
+    label: "Feature implementation"
+    description: "Building and coding the product to the approved catalog and contracts."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/automated-testing
+    type: Capability
+    label: "Automated testing"
+    description: "Testing the product against its contracts and catalog rules before release."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/architecture-and-framework-selection
+    type: Capability
+    label: "Architecture and framework selection"
+    description: "Choosing and recording the product's architectures and frameworks within the approved standards."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/secure-coding
+    type: Capability
+    label: "Secure coding"
+    description: "Building the product so that it meets the security policies and approved standards it must accept."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of DevOps
+  - id: pt:capability/release-deployment
+    type: Capability
+    label: "Release deployment"
+    description: "Deploying the product's releases to production."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/delivery-pipeline-operation
+    type: Capability
+    label: "Delivery pipeline operation"
+    description: "Building and running the product's build, test and deployment pipelines."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/production-infrastructure-operation
+    type: Capability
+    label: "Production infrastructure operation"
+    description: "Running the product's production hosting and services, including its cloud and technology providers and access to them."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/billing-integration-operation
+    type: Capability
+    label: "Billing integration operation"
+    description: "Embedding the standard billing service in the product and keeping the integration running."
+    props:
+      status: candidate
+      basis: map
+
+  # Capabilities of SRE
+  - id: pt:capability/reliability-monitoring
+    type: Capability
+    label: "Reliability monitoring"
+    description: "Observing the running product and tracking its reliability against the team's own targets."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/incident-response
+    type: Capability
+    label: "Incident response"
+    description: "Detecting, handling and resolving product incidents, working with security operations where security is involved."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/post-incident-review
+    type: Capability
+    label: "Post-incident review"
+    description: "Reviewing incidents and turning what was learned into fixes for the product."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:capability/sandbox-environment-provisioning
+    type: Capability
+    label: "Sandbox environment provisioning"
+    description: "Providing the team's non-production sandboxes for development and testing."
+    props:
+      status: candidate
+      basis: map
+
+  # Capabilities of Marketing
+  - id: pt:capability/product-positioning
+    type: Capability
+    label: "Product positioning"
+    description: "Defines who the product is for and how it is described, using the approved language of the product ontology."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/marketing-materials-production
+    type: Capability
+    label: "Marketing materials production"
+    description: "Produces the team's own marketing content and collateral for the product."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/campaign-management
+    type: Capability
+    label: "Campaign management"
+    description: "Plans, runs and reviews campaigns through marketing channels and agencies."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/lead-generation
+    type: Capability
+    label: "Lead generation"
+    description: "Turns prospect interest into leads and hands them to sales."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Sales & customer contracts
+  - id: pt:capability/opportunity-management
+    type: Capability
+    label: "Opportunity management"
+    description: "Qualifies leads and works each sales opportunity through to a won or lost outcome."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:capability/customer-terms-negotiation
+    type: Capability
+    label: "Customer terms negotiation"
+    description: "Agrees commercial terms with a customer on the plans and prices the team has set."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/contract-signature-routing
+    type: Capability
+    label: "Contract signature routing"
+    description: "Gets each customer contract signed under delegated authority when within limits, and by the Management Team when above them."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/new-account-handover
+    type: Capability
+    label: "New account handover"
+    description: "Passes a won customer and its agreed terms to customer success to start the relationship."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Pricing & subscriptions
+  - id: pt:capability/price-setting
+    type: Capability
+    label: "Price setting"
+    description: "Sets and revises the product's prices within the Management Team's pricing limits."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/plan-and-subscription-design
+    type: Capability
+    label: "Plan and subscription design"
+    description: "Defines the product's plans and subscription tiers and what each includes."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/billing-service-configuration
+    type: Capability
+    label: "Billing service configuration"
+    description: "Keeps plans and prices correctly set up in the standard billing service embedded in the product."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:capability/revenue-expectation-forecasting
+    type: Capability
+    label: "Revenue expectation forecasting"
+    description: "Turns prices, plans and subscription numbers into revenue expectations for the team budget."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Business analytics
+  - id: pt:capability/usage-analysis
+    type: Capability
+    label: "Usage analysis"
+    description: "Analyzes how customers use the product and reports usage insights for the roadmap."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/customer-analysis
+    type: Capability
+    label: "Customer analysis"
+    description: "Analyzes the customer base, such as segments, acquisition and retention patterns."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/commercial-results-reporting
+    type: Capability
+    label: "Commercial results reporting"
+    description: "Reports the product's commercial results to the team for its collective decisions."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/marketing-effectiveness-analysis
+    type: Capability
+    label: "Marketing effectiveness analysis"
+    description: "Measures which positioning, materials and campaigns work and feeds the insights back to marketing."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Customer support
+  - id: pt:capability/support-request-handling
+    type: Capability
+    label: "Support request handling"
+    description: "Receiving, triaging and answering customer support requests through to a recorded resolution."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/ontology-grounded-answering
+    type: Capability
+    label: "Ontology-grounded answering"
+    description: "Interpreting customer questions and composing answers from the product's approved catalog so that support says what the product actually does."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/incident-intake-and-reporting
+    type: Capability
+    label: "Incident intake and reporting"
+    description: "Recognizing when customer reports point to a product incident, passing it to SRE and keeping affected customers informed."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:capability/support-issue-pattern-capture
+    type: Capability
+    label: "Support issue pattern capture"
+    description: "Recording recurring questions and complaints in a form that feedback and discovery can analyze."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Customer success & accounts
+  - id: pt:capability/account-health-monitoring
+    type: Capability
+    label: "Account health monitoring"
+    description: "Tracking how well each customer account is succeeding with the product and spotting accounts at risk."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:capability/renewal-management
+    type: Capability
+    label: "Renewal management"
+    description: "Preparing and carrying out customer renewals, including the renewal conversation and review with the customer."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/account-expansion
+    type: Capability
+    label: "Account expansion"
+    description: "Identifying and pursuing opportunities for an existing customer to use more of the product."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/customer-account-reviews
+    type: Capability
+    label: "Customer account reviews"
+    description: "Holding regular reviews with customers on the value they are getting and what they need next."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Customer feedback & discovery
+  - id: pt:capability/feedback-collection-and-consolidation
+    type: Capability
+    label: "Feedback collection and consolidation"
+    description: "Gathering questions, complaints and signals from support, accounts and customers into one body of feedback."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/customer-need-synthesis
+    type: Capability
+    label: "Customer need synthesis"
+    description: "Turning consolidated feedback into stated customer needs that the roadmap can act on."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/customer-discovery-research
+    type: Capability
+    label: "Customer discovery research"
+    description: "Actively exploring customer problems through interviews, surveys and observation, beyond what arrives as feedback."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:capability/feedback-loop-closure
+    type: Capability
+    label: "Feedback loop closure"
+    description: "Telling customers what became of the feedback they gave, including what was and was not taken up."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Customer onboarding & education
+  - id: pt:capability/customer-onboarding
+    type: Capability
+    label: "Customer onboarding"
+    description: "Taking a new customer from a signed account to first productive use of the product."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/user-guide-and-help-content-authoring
+    type: Capability
+    label: "User guide and help content authoring"
+    description: "Writing and maintaining user guides and help content from the product's approved catalog."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/customer-training-delivery
+    type: Capability
+    label: "Customer training delivery"
+    description: "Designing and delivering the training customers learn the product from."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/help-content-currency
+    type: Capability
+    label: "Help content currency"
+    description: "Keeping guides, help content and training in step with the catalog and the product as they change."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Domain modeling & context mapping
+  - id: pt:capability/strategic-domain-modeling
+    type: Capability
+    label: "Strategic domain modeling"
+    description: "Model the product's domain and divide it into subdomains, using the Technical Team's ontology methods and coaching."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/bounded-context-mapping
+    type: Capability
+    label: "Bounded context mapping"
+    description: "Define the product's bounded contexts and the relationships and integration patterns between them."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/shared-model-registration
+    type: Capability
+    label: "Shared model registration"
+    description: "Register and govern the models this team originates in the shared semantic model registry, and reuse models registered by others."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:capability/scope-change-modeling
+    type: Capability
+    label: "Scope change modeling"
+    description: "Rework the model first when the roadmap changes scope or a new ontology is proposed."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Knowledge acquisition & practitioner research
+  - id: pt:capability/rag-source-curation
+    type: Capability
+    label: "RAG source curation"
+    description: "Find, license, record and maintain the reference material held as evidence in the product's RAG."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/practitioner-interviews-and-observation
+    type: Capability
+    label: "Practitioner interviews and observation"
+    description: "Run AI-assisted interviews and observation of domain practitioners to capture how the work is really done."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/research-privacy-safeguards
+    type: Capability
+    label: "Research privacy safeguards"
+    description: "Apply the privacy requirements to practitioner research, covering what is collected from practitioners and how it is kept."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/evidence-handoff
+    type: Capability
+    label: "Evidence handoff"
+    description: "Prepare gathered evidence, with its provenance, for the catalog to consider as approved knowledge."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Catalog stewardship & change control
+  - id: pt:capability/meaning-approval
+    type: Capability
+    label: "Meaning approval"
+    description: "Approve the terms, policies, invariants, state models and specifications that become the product's authoritative meaning."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/catalog-change-control
+    type: Capability
+    label: "Catalog change control"
+    description: "Update the catalog before the product's behavior changes, and check the ontology with the validation tooling."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/change-impact-tracing
+    type: Capability
+    label: "Change impact tracing"
+    description: "Trace what a change of meaning affects across contracts, code, help content and positioning."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/approved-knowledge-publishing
+    type: Capability
+    label: "Approved knowledge publishing"
+    description: "Make the approved catalog available as the product's published language for support, marketing and customer education."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Contracts & MCP tool catalog
+  - id: pt:capability/contract-definition
+    type: Capability
+    label: "Contract definition"
+    description: "Write and maintain the capability contracts and cross-domain contracts that make catalog rules enforceable."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/api-documentation
+    type: Capability
+    label: "API documentation"
+    description: "Keep the product's API documentation complete and in step with its contracts."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/permissions-catalog-maintenance
+    type: Capability
+    label: "Permissions catalog maintenance"
+    description: "Maintain `permissions.yaml`, the record of the permissions the product's capabilities require."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/mcp-catalog-generation
+    type: Capability
+    label: "MCP catalog generation"
+    description: "Generate the product's MCP tool catalog from its contracts and permissions, using the Technical Team's generators."
+    props:
+      status: candidate
+      basis: map
+
+  # Capabilities of Consensus decisions & escalation
+  - id: pt:capability/consensus-decision-making
+    type: Capability
+    label: "Consensus decision-making"
+    description: "Reaching the team's collective decisions by consensus, never by voting."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/facilitation-and-mediation-requests
+    type: Capability
+    label: "Facilitation and mediation requests"
+    description: "Asking Business Support to facilitate or mediate when the team cannot reach consensus on its own."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/deadlock-escalation
+    type: Capability
+    label: "Deadlock escalation"
+    description: "Taking an issue that stays unresolved after facilitation and mediation to the Management Team."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/team-decision-record
+    type: Capability
+    label: "Team decision record"
+    description: "Keeping a record of the team's decisions, including those taken within limits set by the Management Team, so members can find and revisit them."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Membership & hiring
+  - id: pt:capability/member-selection-and-hiring
+    type: Capability
+    label: "Member selection and hiring"
+    description: "Selecting and hiring new members within corporate personnel and budget procedures."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/technical-team-member-selection
+    type: Capability
+    label: "Technical Team member selection"
+    description: "Selecting members from those the Technical Team makes available for transfer."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/member-exchange
+    type: Capability
+    label: "Member exchange"
+    description: "Arranging exchanges of members with other teams."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/member-removal-from-team
+    type: Capability
+    label: "Member removal from team"
+    description: "Removing a member from the team by the team's decision, which does not end their employment."
+    props:
+      status: candidate
+      basis: map
+
+  # Capabilities of Responsibilities & TMLUs
+  - id: pt:capability/responsibility-allocation
+    type: Capability
+    label: "Responsibility allocation"
+    description: "Allocating the team's responsibilities among its members and surfacing gaps and overlaps."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/tmlu-negotiation
+    type: Capability
+    label: "TMLU negotiation"
+    description: "Negotiating each member's TMLU with the team, including new members' first commitments."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/tmlu-review
+    type: Capability
+    label: "TMLU review"
+    description: "Reviewing each member's TMLU against what was committed and revising it when responsibilities change."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/tmlu-record-keeping
+    type: Capability
+    label: "TMLU record keeping"
+    description: "Keeping the team's own TMLU records within the team."
+    props:
+      status: candidate
+      basis: map
+
+  # Capabilities of Project management
+  - id: pt:capability/work-planning
+    type: Capability
+    label: "Work planning"
+    description: "Turning roadmap items into planned work for the team."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/commitment-and-capacity-matching
+    type: Capability
+    label: "Commitment and capacity matching"
+    description: "Matching planned work to the responsibilities and commitments members have taken on."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/progress-tracking
+    type: Capability
+    label: "Progress tracking"
+    description: "Tracking the progress of the team's planned work and coordinating it across members."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/trade-off-reporting
+    type: Capability
+    label: "Trade-off reporting"
+    description: "Setting out progress and trade-offs in scope, time and capacity for the team to decide on by consensus."
+    props:
+      status: candidate
+      basis: map
+
+  # Capabilities of Team budget & P&L
+  - id: pt:capability/operating-budget-planning
+    type: Capability
+    label: "Operating budget planning"
+    description: "Drafting and agreeing the team's operating budget for the product, by consensus, with Business Support's budget advice."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/product-p-l-review
+    type: Capability
+    label: "Product P&L review"
+    description: "Reading and interpreting the product's profit and loss from the books the Management Team keeps, so the team can act on it."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/budget-tracking-and-variance
+    type: Capability
+    label: "Budget tracking and variance"
+    description: "Comparing actual spend and revenue with the budget and flagging variances for the team to decide on."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:capability/revenue-and-cost-forecasting
+    type: Capability
+    label: "Revenue and cost forecasting"
+    description: "Projecting the product's revenue and costs for the coming periods from prices, subscriptions and planned spend."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Profit participation allocation
+  - id: pt:capability/profit-share-allocation
+    type: Capability
+    label: "Profit share allocation"
+    description: "Deciding how the team's share of net subscription profits is split between marketing, bonuses and R&D."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/bonus-structure-design
+    type: Capability
+    label: "Bonus structure design"
+    description: "Setting the team's bonus structure within corporate rules and sending the resulting bonus allocations to be paid."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/marketing-fund-allocation
+    type: Capability
+    label: "Marketing fund allocation"
+    description: "Committing part of the profit share to the team's own marketing."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/r-d-fund-allocation
+    type: Capability
+    label: "R&D fund allocation"
+    description: "Committing part of the profit share to research and development for the product."
+    props:
+      status: candidate
+      basis: map
+
+  # Capabilities of Purchasing & outside services
+  - id: pt:capability/product-purchasing
+    type: Capability
+    label: "Product purchasing"
+    description: "Selecting and ordering goods and outside services for the product within the team's buying limits and budget."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/team-vendor-management
+    type: Capability
+    label: "Team vendor management"
+    description: "Managing the team's own vendors and outside service providers, including their performance and renewals."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/purchase-submission-for-payment
+    type: Capability
+    label: "Purchase submission for payment"
+    description: "Confirming what was received and passing the team's purchases to the Management Team's Payables to be paid."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/outside-service-contracting
+    type: Capability
+    label: "Outside service contracting"
+    description: "Agreeing terms with outside service providers, with contract support, and routing anything above the delegated limits for signature."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Product roadmap & improvement
+  - id: pt:capability/roadmap-prioritization
+    type: Capability
+    label: "Roadmap prioritization"
+    description: "Deciding and ordering the improvements to the product within its existing scope, as a collective team decision informed by strategy, feedback and analysis."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/roadmap-item-handoff
+    type: Capability
+    label: "Roadmap item handoff"
+    description: "Turning agreed roadmap items into defined items the team can plan into work."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:capability/scope-change-initiation
+    type: Capability
+    label: "Scope change initiation"
+    description: "Recognising when an improvement changes the product's scope and starting that change with the domain model."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:capability/product-results-reporting
+    type: Capability
+    label: "Product results reporting"
+    description: "Reporting product results to the Management Team and taking in its portfolio decisions, funding and capacity."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Local innovation
+  - id: pt:capability/innovation-capture
+    type: Capability
+    label: "Innovation capture"
+    description: "Noticing and recording innovations discovered in the team while it builds and runs its product."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/innovation-sharing
+    type: Capability
+    label: "Innovation sharing"
+    description: "Handing locally discovered innovations to the Technical Team to generalize and reuse."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/local-innovation-trials
+    type: Capability
+    label: "Local innovation trials"
+    description: "Trying a promising local idea on a small scale to show whether it has value before sharing or proposing it."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:capability/new-product-idea-referral
+    type: Capability
+    label: "New product idea referral"
+    description: "Passing innovations that point beyond the product's existing scope on as new product ideas."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of New product & ontology proposals
+  - id: pt:capability/new-venture-proposal
+    type: Capability
+    label: "New venture proposal"
+    description: "Preparing and submitting a proposal for a new ontology or application for the Management Team to decide whether to authorize."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/proposed-ontology-drafting
+    type: Capability
+    label: "Proposed ontology drafting"
+    description: "Outlining the proposed ontology that a new product would start from."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:capability/opportunity-assessment
+    type: Capability
+    label: "Opportunity assessment"
+    description: "Assembling the case for a new product idea, including who it serves and why it falls outside the existing product's scope."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Product succession & continuity
+  - id: pt:capability/product-continuity-planning
+    type: Capability
+    label: "Product continuity planning"
+    description: "Planning how a successful product stays supported as the team and its members change."
+    props:
+      status: candidate
+      basis: map
+  - id: pt:capability/product-health-assessment
+    type: Capability
+    label: "Product health assessment"
+    description: "Judging from roadmap and product results whether the product and its team remain sustainable."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:capability/succession-case-preparation
+    type: Capability
+    label: "Succession case preparation"
+    description: "Setting out the team's situation and options for the Management Team's decision on splitting the team, recruiting successors or transferring the product."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:capability/product-handover
+    type: Capability
+    label: "Product handover"
+    description: "Passing the product and its knowledge to successors or a receiving team once the Management Team has decided on a transfer."
+    props:
+      status: candidate
+      basis: proposal
+
 edges:
   - from: pt:domain/product-development
     to: pt:team
@@ -230,3 +1035,1119 @@ edges:
   - from: pt:subdomain/product-succession-continuity
     to: pt:domain/product-evolution
     type: part_of
+  - from: pt:capability/user-experience-design
+    to: pt:subdomain/product-design-ux
+    type: part_of
+  - from: pt:capability/user-experience-design
+    to: pt:subdomain/product-engineering
+    type: relates_to
+    props:
+      role: "receives designs to build"
+  - from: pt:capability/user-experience-design
+    to: tech:subdomain/design-systems-ux-practices
+    type: relates_to
+    props:
+      role: "supplies design methods"
+  - from: pt:capability/product-design-system-upkeep
+    to: pt:subdomain/product-design-ux
+    type: part_of
+  - from: pt:capability/product-design-system-upkeep
+    to: tech:subdomain/design-systems-ux-practices
+    type: relates_to
+    props:
+      role: "supplies reusable design systems"
+  - from: pt:capability/usability-testing
+    to: pt:subdomain/product-design-ux
+    type: part_of
+  - from: pt:capability/usability-testing
+    to: pt:subdomain/customer-feedback-discovery
+    type: relates_to
+    props:
+      role: "supplies customer needs and signals"
+  - from: pt:capability/accessibility-design
+    to: pt:subdomain/product-design-ux
+    type: part_of
+  - from: pt:capability/feature-implementation
+    to: pt:subdomain/product-engineering
+    type: part_of
+  - from: pt:capability/feature-implementation
+    to: pt:subdomain/contracts-mcp-tool-catalog
+    type: relates_to
+    props:
+      role: "supplies contracts and MCP catalog"
+  - from: pt:capability/feature-implementation
+    to: pt:subdomain/project-management
+    type: relates_to
+    props:
+      role: "supplies planned work"
+  - from: pt:capability/feature-implementation
+    to: pt:subdomain/product-design-ux
+    type: relates_to
+    props:
+      role: "supplies designs"
+  - from: pt:capability/automated-testing
+    to: pt:subdomain/product-engineering
+    type: part_of
+  - from: pt:capability/automated-testing
+    to: pt:subdomain/contracts-mcp-tool-catalog
+    type: relates_to
+    props:
+      role: "supplies contracts to test against"
+  - from: pt:capability/architecture-and-framework-selection
+    to: pt:subdomain/product-engineering
+    type: part_of
+  - from: pt:capability/architecture-and-framework-selection
+    to: tech:subdomain/reference-architectures-patterns
+    type: relates_to
+    props:
+      role: "supplies reference architectures"
+  - from: pt:capability/architecture-and-framework-selection
+    to: tech:subdomain/technical-standards
+    type: relates_to
+    props:
+      role: "proposes the technical standards"
+  - from: pt:capability/architecture-and-framework-selection
+    to: mgmt:subdomain/standards
+    type: relates_to
+    props:
+      role: "approves the standards"
+  - from: pt:capability/secure-coding
+    to: pt:subdomain/product-engineering
+    type: part_of
+  - from: pt:capability/secure-coding
+    to: bss:subdomain/security-policy-risk
+    type: relates_to
+    props:
+      role: "sets the security policies"
+  - from: pt:capability/release-deployment
+    to: pt:subdomain/devops
+    type: part_of
+  - from: pt:capability/release-deployment
+    to: pt:subdomain/product-engineering
+    type: relates_to
+    props:
+      role: "supplies releases"
+  - from: pt:capability/release-deployment
+    to: mgmt:subdomain/enterprise-risk
+    type: relates_to
+    props:
+      role: "receives delivery risk"
+  - from: pt:capability/delivery-pipeline-operation
+    to: pt:subdomain/devops
+    type: part_of
+  - from: pt:capability/delivery-pipeline-operation
+    to: tech:subdomain/ci-cd-practices-pipeline-tooling
+    type: relates_to
+    props:
+      role: "supplies pipeline tooling and CI checks"
+  - from: pt:capability/production-infrastructure-operation
+    to: pt:subdomain/devops
+    type: part_of
+  - from: pt:capability/production-infrastructure-operation
+    to: bss:subdomain/identity-access-management
+    type: relates_to
+    props:
+      role: "handles access requests"
+  - from: pt:capability/production-infrastructure-operation
+    to: pt:subdomain/sre
+    type: relates_to
+    props:
+      role: "receives operational signals"
+  - from: pt:capability/billing-integration-operation
+    to: pt:subdomain/devops
+    type: part_of
+  - from: pt:capability/billing-integration-operation
+    to: pt:subdomain/pricing-subscriptions
+    type: relates_to
+    props:
+      role: "supplies plans, prices and subscriptions"
+  - from: pt:capability/billing-integration-operation
+    to: tech:subdomain/reusable-frameworks-components
+    type: relates_to
+    props:
+      role: "supplies the standard billing integration"
+  - from: pt:capability/billing-integration-operation
+    to: mgmt:subdomain/revenue-collection-billing-operations
+    type: relates_to
+    props:
+      role: "collects revenue from billing data"
+  - from: pt:capability/reliability-monitoring
+    to: pt:subdomain/sre
+    type: part_of
+  - from: pt:capability/reliability-monitoring
+    to: pt:subdomain/devops
+    type: relates_to
+    props:
+      role: "supplies operational signals"
+  - from: pt:capability/reliability-monitoring
+    to: tech:subdomain/reliability-observability-practices
+    type: relates_to
+    props:
+      role: "supplies observability practices and tooling"
+  - from: pt:capability/incident-response
+    to: pt:subdomain/sre
+    type: part_of
+  - from: pt:capability/incident-response
+    to: bss:subdomain/security-operations-incident-response
+    type: relates_to
+    props:
+      role: "handles security incidents jointly"
+  - from: pt:capability/incident-response
+    to: pt:subdomain/customer-support
+    type: relates_to
+    props:
+      role: "reports incidents from customers"
+  - from: pt:capability/post-incident-review
+    to: pt:subdomain/sre
+    type: part_of
+  - from: pt:capability/post-incident-review
+    to: pt:subdomain/product-engineering
+    type: relates_to
+    props:
+      role: "receives fixes to build"
+  - from: pt:capability/sandbox-environment-provisioning
+    to: pt:subdomain/sre
+    type: part_of
+  - from: pt:capability/sandbox-environment-provisioning
+    to: pt:subdomain/product-engineering
+    type: relates_to
+    props:
+      role: "uses the sandboxes"
+  - from: pt:capability/product-positioning
+    to: pt:subdomain/marketing
+    type: part_of
+  - from: pt:capability/product-positioning
+    to: pt:subdomain/catalog-stewardship-change-control
+    type: relates_to
+    props:
+      role: "supplies the approved catalog that positioning is grounded in"
+  - from: pt:capability/product-positioning
+    to: mgmt:subdomain/brand-corporate-communications
+    type: relates_to
+    props:
+      role: "owns the corporate brand the product brand sits beside"
+  - from: pt:capability/marketing-materials-production
+    to: pt:subdomain/marketing
+    type: part_of
+  - from: pt:capability/marketing-materials-production
+    to: bss:subdomain/marketing-methods-training
+    type: relates_to
+    props:
+      role: "supplies marketing methods and training"
+  - from: pt:capability/campaign-management
+    to: pt:subdomain/marketing
+    type: part_of
+  - from: pt:capability/campaign-management
+    to: pt:subdomain/profit-participation-allocation
+    type: relates_to
+    props:
+      role: "can supply the marketing fund"
+  - from: pt:capability/campaign-management
+    to: pt:subdomain/business-analytics
+    type: relates_to
+    props:
+      role: "supplies insights on what works"
+  - from: pt:capability/lead-generation
+    to: pt:subdomain/marketing
+    type: part_of
+  - from: pt:capability/lead-generation
+    to: pt:subdomain/sales-customer-contracts
+    type: relates_to
+    props:
+      role: "receives the leads"
+  - from: pt:capability/opportunity-management
+    to: pt:subdomain/sales-customer-contracts
+    type: part_of
+  - from: pt:capability/opportunity-management
+    to: pt:subdomain/marketing
+    type: relates_to
+    props:
+      role: "supplies the leads"
+  - from: pt:capability/customer-terms-negotiation
+    to: pt:subdomain/sales-customer-contracts
+    type: part_of
+  - from: pt:capability/customer-terms-negotiation
+    to: pt:subdomain/pricing-subscriptions
+    type: relates_to
+    props:
+      role: "supplies the plans and prices"
+  - from: pt:capability/customer-terms-negotiation
+    to: bss:subdomain/contract-support
+    type: relates_to
+    props:
+      role: "drafts the contracts for deals"
+  - from: pt:capability/contract-signature-routing
+    to: pt:subdomain/sales-customer-contracts
+    type: part_of
+  - from: pt:capability/contract-signature-routing
+    to: pt:subdomain/consensus-decisions-escalation
+    type: relates_to
+    props:
+      role: "carries limits and above-limit signature requests to the Management Team"
+  - from: pt:capability/contract-signature-routing
+    to: mgmt:domain/strategy-governance
+    type: relates_to
+    props:
+      role: "sets the delegated signature limits"
+  - from: pt:capability/new-account-handover
+    to: pt:subdomain/sales-customer-contracts
+    type: part_of
+  - from: pt:capability/new-account-handover
+    to: pt:subdomain/customer-success-accounts
+    type: relates_to
+    props:
+      role: "receives the new account"
+  - from: pt:capability/new-account-handover
+    to: pt:subdomain/customer-onboarding-education
+    type: relates_to
+    props:
+      role: "onboards the new customer"
+  - from: pt:capability/price-setting
+    to: pt:subdomain/pricing-subscriptions
+    type: part_of
+  - from: pt:capability/price-setting
+    to: mgmt:domain/strategy-governance
+    type: relates_to
+    props:
+      role: "sets the pricing limits"
+  - from: pt:capability/price-setting
+    to: bss:subdomain/pricing-budgeting-expense-advisory
+    type: relates_to
+    props:
+      role: "advises on pricing; the team decides"
+  - from: pt:capability/plan-and-subscription-design
+    to: pt:subdomain/pricing-subscriptions
+    type: part_of
+  - from: pt:capability/plan-and-subscription-design
+    to: pt:subdomain/sales-customer-contracts
+    type: relates_to
+    props:
+      role: "sells the plans"
+  - from: pt:capability/billing-service-configuration
+    to: pt:subdomain/pricing-subscriptions
+    type: part_of
+  - from: pt:capability/billing-service-configuration
+    to: pt:subdomain/devops
+    type: relates_to
+    props:
+      role: "runs the embedded billing integration"
+  - from: pt:capability/billing-service-configuration
+    to: mgmt:subdomain/revenue-collection-billing-operations
+    type: relates_to
+    props:
+      role: "receives billing data and collects revenue centrally"
+  - from: pt:capability/revenue-expectation-forecasting
+    to: pt:subdomain/pricing-subscriptions
+    type: part_of
+  - from: pt:capability/revenue-expectation-forecasting
+    to: pt:subdomain/team-budget-pl
+    type: relates_to
+    props:
+      role: "receives the revenue expectations"
+  - from: pt:capability/usage-analysis
+    to: pt:subdomain/business-analytics
+    type: part_of
+  - from: pt:capability/usage-analysis
+    to: pt:subdomain/product-roadmap-improvement
+    type: relates_to
+    props:
+      role: "receives the usage insights"
+  - from: pt:capability/usage-analysis
+    to: bss:subdomain/business-analytics-methods-training
+    type: relates_to
+    props:
+      role: "supplies analytics methods and training"
+  - from: pt:capability/customer-analysis
+    to: pt:subdomain/business-analytics
+    type: part_of
+  - from: pt:capability/customer-analysis
+    to: pt:subdomain/customer-success-accounts
+    type: relates_to
+    props:
+      role: "uses the retention and expansion findings"
+  - from: pt:capability/commercial-results-reporting
+    to: pt:subdomain/business-analytics
+    type: part_of
+  - from: pt:capability/commercial-results-reporting
+    to: pt:subdomain/team-budget-pl
+    type: relates_to
+    props:
+      role: "uses the results alongside the product P&L"
+  - from: pt:capability/marketing-effectiveness-analysis
+    to: pt:subdomain/business-analytics
+    type: part_of
+  - from: pt:capability/marketing-effectiveness-analysis
+    to: pt:subdomain/marketing
+    type: relates_to
+    props:
+      role: "receives the insights"
+  - from: pt:capability/support-request-handling
+    to: pt:subdomain/customer-support
+    type: part_of
+  - from: pt:capability/ontology-grounded-answering
+    to: pt:subdomain/customer-support
+    type: part_of
+  - from: pt:capability/ontology-grounded-answering
+    to: pt:subdomain/catalog-stewardship-change-control
+    type: relates_to
+    props:
+      role: "supplies the approved catalog that answers are grounded in"
+  - from: pt:capability/incident-intake-and-reporting
+    to: pt:subdomain/customer-support
+    type: part_of
+  - from: pt:capability/incident-intake-and-reporting
+    to: pt:subdomain/sre
+    type: relates_to
+    props:
+      role: "receives reported incidents and handles them"
+  - from: pt:capability/support-issue-pattern-capture
+    to: pt:subdomain/customer-support
+    type: part_of
+  - from: pt:capability/support-issue-pattern-capture
+    to: pt:subdomain/customer-feedback-discovery
+    type: relates_to
+    props:
+      role: "receives questions and complaints as raw signals"
+  - from: pt:capability/account-health-monitoring
+    to: pt:subdomain/customer-success-accounts
+    type: part_of
+  - from: pt:capability/account-health-monitoring
+    to: pt:subdomain/business-analytics
+    type: relates_to
+    props:
+      role: "contributes the team's usage and customer analysis"
+  - from: pt:capability/renewal-management
+    to: pt:subdomain/customer-success-accounts
+    type: part_of
+  - from: pt:capability/renewal-management
+    to: pt:subdomain/sales-customer-contracts
+    type: relates_to
+    props:
+      role: "agrees the terms and contract of a renewal"
+  - from: pt:capability/renewal-management
+    to: pt:subdomain/pricing-subscriptions
+    type: relates_to
+    props:
+      role: "supplies the plans and prices a renewal is made on"
+  - from: pt:capability/account-expansion
+    to: pt:subdomain/customer-success-accounts
+    type: part_of
+  - from: pt:capability/account-expansion
+    to: pt:subdomain/sales-customer-contracts
+    type: relates_to
+    props:
+      role: "agrees the terms of an expanded contract"
+  - from: pt:capability/customer-account-reviews
+    to: pt:subdomain/customer-success-accounts
+    type: part_of
+  - from: pt:capability/customer-account-reviews
+    to: pt:subdomain/customer-feedback-discovery
+    type: relates_to
+    props:
+      role: "receives renewal and expansion signals from reviews"
+  - from: pt:capability/feedback-collection-and-consolidation
+    to: pt:subdomain/customer-feedback-discovery
+    type: part_of
+  - from: pt:capability/feedback-collection-and-consolidation
+    to: pt:subdomain/customer-support
+    type: relates_to
+    props:
+      role: "contributes questions and complaints"
+  - from: pt:capability/feedback-collection-and-consolidation
+    to: pt:subdomain/customer-success-accounts
+    type: relates_to
+    props:
+      role: "contributes renewal and expansion signals"
+  - from: pt:capability/customer-need-synthesis
+    to: pt:subdomain/customer-feedback-discovery
+    type: part_of
+  - from: pt:capability/customer-need-synthesis
+    to: pt:subdomain/product-roadmap-improvement
+    type: relates_to
+    props:
+      role: "receives feedback and needs for the roadmap"
+  - from: pt:capability/customer-discovery-research
+    to: pt:subdomain/customer-feedback-discovery
+    type: part_of
+  - from: pt:capability/customer-discovery-research
+    to: pt:subdomain/product-design-ux
+    type: relates_to
+    props:
+      role: "uses discovery findings in product design"
+  - from: pt:capability/feedback-loop-closure
+    to: pt:subdomain/customer-feedback-discovery
+    type: part_of
+  - from: pt:capability/feedback-loop-closure
+    to: pt:subdomain/product-roadmap-improvement
+    type: relates_to
+    props:
+      role: "supplies the roadmap outcome reported back to customers"
+  - from: pt:capability/customer-onboarding
+    to: pt:subdomain/customer-onboarding-education
+    type: part_of
+  - from: pt:capability/customer-onboarding
+    to: pt:subdomain/sales-customer-contracts
+    type: relates_to
+    props:
+      role: "hands over new accounts to be onboarded"
+  - from: pt:capability/customer-onboarding
+    to: pt:subdomain/customer-success-accounts
+    type: relates_to
+    props:
+      role: "takes over the ongoing relationship after onboarding"
+  - from: pt:capability/user-guide-and-help-content-authoring
+    to: pt:subdomain/customer-onboarding-education
+    type: part_of
+  - from: pt:capability/user-guide-and-help-content-authoring
+    to: pt:subdomain/catalog-stewardship-change-control
+    type: relates_to
+    props:
+      role: "supplies the approved knowledge the content is written from"
+  - from: pt:capability/customer-training-delivery
+    to: pt:subdomain/customer-onboarding-education
+    type: part_of
+  - from: pt:capability/help-content-currency
+    to: pt:subdomain/customer-onboarding-education
+    type: part_of
+  - from: pt:capability/help-content-currency
+    to: pt:subdomain/catalog-stewardship-change-control
+    type: relates_to
+    props:
+      role: "signals catalog changes that content must follow"
+  - from: pt:capability/help-content-currency
+    to: pt:subdomain/customer-support
+    type: relates_to
+    props:
+      role: "reports gaps in help content revealed by support questions"
+  - from: pt:capability/strategic-domain-modeling
+    to: pt:subdomain/domain-modeling-context-mapping
+    type: part_of
+  - from: pt:capability/strategic-domain-modeling
+    to: tech:subdomain/ontology-engineering-methods
+    type: relates_to
+    props:
+      role: "supplies ontology methods and coaching"
+  - from: pt:capability/strategic-domain-modeling
+    to: pt:subdomain/catalog-stewardship-change-control
+    type: relates_to
+    props:
+      role: "receives the agreed model for the catalog"
+  - from: pt:capability/bounded-context-mapping
+    to: pt:subdomain/domain-modeling-context-mapping
+    type: part_of
+  - from: pt:capability/shared-model-registration
+    to: pt:subdomain/domain-modeling-context-mapping
+    type: part_of
+  - from: pt:capability/shared-model-registration
+    to: tech:subdomain/shared-semantic-model-registry
+    type: relates_to
+    props:
+      role: "holds the registry; originating team governs its models"
+  - from: pt:capability/scope-change-modeling
+    to: pt:subdomain/domain-modeling-context-mapping
+    type: part_of
+  - from: pt:capability/scope-change-modeling
+    to: pt:subdomain/product-roadmap-improvement
+    type: relates_to
+    props:
+      role: "sends scope changes"
+  - from: pt:capability/scope-change-modeling
+    to: pt:subdomain/new-product-ontology-proposals
+    type: relates_to
+    props:
+      role: "sends the proposed ontology"
+  - from: pt:capability/rag-source-curation
+    to: pt:subdomain/knowledge-acquisition-practitioner-research
+    type: part_of
+  - from: pt:capability/practitioner-interviews-and-observation
+    to: pt:subdomain/knowledge-acquisition-practitioner-research
+    type: part_of
+  - from: pt:capability/practitioner-interviews-and-observation
+    to: tech:subdomain/practitioner-research-methods
+    type: relates_to
+    props:
+      role: "supplies practitioner research methods"
+  - from: pt:capability/practitioner-interviews-and-observation
+    to: tech:subdomain/domain-agent-methods
+    type: relates_to
+    props:
+      role: "supplies domain agent methods"
+  - from: pt:capability/research-privacy-safeguards
+    to: pt:subdomain/knowledge-acquisition-practitioner-research
+    type: part_of
+  - from: pt:capability/research-privacy-safeguards
+    to: bss:subdomain/privacy-data-protection
+    type: relates_to
+    props:
+      role: "sets privacy requirements, helps meet them"
+  - from: pt:capability/evidence-handoff
+    to: pt:subdomain/knowledge-acquisition-practitioner-research
+    type: part_of
+  - from: pt:capability/evidence-handoff
+    to: pt:subdomain/catalog-stewardship-change-control
+    type: relates_to
+    props:
+      role: "receives evidence for approval"
+  - from: pt:capability/meaning-approval
+    to: pt:subdomain/catalog-stewardship-change-control
+    type: part_of
+  - from: pt:capability/meaning-approval
+    to: pt:subdomain/domain-modeling-context-mapping
+    type: relates_to
+    props:
+      role: "supplies the agreed model"
+  - from: pt:capability/meaning-approval
+    to: pt:subdomain/knowledge-acquisition-practitioner-research
+    type: relates_to
+    props:
+      role: "supplies evidence"
+  - from: pt:capability/catalog-change-control
+    to: pt:subdomain/catalog-stewardship-change-control
+    type: part_of
+  - from: pt:capability/catalog-change-control
+    to: pt:subdomain/product-engineering
+    type: relates_to
+    props:
+      role: "changes behavior only after the catalog"
+  - from: pt:capability/catalog-change-control
+    to: tech:subdomain/ontology-quality-validation-tooling
+    type: relates_to
+    props:
+      role: "supplies ontology validation tooling"
+  - from: pt:capability/change-impact-tracing
+    to: pt:subdomain/catalog-stewardship-change-control
+    type: part_of
+  - from: pt:capability/change-impact-tracing
+    to: pt:subdomain/contracts-mcp-tool-catalog
+    type: relates_to
+    props:
+      role: "receives rules to enforce"
+  - from: pt:capability/approved-knowledge-publishing
+    to: pt:subdomain/catalog-stewardship-change-control
+    type: part_of
+  - from: pt:capability/approved-knowledge-publishing
+    to: pt:subdomain/customer-support
+    type: relates_to
+    props:
+      role: "answers from the approved catalog"
+  - from: pt:capability/approved-knowledge-publishing
+    to: pt:subdomain/marketing
+    type: relates_to
+    props:
+      role: "positions the product accurately"
+  - from: pt:capability/approved-knowledge-publishing
+    to: pt:subdomain/customer-onboarding-education
+    type: relates_to
+    props:
+      role: "writes guides from approved knowledge"
+  - from: pt:capability/contract-definition
+    to: pt:subdomain/contracts-mcp-tool-catalog
+    type: part_of
+  - from: pt:capability/contract-definition
+    to: pt:subdomain/catalog-stewardship-change-control
+    type: relates_to
+    props:
+      role: "supplies rules to enforce"
+  - from: pt:capability/contract-definition
+    to: pt:subdomain/product-engineering
+    type: relates_to
+    props:
+      role: "builds code to the contracts"
+  - from: pt:capability/contract-definition
+    to: tech:subdomain/specification-contract-methods
+    type: relates_to
+    props:
+      role: "supplies specification and contract templates"
+  - from: pt:capability/api-documentation
+    to: pt:subdomain/contracts-mcp-tool-catalog
+    type: part_of
+  - from: pt:capability/api-documentation
+    to: tech:subdomain/api-documentation-contract-tooling
+    type: relates_to
+    props:
+      role: "supplies API documentation and contract tooling"
+  - from: pt:capability/api-documentation
+    to: pt:subdomain/product-engineering
+    type: relates_to
+    props:
+      role: "implements the documented API"
+  - from: pt:capability/permissions-catalog-maintenance
+    to: pt:subdomain/contracts-mcp-tool-catalog
+    type: part_of
+  - from: pt:capability/mcp-catalog-generation
+    to: pt:subdomain/contracts-mcp-tool-catalog
+    type: part_of
+  - from: pt:capability/mcp-catalog-generation
+    to: tech:subdomain/mcp-tool-generation
+    type: relates_to
+    props:
+      role: "supplies MCP generators"
+  - from: pt:capability/mcp-catalog-generation
+    to: pt:subdomain/product-engineering
+    type: relates_to
+    props:
+      role: "receives the generated MCP catalog"
+  - from: pt:capability/consensus-decision-making
+    to: pt:subdomain/consensus-decisions-escalation
+    type: part_of
+  - from: pt:capability/consensus-decision-making
+    to: pt:subdomain/product-roadmap-improvement
+    type: relates_to
+    props:
+      role: "receives team decisions on the roadmap"
+  - from: pt:capability/consensus-decision-making
+    to: pt:subdomain/responsibilities-tmlus
+    type: relates_to
+    props:
+      role: "supplies commitments and gaps"
+  - from: pt:capability/consensus-decision-making
+    to: pt:subdomain/project-management
+    type: relates_to
+    props:
+      role: "supplies progress and trade-offs"
+  - from: pt:capability/facilitation-and-mediation-requests
+    to: pt:subdomain/consensus-decisions-escalation
+    type: part_of
+  - from: pt:capability/facilitation-and-mediation-requests
+    to: bss:subdomain/consensus-facilitation-escalation-support
+    type: relates_to
+    props:
+      role: "provides consensus facilitation"
+  - from: pt:capability/facilitation-and-mediation-requests
+    to: bss:subdomain/mediation-conflict-resolution
+    type: relates_to
+    props:
+      role: "provides mediation"
+  - from: pt:capability/deadlock-escalation
+    to: pt:subdomain/consensus-decisions-escalation
+    type: part_of
+  - from: pt:capability/deadlock-escalation
+    to: mgmt:subdomain/governance
+    type: relates_to
+    props:
+      role: "receives and resolves escalations"
+  - from: pt:capability/deadlock-escalation
+    to: bss:subdomain/consensus-facilitation-escalation-support
+    type: relates_to
+    props:
+      role: "supports the escalation"
+  - from: pt:capability/team-decision-record
+    to: pt:subdomain/consensus-decisions-escalation
+    type: part_of
+  - from: pt:capability/member-selection-and-hiring
+    to: pt:subdomain/membership-hiring
+    type: part_of
+  - from: pt:capability/member-selection-and-hiring
+    to: mgmt:subdomain/talent-acquisition
+    type: relates_to
+    props:
+      role: "sets hiring procedures, receives hires"
+  - from: pt:capability/member-selection-and-hiring
+    to: bss:subdomain/candidate-screening-support
+    type: relates_to
+    props:
+      role: "supplies screened candidates"
+  - from: pt:capability/member-selection-and-hiring
+    to: pt:subdomain/team-budget-pl
+    type: relates_to
+    props:
+      role: "budget the hire must fit"
+  - from: pt:capability/technical-team-member-selection
+    to: pt:subdomain/membership-hiring
+    type: part_of
+  - from: pt:capability/technical-team-member-selection
+    to: tech:subdomain/advancement-transfer-pathways
+    type: relates_to
+    props:
+      role: "supplies members available for selection"
+  - from: pt:capability/member-exchange
+    to: pt:subdomain/membership-hiring
+    type: part_of
+  - from: pt:capability/member-removal-from-team
+    to: pt:subdomain/membership-hiring
+    type: part_of
+  - from: pt:capability/member-removal-from-team
+    to: pt:subdomain/consensus-decisions-escalation
+    type: relates_to
+    props:
+      role: "makes the removal decision"
+  - from: pt:capability/member-removal-from-team
+    to: mgmt:subdomain/employment-separation
+    type: relates_to
+    props:
+      role: "holds the reserved decision on ending employment"
+  - from: pt:capability/responsibility-allocation
+    to: pt:subdomain/responsibilities-tmlus
+    type: part_of
+  - from: pt:capability/responsibility-allocation
+    to: pt:subdomain/consensus-decisions-escalation
+    type: relates_to
+    props:
+      role: "receives commitments and gaps"
+  - from: pt:capability/responsibility-allocation
+    to: pt:subdomain/project-management
+    type: relates_to
+    props:
+      role: "receives who does what"
+  - from: pt:capability/tmlu-negotiation
+    to: pt:subdomain/responsibilities-tmlus
+    type: part_of
+  - from: pt:capability/tmlu-negotiation
+    to: bss:subdomain/tmlu-facilitation
+    type: relates_to
+    props:
+      role: "facilitates negotiation"
+  - from: pt:capability/tmlu-negotiation
+    to: pt:subdomain/membership-hiring
+    type: relates_to
+    props:
+      role: "supplies new members"
+  - from: pt:capability/tmlu-negotiation
+    to: pt:subdomain/profit-participation-allocation
+    type: relates_to
+    props:
+      role: "supplies the bonus structure"
+  - from: pt:capability/tmlu-review
+    to: pt:subdomain/responsibilities-tmlus
+    type: part_of
+  - from: pt:capability/tmlu-review
+    to: bss:subdomain/tmlu-facilitation
+    type: relates_to
+    props:
+      role: "facilitates reviews"
+  - from: pt:capability/tmlu-review
+    to: bss:subdomain/team-individual-coaching
+    type: relates_to
+    props:
+      role: "provides coaching"
+  - from: pt:capability/tmlu-record-keeping
+    to: pt:subdomain/responsibilities-tmlus
+    type: part_of
+  - from: pt:capability/work-planning
+    to: pt:subdomain/project-management
+    type: part_of
+  - from: pt:capability/work-planning
+    to: pt:subdomain/product-roadmap-improvement
+    type: relates_to
+    props:
+      role: "supplies roadmap items"
+  - from: pt:capability/work-planning
+    to: pt:subdomain/product-engineering
+    type: relates_to
+    props:
+      role: "receives planned work"
+  - from: pt:capability/commitment-and-capacity-matching
+    to: pt:subdomain/project-management
+    type: part_of
+  - from: pt:capability/commitment-and-capacity-matching
+    to: pt:subdomain/responsibilities-tmlus
+    type: relates_to
+    props:
+      role: "supplies who does what"
+  - from: pt:capability/progress-tracking
+    to: pt:subdomain/project-management
+    type: part_of
+  - from: pt:capability/trade-off-reporting
+    to: pt:subdomain/project-management
+    type: part_of
+  - from: pt:capability/trade-off-reporting
+    to: pt:subdomain/consensus-decisions-escalation
+    type: relates_to
+    props:
+      role: "receives progress and trade-offs"
+  - from: pt:capability/operating-budget-planning
+    to: pt:subdomain/team-budget-pl
+    type: part_of
+  - from: pt:capability/operating-budget-planning
+    to: bss:subdomain/pricing-budgeting-expense-advisory
+    type: relates_to
+    props:
+      role: "gives pricing, expense, budget and funding advice"
+  - from: pt:capability/operating-budget-planning
+    to: pt:subdomain/pricing-subscriptions
+    type: relates_to
+    props:
+      role: "supplies revenue expectations from prices and plans"
+  - from: pt:capability/operating-budget-planning
+    to: pt:subdomain/consensus-decisions-escalation
+    type: relates_to
+    props:
+      role: "the team agrees the budget by consensus"
+  - from: pt:capability/product-p-l-review
+    to: pt:subdomain/team-budget-pl
+    type: part_of
+  - from: pt:capability/product-p-l-review
+    to: mgmt:subdomain/accounting-financial-reporting
+    type: relates_to
+    props:
+      role: "keeps the books the P&L is drawn from"
+  - from: pt:capability/product-p-l-review
+    to: bss:subdomain/product-economics-profit-participation
+    type: relates_to
+    props:
+      role: "explains the team P&L and product economics"
+  - from: pt:capability/budget-tracking-and-variance
+    to: pt:subdomain/team-budget-pl
+    type: part_of
+  - from: pt:capability/budget-tracking-and-variance
+    to: pt:subdomain/purchasing-outside-services
+    type: relates_to
+    props:
+      role: "receives the spend-within-budget constraint and reports purchases"
+  - from: pt:capability/budget-tracking-and-variance
+    to: bss:subdomain/service-usage-demand-reporting
+    type: relates_to
+    props:
+      role: "sends usage reports on Business Support services"
+  - from: pt:capability/revenue-and-cost-forecasting
+    to: pt:subdomain/team-budget-pl
+    type: part_of
+  - from: pt:capability/revenue-and-cost-forecasting
+    to: pt:subdomain/pricing-subscriptions
+    type: relates_to
+    props:
+      role: "supplies prices, plans and subscription expectations"
+  - from: pt:capability/revenue-and-cost-forecasting
+    to: pt:subdomain/business-analytics
+    type: relates_to
+    props:
+      role: "supplies usage and customer analysis"
+  - from: pt:capability/revenue-and-cost-forecasting
+    to: bss:subdomain/pricing-budgeting-expense-advisory
+    type: relates_to
+    props:
+      role: "advises on the forecast"
+  - from: pt:capability/profit-share-allocation
+    to: pt:subdomain/profit-participation-allocation
+    type: part_of
+  - from: pt:capability/profit-share-allocation
+    to: bss:subdomain/product-economics-profit-participation
+    type: relates_to
+    props:
+      role: "calculates the profit participation under Management's rules"
+  - from: pt:capability/profit-share-allocation
+    to: pt:subdomain/consensus-decisions-escalation
+    type: relates_to
+    props:
+      role: "the team agrees the allocation by consensus"
+  - from: pt:capability/bonus-structure-design
+    to: pt:subdomain/profit-participation-allocation
+    type: part_of
+  - from: pt:capability/bonus-structure-design
+    to: pt:subdomain/responsibilities-tmlus
+    type: relates_to
+    props:
+      role: "receives the bonus structure alongside members' responsibilities"
+  - from: pt:capability/bonus-structure-design
+    to: mgmt:subdomain/payroll-benefits
+    type: relates_to
+    props:
+      role: "pays out the bonus allocations"
+  - from: pt:capability/bonus-structure-design
+    to: mgmt:subdomain/governance
+    type: relates_to
+    props:
+      role: "sets the corporate rules the structure must stay within"
+  - from: pt:capability/marketing-fund-allocation
+    to: pt:subdomain/profit-participation-allocation
+    type: part_of
+  - from: pt:capability/marketing-fund-allocation
+    to: pt:subdomain/marketing
+    type: relates_to
+    props:
+      role: "receives the marketing fund"
+  - from: pt:capability/r-d-fund-allocation
+    to: pt:subdomain/profit-participation-allocation
+    type: part_of
+  - from: pt:capability/r-d-fund-allocation
+    to: pt:subdomain/product-roadmap-improvement
+    type: relates_to
+    props:
+      role: "receives the R&D fund"
+  - from: pt:capability/product-purchasing
+    to: pt:subdomain/purchasing-outside-services
+    type: part_of
+  - from: pt:capability/product-purchasing
+    to: bss:subdomain/sourcing-purchasing
+    type: relates_to
+    props:
+      role: "gives sourcing and purchasing advice"
+  - from: pt:capability/product-purchasing
+    to: pt:subdomain/team-budget-pl
+    type: relates_to
+    props:
+      role: "sets the budget purchases must stay within"
+  - from: pt:capability/product-purchasing
+    to: mgmt:subdomain/governance
+    type: relates_to
+    props:
+      role: "sets the outside-buying limits"
+  - from: pt:capability/team-vendor-management
+    to: pt:subdomain/purchasing-outside-services
+    type: part_of
+  - from: pt:capability/team-vendor-management
+    to: bss:subdomain/vendor-management
+    type: relates_to
+    props:
+      role: "gives vendor-management advice"
+  - from: pt:capability/purchase-submission-for-payment
+    to: pt:subdomain/purchasing-outside-services
+    type: part_of
+  - from: pt:capability/purchase-submission-for-payment
+    to: mgmt:subdomain/payables
+    type: relates_to
+    props:
+      role: "pays the suppliers"
+  - from: pt:capability/outside-service-contracting
+    to: pt:subdomain/purchasing-outside-services
+    type: part_of
+  - from: pt:capability/outside-service-contracting
+    to: bss:subdomain/contract-support
+    type: relates_to
+    props:
+      role: "supports the vendor contracts"
+  - from: pt:capability/outside-service-contracting
+    to: mgmt:subdomain/governance
+    type: relates_to
+    props:
+      role: "sets delegated signature limits and handles contracts above them"
+  - from: pt:capability/outside-service-contracting
+    to: tech:subdomain/component-sourcing-build-or-buy
+    type: relates_to
+    props:
+      role: "gives the build-or-buy position for technical components"
+  - from: pt:capability/roadmap-prioritization
+    to: pt:subdomain/product-roadmap-improvement
+    type: part_of
+  - from: pt:capability/roadmap-prioritization
+    to: pt:subdomain/consensus-decisions-escalation
+    type: relates_to
+    props:
+      role: "supplies the team's consensus decision"
+  - from: pt:capability/roadmap-prioritization
+    to: pt:subdomain/customer-feedback-discovery
+    type: relates_to
+    props:
+      role: "supplies feedback and needs"
+  - from: pt:capability/roadmap-prioritization
+    to: pt:subdomain/business-analytics
+    type: relates_to
+    props:
+      role: "supplies usage insights"
+  - from: pt:capability/roadmap-prioritization
+    to: mgmt:subdomain/strategy
+    type: relates_to
+    props:
+      role: "supplies strategic themes"
+  - from: pt:capability/roadmap-prioritization
+    to: pt:subdomain/profit-participation-allocation
+    type: relates_to
+    props:
+      role: "supplies the R&D fund"
+  - from: pt:capability/roadmap-item-handoff
+    to: pt:subdomain/product-roadmap-improvement
+    type: part_of
+  - from: pt:capability/roadmap-item-handoff
+    to: pt:subdomain/project-management
+    type: relates_to
+    props:
+      role: "receives roadmap items to plan"
+  - from: pt:capability/scope-change-initiation
+    to: pt:subdomain/product-roadmap-improvement
+    type: part_of
+  - from: pt:capability/scope-change-initiation
+    to: pt:subdomain/domain-modeling-context-mapping
+    type: relates_to
+    props:
+      role: "receives scope changes to model"
+  - from: pt:capability/product-results-reporting
+    to: pt:subdomain/product-roadmap-improvement
+    type: part_of
+  - from: pt:capability/product-results-reporting
+    to: mgmt:subdomain/product-portfolio-management
+    type: relates_to
+    props:
+      role: "receives results, returns portfolio decisions"
+  - from: pt:capability/innovation-capture
+    to: pt:subdomain/local-innovation
+    type: part_of
+  - from: pt:capability/innovation-capture
+    to: pt:subdomain/product-engineering
+    type: relates_to
+    props:
+      role: "supplies discoveries made while building"
+  - from: pt:capability/innovation-sharing
+    to: pt:subdomain/local-innovation
+    type: part_of
+  - from: pt:capability/innovation-sharing
+    to: tech:subdomain/generalization-validation
+    type: relates_to
+    props:
+      role: "receives innovations to generalize"
+  - from: pt:capability/local-innovation-trials
+    to: pt:subdomain/local-innovation
+    type: part_of
+  - from: pt:capability/new-product-idea-referral
+    to: pt:subdomain/local-innovation
+    type: part_of
+  - from: pt:capability/new-product-idea-referral
+    to: pt:subdomain/new-product-ontology-proposals
+    type: relates_to
+    props:
+      role: "receives new product ideas"
+  - from: pt:capability/new-venture-proposal
+    to: pt:subdomain/new-product-ontology-proposals
+    type: part_of
+  - from: pt:capability/new-venture-proposal
+    to: mgmt:subdomain/product-portfolio-management
+    type: relates_to
+    props:
+      role: "receives the proposal, decides on the venture"
+  - from: pt:capability/new-venture-proposal
+    to: pt:subdomain/consensus-decisions-escalation
+    type: relates_to
+    props:
+      role: "supplies the team's consensus to propose"
+  - from: pt:capability/proposed-ontology-drafting
+    to: pt:subdomain/new-product-ontology-proposals
+    type: part_of
+  - from: pt:capability/proposed-ontology-drafting
+    to: pt:subdomain/domain-modeling-context-mapping
+    type: relates_to
+    props:
+      role: "receives and models the proposed ontology"
+  - from: pt:capability/opportunity-assessment
+    to: pt:subdomain/new-product-ontology-proposals
+    type: part_of
+  - from: pt:capability/product-continuity-planning
+    to: pt:subdomain/product-succession-continuity
+    type: part_of
+  - from: pt:capability/product-health-assessment
+    to: pt:subdomain/product-succession-continuity
+    type: part_of
+  - from: pt:capability/product-health-assessment
+    to: pt:subdomain/product-roadmap-improvement
+    type: relates_to
+    props:
+      role: "supplies product health"
+  - from: pt:capability/succession-case-preparation
+    to: pt:subdomain/product-succession-continuity
+    type: part_of
+  - from: pt:capability/succession-case-preparation
+    to: mgmt:subdomain/product-portfolio-management
+    type: relates_to
+    props:
+      role: "receives the case, makes the reserved decision"
+  - from: pt:capability/product-handover
+    to: pt:subdomain/product-succession-continuity
+    type: part_of
+  - from: pt:capability/product-handover
+    to: pt:domain/product-ontology
+    type: relates_to
+    props:
+      role: "holds the product knowledge handed over"
+  - from: pt:capability/product-handover
+    to: pt:subdomain/membership-hiring
+    type: relates_to
+    props:
+      role: "brings in successor members"

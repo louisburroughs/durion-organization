@@ -1,8 +1,10 @@
 # Generated once from domain-models/domain-map.md (December 2026). Ids are stable:
 # when a domain or subdomain is renamed, change its label, never its id.
+# Capability nodes are candidates proposed by the domain agents (props.status: candidate);
+# none is agreed yet. See ../../_schemas/README.md.
 graph: management
 prefix: mgmt
-version: 0.3.0
+version: 0.4.0
 
 nodes:
   - id: mgmt:team
@@ -122,6 +124,795 @@ nodes:
     type: Subdomain
     label: "Team budget"
 
+  # Capabilities of Talent acquisition
+  - id: mgmt:capability/hiring-procedures
+    type: Capability
+    label: "Hiring procedures"
+    description: "Defines and publishes the hiring procedures every team follows when it selects and hires its own members."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/role-and-pay-frameworks
+    type: Capability
+    label: "Role and pay frameworks"
+    description: "Maintains the role definitions and pay frameworks that teams hire within."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/new-hire-intake
+    type: Capability
+    label: "New-hire intake"
+    description: "Takes on the people a team has selected and hands them over as employees."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/technical-team-placement
+    type: Capability
+    label: "Technical Team placement"
+    description: "Places new hires and developing employees in the Technical Team."
+    props:
+      status: candidate
+      basis: map
+
+  # Capabilities of Talent retention
+  - id: mgmt:capability/pay-and-reward-decisions
+    type: Capability
+    label: "Pay and reward decisions"
+    description: "Decides pay and rewards for employees within the published pay scales."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/retention-risk-review
+    type: Capability
+    label: "Retention risk review"
+    description: "Reviews engagement signals to spot where people may leave and what would keep them."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:capability/advancement-outcome-intake
+    type: Capability
+    label: "Advancement outcome intake"
+    description: "Takes the Technical Team's advancement and transfer outcomes into pay and reward decisions."
+    props:
+      status: candidate
+      basis: map
+
+  # Capabilities of Organizational well-being
+  - id: mgmt:capability/benefits-programme-design
+    type: Capability
+    label: "Benefits programme design"
+    description: "Chooses and shapes the benefits programmes offered to employees, with benefits providers."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/well-being-programmes
+    type: Capability
+    label: "Well-being programmes"
+    description: "Runs well-being programmes for a remote workforce."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/engagement-measurement
+    type: Capability
+    label: "Engagement measurement"
+    description: "Gathers engagement signals across the workforce and shares them with retention."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:capability/aggregate-people-risk-reporting
+    type: Capability
+    label: "Aggregate people-risk reporting"
+    description: "Reports aggregate people-risk signals, such as burnout or attrition trends, to enterprise risk without any individual data."
+    props:
+      status: candidate
+      basis: map
+
+  # Capabilities of Payroll & benefits
+  - id: mgmt:capability/payroll-processing
+    type: Capability
+    label: "Payroll processing"
+    description: "Calculates and pays employees' pay each cycle and passes the payroll costs to the books."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/benefits-administration
+    type: Capability
+    label: "Benefits administration"
+    description: "Administers benefit plans and enrolment with the benefits providers."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/bonus-payout
+    type: Capability
+    label: "Bonus payout"
+    description: "Pays the bonuses teams allocate from their profit participation."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/payroll-tax-withholding
+    type: Capability
+    label: "Payroll tax withholding"
+    description: "Withholds and remits payroll taxes under the payroll tax and employment rules Compliance publishes."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Employment & separation
+  - id: mgmt:capability/employment-agreements
+    type: Capability
+    label: "Employment agreements"
+    description: "Prepares, issues and maintains the employment agreements between the corporation and its employees."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/termination-decision
+    type: Capability
+    label: "Termination decision"
+    description: "Makes the decision to terminate employment, which is reserved to the Management Team."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/termination-execution
+    type: Capability
+    label: "Termination execution"
+    description: "Carries out a termination once it has been decided."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/offboarding
+    type: Capability
+    label: "Offboarding"
+    description: "Closes out a departing employee's employment, including pay, benefits and company equipment."
+    props:
+      status: candidate
+      basis: map
+
+  # Capabilities of Strategy
+  - id: mgmt:capability/strategic-theme-setting
+    type: Capability
+    label: "Strategic theme setting"
+    description: "Sets the corporate themes and goals that the product portfolio and capital follow."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/market-intelligence-gathering
+    type: Capability
+    label: "Market intelligence gathering"
+    description: "Collects and interprets market intelligence from industry analysts, associations and key accounts to inform strategy."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:capability/strategic-partnership-planning
+    type: Capability
+    label: "Strategic partnership planning"
+    description: "Forms alliances and joint plans with strategic partners in support of the corporate goals."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:capability/investor-feedback-intake
+    type: Capability
+    label: "Investor feedback intake"
+    description: "Takes investor expectations and feedback into the strategy without letting them bypass the disclosure policy."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Governance
+  - id: mgmt:capability/delegated-limit-setting
+    type: Capability
+    label: "Delegated limit setting"
+    description: "Sets the limits for outside buying, delegated contract signature and team pricing that every team works within."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/above-limit-contract-signature
+    type: Capability
+    label: "Above-limit contract signature"
+    description: "Reviews and signs contracts that exceed a team's delegated signature limit."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/escalated-deadlock-resolution
+    type: Capability
+    label: "Escalated deadlock resolution"
+    description: "Resolves decisions escalated by a team that could not reach consensus."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/tmlu-procedure-stewardship
+    type: Capability
+    label: "TMLU procedure stewardship"
+    description: "Maintains the TMLU procedures and holds the original TMLUs for cases that lead to termination."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/disclosure-policy
+    type: Capability
+    label: "Disclosure policy"
+    description: "Defines what information may leave the company and to whom."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/board-reporting
+    type: Capability
+    label: "Board reporting"
+    description: "Reports to the board of directors and advisors and brings back their oversight and approvals."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/organization-ontology-stewardship
+    type: Capability
+    label: "Organization ontology stewardship"
+    description: "Maintains the operating rules, the proposed constitution and the durion-organization ontology repository with its tooling."
+    props:
+      status: candidate
+      basis: map
+
+  # Capabilities of Product portfolio management
+  - id: mgmt:capability/investment-case-management
+    type: Capability
+    label: "Investment case management"
+    description: "Prepares and maintains the investment case for each product and Product Team as the single message sent to capital planning."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/new-venture-authorization
+    type: Capability
+    label: "New venture authorization"
+    description: "Decides whether a proposed new product or ontology becomes a funded venture with its own Product Team."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/product-succession-and-retirement
+    type: Capability
+    label: "Product succession and retirement"
+    description: "Decides the succession, transfer and retirement of products in the portfolio."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/team-failure-determination
+    type: Capability
+    label: "Team failure determination"
+    description: "Determines, from product results and risk signals, whether a Product Team is failing."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/ip-ownership-and-assignment-approval
+    type: Capability
+    label: "IP ownership and assignment approval"
+    description: "Holds Durion's intellectual property and approves the IP assignments Business Support prepares."
+    props:
+      status: candidate
+      basis: map
+
+  # Capabilities of Brand & corporate communications
+  - id: mgmt:capability/corporate-brand-stewardship
+    type: Capability
+    label: "Corporate brand stewardship"
+    description: "Maintains the Durion Support Services logos, design system and style guide."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/brand-usage-rules
+    type: Capability
+    label: "Brand usage rules"
+    description: "Sets and applies the rules for using the corporate brand, leaving product brands to their Product Teams."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/corporate-communications
+    type: Capability
+    label: "Corporate communications"
+    description: "Produces communications made in the corporation's name to outside audiences."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/internal-corporate-announcements
+    type: Capability
+    label: "Internal corporate announcements"
+    description: "Communicates corporate decisions and news to all teams."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Enterprise risk
+  - id: mgmt:capability/enterprise-risk-register
+    type: Capability
+    label: "Enterprise risk register"
+    description: "Collects the risks every domain and team reports in its own terms and translates them into one enterprise risk taxonomy and register."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/risk-appetite-reporting
+    type: Capability
+    label: "Risk appetite reporting"
+    description: "Reports the corporation's aggregate risk position against the risk appetite that Governance sets and checks."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/insurance-programme-management
+    type: Capability
+    label: "Insurance programme management"
+    description: "Arranges and maintains the corporation's insurance coverage with insurers, including claims and insurers' risk surveys."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/revenue-concentration-monitoring
+    type: Capability
+    label: "Revenue concentration monitoring"
+    description: "Watches the exposure created by dependence on large clients and key accounts and feeds it into the enterprise risk picture."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Compliance
+  - id: mgmt:capability/obligations-register-publication
+    type: Capability
+    label: "Obligations register publication"
+    description: "Identifies the legal and regulatory obligations that bind the corporation and publishes them, with their required controls, once in a stable versioned form for every domain."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/control-testing
+    type: Capability
+    label: "Control testing"
+    description: "Tests whether the controls that meet each obligation work, including testing by external auditors, and reports control status back to enterprise risk."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/regulatory-filings-and-inspections
+    type: Capability
+    label: "Regulatory filings and inspections"
+    description: "Handles the corporation's compliance filings, inspections and notices with regulators and government agencies."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/outbound-disclosure-compliance-check
+    type: Capability
+    label: "Outbound disclosure compliance check"
+    description: "Checks material leaving the company against legal and regulatory obligations as the compliance half of the disclosure gate shared with Governance."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Capital planning
+  - id: mgmt:capability/capital-allocation
+    type: Capability
+    label: "Capital allocation"
+    description: "Allocates capital across the product portfolio and sets the funding envelope for each product and team."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/cash-flow-and-treasury-management
+    type: Capability
+    label: "Cash flow and treasury management"
+    description: "Forecasts and manages the corporation's cash position, tracking the plan against receipts and actuals."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/credit-facility-management
+    type: Capability
+    label: "Credit facility management"
+    description: "Arranges and maintains credit facilities with banks and lenders, including covenant reporting."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/payment-run-planning
+    type: Capability
+    label: "Payment run planning"
+    description: "Schedules and releases payment runs so that payments are made within the cash plan."
+    props:
+      status: candidate
+      basis: map
+
+  # Capabilities of New investor relations
+  - id: mgmt:capability/investor-pitching
+    type: Capability
+    label: "Investor pitching"
+    description: "Prepares and presents the case for investment to prospective investors, sized to the funding needs in the capital plan."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/due-diligence-support
+    type: Capability
+    label: "Due diligence support"
+    description: "Answers prospective investors' due diligence requests with information cleared for release."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/term-sheet-negotiation
+    type: Capability
+    label: "Term sheet negotiation"
+    description: "Negotiates and agrees term sheets with prospective investors."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/offering-filings
+    type: Capability
+    label: "Offering filings"
+    description: "Prepares and submits offering filings to securities regulators and hands committed investors over to existing investor relations."
+    props:
+      status: candidate
+      basis: map
+
+  # Capabilities of Existing investor relations
+  - id: mgmt:capability/investor-reporting
+    type: Capability
+    label: "Investor reporting"
+    description: "Reports to investors and shareholders on use of capital, portfolio progress and financial statements under the disclosure policy."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/shareholder-vote-administration
+    type: Capability
+    label: "Shareholder vote administration"
+    description: "Organizes shareholder and investor votes and records their outcomes."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/investor-feedback-handling
+    type: Capability
+    label: "Investor feedback handling"
+    description: "Gathers investor and shareholder feedback and passes it on to inform strategy."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/periodic-regulatory-disclosure
+    type: Capability
+    label: "Periodic regulatory disclosure"
+    description: "Prepares the periodic disclosures made to securities regulators about the company and its investors."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Revenue collection & billing operations
+  - id: mgmt:capability/billing-operations
+    type: Capability
+    label: "Billing operations"
+    description: "Runs invoicing and payment collection for every product through the one standard billing service."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/central-revenue-collection
+    type: Capability
+    label: "Central revenue collection"
+    description: "Collects all product revenue centrally and attributes it to the team that earned it."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/overdue-payment-follow-up
+    type: Capability
+    label: "Overdue payment follow-up"
+    description: "Follows up unpaid and failed customer payments until they are collected or resolved."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:capability/billing-provider-management
+    type: Capability
+    label: "Billing provider management"
+    description: "Manages the working relationship with the billing service provider, including its handling of card payments and sales tax."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Accounting & financial reporting
+  - id: mgmt:capability/team-and-consolidated-bookkeeping
+    type: Capability
+    label: "Team and consolidated bookkeeping"
+    description: "Keeps the books for each team and for the corporation as a whole, recording revenue, payments and payroll costs."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/period-close
+    type: Capability
+    label: "Period close"
+    description: "Closes the books each period so that actuals are final for planning and reporting."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/financial-statement-preparation
+    type: Capability
+    label: "Financial statement preparation"
+    description: "Produces the company's financial statements and supports their audit by external auditors."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/profit-participation-rule-setting
+    type: Capability
+    label: "Profit participation rule-setting"
+    description: "Defines and maintains the profit participation rules that Business Support applies when it calculates each team's share."
+    props:
+      status: candidate
+      basis: map
+
+  # Capabilities of Payables
+  - id: mgmt:capability/supplier-invoice-processing
+    type: Capability
+    label: "Supplier invoice processing"
+    description: "Receives supplier invoices and matches them to the purchases they belong to before payment."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:capability/supplier-payment
+    type: Capability
+    label: "Supplier payment"
+    description: "Pays suppliers for the corporation's own purchases within the scheduled payment runs and records every payment."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/team-purchase-payment
+    type: Capability
+    label: "Team purchase payment"
+    description: "Pays suppliers for the purchases Product Teams have made within their limits."
+    props:
+      status: candidate
+      basis: map
+
+  # Capabilities of Tax & statutory filings
+  - id: mgmt:capability/tax-return-preparation
+    type: Capability
+    label: "Tax return preparation"
+    description: "Prepares and files the corporation's tax returns from the books."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/statutory-financial-filing
+    type: Capability
+    label: "Statutory financial filing"
+    description: "Prepares and submits the statutory financial filings the corporation must make."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/tax-assessment-handling
+    type: Capability
+    label: "Tax assessment handling"
+    description: "Responds to assessments and enquiries from tax authorities."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:capability/sales-tax-oversight
+    type: Capability
+    label: "Sales tax oversight"
+    description: "Checks that the sales tax the billing provider handles is reflected correctly in the corporation's tax position."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Standards
+  - id: mgmt:capability/technical-standards-approval
+    type: Capability
+    label: "Technical standards approval"
+    description: "Reviewing and approving the technical standards the Technical Team proposes, so that only approved standards bind teams."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/regulatory-requirements-translation
+    type: Capability
+    label: "Regulatory requirements translation"
+    description: "Turning the regulatory requirements Compliance publishes into working standards that teams can apply."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/standards-publication-and-versioning
+    type: Capability
+    label: "Standards publication and versioning"
+    description: "Publishing approved standards in one stable, versioned form to the Product Teams, the Technical Team and shared services."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:capability/product-ontology-guideline-approval
+    type: Capability
+    label: "Product-ontology guideline approval"
+    description: "Approving the product-ontology guidelines the Technical Team proposes as standards every product ontology follows."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:capability/certification-and-external-audits
+    type: Capability
+    label: "Certification and external audits"
+    description: "Working with standards and certification bodies on certifications and the audits that maintain them."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Shared services management
+  - id: mgmt:capability/service-agreement-management
+    type: Capability
+    label: "Service agreement management"
+    description: "Agreeing, maintaining and renewing the service agreements with the Business Support and Technical Teams for the services they provide."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/service-performance-review
+    type: Capability
+    label: "Service performance review"
+    description: "Reviewing how the agreed services perform against their agreements, using usage and demand reporting."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:capability/service-standards-alignment
+    type: Capability
+    label: "Service standards alignment"
+    description: "Keeping the service agreements in step with the approved service standards that shared services must meet."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Workplace technology & support
+  - id: mgmt:capability/device-provisioning-and-lifecycle
+    type: Capability
+    label: "Device provisioning and lifecycle"
+    description: "Issuing, maintaining, replacing and recovering the workplace devices of a remote workforce."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/company-software-administration
+    type: Capability
+    label: "Company software administration"
+    description: "Running the company software and services people use for work, within Business Support's security and access policies."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/workplace-user-support
+    type: Capability
+    label: "Workplace user support"
+    description: "Helping the people who use the corporation's devices, software and services when something goes wrong or they need assistance."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/joiner-and-leaver-setup
+    type: Capability
+    label: "Joiner and leaver setup"
+    description: "Equipping new people with devices and software when they join, and recovering devices and closing accounts when they leave."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Procurement
+  - id: mgmt:capability/corporate-purchasing
+    type: Capability
+    label: "Corporate purchasing"
+    description: "Placing the corporation's own orders, for example workplace devices and company software, and passing them on for payment."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/corporate-vendor-management
+    type: Capability
+    label: "Corporate vendor management"
+    description: "Managing the relationship with, and the performance of, the corporation's own vendors."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/vendor-sourcing-and-selection
+    type: Capability
+    label: "Vendor sourcing and selection"
+    description: "Finding, comparing and choosing suppliers for the corporation's needs from quotes and proposals."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:capability/renewal-and-licence-tracking
+    type: Capability
+    label: "Renewal and licence tracking"
+    description: "Tracking the corporation's subscriptions, licences and vendor contract renewals so they are renewed, renegotiated or ended on time."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Consensus decisions & escalation
+  - id: mgmt:capability/consensus-decision-making
+    type: Capability
+    label: "Consensus decision-making"
+    description: "Making the Management Team's own collective decisions by consensus among its members."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/team-decision-recording
+    type: Capability
+    label: "Team decision recording"
+    description: "Keeping a record of the Management Team's own decisions and the reasoning behind them so members and later work can rely on them."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:capability/own-deadlock-handling
+    type: Capability
+    label: "Own-deadlock handling"
+    description: "Recognizing when the Management Team cannot reach consensus and taking the matter to whatever resolution route is eventually decided (the route is an open question in the domain map)."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Membership & hiring
+  - id: mgmt:capability/member-selection
+    type: Capability
+    label: "Member selection"
+    description: "Selecting who joins the Management Team as one of its own members."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/team-hiring-within-procedures
+    type: Capability
+    label: "Team hiring within procedures"
+    description: "Hiring the team's selected members within corporate personnel and budget procedures."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/membership-needs-assessment
+    type: Capability
+    label: "Membership needs assessment"
+    description: "Working out which roles and skills the Management Team lacks before it opens a search for a new member."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Responsibilities & TMLUs
+  - id: mgmt:capability/responsibility-allocation
+    type: Capability
+    label: "Responsibility allocation"
+    description: "Allocating the Management Team's responsibilities among its members."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/member-tmlu-agreement
+    type: Capability
+    label: "Member TMLU agreement"
+    description: "Agreeing and keeping current a TMLU for each Management Team member, if the operating model's proposal that members have TMLUs is ratified."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:capability/responsibility-coverage-review
+    type: Capability
+    label: "Responsibility coverage review"
+    description: "Checking periodically that every Management Team subdomain has a member responsible for it and that no member is overcommitted."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Project management
+  - id: mgmt:capability/team-work-planning
+    type: Capability
+    label: "Team work planning"
+    description: "Planning and coordinating the Management Team's own work."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/commitment-matching
+    type: Capability
+    label: "Commitment matching"
+    description: "Matching planned work to the commitments members have made."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/progress-tracking
+    type: Capability
+    label: "Progress tracking"
+    description: "Tracking progress of the Management Team's own work against its plan."
+    props:
+      status: candidate
+      basis: map
+
+  # Capabilities of Team budget
+  - id: mgmt:capability/operating-budget-planning
+    type: Capability
+    label: "Operating budget planning"
+    description: "Setting the Management Team's own operating budget, which carries no profit share."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/budget-spend-tracking
+    type: Capability
+    label: "Budget spend tracking"
+    description: "Following the Management Team's spending against its operating budget and adjusting plans when it drifts."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:capability/team-spending-decisions
+    type: Capability
+    label: "Team spending decisions"
+    description: "Deciding what the Management Team spends its own operating budget on, as distinct from corporate retained funds, which belong to Capital planning."
+    props:
+      status: candidate
+      basis: proposal
+
 edges:
   - from: mgmt:domain/human-resources
     to: mgmt:team
@@ -222,3 +1013,1053 @@ edges:
   - from: mgmt:subdomain/team-budget
     to: mgmt:domain/team-management
     type: part_of
+  - from: mgmt:capability/hiring-procedures
+    to: mgmt:subdomain/talent-acquisition
+    type: part_of
+  - from: mgmt:capability/hiring-procedures
+    to: pt:subdomain/membership-hiring
+    type: relates_to
+    props:
+      role: "hires within the procedures"
+  - from: mgmt:capability/hiring-procedures
+    to: mgmt:subdomain/compliance
+    type: relates_to
+    props:
+      role: "supplies employment rules"
+  - from: mgmt:capability/hiring-procedures
+    to: bss:domain/people-enablement
+    type: relates_to
+    props:
+      role: "trains and screens within them"
+  - from: mgmt:capability/role-and-pay-frameworks
+    to: mgmt:subdomain/talent-acquisition
+    type: part_of
+  - from: mgmt:capability/role-and-pay-frameworks
+    to: mgmt:subdomain/talent-retention
+    type: relates_to
+    props:
+      role: "decides pay within the scales"
+  - from: mgmt:capability/role-and-pay-frameworks
+    to: bss:domain/people-enablement
+    type: relates_to
+    props:
+      role: "receives the frameworks"
+  - from: mgmt:capability/new-hire-intake
+    to: mgmt:subdomain/talent-acquisition
+    type: part_of
+  - from: mgmt:capability/new-hire-intake
+    to: pt:subdomain/membership-hiring
+    type: relates_to
+    props:
+      role: "supplies the selected hire"
+  - from: mgmt:capability/new-hire-intake
+    to: mgmt:subdomain/employment-separation
+    type: relates_to
+    props:
+      role: "provides the employment agreement"
+  - from: mgmt:capability/new-hire-intake
+    to: mgmt:subdomain/talent-retention
+    type: relates_to
+    props:
+      role: "receives the new-hire handover"
+  - from: mgmt:capability/technical-team-placement
+    to: mgmt:subdomain/talent-acquisition
+    type: part_of
+  - from: mgmt:capability/technical-team-placement
+    to: tech:domain/talent-development
+    type: relates_to
+    props:
+      role: "receives and develops placed people"
+  - from: mgmt:capability/pay-and-reward-decisions
+    to: mgmt:subdomain/talent-retention
+    type: part_of
+  - from: mgmt:capability/pay-and-reward-decisions
+    to: mgmt:subdomain/payroll-benefits
+    type: relates_to
+    props:
+      role: "pays what is decided"
+  - from: mgmt:capability/retention-risk-review
+    to: mgmt:subdomain/talent-retention
+    type: part_of
+  - from: mgmt:capability/retention-risk-review
+    to: mgmt:subdomain/organizational-well-being
+    type: relates_to
+    props:
+      role: "exchanges engagement signals"
+  - from: mgmt:capability/advancement-outcome-intake
+    to: mgmt:subdomain/talent-retention
+    type: part_of
+  - from: mgmt:capability/advancement-outcome-intake
+    to: tech:subdomain/advancement-transfer-pathways
+    type: relates_to
+    props:
+      role: "supplies advancement and transfer outcomes"
+  - from: mgmt:capability/benefits-programme-design
+    to: mgmt:subdomain/organizational-well-being
+    type: part_of
+  - from: mgmt:capability/benefits-programme-design
+    to: mgmt:subdomain/payroll-benefits
+    type: relates_to
+    props:
+      role: "administers the plans"
+  - from: mgmt:capability/well-being-programmes
+    to: mgmt:subdomain/organizational-well-being
+    type: part_of
+  - from: mgmt:capability/engagement-measurement
+    to: mgmt:subdomain/organizational-well-being
+    type: part_of
+  - from: mgmt:capability/engagement-measurement
+    to: mgmt:subdomain/talent-retention
+    type: relates_to
+    props:
+      role: "exchanges engagement signals"
+  - from: mgmt:capability/aggregate-people-risk-reporting
+    to: mgmt:subdomain/organizational-well-being
+    type: part_of
+  - from: mgmt:capability/aggregate-people-risk-reporting
+    to: mgmt:subdomain/enterprise-risk
+    type: relates_to
+    props:
+      role: "receives aggregate people risk"
+  - from: mgmt:capability/payroll-processing
+    to: mgmt:subdomain/payroll-benefits
+    type: part_of
+  - from: mgmt:capability/payroll-processing
+    to: mgmt:subdomain/talent-retention
+    type: relates_to
+    props:
+      role: "supplies pay and reward decisions"
+  - from: mgmt:capability/payroll-processing
+    to: mgmt:subdomain/accounting-financial-reporting
+    type: relates_to
+    props:
+      role: "records payroll costs"
+  - from: mgmt:capability/benefits-administration
+    to: mgmt:subdomain/payroll-benefits
+    type: part_of
+  - from: mgmt:capability/benefits-administration
+    to: mgmt:subdomain/organizational-well-being
+    type: relates_to
+    props:
+      role: "designs the programmes"
+  - from: mgmt:capability/bonus-payout
+    to: mgmt:subdomain/payroll-benefits
+    type: part_of
+  - from: mgmt:capability/bonus-payout
+    to: pt:subdomain/profit-participation-allocation
+    type: relates_to
+    props:
+      role: "supplies bonus allocations"
+  - from: mgmt:capability/bonus-payout
+    to: bss:subdomain/team-budget-profit-share-allocation
+    type: relates_to
+    props:
+      role: "supplies bonus allocations"
+  - from: mgmt:capability/bonus-payout
+    to: tech:subdomain/team-budget-profit-share-allocation
+    type: relates_to
+    props:
+      role: "supplies bonus allocations"
+  - from: mgmt:capability/payroll-tax-withholding
+    to: mgmt:subdomain/payroll-benefits
+    type: part_of
+  - from: mgmt:capability/payroll-tax-withholding
+    to: mgmt:subdomain/compliance
+    type: relates_to
+    props:
+      role: "supplies payroll tax rules"
+  - from: mgmt:capability/employment-agreements
+    to: mgmt:subdomain/employment-separation
+    type: part_of
+  - from: mgmt:capability/employment-agreements
+    to: mgmt:subdomain/talent-acquisition
+    type: relates_to
+    props:
+      role: "supplies the selected hire"
+  - from: mgmt:capability/termination-decision
+    to: mgmt:subdomain/employment-separation
+    type: part_of
+  - from: mgmt:capability/termination-decision
+    to: mgmt:subdomain/governance
+    type: relates_to
+    props:
+      role: "supplies the original TMLU"
+  - from: mgmt:capability/termination-execution
+    to: mgmt:subdomain/employment-separation
+    type: part_of
+  - from: mgmt:capability/termination-execution
+    to: mgmt:subdomain/payroll-benefits
+    type: relates_to
+    props:
+      role: "settles final pay and benefits"
+  - from: mgmt:capability/offboarding
+    to: mgmt:subdomain/employment-separation
+    type: part_of
+  - from: mgmt:capability/offboarding
+    to: mgmt:subdomain/payroll-benefits
+    type: relates_to
+    props:
+      role: "ends pay and benefits"
+  - from: mgmt:capability/offboarding
+    to: mgmt:subdomain/workplace-technology-support
+    type: relates_to
+    props:
+      role: "recovers devices and accounts"
+  - from: mgmt:capability/strategic-theme-setting
+    to: mgmt:subdomain/strategy
+    type: part_of
+  - from: mgmt:capability/strategic-theme-setting
+    to: mgmt:subdomain/governance
+    type: relates_to
+    props:
+      role: "grants decision rights and approvals"
+  - from: mgmt:capability/strategic-theme-setting
+    to: mgmt:subdomain/product-portfolio-management
+    type: relates_to
+    props:
+      role: "receives themes and goals"
+  - from: mgmt:capability/strategic-theme-setting
+    to: mgmt:subdomain/capital-planning
+    type: relates_to
+    props:
+      role: "receives strategic priorities"
+  - from: mgmt:capability/market-intelligence-gathering
+    to: mgmt:subdomain/strategy
+    type: part_of
+  - from: mgmt:capability/market-intelligence-gathering
+    to: bss:subdomain/business-analytics-methods-training
+    type: relates_to
+    props:
+      role: "provides analytics methods and training (placement in Strategy is an open question)"
+  - from: mgmt:capability/strategic-partnership-planning
+    to: mgmt:subdomain/strategy
+    type: part_of
+  - from: mgmt:capability/investor-feedback-intake
+    to: mgmt:subdomain/strategy
+    type: part_of
+  - from: mgmt:capability/investor-feedback-intake
+    to: mgmt:subdomain/existing-investor-relations
+    type: relates_to
+    props:
+      role: "supplies investor feedback"
+  - from: mgmt:capability/delegated-limit-setting
+    to: mgmt:subdomain/governance
+    type: part_of
+  - from: mgmt:capability/delegated-limit-setting
+    to: bss:subdomain/service-catalog-service-levels
+    type: relates_to
+    props:
+      role: "publishes the limits in the service catalog"
+  - from: mgmt:capability/delegated-limit-setting
+    to: bss:subdomain/pricing-budgeting-expense-advisory
+    type: relates_to
+    props:
+      role: "advises teams within the limits"
+  - from: mgmt:capability/delegated-limit-setting
+    to: pt:subdomain/pricing-subscriptions
+    type: relates_to
+    props:
+      role: "sets product prices within the limits"
+  - from: mgmt:capability/delegated-limit-setting
+    to: pt:subdomain/purchasing-outside-services
+    type: relates_to
+    props:
+      role: "buys outside services within the limits"
+  - from: mgmt:capability/above-limit-contract-signature
+    to: mgmt:subdomain/governance
+    type: part_of
+  - from: mgmt:capability/above-limit-contract-signature
+    to: bss:subdomain/contract-support
+    type: relates_to
+    props:
+      role: "prepares and passes contracts for signature"
+  - from: mgmt:capability/above-limit-contract-signature
+    to: pt:subdomain/sales-customer-contracts
+    type: relates_to
+    props:
+      role: "originates customer contracts above the limit"
+  - from: mgmt:capability/escalated-deadlock-resolution
+    to: mgmt:subdomain/governance
+    type: part_of
+  - from: mgmt:capability/escalated-deadlock-resolution
+    to: pt:subdomain/consensus-decisions-escalation
+    type: relates_to
+    props:
+      role: "escalates Product Team deadlocks"
+  - from: mgmt:capability/escalated-deadlock-resolution
+    to: bss:subdomain/consensus-decisions-escalation
+    type: relates_to
+    props:
+      role: "escalates Business Support Team deadlocks"
+  - from: mgmt:capability/escalated-deadlock-resolution
+    to: tech:subdomain/consensus-decisions-escalation
+    type: relates_to
+    props:
+      role: "escalates Technical Team deadlocks"
+  - from: mgmt:capability/escalated-deadlock-resolution
+    to: bss:subdomain/consensus-facilitation-escalation-support
+    type: relates_to
+    props:
+      role: "reports the steps already taken, never coaching or mediation content"
+  - from: mgmt:capability/tmlu-procedure-stewardship
+    to: mgmt:subdomain/governance
+    type: part_of
+  - from: mgmt:capability/tmlu-procedure-stewardship
+    to: bss:subdomain/tmlu-facilitation
+    type: relates_to
+    props:
+      role: "facilitates TMLUs under the procedures"
+  - from: mgmt:capability/tmlu-procedure-stewardship
+    to: mgmt:subdomain/employment-separation
+    type: relates_to
+    props:
+      role: "draws on original TMLUs in termination cases"
+  - from: mgmt:capability/disclosure-policy
+    to: mgmt:subdomain/governance
+    type: part_of
+  - from: mgmt:capability/disclosure-policy
+    to: mgmt:subdomain/existing-investor-relations
+    type: relates_to
+    props:
+      role: "reports to investors under the policy"
+  - from: mgmt:capability/disclosure-policy
+    to: mgmt:subdomain/compliance
+    type: relates_to
+    props:
+      role: "shares the disclosure gate"
+  - from: mgmt:capability/board-reporting
+    to: mgmt:subdomain/governance
+    type: part_of
+  - from: mgmt:capability/board-reporting
+    to: mgmt:subdomain/enterprise-risk
+    type: relates_to
+    props:
+      role: "supplies risk appetite reporting"
+  - from: mgmt:capability/organization-ontology-stewardship
+    to: mgmt:subdomain/governance
+    type: part_of
+  - from: mgmt:capability/organization-ontology-stewardship
+    to: tech:domain/knowledge-engineering
+    type: relates_to
+    props:
+      role: "provides ontology methods and validation tooling"
+  - from: mgmt:capability/organization-ontology-stewardship
+    to: mgmt:subdomain/standards
+    type: relates_to
+    props:
+      role: "approves the product-ontology guidelines held in the repository"
+  - from: mgmt:capability/investment-case-management
+    to: mgmt:subdomain/product-portfolio-management
+    type: part_of
+  - from: mgmt:capability/investment-case-management
+    to: mgmt:subdomain/capital-planning
+    type: relates_to
+    props:
+      role: "receives investment cases and returns funding envelopes"
+  - from: mgmt:capability/investment-case-management
+    to: mgmt:subdomain/strategy
+    type: relates_to
+    props:
+      role: "supplies themes and goals"
+  - from: mgmt:capability/new-venture-authorization
+    to: mgmt:subdomain/product-portfolio-management
+    type: part_of
+  - from: mgmt:capability/new-venture-authorization
+    to: pt:subdomain/new-product-ontology-proposals
+    type: relates_to
+    props:
+      role: "submits proposals and receives decisions"
+  - from: mgmt:capability/new-venture-authorization
+    to: mgmt:subdomain/talent-acquisition
+    type: relates_to
+    props:
+      role: "receives team capacity needs"
+  - from: mgmt:capability/product-succession-and-retirement
+    to: mgmt:subdomain/product-portfolio-management
+    type: part_of
+  - from: mgmt:capability/product-succession-and-retirement
+    to: pt:subdomain/product-succession-continuity
+    type: relates_to
+    props:
+      role: "plans and carries out succession for the product"
+  - from: mgmt:capability/team-failure-determination
+    to: mgmt:subdomain/product-portfolio-management
+    type: part_of
+  - from: mgmt:capability/team-failure-determination
+    to: mgmt:subdomain/enterprise-risk
+    type: relates_to
+    props:
+      role: "receives product and delivery risk"
+  - from: mgmt:capability/ip-ownership-and-assignment-approval
+    to: mgmt:subdomain/product-portfolio-management
+    type: part_of
+  - from: mgmt:capability/ip-ownership-and-assignment-approval
+    to: bss:subdomain/intellectual-property-support
+    type: relates_to
+    props:
+      role: "prepares assignments and registrations"
+  - from: mgmt:capability/corporate-brand-stewardship
+    to: mgmt:subdomain/brand-corporate-communications
+    type: part_of
+  - from: mgmt:capability/corporate-brand-stewardship
+    to: bss:subdomain/marketing-methods-training
+    type: relates_to
+    props:
+      role: "provides marketing methods and training"
+  - from: mgmt:capability/brand-usage-rules
+    to: mgmt:subdomain/brand-corporate-communications
+    type: part_of
+  - from: mgmt:capability/corporate-communications
+    to: mgmt:subdomain/brand-corporate-communications
+    type: part_of
+  - from: mgmt:capability/corporate-communications
+    to: mgmt:subdomain/governance
+    type: relates_to
+    props:
+      role: "sets the disclosure policy communications must pass"
+  - from: mgmt:capability/internal-corporate-announcements
+    to: mgmt:subdomain/brand-corporate-communications
+    type: part_of
+  - from: mgmt:capability/enterprise-risk-register
+    to: mgmt:subdomain/enterprise-risk
+    type: part_of
+  - from: mgmt:capability/enterprise-risk-register
+    to: mgmt:subdomain/organizational-well-being
+    type: relates_to
+    props:
+      role: "sends aggregate people risk, never individual data"
+  - from: mgmt:capability/enterprise-risk-register
+    to: mgmt:subdomain/product-portfolio-management
+    type: relates_to
+    props:
+      role: "sends product and delivery risk"
+  - from: mgmt:capability/enterprise-risk-register
+    to: mgmt:subdomain/capital-planning
+    type: relates_to
+    props:
+      role: "sends financial exposure"
+  - from: mgmt:capability/enterprise-risk-register
+    to: bss:subdomain/security-policy-risk
+    type: relates_to
+    props:
+      role: "sends security risk"
+  - from: mgmt:capability/enterprise-risk-register
+    to: mgmt:subdomain/compliance
+    type: relates_to
+    props:
+      role: "receives obligations arising from risks and returns control status"
+  - from: mgmt:capability/risk-appetite-reporting
+    to: mgmt:subdomain/enterprise-risk
+    type: part_of
+  - from: mgmt:capability/risk-appetite-reporting
+    to: mgmt:subdomain/governance
+    type: relates_to
+    props:
+      role: "sets and checks risk appetite, receives the report"
+  - from: mgmt:capability/insurance-programme-management
+    to: mgmt:subdomain/enterprise-risk
+    type: part_of
+  - from: mgmt:capability/revenue-concentration-monitoring
+    to: mgmt:subdomain/enterprise-risk
+    type: part_of
+  - from: mgmt:capability/obligations-register-publication
+    to: mgmt:subdomain/compliance
+    type: part_of
+  - from: mgmt:capability/obligations-register-publication
+    to: mgmt:subdomain/standards
+    type: relates_to
+    props:
+      role: "turns regulatory requirements into working standards"
+  - from: mgmt:capability/obligations-register-publication
+    to: mgmt:subdomain/talent-acquisition
+    type: relates_to
+    props:
+      role: "receives employment rules"
+  - from: mgmt:capability/obligations-register-publication
+    to: mgmt:subdomain/payroll-benefits
+    type: relates_to
+    props:
+      role: "receives payroll tax and employment rules"
+  - from: mgmt:capability/obligations-register-publication
+    to: mgmt:subdomain/new-investor-relations
+    type: relates_to
+    props:
+      role: "receives securities and offering rules"
+  - from: mgmt:capability/obligations-register-publication
+    to: mgmt:subdomain/tax-statutory-filings
+    type: relates_to
+    props:
+      role: "receives tax rules"
+  - from: mgmt:capability/obligations-register-publication
+    to: bss:subdomain/regulatory-compliance-advisory
+    type: relates_to
+    props:
+      role: "exchanges legal obligations and advises Product Teams on them"
+  - from: mgmt:capability/obligations-register-publication
+    to: bss:subdomain/privacy-data-protection
+    type: relates_to
+    props:
+      role: "exchanges privacy obligations"
+  - from: mgmt:capability/control-testing
+    to: mgmt:subdomain/compliance
+    type: part_of
+  - from: mgmt:capability/control-testing
+    to: mgmt:subdomain/enterprise-risk
+    type: relates_to
+    props:
+      role: "receives control status"
+  - from: mgmt:capability/regulatory-filings-and-inspections
+    to: mgmt:subdomain/compliance
+    type: part_of
+  - from: mgmt:capability/outbound-disclosure-compliance-check
+    to: mgmt:subdomain/compliance
+    type: part_of
+  - from: mgmt:capability/outbound-disclosure-compliance-check
+    to: mgmt:subdomain/governance
+    type: relates_to
+    props:
+      role: "owns the disclosure policy and shares the gate"
+  - from: mgmt:capability/capital-allocation
+    to: mgmt:subdomain/capital-planning
+    type: part_of
+  - from: mgmt:capability/capital-allocation
+    to: mgmt:subdomain/strategy
+    type: relates_to
+    props:
+      role: "provides strategic priorities"
+  - from: mgmt:capability/capital-allocation
+    to: mgmt:subdomain/product-portfolio-management
+    type: relates_to
+    props:
+      role: "provides investment cases, receives funding envelopes"
+  - from: mgmt:capability/cash-flow-and-treasury-management
+    to: mgmt:subdomain/capital-planning
+    type: part_of
+  - from: mgmt:capability/cash-flow-and-treasury-management
+    to: mgmt:subdomain/revenue-collection-billing-operations
+    type: relates_to
+    props:
+      role: "provides cash receipts"
+  - from: mgmt:capability/cash-flow-and-treasury-management
+    to: mgmt:subdomain/accounting-financial-reporting
+    type: relates_to
+    props:
+      role: "provides actuals"
+  - from: mgmt:capability/cash-flow-and-treasury-management
+    to: mgmt:subdomain/enterprise-risk
+    type: relates_to
+    props:
+      role: "receives financial exposure"
+  - from: mgmt:capability/credit-facility-management
+    to: mgmt:subdomain/capital-planning
+    type: part_of
+  - from: mgmt:capability/payment-run-planning
+    to: mgmt:subdomain/capital-planning
+    type: part_of
+  - from: mgmt:capability/payment-run-planning
+    to: mgmt:subdomain/payables
+    type: relates_to
+    props:
+      role: "receives payment runs to execute"
+  - from: mgmt:capability/investor-pitching
+    to: mgmt:subdomain/new-investor-relations
+    type: part_of
+  - from: mgmt:capability/investor-pitching
+    to: mgmt:subdomain/capital-planning
+    type: relates_to
+    props:
+      role: "provides funding needs"
+  - from: mgmt:capability/due-diligence-support
+    to: mgmt:subdomain/new-investor-relations
+    type: part_of
+  - from: mgmt:capability/term-sheet-negotiation
+    to: mgmt:subdomain/new-investor-relations
+    type: part_of
+  - from: mgmt:capability/offering-filings
+    to: mgmt:subdomain/new-investor-relations
+    type: part_of
+  - from: mgmt:capability/offering-filings
+    to: mgmt:subdomain/compliance
+    type: relates_to
+    props:
+      role: "provides securities and offering rules"
+  - from: mgmt:capability/offering-filings
+    to: mgmt:subdomain/existing-investor-relations
+    type: relates_to
+    props:
+      role: "receives investor handover once committed"
+  - from: mgmt:capability/investor-reporting
+    to: mgmt:subdomain/existing-investor-relations
+    type: part_of
+  - from: mgmt:capability/investor-reporting
+    to: mgmt:subdomain/capital-planning
+    type: relates_to
+    props:
+      role: "provides use of capital and returns"
+  - from: mgmt:capability/investor-reporting
+    to: mgmt:subdomain/product-portfolio-management
+    type: relates_to
+    props:
+      role: "provides portfolio progress"
+  - from: mgmt:capability/investor-reporting
+    to: mgmt:subdomain/accounting-financial-reporting
+    type: relates_to
+    props:
+      role: "provides financial statements"
+  - from: mgmt:capability/investor-reporting
+    to: mgmt:subdomain/governance
+    type: relates_to
+    props:
+      role: "provides disclosure policy"
+  - from: mgmt:capability/shareholder-vote-administration
+    to: mgmt:subdomain/existing-investor-relations
+    type: part_of
+  - from: mgmt:capability/investor-feedback-handling
+    to: mgmt:subdomain/existing-investor-relations
+    type: part_of
+  - from: mgmt:capability/investor-feedback-handling
+    to: mgmt:subdomain/strategy
+    type: relates_to
+    props:
+      role: "receives investor feedback"
+  - from: mgmt:capability/periodic-regulatory-disclosure
+    to: mgmt:subdomain/existing-investor-relations
+    type: part_of
+  - from: mgmt:capability/periodic-regulatory-disclosure
+    to: mgmt:subdomain/governance
+    type: relates_to
+    props:
+      role: "provides disclosure policy"
+  - from: mgmt:capability/billing-operations
+    to: mgmt:subdomain/revenue-collection-billing-operations
+    type: part_of
+  - from: mgmt:capability/billing-operations
+    to: tech:subdomain/component-sourcing-build-or-buy
+    type: relates_to
+    props:
+      role: "sources the standard billing service"
+  - from: mgmt:capability/billing-operations
+    to: pt:subdomain/devops
+    type: relates_to
+    props:
+      role: "embeds and runs billing in the product"
+  - from: mgmt:capability/billing-operations
+    to: bss:domain/data-management-security
+    type: relates_to
+    props:
+      role: "sets security and privacy policy for billing data"
+  - from: mgmt:capability/central-revenue-collection
+    to: mgmt:subdomain/revenue-collection-billing-operations
+    type: part_of
+  - from: mgmt:capability/central-revenue-collection
+    to: mgmt:subdomain/accounting-financial-reporting
+    type: relates_to
+    props:
+      role: "receives revenue by team"
+  - from: mgmt:capability/central-revenue-collection
+    to: mgmt:subdomain/capital-planning
+    type: relates_to
+    props:
+      role: "receives cash receipts"
+  - from: mgmt:capability/overdue-payment-follow-up
+    to: mgmt:subdomain/revenue-collection-billing-operations
+    type: part_of
+  - from: mgmt:capability/billing-provider-management
+    to: mgmt:subdomain/revenue-collection-billing-operations
+    type: part_of
+  - from: mgmt:capability/billing-provider-management
+    to: mgmt:subdomain/tax-statutory-filings
+    type: relates_to
+    props:
+      role: "relies on the provider's sales tax handling"
+  - from: mgmt:capability/team-and-consolidated-bookkeeping
+    to: mgmt:subdomain/accounting-financial-reporting
+    type: part_of
+  - from: mgmt:capability/team-and-consolidated-bookkeeping
+    to: mgmt:subdomain/revenue-collection-billing-operations
+    type: relates_to
+    props:
+      role: "provides revenue by team"
+  - from: mgmt:capability/team-and-consolidated-bookkeeping
+    to: mgmt:subdomain/payables
+    type: relates_to
+    props:
+      role: "provides payments"
+  - from: mgmt:capability/team-and-consolidated-bookkeeping
+    to: mgmt:subdomain/payroll-benefits
+    type: relates_to
+    props:
+      role: "provides payroll costs"
+  - from: mgmt:capability/team-and-consolidated-bookkeeping
+    to: bss:subdomain/product-economics-profit-participation
+    type: relates_to
+    props:
+      role: "receives team books and actuals"
+  - from: mgmt:capability/period-close
+    to: mgmt:subdomain/accounting-financial-reporting
+    type: part_of
+  - from: mgmt:capability/period-close
+    to: mgmt:subdomain/capital-planning
+    type: relates_to
+    props:
+      role: "receives actuals"
+  - from: mgmt:capability/financial-statement-preparation
+    to: mgmt:subdomain/accounting-financial-reporting
+    type: part_of
+  - from: mgmt:capability/financial-statement-preparation
+    to: mgmt:subdomain/existing-investor-relations
+    type: relates_to
+    props:
+      role: "receives financial statements"
+  - from: mgmt:capability/financial-statement-preparation
+    to: mgmt:subdomain/tax-statutory-filings
+    type: relates_to
+    props:
+      role: "receives financial records"
+  - from: mgmt:capability/profit-participation-rule-setting
+    to: mgmt:subdomain/accounting-financial-reporting
+    type: part_of
+  - from: mgmt:capability/profit-participation-rule-setting
+    to: bss:subdomain/product-economics-profit-participation
+    type: relates_to
+    props:
+      role: "applies the rules, returns calculated allocations"
+  - from: mgmt:capability/profit-participation-rule-setting
+    to: pt:subdomain/profit-participation-allocation
+    type: relates_to
+    props:
+      role: "allocates the team's resulting share"
+  - from: mgmt:capability/supplier-invoice-processing
+    to: mgmt:subdomain/payables
+    type: part_of
+  - from: mgmt:capability/supplier-invoice-processing
+    to: mgmt:subdomain/procurement
+    type: relates_to
+    props:
+      role: "provides corporate purchases for payment"
+  - from: mgmt:capability/supplier-payment
+    to: mgmt:subdomain/payables
+    type: part_of
+  - from: mgmt:capability/supplier-payment
+    to: mgmt:subdomain/capital-planning
+    type: relates_to
+    props:
+      role: "provides payment runs"
+  - from: mgmt:capability/supplier-payment
+    to: mgmt:subdomain/accounting-financial-reporting
+    type: relates_to
+    props:
+      role: "receives payments for recording"
+  - from: mgmt:capability/team-purchase-payment
+    to: mgmt:subdomain/payables
+    type: part_of
+  - from: mgmt:capability/team-purchase-payment
+    to: pt:subdomain/purchasing-outside-services
+    type: relates_to
+    props:
+      role: "provides team purchases for payment"
+  - from: mgmt:capability/tax-return-preparation
+    to: mgmt:subdomain/tax-statutory-filings
+    type: part_of
+  - from: mgmt:capability/tax-return-preparation
+    to: mgmt:subdomain/accounting-financial-reporting
+    type: relates_to
+    props:
+      role: "provides financial records"
+  - from: mgmt:capability/tax-return-preparation
+    to: mgmt:subdomain/compliance
+    type: relates_to
+    props:
+      role: "provides tax rules"
+  - from: mgmt:capability/statutory-financial-filing
+    to: mgmt:subdomain/tax-statutory-filings
+    type: part_of
+  - from: mgmt:capability/statutory-financial-filing
+    to: mgmt:subdomain/accounting-financial-reporting
+    type: relates_to
+    props:
+      role: "provides financial records"
+  - from: mgmt:capability/tax-assessment-handling
+    to: mgmt:subdomain/tax-statutory-filings
+    type: part_of
+  - from: mgmt:capability/sales-tax-oversight
+    to: mgmt:subdomain/tax-statutory-filings
+    type: part_of
+  - from: mgmt:capability/sales-tax-oversight
+    to: mgmt:subdomain/revenue-collection-billing-operations
+    type: relates_to
+    props:
+      role: "provides the billing provider's sales tax handling"
+  - from: mgmt:capability/technical-standards-approval
+    to: mgmt:subdomain/standards
+    type: part_of
+  - from: mgmt:capability/technical-standards-approval
+    to: tech:subdomain/technical-standards
+    type: relates_to
+    props:
+      role: "proposes the standards for approval"
+  - from: mgmt:capability/technical-standards-approval
+    to: mgmt:subdomain/governance
+    type: relates_to
+    props:
+      role: "grants the approval authority"
+  - from: mgmt:capability/regulatory-requirements-translation
+    to: mgmt:subdomain/standards
+    type: part_of
+  - from: mgmt:capability/regulatory-requirements-translation
+    to: mgmt:subdomain/compliance
+    type: relates_to
+    props:
+      role: "supplies the regulatory requirements"
+  - from: mgmt:capability/standards-publication-and-versioning
+    to: mgmt:subdomain/standards
+    type: part_of
+  - from: mgmt:capability/standards-publication-and-versioning
+    to: pt:domain/product-development
+    type: relates_to
+    props:
+      role: "works within the approved standards"
+  - from: mgmt:capability/standards-publication-and-versioning
+    to: mgmt:subdomain/shared-services-management
+    type: relates_to
+    props:
+      role: "receives service standards"
+  - from: mgmt:capability/product-ontology-guideline-approval
+    to: mgmt:subdomain/standards
+    type: part_of
+  - from: mgmt:capability/product-ontology-guideline-approval
+    to: tech:domain/knowledge-engineering
+    type: relates_to
+    props:
+      role: "proposes the guidelines and methods"
+  - from: mgmt:capability/product-ontology-guideline-approval
+    to: pt:domain/product-ontology
+    type: relates_to
+    props:
+      role: "follows the approved guidelines"
+  - from: mgmt:capability/certification-and-external-audits
+    to: mgmt:subdomain/standards
+    type: part_of
+  - from: mgmt:capability/service-agreement-management
+    to: mgmt:subdomain/shared-services-management
+    type: part_of
+  - from: mgmt:capability/service-agreement-management
+    to: bss:subdomain/service-catalog-service-levels
+    type: relates_to
+    props:
+      role: "offers the service catalog and service levels"
+  - from: mgmt:capability/service-performance-review
+    to: mgmt:subdomain/shared-services-management
+    type: part_of
+  - from: mgmt:capability/service-performance-review
+    to: bss:subdomain/service-usage-demand-reporting
+    type: relates_to
+    props:
+      role: "supplies usage and demand reports"
+  - from: mgmt:capability/service-standards-alignment
+    to: mgmt:subdomain/shared-services-management
+    type: part_of
+  - from: mgmt:capability/service-standards-alignment
+    to: mgmt:subdomain/standards
+    type: relates_to
+    props:
+      role: "supplies the service standards"
+  - from: mgmt:capability/device-provisioning-and-lifecycle
+    to: mgmt:subdomain/workplace-technology-support
+    type: part_of
+  - from: mgmt:capability/device-provisioning-and-lifecycle
+    to: mgmt:subdomain/procurement
+    type: relates_to
+    props:
+      role: "buys the devices"
+  - from: mgmt:capability/company-software-administration
+    to: mgmt:subdomain/workplace-technology-support
+    type: part_of
+  - from: mgmt:capability/company-software-administration
+    to: mgmt:subdomain/procurement
+    type: relates_to
+    props:
+      role: "buys the software and subscriptions"
+  - from: mgmt:capability/company-software-administration
+    to: bss:subdomain/identity-access-management
+    type: relates_to
+    props:
+      role: "sets the access policies it works within"
+  - from: mgmt:capability/company-software-administration
+    to: bss:subdomain/security-policy-risk
+    type: relates_to
+    props:
+      role: "sets the security policies it works within"
+  - from: mgmt:capability/workplace-user-support
+    to: mgmt:subdomain/workplace-technology-support
+    type: part_of
+  - from: mgmt:capability/joiner-and-leaver-setup
+    to: mgmt:subdomain/workplace-technology-support
+    type: part_of
+  - from: mgmt:capability/joiner-and-leaver-setup
+    to: mgmt:subdomain/talent-acquisition
+    type: relates_to
+    props:
+      role: "signals new hires to equip"
+  - from: mgmt:capability/joiner-and-leaver-setup
+    to: mgmt:subdomain/employment-separation
+    type: relates_to
+    props:
+      role: "signals offboarding"
+  - from: mgmt:capability/joiner-and-leaver-setup
+    to: bss:subdomain/identity-access-management
+    type: relates_to
+    props:
+      role: "sets the access policy for granting and removing access"
+  - from: mgmt:capability/corporate-purchasing
+    to: mgmt:subdomain/procurement
+    type: part_of
+  - from: mgmt:capability/corporate-purchasing
+    to: mgmt:subdomain/payables
+    type: relates_to
+    props:
+      role: "pays for the purchases"
+  - from: mgmt:capability/corporate-purchasing
+    to: mgmt:subdomain/workplace-technology-support
+    type: relates_to
+    props:
+      role: "receives the devices and software"
+  - from: mgmt:capability/corporate-vendor-management
+    to: mgmt:subdomain/procurement
+    type: part_of
+  - from: mgmt:capability/corporate-vendor-management
+    to: bss:subdomain/contract-support
+    type: relates_to
+    props:
+      role: "supports the vendor contracts"
+  - from: mgmt:capability/vendor-sourcing-and-selection
+    to: mgmt:subdomain/procurement
+    type: part_of
+  - from: mgmt:capability/renewal-and-licence-tracking
+    to: mgmt:subdomain/procurement
+    type: part_of
+  - from: mgmt:capability/renewal-and-licence-tracking
+    to: mgmt:subdomain/workplace-technology-support
+    type: relates_to
+    props:
+      role: "uses the licences and reports the need"
+  - from: mgmt:capability/consensus-decision-making
+    to: mgmt:subdomain/consensus-decisions-escalation
+    type: part_of
+  - from: mgmt:capability/consensus-decision-making
+    to: bss:subdomain/consensus-facilitation-escalation-support
+    type: relates_to
+    props:
+      role: "facilitates consensus on request"
+  - from: mgmt:capability/team-decision-recording
+    to: mgmt:subdomain/consensus-decisions-escalation
+    type: part_of
+  - from: mgmt:capability/team-decision-recording
+    to: mgmt:subdomain/project-management
+    type: relates_to
+    props:
+      role: "receives decisions as work to plan"
+  - from: mgmt:capability/own-deadlock-handling
+    to: mgmt:subdomain/consensus-decisions-escalation
+    type: part_of
+  - from: mgmt:capability/own-deadlock-handling
+    to: mgmt:subdomain/governance
+    type: relates_to
+    props:
+      role: "owns the operating rules a resolution route would sit in"
+  - from: mgmt:capability/own-deadlock-handling
+    to: bss:subdomain/consensus-facilitation-escalation-support
+    type: relates_to
+    props:
+      role: "supports the steps taken before escalation"
+  - from: mgmt:capability/member-selection
+    to: mgmt:subdomain/membership-hiring
+    type: part_of
+  - from: mgmt:capability/member-selection
+    to: bss:subdomain/candidate-screening-support
+    type: relates_to
+    props:
+      role: "provides preliminary candidate screening"
+  - from: mgmt:capability/team-hiring-within-procedures
+    to: mgmt:subdomain/membership-hiring
+    type: part_of
+  - from: mgmt:capability/team-hiring-within-procedures
+    to: mgmt:subdomain/talent-acquisition
+    type: relates_to
+    props:
+      role: "publishes hiring procedures and takes on selected people"
+  - from: mgmt:capability/team-hiring-within-procedures
+    to: mgmt:subdomain/team-budget
+    type: relates_to
+    props:
+      role: "confirms the hire fits the team budget"
+  - from: mgmt:capability/membership-needs-assessment
+    to: mgmt:subdomain/membership-hiring
+    type: part_of
+  - from: mgmt:capability/membership-needs-assessment
+    to: mgmt:subdomain/responsibilities-tmlus
+    type: relates_to
+    props:
+      role: "shows which responsibilities are uncovered"
+  - from: mgmt:capability/responsibility-allocation
+    to: mgmt:subdomain/responsibilities-tmlus
+    type: part_of
+  - from: mgmt:capability/member-tmlu-agreement
+    to: mgmt:subdomain/responsibilities-tmlus
+    type: part_of
+  - from: mgmt:capability/member-tmlu-agreement
+    to: mgmt:subdomain/governance
+    type: relates_to
+    props:
+      role: "owns the TMLU procedures"
+  - from: mgmt:capability/member-tmlu-agreement
+    to: bss:subdomain/tmlu-facilitation
+    type: relates_to
+    props:
+      role: "facilitates TMLU conversations"
+  - from: mgmt:capability/responsibility-coverage-review
+    to: mgmt:subdomain/responsibilities-tmlus
+    type: part_of
+  - from: mgmt:capability/responsibility-coverage-review
+    to: mgmt:subdomain/membership-hiring
+    type: relates_to
+    props:
+      role: "receives gaps that need a new member"
+  - from: mgmt:capability/team-work-planning
+    to: mgmt:subdomain/project-management
+    type: part_of
+  - from: mgmt:capability/commitment-matching
+    to: mgmt:subdomain/project-management
+    type: part_of
+  - from: mgmt:capability/commitment-matching
+    to: mgmt:subdomain/responsibilities-tmlus
+    type: relates_to
+    props:
+      role: "supplies members' responsibilities and commitments"
+  - from: mgmt:capability/progress-tracking
+    to: mgmt:subdomain/project-management
+    type: part_of
+  - from: mgmt:capability/operating-budget-planning
+    to: mgmt:subdomain/team-budget
+    type: part_of
+  - from: mgmt:capability/operating-budget-planning
+    to: mgmt:subdomain/project-management
+    type: relates_to
+    props:
+      role: "supplies the planned work to be costed"
+  - from: mgmt:capability/budget-spend-tracking
+    to: mgmt:subdomain/team-budget
+    type: part_of
+  - from: mgmt:capability/budget-spend-tracking
+    to: mgmt:subdomain/accounting-financial-reporting
+    type: relates_to
+    props:
+      role: "supplies the team's actuals from the books"
+  - from: mgmt:capability/team-spending-decisions
+    to: mgmt:subdomain/team-budget
+    type: part_of
+  - from: mgmt:capability/team-spending-decisions
+    to: mgmt:subdomain/procurement
+    type: relates_to
+    props:
+      role: "buys for the corporation what the team decides to purchase"

@@ -55,7 +55,7 @@ Start with a team's `domain-models/domain-map.md`. It is the most up-to-date des
 3. Once agreed, meaning goes into the **knowledge catalog** (authoritative) and concepts and relationships go into the **knowledge graph**.
 4. **Tools** come last and are still to be decided.
 
-Don't skip steps. In particular, **don't change a `graph.yaml` to reflect a draft domain model** unless asked. The graphs hold each team's domains and subdomains (`Domain` and `Subdomain` nodes, decided in December 2026); when a domain map changes, the `change-subdomain` skill covers the graph too.
+Don't skip steps. In particular, **don't change a `graph.yaml` to reflect a draft domain model** unless asked. The graphs hold each team's domains and subdomains (`Domain` and `Subdomain` nodes, decided in December 2026) and candidate capabilities (`Capability` nodes, `part_of` their subdomain, `relates_to` the nodes they span; candidates until agreed); when a domain map changes, the `change-subdomain` skill covers the graph too.
 
 ## Conventions
 
@@ -66,7 +66,7 @@ Don't skip steps. In particular, **don't change a `graph.yaml` to reflect a draf
 
 **Jurisdiction: the US is primary, Canada secondary, global goals in the background.** Durion Support Services is a Delaware (USA) entity from 1 January 2027, its people work remotely across the US, and its customers are in the US to start, possibly Canada next. For legal, tax, employment, privacy or trade questions, apply US law first (Delaware for the entity; federal law plus the states involved for people and customers), then say where Canada differs. Always name the jurisdiction a rule comes from and never present one country's rule as universal. Durion still aims to act globally: note briefly where going beyond the US and Canada would change the answer, without researching it in depth unless asked. Which US state a rule depends on stays an open question when it isn't known.
 
-**Knowledge-graph ids:** `<prefix>:<kind>/<slug>` with prefixes `mgmt`, `bss`, `tech`, `pt` (the team node is `<prefix>:team`; domains are `<prefix>:domain/<slug>` and subdomains `<prefix>:subdomain/<slug>`). Ids are stable: rename the `label`, never the id. Only the node and edge types listed in [`ontologies/_schemas/README.md`](ontologies/_schemas/README.md) are allowed; add a type there and to the JSON Schema before using it.
+**Knowledge-graph ids:** `<prefix>:<kind>/<slug>` with prefixes `mgmt`, `bss`, `tech`, `pt` (the team node is `<prefix>:team`; domains are `<prefix>:domain/<slug>`, subdomains `<prefix>:subdomain/<slug>` and capabilities `<prefix>:capability/<slug>`). Ids are stable: rename the `label`, never the id. Only the node and edge types listed in [`ontologies/_schemas/README.md`](ontologies/_schemas/README.md) are allowed; add a type there and to the JSON Schema before using it.
 
 **Front matter:** domain models and catalog entries start with YAML front matter (`id`, `status`, `owner`/`steward`, `version` or `sources`). Statuses: `draft`, `proposed`, `accepted`, `retired`.
 
@@ -123,7 +123,7 @@ The first checks the schema, id prefixes, duplicate ids and edges to missing nod
 
 ## Known gaps
 
-- The knowledge graphs hold only teams, domains and subdomains. Concepts, actors, entities, rules and the links between teams are not in them yet.
+- The knowledge graphs hold teams, domains, subdomains and **candidate capabilities** (438 `Capability` nodes proposed by the domain agents, `props.status: candidate`; none is agreed yet). Concepts, actors, entities and rules are not in them yet, and links between teams appear only as the capabilities' `relates_to` edges.
 - `product-team/` is generic: it describes how every Product Team runs. No product's own ontology exists yet; Workshop (for Positivity) is the expected first one, and it lives with the product, not here.
 - The knowledge catalogs are nearly empty, and the limits for pricing, outside buying and delegated signature are not yet defined.
 - Durion's locations are recorded (Delaware entity from 1 January 2027, remote US workforce, US customers and possibly Canada), but the corporate documents are not yet in the RAG or the knowledge catalog, and the US states where people and customers are located aren't listed.
