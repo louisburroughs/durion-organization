@@ -160,7 +160,8 @@ agents:
   mgmt-strategy-governance: [www.oecd.org, www.sociocracyforall.org, www.holacracy.org, reinventingorganizationswiki.com, www.svpg.com, www.sba.gov, www.worldbank.org, www.iosco.org]
   mgmt-risk-compliance: [www.coso.org, www.iso.org, www.nist.gov, csrc.nist.gov, www.ftc.gov, www.naic.org, eur-lex.europa.eu, www.edpb.europa.eu, cppa.ca.gov, www.law.cornell.edu, iapp.org, unctad.org, ico.org.uk, www.priv.gc.ca, www.oaic.gov.au, www.ppc.go.jp, www.gov.br, commission.europa.eu, www.un.org, www.sanctionsmap.eu, ofac.treasury.gov, www.bis.gov, www.gov.uk, www.fatf-gafi.org]
   mgmt-finance-investor-relations: [www.fasb.org, www.ifrs.org, www.irs.gov, www.sec.gov, www.investor.gov, www.niri.org, www.aicpa-cima.com, www.streamlinedsalestax.org, www.pcisecuritystandards.org, docs.stripe.com, www.ifac.org, www.iosco.org, www.fatf-gafi.org, taxation-customs.ec.europa.eu, www.gov.uk, www.canada.ca, www.oecd.org]
-  mgmt-shared-operations: [www.iso.org, www.w3.org, spec.openapis.org, semver.org, adr.github.io, sre.google, commission.europa.eu]
+  mgmt-shared-operations: [www.iso.org, www.w3.org, spec.openapis.org, semver.org, adr.github.io, sre.google, commission.europa.eu, www.ism.ws, www.cips.org, www.nist.gov, www.cisecurity.org]
+  mgmt-team-management: [www.sociocracyforall.org, www.holacracy.org, reinventingorganizationswiki.com, www.pmi.org, www.eeoc.gov, www.ilo.org]
 
   # Business Support Team
   bss-service-management: [www.iso.org, sre.google, www.nngroup.com]
@@ -169,7 +170,8 @@ agents:
   bss-coaching-mediation: [coachingfederation.org, www.adr.org, www.pon.harvard.edu, www.sociocracyforall.org, uncitral.un.org, iccwbo.org]
   bss-people-enablement: [www.td.org, www.shrm.org, www.eeoc.gov, www.consumerfinance.gov, www.ftc.gov, www.dol.gov, www.ilo.org, commission.europa.eu, www.gov.uk, ico.org.uk]
   bss-marketing-analytics-enablement: [www.ama.org, www.nngroup.com, www.census.gov, www.bls.gov, www.ftc.gov, eur-lex.europa.eu, iapp.org, ico.org.uk, www.worldbank.org]
-  bss-procurement-vendors: [www.ism.ws, www.cips.org, www.sba.gov, www.aicpa-cima.com, www.iso.org, iccwbo.org, uncitral.un.org, www.sanctionsmap.eu, ofac.treasury.gov, www.un.org]
+  bss-procurement-advisory: [www.ism.ws, www.cips.org, www.sba.gov, www.aicpa-cima.com, www.iso.org, iccwbo.org, uncitral.un.org, www.sanctionsmap.eu, ofac.treasury.gov, www.un.org]
+  bss-team-management: [www.sociocracyforall.org, www.holacracy.org, reinventingorganizationswiki.com, www.pmi.org, www.eeoc.gov, www.ilo.org]
   bss-data-management-security: [www.dama.org, owasp.org, www.cisecurity.org, www.cisa.gov, csrc.nist.gov, nvd.nist.gov, www.cve.org, attack.mitre.org, www.iso.org, www.edpb.europa.eu, cppa.ca.gov, www.pcisecuritystandards.org, iapp.org, unctad.org, commission.europa.eu, ico.org.uk, www.priv.gc.ca, www.oaic.gov.au, www.ppc.go.jp, www.gov.br, eur-lex.europa.eu]
 
   # Technical Team
@@ -179,6 +181,7 @@ agents:
   tech-architecture-standards: [c4model.com, adr.github.io, spec.openapis.org, 12factor.net, semver.org, www.iso.org, json-schema.org, www.bis.gov, www.gov.uk]
   tech-delivery-practices-tooling: [dora.dev, sre.google, opentelemetry.io, cucumber.io, www.conventionalcommits.org, semver.org, owasp.org, docs.stripe.com]
   tech-talent-development: [www.acm.org, www.td.org, www.bls.gov, www.ilo.org]
+  tech-team-management: [www.sociocracyforall.org, www.holacracy.org, reinventingorganizationswiki.com, www.pmi.org, www.eeoc.gov, www.ilo.org]
 
   # Product Team (generic)
   pt-product-development: [dora.dev, sre.google, opentelemetry.io, owasp.org, cucumber.io, docs.stripe.com, 12factor.net, www.bis.gov]

@@ -18,7 +18,7 @@ Two rules shape every subdomain:
 
 "Innovation begins anywhere; the Technical Team helps make it reusable."
 
-<a href="diagrams/domain-map.svg"><img src="diagrams/domain-map.svg" alt="Technical Team domain map: 24 subdomains grouped into six domains" width="100%"></a>
+<a href="diagrams/domain-map.svg"><img src="diagrams/domain-map.svg" alt="Technical Team domain map: 30 subdomains grouped into seven domains" width="100%"></a>
 
 ## Domains and subdomains
 
@@ -61,6 +61,7 @@ Methods and tooling for building product ontologies. Each Product Team remains a
 | Technical standards | Proposing architectural and coding standards. The Management Team's Standards subdomain approves them; only approved standards bind teams. |
 | Reusable frameworks & components | Maintained shared frameworks and components that products embed |
 | Component sourcing (build or buy) | Deciding whether to source or build components. Billing stays **standardized** across products, most likely as a third-party service so that card data (PCI compliance) and sales-tax handling stay with the provider. |
+| Design systems & UX practices | Design methods, reusable design systems and accessibility practice that teams can adopt. Each Product Team designs its own product. |
 
 ### Delivery Practices & Tooling
 Product Teams run their own pipelines and operations. The Technical Team provides the practices and the tooling.
@@ -79,6 +80,17 @@ The operating model's safeguard: enough experienced mentors, and clear advanceme
 | Onboarding & capability assessment | Welcoming new hires and developing employees, and assessing their capabilities |
 | Mentoring & skill growth | Mentoring and learning, much of it through real experiments |
 | Advancement & transfer pathways | Clear criteria and paths to advance. Moving to another team needs that team to select the member: a Product Team, or the Business Support Team. |
+
+### Team Management
+How the Technical Team runs itself. The same TMLU framework applies to every team. This is the team's own self-management; it mirrors the Management and Finance domains of a Product Team.
+
+| Subdomain | Responsibility |
+| --- | --- |
+| Consensus decisions & escalation | Making the team's own collective decisions by consensus. Unresolved issues go to the Management Team. |
+| Membership & hiring | Selecting and hiring the team's own members within corporate personnel and budget procedures |
+| Responsibilities & TMLUs | Allocating responsibilities and negotiating, recording and reviewing each member's TMLU. The team keeps its own TMLU records. |
+| Project management | Planning and coordinating the team's own work, matching it to members' commitments and tracking progress |
+| Team budget & profit-share allocation | The team's operating budget, and allocating its agreed percentage of total company profits |
 
 ## Scope decisions
 
@@ -100,6 +112,8 @@ The operating model's safeguard: enough experienced mentors, and clear advanceme
 | Who decides a transfer? | The member must be **selected** by a Product Team or the Business Support Team. |
 | Billing component | **Standardized**, most likely a third-party service, to avoid PCI compliance and sales-tax handling. |
 | Tooling for this repository | Not the Technical Team. The organization ontology repository belongs to the **Management Team**. |
+| Who covers design and user experience? | Both teams. The Technical Team adds **Design systems & UX practices** (methods, reusable design systems, accessibility practice); each Product Team designs its own product in **Product design & UX**. |
+| How does the Technical Team run itself? | A **Team Management** domain, mirroring the Product Team's self-management, as in the Management and Business Support Teams. |
 
 There are no open questions left from review.
 

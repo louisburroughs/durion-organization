@@ -2,7 +2,7 @@
 # when a domain or subdomain is renamed, change its label, never its id.
 graph: business-support
 prefix: bss
-version: 0.2.0
+version: 0.3.0
 
 nodes:
   - id: bss:team
@@ -89,16 +89,16 @@ nodes:
     type: Subdomain
     label: "Business analytics methods & training"
 
-  # Procurement & Vendors
+  # Procurement Advisory
   - id: bss:domain/procurement-vendors
     type: Domain
-    label: "Procurement & Vendors"
+    label: "Procurement Advisory"
   - id: bss:subdomain/sourcing-purchasing
     type: Subdomain
-    label: "Sourcing & purchasing"
+    label: "Sourcing & purchasing advice"
   - id: bss:subdomain/vendor-management
     type: Subdomain
-    label: "Vendor management"
+    label: "Vendor management advice"
 
   # Data Management & Security
   - id: bss:domain/data-management-security
@@ -122,6 +122,26 @@ nodes:
   - id: bss:subdomain/identity-access-management
     type: Subdomain
     label: "Identity & access management"
+
+  # Team Management
+  - id: bss:domain/team-management
+    type: Domain
+    label: "Team Management"
+  - id: bss:subdomain/consensus-decisions-escalation
+    type: Subdomain
+    label: "Consensus decisions & escalation"
+  - id: bss:subdomain/membership-hiring
+    type: Subdomain
+    label: "Membership & hiring"
+  - id: bss:subdomain/responsibilities-tmlus
+    type: Subdomain
+    label: "Responsibilities & TMLUs"
+  - id: bss:subdomain/project-management
+    type: Subdomain
+    label: "Project management"
+  - id: bss:subdomain/team-budget-profit-share-allocation
+    type: Subdomain
+    label: "Team budget & profit-share allocation"
 
 edges:
   - from: bss:domain/service-management
@@ -219,4 +239,22 @@ edges:
     type: part_of
   - from: bss:subdomain/identity-access-management
     to: bss:domain/data-management-security
+    type: part_of
+  - from: bss:domain/team-management
+    to: bss:team
+    type: owned_by
+  - from: bss:subdomain/consensus-decisions-escalation
+    to: bss:domain/team-management
+    type: part_of
+  - from: bss:subdomain/membership-hiring
+    to: bss:domain/team-management
+    type: part_of
+  - from: bss:subdomain/responsibilities-tmlus
+    to: bss:domain/team-management
+    type: part_of
+  - from: bss:subdomain/project-management
+    to: bss:domain/team-management
+    type: part_of
+  - from: bss:subdomain/team-budget-profit-share-allocation
+    to: bss:domain/team-management
     type: part_of

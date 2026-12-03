@@ -2,7 +2,7 @@
 # when a domain or subdomain is renamed, change its label, never its id.
 graph: technical
 prefix: tech
-version: 0.2.0
+version: 0.3.0
 
 nodes:
   - id: tech:team
@@ -84,6 +84,9 @@ nodes:
   - id: tech:subdomain/component-sourcing-build-or-buy
     type: Subdomain
     label: "Component sourcing (build or buy)"
+  - id: tech:subdomain/design-systems-ux-practices
+    type: Subdomain
+    label: "Design systems & UX practices"
 
   # Delivery Practices & Tooling
   - id: tech:domain/delivery-practices-tooling
@@ -112,6 +115,26 @@ nodes:
   - id: tech:subdomain/advancement-transfer-pathways
     type: Subdomain
     label: "Advancement & transfer pathways"
+
+  # Team Management
+  - id: tech:domain/team-management
+    type: Domain
+    label: "Team Management"
+  - id: tech:subdomain/consensus-decisions-escalation
+    type: Subdomain
+    label: "Consensus decisions & escalation"
+  - id: tech:subdomain/membership-hiring
+    type: Subdomain
+    label: "Membership & hiring"
+  - id: tech:subdomain/responsibilities-tmlus
+    type: Subdomain
+    label: "Responsibilities & TMLUs"
+  - id: tech:subdomain/project-management
+    type: Subdomain
+    label: "Project management"
+  - id: tech:subdomain/team-budget-profit-share-allocation
+    type: Subdomain
+    label: "Team budget & profit-share allocation"
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -180,6 +203,9 @@ edges:
   - from: tech:subdomain/component-sourcing-build-or-buy
     to: tech:domain/architecture-standards
     type: part_of
+  - from: tech:subdomain/design-systems-ux-practices
+    to: tech:domain/architecture-standards
+    type: part_of
   - from: tech:domain/delivery-practices-tooling
     to: tech:team
     type: owned_by
@@ -203,4 +229,22 @@ edges:
     type: part_of
   - from: tech:subdomain/advancement-transfer-pathways
     to: tech:domain/talent-development
+    type: part_of
+  - from: tech:domain/team-management
+    to: tech:team
+    type: owned_by
+  - from: tech:subdomain/consensus-decisions-escalation
+    to: tech:domain/team-management
+    type: part_of
+  - from: tech:subdomain/membership-hiring
+    to: tech:domain/team-management
+    type: part_of
+  - from: tech:subdomain/responsibilities-tmlus
+    to: tech:domain/team-management
+    type: part_of
+  - from: tech:subdomain/project-management
+    to: tech:domain/team-management
+    type: part_of
+  - from: tech:subdomain/team-budget-profit-share-allocation
+    to: tech:domain/team-management
     type: part_of

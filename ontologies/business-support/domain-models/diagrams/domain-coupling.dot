@@ -9,7 +9,7 @@ digraph G {
   PN [label="People Enablement", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
   MA [label="Marketing & Analytics
 Enablement", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
-  PR [label="Procurement & Vendors", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
+  PR [label="Procurement Advisory", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
   DS [label="Data Management & Security", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
   PTM [label="Product Teams\n(customers)", fillcolor="#d7f3f0", color="#158f83", fontcolor="#121213", fontsize=24, penwidth=3];
   SV -> PTM [label="open host: service catalog\nProduct Teams are customers", color="#158f83", fontcolor="#158f83", penwidth=2.4];

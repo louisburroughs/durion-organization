@@ -44,6 +44,7 @@ practice (ADRs)", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
 & components", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     CO [label="Component sourcing
 (build or buy)", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    DX [label="Design systems &\nUX practices", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   subgraph cluster_DL { label="Delivery Practices
 & Tooling"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
@@ -61,6 +62,13 @@ capability assessment", fillcolor="#ffffff", color="#158f83", fontcolor="#121213
 skill growth", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     AP [label="Advancement &
 transfer pathways", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_TM { label="Team Management"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    TMC [label="Consensus decisions\n& escalation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TMM [label="Membership & hiring", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TMR [label="Responsibilities\n& TMLUs", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TMP [label="Project management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TMB [label="Team budget & profit-\nshare allocation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   }
   subgraph cluster_teams { label="Other Durion teams"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#d7f3f0"; color="#158f83"; penwidth=2; margin=40;
@@ -81,6 +89,7 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   RA -> PTM [label="reference architectures", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
   TS -> PTM [label="technical standards", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
   RF -> PTM [label="frameworks, standard billing integration", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  DX -> PTM [label="design methods & systems", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
   SM -> PTM [label="shared model registry; originating team governs", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
   CI -> PTM [label="pipeline tooling, CI checks", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
   OB -> PTM [label="observability practices & tooling", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
@@ -99,7 +108,7 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   OA -> MT [label="new hires placed", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   AP -> MT [label="advancement & transfer outcomes", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   { rank=same; TR GV PK PO LB OM SM PR SC OQ DA MG AU }
-  { rank=same; RA AD TS RF CO CI OB AC OA MS AP }
+  { rank=same; RA AD TS RF CO CI OB AC OA MS AP DX TMC TMM TMR TMP TMB }
   { rank=max; PTM BST MT }
   subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;
     lg [shape=plain, style="", fillcolor="#ffffff", label=<<table border="0" cellpadding="6" cellspacing="0"><tr><td align="left"><font color="#158f83" point-size="18">━━  Product Teams</font></td></tr><tr><td align="left"><font color="#6a4fa0" point-size="18">━━  Business Support Team</font></td></tr><tr><td align="left"><font color="#a06a1a" point-size="18">━━  Management Team</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Arrow points from provider to consumer; two heads = two-way</font></td></tr></table>>];

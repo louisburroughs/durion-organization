@@ -7,6 +7,7 @@ digraph G {
     GV [label="Governance", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     PM [label="Product portfolio
 management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    BC [label="Brand & corporate\ncommunications", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   subgraph cluster_FI { label="Finance & Investor Relations"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
     CP [label="Capital planning", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
@@ -29,6 +30,7 @@ filings", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
 well-being", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     PB [label="Payroll &
 benefits", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    ES [label="Employment &\nseparation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   subgraph cluster_RC { label="Risk & Compliance"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
     ER [label="Enterprise risk", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
@@ -38,6 +40,15 @@ benefits", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     SD [label="Standards", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     SSM [label="Shared services
 management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    WT [label="Workplace technology\n& support", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PRC [label="Procurement", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_TM { label="Team Management"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    TMC [label="Consensus decisions\n& escalation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TMM [label="Membership & hiring", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TMR [label="Responsibilities\n& TMLUs", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TMP [label="Project management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TMB [label="Team budget", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   GV -> ST [label="decision rights", color="#2b4c78", fontcolor="#1c2e48"];
   ST -> PM [label="strategic themes", color="#2b4c78", fontcolor="#1c2e48"];
@@ -75,4 +86,7 @@ control status", color="#2b4c78", fontcolor="#1c2e48", dir=both];
   CP -> PY [label="payment runs", color="#2b4c78", fontcolor="#1c2e48"];
   PB -> AC [label="payroll costs", color="#2b4c78", fontcolor="#1c2e48"];
   CO -> TX [label="tax rules", color="#2b4c78", fontcolor="#1c2e48"];
+  GV -> ES [label="original TMLUs for\ntermination cases", color="#2b4c78", fontcolor="#1c2e48"];
+  PRC -> PY [label="purchases for payment", color="#2b4c78", fontcolor="#1c2e48"];
+  PRC -> WT [label="devices & software", color="#2b4c78", fontcolor="#1c2e48"];
 }

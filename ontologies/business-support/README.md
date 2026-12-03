@@ -6,7 +6,7 @@ Business Support provides advice and services. It enables rather than gates: "If
 
 ## Responsibilities
 
-24 subdomains in eight domains, from the [domain map](domain-models/domain-map.md). The domain map says what each subdomain is responsible for, and the [context map](domain-models/context-map.md) shows how they connect. Each domain has a domain agent (see [`.claude/README.md`](../../.claude/README.md)).
+29 subdomains in nine domains, from the [domain map](domain-models/domain-map.md). The domain map says what each subdomain is responsible for, and the [context map](domain-models/context-map.md) shows how they connect. Each domain has a domain agent (see [`.claude/README.md`](../../.claude/README.md)).
 
 | Domain | Subdomains | Domain agent |
 | --- | --- | --- |
@@ -16,8 +16,9 @@ Business Support provides advice and services. It enables rather than gates: "If
 | **Coaching & Mediation** | Team & individual coaching, Mediation & conflict resolution, Consensus facilitation & escalation support, TMLU facilitation | `bss-coaching-mediation` |
 | **People Enablement** | People-practice training & materials, Candidate screening support, Recruiting partner sourcing | `bss-people-enablement` |
 | **Marketing & Analytics Enablement** | Marketing methods & training, Business analytics methods & training | `bss-marketing-analytics-enablement` |
-| **Procurement & Vendors** | Sourcing & purchasing, Vendor management | `bss-procurement-vendors` |
+| **Procurement Advisory** | Sourcing & purchasing advice, Vendor management advice | `bss-procurement-advisory` |
 | **Data Management & Security** | Data governance & stewardship, Privacy & data protection, Records management & retention, Security policy & risk, Security operations & incident response, Identity & access management | `bss-data-management-security` |
+| **Team Management** | Consensus decisions & escalation, Membership & hiring, Responsibilities & TMLUs, Project management, Team budget & profit-share allocation | `bss-team-management` |
 
 What moved since the original poster, each recorded in the [domain map](domain-models/domain-map.md):
 
@@ -25,6 +26,8 @@ What moved since the original poster, each recorded in the [domain map](domain-m
 - **Marketing and business analytics** are methods and training only. Each team produces its own.
 - **People enablement** is training, materials, preliminary screening and finding recruiting partners. Payroll and benefits belong to the Management Team; hiring decisions stay with the Product Teams and the Management Team.
 - **Service Management** and **Coaching & Mediation** were added.
+- **Procurement** is advice only (Procurement Advisory). Product Teams place their own orders and manage their own vendors within their limits; the Management Team buys for the corporation and pays suppliers.
+- **Team Management** was added: how the team runs itself.
 - **Data Management & Security** took over the Technical Team's "Security, identity & compliance".
 
 The [knowledge graph](knowledge-graph/graph.yaml) holds these domains and subdomains as `Domain` and `Subdomain` nodes.

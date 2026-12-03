@@ -8,13 +8,13 @@ It is **not** a product ontology. What a product knows about its own business (f
 
 ## Responsibilities
 
-25 subdomains in seven domains, from the [domain map](domain-models/domain-map.md). The domain map says what each subdomain is responsible for, and the [context map](domain-models/context-map.md) shows how they connect. Each domain has a domain agent (see [`.claude/README.md`](../../.claude/README.md)).
+27 subdomains in seven domains, from the [domain map](domain-models/domain-map.md). The domain map says what each subdomain is responsible for, and the [context map](domain-models/context-map.md) shows how they connect. Each domain has a domain agent (see [`.claude/README.md`](../../.claude/README.md)).
 
 | Domain | Subdomains | Domain agent |
 | --- | --- | --- |
-| **Product Development** | Product engineering, DevOps, SRE | `pt-product-development` |
+| **Product Development** | Product design & UX, Product engineering, DevOps, SRE | `pt-product-development` |
 | **Go-to-Market** | Marketing, Sales & customer contracts, Pricing & subscriptions, Business analytics | `pt-go-to-market` |
-| **Customer Experience** | Customer support, Customer success & accounts, Customer feedback & discovery | `pt-customer-experience` |
+| **Customer Experience** | Customer support, Customer success & accounts, Customer feedback & discovery, Customer onboarding & education | `pt-customer-experience` |
 | **Product Ontology** | Domain modeling & context mapping, Knowledge acquisition & practitioner research, Catalog stewardship & change control, Contracts & MCP tool catalog | `pt-product-ontology` |
 | **Management** | Consensus decisions & escalation, Membership & hiring, Responsibilities & TMLUs, Project management | `pt-management` |
 | **Finance** | Team budget & P&L, Profit participation allocation, Purchasing & outside services | `pt-finance` |

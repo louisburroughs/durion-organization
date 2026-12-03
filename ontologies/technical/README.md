@@ -6,16 +6,17 @@ The Technical Team **owns practices and tooling, not execution, and runs nothing
 
 ## Responsibilities
 
-24 subdomains in six domains, from the [domain map](domain-models/domain-map.md). The domain map says what each subdomain is responsible for, and the [context map](domain-models/context-map.md) shows how they connect. Each domain has a domain agent (see [`.claude/README.md`](../../.claude/README.md)).
+30 subdomains in seven domains, from the [domain map](domain-models/domain-map.md). The domain map says what each subdomain is responsible for, and the [context map](domain-models/context-map.md) shows how they connect. Each domain has a domain agent (see [`.claude/README.md`](../../.claude/README.md)).
 
 | Domain | Subdomains | Domain agent |
 | --- | --- | --- |
 | **Experimentation & Innovation** | Technology research & experiments, Generalization & validation, Packaging & dissemination, Technology portability & migration methods, Tools-development sandboxes | `tech-experimentation-innovation` |
 | **Knowledge Engineering** | Ontology engineering methods, Shared semantic model registry, Practitioner research methods, Specification & contract methods, Ontology quality & validation tooling | `tech-knowledge-engineering` |
 | **AI & Agent Engineering** | Domain agent methods, MCP tool generation, Automation & agent tooling | `tech-ai-agent-engineering` |
-| **Architecture & Standards** | Reference architectures & patterns, Architecture decision practice (ADRs), Technical standards, Reusable frameworks & components, Component sourcing (build or buy) | `tech-architecture-standards` |
+| **Architecture & Standards** | Reference architectures & patterns, Architecture decision practice (ADRs), Technical standards, Reusable frameworks & components, Component sourcing (build or buy), Design systems & UX practices | `tech-architecture-standards` |
 | **Delivery Practices & Tooling** | CI/CD practices & pipeline tooling, Reliability & observability practices, API documentation & contract tooling | `tech-delivery-practices-tooling` |
 | **Talent Development** | Onboarding & capability assessment, Mentoring & skill growth, Advancement & transfer pathways | `tech-talent-development` |
+| **Team Management** | Consensus decisions & escalation, Membership & hiring, Responsibilities & TMLUs, Project management, Team budget & profit-share allocation | `tech-team-management` |
 
 How that reads in practice, each recorded in the [domain map](domain-models/domain-map.md):
 

@@ -7,6 +7,7 @@ digraph G {
     PD [label="Product engineering", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     DO [label="DevOps", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     RI [label="SRE", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    UX [label="Product design & UX", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   subgraph cluster_GM { label="Go-to-Market"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
     MK [label="Marketing", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
@@ -22,6 +23,7 @@ subscriptions", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
 & accounts", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     FD [label="Customer feedback
 & discovery", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    OE [label="Customer onboarding\n& education", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   subgraph cluster_ON { label="Product Ontology"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
     DM [label="Domain modeling
@@ -66,6 +68,7 @@ ontology proposals", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   RM -> MT [label="product results ⇄ portfolio decisions, funding, capacity", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   RM -> MT [label="strategic themes", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   PD -> MT [label="approved standards", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
+  PU -> MT [label="purchases for payment", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   DO -> MT [label="delivery risk", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   PS -> MT [label="billing data", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   NP -> MT [label="proposals ⇄ venture, succession & failure decisions", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
@@ -83,7 +86,7 @@ ontology proposals", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   RT -> BST [label="coaching", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   CD -> BST [label="mediation", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   RT -> BST [label="TMLU negotiation & reviews", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
-  PU -> BST [label="purchase requests", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
+  PU -> BST [label="sourcing & vendor advice", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
   PD -> BST [label="security policies", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
   DO -> BST [label="access requests", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   KA -> BST [label="privacy requirements", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
@@ -102,11 +105,12 @@ ontology proposals", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   PD -> TT [label="reference architectures", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=back];
   PD -> TT [label="technical standards", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=back];
   PD -> TT [label="frameworks, standard billing integration", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=back];
+  UX -> TT [label="design methods & systems", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=back];
   DM -> TT [label="shared model registry; originating team governs", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
   DO -> TT [label="pipeline tooling, CI checks", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=back];
   RI -> TT [label="observability practices & tooling", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=back];
   MB -> TT [label="members available for selection", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=back];
-  { rank=same; PD DO RI MK SA PS BA SU CS FD DM KA CA CT }
+  { rank=same; PD DO RI MK SA PS BA SU CS FD DM KA CA CT UX OE }
   { rank=same; CD MB RT PJ BU PP PU RM LI NP SC }
   { rank=max; MT BST TT }
   subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;

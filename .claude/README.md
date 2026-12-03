@@ -12,34 +12,37 @@ Only **domain agents** may use imagination and invention, only to answer the que
 
 | Team | Domain | Agent | Subdomains |
 | --- | --- | --- | --- |
-| Management Team | Human Resources | `mgmt-human-resources` | Talent acquisition, Talent retention, Organizational well-being, Payroll & benefits |
-| Management Team | Strategy & Governance | `mgmt-strategy-governance` | Strategy, Governance, Product portfolio management |
+| Management Team | Human Resources | `mgmt-human-resources` | Talent acquisition, Talent retention, Organizational well-being, Payroll & benefits, Employment & separation |
+| Management Team | Strategy & Governance | `mgmt-strategy-governance` | Strategy, Governance, Product portfolio management, Brand & corporate communications |
 | Management Team | Risk & Compliance | `mgmt-risk-compliance` | Enterprise risk, Compliance |
 | Management Team | Finance & Investor Relations | `mgmt-finance-investor-relations` | Capital planning, New investor relations, Existing investor relations, Revenue collection & billing operations, Accounting & financial reporting, Payables, Tax & statutory filings |
-| Management Team | Shared Operations | `mgmt-shared-operations` | Standards, Shared services management |
+| Management Team | Shared Operations | `mgmt-shared-operations` | Standards, Shared services management, Workplace technology & support, Procurement |
+| Management Team | Team Management | `mgmt-team-management` | Consensus decisions & escalation, Membership & hiring, Responsibilities & TMLUs, Project management, Team budget |
 | Business Support Team | Service Management | `bss-service-management` | Service catalog & service levels, Service usage & demand reporting |
 | Business Support Team | Financial Advisory | `bss-financial-advisory` | Product economics & profit participation, Pricing, budgeting & expense advisory |
 | Business Support Team | Legal | `bss-legal` | Contract support, Regulatory & compliance advisory, Intellectual property support |
 | Business Support Team | Coaching & Mediation | `bss-coaching-mediation` | Team & individual coaching, Mediation & conflict resolution, Consensus facilitation & escalation support, TMLU facilitation |
 | Business Support Team | People Enablement | `bss-people-enablement` | People-practice training & materials, Candidate screening support, Recruiting partner sourcing |
 | Business Support Team | Marketing & Analytics Enablement | `bss-marketing-analytics-enablement` | Marketing methods & training, Business analytics methods & training |
-| Business Support Team | Procurement & Vendors | `bss-procurement-vendors` | Sourcing & purchasing, Vendor management |
+| Business Support Team | Procurement Advisory | `bss-procurement-advisory` | Sourcing & purchasing advice, Vendor management advice |
 | Business Support Team | Data Management & Security | `bss-data-management-security` | Data governance & stewardship, Privacy & data protection, Records management & retention, Security policy & risk, Security operations & incident response, Identity & access management |
+| Business Support Team | Team Management | `bss-team-management` | Consensus decisions & escalation, Membership & hiring, Responsibilities & TMLUs, Project management, Team budget & profit-share allocation |
 | Technical Team | Experimentation & Innovation | `tech-experimentation-innovation` | Technology research & experiments, Generalization & validation, Packaging & dissemination, Technology portability & migration methods, Tools-development sandboxes |
 | Technical Team | Knowledge Engineering | `tech-knowledge-engineering` | Ontology engineering methods, Shared semantic model registry, Practitioner research methods, Specification & contract methods, Ontology quality & validation tooling |
 | Technical Team | AI & Agent Engineering | `tech-ai-agent-engineering` | Domain agent methods, MCP tool generation, Automation & agent tooling |
-| Technical Team | Architecture & Standards | `tech-architecture-standards` | Reference architectures & patterns, Architecture decision practice (ADRs), Technical standards, Reusable frameworks & components, Component sourcing (build or buy) |
+| Technical Team | Architecture & Standards | `tech-architecture-standards` | Reference architectures & patterns, Architecture decision practice (ADRs), Technical standards, Reusable frameworks & components, Component sourcing (build or buy), Design systems & UX practices |
 | Technical Team | Delivery Practices & Tooling | `tech-delivery-practices-tooling` | CI/CD practices & pipeline tooling, Reliability & observability practices, API documentation & contract tooling |
 | Technical Team | Talent Development | `tech-talent-development` | Onboarding & capability assessment, Mentoring & skill growth, Advancement & transfer pathways |
-| Product Team | Product Development | `pt-product-development` | Product engineering, DevOps, SRE |
+| Technical Team | Team Management | `tech-team-management` | Consensus decisions & escalation, Membership & hiring, Responsibilities & TMLUs, Project management, Team budget & profit-share allocation |
+| Product Team | Product Development | `pt-product-development` | Product design & UX, Product engineering, DevOps, SRE |
 | Product Team | Go-to-Market | `pt-go-to-market` | Marketing, Sales & customer contracts, Pricing & subscriptions, Business analytics |
-| Product Team | Customer Experience | `pt-customer-experience` | Customer support, Customer success & accounts, Customer feedback & discovery |
+| Product Team | Customer Experience | `pt-customer-experience` | Customer support, Customer success & accounts, Customer feedback & discovery, Customer onboarding & education |
 | Product Team | Product Ontology | `pt-product-ontology` | Domain modeling & context mapping, Knowledge acquisition & practitioner research, Catalog stewardship & change control, Contracts & MCP tool catalog |
 | Product Team | Management | `pt-management` | Consensus decisions & escalation, Membership & hiring, Responsibilities & TMLUs, Project management |
 | Product Team | Finance | `pt-finance` | Team budget & P&L, Profit participation allocation, Purchasing & outside services |
 | Product Team | Product Evolution | `pt-product-evolution` | Product roadmap & improvement, Local innovation, New product & ontology proposals, Product succession & continuity |
 
-26 domain agents covering 91 subdomains.
+29 domain agents covering 113 subdomains.
 
 ## Topics shared across teams
 
@@ -47,17 +50,17 @@ Agents in the same topic cross-reference each other and flag conflicts instead o
 
 | Topic | Agents |
 | --- | --- |
-| Money, books and profit participation | `mgmt-finance-investor-relations`, `bss-financial-advisory`, `pt-finance`, `mgmt-human-resources` |
+| Money, books and profit participation | `mgmt-finance-investor-relations`, `bss-financial-advisory`, `pt-finance`, `mgmt-team-management`, `bss-team-management`, `tech-team-management`, `mgmt-human-resources` |
 | Pricing, spending and signature limits | `mgmt-strategy-governance`, `bss-service-management`, `bss-financial-advisory`, `pt-go-to-market`, `pt-finance` |
 | Billing and revenue collection | `tech-architecture-standards`, `pt-product-development`, `mgmt-finance-investor-relations`, `bss-data-management-security` |
-| Procurement, vendors and outside services | `bss-procurement-vendors`, `pt-finance`, `mgmt-finance-investor-relations`, `bss-legal`, `tech-architecture-standards` |
-| Hiring, development, conflict and well-being | `mgmt-human-resources`, `bss-people-enablement`, `bss-coaching-mediation`, `pt-management`, `tech-talent-development` |
-| Consensus, escalation and governance | `pt-management`, `bss-coaching-mediation`, `mgmt-strategy-governance` |
-| Legal, risk, compliance and insurance | `mgmt-risk-compliance`, `bss-legal`, `bss-data-management-security`, `pt-go-to-market` |
+| Procurement, vendors and outside services | `bss-procurement-advisory`, `pt-finance`, `mgmt-shared-operations`, `mgmt-finance-investor-relations`, `bss-legal`, `tech-architecture-standards` |
+| Hiring, development, conflict and well-being | `mgmt-human-resources`, `bss-people-enablement`, `bss-coaching-mediation`, `pt-management`, `tech-talent-development`, `mgmt-team-management`, `bss-team-management`, `tech-team-management` |
+| Consensus, escalation and governance | `pt-management`, `bss-coaching-mediation`, `mgmt-strategy-governance`, `mgmt-team-management`, `bss-team-management`, `tech-team-management` |
+| Legal, risk, compliance and insurance | `mgmt-risk-compliance`, `bss-legal`, `mgmt-strategy-governance`, `bss-data-management-security`, `pt-go-to-market` |
 | Security, privacy and data | `bss-data-management-security`, `pt-product-development`, `tech-delivery-practices-tooling`, `tech-ai-agent-engineering`, `mgmt-risk-compliance` |
 | Standards, architecture and delivery practice | `mgmt-shared-operations`, `tech-architecture-standards`, `tech-delivery-practices-tooling`, `pt-product-development` |
 | Product ontologies, knowledge engineering and agents | `pt-product-ontology`, `tech-knowledge-engineering`, `tech-ai-agent-engineering`, `mgmt-shared-operations`, `mgmt-strategy-governance` |
-| Marketing, analytics and customers | `bss-marketing-analytics-enablement`, `pt-go-to-market`, `pt-customer-experience`, `bss-service-management` |
+| Marketing, analytics and customers | `bss-marketing-analytics-enablement`, `pt-go-to-market`, `pt-customer-experience`, `mgmt-strategy-governance`, `bss-service-management` |
 | Innovation, new products and the product portfolio | `tech-experimentation-innovation`, `pt-product-evolution`, `mgmt-strategy-governance`, `mgmt-finance-investor-relations` |
 
 ## Support agents (no invention)

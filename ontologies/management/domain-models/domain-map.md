@@ -2,38 +2,81 @@
 id: mgmt:model/domain-map
 status: draft
 owner: TBD
+sources: [mgmt:rag/organizational-operating-model]
 ---
 
 # Management Team domain map
 
-The Management Team's 18 subdomains, grouped into five domains.
+## Purpose
 
-<a href="diagrams/domain-map.svg"><img src="diagrams/domain-map.svg" alt="Management Team domain map: 18 subdomains grouped into five domains" width="100%"></a>
+The Management Team holds **reserved authority; it is not a line-management layer**. It retains what belongs to the corporation as a whole: strategy, governance, the product portfolio, capital and investors, finance transactions, risk and compliance, standards approval, employment, payroll and benefits, and the corporation's own operations. It resolves issues escalated when teams cannot reach consensus, and in certain circumstances it acts to maintain each team's autonomy and performance.
+
+One rule separates it from the Business Support Team: **activities for the corporation belong to the Management Team; advice and guidance for Product Teams belong to Business Support.**
+
+<a href="diagrams/domain-map.svg"><img src="diagrams/domain-map.svg" alt="Management Team domain map: 27 subdomains grouped into six domains" width="100%"></a>
 
 ## Domains and subdomains
 
-| Domain | Subdomain | Poster responsibility area |
-| --- | --- | --- |
-| **Human Resources** | Talent acquisition | Talent & organizational health |
-| | Talent retention | Talent & organizational health |
-| | Organizational well-being | Talent & organizational health |
-| | Payroll & benefits | Talent & organizational health |
-| **Strategy & Governance** | Strategy | Strategy & governance |
-| | Governance | Strategy & governance |
-| | Product portfolio management | Portfolio & capital planning |
-| **Risk & Compliance** | Enterprise risk | Enterprise risk & compliance |
-| | Compliance | Enterprise risk & compliance |
-| **Finance & Investor Relations** | Capital planning | Portfolio & capital planning |
-| | New investor relations | Investor relations |
-| | Existing investor relations | Investor relations |
-| | Revenue collection & billing operations | (moved from Business Support) |
-| | Accounting & financial reporting | (moved from Business Support) |
-| | Payables | (moved from Business Support) |
-| | Tax & statutory filings | (moved from Business Support) |
-| **Shared Operations** | Standards | Standards & shared services |
-| | Shared services management | Standards & shared services |
+### Human Resources
+The Management Team owns employment, payroll and benefits. Hiring decisions stay with the teams, and Business Support equips them. Personal data stays inside this domain.
 
-The last column shows where each subdomain sat on the original poster. Each domain and subdomain is a node in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml).
+| Subdomain | Responsibility |
+| --- | --- |
+| Talent acquisition | The hiring procedures and the role and pay frameworks that teams hire within, taking on the people a team has selected, and placing new hires and developing employees in the Technical Team |
+| Talent retention | Keeping people: pay and reward decisions within the published pay scales, informed by engagement signals and by the Technical Team's advancement and transfer outcomes |
+| Organizational well-being | Benefits and well-being programmes, and aggregate people-risk signals for enterprise risk (never individual data) |
+| Payroll & benefits | Payroll and benefits administration, including paying the bonuses teams allocate from their profit participation |
+| Employment & separation | Employment agreements, the decision to terminate employment (reserved to the Management Team) and carrying it out, and offboarding. It draws on the original TMLUs that Governance holds. |
+
+### Strategy & Governance
+
+| Subdomain | Responsibility |
+| --- | --- |
+| Strategy | Corporate strategy: the themes and goals the portfolio and capital follow, informed by investors, strategic partners, key accounts and market intelligence |
+| Governance | Delegated and reserved authority and the operating rules: the limits for outside buying, delegated contract signature and team pricing; signing contracts above delegated limits; resolving escalated deadlocks; the TMLU procedures, and the original TMLUs for cases that lead to termination; the disclosure policy; board reporting; the proposed constitution; and this organization ontology repository (`durion-organization`) and its tooling |
+| Product portfolio management | The portfolio of products and Product Teams: investment cases, authorizing new ventures, succession, transfer and retirement of products, and determining whether a team is failing. It owns Durion's intellectual property and approves the IP assignments Business Support prepares. |
+| Brand & corporate communications | The Durion Support Services corporate brand (logos, design system and style guide) and its rules, and corporate communications. Product brands, such as Positivity, stay with their Product Teams. |
+
+### Risk & Compliance
+
+| Subdomain | Responsibility |
+| --- | --- |
+| Enterprise risk | Enterprise risk and risk appetite reporting, drawing delivery, financial, technical, security and aggregate people risk from every domain and team; and insurance |
+| Compliance | Legal and regulatory obligations and the controls that meet them, published once for every domain; filings, inspections and control testing with regulators and auditors |
+
+### Finance & Investor Relations
+The money itself. Financial advice to Product Teams belongs to Business Support.
+
+| Subdomain | Responsibility |
+| --- | --- |
+| Capital planning | Capital allocation and funding envelopes for the portfolio, cash flow and treasury, credit facilities and payment runs |
+| New investor relations | Raising capital: pitches, due diligence, term sheets and offering filings |
+| Existing investor relations | Reporting to investors and shareholders under the disclosure policy: use of capital, portfolio progress, financial statements, votes and feedback |
+| Revenue collection & billing operations | Running billing through the standard billing service and collecting all revenue centrally |
+| Accounting & financial reporting | The books: per-team and consolidated accounts, the period close and financial statements. It owns the profit participation rules that Business Support applies when it calculates each team's share. |
+| Payables | Paying suppliers, for the corporation's own purchases and for the purchases Product Teams make within their limits |
+| Tax & statutory filings | Tax returns and statutory financial filings; sales tax is handled by the billing provider |
+
+### Shared Operations
+What the Management Team provides to, or runs for, the whole corporation.
+
+| Subdomain | Responsibility |
+| --- | --- |
+| Standards | Approving the technical standards the Technical Team proposes, and turning regulatory requirements into working standards. Only approved standards bind teams. |
+| Shared services management | The service agreements with the Business Support and Technical Teams for the services they provide |
+| Workplace technology & support | The corporation's workplace technology for a remote workforce: devices, company software and services, and support for the people who use them, within Business Support's security and access policies |
+| Procurement | Buying for the corporation and managing its vendors, for example workplace devices and company software. Product Teams buy for themselves within their limits, with Business Support's advice. |
+
+### Team Management
+How the Management Team runs itself. The same TMLU framework applies to every team. This is the team's own self-management; it mirrors the Management and Finance domains of a Product Team.
+
+| Subdomain | Responsibility |
+| --- | --- |
+| Consensus decisions & escalation | Making the Management Team's own collective decisions by consensus. How its own deadlocks are resolved is an open question. |
+| Membership & hiring | Selecting and hiring the team's own members within corporate personnel and budget procedures |
+| Responsibilities & TMLUs | Allocating responsibilities among Management Team members. The operating model proposes the TMLU for Management Team members too; that is not yet ratified. |
+| Project management | Planning and coordinating the team's own work, matching it to members' commitments and tracking progress |
+| Team budget | The Management Team's own operating budget. The operating model gives it no profit share; corporate retained funds belong to Capital planning. |
 
 ## Decisions from review
 
@@ -47,6 +90,13 @@ The last column shows where each subdomain sat on the original poster. Each doma
 | Where is Durion located? | The legal entity is incorporated in **Delaware, USA**, from 1 January 2027. Team members work **remotely across the US** to start. Customers are in the **US only** to start, possibly Canada next. Corporate documentation will follow into the RAG and the knowledge catalog. |
 | Which jurisdiction do agents apply? | **The US is primary and Canada secondary; global goals stay in the background.** This replaces always comparing the EU, the US and the UK. |
 | What happens to the original poster's capability nodes? | They are **deleted** from all four graphs. The v1 poster and the git history keep the record. |
+| Who owns employment termination? | A new Human Resources subdomain, **Employment & separation**: employment agreements, the termination decision and its execution, and offboarding. |
+| Who approves IP assignments and owns Durion's intellectual property? | **Product portfolio management.** Business Support's Legal domain prepares assignments and registrations. |
+| Who owns the TMLU procedures? | **Governance**, which also holds the original TMLUs for termination cases. |
+| Who owns the profit participation rules? | **Accounting & financial reporting.** Business Support applies them. |
+| Who owns the corporate brand and corporate communications? | A new Strategy & Governance subdomain, **Brand & corporate communications**. Product brands stay with their Product Teams. |
+| Who runs workplace technology and buys for the corporation? | The **Management Team**, in two new Shared Operations subdomains: **Workplace technology & support** and **Procurement**. The rule: activities for the corporation belong to the Management Team; advice and guidance for Product Teams belong to Business Support. Product Teams place their own orders and manage their own vendors within their limits, and Payables pays. |
+| How do the Management, Business Support and Technical Teams run themselves? | Each gets a **Team Management** domain mirroring the Product Team's self-management: Consensus decisions & escalation, Membership & hiring, Responsibilities & TMLUs, Project management, and Team budget & profit-share allocation (Team budget only for the Management Team, which has no profit share). |
 
 ## Responsibilities confirmed in review
 
@@ -56,13 +106,19 @@ The last column shows where each subdomain sat on the original poster. Each doma
 | Cash flow and treasury | Capital planning |
 | Revenue collection: running billing through the standard billing service and collecting all revenue centrally | Revenue collection & billing operations |
 | The books: per-team and consolidated accounts, the period close and financial statements | Accounting & financial reporting |
-| Paying suppliers for purchases Business Support has approved | Payables |
+| Paying suppliers for the corporation's purchases and for purchases Product Teams make within their limits | Payables |
 | Tax returns and statutory financial filings; sales tax is handled by the billing provider | Tax & statutory filings |
 | Insurance | Enterprise risk |
 | Setting limits for outside buying, delegated contract signature and team pricing | Governance |
 | Holding original TMLUs for cases that lead to termination (teams keep their own records otherwise) | Governance |
 | Approving technical standards proposed by the Technical Team | Standards |
 | This organization ontology repository (`durion-organization`) and its tooling | Governance |
+
+## Open questions
+
+1. How the Management Team's own deadlocks are resolved.
+2. Whether Management Team members have TMLUs (proposed in the operating model, not ratified).
+3. Which Management subdomain uses Business Support's analytics methods. The context map places it in Strategy until decided.
 
 ## Connections and coupling
 

@@ -36,8 +36,8 @@ TEAMS = [
 ]
 
 TEAM_ROLE = {
-    "mgmt": "reserved authority, not line management: strategy, governance, product portfolio, capital, finance transactions, investors, risk and compliance, standards approval, payroll and benefits",
-    "bss": "a back office that Product Teams use as customers. It advises and provides services, and it enables rather than gates",
+    "mgmt": "reserved authority, not line management: strategy, governance, product portfolio, capital, finance transactions, investors, risk and compliance, standards approval, employment, payroll and benefits, and the corporation's own operations (workplace technology and procurement)",
+    "bss": "a back office that Product Teams use as customers. It advises and provides services (advice and guidance for Product Teams; activities for the corporation belong to the Management Team), and it enables rather than gates",
     "tech": "a lab and talent pipeline. It owns practices and tooling, not execution, runs nothing in production, and demonstrates rather than polices",
     "pt": "the generic model of how every Product Team runs. Product Teams approximate autonomous enterprises: they own a product end to end, have no managers, decide by consensus and share in their product's profits",
 }
@@ -69,28 +69,8 @@ def table_rows(lines):
     return rows[1:]  # drop header
 
 
-def parse_management(text):
-    """Management keeps one table: | Domain | Subdomain | Poster area |."""
-    section = text.split("## Domains and subdomains", 1)[1].split("\n## ", 1)[0]
-    confirmed = {}
-    if "## Responsibilities confirmed in review" in text:
-        part = text.split("## Responsibilities confirmed in review", 1)[1].split("\n## ", 1)[0]
-        for resp, sub in table_rows(part.splitlines()):
-            confirmed.setdefault(sub, []).append(resp)
-    domains, current = [], None
-    for dom, sub, area in table_rows(section.splitlines()):
-        dom = dom.strip("* ")
-        if dom:
-            current = {"name": dom, "purpose": "", "subdomains": []}
-            domains.append(current)
-        resp = "; ".join(confirmed.get(sub, []))
-        note = f"Poster area: {area}." if not area.startswith("(") else f"{area[1].upper()}{area[2:-1]}."
-        current["subdomains"].append((sub, f"{resp}. {note}" if resp else note))
-    return domains
-
-
 def parse_headed(text):
-    """Other teams: '### Domain', a purpose paragraph, then | Subdomain | Responsibility |."""
+    """Every team: '### Domain', a purpose paragraph, then | Subdomain | Responsibility |."""
     section = text.split("## Domains and subdomains", 1)[1].split("\n## ", 1)[0]
     domains = []
     for block in section.split("\n### ")[1:]:
@@ -113,7 +93,7 @@ def load_model():
     model = []
     for folder, prefix, team in TEAMS:
         text = (ROOT / "ontologies" / folder / "domain-models" / "domain-map.md").read_text()
-        domains = parse_management(text) if prefix == "mgmt" else parse_headed(text)
+        domains = parse_headed(text)
         for d in domains:
             d["agent"] = f"{prefix}-{slug(d['name'])}"
         model.append({"folder": folder, "prefix": prefix, "team": team, "domains": domains})

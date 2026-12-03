@@ -2,7 +2,7 @@
 # when a domain or subdomain is renamed, change its label, never its id.
 graph: product-team
 prefix: pt
-version: 0.2.0
+version: 0.3.0
 
 nodes:
   - id: pt:team
@@ -15,6 +15,9 @@ nodes:
   - id: pt:domain/product-development
     type: Domain
     label: "Product Development"
+  - id: pt:subdomain/product-design-ux
+    type: Subdomain
+    label: "Product design & UX"
   - id: pt:subdomain/product-engineering
     type: Subdomain
     label: "Product engineering"
@@ -55,6 +58,9 @@ nodes:
   - id: pt:subdomain/customer-feedback-discovery
     type: Subdomain
     label: "Customer feedback & discovery"
+  - id: pt:subdomain/customer-onboarding-education
+    type: Subdomain
+    label: "Customer onboarding & education"
 
   # Product Ontology
   - id: pt:domain/product-ontology
@@ -125,6 +131,9 @@ edges:
   - from: pt:domain/product-development
     to: pt:team
     type: owned_by
+  - from: pt:subdomain/product-design-ux
+    to: pt:domain/product-development
+    type: part_of
   - from: pt:subdomain/product-engineering
     to: pt:domain/product-development
     type: part_of
@@ -159,6 +168,9 @@ edges:
     to: pt:domain/customer-experience
     type: part_of
   - from: pt:subdomain/customer-feedback-discovery
+    to: pt:domain/customer-experience
+    type: part_of
+  - from: pt:subdomain/customer-onboarding-education
     to: pt:domain/customer-experience
     type: part_of
   - from: pt:domain/product-ontology

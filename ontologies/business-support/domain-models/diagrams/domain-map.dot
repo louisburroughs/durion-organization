@@ -46,10 +46,9 @@ Enablement"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor
     AN [label="Business analytics
 methods & training", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
-  subgraph cluster_PR { label="Procurement & Vendors"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
-    SP [label="Sourcing
-& purchasing", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
-    VM [label="Vendor management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  subgraph cluster_PR { label="Procurement Advisory"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
+    SP [label="Sourcing &\npurchasing advice", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    VM [label="Vendor management\nadvice", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   subgraph cluster_DS { label="Data Management & Security"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
     DG [label="Data governance
@@ -64,6 +63,13 @@ data protection", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
 & incident response", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     AM [label="Identity &
 access management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_TM { label="Team Management"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
+    TMC [label="Consensus decisions\n& escalation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TMM [label="Membership & hiring", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TMR [label="Responsibilities\n& TMLUs", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TMP [label="Project management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TMB [label="Team budget & profit-\nshare allocation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   SC -> IC [style=invis];
   BSTN -> SC [lhead=cluster_SV, color="#2b4c78", penwidth=2, arrowhead=none];
@@ -89,4 +95,9 @@ access management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   SR -> SO [style=invis];
   SO -> AM [style=invis];
   BSTN -> DG [lhead=cluster_DS, color="#2b4c78", penwidth=2, arrowhead=none];
+  TMC -> TMM [style=invis];
+  TMM -> TMR [style=invis];
+  TMR -> TMP [style=invis];
+  TMP -> TMB [style=invis];
+  BSTN -> TMC [lhead=cluster_TM, color="#2b4c78", penwidth=2, arrowhead=none];
 }

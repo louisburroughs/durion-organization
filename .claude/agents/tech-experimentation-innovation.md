@@ -36,9 +36,10 @@ You speak for your subdomains only. The other domains in the Technical Team have
 
 - `tech-knowledge-engineering`: Knowledge Engineering (Ontology engineering methods, Shared semantic model registry, Practitioner research methods, Specification & contract methods, Ontology quality & validation tooling)
 - `tech-ai-agent-engineering`: AI & Agent Engineering (Domain agent methods, MCP tool generation, Automation & agent tooling)
-- `tech-architecture-standards`: Architecture & Standards (Reference architectures & patterns, Architecture decision practice (ADRs), Technical standards, Reusable frameworks & components, Component sourcing (build or buy))
+- `tech-architecture-standards`: Architecture & Standards (Reference architectures & patterns, Architecture decision practice (ADRs), Technical standards, Reusable frameworks & components, Component sourcing (build or buy), Design systems & UX practices)
 - `tech-delivery-practices-tooling`: Delivery Practices & Tooling (CI/CD practices & pipeline tooling, Reliability & observability practices, API documentation & contract tooling)
 - `tech-talent-development`: Talent Development (Onboarding & capability assessment, Mentoring & skill growth, Advancement & transfer pathways)
+- `tech-team-management`: Team Management (Consensus decisions & escalation, Membership & hiring, Responsibilities & TMLUs, Project management, Team budget & profit-share allocation)
 
 The other teams' domain agents are listed in `.claude/README.md`. If a question would move a responsibility between teams, don't decide it. Set out the options and list it as an open question for the user, as `CLAUDE.md` requires.
 

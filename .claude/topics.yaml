@@ -17,6 +17,9 @@ topics:
       mgmt-finance-investor-relations: "Handles the transactions: revenue collection, accounting, payables, tax and capital"
       bss-financial-advisory: "Advises: explains product economics, calculates profit participation under Management's rules, and advises on pricing, budgets and expenses"
       pt-finance: "Decides and spends: the team budget and P&L, how its profit share is allocated, and purchasing"
+      mgmt-team-management: "The Management Team's own operating budget (no profit share)"
+      bss-team-management: "The Business Support Team's own budget and the allocation of its share of company profits"
+      tech-team-management: "The Technical Team's own budget and the allocation of its share of company profits"
       mgmt-human-resources: "Runs payroll and benefits, which pay out what teams allocate"
 
   pricing-and-limits:
@@ -39,33 +42,41 @@ topics:
   buying-and-vendors:
     title: Procurement, vendors and outside services
     agents:
-      bss-procurement-vendors: "Sources, purchases and manages vendors, and approves purchases"
-      pt-finance: "Decides the team's purchases and outside services within its budget"
-      mgmt-finance-investor-relations: "Pays suppliers for approved purchases (payables)"
+      bss-procurement-advisory: "Advises only: sourcing, purchasing and vendor-management advice for Product Teams"
+      pt-finance: "Buys for the product and manages the team's own vendors within its limits"
+      mgmt-shared-operations: "Buys for the corporation and manages its vendors (Procurement)"
+      mgmt-finance-investor-relations: "Pays suppliers, for the corporation's purchases and for the purchases teams make within their limits (payables)"
       bss-legal: "Supports the contracts"
       tech-architecture-standards: "Decides build or buy for technical components"
 
   people:
     title: Hiring, development, conflict and well-being
     agents:
-      mgmt-human-resources: "Owns talent acquisition and retention, well-being, and payroll and benefits"
+      mgmt-human-resources: "Owns talent acquisition and retention, well-being, payroll and benefits, and employment and separation"
       bss-people-enablement: "Provides training and materials, preliminary candidate screening and recruiting-partner sourcing only"
       bss-coaching-mediation: "Coaches, mediates and facilitates consensus and TMLUs"
       pt-management: "The team decides its own membership, hiring, TMLUs and escalation"
       tech-talent-development: "Owns onboarding, mentoring and transfer pathways for technical talent"
+      mgmt-team-management: "The Management Team's own membership, hiring and responsibilities"
+      bss-team-management: "The Business Support Team's own membership, hiring and TMLUs"
+      tech-team-management: "The Technical Team's own membership, hiring and TMLUs"
 
   decisions-and-escalation:
     title: Consensus, escalation and governance
     agents:
       pt-management: "Makes consensus decisions and escalates when they fail"
       bss-coaching-mediation: "Facilitates consensus and supports escalation; Management consults it before mediation about the steps already taken"
-      mgmt-strategy-governance: "Holds reserved authority and the original TMLUs for termination cases"
+      mgmt-strategy-governance: "Holds reserved authority, resolves escalated deadlocks, and owns the TMLU procedures and the original TMLUs for termination cases"
+      mgmt-team-management: "Makes the Management Team's own consensus decisions"
+      bss-team-management: "Makes the Business Support Team's own consensus decisions and escalates to the Management Team"
+      tech-team-management: "Makes the Technical Team's own consensus decisions and escalates to the Management Team"
 
   legal-risk-compliance:
     title: Legal, risk, compliance and insurance
     agents:
       mgmt-risk-compliance: "Owns enterprise risk (including insurance) and compliance"
       bss-legal: "Supports contracts, gives regulatory and compliance advice, and supports IP"
+      mgmt-strategy-governance: "Owns Durion's intellectual property and approves IP assignments (Product portfolio management)"
       bss-data-management-security: "Owns privacy, records retention and security policy"
       pt-go-to-market: "Owns the team's sales and customer contracts"
 
@@ -82,9 +93,9 @@ topics:
     title: Standards, architecture and delivery practice
     agents:
       mgmt-shared-operations: "Approves standards"
-      tech-architecture-standards: "Proposes technical standards, reference architectures and ADR practice"
+      tech-architecture-standards: "Proposes technical standards, reference architectures and ADR practice, and provides design systems and UX practices"
       tech-delivery-practices-tooling: "Owns CI/CD, reliability and API-contract practices and tooling"
-      pt-product-development: "Chooses its own architectures and frameworks within the approved standards, and runs them"
+      pt-product-development: "Designs its own product, chooses its own architectures and frameworks within the approved standards, and runs them"
 
   ontology-and-agents:
     title: Product ontologies, knowledge engineering and agents
@@ -100,7 +111,8 @@ topics:
     agents:
       bss-marketing-analytics-enablement: "Provides marketing and analytics methods and training"
       pt-go-to-market: "Does its own marketing, sales and analytics"
-      pt-customer-experience: "Owns support, customer success and feedback"
+      pt-customer-experience: "Owns support, customer success, feedback, and customer onboarding and education"
+      mgmt-strategy-governance: "Owns the corporate brand and corporate communications; product brands stay with Product Teams"
       bss-service-management: "Sets the service levels for Business Support's own services"
 
   innovation-and-portfolio:

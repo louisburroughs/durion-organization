@@ -9,11 +9,11 @@ sources: [mgmt:rag/organizational-operating-model]
 
 ## Purpose
 
-Durion's Product Teams are meant to approximate **autonomous enterprises**: each runs its own product end to end, sets its own prices within limits, keeps its own profit-and-loss view and makes its own operational and commercial decisions. The Business Support Team is the shared back office those enterprises draw on. It brings financial advice, legal support, coaching and mediation, people enablement, marketing and analytics methods, procurement, and data management and security together as **services that Product Teams consume as customers**.
+Durion's Product Teams are meant to approximate **autonomous enterprises**: each runs its own product end to end, sets its own prices within limits, keeps its own profit-and-loss view and makes its own operational and commercial decisions. The Business Support Team is the shared back office those enterprises draw on. It brings financial advice, legal support, coaching and mediation, people enablement, marketing and analytics methods, procurement advice, and data management and security together as **services that Product Teams consume as customers**.
 
 Its stance comes from the operating model: help teams achieve their objectives in financially sound and legally compliant ways, *not* restrict or review them by default. "If a path is blocked, help find a viable path forward. Do not simply say no." Enablers explain non-negotiable constraints and help teams meet them, but they do not gain routine veto authority by providing expertise.
 
-<a href="diagrams/domain-map.svg"><img src="diagrams/domain-map.svg" alt="Business Support Team domain map: 24 subdomains grouped into eight domains" width="100%"></a>
+<a href="diagrams/domain-map.svg"><img src="diagrams/domain-map.svg" alt="Business Support Team domain map: 29 subdomains grouped into nine domains" width="100%"></a>
 
 ## Domains and subdomains
 
@@ -69,12 +69,13 @@ Business Support supplies the methods and the training. Product Teams, and the M
 | Marketing methods & training | Shared marketing methods, templates and training that teams use to run their own marketing |
 | Business analytics methods & training | Shared analytics methods, reporting standards and training that teams use to produce their own analysis |
 
-### Procurement & Vendors
+### Procurement Advisory
+Advice and guidance; the Product Team buys. A team places its own orders and manages its own vendors within its limits, and the Management Team's Payables pays. The Management Team buys for the corporation.
 
 | Subdomain | Responsibility |
 | --- | --- |
-| Sourcing & purchasing | Turning team purchase requests into quotes and orders within approved spend |
-| Vendor management | Vendor performance, renewals and relationships |
+| Sourcing & purchasing advice | Helping a team work out what to buy and how: sourcing options, comparing quotes and buying within its budget and limits |
+| Vendor management advice | Guidance on choosing vendors, on their performance and renewals, and on the security requirements vendors must meet |
 
 ### Data Management & Security
 Company-wide data and security, for every team including the Technical Team.
@@ -88,6 +89,17 @@ Company-wide data and security, for every team including the Technical Team.
 | Security operations & incident response | Monitoring and handling security incidents |
 | Identity & access management | Granting, reviewing and revoking access across Durion |
 
+### Team Management
+How the Business Support Team runs itself. The same TMLU framework applies to every team. This is the team's own self-management; it mirrors the Management and Finance domains of a Product Team.
+
+| Subdomain | Responsibility |
+| --- | --- |
+| Consensus decisions & escalation | Making the team's own collective decisions by consensus. Unresolved issues go to the Management Team. |
+| Membership & hiring | Selecting and hiring the team's own members within corporate personnel and budget procedures |
+| Responsibilities & TMLUs | Allocating responsibilities and negotiating, recording and reviewing each member's TMLU. The team keeps its own TMLU records. |
+| Project management | Planning and coordinating the team's own work, matching it to members' commitments and tracking progress |
+| Team budget & profit-share allocation | The team's operating budget, and allocating its agreed percentage of total company profits |
+
 ## Scope decisions
 
 | Area | Decision |
@@ -98,7 +110,7 @@ Company-wide data and security, for every team including the Technical Team.
 | People enablement | In scope, limited to training, materials, preliminary screening and finding recruiting partners. Hiring stays with Product Teams. |
 | Payroll and benefits | **Management Team**, not Business Support. |
 | Marketing and business analytics | Business Support provides **methods and training** only. Product Teams and the Management Team produce their own marketing and analytics. |
-| Procurement & vendor relations | In scope |
+| Procurement | **Advice and guidance only.** Product Teams place their own orders and manage their own vendors within their limits. The Management Team buys for the corporation and pays suppliers. |
 | Data management & security | In scope, all of it. The Technical Team's poster entry "Security, identity & compliance" moves here. |
 | Funding | An agreed percentage of total company profits. No charges to teams. |
 | Buying services from outside | Allowed, within limits. |
@@ -115,6 +127,8 @@ Company-wide data and security, for every team including the Technical Team.
 | What is shared on escalation? | The Management Team talks with Business Support before mediation to learn which earlier steps have been taken. Only that process history is shared, not the content of coaching or mediation. |
 | Who keeps TMLU records? | **Each team keeps its own.** The Management Team holds the original copy for cases that lead to termination. |
 | Insurance | Part of the **Management Team's enterprise risk**, not Procurement. |
+| Who buys, and who advises? | Activities for the corporation belong to the **Management Team**; advice and guidance for Product Teams belong to Business Support. Procurement & Vendors becomes **Procurement Advisory**: a Product Team places its own orders and manages its own vendors, with Business Support's advice, and the Management Team's Payables pays. |
+| How does Business Support run itself? | A **Team Management** domain, mirroring the Product Team's self-management, as in the Management and Technical Teams. |
 
 There are no open questions left from review. New ones will be added here as the model is used.
 

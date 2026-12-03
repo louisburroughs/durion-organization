@@ -8,8 +8,8 @@ The organization ontology of **Durion Support Services**: how the company is org
 
 Durion's operating model, in one paragraph: Durion is an industry-agnostic software company building AI-native products, each on a product ontology (RAG, knowledge graph, knowledge catalog and MCP tools). **Product Teams approximate autonomous enterprises**: they own a product end to end, have no managers, decide by consensus and share in their product's profits. Three teams make that autonomy work:
 
-- **Management Team:** reserved authority, not line management. Strategy, governance, product portfolio, capital, finance transactions, investors, risk and compliance, standards approval, payroll and benefits.
-- **Business Support Team:** a back office that Product Teams use as customers. It provides advice and services (financial advice, legal, coaching and mediation, people enablement, marketing and analytics methods, procurement, data and security). It enables rather than gates.
+- **Management Team:** reserved authority, not line management. Strategy, governance, product portfolio, capital, finance transactions, investors, risk and compliance, standards approval, employment, payroll and benefits, and the corporation's own operations (workplace technology and procurement). Activities for the corporation belong here; advice and guidance for Product Teams belong to Business Support.
+- **Business Support Team:** a back office that Product Teams use as customers. It provides advice and services (financial advice, legal, coaching and mediation, people enablement, marketing and analytics methods, procurement advice, data and security). It enables rather than gates.
 - **Technical Team:** a lab and talent pipeline. It owns practices and tooling, not execution, and runs nothing in production. It demonstrates rather than polices.
 
 The source document is [`ontologies/management/rag/sources/Durion_Organizational_Operating_Model_Rev8.md`](ontologies/management/rag/sources/Durion_Organizational_Operating_Model_Rev8.md). It is a working draft, not ratified policy. Where it and a domain map disagree, the domain map records the later decision.
@@ -42,7 +42,7 @@ scripts/generate_agents.py  writes the domain agents and .claude/README.md from 
   README.md                 index of agents, skills and the research allow-list (generated)
   research-sources.yaml     every external site agents may research, per agent
   topics.yaml               topics shared across teams, and which agents cover each
-  agents/                   26 domain agents (generated) + 4 support agents (hand-written)
+  agents/                   29 domain agents (generated) + 4 support agents (hand-written)
   skills/                   workflow skills
 ```
 

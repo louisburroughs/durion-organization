@@ -15,7 +15,7 @@ This model applies to every Product Team. It describes how a team runs, not what
 
 Autonomy has edges. The Management Team holds reserved decisions; Business Support and the Technical Team enable without gating; and a team accepts as given only approved standards, security and privacy policy, and legal and financial obligations.
 
-<a href="diagrams/domain-map.svg"><img src="diagrams/domain-map.svg" alt="Product Team domain map: 25 subdomains grouped into seven domains" width="100%"></a>
+<a href="diagrams/domain-map.svg"><img src="diagrams/domain-map.svg" alt="Product Team domain map: 27 subdomains grouped into seven domains" width="100%"></a>
 
 ## Domains and subdomains
 
@@ -24,7 +24,8 @@ Development and DevOps. The team builds, deploys and runs its product; the Techn
 
 | Subdomain | Responsibility |
 | --- | --- |
-| Product engineering | Designing, coding and testing the product to the approved catalog and contracts, using the team's chosen architectures, frameworks and approved standards |
+| Product design & UX | Designing the product's user experience and interface, and keeping the product's own design system, using the Technical Team's design methods where they help |
+| Product engineering | Building, coding and testing the product to the approved catalog and contracts, using the team's chosen architectures, frameworks and approved standards |
 | DevOps | Deploying and running the product in production, including its pipelines and embedded billing integration |
 | SRE | Site reliability engineering: keeping the product reliable, and handling incidents with Business Support's security operations where security is involved. SRE also provides the team's own product-development sandboxes, its non-production environments for development and testing. |
 
@@ -46,6 +47,7 @@ Support and customer relationships.
 | Customer support | Answering customers and guiding resolution, using the product ontology to interpret questions |
 | Customer success & accounts | Keeping customers successful, renewals and expansion |
 | Customer feedback & discovery | Turning questions, complaints and signals into needs for the roadmap |
+| Customer onboarding & education | Onboarding new customers, and the user guides, help content and training they learn the product from, written from the product ontology |
 
 ### Product Ontology
 The team is accountable for its product ontology. The Technical Team supplies the methods and tooling; the [product ontology guidelines](../../../guidelines/product-ontology/README.md) set the rules.
@@ -73,7 +75,7 @@ How a team without managers governs itself. This is the team's own self-manageme
 | --- | --- |
 | Team budget & P&L | The team's operating budget and its product P&L, with Business Support's advice. The Management Team keeps the books. |
 | Profit participation allocation | Allocating the team's share of net subscription profits to marketing, bonuses or R&D, and setting its bonus structure within corporate rules |
-| Purchasing & outside services | Requesting purchases through Business Support, or buying services from outside within limits |
+| Purchasing & outside services | Buying for the product and managing the team's own vendors within its limits, with Business Support's sourcing and vendor advice. The Management Team's Payables pays. |
 
 ### Product Evolution
 
@@ -94,6 +96,14 @@ From the operating model:
 | Remove a member from the team (not the company); recruit available members or arrange exchanges | Decide matters outside the team or exercise corporate signature authority |
 | Allocate responsibilities; decide the marketing approach and product pricing within limits | Replace the product mandate with an entirely new product; declare a team failing |
 | Allocate its profit participation to marketing, bonuses and R&D; decide its bonus structure within corporate rules | Abandon a product or materially change corporate obligations without approval |
+
+## Decisions from review
+
+| Question | Decision |
+| --- | --- |
+| Who covers design and user experience? | The team designs its own product: a new Product Development subdomain, **Product design & UX**. The Technical Team supplies design methods and reusable design systems. |
+| Who onboards customers and writes user guides and help content? | A new Customer Experience subdomain, **Customer onboarding & education**. |
+| Who places a team's orders and manages its vendors? | **The Product Team itself**, within its limits, with Business Support's advice. The Management Team's Payables pays. |
 
 ## Open questions
 

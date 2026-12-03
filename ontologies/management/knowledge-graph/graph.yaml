@@ -2,7 +2,7 @@
 # when a domain or subdomain is renamed, change its label, never its id.
 graph: management
 prefix: mgmt
-version: 0.2.0
+version: 0.3.0
 
 nodes:
   - id: mgmt:team
@@ -27,6 +27,9 @@ nodes:
   - id: mgmt:subdomain/payroll-benefits
     type: Subdomain
     label: "Payroll & benefits"
+  - id: mgmt:subdomain/employment-separation
+    type: Subdomain
+    label: "Employment & separation"
 
   # Strategy & Governance
   - id: mgmt:domain/strategy-governance
@@ -41,6 +44,9 @@ nodes:
   - id: mgmt:subdomain/product-portfolio-management
     type: Subdomain
     label: "Product portfolio management"
+  - id: mgmt:subdomain/brand-corporate-communications
+    type: Subdomain
+    label: "Brand & corporate communications"
 
   # Risk & Compliance
   - id: mgmt:domain/risk-compliance
@@ -89,6 +95,32 @@ nodes:
   - id: mgmt:subdomain/shared-services-management
     type: Subdomain
     label: "Shared services management"
+  - id: mgmt:subdomain/workplace-technology-support
+    type: Subdomain
+    label: "Workplace technology & support"
+  - id: mgmt:subdomain/procurement
+    type: Subdomain
+    label: "Procurement"
+
+  # Team Management
+  - id: mgmt:domain/team-management
+    type: Domain
+    label: "Team Management"
+  - id: mgmt:subdomain/consensus-decisions-escalation
+    type: Subdomain
+    label: "Consensus decisions & escalation"
+  - id: mgmt:subdomain/membership-hiring
+    type: Subdomain
+    label: "Membership & hiring"
+  - id: mgmt:subdomain/responsibilities-tmlus
+    type: Subdomain
+    label: "Responsibilities & TMLUs"
+  - id: mgmt:subdomain/project-management
+    type: Subdomain
+    label: "Project management"
+  - id: mgmt:subdomain/team-budget
+    type: Subdomain
+    label: "Team budget"
 
 edges:
   - from: mgmt:domain/human-resources
@@ -106,6 +138,9 @@ edges:
   - from: mgmt:subdomain/payroll-benefits
     to: mgmt:domain/human-resources
     type: part_of
+  - from: mgmt:subdomain/employment-separation
+    to: mgmt:domain/human-resources
+    type: part_of
   - from: mgmt:domain/strategy-governance
     to: mgmt:team
     type: owned_by
@@ -116,6 +151,9 @@ edges:
     to: mgmt:domain/strategy-governance
     type: part_of
   - from: mgmt:subdomain/product-portfolio-management
+    to: mgmt:domain/strategy-governance
+    type: part_of
+  - from: mgmt:subdomain/brand-corporate-communications
     to: mgmt:domain/strategy-governance
     type: part_of
   - from: mgmt:domain/risk-compliance
@@ -159,4 +197,28 @@ edges:
     type: part_of
   - from: mgmt:subdomain/shared-services-management
     to: mgmt:domain/shared-operations
+    type: part_of
+  - from: mgmt:subdomain/workplace-technology-support
+    to: mgmt:domain/shared-operations
+    type: part_of
+  - from: mgmt:subdomain/procurement
+    to: mgmt:domain/shared-operations
+    type: part_of
+  - from: mgmt:domain/team-management
+    to: mgmt:team
+    type: owned_by
+  - from: mgmt:subdomain/consensus-decisions-escalation
+    to: mgmt:domain/team-management
+    type: part_of
+  - from: mgmt:subdomain/membership-hiring
+    to: mgmt:domain/team-management
+    type: part_of
+  - from: mgmt:subdomain/responsibilities-tmlus
+    to: mgmt:domain/team-management
+    type: part_of
+  - from: mgmt:subdomain/project-management
+    to: mgmt:domain/team-management
+    type: part_of
+  - from: mgmt:subdomain/team-budget
+    to: mgmt:domain/team-management
     type: part_of

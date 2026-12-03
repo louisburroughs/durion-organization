@@ -2,19 +2,20 @@
 
 **Management Team.** Reserved authority, not line management. Knowledge-graph prefix: `mgmt`.
 
-The Management Team holds the decisions that are reserved for the company as a whole: strategy, governance, the product portfolio, capital, finance transactions, investors, risk and compliance, standards approval, and payroll and benefits. It also owns this repository (Governance).
+The Management Team holds the decisions that are reserved for the company as a whole: strategy, governance, the product portfolio, capital, finance transactions, investors, risk and compliance, standards approval, employment, payroll and benefits, the corporate brand, and the corporation's own operations (workplace technology and procurement). It also owns this repository (Governance). Activities for the corporation belong to the Management Team; advice and guidance for Product Teams belong to Business Support.
 
 ## Responsibilities
 
-18 subdomains in five domains, from the [domain map](domain-models/domain-map.md). The domain map says what each subdomain is responsible for, and the [context map](domain-models/context-map.md) shows how they connect. Each domain has a domain agent (see [`.claude/README.md`](../../.claude/README.md)).
+27 subdomains in six domains, from the [domain map](domain-models/domain-map.md). The domain map says what each subdomain is responsible for, and the [context map](domain-models/context-map.md) shows how they connect. Each domain has a domain agent (see [`.claude/README.md`](../../.claude/README.md)).
 
 | Domain | Subdomains | Domain agent |
 | --- | --- | --- |
-| **Human Resources** | Talent acquisition, Talent retention, Organizational well-being, Payroll & benefits | `mgmt-human-resources` |
-| **Strategy & Governance** | Strategy, Governance, Product portfolio management | `mgmt-strategy-governance` |
+| **Human Resources** | Talent acquisition, Talent retention, Organizational well-being, Payroll & benefits, Employment & separation | `mgmt-human-resources` |
+| **Strategy & Governance** | Strategy, Governance, Product portfolio management, Brand & corporate communications | `mgmt-strategy-governance` |
 | **Risk & Compliance** | Enterprise risk, Compliance | `mgmt-risk-compliance` |
 | **Finance & Investor Relations** | Capital planning, New investor relations, Existing investor relations, Revenue collection & billing operations, Accounting & financial reporting, Payables, Tax & statutory filings | `mgmt-finance-investor-relations` |
-| **Shared Operations** | Standards, Shared services management | `mgmt-shared-operations` |
+| **Shared Operations** | Standards, Shared services management, Workplace technology & support, Procurement | `mgmt-shared-operations` |
+| **Team Management** | Consensus decisions & escalation, Membership & hiring, Responsibilities & TMLUs, Project management, Team budget | `mgmt-team-management` |
 
 > In certain circumstances, the Management Team will take actions to maintain each Team’s autonomy and performance.
 

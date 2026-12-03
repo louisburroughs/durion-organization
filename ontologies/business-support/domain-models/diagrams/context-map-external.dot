@@ -12,7 +12,6 @@ offices", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
     TRN [label="Training &
 coaching providers", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
     MED [label="Professional mediators", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
-    VEN [label="Suppliers & vendors", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
     DPA [label="Data protection
 authorities", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
     SEC [label="Security vendors &
@@ -62,10 +61,9 @@ Enablement"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor
     AN [label="Business analytics
 methods & training", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
-  subgraph cluster_PR { label="Procurement & Vendors"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
-    SP [label="Sourcing
-& purchasing", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
-    VM [label="Vendor management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  subgraph cluster_PR { label="Procurement Advisory"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    SP [label="Sourcing &\npurchasing advice", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    VM [label="Vendor management\nadvice", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   subgraph cluster_DS { label="Data Management & Security"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
     DG [label="Data governance
@@ -81,6 +79,13 @@ data protection", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     AM [label="Identity &
 access management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
+  subgraph cluster_TM { label="Team Management"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    TMC [label="Consensus decisions\n& escalation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TMM [label="Membership & hiring", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TMR [label="Responsibilities\n& TMLUs", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TMP [label="Project management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TMB [label="Team budget & profit-\nshare allocation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
   }
   TRN -> MM [label="external programmes", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   LAW -> CS [label="specialist drafting", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
@@ -92,13 +97,11 @@ access management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   TRN -> PT [label="programmes, materials", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   TRN -> TC [label="external coaching", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   MED -> MD [label="external mediation", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
-  VEN -> SP [label="quotes, orders", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
-  VEN -> VM [label="performance, renewals", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   DPA -> PV [label="notifications, inquiries", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   SEC -> SO [label="monitoring, incident response", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
-  { rank=min; LAW IPO REC CAND TRN MED VEN DPA SEC }
+  { rank=min; LAW IPO REC CAND TRN MED DPA SEC }
   { rank=same; SC IC PE FA CS RA IP TC MD CF TF }
-  { rank=same; PT SS RP MM AN SP VM DG PV RM SR SO AM }
+  { rank=same; PT SS RP MM AN SP VM DG PV RM SR SO AM TMC TMM TMR TMP TMB }
   subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;
     lg [shape=plain, style="", fillcolor="#ffffff", label=<<table border="0" cellpadding="6" cellspacing="0"><tr><td align="left"><font color="#2b4c78" point-size="18">━━  External interface (always through an anti-corruption layer)</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Arrow points from provider to consumer; two heads = two-way</font></td></tr></table>>];
   }
