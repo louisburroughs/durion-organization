@@ -24,7 +24,7 @@ Development and DevOps. The team builds, deploys and runs its product; the Techn
 
 | Subdomain | Responsibility |
 | --- | --- |
-| Product development | Building the product to the approved catalog and contracts, using the team's chosen architectures, frameworks and approved standards |
+| Product engineering | Designing, coding and testing the product to the approved catalog and contracts, using the team's chosen architectures, frameworks and approved standards |
 | Deployment & operations | Deploying and running the product in production, including its pipelines and embedded billing integration |
 | Reliability & incident response | Keeping the product reliable, and handling incidents with Business Support's security operations where security is involved |
 | Product-development sandboxes | The team's own non-production environments for development and testing |

@@ -27,10 +27,10 @@ Click the diagram to open it full size.
 
 | From | To | What flows | Why |
 | --- | --- | --- | --- |
-| Product-development sandboxes | Product development | tested changes | Changes are tried in the team's own sandboxes first |
-| Product development | Deployment & operations | releases | The team deploys what it builds |
+| Product-development sandboxes | Product engineering | tested changes | Changes are tried in the team's own sandboxes first |
+| Product engineering | Deployment & operations | releases | The team deploys what it builds |
 | Deployment & operations | Reliability & incident response | operational signals | Running the product shows how reliable it is |
-| Reliability & incident response | Product development | fixes | Incidents become fixes |
+| Reliability & incident response | Product engineering | fixes | Incidents become fixes |
 | Marketing | Sales & customer contracts | leads | Marketing creates demand for sales |
 | Pricing & subscriptions | Sales & customer contracts | plans & prices | Sales sells the plans and prices the team set |
 | Sales & customer contracts | Customer success & accounts | new accounts | A sale starts a customer relationship |
@@ -43,7 +43,7 @@ Click the diagram to open it full size.
 | Knowledge acquisition & practitioner research | Catalog stewardship & change control | evidence | Evidence becomes approved knowledge only through the catalog |
 | Domain modeling & context mapping | Catalog stewardship & change control | agreed model | Agreed models are recorded in the catalog |
 | Catalog stewardship & change control | Contracts & MCP tool catalog | rules to enforce | Contracts make catalog rules enforceable |
-| Contracts & MCP tool catalog | Product development | contracts, MCP catalog | Code is built to the contracts; the MCP catalog is generated from them |
+| Contracts & MCP tool catalog | Product engineering | contracts, MCP catalog | Code is built to the contracts; the MCP catalog is generated from them |
 | Catalog stewardship & change control | Customer support | grounded answers | Support answers from the approved catalog |
 | Catalog stewardship & change control | Marketing | accurate positioning | Marketing describes the product accurately |
 | Product roadmap & improvement | Domain modeling & context mapping | scope changes | A change of scope starts with the model |
@@ -55,8 +55,8 @@ Click the diagram to open it full size.
 | Profit participation allocation | Marketing | marketing fund | The profit share can fund marketing |
 | Profit participation allocation | Product roadmap & improvement | R&D fund | The profit share can fund R&D |
 | Profit participation allocation | Responsibilities & TMLUs | bonus structure | The team sets its bonus structure within corporate rules |
-| Product roadmap & improvement | Product development | priorities | The roadmap sets development priorities |
-| Product development | Local innovation | discoveries | Innovation is often discovered while building |
+| Product roadmap & improvement | Product engineering | priorities | The roadmap sets development priorities |
+| Product engineering | Local innovation | discoveries | Innovation is often discovered while building |
 | Local innovation | New product & ontology proposals | new product ideas | Some innovations become new products |
 | New product & ontology proposals | Domain modeling & context mapping | proposed ontology | A new product starts with a proposed ontology |
 | Product roadmap & improvement | Product succession & continuity | product health | Product health informs succession and continuity |
@@ -133,7 +133,7 @@ The Management Team sets direction, limits and standards, keeps the books, and h
 | --- | --- | --- |
 | Product roadmap & improvement | product results ⇄ portfolio decisions, funding, capacity | Two-way |
 | Product roadmap & improvement | strategic themes | Into the Product Team |
-| Product development | approved standards | Into the Product Team |
+| Product engineering | approved standards | Into the Product Team |
 | Deployment & operations | delivery risk | Out to the Management Team |
 | Pricing & subscriptions | billing data | Out to the Management Team |
 | New product & ontology proposals | proposals ⇄ venture, succession & failure decisions | Two-way |
@@ -159,7 +159,7 @@ The team is Business Support's customer. Everything here is a service the team r
 | Consensus decisions & escalation | mediation | Two-way |
 | Responsibilities & TMLUs | TMLU negotiation & reviews | Two-way |
 | Purchasing & outside services | purchase requests | Two-way |
-| Product development | security policies | Into the Product Team |
+| Product engineering | security policies | Into the Product Team |
 | Deployment & operations | access requests | Two-way |
 | Knowledge acquisition & practitioner research | privacy requirements | Into the Product Team |
 | Marketing | marketing methods, training | Into the Product Team |
@@ -173,17 +173,17 @@ The Technical Team runs nothing for the team. It provides practices, tooling, re
 | Subdomain | What flows | Direction |
 | --- | --- | --- |
 | Local innovation | innovations discovered locally | Out to the Technical Team |
-| Product development | packaged reusable assets | Into the Product Team |
-| Product development | technology transfer support | Two-way |
+| Product engineering | packaged reusable assets | Into the Product Team |
+| Product engineering | technology transfer support | Two-way |
 | Domain modeling & context mapping | ontology methods, coaching | Into the Product Team |
 | Knowledge acquisition & practitioner research | practitioner research methods | Into the Product Team |
 | Catalog stewardship & change control | specification & contract templates | Into the Product Team |
 | Catalog stewardship & change control | ontology validation tooling | Into the Product Team |
 | Knowledge acquisition & practitioner research | domain agent methods | Into the Product Team |
 | Contracts & MCP tool catalog | MCP generators | Into the Product Team |
-| Product development | reference architectures | Into the Product Team |
-| Product development | technical standards | Into the Product Team |
-| Product development | frameworks, standard billing integration | Into the Product Team |
+| Product engineering | reference architectures | Into the Product Team |
+| Product engineering | technical standards | Into the Product Team |
+| Product engineering | frameworks, standard billing integration | Into the Product Team |
 | Domain modeling & context mapping | shared model registry; originating team governs | Two-way |
 | Deployment & operations | pipeline tooling, CI checks | Into the Product Team |
 | Reliability & incident response | observability practices & tooling | Into the Product Team |
