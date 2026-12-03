@@ -30,6 +30,6 @@ The poster is printed at 27 × 40 in. There are two versions.
 
 ### Editing v2
 
-`poster/v2-vector/source/poster.html` is a standalone page at 2592 × 3840 px (27 × 40 in at 96 px/in). It loads its fonts from `source/fonts/` and the logo from `durion-primary.svg`, so it works offline. To make a new PDF, open it in Chrome and print to PDF with a 27 × 40 in custom paper size, no margins and background graphics turned on.
+`poster/v2-vector/source/poster.html` is a standalone page at 2592 × 3840 px (27 × 40 in at 96 px/in). It loads its fonts from `source/fonts/`, the Durion Support Services logo from `durion-primary.svg` and the Positivity logo from `positivity-logo-light.png` (the light lockup from `durion-positivity-frontend/design/source/images/`, trimmed, never redrawn), so it works offline. To make a new PDF, open it in Chrome and print to PDF with a 27 × 40 in custom paper size, no margins and background graphics turned on.
 
 Fonts: Barlow Semi Condensed and Noto Sans (SIL Open Font License), and Material Symbols Rounded (Apache 2.0). The logo is Durion Support Services artwork. Place it as supplied: don't redraw it or recolour it.
