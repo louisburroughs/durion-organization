@@ -17,7 +17,7 @@ Only **domain agents** may use imagination and invention, only to answer the que
 | Management Team | Risk & Compliance | `mgmt-risk-compliance` | Enterprise risk, Compliance |
 | Management Team | Finance & Investor Relations | `mgmt-finance-investor-relations` | Capital planning, New investor relations, Existing investor relations, Revenue collection & billing operations, Accounting & financial reporting, Payables, Tax & statutory filings |
 | Management Team | Shared Operations | `mgmt-shared-operations` | Standards, Shared services management, Workplace technology & support, Procurement |
-| Management Team | Team Management | `mgmt-team-management` | Consensus decisions & escalation, Membership & hiring, Responsibilities & TMLUs, Project management, Team budget |
+| Management Team | Team Management | `mgmt-team-management` | Consensus decisions & escalation, Membership & hiring, Responsibilities & TMLUs, Project management, Team budget & profit-share allocation |
 | Business Support Team | Service Management | `bss-service-management` | Service catalog & service levels, Service usage & demand reporting |
 | Business Support Team | Financial Advisory | `bss-financial-advisory` | Product economics & profit participation, Pricing, budgeting & expense advisory |
 | Business Support Team | Legal | `bss-legal` | Contract support, Regulatory & compliance advisory, Intellectual property support |

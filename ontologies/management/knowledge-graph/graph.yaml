@@ -122,7 +122,7 @@ nodes:
     label: "Project management"
   - id: mgmt:subdomain/team-budget
     type: Subdomain
-    label: "Team budget"
+    label: "Team budget & profit-share allocation"
 
   # Capabilities of Talent acquisition
   - id: mgmt:capability/hiring-procedures
@@ -890,7 +890,7 @@ nodes:
       status: candidate
       basis: map
 
-  # Capabilities of Team budget
+  # Capabilities of Team budget & profit-share allocation
   - id: mgmt:capability/operating-budget-planning
     type: Capability
     label: "Operating budget planning"

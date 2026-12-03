@@ -242,7 +242,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | Capability | What it does | Basis | Spans |
 | --- | --- | --- | --- |
 | **Member selection** | Selecting who joins the Management Team as one of its own members. | map | **Candidate screening support, Business Support Team**: provides preliminary candidate screening |
-| **Team hiring within procedures** | Hiring the team's selected members within corporate personnel and budget procedures. | map | **Talent acquisition**: publishes hiring procedures and takes on selected people<br>**Team budget**: confirms the hire fits the team budget |
+| **Team hiring within procedures** | Hiring the team's selected members within corporate personnel and budget procedures. | map | **Talent acquisition**: publishes hiring procedures and takes on selected people<br>**Team budget & profit-share allocation**: confirms the hire fits the team budget |
 | **Membership needs assessment** | Working out which roles and skills the Management Team lacks before it opens a search for a new member. | proposal | **Responsibilities & TMLUs**: shows which responsibilities are uncovered |
 
 ### Responsibilities & TMLUs
@@ -261,7 +261,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Commitment matching** | Matching planned work to the commitments members have made. | map | **Responsibilities & TMLUs**: supplies members' responsibilities and commitments |
 | **Progress tracking** | Tracking progress of the Management Team's own work against its plan. | map | – |
 
-### Team budget
+### Team budget & profit-share allocation
 
 | Capability | What it does | Basis | Spans |
 | --- | --- | --- | --- |
