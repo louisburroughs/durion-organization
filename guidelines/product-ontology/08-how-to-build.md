@@ -415,6 +415,8 @@ These files are assets. Link each from the capability and contract concepts that
 
 **Output:** `agents/<domain>.md` (*Proposed*; plain Markdown, not a concept)
 
+[Guide 7](07-domain-agents.md) sets the rules for domain agents: one per domain, who may invent, cross-referencing on shared topics, research sources and acting globally. This step adds how a person accepts, rejects or defers each recommendation.
+
 A domain agent usually knows more about its domain than the Product Team: it has read the manuals, regulations, comparisons, research and the whole catalog. *Proposed:* so for its domain the agent is the **final authority in the sense of the last expert word**. It makes the recommendation the team decides on, and nobody overrules it without a reason. It is never the last word on its own: for every recommendation, a person chooses one of three outcomes.
 
 | Outcome | Who | What is recorded | Trust tier |

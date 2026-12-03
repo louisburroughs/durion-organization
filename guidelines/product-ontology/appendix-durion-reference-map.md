@@ -2,7 +2,7 @@
 
 [durion](https://github.com/louisburroughs/durion) is the Positivity workspace: the hub for its ADRs, domain business rules, delivery capabilities, agent configuration and a generated navigation index. Its runtime assistant material lives in [durion-positivity-backend](https://github.com/louisburroughs/durion-positivity-backend).
 
-This appendix records what reverse engineering durion as a product ontology found, so that [guide 7](07-how-to-build.md) can point to real examples. It is a **reference only**:
+This appendix records what reverse engineering durion as a product ontology found, so that [guide 8](08-how-to-build.md) can point to real examples. It is a **reference only**:
 
 - durion is not a model to copy. It predates these guidelines, follows OKF v0.2 rather than v0.3, and mixes current, stale, generated and historical material.
 - Nothing here asks for a change to durion.
@@ -10,9 +10,9 @@ This appendix records what reverse engineering durion as a product ontology foun
 
 ## Artifact map
 
-Where each kind of durion artifact would go in a product ontology built with guide 7. "Authority" is what the artifact is today, not what it claims to be.
+Where each kind of durion artifact would go in a product ontology built with guide 8. "Authority" is what the artifact is today, not what it claims to be.
 
-| durion artifact | What it holds | Authority today | Becomes (guide 7 step) |
+| durion artifact | What it holds | Authority today | Becomes (guide 8 step) |
 | --- | --- | --- | --- |
 | `domains/<domain>/` (17) | One folder per business domain | Mixed | Domain concepts (3) |
 | `domains/*/index.md` with `type: Domain Guide` | A curated index of the domain's documents with their status | Navigation | Folder `index.md` content (14) |
@@ -47,7 +47,7 @@ Where each kind of durion artifact would go in a product ontology built with gui
 
 ## What reverse engineering found
 
-These are the patterns guide 7 is written to avoid or keep.
+These are the patterns guide 8 is written to avoid or keep.
 
 ### Keep
 
@@ -60,7 +60,7 @@ These are the patterns guide 7 is written to avoid or keep.
 
 ### Avoid
 
-| Finding | Why it matters | Guide 7 answer |
+| Finding | Why it matters | Guide 8 answer |
 | --- | --- | --- |
 | No named human stewards; agents described as the "final authority" on their domains, with no record of a person accepting, rejecting or deferring | The agent's expertise is right, but nothing shows who is accountable for each decision | Steps 1, 13 |
 | Decisions and rules carry no status, approver or date | Nothing distinguishes a proposal from accepted meaning | OKF `status` and `verified` (step 8) |
