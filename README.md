@@ -1,6 +1,8 @@
 # durion-organization
 A repository for the Ontologies of Durion Support Services
 
+AI agents: start with [`CLAUDE.md`](CLAUDE.md).
+
 ## Ontologies
 
 The team ontologies live in [`ontologies/`](ontologies/). Each has domain models, RAG documents, knowledge-graph data, knowledge-catalog documents and tools (to be decided).
