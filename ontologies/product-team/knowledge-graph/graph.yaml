@@ -1,0 +1,30 @@
+graph: product-team
+prefix: pt
+version: 0.1.0
+
+nodes:
+  - id: pt:team
+    type: Team
+    label: Product Team
+    props:
+      subtitle: Autonomous enterprise (one per product)
+  - id: pt:capability/engineering
+    type: Capability
+    label: "Engineering"
+  - id: pt:capability/sales-and-marketing
+    type: Capability
+    label: "Sales & Marketing"
+  - id: pt:capability/customer-experience
+    type: Capability
+    label: "Customer Experience"
+
+edges:
+  - from: pt:capability/engineering
+    to: pt:team
+    type: owned_by
+  - from: pt:capability/sales-and-marketing
+    to: pt:team
+    type: owned_by
+  - from: pt:capability/customer-experience
+    to: pt:team
+    type: owned_by

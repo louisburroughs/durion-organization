@@ -21,7 +21,7 @@ ontologies/
   README.md                 how the five layers fit together
   _schemas/                 knowledge-graph format (README) and JSON Schema
   _templates/               domain-model.md, catalog-entry.md
-  <team>/                   management | business-support | technical
+  <team>/                   management | business-support | technical | product-team
     README.md               team scope; responsibilities table still from the poster
     domain-models/
       domain-map.md         domains, subdomains, scope decisions, decisions from review
@@ -57,7 +57,7 @@ Don't skip steps. In particular, **don't change a `graph.yaml` to reflect a draf
 - **Portfolio** always means the *product* portfolio. Financial holdings are "investments" or "capital".
 - **Durion Support Services** is the company name. "Durion Software Solutions" is wrong.
 
-**Knowledge-graph ids:** `<prefix>:<kind>/<slug>` with prefixes `mgmt`, `bss`, `tech` (the team node is `<prefix>:team`). Ids are stable: rename the `label`, never the id. Only the node and edge types listed in [`ontologies/_schemas/README.md`](ontologies/_schemas/README.md) are allowed; add a type there and to the JSON Schema before using it.
+**Knowledge-graph ids:** `<prefix>:<kind>/<slug>` with prefixes `mgmt`, `bss`, `tech`, `pt` (the team node is `<prefix>:team`). Ids are stable: rename the `label`, never the id. Only the node and edge types listed in [`ontologies/_schemas/README.md`](ontologies/_schemas/README.md) are allowed; add a type there and to the JSON Schema before using it.
 
 **Front matter:** domain models and catalog entries start with YAML front matter (`id`, `status`, `owner`/`steward`, `version` or `sources`). Statuses: `draft`, `proposed`, `accepted`, `retired`.
 
@@ -104,5 +104,5 @@ It checks the schema, id prefixes, duplicate ids and edges to missing nodes. Run
 
 - The knowledge graphs and the team READMEs' responsibility tables still reflect the original poster, not the agreed domain maps.
 - The poster's Business Support and Technical Team boxes are out of date.
-- There is no Product Team ontology yet. Workshop (for Positivity) is the expected first one.
+- `product-team/` is generic: it describes how every Product Team runs. No product's own ontology exists yet; Workshop (for Positivity) is the expected first one, and it lives with the product, not here.
 - The knowledge catalogs are nearly empty, and the limits for pricing, outside buying and delegated signature are not yet defined.

@@ -145,6 +145,10 @@ The Management Team publishes stable services and messages for the other teams. 
 | Product Teams | Standards | Standards | Out to the team |
 | Product Teams | Enterprise risk | Delivery risk | Into the Management Team |
 | Product Teams | Revenue collection & billing operations | Billing data from each product's embedded billing | Into the Management Team |
+| Product Teams | Product portfolio management | Proposals for new products or ontologies; decisions on new ventures, succession and failure | Two-way |
+| Product Teams | Governance | Pricing, spending, outside-buying and signature limits out; contracts above delegated limits and escalated deadlocks in | Two-way |
+| Product Teams | Payroll & benefits | Bonus allocations from the team's profit participation | Into the Management Team |
+| Product Teams | Talent acquisition | Hiring procedures out; hires the team has selected back | Two-way |
 | Business Support Team | Shared services management | Service agreements | Two-way |
 | Business Support Team | Accounting & financial reporting | Team books and actuals, so Business Support can explain each team's numbers | Out to the team |
 | Business Support Team | Payables | Purchases approved by Business Support procurement, for payment | Into the Management Team |
