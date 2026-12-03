@@ -9,7 +9,7 @@ sources: [bss:model/domain-map]
 
 # Business Support Team capability map
 
-A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 146 capabilities, of which 65 are proposals, with 270 links to other subdomains and domains (152 of them in other teams).
+A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 146 capabilities, of which 64 are proposals, with 270 links to other subdomains and domains (152 of them in other teams).
 
 The domain agents proposed these in December 2026 for breadth, not depth. **None is agreed.** A capability belongs to one subdomain and may span others, in this team or another.
 
@@ -108,7 +108,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **External coach engagement** | Brings in an outside coaching provider when a need exceeds in-house coaching, translating the provider's terms at the edge. | proposal | – |
 | **Anonymised pattern sharing** | Distils recurring themes from coaching into anonymised patterns that can cross the confidentiality wall without naming people. | proposal | **Mediation & conflict resolution**: exchanges anonymised patterns both ways<br>**People-practice training & materials**: reinforces coaching with people-practice training |
 | **Complaint route signposting** | Tells a colleague or team who raises a conduct or wage concern in coaching where Human Resources receives such complaints, leaving the decision to report with the person. | proposal | **Employment & separation, Management Team**: receives the complaint if the person chooses to make it<br>**Organizational well-being, Management Team**: protects and supports the person who reports |
-| **Kaizen and gemba walk organization** | Organizes and hosts the kaizen and gemba walks through which teams show each other their process improvements, leaving each team to decide what it improves and adopts. | proposal | **Project management, Product Team**: takes part in the walks, showing its own improvements and bringing back others'<br>**Project management, Management Team**: takes part in the walks as a peer team<br>**Project management, Technical Team**: takes part in the walks as a peer team<br>**Project management**: takes part in the walks as a peer team<br>**Service catalog & service levels**: publishes the walks so teams know how to join or ask for one |
+| **Kaizen and gemba walk organization** | Organizes and hosts the kaizen and gemba walks through which teams show each other their process improvements, leaving each team to decide what it improves and adopts. | map | **Project management, Product Team**: takes part in the walks, showing its own improvements and bringing back others'<br>**Project management, Management Team**: takes part in the walks as a peer team<br>**Project management, Technical Team**: takes part in the walks as a peer team<br>**Project management**: takes part in the walks as a peer team<br>**Service catalog & service levels**: publishes the walks so teams know how to join or ask for one |
 
 ### Mediation & conflict resolution
 

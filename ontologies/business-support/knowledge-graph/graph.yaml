@@ -474,7 +474,7 @@ nodes:
     description: "Organizes and hosts the kaizen and gemba walks through which teams show each other their process improvements, leaving each team to decide what it improves and adopts."
     props:
       status: candidate
-      basis: proposal
+      basis: map
 
   # Capabilities of Mediation & conflict resolution
   - id: bss:capability/disagreement-mediation
