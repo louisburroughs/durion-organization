@@ -9,7 +9,7 @@ sources: [pt:model/domain-map]
 
 # Product Team capability map
 
-A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 158 capabilities, of which 71 are proposals, with 330 links to other subdomains and domains (138 of them in other teams).
+A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 158 capabilities, of which 71 are proposals, with 329 links to other subdomains and domains (138 of them in other teams).
 
 The domain agents proposed these in December 2026 for breadth, not depth. **None is agreed.** A capability belongs to one subdomain and may span others, in this team or another.
 
@@ -86,7 +86,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | Capability | What it does | Basis | Spans |
 | --- | --- | --- | --- |
 | **Opportunity management** | Qualifies leads and works each sales opportunity through to a won or lost outcome. | proposal | **Marketing**: supplies the leads |
-| **Customer terms negotiation** | Agrees commercial terms with a customer on the plans and prices the team has set, including by answering formal bids and requests for proposals. | map | **Pricing & subscriptions**: supplies the plans and prices<br>**Contract support, Business Support Team**: drafts the contracts for deals |
+| **Customer terms negotiation** | Agrees commercial terms with a customer on the plans and prices the team has set. | map | **Pricing & subscriptions**: supplies the plans and prices<br>**Contract support, Business Support Team**: drafts the contracts for deals |
 | **Contract signature routing** | Gets each customer contract signed under delegated authority when within limits, and by the Management Team when above them. | map | **Consensus decisions & escalation**: carries limits and above-limit signature requests to the Management Team<br>**Strategy & Governance (domain), Management Team**: sets the delegated signature limits |
 | **New account handover** | Passes a won customer and its agreed terms to customer success to start the relationship. | proposal | **Customer success & accounts**: receives the new account<br>**Customer onboarding & education**: onboards the new customer |
 | **Sales channel selection** | Chooses and reviews the channels through which the product is sold, such as direct sales and self-service sign-up. | proposal | **Marketing**: aligns marketing channels and campaigns with the sales channels<br>**Business analytics**: supplies channel performance findings |
@@ -99,7 +99,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 
 | Capability | What it does | Basis | Spans |
 | --- | --- | --- | --- |
-| **Price setting** | Sets and revises the product's prices, including promotional prices, within the Management Team's pricing limits, and tells customers about price changes. | map | **Strategy & Governance (domain), Management Team**: sets the pricing limits<br>**Pricing, budgeting & expense advisory, Business Support Team**: advises on pricing; the team decides |
+| **Price setting** | Sets and revises the product's prices within the Management Team's pricing limits. | map | **Strategy & Governance (domain), Management Team**: sets the pricing limits<br>**Pricing, budgeting & expense advisory, Business Support Team**: advises on pricing; the team decides |
 | **Plan and subscription design** | Defines the product's plans and subscription tiers and what each includes, including the service levels and guarantees each plan offers. | map | **Sales & customer contracts**: sells the plans |
 | **Billing service configuration** | Keeps plans and prices correctly set up in the standard billing service embedded in the product. | proposal | **DevOps**: runs the embedded billing integration<br>**Revenue collection & billing operations, Management Team**: receives billing data and collects revenue centrally |
 | **Revenue expectation forecasting** | Turns prices, plans and subscription numbers into revenue expectations for the team budget. | proposal | **Team budget & P&L**: receives the revenue expectations |
@@ -277,7 +277,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | Capability | What it does | Basis | Spans |
 | --- | --- | --- | --- |
 | **Product purchasing** | Selecting and ordering goods and outside services for the product within the team's buying limits and budget. | map | **Sourcing & purchasing advice, Business Support Team**: gives sourcing and purchasing advice<br>**Team budget & P&L**: sets the budget purchases must stay within<br>**Governance, Management Team**: sets the outside-buying limits |
-| **Team vendor management** | Managing the team's own vendors and outside service providers, including their performance, their renewals and who holds the vendor accounts and admin rights. | map | **Vendor management advice, Business Support Team**: gives vendor-management advice<br>**Product succession & continuity**: tracks vendor accounts and admin rights held by one member as a key dependency |
+| **Team vendor management** | Managing the team's own vendors and outside service providers, including their performance and renewals. | map | **Vendor management advice, Business Support Team**: gives vendor-management advice |
 | **Purchase submission for payment** | Confirming what was received and passing the team's purchases to the Management Team's Payables to be paid. | map | **Payables, Management Team**: pays the suppliers |
 | **Outside service contracting** | Agreeing terms with outside service providers, with contract support, and routing anything above the delegated limits for signature. | proposal | **Contract support, Business Support Team**: supports the vendor contracts<br>**Governance, Management Team**: sets delegated signature limits and handles contracts above them<br>**Component sourcing (build or buy), Technical Team**: gives the build-or-buy position for technical components |
 | **Team vendor exit planning** | Assessing how far the product depends on each of the team's own vendors and preparing how to replace one, including a second source and the return of data. | proposal | **Vendor management advice, Business Support Team**: gives vendor-management advice<br>**Procurement, Management Team**: holds the vendors every product depends on, with their supplier risk and exit planning<br>**SRE**: supplies which vendor services the product's reliability depends on<br>**Enterprise risk, Management Team**: receives supplier risk the team reports |

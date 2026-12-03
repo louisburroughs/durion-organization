@@ -395,7 +395,7 @@ nodes:
   - id: pt:capability/customer-terms-negotiation
     type: Capability
     label: "Customer terms negotiation"
-    description: "Agrees commercial terms with a customer on the plans and prices the team has set, including by answering formal bids and requests for proposals."
+    description: "Agrees commercial terms with a customer on the plans and prices the team has set."
     props:
       status: candidate
       basis: map
@@ -453,7 +453,7 @@ nodes:
   - id: pt:capability/price-setting
     type: Capability
     label: "Price setting"
-    description: "Sets and revises the product's prices, including promotional prices, within the Management Team's pricing limits, and tells customers about price changes."
+    description: "Sets and revises the product's prices within the Management Team's pricing limits."
     props:
       status: candidate
       basis: map
@@ -1115,7 +1115,7 @@ nodes:
   - id: pt:capability/team-vendor-management
     type: Capability
     label: "Team vendor management"
-    description: "Managing the team's own vendors and outside service providers, including their performance, their renewals and who holds the vendor accounts and admin rights."
+    description: "Managing the team's own vendors and outside service providers, including their performance and renewals."
     props:
       status: candidate
       basis: map
@@ -2382,11 +2382,6 @@ edges:
     type: relates_to
     props:
       role: "gives vendor-management advice"
-  - from: pt:capability/team-vendor-management
-    to: pt:subdomain/product-succession-continuity
-    type: relates_to
-    props:
-      role: "tracks vendor accounts and admin rights held by one member as a key dependency"
   - from: pt:capability/purchase-submission-for-payment
     to: pt:subdomain/purchasing-outside-services
     type: part_of

@@ -253,7 +253,7 @@ nodes:
   - id: bss:capability/pricing-advice
     type: Capability
     label: "Pricing advice"
-    description: "Advises a team on pricing options, including price changes and promotional pricing, within the published pricing limits, leaving the pricing decision to the team."
+    description: "Advises a team on pricing options within the published pricing limits, leaving the pricing decision to the team."
     props:
       status: candidate
       basis: map
@@ -667,14 +667,14 @@ nodes:
   - id: bss:capability/marketing-method-library
     type: Capability
     label: "Marketing method library"
-    description: "Publishes and maintains the shared marketing methods (for example for choosing channels and planning a launch) that Product Teams and the Management Team use to run their own marketing."
+    description: "Publishes and maintains the shared marketing methods that Product Teams and the Management Team use to run their own marketing."
     props:
       status: candidate
       basis: map
   - id: bss:capability/marketing-template-provision
     type: Capability
     label: "Marketing template provision"
-    description: "Provides reusable marketing templates (for example plans, briefs, campaign outlines, launch plans and communication calendars) that teams adapt for their own products."
+    description: "Provides reusable marketing templates (for example plans, briefs and campaign outlines) that teams adapt for their own products."
     props:
       status: candidate
       basis: map
@@ -704,14 +704,14 @@ nodes:
   - id: bss:capability/analytics-method-library
     type: Capability
     label: "Analytics method library"
-    description: "Publishes and maintains the shared analytics methods (for example for framing questions and hypotheses and for collecting and preparing data) that Product Teams and the Management Team use to produce their own analysis."
+    description: "Publishes and maintains the shared analytics methods that Product Teams and the Management Team use to produce their own analysis."
     props:
       status: candidate
       basis: map
   - id: bss:capability/reporting-standards-definition
     type: Capability
     label: "Reporting standards definition"
-    description: "Defines the reporting standards and common metric definitions (for example for channel performance, support satisfaction and forecast accuracy) so that teams report the same way and results compare like with like."
+    description: "Defines the reporting standards and common metric definitions so that teams report the same way and results compare like with like."
     props:
       status: candidate
       basis: map
