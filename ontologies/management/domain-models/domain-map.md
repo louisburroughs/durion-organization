@@ -35,7 +35,7 @@ The hiring and pay model: the Management Team determines the roles and their bas
 | Subdomain | Responsibility |
 | --- | --- |
 | Strategy | Corporate strategy: the themes and goals the portfolio and capital follow, informed by investors, strategic partners, key accounts and market intelligence. Also benchmarking against other companies, and company-level restructuring, mergers, acquisitions and exit. |
-| Governance | Delegated and reserved authority and the operating rules: the limits for outside buying, delegated contract signature and team pricing; signing contracts above delegated limits; resolving escalated deadlocks; the TMLU procedures, and the original TMLUs for cases that lead to termination; the disclosure policy; board reporting; the proposed constitution; and this organization ontology repository (`durion-organization`) and its tooling. Also the corporation's own records and authority to act (the register of directors and officers, board minutes and resolutions, the registered agent and official mail, and the list of who may sign for or bind the company, including the bank mandate); the code of conduct and the conflict-of-interest rule, which every team applies; arranging the outside auditor, who reports to the board; and receiving complaints about Management Team members. |
+| Governance | Delegated and reserved authority and the operating rules: the limits for outside buying, delegated contract signature and team pricing; signing contracts above delegated limits; resolving escalated deadlocks; the TMLU procedures, and the original TMLUs for cases that lead to termination; the disclosure policy; board reporting; the proposed constitution; and this organization ontology repository (`durion-organization`) and its tooling. Also the corporation's own records and authority to act (the register of directors and officers, board minutes and resolutions, the registered agent and official mail, and the list of who may sign for or bind the company, including the bank mandate); the code of conduct and the conflict-of-interest rule, which every team applies; arranging the outside auditor, who reports to the board; and receiving complaints about Management Team members. C-level executives decide the outcome of a complaint about a member below C-level, and the board decides for C-level executives. |
 | Product portfolio management | The portfolio of products and Product Teams: investment cases, authorizing new ventures, succession, transfer and retirement of products, and determining whether a team is failing. It owns Durion's intellectual property and approves the IP assignments Business Support prepares. Also arranging cover for a product whose team cannot run it, forming the first members of a new Product Team or rebuilding one, and selling or spinning off a product. |
 | Brand & corporate communications | The Durion Support Services corporate brand (logos, design system and style guide) and its rules, and corporate communications. Product brands, such as Positivity, stay with their Product Teams. |
 
@@ -43,7 +43,7 @@ The hiring and pay model: the Management Team determines the roles and their bas
 
 | Subdomain | Responsibility |
 | --- | --- |
-| Enterprise risk | Enterprise risk and risk appetite reporting, drawing delivery, financial, technical, security and aggregate people risk from every domain and team; and insurance. Also the corporation's own continuity plan, and declaring and coordinating an emergency that crosses teams or cannot wait for consensus. |
+| Enterprise risk | Enterprise risk and risk appetite reporting, drawing delivery, financial, technical, security and aggregate people risk from every domain and team; and insurance. Also the corporation's own continuity plan, and declaring and coordinating an emergency that crosses teams or cannot wait for consensus. It receives a Product Team's report after customer data is lost or corrupted without a security breach. |
 | Compliance | Legal and regulatory obligations and the controls that meet them, published once for every domain; filings, inspections and control testing with regulators and auditors. Also tracking health and safety obligations and reporting; the fraud-prevention strategy that Finance operates; the trade-compliance programme (sanctions screening and export control), for which each Product Team classifies its own product; and leading the response to any government inquiry or audit as the single point of contact, with the subject's owner supplying facts and records. |
 | Disputes & claims | Disputes and litigation for the corporation: receiving lawsuits and claims, directing the defence, instructing outside counsel and pursuing claims against suppliers. Business Support's Legal domain advises and supports. |
 
@@ -55,7 +55,7 @@ The money itself. Financial advice to Product Teams belongs to Business Support.
 | Capital planning | Capital allocation and funding envelopes for the portfolio, cash flow and treasury, credit facilities and payment runs |
 | New investor relations | Raising capital: pitches, due diligence, term sheets and offering filings |
 | Existing investor relations | Reporting to investors and shareholders under the disclosure policy: use of capital, portfolio progress, financial statements, votes and feedback |
-| Revenue collection & billing operations | Running billing through the standard billing service and collecting all revenue centrally. Customers pay subscription fees by card on file or by prepayment, so there is no customer credit; non-payment stops service. |
+| Revenue collection & billing operations | Running billing through the standard billing service and collecting all revenue centrally. Customers pay subscription fees by card on file or by prepayment, so there is no customer credit; non-payment stops service. Stopping and resuming service for non-payment is mostly automated and done here, including telling the customer, mostly in-app; the Product Team can see it. |
 | Accounting & financial reporting | The books: per-team and consolidated accounts, the period close and financial statements. It owns the profit participation rules that Business Support applies when it calculates each team's share. Also fraud controls: preventing, detecting and investigating financial fraud under Compliance's strategy. |
 | Payables | Paying suppliers, for the corporation's own purchases and for the purchases Product Teams make within their limits. Also reimbursing employee expenses and issuing and controlling company cards, with the spend reported back to each team against its budget. |
 | Tax & statutory filings | Tax returns and statutory financial filings; sales tax is handled by the billing provider |
@@ -144,6 +144,11 @@ How the Management Team runs itself. The same TMLU framework applies to every te
 | Who owns customer data that is lost or corrupted inside a product without a security breach? | The **Product Team, with Business Support**, reporting the actions taken back to the Management Team. |
 | Is there an independent audit of Durion's books and controls? | **Governance arranges it**: an outside auditor who reports to the board. |
 | Who handles a complaint about a Management Team member? | **Governance** takes complaints about Management Team members. **Human Resources** takes reports about Governance. |
+| Who organizes the kaizen and gemba walks through which teams share process improvements? | Business Support's **Coaching & Mediation** domain. The subdomain inside it is not yet named. |
+| Which subdomains hold customer off-boarding in each team? | Product Team: **Customer success & accounts** carries it out, with DevOps closing the customer's environment and Pricing & subscriptions ending the subscription. Technical Team: **Automation & agent tooling** builds the tools. Business Support: **Contract support** develops the process, with Records management & retention supplying the data rules. |
+| Who stops and resumes service on non-payment, and who tells the customer? | The process is mostly automated and **Revenue collection & billing operations** does all of it, including telling the customer, mostly in-app. The Product Team does not act but can see what has happened to its customers. |
+| Which Management subdomain receives the report after customer data is lost or corrupted without a security breach? | **Enterprise risk.** |
+| Who decides the outcome of a complaint about a Management Team member? | There is still some hierarchy in management: **C-level executives decide for team members below C-level, and the board decides for C-level executives.** |
 
 ## Responsibilities confirmed in review
 
@@ -168,7 +173,7 @@ How the Management Team runs itself. The same TMLU framework applies to every te
 3. Which Management subdomain uses Business Support's analytics methods. The context map places it in Strategy until decided.
 4. Whether there are pay adjustment bands for employees in high-wage areas of the US. To be decided once Durion has products.
 5. How the Management Team's share of corporate profits is set and who agrees it. Tabled for now.
-6. Who organizes the kaizen and gemba walks through which teams share process improvements with each other.
+6. Which roles are C-level executives, and how that hierarchy fits a Management Team that otherwise decides by consensus.
 
 ## Connections and coupling
 

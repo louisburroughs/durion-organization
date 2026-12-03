@@ -38,12 +38,12 @@ Helps teams design compliant paths. External contracts are signed, and IP assign
 
 | Subdomain | Responsibility |
 | --- | --- |
-| Contract support | Drafting and negotiating customer, partner and vendor contracts. Contracts within delegated limits are signed under that authority; those above go to the Management Team for signature. |
+| Contract support | Drafting and negotiating customer, partner and vendor contracts. Contracts within delegated limits are signed under that authority; those above go to the Management Team for signature. Also developing the customer off-boarding process that Product Teams carry out, with Records management & retention supplying the data rules. |
 | Regulatory & compliance advisory | Explaining legal constraints and designing compliant alternatives with teams |
 | Intellectual property support | Recording IP and preparing assignments and registrations for Management Team approval |
 
 ### Coaching & Mediation
-Helps self-managing teams work without managers.
+Helps self-managing teams work without managers. It also organizes the kaizen and gemba walks through which teams share process improvements with each other.
 
 | Subdomain | Responsibility |
 | --- | --- |
@@ -138,6 +138,8 @@ How the Business Support Team runs itself. The same TMLU framework applies to ev
 | Who measures and improves the company's own processes, and is there a company-wide quality system? | **Each team improves its own processes.** Teams share improvements with each other through kaizen and gemba walks. There is no central quality function. Who organizes the walks is an open question. |
 | Who holds the company-wide view of key-person dependency? | Nobody centrally. **Each team manages its own**, including the Management, Business Support and Technical Teams. |
 | Who owns customer data that is lost or corrupted inside a product without a security breach? | The **Product Team, with Business Support**, reporting the actions taken back to the Management Team. |
+| Who organizes the kaizen and gemba walks through which teams share process improvements? | Business Support's **Coaching & Mediation** domain. The subdomain inside it is not yet named. |
+| Which subdomains hold customer off-boarding in each team? | Product Team: **Customer success & accounts** carries it out, with DevOps closing the customer's environment and Pricing & subscriptions ending the subscription. Technical Team: **Automation & agent tooling** builds the tools. Business Support: **Contract support** develops the process, with Records management & retention supplying the data rules. |
 
 There are no open questions left from review. New ones will be added here as the model is used.
 

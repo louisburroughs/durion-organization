@@ -9,7 +9,7 @@ sources: [mgmt:model/domain-map]
 
 # Management Team capability map
 
-A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 194 capabilities, of which 69 are proposals, with 419 links to other subdomains and domains (138 of them in other teams).
+A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 194 capabilities, of which 68 are proposals, with 419 links to other subdomains and domains (138 of them in other teams).
 
 The domain agents proposed these in December 2026 for breadth, not depth. **None is agreed.** A capability belongs to one subdomain and may span others, in this team or another.
 
@@ -224,7 +224,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Billing provider management** | Manages the working relationship with the billing service provider, including its handling of card payments and sales tax. | proposal | **Tax & statutory filings**: relies on the provider's sales tax handling |
 | **Refund and credit issuance** | Issues the service credits and refunds a Product Team has authorized within its delegated limits to the customer through central billing, and passes them to the books. | map | **Product Team, Product Team**: authorizes the credit or refund within delegated limits (owning Product Team subdomain not yet named)<br>**Financial Advisory (domain), Business Support Team**: advises the Product Team on the credit or refund<br>**Accounting & financial reporting**: records the credit or refund against the team's revenue |
 | **Payment dispute handling** | Responds to card chargebacks and other payment disputes raised through the billing provider, gathering the evidence from the Product Team concerned and recording the outcome. | proposal | **Product Team, Product Team**: supplies the facts of the customer's account and service<br>**Accounting & financial reporting**: records reversed revenue and dispute costs |
-| **Non-payment service stop** | Signals the product to stop service when a customer's card payment fails or prepayment runs out, and to resume it once payment is received. | proposal | **DevOps, Product Team**: stops and resumes service in the product<br>**Pricing & subscriptions, Product Team**: defines the subscriptions and payment terms billed<br>**Customer success & accounts, Product Team**: is told which customer accounts are stopped |
+| **Non-payment service stop** | Stops service, mostly automatically, when a customer's card payment fails or prepayment runs out, resumes it once payment is received, and tells the customer, mostly in-app, in a way the Product Team can see. | map | **DevOps, Product Team**: stops and resumes service in the product<br>**Pricing & subscriptions, Product Team**: defines the subscriptions and payment terms billed<br>**Customer success & accounts, Product Team**: is told which customer accounts are stopped |
 
 ### Accounting & financial reporting
 

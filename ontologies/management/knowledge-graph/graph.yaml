@@ -964,10 +964,10 @@ nodes:
   - id: mgmt:capability/non-payment-service-stop
     type: Capability
     label: "Non-payment service stop"
-    description: "Signals the product to stop service when a customer's card payment fails or prepayment runs out, and to resume it once payment is received."
+    description: "Stops service, mostly automatically, when a customer's card payment fails or prepayment runs out, resumes it once payment is received, and tells the customer, mostly in-app, in a way the Product Team can see."
     props:
       status: candidate
-      basis: proposal
+      basis: map
 
   # Capabilities of Accounting & financial reporting
   - id: mgmt:capability/team-and-consolidated-bookkeeping
