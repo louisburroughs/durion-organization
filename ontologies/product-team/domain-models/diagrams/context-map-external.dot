@@ -1,0 +1,94 @@
+digraph G {
+  graph [rankdir=LR, splines=true, nodesep=0.4, ranksep=3.2, newrank=true, compound=true, pad=0.6, bgcolor="#ffffff", fontname="Helvetica", fontsize=34, labelloc=t, label="Product Team: external parties\n ", fontcolor="#1c2e48"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=20, margin="0.25,0.12", penwidth=2];
+  edge [fontname="Helvetica", fontsize=15, arrowsize=0.9, penwidth=1.8];
+  subgraph cluster_ext { label="External parties"; fontsize=26; fontcolor="#1c2e48"; style="rounded,dashed"; color="#727986"; penwidth=2; margin=24;
+    CUST [label="Customers", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
+    PROS [label="Prospects", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
+    PRAC [label="Domain practitioners", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
+    REF [label="Industry reference sources
+standards · manuals · regulations", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
+    MCH [label="Marketing channels
+& agencies", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
+    OSP [label="Outside service
+providers", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
+    CAND [label="Candidates", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
+    BILL [label="Billing service
+provider", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
+    HOST [label="Cloud & technology
+providers", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
+  }
+  subgraph cluster_bst { label="Product Team"; fontsize=28; fontcolor="#ffffff"; style="rounded,filled"; fillcolor="#1c2e48"; color="#1c2e48"; margin=28;
+  subgraph cluster_DV { label="Product Development"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    PD [label="Product engineering", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    DO [label="DevOps", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    RI [label="SRE", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_GM { label="Go-to-Market"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    MK [label="Marketing", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    SA [label="Sales & customer
+contracts", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PS [label="Pricing &
+subscriptions", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    BA [label="Business analytics", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_CX { label="Customer Experience"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    SU [label="Customer support", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    CS [label="Customer success
+& accounts", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    FD [label="Customer feedback
+& discovery", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_ON { label="Product Ontology"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    DM [label="Domain modeling
+& context mapping", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    KA [label="Knowledge acquisition
+& practitioner research", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    CA [label="Catalog stewardship
+& change control", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    CT [label="Contracts &
+MCP tool catalog", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_SG { label="Management"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    CD [label="Consensus decisions
+& escalation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    MB [label="Membership & hiring", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    RT [label="Responsibilities
+& TMLUs", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PJ [label="Project management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_EC { label="Finance"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    BU [label="Team budget & P&L", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PP [label="Profit participation
+allocation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PU [label="Purchasing &
+outside services", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_EV { label="Product Evolution"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    RM [label="Product roadmap
+& improvement", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    LI [label="Local innovation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    NP [label="New product &
+ontology proposals", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    SC [label="Product succession
+& continuity", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  }
+  CUST -> SA [label="orders, contracts", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  CUST -> SU [label="support requests", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  CUST -> CS [label="renewals, reviews", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  PROS -> MK [label="interest, leads", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  PRAC -> KA [label="interviews, observation", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  REF -> KA [label="reference material", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=forward];
+  MCH -> MK [label="campaigns", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  OSP -> PU [label="services within limits", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  CAND -> MB [label="applications, interviews", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  BILL -> PS [label="subscriptions, invoices", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  HOST -> DO [label="hosting, services", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  { rank=min; CUST PROS PRAC REF MCH OSP CAND BILL HOST }
+  { rank=same; PD DO RI MK SA PS BA SU CS FD DM KA CA CT }
+  { rank=same; CD MB RT PJ BU PP PU RM LI NP SC }
+  subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;
+    lg [shape=plain, style="", fillcolor="#ffffff", label=<<table border="0" cellpadding="6" cellspacing="0"><tr><td align="left"><font color="#2b4c78" point-size="18">━━  External interface (always through an anti-corruption layer)</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Arrow points from provider to consumer; two heads = two-way</font></td></tr></table>>];
+  }
+}

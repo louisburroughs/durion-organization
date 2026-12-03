@@ -48,8 +48,8 @@
 </g>
 <g id="clust8" class="cluster">
 <title>cluster_teams</title>
-<path fill="#d7f3f0" stroke="#158f83" stroke-width="2" d="M2088,-743C2088,-743 2532,-743 2532,-743 2538,-743 2544,-749 2544,-755 2544,-755 2544,-1062 2544,-1062 2544,-1068 2538,-1074 2532,-1074 2532,-1074 2088,-1074 2088,-1074 2082,-1074 2076,-1068 2076,-1062 2076,-1062 2076,-755 2076,-755 2076,-749 2082,-743 2088,-743"/>
-<text text-anchor="middle" x="2310" y="-1049.2" font-family="Helvetica,sans-Serif" font-size="26.00" fill="#1c2e48">Other Durion teams</text>
+<path fill="#d7f3f0" stroke="#158f83" stroke-width="2" d="M2088,-827C2088,-827 2532,-827 2532,-827 2538,-827 2544,-833 2544,-839 2544,-839 2544,-1146 2544,-1146 2544,-1152 2538,-1158 2532,-1158 2532,-1158 2088,-1158 2088,-1158 2082,-1158 2076,-1152 2076,-1146 2076,-1146 2076,-839 2076,-839 2076,-833 2082,-827 2088,-827"/>
+<text text-anchor="middle" x="2310" y="-1133.2" font-family="Helvetica,sans-Serif" font-size="26.00" fill="#1c2e48">Other Durion teams</text>
 </g>
 <g id="clust13" class="cluster">
 <title>cluster_legend</title>
@@ -407,31 +407,31 @@
 <!-- TR -->
 <g id="node31" class="node">
 <title>TR</title>
-<path fill="#ffffff" stroke="#158f83" stroke-width="2" d="M1512.5,-348C1512.5,-348 1346.5,-348 1346.5,-348 1340.5,-348 1334.5,-342 1334.5,-336 1334.5,-336 1334.5,-320 1334.5,-320 1334.5,-314 1340.5,-308 1346.5,-308 1346.5,-308 1512.5,-308 1512.5,-308 1518.5,-308 1524.5,-314 1524.5,-320 1524.5,-320 1524.5,-336 1524.5,-336 1524.5,-342 1518.5,-348 1512.5,-348"/>
-<text text-anchor="middle" x="1429.5" y="-323" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Talent retention</text>
+<path fill="#ffffff" stroke="#158f83" stroke-width="2" d="M1512.5,-442C1512.5,-442 1346.5,-442 1346.5,-442 1340.5,-442 1334.5,-436 1334.5,-430 1334.5,-430 1334.5,-414 1334.5,-414 1334.5,-408 1340.5,-402 1346.5,-402 1346.5,-402 1512.5,-402 1512.5,-402 1518.5,-402 1524.5,-408 1524.5,-414 1524.5,-414 1524.5,-430 1524.5,-430 1524.5,-436 1518.5,-442 1512.5,-442"/>
+<text text-anchor="middle" x="1429.5" y="-417" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Talent retention</text>
 </g>
 <!-- BEN&#45;&gt;TR -->
 <g id="edge20" class="edge">
 <title>BEN&#45;&gt;TR</title>
-<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M543.17,-446.67C624.47,-437.7 733.15,-425.29 829,-413 1003.4,-390.63 1205.84,-361.21 1325.22,-343.49"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="542.49,-443.58 533.89,-447.69 543.18,-449.84 542.49,-443.58"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1325.94,-346.57 1334.37,-342.13 1325.01,-340.34 1325.94,-346.57"/>
-<text text-anchor="middle" x="1053" y="-400.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#2b4c78">rewards</text>
+<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M542.74,-453.17C646.12,-447.64 797.66,-439.97 930,-435 1066.54,-429.88 1224.19,-426.13 1325.03,-424.01"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="542.33,-450.04 533.52,-453.67 542.67,-456.33 542.33,-450.04"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1325.37,-427.15 1334.3,-423.82 1325.24,-420.85 1325.37,-427.15"/>
+<text text-anchor="middle" x="1053" y="-438.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#2b4c78">rewards</text>
 </g>
 <!-- OW -->
 <g id="node32" class="node">
 <title>OW</title>
-<path fill="#ffffff" stroke="#158f83" stroke-width="2" d="M1507.5,-442C1507.5,-442 1351.5,-442 1351.5,-442 1345.5,-442 1339.5,-436 1339.5,-430 1339.5,-430 1339.5,-392 1339.5,-392 1339.5,-386 1345.5,-380 1351.5,-380 1351.5,-380 1507.5,-380 1507.5,-380 1513.5,-380 1519.5,-386 1519.5,-392 1519.5,-392 1519.5,-430 1519.5,-430 1519.5,-436 1513.5,-442 1507.5,-442"/>
-<text text-anchor="middle" x="1429.5" y="-417" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Organizational</text>
-<text text-anchor="middle" x="1429.5" y="-395" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">well&#45;being</text>
+<path fill="#ffffff" stroke="#158f83" stroke-width="2" d="M1507.5,-370C1507.5,-370 1351.5,-370 1351.5,-370 1345.5,-370 1339.5,-364 1339.5,-358 1339.5,-358 1339.5,-320 1339.5,-320 1339.5,-314 1345.5,-308 1351.5,-308 1351.5,-308 1507.5,-308 1507.5,-308 1513.5,-308 1519.5,-314 1519.5,-320 1519.5,-320 1519.5,-358 1519.5,-358 1519.5,-364 1513.5,-370 1507.5,-370"/>
+<text text-anchor="middle" x="1429.5" y="-345" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Organizational</text>
+<text text-anchor="middle" x="1429.5" y="-323" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">well&#45;being</text>
 </g>
 <!-- BEN&#45;&gt;OW -->
 <g id="edge19" class="edge">
 <title>BEN&#45;&gt;OW</title>
-<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M542.83,-454.01C745.48,-444.17 1144.86,-424.77 1329.99,-415.78"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="542.61,-450.87 533.77,-454.45 542.92,-457.16 542.61,-450.87"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1330.34,-418.92 1339.18,-415.34 1330.04,-412.63 1330.34,-418.92"/>
-<text text-anchor="middle" x="1053" y="-437.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#2b4c78">benefits, programmes</text>
+<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M543.1,-446.09C624.37,-436.88 733.04,-424.43 829,-413 1005.72,-391.95 1211.59,-366.29 1330.3,-351.38"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="542.41,-443 533.82,-447.14 543.12,-449.26 542.41,-443"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1330.86,-354.49 1339.4,-350.24 1330.08,-348.24 1330.86,-354.49"/>
+<text text-anchor="middle" x="1053" y="-402.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#2b4c78">benefits, programmes</text>
 </g>
 <!-- BEN&#45;&gt;PB -->
 <g id="edge21" class="edge">
@@ -529,126 +529,159 @@
 <!-- PT -->
 <g id="node38" class="node">
 <title>PT</title>
-<path fill="#ffffff" stroke="#158f83" stroke-width="3" d="M2492,-923C2492,-923 2128,-923 2128,-923 2122,-923 2116,-917 2116,-911 2116,-911 2116,-869 2116,-869 2116,-863 2122,-857 2128,-857 2128,-857 2492,-857 2492,-857 2498,-857 2504,-863 2504,-869 2504,-869 2504,-911 2504,-911 2504,-917 2498,-923 2492,-923"/>
-<text text-anchor="middle" x="2310" y="-896.4" font-family="Helvetica,sans-Serif" font-size="22.00" fill="#121213">Product Teams</text>
-<text text-anchor="middle" x="2310" y="-872.4" font-family="Helvetica,sans-Serif" font-size="22.00" fill="#121213">Positivity · Product B · Product C</text>
+<path fill="#ffffff" stroke="#158f83" stroke-width="3" d="M2492,-933C2492,-933 2128,-933 2128,-933 2122,-933 2116,-927 2116,-921 2116,-921 2116,-879 2116,-879 2116,-873 2122,-867 2128,-867 2128,-867 2492,-867 2492,-867 2498,-867 2504,-873 2504,-879 2504,-879 2504,-921 2504,-921 2504,-927 2498,-933 2492,-933"/>
+<text text-anchor="middle" x="2310" y="-906.4" font-family="Helvetica,sans-Serif" font-size="22.00" fill="#121213">Product Teams</text>
+<text text-anchor="middle" x="2310" y="-882.4" font-family="Helvetica,sans-Serif" font-size="22.00" fill="#121213">Positivity · Product B · Product C</text>
 </g>
 <!-- ST&#45;&gt;PT -->
 <g id="edge32" class="edge">
 <title>ST&#45;&gt;PT</title>
-<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1490.3,-737.17C1617.6,-732.03 1911.07,-725.07 2001,-765 2044.37,-784.26 2034.35,-818.26 2076,-841 2085.95,-846.43 2096.44,-851.26 2107.24,-855.55"/>
-<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="2106.44,-858.62 2115.97,-858.89 2108.68,-852.73 2106.44,-858.62"/>
-<text text-anchor="middle" x="1842.5" y="-768.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">strategic themes</text>
+<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1490.29,-726.75C1529.88,-716.28 1581.87,-699.19 1623,-674 1655.16,-654.3 1649.03,-629.14 1684,-615 1814.61,-562.17 1869.82,-563.62 2001,-615 2127.39,-664.5 2232.95,-792.92 2281.06,-859.15"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="2278.55,-861.06 2286.36,-866.53 2283.66,-857.38 2278.55,-861.06"/>
+<text text-anchor="middle" x="1842.5" y="-618.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">strategic themes</text>
+</g>
+<!-- GV&#45;&gt;PT -->
+<g id="edge40" class="edge">
+<title>GV&#45;&gt;PT</title>
+<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1517.7,-903.53C1552.62,-899.15 1591.87,-889.68 1623,-870 1662,-845.34 1642.89,-806.95 1684,-786 1746.76,-754.01 1931.66,-773.58 2001,-786 2083.01,-800.69 2171.75,-835.75 2232.82,-863.15"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1517.03,-900.44 1508.44,-904.59 1517.74,-906.69 1517.03,-900.44"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="2231.75,-866.12 2241.25,-866.96 2234.34,-860.38 2231.75,-866.12"/>
+<text text-anchor="middle" x="1842.5" y="-804.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">limits, contract signature,</text>
+<text text-anchor="middle" x="1842.5" y="-789.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">escalations</text>
 </g>
 <!-- BST -->
 <g id="node39" class="node">
 <title>BST</title>
-<path fill="#ffffff" stroke="#158f83" stroke-width="3" d="M2445,-997C2445,-997 2175,-997 2175,-997 2169,-997 2163,-991 2163,-985 2163,-985 2163,-967 2163,-967 2163,-961 2169,-955 2175,-955 2175,-955 2445,-955 2445,-955 2451,-955 2457,-961 2457,-967 2457,-967 2457,-985 2457,-985 2457,-991 2451,-997 2445,-997"/>
-<text text-anchor="middle" x="2310" y="-970.4" font-family="Helvetica,sans-Serif" font-size="22.00" fill="#121213">Business Support Team</text>
+<path fill="#ffffff" stroke="#158f83" stroke-width="3" d="M2445,-1081C2445,-1081 2175,-1081 2175,-1081 2169,-1081 2163,-1075 2163,-1069 2163,-1069 2163,-1051 2163,-1051 2163,-1045 2169,-1039 2175,-1039 2175,-1039 2445,-1039 2445,-1039 2451,-1039 2457,-1045 2457,-1051 2457,-1051 2457,-1069 2457,-1069 2457,-1075 2451,-1081 2445,-1081"/>
+<text text-anchor="middle" x="2310" y="-1054.4" font-family="Helvetica,sans-Serif" font-size="22.00" fill="#121213">Business Support Team</text>
 </g>
 <!-- GV&#45;&gt;BST -->
-<g id="edge40" class="edge">
+<g id="edge44" class="edge">
 <title>GV&#45;&gt;BST</title>
-<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1483.22,-926.09C1523.88,-943.11 1580.21,-970.14 1623,-1004 1655.89,-1030.02 1645.95,-1058.37 1684,-1076 1811.83,-1135.24 1861.84,-1098.02 2001,-1076 2091.11,-1061.74 2190.73,-1025.38 2251.61,-1000.66"/>
-<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="2253.16,-1003.43 2260.3,-997.11 2250.78,-997.6 2253.16,-1003.43"/>
-<text text-anchor="middle" x="1842.5" y="-1110.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">delegated limits</text>
+<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1502.46,-926.1C1543.52,-941.14 1592.69,-965.82 1623,-1004 1693.31,-1092.56 1594.97,-1181.28 1684,-1251 1739.46,-1294.43 1933.25,-1270.3 2001,-1251 2113.99,-1218.81 2226,-1131.97 2278.36,-1087.32"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="2280.58,-1089.57 2285.35,-1081.31 2276.47,-1084.8 2280.58,-1089.57"/>
+<text text-anchor="middle" x="1842.5" y="-1278.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">delegated limits</text>
 </g>
 <!-- PM&#45;&gt;PT -->
 <g id="edge31" class="edge">
 <title>PM&#45;&gt;PT</title>
-<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1538.89,-813.08C1583.75,-809.45 1636.34,-805.78 1684,-804 1824.79,-798.73 1863.79,-772 2001,-804 2037.2,-812.44 2040.87,-828.86 2076,-841 2090.29,-845.94 2105.25,-850.47 2120.4,-854.6"/>
-<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1538.44,-809.96 1529.73,-813.84 1538.95,-816.24 1538.44,-809.96"/>
-<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="2119.83,-857.71 2129.34,-856.99 2121.46,-851.62 2119.83,-857.71"/>
-<text text-anchor="middle" x="1842.5" y="-822.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">portfolio decisions, funding,</text>
-<text text-anchor="middle" x="1842.5" y="-807.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">capacity ⇄ product results</text>
+<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1538.69,-804.72C1566.93,-797.78 1596.77,-788.44 1623,-776 1653.68,-761.45 1651.8,-740.78 1684,-730 1817.6,-685.27 1864.57,-694.85 2001,-730 2099.21,-755.3 2199.59,-819.3 2258.02,-861.15"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1537.61,-801.74 1529.59,-806.89 1539.07,-807.87 1537.61,-801.74"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="2256.49,-863.93 2265.63,-866.65 2260.18,-858.83 2256.49,-863.93"/>
+<text text-anchor="middle" x="1842.5" y="-748.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">portfolio decisions, funding,</text>
+<text text-anchor="middle" x="1842.5" y="-733.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">capacity ⇄ product results</text>
+</g>
+<!-- PM&#45;&gt;PT -->
+<g id="edge39" class="edge">
+<title>PM&#45;&gt;PT</title>
+<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1538.72,-813.05C1568.34,-806.16 1598.89,-794.76 1623,-776 1668.66,-740.47 1634.42,-690.82 1684,-661 1744.36,-624.69 1934.36,-638.18 2001,-661 2116.37,-700.51 2221.91,-802.79 2274.31,-859.92"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1537.68,-810.05 1529.56,-815.05 1539.03,-816.21 1537.68,-810.05"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="2272.05,-862.11 2280.43,-866.65 2276.71,-857.88 2272.05,-862.11"/>
+<text text-anchor="middle" x="1842.5" y="-679.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">venture, succession &amp; failure</text>
+<text text-anchor="middle" x="1842.5" y="-664.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">decisions ⇄ proposals</text>
 </g>
 <!-- TT -->
 <g id="node40" class="node">
 <title>TT</title>
-<path fill="#ffffff" stroke="#158f83" stroke-width="3" d="M2399.5,-825C2399.5,-825 2220.5,-825 2220.5,-825 2214.5,-825 2208.5,-819 2208.5,-813 2208.5,-813 2208.5,-795 2208.5,-795 2208.5,-789 2214.5,-783 2220.5,-783 2220.5,-783 2399.5,-783 2399.5,-783 2405.5,-783 2411.5,-789 2411.5,-795 2411.5,-795 2411.5,-813 2411.5,-813 2411.5,-819 2405.5,-825 2399.5,-825"/>
-<text text-anchor="middle" x="2310" y="-798.4" font-family="Helvetica,sans-Serif" font-size="22.00" fill="#121213">Technical Team</text>
+<path fill="#ffffff" stroke="#158f83" stroke-width="3" d="M2399.5,-1007C2399.5,-1007 2220.5,-1007 2220.5,-1007 2214.5,-1007 2208.5,-1001 2208.5,-995 2208.5,-995 2208.5,-977 2208.5,-977 2208.5,-971 2214.5,-965 2220.5,-965 2220.5,-965 2399.5,-965 2399.5,-965 2405.5,-965 2411.5,-971 2411.5,-977 2411.5,-977 2411.5,-995 2411.5,-995 2411.5,-1001 2405.5,-1007 2399.5,-1007"/>
+<text text-anchor="middle" x="2310" y="-980.4" font-family="Helvetica,sans-Serif" font-size="22.00" fill="#121213">Technical Team</text>
 </g>
 <!-- PM&#45;&gt;TT -->
-<g id="edge46" class="edge">
+<g id="edge50" class="edge">
 <title>PM&#45;&gt;TT</title>
-<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1529.57,-817.8C1562.71,-811.5 1597.64,-799.24 1623,-776 1685.28,-718.93 1615.35,-645.22 1684,-596 1798.5,-513.91 1866.28,-554.77 2001,-596 2117.97,-631.8 2230.61,-728.65 2281.18,-776.49"/>
-<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="2279.22,-778.97 2287.9,-782.91 2283.57,-774.41 2279.22,-778.97"/>
-<text text-anchor="middle" x="1842.5" y="-599.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">technical priorities</text>
+<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1529.65,-831.58C1561.86,-838.24 1596.18,-849.86 1623,-870 1666.47,-902.64 1637.17,-948.41 1684,-976 1727.05,-1001.35 2031.55,-995.41 2199.09,-990.07"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="2199.55,-993.21 2208.45,-989.77 2199.35,-986.91 2199.55,-993.21"/>
+<text text-anchor="middle" x="1842.5" y="-997.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">technical priorities</text>
 </g>
 <!-- RV&#45;&gt;PT -->
 <g id="edge38" class="edge">
 <title>RV&#45;&gt;PT</title>
-<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1553.62,-1473.72C1685.03,-1458.99 1889.34,-1414.84 2001,-1283 2102.13,-1163.59 1964.94,-1049.24 2076,-939 2087.59,-927.5 2101.15,-918.38 2115.79,-911.18"/>
-<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1552.9,-1470.63 1544.29,-1474.73 1553.58,-1476.89 1552.9,-1470.63"/>
-<text text-anchor="middle" x="1842.5" y="-1452.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">billing data from each product</text>
+<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1553.09,-1472.76C1579.18,-1465.54 1604.43,-1453.55 1623,-1434 1723,-1328.7 1578.48,-1212.77 1684,-1113 1787.27,-1015.36 1881.79,-1148.37 2001,-1071 2054.39,-1036.35 2023.96,-985.64 2076,-949 2088.25,-940.37 2101.71,-933.21 2115.78,-927.26"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1552.16,-1469.75 1544.22,-1475.03 1553.72,-1475.85 1552.16,-1469.75"/>
+<text text-anchor="middle" x="1842.5" y="-1116.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">billing data from each product</text>
 </g>
 <!-- RV&#45;&gt;TT -->
-<g id="edge39" class="edge">
+<g id="edge43" class="edge">
 <title>RV&#45;&gt;TT</title>
-<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1553.18,-1473.92C1579.56,-1466.69 1604.91,-1454.41 1623,-1434 1774.69,-1262.81 1521.05,-1083.51 1684,-923 1734.46,-873.3 1934.26,-913.7 2001,-890 2038.52,-876.68 2038.85,-855.33 2076,-841 2114.81,-826.03 2159.51,-817.11 2199.3,-811.81"/>
-<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1552.17,-1470.92 1544.21,-1476.18 1553.7,-1477.03 1552.17,-1470.92"/>
-<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="2199.71,-814.93 2208.24,-810.66 2198.92,-808.68 2199.71,-814.93"/>
-<text text-anchor="middle" x="1842.5" y="-941.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">billing requirements ⇄</text>
-<text text-anchor="middle" x="1842.5" y="-926.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">standard billing service</text>
+<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1553.2,-1499.61C1682.09,-1511.68 1882.24,-1508.05 2001,-1395 2123.17,-1278.72 1954.29,-1139.76 2076,-1023 2108.35,-991.96 2155.64,-980.7 2199.17,-977.98"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1553.31,-1496.46 1544.04,-1498.72 1552.69,-1502.73 1553.31,-1496.46"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="2199.56,-981.12 2208.4,-977.53 2199.25,-974.82 2199.56,-981.12"/>
+<text text-anchor="middle" x="1842.5" y="-1521.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">billing requirements ⇄</text>
+<text text-anchor="middle" x="1842.5" y="-1506.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">standard billing service</text>
 </g>
 <!-- AC&#45;&gt;BST -->
 <g id="edge36" class="edge">
 <title>AC&#45;&gt;BST</title>
-<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1538.1,-1283.33C1655.48,-1270.02 1847.18,-1240.12 2001,-1177 2110.73,-1131.97 2223.39,-1046.46 2276.95,-1002.92"/>
-<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="2279.13,-1005.2 2284.11,-997.06 2275.15,-1000.32 2279.13,-1005.2"/>
-<text text-anchor="middle" x="1842.5" y="-1263.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">team books &amp; actuals</text>
+<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1538.28,-1320.65C1583.03,-1330.79 1635.7,-1341 1684,-1346 1824.14,-1360.49 1869.86,-1397.5 2001,-1346 2135.83,-1293.05 2246.76,-1150.25 2289.78,-1088.78"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="2292.39,-1090.55 2294.92,-1081.35 2287.21,-1086.96 2292.39,-1090.55"/>
+<text text-anchor="middle" x="1842.5" y="-1375.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">team books &amp; actuals</text>
 </g>
 <!-- PY&#45;&gt;BST -->
 <g id="edge37" class="edge">
 <title>PY&#45;&gt;BST</title>
-<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1501.07,-1632.68C1617.2,-1623.81 1850.68,-1591.29 2001,-1472 2173.5,-1335.11 2275.04,-1073.35 2301.82,-997.24"/>
-<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1500.64,-1629.55 1491.9,-1633.35 1501.1,-1635.83 1500.64,-1629.55"/>
-<text text-anchor="middle" x="1842.5" y="-1607.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">approved purchases for payment</text>
+<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1500.69,-1641.67C1615.27,-1647.38 1845.34,-1643.68 2001,-1541 2181.24,-1422.11 2277.7,-1157.47 2302.5,-1081.04"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1500.79,-1638.52 1491.64,-1641.19 1500.45,-1644.81 1500.79,-1638.52"/>
+<text text-anchor="middle" x="1842.5" y="-1640.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">approved purchases for payment</text>
+</g>
+<!-- TA&#45;&gt;PT -->
+<g id="edge42" class="edge">
+<title>TA&#45;&gt;PT</title>
+<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1543.04,-568.58C1685.54,-546.1 1922.03,-516.44 2001,-552 2142.96,-615.93 2245.91,-781.21 2288,-858.73"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1542.18,-565.53 1533.79,-570.05 1543.17,-571.75 1542.18,-565.53"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="2285.32,-860.4 2292.35,-866.84 2290.87,-857.42 2285.32,-860.4"/>
+<text text-anchor="middle" x="1842.5" y="-555.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">hiring procedures ⇄ hires</text>
 </g>
 <!-- TA&#45;&gt;BST -->
-<g id="edge41" class="edge">
+<g id="edge45" class="edge">
 <title>TA&#45;&gt;BST</title>
-<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1513.43,-611.3C1552.41,-626.42 1596.13,-650.15 1623,-686 1710.63,-802.89 1571.52,-915.77 1684,-1009 1719.36,-1038.31 1980.59,-1014.51 2153.94,-994.97"/>
-<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1514.21,-608.23 1504.68,-608.02 1512,-614.13 1514.21,-608.23"/>
-<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="2154.32,-998.1 2162.91,-993.96 2153.61,-991.84 2154.32,-998.1"/>
-<text text-anchor="middle" x="1842.5" y="-1040.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">role &amp; pay frameworks ⇄</text>
-<text text-anchor="middle" x="1842.5" y="-1025.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">screening support</text>
+<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1516.27,-611.28C1555.02,-626.26 1597.7,-649.87 1623,-686 1686.95,-777.33 1600.51,-1110.11 1684,-1184 1736.75,-1230.69 1931.84,-1197.4 2001,-1184 2098.29,-1165.15 2203.81,-1115.7 2262.63,-1085.24"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1517.09,-608.22 1507.55,-608.03 1514.88,-614.13 1517.09,-608.22"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="2264.09,-1088.04 2270.61,-1081.08 2261.18,-1082.45 2264.09,-1088.04"/>
+<text text-anchor="middle" x="1842.5" y="-1226.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">role &amp; pay frameworks ⇄</text>
+<text text-anchor="middle" x="1842.5" y="-1211.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">screening support</text>
+</g>
+<!-- PB&#45;&gt;PT -->
+<g id="edge41" class="edge">
+<title>PB&#45;&gt;PT</title>
+<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1500.75,-487.5C1613.02,-463.41 1836.92,-431.51 2001,-512 2157.75,-588.89 2259.57,-787.81 2295.02,-866.88"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1499.99,-484.44 1491.87,-489.44 1501.34,-490.59 1499.99,-484.44"/>
+<text text-anchor="middle" x="1842.5" y="-515.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">bonus allocations</text>
 </g>
 <!-- ER&#45;&gt;PT -->
 <g id="edge34" class="edge">
 <title>ER&#45;&gt;PT</title>
-<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1528.56,-1040.09C1561.45,-1030.25 1596.48,-1015.13 1623,-992 1668.39,-952.42 1632.72,-902.58 1684,-871 1753.91,-827.95 1959.38,-842.41 2115.82,-861.44"/>
-<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1527.58,-1037.1 1519.8,-1042.61 1529.32,-1043.15 1527.58,-1037.1"/>
-<text text-anchor="middle" x="1842.5" y="-874.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">delivery risk</text>
+<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1528.35,-1041.14C1561.58,-1031.38 1596.87,-1016.04 1623,-992 1672.65,-946.32 1627.52,-889.89 1684,-853 1758.47,-804.35 1992.76,-837.02 2152.34,-866.97"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1527.31,-1038.16 1519.5,-1043.63 1529.02,-1044.23 1527.31,-1038.16"/>
+<text text-anchor="middle" x="1842.5" y="-856.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">delivery risk</text>
 </g>
 <!-- ER&#45;&gt;TT -->
-<g id="edge45" class="edge">
+<g id="edge49" class="edge">
 <title>ER&#45;&gt;TT</title>
-<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1528.52,-1045.27C1563.06,-1035.95 1599.17,-1019.83 1623,-992 1723.98,-874.04 1565,-747.75 1684,-648 1737.99,-602.75 1932.48,-631.64 2001,-648 2111.19,-674.31 2226.55,-746.8 2279.39,-782.94"/>
-<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1527.73,-1042.22 1519.78,-1047.5 1529.28,-1048.33 1527.73,-1042.22"/>
-<text text-anchor="middle" x="1842.5" y="-651.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">technical risk</text>
+<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1528.67,-1055.31C1642.49,-1051.62 1835.64,-1043.6 2001,-1028 2070.44,-1021.45 2148.28,-1010.81 2208.33,-1001.88"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1528.5,-1052.17 1519.6,-1055.6 1528.7,-1058.46 1528.5,-1052.17"/>
+<text text-anchor="middle" x="1842.5" y="-1051.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">technical risk</text>
 </g>
 <!-- CO&#45;&gt;BST -->
-<g id="edge42" class="edge">
+<g id="edge46" class="edge">
 <title>CO&#45;&gt;BST</title>
-<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1515.48,-1141.49C1628.18,-1154.08 1832.5,-1167.63 2001,-1128 2105.22,-1103.49 2214.76,-1038.59 2270.89,-1002.01"/>
-<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1515.82,-1138.36 1506.52,-1140.47 1515.11,-1144.62 1515.82,-1138.36"/>
-<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="2272.66,-1004.62 2278.45,-997.04 2269.2,-999.35 2272.66,-1004.62"/>
-<text text-anchor="middle" x="1842.5" y="-1157.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">legal &amp; privacy obligations</text>
+<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1492.14,-1153.52C1531.95,-1170.53 1583.51,-1196.1 1623,-1228 1656.42,-1255 1645.2,-1284.54 1684,-1303 1747.61,-1333.26 1934.45,-1326.09 2001,-1303 2126.01,-1259.62 2238.67,-1142.13 2285.72,-1088"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1493.35,-1150.61 1483.83,-1150.02 1490.9,-1156.42 1493.35,-1150.61"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="2288.17,-1089.98 2291.66,-1081.11 2283.4,-1085.87 2288.17,-1089.98"/>
+<text text-anchor="middle" x="1842.5" y="-1326.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">legal &amp; privacy obligations</text>
 </g>
 <!-- SD&#45;&gt;PT -->
 <g id="edge33" class="edge">
 <title>SD&#45;&gt;PT</title>
-<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1498.4,-75.98C1540.33,-76.25 1591.89,-84.49 1623,-118 1790.04,-297.92 1512.51,-491.32 1684,-667 1783.31,-768.74 1883.08,-630.56 2001,-710 2056.64,-747.48 2021.75,-801.53 2076,-841 2085.72,-848.07 2096.24,-854.17 2107.25,-859.43"/>
-<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="2106.27,-862.44 2115.77,-863.28 2108.87,-856.7 2106.27,-862.44"/>
-<text text-anchor="middle" x="1842.5" y="-713.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">standards</text>
+<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1498.16,-86.11C1536.31,-90.49 1583.99,-99.49 1623,-118 1973.42,-284.22 2218.67,-721.87 2288.6,-858.59"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="2285.88,-860.18 2292.77,-866.77 2291.5,-857.32 2285.88,-860.18"/>
+<text text-anchor="middle" x="1842.5" y="-418.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">standards</text>
 </g>
 <!-- SD&#45;&gt;TT -->
-<g id="edge44" class="edge">
+<g id="edge48" class="edge">
 <title>SD&#45;&gt;TT</title>
-<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1498.12,-90.22C1614.16,-107.55 1852.98,-157.8 2001,-290 2163.99,-435.57 2266.88,-688.33 2298.55,-774.35"/>
-<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="2295.61,-775.47 2301.65,-782.85 2301.53,-773.31 2295.61,-775.47"/>
-<text text-anchor="middle" x="1842.5" y="-293.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">technical standards</text>
+<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1498.27,-75.67C1540.43,-75.75 1592.28,-83.9 1623,-118 1735.52,-242.89 1566.13,-752.14 1684,-872 1733.63,-922.47 1933.9,-880.48 2001,-903 2038.07,-915.44 2039.32,-935.45 2076,-949 2115.02,-963.41 2159.76,-972.21 2199.53,-977.59"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="2199.13,-980.71 2208.46,-978.75 2199.95,-974.46 2199.13,-980.71"/>
+<text text-anchor="middle" x="1842.5" y="-906.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">technical standards</text>
 </g>
 <!-- SSM -->
 <g id="node37" class="node">
@@ -660,18 +693,18 @@
 <!-- SSM&#45;&gt;BST -->
 <g id="edge35" class="edge">
 <title>SSM&#45;&gt;BST</title>
-<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1532.34,-199.98C1566.71,-216.93 1601.72,-240.97 1623,-274 1705.53,-402.1 1573.13,-852.46 1684,-957 1717.39,-988.48 1979.37,-986.67 2153.38,-981.8"/>
-<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1533.57,-197.07 1524.09,-196.03 1530.85,-202.76 1533.57,-197.07"/>
-<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="2153.73,-984.94 2162.63,-981.54 2153.55,-978.65 2153.73,-984.94"/>
-<text text-anchor="middle" x="1842.5" y="-987.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">service agreements</text>
+<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1533.13,-200C1567.39,-216.92 1602.12,-240.93 1623,-274 1725.07,-435.62 1544.13,-1001.72 1684,-1132 1761.38,-1204.08 2079.3,-1125.92 2229.59,-1083.56"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1534.39,-197.11 1524.91,-196.07 1531.67,-202.79 1534.39,-197.11"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="2230.57,-1086.56 2238.37,-1081.08 2228.85,-1080.5 2230.57,-1086.56"/>
+<text text-anchor="middle" x="1842.5" y="-1164.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">service agreements</text>
 </g>
 <!-- SSM&#45;&gt;TT -->
-<g id="edge43" class="edge">
+<g id="edge47" class="edge">
 <title>SSM&#45;&gt;TT</title>
-<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1496.3,-200.74C1533.81,-221.49 1581.47,-248.5 1623,-274 1794.85,-379.53 1841.82,-401.18 2001,-525 2110.28,-610 2228.78,-724.33 2281.28,-776.26"/>
-<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1497.38,-197.74 1487.97,-196.15 1494.33,-203.25 1497.38,-197.74"/>
-<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="2279.34,-778.77 2287.95,-782.87 2283.77,-774.3 2279.34,-778.77"/>
-<text text-anchor="middle" x="1842.5" y="-528.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">service agreements: research, tools, methods</text>
+<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1532.26,-200.03C1566.62,-216.99 1601.65,-241.02 1623,-274 1701.85,-395.78 1581.61,-821.21 1684,-924 1708.98,-949.07 1965.78,-951.51 2001,-955 2066.74,-961.52 2140.36,-968.93 2199.14,-974.87"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1533.49,-197.13 1524.01,-196.08 1530.77,-202.81 1533.49,-197.13"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="2199.17,-978.04 2208.44,-975.81 2199.8,-971.77 2199.17,-978.04"/>
+<text text-anchor="middle" x="1842.5" y="-958.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">service agreements: research, tools, methods</text>
 </g>
 <!-- lg -->
 <g id="node41" class="node">

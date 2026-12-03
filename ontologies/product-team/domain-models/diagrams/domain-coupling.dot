@@ -1,0 +1,30 @@
+digraph G {
+  graph [rankdir=LR, splines=true, nodesep=0.45, ranksep=2.2, newrank=true, compound=true, pad=0.6, bgcolor="#ffffff", fontname="Helvetica", fontsize=34, labelloc=t, label="Product Team: domain coupling\n ", fontcolor="#1c2e48"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=20, margin="0.25,0.12", penwidth=2];
+  edge [fontname="Helvetica", fontsize=15, arrowsize=0.9, penwidth=1.8];
+  DV [label="Product Development", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
+  GM [label="Go-to-Market", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
+  CX [label="Customer Experience", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
+  ON [label="Product Ontology", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
+  SG [label="Management", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
+  EC [label="Finance", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
+  EV [label="Product Evolution", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
+  MT [label="Management Team\nreserved decisions", fillcolor="#fbf3e4", color="#a06a1a", fontcolor="#121213", fontsize=22];
+  BST [label="Business Support\nservices", fillcolor="#f1edf8", color="#6a4fa0", fontcolor="#121213", fontsize=22];
+  TT [label="Technical Team\npractices & tooling", fillcolor="#d7f3f0", color="#158f83", fontcolor="#121213", fontsize=22];
+  ON -> DV [label="partnership: catalog guides code,\ndiscoveries feed back", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4, dir=both];
+  ON -> GM [label="published language:\naccurate positioning", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4];
+  ON -> CX [label="published language:\ngrounded answers", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4];
+  GM -> EC [label="customer-supplier:\nrevenue expectations", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4];
+  EC -> EV [label="profit share:\nR&D fund", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4];
+  CX -> EV [label="customer-supplier:\nfeedback & needs", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4];
+  EV -> DV [label="partnership:\npriorities ⇄ discoveries", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4, dir=both];
+  EV -> ON [label="scope changes,\nproposed ontologies", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4];
+  SG -> EV [label="consensus decisions", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4];
+  BST -> SG [label="ACL in the team: coaching & mediation\nteam keeps its own TMLUs", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.4];
+  BST -> EC [label="open host: advice\nteam decides", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.4];
+  TT -> DV [label="open host: tooling & assets\nadopted by demonstrated value", color="#158f83", fontcolor="#158f83", penwidth=2.4];
+  TT -> ON [label="open host: methods\nteam stays accountable", color="#158f83", fontcolor="#158f83", penwidth=2.4];
+  MT -> EV [label="reserved decisions:\nventures, succession, failure", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.4];
+  MT -> DV [label="conformist: approved standards,\nsecurity & legal constraints", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.4, style=dashed];
+}

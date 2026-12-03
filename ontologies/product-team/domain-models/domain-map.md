@@ -1,0 +1,111 @@
+---
+id: pt:model/domain-map
+status: draft
+owner: TBD
+sources: [mgmt:rag/organizational-operating-model]
+---
+
+# Product Team domain map
+
+## Purpose
+
+Product Teams are the point of Durion's operating model. Each one **approximates an autonomous enterprise**: it owns the operational and commercial lifecycle of one product (development and DevOps, sales and marketing, and customer support), has no traditional managers, decides collectively by **consensus, never by voting**, and shares in its product's profits. Every team has a product ontology at its core, which preserves its knowledge independently of implementation.
+
+This model applies to every Product Team. It describes how a team runs, not what its product knows: each product's own ontology (for example Workshop, Positivity's ontology) lives with the product and follows the [product ontology guidelines](../../../guidelines/product-ontology/README.md).
+
+Autonomy has edges. The Management Team holds reserved decisions; Business Support and the Technical Team enable without gating; and a team accepts as given only approved standards, security and privacy policy, and legal and financial obligations.
+
+<a href="diagrams/domain-map.svg"><img src="diagrams/domain-map.svg" alt="Product Team domain map: 25 subdomains grouped into seven domains" width="100%"></a>
+
+## Domains and subdomains
+
+### Product Development
+Development and DevOps. The team builds, deploys and runs its product; the Technical Team supplies practices and tooling but runs nothing.
+
+| Subdomain | Responsibility |
+| --- | --- |
+| Product engineering | Designing, coding and testing the product to the approved catalog and contracts, using the team's chosen architectures, frameworks and approved standards |
+| DevOps | Deploying and running the product in production, including its pipelines and embedded billing integration |
+| SRE | Site reliability engineering: keeping the product reliable, and handling incidents with Business Support's security operations where security is involved. SRE also provides the team's own product-development sandboxes, its non-production environments for development and testing. |
+
+### Go-to-Market
+Sales and marketing. The team produces its own marketing and analysis using Business Support's methods and training.
+
+| Subdomain | Responsibility |
+| --- | --- |
+| Marketing | The team's own positioning, materials and campaigns, grounded in the product ontology |
+| Sales & customer contracts | Winning customers and agreeing terms. Business Support drafts contracts; contracts within delegated limits are signed under that authority, and the Management Team signs above them. |
+| Pricing & subscriptions | Setting prices and plans within the Management Team's pricing limits. Billing runs through the standard billing service embedded in the product; the Management Team collects revenue centrally. |
+| Business analytics | The team's own analysis of usage, customers and results |
+
+### Customer Experience
+Support and customer relationships.
+
+| Subdomain | Responsibility |
+| --- | --- |
+| Customer support | Answering customers and guiding resolution, using the product ontology to interpret questions |
+| Customer success & accounts | Keeping customers successful, renewals and expansion |
+| Customer feedback & discovery | Turning questions, complaints and signals into needs for the roadmap |
+
+### Product Ontology
+The team is accountable for its product ontology. The Technical Team supplies the methods and tooling; the [product ontology guidelines](../../../guidelines/product-ontology/README.md) set the rules.
+
+| Subdomain | Responsibility |
+| --- | --- |
+| Domain modeling & context mapping | Strategic domain modeling, subdomains, bounded contexts and their relationships |
+| Knowledge acquisition & practitioner research | RAG sources and AI-assisted interviews and observation of practitioners, with the privacy safeguards |
+| Catalog stewardship & change control | The authoritative catalog: approving meaning, updating it before behavior changes, and tracing the impact |
+| Contracts & MCP tool catalog | Capability and cross-domain contracts, API documentation, `permissions.yaml` and the generated MCP catalog |
+
+### Management
+How a team without managers governs itself. This is the team's own self-management, not the Management Team.
+
+| Subdomain | Responsibility |
+| --- | --- |
+| Consensus decisions & escalation | Making collective decisions by consensus. When consensus fails, Business Support can facilitate and mediate; unresolved issues go to the Management Team. |
+| Membership & hiring | Selecting and hiring members within corporate personnel and budget procedures, selecting members from the Technical Team, arranging exchanges, and removing a member from the team (which does not end their employment) |
+| Responsibilities & TMLUs | Allocating responsibilities and negotiating, recording and reviewing each member's TMLU. The team keeps its own TMLU records. |
+| Project management | Planning and coordinating the team's own work: turning roadmap items into planned work, matching it to members' commitments, and tracking progress and trade-offs for the team's decisions. The team manages its own projects; there is no project manager role above it. |
+
+### Finance
+
+| Subdomain | Responsibility |
+| --- | --- |
+| Team budget & P&L | The team's operating budget and its product P&L, with Business Support's advice. The Management Team keeps the books. |
+| Profit participation allocation | Allocating the team's share of net subscription profits to marketing, bonuses or R&D, and setting its bonus structure within corporate rules |
+| Purchasing & outside services | Requesting purchases through Business Support, or buying services from outside within limits |
+
+### Product Evolution
+
+| Subdomain | Responsibility |
+| --- | --- |
+| Product roadmap & improvement | Improving the product within its existing scope, informed by strategy, feedback and analysis |
+| Local innovation | Innovations discovered in the team, shared with the Technical Team to generalize and reuse |
+| New product & ontology proposals | Proposing a new ontology or application. The Management Team decides whether to authorize a new venture. |
+| Product succession & continuity | Keeping a successful product supported. The Management Team decides on splitting the team, recruiting successors, transferring the product, or whether a team is failing. |
+
+## What the team decides, and what is reserved
+
+From the operating model:
+
+| Delegated to the Product Team | Reserved outside the Product Team |
+| --- | --- |
+| Select and hire members within corporate personnel and budget procedures | Terminate employment; sign external contracts above delegated limits or assign IP |
+| Remove a member from the team (not the company); recruit available members or arrange exchanges | Decide matters outside the team or exercise corporate signature authority |
+| Allocate responsibilities; decide the marketing approach and product pricing within limits | Replace the product mandate with an entirely new product; declare a team failing |
+| Allocate its profit participation to marketing, bonuses and R&D; decide its bonus structure within corporate rules | Abandon a product or materially change corporate obligations without approval |
+
+## Open questions
+
+The operating model lists these as still to define, and they set the real edges of a team's autonomy:
+
+1. **The limits.** Pricing, spending, outside buying and delegated contract signature. The Management Team sets them; their values aren't defined yet.
+2. **Escalation procedure** and the criteria for persistent deadlock.
+3. **Hiring and transfer procedures**, including how a team selects a member from the Technical Team.
+4. **Profit definitions:** distributable profit, cost allocation, treatment of losses and reserves, and funding for products that aren't yet profitable.
+5. **Incubation and failure criteria** for new products and failing teams.
+6. **Team constitution:** the proposed document formalizing each team's authority.
+
+## Connections and coupling
+
+How the subdomains connect, the coupling between domains, and the interfaces with external parties and the other Durion teams are in [`context-map.md`](context-map.md).

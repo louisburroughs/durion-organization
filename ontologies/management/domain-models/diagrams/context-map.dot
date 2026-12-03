@@ -120,6 +120,12 @@ capacity ⇄ product results", color="#158f83", fontcolor="#0f6b62", penwidth=2.
   AC -> BST [label="team books & actuals", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
   PY -> BST [label="approved purchases for payment", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   RV -> PT [label="billing data from each product", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  PM -> PT [label="venture, succession & failure
+decisions ⇄ proposals", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
+  GV -> PT [label="limits, contract signature,
+escalations", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
+  PB -> PT [label="bonus allocations", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  TA -> PT [label="hiring procedures ⇄ hires", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   RV -> TT [label="billing requirements ⇄
 standard billing service", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   GV -> BST [label="delegated limits", color="#158f83", fontcolor="#0f6b62", penwidth=2.2];

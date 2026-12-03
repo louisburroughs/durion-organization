@@ -1,0 +1,85 @@
+digraph G {
+  graph [rankdir=TB, splines=true, nodesep=1.1, ranksep=1.3, newrank=true, compound=true, pad=0.6, bgcolor="#ffffff", fontname="Helvetica", fontsize=34, labelloc=t, label="Product Team domain map\n ", fontcolor="#1c2e48"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=20, margin="0.25,0.12", penwidth=2];
+  edge [fontname="Helvetica", fontsize=15, arrowsize=0.9, penwidth=1.8];
+  BSTN [label="Product Team", fillcolor="#1c2e48", color="#1c2e48", fontcolor="#ffffff", fontsize=28];
+  subgraph cluster_DV { label="Product Development"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
+    PD [label="Product engineering", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    DO [label="DevOps", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    RI [label="SRE", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_GM { label="Go-to-Market"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
+    MK [label="Marketing", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    SA [label="Sales & customer
+contracts", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PS [label="Pricing &
+subscriptions", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    BA [label="Business analytics", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_CX { label="Customer Experience"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
+    SU [label="Customer support", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    CS [label="Customer success
+& accounts", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    FD [label="Customer feedback
+& discovery", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_ON { label="Product Ontology"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
+    DM [label="Domain modeling
+& context mapping", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    KA [label="Knowledge acquisition
+& practitioner research", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    CA [label="Catalog stewardship
+& change control", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    CT [label="Contracts &
+MCP tool catalog", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_SG { label="Management"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
+    CD [label="Consensus decisions
+& escalation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    MB [label="Membership & hiring", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    RT [label="Responsibilities
+& TMLUs", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PJ [label="Project management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_EC { label="Finance"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
+    BU [label="Team budget & P&L", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PP [label="Profit participation
+allocation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PU [label="Purchasing &
+outside services", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_EV { label="Product Evolution"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
+    RM [label="Product roadmap
+& improvement", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    LI [label="Local innovation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    NP [label="New product &
+ontology proposals", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    SC [label="Product succession
+& continuity", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  PD -> DO [style=invis];
+  DO -> RI [style=invis];
+  BSTN -> PD [lhead=cluster_DV, color="#2b4c78", penwidth=2, arrowhead=none];
+  MK -> SA [style=invis];
+  SA -> PS [style=invis];
+  PS -> BA [style=invis];
+  BSTN -> MK [lhead=cluster_GM, color="#2b4c78", penwidth=2, arrowhead=none];
+  SU -> CS [style=invis];
+  CS -> FD [style=invis];
+  BSTN -> SU [lhead=cluster_CX, color="#2b4c78", penwidth=2, arrowhead=none];
+  DM -> KA [style=invis];
+  KA -> CA [style=invis];
+  CA -> CT [style=invis];
+  BSTN -> DM [lhead=cluster_ON, color="#2b4c78", penwidth=2, arrowhead=none];
+  CD -> MB [style=invis];
+  MB -> RT [style=invis];
+  RT -> PJ [style=invis];
+  BSTN -> CD [lhead=cluster_SG, color="#2b4c78", penwidth=2, arrowhead=none];
+  BU -> PP [style=invis];
+  PP -> PU [style=invis];
+  BSTN -> BU [lhead=cluster_EC, color="#2b4c78", penwidth=2, arrowhead=none];
+  RM -> LI [style=invis];
+  LI -> NP [style=invis];
+  NP -> SC [style=invis];
+  BSTN -> RM [lhead=cluster_EV, color="#2b4c78", penwidth=2, arrowhead=none];
+}

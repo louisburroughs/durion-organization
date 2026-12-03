@@ -1,0 +1,94 @@
+digraph G {
+  graph [rankdir=LR, splines=true, nodesep=0.45, ranksep=1.8, newrank=true, compound=true, pad=0.6, bgcolor="#ffffff", fontname="Helvetica", fontsize=34, labelloc=t, label="Product Team: subdomain connections\n ", fontcolor="#1c2e48"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=20, margin="0.25,0.12", penwidth=2];
+  edge [fontname="Helvetica", fontsize=15, arrowsize=0.9, penwidth=1.8];
+  subgraph cluster_DV { label="Product Development"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    PD [label="Product engineering", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    DO [label="DevOps", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    RI [label="SRE", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_GM { label="Go-to-Market"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    MK [label="Marketing", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    SA [label="Sales & customer
+contracts", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PS [label="Pricing &
+subscriptions", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    BA [label="Business analytics", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_CX { label="Customer Experience"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    SU [label="Customer support", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    CS [label="Customer success
+& accounts", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    FD [label="Customer feedback
+& discovery", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_ON { label="Product Ontology"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    DM [label="Domain modeling
+& context mapping", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    KA [label="Knowledge acquisition
+& practitioner research", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    CA [label="Catalog stewardship
+& change control", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    CT [label="Contracts &
+MCP tool catalog", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_SG { label="Management"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    CD [label="Consensus decisions
+& escalation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    MB [label="Membership & hiring", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    RT [label="Responsibilities
+& TMLUs", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PJ [label="Project management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_EC { label="Finance"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    BU [label="Team budget & P&L", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PP [label="Profit participation
+allocation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PU [label="Purchasing &
+outside services", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  subgraph cluster_EV { label="Product Evolution"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    RM [label="Product roadmap
+& improvement", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    LI [label="Local innovation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    NP [label="New product &
+ontology proposals", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    SC [label="Product succession
+& continuity", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
+  PD -> DO [label="releases", color="#2b4c78", fontcolor="#1c2e48"];
+  DO -> RI [label="operational signals", color="#2b4c78", fontcolor="#1c2e48"];
+  RI -> PD [label="fixes, sandbox environments", color="#2b4c78", fontcolor="#1c2e48"];
+  MK -> SA [label="leads", color="#2b4c78", fontcolor="#1c2e48"];
+  PS -> SA [label="plans & prices", color="#2b4c78", fontcolor="#1c2e48"];
+  SA -> CS [label="new accounts", color="#2b4c78", fontcolor="#1c2e48"];
+  BA -> MK [label="insights", color="#2b4c78", fontcolor="#1c2e48"];
+  BA -> RM [label="usage insights", color="#2b4c78", fontcolor="#1c2e48"];
+  SU -> RI [label="reported incidents", color="#2b4c78", fontcolor="#1c2e48"];
+  SU -> FD [label="questions & complaints", color="#2b4c78", fontcolor="#1c2e48"];
+  CS -> FD [label="renewal & expansion signals", color="#2b4c78", fontcolor="#1c2e48"];
+  FD -> RM [label="feedback & needs", color="#2b4c78", fontcolor="#1c2e48"];
+  KA -> CA [label="evidence", color="#2b4c78", fontcolor="#1c2e48"];
+  DM -> CA [label="agreed model", color="#2b4c78", fontcolor="#1c2e48"];
+  CA -> CT [label="rules to enforce", color="#2b4c78", fontcolor="#1c2e48"];
+  CT -> PD [label="contracts, MCP catalog", color="#2b4c78", fontcolor="#1c2e48"];
+  CA -> SU [label="grounded answers", color="#2b4c78", fontcolor="#1c2e48"];
+  CA -> MK [label="accurate positioning", color="#2b4c78", fontcolor="#1c2e48"];
+  RM -> DM [label="scope changes", color="#2b4c78", fontcolor="#1c2e48"];
+  MB -> RT [label="new members", color="#2b4c78", fontcolor="#1c2e48"];
+  RT -> CD [label="commitments & gaps", color="#2b4c78", fontcolor="#1c2e48"];
+  CD -> RM [label="team decisions", color="#2b4c78", fontcolor="#1c2e48"];
+  PS -> BU [label="revenue expectations", color="#2b4c78", fontcolor="#1c2e48"];
+  BU -> PU [label="spend within budget", color="#2b4c78", fontcolor="#1c2e48"];
+  PP -> MK [label="marketing fund", color="#2b4c78", fontcolor="#1c2e48"];
+  PP -> RM [label="R&D fund", color="#2b4c78", fontcolor="#1c2e48"];
+  PP -> RT [label="bonus structure", color="#2b4c78", fontcolor="#1c2e48"];
+  RM -> PJ [label="roadmap items", color="#2b4c78", fontcolor="#1c2e48"];
+  PJ -> PD [label="planned work", color="#2b4c78", fontcolor="#1c2e48"];
+  RT -> PJ [label="who does what", color="#2b4c78", fontcolor="#1c2e48"];
+  PJ -> CD [label="progress & trade-offs", color="#2b4c78", fontcolor="#1c2e48"];
+  PD -> LI [label="discoveries", color="#2b4c78", fontcolor="#1c2e48"];
+  LI -> NP [label="new product ideas", color="#2b4c78", fontcolor="#1c2e48"];
+  NP -> DM [label="proposed ontology", color="#2b4c78", fontcolor="#1c2e48"];
+  RM -> SC [label="product health", color="#2b4c78", fontcolor="#1c2e48"];
+}
