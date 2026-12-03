@@ -56,7 +56,7 @@ The team is accountable for its product ontology. The Technical Team supplies th
 | --- | --- |
 | Domain modeling & context mapping | Strategic domain modeling, subdomains, bounded contexts and their relationships |
 | Knowledge acquisition & practitioner research | RAG sources and AI-assisted interviews and observation of practitioners, with the privacy safeguards |
-| Catalog stewardship & change control | The authoritative catalog: approving meaning, updating it before behavior changes, and tracing the impact. Its steward reviews that a rule is right, using the Technical Team's method. |
+| Catalog stewardship & change control | The authoritative catalog: approving meaning, updating it before behavior changes, and tracing the impact. Also reviewing that a rule is right, using the Technical Team's method. |
 | Contracts & MCP tool catalog | Capability and cross-domain contracts, API documentation, `permissions.yaml` and the generated MCP catalog |
 
 ### Management
@@ -65,8 +65,8 @@ How a team without managers governs itself. This is the team's own self-manageme
 | Subdomain | Responsibility |
 | --- | --- |
 | Consensus decisions & escalation | Making collective decisions by consensus. When consensus fails, Business Support can facilitate and mediate; unresolved issues go to the Management Team. |
-| Membership & hiring | Selecting and hiring members within corporate personnel and budget procedures, selecting members from the Technical Team, arranging exchanges, and removing a member from the team (which does not end their employment). Also receiving a member's resignation and passing it to Employment & separation. |
-| Responsibilities & TMLUs | Allocating responsibilities and negotiating, recording and reviewing each member's TMLU. The team keeps its own TMLU records. In a member's long absence it reallocates the responsibilities and plans cover. |
+| Membership & hiring | Selecting and hiring members within corporate personnel and budget procedures, selecting members from the Technical Team, arranging exchanges, and removing a member from the team (which does not end their employment). Also the team's side of a member's resignation, before it passes to Employment & separation. |
+| Responsibilities & TMLUs | Allocating responsibilities and negotiating, recording and reviewing each member's TMLU. The team keeps its own TMLU records. Also reallocating responsibilities and planning cover in a member's long absence. |
 | Project management | Planning and coordinating the team's own work: turning roadmap items into planned work, matching it to members' commitments, and tracking progress and trade-offs for the team's decisions. The team manages its own projects; there is no project manager role above it. |
 
 ### Finance
@@ -123,13 +123,13 @@ From the operating model:
 | Which Management subdomain receives the report after customer data is lost or corrupted without a security breach? | **Enterprise risk.** |
 | Which Product Team subdomain decides a service credit or refund for a customer? | **Customer success & accounts.** Revenue collection & billing operations issues it through central billing and Business Support advises, as already decided. |
 | Is there a separate delegated limit for service credits and refunds? | **No.** Credits and refunds fall under the **team pricing limit** that Governance already sets and Business Support publishes in the service catalog. |
-| Who receives a team member's resignation? | **The team**, in its Membership & hiring subdomain. It passes the resignation to **Employment & separation**, which handles the employment side. |
-| Who handles a team member's long absence? | **Split.** **Payroll & benefits** administers the leave. **The team**, in Responsibilities & TMLUs, reallocates the absent member's responsibilities and plans cover. |
+| Where is a team member's resignation handled? | It starts in **the member's own team**, in Membership & hiring, and passes to **Employment & separation** for the employment side. |
+| Where does a team member's long absence sit? | **Split.** Administering the leave sits in **Payroll & benefits**. Reallocating the absent member's responsibilities and planning cover sit in **the member's own team**, in Responsibilities & TMLUs. |
 | How far do legal holds and the retention schedule reach? | **Everything Durion holds**: company records, customer data inside a product, workplace mail and chat, AI agent logs and the records each team keeps itself. **Records management & retention** sets the rules and whoever holds the record carries them out. |
 | Who proposes retiring an approved standard, and who decides an exception to one? | Same path as approval. The **Technical Team** proposes a retirement, and any team may ask it to; **Standards** approves. A team asks **Standards** for an exception, and Standards decides after the Technical Team's advice. |
 | Who watches the risk from AI agents and from the AI model providers they depend on? | **Split by ownership.** Each **Product Team** reports its own agents' risk to **Enterprise risk**, as it does other product risk. The Technical Team's **Automation & agent tooling** watches model providers and tells the teams when a model changes or is ending. |
-| Who provides the method for checking that an ontology rule is right, not only consistent? | The Technical Team's **Ontology quality & validation tooling** supplies the method. The Product Team's catalog steward (**Catalog stewardship & change control**) does the review. |
-| Who owns customer-specific setup when a new customer starts (configuration, data migration, integration, customer acceptance)? | **Customer onboarding & education** leads it. **Product engineering** does the integrations and **DevOps** does the data migration and the environment. |
+| Where does the method for checking that an ontology rule is right, not only consistent, come from? | The method is supplied from the Technical Team's **Ontology quality & validation tooling**. The review itself sits in the Product Team's **Catalog stewardship & change control**. |
+| Where does customer-specific setup sit when a new customer starts (configuration, data migration, integration, customer acceptance)? | In **Customer onboarding & education**, with the integrations in **Product engineering** and the data migration and environment in **DevOps**. |
 | Which Product Team subdomain keeps the record of service levels promised to customers? | **Sales & customer contracts**, as part of the contract register. SRE and Pricing & subscriptions read from it. |
 | Which Business Support subdomain helps a Product Team when customer data is lost or corrupted without a security breach? | **Data governance & stewardship** leads. **Privacy & data protection** joins when personal data is involved. |
 

@@ -116,8 +116,8 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   TMC -> MT [label="code of conduct and conflict-of-interest rule", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   TMB -> MT [label="expense and company-card spend against the team's budget", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   AU -> PTM [label="notice when an AI model provider changes a model or ends support", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
-  OQ -> PTM [label="method the catalog steward uses to check a rule is right", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
-  TMM -> MT [label="a team member's resignation, received by the team", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  OQ -> PTM [label="method for checking that a rule is right", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  TMM -> MT [label="a team member's resignation, for the employment side", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   TS -> MT [label="proposals to retire a standard; advice on exception requests", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   PO -> MT [label="method for a mandatory change by a fixed date", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   CI -> MT [label="tooling for a mandatory change by a fixed date", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];

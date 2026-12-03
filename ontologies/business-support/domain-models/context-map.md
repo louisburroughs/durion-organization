@@ -191,7 +191,7 @@ The Management Team sets the rules Business Support applies (profit rules, role 
 | Consensus decisions & escalation | Code of conduct and conflict-of-interest rule | Into Business Support |
 | Team budget & profit-share allocation | Expense and company-card spend reported against the team's budget | Into Business Support |
 | Team & individual coaching | Kaizen and gemba walks for sharing process improvements between teams | Two-way |
-| Membership & hiring | A team member's resignation, received by the team | Out to the team |
+| Membership & hiring | A team member's resignation, passed on for the employment side | Out to the team |
 | Records management & retention | Legal hold requests | Into Business Support |
 | Records management & retention | Legal hold requests, also on behalf of Tax & statutory filings | Into Business Support |
 

@@ -160,7 +160,7 @@ The Management Team sets direction, limits and standards, keeps the books, and h
 | Consensus decisions & escalation | Code of conduct and conflict-of-interest rule | Into the Product Team |
 | Team budget & P&L | Expense and company-card spend reported against the team's budget | Into the Product Team |
 | Customer success & accounts | Service credits and refunds the team has decided, to be issued through central billing | Out to the Management Team |
-| Membership & hiring | A team member's resignation, received by the team | Out to the Management Team |
+| Membership & hiring | A team member's resignation, passed on for the employment side | Out to the Management Team |
 | Product engineering | Requests for an exception to an approved standard; the decision back | Two-way |
 | SRE | The risk from the team's own AI agents | Out to the Management Team |
 
@@ -219,7 +219,7 @@ The Technical Team runs nothing for the team. It provides practices, tooling, re
 | Membership & hiring | members available for selection | Into the Product Team |
 | Customer success & accounts | Tools that automate customer off-boarding | Into the Product Team |
 | Product engineering | Notice when an AI model provider changes a model or ends support | Into the Product Team |
-| Catalog stewardship & change control | The method the catalog steward uses to check that a rule is right | Into the Product Team |
+| Catalog stewardship & change control | The method for checking that a rule is right | Into the Product Team |
 
 ## Editing the diagrams
 

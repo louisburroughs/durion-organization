@@ -252,7 +252,7 @@
 <title>OQ&#45;&gt;PTM</title>
 <path fill="none" stroke="#158f83" stroke-width="2.2" d="M428,-2356.61C659.15,-2359.03 1168.39,-2359.58 1236,-2319 1407.52,-2216.03 1495.81,-1981.99 1532.03,-1857.84"/>
 <polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1535.08,-1858.61 1534.55,-1849.09 1529.03,-1856.87 1535.08,-1858.61"/>
-<text text-anchor="middle" x="982" y="-2361" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#158f83">method the catalog steward uses to check a rule is right</text>
+<text text-anchor="middle" x="982" y="-2361" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#158f83">method for checking that a rule is right</text>
 </g>
 <!-- DA -->
 <g id="node11" class="node">
@@ -568,7 +568,7 @@
 <title>TMM&#45;&gt;MT</title>
 <path fill="none" stroke="#a06a1a" stroke-width="2.2" d="M435.53,-324.36C657,-311.15 1115.81,-296.7 1236,-393 1399.42,-523.94 1510.93,-1192.41 1543,-1407.35"/>
 <polygon fill="#a06a1a" stroke="#a06a1a" stroke-width="2.2" points="1539.9,-1407.88 1544.33,-1416.32 1546.13,-1406.96 1539.9,-1407.88"/>
-<text text-anchor="middle" x="982" y="-398" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#a06a1a">a team member&#39;s resignation, received by the team</text>
+<text text-anchor="middle" x="982" y="-398" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#a06a1a">a team member&#39;s resignation, for the employment side</text>
 </g>
 <!-- TMR -->
 <g id="node28" class="node">

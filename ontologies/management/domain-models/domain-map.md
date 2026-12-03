@@ -28,7 +28,7 @@ The hiring and pay model: the Management Team determines the roles and their bas
 | Talent retention | Keeping people: pay and reward decisions within the published pay rates, including the yearly inflation adjustment, informed by engagement signals and by the Technical Team's advancement and transfer outcomes |
 | Organizational well-being | Benefits and well-being programmes, protection and support for people who raise a complaint, and aggregate people-risk signals for enterprise risk (never individual data). Also workplace health and safety day to day; Compliance tracks the obligations and reporting. |
 | Payroll & benefits | Payroll and benefits administration, including paying the bonuses teams allocate from their profit participation. Also recording time worked and leave. It administers the leave in a long absence, and owns the configuration and data of the HR/payroll system. |
-| Employment & separation | Employment agreements, employee relations (receiving conduct and wage complaints, investigating them and deciding outcomes short of termination), the decision to terminate employment (reserved to the Management Team) and carrying it out, and offboarding. It draws on the original TMLUs that Governance holds. Also the record of where each person works, collective measures when many people leave at once, and outplacement. Its employee relations work includes reports about Governance. It receives a resignation from the member's team, and investigates a complaint about a Management Team member unless the complaint is about a C-level executive. |
+| Employment & separation | Employment agreements, employee relations (receiving conduct and wage complaints, investigating them and deciding outcomes short of termination), the decision to terminate employment (reserved to the Management Team) and carrying it out, and offboarding. It draws on the original TMLUs that Governance holds. Also the record of where each person works, collective measures when many people leave at once, and outplacement. Its employee relations work includes reports about Governance. Also the employment side of a resignation that starts in the member's team, and investigating a complaint about a Management Team member unless the complaint is about a C-level executive. |
 
 ### Strategy & Governance
 
@@ -76,8 +76,8 @@ How the Management Team runs itself. The same TMLU framework applies to every te
 | Subdomain | Responsibility |
 | --- | --- |
 | Consensus decisions & escalation | Making the Management Team's own collective decisions by consensus. How its own deadlocks are resolved is an open question. |
-| Membership & hiring | Selecting and hiring the team's own members within corporate personnel and budget procedures. Also receiving a member's resignation and passing it to Employment & separation. |
-| Responsibilities & TMLUs | Allocating responsibilities among Management Team members. The operating model proposes the TMLU for Management Team members too; that is not yet ratified. In a member's long absence it reallocates the responsibilities and plans cover. |
+| Membership & hiring | Selecting and hiring the team's own members within corporate personnel and budget procedures. Also the team's side of a member's resignation, before it passes to Employment & separation. |
+| Responsibilities & TMLUs | Allocating responsibilities among Management Team members. The operating model proposes the TMLU for Management Team members too; that is not yet ratified. Also reallocating responsibilities and planning cover in a member's long absence. |
 | Project management | Planning and coordinating the team's own work, matching it to members' commitments and tracking progress |
 | Team budget & profit-share allocation | The Management Team's own operating budget, and allocating its share of corporate profits to whatever the team decides, with the board's approval. Corporate retained funds belong to Capital planning. The corporation's own capital spending is planned here. |
 
@@ -157,17 +157,18 @@ How the Management Team runs itself. The same TMLU framework applies to every te
 | When does a card chargeback become a legal claim? | When the **third-party billing provider hands the issue back to Durion**. From then it is a legal claim that the Management Team handles, in **Disputes & claims**. |
 | Which Product Team subdomain decides a service credit or refund for a customer? | **Customer success & accounts.** Revenue collection & billing operations issues it through central billing and Business Support advises, as already decided. |
 | Is there a separate delegated limit for service credits and refunds? | **No.** Credits and refunds fall under the **team pricing limit** that Governance already sets and Business Support publishes in the service catalog. |
-| Who receives a team member's resignation? | **The team**, in its Membership & hiring subdomain. It passes the resignation to **Employment & separation**, which handles the employment side. |
-| Who handles a team member's long absence? | **Split.** **Payroll & benefits** administers the leave. **The team**, in Responsibilities & TMLUs, reallocates the absent member's responsibilities and plans cover. |
+| Where is a team member's resignation handled? | It starts in **the member's own team**, in Membership & hiring, and passes to **Employment & separation** for the employment side. |
+| Where does a team member's long absence sit? | **Split.** Administering the leave sits in **Payroll & benefits**. Reallocating the absent member's responsibilities and planning cover sit in **the member's own team**, in Responsibilities & TMLUs. |
 | Who may request a legal hold? | Business Support's **Legal** domain, **Disputes & claims** and **Compliance** may each request one directly from Records management & retention. **Tax & statutory filings** goes through Compliance. |
 | How far do legal holds and the retention schedule reach? | **Everything Durion holds**: company records, customer data inside a product, workplace mail and chat, AI agent logs and the records each team keeps itself. **Records management & retention** sets the rules and whoever holds the record carries them out. |
-| Who investigates a complaint about a Management Team member? | **Employment & separation** by default. For a complaint about a C-level executive, **Governance** arranges an outside investigator. Who decides the outcome is unchanged. |
+| Where does investigating a complaint about a Management Team member sit? | In **Employment & separation** by default. For a complaint about a C-level executive an outside investigator is used, arranged through **Governance**. Where the outcome is decided is unchanged. |
 | Who proposes retiring an approved standard, and who decides an exception to one? | Same path as approval. The **Technical Team** proposes a retirement, and any team may ask it to; **Standards** approves. A team asks **Standards** for an exception, and Standards decides after the Technical Team's advice. |
 | Who runs the corporation's HR/payroll and finance systems? | **Split by layer.** **Workplace technology & support** administers the platform (accounts, integrations, vendor contact). **Payroll & benefits** and **Accounting & financial reporting** own the configuration and the data of their own system. |
 | Who plans the corporation's own capital spending? | The Management Team's own **Team budget & profit-share allocation** subdomain, like any team's budget. **Capital planning** stays with the portfolio. |
 | Who owns licensing Durion's intellectual property to others, and running a strategic partner once a partnership is agreed? | **Out of scope for now**, like sales partners. |
 | Who watches the risk from AI agents and from the AI model providers they depend on? | **Split by ownership.** Each **Product Team** reports its own agents' risk to **Enterprise risk**, as it does other product risk. The Technical Team's **Automation & agent tooling** watches model providers and tells the teams when a model changes or is ending. |
 | Which Technical Team subdomain supplies the method and tooling for a mandatory change that every team must make by a fixed date? | **Technology portability & migration methods** supplies the method and **CI/CD practices & pipeline tooling** supplies the tooling. |
+| Does a subdomain say who does the work? | **No.** A subdomain says where a responsibility lives. Who does the work inside it is a role question; roles are not modelled yet, and role questions are parked (open question 7) instead of being answered with a subdomain. |
 
 ## Responsibilities confirmed in review
 
@@ -193,6 +194,7 @@ How the Management Team runs itself. The same TMLU framework applies to every te
 4. Whether there are pay adjustment bands for employees in high-wage areas of the US. To be decided once Durion has products.
 5. How the Management Team's share of corporate profits is set and who agrees it. Tabled for now.
 6. Which other decisions belong to the CEO or the CTO, beyond the outcome of a complaint about a member below C-level. Tabled for now.
+7. Roles: who does the work inside a subdomain. Parked until roles are modelled. Role questions raised so far: who in a team takes a member's resignation; who chooses the outside investigator for a C-level complaint and how a complaint passes from intake to investigation; who supplies chargeback evidence; who in a team asks Standards for an exception, reports its AI agents' risk and takes model-provider notices; who carries out a legal hold on records a team holds; who feeds adoptions into the Technical Team's register.
 
 ## Connections and coupling
 

@@ -17,8 +17,8 @@ How the Management Team runs itself. The same TMLU framework applies to every te
 | Subdomain | Responsibility |
 | --- | --- |
 | Consensus decisions & escalation | Making the Management Team's own collective decisions by consensus. How its own deadlocks are resolved is an open question. |
-| Membership & hiring | Selecting and hiring the team's own members within corporate personnel and budget procedures. Also receiving a member's resignation and passing it to Employment & separation. |
-| Responsibilities & TMLUs | Allocating responsibilities among Management Team members. The operating model proposes the TMLU for Management Team members too; that is not yet ratified. In a member's long absence it reallocates the responsibilities and plans cover. |
+| Membership & hiring | Selecting and hiring the team's own members within corporate personnel and budget procedures. Also the team's side of a member's resignation, before it passes to Employment & separation. |
+| Responsibilities & TMLUs | Allocating responsibilities among Management Team members. The operating model proposes the TMLU for Management Team members too; that is not yet ratified. Also reallocating responsibilities and planning cover in a member's long absence. |
 | Project management | Planning and coordinating the team's own work, matching it to members' commitments and tracking progress |
 | Team budget & profit-share allocation | The Management Team's own operating budget, and allocating its share of corporate profits to whatever the team decides, with the board's approval. Corporate retained funds belong to Capital planning. The corporation's own capital spending is planned here. |
 

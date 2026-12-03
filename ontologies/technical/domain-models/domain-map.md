@@ -42,7 +42,7 @@ Methods and tooling for building product ontologies. Each Product Team remains a
 | Shared semantic model registry | A registry of semantic models and domain knowledge that can be reused where products' domains and meanings are compatible, with the methods for reusing them. **The team that built a model governs it**; the Technical Team keeps the registry and helps others adopt it. |
 | Practitioner research methods | Methods and safeguards for AI-assisted interviews and observation of domain practitioners |
 | Specification & contract methods | User stories into capabilities, Gherkin acceptance criteria, capability and cross-domain contracts, ADR and DDR practice |
-| Ontology quality & validation tooling | Tooling that measures product ontologies' coverage, freshness and consistency. Also the method a catalog steward uses to check that a rule is right. |
+| Ontology quality & validation tooling | Tooling that measures product ontologies' coverage, freshness and consistency. Also the method for checking that a rule is right. |
 
 ### AI & Agent Engineering
 
@@ -87,8 +87,8 @@ How the Technical Team runs itself. The same TMLU framework applies to every tea
 | Subdomain | Responsibility |
 | --- | --- |
 | Consensus decisions & escalation | Making the team's own collective decisions by consensus. Unresolved issues go to the Management Team. |
-| Membership & hiring | Selecting and hiring the team's own members within corporate personnel and budget procedures. Also receiving a member's resignation and passing it to Employment & separation. |
-| Responsibilities & TMLUs | Allocating responsibilities and negotiating, recording and reviewing each member's TMLU. The team keeps its own TMLU records. In a member's long absence it reallocates the responsibilities and plans cover. |
+| Membership & hiring | Selecting and hiring the team's own members within corporate personnel and budget procedures. Also the team's side of a member's resignation, before it passes to Employment & separation. |
+| Responsibilities & TMLUs | Allocating responsibilities and negotiating, recording and reviewing each member's TMLU. The team keeps its own TMLU records. Also reallocating responsibilities and planning cover in a member's long absence. |
 | Project management | Planning and coordinating the team's own work, matching it to members' commitments and tracking progress |
 | Team budget & profit-share allocation | The team's operating budget, and allocating its agreed percentage of total company profits |
 
@@ -124,12 +124,12 @@ How the Technical Team runs itself. The same TMLU framework applies to every tea
 | Who holds the company-wide view of key-person dependency? | Nobody centrally. **Each team manages its own**, including the Management, Business Support and Technical Teams. |
 | Who organizes the kaizen and gemba walks through which teams share process improvements? | Business Support's **Coaching & Mediation** domain, in **Team & individual coaching**. |
 | Which subdomains hold customer off-boarding in each team? | Product Team: **Customer success & accounts** carries it out, with DevOps closing the customer's environment and Pricing & subscriptions ending the subscription. Technical Team: **Automation & agent tooling** builds the tools. Business Support: **Contract support** develops the process, with Records management & retention supplying the data rules. |
-| Who receives a team member's resignation? | **The team**, in its Membership & hiring subdomain. It passes the resignation to **Employment & separation**, which handles the employment side. |
-| Who handles a team member's long absence? | **Split.** **Payroll & benefits** administers the leave. **The team**, in Responsibilities & TMLUs, reallocates the absent member's responsibilities and plans cover. |
+| Where is a team member's resignation handled? | It starts in **the member's own team**, in Membership & hiring, and passes to **Employment & separation** for the employment side. |
+| Where does a team member's long absence sit? | **Split.** Administering the leave sits in **Payroll & benefits**. Reallocating the absent member's responsibilities and planning cover sit in **the member's own team**, in Responsibilities & TMLUs. |
 | How far do legal holds and the retention schedule reach? | **Everything Durion holds**: company records, customer data inside a product, workplace mail and chat, AI agent logs and the records each team keeps itself. **Records management & retention** sets the rules and whoever holds the record carries them out. |
 | Who proposes retiring an approved standard, and who decides an exception to one? | Same path as approval. The **Technical Team** proposes a retirement, and any team may ask it to; **Standards** approves. A team asks **Standards** for an exception, and Standards decides after the Technical Team's advice. |
 | Who watches the risk from AI agents and from the AI model providers they depend on? | **Split by ownership.** Each **Product Team** reports its own agents' risk to **Enterprise risk**, as it does other product risk. The Technical Team's **Automation & agent tooling** watches model providers and tells the teams when a model changes or is ending. |
-| Who provides the method for checking that an ontology rule is right, not only consistent? | The Technical Team's **Ontology quality & validation tooling** supplies the method. The Product Team's catalog steward (**Catalog stewardship & change control**) does the review. |
+| Where does the method for checking that an ontology rule is right, not only consistent, come from? | The method is supplied from the Technical Team's **Ontology quality & validation tooling**. The review itself sits in the Product Team's **Catalog stewardship & change control**. |
 | Which Technical Team subdomain supplies the method and tooling for a mandatory change that every team must make by a fixed date? | **Technology portability & migration methods** supplies the method and **CI/CD practices & pipeline tooling** supplies the tooling. |
 | How many registers does the Technical Team keep of what it has recommended and who adopted it? | **One**, in Architecture & Standards (**Reusable frameworks & components**), covering components and packaged innovations. Shared semantic models stay a separate record in the **Shared semantic model registry**, because the team that built a model governs it. |
 

@@ -66,8 +66,8 @@ Click the diagram to open it full size.
 | Enterprise risk | Brand & corporate communications | Declared emergencies | Communications coordinates what Durion says outside during a declared emergency |
 | Tax & statutory filings | Compliance | Facts and records for a government inquiry | Compliance leads every inquiry as the single contact |
 | Payroll & benefits | Compliance | Facts and records for a government inquiry | Compliance leads every inquiry as the single contact |
-| Membership & hiring | Employment & separation | A Management Team member's resignation | The team receives a resignation and Employment & separation handles the employment side |
-| Governance | Employment & separation | Complaints about Management Team members, for investigation | Governance receives them; Employment & separation investigates unless the complaint is about a C-level executive |
+| Membership & hiring | Employment & separation | A Management Team member's resignation | A resignation starts in the team and the employment side sits in Employment & separation |
+| Governance | Employment & separation | Complaints about Management Team members, for investigation | Intake sits in Governance and investigation in Employment & separation, unless the complaint is about a C-level executive |
 | Tax & statutory filings | Compliance | The need for a legal hold | Tax requests a legal hold through Compliance |
 | Workplace technology & support | Payroll & benefits | Platform administration of the HR/payroll system (accounts, integrations, vendor contact) | Payroll & benefits owns the configuration and data; Workplace technology & support administers the platform |
 | Workplace technology & support | Accounting & financial reporting | Platform administration of the finance system (accounts, integrations, vendor contact) | Accounting & financial reporting owns the configuration and data; Workplace technology & support administers the platform |
@@ -184,7 +184,7 @@ The Management Team publishes stable services and messages for the other teams. 
 | Product Teams | Governance | Code of conduct and conflict-of-interest rule | Out to the team |
 | Product Teams | Payables | Expense and company-card spend reported against the team's budget | Out to the team |
 | Product Teams | Revenue collection & billing operations | Service credits and refunds the team has decided, to be issued through central billing | Into the Management Team |
-| Product Teams | Employment & separation | A team member's resignation, received by the team | Into the Management Team |
+| Product Teams | Employment & separation | A team member's resignation, passed on for the employment side | Into the Management Team |
 | Product Teams | Standards | Requests for an exception to an approved standard; the decision back | Two-way |
 | Product Teams | Enterprise risk | The risk from the team's own AI agents | Into the Management Team |
 | Business Support Team | Shared services management | Service agreements | Two-way |
@@ -207,7 +207,7 @@ The Management Team publishes stable services and messages for the other teams. 
 | Business Support Team | Governance | Code of conduct and conflict-of-interest rule | Out to the team |
 | Business Support Team | Payables | Expense and company-card spend reported against the team's budget | Out to the team |
 | Business Support Team | Project management | Kaizen and gemba walks for sharing process improvements between teams | Two-way |
-| Business Support Team | Employment & separation | A team member's resignation, received by the team | Into the Management Team |
+| Business Support Team | Employment & separation | A team member's resignation, passed on for the employment side | Into the Management Team |
 | Business Support Team | Disputes & claims | Legal hold requests | Out to the team |
 | Business Support Team | Compliance | Legal hold requests, also on behalf of Tax & statutory filings | Out to the team |
 | Technical Team | Shared services management | Service agreements for research, tools and methods (the Technical Team runs nothing in production) | Two-way |
@@ -222,7 +222,7 @@ The Management Team publishes stable services and messages for the other teams. 
 | Technical Team | Enterprise risk | Emergency referrals in; emergency declaration and coordination out | Two-way |
 | Technical Team | Governance | Code of conduct and conflict-of-interest rule | Out to the team |
 | Technical Team | Payables | Expense and company-card spend reported against the team's budget | Out to the team |
-| Technical Team | Employment & separation | A team member's resignation, received by the team | Into the Management Team |
+| Technical Team | Employment & separation | A team member's resignation, passed on for the employment side | Into the Management Team |
 | Technical Team | Standards | Proposals to retire a standard, and advice on a team's request for an exception | Into the Management Team |
 | Technical Team | Shared services management | The method for a mandatory change every team must make by a fixed date | Into the Management Team |
 | Technical Team | Shared services management | The tooling for a mandatory change every team must make by a fixed date | Into the Management Team |
