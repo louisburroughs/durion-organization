@@ -62,7 +62,7 @@ These are the patterns guide 7 is written to avoid or keep.
 
 | Finding | Why it matters | Guide 7 answer |
 | --- | --- | --- |
-| No named human stewards; agents described as the "final authority" on their domains | Conflicts with the Established rule that stewards decide meaning | Steps 1, 13 |
+| No named human stewards; agents described as the "final authority" on their domains, with no record of a person accepting, rejecting or deferring | The agent's expertise is right, but nothing shows who is accountable for each decision | Steps 1, 13 |
 | Decisions and rules carry no status, approver or date | Nothing distinguishes a proposal from accepted meaning | OKF `status` and `verified` (step 8) |
 | Business decisions mixed with engineering standards in one index | Agents treat a logging rule and a business policy alike | Rule kinds; ADRs for technical choices (step 8) |
 | Stale statements read as current (retired frontend frameworks, a retired tenancy field) | In OKF, no `status` means `stable` | Currency in the inventory (step 2) |

@@ -149,14 +149,15 @@ How OKF carries the record-keeping fields of [guide 6](06-quality.md):
 | `draft` (being worked out) | `status: draft` | unverified |
 | `proposed` (ready for the steward) | `status: draft`, with `sources` and no current human `verified` event | unverified or machine-confirmed |
 | `accepted` | `status: stable`, with a current `verified` event from the steward as `human:<id>` | human-reviewed |
+| `accepted` under delegation (step 13) | `status: stable`, with a current `verified` event from the domain agent, and `x-durion-delegated-by` naming the person who deferred to it | machine-confirmed |
 | `retired` | `status: deprecated`, with `superseded_by` when there is a replacement | — |
 
 Two OKF rules make this safe in a corpus that agents edit:
 
 - A verification counts only if it is **at or after `generated.at`**. When anyone, person or agent, changes the meaning of an accepted entry, its trust tier falls until the steward confirms it again. A formatting fix does not change `generated.at`.
-- Only a `human:` actor earns *human-reviewed*. A `team:` or `process:` verification is *machine-confirmed*. So an agent may write and update entries, but an entry is accepted only when a named person has verified it.
+- Only a `human:` actor earns *human-reviewed*. A `team:` or `process:` verification is *machine-confirmed*. So an agent may write and update entries, but an entry is *human-reviewed* only when a named person has verified it.
 
-An agent that writes an entry sets `generated.by` to its own actor (`<tool>/<model>`) and never adds a `verified` event for itself.
+An agent that writes an entry sets `generated.by` to its own actor (`<tool>/<model>`). It adds a `verified` event for itself only when a person has deferred that decision to it for the session (step 13), and then the entry stays *machine-confirmed* until a person verifies it.
 
 ---
 
@@ -309,7 +310,7 @@ For every rule you found:
 4. **Model each important lifecycle** (`type: State Model`): states, allowed transitions, guards, and who or what triggers each transition. Describe meaning, not the enum that implements it.
 5. **Optional: attested computations.** When the product defines a figure that must always be computed one sanctioned way (a tax total, a margin, a ledger balance), OKF's `type: Attested Computation` records the computation, its parameters and how a consumer can check a run. Copy the computation from its sanctioned source; never write one.
 
-Everything you bring in starts as `status: draft`. It becomes `stable` only when its steward verifies it.
+Everything you bring in starts as `status: draft`. It becomes `stable` when its steward verifies it, or when a team member defers the decision to the domain agent (step 13).
 
 > **Reference: durion.** Most of the knowledge is here. Each domain's agent guide indexes decisions (`AD-`, `DECISION-<DOMAIN>-`, `SEC-`, `AUD-SEC-` series) and a companion notes file gives each one's alternatives and reasoning: DDRs in all but name. But they mix kinds (inventory's index puts an approval-threshold policy next to "no XSS" and correlation-id rules), and none records approval. State models exist as prose about the enum that implements them. Nine domains keep a separate questions file.
 
@@ -414,17 +415,36 @@ These files are assets. Link each from the capability and contract concepts that
 
 **Output:** `agents/<domain>.md` (*Proposed*; plain Markdown, not a concept)
 
+A domain agent usually knows more about its domain than the Product Team: it has read the manuals, regulations, comparisons, research and the whole catalog. *Proposed:* so for its domain the agent is the **final authority in the sense of the last expert word**. It makes the recommendation the team decides on, and nobody overrules it without a reason. It is never the last word on its own: for every recommendation, a person chooses one of three outcomes.
+
+| Outcome | Who | What is recorded | Trust tier |
+| --- | --- | --- | --- |
+| **Accept** | The domain's steward, or whoever the team's decision rights name | `status: stable`; the person's `verified` event as `human:<id>` | human-reviewed |
+| **Reject** | The same | The concept stays `draft` or becomes `deprecated`; the reason goes in the concept or the domain's `# Open questions` | — |
+| **Defer for the session** | Any team member | `status: stable`; the agent's own `verified` event; `x-durion-delegated-by: "human:<id>"` and `x-durion-delegation: <session id>`; a `stale_after` date | machine-confirmed |
+
+A deferral is how a person delegates a decision, not a way around one. That person is accountable for what the agent decides in that session, which keeps it within the Established rule that AI must not make consequential decisions on its own ([guide 3](03-knowledge-authority.md)). It is recorded so that later readers can tell "a person checked this" from "a person let the agent decide": only the first earns *human-reviewed*. A steward upgrades a deferred decision later simply by verifying it.
+
+**What a deferral can't cover.** These always need a person to accept or reject them:
+
+- external constraints (regulation, tax, legal obligations) and new domain invariants;
+- anything that changes permissions, security, privacy or the flow of money;
+- anything hard to reverse;
+- anything that contradicts a concept that is already *human-reviewed*.
+
+**What the agent owes the person deciding.** Every recommendation names its sources, the options it rejected and why, and how confident it is. A rejection records the person's reason: it is often the tacit knowledge the agent lacked, and it belongs in the catalog.
+
+**Deferred decisions come back.** Each one gets a `stale_after` date (90 days unless the team sets another), and each domain reviews its decisions accepted under delegation on a regular cycle, so that each is either verified by a person or reopened.
+
 For each domain agent, write a contract that states:
 
-- **Scope:** its domain, and what it must not decide.
+- **Scope:** its domain, and the decisions it may never take under a deferral (above).
 - **Inputs:** the bundle's root `index.md` first, then the concepts, specifications, contracts and References it needs.
-- **What it produces:** concepts with `status: draft`, `generated.by` set to its own actor, and no `verified` event.
-- **What it reads:** only concepts with `status: stable` and a *human-reviewed* trust tier as rules; everything else as proposals or evidence.
+- **What it produces:** recommendations as concepts with `status: draft` and `generated.by` set to its own actor, with sources, rejected options and confidence. Under a deferral, it also sets `status: stable`, its own `verified` event and the delegation keys.
+- **What it reads as rules:** concepts with `status: stable`, knowing which are *human-reviewed* and which were accepted under delegation; everything else as proposals or evidence.
 - **Escalation:** when knowledge is missing or contradictory, it adds a question to the domain's `# Open questions` and tells the steward. It never fills a gap with a plausible rule.
 
-Agents propose; stewards decide ([guide 3](03-knowledge-authority.md)). That rule is Established, so no agent contract can give an agent final authority over meaning.
-
-> **Reference: durion.** 17 domain agents, each with a navigation-first step, a validation checklist and a duty to escalate missing guidance; those parts transfer. Each is also described as the "final authority" on its domain with "creative authority" to author stories. Under the guidelines, that becomes authority to propose.
+> **Reference: durion.** 17 domain agents, each with a navigation-first step, a validation checklist and a duty to escalate missing guidance; those parts transfer. Each is also described as the "final authority" on its domain with "creative authority" to author stories. Under this step, that becomes the last expert word, with a person accepting, rejecting or deferring each recommendation.
 
 ### Step 14. Index and check the bundle
 
@@ -432,7 +452,7 @@ Agents propose; stewards decide ([guide 3](03-knowledge-authority.md)). That rul
 
 1. **Generate `index.md`** in each folder: one section per group, one line per concept with its `description` (OKF §8). Agents read the root index first and go one level at a time. The generator must keep the root `index.md` front matter. Curate the concepts, never the indexes.
 2. **Validate OKF conformance:** front matter parses as YAML; `index.md` and `log.md` follow OKF; every concept has `type`, `title`, `description`; every path field resolves.
-3. **Validate the ontology rules:** every concept's path matches a kind in the id table; every graph node resolves to a concept or has `sources`; every `stable` concept in the catalog has a current `human:` verification and a steward; every external constraint and invariant cites a source; no concept is past its `stale_after` at release.
+3. **Validate the ontology rules:** every concept's path matches a kind in the id table; every graph node resolves to a concept or has `sources`; every `stable` concept in the catalog has a steward and either a current `human:` verification or a delegation record; no decision accepted under delegation falls in a class that can't be deferred; every external constraint and invariant cites a source; no concept is past its `stale_after` at release.
 4. **Run the checks in [guide 6](06-quality.md):** graph, permissions, API documentation, contract compatibility. Run the freshness checks on a schedule as well as on pull requests: a pull-request check cannot see a source that changed elsewhere.
 5. **Write competency questions** per domain ("Why is this workorder blocked?", "Which capabilities change if the approval threshold changes?") and test against them before a release.
 
@@ -462,11 +482,11 @@ Agents propose; stewards decide ([guide 3](03-knowledge-authority.md)). That rul
 | 5 | Every term used in a specification is in the glossary |
 | 6 | Personas are separate from roles; every capability belongs to a journey |
 | 7 | Every capability is a concept with a specification and at least one `.feature` file |
-| 8 | Every rule has a rule kind; every material choice is a decision; accepted ones are `stable` with a current steward verification |
+| 8 | Every rule has a rule kind; every material choice is a decision; accepted ones are `stable` with a current steward verification or a delegation record |
 | 9 | Every external constraint and invariant cites a Reference with a licence and a review date |
 | 10 | Every graph node resolves to a concept or has sources; the graph validates |
 | 11 | Every capability has a contract; every context-map flow with data has a cross-domain contract |
 | 12 | Every operation has documentation and a permission entry; the MCP catalog and lexicon are generated |
-| 13 | Every domain agent has a contract that reads only human-reviewed rules and writes only drafts |
+| 13 | Every domain agent has a contract; every recommendation was accepted, rejected or deferred by a person, and deferred ones are on the review cycle |
 | 14 | Indexes are generated, OKF and ontology checks pass, competency questions pass |
 | 15 | The last change in meaning went through the catalog first and is in `log.md` |
