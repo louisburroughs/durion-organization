@@ -30,7 +30,7 @@ Each Product Team's books and economics, central billing and collection, and the
 
 | Subdomain | Responsibility |
 | --- | --- |
-| Billing, collections & revenue reporting | Automated billing from each team's prices and subscriptions, on a platform the Technical Team builds and runs; collecting all revenue centrally; reporting revenue by team and passing cash receipts to the Management Team, which manages cash flow. Product Teams own pricing (within limits) and their customer relationships. |
+| Billing, collections & revenue reporting | Billing is automated inside each product, using a billing component the Technical Team sources or builds. Finance collects all revenue centrally, reports revenue by team and passes cash receipts to the Management Team, which manages cash flow. Product Teams own pricing (within limits) and their customer relationships. |
 | Team accounting & financial reporting | Per-team books and the consolidated ledger, including payroll costs reported by the Management Team; the period close; and the financial statements and actuals sent to the Management Team |
 | Product economics & profit participation | Product-level P&L with consistent cost allocation; calculating each team's profit participation under rules set by the Management Team |
 | Budgeting & financial advisory | Operating budgets and, in the enablement spirit, finding funding, phasing, pricing or cost alternatives when a plan doesn't fit |
@@ -112,7 +112,7 @@ Company-wide data and security, for every team including the Technical Team.
 | Question | Decision |
 | --- | --- |
 | Who sets the limits for outside buying, delegated signature and team pricing? | The **Management Team**. Business Support publishes them in the service catalog. |
-| Who builds and runs the billing automation? | The **Technical Team**. Business Support Finance operates billing and collection on it. |
+| Who provides the billing automation? | The **Technical Team** sources or builds the billing component, and it is embedded in each product. The Technical Team runs nothing: each product runs its own billing, and Finance collects revenue centrally. |
 | Treasury and cash management | The **Management Team** manages cash flow. Finance passes it the centrally collected receipts. |
 | What is shared on escalation? | The Management Team talks with Business Support before mediation to learn which earlier steps have been taken. Only that process history is shared, not the content of coaching or mediation. |
 | Who keeps TMLU records? | **Each team keeps its own.** The Management Team holds the original copy for cases that lead to termination. |

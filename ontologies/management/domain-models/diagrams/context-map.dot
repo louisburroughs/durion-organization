@@ -105,10 +105,10 @@ capacity ⇄ product results", color="#158f83", fontcolor="#0f6b62", penwidth=2.
 screening support", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   CO -> BST [label="legal & privacy obligations", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   EIR -> BST [label="financial statements", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
-  SSM -> TT [label="platform service agreements", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
+  SSM -> TT [label="service agreements: research, tools, methods", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   SD -> TT [label="technical standards", color="#158f83", fontcolor="#0f6b62", penwidth=2.2];
-  ER -> TT [label="security & reliability risk", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
-  PM -> TT [label="platform priorities", color="#158f83", fontcolor="#0f6b62", penwidth=2.2];
+  ER -> TT [label="technical risk", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  PM -> TT [label="technical priorities", color="#158f83", fontcolor="#0f6b62", penwidth=2.2];
   subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;
     lg [shape=plain, style="", fillcolor="#ffffff", label=<<table border="0" cellpadding="6" cellspacing="0"><tr><td align="left"><font color="#2b4c78" point-size="18">━━  External interface (always through an anti-corruption layer)</font></td></tr><tr><td align="left"><font color="#158f83" point-size="18">━━  Interface with another Durion team (published service, ACL at the team boundary)</font></td></tr><tr><td align="left"><font color="#727986" point-size="18">Links between Management Team subdomains: see section 1 of context-map.md</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Arrow points from provider to consumer; two heads = two-way</font></td></tr></table>>];
   }

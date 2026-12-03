@@ -82,7 +82,8 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   }
   SC -> PTM [label="service catalog, service levels", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
   IC -> PTM [label="usage reports", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
-  BC -> PTM [label="prices, subscriptions, sales", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=back];
+  BC -> PTM [label="billing data from each product", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=back];
+  SO -> PTM [label="incident handling", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
   MM -> PTM [label="marketing methods, training", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
   AN -> PTM [label="analytics methods, training", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
   TA -> PTM [label="team books", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
@@ -103,8 +104,7 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   PE -> TT [label="profit participation", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
   SR -> TT [label="security policies", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
   AM -> TT [label="access requests", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
-  SO -> TT [label="platform incident handling", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
-  BC -> TT [label="billing automation platform", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
+  BC -> TT [label="billing requirements ⇄ billing component", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   DG -> TT [label="data catalog, stewardship", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   TC -> TT [label="coaching", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   SC -> MT [label="service agreements", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];

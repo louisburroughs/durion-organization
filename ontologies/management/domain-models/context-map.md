@@ -135,10 +135,10 @@ The Management Team publishes stable services and messages for the other teams. 
 | Business Support Team | Payroll & benefits | Payroll costs by team, for the books | Out to the team |
 | Business Support Team | Talent acquisition | Role and pay frameworks out; people-practice training, candidate screening and recruiting-partner support back. Hiring decisions stay with the Product Teams. | Two-way |
 | Business Support Team | Compliance | Legal and privacy obligations | Two-way |
-| Technical Team | Shared services management | Platform service agreements | Two-way |
+| Technical Team | Shared services management | Service agreements for research, tools and methods (the Technical Team runs nothing in production) | Two-way |
 | Technical Team | Standards | Technical standards | Out to the team |
-| Technical Team | Product portfolio management | Platform priorities | Out to the team |
-| Technical Team | Enterprise risk | Security and reliability risk | Into the Management Team |
+| Technical Team | Product portfolio management | Technical priorities, including the billing component embedded in each product | Out to the team |
+| Technical Team | Enterprise risk | Technical risk (security is Business Support's; each product runs and owns its own reliability) | Into the Management Team |
 
 ## Editing the diagrams
 

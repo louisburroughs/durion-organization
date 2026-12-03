@@ -82,7 +82,7 @@ Click the diagram to open it full size.
 | Upstream → downstream | Pattern | Why |
 | --- | --- | --- |
 | Service Management → Product Teams | **Open host service**, Product Teams are customers | One published catalog and set of service levels for every team. Each team uses it in its own terms. |
-| Product Teams → Finance | **Published language** | Billing is automated from each team's prices and subscriptions, and all revenue is collected centrally. Every team reports in the same published format, so central collection and comparable books are possible. Teams keep their own customer relationships and pricing within limits. |
+| Product Teams → Finance | **Published language** | Billing is automated inside each product, using a billing component the Technical Team sources or builds, and all revenue is collected centrally. Every team reports in the same published format, so central collection and comparable books are possible. Teams keep their own customer relationships and pricing within limits. |
 | Finance → Service Management | Funding | Business Support is funded by an agreed share of total profits. Usage is reported, not charged. |
 | Marketing & Analytics Enablement → Product Teams and Management Team | **Open host service** | Methods, templates and training are published once. Each team produces its own marketing and analysis with them. |
 | Finance → Procurement & Vendors | Customer–supplier | Purchases stay within approved spend. |
@@ -138,7 +138,8 @@ Product Teams are Business Support's customers. Every interface is a service the
 | --- | --- | --- |
 | Service catalog & service levels | service catalog, service levels | Two-way |
 | Service usage & demand reporting | usage reports | Out to the team |
-| Billing, collections & revenue reporting | prices, subscriptions, sales | Into Business Support |
+| Billing, collections & revenue reporting | billing data from each product | Into Business Support |
+| Security operations & incident response | incident handling | Two-way |
 | Marketing methods & training | marketing methods, training | Out to the team |
 | Business analytics methods & training | analytics methods, training | Out to the team |
 | Team accounting & financial reporting | team books | Out to the team |
@@ -158,14 +159,15 @@ Product Teams are Business Support's customers. Every interface is a service the
 
 ### Technical Team
 
+The Technical Team builds or sources components and runs nothing in production. Its interfaces with Business Support are requirements, policies, access and coaching.
+
 | Subdomain | What flows | Direction |
 | --- | --- | --- |
 | Service catalog & service levels | service catalog | Two-way |
 | Product economics & profit participation | profit participation | Out to the team |
 | Security policy & risk | security policies | Out to the team |
 | Identity & access management | access requests | Two-way |
-| Security operations & incident response | platform incident handling | Two-way |
-| Billing, collections & revenue reporting | billing automation platform | Two-way |
+| Billing, collections & revenue reporting | billing requirements ⇄ billing component | Two-way |
 | Data governance & stewardship | data catalog, stewardship | Two-way |
 | Team & individual coaching | coaching | Two-way |
 
