@@ -24,7 +24,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | Capability | What it does | Basis | Spans |
 | --- | --- | --- | --- |
 | **Hiring procedures** | Defines and publishes the hiring procedures every team follows when it selects and hires its own members. | map | **Membership & hiring, Product Team**: hires within the procedures<br>**Compliance**: supplies employment rules<br>**People Enablement (domain), Business Support Team**: trains and screens within them |
-| **Role and pay frameworks** | Maintains the role definitions and pay frameworks that teams hire within. | map | **Talent retention**: decides pay within the scales<br>**People Enablement (domain), Business Support Team**: receives the frameworks |
+| **Role and pay frameworks** | Determines the roles and their base pay rates, based on the South Carolina (US) market, and publishes them on the company intranet for teams to hire within. | map | **Talent retention**: decides pay within the scales<br>**People Enablement (domain), Business Support Team**: receives the frameworks |
 | **New-hire intake** | Takes on the people a team has selected and hands them over as employees. | map | **Membership & hiring, Product Team**: supplies the selected hire<br>**Employment & separation**: provides the employment agreement<br>**Talent retention**: receives the new-hire handover |
 | **Technical Team placement** | Places new hires and developing employees in the Technical Team. | map | **Talent Development (domain), Technical Team**: receives and develops placed people |
 
@@ -32,7 +32,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 
 | Capability | What it does | Basis | Spans |
 | --- | --- | --- | --- |
-| **Pay and reward decisions** | Decides pay and rewards for employees within the published pay scales. | map | **Payroll & benefits**: pays what is decided |
+| **Pay and reward decisions** | Decides pay and rewards for employees within the published pay rates, including the yearly inflation adjustment. | map | **Payroll & benefits**: pays what is decided |
 | **Retention risk review** | Reviews engagement signals to spot where people may leave and what would keep them. | proposal | **Organizational well-being**: exchanges engagement signals |
 | **Advancement outcome intake** | Takes the Technical Team's advancement and transfer outcomes into pay and reward decisions. | map | **Advancement & transfer pathways, Technical Team**: supplies advancement and transfer outcomes |
 

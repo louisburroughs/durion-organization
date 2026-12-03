@@ -135,7 +135,7 @@ nodes:
   - id: mgmt:capability/role-and-pay-frameworks
     type: Capability
     label: "Role and pay frameworks"
-    description: "Maintains the role definitions and pay frameworks that teams hire within."
+    description: "Determines the roles and their base pay rates, based on the South Carolina (US) market, and publishes them on the company intranet for teams to hire within."
     props:
       status: candidate
       basis: map
@@ -158,7 +158,7 @@ nodes:
   - id: mgmt:capability/pay-and-reward-decisions
     type: Capability
     label: "Pay and reward decisions"
-    description: "Decides pay and rewards for employees within the published pay scales."
+    description: "Decides pay and rewards for employees within the published pay rates, including the yearly inflation adjustment."
     props:
       status: candidate
       basis: map
