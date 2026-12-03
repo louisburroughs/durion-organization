@@ -1,0 +1,100 @@
+# CLAUDE.md
+
+Guidance for AI agents working in this repository.
+
+## What this repository is
+
+The organization ontology of **Durion Support Services**: how the company is organized, written so that people and AI agents can both use it. It is owned by the **Management Team (Governance)**. It is not a product's ontology: product ontologies live with their Product Teams.
+
+Durion's operating model, in one paragraph: Durion is an industry-agnostic software company building AI-native products, each on a product ontology (RAG, knowledge graph, knowledge catalog and MCP tools). **Product Teams approximate autonomous enterprises**: they own a product end to end, have no managers, decide by consensus and share in their product's profits. Three teams make that autonomy work:
+
+- **Management Team:** reserved authority, not line management. Strategy, governance, product portfolio, capital, finance transactions, investors, risk and compliance, standards approval, payroll and benefits.
+- **Business Support Team:** a back office that Product Teams use as customers. It provides advice and services (financial advice, legal, coaching and mediation, people enablement, marketing and analytics methods, procurement, data and security). It enables rather than gates.
+- **Technical Team:** a lab and talent pipeline. It owns practices and tooling, not execution, and runs nothing in production. It demonstrates rather than polices.
+
+The source document is [`ontologies/management/rag/sources/Durion_Organizational_Operating_Model_Rev7.md`](ontologies/management/rag/sources/Durion_Organizational_Operating_Model_Rev7.md). It is a working draft, not ratified policy. Where it and a domain map disagree, the domain map records the later decision.
+
+## Layout
+
+```
+ontologies/
+  README.md                 how the five layers fit together
+  _schemas/                 knowledge-graph format (README) and JSON Schema
+  _templates/               domain-model.md, catalog-entry.md
+  <team>/                   management | business-support | technical
+    README.md               team scope; responsibilities table still from the poster
+    domain-models/
+      domain-map.md         domains, subdomains, scope decisions, decisions from review
+      context-map.md        subdomain links, coupling, external parties, other teams
+      diagrams/*.dot        Graphviz sources (edit these)
+      diagrams/*.svg        rendered from the .dot files (never edit by hand)
+    rag/manifest.yaml       every RAG document, with provenance
+    rag/sources/            the documents
+    knowledge-graph/graph.yaml
+    knowledge-catalog/      glossary.md, policies/, invariants/, state-models/, specifications/
+    tools/                  MCP tools: to be decided
+poster/                     v1 (original raster) and v2 (vector, current)
+scripts/validate_graphs.py  checks every graph.yaml
+```
+
+Start with a team's `domain-models/domain-map.md`. It is the most up-to-date description of that team.
+
+## How knowledge moves through the layers
+
+1. **RAG** holds evidence. It is never policy on its own.
+2. **Domain models** are where a model is drafted and discussed. Everything there is `status: draft` until the Management Team agrees it.
+3. Once agreed, meaning goes into the **knowledge catalog** (authoritative) and concepts and relationships go into the **knowledge graph**.
+4. **Tools** come last and are still to be decided.
+
+Don't skip steps. In particular, **don't change a `graph.yaml` to reflect a draft domain model** unless asked. The graphs still hold the poster's original capability nodes, and replacing them is a deliberate, separate step.
+
+## Conventions
+
+**Vocabulary:**
+- **Team**, never "Pod". The member agreement is the **Team Member Letter of Understanding (TMLU)**, never "PMLU".
+- **Portfolio** always means the *product* portfolio. Financial holdings are "investments" or "capital".
+- **Durion Support Services** is the company name. "Durion Software Solutions" is wrong.
+
+**Knowledge-graph ids:** `<prefix>:<kind>/<slug>` with prefixes `mgmt`, `bss`, `tech` (the team node is `<prefix>:team`). Ids are stable: rename the `label`, never the id. Only the node and edge types listed in [`ontologies/_schemas/README.md`](ontologies/_schemas/README.md) are allowed; add a type there and to the JSON Schema before using it.
+
+**Front matter:** domain models and catalog entries start with YAML front matter (`id`, `status`, `owner`/`steward`, `version` or `sources`). Statuses: `draft`, `proposed`, `accepted`, `retired`.
+
+**RAG:** add every document to the team's `rag/manifest.yaml` (id `<prefix>:rag/<slug>`, kind, path, owner, licence, reviewed date). Prefer adding a Markdown text copy next to binary documents for retrieval. Don't commit material you aren't licensed to store.
+
+**Context-map design rules** (apply them when adding links):
+- Subdomains inside one domain may share a model. Between domains, only agreed messages cross.
+- External parties always connect through an anti-corruption layer.
+- Product Teams are customers. Interfaces to them are services or published constraints with help to meet them, never routine approval gates.
+- The only constraints a team must accept as they are: Management-approved standards, Business Support's security and privacy policies, and legal and financial obligations.
+
+## Editing diagrams and tables
+
+- The `.dot` files in `domain-models/diagrams/` are the source. After editing one, regenerate its SVG from that `diagrams/` folder:
+  ```sh
+  dot -Tsvg context-map.dot -o context-map.svg
+  ```
+  Then render it to a PNG and look at it before committing: overlapping labels and tangled layouts are common.
+- Each `context-map.md` table mirrors a `.dot` file. Change both in the same commit, and keep the counts in the text and image `alt` attributes (subdomains, links, external parties) correct.
+- A link between two teams appears in **both** teams' context maps. Update both.
+
+## Checks
+
+```sh
+python3 scripts/validate_graphs.py   # needs PyYAML; uses jsonschema if installed
+```
+
+It checks the schema, id prefixes, duplicate ids and edges to missing nodes. Run it before every commit that touches a graph.
+
+## Working agreements
+
+- Work on a branch and open a pull request against `main`. Don't push to `main`.
+- When a decision changes something, look for its knock-on effects in the other teams' maps, the READMEs and the poster, and either fix them in the same PR or list them in the PR description.
+- Ask rather than guess when a change shifts responsibility between teams. Record the answer in the domain map's "Decisions from review" table.
+- Never store personal data here: no individual TMLUs, personnel records or coaching and mediation content. Teams keep their own TMLUs; the Management Team keeps originals for termination cases elsewhere.
+
+## Known gaps
+
+- The knowledge graphs and the team READMEs' responsibility tables still reflect the original poster, not the agreed domain maps.
+- The poster's Business Support and Technical Team boxes are out of date.
+- There is no Product Team ontology yet. Workshop (for Positivity) is the expected first one.
+- The knowledge catalogs are nearly empty, and the limits for pricing, outside buying and delegated signature are not yet defined.
