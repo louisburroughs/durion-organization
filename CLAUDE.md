@@ -37,6 +37,12 @@ guidelines/
   product-ontology/         rules for every product ontology (README + guides 01–06)
 poster/                     v1 (original raster) and v2 (vector, current)
 scripts/validate_graphs.py  checks every graph.yaml
+scripts/generate_agents.py  writes the domain agents and .claude/README.md from the domain maps
+.claude/
+  README.md                 index of agents, skills and the research allow-list (generated)
+  research-sources.yaml     every external site agents may research, per agent
+  agents/                   26 domain agents (generated) + 4 support agents (hand-written)
+  skills/                   workflow skills
 ```
 
 Start with a team's `domain-models/domain-map.md`. It is the most up-to-date description of that team.
@@ -69,6 +75,16 @@ Don't skip steps. In particular, **don't change a `graph.yaml` to reflect a draf
 - Product Teams are customers. Interfaces to them are services or published constraints with help to meet them, never routine approval gates.
 - The only constraints a team must accept as they are: Management-approved standards, Business Support's security and privacy policies, and legal and financial obligations.
 
+## Agents, skills and the invention rule
+
+There is one **domain agent** per domain (for example `mgmt-finance-investor-relations` or `pt-product-development`), generated from the domain maps. There are also four **support agents** (`research-librarian`, `context-map-cartographer`, `ontology-consistency-reviewer`, `knowledge-steward`) and a set of workflow **skills**. The full list is in [`.claude/README.md`](.claude/README.md).
+
+- **Only domain agents may use imagination and invention**, only to answer the question put to them, and only inside their own domain. They label invented material as **Proposals**, kept apart from facts and cited evidence.
+- **Everyone else works only from the repository and cited sources:** the main session, the support agents and every skill. When something is missing, report it as an open question. For a design question, use the `route-to-domain-agent` skill to send it to the agent that owns it.
+- Nobody invents facts, figures, laws, citations or decisions. A proposal becomes a decision only when it is recorded in a "Decisions from review" table.
+- External research uses only the hosts in `.claude/research-sources.yaml`.
+- After changing a domain map, run `python3 scripts/generate_agents.py`. Never hand-edit a generated agent.
+
 ## Product ontology guidelines
 
 - Each rule is tagged **Established** (current practice) or **Proposed** (needs ratification). Keep that distinction when editing: never upgrade a proposed rule to established without a recorded decision.
@@ -88,10 +104,11 @@ Don't skip steps. In particular, **don't change a `graph.yaml` to reflect a draf
 ## Checks
 
 ```sh
-python3 scripts/validate_graphs.py   # needs PyYAML; uses jsonschema if installed
+python3 scripts/validate_graphs.py         # needs PyYAML; uses jsonschema if installed
+python3 scripts/generate_agents.py --check # domain agents match the domain maps
 ```
 
-It checks the schema, id prefixes, duplicate ids and edges to missing nodes. Run it before every commit that touches a graph.
+The first checks the schema, id prefixes, duplicate ids and edges to missing nodes; run it before every commit that touches a graph. The second fails if a domain map changed without regenerating the agents.
 
 ## Working agreements
 
@@ -106,3 +123,4 @@ It checks the schema, id prefixes, duplicate ids and edges to missing nodes. Run
 - The poster's Business Support and Technical Team boxes are out of date.
 - `product-team/` is generic: it describes how every Product Team runs. No product's own ontology exists yet; Workshop (for Positivity) is the expected first one, and it lives with the product, not here.
 - The knowledge catalogs are nearly empty, and the limits for pricing, outside buying and delegated signature are not yet defined.
+- No jurisdiction is recorded. The research sources default to US federal law, plus EU and California privacy law, until one is.

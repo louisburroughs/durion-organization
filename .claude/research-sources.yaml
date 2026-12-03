@@ -1,0 +1,167 @@
+# Research sources for the Durion organization agents.
+#
+# One registry for every external site an agent may consult. The domain agents'
+# "Research" sections and the allow-list in .claude/README.md are generated from
+# this file by scripts/generate_agents.py, so edit it here and re-run the script.
+#
+# kind:  regulator | standards-body | professional-body | vendor-docs | research | practitioner
+#        Prefer regulators and standards bodies for anything that binds Durion. Practitioner
+#        sites are for methods and ideas, never for what the law or a standard requires.
+#
+# Jurisdiction: no jurisdiction is recorded in the repository yet. Until one is, US federal
+# sources are the default and EU / California privacy sources are included because they
+# commonly reach SaaS products. Confirm and adjust when the company's jurisdictions are known.
+
+hosts:
+  # Modelling and diagrams (every agent)
+  www.domainlanguage.com:        {name: "Domain Language (Eric Evans, DDD reference)", kind: practitioner}
+  martinfowler.com:              {name: "Martin Fowler (bounded contexts, architecture)", kind: practitioner}
+  github.com:                    {name: "GitHub (this repo, ddd-crew context-mapping, adr templates)", kind: practitioner}
+  graphviz.org:                  {name: "Graphviz documentation", kind: vendor-docs}
+
+  # Governance, organization design, self-management
+  www.oecd.org:                  {name: "OECD (G20/OECD Principles of Corporate Governance)", kind: standards-body}
+  www.sociocracyforall.org:      {name: "Sociocracy For All (consent decision-making)", kind: practitioner}
+  www.holacracy.org:             {name: "Holacracy (constitution, roles, governance)", kind: practitioner}
+  reinventingorganizationswiki.com: {name: "Reinventing Organizations wiki (self-managing organizations)", kind: practitioner}
+  www.svpg.com:                  {name: "Silicon Valley Product Group (product management)", kind: practitioner}
+  www.pmi.org:                   {name: "Project Management Institute", kind: professional-body}
+  www.sba.gov:                   {name: "US Small Business Administration", kind: regulator}
+
+  # Finance, accounting, tax, investors, billing
+  www.fasb.org:                  {name: "Financial Accounting Standards Board (US GAAP)", kind: standards-body}
+  www.ifrs.org:                  {name: "IFRS Foundation", kind: standards-body}
+  www.irs.gov:                   {name: "Internal Revenue Service", kind: regulator}
+  www.sec.gov:                   {name: "US Securities and Exchange Commission", kind: regulator}
+  www.investor.gov:              {name: "SEC investor education (offerings, accredited investors)", kind: regulator}
+  www.niri.org:                  {name: "National Investor Relations Institute", kind: professional-body}
+  www.aicpa-cima.com:            {name: "AICPA & CIMA (accounting, SOC reports)", kind: professional-body}
+  www.streamlinedsalestax.org:   {name: "Streamlined Sales Tax Governing Board", kind: standards-body}
+  www.pcisecuritystandards.org:  {name: "PCI Security Standards Council", kind: standards-body}
+  docs.stripe.com:               {name: "Stripe documentation (billing, tax, revenue recognition)", kind: vendor-docs}
+
+  # People, employment, well-being
+  www.dol.gov:                   {name: "US Department of Labor", kind: regulator}
+  www.eeoc.gov:                  {name: "US Equal Employment Opportunity Commission", kind: regulator}
+  www.nlrb.gov:                  {name: "National Labor Relations Board", kind: regulator}
+  www.uscis.gov:                 {name: "USCIS (employment eligibility, Form I-9)", kind: regulator}
+  www.osha.gov:                  {name: "Occupational Safety and Health Administration", kind: regulator}
+  www.cdc.gov:                   {name: "CDC / NIOSH (Total Worker Health)", kind: regulator}
+  www.consumerfinance.gov:       {name: "CFPB (FCRA background-check rules)", kind: regulator}
+  www.bls.gov:                   {name: "Bureau of Labor Statistics", kind: regulator}
+  www.shrm.org:                  {name: "SHRM (HR practice)", kind: professional-body}
+  www.td.org:                    {name: "Association for Talent Development", kind: professional-body}
+
+  # Risk, compliance, privacy, insurance
+  www.coso.org:                  {name: "COSO (ERM and internal control frameworks)", kind: standards-body}
+  www.iso.org:                   {name: "ISO (31000, 27001, 20000, 9001 and others)", kind: standards-body}
+  www.nist.gov:                  {name: "NIST (Cybersecurity Framework, AI RMF)", kind: standards-body}
+  csrc.nist.gov:                 {name: "NIST Computer Security Resource Center", kind: standards-body}
+  www.ftc.gov:                   {name: "Federal Trade Commission (privacy, advertising, FCRA)", kind: regulator}
+  www.naic.org:                  {name: "National Association of Insurance Commissioners", kind: standards-body}
+  eur-lex.europa.eu:             {name: "EUR-Lex (GDPR, EU AI Act and other EU law)", kind: regulator}
+  www.edpb.europa.eu:            {name: "European Data Protection Board guidance", kind: regulator}
+  cppa.ca.gov:                   {name: "California Privacy Protection Agency (CCPA/CPRA)", kind: regulator}
+
+  # Legal
+  www.law.cornell.edu:           {name: "Cornell LII (US Code, CFR, UCC)", kind: regulator}
+  www.uspto.gov:                 {name: "US Patent and Trademark Office", kind: regulator}
+  www.copyright.gov:             {name: "US Copyright Office", kind: regulator}
+  www.americanbar.org:           {name: "American Bar Association", kind: professional-body}
+  opensource.org:                {name: "Open Source Initiative (licences)", kind: standards-body}
+  spdx.org:                      {name: "SPDX licence list", kind: standards-body}
+  choosealicense.com:            {name: "Choose a License", kind: practitioner}
+
+  # Coaching and mediation
+  coachingfederation.org:        {name: "International Coaching Federation (competencies, ethics)", kind: professional-body}
+  www.adr.org:                   {name: "American Arbitration Association (mediation rules)", kind: professional-body}
+  www.pon.harvard.edu:           {name: "Harvard Program on Negotiation", kind: research}
+
+  # Marketing, analytics, customer experience
+  www.ama.org:                   {name: "American Marketing Association", kind: professional-body}
+  www.nngroup.com:               {name: "Nielsen Norman Group (UX research, CX)", kind: practitioner}
+  www.census.gov:                {name: "US Census Bureau (market data)", kind: regulator}
+  www.w3.org:                    {name: "W3C (WCAG, RDF, OWL, SKOS, PROV)", kind: standards-body}
+  www.ada.gov:                   {name: "ADA.gov (digital accessibility)", kind: regulator}
+
+  # Procurement and vendors
+  www.ism.ws:                    {name: "Institute for Supply Management", kind: professional-body}
+  www.cips.org:                  {name: "Chartered Institute of Procurement & Supply", kind: professional-body}
+
+  # Data management and security
+  www.dama.org:                  {name: "DAMA International (DMBOK)", kind: professional-body}
+  owasp.org:                     {name: "OWASP (ASVS, Top 10, LLM Top 10)", kind: standards-body}
+  www.cisecurity.org:            {name: "Center for Internet Security (CIS Controls)", kind: standards-body}
+  www.cisa.gov:                  {name: "CISA (advisories, secure-by-design)", kind: regulator}
+  nvd.nist.gov:                  {name: "National Vulnerability Database", kind: standards-body}
+  www.cve.org:                   {name: "CVE program", kind: standards-body}
+  attack.mitre.org:              {name: "MITRE ATT&CK", kind: standards-body}
+
+  # Research, knowledge engineering, AI
+  arxiv.org:                     {name: "arXiv preprints", kind: research}
+  dl.acm.org:                    {name: "ACM Digital Library", kind: research}
+  www.acm.org:                   {name: "ACM (computing profession, curricula)", kind: professional-body}
+  research.google:               {name: "Google Research publications", kind: research}
+  schema.org:                    {name: "Schema.org vocabulary", kind: standards-body}
+  json-schema.org:               {name: "JSON Schema", kind: standards-body}
+  yaml.org:                      {name: "YAML specification", kind: standards-body}
+  protege.stanford.edu:          {name: "Protégé ontology editor", kind: vendor-docs}
+  neo4j.com:                     {name: "Neo4j graph documentation", kind: vendor-docs}
+  modelcontextprotocol.io:       {name: "Model Context Protocol specification", kind: standards-body}
+  docs.claude.com:               {name: "Claude / Anthropic API documentation", kind: vendor-docs}
+  www.anthropic.com:             {name: "Anthropic research and engineering posts", kind: research}
+  huggingface.co:                {name: "Hugging Face (models, datasets, papers)", kind: research}
+
+  # Architecture and delivery
+  c4model.com:                   {name: "C4 model for software architecture", kind: practitioner}
+  adr.github.io:                 {name: "Architecture Decision Records", kind: practitioner}
+  spec.openapis.org:             {name: "OpenAPI Specification", kind: standards-body}
+  12factor.net:                  {name: "The Twelve-Factor App", kind: practitioner}
+  semver.org:                    {name: "Semantic Versioning", kind: standards-body}
+  www.conventionalcommits.org:   {name: "Conventional Commits", kind: standards-body}
+  dora.dev:                      {name: "DORA (delivery performance research)", kind: research}
+  sre.google:                    {name: "Google SRE books (SLOs, incident response)", kind: practitioner}
+  opentelemetry.io:              {name: "OpenTelemetry", kind: standards-body}
+  cucumber.io:                   {name: "Cucumber / Gherkin reference", kind: vendor-docs}
+
+# Sites every agent may use.
+common: [www.domainlanguage.com, martinfowler.com, github.com, graphviz.org]
+
+# Sites per agent, in addition to the common ones.
+agents:
+  # Management Team
+  mgmt-human-resources: [www.dol.gov, www.eeoc.gov, www.nlrb.gov, www.uscis.gov, www.osha.gov, www.cdc.gov, www.irs.gov, www.bls.gov, www.shrm.org]
+  mgmt-strategy-governance: [www.oecd.org, www.sociocracyforall.org, www.holacracy.org, reinventingorganizationswiki.com, www.svpg.com, www.sba.gov]
+  mgmt-risk-compliance: [www.coso.org, www.iso.org, www.nist.gov, csrc.nist.gov, www.ftc.gov, www.naic.org, eur-lex.europa.eu, www.edpb.europa.eu, cppa.ca.gov, www.law.cornell.edu]
+  mgmt-finance-investor-relations: [www.fasb.org, www.ifrs.org, www.irs.gov, www.sec.gov, www.investor.gov, www.niri.org, www.aicpa-cima.com, www.streamlinedsalestax.org, www.pcisecuritystandards.org, docs.stripe.com]
+  mgmt-shared-operations: [www.iso.org, www.w3.org, spec.openapis.org, semver.org, adr.github.io, sre.google]
+
+  # Business Support Team
+  bss-service-management: [www.iso.org, sre.google, www.nngroup.com]
+  bss-financial-advisory: [www.fasb.org, www.irs.gov, www.sba.gov, www.aicpa-cima.com, docs.stripe.com]
+  bss-legal: [www.law.cornell.edu, www.uspto.gov, www.copyright.gov, www.americanbar.org, opensource.org, spdx.org, choosealicense.com, www.ftc.gov, eur-lex.europa.eu]
+  bss-coaching-mediation: [coachingfederation.org, www.adr.org, www.pon.harvard.edu, www.sociocracyforall.org]
+  bss-people-enablement: [www.td.org, www.shrm.org, www.eeoc.gov, www.consumerfinance.gov, www.ftc.gov, www.dol.gov]
+  bss-marketing-analytics-enablement: [www.ama.org, www.nngroup.com, www.census.gov, www.bls.gov, www.ftc.gov, eur-lex.europa.eu]
+  bss-procurement-vendors: [www.ism.ws, www.cips.org, www.sba.gov, www.aicpa-cima.com, www.iso.org]
+  bss-data-management-security: [www.dama.org, owasp.org, www.cisecurity.org, www.cisa.gov, csrc.nist.gov, nvd.nist.gov, www.cve.org, attack.mitre.org, www.iso.org, www.edpb.europa.eu, cppa.ca.gov, www.pcisecuritystandards.org]
+
+  # Technical Team
+  tech-experimentation-innovation: [arxiv.org, dl.acm.org, research.google, huggingface.co, www.anthropic.com]
+  tech-knowledge-engineering: [www.w3.org, schema.org, json-schema.org, yaml.org, protege.stanford.edu, neo4j.com, arxiv.org, cucumber.io]
+  tech-ai-agent-engineering: [modelcontextprotocol.io, docs.claude.com, www.anthropic.com, arxiv.org, huggingface.co, www.nist.gov, owasp.org, eur-lex.europa.eu]
+  tech-architecture-standards: [c4model.com, adr.github.io, spec.openapis.org, 12factor.net, semver.org, www.iso.org, json-schema.org]
+  tech-delivery-practices-tooling: [dora.dev, sre.google, opentelemetry.io, cucumber.io, www.conventionalcommits.org, semver.org, owasp.org, docs.stripe.com]
+  tech-talent-development: [www.acm.org, www.td.org, www.bls.gov]
+
+  # Product Team (generic)
+  pt-product-development: [dora.dev, sre.google, opentelemetry.io, owasp.org, cucumber.io, docs.stripe.com, 12factor.net]
+  pt-go-to-market: [www.svpg.com, www.ama.org, www.ftc.gov, www.census.gov, www.nngroup.com]
+  pt-customer-experience: [www.nngroup.com, www.w3.org, www.ada.gov, sre.google]
+  pt-product-ontology: [www.w3.org, schema.org, json-schema.org, modelcontextprotocol.io, spec.openapis.org, cucumber.io, adr.github.io]
+  pt-management: [www.sociocracyforall.org, www.holacracy.org, reinventingorganizationswiki.com, www.pmi.org, www.eeoc.gov]
+  pt-finance: [www.sba.gov, www.irs.gov, www.fasb.org, docs.stripe.com]
+  pt-product-evolution: [www.svpg.com, www.sba.gov, arxiv.org]
+
+  # Support agents
+  research-librarian: ALL
