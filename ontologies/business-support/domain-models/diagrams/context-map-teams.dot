@@ -9,19 +9,11 @@ digraph G {
     IC [label="Service usage
 & demand reporting", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
-  subgraph cluster_FN { label="Finance"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
-    BC [label="Billing, collections
-& revenue reporting", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
-    TA [label="Team accounting
-& financial reporting", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  subgraph cluster_FN { label="Financial Advisory"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
     PE [label="Product economics &
 profit participation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
-    FA [label="Budgeting &
-financial advisory", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
-    PX [label="Payables &
-expense management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
-    TX [label="Tax & statutory
-filings", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    FA [label="Pricing, budgeting
+& expense advisory", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   subgraph cluster_LG { label="Legal"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
     CS [label="Contract support", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
@@ -82,13 +74,11 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   }
   SC -> PTM [label="service catalog, service levels", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
   IC -> PTM [label="usage reports", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
-  BC -> PTM [label="billing data from each product", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=back];
   SO -> PTM [label="incident handling", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
   MM -> PTM [label="marketing methods, training", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
   AN -> PTM [label="analytics methods, training", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
-  TA -> PTM [label="team books", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
-  PE -> PTM [label="team P&L, profit participation", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
-  FA -> PTM [label="funding, phasing, pricing options", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
+  PE -> PTM [label="team P&L explained, profit participation", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  FA -> PTM [label="pricing, expense, budget and funding advice", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
   CS -> PTM [label="contract drafts for deals", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
   RA -> PTM [label="compliant-path design", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
   PT -> PTM [label="people-practice training", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
@@ -104,17 +94,15 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   PE -> TT [label="profit participation", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
   SR -> TT [label="security policies", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
   AM -> TT [label="access requests", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
-  BC -> TT [label="billing requirements ⇄ standard billing service", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   DG -> TT [label="data catalog, stewardship", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   TC -> TT [label="coaching", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   SC -> MT [label="service agreements", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
-  TA -> MT [label="financial statements & actuals", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  PE -> MT [label="team books & actuals", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
+  SP -> MT [label="approved purchases for payment", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   PE -> MT [label="profit rules ⇄ allocations", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   CF -> MT [label="escalation: steps already taken", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   SC -> MT [label="limits: outside buying, signature, pricing", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
-  BC -> MT [label="cash receipts for cash flow", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   CS -> MT [label="contracts above delegated limits", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
-  TA -> MT [label="payroll costs by team", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   MM -> MT [label="marketing methods, training", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   AN -> MT [label="analytics methods, training", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   IP -> MT [label="IP assignments for approval", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
@@ -123,7 +111,7 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   TF -> MT [label="TMLU procedures", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   SR -> MT [label="security risk", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   PV -> MT [label="privacy obligations", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
-  { rank=same; SC IC BC TA PE FA PX TX CS RA IP TC MD CF TF }
+  { rank=same; SC IC PE FA CS RA IP TC MD CF TF }
   { rank=same; PT SS RP MM AN SP VM DG PV RM SR SO AM }
   { rank=max; PTM TT MT }
   subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;

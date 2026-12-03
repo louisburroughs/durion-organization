@@ -18,8 +18,19 @@ management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
 relations", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     EIR [label="Existing investor
 relations", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    RV [label="Revenue collection
+& billing operations", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    AC [label="Accounting &
+financial reporting", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PY [label="Payables", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TX [label="Tax & statutory
+filings", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     CP -> NIR [style=invis];
     NIR -> EIR [style=invis];
+    EIR -> RV [style=invis];
+    RV -> AC [style=invis];
+    AC -> PY [style=invis];
+    PY -> TX [style=invis];
   }
   MT -> CP [lhead=cluster_FI];
   subgraph cluster_HR { label="Human Resources"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2.5; margin=30;
@@ -29,9 +40,9 @@ relations", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
 well-being", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     PB [label="Payroll &
 benefits", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
-    OW -> PB [style=invis];
     TA -> TR [style=invis];
     TR -> OW [style=invis];
+    OW -> PB [style=invis];
   }
   MT -> TA [lhead=cluster_HR];
   subgraph cluster_RC { label="Risk & Compliance"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2.5; margin=30;

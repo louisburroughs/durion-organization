@@ -86,7 +86,7 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   OB -> PTM [label="observability practices & tooling", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
   AP -> PTM [label="members available for selection", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
   AP -> BST [label="members available for selection", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
-  CO -> BST [label="billing requirements ⇄ standard billing service", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
+  CO -> MT [label="billing requirements ⇄ standard billing service", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   TS -> BST [label="security policies", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
   SM -> BST [label="data catalog, stewardship", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   AU -> BST [label="access requests", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];

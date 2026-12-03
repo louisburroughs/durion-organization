@@ -20,7 +20,7 @@ How the Business Support Team's subdomains depend on each other, which domains a
 
 Arrows point from the subdomain that provides something to the one that relies on it.
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Business Support subdomain connections: 31 links between 28 subdomains in eight domains" width="100%"></a>
+<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Business Support subdomain connections: 25 links between 24 subdomains in eight domains" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -28,13 +28,8 @@ Click the diagram to open it full size.
 | --- | --- | --- | --- |
 | Service catalog & service levels | Service usage & demand reporting | service usage | Requests are recorded as usage |
 | Service usage & demand reporting | Service catalog & service levels | demand for capacity planning | Usage shows where capacity is needed |
-| Billing, collections & revenue reporting | Team accounting & financial reporting | revenue by team | Centrally collected revenue lands in each team's books |
 | Service catalog & service levels | Team & individual coaching | coaching and mediation services | Coaching and mediation are requested like any other service |
-| Team accounting & financial reporting | Product economics & profit participation | ledger actuals per team | Product economics starts from each team's books |
-| Team accounting & financial reporting | Budgeting & financial advisory | actuals vs budget | Budgets are tracked against actuals |
-| Payables & expense management | Team accounting & financial reporting | payables, expenses | Every payment is recorded |
-| Team accounting & financial reporting | Tax & statutory filings | financial records | Filings come from the books |
-| Product economics & profit participation | Budgeting & financial advisory | product results | Advice is grounded in real product results |
+| Product economics & profit participation | Pricing, budgeting & expense advisory | product results | Advice is grounded in real product results |
 | Regulatory & compliance advisory | Contract support | regulatory terms | Contracts carry the legal constraints |
 | Contract support | Intellectual property support | IP clauses | Contracts decide who owns what |
 | Regulatory & compliance advisory | Privacy & data protection | legal requirements | Privacy rules come from law |
@@ -43,11 +38,10 @@ Click the diagram to open it full size.
 | Team & individual coaching | Mediation & conflict resolution (both ways) | anonymised patterns | Coaching and mediation learn from each other without naming people |
 | People-practice training & materials | Team & individual coaching (both ways) | people-practice coaching | People-practice training and coaching reinforce each other |
 | People-practice training & materials | Candidate screening support | screening guides | Screening follows the same practices teams are trained in |
-| Business analytics methods & training | Team accounting & financial reporting | reporting standards | Teams report the same way, so books and analysis line up |
+| Business analytics methods & training | Product economics & profit participation | reporting standards | Teams report the same way, so product economics compares like with like |
 | People-practice training & materials | Marketing methods & training (both ways) | training approach | Training is designed the same way across people and marketing practice |
 | Recruiting partner sourcing | Sourcing & purchasing | partner requirements | Recruiting partners are bought like any other service |
-| Budgeting & financial advisory | Sourcing & purchasing | approved spend | Purchases stay within approved spend |
-| Sourcing & purchasing | Payables & expense management | purchase orders | Orders become payables |
+| Pricing, budgeting & expense advisory | Sourcing & purchasing | approved spend | Purchases stay within approved spend |
 | Sourcing & purchasing | Vendor management | new vendors | New vendors enter vendor management |
 | Sourcing & purchasing | Contract support (both ways) | vendor contracts | Vendor contracts are drafted with Legal |
 | Security policy & risk | Vendor management | vendor security requirements | Vendors must meet security requirements |
@@ -69,7 +63,7 @@ Click the diagram to open it full size.
 | Domain | Coupling | Shared model |
 | --- | --- | --- |
 | Service Management | Shared kernel | Service, service level, request, usage |
-| Finance | Shared kernel | One chart of accounts and ledger with a sub-ledger per team; invoice, receipt and revenue by team |
+| Financial Advisory | Partnership | Product P&L, cost allocation, budget, pricing option |
 | Legal | Shared kernel | Obligation, contract, clause, IP asset |
 | Coaching & Mediation | Partnership, behind a confidentiality wall | Engagement and case notes stay inside each subdomain; only anonymised patterns are shared |
 | People Enablement | Partnership | Hiring practice, screening criteria |
@@ -82,10 +76,9 @@ Click the diagram to open it full size.
 | Upstream → downstream | Pattern | Why |
 | --- | --- | --- |
 | Service Management → Product Teams | **Open host service**, Product Teams are customers | One published catalog and set of service levels for every team. Each team uses it in its own terms. |
-| Product Teams → Finance | **Published language** | Billing is automated inside each product through one standard billing service the Technical Team sources, and all revenue is collected centrally. Every team reports in the same published format, so central collection and comparable books are possible. Teams keep their own customer relationships and pricing within limits. |
-| Finance → Service Management | Funding | Business Support is funded by an agreed share of total profits. Usage is reported, not charged. |
+| Financial Advisory → Product Teams | **Open host service** | Pricing, expense and budget advice, and each team's P&L explained. The team decides; advice never becomes approval. |
 | Marketing & Analytics Enablement → Product Teams and Management Team | **Open host service** | Methods, templates and training are published once. Each team produces its own marketing and analysis with them. |
-| Finance → Procurement & Vendors | Customer–supplier | Purchases stay within approved spend. |
+| Financial Advisory → Procurement & Vendors | Customer–supplier | Purchases stay within approved spend. Approved purchases go to the Management Team's payables for payment. |
 | Legal ↔ Procurement & Vendors | Partnership | Vendor contracts are drafted together. |
 | People Enablement → Procurement & Vendors | Customer–supplier | Recruiting partners are sourced like any other vendor. |
 | People Enablement ↔ Coaching & Mediation | Partnership | Training and coaching reinforce each other. |
@@ -96,20 +89,14 @@ Click the diagram to open it full size.
 
 ## 3. External parties
 
-Every external interface goes through an anti-corruption layer: an outside party's terms (a tax authority's forms, a law firm's templates, a vendor's contract) are translated at the edge and never become Business Support's model.
+Every external interface goes through an anti-corruption layer: an outside party's terms (a law firm's templates, a vendor's contract, a regulator's notice) are translated at the edge and never become Business Support's model.
 
-<a href="diagrams/context-map-external.svg"><img src="diagrams/context-map-external.svg" alt="Business Support external parties: 14 external parties and the subdomains they deal with" width="100%"></a>
+<a href="diagrams/context-map-external.svg"><img src="diagrams/context-map-external.svg" alt="Business Support external parties: 9 external parties and the subdomains they deal with" width="100%"></a>
 
 Click the diagram to open it full size.
 
 | External party | Subdomain | What flows | Direction |
 | --- | --- | --- | --- |
-| External accountants & auditors | Team accounting & financial reporting | audits, reviews | Two-way |
-| Tax authorities | Tax & statutory filings | filings, assessments | Two-way |
-| Banks & payment providers | Payables & expense management | payments, statements | Two-way |
-| Banks & payment providers | Billing, collections & revenue reporting | receipts, statements | Two-way |
-| Customers | Billing, collections & revenue reporting | invoices, payments | Two-way |
-| Billing service provider | Billing, collections & revenue reporting | invoicing, card payments, sales tax | Two-way |
 | Training & coaching providers | Marketing methods & training | external programmes | Two-way |
 | External law firms | Contract support | specialist drafting | Two-way |
 | External law firms | Regulatory & compliance advisory | specialist advice | Two-way |
@@ -139,13 +126,11 @@ Product Teams are Business Support's customers. Every interface is a service the
 | --- | --- | --- |
 | Service catalog & service levels | service catalog, service levels | Two-way |
 | Service usage & demand reporting | usage reports | Out to the team |
-| Billing, collections & revenue reporting | billing data from each product | Into Business Support |
 | Security operations & incident response | incident handling | Two-way |
 | Marketing methods & training | marketing methods, training | Out to the team |
 | Business analytics methods & training | analytics methods, training | Out to the team |
-| Team accounting & financial reporting | team books | Out to the team |
-| Product economics & profit participation | team P&L, profit participation | Out to the team |
-| Budgeting & financial advisory | funding, phasing, pricing options | Two-way |
+| Product economics & profit participation | team P&L explained, profit participation | Out to the team |
+| Pricing, budgeting & expense advisory | pricing, expense, budget and funding advice | Two-way |
 | Contract support | contract drafts for deals | Two-way |
 | Regulatory & compliance advisory | compliant-path design | Two-way |
 | People-practice training & materials | people-practice training | Out to the team |
@@ -168,24 +153,22 @@ The Technical Team builds or sources components and runs nothing in production. 
 | Product economics & profit participation | profit participation | Out to the team |
 | Security policy & risk | security policies | Out to the team |
 | Identity & access management | access requests | Two-way |
-| Billing, collections & revenue reporting | billing requirements ⇄ standard billing service | Two-way |
 | Data governance & stewardship | data catalog, stewardship | Two-way |
 | Team & individual coaching | coaching | Two-way |
 
 ### Management Team
 
-The Management Team sets the rules Business Support applies (profit rules, role and pay frameworks, TMLU procedures, and the limits for pricing, outside buying and delegated signature), runs payroll and benefits, manages cash flow, keeps original TMLUs for cases that lead to termination, and holds reserved decisions (contracts above delegated limits, IP assignment, escalated deadlocks). It also uses Business Support's marketing and analytics methods to produce its own.
+The Management Team sets the rules Business Support applies (profit rules, role and pay frameworks, TMLU procedures, and the limits for pricing, outside buying and delegated signature), runs payroll and benefits, handles finance transactions (revenue collection, the books, payables and tax), manages cash flow, keeps original TMLUs for cases that lead to termination, and holds reserved decisions (contracts above delegated limits, IP assignment, escalated deadlocks). It also uses Business Support's marketing and analytics methods to produce its own.
 
 | Subdomain | What flows | Direction |
 | --- | --- | --- |
 | Service catalog & service levels | service agreements | Two-way |
-| Team accounting & financial reporting | financial statements & actuals | Out to the team |
+| Product economics & profit participation | team books & actuals | Into Business Support |
+| Sourcing & purchasing | approved purchases for payment | Out to the team |
 | Product economics & profit participation | profit rules ⇄ allocations | Two-way |
 | Consensus facilitation & escalation support | escalation: steps already taken | Out to the team |
 | Service catalog & service levels | limits: outside buying, signature, pricing | Into Business Support |
-| Billing, collections & revenue reporting | cash receipts for cash flow | Out to the team |
 | Contract support | contracts above delegated limits | Out to the team |
-| Team accounting & financial reporting | payroll costs by team | Into Business Support |
 | Marketing methods & training | marketing methods, training | Out to the team |
 | Business analytics methods & training | analytics methods, training | Out to the team |
 | Intellectual property support | IP assignments for approval | Out to the team |
@@ -209,4 +192,4 @@ Keep the tables in this file in step with the `.dot` files.
 
 When this map is agreed:
 1. Replace the poster-based nodes in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml) with these domains and subdomains, and add the connections.
-2. Define each published message as a knowledge-catalog entry: the service catalog (with outside-buying limits), the billing and revenue reporting format, the profit participation statement, the delegated signature limits and the escalation summary.
+2. Define each published message as a knowledge-catalog entry: the service catalog (with outside-buying limits), the profit participation statement, the delegated signature limits and the escalation summary.

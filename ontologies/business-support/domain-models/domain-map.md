@@ -9,11 +9,11 @@ sources: [mgmt:rag/organizational-operating-model]
 
 ## Purpose
 
-Durion's Product Teams are meant to approximate **autonomous enterprises**: each runs its own product end to end, bills its own customers, keeps its own profit-and-loss view and makes its own operational and commercial decisions. The Business Support Team is the shared back office those enterprises draw on. It brings finance (including central billing and collection), legal support, coaching and mediation, people enablement, marketing and analytics methods, procurement, and data management and security together as **services that Product Teams consume as customers**.
+Durion's Product Teams are meant to approximate **autonomous enterprises**: each runs its own product end to end, sets its own prices within limits, keeps its own profit-and-loss view and makes its own operational and commercial decisions. The Business Support Team is the shared back office those enterprises draw on. It brings financial advice, legal support, coaching and mediation, people enablement, marketing and analytics methods, procurement, and data management and security together as **services that Product Teams consume as customers**.
 
 Its stance comes from the operating model: help teams achieve their objectives in financially sound and legally compliant ways, *not* restrict or review them by default. "If a path is blocked, help find a viable path forward. Do not simply say no." Enablers explain non-negotiable constraints and help teams meet them, but they do not gain routine veto authority by providing expertise.
 
-<a href="diagrams/domain-map.svg"><img src="diagrams/domain-map.svg" alt="Business Support Team domain map: 28 subdomains grouped into eight domains" width="100%"></a>
+<a href="diagrams/domain-map.svg"><img src="diagrams/domain-map.svg" alt="Business Support Team domain map: 24 subdomains grouped into eight domains" width="100%"></a>
 
 ## Domains and subdomains
 
@@ -25,17 +25,13 @@ How Product Teams find and request Business Support services. This is what lets 
 | Service catalog & service levels | The published list of services, how to request them, the service levels teams can expect, and the limits within which a team may buy a service from outside instead |
 | Service usage & demand reporting | What each team uses, reported transparently, to plan Business Support's capacity (not to charge teams) |
 
-### Finance
-Each Product Team's books and economics, central billing and collection, and the company-wide financial obligations.
+### Financial Advisory
+Advice that helps each Product Team run its business; the Product Team decides. The money itself (billing, collection, the books, payables and tax) is handled by the Management Team.
 
 | Subdomain | Responsibility |
 | --- | --- |
-| Billing, collections & revenue reporting | Billing is automated inside each product through one standard billing service, most likely a third party that handles card payments (PCI) and sales tax; the Technical Team sources it. Finance collects all revenue centrally, reports revenue by team and passes cash receipts to the Management Team, which manages cash flow. Product Teams own pricing (within limits) and their customer relationships. |
-| Team accounting & financial reporting | Per-team books and the consolidated ledger, including payroll costs reported by the Management Team; the period close; and the financial statements and actuals sent to the Management Team |
-| Product economics & profit participation | Product-level P&L with consistent cost allocation; calculating each team's profit participation under rules set by the Management Team |
-| Budgeting & financial advisory | Operating budgets and, in the enablement spirit, finding funding, phasing, pricing or cost alternatives when a plan doesn't fit |
-| Payables & expense management | Paying suppliers and handling expenses |
-| Tax & statutory filings | Tax returns and other statutory financial filings |
+| Product economics & profit participation | Explaining each team's numbers: product-level P&L with consistent cost allocation, built from the books the Management Team keeps, and calculating each team's profit participation under the Management Team's rules |
+| Pricing, budgeting & expense advisory | Advice on pricing within limits, expenses, budgets and funding, phasing or cost alternatives when a plan doesn't fit |
 
 ### Legal
 Helps teams design compliant paths. External contracts are signed, and IP assigned, by the Management Team.
@@ -96,10 +92,11 @@ Company-wide data and security, for every team including the Technical Team.
 
 | Area | Decision |
 | --- | --- |
-| Finance, legal, coaching, mediation | In scope (from the operating model) |
-| Billing and collection | Billing is automated. All revenue is reported and collected centrally by Finance. Product Teams set prices within limits and own their customers. |
+| Legal, coaching, mediation | In scope (from the operating model) |
+| Financial advice | In scope: pricing, expenses, budgets and product economics for Product Teams. |
+| Finance transactions | **Management Team**: revenue collection, accounting and financial reporting, payables, and tax. Billing is automated in each product and all revenue is collected centrally. |
 | People enablement | In scope, limited to training, materials, preliminary screening and finding recruiting partners. Hiring stays with Product Teams. |
-| Payroll and benefits | **Management Team**, not Business Support. Finance receives payroll costs by team for the books. |
+| Payroll and benefits | **Management Team**, not Business Support. |
 | Marketing and business analytics | Business Support provides **methods and training** only. Product Teams and the Management Team produce their own marketing and analytics. |
 | Procurement & vendor relations | In scope |
 | Data management & security | In scope, all of it. The Technical Team's poster entry "Security, identity & compliance" moves here. |
@@ -112,8 +109,9 @@ Company-wide data and security, for every team including the Technical Team.
 | Question | Decision |
 | --- | --- |
 | Who sets the limits for outside buying, delegated signature and team pricing? | The **Management Team**. Business Support publishes them in the service catalog. |
-| Who provides the billing automation? | The **Technical Team** sources one standard billing service, most likely a third party so card payments (PCI) and sales tax stay with the provider. Each product embeds it. The Technical Team runs nothing: each product runs its own billing, and Finance collects revenue centrally. |
-| Treasury and cash management | The **Management Team** manages cash flow. Finance passes it the centrally collected receipts. |
+| Who provides the billing automation? | The **Technical Team** sources one standard billing service, most likely a third party so card payments (PCI) and sales tax stay with the provider. Each product embeds it. The Technical Team runs nothing: each product runs its own billing, and the Management Team collects revenue centrally. |
+| Treasury and cash management | The **Management Team** manages cash flow. |
+| Who handles finance transactions? | The **Management Team**: revenue collection, accounting, payables and tax. Business Support keeps financial advice for Product Teams (pricing, expenses, budgets) and product economics, to explain each team's numbers. |
 | What is shared on escalation? | The Management Team talks with Business Support before mediation to learn which earlier steps have been taken. Only that process history is shared, not the content of coaching or mediation. |
 | Who keeps TMLU records? | **Each team keeps its own.** The Management Team holds the original copy for cases that lead to termination. |
 | Insurance | Part of the **Management Team's enterprise risk**, not Procurement. |

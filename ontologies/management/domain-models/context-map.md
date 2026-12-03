@@ -14,7 +14,7 @@ How the Management Team's subdomains depend on each other, how each pair of doma
 
 Arrows point from the subdomain that provides something (upstream) to the one that relies on it (downstream). A two-headed arrow is a two-way partnership.
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Management Team subdomain connections: 25 links between the 14 subdomains across five domains" width="100%"></a>
+<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Management Team subdomain connections: 34 links between the 18 subdomains across five domains" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -46,6 +46,15 @@ Click the diagram to open it full size.
 | Talent retention | Payroll & benefits | Pay and reward decisions | Payroll pays what retention decides |
 | Compliance | Payroll & benefits | Payroll tax and employment rules | Pay must be lawful |
 | Compliance | New investor relations | Securities and offering rules | Raising capital is regulated |
+| Revenue collection & billing operations | Accounting & financial reporting | Revenue by team | Every product's revenue lands in its team's books |
+| Revenue collection & billing operations | Capital planning | Cash receipts | Collected cash funds the cash-flow plan |
+| Accounting & financial reporting | Capital planning | Actuals | Plans are tracked against actuals |
+| Accounting & financial reporting | Existing investor relations | Financial statements | Investors receive the company's statements |
+| Payables | Accounting & financial reporting | Payments | Every payment is recorded |
+| Accounting & financial reporting | Tax & statutory filings | Financial records | Filings come from the books |
+| Capital planning | Payables | Payment runs | Payments are made within the cash plan |
+| Payroll & benefits | Accounting & financial reporting | Payroll costs | Payroll is recorded in each team's books |
+| Compliance | Tax & statutory filings | Tax rules | Filings follow the law |
 
 ## 2. Domain integration: tight coupling or anti-corruption layer
 
@@ -117,6 +126,13 @@ Every external interface goes through an anti-corruption layer. Outside models (
 | Benefits & wellness providers | Payroll & benefits | Benefit plans, enrolment | Two-way |
 | Banks & lenders | Payroll & benefits | Payroll payments | Two-way |
 | Standards & certification bodies | Standards | Certifications, audits | Two-way |
+| Customers | Revenue collection & billing operations | Invoices, payments | Two-way |
+| Billing service provider | Revenue collection & billing operations | Invoicing, card payments, sales tax | Two-way |
+| Banks & lenders | Revenue collection & billing operations | Receipts | Two-way |
+| Banks & lenders | Payables | Payments | Two-way |
+| Tax authorities | Tax & statutory filings | Filings, assessments | Two-way |
+| External auditors | Accounting & financial reporting | Financial audits | Two-way |
+| Suppliers | Payables | Invoices, payments | Two-way |
 
 ### Other Durion teams
 
@@ -128,14 +144,15 @@ The Management Team publishes stable services and messages for the other teams. 
 | Product Teams | Strategy | Strategic themes | Out to the team |
 | Product Teams | Standards | Standards | Out to the team |
 | Product Teams | Enterprise risk | Delivery risk | Into the Management Team |
+| Product Teams | Revenue collection & billing operations | Billing data from each product's embedded billing | Into the Management Team |
 | Business Support Team | Shared services management | Service agreements | Two-way |
-| Business Support Team | Capital planning | Financial actuals, and centrally collected cash receipts for cash-flow management | Into the Management Team |
+| Business Support Team | Accounting & financial reporting | Team books and actuals, so Business Support can explain each team's numbers | Out to the team |
+| Business Support Team | Payables | Purchases approved by Business Support procurement, for payment | Into the Management Team |
 | Business Support Team | Governance | Delegated limits for outside buying, contract signature and team pricing | Out to the team |
-| Business Support Team | Existing investor relations | Financial statements | Into the Management Team |
-| Business Support Team | Payroll & benefits | Payroll costs by team, for the books | Out to the team |
 | Business Support Team | Talent acquisition | Role and pay frameworks out; people-practice training, candidate screening and recruiting-partner support back. Hiring decisions stay with the Product Teams. | Two-way |
 | Business Support Team | Compliance | Legal and privacy obligations | Two-way |
 | Technical Team | Shared services management | Service agreements for research, tools and methods (the Technical Team runs nothing in production) | Two-way |
+| Technical Team | Revenue collection & billing operations | Billing requirements out; the standard billing service back | Two-way |
 | Technical Team | Standards | Technical standards | Out to the team |
 | Technical Team | Product portfolio management | Technical priorities, including the billing component embedded in each product | Out to the team |
 | Technical Team | Enterprise risk | Technical risk (security is Business Support's; each product runs and owns its own reliability) | Into the Management Team |

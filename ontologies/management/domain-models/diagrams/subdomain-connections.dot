@@ -14,6 +14,13 @@ management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
 relations", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     EIR [label="Existing investor
 relations", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    RV [label="Revenue collection
+& billing operations", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    AC [label="Accounting &
+financial reporting", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PY [label="Payables", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TX [label="Tax & statutory
+filings", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   subgraph cluster_HR { label="Human Resources"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
     TA [label="Talent acquisition", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
@@ -59,4 +66,13 @@ control status", color="#2b4c78", fontcolor="#1c2e48", dir=both];
   TR -> PB [label="pay & reward decisions", color="#2b4c78", fontcolor="#1c2e48"];
   CO -> PB [label="payroll tax & employment rules", color="#2b4c78", fontcolor="#1c2e48"];
   CO -> NIR [label="offering rules", color="#2b4c78", fontcolor="#1c2e48"];
+  RV -> AC [label="revenue by team", color="#2b4c78", fontcolor="#1c2e48"];
+  RV -> CP [label="cash receipts", color="#2b4c78", fontcolor="#1c2e48"];
+  AC -> CP [label="actuals", color="#2b4c78", fontcolor="#1c2e48"];
+  AC -> EIR [label="financial statements", color="#2b4c78", fontcolor="#1c2e48"];
+  PY -> AC [label="payments", color="#2b4c78", fontcolor="#1c2e48"];
+  AC -> TX [label="financial records", color="#2b4c78", fontcolor="#1c2e48"];
+  CP -> PY [label="payment runs", color="#2b4c78", fontcolor="#1c2e48"];
+  PB -> AC [label="payroll costs", color="#2b4c78", fontcolor="#1c2e48"];
+  CO -> TX [label="tax rules", color="#2b4c78", fontcolor="#1c2e48"];
 }

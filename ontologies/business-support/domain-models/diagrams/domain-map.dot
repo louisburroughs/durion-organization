@@ -9,19 +9,11 @@ digraph G {
     IC [label="Service usage
 & demand reporting", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
-  subgraph cluster_FN { label="Finance"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
-    BC [label="Billing, collections
-& revenue reporting", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
-    TA [label="Team accounting
-& financial reporting", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  subgraph cluster_FN { label="Financial Advisory"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
     PE [label="Product economics &
 profit participation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
-    FA [label="Budgeting &
-financial advisory", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
-    PX [label="Payables &
-expense management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
-    TX [label="Tax & statutory
-filings", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    FA [label="Pricing, budgeting
+& expense advisory", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   subgraph cluster_LG { label="Legal"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
     CS [label="Contract support", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
@@ -75,12 +67,8 @@ access management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   SC -> IC [style=invis];
   BSTN -> SC [lhead=cluster_SV, color="#2b4c78", penwidth=2, arrowhead=none];
-  BC -> TA [style=invis];
-  TA -> PE [style=invis];
   PE -> FA [style=invis];
-  FA -> PX [style=invis];
-  PX -> TX [style=invis];
-  BSTN -> BC [lhead=cluster_FN, color="#2b4c78", penwidth=2, arrowhead=none];
+  BSTN -> PE [lhead=cluster_FN, color="#2b4c78", penwidth=2, arrowhead=none];
   CS -> RA [style=invis];
   RA -> IP [style=invis];
   BSTN -> CS [lhead=cluster_LG, color="#2b4c78", penwidth=2, arrowhead=none];
