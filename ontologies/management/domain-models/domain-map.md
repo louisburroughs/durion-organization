@@ -26,9 +26,9 @@ The hiring and pay model: the Management Team determines the roles and their bas
 | --- | --- |
 | Talent acquisition | The hiring procedures and the role and pay frameworks that teams hire within: determining the roles and their base pay rates (based on the South Carolina market in the US, and on the market of the corporate headquarters in each other country or region) and publishing them on the company intranet. Also taking on the people a team has selected, and placing new hires and developing employees in the Technical Team |
 | Talent retention | Keeping people: pay and reward decisions within the published pay rates, including the yearly inflation adjustment, informed by engagement signals and by the Technical Team's advancement and transfer outcomes |
-| Organizational well-being | Benefits and well-being programmes, and aggregate people-risk signals for enterprise risk (never individual data) |
+| Organizational well-being | Benefits and well-being programmes, protection and support for people who raise a complaint, and aggregate people-risk signals for enterprise risk (never individual data) |
 | Payroll & benefits | Payroll and benefits administration, including paying the bonuses teams allocate from their profit participation |
-| Employment & separation | Employment agreements, the decision to terminate employment (reserved to the Management Team) and carrying it out, and offboarding. It draws on the original TMLUs that Governance holds. |
+| Employment & separation | Employment agreements, employee relations (receiving conduct and wage complaints, investigating them and deciding outcomes short of termination), the decision to terminate employment (reserved to the Management Team) and carrying it out, and offboarding. It draws on the original TMLUs that Governance holds. |
 
 ### Strategy & Governance
 
@@ -107,6 +107,18 @@ How the Management Team runs itself. The same TMLU framework applies to every te
 | The Management Team sets the profit rules it is paid under. Is there a check? | **Yes: the board approves.** |
 | Does the hiring and pay model change by country? | No. Durion uses the **same hiring and pay model in other countries**. |
 | Do the South Carolina rates carry over to other countries? | **No.** In another country or region, base pay is based on the market of Durion's **corporate headquarters in that country or region**. The South Carolina benchmark is for the US only. |
+| Who owns disputes and litigation: receiving lawsuits and claims, directing the defence, instructing outside counsel and pursuing claims against suppliers? | The **Management Team**, as an activity for the corporation. Business Support's Legal domain keeps advising Product Teams and supports the case. |
+| Who declares and coordinates an emergency that crosses teams or cannot wait for consensus, and makes the binding decisions? | The **Management Team**, as a reserved authority. Product Teams and Business Support keep handling their own product and security incidents below that level. |
+| Who owns employee relations: receiving conduct or wage complaints, investigating them, deciding outcomes short of termination and protecting people who report? | **Human Resources**, added to its existing subdomains rather than a new one: mainly **Employment & separation** (complaints, investigation, outcomes) and **Organizational well-being** (protection and support). |
+| Who keeps a product running when its Product Team cannot? | The **Management Team arranges cover** case by case from whoever is available. There is no standing operator, and the Technical Team still runs nothing in production. |
+| Who owns AI governance: how product AI agents behave, how much autonomy they have and how they are checked? | It follows the standards path: the **Technical Team proposes, Standards approves**. Each Product Team owns and oversees its own agent within those standards. |
+| Who owns business continuity? | Product backup and recovery requirements follow the standards path (the Technical Team proposes, **Standards** approves) and each Product Team meets them. The corporation's own continuity plan sits with **Enterprise risk**. |
+| Who owns what Durion owes a customer after a contract is signed (the register of signed contracts, promised service levels, service credits and refunds)? | The **Product Team**, within delegated limits. **Revenue collection & billing operations** issues the credit or refund through central billing, and Business Support advises. |
+| Who coordinates and approves what Durion says outside during a declared emergency? | **Brand & corporate communications**, for every outside audience. Product Teams still deliver messages to their own customers. |
+| Who holds emergency (break-glass) access to critical accounts held by one person or one team? | The **Management Team**, in **Workplace technology & support**. |
+| Who runs a change that every Product Team must make by a fixed date? | **Shared services management** declares it mandatory and tracks it to the date. The Technical Team supplies the method and tooling, and each Product Team does the work in its own product. |
+| Who holds the contract and owns the relationship with a vendor every product depends on, such as the billing provider? | **Procurement**, including supplier risk and exit planning. The Technical Team keeps selecting the vendor and Business Support's Legal drafts. |
+| Who records which third-party and open-source components each product ships? | Each **Product Team**, for its own product, using tooling from the Technical Team. The Technical Team keeps a register of what it has recommended and who adopted it. |
 
 ## Responsibilities confirmed in review
 
@@ -131,6 +143,7 @@ How the Management Team runs itself. The same TMLU framework applies to every te
 3. Which Management subdomain uses Business Support's analytics methods. The context map places it in Strategy until decided.
 4. Whether there are pay adjustment bands for employees in high-wage areas of the US. To be decided once Durion has products.
 5. How the Management Team's share of corporate profits is set and who agrees it. Tabled for now.
+6. Which Management subdomains hold three responsibilities decided on 3 December 2026 and not yet placed: disputes and litigation, emergency declaration and coordination, and arranging cover for a product whose team cannot run it.
 
 ## Connections and coupling
 

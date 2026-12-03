@@ -18,9 +18,9 @@ The Management Team owns employment, payroll and benefits. Hiring decisions stay
 | --- | --- |
 | Talent acquisition | The hiring procedures and the role and pay frameworks that teams hire within: determining the roles and their base pay rates (based on the South Carolina market in the US, and on the market of the corporate headquarters in each other country or region) and publishing them on the company intranet. Also taking on the people a team has selected, and placing new hires and developing employees in the Technical Team |
 | Talent retention | Keeping people: pay and reward decisions within the published pay rates, including the yearly inflation adjustment, informed by engagement signals and by the Technical Team's advancement and transfer outcomes |
-| Organizational well-being | Benefits and well-being programmes, and aggregate people-risk signals for enterprise risk (never individual data) |
+| Organizational well-being | Benefits and well-being programmes, protection and support for people who raise a complaint, and aggregate people-risk signals for enterprise risk (never individual data) |
 | Payroll & benefits | Payroll and benefits administration, including paying the bonuses teams allocate from their profit participation |
-| Employment & separation | Employment agreements, the decision to terminate employment (reserved to the Management Team) and carrying it out, and offboarding. It draws on the original TMLUs that Governance holds. |
+| Employment & separation | Employment agreements, employee relations (receiving conduct and wage complaints, investigating them and deciding outcomes short of termination), the decision to terminate employment (reserved to the Management Team) and carrying it out, and offboarding. It draws on the original TMLUs that Governance holds. |
 
 ## Read before answering
 

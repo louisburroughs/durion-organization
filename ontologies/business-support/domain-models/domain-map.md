@@ -129,6 +129,9 @@ How the Business Support Team runs itself. The same TMLU framework applies to ev
 | Insurance | Part of the **Management Team's enterprise risk**, not Procurement. |
 | Who buys, and who advises? | Activities for the corporation belong to the **Management Team**; advice and guidance for Product Teams belong to Business Support. Procurement & Vendors becomes **Procurement Advisory**: a Product Team places its own orders and manages its own vendors, with Business Support's advice, and the Management Team's Payables pays. |
 | How does Business Support run itself? | A **Team Management** domain, mirroring the Product Team's self-management, as in the Management and Technical Teams. |
+| Does the Legal domain run disputes and litigation? | No. The **Management Team** owns disputes and litigation as an activity for the corporation. Legal keeps advising Product Teams and supports the case. |
+| Does Business Support lead emergencies that cross teams? | No. The **Management Team** declares and coordinates them and makes the binding decisions. Business Support keeps coordinating security incidents below that level. |
+| Does Identity & access management hold emergency (break-glass) access? | No. The **Management Team** holds it, in Workplace technology & support. |
 
 There are no open questions left from review. New ones will be added here as the model is used.
 

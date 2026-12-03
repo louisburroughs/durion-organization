@@ -114,6 +114,10 @@ How the Technical Team runs itself. The same TMLU framework applies to every tea
 | Tooling for this repository | Not the Technical Team. The organization ontology repository belongs to the **Management Team**. |
 | Who covers design and user experience? | Both teams. The Technical Team adds **Design systems & UX practices** (methods, reusable design systems, accessibility practice); each Product Team designs its own product in **Product design & UX**. |
 | How does the Technical Team run itself? | A **Team Management** domain, mirroring the Product Team's self-management, as in the Management and Business Support Teams. |
+| Who owns AI governance for product AI agents? | The standards path: the **Technical Team proposes** the requirements for agent behaviour, autonomy and checks, and the Management Team's Standards subdomain approves them. Each Product Team owns and oversees its own agent. |
+| Who sets the backup and recovery requirements every product must meet? | The standards path again: the **Technical Team proposes**, Standards approves, and each Product Team meets them. |
+| Who records the third-party and open-source components products ship? | Each Product Team, for its own product, using **tooling the Technical Team provides**. The Technical Team keeps a **register of what it has recommended and who adopted it**. |
+| Does the Technical Team run a mandatory cross-team change, hold a shared vendor's contract, or operate a product whose team cannot? | No. The Management Team tracks the change (Shared services management), holds the contract (Procurement) and arranges cover. The Technical Team supplies the method and tooling and keeps selecting the vendor; it still runs nothing in production. |
 
 There are no open questions left from review.
 

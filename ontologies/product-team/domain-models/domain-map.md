@@ -104,6 +104,10 @@ From the operating model:
 | Who covers design and user experience? | The team designs its own product: a new Product Development subdomain, **Product design & UX**. The Technical Team supplies design methods and reusable design systems. |
 | Who onboards customers and writes user guides and help content? | A new Customer Experience subdomain, **Customer onboarding & education**. |
 | Who places a team's orders and manages its vendors? | **The Product Team itself**, within its limits, with Business Support's advice. The Management Team's Payables pays. |
+| Who owns what the team owes a customer after a contract is signed (the register of signed contracts, promised service levels, service credits and refunds)? | **The Product Team itself**, within delegated limits. The Management Team issues the credit or refund through central billing, and Business Support advises. |
+| Who records the third-party and open-source components the product ships? | **The Product Team**, using tooling from the Technical Team. |
+| Who owns the product's AI agent in production? | **The Product Team** owns and oversees its own agent, within AI standards that the Technical Team proposes and the Management Team approves. It also meets the approved backup and recovery requirements. |
+| What is reserved to the Management Team in an emergency? | Declaring and coordinating an emergency that crosses teams or cannot wait for consensus, making the binding decisions, approving outside messages (the team still delivers messages to its own customers), holding break-glass access, running mandatory cross-team changes, and arranging cover when the team cannot run its product. The team keeps handling its own product incidents below that level. |
 
 ## Open questions
 
