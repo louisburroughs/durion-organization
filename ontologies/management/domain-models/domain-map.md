@@ -179,7 +179,7 @@ How the Management Team runs itself. The same TMLU framework applies to every te
 3. Which Management subdomain uses Business Support's analytics methods. The context map places it in Strategy until decided.
 4. Whether there are pay adjustment bands for employees in high-wage areas of the US. To be decided once Durion has products.
 5. How the Management Team's share of corporate profits is set and who agrees it. Tabled for now.
-6. Which other decisions belong to the CEO or the CTO, beyond the outcome of a complaint about a member below C-level.
+6. Which other decisions belong to the CEO or the CTO, beyond the outcome of a complaint about a member below C-level. Tabled for now.
 
 ## Connections and coupling
 
