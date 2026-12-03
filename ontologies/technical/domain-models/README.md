@@ -1,6 +1,6 @@
 # Technical Team: domain models
 
-**Start here:** [`domain-map.md`](domain-map.md) sets out the team's 23 subdomains in six domains, and [`context-map.md`](context-map.md) shows how they connect, how the domains couple, and the interfaces with external parties and the other Durion teams.
+**Start here:** [`domain-map.md`](domain-map.md) sets out the team's 24 subdomains in six domains, and [`context-map.md`](context-map.md) shows how they connect, how the domains couple, and the interfaces with external parties and the other Durion teams.
 
 One Markdown file per area, named after its slug (for example `architecture-and-platform-services.md`). Start from [`../../_templates/domain-model.md`](../../_templates/domain-model.md).
 

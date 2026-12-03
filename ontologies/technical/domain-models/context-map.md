@@ -11,14 +11,14 @@ How the Technical Team's subdomains depend on each other, how its domains couple
 
 ## Design principles
 
-1. **Practices and tooling, not execution.** Every interface with a Product Team carries methods, tooling, templates, reusable assets or people. Nothing the Technical Team provides needs it to run anything in production.
-2. **Demonstrate, don't police.** Product Teams adopt Technical Team assets because they work (open host service). The only binding constraints are standards the Management Team has approved, and Business Support's security and privacy policies.
+1. **Practices and tooling, not execution.** Every interface with a Product Team carries methods, tooling, templates, reusable assets or people. Nothing the Technical Team provides needs it to run anything in production; it runs only its own tools-development sandboxes.
+2. **Demonstrate, don't police.** Product Teams adopt Technical Team assets because they work (open host service). The only binding constraints are standards the Management Team's Standards subdomain has approved, and Business Support's security and privacy policies.
 3. **Generalize at the boundary.** An innovation from a Product Team arrives in that team's terms. The Technical Team translates it into a general, reusable asset (an anti-corruption layer), so no product's internal model leaks into what other teams reuse.
 4. **Tight inside, loose between.** Subdomains inside one domain share a model. Between domains, only agreed messages cross.
 
 ## 1. Subdomain connections
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Technical Team subdomain connections: 27 links between 23 subdomains in six domains" width="100%"></a>
+<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Technical Team subdomain connections: 28 links between 24 subdomains in six domains" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -29,12 +29,12 @@ Click the diagram to open it full size.
 | Packaging & dissemination | Reusable frameworks & components | reusable components | Packaged assets become maintained components |
 | Technology research & experiments | Technology portability & migration methods | transfer experiments | Experiments test moving applications between technologies |
 | Technology portability & migration methods | Reference architectures & patterns | portability patterns | Portability lessons shape reference architectures |
-| Ontology engineering methods | Common semantic models | modeling method | Common models are built with the same method |
+| Ontology engineering methods | Shared semantic model registry | modeling method | Shared models are built and registered with the same method |
 | Practitioner research methods | Ontology engineering methods | practitioner evidence | Research methods feed the modeling lifecycle |
 | Ontology engineering methods | Specification & contract methods | specification practice | Specifications follow from the domain model |
 | Specification & contract methods | API documentation & contract tooling | capability & cross-domain contracts | Contracts become documented APIs |
 | Ontology engineering methods | Ontology quality & validation tooling | quality criteria | Quality checks test what the method requires |
-| Common semantic models | Packaging & dissemination | shared models for reuse | Shared models are packaged for reuse across products |
+| Shared semantic model registry | Packaging & dissemination | shared models for reuse | Registered models are packaged for reuse across products |
 | Ontology engineering methods | Domain agent methods | knowledge-engineering method | Domain agents follow the knowledge-engineering lifecycle |
 | Practitioner research methods | Domain agent methods | interview & observation agents | Agents conduct structured interviews and observation |
 | API documentation & contract tooling | MCP tool generation | OpenAPI.yaml, permissions.yaml | OpenAPI and permission files are the inputs to MCP generation |
@@ -51,6 +51,7 @@ Click the diagram to open it full size.
 | Onboarding & capability assessment | Mentoring & skill growth | development plans | Assessment sets each person's development plan |
 | Mentoring & skill growth | Advancement & transfer pathways | readiness | Growth leads to advancement or transfer |
 | Technology research & experiments | Mentoring & skill growth (both ways) | learning through experiments | Members learn by doing experiments, and experiments gain from their learning |
+| Tools-development sandboxes | Technology research & experiments | sandboxes for experiments | Tools are developed and tested in the Technical Team's own sandboxes, not in production |
 
 ## 2. Domain coupling
 
@@ -63,7 +64,7 @@ Click the diagram to open it full size.
 | Domain | Coupling | Shared model |
 | --- | --- | --- |
 | Experimentation & Innovation | Shared kernel | Experiment, innovation, reusable asset, adoption |
-| Knowledge Engineering | Shared kernel | Ontology component (RAG, graph, catalog, tools), specification, contract |
+| Knowledge Engineering | Shared kernel | Ontology component (RAG, graph, catalog, tools), specification, contract, registered model |
 | AI & Agent Engineering | Shared kernel | Agent, tool, generator, permission mapping |
 | Architecture & Standards | Shared kernel | Pattern, decision, standard, component |
 | Delivery Practices & Tooling | Partnership | Pipeline, check, contract, signal |
@@ -81,7 +82,7 @@ Click the diagram to open it full size.
 | Knowledge Engineering, AI & Agent Engineering, Architecture & Standards → Delivery Practices & Tooling | Customer–supplier | Ontology checks, contracts, MCP generation and standards all end up as pipeline tooling. |
 | Experimentation & Innovation → Architecture & Standards | Customer–supplier | Packaged components join the reusable frameworks. |
 | Talent Development ↔ Experimentation & Innovation | Partnership | People learn through experiments, and experiments gain from their learning. |
-| Architecture & Standards → Management Team | Customer–supplier | The Technical Team proposes standards; the Management Team approves them. |
+| Architecture & Standards → Management Team | Customer–supplier | The Technical Team proposes standards; the Management Team's Standards subdomain approves them. |
 | Management Team → Product Teams | **Conformist**, approved standards only | Approved standards bind every team. Proposals that aren't approved stay advice. |
 
 ## 3. External parties
@@ -96,12 +97,12 @@ Click the diagram to open it full size.
 | --- | --- | --- | --- |
 | Technology vendors & open-source communities | Component sourcing (build or buy) | components, licences | Two-way |
 | Technology vendors & open-source communities | Technology research & experiments | tools to evaluate | Two-way |
-| Billing system vendors | Component sourcing (build or buy) | billing component options | Two-way |
+| Billing service providers | Component sourcing (build or buy) | standard billing service | Two-way |
 | AI model providers | Domain agent methods | models, APIs | Two-way |
 | AI model providers | Automation & agent tooling | models, APIs | Two-way |
 | Specification bodies OpenAPI · MCP · OKF | API documentation & contract tooling | OpenAPI specification | Into the Technical Team |
 | Specification bodies OpenAPI · MCP · OKF | MCP tool generation | MCP specification | Into the Technical Team |
-| Specification bodies OpenAPI · MCP · OKF | Common semantic models | knowledge formats | Into the Technical Team |
+| Specification bodies OpenAPI · MCP · OKF | Shared semantic model registry | knowledge formats | Into the Technical Team |
 | Universities & research community | Technology research & experiments | research partnerships | Two-way |
 | Universities & research community | Onboarding & capability assessment | graduate hires | Into the Technical Team |
 | Domain practitioners | Practitioner research methods | method pilots | Two-way |
@@ -130,10 +131,11 @@ Product Teams are where innovation is discovered and where everything the Techni
 | MCP tool generation | MCP generators | Out to the team |
 | Reference architectures & patterns | reference architectures | Out to the team |
 | Technical standards | technical standards | Out to the team |
-| Reusable frameworks & components | frameworks, billing component | Out to the team |
+| Reusable frameworks & components | frameworks, standard billing integration | Out to the team |
+| Shared semantic model registry | shared model registry; originating team governs | Two-way |
 | CI/CD practices & pipeline tooling | pipeline tooling, CI checks | Out to the team |
 | Reliability & observability practices | observability practices & tooling | Out to the team |
-| Advancement & transfer pathways | members ready to transfer | Out to the team |
+| Advancement & transfer pathways | members available for selection | Out to the team |
 
 ### Business Support Team
 
@@ -141,9 +143,10 @@ Business Support sets the security and privacy policies the Technical Team build
 
 | Subdomain | What flows | Direction |
 | --- | --- | --- |
-| Component sourcing (build or buy) | billing requirements ⇄ component | Two-way |
+| Advancement & transfer pathways | members available for selection | Out to the team |
+| Component sourcing (build or buy) | billing requirements ⇄ standard billing service | Two-way |
 | Technical standards | security policies | Into the Technical Team |
-| Common semantic models | data catalog, stewardship | Two-way |
+| Shared semantic model registry | data catalog, stewardship | Two-way |
 | Automation & agent tooling | access requests | Two-way |
 | Mentoring & skill growth | coaching | Into the Technical Team |
 | Packaging & dissemination | service catalog | Two-way |
@@ -153,11 +156,11 @@ Business Support sets the security and privacy policies the Technical Team build
 | Subdomain | What flows | Direction |
 | --- | --- | --- |
 | Packaging & dissemination | service agreements: research, tools, methods | Two-way |
-| Technical standards | proposed ⇄ approved standards | Two-way |
+| Technical standards | proposed ⇄ approved standards (Standards) | Two-way |
 | Technology research & experiments | technical priorities | Into the Technical Team |
 | Architecture decision practice (ADRs) | technical risk | Out to the team |
 | Onboarding & capability assessment | new hires placed | Into the Technical Team |
-| Advancement & transfer pathways | advancement & transfer recommendations | Out to the team |
+| Advancement & transfer pathways | advancement & transfer outcomes | Out to the team |
 
 ## Editing the diagrams
 

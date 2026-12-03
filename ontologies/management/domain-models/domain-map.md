@@ -47,6 +47,8 @@ The last column links each subdomain to the Management Team responsibility it be
 | Insurance | Enterprise risk |
 | Setting limits for outside buying, delegated contract signature and team pricing | Governance |
 | Holding original TMLUs for cases that lead to termination (teams keep their own records otherwise) | Governance |
+| Approving technical standards proposed by the Technical Team | Standards |
+| This organization ontology repository (`durion-organization`) and its tooling | Governance |
 
 ## Connections and coupling
 

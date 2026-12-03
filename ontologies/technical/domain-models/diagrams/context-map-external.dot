@@ -5,8 +5,8 @@ digraph G {
   subgraph cluster_ext { label="External parties"; fontsize=26; fontcolor="#1c2e48"; style="rounded,dashed"; color="#727986"; penwidth=2; margin=24;
     VEN [label="Technology vendors &
 open-source communities", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
-    BILL [label="Billing system
-vendors", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
+    BILL [label="Billing service
+providers", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
     AIP [label="AI model
 providers", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
     SPEC [label="Specification bodies
@@ -26,12 +26,14 @@ research community", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
 dissemination", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     PO [label="Technology portability
 & migration methods", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    LB [label="Tools-development
+sandboxes", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   subgraph cluster_KE { label="Knowledge Engineering"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
     OM [label="Ontology engineering
 methods", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
-    SM [label="Common semantic
-models", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    SM [label="Shared semantic
+model registry", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     PR [label="Practitioner research
 methods", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     SC [label="Specification &
@@ -77,7 +79,7 @@ transfer pathways", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   VEN -> CO [label="components, licences", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   VEN -> TR [label="tools to evaluate", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
-  BILL -> CO [label="billing component options", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  BILL -> CO [label="standard billing service", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   AIP -> DA [label="models, APIs", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   AIP -> AU [label="models, APIs", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   SPEC -> AC [label="OpenAPI specification", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=forward];
@@ -88,7 +90,7 @@ transfer pathways", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   PRAC -> PR [label="method pilots", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   TRN -> MS [label="courses, certifications", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   { rank=min; VEN BILL AIP SPEC UNI PRAC TRN }
-  { rank=same; TR GV PK PO OM SM PR SC OQ DA MG AU }
+  { rank=same; TR GV PK PO LB OM SM PR SC OQ DA MG AU }
   { rank=same; RA AD TS RF CO CI OB AC OA MS AP }
   subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;
     lg [shape=plain, style="", fillcolor="#ffffff", label=<<table border="0" cellpadding="6" cellspacing="0"><tr><td align="left"><font color="#2b4c78" point-size="18">━━  External interface (always through an anti-corruption layer)</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Arrow points from provider to consumer; two heads = two-way</font></td></tr></table>>];

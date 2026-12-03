@@ -21,7 +21,7 @@ Decided in review: **the Technical Team owns practices and tooling, not executio
 | --- | --- | --- |
 | Architecture & platform services | Architecture practices, reference architectures and the tooling that supports them | Product Teams, for their own products |
 | DevOps, CI/CD & reliability | DevOps, CI/CD and reliability practices, and the pipeline and monitoring tooling | Product Teams, which build, deploy and run their own products |
-| Billing component | Sourcing or building the billing component embedded in each product | Each product runs its own billing; Business Support Finance collects revenue centrally |
+| Billing | Sourcing one standard billing service (most likely a third party, to avoid PCI compliance and sales-tax handling) and the integration each product embeds | Each product runs its own billing through it; Business Support Finance collects revenue centrally |
 | Security, identity & compliance | Moved to the Business Support Team ([Data Management & Security](../business-support/domain-models/domain-map.md)) | Business Support Team |
 
 The graph node ids above stay as they are. Their labels and the security node will be updated once the Technical Team domain model is agreed.

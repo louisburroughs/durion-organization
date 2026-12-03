@@ -104,7 +104,7 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   PE -> TT [label="profit participation", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
   SR -> TT [label="security policies", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
   AM -> TT [label="access requests", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
-  BC -> TT [label="billing requirements ⇄ billing component", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
+  BC -> TT [label="billing requirements ⇄ standard billing service", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   DG -> TT [label="data catalog, stewardship", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   TC -> TT [label="coaching", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   SC -> MT [label="service agreements", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];

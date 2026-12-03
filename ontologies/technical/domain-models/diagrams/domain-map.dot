@@ -12,12 +12,14 @@ digraph G {
 dissemination", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     PO [label="Technology portability
 & migration methods", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    LB [label="Tools-development
+sandboxes", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   subgraph cluster_KE { label="Knowledge Engineering"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
     OM [label="Ontology engineering
 methods", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
-    SM [label="Common semantic
-models", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    SM [label="Shared semantic
+model registry", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     PR [label="Practitioner research
 methods", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     SC [label="Specification &
@@ -63,6 +65,7 @@ transfer pathways", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   TR -> GV [style=invis];
   GV -> PK [style=invis];
   PK -> PO [style=invis];
+  PO -> LB [style=invis];
   BSTN -> TR [lhead=cluster_EX, color="#2b4c78", penwidth=2, arrowhead=none];
   OM -> SM [style=invis];
   SM -> PR [style=invis];

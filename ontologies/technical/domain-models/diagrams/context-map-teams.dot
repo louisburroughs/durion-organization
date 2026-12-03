@@ -12,12 +12,14 @@ digraph G {
 dissemination", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     PO [label="Technology portability
 & migration methods", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    LB [label="Tools-development
+sandboxes", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   subgraph cluster_KE { label="Knowledge Engineering"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
     OM [label="Ontology engineering
 methods", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
-    SM [label="Common semantic
-models", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    SM [label="Shared semantic
+model registry", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     PR [label="Practitioner research
 methods", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     SC [label="Specification &
@@ -78,23 +80,25 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   MG -> PTM [label="MCP generators", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
   RA -> PTM [label="reference architectures", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
   TS -> PTM [label="technical standards", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
-  RF -> PTM [label="frameworks, billing component", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  RF -> PTM [label="frameworks, standard billing integration", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  SM -> PTM [label="shared model registry; originating team governs", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
   CI -> PTM [label="pipeline tooling, CI checks", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
   OB -> PTM [label="observability practices & tooling", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
-  AP -> PTM [label="members ready to transfer", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
-  CO -> BST [label="billing requirements ⇄ component", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
+  AP -> PTM [label="members available for selection", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  AP -> BST [label="members available for selection", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
+  CO -> BST [label="billing requirements ⇄ standard billing service", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   TS -> BST [label="security policies", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
   SM -> BST [label="data catalog, stewardship", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   AU -> BST [label="access requests", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   MS -> BST [label="coaching", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
   PK -> BST [label="service catalog", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   PK -> MT [label="service agreements: research, tools, methods", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
-  TS -> MT [label="proposed ⇄ approved standards", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
+  TS -> MT [label="proposed ⇄ approved standards (Standards)", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   TR -> MT [label="technical priorities", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   AD -> MT [label="technical risk", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   OA -> MT [label="new hires placed", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
-  AP -> MT [label="advancement & transfer recommendations", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
-  { rank=same; TR GV PK PO OM SM PR SC OQ DA MG AU }
+  AP -> MT [label="advancement & transfer outcomes", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  { rank=same; TR GV PK PO LB OM SM PR SC OQ DA MG AU }
   { rank=same; RA AD TS RF CO CI OB AC OA MS AP }
   { rank=max; PTM BST MT }
   subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;

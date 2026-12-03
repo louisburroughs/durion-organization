@@ -11,12 +11,14 @@ digraph G {
 dissemination", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     PO [label="Technology portability
 & migration methods", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    LB [label="Tools-development
+sandboxes", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   subgraph cluster_KE { label="Knowledge Engineering"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
     OM [label="Ontology engineering
 methods", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
-    SM [label="Common semantic
-models", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    SM [label="Shared semantic
+model registry", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     PR [label="Practitioner research
 methods", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     SC [label="Specification &
@@ -86,4 +88,5 @@ transfer pathways", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   OA -> MS [label="development plans", color="#2b4c78", fontcolor="#1c2e48"];
   MS -> AP [label="readiness", color="#2b4c78", fontcolor="#1c2e48"];
   TR -> MS [label="learning through experiments", color="#2b4c78", fontcolor="#1c2e48", dir=both];
+  LB -> TR [label="sandboxes for experiments", color="#2b4c78", fontcolor="#1c2e48"];
 }
