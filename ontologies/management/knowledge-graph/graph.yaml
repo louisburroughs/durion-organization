@@ -567,6 +567,13 @@ nodes:
     props:
       status: candidate
       basis: map
+  - id: mgmt:capability/executive-decision-list
+    type: Capability
+    label: "Executive decision list"
+    description: "Keeps and publishes the list of decisions that belong to the CEO or the CTO, so that everything not on it stays a consensus decision."
+    props:
+      status: candidate
+      basis: map
 
   # Capabilities of Product portfolio management
   - id: mgmt:capability/investment-case-management
@@ -1527,8 +1534,8 @@ nodes:
       basis: map
   - id: mgmt:capability/supplier-claim-pursuit
     type: Capability
-    label: "Supplier claim pursuit"
-    description: "Pursues the corporation's claims against suppliers that have failed to meet what they owe it."
+    label: "Claim pursuit"
+    description: "Pursues the corporation's claims against suppliers and any other party that has failed to meet what it owes the corporation."
     props:
       status: candidate
       basis: map
@@ -1539,6 +1546,13 @@ nodes:
     props:
       status: candidate
       basis: proposal
+  - id: mgmt:capability/escalated-chargeback-takeover
+    type: Capability
+    label: "Escalated chargeback takeover"
+    description: "Takes over a card chargeback or other payment dispute from Revenue collection & billing operations once it has become a legal claim, with its evidence and history, and handles it from then on as a claim."
+    props:
+      status: candidate
+      basis: map
 
 edges:
   - from: mgmt:domain/human-resources
@@ -4320,3 +4334,39 @@ edges:
     type: relates_to
     props:
       role: "shares and receives improvements for a Product Team"
+  - from: mgmt:capability/executive-decision-list
+    to: mgmt:subdomain/governance
+    type: part_of
+  - from: mgmt:capability/executive-decision-list
+    to: mgmt:subdomain/consensus-decisions-escalation
+    type: relates_to
+    props:
+      role: "decides by consensus everything that is not on the list"
+  - from: mgmt:capability/executive-decision-list
+    to: mgmt:subdomain/employment-separation
+    type: relates_to
+    props:
+      role: "investigates a complaint whose outcome the list gives to an executive"
+  - from: mgmt:capability/escalated-chargeback-takeover
+    to: mgmt:subdomain/disputes-claims
+    type: part_of
+  - from: mgmt:capability/escalated-chargeback-takeover
+    to: mgmt:subdomain/revenue-collection-billing-operations
+    type: relates_to
+    props:
+      role: "handles the chargeback as routine and hands it over, with the evidence gathered, only if it becomes a legal claim"
+  - from: mgmt:capability/escalated-chargeback-takeover
+    to: bss:subdomain/regulatory-compliance-advisory
+    type: relates_to
+    props:
+      role: "advises on whether and how the payment dispute stands as a legal claim"
+  - from: mgmt:capability/escalated-chargeback-takeover
+    to: pt:subdomain/customer-success-accounts
+    type: relates_to
+    props:
+      role: "supplies the history of the customer's account and keeps the relationship going"
+  - from: mgmt:capability/escalated-chargeback-takeover
+    to: mgmt:subdomain/accounting-financial-reporting
+    type: relates_to
+    props:
+      role: "records the reversed revenue and the costs of the claim"
