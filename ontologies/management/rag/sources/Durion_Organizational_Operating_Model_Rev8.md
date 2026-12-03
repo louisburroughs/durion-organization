@@ -325,6 +325,7 @@ The handwritten model allocates a percentage of total company profits to each Tr
 | Product Team             | X% of its net subscription profits: marketing, bonuses or R&D.             |
 | Business Support Team    | Agreed percentage of total profits; transverse enablement.                 |
 | Technical Team           | Agreed percentage of total profits; experimentation and shared capability. |
+| Management Team          | Share of total profits; any use the team decides, with board approval.     |
 | Corporate retained funds | Proposed: fund corporate obligations, reserves and new-product incubation. |
 
 Proposed: transparent product-level accounting with consistent cost allocation, payout timing and rules preventing double counting. Define distributable profit, treatment of losses, reserves, shared expenses, and funding for pre-profit products before setting percentages.
