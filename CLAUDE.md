@@ -34,7 +34,7 @@ ontologies/
     knowledge-catalog/      glossary.md, policies/, invariants/, state-models/, specifications/
     tools/                  MCP tools: to be decided
 guidelines/
-  product-ontology/         rules for every product ontology (README + guides 01–06)
+  product-ontology/         rules for every product ontology (README + guides 01–06), how-to guide 07 and appendix
 poster/                     v1 (original raster) and v2 (vector, current)
 scripts/validate_graphs.py  checks every graph.yaml
 scripts/generate_agents.py  writes the domain agents and .claude/README.md from the domain maps
