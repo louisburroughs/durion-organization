@@ -30,7 +30,7 @@ What moved since the original poster, each recorded in the [domain map](domain-m
 - **Team Management** was added: how the team runs itself.
 - **Data Management & Security** took over the Technical Team's "Security, identity & compliance".
 
-The [knowledge graph](knowledge-graph/graph.yaml) holds these domains and subdomains as `Domain` and `Subdomain` nodes, and candidate capabilities for each subdomain as `Capability` nodes (proposed by the domain agents; not yet agreed).
+The [knowledge graph](knowledge-graph/graph.yaml) holds these domains and subdomains as `Domain` and `Subdomain` nodes, and candidate capabilities for each subdomain as `Capability` nodes (proposed by the domain agents; not yet agreed). The [capability map](domain-models/capability-map.md) lists them in readable tables.
 
 ## Layout
 

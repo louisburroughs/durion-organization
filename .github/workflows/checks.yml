@@ -22,3 +22,5 @@ jobs:
         run: python scripts/validate_graphs.py
       - name: Generated agents match the domain maps
         run: python scripts/generate_agents.py --check
+      - name: Capability maps match the knowledge graphs
+        run: python scripts/generate_capability_maps.py --check

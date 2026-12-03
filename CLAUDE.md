@@ -26,6 +26,7 @@ ontologies/
     domain-models/
       domain-map.md         domains, subdomains, scope decisions, decisions from review
       context-map.md        subdomain links, coupling, external parties, other teams
+      capability-map.md     candidate capabilities per subdomain (generated from graph.yaml)
       diagrams/*.dot        Graphviz sources (edit these)
       diagrams/*.svg        rendered from the .dot files (never edit by hand)
     rag/manifest.yaml       every RAG document, with provenance
@@ -38,6 +39,7 @@ guidelines/
 poster/                     v1 (original raster) and v2 (vector, current)
 scripts/validate_graphs.py  checks every graph.yaml
 scripts/generate_agents.py  writes the domain agents and .claude/README.md from the domain maps
+scripts/generate_capability_maps.py  writes each team's capability-map.md from its graph.yaml
 .claude/
   README.md                 index of agents, skills and the research allow-list (generated)
   research-sources.yaml     every external site agents may research, per agent
@@ -110,9 +112,10 @@ There is one **domain agent** per domain (for example `mgmt-finance-investor-rel
 ```sh
 python3 scripts/validate_graphs.py         # needs PyYAML; uses jsonschema if installed
 python3 scripts/generate_agents.py --check # domain agents match the domain maps
+python3 scripts/generate_capability_maps.py --check # capability maps match the graphs
 ```
 
-The first checks the schema, id prefixes, duplicate ids and edges to missing nodes; run it before every commit that touches a graph. The second fails if a domain map changed without regenerating the agents. Both run in CI on every pull request and on pushes to `main` (`.github/workflows/checks.yml`).
+The first checks the schema, id prefixes, duplicate ids and edges to missing nodes; run it before every commit that touches a graph. The second fails if a domain map changed without regenerating the agents. The third fails if a graph's capabilities changed without regenerating the capability maps (`python3 scripts/generate_capability_maps.py`; never hand-edit a `capability-map.md`). All three run in CI on every pull request and on pushes to `main` (`.github/workflows/checks.yml`).
 
 ## Working agreements
 
