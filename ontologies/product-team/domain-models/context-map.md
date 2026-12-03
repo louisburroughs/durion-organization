@@ -71,31 +71,31 @@ Click the diagram to open it full size.
 
 | Domain | Coupling | Shared model |
 | --- | --- | --- |
-| Product Delivery | Shared kernel | Release, environment, incident |
+| Product Development | Shared kernel | Release, environment, incident |
 | Go-to-Market | Shared kernel | Customer, lead, plan, price |
 | Customer Experience | Shared kernel | Customer, account, request, feedback |
-| Product Ontology Stewardship | Shared kernel | The product ontology itself: catalog, graph, RAG, contracts |
-| Team Self-Management | Partnership | Member, responsibility, commitment, decision |
-| Team Economics | Shared kernel | Budget, P&L, profit share, purchase |
+| Product Ontology | Shared kernel | The product ontology itself: catalog, graph, RAG, contracts |
+| Management | Partnership | Member, responsibility, commitment, decision |
+| Finance | Shared kernel | Budget, P&L, profit share, purchase |
 | Product Evolution | Partnership | Roadmap item, innovation, proposal |
 
 ### Between domains
 
 | Upstream → downstream | Pattern | Why |
 | --- | --- | --- |
-| Product Ontology Stewardship ↔ Product Delivery | Partnership | The catalog guides code; what building reveals feeds back into the catalog. |
-| Product Ontology Stewardship → Go-to-Market and Customer Experience | **Published language** | Marketing and support speak the product's approved language, so what is sold and supported matches what is built. |
-| Go-to-Market → Team Economics | Customer–supplier | Prices drive revenue expectations and the budget. |
-| Team Economics → Product Evolution | Funding | The profit share can fund R&D (and marketing). |
+| Product Ontology ↔ Product Development | Partnership | The catalog guides code; what building reveals feeds back into the catalog. |
+| Product Ontology → Go-to-Market and Customer Experience | **Published language** | Marketing and support speak the product's approved language, so what is sold and supported matches what is built. |
+| Go-to-Market → Finance | Customer–supplier | Prices drive revenue expectations and the budget. |
+| Finance → Product Evolution | Funding | The profit share can fund R&D (and marketing). |
 | Customer Experience → Product Evolution | Customer–supplier | Feedback and needs shape the roadmap. |
-| Product Evolution ↔ Product Delivery | Partnership | The roadmap sets priorities; building surfaces discoveries. |
-| Product Evolution → Product Ontology Stewardship | Customer–supplier | Scope changes and new proposals start with the model. |
-| Team Self-Management → Product Evolution | Consensus | The roadmap and proposals are collective decisions. |
-| Business Support → Team Self-Management | **ACL in the team** | Coaching and mediation support the team's own process; the team keeps its own TMLUs. |
-| Business Support → Team Economics | **Open host service** | Advice on pricing, expenses and budgets; the team decides. |
-| Technical Team → Product Delivery and Product Ontology Stewardship | **Open host service** | Methods, tooling and reusable assets, adopted by demonstrated value. The team stays accountable for its ontology and its product. |
+| Product Evolution ↔ Product Development | Partnership | The roadmap sets priorities; building surfaces discoveries. |
+| Product Evolution → Product Ontology | Customer–supplier | Scope changes and new proposals start with the model. |
+| Management → Product Evolution | Consensus | The roadmap and proposals are collective decisions. |
+| Business Support → Management | **ACL in the team** | Coaching and mediation support the team's own process; the team keeps its own TMLUs. |
+| Business Support → Finance | **Open host service** | Advice on pricing, expenses and budgets; the team decides. |
+| Technical Team → Product Development and Product Ontology | **Open host service** | Methods, tooling and reusable assets, adopted by demonstrated value. The team stays accountable for its ontology and its product. |
 | Management Team → Product Evolution | Reserved decisions | Ventures, succession and failure are decided by the Management Team. |
-| Management Team → Product Delivery | **Conformist** | Approved standards and security and legal constraints only. |
+| Management Team → Product Development | **Conformist** | Approved standards and security and legal constraints only. |
 
 ## 3. External parties
 

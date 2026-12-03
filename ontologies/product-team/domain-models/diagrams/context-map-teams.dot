@@ -3,7 +3,7 @@ digraph G {
   node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=20, margin="0.25,0.12", penwidth=2];
   edge [fontname="Helvetica", fontsize=15, arrowsize=0.9, penwidth=1.8];
   subgraph cluster_bst { label="Product Team"; fontsize=28; fontcolor="#ffffff"; style="rounded,filled"; fillcolor="#1c2e48"; color="#1c2e48"; margin=28;
-  subgraph cluster_DV { label="Product Delivery"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+  subgraph cluster_DV { label="Product Development"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
     PD [label="Product development", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     DO [label="Deployment
 & operations", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
@@ -27,8 +27,7 @@ subscriptions", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     FD [label="Customer feedback
 & discovery", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
-  subgraph cluster_ON { label="Product Ontology
-Stewardship"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+  subgraph cluster_ON { label="Product Ontology"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
     DM [label="Domain modeling
 & context mapping", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     KA [label="Knowledge acquisition
@@ -38,14 +37,14 @@ Stewardship"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolo
     CT [label="Contracts &
 MCP tool catalog", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
-  subgraph cluster_SG { label="Team Self-Management"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+  subgraph cluster_SG { label="Management"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
     CD [label="Consensus decisions
 & escalation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     MB [label="Membership & hiring", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     RT [label="Responsibilities
 & TMLUs", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
-  subgraph cluster_EC { label="Team Economics"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+  subgraph cluster_EC { label="Finance"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
     BU [label="Team budget & P&L", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     PP [label="Profit participation
 allocation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];

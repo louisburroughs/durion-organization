@@ -19,7 +19,7 @@ Autonomy has edges. The Management Team holds reserved decisions; Business Suppo
 
 ## Domains and subdomains
 
-### Product Delivery
+### Product Development
 Development and DevOps. The team builds, deploys and runs its product; the Technical Team supplies practices and tooling but runs nothing.
 
 | Subdomain | Responsibility |
@@ -48,7 +48,7 @@ Support and customer relationships.
 | Customer success & accounts | Keeping customers successful, renewals and expansion |
 | Customer feedback & discovery | Turning questions, complaints and signals into needs for the roadmap |
 
-### Product Ontology Stewardship
+### Product Ontology
 The team is accountable for its product ontology. The Technical Team supplies the methods and tooling; the [product ontology guidelines](../../../guidelines/product-ontology/README.md) set the rules.
 
 | Subdomain | Responsibility |
@@ -58,8 +58,8 @@ The team is accountable for its product ontology. The Technical Team supplies th
 | Catalog stewardship & change control | The authoritative catalog: approving meaning, updating it before behavior changes, and tracing the impact |
 | Contracts & MCP tool catalog | Capability and cross-domain contracts, API documentation, `permissions.yaml` and the generated MCP catalog |
 
-### Team Self-Management
-How a team without managers governs itself.
+### Management
+How a team without managers governs itself. This is the team's own self-management, not the Management Team.
 
 | Subdomain | Responsibility |
 | --- | --- |
@@ -67,7 +67,7 @@ How a team without managers governs itself.
 | Membership & hiring | Selecting and hiring members within corporate personnel and budget procedures, selecting members from the Technical Team, arranging exchanges, and removing a member from the team (which does not end their employment) |
 | Responsibilities & TMLUs | Allocating responsibilities and negotiating, recording and reviewing each member's TMLU. The team keeps its own TMLU records. |
 
-### Team Economics
+### Finance
 
 | Subdomain | Responsibility |
 | --- | --- |

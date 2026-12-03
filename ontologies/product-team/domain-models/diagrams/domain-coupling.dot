@@ -2,13 +2,12 @@ digraph G {
   graph [rankdir=LR, splines=true, nodesep=0.45, ranksep=2.2, newrank=true, compound=true, pad=0.6, bgcolor="#ffffff", fontname="Helvetica", fontsize=34, labelloc=t, label="Product Team: domain coupling\n ", fontcolor="#1c2e48"];
   node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=20, margin="0.25,0.12", penwidth=2];
   edge [fontname="Helvetica", fontsize=15, arrowsize=0.9, penwidth=1.8];
-  DV [label="Product Delivery", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
+  DV [label="Product Development", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
   GM [label="Go-to-Market", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
   CX [label="Customer Experience", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
-  ON [label="Product Ontology
-Stewardship", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
-  SG [label="Team Self-Management", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
-  EC [label="Team Economics", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
+  ON [label="Product Ontology", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
+  SG [label="Management", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
+  EC [label="Finance", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
   EV [label="Product Evolution", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
   MT [label="Management Team\nreserved decisions", fillcolor="#fbf3e4", color="#a06a1a", fontcolor="#121213", fontsize=22];
   BST [label="Business Support\nservices", fillcolor="#f1edf8", color="#6a4fa0", fontcolor="#121213", fontsize=22];
