@@ -1,0 +1,64 @@
+---
+id: mgmt:standard/product-ontology-guidelines
+status: draft
+owner: Management Team (Standards)
+proposed_by: Technical Team (Ontology engineering methods)
+sources: [mgmt:rag/organizational-operating-model]
+---
+
+# Product ontology: rules and guidelines
+
+Every Durion product is built on a **product ontology**: the integrated knowledge, relationships, standards and tools that define a product and let people and AI agents work on it. These guidelines say what a product ontology must contain, how it is built and kept current, who decides what, and how it becomes executable by AI.
+
+> The product ontology is a living product asset, not merely documentation or a prompt library.
+
+## Who this is for, and who decides
+
+| Role | Responsibility |
+| --- | --- |
+| **Product Team** | Accountable for its product's ontology: builds it, maintains it, approves changes under its own decision rights |
+| **Technical Team** | Owns the methods and tooling in these guidelines and proposes changes to them. Runs nothing; coaches teams. |
+| **Management Team (Standards)** | Approves these guidelines. Only approved rules are binding. |
+| **Business Support Team** | Owns the security, privacy and records policies these guidelines refer to |
+
+## How to read the rules
+
+Each rule is tagged by how settled it is, following the operating model:
+
+- **Established:** current Durion practice. Follow it.
+- **Proposed:** recommended practice that still needs ratification. Follow it unless your team has a reason not to, and record that reason.
+
+Words like *must* and *should* are used in their ordinary sense: *must* for established rules, *should* for proposed ones.
+
+## Contents
+
+| Guide | What it covers |
+| --- | --- |
+| [1. Structure](01-structure.md) | The four components (RAG, knowledge graph, knowledge catalog, MCP tools), the repository layout and identifiers |
+| [2. Building lifecycle](02-lifecycle.md) | The eight steps from strategic domain modeling to implementation, and how they iterate |
+| [3. Knowledge authority and change control](03-knowledge-authority.md) | Evidence versus approved knowledge, the four kinds of rule, stewardship, decision records, and how a change in meaning flows to code |
+| [4. Practitioner research](04-practitioner-research.md) | AI-assisted interviews and observation, and their safeguards |
+| [5. Contracts and MCP tools](05-contracts-and-tools.md) | Capability and cross-domain contracts, API documentation, `permissions.yaml`, and keeping the MCP catalog in sync |
+| [6. Quality and safeguards](06-quality.md) | Provenance, coverage, freshness, consistency and the checks to run |
+
+## The rules on one page
+
+1. A product ontology has four components: RAG, knowledge graph, knowledge catalog and MCP tools. *(Established)*
+2. **The catalog is authoritative; RAG is evidence.** Research findings never become policy on their own. *(Established)*
+3. **Update the catalog before changing business behavior.** *(Established)*
+4. Work domain-first: model the domain and its boundaries before implementation, and treat the lifecycle as iterative, not a waterfall. *(Established)*
+5. Domain agents propose; **human stewards decide meaning** and validate substantive decisions. AI-generated work stays subject to human accountability. *(Established)*
+6. Don't treat a plausible AI-generated rule as an established industry fact. *(Established)*
+7. APIs and events implement domain relationships; they don't define their semantics. *(Established)*
+8. Every API operation carries complete OpenAPI documentation and a `permissions.yaml` entry, and the MCP catalog is regenerated from them automatically. *(Established)*
+9. Enforce authorization at execution time; filtering the tool list is not access control. *(Established)*
+10. Keep architecture decisions in ADRs, linked to the business decisions they implement. *(Established)*
+11. Use stable identifiers, typed relationships and recorded provenance, status, owner and approval history. *(Proposed)*
+12. Record material behavioral choices as Domain Decision Records (DDRs). *(Proposed: favored, not yet mandated)*
+13. Practitioner research needs informed consent, minimal sensitive data, restricted access and defined retention. *(Proposed)*
+14. CI rejects missing or stale API documentation and permission entries, and checks contract compatibility. *(Proposed)*
+15. Treat the curated catalog as proprietary intellectual capital by default. Reuse generic knowledge only where authorized, and don't assume rights to third-party reference material. *(Established)*
+
+## Status
+
+Draft, drawn from the [Organizational and Operating Model (Rev 7)](../../ontologies/management/rag/sources/Durion_Organizational_Operating_Model_Rev7.md), sections 03 to 08. The operating model lists these as decisions to ratify before scaling: ontology stewardship, approval and publication boundaries; practitioner research safeguards; DDR adoption; and language-portable API documentation and tool catalog validation practices. The first Product Team's ontology is meant to pilot them.

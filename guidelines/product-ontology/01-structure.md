@@ -1,0 +1,56 @@
+# 1. Structure
+
+## The four components (Established)
+
+A product ontology is broader than a formal semantic ontology. The semantic model defines meaning; reference evidence, specifications, tools and implementation support its use.
+
+| Component | Contents | Role |
+| --- | --- | --- |
+| **RAG** (retrieval-augmented generation) | Industry processes, user guides, manuals, certification materials, best practices, standards and regulations; attributed practitioner research | Retrieves **evidence**. It does not by itself establish approved product policy. |
+| **Knowledge graph** | Typed relationships among concepts, entities, actors, capabilities, rules, states, specifications and sources | Supports semantic navigation, dependency analysis, change-impact analysis and reasoning |
+| **Knowledge catalog** | Authoritative business-domain knowledge in Markdown / Open Knowledge Format (OKF), with structured metadata: definitions, invariants, policies, state models, relationships, decisions, Gherkin specifications | The **accepted product interpretation**. Linked architectural and coding standards govern implementation separately. |
+| **Tools (MCP)** | Model Context Protocol capabilities derived from OpenAPI documentation and permission mappings | Gives authorized agents current descriptions of executable operations |
+
+## One foundation, multiple uses (Established)
+
+The same ontology serves every part of the Product Team:
+
+- **Development** interprets business rules and generates or validates changes.
+- **DevOps** uses it for deployment, monitoring, troubleshooting and maintenance.
+- **Sales and marketing** develop accurate positioning and materials.
+- **Support** interprets customer questions and guides resolution.
+
+Write the ontology for all four audiences, not only for developers.
+
+## Repository layout (Proposed)
+
+A product ontology should use the same layers as the team ontologies in this repository, so people and agents find things in the same place:
+
+```
+<product>-ontology/
+  README.md                 product scope, team, steward(s), prefix
+  domain-models/
+    domain-map.md           core, supporting and generic domains; subdomains
+    context-map.md          bounded contexts, relationships, contracts
+    diagrams/               Graphviz sources and rendered SVGs
+  rag/
+    manifest.yaml           every source, with provenance and licence
+    sources/                documents and attributed research findings
+  knowledge-graph/          graph.yaml in the shared lightweight format
+  knowledge-catalog/
+    glossary.md             the ubiquitous language
+    policies/  invariants/  state-models/
+    specifications/         Gherkin .feature files, by capability
+    decisions/              DDRs (business decisions)
+  contracts/                capability and cross-domain contracts
+  tools/                    OpenAPI.yaml, permissions.yaml, generated MCP catalog
+adr/                        architecture decisions, linked from the catalog
+```
+
+The knowledge graph should use the format in [`ontologies/_schemas/`](../../ontologies/_schemas/README.md), extended with the node types a product needs (for example `State`, `Specification`, `Contract`). Propose new types to the Technical Team so that formats stay shared across products.
+
+## Identifiers (Proposed)
+
+- Give each product a short prefix (for example `wks` for Workshop, Positivity's ontology) and use `<prefix>:<kind>/<slug>` ids, as in this repository.
+- Ids are **stable**. Rename labels, never ids, so links from specifications, contracts, tests and tool metadata don't break.
+- Every catalog entry, graph node, specification and contract carries an id, so any one of them can be traced to the others.
