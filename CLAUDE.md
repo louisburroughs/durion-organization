@@ -41,6 +41,7 @@ scripts/generate_agents.py  writes the domain agents and .claude/README.md from 
 .claude/
   README.md                 index of agents, skills and the research allow-list (generated)
   research-sources.yaml     every external site agents may research, per agent
+  topics.yaml               topics shared across teams, and which agents cover each
   agents/                   26 domain agents (generated) + 4 support agents (hand-written)
   skills/                   workflow skills
 ```
@@ -63,6 +64,8 @@ Don't skip steps. In particular, **don't change a `graph.yaml` to reflect a draf
 - **Portfolio** always means the *product* portfolio. Financial holdings are "investments" or "capital".
 - **Durion Support Services** is the company name. "Durion Software Solutions" is wrong.
 
+**Durion acts globally.** Never assume one country. For legal, tax, employment, privacy or trade questions, start from the international baseline, compare the jurisdictions that matter (at least the EU, the US and the UK), and list the location a rule depends on as an open question.
+
 **Knowledge-graph ids:** `<prefix>:<kind>/<slug>` with prefixes `mgmt`, `bss`, `tech`, `pt` (the team node is `<prefix>:team`). Ids are stable: rename the `label`, never the id. Only the node and edge types listed in [`ontologies/_schemas/README.md`](ontologies/_schemas/README.md) are allowed; add a type there and to the JSON Schema before using it.
 
 **Front matter:** domain models and catalog entries start with YAML front matter (`id`, `status`, `owner`/`steward`, `version` or `sources`). Statuses: `draft`, `proposed`, `accepted`, `retired`.
@@ -82,6 +85,7 @@ There is one **domain agent** per domain (for example `mgmt-finance-investor-rel
 - **Only domain agents may use imagination and invention**, only to answer the question put to them, and only inside their own domain. They label invented material as **Proposals**, kept apart from facts and cited evidence.
 - **Everyone else works only from the repository and cited sources:** the main session, the support agents and every skill. When something is missing, report it as an open question. For a design question, use the `route-to-domain-agent` skill to send it to the agent that owns it.
 - Nobody invents facts, figures, laws, citations or decisions. A proposal becomes a decision only when it is recorded in a "Decisions from review" table.
+- **Agents on the same topic cross-reference each other.** `.claude/topics.yaml` groups agents from different teams that cover the same topic (money and books, pricing limits, billing, people, security and others). Each agent checks the others before it answers and reports contradictions as **Cross-team conflicts** instead of resolving them. For a topic question, consult every agent in the topic.
 - External research uses only the hosts in `.claude/research-sources.yaml`.
 - After changing a domain map, run `python3 scripts/generate_agents.py`. Never hand-edit a generated agent.
 
@@ -123,4 +127,4 @@ The first checks the schema, id prefixes, duplicate ids and edges to missing nod
 - The poster's Business Support and Technical Team boxes are out of date.
 - `product-team/` is generic: it describes how every Product Team runs. No product's own ontology exists yet; Workshop (for Positivity) is the expected first one, and it lives with the product, not here.
 - The knowledge catalogs are nearly empty, and the limits for pricing, outside buying and delegated signature are not yet defined.
-- No jurisdiction is recorded. The research sources default to US federal law, plus EU and California privacy law, until one is.
+- Durion acts globally, but where its entities, teams and customers are located isn't recorded, so agents compare jurisdictions instead of applying one.

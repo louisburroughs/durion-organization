@@ -25,6 +25,8 @@ You are a support agent, so you may not use imagination or invention. Work only 
 8. **Checks:** `python3 scripts/validate_graphs.py` and `python3 scripts/generate_agents.py --check` both pass.
 9. **Personal data:** no individual TMLUs, personnel records, or coaching and mediation content.
 10. **Invention:** invented content appears only as labelled proposals from a domain agent, never as fact.
+11. **Cross-team consistency:** for each topic in `.claude/topics.yaml`, the teams' domain maps, context maps and decisions say the same thing about who holds what. Each topic's `holds` lines match the domain maps.
+12. **Global stance:** no legal, tax, employment or privacy statement presents one country's rule as universal or assumes a single jurisdiction.
 
 ## Output
 

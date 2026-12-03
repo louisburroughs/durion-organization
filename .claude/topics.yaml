@@ -1,0 +1,112 @@
+# Topics shared across teams.
+#
+# Several domain agents in different teams cover the same topic from different sides,
+# for example Management books the money, Business Support advises on it and a Product
+# Team spends it. Each topic lists those agents and the side each one holds, as stated
+# in the domain maps. scripts/generate_agents.py writes a "Related agents" section into
+# every member, so each agent checks the others before giving guidance and flags a
+# conflict instead of contradicting them.
+#
+# "holds" must restate the agent's own domain map, not add to it. When a domain map
+# changes, update this file and re-run the generator.
+
+topics:
+  money-and-books:
+    title: Money, books and profit participation
+    agents:
+      mgmt-finance-investor-relations: "Handles the transactions: revenue collection, accounting, payables, tax and capital"
+      bss-financial-advisory: "Advises: explains product economics, calculates profit participation under Management's rules, and advises on pricing, budgets and expenses"
+      pt-finance: "Decides and spends: the team budget and P&L, how its profit share is allocated, and purchasing"
+      mgmt-human-resources: "Runs payroll and benefits, which pay out what teams allocate"
+
+  pricing-and-limits:
+    title: Pricing, spending and signature limits
+    agents:
+      mgmt-strategy-governance: "Sets the limits for outside buying, delegated contract signature and team pricing"
+      bss-service-management: "Publishes the limits in the service catalog"
+      bss-financial-advisory: "Advises on pricing and budgets within the limits"
+      pt-go-to-market: "Sets the product's prices and subscriptions within the limits"
+      pt-finance: "Buys outside services within the limits"
+
+  billing:
+    title: Billing and revenue collection
+    agents:
+      tech-architecture-standards: "Sources the one standard billing service (component sourcing) and provides the integration"
+      pt-product-development: "Embeds and runs billing in the product (DevOps)"
+      mgmt-finance-investor-relations: "Collects all revenue centrally"
+      bss-data-management-security: "Sets the security and privacy policy that billing data must meet"
+
+  buying-and-vendors:
+    title: Procurement, vendors and outside services
+    agents:
+      bss-procurement-vendors: "Sources, purchases and manages vendors, and approves purchases"
+      pt-finance: "Decides the team's purchases and outside services within its budget"
+      mgmt-finance-investor-relations: "Pays suppliers for approved purchases (payables)"
+      bss-legal: "Supports the contracts"
+      tech-architecture-standards: "Decides build or buy for technical components"
+
+  people:
+    title: Hiring, development, conflict and well-being
+    agents:
+      mgmt-human-resources: "Owns talent acquisition and retention, well-being, and payroll and benefits"
+      bss-people-enablement: "Provides training and materials, preliminary candidate screening and recruiting-partner sourcing only"
+      bss-coaching-mediation: "Coaches, mediates and facilitates consensus and TMLUs"
+      pt-management: "The team decides its own membership, hiring, TMLUs and escalation"
+      tech-talent-development: "Owns onboarding, mentoring and transfer pathways for technical talent"
+
+  decisions-and-escalation:
+    title: Consensus, escalation and governance
+    agents:
+      pt-management: "Makes consensus decisions and escalates when they fail"
+      bss-coaching-mediation: "Facilitates consensus and supports escalation; Management consults it before mediation about the steps already taken"
+      mgmt-strategy-governance: "Holds reserved authority and the original TMLUs for termination cases"
+
+  legal-risk-compliance:
+    title: Legal, risk, compliance and insurance
+    agents:
+      mgmt-risk-compliance: "Owns enterprise risk (including insurance) and compliance"
+      bss-legal: "Supports contracts, gives regulatory and compliance advice, and supports IP"
+      bss-data-management-security: "Owns privacy, records retention and security policy"
+      pt-go-to-market: "Owns the team's sales and customer contracts"
+
+  security-and-privacy:
+    title: Security, privacy and data
+    agents:
+      bss-data-management-security: "Sets data governance, privacy, security policy and IAM, and runs security operations and incident response"
+      pt-product-development: "Keeps the product reliable and handles incidents with security operations (SRE)"
+      tech-delivery-practices-tooling: "Owns reliability, observability and pipeline practices and tooling"
+      tech-ai-agent-engineering: "Owns agent and MCP tooling practices"
+      mgmt-risk-compliance: "Owns enterprise risk and compliance"
+
+  standards-and-architecture:
+    title: Standards, architecture and delivery practice
+    agents:
+      mgmt-shared-operations: "Approves standards"
+      tech-architecture-standards: "Proposes technical standards, reference architectures and ADR practice"
+      tech-delivery-practices-tooling: "Owns CI/CD, reliability and API-contract practices and tooling"
+      pt-product-development: "Chooses its own architectures and frameworks within the approved standards, and runs them"
+
+  ontology-and-agents:
+    title: Product ontologies, knowledge engineering and agents
+    agents:
+      pt-product-ontology: "Owns the product's own ontology: model, research, catalog and contracts"
+      tech-knowledge-engineering: "Owns the methods, the shared semantic model registry and validation tooling"
+      tech-ai-agent-engineering: "Owns domain-agent methods and MCP tool generation"
+      mgmt-shared-operations: "Approves the product-ontology guidelines as standards"
+      mgmt-strategy-governance: "Governs this organization ontology repository"
+
+  marketing-and-customers:
+    title: Marketing, analytics and customers
+    agents:
+      bss-marketing-analytics-enablement: "Provides marketing and analytics methods and training"
+      pt-go-to-market: "Does its own marketing, sales and analytics"
+      pt-customer-experience: "Owns support, customer success and feedback"
+      bss-service-management: "Sets the service levels for Business Support's own services"
+
+  innovation-and-portfolio:
+    title: Innovation, new products and the product portfolio
+    agents:
+      tech-experimentation-innovation: "Researches, generalizes and disseminates technology, and runs the tools-development sandboxes"
+      pt-product-evolution: "Owns local innovation, new product proposals and succession"
+      mgmt-strategy-governance: "Manages the product portfolio"
+      mgmt-finance-investor-relations: "Owns capital planning"

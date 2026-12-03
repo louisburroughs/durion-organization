@@ -41,6 +41,25 @@ Only **domain agents** may use imagination and invention, only to answer the que
 
 26 domain agents covering 91 subdomains.
 
+## Topics shared across teams
+
+Agents in the same topic cross-reference each other and flag conflicts instead of contradicting each other (`topics.yaml`). For a question on one of these topics, use the `route-to-domain-agent` skill to consult every agent listed.
+
+| Topic | Agents |
+| --- | --- |
+| Money, books and profit participation | `mgmt-finance-investor-relations`, `bss-financial-advisory`, `pt-finance`, `mgmt-human-resources` |
+| Pricing, spending and signature limits | `mgmt-strategy-governance`, `bss-service-management`, `bss-financial-advisory`, `pt-go-to-market`, `pt-finance` |
+| Billing and revenue collection | `tech-architecture-standards`, `pt-product-development`, `mgmt-finance-investor-relations`, `bss-data-management-security` |
+| Procurement, vendors and outside services | `bss-procurement-vendors`, `pt-finance`, `mgmt-finance-investor-relations`, `bss-legal`, `tech-architecture-standards` |
+| Hiring, development, conflict and well-being | `mgmt-human-resources`, `bss-people-enablement`, `bss-coaching-mediation`, `pt-management`, `tech-talent-development` |
+| Consensus, escalation and governance | `pt-management`, `bss-coaching-mediation`, `mgmt-strategy-governance` |
+| Legal, risk, compliance and insurance | `mgmt-risk-compliance`, `bss-legal`, `bss-data-management-security`, `pt-go-to-market` |
+| Security, privacy and data | `bss-data-management-security`, `pt-product-development`, `tech-delivery-practices-tooling`, `tech-ai-agent-engineering`, `mgmt-risk-compliance` |
+| Standards, architecture and delivery practice | `mgmt-shared-operations`, `tech-architecture-standards`, `tech-delivery-practices-tooling`, `pt-product-development` |
+| Product ontologies, knowledge engineering and agents | `pt-product-ontology`, `tech-knowledge-engineering`, `tech-ai-agent-engineering`, `mgmt-shared-operations`, `mgmt-strategy-governance` |
+| Marketing, analytics and customers | `bss-marketing-analytics-enablement`, `pt-go-to-market`, `pt-customer-experience`, `bss-service-management` |
+| Innovation, new products and the product portfolio | `tech-experimentation-innovation`, `pt-product-evolution`, `mgmt-strategy-governance`, `mgmt-finance-investor-relations` |
+
 ## Support agents (no invention)
 
 | Agent | Purpose |
@@ -66,7 +85,7 @@ Only **domain agents** may use imagination and invention, only to answer the que
 
 ## Network allow-list
 
-Every host the agents may research (87). Edit `research-sources.yaml`, then re-run `scripts/generate_agents.py`.
+Every host the agents may research (110). Edit `research-sources.yaml`, then re-run `scripts/generate_agents.py`.
 
 | Host | Source | Kind |
 | --- | --- | --- |
@@ -77,6 +96,7 @@ Every host the agents may research (87). Edit `research-sources.yaml`, then re-r
 | `c4model.com` | C4 model for software architecture | practitioner |
 | `choosealicense.com` | Choose a License | practitioner |
 | `coachingfederation.org` | International Coaching Federation (competencies, ethics) | professional-body |
+| `commission.europa.eu` | European Commission (employment, data transfers, accessibility) | regulator |
 | `cppa.ca.gov` | California Privacy Protection Agency (CCPA/CPRA) | regulator |
 | `csrc.nist.gov` | NIST Computer Security Resource Center | standards-body |
 | `cucumber.io` | Cucumber / Gherkin reference | vendor-docs |
@@ -88,11 +108,15 @@ Every host the agents may research (87). Edit `research-sources.yaml`, then re-r
 | `github.com` | GitHub (this repo, ddd-crew context-mapping, adr templates) | practitioner |
 | `graphviz.org` | Graphviz documentation | vendor-docs |
 | `huggingface.co` | Hugging Face (models, datasets, papers) | research |
+| `iapp.org` | IAPP (global privacy law comparisons) | professional-body |
+| `iccwbo.org` | International Chamber of Commerce (Incoterms, arbitration and mediation rules) | professional-body |
+| `ico.org.uk` | UK Information Commissioner's Office | regulator |
 | `json-schema.org` | JSON Schema | standards-body |
 | `martinfowler.com` | Martin Fowler (bounded contexts, architecture) | practitioner |
 | `modelcontextprotocol.io` | Model Context Protocol specification | standards-body |
 | `neo4j.com` | Neo4j graph documentation | vendor-docs |
 | `nvd.nist.gov` | National Vulnerability Database | standards-body |
+| `ofac.treasury.gov` | US OFAC sanctions | regulator |
 | `opensource.org` | Open Source Initiative (licences) | standards-body |
 | `opentelemetry.io` | OpenTelemetry | standards-body |
 | `owasp.org` | OWASP (ASVS, Top 10, LLM Top 10) | standards-body |
@@ -104,6 +128,9 @@ Every host the agents may research (87). Edit `research-sources.yaml`, then re-r
 | `spdx.org` | SPDX licence list | standards-body |
 | `spec.openapis.org` | OpenAPI Specification | standards-body |
 | `sre.google` | Google SRE books (SLOs, incident response) | practitioner |
+| `taxation-customs.ec.europa.eu` | European Commission Taxation and Customs (EU VAT, OSS) | regulator |
+| `uncitral.un.org` | UNCITRAL (CISG, e-commerce, Singapore Mediation Convention) | standards-body |
+| `unctad.org` | UNCTAD (global data-protection and e-commerce legislation trackers) | research |
 | `www.acm.org` | ACM (computing profession, curricula) | professional-body |
 | `www.ada.gov` | ADA.gov (digital accessibility) | regulator |
 | `www.adr.org` | American Arbitration Association (mediation rules) | professional-body |
@@ -111,7 +138,9 @@ Every host the agents may research (87). Edit `research-sources.yaml`, then re-r
 | `www.ama.org` | American Marketing Association | professional-body |
 | `www.americanbar.org` | American Bar Association | professional-body |
 | `www.anthropic.com` | Anthropic research and engineering posts | research |
+| `www.bis.gov` | US Bureau of Industry and Security (export controls) | regulator |
 | `www.bls.gov` | Bureau of Labor Statistics | regulator |
+| `www.canada.ca` | Government of Canada (CRA, employment) | regulator |
 | `www.cdc.gov` | CDC / NIOSH (Total Worker Health) | regulator |
 | `www.census.gov` | US Census Bureau (market data) | regulator |
 | `www.cips.org` | Chartered Institute of Procurement & Supply | professional-body |
@@ -128,10 +157,16 @@ Every host the agents may research (87). Edit `research-sources.yaml`, then re-r
 | `www.edpb.europa.eu` | European Data Protection Board guidance | regulator |
 | `www.eeoc.gov` | US Equal Employment Opportunity Commission | regulator |
 | `www.fasb.org` | Financial Accounting Standards Board (US GAAP) | standards-body |
+| `www.fatf-gafi.org` | FATF (anti-money-laundering standards) | standards-body |
 | `www.ftc.gov` | Federal Trade Commission (privacy, advertising, FCRA) | regulator |
+| `www.gov.br` | Government of Brazil (ANPD / LGPD) | regulator |
+| `www.gov.uk` | UK Government (HMRC, employment, Companies House, export control) | regulator |
 | `www.holacracy.org` | Holacracy (constitution, roles, governance) | practitioner |
+| `www.ifac.org` | International Federation of Accountants (ISA, IESBA standards) | standards-body |
 | `www.ifrs.org` | IFRS Foundation | standards-body |
+| `www.ilo.org` | International Labour Organization (labour standards, NATLEX) | standards-body |
 | `www.investor.gov` | SEC investor education (offerings, accredited investors) | regulator |
+| `www.iosco.org` | IOSCO (international securities regulation) | standards-body |
 | `www.irs.gov` | Internal Revenue Service | regulator |
 | `www.ism.ws` | Institute for Supply Management | professional-body |
 | `www.iso.org` | ISO (31000, 27001, 20000, 9001 and others) | standards-body |
@@ -141,11 +176,15 @@ Every host the agents may research (87). Edit `research-sources.yaml`, then re-r
 | `www.nist.gov` | NIST (Cybersecurity Framework, AI RMF) | standards-body |
 | `www.nlrb.gov` | National Labor Relations Board | regulator |
 | `www.nngroup.com` | Nielsen Norman Group (UX research, CX) | practitioner |
+| `www.oaic.gov.au` | Office of the Australian Information Commissioner | regulator |
 | `www.oecd.org` | OECD (G20/OECD Principles of Corporate Governance) | standards-body |
 | `www.osha.gov` | Occupational Safety and Health Administration | regulator |
 | `www.pcisecuritystandards.org` | PCI Security Standards Council | standards-body |
 | `www.pmi.org` | Project Management Institute | professional-body |
 | `www.pon.harvard.edu` | Harvard Program on Negotiation | research |
+| `www.ppc.go.jp` | Japan Personal Information Protection Commission | regulator |
+| `www.priv.gc.ca` | Office of the Privacy Commissioner of Canada (PIPEDA) | regulator |
+| `www.sanctionsmap.eu` | EU Sanctions Map | regulator |
 | `www.sba.gov` | US Small Business Administration | regulator |
 | `www.sec.gov` | US Securities and Exchange Commission | regulator |
 | `www.shrm.org` | SHRM (HR practice) | professional-body |
@@ -153,7 +192,10 @@ Every host the agents may research (87). Edit `research-sources.yaml`, then re-r
 | `www.streamlinedsalestax.org` | Streamlined Sales Tax Governing Board | standards-body |
 | `www.svpg.com` | Silicon Valley Product Group (product management) | practitioner |
 | `www.td.org` | Association for Talent Development | professional-body |
+| `www.un.org` | United Nations (Security Council sanctions lists) | regulator |
 | `www.uscis.gov` | USCIS (employment eligibility, Form I-9) | regulator |
 | `www.uspto.gov` | US Patent and Trademark Office | regulator |
 | `www.w3.org` | W3C (WCAG, RDF, OWL, SKOS, PROV) | standards-body |
+| `www.wipo.int` | World Intellectual Property Organization (WIPO Lex, Madrid, PCT) | standards-body |
+| `www.worldbank.org` | World Bank (business environment data by country) | research |
 | `yaml.org` | YAML specification | standards-body |

@@ -14,7 +14,7 @@ Skills grant no invention. If a step needs a design choice that the repository, 
 3. **Context map:** in `context-map.md`, rename or move the subdomain in every table row. For a removed subdomain, ask what happens to each of its links: whether they are re-homed or dropped. Update the link counts.
 4. **Other teams:** `grep -rn "<old name>" ontologies/`. A team link appears in both teams' context maps, so update both.
 5. **Diagrams:** update every `.dot` file that names the subdomain, then follow `render-diagrams`.
-6. **Agents:** `python3 scripts/generate_agents.py`. The domain agents and `.claude/README.md` are regenerated from the domain maps.
+6. **Agents:** update any `holds` line in `.claude/topics.yaml` that the change affects, then run `python3 scripts/generate_agents.py`. The domain agents and `.claude/README.md` are regenerated from the domain maps.
 7. **Leave the graph alone:** don't touch `knowledge-graph/graph.yaml` unless asked (see `CLAUDE.md`, "How knowledge moves through the layers").
 8. **Check:** `python3 scripts/validate_graphs.py && python3 scripts/generate_agents.py --check`. Then commit and open a PR, listing any knock-on effects you didn't fix.
 
