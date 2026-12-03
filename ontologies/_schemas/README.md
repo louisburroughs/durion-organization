@@ -46,6 +46,8 @@ edges:
 
 **Roles** are `Actor` nodes with id `<prefix>:role/<slug>`. A role is a named set of responsibilities that someone holds, not a person or a position: one person may hold several roles, and one role may be held by several people or rotate. Each role `relates_to` the domains of its own team that it works in; the edge to its home domain has `props.home: true`, and every edge has `props.role` (what the role does there) and `props.subdomains` (the subdomains of that domain it works in). `props.status` and `props.basis` work as for capabilities.
 
+A capability is `owned_by` the one role of its team that is accountable for it, and contributing roles `relates_to` the capability with `props.role` saying what they contribute. Both come from the domain agents and are candidates, like the roles.
+
 Edges may point at nodes in other teams' graphs by full id. Add a new node or edge type here, and to [`knowledge-graph.schema.json`](knowledge-graph.schema.json), before using it.
 
 Validate every graph with `python3 scripts/validate_graphs.py` (needs PyYAML).

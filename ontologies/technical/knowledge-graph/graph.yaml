@@ -3656,3 +3656,1263 @@ edges:
       home: true
       role: "Stewardship of the team's operating budget and preparation of its profit-share allocation for team consensus"
       subdomains: [tech:subdomain/team-budget-profit-share-allocation]
+
+  # Candidate roles: the role accountable for each capability (owned_by) and contributing roles (relates_to)
+  - from: tech:capability/agent-led-domain-research
+    to: tech:role/agent-methods-engineer
+    type: owned_by
+  - from: tech:role/ontology-methodologist
+    to: tech:capability/agent-led-domain-research
+    type: relates_to
+    props:
+      role: "Alignment of the research method with the knowledge-engineering lifecycle"
+  - from: tech:capability/ambiguity-detection
+    to: tech:role/agent-methods-engineer
+    type: owned_by
+  - from: tech:role/ontology-methodologist
+    to: tech:capability/ambiguity-detection
+    type: relates_to
+    props:
+      role: "Criteria for ambiguous or conflicting terms and rules from ontology engineering"
+  - from: tech:capability/rule-proposal-for-stewards
+    to: tech:role/agent-methods-engineer
+    type: owned_by
+  - from: tech:role/ontology-methodologist
+    to: tech:capability/rule-proposal-for-stewards
+    type: relates_to
+    props:
+      role: "Fit of agent rule proposals with the ontology lifecycle and steward decisions"
+  - from: tech:capability/agent-conducted-practitioner-interviews
+    to: tech:role/agent-methods-engineer
+    type: owned_by
+  - from: tech:role/ontology-methodologist
+    to: tech:capability/agent-conducted-practitioner-interviews
+    type: relates_to
+    props:
+      role: "Fit of agent-run interview output with how evidence enters the ontology"
+  - from: tech:capability/mcp-tool-catalog-generation
+    to: tech:role/mcp-generator-maintainer
+    type: owned_by
+  - from: tech:capability/generator-validation-for-other-languages
+    to: tech:role/mcp-generator-maintainer
+    type: owned_by
+  - from: tech:capability/tool-catalog-refresh-in-pipelines
+    to: tech:role/mcp-generator-maintainer
+    type: owned_by
+  - from: tech:capability/mcp-specification-tracking
+    to: tech:role/mcp-generator-maintainer
+    type: owned_by
+  - from: tech:role/agent-tooling-engineer
+    to: tech:capability/mcp-specification-tracking
+    type: relates_to
+    props:
+      role: "Impact of MCP specification changes on agent frameworks and model integration"
+  - from: tech:capability/generator-fault-notification
+    to: tech:role/mcp-generator-maintainer
+    type: owned_by
+  - from: tech:capability/agent-framework-evaluation
+    to: tech:role/agent-tooling-engineer
+    type: owned_by
+  - from: tech:role/agent-methods-engineer
+    to: tech:capability/agent-framework-evaluation
+    type: relates_to
+    props:
+      role: "Fit of candidate frameworks with the domain agent methods"
+  - from: tech:capability/model-integration
+    to: tech:role/agent-tooling-engineer
+    type: owned_by
+  - from: tech:role/model-provider-watcher
+    to: tech:capability/model-integration
+    type: relates_to
+    props:
+      role: "Provider change and end-of-support input to the integration layer"
+  - from: tech:capability/agent-tooling-from-methods
+    to: tech:role/agent-methods-engineer
+    type: owned_by
+  - from: tech:role/agent-tooling-engineer
+    to: tech:capability/agent-tooling-from-methods
+    type: relates_to
+    props:
+      role: "Choice of framework and model integration for the packaged tooling"
+  - from: tech:capability/pipeline-automation
+    to: tech:role/agent-tooling-engineer
+    type: owned_by
+  - from: tech:role/mcp-generator-maintainer
+    to: tech:capability/pipeline-automation
+    type: relates_to
+    props:
+      role: "Tool-catalog refresh as one of the pipeline automations"
+  - from: tech:capability/agent-requirements-drafting
+    to: tech:role/agent-tooling-engineer
+    type: owned_by
+  - from: tech:role/agent-methods-engineer
+    to: tech:capability/agent-requirements-drafting
+    type: relates_to
+    props:
+      role: "Requirements drawn from the domain agent methods on proposals and human decisions"
+  - from: tech:role/mcp-generator-maintainer
+    to: tech:capability/agent-requirements-drafting
+    type: relates_to
+    props:
+      role: "Requirements on the tool catalog and permission mapping agents call"
+  - from: tech:capability/agent-evaluation-tooling
+    to: tech:role/agent-tooling-engineer
+    type: owned_by
+  - from: tech:role/agent-methods-engineer
+    to: tech:capability/agent-evaluation-tooling
+    type: relates_to
+    props:
+      role: "Evaluation criteria tied to the ontology rules agents act on"
+  - from: tech:capability/agent-confirmation-and-halt-controls
+    to: tech:role/agent-tooling-engineer
+    type: owned_by
+  - from: tech:role/mcp-generator-maintainer
+    to: tech:capability/agent-confirmation-and-halt-controls
+    type: relates_to
+    props:
+      role: "Mapping of the controls onto the generated tool catalog"
+  - from: tech:capability/agent-action-trail-tooling
+    to: tech:role/agent-tooling-engineer
+    type: owned_by
+  - from: tech:capability/agent-tooling-fault-notification
+    to: tech:role/agent-tooling-engineer
+    type: owned_by
+  - from: tech:role/model-provider-watcher
+    to: tech:capability/agent-tooling-fault-notification
+    type: relates_to
+    props:
+      role: "Notice channels to dependent teams shared with the provider watch"
+  - from: tech:capability/customer-off-boarding-automation-tooling
+    to: tech:role/off-boarding-automation-engineer
+    type: owned_by
+  - from: tech:role/agent-tooling-engineer
+    to: tech:capability/customer-off-boarding-automation-tooling
+    type: relates_to
+    props:
+      role: "Automation tools and frameworks the off-boarding tooling builds on"
+  - from: tech:capability/model-provider-watch
+    to: tech:role/model-provider-watcher
+    type: owned_by
+  - from: tech:role/agent-tooling-engineer
+    to: tech:capability/model-provider-watch
+    type: relates_to
+    props:
+      role: "Identification of the integrations and adopting teams an affected model touches"
+  - from: tech:capability/reference-architecture-publication
+    to: tech:role/reference-architect
+    type: owned_by
+  - from: tech:role/component-maintainer
+    to: tech:capability/reference-architecture-publication
+    type: relates_to
+    props:
+      role: "Shared frameworks and components named in each reference architecture"
+  - from: tech:role/design-system-steward
+    to: tech:capability/reference-architecture-publication
+    type: relates_to
+    props:
+      role: "Design system and accessibility elements of the front-end layers"
+  - from: tech:capability/pattern-catalog-curation
+    to: tech:role/reference-architect
+    type: owned_by
+  - from: tech:role/standards-proposer
+    to: tech:capability/pattern-catalog-curation
+    type: relates_to
+    props:
+      role: "Identification of proven patterns as candidates for standards"
+  - from: tech:capability/observability-pattern-design
+    to: tech:role/reference-architect
+    type: owned_by
+  - from: tech:capability/architecture-demonstration
+    to: tech:role/reference-architect
+    type: owned_by
+  - from: tech:role/component-maintainer
+    to: tech:capability/architecture-demonstration
+    type: relates_to
+    props:
+      role: "Working builds of the shared components used in the demonstration"
+  - from: tech:capability/adr-method-and-templates
+    to: tech:role/reference-architect
+    type: owned_by
+  - from: tech:role/specification-practice-coach
+    to: tech:capability/adr-method-and-templates
+    type: relates_to
+    props:
+      role: "Alignment of the ADR templates with the DDR practice"
+  - from: tech:capability/business-decision-traceability
+    to: tech:role/reference-architect
+    type: owned_by
+  - from: tech:role/specification-practice-coach
+    to: tech:capability/business-decision-traceability
+    type: relates_to
+    props:
+      role: "Links from ADRs to the DDR records of the business decisions"
+  - from: tech:capability/technical-risk-reporting
+    to: tech:role/reference-architect
+    type: owned_by
+  - from: tech:role/standards-proposer
+    to: tech:capability/technical-risk-reporting
+    type: relates_to
+    props:
+      role: "Technical risk arising from gaps in or exceptions to standards"
+  - from: tech:capability/decision-input-to-standards
+    to: tech:role/reference-architect
+    type: owned_by
+  - from: tech:role/standards-proposer
+    to: tech:capability/decision-input-to-standards
+    type: relates_to
+    props:
+      role: "Intake of recurring decisions into draft standards"
+  - from: tech:capability/standards-proposal-drafting
+    to: tech:role/standards-proposer
+    type: owned_by
+  - from: tech:role/reference-architect
+    to: tech:capability/standards-proposal-drafting
+    type: relates_to
+    props:
+      role: "Proven patterns and architecture decisions as source material"
+  - from: tech:capability/security-policy-incorporation
+    to: tech:role/standards-proposer
+    type: owned_by
+  - from: tech:capability/standards-check-definition
+    to: tech:role/standards-proposer
+    type: owned_by
+  - from: tech:role/agent-tooling-engineer
+    to: tech:capability/standards-check-definition
+    type: relates_to
+    props:
+      role: "Testable form of the AI agent requirements"
+  - from: tech:capability/standards-publication-and-guidance
+    to: tech:role/standards-proposer
+    type: owned_by
+  - from: tech:role/reference-architect
+    to: tech:capability/standards-publication-and-guidance
+    type: relates_to
+    props:
+      role: "Reference architectures and patterns as help to meet the standards"
+  - from: tech:role/design-system-steward
+    to: tech:capability/standards-publication-and-guidance
+    type: relates_to
+    props:
+      role: "Guidance on approved accessibility and design standards"
+  - from: tech:capability/ai-agent-standards-proposal
+    to: tech:role/standards-proposer
+    type: owned_by
+  - from: tech:role/agent-tooling-engineer
+    to: tech:capability/ai-agent-standards-proposal
+    type: relates_to
+    props:
+      role: "Drafting of the requirements for agent behaviour, autonomy and checks"
+  - from: tech:capability/backup-and-recovery-requirements-proposal
+    to: tech:role/standards-proposer
+    type: owned_by
+  - from: tech:role/reference-architect
+    to: tech:capability/backup-and-recovery-requirements-proposal
+    type: relates_to
+    props:
+      role: "Backup and recovery patterns in the reference architectures"
+  - from: tech:capability/standards-exception-advice
+    to: tech:role/standards-proposer
+    type: owned_by
+  - from: tech:role/reference-architect
+    to: tech:capability/standards-exception-advice
+    type: relates_to
+    props:
+      role: "Assessment of the architectural effect of the requested exception"
+  - from: tech:capability/component-maintenance-and-release
+    to: tech:role/component-maintainer
+    type: owned_by
+  - from: tech:capability/standard-billing-integration
+    to: tech:role/component-maintainer
+    type: owned_by
+  - from: tech:role/sourcing-analyst
+    to: tech:capability/standard-billing-integration
+    type: relates_to
+    props:
+      role: "Integration design for the selected billing service"
+  - from: tech:capability/component-intake
+    to: tech:role/component-maintainer
+    type: owned_by
+  - from: tech:role/sourcing-analyst
+    to: tech:capability/component-intake
+    type: relates_to
+    props:
+      role: "Hand-over of sourced or built components"
+  - from: tech:capability/component-adoption-support
+    to: tech:role/component-maintainer
+    type: owned_by
+  - from: tech:capability/recommendation-and-adoption-register
+    to: tech:role/component-maintainer
+    type: owned_by
+  - from: tech:role/sourcing-analyst
+    to: tech:capability/recommendation-and-adoption-register
+    type: relates_to
+    props:
+      role: "Sourcing recommendations for entry in the register"
+  - from: tech:capability/component-advisory-and-withdrawal
+    to: tech:role/component-maintainer
+    type: owned_by
+  - from: tech:role/sourcing-analyst
+    to: tech:capability/component-advisory-and-withdrawal
+    type: relates_to
+    props:
+      role: "Review of the sourcing recommendation behind a faulty component"
+  - from: tech:capability/build-or-buy-evaluation
+    to: tech:role/sourcing-analyst
+    type: owned_by
+  - from: tech:role/component-maintainer
+    to: tech:capability/build-or-buy-evaluation
+    type: relates_to
+    props:
+      role: "Estimate of the build and upkeep effort for the build option"
+  - from: tech:role/reference-architect
+    to: tech:capability/build-or-buy-evaluation
+    type: relates_to
+    props:
+      role: "Fit of each option with the reference architectures"
+  - from: tech:capability/billing-service-sourcing
+    to: tech:role/sourcing-analyst
+    type: owned_by
+  - from: tech:role/component-maintainer
+    to: tech:capability/billing-service-sourcing
+    type: relates_to
+    props:
+      role: "Integration feasibility of candidate billing services"
+  - from: tech:capability/vendor-and-licence-assessment
+    to: tech:role/sourcing-analyst
+    type: owned_by
+  - from: tech:capability/shared-vendor-selection
+    to: tech:role/sourcing-analyst
+    type: owned_by
+  - from: tech:role/component-maintainer
+    to: tech:capability/shared-vendor-selection
+    type: relates_to
+    props:
+      role: "Integration requirements for the selected vendor's service"
+  - from: tech:capability/recommended-component-watch
+    to: tech:role/sourcing-analyst
+    type: owned_by
+  - from: tech:role/component-maintainer
+    to: tech:capability/recommended-component-watch
+    type: relates_to
+    props:
+      role: "Warning of adopters through the register and advisories"
+  - from: tech:capability/licence-clearance-record-keeping
+    to: tech:role/sourcing-analyst
+    type: owned_by
+  - from: tech:role/component-maintainer
+    to: tech:capability/licence-clearance-record-keeping
+    type: relates_to
+    props:
+      role: "Link from each register entry to its licence record"
+  - from: tech:capability/design-system-maintenance
+    to: tech:role/design-system-steward
+    type: owned_by
+  - from: tech:role/component-maintainer
+    to: tech:capability/design-system-maintenance
+    type: relates_to
+    props:
+      role: "Versioning and release of the design system's shared components"
+  - from: tech:capability/design-method-guidance
+    to: tech:role/design-system-steward
+    type: owned_by
+  - from: tech:capability/accessibility-practice-guidance
+    to: tech:role/design-system-steward
+    type: owned_by
+  - from: tech:role/standards-proposer
+    to: tech:capability/accessibility-practice-guidance
+    type: relates_to
+    props:
+      role: "Accessibility requirements proposed for the standards path"
+  - from: tech:capability/pipeline-tooling-provision
+    to: tech:role/pipeline-tooling-engineer
+    type: owned_by
+  - from: tech:role/api-contract-steward
+    to: tech:capability/pipeline-tooling-provision
+    type: relates_to
+    props:
+      role: "Wiring of contract and documentation steps into the pipeline templates"
+  - from: tech:role/observability-tooling-engineer
+    to: tech:capability/pipeline-tooling-provision
+    type: relates_to
+    props:
+      role: "Deployment-monitoring hooks in the pipeline templates"
+  - from: tech:capability/documentation-and-permissions-checks
+    to: tech:role/pipeline-tooling-engineer
+    type: owned_by
+  - from: tech:role/api-contract-steward
+    to: tech:capability/documentation-and-permissions-checks
+    type: relates_to
+    props:
+      role: "Definition of the documentation and permissions files the checks inspect"
+  - from: tech:capability/mcp-catalog-refresh
+    to: tech:role/pipeline-tooling-engineer
+    type: owned_by
+  - from: tech:role/mcp-generator-maintainer
+    to: tech:capability/mcp-catalog-refresh
+    type: relates_to
+    props:
+      role: "Packaging of the MCP generators as the refresh step"
+  - from: tech:role/api-contract-steward
+    to: tech:capability/mcp-catalog-refresh
+    type: relates_to
+    props:
+      role: "Supply of OpenAPI.yaml and permissions.yaml as refresh inputs"
+  - from: tech:capability/ontology-check-integration
+    to: tech:role/pipeline-tooling-engineer
+    type: owned_by
+  - from: tech:capability/component-inventory-tooling
+    to: tech:role/pipeline-tooling-engineer
+    type: owned_by
+  - from: tech:capability/dependency-watch-tooling
+    to: tech:role/pipeline-tooling-engineer
+    type: owned_by
+  - from: tech:capability/release-and-roll-back-practice
+    to: tech:role/pipeline-tooling-engineer
+    type: owned_by
+  - from: tech:role/reliability-practice-engineer
+    to: tech:capability/release-and-roll-back-practice
+    type: relates_to
+    props:
+      role: "Deployment-risk judgement and roll-back criteria from reliability practice"
+  - from: tech:role/observability-tooling-engineer
+    to: tech:capability/release-and-roll-back-practice
+    type: relates_to
+    props:
+      role: "Release health signals for roll-back decisions"
+  - from: tech:capability/mandatory-change-tooling
+    to: tech:role/pipeline-tooling-engineer
+    type: owned_by
+  - from: tech:capability/reliability-practice-guidance
+    to: tech:role/reliability-practice-engineer
+    type: owned_by
+  - from: tech:role/observability-tooling-engineer
+    to: tech:capability/reliability-practice-guidance
+    type: relates_to
+    props:
+      role: "Measurement tooling behind the service-level targets"
+  - from: tech:capability/monitoring-tooling-provision
+    to: tech:role/observability-tooling-engineer
+    type: owned_by
+  - from: tech:role/reliability-practice-engineer
+    to: tech:capability/monitoring-tooling-provision
+    type: relates_to
+    props:
+      role: "Alerting needs derived from the service-level targets"
+  - from: tech:capability/observability-pattern-adoption
+    to: tech:role/observability-tooling-engineer
+    type: owned_by
+  - from: tech:role/reliability-practice-engineer
+    to: tech:capability/observability-pattern-adoption
+    type: relates_to
+    props:
+      role: "Fit of the adopted patterns with reliability practices"
+  - from: tech:capability/incident-practice-guidance
+    to: tech:role/reliability-practice-engineer
+    type: owned_by
+  - from: tech:role/observability-tooling-engineer
+    to: tech:capability/incident-practice-guidance
+    type: relates_to
+    props:
+      role: "Detection and diagnostic tooling used in incident handling"
+  - from: tech:capability/backup-and-recovery-practice
+    to: tech:role/reliability-practice-engineer
+    type: owned_by
+  - from: tech:role/pipeline-tooling-engineer
+    to: tech:capability/backup-and-recovery-practice
+    type: relates_to
+    props:
+      role: "Automation of backup and restore exercises as pipeline jobs"
+  - from: tech:capability/capacity-planning-practice
+    to: tech:role/reliability-practice-engineer
+    type: owned_by
+  - from: tech:role/observability-tooling-engineer
+    to: tech:capability/capacity-planning-practice
+    type: relates_to
+    props:
+      role: "Load and usage metrics for comparison with the forecast"
+  - from: tech:capability/agent-action-observability
+    to: tech:role/observability-tooling-engineer
+    type: owned_by
+  - from: tech:role/reliability-practice-engineer
+    to: tech:capability/agent-action-observability
+    type: relates_to
+    props:
+      role: "Oversight practice for product agents in production"
+  - from: tech:capability/api-documentation-standards
+    to: tech:role/api-contract-steward
+    type: owned_by
+  - from: tech:capability/openapi-specification-generation
+    to: tech:role/api-contract-steward
+    type: owned_by
+  - from: tech:role/mcp-generator-maintainer
+    to: tech:capability/openapi-specification-generation
+    type: relates_to
+    props:
+      role: "Requirements of the MCP generators on the generated OpenAPI.yaml"
+  - from: tech:capability/contract-compatibility-checking
+    to: tech:role/api-contract-steward
+    type: owned_by
+  - from: tech:role/pipeline-tooling-engineer
+    to: tech:capability/contract-compatibility-checking
+    type: relates_to
+    props:
+      role: "Running of the compatibility checks as pipeline steps"
+  - from: tech:capability/permissions-file-tooling
+    to: tech:role/api-contract-steward
+    type: owned_by
+  - from: tech:role/mcp-generator-maintainer
+    to: tech:capability/permissions-file-tooling
+    type: relates_to
+    props:
+      role: "Format of permissions.yaml expected by the MCP generators"
+  - from: tech:capability/technology-scouting
+    to: tech:role/technology-researcher
+    type: owned_by
+  - from: tech:role/agent-tooling-engineer
+    to: tech:capability/technology-scouting
+    type: relates_to
+    props:
+      role: "Scouting of candidate agent frameworks and automation tools"
+  - from: tech:role/model-provider-watcher
+    to: tech:capability/technology-scouting
+    type: relates_to
+    props:
+      role: "Signals of new or changing AI models from provider notices"
+  - from: tech:capability/practical-experimentation
+    to: tech:role/technology-researcher
+    type: owned_by
+  - from: tech:role/mentor
+    to: tech:capability/practical-experimentation
+    type: relates_to
+    props:
+      role: "Supervision of developing members working on the experiments"
+  - from: tech:role/agent-tooling-engineer
+    to: tech:capability/practical-experimentation
+    type: relates_to
+    props:
+      role: "Trials of agent frameworks and automation tools as experiments"
+  - from: tech:role/sandbox-steward
+    to: tech:capability/practical-experimentation
+    type: relates_to
+    props:
+      role: "Sandbox environments for each experiment"
+  - from: tech:capability/product-team-innovation-intake
+    to: tech:role/technology-researcher
+    type: owned_by
+  - from: tech:role/innovation-generalizer
+    to: tech:capability/product-team-innovation-intake
+    type: relates_to
+    props:
+      role: "Early view of how far a local innovation could be generalized"
+  - from: tech:capability/research-partnership-coordination
+    to: tech:role/technology-researcher
+    type: owned_by
+  - from: tech:capability/research-agenda-setting
+    to: tech:role/technology-researcher
+    type: owned_by
+  - from: tech:role/innovation-disseminator
+    to: tech:capability/research-agenda-setting
+    type: relates_to
+    props:
+      role: "Tooling needs from adopting teams as agenda input"
+  - from: tech:role/innovation-generalizer
+    to: tech:capability/research-agenda-setting
+    type: relates_to
+    props:
+      role: "Product Team innovations worth generalizing as agenda candidates"
+  - from: tech:capability/innovation-generalization
+    to: tech:role/innovation-generalizer
+    type: owned_by
+  - from: tech:role/technology-researcher
+    to: tech:capability/innovation-generalization
+    type: relates_to
+    props:
+      role: "Experiment results and lessons handed over for generalization"
+  - from: tech:capability/cross-context-validation
+    to: tech:role/innovation-generalizer
+    type: owned_by
+  - from: tech:role/sandbox-steward
+    to: tech:capability/cross-context-validation
+    type: relates_to
+    props:
+      role: "Non-production test environments for validation runs"
+  - from: tech:role/ontology-quality-toolsmith
+    to: tech:capability/cross-context-validation
+    type: relates_to
+    props:
+      role: "Validation tooling for innovations that touch product ontologies"
+  - from: tech:capability/reuse-readiness-assessment
+    to: tech:role/innovation-generalizer
+    type: owned_by
+  - from: tech:role/innovation-disseminator
+    to: tech:capability/reuse-readiness-assessment
+    type: relates_to
+    props:
+      role: "Packaging and adoption view of readiness"
+  - from: tech:capability/innovation-packaging
+    to: tech:role/innovation-disseminator
+    type: owned_by
+  - from: tech:role/innovation-generalizer
+    to: tech:capability/innovation-packaging
+    type: relates_to
+    props:
+      role: "Hand-over of the validated, generalized innovation"
+  - from: tech:capability/adoption-documentation
+    to: tech:role/innovation-disseminator
+    type: owned_by
+  - from: tech:role/innovation-generalizer
+    to: tech:capability/adoption-documentation
+    type: relates_to
+    props:
+      role: "Validation evidence and limits of the innovation for the documentation"
+  - from: tech:capability/adoption-support
+    to: tech:role/innovation-disseminator
+    type: owned_by
+  - from: tech:role/technology-researcher
+    to: tech:capability/adoption-support
+    type: relates_to
+    props:
+      role: "Demonstrations drawn from the original experiments"
+  - from: tech:role/mentor
+    to: tech:capability/adoption-support
+    type: relates_to
+    props:
+      role: "Learning support for members of adopting teams through shared work"
+  - from: tech:capability/technical-service-offering
+    to: tech:role/innovation-disseminator
+    type: owned_by
+  - from: tech:role/technology-researcher
+    to: tech:capability/technical-service-offering
+    type: relates_to
+    props:
+      role: "Description of the research services on offer"
+  - from: tech:role/portability-method-steward
+    to: tech:capability/technical-service-offering
+    type: relates_to
+    props:
+      role: "Description of the portability and migration methods on offer"
+  - from: tech:role/sandbox-steward
+    to: tech:capability/technical-service-offering
+    type: relates_to
+    props:
+      role: "Description of the tools-development sandbox scope, without production service"
+  - from: tech:capability/innovation-adoption-register
+    to: tech:role/innovation-disseminator
+    type: owned_by
+  - from: tech:capability/adopter-fault-notification
+    to: tech:role/innovation-disseminator
+    type: owned_by
+  - from: tech:role/innovation-generalizer
+    to: tech:capability/adopter-fault-notification
+    type: relates_to
+    props:
+      role: "Re-testing of the innovation and confirmation of the fault"
+  - from: tech:capability/tooling-needs-gathering
+    to: tech:role/innovation-disseminator
+    type: owned_by
+  - from: tech:role/technology-researcher
+    to: tech:capability/tooling-needs-gathering
+    type: relates_to
+    props:
+      role: "Use of the gathered needs as research input"
+  - from: tech:capability/migration-method-development
+    to: tech:role/portability-method-steward
+    type: owned_by
+  - from: tech:role/technology-researcher
+    to: tech:capability/migration-method-development
+    type: relates_to
+    props:
+      role: "Experimental evidence on which transfer approaches preserve the ontology"
+  - from: tech:role/ontology-quality-toolsmith
+    to: tech:capability/migration-method-development
+    type: relates_to
+    props:
+      role: "Checks that an application's ontology survives the transfer"
+  - from: tech:capability/technology-transfer-experiments
+    to: tech:role/portability-method-steward
+    type: owned_by
+  - from: tech:role/technology-researcher
+    to: tech:capability/technology-transfer-experiments
+    type: relates_to
+    props:
+      role: "Design and running of the transfer experiments"
+  - from: tech:role/sandbox-steward
+    to: tech:capability/technology-transfer-experiments
+    type: relates_to
+    props:
+      role: "Sandbox environments for the trial transfers"
+  - from: tech:capability/technology-transfer-support
+    to: tech:role/portability-method-steward
+    type: owned_by
+  - from: tech:role/model-provider-watcher
+    to: tech:capability/technology-transfer-support
+    type: relates_to
+    props:
+      role: "Migration guidance when a model a team depends on changes or ends"
+  - from: tech:capability/portability-pattern-capture
+    to: tech:role/portability-method-steward
+    type: owned_by
+  - from: tech:role/innovation-disseminator
+    to: tech:capability/portability-pattern-capture
+    type: relates_to
+    props:
+      role: "Documentation of the patterns for other teams"
+  - from: tech:capability/cross-team-migration-method
+    to: tech:role/portability-method-steward
+    type: owned_by
+  - from: tech:role/model-provider-watcher
+    to: tech:capability/cross-team-migration-method
+    type: relates_to
+    props:
+      role: "Early notice of provider changes that may trigger a fixed-date change"
+  - from: tech:role/innovation-disseminator
+    to: tech:capability/cross-team-migration-method
+    type: relates_to
+    props:
+      role: "Adoption help for teams applying the method"
+  - from: tech:capability/sandbox-provisioning
+    to: tech:role/sandbox-steward
+    type: owned_by
+  - from: tech:role/agent-tooling-engineer
+    to: tech:capability/sandbox-provisioning
+    type: relates_to
+    props:
+      role: "Sandbox requirements for agent framework trials"
+  - from: tech:role/ontology-quality-toolsmith
+    to: tech:capability/sandbox-provisioning
+    type: relates_to
+    props:
+      role: "Sandbox requirements for validation tool development"
+  - from: tech:capability/sandbox-upkeep
+    to: tech:role/sandbox-steward
+    type: owned_by
+  - from: tech:role/technology-researcher
+    to: tech:capability/sandbox-upkeep
+    type: relates_to
+    props:
+      role: "Notice of sandboxes no longer needed after experiments end"
+  - from: tech:capability/non-production-isolation
+    to: tech:role/sandbox-steward
+    type: owned_by
+  - from: tech:capability/domain-modeling-and-context-mapping-method
+    to: tech:role/ontology-methodologist
+    type: owned_by
+  - from: tech:role/agent-methods-engineer
+    to: tech:capability/domain-modeling-and-context-mapping-method
+    type: relates_to
+    props:
+      role: "Alignment of domain agents' use of the lifecycle with the method"
+  - from: tech:capability/knowledge-graph-and-catalog-method
+    to: tech:role/ontology-methodologist
+    type: owned_by
+  - from: tech:role/ontology-quality-toolsmith
+    to: tech:capability/knowledge-graph-and-catalog-method
+    type: relates_to
+    props:
+      role: "Quality criteria for the graph and catalog that the tooling checks"
+  - from: tech:capability/ontology-method-coaching
+    to: tech:role/ontology-methodologist
+    type: owned_by
+  - from: tech:role/specification-practice-coach
+    to: tech:capability/ontology-method-coaching
+    type: relates_to
+    props:
+      role: "Coaching on the specification and contract part of the method"
+  - from: tech:role/semantic-registry-curator
+    to: tech:capability/ontology-method-coaching
+    type: relates_to
+    props:
+      role: "Pointers to reusable registered models during coaching"
+  - from: tech:capability/product-ontology-guideline-drafting
+    to: tech:role/ontology-methodologist
+    type: owned_by
+  - from: tech:role/specification-practice-coach
+    to: tech:capability/product-ontology-guideline-drafting
+    type: relates_to
+    props:
+      role: "Drafting of the guideline sections on specifications, contracts and decision records"
+  - from: tech:role/practitioner-research-methodologist
+    to: tech:capability/product-ontology-guideline-drafting
+    type: relates_to
+    props:
+      role: "Drafting of the guideline sections on practitioner research and its safeguards"
+  - from: tech:role/agent-methods-engineer
+    to: tech:capability/product-ontology-guideline-drafting
+    type: relates_to
+    props:
+      role: "Drafting of the guideline sections on domain agents"
+  - from: tech:capability/ontology-practice-assessment
+    to: tech:role/ontology-methodologist
+    type: owned_by
+  - from: tech:role/ontology-quality-toolsmith
+    to: tech:capability/ontology-practice-assessment
+    type: relates_to
+    props:
+      role: "Coverage, freshness and consistency measurements as assessment input"
+  - from: tech:capability/ontology-rule-correction-method
+    to: tech:role/ontology-methodologist
+    type: owned_by
+  - from: tech:role/ontology-quality-toolsmith
+    to: tech:capability/ontology-rule-correction-method
+    type: relates_to
+    props:
+      role: "Link to the rule-correctness review method and the tooling that finds rules to correct"
+  - from: tech:role/agent-methods-engineer
+    to: tech:capability/ontology-rule-correction-method
+    type: relates_to
+    props:
+      role: "Alignment of agents' pick-up of a corrected rule"
+  - from: tech:capability/semantic-model-registration
+    to: tech:role/semantic-registry-curator
+    type: owned_by
+  - from: tech:role/ontology-methodologist
+    to: tech:capability/semantic-model-registration
+    type: relates_to
+    props:
+      role: "Modeling method behind registered models"
+  - from: tech:capability/model-reuse-compatibility-assessment
+    to: tech:role/semantic-registry-curator
+    type: owned_by
+  - from: tech:role/ontology-methodologist
+    to: tech:capability/model-reuse-compatibility-assessment
+    type: relates_to
+    props:
+      role: "Domain-modeling criteria for judging compatibility of meaning"
+  - from: tech:capability/shared-model-adoption-support
+    to: tech:role/semantic-registry-curator
+    type: owned_by
+  - from: tech:capability/registry-and-data-catalog-alignment
+    to: tech:role/semantic-registry-curator
+    type: owned_by
+  - from: tech:role/ontology-methodologist
+    to: tech:capability/registry-and-data-catalog-alignment
+    type: relates_to
+    props:
+      role: "Knowledge formats of the graph and catalog method"
+  - from: tech:capability/model-adoption-record
+    to: tech:role/semantic-registry-curator
+    type: owned_by
+  - from: tech:capability/shared-model-fault-notification
+    to: tech:role/semantic-registry-curator
+    type: owned_by
+  - from: tech:capability/ai-assisted-interview-method
+    to: tech:role/practitioner-research-methodologist
+    type: owned_by
+  - from: tech:role/agent-methods-engineer
+    to: tech:capability/ai-assisted-interview-method
+    type: relates_to
+    props:
+      role: "Interview agents built on the method"
+  - from: tech:capability/practitioner-observation-method
+    to: tech:role/practitioner-research-methodologist
+    type: owned_by
+  - from: tech:role/ontology-methodologist
+    to: tech:capability/practitioner-observation-method
+    type: relates_to
+    props:
+      role: "Fit of observation evidence into the domain-model lifecycle"
+  - from: tech:role/agent-methods-engineer
+    to: tech:capability/practitioner-observation-method
+    type: relates_to
+    props:
+      role: "Observation agents built on the method"
+  - from: tech:capability/practitioner-research-safeguards
+    to: tech:role/practitioner-research-methodologist
+    type: owned_by
+  - from: tech:role/agent-methods-engineer
+    to: tech:capability/practitioner-research-safeguards
+    type: relates_to
+    props:
+      role: "Safeguards for agents taking part in interviews and observation"
+  - from: tech:capability/research-method-piloting
+    to: tech:role/practitioner-research-methodologist
+    type: owned_by
+  - from: tech:role/agent-methods-engineer
+    to: tech:capability/research-method-piloting
+    type: relates_to
+    props:
+      role: "Agent side of piloted interview and observation methods"
+  - from: tech:capability/story-to-capability-decomposition-method
+    to: tech:role/specification-practice-coach
+    type: owned_by
+  - from: tech:role/ontology-methodologist
+    to: tech:capability/story-to-capability-decomposition-method
+    type: relates_to
+    props:
+      role: "Consistency of capabilities with the domain decomposition"
+  - from: tech:capability/gherkin-acceptance-criteria-method
+    to: tech:role/specification-practice-coach
+    type: owned_by
+  - from: tech:capability/capability-and-cross-domain-contract-method
+    to: tech:role/specification-practice-coach
+    type: owned_by
+  - from: tech:role/ontology-methodologist
+    to: tech:capability/capability-and-cross-domain-contract-method
+    type: relates_to
+    props:
+      role: "Context-mapping rules behind contracts between domains"
+  - from: tech:capability/adr-and-ddr-practice
+    to: tech:role/specification-practice-coach
+    type: owned_by
+  - from: tech:role/ontology-methodologist
+    to: tech:capability/adr-and-ddr-practice
+    type: relates_to
+    props:
+      role: "Domain decision records within the ontology lifecycle"
+  - from: tech:capability/ontology-coverage-measurement
+    to: tech:role/ontology-quality-toolsmith
+    type: owned_by
+  - from: tech:role/ontology-methodologist
+    to: tech:capability/ontology-coverage-measurement
+    type: relates_to
+    props:
+      role: "Definition of coverage against the domain model"
+  - from: tech:capability/ontology-freshness-measurement
+    to: tech:role/ontology-quality-toolsmith
+    type: owned_by
+  - from: tech:capability/ontology-consistency-checking
+    to: tech:role/ontology-quality-toolsmith
+    type: owned_by
+  - from: tech:role/ontology-methodologist
+    to: tech:capability/ontology-consistency-checking
+    type: relates_to
+    props:
+      role: "Quality criteria from the ontology engineering method"
+  - from: tech:capability/pipeline-ontology-checks
+    to: tech:role/ontology-quality-toolsmith
+    type: owned_by
+  - from: tech:capability/rule-correctness-review-method
+    to: tech:role/ontology-quality-toolsmith
+    type: owned_by
+  - from: tech:role/ontology-methodologist
+    to: tech:capability/rule-correctness-review-method
+    type: relates_to
+    props:
+      role: "Correction method used when a review finds a rule wrong"
+  - from: tech:role/agent-methods-engineer
+    to: tech:capability/rule-correctness-review-method
+    type: relates_to
+    props:
+      role: "Consistency with how domain agents propose rules for stewards"
+  - from: tech:capability/new-hire-onboarding
+    to: tech:role/onboarding-guide
+    type: owned_by
+  - from: tech:role/capability-assessor
+    to: tech:capability/new-hire-onboarding
+    type: relates_to
+    props:
+      role: "Initial capability assessment during onboarding"
+  - from: tech:role/talent-pathway-steward
+    to: tech:capability/new-hire-onboarding
+    type: relates_to
+    props:
+      role: "Mentor assignment at the end of onboarding"
+  - from: tech:capability/capability-assessment
+    to: tech:role/capability-assessor
+    type: owned_by
+  - from: tech:role/mentor
+    to: tech:capability/capability-assessment
+    type: relates_to
+    props:
+      role: "Observations of the member's work for periodic assessments"
+  - from: tech:capability/development-planning
+    to: tech:role/capability-assessor
+    type: owned_by
+  - from: tech:role/mentor
+    to: tech:capability/development-planning
+    type: relates_to
+    props:
+      role: "Review of the plan's fit with available experiments and mentoring"
+  - from: tech:capability/graduate-intake
+    to: tech:role/onboarding-guide
+    type: owned_by
+  - from: tech:role/capability-assessor
+    to: tech:capability/graduate-intake
+    type: relates_to
+    props:
+      role: "Entry assessment of graduate hires"
+  - from: tech:capability/technical-skills-framework
+    to: tech:role/capability-assessor
+    type: owned_by
+  - from: tech:role/talent-pathway-steward
+    to: tech:capability/technical-skills-framework
+    type: relates_to
+    props:
+      role: "Alignment of skill levels with the advancement and transfer criteria"
+  - from: tech:role/mentor
+    to: tech:capability/technical-skills-framework
+    type: relates_to
+    props:
+      role: "Practitioner input on skills and levels"
+  - from: tech:capability/mentor-matching
+    to: tech:role/talent-pathway-steward
+    type: owned_by
+  - from: tech:role/capability-assessor
+    to: tech:capability/mentor-matching
+    type: relates_to
+    props:
+      role: "Development plan as the basis for the match"
+  - from: tech:role/mentor
+    to: tech:capability/mentor-matching
+    type: relates_to
+    props:
+      role: "Acceptance of the pairing and availability"
+  - from: tech:capability/experiment-based-learning
+    to: tech:role/mentor
+    type: owned_by
+  - from: tech:capability/external-training-and-certification
+    to: tech:role/mentor
+    type: owned_by
+  - from: tech:role/capability-assessor
+    to: tech:capability/external-training-and-certification
+    type: relates_to
+    props:
+      role: "Identification of skills not covered by mentoring or experiments"
+  - from: tech:capability/mentor-capacity-monitoring
+    to: tech:role/talent-pathway-steward
+    type: owned_by
+  - from: tech:role/mentor
+    to: tech:capability/mentor-capacity-monitoring
+    type: relates_to
+    props:
+      role: "Notice of mentor load and availability"
+  - from: tech:capability/learning-effectiveness-review
+    to: tech:role/capability-assessor
+    type: owned_by
+  - from: tech:role/mentor
+    to: tech:capability/learning-effectiveness-review
+    type: relates_to
+    props:
+      role: "Evidence of skill growth from mentoring and experiments"
+  - from: tech:role/talent-pathway-steward
+    to: tech:capability/learning-effectiveness-review
+    type: relates_to
+    props:
+      role: "Adjustment of mentoring approach and mentor matching"
+  - from: tech:capability/advancement-criteria-definition
+    to: tech:role/talent-pathway-steward
+    type: owned_by
+  - from: tech:role/capability-assessor
+    to: tech:capability/advancement-criteria-definition
+    type: relates_to
+    props:
+      role: "Alignment of criteria with the technical skills framework"
+  - from: tech:capability/readiness-review
+    to: tech:role/capability-assessor
+    type: owned_by
+  - from: tech:role/mentor
+    to: tech:capability/readiness-review
+    type: relates_to
+    props:
+      role: "Evidence of the member's growth through mentoring"
+  - from: tech:capability/transfer-candidate-availability
+    to: tech:role/talent-pathway-steward
+    type: owned_by
+  - from: tech:role/capability-assessor
+    to: tech:capability/transfer-candidate-availability
+    type: relates_to
+    props:
+      role: "Readiness evidence for the selecting team"
+  - from: tech:capability/advancement-and-transfer-reporting
+    to: tech:role/talent-pathway-steward
+    type: owned_by
+  - from: tech:capability/member-transfer-handover
+    to: tech:role/mentor
+    type: owned_by
+  - from: tech:role/capability-assessor
+    to: tech:capability/member-transfer-handover
+    type: relates_to
+    props:
+      role: "Summary of assessed skills and remaining development needs"
+  - from: tech:role/talent-pathway-steward
+    to: tech:capability/member-transfer-handover
+    type: relates_to
+    props:
+      role: "Coordination with the selecting team"
+  - from: tech:capability/consensus-decision-making
+    to: tech:role/consensus-facilitator
+    type: owned_by
+  - from: tech:capability/escalation-to-management
+    to: tech:role/consensus-facilitator
+    type: owned_by
+  - from: tech:capability/team-decision-record-keeping
+    to: tech:role/consensus-facilitator
+    type: owned_by
+  - from: tech:role/tmlu-steward
+    to: tech:capability/team-decision-record-keeping
+    type: relates_to
+    props:
+      role: "Alignment of decision records with the team's TMLU record-keeping and retention practice"
+  - from: tech:capability/emergency-referral-and-response
+    to: tech:role/consensus-facilitator
+    type: owned_by
+  - from: tech:role/work-coordinator
+    to: tech:capability/emergency-referral-and-response
+    type: relates_to
+    props:
+      role: "Replanning of the team's work to carry out Management's binding emergency decisions"
+  - from: tech:capability/conduct-and-conflict-of-interest-application
+    to: tech:role/consensus-facilitator
+    type: owned_by
+  - from: tech:capability/member-selection
+    to: tech:role/membership-coordinator
+    type: owned_by
+  - from: tech:role/talent-pathway-steward
+    to: tech:capability/member-selection
+    type: relates_to
+    props:
+      role: "Input on mentor and capability needs for the selection"
+  - from: tech:role/consensus-facilitator
+    to: tech:capability/member-selection
+    type: relates_to
+    props:
+      role: "Facilitation of the team's consensus on whom to select"
+  - from: tech:capability/hiring-within-corporate-procedures
+    to: tech:role/membership-coordinator
+    type: owned_by
+  - from: tech:role/team-budget-steward
+    to: tech:capability/hiring-within-corporate-procedures
+    type: relates_to
+    props:
+      role: "Confirmation of budget for the hire"
+  - from: tech:capability/staffing-needs-planning
+    to: tech:role/membership-coordinator
+    type: owned_by
+  - from: tech:role/talent-pathway-steward
+    to: tech:capability/staffing-needs-planning
+    type: relates_to
+    props:
+      role: "Statement of mentor capacity and capability needs"
+  - from: tech:role/work-coordinator
+    to: tech:capability/staffing-needs-planning
+    type: relates_to
+    props:
+      role: "Workload view from the team's planned work"
+  - from: tech:role/team-budget-steward
+    to: tech:capability/staffing-needs-planning
+    type: relates_to
+    props:
+      role: "Budget limits on the size of the team"
+  - from: tech:capability/membership-change-handling
+    to: tech:role/membership-coordinator
+    type: owned_by
+  - from: tech:role/tmlu-steward
+    to: tech:capability/membership-change-handling
+    type: relates_to
+    props:
+      role: "Reallocation of a departing member's responsibilities"
+  - from: tech:role/talent-pathway-steward
+    to: tech:capability/membership-change-handling
+    type: relates_to
+    props:
+      role: "Transfer outcomes from the advancement and transfer pathways"
+  - from: tech:capability/responsibility-allocation
+    to: tech:role/tmlu-steward
+    type: owned_by
+  - from: tech:role/work-coordinator
+    to: tech:capability/responsibility-allocation
+    type: relates_to
+    props:
+      role: "Hand-off of allocated commitments into work planning"
+  - from: tech:role/consensus-facilitator
+    to: tech:capability/responsibility-allocation
+    type: relates_to
+    props:
+      role: "Facilitation of the team's consensus on the allocation"
+  - from: tech:capability/tmlu-negotiation
+    to: tech:role/tmlu-steward
+    type: owned_by
+  - from: tech:role/consensus-facilitator
+    to: tech:capability/tmlu-negotiation
+    type: relates_to
+    props:
+      role: "Facilitation of the team's side of each negotiation"
+  - from: tech:capability/tmlu-record-keeping
+    to: tech:role/tmlu-steward
+    type: owned_by
+  - from: tech:capability/tmlu-review
+    to: tech:role/tmlu-steward
+    type: owned_by
+  - from: tech:role/work-coordinator
+    to: tech:capability/tmlu-review
+    type: relates_to
+    props:
+      role: "Evidence of delivered work against members' commitments"
+  - from: tech:capability/responsibility-cover-planning
+    to: tech:role/tmlu-steward
+    type: owned_by
+  - from: tech:role/work-coordinator
+    to: tech:capability/responsibility-cover-planning
+    type: relates_to
+    props:
+      role: "Adjustment of planned work during a long absence"
+  - from: tech:role/membership-coordinator
+    to: tech:capability/responsibility-cover-planning
+    type: relates_to
+    props:
+      role: "Intake of cover gaps that need a new member"
+  - from: tech:capability/team-work-planning
+    to: tech:role/work-coordinator
+    type: owned_by
+  - from: tech:capability/commitment-matching
+    to: tech:role/work-coordinator
+    type: owned_by
+  - from: tech:role/tmlu-steward
+    to: tech:capability/commitment-matching
+    type: relates_to
+    props:
+      role: "Source of members' current TMLU commitments"
+  - from: tech:capability/progress-tracking
+    to: tech:role/work-coordinator
+    type: owned_by
+  - from: tech:capability/work-coordination
+    to: tech:role/work-coordinator
+    type: owned_by
+  - from: tech:capability/team-risk-reporting
+    to: tech:role/work-coordinator
+    type: owned_by
+  - from: tech:role/team-budget-steward
+    to: tech:capability/team-risk-reporting
+    type: relates_to
+    props:
+      role: "Identification of budget and financial risk"
+  - from: tech:capability/team-process-improvement
+    to: tech:role/work-coordinator
+    type: owned_by
+  - from: tech:role/consensus-facilitator
+    to: tech:capability/team-process-improvement
+    type: relates_to
+    props:
+      role: "Facilitation of the team's agreement on process changes"
+  - from: tech:capability/cross-team-improvement-sharing
+    to: tech:role/work-coordinator
+    type: owned_by
+  - from: tech:capability/operating-budget-planning
+    to: tech:role/team-budget-steward
+    type: owned_by
+  - from: tech:role/work-coordinator
+    to: tech:capability/operating-budget-planning
+    type: relates_to
+    props:
+      role: "Cost view of the team's planned work"
+  - from: tech:role/consensus-facilitator
+    to: tech:capability/operating-budget-planning
+    type: relates_to
+    props:
+      role: "Facilitation of the team's agreement on the budget"
+  - from: tech:capability/budget-tracking
+    to: tech:role/team-budget-steward
+    type: owned_by
+  - from: tech:role/work-coordinator
+    to: tech:capability/budget-tracking
+    type: relates_to
+    props:
+      role: "Adjustment of work plans to spending"
+  - from: tech:capability/profit-share-allocation
+    to: tech:role/team-budget-steward
+    type: owned_by
+  - from: tech:role/consensus-facilitator
+    to: tech:capability/profit-share-allocation
+    type: relates_to
+    props:
+      role: "Facilitation of the team's consensus on the allocation"

@@ -4404,3 +4404,1661 @@ edges:
     props:
       role: "Alignment of implemented interfaces and generated artifacts with the agreed contracts"
       subdomains: [pt:subdomain/product-engineering]
+
+  # Candidate roles: the role accountable for each capability (owned_by) and contributing roles (relates_to)
+  - from: pt:capability/support-request-handling
+    to: pt:role/support-specialist
+    type: owned_by
+  - from: pt:role/education-content-author
+    to: pt:capability/support-request-handling
+    type: relates_to
+    props:
+      role: "Reusable answers and help content for common requests"
+  - from: pt:capability/ontology-grounded-answering
+    to: pt:role/support-specialist
+    type: owned_by
+  - from: pt:role/education-content-author
+    to: pt:capability/ontology-grounded-answering
+    type: relates_to
+    props:
+      role: "Reusable answers drafted from the approved catalog"
+  - from: pt:capability/incident-intake-and-reporting
+    to: pt:role/support-specialist
+    type: owned_by
+  - from: pt:role/incident-coordinator
+    to: pt:capability/incident-intake-and-reporting
+    type: relates_to
+    props:
+      role: "Status updates to support during a live incident"
+  - from: pt:role/customer-success-partner
+    to: pt:capability/incident-intake-and-reporting
+    type: relates_to
+    props:
+      role: "Direct contact with affected accounts during and after an incident"
+  - from: pt:capability/support-issue-pattern-capture
+    to: pt:role/support-specialist
+    type: owned_by
+  - from: pt:role/customer-insight-steward
+    to: pt:capability/support-issue-pattern-capture
+    type: relates_to
+    props:
+      role: "Agreement on the form of recorded patterns for feedback analysis"
+  - from: pt:capability/support-service-design
+    to: pt:role/support-specialist
+    type: owned_by
+  - from: pt:role/incident-coordinator
+    to: pt:capability/support-service-design
+    type: relates_to
+    props:
+      role: "Alignment of support escalation with incident handling"
+  - from: pt:role/education-content-author
+    to: pt:capability/support-service-design
+    type: relates_to
+    props:
+      role: "Help content as the self-service channel"
+  - from: pt:capability/support-performance-measurement
+    to: pt:role/support-specialist
+    type: owned_by
+  - from: pt:role/customer-insight-steward
+    to: pt:capability/support-performance-measurement
+    type: relates_to
+    props:
+      role: "Use of satisfaction results as customer signals"
+  - from: pt:capability/support-demand-planning
+    to: pt:role/support-specialist
+    type: owned_by
+  - from: pt:capability/stopped-service-customer-handling
+    to: pt:role/support-specialist
+    type: owned_by
+  - from: pt:role/customer-success-partner
+    to: pt:capability/stopped-service-customer-handling
+    type: relates_to
+    props:
+      role: "Follow-up with the account whose service has stopped"
+  - from: pt:capability/account-health-monitoring
+    to: pt:role/customer-success-partner
+    type: owned_by
+  - from: pt:role/support-specialist
+    to: pt:capability/account-health-monitoring
+    type: relates_to
+    props:
+      role: "Support history of the account as a health signal"
+  - from: pt:capability/renewal-management
+    to: pt:role/customer-success-partner
+    type: owned_by
+  - from: pt:role/account-executive
+    to: pt:capability/renewal-management
+    type: relates_to
+    props:
+      role: "Renewal terms and contract in the contract register"
+  - from: pt:capability/account-expansion
+    to: pt:role/customer-success-partner
+    type: owned_by
+  - from: pt:role/account-executive
+    to: pt:capability/account-expansion
+    type: relates_to
+    props:
+      role: "Terms of the expanded contract"
+  - from: pt:capability/customer-account-reviews
+    to: pt:role/customer-success-partner
+    type: owned_by
+  - from: pt:role/customer-insight-steward
+    to: pt:capability/customer-account-reviews
+    type: relates_to
+    props:
+      role: "Intake of renewal and expansion signals from reviews"
+  - from: pt:capability/customer-experience-design
+    to: pt:role/customer-success-partner
+    type: owned_by
+  - from: pt:role/customer-insight-steward
+    to: pt:capability/customer-experience-design
+    type: relates_to
+    props:
+      role: "Customer needs and signals the design responds to"
+  - from: pt:role/product-designer
+    to: pt:capability/customer-experience-design
+    type: relates_to
+    props:
+      role: "Consistency of the in-product experience with the customer experience"
+  - from: pt:role/onboarding-specialist
+    to: pt:capability/customer-experience-design
+    type: relates_to
+    props:
+      role: "Onboarding part of the designed experience"
+  - from: pt:capability/customer-off-boarding
+    to: pt:role/customer-success-partner
+    type: owned_by
+  - from: pt:role/retirement-coordinator
+    to: pt:capability/customer-off-boarding
+    type: relates_to
+    props:
+      role: "Coordination of off-boarding of every customer on product retirement"
+  - from: pt:role/customer-insight-steward
+    to: pt:capability/customer-off-boarding
+    type: relates_to
+    props:
+      role: "Intake of the reasons customers give for leaving"
+  - from: pt:capability/service-credit-and-refund-decisions
+    to: pt:role/customer-success-partner
+    type: owned_by
+  - from: pt:role/support-specialist
+    to: pt:capability/service-credit-and-refund-decisions
+    type: relates_to
+    props:
+      role: "Case facts behind a credit or refund request"
+  - from: pt:capability/feedback-collection-and-consolidation
+    to: pt:role/customer-insight-steward
+    type: owned_by
+  - from: pt:role/support-specialist
+    to: pt:capability/feedback-collection-and-consolidation
+    type: relates_to
+    props:
+      role: "Questions and complaints from support cases"
+  - from: pt:role/customer-success-partner
+    to: pt:capability/feedback-collection-and-consolidation
+    type: relates_to
+    props:
+      role: "Renewal and expansion signals from accounts"
+  - from: pt:capability/customer-need-synthesis
+    to: pt:role/customer-insight-steward
+    type: owned_by
+  - from: pt:role/roadmap-steward
+    to: pt:capability/customer-need-synthesis
+    type: relates_to
+    props:
+      role: "Intake of synthesized customer needs for the roadmap"
+  - from: pt:capability/customer-discovery-research
+    to: pt:role/customer-insight-steward
+    type: owned_by
+  - from: pt:role/product-designer
+    to: pt:capability/customer-discovery-research
+    type: relates_to
+    props:
+      role: "Use of discovery findings as design input"
+  - from: pt:role/practitioner-researcher
+    to: pt:capability/customer-discovery-research
+    type: relates_to
+    props:
+      role: "Turning of discovery findings into ontology evidence"
+  - from: pt:capability/feedback-loop-closure
+    to: pt:role/customer-insight-steward
+    type: owned_by
+  - from: pt:role/roadmap-steward
+    to: pt:capability/feedback-loop-closure
+    type: relates_to
+    props:
+      role: "Return of roadmap outcomes for reporting back to customers"
+  - from: pt:role/customer-success-partner
+    to: pt:capability/feedback-loop-closure
+    type: relates_to
+    props:
+      role: "Delivery of outcomes to account customers"
+  - from: pt:capability/customer-onboarding
+    to: pt:role/onboarding-specialist
+    type: owned_by
+  - from: pt:role/account-executive
+    to: pt:capability/customer-onboarding
+    type: relates_to
+    props:
+      role: "Handover of newly signed customers and their agreed terms"
+  - from: pt:role/customer-success-partner
+    to: pt:capability/customer-onboarding
+    type: relates_to
+    props:
+      role: "Take-over of the ongoing relationship after onboarding"
+  - from: pt:role/education-content-author
+    to: pt:capability/customer-onboarding
+    type: relates_to
+    props:
+      role: "Onboarding guides and training material"
+  - from: pt:capability/user-guide-and-help-content-authoring
+    to: pt:role/education-content-author
+    type: owned_by
+  - from: pt:role/support-specialist
+    to: pt:capability/user-guide-and-help-content-authoring
+    type: relates_to
+    props:
+      role: "Gaps in help content revealed by support questions"
+  - from: pt:capability/customer-training-delivery
+    to: pt:role/education-content-author
+    type: owned_by
+  - from: pt:role/onboarding-specialist
+    to: pt:capability/customer-training-delivery
+    type: relates_to
+    props:
+      role: "Delivery of training to newly onboarded customers"
+  - from: pt:capability/help-content-currency
+    to: pt:role/education-content-author
+    type: owned_by
+  - from: pt:role/support-specialist
+    to: pt:capability/help-content-currency
+    type: relates_to
+    props:
+      role: "Reports of outdated or missing help content"
+  - from: pt:capability/operating-budget-planning
+    to: pt:role/team-finance-steward
+    type: owned_by
+  - from: pt:role/pricing-steward
+    to: pt:capability/operating-budget-planning
+    type: relates_to
+    props:
+      role: "Expected subscription revenue from prices and plans"
+  - from: pt:role/membership-coordinator
+    to: pt:capability/operating-budget-planning
+    type: relates_to
+    props:
+      role: "Cost of planned hires for the budget"
+  - from: pt:role/team-purchasing-coordinator
+    to: pt:capability/operating-budget-planning
+    type: relates_to
+    props:
+      role: "Planned outside spend for the budget"
+  - from: pt:capability/product-p-l-review
+    to: pt:role/team-finance-steward
+    type: owned_by
+  - from: pt:role/pricing-steward
+    to: pt:capability/product-p-l-review
+    type: relates_to
+    props:
+      role: "Interpretation of subscription revenue lines in the P&L"
+  - from: pt:capability/budget-tracking-and-variance
+    to: pt:role/team-finance-steward
+    type: owned_by
+  - from: pt:role/team-purchasing-coordinator
+    to: pt:capability/budget-tracking-and-variance
+    type: relates_to
+    props:
+      role: "Reports of purchase spend against the budget"
+  - from: pt:role/membership-coordinator
+    to: pt:capability/budget-tracking-and-variance
+    type: relates_to
+    props:
+      role: "Checking of planned hires against the remaining budget"
+  - from: pt:capability/revenue-and-cost-forecasting
+    to: pt:role/team-finance-steward
+    type: owned_by
+  - from: pt:role/pricing-steward
+    to: pt:capability/revenue-and-cost-forecasting
+    type: relates_to
+    props:
+      role: "Prices, plans and subscription expectations for the forecast"
+  - from: pt:role/team-purchasing-coordinator
+    to: pt:capability/revenue-and-cost-forecasting
+    type: relates_to
+    props:
+      role: "Expected cost of outside goods and services"
+  - from: pt:capability/financial-risk-reporting
+    to: pt:role/team-finance-steward
+    type: owned_by
+  - from: pt:role/team-purchasing-coordinator
+    to: pt:capability/financial-risk-reporting
+    type: relates_to
+    props:
+      role: "Financial exposure from the team's vendor commitments"
+  - from: pt:capability/profit-share-allocation
+    to: pt:role/profit-participation-steward
+    type: owned_by
+  - from: pt:role/team-finance-steward
+    to: pt:capability/profit-share-allocation
+    type: relates_to
+    props:
+      role: "Budget and P&L context for the allocation options"
+  - from: pt:role/product-marketer
+    to: pt:capability/profit-share-allocation
+    type: relates_to
+    props:
+      role: "Proposals for the marketing share"
+  - from: pt:capability/bonus-structure-design
+    to: pt:role/profit-participation-steward
+    type: owned_by
+  - from: pt:role/membership-coordinator
+    to: pt:capability/bonus-structure-design
+    type: relates_to
+    props:
+      role: "Membership changes affecting who the bonus structure covers"
+  - from: pt:capability/marketing-fund-allocation
+    to: pt:role/profit-participation-steward
+    type: owned_by
+  - from: pt:role/product-marketer
+    to: pt:capability/marketing-fund-allocation
+    type: relates_to
+    props:
+      role: "Proposals for the use of the marketing fund, for the team to agree"
+  - from: pt:capability/r-d-fund-allocation
+    to: pt:role/profit-participation-steward
+    type: owned_by
+  - from: pt:role/team-finance-steward
+    to: pt:capability/r-d-fund-allocation
+    type: relates_to
+    props:
+      role: "Budget fit of the committed R&D fund"
+  - from: pt:capability/product-purchasing
+    to: pt:role/team-purchasing-coordinator
+    type: owned_by
+  - from: pt:role/team-finance-steward
+    to: pt:capability/product-purchasing
+    type: relates_to
+    props:
+      role: "Confirmation of budget headroom for each purchase"
+  - from: pt:capability/team-vendor-management
+    to: pt:role/team-purchasing-coordinator
+    type: owned_by
+  - from: pt:capability/purchase-submission-for-payment
+    to: pt:role/team-purchasing-coordinator
+    type: owned_by
+  - from: pt:role/team-finance-steward
+    to: pt:capability/purchase-submission-for-payment
+    type: relates_to
+    props:
+      role: "Matching of submitted purchases to the budget lines"
+  - from: pt:capability/outside-service-contracting
+    to: pt:role/team-purchasing-coordinator
+    type: owned_by
+  - from: pt:role/team-finance-steward
+    to: pt:capability/outside-service-contracting
+    type: relates_to
+    props:
+      role: "Budget effect of contract commitments and renewals"
+  - from: pt:capability/team-vendor-exit-planning
+    to: pt:role/team-purchasing-coordinator
+    type: owned_by
+  - from: pt:role/team-finance-steward
+    to: pt:capability/team-vendor-exit-planning
+    type: relates_to
+    props:
+      role: "Cost of a second source or replacement vendor"
+  - from: pt:capability/product-positioning
+    to: pt:role/product-marketer
+    type: owned_by
+  - from: pt:role/business-analyst
+    to: pt:capability/product-positioning
+    type: relates_to
+    props:
+      role: "Customer and segment findings behind the positioning"
+  - from: pt:capability/marketing-materials-production
+    to: pt:role/product-marketer
+    type: owned_by
+  - from: pt:capability/campaign-management
+    to: pt:role/product-marketer
+    type: owned_by
+  - from: pt:role/profit-participation-steward
+    to: pt:capability/campaign-management
+    type: relates_to
+    props:
+      role: "Handover of the committed marketing fund"
+  - from: pt:role/business-analyst
+    to: pt:capability/campaign-management
+    type: relates_to
+    props:
+      role: "Insights on which campaigns work"
+  - from: pt:capability/lead-generation
+    to: pt:role/product-marketer
+    type: owned_by
+  - from: pt:role/account-executive
+    to: pt:capability/lead-generation
+    type: relates_to
+    props:
+      role: "Intake of the leads into sales"
+  - from: pt:capability/marketing-goal-setting
+    to: pt:role/product-marketer
+    type: owned_by
+  - from: pt:role/business-analyst
+    to: pt:capability/marketing-goal-setting
+    type: relates_to
+    props:
+      role: "Baselines and reporting of results against the goals"
+  - from: pt:capability/product-launch-coordination
+    to: pt:role/product-marketer
+    type: owned_by
+  - from: pt:role/account-executive
+    to: pt:capability/product-launch-coordination
+    type: relates_to
+    props:
+      role: "Sales readiness for the release"
+  - from: pt:role/roadmap-steward
+    to: pt:capability/product-launch-coordination
+    type: relates_to
+    props:
+      role: "Content and timing of the release from the roadmap"
+  - from: pt:role/business-analyst
+    to: pt:capability/product-launch-coordination
+    type: relates_to
+    props:
+      role: "Post-launch results for the launch review"
+  - from: pt:capability/product-brand-management
+    to: pt:role/product-marketer
+    type: owned_by
+  - from: pt:capability/market-and-competitor-analysis
+    to: pt:role/business-analyst
+    type: owned_by
+  - from: pt:role/product-marketer
+    to: pt:capability/market-and-competitor-analysis
+    type: relates_to
+    props:
+      role: "Market questions and use of the findings in positioning"
+  - from: pt:role/pricing-steward
+    to: pt:capability/market-and-competitor-analysis
+    type: relates_to
+    props:
+      role: "Use of the findings when setting prices and plans"
+  - from: pt:capability/opportunity-management
+    to: pt:role/account-executive
+    type: owned_by
+  - from: pt:capability/customer-terms-negotiation
+    to: pt:role/account-executive
+    type: owned_by
+  - from: pt:role/pricing-steward
+    to: pt:capability/customer-terms-negotiation
+    type: relates_to
+    props:
+      role: "Plans and prices the terms rest on"
+  - from: pt:capability/contract-signature-routing
+    to: pt:role/account-executive
+    type: owned_by
+  - from: pt:capability/new-account-handover
+    to: pt:role/account-executive
+    type: owned_by
+  - from: pt:role/customer-success-partner
+    to: pt:capability/new-account-handover
+    type: relates_to
+    props:
+      role: "Receipt of the new account and its agreed terms"
+  - from: pt:capability/sales-channel-selection
+    to: pt:role/account-executive
+    type: owned_by
+  - from: pt:role/product-marketer
+    to: pt:capability/sales-channel-selection
+    type: relates_to
+    props:
+      role: "Alignment of marketing channels with the sales channels"
+  - from: pt:role/business-analyst
+    to: pt:capability/sales-channel-selection
+    type: relates_to
+    props:
+      role: "Channel performance findings"
+  - from: pt:capability/sales-target-setting
+    to: pt:role/account-executive
+    type: owned_by
+  - from: pt:role/business-analyst
+    to: pt:capability/sales-target-setting
+    type: relates_to
+    props:
+      role: "Baselines and metric definitions for the targets"
+  - from: pt:role/team-finance-steward
+    to: pt:capability/sales-target-setting
+    type: relates_to
+    props:
+      role: "Intake of the targets into the budget and forecast"
+  - from: pt:capability/customer-contract-register
+    to: pt:role/account-executive
+    type: owned_by
+  - from: pt:role/customer-success-partner
+    to: pt:capability/customer-contract-register
+    type: relates_to
+    props:
+      role: "Renewal and expansion entries in the register"
+  - from: pt:role/retirement-coordinator
+    to: pt:capability/customer-contract-register
+    type: relates_to
+    props:
+      role: "Ending of signed contracts on product retirement"
+  - from: pt:capability/customer-screening-referral
+    to: pt:role/account-executive
+    type: owned_by
+  - from: pt:capability/customer-dispute-referral
+    to: pt:role/account-executive
+    type: owned_by
+  - from: pt:role/customer-success-partner
+    to: pt:capability/customer-dispute-referral
+    type: relates_to
+    props:
+      role: "Account history and continuation of the relationship"
+  - from: pt:capability/price-setting
+    to: pt:role/pricing-steward
+    type: owned_by
+  - from: pt:role/business-analyst
+    to: pt:capability/price-setting
+    type: relates_to
+    props:
+      role: "Market, customer and usage findings for price proposals"
+  - from: pt:capability/plan-and-subscription-design
+    to: pt:role/pricing-steward
+    type: owned_by
+  - from: pt:role/account-executive
+    to: pt:capability/plan-and-subscription-design
+    type: relates_to
+    props:
+      role: "Service levels promised to customers, from the contract register"
+  - from: pt:role/business-analyst
+    to: pt:capability/plan-and-subscription-design
+    type: relates_to
+    props:
+      role: "Usage and customer analysis behind the plan tiers"
+  - from: pt:capability/billing-service-configuration
+    to: pt:role/pricing-steward
+    type: owned_by
+  - from: pt:role/delivery-engineer
+    to: pt:capability/billing-service-configuration
+    type: relates_to
+    props:
+      role: "Configuration of plans and prices in the embedded billing integration"
+  - from: pt:capability/revenue-expectation-forecasting
+    to: pt:role/pricing-steward
+    type: owned_by
+  - from: pt:role/team-finance-steward
+    to: pt:capability/revenue-expectation-forecasting
+    type: relates_to
+    props:
+      role: "Intake of the revenue expectations into the forecast"
+  - from: pt:role/business-analyst
+    to: pt:capability/revenue-expectation-forecasting
+    type: relates_to
+    props:
+      role: "Subscription numbers and trends"
+  - from: pt:capability/subscription-order-handling
+    to: pt:role/pricing-steward
+    type: owned_by
+  - from: pt:role/customer-success-partner
+    to: pt:capability/subscription-order-handling
+    type: relates_to
+    props:
+      role: "Renewal and expansion changes and the ending of subscriptions at off-boarding"
+  - from: pt:role/delivery-engineer
+    to: pt:capability/subscription-order-handling
+    type: relates_to
+    props:
+      role: "Passage of orders through the embedded billing integration"
+  - from: pt:role/retirement-coordinator
+    to: pt:capability/subscription-order-handling
+    type: relates_to
+    props:
+      role: "Ending of subscriptions on product retirement"
+  - from: pt:capability/payment-terms-and-service-suspension
+    to: pt:role/pricing-steward
+    type: owned_by
+  - from: pt:role/delivery-engineer
+    to: pt:capability/payment-terms-and-service-suspension
+    type: relates_to
+    props:
+      role: "Payment method setup in the embedded billing integration"
+  - from: pt:capability/usage-analysis
+    to: pt:role/business-analyst
+    type: owned_by
+  - from: pt:role/roadmap-steward
+    to: pt:capability/usage-analysis
+    type: relates_to
+    props:
+      role: "Intake of usage insights for the roadmap"
+  - from: pt:role/customer-insight-steward
+    to: pt:capability/usage-analysis
+    type: relates_to
+    props:
+      role: "Use of usage findings to support feedback findings"
+  - from: pt:capability/customer-analysis
+    to: pt:role/business-analyst
+    type: owned_by
+  - from: pt:role/customer-insight-steward
+    to: pt:capability/customer-analysis
+    type: relates_to
+    props:
+      role: "Use of customer findings to support feedback findings"
+  - from: pt:capability/commercial-results-reporting
+    to: pt:role/business-analyst
+    type: owned_by
+  - from: pt:role/team-finance-steward
+    to: pt:capability/commercial-results-reporting
+    type: relates_to
+    props:
+      role: "Reading of the results alongside the product P&L"
+  - from: pt:capability/marketing-effectiveness-analysis
+    to: pt:role/business-analyst
+    type: owned_by
+  - from: pt:role/product-marketer
+    to: pt:capability/marketing-effectiveness-analysis
+    type: relates_to
+    props:
+      role: "Campaign data and use of the insights"
+  - from: pt:capability/channel-performance-analysis
+    to: pt:role/business-analyst
+    type: owned_by
+  - from: pt:role/account-executive
+    to: pt:capability/channel-performance-analysis
+    type: relates_to
+    props:
+      role: "Sales channel data and use of the findings"
+  - from: pt:role/product-marketer
+    to: pt:capability/channel-performance-analysis
+    type: relates_to
+    props:
+      role: "Marketing channel data and use of the findings"
+  - from: pt:capability/analytics-data-preparation
+    to: pt:role/business-analyst
+    type: owned_by
+  - from: pt:capability/consensus-decision-making
+    to: pt:role/consensus-facilitator
+    type: owned_by
+  - from: pt:role/work-coordinator
+    to: pt:capability/consensus-decision-making
+    type: relates_to
+    props:
+      role: "Progress and trade-offs brought for the team's decision"
+  - from: pt:role/roadmap-steward
+    to: pt:capability/consensus-decision-making
+    type: relates_to
+    props:
+      role: "Roadmap options presented for consensus"
+  - from: pt:role/team-finance-steward
+    to: pt:capability/consensus-decision-making
+    type: relates_to
+    props:
+      role: "Budget, forecast and variance questions prepared for decision"
+  - from: pt:capability/facilitation-and-mediation-requests
+    to: pt:role/consensus-facilitator
+    type: owned_by
+  - from: pt:role/team-governance-liaison
+    to: pt:capability/facilitation-and-mediation-requests
+    type: relates_to
+    props:
+      role: "Submission of the team's agreed request to Business Support"
+  - from: pt:capability/deadlock-escalation
+    to: pt:role/consensus-facilitator
+    type: owned_by
+  - from: pt:role/team-governance-liaison
+    to: pt:capability/deadlock-escalation
+    type: relates_to
+    props:
+      role: "Submission of the escalation to the Management Team and routing of the resolution back to the team"
+  - from: pt:capability/team-decision-record
+    to: pt:role/consensus-facilitator
+    type: owned_by
+  - from: pt:role/catalog-steward
+    to: pt:capability/team-decision-record
+    type: relates_to
+    props:
+      role: "Record of the team's catalog change decisions"
+  - from: pt:capability/emergency-referral-and-response
+    to: pt:role/team-governance-liaison
+    type: owned_by
+  - from: pt:role/consensus-facilitator
+    to: pt:capability/emergency-referral-and-response
+    type: relates_to
+    props:
+      role: "Recording of the referral and of the binding decisions received"
+  - from: pt:role/work-coordinator
+    to: pt:capability/emergency-referral-and-response
+    type: relates_to
+    props:
+      role: "Fitting of the binding decisions into the team's planned work"
+  - from: pt:capability/conflict-of-interest-handling
+    to: pt:role/consensus-facilitator
+    type: owned_by
+  - from: pt:role/profit-participation-steward
+    to: pt:capability/conflict-of-interest-handling
+    type: relates_to
+    props:
+      role: "Identification of stakes in bonus allocation decisions"
+  - from: pt:role/membership-coordinator
+    to: pt:capability/conflict-of-interest-handling
+    type: relates_to
+    props:
+      role: "Identification of stakes in removal decisions"
+  - from: pt:role/tmlu-steward
+    to: pt:capability/conflict-of-interest-handling
+    type: relates_to
+    props:
+      role: "Identification of stakes in TMLU reviews"
+  - from: pt:capability/member-selection-and-hiring
+    to: pt:role/membership-coordinator
+    type: owned_by
+  - from: pt:role/team-finance-steward
+    to: pt:capability/member-selection-and-hiring
+    type: relates_to
+    props:
+      role: "Check of the planned hire against the team's operating budget"
+  - from: pt:role/consensus-facilitator
+    to: pt:capability/member-selection-and-hiring
+    type: relates_to
+    props:
+      role: "Facilitation of the team's selection decision"
+  - from: pt:capability/technical-team-member-selection
+    to: pt:role/membership-coordinator
+    type: owned_by
+  - from: pt:role/consensus-facilitator
+    to: pt:capability/technical-team-member-selection
+    type: relates_to
+    props:
+      role: "Facilitation of the team's selection decision"
+  - from: pt:capability/member-exchange
+    to: pt:role/membership-coordinator
+    type: owned_by
+  - from: pt:role/tmlu-steward
+    to: pt:capability/member-exchange
+    type: relates_to
+    props:
+      role: "Reallocation of responsibilities affected by the exchange"
+  - from: pt:capability/member-removal-from-team
+    to: pt:role/membership-coordinator
+    type: owned_by
+  - from: pt:role/consensus-facilitator
+    to: pt:capability/member-removal-from-team
+    type: relates_to
+    props:
+      role: "Facilitation and record of the removal decision"
+  - from: pt:role/tmlu-steward
+    to: pt:capability/member-removal-from-team
+    type: relates_to
+    props:
+      role: "Reallocation of the removed member's responsibilities"
+  - from: pt:capability/new-member-onboarding
+    to: pt:role/membership-coordinator
+    type: owned_by
+  - from: pt:role/tmlu-steward
+    to: pt:capability/new-member-onboarding
+    type: relates_to
+    props:
+      role: "Scheduling of the new member's first TMLU negotiation"
+  - from: pt:role/continuity-steward
+    to: pt:capability/new-member-onboarding
+    type: relates_to
+    props:
+      role: "Bringing of successor members up to speed on single-holder responsibilities"
+  - from: pt:capability/member-departure-handling
+    to: pt:role/membership-coordinator
+    type: owned_by
+  - from: pt:role/tmlu-steward
+    to: pt:capability/member-departure-handling
+    type: relates_to
+    props:
+      role: "Reallocation of the departing member's responsibilities"
+  - from: pt:role/continuity-steward
+    to: pt:capability/member-departure-handling
+    type: relates_to
+    props:
+      role: "Assessment of the departure's effect on product continuity"
+  - from: pt:capability/team-rebuild-cooperation
+    to: pt:role/membership-coordinator
+    type: owned_by
+  - from: pt:role/team-governance-liaison
+    to: pt:capability/team-rebuild-cooperation
+    type: relates_to
+    props:
+      role: "Contact point with the Management Team's Product portfolio management"
+  - from: pt:role/tmlu-steward
+    to: pt:capability/team-rebuild-cooperation
+    type: relates_to
+    props:
+      role: "Scheduling of the formed or rebuilt members' TMLU negotiations"
+  - from: pt:role/continuity-steward
+    to: pt:capability/team-rebuild-cooperation
+    type: relates_to
+    props:
+      role: "Continuity needs of the product during the rebuild"
+  - from: pt:capability/responsibility-allocation
+    to: pt:role/tmlu-steward
+    type: owned_by
+  - from: pt:role/continuity-steward
+    to: pt:capability/responsibility-allocation
+    type: relates_to
+    props:
+      role: "Spreading of responsibilities held by one member only"
+  - from: pt:role/work-coordinator
+    to: pt:capability/responsibility-allocation
+    type: relates_to
+    props:
+      role: "Use of who does what in planned work"
+  - from: pt:capability/tmlu-negotiation
+    to: pt:role/tmlu-steward
+    type: owned_by
+  - from: pt:role/profit-participation-steward
+    to: pt:capability/tmlu-negotiation
+    type: relates_to
+    props:
+      role: "Bonus structure the negotiation draws on"
+  - from: pt:role/consensus-facilitator
+    to: pt:capability/tmlu-negotiation
+    type: relates_to
+    props:
+      role: "Facilitation of the team's agreement to each TMLU"
+  - from: pt:capability/tmlu-review
+    to: pt:role/tmlu-steward
+    type: owned_by
+  - from: pt:role/consensus-facilitator
+    to: pt:capability/tmlu-review
+    type: relates_to
+    props:
+      role: "Facilitation of the team's review decisions"
+  - from: pt:capability/tmlu-record-keeping
+    to: pt:role/tmlu-steward
+    type: owned_by
+  - from: pt:capability/long-absence-cover
+    to: pt:role/tmlu-steward
+    type: owned_by
+  - from: pt:role/work-coordinator
+    to: pt:capability/long-absence-cover
+    type: relates_to
+    props:
+      role: "Replanning of work affected by the changed commitments"
+  - from: pt:role/continuity-steward
+    to: pt:capability/long-absence-cover
+    type: relates_to
+    props:
+      role: "Continuity effect of the long absence"
+  - from: pt:capability/work-planning
+    to: pt:role/work-coordinator
+    type: owned_by
+  - from: pt:role/roadmap-steward
+    to: pt:capability/work-planning
+    type: relates_to
+    props:
+      role: "Handoff of agreed roadmap items into planned work"
+  - from: pt:capability/commitment-and-capacity-matching
+    to: pt:role/work-coordinator
+    type: owned_by
+  - from: pt:role/tmlu-steward
+    to: pt:capability/commitment-and-capacity-matching
+    type: relates_to
+    props:
+      role: "Current map of who holds which responsibility"
+  - from: pt:capability/progress-tracking
+    to: pt:role/work-coordinator
+    type: owned_by
+  - from: pt:capability/trade-off-reporting
+    to: pt:role/work-coordinator
+    type: owned_by
+  - from: pt:role/consensus-facilitator
+    to: pt:capability/trade-off-reporting
+    type: relates_to
+    props:
+      role: "Placement of the trade-offs on the team's decision agenda"
+  - from: pt:role/team-finance-steward
+    to: pt:capability/trade-off-reporting
+    type: relates_to
+    props:
+      role: "Budget effect of the trade-offs"
+  - from: pt:capability/mandatory-change-planning
+    to: pt:role/work-coordinator
+    type: owned_by
+  - from: pt:role/team-governance-liaison
+    to: pt:capability/mandatory-change-planning
+    type: relates_to
+    props:
+      role: "Receipt and routing of the mandatory change notice and progress reports back"
+  - from: pt:role/consensus-facilitator
+    to: pt:capability/mandatory-change-planning
+    type: relates_to
+    props:
+      role: "Facilitation of the decision on trade-offs against other planned work"
+  - from: pt:capability/team-process-improvement
+    to: pt:role/work-coordinator
+    type: owned_by
+  - from: pt:role/consensus-facilitator
+    to: pt:capability/team-process-improvement
+    type: relates_to
+    props:
+      role: "Facilitation of the team's agreement on process changes"
+  - from: pt:role/tmlu-steward
+    to: pt:capability/team-process-improvement
+    type: relates_to
+    props:
+      role: "Updating of responsibility allocation altered by process changes"
+  - from: pt:capability/cross-team-improvement-sharing
+    to: pt:role/work-coordinator
+    type: owned_by
+  - from: pt:capability/user-experience-design
+    to: pt:role/product-designer
+    type: owned_by
+  - from: pt:role/product-engineer
+    to: pt:capability/user-experience-design
+    type: relates_to
+    props:
+      role: "Feasibility input on designs before they are built"
+  - from: pt:capability/product-design-system-upkeep
+    to: pt:role/product-designer
+    type: owned_by
+  - from: pt:role/product-engineer
+    to: pt:capability/product-design-system-upkeep
+    type: relates_to
+    props:
+      role: "Implementation of design-system components in the product"
+  - from: pt:capability/usability-testing
+    to: pt:role/product-designer
+    type: owned_by
+  - from: pt:role/product-engineer
+    to: pt:capability/usability-testing
+    type: relates_to
+    props:
+      role: "Prototypes and test builds for usability sessions"
+  - from: pt:capability/accessibility-design
+    to: pt:role/product-designer
+    type: owned_by
+  - from: pt:role/product-engineer
+    to: pt:capability/accessibility-design
+    type: relates_to
+    props:
+      role: "Accessible implementation and automated accessibility checks"
+  - from: pt:capability/feature-implementation
+    to: pt:role/product-engineer
+    type: owned_by
+  - from: pt:role/product-designer
+    to: pt:capability/feature-implementation
+    type: relates_to
+    props:
+      role: "Designs and design review of built features"
+  - from: pt:role/innovation-liaison
+    to: pt:capability/feature-implementation
+    type: relates_to
+    props:
+      role: "Collection of discoveries made while building features"
+  - from: pt:capability/automated-testing
+    to: pt:role/product-engineer
+    type: owned_by
+  - from: pt:role/delivery-engineer
+    to: pt:capability/automated-testing
+    type: relates_to
+    props:
+      role: "Execution of automated tests in the delivery pipelines"
+  - from: pt:capability/architecture-and-framework-selection
+    to: pt:role/product-engineer
+    type: owned_by
+  - from: pt:role/delivery-engineer
+    to: pt:capability/architecture-and-framework-selection
+    type: relates_to
+    props:
+      role: "Deployment and operability considerations for the choice"
+  - from: pt:role/site-reliability-engineer
+    to: pt:capability/architecture-and-framework-selection
+    type: relates_to
+    props:
+      role: "Reliability and observability considerations for the choice"
+  - from: pt:capability/secure-coding
+    to: pt:role/product-engineer
+    type: owned_by
+  - from: pt:role/delivery-engineer
+    to: pt:capability/secure-coding
+    type: relates_to
+    props:
+      role: "Security checks in the delivery pipelines"
+  - from: pt:capability/live-product-maintenance
+    to: pt:role/product-engineer
+    type: owned_by
+  - from: pt:role/delivery-engineer
+    to: pt:capability/live-product-maintenance
+    type: relates_to
+    props:
+      role: "Deployment of fixes, patches and dependency upgrades"
+  - from: pt:role/site-reliability-engineer
+    to: pt:capability/live-product-maintenance
+    type: relates_to
+    props:
+      role: "Defect and vulnerability signals from the running product"
+  - from: pt:capability/shipped-component-inventory
+    to: pt:role/product-engineer
+    type: owned_by
+  - from: pt:role/delivery-engineer
+    to: pt:capability/shipped-component-inventory
+    type: relates_to
+    props:
+      role: "Generation of the component inventory in the build pipeline"
+  - from: pt:capability/product-trade-classification
+    to: pt:role/product-engineer
+    type: owned_by
+  - from: pt:capability/customer-integration-building
+    to: pt:role/product-engineer
+    type: owned_by
+  - from: pt:role/onboarding-specialist
+    to: pt:capability/customer-integration-building
+    type: relates_to
+    props:
+      role: "Statement of the integrations the customer-specific setup needs"
+  - from: pt:role/delivery-engineer
+    to: pt:capability/customer-integration-building
+    type: relates_to
+    props:
+      role: "Customer environment the integrations run in"
+  - from: pt:capability/release-deployment
+    to: pt:role/delivery-engineer
+    type: owned_by
+  - from: pt:role/product-engineer
+    to: pt:capability/release-deployment
+    type: relates_to
+    props:
+      role: "Releases ready for deployment"
+  - from: pt:role/site-reliability-engineer
+    to: pt:capability/release-deployment
+    type: relates_to
+    props:
+      role: "Watch on production health during and after deployment"
+  - from: pt:capability/delivery-pipeline-operation
+    to: pt:role/delivery-engineer
+    type: owned_by
+  - from: pt:role/product-engineer
+    to: pt:capability/delivery-pipeline-operation
+    type: relates_to
+    props:
+      role: "Build and test steps the pipelines run"
+  - from: pt:capability/production-infrastructure-operation
+    to: pt:role/delivery-engineer
+    type: owned_by
+  - from: pt:role/site-reliability-engineer
+    to: pt:capability/production-infrastructure-operation
+    type: relates_to
+    props:
+      role: "Operational signals and reliability requirements for the infrastructure"
+  - from: pt:capability/billing-integration-operation
+    to: pt:role/delivery-engineer
+    type: owned_by
+  - from: pt:role/product-engineer
+    to: pt:capability/billing-integration-operation
+    type: relates_to
+    props:
+      role: "Embedding of the standard billing integration in the product code"
+  - from: pt:capability/release-planning-and-rollback
+    to: pt:role/delivery-engineer
+    type: owned_by
+  - from: pt:role/product-engineer
+    to: pt:capability/release-planning-and-rollback
+    type: relates_to
+    props:
+      role: "Content and risk assessment of each release"
+  - from: pt:role/site-reliability-engineer
+    to: pt:capability/release-planning-and-rollback
+    type: relates_to
+    props:
+      role: "Roll-back readiness and post-release health checks"
+  - from: pt:role/support-specialist
+    to: pt:capability/release-planning-and-rollback
+    type: relates_to
+    props:
+      role: "Receipt of notice of release changes for customer support"
+  - from: pt:capability/capacity-and-cost-planning
+    to: pt:role/delivery-engineer
+    type: owned_by
+  - from: pt:role/site-reliability-engineer
+    to: pt:capability/capacity-and-cost-planning
+    type: relates_to
+    props:
+      role: "Load and reliability measurements for the forecast"
+  - from: pt:capability/backup-and-restore-operation
+    to: pt:role/delivery-engineer
+    type: owned_by
+  - from: pt:role/site-reliability-engineer
+    to: pt:capability/backup-and-restore-operation
+    type: relates_to
+    props:
+      role: "Recovery exercising and lead of recovery in an incident"
+  - from: pt:capability/customer-environment-closure
+    to: pt:role/delivery-engineer
+    type: owned_by
+  - from: pt:role/retirement-coordinator
+    to: pt:capability/customer-environment-closure
+    type: relates_to
+    props:
+      role: "Coordination of data return or deletion when the whole product is switched off"
+  - from: pt:capability/customer-environment-and-data-migration
+    to: pt:role/delivery-engineer
+    type: owned_by
+  - from: pt:role/onboarding-specialist
+    to: pt:capability/customer-environment-and-data-migration
+    type: relates_to
+    props:
+      role: "Coordination of the customer-specific setup and the customer's acceptance"
+  - from: pt:role/product-engineer
+    to: pt:capability/customer-environment-and-data-migration
+    type: relates_to
+    props:
+      role: "Integrations and migration tooling for the setup"
+  - from: pt:capability/reliability-monitoring
+    to: pt:role/site-reliability-engineer
+    type: owned_by
+  - from: pt:role/delivery-engineer
+    to: pt:capability/reliability-monitoring
+    type: relates_to
+    props:
+      role: "Operational signals from production infrastructure"
+  - from: pt:role/product-engineer
+    to: pt:capability/reliability-monitoring
+    type: relates_to
+    props:
+      role: "Instrumentation of the product code"
+  - from: pt:capability/incident-response
+    to: pt:role/incident-coordinator
+    type: owned_by
+  - from: pt:role/site-reliability-engineer
+    to: pt:capability/incident-response
+    type: relates_to
+    props:
+      role: "Technical diagnosis and resolution of the incident"
+  - from: pt:role/support-specialist
+    to: pt:capability/incident-response
+    type: relates_to
+    props:
+      role: "Customer-facing communication during the incident"
+  - from: pt:role/product-engineer
+    to: pt:capability/incident-response
+    type: relates_to
+    props:
+      role: "Code fixes during the incident"
+  - from: pt:capability/post-incident-review
+    to: pt:role/incident-coordinator
+    type: owned_by
+  - from: pt:role/site-reliability-engineer
+    to: pt:capability/post-incident-review
+    type: relates_to
+    props:
+      role: "Technical findings and reliability follow-ups"
+  - from: pt:role/product-engineer
+    to: pt:capability/post-incident-review
+    type: relates_to
+    props:
+      role: "Fixes built from the review's findings"
+  - from: pt:capability/sandbox-environment-provisioning
+    to: pt:role/site-reliability-engineer
+    type: owned_by
+  - from: pt:role/delivery-engineer
+    to: pt:capability/sandbox-environment-provisioning
+    type: relates_to
+    props:
+      role: "Pipelines and infrastructure templates shared with production"
+  - from: pt:capability/recovery-exercising
+    to: pt:role/site-reliability-engineer
+    type: owned_by
+  - from: pt:role/delivery-engineer
+    to: pt:capability/recovery-exercising
+    type: relates_to
+    props:
+      role: "Backups and the restore procedure under test"
+  - from: pt:capability/production-ai-agent-oversight
+    to: pt:role/site-reliability-engineer
+    type: owned_by
+  - from: pt:role/product-engineer
+    to: pt:capability/production-ai-agent-oversight
+    type: relates_to
+    props:
+      role: "Agent action trail and halt controls in the product"
+  - from: pt:role/incident-coordinator
+    to: pt:capability/production-ai-agent-oversight
+    type: relates_to
+    props:
+      role: "Coordination when an agent's wrong action becomes an incident"
+  - from: pt:capability/on-call-and-operating-procedures
+    to: pt:role/site-reliability-engineer
+    type: owned_by
+  - from: pt:role/incident-coordinator
+    to: pt:capability/on-call-and-operating-procedures
+    type: relates_to
+    props:
+      role: "Incident coordination steps in the runbooks"
+  - from: pt:role/delivery-engineer
+    to: pt:capability/on-call-and-operating-procedures
+    type: relates_to
+    props:
+      role: "Runbooks for deployment and infrastructure operations"
+  - from: pt:capability/customer-data-loss-handling
+    to: pt:role/site-reliability-engineer
+    type: owned_by
+  - from: pt:role/delivery-engineer
+    to: pt:capability/customer-data-loss-handling
+    type: relates_to
+    props:
+      role: "Restoration of the data from backup"
+  - from: pt:role/support-specialist
+    to: pt:capability/customer-data-loss-handling
+    type: relates_to
+    props:
+      role: "Updates to affected customers"
+  - from: pt:role/incident-coordinator
+    to: pt:capability/customer-data-loss-handling
+    type: relates_to
+    props:
+      role: "Coordination and reporting of the actions taken"
+  - from: pt:capability/roadmap-prioritization
+    to: pt:role/roadmap-steward
+    type: owned_by
+  - from: pt:role/customer-insight-steward
+    to: pt:capability/roadmap-prioritization
+    type: relates_to
+    props:
+      role: "Evidenced customer needs as input to the prioritization"
+  - from: pt:role/business-analyst
+    to: pt:capability/roadmap-prioritization
+    type: relates_to
+    props:
+      role: "Usage and results analysis behind the prioritization options"
+  - from: pt:role/profit-participation-steward
+    to: pt:capability/roadmap-prioritization
+    type: relates_to
+    props:
+      role: "Handover of the committed R&D fund available to the roadmap"
+  - from: pt:capability/roadmap-item-handoff
+    to: pt:role/roadmap-steward
+    type: owned_by
+  - from: pt:role/work-coordinator
+    to: pt:capability/roadmap-item-handoff
+    type: relates_to
+    props:
+      role: "Translation of handed-off roadmap items into planned work"
+  - from: pt:capability/scope-change-initiation
+    to: pt:role/roadmap-steward
+    type: owned_by
+  - from: pt:role/domain-modeler
+    to: pt:capability/scope-change-initiation
+    type: relates_to
+    props:
+      role: "Modelling input on whether an improvement changes the product's domain boundaries"
+  - from: pt:capability/product-results-reporting
+    to: pt:role/roadmap-steward
+    type: owned_by
+  - from: pt:role/business-analyst
+    to: pt:capability/product-results-reporting
+    type: relates_to
+    props:
+      role: "Product usage and results analysis for the report"
+  - from: pt:capability/improvement-outcome-review
+    to: pt:role/roadmap-steward
+    type: owned_by
+  - from: pt:role/business-analyst
+    to: pt:capability/improvement-outcome-review
+    type: relates_to
+    props:
+      role: "Post-release usage and results analysis"
+  - from: pt:role/customer-insight-steward
+    to: pt:capability/improvement-outcome-review
+    type: relates_to
+    props:
+      role: "Customer feedback on the released change"
+  - from: pt:capability/innovation-capture
+    to: pt:role/innovation-liaison
+    type: owned_by
+  - from: pt:capability/innovation-sharing
+    to: pt:role/innovation-liaison
+    type: owned_by
+  - from: pt:capability/local-innovation-trials
+    to: pt:role/innovation-liaison
+    type: owned_by
+  - from: pt:role/site-reliability-engineer
+    to: pt:capability/local-innovation-trials
+    type: relates_to
+    props:
+      role: "Provision of the non-production sandbox for a trial"
+  - from: pt:role/profit-participation-steward
+    to: pt:capability/local-innovation-trials
+    type: relates_to
+    props:
+      role: "Handover of the committed R&D fund for trials"
+  - from: pt:capability/new-product-idea-referral
+    to: pt:role/innovation-liaison
+    type: owned_by
+  - from: pt:role/venture-proposer
+    to: pt:capability/new-product-idea-referral
+    type: relates_to
+    props:
+      role: "Intake of referred ideas as candidate new product proposals"
+  - from: pt:capability/new-venture-proposal
+    to: pt:role/venture-proposer
+    type: owned_by
+  - from: pt:role/domain-modeler
+    to: pt:capability/new-venture-proposal
+    type: relates_to
+    props:
+      role: "Modelling input to the proposed ontology in the proposal"
+  - from: pt:capability/proposed-ontology-drafting
+    to: pt:role/venture-proposer
+    type: owned_by
+  - from: pt:role/domain-modeler
+    to: pt:capability/proposed-ontology-drafting
+    type: relates_to
+    props:
+      role: "Modelling of the proposed ontology's subdomains and contexts"
+  - from: pt:capability/opportunity-assessment
+    to: pt:role/venture-proposer
+    type: owned_by
+  - from: pt:role/business-analyst
+    to: pt:capability/opportunity-assessment
+    type: relates_to
+    props:
+      role: "Customer and usage analysis for the opportunity case"
+  - from: pt:role/customer-insight-steward
+    to: pt:capability/opportunity-assessment
+    type: relates_to
+    props:
+      role: "Evidenced customer needs beyond the existing product's scope"
+  - from: pt:capability/product-business-model-outline
+    to: pt:role/venture-proposer
+    type: owned_by
+  - from: pt:role/business-analyst
+    to: pt:capability/product-business-model-outline
+    type: relates_to
+    props:
+      role: "Commercial analysis drawn from the existing product"
+  - from: pt:capability/authorized-venture-handover
+    to: pt:role/venture-proposer
+    type: owned_by
+  - from: pt:role/domain-modeler
+    to: pt:capability/authorized-venture-handover
+    type: relates_to
+    props:
+      role: "Handover of the modelled proposed ontology"
+  - from: pt:capability/product-continuity-planning
+    to: pt:role/continuity-steward
+    type: owned_by
+  - from: pt:role/site-reliability-engineer
+    to: pt:capability/product-continuity-planning
+    type: relates_to
+    props:
+      role: "Operational continuity input to the plan"
+  - from: pt:role/team-purchasing-coordinator
+    to: pt:capability/product-continuity-planning
+    type: relates_to
+    props:
+      role: "Continuity of the team's vendor arrangements"
+  - from: pt:capability/product-health-assessment
+    to: pt:role/continuity-steward
+    type: owned_by
+  - from: pt:role/roadmap-steward
+    to: pt:capability/product-health-assessment
+    type: relates_to
+    props:
+      role: "Roadmap and product results as health evidence"
+  - from: pt:role/business-analyst
+    to: pt:capability/product-health-assessment
+    type: relates_to
+    props:
+      role: "Usage and results analysis for the assessment"
+  - from: pt:capability/succession-case-preparation
+    to: pt:role/continuity-steward
+    type: owned_by
+  - from: pt:role/roadmap-steward
+    to: pt:capability/succession-case-preparation
+    type: relates_to
+    props:
+      role: "Product results and roadmap outlook for the case"
+  - from: pt:capability/product-handover
+    to: pt:role/continuity-steward
+    type: owned_by
+  - from: pt:role/site-reliability-engineer
+    to: pt:capability/product-handover
+    type: relates_to
+    props:
+      role: "Operational knowledge and running procedures for the receiving team"
+  - from: pt:role/team-purchasing-coordinator
+    to: pt:capability/product-handover
+    type: relates_to
+    props:
+      role: "Transfer of the team's vendor arrangements"
+  - from: pt:role/domain-modeler
+    to: pt:capability/product-handover
+    type: relates_to
+    props:
+      role: "Handover of the domain model and context map"
+  - from: pt:capability/key-dependency-tracking
+    to: pt:role/continuity-steward
+    type: owned_by
+  - from: pt:role/site-reliability-engineer
+    to: pt:capability/key-dependency-tracking
+    type: relates_to
+    props:
+      role: "Identification of single-holder production access and operational knowledge"
+  - from: pt:capability/product-retirement-execution
+    to: pt:role/retirement-coordinator
+    type: owned_by
+  - from: pt:role/team-purchasing-coordinator
+    to: pt:capability/product-retirement-execution
+    type: relates_to
+    props:
+      role: "Ending of the team's vendor arrangements at switch-off"
+  - from: pt:role/site-reliability-engineer
+    to: pt:capability/product-retirement-execution
+    type: relates_to
+    props:
+      role: "Operational support for data return or deletion and switch-off"
+  - from: pt:capability/strategic-domain-modeling
+    to: pt:role/domain-modeler
+    type: owned_by
+  - from: pt:role/practitioner-researcher
+    to: pt:capability/strategic-domain-modeling
+    type: relates_to
+    props:
+      role: "Practitioner evidence behind the subdomain boundaries"
+  - from: pt:role/catalog-steward
+    to: pt:capability/strategic-domain-modeling
+    type: relates_to
+    props:
+      role: "Intake of the agreed model into the catalog"
+  - from: pt:capability/bounded-context-mapping
+    to: pt:role/domain-modeler
+    type: owned_by
+  - from: pt:role/contract-and-tool-curator
+    to: pt:capability/bounded-context-mapping
+    type: relates_to
+    props:
+      role: "Integration patterns reflected in the cross-domain contracts"
+  - from: pt:role/product-engineer
+    to: pt:capability/bounded-context-mapping
+    type: relates_to
+    props:
+      role: "Feasibility input on context boundaries in the code"
+  - from: pt:capability/shared-model-registration
+    to: pt:role/domain-modeler
+    type: owned_by
+  - from: pt:role/catalog-steward
+    to: pt:capability/shared-model-registration
+    type: relates_to
+    props:
+      role: "Consistency of registered models with the approved catalog"
+  - from: pt:capability/scope-change-modeling
+    to: pt:role/domain-modeler
+    type: owned_by
+  - from: pt:role/venture-proposer
+    to: pt:capability/scope-change-modeling
+    type: relates_to
+    props:
+      role: "Proposed ontology of a new product as a starting model"
+  - from: pt:role/catalog-steward
+    to: pt:capability/scope-change-modeling
+    type: relates_to
+    props:
+      role: "Impact of the reworked model on catalog entries"
+  - from: pt:capability/shared-asset-dependency-tracking
+    to: pt:role/domain-modeler
+    type: owned_by
+  - from: pt:role/contract-and-tool-curator
+    to: pt:capability/shared-asset-dependency-tracking
+    type: relates_to
+    props:
+      role: "Record of generator and validation tooling versions, and MCP catalog regeneration after a change"
+  - from: pt:role/product-engineer
+    to: pt:capability/shared-asset-dependency-tracking
+    type: relates_to
+    props:
+      role: "Code-side effects of a changed or withdrawn shared asset"
+  - from: pt:capability/model-decision-record
+    to: pt:role/domain-modeler
+    type: owned_by
+  - from: pt:role/catalog-steward
+    to: pt:capability/model-decision-record
+    type: relates_to
+    props:
+      role: "Filing of the reasoning alongside the agreed catalog entries"
+  - from: pt:role/continuity-steward
+    to: pt:capability/model-decision-record
+    type: relates_to
+    props:
+      role: "Check of the record for completeness at handover"
+  - from: pt:capability/rag-source-curation
+    to: pt:role/practitioner-researcher
+    type: owned_by
+  - from: pt:role/domain-modeler
+    to: pt:capability/rag-source-curation
+    type: relates_to
+    props:
+      role: "Identification of modeling areas short of evidence"
+  - from: pt:capability/practitioner-interviews-and-observation
+    to: pt:role/practitioner-researcher
+    type: owned_by
+  - from: pt:role/domain-modeler
+    to: pt:capability/practitioner-interviews-and-observation
+    type: relates_to
+    props:
+      role: "Research questions drawn from open modeling choices"
+  - from: pt:capability/research-privacy-safeguards
+    to: pt:role/practitioner-researcher
+    type: owned_by
+  - from: pt:capability/evidence-handoff
+    to: pt:role/practitioner-researcher
+    type: owned_by
+  - from: pt:role/catalog-steward
+    to: pt:capability/evidence-handoff
+    type: relates_to
+    props:
+      role: "Intake of evidence and its provenance for the team's approval"
+  - from: pt:capability/meaning-approval
+    to: pt:role/catalog-steward
+    type: owned_by
+  - from: pt:role/domain-modeler
+    to: pt:capability/meaning-approval
+    type: relates_to
+    props:
+      role: "Agreed model as the source of proposed meaning"
+  - from: pt:role/practitioner-researcher
+    to: pt:capability/meaning-approval
+    type: relates_to
+    props:
+      role: "Evidence behind each proposed entry"
+  - from: pt:capability/catalog-change-control
+    to: pt:role/catalog-steward
+    type: owned_by
+  - from: pt:role/product-engineer
+    to: pt:capability/catalog-change-control
+    type: relates_to
+    props:
+      role: "Behaviour changes held until the catalog update"
+  - from: pt:role/contract-and-tool-curator
+    to: pt:capability/catalog-change-control
+    type: relates_to
+    props:
+      role: "Contract updates that follow the catalog change"
+  - from: pt:capability/change-impact-tracing
+    to: pt:role/catalog-steward
+    type: owned_by
+  - from: pt:role/contract-and-tool-curator
+    to: pt:capability/change-impact-tracing
+    type: relates_to
+    props:
+      role: "Effect on contracts, permissions and MCP tools"
+  - from: pt:role/education-content-author
+    to: pt:capability/change-impact-tracing
+    type: relates_to
+    props:
+      role: "Effect on help content and training"
+  - from: pt:role/product-marketer
+    to: pt:capability/change-impact-tracing
+    type: relates_to
+    props:
+      role: "Effect on positioning and marketing material"
+  - from: pt:capability/approved-knowledge-publishing
+    to: pt:role/catalog-steward
+    type: owned_by
+  - from: pt:role/education-content-author
+    to: pt:capability/approved-knowledge-publishing
+    type: relates_to
+    props:
+      role: "Use of the published language in guides and help content"
+  - from: pt:role/product-marketer
+    to: pt:capability/approved-knowledge-publishing
+    type: relates_to
+    props:
+      role: "Use of the published language in marketing material"
+  - from: pt:capability/rule-correctness-review
+    to: pt:role/catalog-steward
+    type: owned_by
+  - from: pt:role/practitioner-researcher
+    to: pt:capability/rule-correctness-review
+    type: relates_to
+    props:
+      role: "Practitioner evidence and real cases to test the rule against"
+  - from: pt:role/domain-modeler
+    to: pt:capability/rule-correctness-review
+    type: relates_to
+    props:
+      role: "Fit of the rule with the domain model"
+  - from: pt:capability/catalog-error-correction
+    to: pt:role/catalog-steward
+    type: owned_by
+  - from: pt:role/contract-and-tool-curator
+    to: pt:capability/catalog-error-correction
+    type: relates_to
+    props:
+      role: "Regeneration of contracts and MCP tools from the corrected rule"
+  - from: pt:role/education-content-author
+    to: pt:capability/catalog-error-correction
+    type: relates_to
+    props:
+      role: "Correction of help content written from the wrong entry"
+  - from: pt:role/product-engineer
+    to: pt:capability/catalog-error-correction
+    type: relates_to
+    props:
+      role: "Correction of product behaviour built on the wrong entry"
+  - from: pt:capability/catalog-version-history
+    to: pt:role/catalog-steward
+    type: owned_by
+  - from: pt:role/contract-and-tool-curator
+    to: pt:capability/catalog-version-history
+    type: relates_to
+    props:
+      role: "Tie between contract and MCP catalog versions and the catalog version"
+  - from: pt:role/continuity-steward
+    to: pt:capability/catalog-version-history
+    type: relates_to
+    props:
+      role: "Completeness of the history for handover"
+  - from: pt:capability/contract-definition
+    to: pt:role/contract-and-tool-curator
+    type: owned_by
+  - from: pt:role/catalog-steward
+    to: pt:capability/contract-definition
+    type: relates_to
+    props:
+      role: "Approved rules the contracts enforce"
+  - from: pt:role/product-engineer
+    to: pt:capability/contract-definition
+    type: relates_to
+    props:
+      role: "Implementation of the contracts in the product"
+  - from: pt:capability/api-documentation
+    to: pt:role/contract-and-tool-curator
+    type: owned_by
+  - from: pt:role/product-engineer
+    to: pt:capability/api-documentation
+    type: relates_to
+    props:
+      role: "Implementation of the documented API"
+  - from: pt:capability/permissions-catalog-maintenance
+    to: pt:role/contract-and-tool-curator
+    type: owned_by
+  - from: pt:role/product-engineer
+    to: pt:capability/permissions-catalog-maintenance
+    type: relates_to
+    props:
+      role: "Enforcement of the recorded permissions in code"
+  - from: pt:capability/mcp-catalog-generation
+    to: pt:role/contract-and-tool-curator
+    type: owned_by
+  - from: pt:role/product-engineer
+    to: pt:capability/mcp-catalog-generation
+    type: relates_to
+    props:
+      role: "Integration of the generated MCP catalog into the product"
+  - from: pt:capability/agent-tool-exposure
+    to: pt:role/contract-and-tool-curator
+    type: owned_by
+  - from: pt:role/product-engineer
+    to: pt:capability/agent-tool-exposure
+    type: relates_to
+    props:
+      role: "Implementation and enforcement of the permissions behind each tool"
+  - from: pt:role/catalog-steward
+    to: pt:capability/agent-tool-exposure
+    type: relates_to
+    props:
+      role: "Consistency of exposed tools with approved meaning"
