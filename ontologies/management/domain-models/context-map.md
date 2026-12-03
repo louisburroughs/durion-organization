@@ -129,7 +129,8 @@ The Management Team publishes stable services and messages for the other teams. 
 | Product Teams | Standards | Standards | Out to the team |
 | Product Teams | Enterprise risk | Delivery risk | Into the Management Team |
 | Business Support Team | Shared services management | Service agreements | Two-way |
-| Business Support Team | Capital planning | Financial actuals | Into the Management Team |
+| Business Support Team | Capital planning | Financial actuals, and centrally collected cash receipts for cash-flow management | Into the Management Team |
+| Business Support Team | Governance | Delegated limits for outside buying, contract signature and team pricing | Out to the team |
 | Business Support Team | Existing investor relations | Financial statements | Into the Management Team |
 | Business Support Team | Payroll & benefits | Payroll costs by team, for the books | Out to the team |
 | Business Support Team | Talent acquisition | Role and pay frameworks out; people-practice training, candidate screening and recruiting-partner support back. Hiring decisions stay with the Product Teams. | Two-way |

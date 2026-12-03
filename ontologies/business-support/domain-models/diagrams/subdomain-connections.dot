@@ -88,7 +88,6 @@ access management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   MD -> CF [label="unresolved collective issues", color="#2b4c78", fontcolor="#1c2e48"];
   TC -> MD [label="anonymised patterns", color="#2b4c78", fontcolor="#1c2e48", dir=both];
   PT -> TC [label="people-practice coaching", color="#2b4c78", fontcolor="#1c2e48", dir=both];
-  TF -> RM [label="TMLU records (restricted)", color="#2b4c78", fontcolor="#1c2e48"];
   PT -> SS [label="screening guides", color="#2b4c78", fontcolor="#1c2e48"];
   AN -> TA [label="reporting standards", color="#2b4c78", fontcolor="#1c2e48"];
   PT -> MM [label="training approach", color="#2b4c78", fontcolor="#1c2e48", dir=both];

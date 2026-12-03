@@ -104,12 +104,15 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   SR -> TT [label="security policies", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
   AM -> TT [label="access requests", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   SO -> TT [label="platform incident handling", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
+  BC -> TT [label="billing automation platform", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   DG -> TT [label="data catalog, stewardship", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   TC -> TT [label="coaching", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   SC -> MT [label="service agreements", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   TA -> MT [label="financial statements & actuals", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   PE -> MT [label="profit rules ⇄ allocations", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
-  CF -> MT [label="escalated deadlocks", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  CF -> MT [label="escalation: steps already taken", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  SC -> MT [label="limits: outside buying, signature, pricing", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
+  BC -> MT [label="cash receipts for cash flow", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   CS -> MT [label="contracts above delegated limits", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   TA -> MT [label="payroll costs by team", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   MM -> MT [label="marketing methods, training", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];

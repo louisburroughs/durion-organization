@@ -30,7 +30,7 @@ Each Product Team's books and economics, central billing and collection, and the
 
 | Subdomain | Responsibility |
 | --- | --- |
-| Billing, collections & revenue reporting | Automated billing from each team's prices and subscriptions; collecting all revenue centrally; reporting revenue by team. Product Teams own pricing (within limits) and their customer relationships. |
+| Billing, collections & revenue reporting | Automated billing from each team's prices and subscriptions, on a platform the Technical Team builds and runs; collecting all revenue centrally; reporting revenue by team and passing cash receipts to the Management Team, which manages cash flow. Product Teams own pricing (within limits) and their customer relationships. |
 | Team accounting & financial reporting | Per-team books and the consolidated ledger, including payroll costs reported by the Management Team; the period close; and the financial statements and actuals sent to the Management Team |
 | Product economics & profit participation | Product-level P&L with consistent cost allocation; calculating each team's profit participation under rules set by the Management Team |
 | Budgeting & financial advisory | Operating budgets and, in the enablement spirit, finding funding, phasing, pricing or cost alternatives when a plan doesn't fit |
@@ -53,8 +53,8 @@ Helps self-managing teams work without managers.
 | --- | --- |
 | Team & individual coaching | Management coaching for colleagues and teams, helping them build their own sustainable solutions |
 | Mediation & conflict resolution | Resolving disagreements, including the mediation step when a TMLU commitment is not fulfilled |
-| Consensus facilitation & escalation support | Helping teams reach consensus, and preparing a clear escalation to the Management Team when they can't |
-| TMLU facilitation | Supporting teams through identifying needs, negotiating commitments and the quarterly reviews of the Team Member Letter of Understanding |
+| Consensus facilitation & escalation support | Helping teams reach consensus. When an issue escalates, the Management Team talks with Business Support first to learn which earlier steps (direct discussion, renegotiation, mediation) have been taken; it learns the process history, not the content of coaching or mediation. |
+| TMLU facilitation | Supporting teams through identifying needs, negotiating commitments and the quarterly reviews of the Team Member Letter of Understanding. Teams keep their own TMLU records; Business Support does not hold them. |
 
 ### People Enablement
 People decisions stay with the Product Teams and the Management Team. Business Support equips them.
@@ -87,7 +87,7 @@ Company-wide data and security, for every team including the Technical Team.
 | --- | --- |
 | Data governance & stewardship | Business data ownership, data catalog and quality (product ontologies stay with their teams) |
 | Privacy & data protection | Privacy requirements, data protection impact checks and breach notification |
-| Records management & retention | Retention rules and restricted repositories, including the access-controlled TMLU records |
+| Records management & retention | Retention rules and restricted repositories for company records |
 | Security policy & risk | Security policies, standards and security risk assessment |
 | Security operations & incident response | Monitoring and handling security incidents |
 | Identity & access management | Granting, reviewing and revoking access across Durion |
@@ -107,14 +107,18 @@ Company-wide data and security, for every team including the Technical Team.
 | Buying services from outside | Allowed, within limits. |
 | Contract signature | Delegated authority within limits; above the limits, Management Team signature. |
 
-## Open questions
+## Decisions from review
 
-1. **The limits.** Who sets, and where are recorded, the limits for buying services outside, for delegated contract signature and for team pricing? (Likely the Management Team's governance, recorded in the knowledge catalog.)
-2. **Who owns the billing automation?** Finance runs billing and collection; is the billing platform built and run by the Technical Team, a Product Team (Positivity?) or an outside provider?
-3. **Treasury and cash management.** Day-to-day cash, bank accounts and payment runs: Business Support Finance, or the Management Team's capital planning?
-4. **Confidentiality on escalation.** When mediation fails and an issue goes to the Management Team, what may be shared from coaching and mediation?
-5. **TMLU record custody.** This model assumes Business Support's records management holds the access-controlled TMLU repository. Confirm.
-6. **Insurance.** Is buying insurance Procurement's job, or the Management Team's enterprise risk?
+| Question | Decision |
+| --- | --- |
+| Who sets the limits for outside buying, delegated signature and team pricing? | The **Management Team**. Business Support publishes them in the service catalog. |
+| Who builds and runs the billing automation? | The **Technical Team**. Business Support Finance operates billing and collection on it. |
+| Treasury and cash management | The **Management Team** manages cash flow. Finance passes it the centrally collected receipts. |
+| What is shared on escalation? | The Management Team talks with Business Support before mediation to learn which earlier steps have been taken. Only that process history is shared, not the content of coaching or mediation. |
+| Who keeps TMLU records? | **Each team keeps its own.** The Management Team holds the original copy for cases that lead to termination. |
+| Insurance | Part of the **Management Team's enterprise risk**, not Procurement. |
+
+There are no open questions left from review. New ones will be added here as the model is used.
 
 ## Connections and coupling
 

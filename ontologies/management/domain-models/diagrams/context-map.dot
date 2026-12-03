@@ -98,7 +98,8 @@ capacity ⇄ product results", color="#158f83", fontcolor="#0f6b62", penwidth=2.
   SD -> PT [label="standards", color="#158f83", fontcolor="#0f6b62", penwidth=2.2];
   ER -> PT [label="delivery risk", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   SSM -> BST [label="service agreements", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
-  CP -> BST [label="financial actuals", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  CP -> BST [label="financial actuals, cash receipts", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  GV -> BST [label="delegated limits", color="#158f83", fontcolor="#0f6b62", penwidth=2.2];
   PB -> BST [label="payroll costs by team", color="#158f83", fontcolor="#0f6b62", penwidth=2.2];
   TA -> BST [label="role & pay frameworks ⇄
 screening support", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];

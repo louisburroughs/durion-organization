@@ -13,14 +13,14 @@ How the Business Support Team's subdomains depend on each other, which domains a
 
 1. **Product Teams are customers.** Product Teams approximate autonomous enterprises, so Business Support offers published services (an open host service) and adapts to each team. Teams never have to adopt Business Support's internal model to use a service. Business Support is funded by an agreed share of total profits, so services are not charged, and teams may buy a service from outside within limits.
 2. **Enable, don't gate.** Interfaces carry advice, options and services. The only things a team must accept as they are (conformist) are non-negotiable legal, security, privacy and financial constraints, and even those come with an explanation and help to meet them.
-3. **Protect what is confidential.** Coaching, mediation and TMLU content stays behind a confidentiality wall: only anonymised patterns, agreed outcomes or restricted records cross it.
+3. **Protect what is confidential.** Coaching and mediation content stays behind a confidentiality wall. Only anonymised patterns, agreed outcomes, and on escalation the list of steps already taken, cross it. Teams keep their own TMLU records.
 4. **Tight inside, loose between.** Subdomains inside one domain may share a model. Between domains, only agreed messages cross.
 
 ## 1. Subdomain connections
 
 Arrows point from the subdomain that provides something to the one that relies on it.
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Business Support subdomain connections: 32 links between 28 subdomains in eight domains" width="100%"></a>
+<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Business Support subdomain connections: 31 links between 28 subdomains in eight domains" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -42,7 +42,6 @@ Click the diagram to open it full size.
 | Mediation & conflict resolution | Consensus facilitation & escalation support | unresolved collective issues | Collective issues that mediation can't settle need consensus facilitation, then escalation |
 | Team & individual coaching | Mediation & conflict resolution (both ways) | anonymised patterns | Coaching and mediation learn from each other without naming people |
 | People-practice training & materials | Team & individual coaching (both ways) | people-practice coaching | People-practice training and coaching reinforce each other |
-| TMLU facilitation | Records management & retention | TMLU records (restricted) | Individual TMLUs are kept in an access-controlled repository |
 | People-practice training & materials | Candidate screening support | screening guides | Screening follows the same practices teams are trained in |
 | Business analytics methods & training | Team accounting & financial reporting | reporting standards | Teams report the same way, so books and analysis line up |
 | People-practice training & materials | Marketing methods & training (both ways) | training approach | Training is designed the same way across people and marketing practice |
@@ -72,7 +71,7 @@ Click the diagram to open it full size.
 | Service Management | Shared kernel | Service, service level, request, usage |
 | Finance | Shared kernel | One chart of accounts and ledger with a sub-ledger per team; invoice, receipt and revenue by team |
 | Legal | Shared kernel | Obligation, contract, clause, IP asset |
-| Coaching & Mediation | Partnership, behind a confidentiality wall | Engagement and case records stay inside each subdomain; only anonymised patterns are shared |
+| Coaching & Mediation | Partnership, behind a confidentiality wall | Engagement and case notes stay inside each subdomain; only anonymised patterns are shared |
 | People Enablement | Partnership | Hiring practice, screening criteria |
 | Marketing & Analytics Enablement | Partnership | Method, template, reporting standard, training |
 | Procurement & Vendors | Shared kernel | Vendor, purchase order |
@@ -90,7 +89,7 @@ Click the diagram to open it full size.
 | Legal ↔ Procurement & Vendors | Partnership | Vendor contracts are drafted together. |
 | People Enablement → Procurement & Vendors | Customer–supplier | Recruiting partners are sourced like any other vendor. |
 | People Enablement ↔ Coaching & Mediation | Partnership | Training and coaching reinforce each other. |
-| Coaching & Mediation → Data Management & Security | **ACL: confidentiality wall** | Only restricted TMLU records go to records management, under access control. Coaching and mediation content never leaves. |
+| Coaching & Mediation → Product Teams and Management Team | **ACL: confidentiality wall** | Business Support supports the process only. Teams keep their own TMLU records, and on escalation the Management Team learns which steps have been taken, never what was said. |
 | Legal ↔ Data Management & Security | Partnership | Privacy is law turned into practice. |
 | Data Management & Security → other domains | **Open host service, published language** | Security and data policies are published once and used by every domain. |
 | Data Management & Security → Product Teams | **Conformist** | Security and privacy policies are non-negotiable. Business Support explains them and helps teams meet them. |
@@ -166,19 +165,22 @@ Product Teams are Business Support's customers. Every interface is a service the
 | Security policy & risk | security policies | Out to the team |
 | Identity & access management | access requests | Two-way |
 | Security operations & incident response | platform incident handling | Two-way |
+| Billing, collections & revenue reporting | billing automation platform | Two-way |
 | Data governance & stewardship | data catalog, stewardship | Two-way |
 | Team & individual coaching | coaching | Two-way |
 
 ### Management Team
 
-The Management Team sets the rules Business Support applies (profit rules, role and pay frameworks, TMLU procedures, and the limits for pricing, outside buying and delegated signature), runs payroll and benefits, and holds reserved decisions (contracts above delegated limits, IP assignment, escalated deadlocks). It also uses Business Support's marketing and analytics methods to produce its own.
+The Management Team sets the rules Business Support applies (profit rules, role and pay frameworks, TMLU procedures, and the limits for pricing, outside buying and delegated signature), runs payroll and benefits, manages cash flow, keeps original TMLUs for cases that lead to termination, and holds reserved decisions (contracts above delegated limits, IP assignment, escalated deadlocks). It also uses Business Support's marketing and analytics methods to produce its own.
 
 | Subdomain | What flows | Direction |
 | --- | --- | --- |
 | Service catalog & service levels | service agreements | Two-way |
 | Team accounting & financial reporting | financial statements & actuals | Out to the team |
 | Product economics & profit participation | profit rules ⇄ allocations | Two-way |
-| Consensus facilitation & escalation support | escalated deadlocks | Out to the team |
+| Consensus facilitation & escalation support | escalation: steps already taken | Out to the team |
+| Service catalog & service levels | limits: outside buying, signature, pricing | Into Business Support |
+| Billing, collections & revenue reporting | cash receipts for cash flow | Out to the team |
 | Contract support | contracts above delegated limits | Out to the team |
 | Team accounting & financial reporting | payroll costs by team | Into Business Support |
 | Marketing methods & training | marketing methods, training | Out to the team |

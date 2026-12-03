@@ -38,6 +38,16 @@ The last column links each subdomain to the Management Team responsibility it be
 - **Standards goes with shared services, not governance.** The poster pairs them ("Standards & shared services"), and both are services the Management Team provides to every other team. Moving Standards under Strategy & Governance would also make sense if standards are mainly a governance tool.
 - **Strategy and governance are separate subdomains in one domain.** The poster treats them as one responsibility area.
 
+## Responsibilities confirmed in review
+
+| Responsibility | Subdomain |
+| --- | --- |
+| Payroll and benefits administration | Payroll & benefits |
+| Cash flow and treasury | Capital planning |
+| Insurance | Enterprise risk |
+| Setting limits for outside buying, delegated contract signature and team pricing | Governance |
+| Holding original TMLUs for cases that lead to termination (teams keep their own records otherwise) | Governance |
+
 ## Connections and coupling
 
 How the subdomains depend on each other, and where domains must be kept apart with anti-corruption layers, is in [`context-map.md`](context-map.md).
