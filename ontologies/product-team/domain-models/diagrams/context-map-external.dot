@@ -22,8 +22,7 @@ providers", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
   subgraph cluster_DV { label="Product Development"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
     PD [label="Product engineering", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     DO [label="DevOps", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
-    RI [label="Reliability &
-incident response", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    RI [label="SRE", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     SB [label="Product-development
 sandboxes", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }

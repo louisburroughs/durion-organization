@@ -29,14 +29,14 @@ Click the diagram to open it full size.
 | --- | --- | --- | --- |
 | Product-development sandboxes | Product engineering | tested changes | Changes are tried in the team's own sandboxes first |
 | Product engineering | DevOps | releases | The team deploys what it builds |
-| DevOps | Reliability & incident response | operational signals | Running the product shows how reliable it is |
-| Reliability & incident response | Product engineering | fixes | Incidents become fixes |
+| DevOps | SRE | operational signals | Running the product shows how reliable it is |
+| SRE | Product engineering | fixes | Incidents become fixes |
 | Marketing | Sales & customer contracts | leads | Marketing creates demand for sales |
 | Pricing & subscriptions | Sales & customer contracts | plans & prices | Sales sells the plans and prices the team set |
 | Sales & customer contracts | Customer success & accounts | new accounts | A sale starts a customer relationship |
 | Business analytics | Marketing | insights | Analysis shows what works |
 | Business analytics | Product roadmap & improvement | usage insights | Usage shapes the roadmap |
-| Customer support | Reliability & incident response | reported incidents | Support is often first to hear of a problem |
+| Customer support | SRE | reported incidents | Support is often first to hear of a problem |
 | Customer support | Customer feedback & discovery | questions & complaints | Questions reveal gaps |
 | Customer success & accounts | Customer feedback & discovery | renewal & expansion signals | Renewals show what customers value |
 | Customer feedback & discovery | Product roadmap & improvement | feedback & needs | Feedback drives improvement |
@@ -164,7 +164,7 @@ The team is Business Support's customer. Everything here is a service the team r
 | Knowledge acquisition & practitioner research | privacy requirements | Into the Product Team |
 | Marketing | marketing methods, training | Into the Product Team |
 | Business analytics | analytics methods, training | Into the Product Team |
-| Reliability & incident response | incident handling | Two-way |
+| SRE | incident handling | Two-way |
 
 ### Technical Team
 
@@ -186,7 +186,7 @@ The Technical Team runs nothing for the team. It provides practices, tooling, re
 | Product engineering | frameworks, standard billing integration | Into the Product Team |
 | Domain modeling & context mapping | shared model registry; originating team governs | Two-way |
 | DevOps | pipeline tooling, CI checks | Into the Product Team |
-| Reliability & incident response | observability practices & tooling | Into the Product Team |
+| SRE | observability practices & tooling | Into the Product Team |
 | Membership & hiring | members available for selection | Into the Product Team |
 
 ## Editing the diagrams

@@ -13,8 +13,8 @@
 <text text-anchor="middle" x="2961.5" y="-1443.8" font-family="Helvetica,sans-Serif" font-size="34.00" fill="#1c2e48"> </text>
 <g id="clust1" class="cluster">
 <title>cluster_DV</title>
-<path fill="#f4f8fe" stroke="#2b4c78" stroke-width="2" d="M20,-623C20,-623 3785,-623 3785,-623 3791,-623 3797,-629 3797,-635 3797,-635 3797,-780 3797,-780 3797,-786 3791,-792 3785,-792 3785,-792 20,-792 20,-792 14,-792 8,-786 8,-780 8,-780 8,-635 8,-635 8,-629 14,-623 20,-623"/>
-<text text-anchor="middle" x="1902.5" y="-768.8" font-family="Helvetica,sans-Serif" font-size="24.00" fill="#1c2e48">Product Development</text>
+<path fill="#f4f8fe" stroke="#2b4c78" stroke-width="2" d="M20,-623C20,-623 3717,-623 3717,-623 3723,-623 3729,-629 3729,-635 3729,-635 3729,-780 3729,-780 3729,-786 3723,-792 3717,-792 3717,-792 20,-792 20,-792 14,-792 8,-786 8,-780 8,-780 8,-635 8,-635 8,-629 14,-623 20,-623"/>
+<text text-anchor="middle" x="1868.5" y="-768.8" font-family="Helvetica,sans-Serif" font-size="24.00" fill="#1c2e48">Product Development</text>
 </g>
 <g id="clust2" class="cluster">
 <title>cluster_GM</title>
@@ -81,21 +81,20 @@
 <!-- RI -->
 <g id="node3" class="node">
 <title>RI</title>
-<path fill="#ffffff" stroke="#158f83" stroke-width="2" d="M3759,-712C3759,-712 3571,-712 3571,-712 3565,-712 3559,-706 3559,-700 3559,-700 3559,-662 3559,-662 3559,-656 3565,-650 3571,-650 3571,-650 3759,-650 3759,-650 3765,-650 3771,-656 3771,-662 3771,-662 3771,-700 3771,-700 3771,-706 3765,-712 3759,-712"/>
-<text text-anchor="middle" x="3665" y="-687" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Reliability &amp;</text>
-<text text-anchor="middle" x="3665" y="-665" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">incident response</text>
+<path fill="#ffffff" stroke="#158f83" stroke-width="2" d="M3691,-701C3691,-701 3639,-701 3639,-701 3633,-701 3627,-695 3627,-689 3627,-689 3627,-673 3627,-673 3627,-667 3633,-661 3639,-661 3639,-661 3691,-661 3691,-661 3697,-661 3703,-667 3703,-673 3703,-673 3703,-689 3703,-689 3703,-695 3697,-701 3691,-701"/>
+<text text-anchor="middle" x="3665" y="-676" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">SRE</text>
 </g>
 <!-- DO&#45;&gt;RI -->
 <g id="edge3" class="edge">
 <title>DO&#45;&gt;RI</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1371.12,-675.14C1676.57,-675.92 3129.51,-679.64 3549.85,-680.71"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="3549.97,-683.86 3558.98,-680.73 3549.99,-677.56 3549.97,-683.86"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1371.12,-675.14C1696.28,-675.97 3321.72,-680.13 3617.71,-680.88"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="3617.87,-684.03 3626.88,-680.91 3617.89,-677.73 3617.87,-684.03"/>
 <text text-anchor="middle" x="2375.5" y="-682" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">operational signals</text>
 </g>
 <!-- RI&#45;&gt;PD -->
 <g id="edge4" class="edge">
 <title>RI&#45;&gt;PD</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M3558.67,-700.59C3534.24,-704.4 3508.28,-707.87 3484,-710 3335.66,-722.99 3297.91,-715 3149,-715 1079,-715 1079,-715 1079,-715 968.58,-715 940.89,-710.83 831,-700 812.95,-698.22 793.94,-696 775.28,-693.63"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M3626.96,-688.58C3590.71,-695.61 3533.82,-705.64 3484,-710 3335.66,-722.99 3297.91,-715 3149,-715 1079,-715 1079,-715 1079,-715 968.58,-715 940.89,-710.83 831,-700 812.95,-698.22 793.94,-696 775.28,-693.63"/>
 <polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="775.48,-690.48 766.15,-692.45 774.68,-696.73 775.48,-690.48"/>
 <text text-anchor="middle" x="2106.5" y="-720" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">fixes</text>
 </g>
@@ -143,8 +142,8 @@
 <!-- SA&#45;&gt;CS -->
 <g id="edge7" class="edge">
 <title>SA&#45;&gt;CS</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M3770.72,-834.87C3779.83,-831.42 3788.72,-827.48 3797,-823 3963.93,-732.69 3997.01,-686.66 4115,-538 4173.4,-464.42 4221.33,-364.44 4245.34,-309.77"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="4248.28,-310.9 4248.98,-301.39 4242.5,-308.39 4248.28,-310.9"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M3770.65,-834.7C3779.61,-831.29 3788.35,-827.41 3796.5,-823 3963.56,-732.6 3996.85,-686.74 4115,-538 4173.43,-464.44 4221.35,-364.46 4245.35,-309.77"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="4248.29,-310.91 4248.99,-301.4 4242.51,-308.39 4248.29,-310.91"/>
 <text text-anchor="middle" x="3967.5" y="-797" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">new accounts</text>
 </g>
 <!-- PS -->
@@ -210,9 +209,9 @@
 <!-- SU&#45;&gt;RI -->
 <g id="edge10" class="edge">
 <title>SU&#45;&gt;RI</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M3165.39,-301.33C3215.9,-362.67 3376.21,-547.63 3549,-646 3549.6,-646.34 3550.19,-646.67 3550.8,-647.01"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="3549.36,-649.81 3558.8,-651.17 3552.27,-644.23 3549.36,-649.81"/>
-<text text-anchor="middle" x="3402.5" y="-603" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">reported incidents</text>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M3163.82,-301.32C3211.6,-365.21 3368.94,-563.24 3549,-657 3570.13,-668 3595.92,-673.96 3617.72,-677.19"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="3617.45,-680.33 3626.79,-678.41 3618.29,-674.09 3617.45,-680.33"/>
+<text text-anchor="middle" x="3402.5" y="-615" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">reported incidents</text>
 </g>
 <!-- FD -->
 <g id="node11" class="node">

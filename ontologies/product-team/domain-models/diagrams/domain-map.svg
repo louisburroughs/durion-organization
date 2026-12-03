@@ -142,9 +142,8 @@
 <!-- RI -->
 <g id="node4" class="node">
 <title>RI</title>
-<path fill="#ffffff" stroke="#158f83" stroke-width="2" d="M258,-256C258,-256 70,-256 70,-256 64,-256 58,-250 58,-244 58,-244 58,-206 58,-206 58,-200 64,-194 70,-194 70,-194 258,-194 258,-194 264,-194 270,-200 270,-206 270,-206 270,-244 270,-244 270,-250 264,-256 258,-256"/>
-<text text-anchor="middle" x="164" y="-231" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Reliability &amp;</text>
-<text text-anchor="middle" x="164" y="-209" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">incident response</text>
+<path fill="#ffffff" stroke="#158f83" stroke-width="2" d="M190,-245C190,-245 138,-245 138,-245 132,-245 126,-239 126,-233 126,-233 126,-217 126,-217 126,-211 132,-205 138,-205 138,-205 190,-205 190,-205 196,-205 202,-211 202,-217 202,-217 202,-233 202,-233 202,-239 196,-245 190,-245"/>
+<text text-anchor="middle" x="164" y="-220" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">SRE</text>
 </g>
 <!-- DO&#45;&gt;RI -->
 <!-- SB -->
