@@ -1,6 +1,6 @@
-# 7. How to build a product ontology, step by step
+# 8. How to build a product ontology, step by step
 
-Guides 1 to 6 say what a product ontology must contain and who decides. This guide says **how to build one**, in order, whether you start from nothing or from an existing product whose knowledge is spread across documents, code and agent configuration.
+Guides 1 to 7 say what a product ontology must contain and who decides. This guide says **how to build one**, in order, whether you start from nothing or from an existing product whose knowledge is spread across documents, code and agent configuration.
 
 The ontology is written in the **[Open Knowledge Format (OKF) v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)**: a directory of Markdown files with YAML front matter, which people can read without tools and agents can parse without an SDK. Guide 1 already says the catalog is "Markdown / OKF"; this guide applies OKF to the whole ontology and shows how its fields carry the provenance, status, stewardship and approval history that [guide 6](06-quality.md) asks for. Where OKF and a house convention differ, this guide follows OKF and says how the house convention maps to it.
 
