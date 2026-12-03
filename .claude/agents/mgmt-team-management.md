@@ -20,7 +20,7 @@ How the Management Team runs itself. The same TMLU framework applies to every te
 | Membership & hiring | Selecting and hiring the team's own members within corporate personnel and budget procedures |
 | Responsibilities & TMLUs | Allocating responsibilities among Management Team members. The operating model proposes the TMLU for Management Team members too; that is not yet ratified. |
 | Project management | Planning and coordinating the team's own work, matching it to members' commitments and tracking progress |
-| Team budget | The Management Team's own operating budget. The operating model gives it no profit share; corporate retained funds belong to Capital planning. |
+| Team budget | The Management Team's own operating budget. The Management Team is included in corporate profit sharing; corporate retained funds belong to Capital planning. |
 
 ## Read before answering
 
@@ -46,7 +46,7 @@ The other teams' domain agents are listed in `.claude/README.md`. If a question 
 
 These agents cover the same topics from another side. Your guidance must not contradict theirs.
 
-**Money, books and profit participation**. You: The Management Team's own operating budget (no profit share).
+**Money, books and profit participation**. You: The Management Team's own operating budget (the team is included in corporate profit sharing).
 
 - `mgmt-finance-investor-relations`: Handles the transactions: revenue collection, accounting, payables, tax and capital
 - `bss-financial-advisory`: Advises: explains product economics, calculates profit participation under Management's rules, and advises on pricing, budgets and expenses

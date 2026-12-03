@@ -52,7 +52,7 @@ These agents cover the same topics from another side. Your guidance must not con
 
 - `bss-financial-advisory`: Advises: explains product economics, calculates profit participation under Management's rules, and advises on pricing, budgets and expenses
 - `pt-finance`: Decides and spends: the team budget and P&L, how its profit share is allocated, and purchasing
-- `mgmt-team-management`: The Management Team's own operating budget (no profit share)
+- `mgmt-team-management`: The Management Team's own operating budget (the team is included in corporate profit sharing)
 - `bss-team-management`: The Business Support Team's own budget and the allocation of its share of company profits
 - `tech-team-management`: The Technical Team's own budget and the allocation of its share of company profits
 - `mgmt-human-resources`: Runs payroll and benefits, which pay out what teams allocate

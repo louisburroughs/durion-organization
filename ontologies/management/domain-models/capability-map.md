@@ -265,6 +265,6 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 
 | Capability | What it does | Basis | Spans |
 | --- | --- | --- | --- |
-| **Operating budget planning** | Setting the Management Team's own operating budget, which carries no profit share. | map | **Project management**: supplies the planned work to be costed |
+| **Operating budget planning** | Setting the Management Team's own operating budget. | map | **Project management**: supplies the planned work to be costed |
 | **Budget spend tracking** | Following the Management Team's spending against its operating budget and adjusting plans when it drifts. | proposal | **Accounting & financial reporting**: supplies the team's actuals from the books |
 | **Team spending decisions** | Deciding what the Management Team spends its own operating budget on, as distinct from corporate retained funds, which belong to Capital planning. | proposal | **Procurement**: buys for the corporation what the team decides to purchase |

@@ -894,7 +894,7 @@ nodes:
   - id: mgmt:capability/operating-budget-planning
     type: Capability
     label: "Operating budget planning"
-    description: "Setting the Management Team's own operating budget, which carries no profit share."
+    description: "Setting the Management Team's own operating budget."
     props:
       status: candidate
       basis: map
