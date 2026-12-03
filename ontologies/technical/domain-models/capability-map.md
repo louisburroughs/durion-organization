@@ -9,7 +9,7 @@ sources: [tech:model/domain-map]
 
 # Technical Team capability map
 
-A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 153 capabilities, of which 71 are proposals, with 225 links to other subdomains and domains (130 of them in other teams).
+A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 153 capabilities, of which 66 are proposals, with 235 links to other subdomains and domains (140 of them in other teams).
 
 The domain agents proposed these in December 2026 for breadth, not depth. **None is agreed.** A capability belongs to one subdomain and may span others, in this team or another.
 
@@ -152,7 +152,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Agent confirmation and halt controls** | Provides reusable mechanisms that let a Product Team set its agent's autonomy level, require human confirmation before an action and halt the agent. | proposal | **SRE, Product Team**: operates the controls on its own product's agent<br>**Contracts & MCP tool catalog, Product Team**: applies the controls to the tools its agent may call |
 | **Agent action trail tooling** | Provides tooling that records what a product's agent did, with which tool and on which ontology rule, so the Product Team can trace and review its actions. | proposal | **Reliability & observability practices**: supplies the monitoring tooling the trail fits into<br>**Records management & retention, Business Support Team**: sets the retention requirements the trail must allow for<br>**SRE, Product Team**: keeps and reviews the trail for its own product |
 | **Agent tooling fault notification** | Warns the teams that adopted an agent framework, automation tool or model integration when it is found faulty, and supplies the corrected version. | proposal | **Packaging & dissemination**: helps adopting teams take up the corrected version<br>**Product engineering, Product Team**: receives the warning and applies the correction in its product |
-| **Customer off-boarding automation tooling** | Builds the tools that automate the end of a customer subscription, following the process Business Support develops, for each Product Team to run on its own product. | proposal | **Customer Experience (domain), Product Team**: carries out off-boarding for its product and runs the tools (subdomain not yet named) |
+| **Customer off-boarding automation tooling** | Builds the tools that automate the end of a customer subscription, following the process Business Support develops, for each Product Team to run on its own product. | map | **Customer success & accounts, Product Team**: carries out off-boarding for its product and runs the tools<br>**Contract support, Business Support Team**: develops the off-boarding process the tools automate |
 
 ## Architecture & Standards
 
@@ -178,9 +178,9 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 
 | Capability | What it does | Basis | Spans |
 | --- | --- | --- | --- |
-| **Standards proposal drafting** | Drafting architectural and coding standards and submitting them for approval; only approved standards bind teams. | map | **Standards, Management Team**: approves or declines the proposed standards<br>**Reference architectures & patterns**: contributes proven patterns |
+| **Standards proposal drafting** | Drafting architectural and coding standards, and revisions to approved ones, and submitting them for approval; only approved standards bind teams. | map | **Standards, Management Team**: approves or declines the proposed standards<br>**Reference architectures & patterns**: contributes proven patterns |
 | **Security policy incorporation** | Building Business Support's security and privacy policies into the proposed standards. | map | **Security policy & risk, Business Support Team**: sets the security policies the standards apply |
-| **Standards check definition** | Defining what a standard requires in a form that pipeline checks and API documentation tooling can test. | map | **CI/CD practices & pipeline tooling**: implements the standards checks in pipeline tooling<br>**API documentation & contract tooling**: receives the API documentation standards |
+| **Standards check definition** | Defining what a standard requires, including the approved backup and recovery and AI agent requirements, in a form that pipeline checks and API documentation tooling can test. | map | **CI/CD practices & pipeline tooling**: implements the standards checks in pipeline tooling<br>**API documentation & contract tooling**: receives the API documentation standards |
 | **Standards publication and guidance** | Publishing approved standards to teams with help to meet them, and keeping unapproved proposals clearly marked as advice. | proposal | **Product Development (domain), Product Team**: works within the approved standards |
 | **AI agent standards proposal** | Drafting and proposing for approval the requirements for how product AI agents behave, how much autonomy they have and how they are checked. | map | **Standards, Management Team**: approves the proposed AI agent requirements<br>**Automation & agent tooling**: contributes agent framework and tooling knowledge to the requirements<br>**Domain agent methods**: contributes the agent methods the requirements build on<br>**Product engineering, Product Team**: owns and oversees its own product agent within the approved standards |
 | **Backup and recovery requirements proposal** | Drafting and proposing for approval the backup and recovery requirements every product must meet, in a form each Product Team can test against. | map | **Standards, Management Team**: approves the proposed requirements<br>**Enterprise risk, Management Team**: holds the corporation's own continuity plan the requirements sit beside<br>**Reliability & observability practices**: supplies reliability practices that help teams meet the requirements<br>**SRE, Product Team**: meets the approved requirements for its product<br>**DevOps, Product Team**: runs the product's backups and restores |
@@ -201,7 +201,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | Capability | What it does | Basis | Spans |
 | --- | --- | --- | --- |
 | **Build-or-buy evaluation** | Deciding, for a technical component, whether to source it or build it. | map | **Sourcing & purchasing advice, Business Support Team**: gives sourcing and purchasing advice<br>**Reusable frameworks & components**: receives the sourced or built component |
-| **Billing service sourcing** | Sourcing the one standard billing service for every product, most likely a third party so card data and sales-tax handling stay with the provider. | map | **Revenue collection & billing operations, Management Team**: sets the billing requirements and receives the service<br>**Pricing & subscriptions, Product Team**: uses the provider for subscriptions and invoices |
+| **Billing service sourcing** | Sourcing the one standard billing service for every product, most likely a third party so card data and sales-tax handling stay with the provider. | map | **Revenue collection & billing operations, Management Team**: sets the billing requirements and receives the service<br>**Pricing & subscriptions, Product Team**: uses the provider for subscriptions and invoices<br>**Procurement, Management Team**: holds the contract and the relationship with the billing provider |
 | **Vendor and licence assessment** | Assessing technology vendors, open-source components and their licences for technical fit before a component is sourced. | proposal | **Contract support, Business Support Team**: supports the contracts<br>**Vendor management advice, Business Support Team**: gives vendor-management advice |
 | **Shared vendor selection** | Selecting, and when needed reselecting, the vendor for a component every product depends on, and handing the choice over for contracting. | map | **Procurement, Management Team**: holds the contract and relationship, including supplier risk and exit planning<br>**Contract support, Business Support Team**: drafts the vendor contract<br>**Reusable frameworks & components**: provides the integration to the selected vendor's service |
 | **Recommended component watch** | Watching the components the Technical Team has recommended for vulnerabilities, licence changes and end of support, and reviewing the recommendation when one occurs. | proposal | **Security operations & incident response, Business Support Team**: supplies vulnerability and threat advisories<br>**Intellectual property support, Business Support Team**: advises on changed licence terms<br>**Reusable frameworks & components**: warns adopters through the register and advisories |
@@ -234,7 +234,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 
 | Capability | What it does | Basis | Spans |
 | --- | --- | --- | --- |
-| **Reliability practice guidance** | Define and demonstrate reliability practices that Product Teams apply to the products they operate. | map | **SRE, Product Team**: applies the practices to its product |
+| **Reliability practice guidance** | Define and demonstrate reliability practices, including service-level targets and operating procedures (runbooks), that Product Teams apply to the products they operate. | map | **SRE, Product Team**: applies the practices to its product |
 | **Monitoring tooling provision** | Provide monitoring and observability tooling that teams install and operate themselves. | map | **SRE, Product Team**: operates the tooling |
 | **Observability pattern adoption** | Turn the observability patterns in the reference architectures into practices and tooling teams can use. | proposal | **Reference architectures & patterns**: supplies the observability patterns |
 | **Incident practice guidance** | Offer incident handling and post-incident review practices for the reliability incidents Product Teams manage themselves. | proposal | **SRE, Product Team**: handles its product's incidents<br>**Security operations & incident response, Business Support Team**: owns security incident response |
@@ -280,7 +280,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Advancement criteria definition** | Defines and publishes clear criteria and paths by which a member advances. | map | – |
 | **Readiness review** | Judges a member's readiness to advance or transfer against the published criteria, using the growth shown through mentoring. | proposal | **Mentoring & skill growth**: supplies evidence of readiness |
 | **Transfer candidate availability** | Makes members who are ready available for selection by a Product Team or the Business Support Team, which decides the transfer. | map | **Membership & hiring, Product Team**: selects the member<br>**Membership & hiring, Business Support Team**: selects the member |
-| **Advancement and transfer reporting** | Reports advancement and transfer outcomes to the Management Team so the team is seen to be neither second-class nor a holding area. | proposal | **Human Resources (domain), Management Team**: receives advancement and transfer outcomes |
+| **Advancement and transfer reporting** | Reports advancement and transfer outcomes to the Management Team, including members who are ready but have remained unselected for a long time, so the team is seen to be neither second-class nor a holding area. | proposal | **Human Resources (domain), Management Team**: receives advancement and transfer outcomes<br>**Talent retention, Management Team**: uses the outcomes in pay and reward decisions |
 | **Member transfer handover** | Supports a selected member's move out of the Technical Team by handing over, with the member, what the receiving team needs to know about their skills and remaining development needs. | proposal | **Membership & hiring, Product Team**: selects the member and takes them into the team<br>**Membership & hiring, Business Support Team**: selects the member and takes them into the team<br>**Membership & hiring**: adjusts the Technical Team's membership after the move |
 
 ## Team Management
@@ -291,9 +291,9 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | --- | --- | --- | --- |
 | **Consensus decision-making** | Making the Technical Team's own collective decisions by consensus among its members. | map | **Consensus facilitation & escalation support, Business Support Team**: facilitates consensus on request |
 | **Escalation to Management** | Taking issues the team cannot resolve by consensus to the Management Team for resolution. | map | **Governance, Management Team**: receives and resolves escalated issues<br>**Consensus facilitation & escalation support, Business Support Team**: supports the escalation and the steps before it |
-| **Team decision record keeping** | Recording the team's collective decisions so members can find and revisit them. | proposal | – |
-| **Emergency referral and response** | Referring to the Management Team a matter that crosses teams or cannot wait for the team's consensus, and carrying out the binding decisions Management makes in a declared emergency. | proposal | – |
-| **Conduct and conflict-of-interest application** | Applying the code of conduct and the conflict-of-interest rule in the Technical Team's own consensus decisions, including a member declaring an interest and standing aside. | proposal | **Governance, Management Team**: sets the code of conduct and the conflict-of-interest rule<br>**Employment & separation, Management Team**: receives conduct complaints and uses the code in investigations |
+| **Team decision record keeping** | Recording the team's collective decisions so members can find and revisit them. | proposal | **Records management & retention, Business Support Team**: sets the retention rules the records follow |
+| **Emergency referral and response** | Referring to the Management Team a matter that crosses teams or cannot wait for the team's consensus, and carrying out the binding decisions Management makes in a declared emergency. | proposal | **Enterprise risk, Management Team**: declares and coordinates the emergency and makes the binding decisions |
+| **Conduct and conflict-of-interest application** | Applying the code of conduct and the conflict-of-interest rule in the Technical Team's own consensus decisions, including a member declaring an interest and standing aside. | map | **Governance, Management Team**: sets the code of conduct and the conflict-of-interest rule<br>**Employment & separation, Management Team**: receives conduct complaints and uses the code in investigations |
 
 ### Membership & hiring
 
@@ -301,7 +301,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | --- | --- | --- | --- |
 | **Member selection** | Choosing who joins the Technical Team as one of its own members. | map | **Candidate screening support, Business Support Team**: provides preliminary candidate screening |
 | **Hiring within corporate procedures** | Hiring selected members in line with corporate personnel and budget procedures. | map | **Talent acquisition, Management Team**: owns the corporate hiring procedures<br>**Recruiting partner sourcing, Business Support Team**: sources recruiting partners<br>**Team budget & profit-share allocation**: confirms budget for the hire |
-| **Staffing needs planning** | Working out which skills and how many members the team needs, including enough experienced mentors. | proposal | **Talent Development (domain)**: states mentor and capability needs |
+| **Staffing needs planning** | Working out which skills and how many members the team needs, including enough experienced mentors. | proposal | **Talent Development (domain)**: states mentor and capability needs<br>**Talent acquisition, Management Team**: owns people strategy and workforce planning |
 | **Membership change handling** | Adjusting the team's membership when a member is selected by another team or leaves. | proposal | **Advancement & transfer pathways**: supplies transfer outcomes<br>**Employment & separation, Management Team**: handles employment and separation |
 
 ### Responsibilities & TMLUs
@@ -310,26 +310,26 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | --- | --- | --- | --- |
 | **Responsibility allocation** | Allocating the team's responsibilities among its members. | map | **Project management**: receives commitments to plan work against |
 | **TMLU negotiation** | Negotiating each member's Team Member Letter of Understanding with the team. | map | **TMLU facilitation, Business Support Team**: facilitates TMLU conversations on request |
-| **TMLU record keeping** | Keeping the team's own TMLU records current and accessible to the team. | map | **Governance, Management Team**: owns TMLU procedures and termination-case originals |
+| **TMLU record keeping** | Keeping the team's own TMLU records current and accessible to the team. | map | **Governance, Management Team**: owns TMLU procedures and termination-case originals<br>**Records management & retention, Business Support Team**: sets the retention rules the records follow |
 | **TMLU review** | Reviewing each member's TMLU against what was agreed and revising it when responsibilities change. | map | – |
-| **Responsibility cover planning** | Identifying responsibilities, knowledge and tool or sandbox access held by a single Technical Team member and arranging a second member able to cover each. | proposal | **Workplace technology & support, Management Team**: holds break-glass access to critical accounts held by one person or one team<br>**Membership & hiring**: receives cover gaps that need a new member |
+| **Responsibility cover planning** | Identifying responsibilities, knowledge and tool or sandbox access held by a single Technical Team member and arranging a second member able to cover each. | map | **Workplace technology & support, Management Team**: holds break-glass access to critical accounts held by one person or one team<br>**Membership & hiring**: receives cover gaps that need a new member |
 
 ### Project management
 
 | Capability | What it does | Basis | Spans |
 | --- | --- | --- | --- |
-| **Team work planning** | Planning the Technical Team's own work across its experiments, methods and tooling. | map | **Technology research & experiments**: supplies technical priorities and experiment work |
+| **Team work planning** | Planning the Technical Team's own work across its experiments, methods and tooling, including the method and tooling it supplies for a mandatory cross-team change in time for its fixed date. | map | **Technology research & experiments**: supplies technical priorities and experiment work<br>**Shared services management, Management Team**: declares the change mandatory and sets the date the team plans its method and tooling work to |
 | **Commitment matching** | Matching planned work to the commitments members have made in their TMLUs. | map | **Responsibilities & TMLUs**: supplies members' commitments |
 | **Progress tracking** | Tracking the progress of the team's work and making it visible to its members. | map | – |
 | **Work coordination** | Coordinating work across the team's domains so dependencies and hand-offs are met. | map | – |
 | **Team risk reporting** | Identifying the risks to the Technical Team's own work, commitments and budget and reporting them to the Management Team. | proposal | **Enterprise risk, Management Team**: receives the team's delivery and financial risk<br>**Team budget & profit-share allocation**: supplies budget risk |
-| **Team process improvement** | Measuring and improving the Technical Team's own working processes, as each team does for itself. | proposal | **Consensus decisions & escalation**: agrees changes to how the team works |
-| **Cross-team improvement sharing** | Sharing the Technical Team's process improvements with the other teams, and learning from theirs, through kaizen and gemba walks. | proposal | **Project management, Management Team**: the Management Team's own side of the exchange (placement there not decided)<br>**Project management, Business Support Team**: the Business Support Team's own side of the exchange (placement there not decided) |
+| **Team process improvement** | Measuring and improving the Technical Team's own working processes, as each team does for itself. | map | **Consensus decisions & escalation**: agrees changes to how the team works |
+| **Cross-team improvement sharing** | Sharing the Technical Team's process improvements with the other teams, and learning from theirs, through kaizen and gemba walks. | map | **Project management, Management Team**: the Management Team's own side of the exchange (placement there not decided)<br>**Project management, Business Support Team**: the Business Support Team's own side of the exchange (placement there not decided)<br>**Team & individual coaching, Business Support Team**: organizes the kaizen and gemba walks |
 
 ### Team budget & profit-share allocation
 
 | Capability | What it does | Basis | Spans |
 | --- | --- | --- | --- |
 | **Operating budget planning** | Preparing and agreeing the Technical Team's operating budget. | map | **Pricing, budgeting & expense advisory, Business Support Team**: advises on budgets and expenses |
-| **Budget tracking** | Following the team's spending against its operating budget and adjusting plans when needed. | proposal | – |
+| **Budget tracking** | Following the team's spending against its operating budget and adjusting plans when needed. | proposal | **Payables, Management Team**: reports expense and card spend back to the team against its budget |
 | **Profit-share allocation** | Allocating the team's agreed percentage of total company profits among its members. | map | **Product economics & profit participation, Business Support Team**: calculates profit participation under Management's rules<br>**Payroll & benefits, Management Team**: pays out what the team allocates |

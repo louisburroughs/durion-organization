@@ -208,7 +208,7 @@ nodes:
     description: "Classifying the team's own product for trade compliance from its technical characteristics, and keeping the classification current as the product changes."
     props:
       status: candidate
-      basis: proposal
+      basis: map
 
   # Capabilities of DevOps
   - id: pt:capability/release-deployment
@@ -256,30 +256,30 @@ nodes:
   - id: pt:capability/backup-and-restore-operation
     type: Capability
     label: "Backup and restore operation"
-    description: "Backing up the product's production data and configuration and restoring them when needed, to the approved backup and recovery requirements."
+    description: "Backing up the product's production data and configuration and restoring them when needed, including after customer data is lost or corrupted, to the approved backup and recovery requirements."
     props:
       status: candidate
       basis: map
   - id: pt:capability/customer-environment-closure
     type: Capability
     label: "Customer environment closure"
-    description: "Carrying out the production side of the end of a customer subscription: closing the customer's access and returning or deleting its data in the product."
+    description: "Carrying out the production side of customer off-boarding: closing the customer's environment and access and returning or deleting its data in the product."
     props:
       status: candidate
-      basis: proposal
+      basis: map
 
   # Capabilities of SRE
   - id: pt:capability/reliability-monitoring
     type: Capability
     label: "Reliability monitoring"
-    description: "Observing the running product and tracking its reliability against the team's own targets."
+    description: "Observing the running product and tracking its reliability against the team's own targets and the service levels promised to customers."
     props:
       status: candidate
       basis: map
   - id: pt:capability/incident-response
     type: Capability
     label: "Incident response"
-    description: "Detecting, handling and resolving product incidents, working with security operations where security is involved."
+    description: "Detecting, handling and resolving the product's own incidents, working with security operations where security is involved, and passing on for referral an incident that crosses teams or cannot wait for consensus."
     props:
       status: candidate
       basis: map
@@ -321,10 +321,10 @@ nodes:
   - id: pt:capability/customer-data-loss-handling
     type: Capability
     label: "Customer data loss handling"
-    description: "Handling customer data that is lost or corrupted inside the product without a security breach: establishing what was affected, recovering it, and reporting the actions taken to the Management Team."
+    description: "Handling customer data that is lost or corrupted inside the product without a security breach: establishing what was affected, recovering it, and reporting the actions taken to the Management Team's Enterprise risk."
     props:
       status: candidate
-      basis: proposal
+      basis: map
 
   # Capabilities of Marketing
   - id: pt:capability/product-positioning
@@ -395,7 +395,7 @@ nodes:
   - id: pt:capability/customer-terms-negotiation
     type: Capability
     label: "Customer terms negotiation"
-    description: "Agrees commercial terms with a customer on the plans and prices the team has set."
+    description: "Agrees commercial terms with a customer on the plans and prices the team has set, including by answering formal bids and requests for proposals."
     props:
       status: candidate
       basis: map
@@ -433,7 +433,7 @@ nodes:
     description: "Keeps the register of the team's signed customer contracts and what each one obliges the team to do."
     props:
       status: candidate
-      basis: proposal
+      basis: map
   - id: pt:capability/customer-screening-referral
     type: Capability
     label: "Customer screening referral"
@@ -444,7 +444,7 @@ nodes:
   - id: pt:capability/customer-dispute-referral
     type: Capability
     label: "Customer dispute referral"
-    description: "Recognizes when a disagreement with a customer over a contract has become a dispute or claim, passes it to Disputes & claims and supplies the contract and the facts."
+    description: "Recognizes when a disagreement with a customer over a contract has become a dispute or claim, passes it to Disputes & claims and supplies the contract and the facts, leaving card chargebacks to central billing."
     props:
       status: candidate
       basis: proposal
@@ -453,14 +453,14 @@ nodes:
   - id: pt:capability/price-setting
     type: Capability
     label: "Price setting"
-    description: "Sets and revises the product's prices within the Management Team's pricing limits."
+    description: "Sets and revises the product's prices, including promotional prices, within the Management Team's pricing limits, and tells customers about price changes."
     props:
       status: candidate
       basis: map
   - id: pt:capability/plan-and-subscription-design
     type: Capability
     label: "Plan and subscription design"
-    description: "Defines the product's plans and subscription tiers and what each includes."
+    description: "Defines the product's plans and subscription tiers and what each includes, including the service levels and guarantees each plan offers."
     props:
       status: candidate
       basis: map
@@ -481,14 +481,14 @@ nodes:
   - id: pt:capability/subscription-order-handling
     type: Capability
     label: "Subscription order handling"
-    description: "Takes and activates subscription orders and carries out changes to them, including upgrades, downgrades and cancellations."
+    description: "Takes and activates subscription orders and carries out changes to them, including upgrades, downgrades and cancellations, and ends the subscription when a customer is off-boarded."
     props:
       status: candidate
       basis: proposal
   - id: pt:capability/payment-terms-and-service-suspension
     type: Capability
-    label: "Payment terms and service suspension"
-    description: "Sets up each subscription to be paid by card on file or prepayment, and stops and restores the customer's service when payment fails or is made good."
+    label: "Subscription payment terms"
+    description: "Sets up each subscription to be paid by card on file or prepayment, leaving the stopping and resuming of service on non-payment to central billing."
     props:
       status: candidate
       basis: proposal
@@ -555,10 +555,10 @@ nodes:
   - id: pt:capability/incident-intake-and-reporting
     type: Capability
     label: "Incident intake and reporting"
-    description: "Recognizing when customer reports point to a product incident, passing it to SRE and keeping affected customers informed."
+    description: "Recognizing when customer reports point to a product incident, passing it to SRE and keeping affected customers informed, including when their data is lost or corrupted without a security breach and, in a declared emergency, by delivering the Management-approved messages to the team's own customers."
     props:
       status: candidate
-      basis: proposal
+      basis: map
   - id: pt:capability/support-issue-pattern-capture
     type: Capability
     label: "Support issue pattern capture"
@@ -590,7 +590,7 @@ nodes:
   - id: pt:capability/stopped-service-customer-handling
     type: Capability
     label: "Stopped-service customer handling"
-    description: "Answering customers whose service has stopped for non-payment and guiding them through what restores it."
+    description: "Answering customers who ask about service stopped for non-payment, from the status that central billing lets the team see, and pointing them to what restores it, while billing itself stops and resumes the service and notifies the customer."
     props:
       status: candidate
       basis: proposal
@@ -634,10 +634,10 @@ nodes:
   - id: pt:capability/customer-off-boarding
     type: Capability
     label: "Customer off-boarding"
-    description: "Carrying out the end of a customer's subscription with the customer, following the off-boarding process Business Support develops and using the tools the Technical Team builds to automate it."
+    description: "Carrying out the end of a customer's subscription with the customer, following the off-boarding process Business Support's Contract support develops and using the tools the Technical Team's Automation & agent tooling builds to automate it."
     props:
       status: candidate
-      basis: proposal
+      basis: map
 
   # Capabilities of Customer feedback & discovery
   - id: pt:capability/feedback-collection-and-consolidation
@@ -900,10 +900,10 @@ nodes:
   - id: pt:capability/conflict-of-interest-handling
     type: Capability
     label: "Conflict of interest handling"
-    description: "Recognizing when a member has a personal stake in a team decision, such as a removal, a bonus allocation or a TMLU review, and handling it so the decision can still be made and stand."
+    description: "Recognizing when a member has a personal stake in a team decision, such as a removal, a bonus allocation or a TMLU review, and applying the conflict-of-interest rule Governance sets so the decision can still be made and stand."
     props:
       status: candidate
-      basis: proposal
+      basis: map
 
   # Capabilities of Membership & hiring
   - id: pt:capability/member-selection-and-hiring
@@ -951,7 +951,7 @@ nodes:
   - id: pt:capability/team-rebuild-cooperation
     type: Capability
     label: "Team rebuild cooperation"
-    description: "Working with the Management Team when it forms the team's first members or rebuilds a team that has lost most of its people, and taking membership back into the team's own hands afterwards."
+    description: "Working with the Management Team's Product portfolio management when it forms the team's first members or rebuilds a team that has lost most of its people, and taking membership back into the team's own hands afterwards."
     props:
       status: candidate
       basis: proposal
@@ -960,7 +960,7 @@ nodes:
   - id: pt:capability/responsibility-allocation
     type: Capability
     label: "Responsibility allocation"
-    description: "Allocating the team's responsibilities among its members and surfacing gaps and overlaps."
+    description: "Allocating the team's responsibilities among its members and surfacing gaps, overlaps and responsibilities held by one member only."
     props:
       status: candidate
       basis: map
@@ -1028,14 +1028,14 @@ nodes:
     description: "Reviewing how the team plans, coordinates and carries out its own work, and agreeing and following through changes to its own processes."
     props:
       status: candidate
-      basis: proposal
+      basis: map
   - id: pt:capability/cross-team-improvement-sharing
     type: Capability
     label: "Cross-team improvement sharing"
-    description: "Taking part in kaizen and gemba walks with other teams: showing the team's own process improvements and bringing back what other teams have learned."
+    description: "Taking part in the kaizen and gemba walks Business Support organizes with other teams: showing the team's own process improvements and bringing back what other teams have learned."
     props:
       status: candidate
-      basis: proposal
+      basis: map
 
   # Capabilities of Team budget & P&L
   - id: pt:capability/operating-budget-planning
@@ -1055,14 +1055,14 @@ nodes:
   - id: pt:capability/budget-tracking-and-variance
     type: Capability
     label: "Budget tracking and variance"
-    description: "Comparing actual spend and revenue with the budget and flagging variances for the team to decide on."
+    description: "Comparing actual spend and revenue with the budget, including the expense and company-card spend Payables reports back and the cost of service credits and refunds, and flagging variances for the team to decide on."
     props:
       status: candidate
       basis: proposal
   - id: pt:capability/revenue-and-cost-forecasting
     type: Capability
     label: "Revenue and cost forecasting"
-    description: "Projecting the product's revenue and costs for the coming periods from prices, subscriptions and planned spend."
+    description: "Projecting the product's revenue and costs, including the cost of running it in production, for the coming periods from prices, subscriptions and planned spend."
     props:
       status: candidate
       basis: proposal
@@ -1115,7 +1115,7 @@ nodes:
   - id: pt:capability/team-vendor-management
     type: Capability
     label: "Team vendor management"
-    description: "Managing the team's own vendors and outside service providers, including their performance and renewals."
+    description: "Managing the team's own vendors and outside service providers, including their performance, their renewals and who holds the vendor accounts and admin rights."
     props:
       status: candidate
       basis: map
@@ -1240,7 +1240,7 @@ nodes:
   - id: pt:capability/authorized-venture-handover
     type: Capability
     label: "Authorized venture handover"
-    description: "Passing the proposal, the drafted ontology and what the proposing team learned to whoever takes up the venture once the Management Team has authorized it."
+    description: "Passing the proposal, the drafted ontology and what the proposing team learned to whoever takes up the venture once the Management Team has authorized it, including the first members it forms for a new Product Team."
     props:
       status: candidate
       basis: proposal
@@ -1263,24 +1263,24 @@ nodes:
   - id: pt:capability/succession-case-preparation
     type: Capability
     label: "Succession case preparation"
-    description: "Setting out the team's situation and options for the Management Team's decision on splitting the team, recruiting successors or transferring the product."
+    description: "Setting out the team's situation and options for the Management Team's decision on splitting the team, recruiting successors or transferring the product, including telling it when the team can no longer run its product and needs cover or a rebuild."
     props:
       status: candidate
       basis: proposal
   - id: pt:capability/product-handover
     type: Capability
     label: "Product handover"
-    description: "Passing the product and its knowledge to successors or a receiving team once the Management Team has decided on a transfer."
+    description: "Passing the product and its knowledge to successors or a receiving team once the Management Team has decided on a transfer, or to whoever the Management Team arranges as cover when the team cannot run its product."
     props:
       status: candidate
       basis: proposal
   - id: pt:capability/key-dependency-tracking
     type: Capability
     label: "Key dependency tracking"
-    description: "Identifying where the product's operation, knowledge or critical access rests with a single holder, and reducing those dependencies before they threaten support of the product."
+    description: "Managing the team's own key-person dependency: identifying where the product's operation, knowledge or critical access rests with a single holder, and reducing those dependencies before they threaten support of the product."
     props:
       status: candidate
-      basis: proposal
+      basis: map
   - id: pt:capability/product-retirement-execution
     type: Capability
     label: "Product retirement execution"
@@ -1527,7 +1527,7 @@ edges:
     to: mgmt:subdomain/revenue-collection-billing-operations
     type: relates_to
     props:
-      role: "collects revenue from billing data"
+      role: "collects revenue from billing data, and stops and resumes service on non-payment"
   - from: pt:capability/reliability-monitoring
     to: pt:subdomain/sre
     type: part_of
@@ -1554,6 +1554,16 @@ edges:
     type: relates_to
     props:
       role: "reports incidents from customers"
+  - from: pt:capability/incident-response
+    to: pt:subdomain/consensus-decisions-escalation
+    type: relates_to
+    props:
+      role: "refers the incident to the Management Team as an emergency"
+  - from: pt:capability/incident-response
+    to: mgmt:subdomain/enterprise-risk
+    type: relates_to
+    props:
+      role: "declares and coordinates an emergency that crosses teams or cannot wait for consensus"
   - from: pt:capability/post-incident-review
     to: pt:subdomain/sre
     type: part_of
@@ -1757,6 +1767,11 @@ edges:
     type: relates_to
     props:
       role: "receives reported incidents and handles them"
+  - from: pt:capability/incident-intake-and-reporting
+    to: mgmt:subdomain/brand-corporate-communications
+    type: relates_to
+    props:
+      role: "approves the outside messages the team delivers to its own customers in a declared emergency"
   - from: pt:capability/support-issue-pattern-capture
     to: pt:subdomain/customer-support
     type: part_of
@@ -2146,6 +2161,11 @@ edges:
     type: relates_to
     props:
       role: "receives who does what"
+  - from: pt:capability/responsibility-allocation
+    to: pt:subdomain/product-succession-continuity
+    type: relates_to
+    props:
+      role: "receives the responsibilities held by one member only for its key dependency tracking"
   - from: pt:capability/tmlu-negotiation
     to: pt:subdomain/responsibilities-tmlus
     type: part_of
@@ -2256,6 +2276,16 @@ edges:
     type: relates_to
     props:
       role: "sends usage reports on Business Support services"
+  - from: pt:capability/budget-tracking-and-variance
+    to: mgmt:subdomain/payables
+    type: relates_to
+    props:
+      role: "reports expense and company-card spend back against the team's budget"
+  - from: pt:capability/budget-tracking-and-variance
+    to: mgmt:subdomain/revenue-collection-billing-operations
+    type: relates_to
+    props:
+      role: "issues the service credits and refunds whose cost the team tracks"
   - from: pt:capability/revenue-and-cost-forecasting
     to: pt:subdomain/team-budget-pl
     type: part_of
@@ -2274,6 +2304,11 @@ edges:
     type: relates_to
     props:
       role: "advises on the forecast"
+  - from: pt:capability/revenue-and-cost-forecasting
+    to: pt:subdomain/devops
+    type: relates_to
+    props:
+      role: "supplies production and infrastructure cost forecasts"
   - from: pt:capability/profit-share-allocation
     to: pt:subdomain/profit-participation-allocation
     type: part_of
@@ -2347,6 +2382,11 @@ edges:
     type: relates_to
     props:
       role: "gives vendor-management advice"
+  - from: pt:capability/team-vendor-management
+    to: pt:subdomain/product-succession-continuity
+    type: relates_to
+    props:
+      role: "tracks vendor accounts and admin rights held by one member as a key dependency"
   - from: pt:capability/purchase-submission-for-payment
     to: pt:subdomain/purchasing-outside-services
     type: part_of
@@ -2494,7 +2534,7 @@ edges:
     to: mgmt:subdomain/product-portfolio-management
     type: relates_to
     props:
-      role: "receives the case, makes the reserved decision"
+      role: "receives the case, makes the reserved decision, and arranges cover or a rebuild"
   - from: pt:capability/product-handover
     to: pt:subdomain/product-succession-continuity
     type: part_of
@@ -2508,6 +2548,11 @@ edges:
     type: relates_to
     props:
       role: "brings in successor members"
+  - from: pt:capability/product-handover
+    to: mgmt:subdomain/product-portfolio-management
+    type: relates_to
+    props:
+      role: "decides the transfer, or arranges the cover that receives the product"
   - from: pt:capability/live-product-maintenance
     to: pt:subdomain/product-engineering
     type: part_of
@@ -2592,7 +2637,7 @@ edges:
     to: pt:subdomain/sre
     type: relates_to
     props:
-      role: "exercises recovery and leads it in an incident"
+      role: "exercises recovery and leads it in an incident or a customer data loss"
   - from: pt:capability/recovery-exercising
     to: pt:subdomain/sre
     type: part_of
@@ -2775,7 +2820,7 @@ edges:
     to: pt:subdomain/customer-success-accounts
     type: relates_to
     props:
-      role: "starts renewal and expansion changes"
+      role: "starts renewal and expansion changes, and carries out the off-boarding in which the subscription is ended"
   - from: pt:capability/subscription-order-handling
     to: pt:subdomain/devops
     type: relates_to
@@ -2995,6 +3040,11 @@ edges:
     type: relates_to
     props:
       role: "approves outside messages in a declared emergency; the team delivers them to its own customers"
+  - from: pt:capability/emergency-referral-and-response
+    to: mgmt:subdomain/enterprise-risk
+    type: relates_to
+    props:
+      role: "receives the referral, declares and coordinates the emergency and makes the binding decisions"
   - from: pt:capability/conflict-of-interest-handling
     to: pt:subdomain/consensus-decisions-escalation
     type: part_of
@@ -3018,6 +3068,11 @@ edges:
     type: relates_to
     props:
       role: "can facilitate a decision in which members have a stake"
+  - from: pt:capability/conflict-of-interest-handling
+    to: mgmt:subdomain/governance
+    type: relates_to
+    props:
+      role: "sets the conflict-of-interest rule the team applies"
   - from: pt:capability/new-member-onboarding
     to: pt:subdomain/membership-hiring
     type: part_of
@@ -3161,7 +3216,7 @@ edges:
     to: mgmt:subdomain/product-portfolio-management
     type: relates_to
     props:
-      role: "authorizes the venture and names who takes it up"
+      role: "authorizes the venture and forms the first members who take it up"
   - from: pt:capability/authorized-venture-handover
     to: pt:subdomain/domain-modeling-context-mapping
     type: relates_to
@@ -3210,17 +3265,27 @@ edges:
     to: pt:subdomain/customer-success-accounts
     type: relates_to
     props:
-      role: "tells when a customer's subscription ends"
+      role: "carries out the off-boarding and calls for the environment to be closed"
   - from: pt:capability/customer-environment-closure
     to: pt:subdomain/pricing-subscriptions
     type: relates_to
     props:
-      role: "supplies the cancelled subscription"
+      role: "ends the subscription"
   - from: pt:capability/customer-environment-closure
     to: bss:subdomain/records-management-retention
     type: relates_to
     props:
-      role: "sets how long records are kept"
+      role: "supplies the data rules for off-boarding"
+  - from: pt:capability/customer-environment-closure
+    to: bss:subdomain/contract-support
+    type: relates_to
+    props:
+      role: "develops the off-boarding process"
+  - from: pt:capability/customer-environment-closure
+    to: tech:subdomain/automation-agent-tooling
+    type: relates_to
+    props:
+      role: "builds the tools that automate off-boarding"
   - from: pt:capability/customer-data-loss-handling
     to: pt:subdomain/sre
     type: part_of
@@ -3275,6 +3340,11 @@ edges:
     type: relates_to
     props:
       role: "supplies the history of the account and keeps the relationship going"
+  - from: pt:capability/customer-dispute-referral
+    to: mgmt:subdomain/revenue-collection-billing-operations
+    type: relates_to
+    props:
+      role: "handles card chargebacks as routine and hands one to Disputes & claims only if it becomes a legal claim"
   - from: pt:capability/payment-terms-and-service-suspension
     to: pt:subdomain/pricing-subscriptions
     type: part_of
@@ -3282,17 +3352,22 @@ edges:
     to: mgmt:subdomain/revenue-collection-billing-operations
     type: relates_to
     props:
-      role: "collects the payments and reports a failed payment"
+      role: "collects the payments, stops and resumes service on non-payment and tells the customer"
   - from: pt:capability/payment-terms-and-service-suspension
     to: pt:subdomain/devops
     type: relates_to
     props:
-      role: "runs the embedded billing integration that stops and restores service"
+      role: "runs the embedded billing integration"
   - from: pt:capability/payment-terms-and-service-suspension
     to: pt:subdomain/customer-success-accounts
     type: relates_to
     props:
-      role: "is told when an account's service is stopped for non-payment"
+      role: "can see when an account's service is stopped for non-payment"
+  - from: pt:capability/payment-terms-and-service-suspension
+    to: pt:subdomain/customer-support
+    type: relates_to
+    props:
+      role: "sees the status of service stopped or resumed for non-payment"
   - from: pt:capability/stopped-service-customer-handling
     to: pt:subdomain/customer-support
     type: part_of
@@ -3300,7 +3375,7 @@ edges:
     to: mgmt:subdomain/revenue-collection-billing-operations
     type: relates_to
     props:
-      role: "collects payment and supplies the payment status behind a stopped service"
+      role: "stops and resumes service, tells the customer and shows the team the status"
   - from: pt:capability/stopped-service-customer-handling
     to: pt:subdomain/pricing-subscriptions
     type: relates_to
@@ -3339,6 +3414,26 @@ edges:
     type: relates_to
     props:
       role: "stops billing on the ended subscription"
+  - from: pt:capability/customer-off-boarding
+    to: bss:subdomain/contract-support
+    type: relates_to
+    props:
+      role: "develops the off-boarding process the team carries out"
+  - from: pt:capability/customer-off-boarding
+    to: bss:subdomain/records-management-retention
+    type: relates_to
+    props:
+      role: "supplies the data rules for what is returned, kept or deleted"
+  - from: pt:capability/customer-off-boarding
+    to: tech:subdomain/automation-agent-tooling
+    type: relates_to
+    props:
+      role: "builds the tools that automate off-boarding"
+  - from: pt:capability/customer-off-boarding
+    to: pt:subdomain/devops
+    type: relates_to
+    props:
+      role: "closes the customer's environment"
   - from: pt:capability/team-rebuild-cooperation
     to: pt:subdomain/membership-hiring
     type: part_of
@@ -3383,6 +3478,11 @@ edges:
     type: relates_to
     props:
       role: "shares product and technical innovations with the Technical Team; process improvements travel by the walks"
+  - from: pt:capability/cross-team-improvement-sharing
+    to: bss:subdomain/team-individual-coaching
+    type: relates_to
+    props:
+      role: "organizes the kaizen and gemba walks"
   - from: pt:capability/product-retirement-execution
     to: pt:subdomain/product-succession-continuity
     type: part_of
@@ -3395,7 +3495,7 @@ edges:
     to: pt:subdomain/customer-success-accounts
     type: relates_to
     props:
-      role: "gives customers notice through the account relationship"
+      role: "gives customers notice and off-boards each customer through the account relationship"
   - from: pt:capability/product-retirement-execution
     to: pt:subdomain/sales-customer-contracts
     type: relates_to
@@ -3411,3 +3511,8 @@ edges:
     type: relates_to
     props:
       role: "ends the product's plans and subscriptions"
+  - from: pt:capability/product-retirement-execution
+    to: bss:subdomain/records-management-retention
+    type: relates_to
+    props:
+      role: "supplies the data rules for returning or deleting customer data"

@@ -253,7 +253,7 @@ nodes:
   - id: bss:capability/pricing-advice
     type: Capability
     label: "Pricing advice"
-    description: "Advises a team on pricing options within the published pricing limits, leaving the pricing decision to the team."
+    description: "Advises a team on pricing options, including price changes and promotional pricing, within the published pricing limits, leaving the pricing decision to the team."
     props:
       status: candidate
       basis: map
@@ -281,16 +281,16 @@ nodes:
   - id: bss:capability/credit-and-refund-advice
     type: Capability
     label: "Credit and refund advice"
-    description: "Advises a team on the financial effect of the service credits and refunds it is considering or has promised, leaving the decision to the team."
+    description: "Advises a team on the financial effect of the service credits and refunds it is considering or has promised within its delegated limits, leaving the decision to the team."
     props:
       status: candidate
-      basis: proposal
+      basis: map
 
   # Capabilities of Contract support
   - id: bss:capability/contract-drafting
     type: Capability
     label: "Contract drafting"
-    description: "Drafting customer, partner and vendor contracts for a team's deals and purchases."
+    description: "Drafting customer, partner and vendor contracts for a team's deals and purchases, and the contracts with vendors every product depends on that the Management Team's Procurement holds."
     props:
       status: candidate
       basis: map
@@ -362,17 +362,17 @@ nodes:
   - id: bss:capability/outside-counsel-engagement
     type: Capability
     label: "Outside counsel engagement"
-    description: "Obtaining specialist advice from external law firms and translating it into Durion's own terms."
+    description: "Obtaining specialist advice from external law firms and translating it into Durion's own terms, apart from counsel for disputes and litigation, whom the Management Team's Disputes & claims instructs."
     props:
       status: candidate
       basis: proposal
   - id: bss:capability/dispute-case-support
     type: Capability
     label: "Dispute case support"
-    description: "Supporting the Management Team on a dispute or claim it runs, by supplying the legal analysis, contract history and earlier advice the case needs."
+    description: "Supporting the Management Team's Disputes & claims on a dispute or claim it runs, by supplying the legal analysis, contract history and earlier advice the case needs."
     props:
       status: candidate
-      basis: proposal
+      basis: map
   - id: bss:capability/legal-hold-requests
     type: Capability
     label: "Legal hold requests"
@@ -406,7 +406,7 @@ nodes:
   - id: bss:capability/ip-assignment-preparation
     type: Capability
     label: "IP assignment preparation"
-    description: "Preparing IP assignments for Management Team approval."
+    description: "Preparing IP assignments for Management Team approval, including those the sale or spin-off of a product needs."
     props:
       status: candidate
       basis: map
@@ -464,7 +464,7 @@ nodes:
   - id: bss:capability/complaint-route-signposting
     type: Capability
     label: "Complaint route signposting"
-    description: "Tells a colleague or team who raises a conduct or wage concern in coaching where Human Resources receives such complaints, leaving the decision to report with the person."
+    description: "Tells a colleague or team who raises a conduct or wage concern in coaching where such complaints are received (Human Resources, or Governance when the concern is about a Management Team member), leaving the decision to report with the person."
     props:
       status: candidate
       basis: proposal
@@ -508,7 +508,7 @@ nodes:
   - id: bss:capability/mediation-suitability-screening
     type: Capability
     label: "Mediation suitability screening"
-    description: "Checks, before and during a mediation, whether the matter is a disagreement mediation can take or a conduct or wage complaint that belongs to Human Resources, and points the parties to that route without passing on what was said."
+    description: "Checks, before and during a mediation, whether the matter is a disagreement mediation can take or a conduct or wage complaint that belongs to Human Resources (or to Governance when it is about a Management Team member), and points the parties to that route without passing on what was said."
     props:
       status: candidate
       basis: proposal
@@ -569,15 +569,15 @@ nodes:
   # Capabilities of People-practice training & materials
   - id: bss:capability/hiring-and-interviewing-training
     type: Capability
-    label: "Hiring and interviewing training"
-    description: "Trains teams in how to hire and interview, so they can run their own hiring."
+    label: "Hiring and interviewing training and materials"
+    description: "Trains teams in how to hire and interview, and publishes the materials they use, so they can run their own hiring."
     props:
       status: candidate
       basis: map
   - id: bss:capability/onboarding-and-feedback-materials
     type: Capability
-    label: "Onboarding and feedback materials"
-    description: "Publishes materials teams use to onboard new members and to give each other feedback."
+    label: "Onboarding and feedback training and materials"
+    description: "Trains teams in onboarding new members and giving each other feedback, and publishes the materials they use to do both."
     props:
       status: candidate
       basis: map
@@ -667,14 +667,14 @@ nodes:
   - id: bss:capability/marketing-method-library
     type: Capability
     label: "Marketing method library"
-    description: "Publishes and maintains the shared marketing methods that Product Teams and the Management Team use to run their own marketing."
+    description: "Publishes and maintains the shared marketing methods (for example for choosing channels and planning a launch) that Product Teams and the Management Team use to run their own marketing."
     props:
       status: candidate
       basis: map
   - id: bss:capability/marketing-template-provision
     type: Capability
     label: "Marketing template provision"
-    description: "Provides reusable marketing templates (for example plans, briefs and campaign outlines) that teams adapt for their own products."
+    description: "Provides reusable marketing templates (for example plans, briefs, campaign outlines, launch plans and communication calendars) that teams adapt for their own products."
     props:
       status: candidate
       basis: map
@@ -704,14 +704,14 @@ nodes:
   - id: bss:capability/analytics-method-library
     type: Capability
     label: "Analytics method library"
-    description: "Publishes and maintains the shared analytics methods that Product Teams and the Management Team use to produce their own analysis."
+    description: "Publishes and maintains the shared analytics methods (for example for framing questions and hypotheses and for collecting and preparing data) that Product Teams and the Management Team use to produce their own analysis."
     props:
       status: candidate
       basis: map
   - id: bss:capability/reporting-standards-definition
     type: Capability
     label: "Reporting standards definition"
-    description: "Defines the reporting standards and common metric definitions so that teams report the same way and results compare like with like."
+    description: "Defines the reporting standards and common metric definitions (for example for channel performance, support satisfaction and forecast accuracy) so that teams report the same way and results compare like with like."
     props:
       status: candidate
       basis: map
@@ -741,7 +741,7 @@ nodes:
   - id: bss:capability/sourcing-options-advice
     type: Capability
     label: "Sourcing options advice"
-    description: "Helping a Product Team work out what to buy and which sourcing routes are open to it."
+    description: "Helping a Product Team work out what to buy and which sourcing routes are open to it, including a vendor the Management Team's Procurement already holds for every product."
     props:
       status: candidate
       basis: map
@@ -785,7 +785,7 @@ nodes:
   - id: bss:capability/renewal-and-exit-advice
     type: Capability
     label: "Renewal and exit advice"
-    description: "Advice on whether and how to renew, renegotiate or end a vendor relationship."
+    description: "Advice on whether and how to renew, renegotiate or end a vendor relationship when its term or the team's need comes up for decision."
     props:
       status: candidate
       basis: map
@@ -836,7 +836,7 @@ nodes:
   - id: bss:capability/data-loss-recovery-support
     type: Capability
     label: "Data loss recovery support"
-    description: "Helps a Product Team establish what customer data was lost or corrupted inside its product without a security breach, who owns it and what state it should be restored to, and helps prepare the account of actions taken that goes back to the Management Team."
+    description: "Helps a Product Team establish what customer data was lost or corrupted inside its product without a security breach, who owns it and what state it should be restored to, and helps prepare the account of actions taken that goes to the Management Team's Enterprise risk."
     props:
       status: candidate
       basis: proposal
@@ -866,7 +866,7 @@ nodes:
   - id: bss:capability/privacy-request-handling
     type: Capability
     label: "Privacy request handling"
-    description: "Handles requests from individuals about their personal data, and inquiries from data protection authorities."
+    description: "Handles requests from individuals about their personal data, and supplies the facts and records when Compliance leads an inquiry from a data protection authority."
     props:
       status: candidate
       basis: proposal
@@ -910,10 +910,10 @@ nodes:
   - id: bss:capability/subscription-end-data-handling
     type: Capability
     label: "Subscription-end data handling"
-    description: "Develops the data part of the customer off-boarding process: what is returned to the customer, what is kept as a company record and what is deleted, with evidence, when a subscription ends or a product is retired."
+    description: "Supplies the data rules for the customer off-boarding process that Contract support develops: what is returned to the customer, what is kept as a company record and what is deleted, with evidence, when a subscription ends or a product is retired."
     props:
       status: candidate
-      basis: proposal
+      basis: map
   - id: bss:capability/records-production
     type: Capability
     label: "Records production"
@@ -998,10 +998,10 @@ nodes:
   - id: bss:capability/security-incident-escalation
     type: Capability
     label: "Security incident escalation"
-    description: "Recognises when a security incident crosses teams or cannot wait for consensus, hands it to the Management Team to declare and coordinate, and keeps running the security response under that coordination."
+    description: "Recognises when a security incident crosses teams or cannot wait for consensus, hands it to the Management Team's Enterprise risk to declare and coordinate, and keeps running the security response under that coordination."
     props:
       status: candidate
-      basis: proposal
+      basis: map
   - id: bss:capability/out-of-hours-security-response
     type: Capability
     label: "Out-of-hours security response"
@@ -1058,7 +1058,7 @@ nodes:
   - id: bss:capability/escalation-to-management-team
     type: Capability
     label: "Escalation to Management Team"
-    description: "Taking an issue the team cannot resolve by consensus to the Management Team for resolution."
+    description: "Taking an issue the team cannot resolve by consensus to the Management Team for resolution, and referring to it an issue that crosses teams or cannot wait for consensus."
     props:
       status: candidate
       basis: map
@@ -1146,10 +1146,10 @@ nodes:
   - id: bss:capability/responsibility-cover-planning
     type: Capability
     label: "Responsibility cover planning"
-    description: "Identifying the team's responsibilities that only one member can carry and arranging a second member able to cover each."
+    description: "Managing the team's own key-person dependency by identifying the responsibilities that only one member can carry and arranging a second member able to cover each."
     props:
       status: candidate
-      basis: proposal
+      basis: map
 
   # Capabilities of Project management
   - id: bss:capability/team-work-planning
@@ -1193,14 +1193,14 @@ nodes:
     description: "Measuring and improving the Business Support Team's own working processes, with the team itself deciding and carrying out the changes."
     props:
       status: candidate
-      basis: proposal
+      basis: map
   - id: bss:capability/cross-team-improvement-sharing
     type: Capability
     label: "Cross-team improvement sharing"
     description: "Taking part in kaizen and gemba walks with the other teams, showing the Business Support Team's own process improvements and bringing back those of other teams."
     props:
       status: candidate
-      basis: proposal
+      basis: map
 
   # Capabilities of Team budget & profit-share allocation
   - id: bss:capability/operating-budget-management
@@ -1576,6 +1576,11 @@ edges:
     type: relates_to
     props:
       role: "supplies the regulatory terms contracts carry"
+  - from: bss:capability/contract-drafting
+    to: mgmt:subdomain/procurement
+    type: relates_to
+    props:
+      role: "holds the contract and the relationship with a vendor every product depends on; Legal drafts it"
   - from: bss:capability/contract-negotiation-support
     to: bss:subdomain/contract-support
     type: part_of
@@ -1601,7 +1606,7 @@ edges:
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "assumed home of Management Team signature above the limits; the maps name only \"the Management Team\""
+      role: "keeps the list of who may sign for the corporation; the maps name only \"the Management Team\" as the signer above the limits"
   - from: bss:capability/contract-template-maintenance
     to: bss:subdomain/contract-support
     type: part_of
@@ -1642,6 +1647,11 @@ edges:
     type: relates_to
     props:
       role: "uses the same law firms for specialist drafting"
+  - from: bss:capability/outside-counsel-engagement
+    to: mgmt:subdomain/disputes-claims
+    type: relates_to
+    props:
+      role: "instructs outside counsel on disputes and litigation"
   - from: bss:capability/ip-recording
     to: bss:subdomain/intellectual-property-support
     type: part_of
@@ -1657,7 +1667,7 @@ edges:
     to: mgmt:subdomain/product-portfolio-management
     type: relates_to
     props:
-      role: "approves IP assignments"
+      role: "approves IP assignments and decides the sale or spin-off of a product"
   - from: bss:capability/ip-assignment-preparation
     to: bss:subdomain/contract-support
     type: relates_to
@@ -1678,7 +1688,12 @@ edges:
     to: tech:subdomain/component-sourcing-build-or-buy
     type: relates_to
     props:
-      role: "decides build or buy for technical components"
+      role: "decides build or buy for technical components and keeps the register of recommended components and who adopted them"
+  - from: bss:capability/open-source-licence-advice
+    to: pt:subdomain/product-engineering
+    type: relates_to
+    props:
+      role: "records the components its product ships and asks for licence advice on them"
   - from: bss:capability/individual-management-coaching
     to: bss:subdomain/team-individual-coaching
     type: part_of
@@ -1697,6 +1712,11 @@ edges:
       role: "receives coaching on self-management"
   - from: bss:capability/team-coaching
     to: tech:domain/team-management
+    type: relates_to
+    props:
+      role: "receives coaching on self-management"
+  - from: bss:capability/team-coaching
+    to: bss:domain/team-management
     type: relates_to
     props:
       role: "receives coaching on self-management"
@@ -1756,6 +1776,16 @@ edges:
     type: relates_to
     props:
       role: "makes the decision being facilitated"
+  - from: bss:capability/consensus-facilitation
+    to: bss:subdomain/consensus-decisions-escalation
+    type: relates_to
+    props:
+      role: "makes the decision being facilitated"
+  - from: bss:capability/consensus-facilitation
+    to: mgmt:subdomain/consensus-decisions-escalation
+    type: relates_to
+    props:
+      role: "makes the decision being facilitated"
   - from: bss:capability/escalation-process-history
     to: bss:subdomain/consensus-facilitation-escalation-support
     type: part_of
@@ -1795,6 +1825,11 @@ edges:
       role: "negotiates and records the commitments"
   - from: bss:capability/tmlu-commitment-negotiation-support
     to: tech:subdomain/responsibilities-tmlus
+    type: relates_to
+    props:
+      role: "negotiates and records the commitments"
+  - from: bss:capability/tmlu-commitment-negotiation-support
+    to: bss:subdomain/responsibilities-tmlus
     type: relates_to
     props:
       role: "negotiates and records the commitments"
@@ -2029,6 +2064,11 @@ edges:
     type: relates_to
     props:
       role: "supplies partner requirements; sourced with the same advice"
+  - from: bss:capability/sourcing-options-advice
+    to: mgmt:subdomain/procurement
+    type: relates_to
+    props:
+      role: "holds the contracts with vendors every product depends on, which the advice points a team to"
   - from: bss:capability/quote-comparison
     to: bss:subdomain/sourcing-purchasing
     type: part_of
@@ -2081,6 +2121,11 @@ edges:
     type: relates_to
     props:
       role: "receives the guidance; chooses the vendor"
+  - from: bss:capability/vendor-selection-guidance
+    to: mgmt:subdomain/compliance
+    type: relates_to
+    props:
+      role: "owns the sanctions and export screening of the parties Durion deals with, vendors included"
   - from: bss:capability/vendor-performance-review-guidance
     to: bss:subdomain/vendor-management
     type: part_of
@@ -2191,9 +2236,19 @@ edges:
     type: relates_to
     props:
       role: "receives privacy obligations"
+  - from: bss:capability/breach-notification
+    to: mgmt:subdomain/brand-corporate-communications
+    type: relates_to
+    props:
+      role: "coordinates and approves outside messages when the breach is part of a declared emergency"
   - from: bss:capability/privacy-request-handling
     to: bss:subdomain/privacy-data-protection
     type: part_of
+  - from: bss:capability/privacy-request-handling
+    to: mgmt:subdomain/compliance
+    type: relates_to
+    props:
+      role: "leads an authority's inquiry and is the single point of contact"
   - from: bss:capability/retention-schedule-management
     to: bss:subdomain/records-management-retention
     type: part_of
@@ -2202,6 +2257,11 @@ edges:
     type: relates_to
     props:
       role: "supplies retention rules for personal data"
+  - from: bss:capability/retention-schedule-management
+    to: mgmt:subdomain/governance
+    type: relates_to
+    props:
+      role: "keeps the corporation's own records under the schedule"
   - from: bss:capability/restricted-repository-management
     to: bss:subdomain/records-management-retention
     type: part_of
@@ -2221,6 +2281,16 @@ edges:
     type: relates_to
     props:
       role: "requests and lifts holds"
+  - from: bss:capability/legal-hold-handling
+    to: mgmt:subdomain/disputes-claims
+    type: relates_to
+    props:
+      role: "has the records a dispute or claim needs preserved"
+  - from: bss:capability/legal-hold-handling
+    to: mgmt:subdomain/compliance
+    type: relates_to
+    props:
+      role: "has the records a government inquiry or audit needs preserved"
   - from: bss:capability/security-policy-and-standards
     to: bss:subdomain/security-policy-risk
     type: part_of
@@ -2244,6 +2314,11 @@ edges:
     type: relates_to
     props:
       role: "receives security policies"
+  - from: bss:capability/security-policy-and-standards
+    to: mgmt:subdomain/workplace-technology-support
+    type: relates_to
+    props:
+      role: "works within the security policies, including when removing company data from equipment it disposes of"
   - from: bss:capability/security-risk-assessment
     to: bss:subdomain/security-policy-risk
     type: part_of
@@ -2260,6 +2335,11 @@ edges:
     type: relates_to
     props:
       role: "applies the requirements in vendor advice"
+  - from: bss:capability/vendor-security-requirements
+    to: mgmt:subdomain/procurement
+    type: relates_to
+    props:
+      role: "applies the requirements to the corporation's own vendors and to vendors every product depends on"
   - from: bss:capability/security-awareness-guidance
     to: bss:subdomain/security-policy-risk
     type: part_of
@@ -2295,6 +2375,16 @@ edges:
   - from: bss:capability/vulnerability-tracking
     to: bss:subdomain/security-operations-incident-response
     type: part_of
+  - from: bss:capability/vulnerability-tracking
+    to: pt:subdomain/product-engineering
+    type: relates_to
+    props:
+      role: "keeps the record of the components its product ships, which tracking uses to find affected products"
+  - from: bss:capability/vulnerability-tracking
+    to: tech:subdomain/reusable-frameworks-components
+    type: relates_to
+    props:
+      role: "keeps the register of recommended components and who adopted them"
   - from: bss:capability/access-provisioning
     to: bss:subdomain/identity-access-management
     type: part_of
@@ -2330,6 +2420,11 @@ edges:
     type: relates_to
     props:
       role: "facilitates consensus when asked"
+  - from: bss:capability/consensus-decision-making
+    to: mgmt:subdomain/governance
+    type: relates_to
+    props:
+      role: "sets the code of conduct and the conflict-of-interest rule the team applies"
   - from: bss:capability/escalation-to-management-team
     to: bss:subdomain/consensus-decisions-escalation
     type: part_of
@@ -2343,9 +2438,19 @@ edges:
     type: relates_to
     props:
       role: "reports which earlier steps were taken"
+  - from: bss:capability/escalation-to-management-team
+    to: mgmt:subdomain/enterprise-risk
+    type: relates_to
+    props:
+      role: "declares and coordinates an emergency that crosses teams or cannot wait for consensus"
   - from: bss:capability/team-decision-log
     to: bss:subdomain/consensus-decisions-escalation
     type: part_of
+  - from: bss:capability/team-decision-log
+    to: bss:subdomain/records-management-retention
+    type: relates_to
+    props:
+      role: "sets the retention rules the decision record follows"
   - from: bss:capability/member-selection
     to: bss:subdomain/membership-hiring
     type: part_of
@@ -2380,6 +2485,11 @@ edges:
     type: relates_to
     props:
       role: "shows where work exceeds commitments"
+  - from: bss:capability/staffing-needs-identification
+    to: mgmt:subdomain/talent-acquisition
+    type: relates_to
+    props:
+      role: "owns people strategy and workforce planning for the company"
   - from: bss:capability/new-member-onboarding
     to: bss:subdomain/membership-hiring
     type: part_of
@@ -2420,6 +2530,11 @@ edges:
     type: relates_to
     props:
       role: "holds originals for termination cases"
+  - from: bss:capability/tmlu-record-keeping
+    to: bss:subdomain/records-management-retention
+    type: relates_to
+    props:
+      role: "sets the retention rules the team's TMLU records follow"
   - from: bss:capability/team-work-planning
     to: bss:subdomain/project-management
     type: part_of
@@ -2466,6 +2581,11 @@ edges:
     type: relates_to
     props:
       role: "supplies the team's actuals"
+  - from: bss:capability/budget-to-actuals-tracking
+    to: mgmt:subdomain/payables
+    type: relates_to
+    props:
+      role: "reports expense and company-card spend back against the team's budget"
   - from: bss:capability/service-satisfaction-measurement
     to: bss:subdomain/service-usage-demand-reporting
     type: part_of
@@ -2561,6 +2681,11 @@ edges:
     type: relates_to
     props:
       role: "owns the customer relationship the dispute concerns"
+  - from: bss:capability/dispute-case-support
+    to: mgmt:subdomain/disputes-claims
+    type: relates_to
+    props:
+      role: "runs the dispute or claim and receives the legal advice and case support"
   - from: bss:capability/legal-hold-requests
     to: bss:subdomain/regulatory-compliance-advisory
     type: part_of
@@ -2579,6 +2704,11 @@ edges:
     type: relates_to
     props:
       role: "raises the need for a hold from a tax assessment"
+  - from: bss:capability/legal-hold-requests
+    to: mgmt:subdomain/disputes-claims
+    type: relates_to
+    props:
+      role: "raises the need for a hold from a lawsuit or claim"
   - from: bss:capability/legal-awareness-training
     to: bss:subdomain/regulatory-compliance-advisory
     type: part_of
@@ -2623,6 +2753,11 @@ edges:
     type: relates_to
     props:
       role: "protects and supports the person who reports"
+  - from: bss:capability/complaint-route-signposting
+    to: mgmt:subdomain/governance
+    type: relates_to
+    props:
+      role: "receives the complaint when it is about a Management Team member"
   - from: bss:capability/mediation-suitability-screening
     to: bss:subdomain/mediation-conflict-resolution
     type: part_of
@@ -2641,6 +2776,11 @@ edges:
     type: relates_to
     props:
       role: "learns that mediation was not the applicable step, for the process history"
+  - from: bss:capability/mediation-suitability-screening
+    to: mgmt:subdomain/governance
+    type: relates_to
+    props:
+      role: "receives the complaints about Management Team members that mediation does not take"
   - from: bss:capability/applicant-record-keeping
     to: bss:subdomain/candidate-screening-support
     type: part_of
@@ -2808,6 +2948,11 @@ edges:
     type: relates_to
     props:
       role: "supplies the notification assessment that informs the escalation"
+  - from: bss:capability/security-incident-escalation
+    to: mgmt:subdomain/enterprise-risk
+    type: relates_to
+    props:
+      role: "declares and coordinates the emergency and makes the binding decisions"
   - from: bss:capability/out-of-hours-security-response
     to: bss:subdomain/security-operations-incident-response
     type: part_of
@@ -2980,6 +3125,11 @@ edges:
     type: relates_to
     props:
       role: "tells the affected customers what happened"
+  - from: bss:capability/data-loss-recovery-support
+    to: mgmt:subdomain/enterprise-risk
+    type: relates_to
+    props:
+      role: "receives the Product Team's report of the actions taken"
   - from: bss:capability/subscription-end-data-handling
     to: bss:subdomain/records-management-retention
     type: part_of
@@ -3002,12 +3152,12 @@ edges:
     to: bss:subdomain/contract-support
     type: relates_to
     props:
-      role: "supplies the data-return and deletion terms the customer contract carries"
+      role: "develops the off-boarding process the data rules feed, and supplies the data-return and deletion terms the customer contract carries"
   - from: bss:capability/subscription-end-data-handling
     to: tech:subdomain/automation-agent-tooling
     type: relates_to
     props:
-      role: "assumed builder of the tools that automate the process; the Technical subdomain is not yet named"
+      role: "builds the tools that automate the process"
   - from: bss:capability/records-production
     to: bss:subdomain/records-management-retention
     type: part_of
@@ -3067,6 +3217,11 @@ edges:
     type: relates_to
     props:
       role: "shares and receives process improvements as a peer team"
+  - from: bss:capability/cross-team-improvement-sharing
+    to: bss:subdomain/team-individual-coaching
+    type: relates_to
+    props:
+      role: "organizes the kaizen and gemba walks"
   - from: bss:capability/off-boarding-process-development
     to: bss:subdomain/contract-support
     type: part_of

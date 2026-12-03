@@ -624,7 +624,7 @@ nodes:
     description: "Builds the tools that automate the end of a customer subscription, following the process Business Support develops, for each Product Team to run on its own product."
     props:
       status: candidate
-      basis: proposal
+      basis: map
 
   # Capabilities of Reference architectures & patterns
   - id: tech:capability/reference-architecture-publication
@@ -690,7 +690,7 @@ nodes:
   - id: tech:capability/standards-proposal-drafting
     type: Capability
     label: "Standards proposal drafting"
-    description: "Drafting architectural and coding standards and submitting them for approval; only approved standards bind teams."
+    description: "Drafting architectural and coding standards, and revisions to approved ones, and submitting them for approval; only approved standards bind teams."
     props:
       status: candidate
       basis: map
@@ -704,7 +704,7 @@ nodes:
   - id: tech:capability/standards-check-definition
     type: Capability
     label: "Standards check definition"
-    description: "Defining what a standard requires in a form that pipeline checks and API documentation tooling can test."
+    description: "Defining what a standard requires, including the approved backup and recovery and AI agent requirements, in a form that pipeline checks and API documentation tooling can test."
     props:
       status: candidate
       basis: map
@@ -903,7 +903,7 @@ nodes:
   - id: tech:capability/reliability-practice-guidance
     type: Capability
     label: "Reliability practice guidance"
-    description: "Define and demonstrate reliability practices that Product Teams apply to the products they operate."
+    description: "Define and demonstrate reliability practices, including service-level targets and operating procedures (runbooks), that Product Teams apply to the products they operate."
     props:
       status: candidate
       basis: map
@@ -1079,7 +1079,7 @@ nodes:
   - id: tech:capability/advancement-and-transfer-reporting
     type: Capability
     label: "Advancement and transfer reporting"
-    description: "Reports advancement and transfer outcomes to the Management Team so the team is seen to be neither second-class nor a holding area."
+    description: "Reports advancement and transfer outcomes to the Management Team, including members who are ready but have remained unselected for a long time, so the team is seen to be neither second-class nor a holding area."
     props:
       status: candidate
       basis: proposal
@@ -1126,7 +1126,7 @@ nodes:
     description: "Applying the code of conduct and the conflict-of-interest rule in the Technical Team's own consensus decisions, including a member declaring an interest and standing aside."
     props:
       status: candidate
-      basis: proposal
+      basis: map
 
   # Capabilities of Membership & hiring
   - id: tech:capability/member-selection
@@ -1193,13 +1193,13 @@ nodes:
     description: "Identifying responsibilities, knowledge and tool or sandbox access held by a single Technical Team member and arranging a second member able to cover each."
     props:
       status: candidate
-      basis: proposal
+      basis: map
 
   # Capabilities of Project management
   - id: tech:capability/team-work-planning
     type: Capability
     label: "Team work planning"
-    description: "Planning the Technical Team's own work across its experiments, methods and tooling."
+    description: "Planning the Technical Team's own work across its experiments, methods and tooling, including the method and tooling it supplies for a mandatory cross-team change in time for its fixed date."
     props:
       status: candidate
       basis: map
@@ -1237,14 +1237,14 @@ nodes:
     description: "Measuring and improving the Technical Team's own working processes, as each team does for itself."
     props:
       status: candidate
-      basis: proposal
+      basis: map
   - id: tech:capability/cross-team-improvement-sharing
     type: Capability
     label: "Cross-team improvement sharing"
     description: "Sharing the Technical Team's process improvements with the other teams, and learning from theirs, through kaizen and gemba walks."
     props:
       status: candidate
-      basis: proposal
+      basis: map
 
   # Capabilities of Team budget & profit-share allocation
   - id: tech:capability/operating-budget-planning
@@ -1960,6 +1960,11 @@ edges:
     type: relates_to
     props:
       role: "uses the provider for subscriptions and invoices"
+  - from: tech:capability/billing-service-sourcing
+    to: mgmt:subdomain/procurement
+    type: relates_to
+    props:
+      role: "holds the contract and the relationship with the billing provider"
   - from: tech:capability/vendor-and-licence-assessment
     to: tech:subdomain/component-sourcing-build-or-buy
     type: part_of
@@ -2224,6 +2229,11 @@ edges:
     type: relates_to
     props:
       role: "receives advancement and transfer outcomes"
+  - from: tech:capability/advancement-and-transfer-reporting
+    to: mgmt:subdomain/talent-retention
+    type: relates_to
+    props:
+      role: "uses the outcomes in pay and reward decisions"
   - from: tech:capability/consensus-decision-making
     to: tech:subdomain/consensus-decisions-escalation
     type: part_of
@@ -2248,6 +2258,11 @@ edges:
   - from: tech:capability/team-decision-record-keeping
     to: tech:subdomain/consensus-decisions-escalation
     type: part_of
+  - from: tech:capability/team-decision-record-keeping
+    to: bss:subdomain/records-management-retention
+    type: relates_to
+    props:
+      role: "sets the retention rules the records follow"
   - from: tech:capability/member-selection
     to: tech:subdomain/membership-hiring
     type: part_of
@@ -2282,6 +2297,11 @@ edges:
     type: relates_to
     props:
       role: "states mentor and capability needs"
+  - from: tech:capability/staffing-needs-planning
+    to: mgmt:subdomain/talent-acquisition
+    type: relates_to
+    props:
+      role: "owns people strategy and workforce planning"
   - from: tech:capability/membership-change-handling
     to: tech:subdomain/membership-hiring
     type: part_of
@@ -2319,6 +2339,11 @@ edges:
     type: relates_to
     props:
       role: "owns TMLU procedures and termination-case originals"
+  - from: tech:capability/tmlu-record-keeping
+    to: bss:subdomain/records-management-retention
+    type: relates_to
+    props:
+      role: "sets the retention rules the records follow"
   - from: tech:capability/tmlu-review
     to: tech:subdomain/responsibilities-tmlus
     type: part_of
@@ -2330,6 +2355,11 @@ edges:
     type: relates_to
     props:
       role: "supplies technical priorities and experiment work"
+  - from: tech:capability/team-work-planning
+    to: mgmt:subdomain/shared-services-management
+    type: relates_to
+    props:
+      role: "declares the change mandatory and sets the date the team plans its method and tooling work to"
   - from: tech:capability/commitment-matching
     to: tech:subdomain/project-management
     type: part_of
@@ -2355,6 +2385,11 @@ edges:
   - from: tech:capability/budget-tracking
     to: tech:subdomain/team-budget-profit-share-allocation
     type: part_of
+  - from: tech:capability/budget-tracking
+    to: mgmt:subdomain/payables
+    type: relates_to
+    props:
+      role: "reports expense and card spend back to the team against its budget"
   - from: tech:capability/profit-share-allocation
     to: tech:subdomain/team-budget-profit-share-allocation
     type: part_of
@@ -2897,6 +2932,11 @@ edges:
   - from: tech:capability/emergency-referral-and-response
     to: tech:subdomain/consensus-decisions-escalation
     type: part_of
+  - from: tech:capability/emergency-referral-and-response
+    to: mgmt:subdomain/enterprise-risk
+    type: relates_to
+    props:
+      role: "declares and coordinates the emergency and makes the binding decisions"
   - from: tech:capability/responsibility-cover-planning
     to: tech:subdomain/responsibilities-tmlus
     type: part_of
@@ -2927,10 +2967,15 @@ edges:
     to: tech:subdomain/automation-agent-tooling
     type: part_of
   - from: tech:capability/customer-off-boarding-automation-tooling
-    to: pt:domain/customer-experience
+    to: pt:subdomain/customer-success-accounts
     type: relates_to
     props:
-      role: "carries out off-boarding for its product and runs the tools (subdomain not yet named)"
+      role: "carries out off-boarding for its product and runs the tools"
+  - from: tech:capability/customer-off-boarding-automation-tooling
+    to: bss:subdomain/contract-support
+    type: relates_to
+    props:
+      role: "develops the off-boarding process the tools automate"
   - from: tech:capability/conduct-and-conflict-of-interest-application
     to: tech:subdomain/consensus-decisions-escalation
     type: part_of
@@ -2965,3 +3010,8 @@ edges:
     type: relates_to
     props:
       role: "the Business Support Team's own side of the exchange (placement there not decided)"
+  - from: tech:capability/cross-team-improvement-sharing
+    to: bss:subdomain/team-individual-coaching
+    type: relates_to
+    props:
+      role: "organizes the kaizen and gemba walks"
