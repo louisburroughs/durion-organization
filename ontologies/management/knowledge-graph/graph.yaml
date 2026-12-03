@@ -1549,7 +1549,7 @@ nodes:
   - id: mgmt:capability/escalated-chargeback-takeover
     type: Capability
     label: "Escalated chargeback takeover"
-    description: "Takes over a card chargeback or other payment dispute from Revenue collection & billing operations once it has become a legal claim, with its evidence and history, and handles it from then on as a claim."
+    description: "Takes over a card chargeback or other payment dispute from Revenue collection & billing operations once the third-party billing provider has handed it back to Durion and it has become a legal claim, with its evidence and history, and handles it from then on as a claim."
     props:
       status: candidate
       basis: map

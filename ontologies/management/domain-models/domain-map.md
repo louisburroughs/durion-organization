@@ -45,7 +45,7 @@ The hiring and pay model: the Management Team determines the roles and their bas
 | --- | --- |
 | Enterprise risk | Enterprise risk and risk appetite reporting, drawing delivery, financial, technical, security and aggregate people risk from every domain and team; and insurance. Also the corporation's own continuity plan, and declaring and coordinating an emergency that crosses teams or cannot wait for consensus. It receives a Product Team's report after customer data is lost or corrupted without a security breach. |
 | Compliance | Legal and regulatory obligations and the controls that meet them, published once for every domain; filings, inspections and control testing with regulators and auditors. Also tracking health and safety obligations and reporting; the fraud-prevention strategy that Finance operates; the trade-compliance programme (sanctions screening and export control), for which each Product Team classifies its own product; and leading the response to any government inquiry or audit as the single point of contact, with the subject's owner supplying facts and records. |
-| Disputes & claims | Disputes and litigation for the corporation: receiving lawsuits and claims, directing the defence, instructing outside counsel and pursuing claims against suppliers. Business Support's Legal domain advises and supports. It covers every claim by or against the company, whoever the other party is, and takes over a card chargeback from Revenue collection & billing operations only if it becomes a legal claim. |
+| Disputes & claims | Disputes and litigation for the corporation: receiving lawsuits and claims, directing the defence, instructing outside counsel and pursuing claims against suppliers. Business Support's Legal domain advises and supports. It covers every claim by or against the company, whoever the other party is, and takes over a card chargeback from Revenue collection & billing operations only if it becomes a legal claim, which is when the third-party billing provider hands the issue back to Durion. |
 
 ### Finance & Investor Relations
 The money itself. Financial advice to Product Teams belongs to Business Support.
@@ -154,6 +154,7 @@ How the Management Team runs itself. The same TMLU framework applies to every te
 | Which Coaching & Mediation subdomain organizes the kaizen and gemba walks? | **Team & individual coaching.** |
 | Where do card chargebacks end and disputes begin, and does Disputes & claims cover claims against parties other than suppliers? | **Hand-over on escalation.** Revenue collection & billing operations handles a chargeback as routine and hands it to **Disputes & claims** only if it becomes a legal claim. Disputes & claims covers every claim by or against the company, whoever the other party is. |
 | Who sets the C-level roles? | The **board**. To start, the board is the founders and whoever the investors decide to put on it. |
+| When does a card chargeback become a legal claim? | When the **third-party billing provider hands the issue back to Durion**. From then it is a legal claim that the Management Team handles, in **Disputes & claims**. |
 
 ## Responsibilities confirmed in review
 
