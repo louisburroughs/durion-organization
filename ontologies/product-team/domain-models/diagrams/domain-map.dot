@@ -7,6 +7,7 @@ digraph G {
     PD [label="Product engineering", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     DO [label="DevOps", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     RI [label="SRE", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    UX [label="Product design & UX", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   subgraph cluster_GM { label="Go-to-Market"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
     MK [label="Marketing", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
@@ -22,6 +23,7 @@ subscriptions", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
 & accounts", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     FD [label="Customer feedback
 & discovery", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    OE [label="Customer onboarding\n& education", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   subgraph cluster_ON { label="Product Ontology"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
     DM [label="Domain modeling
@@ -59,6 +61,7 @@ ontology proposals", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   PD -> DO [style=invis];
   DO -> RI [style=invis];
+  RI -> UX [style=invis];
   BSTN -> PD [lhead=cluster_DV, color="#2b4c78", penwidth=2, arrowhead=none];
   MK -> SA [style=invis];
   SA -> PS [style=invis];
@@ -66,6 +69,7 @@ ontology proposals", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   BSTN -> MK [lhead=cluster_GM, color="#2b4c78", penwidth=2, arrowhead=none];
   SU -> CS [style=invis];
   CS -> FD [style=invis];
+  FD -> OE [style=invis];
   BSTN -> SU [lhead=cluster_CX, color="#2b4c78", penwidth=2, arrowhead=none];
   DM -> KA [style=invis];
   KA -> CA [style=invis];

@@ -8,11 +8,11 @@ The organization ontology of **Durion Support Services**: how the company is org
 
 Durion's operating model, in one paragraph: Durion is an industry-agnostic software company building AI-native products, each on a product ontology (RAG, knowledge graph, knowledge catalog and MCP tools). **Product Teams approximate autonomous enterprises**: they own a product end to end, have no managers, decide by consensus and share in their product's profits. Three teams make that autonomy work:
 
-- **Management Team:** reserved authority, not line management. Strategy, governance, product portfolio, capital, finance transactions, investors, risk and compliance, standards approval, payroll and benefits.
-- **Business Support Team:** a back office that Product Teams use as customers. It provides advice and services (financial advice, legal, coaching and mediation, people enablement, marketing and analytics methods, procurement, data and security). It enables rather than gates.
+- **Management Team:** reserved authority, not line management. Strategy, governance, product portfolio, capital, finance transactions, investors, risk and compliance, standards approval, employment, payroll and benefits, and the corporation's own operations (workplace technology and procurement). Activities for the corporation belong here; advice and guidance for Product Teams belong to Business Support.
+- **Business Support Team:** a back office that Product Teams use as customers. It provides advice and services (financial advice, legal, coaching and mediation, people enablement, marketing and analytics methods, procurement advice, data and security). It enables rather than gates.
 - **Technical Team:** a lab and talent pipeline. It owns practices and tooling, not execution, and runs nothing in production. It demonstrates rather than polices.
 
-The source document is [`ontologies/management/rag/sources/Durion_Organizational_Operating_Model_Rev7.md`](ontologies/management/rag/sources/Durion_Organizational_Operating_Model_Rev7.md). It is a working draft, not ratified policy. Where it and a domain map disagree, the domain map records the later decision.
+The source document is [`ontologies/management/rag/sources/Durion_Organizational_Operating_Model_Rev8.md`](ontologies/management/rag/sources/Durion_Organizational_Operating_Model_Rev8.md). It is a working draft, not ratified policy. Where it and a domain map disagree, the domain map records the later decision.
 
 ## Layout
 
@@ -22,10 +22,11 @@ ontologies/
   _schemas/                 knowledge-graph format (README) and JSON Schema
   _templates/               domain-model.md, catalog-entry.md
   <team>/                   management | business-support | technical | product-team
-    README.md               team scope; responsibilities table still from the poster
+    README.md               team scope; domains, subdomains and domain agents from the domain map
     domain-models/
       domain-map.md         domains, subdomains, scope decisions, decisions from review
       context-map.md        subdomain links, coupling, external parties, other teams
+      capability-map.md     candidate capabilities per subdomain (generated from graph.yaml)
       diagrams/*.dot        Graphviz sources (edit these)
       diagrams/*.svg        rendered from the .dot files (never edit by hand)
     rag/manifest.yaml       every RAG document, with provenance
@@ -38,11 +39,12 @@ guidelines/
 poster/                     v1 (original raster) and v2 (vector, current)
 scripts/validate_graphs.py  checks every graph.yaml
 scripts/generate_agents.py  writes the domain agents and .claude/README.md from the domain maps
+scripts/generate_capability_maps.py  writes each team's capability-map.md from its graph.yaml
 .claude/
   README.md                 index of agents, skills and the research allow-list (generated)
   research-sources.yaml     every external site agents may research, per agent
   topics.yaml               topics shared across teams, and which agents cover each
-  agents/                   26 domain agents (generated) + 4 support agents (hand-written)
+  agents/                   29 domain agents (generated) + 4 support agents (hand-written)
   skills/                   workflow skills
 ```
 
@@ -55,7 +57,7 @@ Start with a team's `domain-models/domain-map.md`. It is the most up-to-date des
 3. Once agreed, meaning goes into the **knowledge catalog** (authoritative) and concepts and relationships go into the **knowledge graph**.
 4. **Tools** come last and are still to be decided.
 
-Don't skip steps. In particular, **don't change a `graph.yaml` to reflect a draft domain model** unless asked. The graphs still hold the poster's original capability nodes, and replacing them is a deliberate, separate step.
+Don't skip steps. In particular, **don't change a `graph.yaml` to reflect a draft domain model** unless asked. The graphs hold each team's domains and subdomains (`Domain` and `Subdomain` nodes, decided in December 2026) and candidate capabilities (`Capability` nodes, `part_of` their subdomain, `relates_to` the nodes they span; candidates until agreed); when a domain map changes, the `change-subdomain` skill covers the graph too.
 
 ## Conventions
 
@@ -64,9 +66,9 @@ Don't skip steps. In particular, **don't change a `graph.yaml` to reflect a draf
 - **Portfolio** always means the *product* portfolio. Financial holdings are "investments" or "capital".
 - **Durion Support Services** is the company name. "Durion Software Solutions" is wrong.
 
-**Durion acts globally.** Never assume one country. For legal, tax, employment, privacy or trade questions, start from the international baseline, compare the jurisdictions that matter (at least the EU, the US and the UK), and list the location a rule depends on as an open question.
+**Jurisdiction: the US is primary, Canada secondary, global goals in the background.** Durion Support Services is a Delaware (USA) entity from 1 January 2027, its people work remotely across the US, and its customers are in the US to start, possibly Canada next. For legal, tax, employment, privacy or trade questions, apply US law first (Delaware for the entity; federal law plus the states involved for people and customers), then say where Canada differs. Always name the jurisdiction a rule comes from and never present one country's rule as universal. Durion still aims to act globally: note briefly where going beyond the US and Canada would change the answer, without researching it in depth unless asked. Which US state a rule depends on stays an open question when it isn't known.
 
-**Knowledge-graph ids:** `<prefix>:<kind>/<slug>` with prefixes `mgmt`, `bss`, `tech`, `pt` (the team node is `<prefix>:team`). Ids are stable: rename the `label`, never the id. Only the node and edge types listed in [`ontologies/_schemas/README.md`](ontologies/_schemas/README.md) are allowed; add a type there and to the JSON Schema before using it.
+**Knowledge-graph ids:** `<prefix>:<kind>/<slug>` with prefixes `mgmt`, `bss`, `tech`, `pt` (the team node is `<prefix>:team`; domains are `<prefix>:domain/<slug>`, subdomains `<prefix>:subdomain/<slug>` and capabilities `<prefix>:capability/<slug>`). Ids are stable: rename the `label`, never the id. Only the node and edge types listed in [`ontologies/_schemas/README.md`](ontologies/_schemas/README.md) are allowed; add a type there and to the JSON Schema before using it.
 
 **Front matter:** domain models and catalog entries start with YAML front matter (`id`, `status`, `owner`/`steward`, `version` or `sources`). Statuses: `draft`, `proposed`, `accepted`, `retired`.
 
@@ -92,7 +94,7 @@ There is one **domain agent** per domain (for example `mgmt-finance-investor-rel
 ## Product ontology guidelines
 
 - Each rule is tagged **Established** (current practice) or **Proposed** (needs ratification). Keep that distinction when editing: never upgrade a proposed rule to established without a recorded decision.
-- The guidelines are approved by the Management Team's Standards subdomain and proposed by the Technical Team. Their wording comes from the operating model (sections 03–08) or from a recorded decision; cite the source when adding a rule. Rules 16–18 (agents, cross-referencing, acting globally) come from this repository's agent decisions, and guide 7 covers them.
+- The guidelines are approved by the Management Team's Standards subdomain and proposed by the Technical Team. Their wording comes from the operating model (sections 03–08) or from a recorded decision; cite the source when adding a rule. Rules 16–18 (agents, cross-referencing, jurisdiction) come from this repository's agent decisions, and guide 7 covers them.
 - When working on a product's ontology elsewhere, follow these guidelines and the [one-page summary](guidelines/product-ontology/README.md#the-rules-on-one-page).
 
 ## Editing diagrams and tables
@@ -110,9 +112,10 @@ There is one **domain agent** per domain (for example `mgmt-finance-investor-rel
 ```sh
 python3 scripts/validate_graphs.py         # needs PyYAML; uses jsonschema if installed
 python3 scripts/generate_agents.py --check # domain agents match the domain maps
+python3 scripts/generate_capability_maps.py --check # capability maps match the graphs
 ```
 
-The first checks the schema, id prefixes, duplicate ids and edges to missing nodes; run it before every commit that touches a graph. The second fails if a domain map changed without regenerating the agents.
+The first checks the schema, id prefixes, duplicate ids and edges to missing nodes; run it before every commit that touches a graph. The second fails if a domain map changed without regenerating the agents. The third fails if a graph's capabilities changed without regenerating the capability maps (`python3 scripts/generate_capability_maps.py`; never hand-edit a `capability-map.md`). All three run in CI on every pull request and on pushes to `main` (`.github/workflows/checks.yml`).
 
 ## Working agreements
 
@@ -123,8 +126,7 @@ The first checks the schema, id prefixes, duplicate ids and edges to missing nod
 
 ## Known gaps
 
-- The knowledge graphs and the team READMEs' responsibility tables still reflect the original poster, not the agreed domain maps.
-- The operating model (Rev 7) still shows the earlier poster as Figure 1, and its text predates the domain maps.
+- The knowledge graphs hold teams, domains, subdomains and **candidate capabilities** (438 `Capability` nodes proposed by the domain agents, `props.status: candidate`; none is agreed yet). Concepts, actors, entities and rules are not in them yet, and links between teams appear only as the capabilities' `relates_to` edges.
 - `product-team/` is generic: it describes how every Product Team runs. No product's own ontology exists yet; Workshop (for Positivity) is the expected first one, and it lives with the product, not here.
 - The knowledge catalogs are nearly empty, and the limits for pricing, outside buying and delegated signature are not yet defined.
-- Durion acts globally, but where its entities, teams and customers are located isn't recorded, so agents compare jurisdictions instead of applying one.
+- Durion's locations are recorded (Delaware entity from 1 January 2027, remote US workforce, US customers and possibly Canada), but the corporate documents are not yet in the RAG or the knowledge catalog, and the US states where people and customers are located aren't listed.

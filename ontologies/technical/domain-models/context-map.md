@@ -18,7 +18,7 @@ How the Technical Team's subdomains depend on each other, how its domains couple
 
 ## 1. Subdomain connections
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Technical Team subdomain connections: 28 links between 24 subdomains in six domains" width="100%"></a>
+<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Technical Team subdomain connections: 28 links between 30 subdomains in seven domains" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -53,6 +53,8 @@ Click the diagram to open it full size.
 | Technology research & experiments | Mentoring & skill growth (both ways) | learning through experiments | Members learn by doing experiments, and experiments gain from their learning |
 | Tools-development sandboxes | Technology research & experiments | sandboxes for experiments | Tools are developed and tested in the Technical Team's own sandboxes, not in production |
 
+Design systems & UX practices and the five Team Management subdomains have no recorded links inside the team yet.
+
 ## 2. Domain coupling
 
 <a href="diagrams/domain-coupling.svg"><img src="diagrams/domain-coupling.svg" alt="Technical Team domain coupling: integration pattern between domains and with Product Teams and the Management Team" width="100%"></a>
@@ -69,6 +71,7 @@ Click the diagram to open it full size.
 | Architecture & Standards | Shared kernel | Pattern, decision, standard, component |
 | Delivery Practices & Tooling | Partnership | Pipeline, check, contract, signal |
 | Talent Development | Partnership | Member, capability, development plan, pathway |
+| Team Management | Partnership | Member, responsibility, commitment, work item, decision (as in a Product Team's Management domain) |
 
 ### Between domains
 
@@ -132,6 +135,7 @@ Product Teams are where innovation is discovered and where everything the Techni
 | Reference architectures & patterns | reference architectures | Out to the team |
 | Technical standards | technical standards | Out to the team |
 | Reusable frameworks & components | frameworks, standard billing integration | Out to the team |
+| Design systems & UX practices | design methods & systems | Out to the team |
 | Shared semantic model registry | shared model registry; originating team governs | Two-way |
 | CI/CD practices & pipeline tooling | pipeline tooling, CI checks | Out to the team |
 | Reliability & observability practices | observability practices & tooling | Out to the team |
@@ -177,5 +181,5 @@ Keep the tables in this file in step with the `.dot` files.
 ## Next steps
 
 When this map is agreed:
-1. Replace the poster-based nodes in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml) with these domains and subdomains (moving the security node to Business Support), and add the connections.
+1. Add the connections above to [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml), which already holds the domains and subdomains.
 2. Record the innovation lifecycle, the transfer criteria and the standards-approval route as knowledge-catalog entries.

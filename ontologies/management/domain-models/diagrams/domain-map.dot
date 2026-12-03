@@ -10,6 +10,8 @@ digraph G {
 management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     ST -> GV [style=invis];
     GV -> PM [style=invis];
+    BC [label="Brand & corporate\ncommunications", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PM -> BC [style=invis];
   }
   MT -> ST [lhead=cluster_SG];
   subgraph cluster_FI { label="Finance & Investor Relations"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2.5; margin=30;
@@ -43,6 +45,8 @@ benefits", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     TA -> TR [style=invis];
     TR -> OW [style=invis];
     OW -> PB [style=invis];
+    ES [label="Employment &\nseparation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PB -> ES [style=invis];
   }
   MT -> TA [lhead=cluster_HR];
   subgraph cluster_RC { label="Risk & Compliance"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2.5; margin=30;
@@ -56,6 +60,22 @@ benefits", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     SSM [label="Shared services
 management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     SD -> SSM [style=invis];
+    WT [label="Workplace technology\n& support", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    SSM -> WT [style=invis];
+    PRC [label="Procurement", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    WT -> PRC [style=invis];
   }
   MT -> SD [lhead=cluster_SO];
+  subgraph cluster_TM { label="Team Management"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2.5; margin=30;
+    TMC [label="Consensus decisions\n& escalation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TMM [label="Membership & hiring", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TMR [label="Responsibilities\n& TMLUs", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TMP [label="Project management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TMB [label="Team budget", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TMC -> TMM [style=invis];
+    TMM -> TMR [style=invis];
+    TMR -> TMP [style=invis];
+    TMP -> TMB [style=invis];
+  }
+  MT -> TMC [lhead=cluster_TM];
 }

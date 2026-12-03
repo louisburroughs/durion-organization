@@ -21,12 +21,13 @@ Every interface with another Durion team here mirrors a link in that team's own 
 
 ## 1. Subdomain connections
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Product Team subdomain connections: 35 links between 25 subdomains in seven domains" width="100%"></a>
+<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Product Team subdomain connections: 37 links between 27 subdomains in seven domains" width="100%"></a>
 
 Click the diagram to open it full size.
 
 | From | To | What flows | Why |
 | --- | --- | --- | --- |
+| Product design & UX | Product engineering | designs | The team builds what it has designed |
 | Product engineering | DevOps | releases | The team deploys what it builds |
 | DevOps | SRE | operational signals | Running the product shows how reliable it is |
 | SRE | Product engineering | fixes, sandbox environments | Incidents become fixes, and SRE provides the sandboxes where changes are tried first |
@@ -45,6 +46,7 @@ Click the diagram to open it full size.
 | Contracts & MCP tool catalog | Product engineering | contracts, MCP catalog | Code is built to the contracts; the MCP catalog is generated from them |
 | Catalog stewardship & change control | Customer support | grounded answers | Support answers from the approved catalog |
 | Catalog stewardship & change control | Marketing | accurate positioning | Marketing describes the product accurately |
+| Catalog stewardship & change control | Customer onboarding & education | approved knowledge | Guides, help content and training are written from the approved catalog |
 | Product roadmap & improvement | Domain modeling & context mapping | scope changes | A change of scope starts with the model |
 | Membership & hiring | Responsibilities & TMLUs | new members | New members negotiate their commitments |
 | Responsibilities & TMLUs | Consensus decisions & escalation | commitments & gaps | Commitments, gaps and overlaps inform team decisions |
@@ -142,6 +144,7 @@ The Management Team sets direction, limits and standards, keeps the books, and h
 | Consensus decisions & escalation | limits, contract signature, escalations | Two-way |
 | Profit participation allocation | bonus allocations | Out to the Management Team |
 | Membership & hiring | hiring procedures ⇄ hires | Two-way |
+| Purchasing & outside services | purchases for payment | Out to the Management Team |
 
 ### Business Support Team
 
@@ -160,7 +163,7 @@ The team is Business Support's customer. Everything here is a service the team r
 | Responsibilities & TMLUs | coaching | Two-way |
 | Consensus decisions & escalation | mediation | Two-way |
 | Responsibilities & TMLUs | TMLU negotiation & reviews | Two-way |
-| Purchasing & outside services | purchase requests | Two-way |
+| Purchasing & outside services | sourcing and vendor advice | Into the Product Team |
 | Product engineering | security policies | Into the Product Team |
 | DevOps | access requests | Two-way |
 | Knowledge acquisition & practitioner research | privacy requirements | Into the Product Team |
@@ -186,6 +189,7 @@ The Technical Team runs nothing for the team. It provides practices, tooling, re
 | Product engineering | reference architectures | Into the Product Team |
 | Product engineering | technical standards | Into the Product Team |
 | Product engineering | frameworks, standard billing integration | Into the Product Team |
+| Product design & UX | design methods & systems | Into the Product Team |
 | Domain modeling & context mapping | shared model registry; originating team governs | Two-way |
 | DevOps | pipeline tooling, CI checks | Into the Product Team |
 | SRE | observability practices & tooling | Into the Product Team |
@@ -204,5 +208,5 @@ Keep the tables in this file in step with the `.dot` files, and with the matchin
 ## Next steps
 
 When this map is agreed:
-1. Replace the poster-based nodes in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml) with these domains and subdomains, and add the connections.
+1. Add the connections above to [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml), which already holds the domains and subdomains.
 2. Record the delegated and reserved decisions, and the limits once they are set, as knowledge-catalog entries. They become the basis of the proposed team constitution.

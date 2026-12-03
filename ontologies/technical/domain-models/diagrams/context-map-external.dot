@@ -58,6 +58,7 @@ practice (ADRs)", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
 & components", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     CO [label="Component sourcing
 (build or buy)", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    DX [label="Design systems &\nUX practices", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   subgraph cluster_DL { label="Delivery Practices
 & Tooling"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
@@ -76,6 +77,13 @@ skill growth", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     AP [label="Advancement &
 transfer pathways", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
+  subgraph cluster_TM { label="Team Management"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    TMC [label="Consensus decisions\n& escalation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TMM [label="Membership & hiring", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TMR [label="Responsibilities\n& TMLUs", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TMP [label="Project management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TMB [label="Team budget & profit-\nshare allocation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
   }
   VEN -> CO [label="components, licences", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   VEN -> TR [label="tools to evaluate", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
@@ -91,7 +99,7 @@ transfer pathways", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   TRN -> MS [label="courses, certifications", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   { rank=min; VEN BILL AIP SPEC UNI PRAC TRN }
   { rank=same; TR GV PK PO LB OM SM PR SC OQ DA MG AU }
-  { rank=same; RA AD TS RF CO CI OB AC OA MS AP }
+  { rank=same; RA AD TS RF CO CI OB AC OA MS AP DX TMC TMM TMR TMP TMB }
   subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;
     lg [shape=plain, style="", fillcolor="#ffffff", label=<<table border="0" cellpadding="6" cellspacing="0"><tr><td align="left"><font color="#2b4c78" point-size="18">━━  External interface (always through an anti-corruption layer)</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Arrow points from provider to consumer; two heads = two-way</font></td></tr></table>>];
   }

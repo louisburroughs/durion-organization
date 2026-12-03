@@ -15,7 +15,7 @@ Skills grant no invention. If a step needs a design choice that the repository, 
 4. **Other teams:** `grep -rn "<old name>" ontologies/`. A team link appears in both teams' context maps, so update both.
 5. **Diagrams:** update every `.dot` file that names the subdomain, then follow `render-diagrams`.
 6. **Agents:** update any `holds` line in `.claude/topics.yaml` that the change affects, then run `python3 scripts/generate_agents.py`. The domain agents and `.claude/README.md` are regenerated from the domain maps.
-7. **Leave the graph alone:** don't touch `knowledge-graph/graph.yaml` unless asked (see `CLAUDE.md`, "How knowledge moves through the layers").
+7. **Graph:** the team's `knowledge-graph/graph.yaml` holds one `Domain` node per domain and one `Subdomain` node per subdomain. For a new one, add the node (`<prefix>:domain/<slug>` or `<prefix>:subdomain/<slug>`) and its edge (`part_of` its domain, or `owned_by` the team). For a rename, change the `label` only. For a move, change the `part_of` edge. For a removal, delete the node and its edges. Make no other change to the graph unless asked.
 8. **Check:** `python3 scripts/validate_graphs.py && python3 scripts/generate_agents.py --check`. Then commit and open a PR, listing any knock-on effects you didn't fix.
 
 Ids in the graph never change. If the subdomain already has a graph node, rename its `label` only.

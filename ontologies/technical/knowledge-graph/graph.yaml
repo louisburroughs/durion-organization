@@ -1,48 +1,2097 @@
+# Generated once from domain-models/domain-map.md (December 2026). Ids are stable:
+# when a domain or subdomain is renamed, change its label, never its id.
+# Capability nodes are candidates proposed by the domain agents (props.status: candidate);
+# none is agreed yet. See ../../_schemas/README.md.
 graph: technical
 prefix: tech
-version: 0.1.0
+version: 0.4.0
 
 nodes:
   - id: tech:team
     type: Team
     label: Technical Team
     props:
-      subtitle: Platform & Product Engineering
-  - id: tech:capability/architecture-and-platform-services
+      subtitle: "Lab & talent pipeline: runs nothing in production"
+
+  # Experimentation & Innovation
+  - id: tech:domain/experimentation-innovation
+    type: Domain
+    label: "Experimentation & Innovation"
+  - id: tech:subdomain/technology-research-experiments
+    type: Subdomain
+    label: "Technology research & experiments"
+  - id: tech:subdomain/generalization-validation
+    type: Subdomain
+    label: "Generalization & validation"
+  - id: tech:subdomain/packaging-dissemination
+    type: Subdomain
+    label: "Packaging & dissemination"
+  - id: tech:subdomain/technology-portability-migration-methods
+    type: Subdomain
+    label: "Technology portability & migration methods"
+  - id: tech:subdomain/tools-development-sandboxes
+    type: Subdomain
+    label: "Tools-development sandboxes"
+
+  # Knowledge Engineering
+  - id: tech:domain/knowledge-engineering
+    type: Domain
+    label: "Knowledge Engineering"
+  - id: tech:subdomain/ontology-engineering-methods
+    type: Subdomain
+    label: "Ontology engineering methods"
+  - id: tech:subdomain/shared-semantic-model-registry
+    type: Subdomain
+    label: "Shared semantic model registry"
+  - id: tech:subdomain/practitioner-research-methods
+    type: Subdomain
+    label: "Practitioner research methods"
+  - id: tech:subdomain/specification-contract-methods
+    type: Subdomain
+    label: "Specification & contract methods"
+  - id: tech:subdomain/ontology-quality-validation-tooling
+    type: Subdomain
+    label: "Ontology quality & validation tooling"
+
+  # AI & Agent Engineering
+  - id: tech:domain/ai-agent-engineering
+    type: Domain
+    label: "AI & Agent Engineering"
+  - id: tech:subdomain/domain-agent-methods
+    type: Subdomain
+    label: "Domain agent methods"
+  - id: tech:subdomain/mcp-tool-generation
+    type: Subdomain
+    label: "MCP tool generation"
+  - id: tech:subdomain/automation-agent-tooling
+    type: Subdomain
+    label: "Automation & agent tooling"
+
+  # Architecture & Standards
+  - id: tech:domain/architecture-standards
+    type: Domain
+    label: "Architecture & Standards"
+  - id: tech:subdomain/reference-architectures-patterns
+    type: Subdomain
+    label: "Reference architectures & patterns"
+  - id: tech:subdomain/architecture-decision-practice-adrs
+    type: Subdomain
+    label: "Architecture decision practice (ADRs)"
+  - id: tech:subdomain/technical-standards
+    type: Subdomain
+    label: "Technical standards"
+  - id: tech:subdomain/reusable-frameworks-components
+    type: Subdomain
+    label: "Reusable frameworks & components"
+  - id: tech:subdomain/component-sourcing-build-or-buy
+    type: Subdomain
+    label: "Component sourcing (build or buy)"
+  - id: tech:subdomain/design-systems-ux-practices
+    type: Subdomain
+    label: "Design systems & UX practices"
+
+  # Delivery Practices & Tooling
+  - id: tech:domain/delivery-practices-tooling
+    type: Domain
+    label: "Delivery Practices & Tooling"
+  - id: tech:subdomain/ci-cd-practices-pipeline-tooling
+    type: Subdomain
+    label: "CI/CD practices & pipeline tooling"
+  - id: tech:subdomain/reliability-observability-practices
+    type: Subdomain
+    label: "Reliability & observability practices"
+  - id: tech:subdomain/api-documentation-contract-tooling
+    type: Subdomain
+    label: "API documentation & contract tooling"
+
+  # Talent Development
+  - id: tech:domain/talent-development
+    type: Domain
+    label: "Talent Development"
+  - id: tech:subdomain/onboarding-capability-assessment
+    type: Subdomain
+    label: "Onboarding & capability assessment"
+  - id: tech:subdomain/mentoring-skill-growth
+    type: Subdomain
+    label: "Mentoring & skill growth"
+  - id: tech:subdomain/advancement-transfer-pathways
+    type: Subdomain
+    label: "Advancement & transfer pathways"
+
+  # Team Management
+  - id: tech:domain/team-management
+    type: Domain
+    label: "Team Management"
+  - id: tech:subdomain/consensus-decisions-escalation
+    type: Subdomain
+    label: "Consensus decisions & escalation"
+  - id: tech:subdomain/membership-hiring
+    type: Subdomain
+    label: "Membership & hiring"
+  - id: tech:subdomain/responsibilities-tmlus
+    type: Subdomain
+    label: "Responsibilities & TMLUs"
+  - id: tech:subdomain/project-management
+    type: Subdomain
+    label: "Project management"
+  - id: tech:subdomain/team-budget-profit-share-allocation
+    type: Subdomain
+    label: "Team budget & profit-share allocation"
+
+  # Capabilities of Technology research & experiments
+  - id: tech:capability/technology-scouting
     type: Capability
-    label: "Architecture & platform services"
-  - id: tech:capability/ai-data-and-knowledge-engineering
+    label: "Technology scouting"
+    description: "Finding and tracking new technologies, tools and methods worth a practical experiment, including tools offered by vendors and open-source communities."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/practical-experimentation
     type: Capability
-    label: "AI, data & knowledge engineering"
-  - id: tech:capability/devops-ci-cd-and-reliability
+    label: "Practical experimentation"
+    description: "Designing and running hands-on experiments that investigate a new technology, tool or method and record what was learned."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/product-team-innovation-intake
     type: Capability
-    label: "DevOps, CI/CD & reliability"
-  - id: tech:capability/tooling-automation-and-agents
+    label: "Product Team innovation intake"
+    description: "Receiving innovations that Product Teams discover locally and investigating them through experiments."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/research-partnership-coordination
     type: Capability
-    label: "Tooling, automation & agents"
-  - id: tech:capability/security-identity-and-compliance
+    label: "Research partnership coordination"
+    description: "Working with universities and the research community on shared research questions and experiments."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Generalization & validation
+  - id: tech:capability/innovation-generalization
     type: Capability
-    label: "Security, identity & compliance"
-  - id: tech:capability/reusable-frameworks-and-standards
+    label: "Innovation generalization"
+    description: "Translating a team-specific innovation out of its origin team's terms into a general, reusable form."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/cross-context-validation
     type: Capability
-    label: "Reusable frameworks & standards"
+    label: "Cross-context validation"
+    description: "Testing that a generalized innovation works beyond the team and product where it started."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/reuse-readiness-assessment
+    type: Capability
+    label: "Reuse readiness assessment"
+    description: "Judging, from the validation evidence, whether an innovation is ready to be packaged for other teams."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Packaging & dissemination
+  - id: tech:capability/innovation-packaging
+    type: Capability
+    label: "Innovation packaging"
+    description: "Turning a validated innovation into a packaged, reusable asset that other teams can pick up."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/adoption-documentation
+    type: Capability
+    label: "Adoption documentation"
+    description: "Documenting packaged innovations so that a team can understand and adopt them without the originators."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/adoption-support
+    type: Capability
+    label: "Adoption support"
+    description: "Helping other teams adopt a packaged innovation, driven by demonstrated value and never as an approval gate."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/technical-service-offering
+    type: Capability
+    label: "Technical service offering"
+    description: "Describing the research, tools and methods the Technical Team offers, for the service catalog and the service agreements."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Technology portability & migration methods
+  - id: tech:capability/migration-method-development
+    type: Capability
+    label: "Migration method development"
+    description: "Developing ways to transfer an application from one technology to another without losing its ontology."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/technology-transfer-experiments
+    type: Capability
+    label: "Technology transfer experiments"
+    description: "Trying application transfers between technologies in practice to learn which methods preserve the ontology."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/technology-transfer-support
+    type: Capability
+    label: "Technology transfer support"
+    description: "Supporting a Product Team that is moving its own application to another technology, with the team carrying out the work."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/portability-pattern-capture
+    type: Capability
+    label: "Portability pattern capture"
+    description: "Recording the lessons of technology transfers as portability patterns that reference architectures can use."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Tools-development sandboxes
+  - id: tech:capability/sandbox-provisioning
+    type: Capability
+    label: "Sandbox provisioning"
+    description: "Setting up the non-production environments in which the Technical Team develops and tests its tools."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/sandbox-upkeep
+    type: Capability
+    label: "Sandbox upkeep"
+    description: "Keeping the tools-development sandboxes usable, current and retired when no longer needed."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/non-production-isolation
+    type: Capability
+    label: "Non-production isolation"
+    description: "Keeping the sandboxes separate from any production system and from the Product Teams' own product-development sandboxes."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Ontology engineering methods
+  - id: tech:capability/domain-modeling-and-context-mapping-method
+    type: Capability
+    label: "Domain modeling and context mapping method"
+    description: "Maintains the domain-first method for strategic domain modeling, decomposition into subdomains and context mapping that product ontologies follow."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/knowledge-graph-and-catalog-method
+    type: Capability
+    label: "Knowledge graph and catalog method"
+    description: "Defines how agreed meaning moves from a domain model into the knowledge graph and the authoritative catalog."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/ontology-method-coaching
+    type: Capability
+    label: "Ontology method coaching"
+    description: "Coaches Product Teams in using the ontology engineering methods and templates while each team stays accountable for its own ontology."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/product-ontology-guideline-drafting
+    type: Capability
+    label: "Product-ontology guideline drafting"
+    description: "Drafts and revises the product-ontology guidelines that are put forward for approval as standards."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Shared semantic model registry
+  - id: tech:capability/semantic-model-registration
+    type: Capability
+    label: "Semantic model registration"
+    description: "Records reusable semantic models and domain knowledge in the registry, each with the team that built and governs it."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/model-reuse-compatibility-assessment
+    type: Capability
+    label: "Model reuse compatibility assessment"
+    description: "Provides the method for judging whether a registered model's domain and meanings are compatible with another product before it is reused."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/shared-model-adoption-support
+    type: Capability
+    label: "Shared model adoption support"
+    description: "Helps other teams find, adopt and reuse registered models."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/registry-and-data-catalog-alignment
+    type: Capability
+    label: "Registry and data catalog alignment"
+    description: "Keeps the registry's entries and knowledge formats in step with Business Support's data catalog and stewardship."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Practitioner research methods
+  - id: tech:capability/ai-assisted-interview-method
+    type: Capability
+    label: "AI-assisted interview method"
+    description: "Maintains the method for structured, AI-assisted interviews of domain practitioners."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/practitioner-observation-method
+    type: Capability
+    label: "Practitioner observation method"
+    description: "Maintains the method for observing domain practitioners at work and turning observations into evidence for the domain model."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/practitioner-research-safeguards
+    type: Capability
+    label: "Practitioner research safeguards"
+    description: "Sets the safeguards that practitioner interviews and observation must follow."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/research-method-piloting
+    type: Capability
+    label: "Research method piloting"
+    description: "Pilots new interview and observation methods with domain practitioners before offering them to Product Teams."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Specification & contract methods
+  - id: tech:capability/story-to-capability-decomposition-method
+    type: Capability
+    label: "Story-to-capability decomposition method"
+    description: "Provides the method and templates for turning user stories into capabilities."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/gherkin-acceptance-criteria-method
+    type: Capability
+    label: "Gherkin acceptance criteria method"
+    description: "Provides the practice and templates for writing acceptance criteria in Gherkin."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/capability-and-cross-domain-contract-method
+    type: Capability
+    label: "Capability and cross-domain contract method"
+    description: "Provides the method and templates for capability contracts and contracts between domains."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/adr-and-ddr-practice
+    type: Capability
+    label: "ADR and DDR practice"
+    description: "Maintains the practice for recording architecture and domain decisions alongside specifications."
+    props:
+      status: candidate
+      basis: map
+
+  # Capabilities of Ontology quality & validation tooling
+  - id: tech:capability/ontology-coverage-measurement
+    type: Capability
+    label: "Ontology coverage measurement"
+    description: "Provides tooling that measures how much of a product's domain its ontology covers."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/ontology-freshness-measurement
+    type: Capability
+    label: "Ontology freshness measurement"
+    description: "Provides tooling that detects stale ontology content against its sources."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/ontology-consistency-checking
+    type: Capability
+    label: "Ontology consistency checking"
+    description: "Provides tooling that checks an ontology's layers and entries for contradictions and broken references."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/pipeline-ontology-checks
+    type: Capability
+    label: "Pipeline ontology checks"
+    description: "Packages the ontology measurements as checks that Product Teams run in their own pipelines."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Domain agent methods
+  - id: tech:capability/agent-led-domain-research
+    type: Capability
+    label: "Agent-led domain research"
+    description: "Defines how domain agents gather and cite evidence about a domain, following the knowledge-engineering lifecycle."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/ambiguity-detection
+    type: Capability
+    label: "Ambiguity detection"
+    description: "Defines how domain agents find ambiguous or conflicting terms and rules and raise them as open questions."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/rule-proposal-for-stewards
+    type: Capability
+    label: "Rule proposal for stewards"
+    description: "Defines how domain agents draft candidate rules, labelled as proposals, for human stewards to decide meaning."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/agent-conducted-practitioner-interviews
+    type: Capability
+    label: "Agent-conducted practitioner interviews"
+    description: "Adapts interview and observation methods so that agents can run structured sessions with domain practitioners."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of MCP tool generation
+  - id: tech:capability/mcp-tool-catalog-generation
+    type: Capability
+    label: "MCP tool catalog generation"
+    description: "Provides portable generators that turn OpenAPI and permissions.yaml files into a product's MCP tool catalog."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/generator-validation-for-other-languages
+    type: Capability
+    label: "Generator validation for other languages"
+    description: "Checks that generators written for other languages produce an equivalent MCP tool catalog."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/tool-catalog-refresh-in-pipelines
+    type: Capability
+    label: "Tool-catalog refresh in pipelines"
+    description: "Packages the generators so the MCP tool catalog is regenerated on every delivery."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/mcp-specification-tracking
+    type: Capability
+    label: "MCP specification tracking"
+    description: "Follows changes to the MCP specification and translates them into generator updates."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Automation & agent tooling
+  - id: tech:capability/agent-framework-evaluation
+    type: Capability
+    label: "Agent framework evaluation"
+    description: "Assesses and demonstrates agent frameworks and automation tools that teams could adopt."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/model-integration
+    type: Capability
+    label: "Model integration"
+    description: "Connects agent frameworks and automation tools to AI model providers' models and APIs through an anti-corruption layer."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/agent-tooling-from-methods
+    type: Capability
+    label: "Agent tooling from methods"
+    description: "Turns the domain agent methods into reusable tooling that teams can run themselves."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/pipeline-automation
+    type: Capability
+    label: "Pipeline automation"
+    description: "Provides automation that runs in the delivery pipelines Product Teams operate."
+    props:
+      status: candidate
+      basis: map
+
+  # Capabilities of Reference architectures & patterns
+  - id: tech:capability/reference-architecture-publication
+    type: Capability
+    label: "Reference architecture publication"
+    description: "Publishing proven reference architectures that Product Teams can adopt for their own products."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/pattern-catalog-curation
+    type: Capability
+    label: "Pattern catalog curation"
+    description: "Collecting, describing and keeping current the patterns that have been proven in use, including portability patterns."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/observability-pattern-design
+    type: Capability
+    label: "Observability pattern design"
+    description: "Describing, for each reference architecture, how a team can observe it once it is running."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/architecture-demonstration
+    type: Capability
+    label: "Architecture demonstration"
+    description: "Building working demonstrations of an architecture so teams can judge it on demonstrated value rather than instruction."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Architecture decision practice (ADRs)
+  - id: tech:capability/adr-method-and-templates
+    type: Capability
+    label: "ADR method and templates"
+    description: "Defining how architecture decisions are recorded, with the templates and guidance teams use to record them."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/business-decision-traceability
+    type: Capability
+    label: "Business decision traceability"
+    description: "Linking each recorded architecture decision to the business decision it implements."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/technical-risk-reporting
+    type: Capability
+    label: "Technical risk reporting"
+    description: "Surfacing technical risk found in architecture decisions to the Management Team."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/decision-input-to-standards
+    type: Capability
+    label: "Decision input to standards"
+    description: "Passing recurring or significant recorded decisions on as input to proposed standards."
+    props:
+      status: candidate
+      basis: map
+
+  # Capabilities of Technical standards
+  - id: tech:capability/standards-proposal-drafting
+    type: Capability
+    label: "Standards proposal drafting"
+    description: "Drafting architectural and coding standards and submitting them for approval; only approved standards bind teams."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/security-policy-incorporation
+    type: Capability
+    label: "Security policy incorporation"
+    description: "Building Business Support's security and privacy policies into the proposed standards."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/standards-check-definition
+    type: Capability
+    label: "Standards check definition"
+    description: "Defining what a standard requires in a form that pipeline checks and API documentation tooling can test."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/standards-publication-and-guidance
+    type: Capability
+    label: "Standards publication and guidance"
+    description: "Publishing approved standards to teams with help to meet them, and keeping unapproved proposals clearly marked as advice."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Reusable frameworks & components
+  - id: tech:capability/component-maintenance-and-release
+    type: Capability
+    label: "Component maintenance and release"
+    description: "Maintaining, versioning and releasing the shared frameworks and components that products embed."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/standard-billing-integration
+    type: Capability
+    label: "Standard billing integration"
+    description: "Providing the integration each product embeds to use the one standard billing service."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/component-intake
+    type: Capability
+    label: "Component intake"
+    description: "Taking packaged innovations and sourced or built components into the maintained reusable set."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/component-adoption-support
+    type: Capability
+    label: "Component adoption support"
+    description: "Documenting components and helping teams embed and upgrade them."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Component sourcing (build or buy)
+  - id: tech:capability/build-or-buy-evaluation
+    type: Capability
+    label: "Build-or-buy evaluation"
+    description: "Deciding, for a technical component, whether to source it or build it."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/billing-service-sourcing
+    type: Capability
+    label: "Billing service sourcing"
+    description: "Sourcing the one standard billing service for every product, most likely a third party so card data and sales-tax handling stay with the provider."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/vendor-and-licence-assessment
+    type: Capability
+    label: "Vendor and licence assessment"
+    description: "Assessing technology vendors, open-source components and their licences for technical fit before a component is sourced."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Design systems & UX practices
+  - id: tech:capability/design-system-maintenance
+    type: Capability
+    label: "Design system maintenance"
+    description: "Maintaining reusable design systems that teams can adopt for their products."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/design-method-guidance
+    type: Capability
+    label: "Design method guidance"
+    description: "Providing design and UX methods that teams can adopt."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/accessibility-practice-guidance
+    type: Capability
+    label: "Accessibility practice guidance"
+    description: "Providing accessibility practice that teams can apply when they design their own products."
+    props:
+      status: candidate
+      basis: map
+
+  # Capabilities of CI/CD practices & pipeline tooling
+  - id: tech:capability/pipeline-tooling-provision
+    type: Capability
+    label: "Pipeline tooling provision"
+    description: "Provide pipeline tooling, templates and practices that Product Teams adopt and run in their own pipelines."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/documentation-and-permissions-checks
+    type: Capability
+    label: "Documentation and permissions checks"
+    description: "Provide pipeline checks that reject missing or stale documentation and permissions."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/mcp-catalog-refresh
+    type: Capability
+    label: "MCP catalog refresh"
+    description: "Provide the pipeline step that refreshes the MCP tool catalog on every delivery."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/ontology-check-integration
+    type: Capability
+    label: "Ontology check integration"
+    description: "Package ontology quality checks and agent automation so they run as pipeline steps."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Reliability & observability practices
+  - id: tech:capability/reliability-practice-guidance
+    type: Capability
+    label: "Reliability practice guidance"
+    description: "Define and demonstrate reliability practices that Product Teams apply to the products they operate."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/monitoring-tooling-provision
+    type: Capability
+    label: "Monitoring tooling provision"
+    description: "Provide monitoring and observability tooling that teams install and operate themselves."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/observability-pattern-adoption
+    type: Capability
+    label: "Observability pattern adoption"
+    description: "Turn the observability patterns in the reference architectures into practices and tooling teams can use."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/incident-practice-guidance
+    type: Capability
+    label: "Incident practice guidance"
+    description: "Offer incident handling and post-incident review practices for the reliability incidents Product Teams manage themselves."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of API documentation & contract tooling
+  - id: tech:capability/api-documentation-standards
+    type: Capability
+    label: "API documentation standards"
+    description: "Maintain the Swagger/OpenAPI documentation standards that say how product APIs are documented."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/openapi-specification-generation
+    type: Capability
+    label: "OpenAPI specification generation"
+    description: "Provide tooling that generates OpenAPI.yaml from a product's API source."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/contract-compatibility-checking
+    type: Capability
+    label: "Contract compatibility checking"
+    description: "Provide checks that detect incompatible changes between versions of an API contract."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/permissions-file-tooling
+    type: Capability
+    label: "Permissions file tooling"
+    description: "Provide tooling that keeps permissions.yaml alongside the OpenAPI document as input to MCP tool generation."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Onboarding & capability assessment
+  - id: tech:capability/new-hire-onboarding
+    type: Capability
+    label: "New-hire onboarding"
+    description: "Welcomes new hires and developing employees placed in the Technical Team and gets them working in its lab environment."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/capability-assessment
+    type: Capability
+    label: "Capability assessment"
+    description: "Assesses what a new hire or developing employee can already do and where they need to grow."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/development-planning
+    type: Capability
+    label: "Development planning"
+    description: "Turns an assessment into a development plan that mentoring then works from."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/graduate-intake
+    type: Capability
+    label: "Graduate intake"
+    description: "Receives graduate hires coming from universities and the research community into onboarding."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Mentoring & skill growth
+  - id: tech:capability/mentor-matching
+    type: Capability
+    label: "Mentor matching"
+    description: "Pairs each developing member with an experienced mentor suited to their development plan."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/experiment-based-learning
+    type: Capability
+    label: "Experiment-based learning"
+    description: "Develops members' skills by having them work on real experiments alongside mentors."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/external-training-and-certification
+    type: Capability
+    label: "External training and certification"
+    description: "Arranges courses and certifications from training providers where mentoring and experiments do not cover a skill."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/mentor-capacity-monitoring
+    type: Capability
+    label: "Mentor capacity monitoring"
+    description: "Tracks whether the team has enough experienced mentors for the people it is developing and raises shortfalls."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Advancement & transfer pathways
+  - id: tech:capability/advancement-criteria-definition
+    type: Capability
+    label: "Advancement criteria definition"
+    description: "Defines and publishes clear criteria and paths by which a member advances."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/readiness-review
+    type: Capability
+    label: "Readiness review"
+    description: "Judges a member's readiness to advance or transfer against the published criteria, using the growth shown through mentoring."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/transfer-candidate-availability
+    type: Capability
+    label: "Transfer candidate availability"
+    description: "Makes members who are ready available for selection by a Product Team or the Business Support Team, which decides the transfer."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/advancement-and-transfer-reporting
+    type: Capability
+    label: "Advancement and transfer reporting"
+    description: "Reports advancement and transfer outcomes to the Management Team so the team is seen to be neither second-class nor a holding area."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Consensus decisions & escalation
+  - id: tech:capability/consensus-decision-making
+    type: Capability
+    label: "Consensus decision-making"
+    description: "Making the Technical Team's own collective decisions by consensus among its members."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/escalation-to-management
+    type: Capability
+    label: "Escalation to Management"
+    description: "Taking issues the team cannot resolve by consensus to the Management Team for resolution."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/team-decision-record-keeping
+    type: Capability
+    label: "Team decision record keeping"
+    description: "Recording the team's collective decisions so members can find and revisit them."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Membership & hiring
+  - id: tech:capability/member-selection
+    type: Capability
+    label: "Member selection"
+    description: "Choosing who joins the Technical Team as one of its own members."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/hiring-within-corporate-procedures
+    type: Capability
+    label: "Hiring within corporate procedures"
+    description: "Hiring selected members in line with corporate personnel and budget procedures."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/staffing-needs-planning
+    type: Capability
+    label: "Staffing needs planning"
+    description: "Working out which skills and how many members the team needs, including enough experienced mentors."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/membership-change-handling
+    type: Capability
+    label: "Membership change handling"
+    description: "Adjusting the team's membership when a member is selected by another team or leaves."
+    props:
+      status: candidate
+      basis: proposal
+
+  # Capabilities of Responsibilities & TMLUs
+  - id: tech:capability/responsibility-allocation
+    type: Capability
+    label: "Responsibility allocation"
+    description: "Allocating the team's responsibilities among its members."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/tmlu-negotiation
+    type: Capability
+    label: "TMLU negotiation"
+    description: "Negotiating each member's Team Member Letter of Understanding with the team."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/tmlu-record-keeping
+    type: Capability
+    label: "TMLU record keeping"
+    description: "Keeping the team's own TMLU records current and accessible to the team."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/tmlu-review
+    type: Capability
+    label: "TMLU review"
+    description: "Reviewing each member's TMLU against what was agreed and revising it when responsibilities change."
+    props:
+      status: candidate
+      basis: map
+
+  # Capabilities of Project management
+  - id: tech:capability/team-work-planning
+    type: Capability
+    label: "Team work planning"
+    description: "Planning the Technical Team's own work across its experiments, methods and tooling."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/commitment-matching
+    type: Capability
+    label: "Commitment matching"
+    description: "Matching planned work to the commitments members have made in their TMLUs."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/progress-tracking
+    type: Capability
+    label: "Progress tracking"
+    description: "Tracking the progress of the team's work and making it visible to its members."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/work-coordination
+    type: Capability
+    label: "Work coordination"
+    description: "Coordinating work across the team's domains so dependencies and hand-offs are met."
+    props:
+      status: candidate
+      basis: map
+
+  # Capabilities of Team budget & profit-share allocation
+  - id: tech:capability/operating-budget-planning
+    type: Capability
+    label: "Operating budget planning"
+    description: "Preparing and agreeing the Technical Team's operating budget."
+    props:
+      status: candidate
+      basis: map
+  - id: tech:capability/budget-tracking
+    type: Capability
+    label: "Budget tracking"
+    description: "Following the team's spending against its operating budget and adjusting plans when needed."
+    props:
+      status: candidate
+      basis: proposal
+  - id: tech:capability/profit-share-allocation
+    type: Capability
+    label: "Profit-share allocation"
+    description: "Allocating the team's agreed percentage of total company profits among its members."
+    props:
+      status: candidate
+      basis: map
 
 edges:
-  - from: tech:capability/architecture-and-platform-services
+  - from: tech:domain/experimentation-innovation
     to: tech:team
     type: owned_by
-  - from: tech:capability/ai-data-and-knowledge-engineering
+  - from: tech:subdomain/technology-research-experiments
+    to: tech:domain/experimentation-innovation
+    type: part_of
+  - from: tech:subdomain/generalization-validation
+    to: tech:domain/experimentation-innovation
+    type: part_of
+  - from: tech:subdomain/packaging-dissemination
+    to: tech:domain/experimentation-innovation
+    type: part_of
+  - from: tech:subdomain/technology-portability-migration-methods
+    to: tech:domain/experimentation-innovation
+    type: part_of
+  - from: tech:subdomain/tools-development-sandboxes
+    to: tech:domain/experimentation-innovation
+    type: part_of
+  - from: tech:domain/knowledge-engineering
     to: tech:team
     type: owned_by
-  - from: tech:capability/devops-ci-cd-and-reliability
+  - from: tech:subdomain/ontology-engineering-methods
+    to: tech:domain/knowledge-engineering
+    type: part_of
+  - from: tech:subdomain/shared-semantic-model-registry
+    to: tech:domain/knowledge-engineering
+    type: part_of
+  - from: tech:subdomain/practitioner-research-methods
+    to: tech:domain/knowledge-engineering
+    type: part_of
+  - from: tech:subdomain/specification-contract-methods
+    to: tech:domain/knowledge-engineering
+    type: part_of
+  - from: tech:subdomain/ontology-quality-validation-tooling
+    to: tech:domain/knowledge-engineering
+    type: part_of
+  - from: tech:domain/ai-agent-engineering
     to: tech:team
     type: owned_by
-  - from: tech:capability/tooling-automation-and-agents
+  - from: tech:subdomain/domain-agent-methods
+    to: tech:domain/ai-agent-engineering
+    type: part_of
+  - from: tech:subdomain/mcp-tool-generation
+    to: tech:domain/ai-agent-engineering
+    type: part_of
+  - from: tech:subdomain/automation-agent-tooling
+    to: tech:domain/ai-agent-engineering
+    type: part_of
+  - from: tech:domain/architecture-standards
     to: tech:team
     type: owned_by
-  - from: tech:capability/security-identity-and-compliance
+  - from: tech:subdomain/reference-architectures-patterns
+    to: tech:domain/architecture-standards
+    type: part_of
+  - from: tech:subdomain/architecture-decision-practice-adrs
+    to: tech:domain/architecture-standards
+    type: part_of
+  - from: tech:subdomain/technical-standards
+    to: tech:domain/architecture-standards
+    type: part_of
+  - from: tech:subdomain/reusable-frameworks-components
+    to: tech:domain/architecture-standards
+    type: part_of
+  - from: tech:subdomain/component-sourcing-build-or-buy
+    to: tech:domain/architecture-standards
+    type: part_of
+  - from: tech:subdomain/design-systems-ux-practices
+    to: tech:domain/architecture-standards
+    type: part_of
+  - from: tech:domain/delivery-practices-tooling
     to: tech:team
     type: owned_by
-  - from: tech:capability/reusable-frameworks-and-standards
+  - from: tech:subdomain/ci-cd-practices-pipeline-tooling
+    to: tech:domain/delivery-practices-tooling
+    type: part_of
+  - from: tech:subdomain/reliability-observability-practices
+    to: tech:domain/delivery-practices-tooling
+    type: part_of
+  - from: tech:subdomain/api-documentation-contract-tooling
+    to: tech:domain/delivery-practices-tooling
+    type: part_of
+  - from: tech:domain/talent-development
     to: tech:team
     type: owned_by
+  - from: tech:subdomain/onboarding-capability-assessment
+    to: tech:domain/talent-development
+    type: part_of
+  - from: tech:subdomain/mentoring-skill-growth
+    to: tech:domain/talent-development
+    type: part_of
+  - from: tech:subdomain/advancement-transfer-pathways
+    to: tech:domain/talent-development
+    type: part_of
+  - from: tech:domain/team-management
+    to: tech:team
+    type: owned_by
+  - from: tech:subdomain/consensus-decisions-escalation
+    to: tech:domain/team-management
+    type: part_of
+  - from: tech:subdomain/membership-hiring
+    to: tech:domain/team-management
+    type: part_of
+  - from: tech:subdomain/responsibilities-tmlus
+    to: tech:domain/team-management
+    type: part_of
+  - from: tech:subdomain/project-management
+    to: tech:domain/team-management
+    type: part_of
+  - from: tech:subdomain/team-budget-profit-share-allocation
+    to: tech:domain/team-management
+    type: part_of
+  - from: tech:capability/technology-scouting
+    to: tech:subdomain/technology-research-experiments
+    type: part_of
+  - from: tech:capability/practical-experimentation
+    to: tech:subdomain/technology-research-experiments
+    type: part_of
+  - from: tech:capability/practical-experimentation
+    to: tech:subdomain/tools-development-sandboxes
+    type: relates_to
+    props:
+      role: "provides the sandboxes experiments run in"
+  - from: tech:capability/practical-experimentation
+    to: tech:subdomain/mentoring-skill-growth
+    type: relates_to
+    props:
+      role: "members learn through the experiments"
+  - from: tech:capability/product-team-innovation-intake
+    to: tech:subdomain/technology-research-experiments
+    type: part_of
+  - from: tech:capability/product-team-innovation-intake
+    to: pt:subdomain/local-innovation
+    type: relates_to
+    props:
+      role: "supplies innovations discovered locally"
+  - from: tech:capability/research-partnership-coordination
+    to: tech:subdomain/technology-research-experiments
+    type: part_of
+  - from: tech:capability/innovation-generalization
+    to: tech:subdomain/generalization-validation
+    type: part_of
+  - from: tech:capability/innovation-generalization
+    to: tech:subdomain/technology-research-experiments
+    type: relates_to
+    props:
+      role: "supplies promising results"
+  - from: tech:capability/cross-context-validation
+    to: tech:subdomain/generalization-validation
+    type: part_of
+  - from: tech:capability/cross-context-validation
+    to: tech:subdomain/tools-development-sandboxes
+    type: relates_to
+    props:
+      role: "provides the non-production test environments"
+  - from: tech:capability/reuse-readiness-assessment
+    to: tech:subdomain/generalization-validation
+    type: part_of
+  - from: tech:capability/reuse-readiness-assessment
+    to: tech:subdomain/packaging-dissemination
+    type: relates_to
+    props:
+      role: "receives validated innovations"
+  - from: tech:capability/innovation-packaging
+    to: tech:subdomain/packaging-dissemination
+    type: part_of
+  - from: tech:capability/innovation-packaging
+    to: tech:subdomain/reusable-frameworks-components
+    type: relates_to
+    props:
+      role: "takes packaged assets on as maintained components"
+  - from: tech:capability/innovation-packaging
+    to: tech:subdomain/shared-semantic-model-registry
+    type: relates_to
+    props:
+      role: "supplies shared models to package for reuse"
+  - from: tech:capability/adoption-documentation
+    to: tech:subdomain/packaging-dissemination
+    type: part_of
+  - from: tech:capability/adoption-support
+    to: tech:subdomain/packaging-dissemination
+    type: part_of
+  - from: tech:capability/adoption-support
+    to: pt:domain/product-evolution
+    type: relates_to
+    props:
+      role: "receives packaged reusable assets"
+  - from: tech:capability/technical-service-offering
+    to: tech:subdomain/packaging-dissemination
+    type: part_of
+  - from: tech:capability/technical-service-offering
+    to: bss:subdomain/service-catalog-service-levels
+    type: relates_to
+    props:
+      role: "exchanges service catalog entries"
+  - from: tech:capability/technical-service-offering
+    to: mgmt:subdomain/shared-services-management
+    type: relates_to
+    props:
+      role: "agrees service agreements for research, tools and methods"
+  - from: tech:capability/migration-method-development
+    to: tech:subdomain/technology-portability-migration-methods
+    type: part_of
+  - from: tech:capability/technology-transfer-experiments
+    to: tech:subdomain/technology-portability-migration-methods
+    type: part_of
+  - from: tech:capability/technology-transfer-experiments
+    to: tech:subdomain/technology-research-experiments
+    type: relates_to
+    props:
+      role: "runs the transfer experiments"
+  - from: tech:capability/technology-transfer-support
+    to: tech:subdomain/technology-portability-migration-methods
+    type: part_of
+  - from: tech:capability/technology-transfer-support
+    to: pt:subdomain/product-engineering
+    type: relates_to
+    props:
+      role: "carries out the transfer for its product"
+  - from: tech:capability/portability-pattern-capture
+    to: tech:subdomain/technology-portability-migration-methods
+    type: part_of
+  - from: tech:capability/portability-pattern-capture
+    to: tech:subdomain/reference-architectures-patterns
+    type: relates_to
+    props:
+      role: "receives portability patterns"
+  - from: tech:capability/sandbox-provisioning
+    to: tech:subdomain/tools-development-sandboxes
+    type: part_of
+  - from: tech:capability/sandbox-provisioning
+    to: tech:subdomain/technology-research-experiments
+    type: relates_to
+    props:
+      role: "uses the sandboxes for experiments"
+  - from: tech:capability/sandbox-upkeep
+    to: tech:subdomain/tools-development-sandboxes
+    type: part_of
+  - from: tech:capability/non-production-isolation
+    to: tech:subdomain/tools-development-sandboxes
+    type: part_of
+  - from: tech:capability/domain-modeling-and-context-mapping-method
+    to: tech:subdomain/ontology-engineering-methods
+    type: part_of
+  - from: tech:capability/domain-modeling-and-context-mapping-method
+    to: pt:subdomain/domain-modeling-context-mapping
+    type: relates_to
+    props:
+      role: "applies the method to its own product"
+  - from: tech:capability/domain-modeling-and-context-mapping-method
+    to: tech:subdomain/domain-agent-methods
+    type: relates_to
+    props:
+      role: "domain agents follow the lifecycle"
+  - from: tech:capability/knowledge-graph-and-catalog-method
+    to: tech:subdomain/ontology-engineering-methods
+    type: part_of
+  - from: tech:capability/knowledge-graph-and-catalog-method
+    to: pt:subdomain/catalog-stewardship-change-control
+    type: relates_to
+    props:
+      role: "applies the method to its catalog"
+  - from: tech:capability/knowledge-graph-and-catalog-method
+    to: tech:subdomain/ontology-quality-validation-tooling
+    type: relates_to
+    props:
+      role: "receives quality criteria to check"
+  - from: tech:capability/ontology-method-coaching
+    to: tech:subdomain/ontology-engineering-methods
+    type: part_of
+  - from: tech:capability/ontology-method-coaching
+    to: pt:domain/product-ontology
+    type: relates_to
+    props:
+      role: "receives methods and coaching"
+  - from: tech:capability/product-ontology-guideline-drafting
+    to: tech:subdomain/ontology-engineering-methods
+    type: part_of
+  - from: tech:capability/product-ontology-guideline-drafting
+    to: mgmt:subdomain/standards
+    type: relates_to
+    props:
+      role: "approves the guidelines as standards"
+  - from: tech:capability/semantic-model-registration
+    to: tech:subdomain/shared-semantic-model-registry
+    type: part_of
+  - from: tech:capability/semantic-model-registration
+    to: pt:domain/product-ontology
+    type: relates_to
+    props:
+      role: "contributes and governs its own models"
+  - from: tech:capability/semantic-model-registration
+    to: tech:subdomain/ontology-engineering-methods
+    type: relates_to
+    props:
+      role: "supplies the modeling method"
+  - from: tech:capability/model-reuse-compatibility-assessment
+    to: tech:subdomain/shared-semantic-model-registry
+    type: part_of
+  - from: tech:capability/model-reuse-compatibility-assessment
+    to: pt:subdomain/domain-modeling-context-mapping
+    type: relates_to
+    props:
+      role: "assesses fit for its product"
+  - from: tech:capability/shared-model-adoption-support
+    to: tech:subdomain/shared-semantic-model-registry
+    type: part_of
+  - from: tech:capability/shared-model-adoption-support
+    to: tech:subdomain/packaging-dissemination
+    type: relates_to
+    props:
+      role: "packages shared models for reuse"
+  - from: tech:capability/shared-model-adoption-support
+    to: pt:domain/product-ontology
+    type: relates_to
+    props:
+      role: "adopts registered models"
+  - from: tech:capability/registry-and-data-catalog-alignment
+    to: tech:subdomain/shared-semantic-model-registry
+    type: part_of
+  - from: tech:capability/registry-and-data-catalog-alignment
+    to: bss:subdomain/data-governance-stewardship
+    type: relates_to
+    props:
+      role: "exchanges data catalog and stewardship"
+  - from: tech:capability/ai-assisted-interview-method
+    to: tech:subdomain/practitioner-research-methods
+    type: part_of
+  - from: tech:capability/ai-assisted-interview-method
+    to: pt:subdomain/knowledge-acquisition-practitioner-research
+    type: relates_to
+    props:
+      role: "runs interviews with the method"
+  - from: tech:capability/ai-assisted-interview-method
+    to: tech:subdomain/domain-agent-methods
+    type: relates_to
+    props:
+      role: "provides interview and observation agents"
+  - from: tech:capability/practitioner-observation-method
+    to: tech:subdomain/practitioner-research-methods
+    type: part_of
+  - from: tech:capability/practitioner-observation-method
+    to: pt:subdomain/knowledge-acquisition-practitioner-research
+    type: relates_to
+    props:
+      role: "runs observation with the method"
+  - from: tech:capability/practitioner-observation-method
+    to: tech:subdomain/ontology-engineering-methods
+    type: relates_to
+    props:
+      role: "receives practitioner evidence"
+  - from: tech:capability/practitioner-research-safeguards
+    to: tech:subdomain/practitioner-research-methods
+    type: part_of
+  - from: tech:capability/practitioner-research-safeguards
+    to: bss:subdomain/privacy-data-protection
+    type: relates_to
+    props:
+      role: "sets privacy policy the safeguards apply"
+  - from: tech:capability/research-method-piloting
+    to: tech:subdomain/practitioner-research-methods
+    type: part_of
+  - from: tech:capability/story-to-capability-decomposition-method
+    to: tech:subdomain/specification-contract-methods
+    type: part_of
+  - from: tech:capability/story-to-capability-decomposition-method
+    to: pt:subdomain/contracts-mcp-tool-catalog
+    type: relates_to
+    props:
+      role: "applies the templates to its product"
+  - from: tech:capability/gherkin-acceptance-criteria-method
+    to: tech:subdomain/specification-contract-methods
+    type: part_of
+  - from: tech:capability/capability-and-cross-domain-contract-method
+    to: tech:subdomain/specification-contract-methods
+    type: part_of
+  - from: tech:capability/capability-and-cross-domain-contract-method
+    to: tech:subdomain/api-documentation-contract-tooling
+    type: relates_to
+    props:
+      role: "turns contracts into documented APIs"
+  - from: tech:capability/capability-and-cross-domain-contract-method
+    to: pt:subdomain/contracts-mcp-tool-catalog
+    type: relates_to
+    props:
+      role: "writes its product's contracts"
+  - from: tech:capability/adr-and-ddr-practice
+    to: tech:subdomain/specification-contract-methods
+    type: part_of
+  - from: tech:capability/adr-and-ddr-practice
+    to: tech:subdomain/architecture-decision-practice-adrs
+    type: relates_to
+    props:
+      role: "owns the architecture decision record practice"
+  - from: tech:capability/ontology-coverage-measurement
+    to: tech:subdomain/ontology-quality-validation-tooling
+    type: part_of
+  - from: tech:capability/ontology-coverage-measurement
+    to: pt:domain/product-ontology
+    type: relates_to
+    props:
+      role: "runs the tooling on its ontology"
+  - from: tech:capability/ontology-freshness-measurement
+    to: tech:subdomain/ontology-quality-validation-tooling
+    type: part_of
+  - from: tech:capability/ontology-freshness-measurement
+    to: pt:subdomain/catalog-stewardship-change-control
+    type: relates_to
+    props:
+      role: "acts on stale entries"
+  - from: tech:capability/ontology-consistency-checking
+    to: tech:subdomain/ontology-quality-validation-tooling
+    type: part_of
+  - from: tech:capability/ontology-consistency-checking
+    to: tech:subdomain/ontology-engineering-methods
+    type: relates_to
+    props:
+      role: "supplies the quality criteria"
+  - from: tech:capability/pipeline-ontology-checks
+    to: tech:subdomain/ontology-quality-validation-tooling
+    type: part_of
+  - from: tech:capability/pipeline-ontology-checks
+    to: tech:subdomain/ci-cd-practices-pipeline-tooling
+    type: relates_to
+    props:
+      role: "carries the checks in pipeline tooling"
+  - from: tech:capability/agent-led-domain-research
+    to: tech:subdomain/domain-agent-methods
+    type: part_of
+  - from: tech:capability/agent-led-domain-research
+    to: tech:subdomain/ontology-engineering-methods
+    type: relates_to
+    props:
+      role: "supplies the knowledge-engineering method agents follow"
+  - from: tech:capability/agent-led-domain-research
+    to: pt:subdomain/knowledge-acquisition-practitioner-research
+    type: relates_to
+    props:
+      role: "receives and applies the agent research methods"
+  - from: tech:capability/ambiguity-detection
+    to: tech:subdomain/domain-agent-methods
+    type: part_of
+  - from: tech:capability/rule-proposal-for-stewards
+    to: tech:subdomain/domain-agent-methods
+    type: part_of
+  - from: tech:capability/rule-proposal-for-stewards
+    to: pt:subdomain/catalog-stewardship-change-control
+    type: relates_to
+    props:
+      role: "human stewards decide which proposals become accepted meaning"
+  - from: tech:capability/agent-conducted-practitioner-interviews
+    to: tech:subdomain/domain-agent-methods
+    type: part_of
+  - from: tech:capability/agent-conducted-practitioner-interviews
+    to: tech:subdomain/practitioner-research-methods
+    type: relates_to
+    props:
+      role: "supplies the interview and observation methods and safeguards"
+  - from: tech:capability/mcp-tool-catalog-generation
+    to: tech:subdomain/mcp-tool-generation
+    type: part_of
+  - from: tech:capability/mcp-tool-catalog-generation
+    to: tech:subdomain/api-documentation-contract-tooling
+    type: relates_to
+    props:
+      role: "supplies OpenAPI.yaml and permissions.yaml as generator inputs"
+  - from: tech:capability/mcp-tool-catalog-generation
+    to: pt:subdomain/contracts-mcp-tool-catalog
+    type: relates_to
+    props:
+      role: "receives the generators and owns the resulting catalog"
+  - from: tech:capability/generator-validation-for-other-languages
+    to: tech:subdomain/mcp-tool-generation
+    type: part_of
+  - from: tech:capability/tool-catalog-refresh-in-pipelines
+    to: tech:subdomain/mcp-tool-generation
+    type: part_of
+  - from: tech:capability/tool-catalog-refresh-in-pipelines
+    to: tech:subdomain/ci-cd-practices-pipeline-tooling
+    type: relates_to
+    props:
+      role: "runs the catalog refresh as a pipeline step"
+  - from: tech:capability/mcp-specification-tracking
+    to: tech:subdomain/mcp-tool-generation
+    type: part_of
+  - from: tech:capability/agent-framework-evaluation
+    to: tech:subdomain/automation-agent-tooling
+    type: part_of
+  - from: tech:capability/agent-framework-evaluation
+    to: tech:subdomain/technology-research-experiments
+    type: relates_to
+    props:
+      role: "runs the practical experiments behind an evaluation"
+  - from: tech:capability/model-integration
+    to: tech:subdomain/automation-agent-tooling
+    type: part_of
+  - from: tech:capability/agent-tooling-from-methods
+    to: tech:subdomain/automation-agent-tooling
+    type: part_of
+  - from: tech:capability/agent-tooling-from-methods
+    to: tech:subdomain/domain-agent-methods
+    type: relates_to
+    props:
+      role: "supplies the methods the tooling implements"
+  - from: tech:capability/pipeline-automation
+    to: tech:subdomain/automation-agent-tooling
+    type: part_of
+  - from: tech:capability/pipeline-automation
+    to: tech:subdomain/ci-cd-practices-pipeline-tooling
+    type: relates_to
+    props:
+      role: "hosts the automation in pipeline tooling"
+  - from: tech:capability/pipeline-automation
+    to: pt:subdomain/devops
+    type: relates_to
+    props:
+      role: "operates the pipelines where the automation runs"
+  - from: tech:capability/reference-architecture-publication
+    to: tech:subdomain/reference-architectures-patterns
+    type: part_of
+  - from: tech:capability/reference-architecture-publication
+    to: pt:subdomain/product-engineering
+    type: relates_to
+    props:
+      role: "receives and adopts the architectures by choice"
+  - from: tech:capability/pattern-catalog-curation
+    to: tech:subdomain/reference-architectures-patterns
+    type: part_of
+  - from: tech:capability/pattern-catalog-curation
+    to: tech:subdomain/technology-portability-migration-methods
+    type: relates_to
+    props:
+      role: "contributes portability patterns"
+  - from: tech:capability/pattern-catalog-curation
+    to: tech:subdomain/technical-standards
+    type: relates_to
+    props:
+      role: "receives proven patterns as candidates for standards"
+  - from: tech:capability/observability-pattern-design
+    to: tech:subdomain/reference-architectures-patterns
+    type: part_of
+  - from: tech:capability/observability-pattern-design
+    to: tech:subdomain/reliability-observability-practices
+    type: relates_to
+    props:
+      role: "receives observability patterns for its practices and tooling"
+  - from: tech:capability/architecture-demonstration
+    to: tech:subdomain/reference-architectures-patterns
+    type: part_of
+  - from: tech:capability/adr-method-and-templates
+    to: tech:subdomain/architecture-decision-practice-adrs
+    type: part_of
+  - from: tech:capability/adr-method-and-templates
+    to: tech:subdomain/specification-contract-methods
+    type: relates_to
+    props:
+      role: "also names ADR and DDR practice in its responsibility; overlap to settle"
+  - from: tech:capability/adr-method-and-templates
+    to: pt:subdomain/product-engineering
+    type: relates_to
+    props:
+      role: "records its own architecture decisions with the method"
+  - from: tech:capability/business-decision-traceability
+    to: tech:subdomain/architecture-decision-practice-adrs
+    type: part_of
+  - from: tech:capability/technical-risk-reporting
+    to: tech:subdomain/architecture-decision-practice-adrs
+    type: part_of
+  - from: tech:capability/technical-risk-reporting
+    to: mgmt:subdomain/enterprise-risk
+    type: relates_to
+    props:
+      role: "receives technical risk"
+  - from: tech:capability/decision-input-to-standards
+    to: tech:subdomain/architecture-decision-practice-adrs
+    type: part_of
+  - from: tech:capability/decision-input-to-standards
+    to: tech:subdomain/technical-standards
+    type: relates_to
+    props:
+      role: "receives decisions that inform standards"
+  - from: tech:capability/standards-proposal-drafting
+    to: tech:subdomain/technical-standards
+    type: part_of
+  - from: tech:capability/standards-proposal-drafting
+    to: mgmt:subdomain/standards
+    type: relates_to
+    props:
+      role: "approves or declines the proposed standards"
+  - from: tech:capability/standards-proposal-drafting
+    to: tech:subdomain/reference-architectures-patterns
+    type: relates_to
+    props:
+      role: "contributes proven patterns"
+  - from: tech:capability/security-policy-incorporation
+    to: tech:subdomain/technical-standards
+    type: part_of
+  - from: tech:capability/security-policy-incorporation
+    to: bss:subdomain/security-policy-risk
+    type: relates_to
+    props:
+      role: "sets the security policies the standards apply"
+  - from: tech:capability/standards-check-definition
+    to: tech:subdomain/technical-standards
+    type: part_of
+  - from: tech:capability/standards-check-definition
+    to: tech:subdomain/ci-cd-practices-pipeline-tooling
+    type: relates_to
+    props:
+      role: "implements the standards checks in pipeline tooling"
+  - from: tech:capability/standards-check-definition
+    to: tech:subdomain/api-documentation-contract-tooling
+    type: relates_to
+    props:
+      role: "receives the API documentation standards"
+  - from: tech:capability/standards-publication-and-guidance
+    to: tech:subdomain/technical-standards
+    type: part_of
+  - from: tech:capability/standards-publication-and-guidance
+    to: pt:domain/product-development
+    type: relates_to
+    props:
+      role: "works within the approved standards"
+  - from: tech:capability/component-maintenance-and-release
+    to: tech:subdomain/reusable-frameworks-components
+    type: part_of
+  - from: tech:capability/component-maintenance-and-release
+    to: pt:subdomain/product-engineering
+    type: relates_to
+    props:
+      role: "embeds the frameworks and components in its product"
+  - from: tech:capability/standard-billing-integration
+    to: tech:subdomain/reusable-frameworks-components
+    type: part_of
+  - from: tech:capability/standard-billing-integration
+    to: tech:subdomain/component-sourcing-build-or-buy
+    type: relates_to
+    props:
+      role: "sources the billing service being integrated"
+  - from: tech:capability/standard-billing-integration
+    to: pt:subdomain/product-engineering
+    type: relates_to
+    props:
+      role: "embeds the integration in the product"
+  - from: tech:capability/standard-billing-integration
+    to: mgmt:subdomain/revenue-collection-billing-operations
+    type: relates_to
+    props:
+      role: "sets billing requirements and collects the revenue"
+  - from: tech:capability/component-intake
+    to: tech:subdomain/reusable-frameworks-components
+    type: part_of
+  - from: tech:capability/component-intake
+    to: tech:subdomain/packaging-dissemination
+    type: relates_to
+    props:
+      role: "contributes packaged reusable components"
+  - from: tech:capability/component-intake
+    to: tech:subdomain/component-sourcing-build-or-buy
+    type: relates_to
+    props:
+      role: "contributes sourced or built components"
+  - from: tech:capability/component-adoption-support
+    to: tech:subdomain/reusable-frameworks-components
+    type: part_of
+  - from: tech:capability/build-or-buy-evaluation
+    to: tech:subdomain/component-sourcing-build-or-buy
+    type: part_of
+  - from: tech:capability/build-or-buy-evaluation
+    to: bss:subdomain/sourcing-purchasing
+    type: relates_to
+    props:
+      role: "gives sourcing and purchasing advice"
+  - from: tech:capability/build-or-buy-evaluation
+    to: tech:subdomain/reusable-frameworks-components
+    type: relates_to
+    props:
+      role: "receives the sourced or built component"
+  - from: tech:capability/billing-service-sourcing
+    to: tech:subdomain/component-sourcing-build-or-buy
+    type: part_of
+  - from: tech:capability/billing-service-sourcing
+    to: mgmt:subdomain/revenue-collection-billing-operations
+    type: relates_to
+    props:
+      role: "sets the billing requirements and receives the service"
+  - from: tech:capability/billing-service-sourcing
+    to: pt:subdomain/pricing-subscriptions
+    type: relates_to
+    props:
+      role: "uses the provider for subscriptions and invoices"
+  - from: tech:capability/vendor-and-licence-assessment
+    to: tech:subdomain/component-sourcing-build-or-buy
+    type: part_of
+  - from: tech:capability/vendor-and-licence-assessment
+    to: bss:subdomain/contract-support
+    type: relates_to
+    props:
+      role: "supports the contracts"
+  - from: tech:capability/vendor-and-licence-assessment
+    to: bss:subdomain/vendor-management
+    type: relates_to
+    props:
+      role: "gives vendor-management advice"
+  - from: tech:capability/design-system-maintenance
+    to: tech:subdomain/design-systems-ux-practices
+    type: part_of
+  - from: tech:capability/design-system-maintenance
+    to: pt:subdomain/product-design-ux
+    type: relates_to
+    props:
+      role: "adopts the design system; designs its own product"
+  - from: tech:capability/design-method-guidance
+    to: tech:subdomain/design-systems-ux-practices
+    type: part_of
+  - from: tech:capability/design-method-guidance
+    to: pt:subdomain/product-design-ux
+    type: relates_to
+    props:
+      role: "receives design methods"
+  - from: tech:capability/accessibility-practice-guidance
+    to: tech:subdomain/design-systems-ux-practices
+    type: part_of
+  - from: tech:capability/accessibility-practice-guidance
+    to: pt:subdomain/product-design-ux
+    type: relates_to
+    props:
+      role: "applies the accessibility practice"
+  - from: tech:capability/pipeline-tooling-provision
+    to: tech:subdomain/ci-cd-practices-pipeline-tooling
+    type: part_of
+  - from: tech:capability/pipeline-tooling-provision
+    to: pt:subdomain/devops
+    type: relates_to
+    props:
+      role: "adopts and runs the pipelines"
+  - from: tech:capability/documentation-and-permissions-checks
+    to: tech:subdomain/ci-cd-practices-pipeline-tooling
+    type: part_of
+  - from: tech:capability/documentation-and-permissions-checks
+    to: tech:subdomain/technical-standards
+    type: relates_to
+    props:
+      role: "supplies the standards the checks enforce"
+  - from: tech:capability/documentation-and-permissions-checks
+    to: tech:subdomain/api-documentation-contract-tooling
+    type: relates_to
+    props:
+      role: "supplies the documentation and permission files checked"
+  - from: tech:capability/documentation-and-permissions-checks
+    to: pt:subdomain/devops
+    type: relates_to
+    props:
+      role: "runs the checks in its pipelines"
+  - from: tech:capability/mcp-catalog-refresh
+    to: tech:subdomain/ci-cd-practices-pipeline-tooling
+    type: part_of
+  - from: tech:capability/mcp-catalog-refresh
+    to: tech:subdomain/mcp-tool-generation
+    type: relates_to
+    props:
+      role: "supplies the generators the step runs"
+  - from: tech:capability/mcp-catalog-refresh
+    to: pt:subdomain/contracts-mcp-tool-catalog
+    type: relates_to
+    props:
+      role: "receives the refreshed tool catalog"
+  - from: tech:capability/ontology-check-integration
+    to: tech:subdomain/ci-cd-practices-pipeline-tooling
+    type: part_of
+  - from: tech:capability/ontology-check-integration
+    to: tech:subdomain/ontology-quality-validation-tooling
+    type: relates_to
+    props:
+      role: "supplies the ontology checks"
+  - from: tech:capability/ontology-check-integration
+    to: tech:subdomain/automation-agent-tooling
+    type: relates_to
+    props:
+      role: "supplies automation that runs in pipelines"
+  - from: tech:capability/reliability-practice-guidance
+    to: tech:subdomain/reliability-observability-practices
+    type: part_of
+  - from: tech:capability/reliability-practice-guidance
+    to: pt:subdomain/sre
+    type: relates_to
+    props:
+      role: "applies the practices to its product"
+  - from: tech:capability/monitoring-tooling-provision
+    to: tech:subdomain/reliability-observability-practices
+    type: part_of
+  - from: tech:capability/monitoring-tooling-provision
+    to: pt:subdomain/sre
+    type: relates_to
+    props:
+      role: "operates the tooling"
+  - from: tech:capability/observability-pattern-adoption
+    to: tech:subdomain/reliability-observability-practices
+    type: part_of
+  - from: tech:capability/observability-pattern-adoption
+    to: tech:subdomain/reference-architectures-patterns
+    type: relates_to
+    props:
+      role: "supplies the observability patterns"
+  - from: tech:capability/incident-practice-guidance
+    to: tech:subdomain/reliability-observability-practices
+    type: part_of
+  - from: tech:capability/incident-practice-guidance
+    to: pt:subdomain/sre
+    type: relates_to
+    props:
+      role: "handles its product's incidents"
+  - from: tech:capability/incident-practice-guidance
+    to: bss:subdomain/security-operations-incident-response
+    type: relates_to
+    props:
+      role: "owns security incident response"
+  - from: tech:capability/api-documentation-standards
+    to: tech:subdomain/api-documentation-contract-tooling
+    type: part_of
+  - from: tech:capability/api-documentation-standards
+    to: tech:subdomain/technical-standards
+    type: relates_to
+    props:
+      role: "sets and proposes the documentation standards"
+  - from: tech:capability/api-documentation-standards
+    to: pt:subdomain/product-engineering
+    type: relates_to
+    props:
+      role: "documents its APIs to the standards"
+  - from: tech:capability/openapi-specification-generation
+    to: tech:subdomain/api-documentation-contract-tooling
+    type: part_of
+  - from: tech:capability/openapi-specification-generation
+    to: pt:subdomain/product-engineering
+    type: relates_to
+    props:
+      role: "runs the generation for its APIs"
+  - from: tech:capability/openapi-specification-generation
+    to: tech:subdomain/mcp-tool-generation
+    type: relates_to
+    props:
+      role: "receives OpenAPI.yaml as generator input"
+  - from: tech:capability/contract-compatibility-checking
+    to: tech:subdomain/api-documentation-contract-tooling
+    type: part_of
+  - from: tech:capability/contract-compatibility-checking
+    to: tech:subdomain/specification-contract-methods
+    type: relates_to
+    props:
+      role: "supplies capability and cross-domain contracts"
+  - from: tech:capability/contract-compatibility-checking
+    to: tech:subdomain/ci-cd-practices-pipeline-tooling
+    type: relates_to
+    props:
+      role: "runs the checks in pipelines"
+  - from: tech:capability/permissions-file-tooling
+    to: tech:subdomain/api-documentation-contract-tooling
+    type: part_of
+  - from: tech:capability/permissions-file-tooling
+    to: tech:subdomain/mcp-tool-generation
+    type: relates_to
+    props:
+      role: "receives permissions.yaml as generator input"
+  - from: tech:capability/new-hire-onboarding
+    to: tech:subdomain/onboarding-capability-assessment
+    type: part_of
+  - from: tech:capability/new-hire-onboarding
+    to: mgmt:subdomain/talent-acquisition
+    type: relates_to
+    props:
+      role: "places new hires with the team"
+  - from: tech:capability/new-hire-onboarding
+    to: tech:subdomain/membership-hiring
+    type: relates_to
+    props:
+      role: "selects the team's own members"
+  - from: tech:capability/capability-assessment
+    to: tech:subdomain/onboarding-capability-assessment
+    type: part_of
+  - from: tech:capability/development-planning
+    to: tech:subdomain/onboarding-capability-assessment
+    type: part_of
+  - from: tech:capability/development-planning
+    to: tech:subdomain/mentoring-skill-growth
+    type: relates_to
+    props:
+      role: "receives the development plan"
+  - from: tech:capability/graduate-intake
+    to: tech:subdomain/onboarding-capability-assessment
+    type: part_of
+  - from: tech:capability/graduate-intake
+    to: mgmt:subdomain/talent-acquisition
+    type: relates_to
+    props:
+      role: "owns hiring of the graduates"
+  - from: tech:capability/mentor-matching
+    to: tech:subdomain/mentoring-skill-growth
+    type: part_of
+  - from: tech:capability/experiment-based-learning
+    to: tech:subdomain/mentoring-skill-growth
+    type: part_of
+  - from: tech:capability/experiment-based-learning
+    to: tech:subdomain/technology-research-experiments
+    type: relates_to
+    props:
+      role: "provides the experiments and gains from the learning"
+  - from: tech:capability/external-training-and-certification
+    to: tech:subdomain/mentoring-skill-growth
+    type: part_of
+  - from: tech:capability/external-training-and-certification
+    to: bss:subdomain/team-individual-coaching
+    type: relates_to
+    props:
+      role: "provides coaching to members"
+  - from: tech:capability/mentor-capacity-monitoring
+    to: tech:subdomain/mentoring-skill-growth
+    type: part_of
+  - from: tech:capability/mentor-capacity-monitoring
+    to: tech:subdomain/membership-hiring
+    type: relates_to
+    props:
+      role: "acts on mentor shortfalls"
+  - from: tech:capability/advancement-criteria-definition
+    to: tech:subdomain/advancement-transfer-pathways
+    type: part_of
+  - from: tech:capability/readiness-review
+    to: tech:subdomain/advancement-transfer-pathways
+    type: part_of
+  - from: tech:capability/readiness-review
+    to: tech:subdomain/mentoring-skill-growth
+    type: relates_to
+    props:
+      role: "supplies evidence of readiness"
+  - from: tech:capability/transfer-candidate-availability
+    to: tech:subdomain/advancement-transfer-pathways
+    type: part_of
+  - from: tech:capability/transfer-candidate-availability
+    to: pt:subdomain/membership-hiring
+    type: relates_to
+    props:
+      role: "selects the member"
+  - from: tech:capability/transfer-candidate-availability
+    to: bss:subdomain/membership-hiring
+    type: relates_to
+    props:
+      role: "selects the member"
+  - from: tech:capability/advancement-and-transfer-reporting
+    to: tech:subdomain/advancement-transfer-pathways
+    type: part_of
+  - from: tech:capability/advancement-and-transfer-reporting
+    to: mgmt:domain/human-resources
+    type: relates_to
+    props:
+      role: "receives advancement and transfer outcomes"
+  - from: tech:capability/consensus-decision-making
+    to: tech:subdomain/consensus-decisions-escalation
+    type: part_of
+  - from: tech:capability/consensus-decision-making
+    to: bss:subdomain/consensus-facilitation-escalation-support
+    type: relates_to
+    props:
+      role: "facilitates consensus on request"
+  - from: tech:capability/escalation-to-management
+    to: tech:subdomain/consensus-decisions-escalation
+    type: part_of
+  - from: tech:capability/escalation-to-management
+    to: mgmt:subdomain/governance
+    type: relates_to
+    props:
+      role: "receives and resolves escalated issues"
+  - from: tech:capability/escalation-to-management
+    to: bss:subdomain/consensus-facilitation-escalation-support
+    type: relates_to
+    props:
+      role: "supports the escalation and the steps before it"
+  - from: tech:capability/team-decision-record-keeping
+    to: tech:subdomain/consensus-decisions-escalation
+    type: part_of
+  - from: tech:capability/member-selection
+    to: tech:subdomain/membership-hiring
+    type: part_of
+  - from: tech:capability/member-selection
+    to: bss:subdomain/candidate-screening-support
+    type: relates_to
+    props:
+      role: "provides preliminary candidate screening"
+  - from: tech:capability/hiring-within-corporate-procedures
+    to: tech:subdomain/membership-hiring
+    type: part_of
+  - from: tech:capability/hiring-within-corporate-procedures
+    to: mgmt:subdomain/talent-acquisition
+    type: relates_to
+    props:
+      role: "owns the corporate hiring procedures"
+  - from: tech:capability/hiring-within-corporate-procedures
+    to: bss:subdomain/recruiting-partner-sourcing
+    type: relates_to
+    props:
+      role: "sources recruiting partners"
+  - from: tech:capability/hiring-within-corporate-procedures
+    to: tech:subdomain/team-budget-profit-share-allocation
+    type: relates_to
+    props:
+      role: "confirms budget for the hire"
+  - from: tech:capability/staffing-needs-planning
+    to: tech:subdomain/membership-hiring
+    type: part_of
+  - from: tech:capability/staffing-needs-planning
+    to: tech:domain/talent-development
+    type: relates_to
+    props:
+      role: "states mentor and capability needs"
+  - from: tech:capability/membership-change-handling
+    to: tech:subdomain/membership-hiring
+    type: part_of
+  - from: tech:capability/membership-change-handling
+    to: tech:subdomain/advancement-transfer-pathways
+    type: relates_to
+    props:
+      role: "supplies transfer outcomes"
+  - from: tech:capability/membership-change-handling
+    to: mgmt:subdomain/employment-separation
+    type: relates_to
+    props:
+      role: "handles employment and separation"
+  - from: tech:capability/responsibility-allocation
+    to: tech:subdomain/responsibilities-tmlus
+    type: part_of
+  - from: tech:capability/responsibility-allocation
+    to: tech:subdomain/project-management
+    type: relates_to
+    props:
+      role: "receives commitments to plan work against"
+  - from: tech:capability/tmlu-negotiation
+    to: tech:subdomain/responsibilities-tmlus
+    type: part_of
+  - from: tech:capability/tmlu-negotiation
+    to: bss:subdomain/tmlu-facilitation
+    type: relates_to
+    props:
+      role: "facilitates TMLU conversations on request"
+  - from: tech:capability/tmlu-record-keeping
+    to: tech:subdomain/responsibilities-tmlus
+    type: part_of
+  - from: tech:capability/tmlu-record-keeping
+    to: mgmt:subdomain/governance
+    type: relates_to
+    props:
+      role: "owns TMLU procedures and termination-case originals"
+  - from: tech:capability/tmlu-review
+    to: tech:subdomain/responsibilities-tmlus
+    type: part_of
+  - from: tech:capability/team-work-planning
+    to: tech:subdomain/project-management
+    type: part_of
+  - from: tech:capability/team-work-planning
+    to: tech:subdomain/technology-research-experiments
+    type: relates_to
+    props:
+      role: "supplies technical priorities and experiment work"
+  - from: tech:capability/commitment-matching
+    to: tech:subdomain/project-management
+    type: part_of
+  - from: tech:capability/commitment-matching
+    to: tech:subdomain/responsibilities-tmlus
+    type: relates_to
+    props:
+      role: "supplies members' commitments"
+  - from: tech:capability/progress-tracking
+    to: tech:subdomain/project-management
+    type: part_of
+  - from: tech:capability/work-coordination
+    to: tech:subdomain/project-management
+    type: part_of
+  - from: tech:capability/operating-budget-planning
+    to: tech:subdomain/team-budget-profit-share-allocation
+    type: part_of
+  - from: tech:capability/operating-budget-planning
+    to: bss:subdomain/pricing-budgeting-expense-advisory
+    type: relates_to
+    props:
+      role: "advises on budgets and expenses"
+  - from: tech:capability/budget-tracking
+    to: tech:subdomain/team-budget-profit-share-allocation
+    type: part_of
+  - from: tech:capability/profit-share-allocation
+    to: tech:subdomain/team-budget-profit-share-allocation
+    type: part_of
+  - from: tech:capability/profit-share-allocation
+    to: bss:subdomain/product-economics-profit-participation
+    type: relates_to
+    props:
+      role: "calculates profit participation under Management's rules"
+  - from: tech:capability/profit-share-allocation
+    to: mgmt:subdomain/payroll-benefits
+    type: relates_to
+    props:
+      role: "pays out what the team allocates"

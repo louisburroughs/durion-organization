@@ -23,7 +23,7 @@ The domain agent is a knowledge engineer: it researches what is possible and pro
 | **Application policy** | One behavior the product selects among valid alternatives | How work orders are numbered |
 | **Configurable policy** | An explicitly permitted choice, with its default and consequences | Whether a shop requires deposits |
 
-Don't treat plausible AI-generated rules as established industry facts. An external constraint or invariant needs a cited source, and an external constraint also records the jurisdiction it applies in. Durion acts globally, so one country's rule is never assumed to apply everywhere. AI proposals stay labelled as proposals until a steward approves them ([guide 7](07-domain-agents.md)).
+Don't treat plausible AI-generated rules as established industry facts. An external constraint or invariant needs a cited source, and an external constraint also records the jurisdiction it applies in. The US is Durion's primary jurisdiction and Canada the second, but Durion aims to act globally, so one country's rule is never assumed to apply everywhere. AI proposals stay labelled as proposals until a steward approves them ([guide 7](07-domain-agents.md)).
 
 ## Human semantic stewardship (Established)
 

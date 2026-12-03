@@ -14,7 +14,7 @@ How the Management Team's subdomains depend on each other, how each pair of doma
 
 Arrows point from the subdomain that provides something (upstream) to the one that relies on it (downstream). A two-headed arrow is a two-way partnership.
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Management Team subdomain connections: 34 links between the 18 subdomains across five domains" width="100%"></a>
+<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Management Team subdomain connections: 37 links between the 27 subdomains across six domains" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -55,6 +55,11 @@ Click the diagram to open it full size.
 | Capital planning | Payables | Payment runs | Payments are made within the cash plan |
 | Payroll & benefits | Accounting & financial reporting | Payroll costs | Payroll is recorded in each team's books |
 | Compliance | Tax & statutory filings | Tax rules | Filings follow the law |
+| Governance | Employment & separation | Original TMLUs for termination cases | A termination case draws on the original TMLU |
+| Procurement | Payables | Purchases for payment | The corporation's purchases are paid through Payables |
+| Procurement | Workplace technology & support | Devices and software | Workplace technology is bought through Procurement |
+
+Brand & corporate communications and the five Team Management subdomains have no recorded links yet.
 
 ## 2. Domain integration: tight coupling or anti-corruption layer
 
@@ -69,6 +74,7 @@ Click the diagram to open it full size.
 | Human Resources | Shared kernel | Person, role and team. Personal data stays inside this domain |
 | Risk & Compliance | Shared kernel | Risk, obligation and control |
 | Shared Operations | Partnership | Standards define what shared services must meet |
+| Team Management | Partnership | Member, responsibility, commitment, work item, decision (as in a Product Team's Management domain) |
 
 ### Between domains
 
@@ -133,6 +139,7 @@ Every external interface goes through an anti-corruption layer. Outside models (
 | Tax authorities | Tax & statutory filings | Filings, assessments | Two-way |
 | External auditors | Accounting & financial reporting | Financial audits | Two-way |
 | Suppliers | Payables | Invoices, payments | Two-way |
+| Suppliers | Procurement | Quotes, orders, renewals | Two-way |
 
 ### Other Durion teams
 
@@ -149,17 +156,28 @@ The Management Team publishes stable services and messages for the other teams. 
 | Product Teams | Governance | Pricing, spending, outside-buying and signature limits out; contracts above delegated limits and escalated deadlocks in | Two-way |
 | Product Teams | Payroll & benefits | Bonus allocations from the team's profit participation | Into the Management Team |
 | Product Teams | Talent acquisition | Hiring procedures out; hires the team has selected back | Two-way |
+| Product Teams | Payables | Purchases the team has made within its limits, for payment | Into the Management Team |
 | Business Support Team | Shared services management | Service agreements | Two-way |
 | Business Support Team | Accounting & financial reporting | Team books and actuals, so Business Support can explain each team's numbers | Out to the team |
-| Business Support Team | Payables | Purchases approved by Business Support procurement, for payment | Into the Management Team |
+| Business Support Team | Accounting & financial reporting | Profit participation rules out; calculated allocations back | Two-way |
 | Business Support Team | Governance | Delegated limits for outside buying, contract signature and team pricing | Out to the team |
+| Business Support Team | Governance | TMLU procedures | Out to the team |
+| Business Support Team | Governance | Contracts above delegated limits, for signature | Into the Management Team |
+| Business Support Team | Governance | On escalation, the steps already taken (never the content of coaching or mediation) | Into the Management Team |
+| Business Support Team | Product portfolio management | IP assignments for approval | Into the Management Team |
+| Business Support Team | Brand & corporate communications | Marketing methods and training | Into the Management Team |
+| Business Support Team | Strategy | Analytics methods and training | Into the Management Team |
+| Business Support Team | Enterprise risk | Security risk | Into the Management Team |
 | Business Support Team | Talent acquisition | Role and pay frameworks out; people-practice training, candidate screening and recruiting-partner support back. Hiring decisions stay with the Product Teams. | Two-way |
-| Business Support Team | Compliance | Legal and privacy obligations | Two-way |
+| Business Support Team | Compliance | Legal obligations | Two-way |
+| Business Support Team | Compliance | Privacy obligations | Two-way |
 | Technical Team | Shared services management | Service agreements for research, tools and methods (the Technical Team runs nothing in production) | Two-way |
 | Technical Team | Revenue collection & billing operations | Billing requirements out; the standard billing service back | Two-way |
 | Technical Team | Standards | Technical standards | Out to the team |
 | Technical Team | Product portfolio management | Technical priorities, including the billing component embedded in each product | Out to the team |
 | Technical Team | Enterprise risk | Technical risk (security is Business Support's; each product runs and owns its own reliability) | Into the Management Team |
+| Technical Team | Talent acquisition | New hires and developing employees placed in the Technical Team | Out to the team |
+| Technical Team | Talent retention | Advancement and transfer outcomes | Into the Management Team |
 
 ## Editing the diagrams
 
@@ -174,5 +192,5 @@ Keep the tables in this file in step with the `.dot` files.
 ## Next steps
 
 When this map is agreed:
-1. Add the domains, subdomains, external parties and the connections above to [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml).
+1. Add the external parties and the connections above to [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml), which already holds the domains and subdomains.
 2. Define each published message (investment case, capacity request, risk report, obligation) as a knowledge-catalog entry.

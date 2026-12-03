@@ -12,7 +12,7 @@ Skills grant no invention. If a step needs a design choice that the repository, 
 1. **Repository first:** the team's `domain-map.md`, `context-map.md`, `knowledge-catalog/` and `rag/manifest.yaml`, then the operating model in `ontologies/management/rag/sources/`. Don't search the web for what the repository already decides.
 2. **External sources:** only hosts listed in `.claude/research-sources.yaml`, which gives the common list plus the agent's own list. If the evidence is elsewhere, name the site as an allow-list candidate and don't use it.
 3. **Authority:** for what binds Durion (law, tax, standards, contracts), cite a regulator, the law itself or the standards body. Practitioner sites are for methods and ideas.
-4. **Jurisdiction:** Durion acts globally. For legal, tax, employment, privacy or trade findings, start from the international baseline, compare at least the EU, the US and the UK (plus any jurisdiction the question involves), and say which jurisdiction each finding covers. Never present one country's rule as universal.
+4. **Jurisdiction:** The US is primary, Canada secondary, global goals in the background. For legal, tax, employment, privacy or trade findings, apply US law first (federal law plus the states involved; Delaware for the entity), then say where Canada differs, and say which jurisdiction each finding covers. Never present one country's rule as universal. Durion still aims to act globally: note briefly where going beyond the US and Canada would change the answer, without researching it in depth unless asked.
 
 ## Report
 

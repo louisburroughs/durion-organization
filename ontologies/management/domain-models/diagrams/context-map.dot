@@ -38,6 +38,7 @@ certification bodies", fillcolor="#ffffff", color="#727986", fontcolor="#121213"
       GV [label="Governance", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
       PM [label="Product portfolio
 management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    BC [label="Brand & corporate\ncommunications", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     }
     subgraph cluster_FI { label="Finance & Investor Relations"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#aac4e4"; penwidth=2; margin=26;
       CP [label="Capital planning", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
@@ -60,6 +61,7 @@ filings", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
 well-being", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
       PB [label="Payroll &
 benefits", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    ES [label="Employment &\nseparation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     }
     subgraph cluster_RC { label="Risk & Compliance"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#aac4e4"; penwidth=2; margin=26;
       ER [label="Enterprise risk", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
@@ -69,6 +71,15 @@ benefits", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
       SD [label="Standards", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
       SSM [label="Shared services
 management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    WT [label="Workplace technology\n& support", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    PRC [label="Procurement", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    }
+    subgraph cluster_TM { label="Team Management"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#aac4e4"; penwidth=2; margin=26;
+    TMC [label="Consensus decisions\n& escalation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TMM [label="Membership & hiring", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TMR [label="Responsibilities\n& TMLUs", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TMP [label="Project management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    TMB [label="Team budget", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     }
   }
   subgraph cluster_teams { label="Other Durion teams"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#d7f3f0"; color="#158f83"; penwidth=2; margin=40;
@@ -79,7 +90,7 @@ Positivity · Product B · Product C", fillcolor="#ffffff", color="#158f83", fon
   }
   { rank=min; BOARD BANK PINV SHR SEC REG AUD LEGAL INS CLIENT PARTNER MKT REC BEN CUST BPRV TAXA SUPP CERT }
   { rank=same; ST GV PM ER CO }
-  { rank=same; CP NIR EIR TA TR OW SD SSM }
+  { rank=same; CP NIR EIR TA TR OW SD SSM ES BC WT PRC TMC TMM TMR TMP TMB }
   { rank=max; PT BST TT }
   BOARD -> GV [label="oversight, approvals", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   BANK -> CP [label="credit facilities, covenants", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
@@ -118,7 +129,6 @@ capacity ⇄ product results", color="#158f83", fontcolor="#0f6b62", penwidth=2.
   ER -> PT [label="delivery risk", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   SSM -> BST [label="service agreements", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   AC -> BST [label="team books & actuals", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
-  PY -> BST [label="approved purchases for payment", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   RV -> PT [label="billing data from each product", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   PM -> PT [label="venture, succession & failure
 decisions ⇄ proposals", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
@@ -128,7 +138,7 @@ escalations", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   TA -> PT [label="hiring procedures ⇄ hires", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   RV -> TT [label="billing requirements ⇄
 standard billing service", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
-  GV -> BST [label="delegated limits", color="#158f83", fontcolor="#0f6b62", penwidth=2.2];
+  GV -> BST [label="delegated limits, TMLU procedures ⇄\ncontracts above limits, escalation steps", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   TA -> BST [label="role & pay frameworks ⇄
 screening support", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   CO -> BST [label="legal & privacy obligations", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
@@ -136,6 +146,15 @@ screening support", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both
   SD -> TT [label="technical standards", color="#158f83", fontcolor="#0f6b62", penwidth=2.2];
   ER -> TT [label="technical risk", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   PM -> TT [label="technical priorities", color="#158f83", fontcolor="#0f6b62", penwidth=2.2];
+  SUPP -> PRC [label="quotes, orders, renewals", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  AC -> BST [label="profit rules ⇄ allocations", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
+  BC -> BST [label="marketing methods, training", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  ST -> BST [label="analytics methods, training", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  PM -> BST [label="IP assignments for approval", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  ER -> BST [label="security risk", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  TA -> TT [label="new hires placed", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
+  TR -> TT [label="advancement & transfer outcomes", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  PY -> PT [label="team purchases for payment", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;
     lg [shape=plain, style="", fillcolor="#ffffff", label=<<table border="0" cellpadding="6" cellspacing="0"><tr><td align="left"><font color="#2b4c78" point-size="18">━━  External interface (always through an anti-corruption layer)</font></td></tr><tr><td align="left"><font color="#158f83" point-size="18">━━  Interface with another Durion team (published service, ACL at the team boundary)</font></td></tr><tr><td align="left"><font color="#727986" point-size="18">Links between Management Team subdomains: see section 1 of context-map.md</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Arrow points from provider to consumer; two heads = two-way</font></td></tr></table>>];
   }

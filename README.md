@@ -14,8 +14,9 @@ The team ontologies live in [`ontologies/`](ontologies/). Each has domain models
 - [Management Team](ontologies/management/)
 - [Business Support Team](ontologies/business-support/)
 - [Technical Team](ontologies/technical/)
+- [Product Team](ontologies/product-team/) (generic: how every Product Team runs)
 
-Check the knowledge graphs with `python3 scripts/validate_graphs.py`.
+Check the knowledge graphs with `python3 scripts/validate_graphs.py` and the generated agents with `python3 scripts/generate_agents.py --check`. Both run on every pull request ([`.github/workflows/checks.yml`](.github/workflows/checks.yml)).
 
 ## Organization & Product Ontology poster
 

@@ -1,6 +1,6 @@
 # Product Team ontology
 
-**Product Team** (one per product; autonomous enterprise). Knowledge-graph prefix: `pt`.
+**Product Team** (one per product; approximates an autonomous enterprise). Knowledge-graph prefix: `pt`.
 
 This ontology describes how **every** Product Team runs: its work, its self-management, its economics and its interfaces with the Management, Business Support and Technical Teams. It is generic: each Product Team follows it.
 
@@ -8,13 +8,21 @@ It is **not** a product ontology. What a product knows about its own business (f
 
 ## Responsibilities
 
-The poster shows each Product Team with three areas; the [domain map](domain-models/domain-map.md) breaks them down further.
+27 subdomains in seven domains, from the [domain map](domain-models/domain-map.md). The domain map says what each subdomain is responsible for, and the [context map](domain-models/context-map.md) shows how they connect. Each domain has a domain agent (see [`.claude/README.md`](../../.claude/README.md)).
 
-| Area | Graph node |
-| --- | --- |
-| Engineering | `pt:capability/engineering` |
-| Sales & Marketing | `pt:capability/sales-and-marketing` |
-| Customer Experience | `pt:capability/customer-experience` |
+| Domain | Subdomains | Domain agent |
+| --- | --- | --- |
+| **Product Development** | Product design & UX, Product engineering, DevOps, SRE | `pt-product-development` |
+| **Go-to-Market** | Marketing, Sales & customer contracts, Pricing & subscriptions, Business analytics | `pt-go-to-market` |
+| **Customer Experience** | Customer support, Customer success & accounts, Customer feedback & discovery, Customer onboarding & education | `pt-customer-experience` |
+| **Product Ontology** | Domain modeling & context mapping, Knowledge acquisition & practitioner research, Catalog stewardship & change control, Contracts & MCP tool catalog | `pt-product-ontology` |
+| **Management** | Consensus decisions & escalation, Membership & hiring, Responsibilities & TMLUs, Project management | `pt-management` |
+| **Finance** | Team budget & P&L, Profit participation allocation, Purchasing & outside services | `pt-finance` |
+| **Product Evolution** | Product roadmap & improvement, Local innovation, New product & ontology proposals, Product succession & continuity | `pt-product-evolution` |
+
+What a team decides and what is reserved outside it, and the questions still open (the limits, escalation, hiring and transfer, profit definitions, incubation and failure criteria, and the team constitution), are in the [domain map](domain-models/domain-map.md).
+
+The [knowledge graph](knowledge-graph/graph.yaml) holds these domains and subdomains as `Domain` and `Subdomain` nodes, and candidate capabilities for each subdomain as `Capability` nodes (proposed by the domain agents; not yet agreed). The [capability map](domain-models/capability-map.md) lists them in readable tables.
 
 ## Layout
 

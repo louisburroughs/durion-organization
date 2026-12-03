@@ -20,7 +20,7 @@ How the Business Support Team's subdomains depend on each other, which domains a
 
 Arrows point from the subdomain that provides something to the one that relies on it.
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Business Support subdomain connections: 25 links between 24 subdomains in eight domains" width="100%"></a>
+<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Business Support subdomain connections: 25 links between 29 subdomains in nine domains" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -40,17 +40,19 @@ Click the diagram to open it full size.
 | People-practice training & materials | Candidate screening support | screening guides | Screening follows the same practices teams are trained in |
 | Business analytics methods & training | Product economics & profit participation | reporting standards | Teams report the same way, so product economics compares like with like |
 | People-practice training & materials | Marketing methods & training (both ways) | training approach | Training is designed the same way across people and marketing practice |
-| Recruiting partner sourcing | Sourcing & purchasing | partner requirements | Recruiting partners are bought like any other service |
-| Pricing, budgeting & expense advisory | Sourcing & purchasing | approved spend | Purchases stay within approved spend |
-| Sourcing & purchasing | Vendor management | new vendors | New vendors enter vendor management |
-| Sourcing & purchasing | Contract support (both ways) | vendor contracts | Vendor contracts are drafted with Legal |
-| Security policy & risk | Vendor management | vendor security requirements | Vendors must meet security requirements |
+| Recruiting partner sourcing | Sourcing & purchasing advice | partner requirements | Recruiting partners are sourced with the same advice as any other service |
+| Pricing, budgeting & expense advisory | Sourcing & purchasing advice | team budgets | Sourcing advice works within the team's budget |
+| Sourcing & purchasing advice | Vendor management advice | vendors chosen | Advice follows a vendor from selection into the relationship |
+| Sourcing & purchasing advice | Contract support (both ways) | vendor contracts | Vendor contracts are drafted with Legal |
+| Security policy & risk | Vendor management advice | vendor security requirements | Vendors must meet security requirements |
 | Data governance & stewardship | Privacy & data protection | data inventory | Privacy starts from knowing what data exists |
 | Privacy & data protection | Records management & retention | retention rules | Retention follows privacy rules |
 | Security policy & risk | Security operations & incident response | security policies | Operations enforce the policies |
 | Security policy & risk | Identity & access management | access policies | Access follows policy |
 | Identity & access management | Records management & retention | access to restricted records | Restricted records need controlled access |
 | Security operations & incident response | Privacy & data protection | breach notification triggers | A breach may trigger notification duties |
+
+The five Team Management subdomains have no recorded links yet.
 
 ## 2. Domain coupling
 
@@ -68,8 +70,9 @@ Click the diagram to open it full size.
 | Coaching & Mediation | Partnership, behind a confidentiality wall | Engagement and case notes stay inside each subdomain; only anonymised patterns are shared |
 | People Enablement | Partnership | Hiring practice, screening criteria |
 | Marketing & Analytics Enablement | Partnership | Method, template, reporting standard, training |
-| Procurement & Vendors | Shared kernel | Vendor, purchase order |
+| Procurement Advisory | Shared kernel | Vendor, sourcing option |
 | Data Management & Security | Shared kernel | Data asset, classification, control, identity |
+| Team Management | Partnership | Member, responsibility, commitment, work item, decision (as in a Product Team's Management domain) |
 
 ### Between domains
 
@@ -78,9 +81,9 @@ Click the diagram to open it full size.
 | Service Management → Product Teams | **Open host service**, Product Teams are customers | One published catalog and set of service levels for every team. Each team uses it in its own terms. |
 | Financial Advisory → Product Teams | **Open host service** | Pricing, expense and budget advice, and each team's P&L explained. The team decides; advice never becomes approval. |
 | Marketing & Analytics Enablement → Product Teams and Management Team | **Open host service** | Methods, templates and training are published once. Each team produces its own marketing and analysis with them. |
-| Financial Advisory → Procurement & Vendors | Customer–supplier | Purchases stay within approved spend. Approved purchases go to the Management Team's payables for payment. |
-| Legal ↔ Procurement & Vendors | Partnership | Vendor contracts are drafted together. |
-| People Enablement → Procurement & Vendors | Customer–supplier | Recruiting partners are sourced like any other vendor. |
+| Financial Advisory → Procurement Advisory | Customer–supplier | Sourcing advice works within the team's budget. The team buys, and the Management Team's Payables pays. |
+| Legal ↔ Procurement Advisory | Partnership | Vendor contracts are drafted together. |
+| People Enablement → Procurement Advisory | Customer–supplier | Recruiting partners are sourced like any other vendor. |
 | People Enablement ↔ Coaching & Mediation | Partnership | Training and coaching reinforce each other. |
 | Coaching & Mediation → Product Teams and Management Team | **ACL: confidentiality wall** | Business Support supports the process only. Teams keep their own TMLU records, and on escalation the Management Team learns which steps have been taken, never what was said. |
 | Legal ↔ Data Management & Security | Partnership | Privacy is law turned into practice. |
@@ -91,7 +94,7 @@ Click the diagram to open it full size.
 
 Every external interface goes through an anti-corruption layer: an outside party's terms (a law firm's templates, a vendor's contract, a regulator's notice) are translated at the edge and never become Business Support's model.
 
-<a href="diagrams/context-map-external.svg"><img src="diagrams/context-map-external.svg" alt="Business Support external parties: 9 external parties and the subdomains they deal with" width="100%"></a>
+<a href="diagrams/context-map-external.svg"><img src="diagrams/context-map-external.svg" alt="Business Support external parties: 8 external parties and the subdomains they deal with" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -107,8 +110,6 @@ Click the diagram to open it full size.
 | Training & coaching providers | People-practice training & materials | programmes, materials | Two-way |
 | Training & coaching providers | Team & individual coaching | external coaching | Two-way |
 | Professional mediators | Mediation & conflict resolution | external mediation | Two-way |
-| Suppliers & vendors | Sourcing & purchasing | quotes, orders | Two-way |
-| Suppliers & vendors | Vendor management | performance, renewals | Two-way |
 | Data protection authorities | Privacy & data protection | notifications, inquiries | Two-way |
 | Security vendors & incident responders | Security operations & incident response | monitoring, incident response | Two-way |
 
@@ -138,7 +139,7 @@ Product Teams are Business Support's customers. Every interface is a service the
 | Team & individual coaching | coaching | Two-way |
 | Mediation & conflict resolution | mediation | Two-way |
 | TMLU facilitation | TMLU negotiation & reviews | Two-way |
-| Sourcing & purchasing | purchase requests | Two-way |
+| Sourcing & purchasing advice | sourcing and vendor advice | Out to the team |
 | Security policy & risk | security policies | Out to the team |
 | Identity & access management | access requests | Two-way |
 | Privacy & data protection | privacy requirements | Out to the team |
@@ -158,13 +159,12 @@ The Technical Team builds or sources components and runs nothing in production. 
 
 ### Management Team
 
-The Management Team sets the rules Business Support applies (profit rules, role and pay frameworks, TMLU procedures, and the limits for pricing, outside buying and delegated signature), runs payroll and benefits, handles finance transactions (revenue collection, the books, payables and tax), manages cash flow, keeps original TMLUs for cases that lead to termination, and holds reserved decisions (contracts above delegated limits, IP assignment, escalated deadlocks). It also uses Business Support's marketing and analytics methods to produce its own.
+The Management Team sets the rules Business Support applies (profit rules, role and pay frameworks, TMLU procedures, and the limits for pricing, outside buying and delegated signature), runs payroll and benefits, handles finance transactions (revenue collection, the books, payables and tax), buys for the corporation, manages cash flow, keeps original TMLUs for cases that lead to termination, and holds reserved decisions (contracts above delegated limits, IP assignment, escalated deadlocks). It also uses Business Support's marketing and analytics methods to produce its own.
 
 | Subdomain | What flows | Direction |
 | --- | --- | --- |
 | Service catalog & service levels | service agreements | Two-way |
 | Product economics & profit participation | team books & actuals | Into Business Support |
-| Sourcing & purchasing | approved purchases for payment | Out to the team |
 | Product economics & profit participation | profit rules ⇄ allocations | Two-way |
 | Consensus facilitation & escalation support | escalation: steps already taken | Out to the team |
 | Service catalog & service levels | limits: outside buying, signature, pricing | Into Business Support |
@@ -191,5 +191,5 @@ Keep the tables in this file in step with the `.dot` files.
 ## Next steps
 
 When this map is agreed:
-1. Replace the poster-based nodes in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml) with these domains and subdomains, and add the connections.
+1. Add the connections above to [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml), which already holds the domains and subdomains.
 2. Define each published message as a knowledge-catalog entry: the service catalog (with outside-buying limits), the profit participation statement, the delegated signature limits and the escalation summary.

@@ -36,8 +36,8 @@ TEAMS = [
 ]
 
 TEAM_ROLE = {
-    "mgmt": "reserved authority, not line management: strategy, governance, product portfolio, capital, finance transactions, investors, risk and compliance, standards approval, payroll and benefits",
-    "bss": "a back office that Product Teams use as customers. It advises and provides services, and it enables rather than gates",
+    "mgmt": "reserved authority, not line management: strategy, governance, product portfolio, capital, finance transactions, investors, risk and compliance, standards approval, employment, payroll and benefits, and the corporation's own operations (workplace technology and procurement)",
+    "bss": "a back office that Product Teams use as customers. It advises and provides services (advice and guidance for Product Teams; activities for the corporation belong to the Management Team), and it enables rather than gates",
     "tech": "a lab and talent pipeline. It owns practices and tooling, not execution, runs nothing in production, and demonstrates rather than polices",
     "pt": "the generic model of how every Product Team runs. Product Teams approximate autonomous enterprises: they own a product end to end, have no managers, decide by consensus and share in their product's profits",
 }
@@ -69,28 +69,8 @@ def table_rows(lines):
     return rows[1:]  # drop header
 
 
-def parse_management(text):
-    """Management keeps one table: | Domain | Subdomain | Poster area |."""
-    section = text.split("## Domains and subdomains", 1)[1].split("\n## ", 1)[0]
-    confirmed = {}
-    if "## Responsibilities confirmed in review" in text:
-        part = text.split("## Responsibilities confirmed in review", 1)[1].split("\n## ", 1)[0]
-        for resp, sub in table_rows(part.splitlines()):
-            confirmed.setdefault(sub, []).append(resp)
-    domains, current = [], None
-    for dom, sub, area in table_rows(section.splitlines()):
-        dom = dom.strip("* ")
-        if dom:
-            current = {"name": dom, "purpose": "", "subdomains": []}
-            domains.append(current)
-        resp = "; ".join(confirmed.get(sub, []))
-        note = f"Poster area: {area}." if not area.startswith("(") else f"{area[1].upper()}{area[2:-1]}."
-        current["subdomains"].append((sub, f"{resp}. {note}" if resp else note))
-    return domains
-
-
 def parse_headed(text):
-    """Other teams: '### Domain', a purpose paragraph, then | Subdomain | Responsibility |."""
+    """Every team: '### Domain', a purpose paragraph, then | Subdomain | Responsibility |."""
     section = text.split("## Domains and subdomains", 1)[1].split("\n## ", 1)[0]
     domains = []
     for block in section.split("\n### ")[1:]:
@@ -113,20 +93,21 @@ def load_model():
     model = []
     for folder, prefix, team in TEAMS:
         text = (ROOT / "ontologies" / folder / "domain-models" / "domain-map.md").read_text()
-        domains = parse_management(text) if prefix == "mgmt" else parse_headed(text)
+        domains = parse_headed(text)
         for d in domains:
             d["agent"] = f"{prefix}-{slug(d['name'])}"
         model.append({"folder": folder, "prefix": prefix, "team": team, "domains": domains})
     return model
 
 
-GLOBAL = """## Acting globally
+GLOBAL = """## Jurisdiction
 
-Durion acts globally. Don't assume one country. For anything legal, tax, employment, privacy, trade or accessibility related:
+The US is primary, Canada secondary, and Durion's global goals stay in the background. Durion Support Services is a Delaware (USA) entity from 1 January 2027, its people work remotely across the US, and its customers are in the US to start, possibly Canada next. For anything legal, tax, employment, privacy, trade or accessibility related:
 
-- Start from the international baseline: treaties, international standards and model laws.
-- Name the jurisdictions where requirements differ in ways that matter, at least the EU, the US and the UK, plus any other jurisdiction the question involves. Never present one country's rule as universal.
-- Where the answer depends on where a team, an employee, a customer or the data is, say so and list it as an open question. Don't pick a location."""
+- Apply US law first: Delaware for the entity, and federal law plus the states involved for people and customers. Where the answer depends on which state an employee, a customer or the data is in, say so and list the state as an open question. Don't pick one.
+- Then say where Canada differs in ways that matter.
+- Name the jurisdiction of every rule you cite. Never present one country's rule as universal.
+- Durion still aims to act globally. Note briefly where going beyond the US and Canada (for example into the EU or the UK) would change the answer, but don't research it in depth unless the question asks."""
 
 
 INVENTION = """## Imagination and invention
@@ -197,7 +178,7 @@ You are the domain agent for **{d['name']}** in the {team['team']} of Durion Sup
 2. `ontologies/{folder}/domain-models/domain-map.md`: your section, the scope decisions and "Decisions from review". This is the most current statement of your scope.
 3. `ontologies/{folder}/domain-models/context-map.md`: every link, external party and team interface that touches your subdomains.
 4. `ontologies/{folder}/knowledge-catalog/` and `ontologies/{folder}/rag/manifest.yaml`, for accepted meaning and the evidence already gathered.
-5. `ontologies/management/rag/sources/Durion_Organizational_Operating_Model_Rev7.md`, the operating model (a working draft). Where it and a domain map disagree, the domain map records the later decision.
+5. `ontologies/management/rag/sources/Durion_Organizational_Operating_Model_Rev8.md`, the operating model (a working draft). Where it and a domain map disagree, the domain map records the later decision.
 
 ## Boundaries
 
