@@ -98,4 +98,9 @@ control status", color="#2b4c78", fontcolor="#1c2e48", dir=both];
   ER -> BC [label="declared emergencies", color="#2b4c78", fontcolor="#1c2e48"];
   TX -> CO [label="inquiry facts & records", color="#2b4c78", fontcolor="#1c2e48", constraint=false];
   PB -> CO [label="inquiry facts & records", color="#2b4c78", fontcolor="#1c2e48"];
+  TMM -> ES [label="Management Team member's\nresignation", color="#2b4c78", fontcolor="#1c2e48"];
+  GV -> ES [label="complaints about Management Team\nmembers, for investigation", color="#2b4c78", fontcolor="#1c2e48"];
+  TX -> CO [label="need for a legal hold", color="#2b4c78", fontcolor="#1c2e48", constraint=false];
+  WT -> PB [label="HR/payroll system\nplatform administration", color="#2b4c78", fontcolor="#1c2e48"];
+  WT -> AC [label="finance system\nplatform administration", color="#2b4c78", fontcolor="#1c2e48"];
 }

@@ -21,7 +21,7 @@ Every interface with another Durion team here mirrors a link in that team's own 
 
 ## 1. Subdomain connections
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Product Team subdomain connections: 37 links between 27 subdomains in seven domains" width="100%"></a>
+<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Product Team subdomain connections: 41 links between 27 subdomains in seven domains" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -64,6 +64,10 @@ Click the diagram to open it full size.
 | Local innovation | New product & ontology proposals | new product ideas | Some innovations become new products |
 | New product & ontology proposals | Domain modeling & context mapping | proposed ontology | A new product starts with a proposed ontology |
 | Product roadmap & improvement | Product succession & continuity | product health | Product health informs succession and continuity |
+| Customer onboarding & education | Product engineering | Integration work for a new customer's setup | Customer onboarding & education leads customer-specific setup; Product engineering does the integrations |
+| Customer onboarding & education | DevOps | Data migration and the environment for a new customer's setup | DevOps does the data migration and the environment |
+| Sales & customer contracts | SRE | Service levels promised to each customer | SRE monitors against the promised levels kept in the contract register |
+| Sales & customer contracts | Pricing & subscriptions | Service levels promised to each customer | Pricing & subscriptions reads the promised levels from the contract register |
 
 ## 2. Domain coupling
 
@@ -155,6 +159,10 @@ The Management Team sets direction, limits and standards, keeps the books, and h
 | Customer support | Status of service stopped or resumed for non-payment, for the team to see | Into the Product Team |
 | Consensus decisions & escalation | Code of conduct and conflict-of-interest rule | Into the Product Team |
 | Team budget & P&L | Expense and company-card spend reported against the team's budget | Into the Product Team |
+| Customer success & accounts | Service credits and refunds the team has decided, to be issued through central billing | Out to the Management Team |
+| Membership & hiring | A team member's resignation, received by the team | Out to the Management Team |
+| Product engineering | Requests for an exception to an approved standard; the decision back | Two-way |
+| SRE | The risk from the team's own AI agents | Out to the Management Team |
 
 ### Business Support Team
 
@@ -183,6 +191,8 @@ The team is Business Support's customer. Everything here is a service the team r
 | Customer success & accounts | The customer off-boarding process the team carries out | Into the Product Team |
 | Customer success & accounts | Data rules for customer off-boarding (what is returned, kept or deleted) | Into the Product Team |
 | Project management | Kaizen and gemba walks for sharing process improvements between teams | Two-way |
+| SRE | Help when customer data is lost or corrupted without a security breach | Into the Product Team |
+| SRE | Help with a non-breach data loss when personal data is involved | Into the Product Team |
 
 ### Technical Team
 
@@ -208,6 +218,8 @@ The Technical Team runs nothing for the team. It provides practices, tooling, re
 | SRE | observability practices & tooling | Into the Product Team |
 | Membership & hiring | members available for selection | Into the Product Team |
 | Customer success & accounts | Tools that automate customer off-boarding | Into the Product Team |
+| Product engineering | Notice when an AI model provider changes a model or ends support | Into the Product Team |
+| Catalog stewardship & change control | The method the catalog steward uses to check that a rule is right | Into the Product Team |
 
 ## Editing the diagrams
 

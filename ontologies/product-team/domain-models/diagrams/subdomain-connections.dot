@@ -95,4 +95,8 @@ ontology proposals", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   RM -> SC [label="product health", color="#2b4c78", fontcolor="#1c2e48"];
   UX -> PD [label="designs", color="#2b4c78", fontcolor="#1c2e48"];
   CA -> OE [label="approved knowledge", color="#2b4c78", fontcolor="#1c2e48"];
+  OE -> PD [label="integration work for a new customer's setup", color="#2b4c78", fontcolor="#1c2e48"];
+  OE -> DO [label="data migration & environment for a new customer's setup", color="#2b4c78", fontcolor="#1c2e48"];
+  SA -> RI [label="service levels promised to each customer", color="#2b4c78", fontcolor="#1c2e48"];
+  SA -> PS [label="service levels promised to each customer", color="#2b4c78", fontcolor="#1c2e48", minlen=2];
 }

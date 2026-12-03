@@ -20,7 +20,7 @@ How the Business Support Team's subdomains depend on each other, which domains a
 
 Arrows point from the subdomain that provides something to the one that relies on it.
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Business Support subdomain connections: 25 links between 29 subdomains in nine domains" width="100%"></a>
+<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Business Support subdomain connections: 26 links between 29 subdomains in nine domains" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -51,6 +51,7 @@ Click the diagram to open it full size.
 | Security policy & risk | Identity & access management | access policies | Access follows policy |
 | Identity & access management | Records management & retention | access to restricted records | Restricted records need controlled access |
 | Security operations & incident response | Privacy & data protection | breach notification triggers | A breach may trigger notification duties |
+| Regulatory & compliance advisory | Records management & retention | Legal hold requests | Legal may request a hold directly |
 
 The five Team Management subdomains have no recorded links yet.
 
@@ -146,6 +147,8 @@ Product Teams are Business Support's customers. Every interface is a service the
 | Contract support | The customer off-boarding process the team carries out | Out to the team |
 | Records management & retention | Data rules for customer off-boarding (what is returned, kept or deleted) | Out to the team |
 | Team & individual coaching | Kaizen and gemba walks for sharing process improvements between teams | Two-way |
+| Data governance & stewardship | Help when customer data is lost or corrupted without a security breach | Out to the team |
+| Privacy & data protection | Help with a non-breach data loss when personal data is involved | Out to the team |
 
 ### Technical Team
 
@@ -188,6 +191,9 @@ The Management Team sets the rules Business Support applies (profit rules, role 
 | Consensus decisions & escalation | Code of conduct and conflict-of-interest rule | Into Business Support |
 | Team budget & profit-share allocation | Expense and company-card spend reported against the team's budget | Into Business Support |
 | Team & individual coaching | Kaizen and gemba walks for sharing process improvements between teams | Two-way |
+| Membership & hiring | A team member's resignation, received by the team | Out to the team |
+| Records management & retention | Legal hold requests | Into Business Support |
+| Records management & retention | Legal hold requests, also on behalf of Tax & statutory filings | Into Business Support |
 
 ## Editing the diagrams
 

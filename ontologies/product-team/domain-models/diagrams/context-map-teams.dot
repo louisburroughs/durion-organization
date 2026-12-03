@@ -85,6 +85,10 @@ ontology proposals", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   SU -> MT [label="status of service stopped or resumed for non-payment", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   CD -> MT [label="code of conduct, conflict-of-interest rule", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   BU -> MT [label="expense & company-card spend against the budget", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
+  CS -> MT [label="service credits & refunds the team has decided, for central billing", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  MB -> MT [label="a team member's resignation", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  PD -> MT [label="requests for an exception to an approved standard ⇄ decision", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
+  RI -> MT [label="risk from the team's own AI agents", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   PU -> BST [label="service catalog, service levels", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   BU -> BST [label="usage reports", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
   PP -> BST [label="team P&L explained, profit participation", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
@@ -106,6 +110,8 @@ ontology proposals", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   CS -> BST [label="customer off-boarding process", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
   CS -> BST [label="data rules for customer off-boarding", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
   PJ -> BST [label="kaizen & gemba walks", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
+  RI -> BST [label="help with non-breach loss or corruption of customer data", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
+  RI -> BST [label="help with a non-breach data loss involving personal data", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
   LI -> TT [label="innovations discovered locally", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
   PD -> TT [label="packaged reusable assets", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=back];
   PD -> TT [label="technology transfer support", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
@@ -124,6 +130,8 @@ ontology proposals", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   RI -> TT [label="observability practices & tooling", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=back];
   MB -> TT [label="members available for selection", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=back];
   CS -> TT [label="tools that automate customer off-boarding", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=back];
+  PD -> TT [label="notice when an AI model provider changes a model or ends support", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=back];
+  CA -> TT [label="method to check that a rule is right", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=back];
   { rank=same; PD DO RI MK SA PS BA SU CS FD DM KA CA CT UX OE }
   { rank=same; CD MB RT PJ BU PP PU RM LI NP SC }
   { rank=max; MT BST TT }
