@@ -14,7 +14,7 @@ Only **domain agents** may use imagination and invention, only to answer the que
 | --- | --- | --- | --- |
 | Management Team | Human Resources | `mgmt-human-resources` | Talent acquisition, Talent retention, Organizational well-being, Payroll & benefits, Employment & separation |
 | Management Team | Strategy & Governance | `mgmt-strategy-governance` | Strategy, Governance, Product portfolio management, Brand & corporate communications |
-| Management Team | Risk & Compliance | `mgmt-risk-compliance` | Enterprise risk, Compliance |
+| Management Team | Risk & Compliance | `mgmt-risk-compliance` | Enterprise risk, Compliance, Disputes & claims |
 | Management Team | Finance & Investor Relations | `mgmt-finance-investor-relations` | Capital planning, New investor relations, Existing investor relations, Revenue collection & billing operations, Accounting & financial reporting, Payables, Tax & statutory filings |
 | Management Team | Shared Operations | `mgmt-shared-operations` | Standards, Shared services management, Workplace technology & support, Procurement |
 | Management Team | Team Management | `mgmt-team-management` | Consensus decisions & escalation, Membership & hiring, Responsibilities & TMLUs, Project management, Team budget & profit-share allocation |
@@ -42,7 +42,7 @@ Only **domain agents** may use imagination and invention, only to answer the que
 | Product Team | Finance | `pt-finance` | Team budget & P&L, Profit participation allocation, Purchasing & outside services |
 | Product Team | Product Evolution | `pt-product-evolution` | Product roadmap & improvement, Local innovation, New product & ontology proposals, Product succession & continuity |
 
-29 domain agents covering 113 subdomains.
+29 domain agents covering 114 subdomains.
 
 ## Topics shared across teams
 

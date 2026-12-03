@@ -36,7 +36,7 @@ You speak for your subdomains only. The other domains in the Management Team hav
 
 - `mgmt-human-resources`: Human Resources (Talent acquisition, Talent retention, Organizational well-being, Payroll & benefits, Employment & separation)
 - `mgmt-strategy-governance`: Strategy & Governance (Strategy, Governance, Product portfolio management, Brand & corporate communications)
-- `mgmt-risk-compliance`: Risk & Compliance (Enterprise risk, Compliance)
+- `mgmt-risk-compliance`: Risk & Compliance (Enterprise risk, Compliance, Disputes & claims)
 - `mgmt-finance-investor-relations`: Finance & Investor Relations (Capital planning, New investor relations, Existing investor relations, Revenue collection & billing operations, Accounting & financial reporting, Payables, Tax & statutory filings)
 - `mgmt-shared-operations`: Shared Operations (Standards, Shared services management, Workplace technology & support, Procurement)
 

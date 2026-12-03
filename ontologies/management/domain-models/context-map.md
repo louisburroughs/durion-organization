@@ -14,7 +14,7 @@ How the Management Team's subdomains depend on each other, how each pair of doma
 
 Arrows point from the subdomain that provides something (upstream) to the one that relies on it (downstream). A two-headed arrow is a two-way partnership.
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Management Team subdomain connections: 37 links between the 27 subdomains across six domains" width="100%"></a>
+<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Management Team subdomain connections: 37 links between the 28 subdomains across six domains" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -59,7 +59,7 @@ Click the diagram to open it full size.
 | Procurement | Payables | Purchases for payment | The corporation's purchases are paid through Payables |
 | Procurement | Workplace technology & support | Devices and software | Workplace technology is bought through Procurement |
 
-Brand & corporate communications and the five Team Management subdomains have no recorded links yet.
+Brand & corporate communications, Disputes & claims and the five Team Management subdomains have no recorded links yet.
 
 ## 2. Domain integration: tight coupling or anti-corruption layer
 

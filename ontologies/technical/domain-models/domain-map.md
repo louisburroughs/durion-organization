@@ -118,6 +118,10 @@ How the Technical Team runs itself. The same TMLU framework applies to every tea
 | Who sets the backup and recovery requirements every product must meet? | The standards path again: the **Technical Team proposes**, Standards approves, and each Product Team meets them. |
 | Who records the third-party and open-source components products ship? | Each Product Team, for its own product, using **tooling the Technical Team provides**. The Technical Team keeps a **register of what it has recommended and who adopted it**. |
 | Does the Technical Team run a mandatory cross-team change, hold a shared vendor's contract, or operate a product whose team cannot? | No. The Management Team tracks the change (Shared services management), holds the contract (Procurement) and arranges cover. The Technical Team supplies the method and tooling and keeps selecting the vendor; it still runs nothing in production. |
+| Who owns the end of a customer subscription (off-boarding)? | **Business Support develops the process, the Product Team carries it out, and the Technical Team builds the tools that automate it.** The subdomain in each team is not yet named. |
+| Who measures and improves the company's own processes, and is there a company-wide quality system? | **Each team improves its own processes.** Teams share improvements with each other through kaizen and gemba walks. There is no central quality function. Who organizes the walks is an open question. |
+| Who forms the first members of a new Product Team, or rebuilds a team that has lost most of its people? | **Product portfolio management.** |
+| Who holds the company-wide view of key-person dependency? | Nobody centrally. **Each team manages its own**, including the Management, Business Support and Technical Teams. |
 
 There are no open questions left from review.
 

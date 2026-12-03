@@ -6,13 +6,13 @@ The Management Team holds the decisions that are reserved for the company as a w
 
 ## Responsibilities
 
-27 subdomains in six domains, from the [domain map](domain-models/domain-map.md). The domain map says what each subdomain is responsible for, and the [context map](domain-models/context-map.md) shows how they connect. Each domain has a domain agent (see [`.claude/README.md`](../../.claude/README.md)).
+28 subdomains in six domains, from the [domain map](domain-models/domain-map.md). The domain map says what each subdomain is responsible for, and the [context map](domain-models/context-map.md) shows how they connect. Each domain has a domain agent (see [`.claude/README.md`](../../.claude/README.md)).
 
 | Domain | Subdomains | Domain agent |
 | --- | --- | --- |
 | **Human Resources** | Talent acquisition, Talent retention, Organizational well-being, Payroll & benefits, Employment & separation | `mgmt-human-resources` |
 | **Strategy & Governance** | Strategy, Governance, Product portfolio management, Brand & corporate communications | `mgmt-strategy-governance` |
-| **Risk & Compliance** | Enterprise risk, Compliance | `mgmt-risk-compliance` |
+| **Risk & Compliance** | Enterprise risk, Compliance, Disputes & claims | `mgmt-risk-compliance` |
 | **Finance & Investor Relations** | Capital planning, New investor relations, Existing investor relations, Revenue collection & billing operations, Accounting & financial reporting, Payables, Tax & statutory filings | `mgmt-finance-investor-relations` |
 | **Shared Operations** | Standards, Shared services management, Workplace technology & support, Procurement | `mgmt-shared-operations` |
 | **Team Management** | Consensus decisions & escalation, Membership & hiring, Responsibilities & TMLUs, Project management, Team budget & profit-share allocation | `mgmt-team-management` |

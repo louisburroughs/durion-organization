@@ -108,6 +108,15 @@ From the operating model:
 | Who records the third-party and open-source components the product ships? | **The Product Team**, using tooling from the Technical Team. |
 | Who owns the product's AI agent in production? | **The Product Team** owns and oversees its own agent, within AI standards that the Technical Team proposes and the Management Team approves. It also meets the approved backup and recovery requirements. |
 | What is reserved to the Management Team in an emergency? | Declaring and coordinating an emergency that crosses teams or cannot wait for consensus, making the binding decisions, approving outside messages (the team still delivers messages to its own customers), holding break-glass access, running mandatory cross-team changes, and arranging cover when the team cannot run its product. The team keeps handling its own product incidents below that level. |
+| Who carries out a product retirement (customer notice, data return or deletion, ending contracts, switching off)? | The **Product Team**, in Product succession & continuity. Product portfolio management still decides the retirement. |
+| Who decides customer credit and what happens on non-payment? | Neither is a case-by-case decision. Customers pay subscription fees by **card on file or prepayment**, so there is no customer credit, and **non-payment stops service**. |
+| Who owns the end of a customer subscription (off-boarding)? | **Business Support develops the process, the Product Team carries it out, and the Technical Team builds the tools that automate it.** The subdomain in each team is not yet named. |
+| Who owns sales partners (resellers, referral partners, marketplaces)? | **Out of scope for now.** The leaning is that each Product Team manages its own when the need arises. |
+| Who owns trade compliance (sanctions screening, export control, product classification)? | **Compliance** owns the programme and the screening; each **Product Team** classifies its own product. Business Support's Legal domain advises. |
+| Who measures and improves the company's own processes, and is there a company-wide quality system? | **Each team improves its own processes.** Teams share improvements with each other through kaizen and gemba walks. There is no central quality function. Who organizes the walks is an open question. |
+| Who forms the first members of a new Product Team, or rebuilds a team that has lost most of its people? | **Product portfolio management.** |
+| Who holds the company-wide view of key-person dependency? | Nobody centrally. **Each team manages its own**, including the Management, Business Support and Technical Teams. |
+| Who owns customer data that is lost or corrupted inside a product without a security breach? | The **Product Team, with Business Support**, reporting the actions taken back to the Management Team. |
 
 ## Open questions
 

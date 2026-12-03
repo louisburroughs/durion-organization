@@ -35,6 +35,7 @@ benefits", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   subgraph cluster_RC { label="Risk & Compliance"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
     ER [label="Enterprise risk", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     CO [label="Compliance", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    DC [label="Disputes & claims", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   subgraph cluster_SO { label="Shared Operations"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
     SD [label="Standards", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];

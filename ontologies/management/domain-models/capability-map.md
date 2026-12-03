@@ -149,6 +149,11 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Control remediation follow-up** | Records the shortfalls that control testing, audits and inspections find, agrees a fix with the domain that operates the control, and follows it up until the control is retested. | proposal | **Enterprise risk**: receives open shortfalls as control status<br>**Standards**: updates a working standard when a fix requires it |
 | **Regulator relationship management** | Keeps track of which regulators and government agencies the corporation deals with, who its contacts are and the history of its dealings with each, beyond single filings and inspections. | proposal | **Tax & statutory filings**: shares its dealings with tax authorities<br>**Regulatory & compliance advisory, Business Support Team**: advises on legal obligations raised by a regulator |
 
+### Disputes & claims
+
+| Capability | What it does | Basis | Spans |
+| --- | --- | --- | --- |
+
 ## Finance & Investor Relations
 
 ### Capital planning

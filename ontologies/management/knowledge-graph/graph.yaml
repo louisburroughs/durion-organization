@@ -60,6 +60,9 @@ nodes:
   - id: mgmt:subdomain/compliance
     type: Subdomain
     label: "Compliance"
+  - id: mgmt:subdomain/disputes-claims
+    type: Subdomain
+    label: "Disputes & claims"
 
   # Finance & Investor Relations
   - id: mgmt:domain/finance-investor-relations
@@ -1290,6 +1293,9 @@ edges:
     to: mgmt:domain/risk-compliance
     type: part_of
   - from: mgmt:subdomain/compliance
+    to: mgmt:domain/risk-compliance
+    type: part_of
+  - from: mgmt:subdomain/disputes-claims
     to: mgmt:domain/risk-compliance
     type: part_of
   - from: mgmt:domain/finance-investor-relations

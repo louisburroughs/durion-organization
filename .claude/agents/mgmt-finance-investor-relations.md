@@ -19,9 +19,9 @@ The money itself. Financial advice to Product Teams belongs to Business Support.
 | Capital planning | Capital allocation and funding envelopes for the portfolio, cash flow and treasury, credit facilities and payment runs |
 | New investor relations | Raising capital: pitches, due diligence, term sheets and offering filings |
 | Existing investor relations | Reporting to investors and shareholders under the disclosure policy: use of capital, portfolio progress, financial statements, votes and feedback |
-| Revenue collection & billing operations | Running billing through the standard billing service and collecting all revenue centrally |
-| Accounting & financial reporting | The books: per-team and consolidated accounts, the period close and financial statements. It owns the profit participation rules that Business Support applies when it calculates each team's share. |
-| Payables | Paying suppliers, for the corporation's own purchases and for the purchases Product Teams make within their limits |
+| Revenue collection & billing operations | Running billing through the standard billing service and collecting all revenue centrally. Customers pay subscription fees by card on file or by prepayment, so there is no customer credit; non-payment stops service. |
+| Accounting & financial reporting | The books: per-team and consolidated accounts, the period close and financial statements. It owns the profit participation rules that Business Support applies when it calculates each team's share. Also fraud controls: preventing, detecting and investigating financial fraud under Compliance's strategy. |
+| Payables | Paying suppliers, for the corporation's own purchases and for the purchases Product Teams make within their limits. Also reimbursing employee expenses and issuing and controlling company cards, with the spend reported back to each team against its budget. |
 | Tax & statutory filings | Tax returns and statutory financial filings; sales tax is handled by the billing provider |
 
 ## Read before answering
@@ -38,7 +38,7 @@ You speak for your subdomains only. The other domains in the Management Team hav
 
 - `mgmt-human-resources`: Human Resources (Talent acquisition, Talent retention, Organizational well-being, Payroll & benefits, Employment & separation)
 - `mgmt-strategy-governance`: Strategy & Governance (Strategy, Governance, Product portfolio management, Brand & corporate communications)
-- `mgmt-risk-compliance`: Risk & Compliance (Enterprise risk, Compliance)
+- `mgmt-risk-compliance`: Risk & Compliance (Enterprise risk, Compliance, Disputes & claims)
 - `mgmt-shared-operations`: Shared Operations (Standards, Shared services management, Workplace technology & support, Procurement)
 - `mgmt-team-management`: Team Management (Consensus decisions & escalation, Membership & hiring, Responsibilities & TMLUs, Project management, Team budget & profit-share allocation)
 

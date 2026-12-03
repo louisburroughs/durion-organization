@@ -132,6 +132,12 @@ How the Business Support Team runs itself. The same TMLU framework applies to ev
 | Does the Legal domain run disputes and litigation? | No. The **Management Team** owns disputes and litigation as an activity for the corporation. Legal keeps advising Product Teams and supports the case. |
 | Does Business Support lead emergencies that cross teams? | No. The **Management Team** declares and coordinates them and makes the binding decisions. Business Support keeps coordinating security incidents below that level. |
 | Does Identity & access management hold emergency (break-glass) access? | No. The **Management Team** holds it, in Workplace technology & support. |
+| Which Management subdomain holds disputes and litigation? | A new Risk & Compliance subdomain, **Disputes & claims**. Business Support's Legal domain advises and supports. |
+| Who owns the end of a customer subscription (off-boarding)? | **Business Support develops the process, the Product Team carries it out, and the Technical Team builds the tools that automate it.** The subdomain in each team is not yet named. |
+| Who owns trade compliance (sanctions screening, export control, product classification)? | **Compliance** owns the programme and the screening; each **Product Team** classifies its own product. Business Support's Legal domain advises. |
+| Who measures and improves the company's own processes, and is there a company-wide quality system? | **Each team improves its own processes.** Teams share improvements with each other through kaizen and gemba walks. There is no central quality function. Who organizes the walks is an open question. |
+| Who holds the company-wide view of key-person dependency? | Nobody centrally. **Each team manages its own**, including the Management, Business Support and Technical Teams. |
+| Who owns customer data that is lost or corrupted inside a product without a security breach? | The **Product Team, with Business Support**, reporting the actions taken back to the Management Team. |
 
 There are no open questions left from review. New ones will be added here as the model is used.
 
