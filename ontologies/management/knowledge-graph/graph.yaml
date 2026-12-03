@@ -1589,6 +1589,239 @@ nodes:
       status: candidate
       basis: map
 
+  # Candidate roles of the Management Team
+  - id: mgmt:role/treasurer
+    type: Actor
+    label: "Treasurer"
+    description: "Responsibility for the corporation's capital allocation proposals, funding envelopes for the product portfolio, cash flow, treasury, credit facilities and the scheduling of payment runs."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/investor-relations-officer
+    type: Actor
+    label: "Investor relations officer"
+    description: "Responsibility for the corporation's relationship with prospective and existing investors, from capital-raising materials and due diligence to reporting under the disclosure policy."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/financial-controller
+    type: Actor
+    label: "Financial controller"
+    description: "Responsibility for the integrity of the books, the period close, per-team and consolidated financial statements, the profit participation rules, fraud controls and the configuration and data of the finance system."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/billing-operations-specialist
+    type: Actor
+    label: "Billing operations specialist"
+    description: "Responsibility for running billing through the standard billing service, central revenue collection, service suspension and resumption for non-payment, routine card chargebacks and the billing service's configuration and data."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/payables-specialist
+    type: Actor
+    label: "Payables specialist"
+    description: "Responsibility for paying suppliers for the corporation's and Product Teams' purchases, reimbursing employee expenses, issuing and controlling company cards, and reporting spend back to each team against its budget."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/people-and-pay-framework-steward
+    type: Actor
+    label: "People and pay framework steward"
+    description: "Responsibility for the company's role and base-pay frameworks, their publication on the intranet, people strategy and workforce planning, and the hiring procedures teams hire within."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/reward-and-retention-specialist
+    type: Actor
+    label: "Reward and retention specialist"
+    description: "Responsibility for pay and reward decisions within the published pay rates, the yearly inflation adjustment and the use of engagement and advancement signals to keep people."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/well-being-and-safety-coordinator
+    type: Actor
+    label: "Well-being and safety coordinator"
+    description: "Responsibility for benefits and well-being programmes, day-to-day workplace health and safety, protection and support of people who raise a complaint, and aggregate people-risk signals."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/payroll-and-benefits-administrator
+    type: Actor
+    label: "Payroll and benefits administrator"
+    description: "Responsibility for running payroll and benefits, paying team-allocated bonuses, recording time worked and leave, and the configuration and data of the HR/payroll system."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/employee-relations-investigator
+    type: Actor
+    label: "Employee relations investigator"
+    description: "Responsibility for receiving conduct and wage complaints, investigating them and deciding outcomes short of termination, including reports about Governance and complaints about non-C-level Management Team members."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/employment-and-separation-officer
+    type: Actor
+    label: "Employment and separation officer"
+    description: "Responsibility for employment agreements, the work-location record, carrying out terminations the Management Team decides, the employment side of resignations, collective measures, outplacement and offboarding."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/enterprise-risk-officer
+    type: Actor
+    label: "Enterprise risk officer"
+    description: "Responsibility for the corporation's enterprise risk picture, risk appetite reporting and insurance cover, drawing delivery, financial, technical, security and aggregate people risk from every domain and team."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/continuity-and-emergency-coordinator
+    type: Actor
+    label: "Continuity and emergency coordinator"
+    description: "Responsibility for the corporation's own continuity plan and for declaring and coordinating an emergency that crosses teams or cannot wait for consensus."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/compliance-officer
+    type: Actor
+    label: "Compliance officer"
+    description: "Responsibility for the corporation's register of legal and regulatory obligations and the controls that meet them, its filings, inspections and control testing, health and safety reporting, the fraud-prevention strategy, and acting as single point of contact for any government inquiry or audit."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/trade-compliance-officer
+    type: Actor
+    label: "Trade compliance officer"
+    description: "Responsibility for the trade-compliance programme, covering sanctions screening and export control, with each Product Team classifying its own product."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/disputes-and-claims-coordinator
+    type: Actor
+    label: "Disputes and claims coordinator"
+    description: "Responsibility for every dispute and claim by or against the corporation, from receiving lawsuits and claims to directing the defence, instructing outside counsel and pursuing claims against suppliers."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/standards-steward
+    type: Actor
+    label: "Standards steward"
+    description: "Responsibility for bringing proposed technical standards, retirements and exception requests to an approval decision, and for keeping the approved standards published in one stable, versioned form."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/shared-services-agreement-owner
+    type: Actor
+    label: "Shared services agreement owner"
+    description: "Responsibility for the service agreements with the Business Support and Technical Teams, their performance review and their alignment with the approved service standards."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/workplace-technology-administrator
+    type: Actor
+    label: "Workplace technology administrator"
+    description: "Responsibility for the corporation's workplace devices, company software and internal systems platforms through their life, within Business Support's security and access policies."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/workplace-support-agent
+    type: Actor
+    label: "Workplace support agent"
+    description: "Responsibility for helping the corporation's remote people when their devices, software or services fail or they need assistance."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/workplace-technology-planner
+    type: Actor
+    label: "Workplace technology planner"
+    description: "Responsibility for the plan of the corporation's workplace technology and internal systems, and for reviewing those systems against it."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/corporate-buyer
+    type: Actor
+    label: "Corporate buyer"
+    description: "Responsibility for the corporation's own purchases and for the relationship with and performance of its vendors."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/chief-executive-officer
+    type: Actor
+    label: "Chief executive officer (CEO)"
+    description: "Responsibility for the corporate strategy and for the decisions Governance lists as belonging to the CEO, within a Management Team that otherwise decides by consensus."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:role/chief-technology-officer
+    type: Actor
+    label: "Chief technology officer (CTO)"
+    description: "Responsibility for the corporation's technology direction and for the decisions Governance lists as belonging to the CTO, within a Management Team that otherwise decides by consensus."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:role/corporate-secretary
+    type: Actor
+    label: "Corporate secretary"
+    description: "Responsibility for the corporation's own records and authority to act: the register of directors and officers, board minutes and resolutions, the registered agent and official mail, the list of signatories and the bank mandate, and board reporting."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/governance-rules-steward
+    type: Actor
+    label: "Governance rules steward"
+    description: "Responsibility for the operating rules: the outside-buying, delegated-signature and team-pricing limits, the TMLU procedures, the disclosure policy, the code of conduct and conflict-of-interest rule, the proposed constitution, and this organization ontology repository."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/portfolio-steward
+    type: Actor
+    label: "Portfolio steward"
+    description: "Responsibility for the product portfolio: investment cases, new ventures, succession, transfer, retirement, sale or spin-off of products, judging whether a team is failing, arranging cover and forming or rebuilding Product Teams, and Durion's intellectual property."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/brand-communications-steward
+    type: Actor
+    label: "Brand and communications steward"
+    description: "Responsibility for the Durion Support Services corporate brand (logos, design system, style guide and their rules) and for corporate communications, leaving product brands with their Product Teams."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/management-consensus-facilitator
+    type: Actor
+    label: "Management Team consensus facilitator"
+    description: "Responsibility for running the Management Team's own consensus process, without authority over members: preparing proposals, facilitating the decision, recording the outcome and preparing any deadlock for whatever resolution path is agreed."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/management-membership-steward
+    type: Actor
+    label: "Management Team membership steward"
+    description: "Responsibility for the team's side of its own membership: coordinating selection and hiring of new Management Team members within corporate personnel and budget procedures, and receiving a member's resignation before handing it to Employment & separation."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/management-responsibilities-steward
+    type: Actor
+    label: "Management Team responsibilities steward"
+    description: "Responsibility for keeping the allocation of responsibilities among Management Team members current, including reallocation and cover planning for a member's long absence, and for the team's own TMLUs once the TMLU is ratified for Management Team members."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/management-work-coordinator
+    type: Actor
+    label: "Management Team work coordinator"
+    description: "Responsibility for planning and coordinating the Management Team's own work, matching it to members' commitments and tracking its progress."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:role/management-budget-steward
+    type: Actor
+    label: "Management Team budget steward"
+    description: "Responsibility for preparing and tracking the Management Team's own operating budget and the corporation's own capital spending plan, and for preparing the team's profit-share allocation decision for board approval."
+    props:
+      status: candidate
+      basis: proposal
+
 edges:
   - from: mgmt:domain/human-resources
     to: mgmt:team
@@ -4735,3 +4968,2174 @@ edges:
     type: relates_to
     props:
       role: "the configuration and data of the separate finance system"
+
+  # Candidate roles: the domains each works in
+  - from: mgmt:role/treasurer
+    to: mgmt:domain/finance-investor-relations
+    type: relates_to
+    props:
+      home: true
+      role: "Planning of capital allocation and funding envelopes, cash and liquidity management, credit facilities and payment runs"
+      subdomains: [mgmt:subdomain/capital-planning]
+  - from: mgmt:role/investor-relations-officer
+    to: mgmt:domain/finance-investor-relations
+    type: relates_to
+    props:
+      home: true
+      role: "Preparation of pitches, due-diligence material, term sheets and offering filings; investor and shareholder reporting, votes and feedback"
+      subdomains: [mgmt:subdomain/new-investor-relations, mgmt:subdomain/existing-investor-relations]
+  - from: mgmt:role/financial-controller
+    to: mgmt:domain/finance-investor-relations
+    type: relates_to
+    props:
+      home: true
+      role: "Keeping of the per-team and consolidated accounts, period close, financial statements, profit participation rules, fraud prevention and detection, and oversight of tax returns and statutory financial filings"
+      subdomains: [mgmt:subdomain/accounting-financial-reporting, mgmt:subdomain/tax-statutory-filings]
+  - from: mgmt:role/billing-operations-specialist
+    to: mgmt:domain/finance-investor-relations
+    type: relates_to
+    props:
+      home: true
+      role: "Operation of billing and collection, non-payment suspension and customer notices, chargeback handling and hand-off of legal claims to Disputes & claims"
+      subdomains: [mgmt:subdomain/revenue-collection-billing-operations]
+  - from: mgmt:role/payables-specialist
+    to: mgmt:domain/finance-investor-relations
+    type: relates_to
+    props:
+      home: true
+      role: "Supplier payment, expense reimbursement, company card issuance and control, and spend reporting to teams"
+      subdomains: [mgmt:subdomain/payables]
+  - from: mgmt:role/people-and-pay-framework-steward
+    to: mgmt:domain/human-resources
+    type: relates_to
+    props:
+      home: true
+      role: "Definition and publication of roles and base pay rates, hiring procedures, workforce planning and the taking-on of people a team has selected"
+      subdomains: [mgmt:subdomain/talent-acquisition]
+  - from: mgmt:role/reward-and-retention-specialist
+    to: mgmt:domain/human-resources
+    type: relates_to
+    props:
+      home: true
+      role: "Pay and reward decisions within published rates, the yearly inflation adjustment and retention measures informed by engagement signals and Technical Team advancement outcomes"
+      subdomains: [mgmt:subdomain/talent-retention]
+  - from: mgmt:role/well-being-and-safety-coordinator
+    to: mgmt:domain/human-resources
+    type: relates_to
+    props:
+      home: true
+      role: "Running of well-being programmes and workplace health and safety, protection of complainants and supply of aggregate (never individual) people-risk signals to enterprise risk"
+      subdomains: [mgmt:subdomain/organizational-well-being]
+  - from: mgmt:role/payroll-and-benefits-administrator
+    to: mgmt:domain/human-resources
+    type: relates_to
+    props:
+      home: true
+      role: "Payroll runs, benefits administration, payment of profit-participation bonuses, time and leave records including long absences, and HR/payroll system configuration"
+      subdomains: [mgmt:subdomain/payroll-benefits]
+  - from: mgmt:role/employee-relations-investigator
+    to: mgmt:domain/human-resources
+    type: relates_to
+    props:
+      home: true
+      role: "Complaint intake, investigation against the Governance code of conduct and outcomes short of termination, with hand-off of complainant protection to well-being"
+      subdomains: [mgmt:subdomain/employment-separation, mgmt:subdomain/organizational-well-being]
+  - from: mgmt:role/employment-and-separation-officer
+    to: mgmt:domain/human-resources
+    type: relates_to
+    props:
+      home: true
+      role: "Employment agreements, work-location records, execution of terminations drawing on the original TMLUs held by Governance, resignations, collective measures, outplacement and offboarding"
+      subdomains: [mgmt:subdomain/employment-separation]
+  - from: mgmt:role/enterprise-risk-officer
+    to: mgmt:domain/risk-compliance
+    type: relates_to
+    props:
+      home: true
+      role: "Upkeep of the enterprise risk register, risk appetite reporting, receipt of Product Teams' AI-agent risk reports and data-loss reports, and placement of insurance"
+      subdomains: [mgmt:subdomain/enterprise-risk]
+  - from: mgmt:role/continuity-and-emergency-coordinator
+    to: mgmt:domain/risk-compliance
+    type: relates_to
+    props:
+      home: true
+      role: "Maintenance and exercising of the corporate continuity plan, and declaration and coordination of cross-team emergencies"
+      subdomains: [mgmt:subdomain/enterprise-risk]
+  - from: mgmt:role/compliance-officer
+    to: mgmt:domain/risk-compliance
+    type: relates_to
+    props:
+      home: true
+      role: "Publication of obligations and controls for every domain, control testing, regulator and auditor liaison, health and safety tracking, fraud-prevention strategy, and requests for legal holds"
+      subdomains: [mgmt:subdomain/compliance]
+  - from: mgmt:role/trade-compliance-officer
+    to: mgmt:domain/risk-compliance
+    type: relates_to
+    props:
+      home: true
+      role: "Running of the sanctions-screening and export-control programme and help to Product Teams with product classification"
+      subdomains: [mgmt:subdomain/compliance]
+  - from: mgmt:role/disputes-and-claims-coordinator
+    to: mgmt:domain/risk-compliance
+    type: relates_to
+    props:
+      home: true
+      role: "Intake of lawsuits and claims, direction of the defence, instruction of outside counsel, pursuit of supplier claims, takeover of chargebacks that become legal claims, and requests for legal holds"
+      subdomains: [mgmt:subdomain/disputes-claims]
+  - from: mgmt:role/standards-steward
+    to: mgmt:domain/shared-operations
+    type: relates_to
+    props:
+      home: true
+      role: "Intake of the Technical Team's proposed standards, retirements and teams' exception requests, preparation of each for approval after the Technical Team's advice, and publication and versioning of the approved standards"
+      subdomains: [mgmt:subdomain/standards]
+  - from: mgmt:role/standards-steward
+    to: mgmt:domain/risk-compliance
+    type: relates_to
+    props:
+      role: "Translation of the regulatory requirements published in Compliance into working standards"
+      subdomains: [mgmt:subdomain/compliance]
+  - from: mgmt:role/shared-services-agreement-owner
+    to: mgmt:domain/shared-operations
+    type: relates_to
+    props:
+      home: true
+      role: "Agreement, review and renewal of the service agreements, service performance review, and tracking of mandatory cross-team changes to their dates"
+      subdomains: [mgmt:subdomain/shared-services-management, mgmt:subdomain/standards]
+  - from: mgmt:role/workplace-technology-administrator
+    to: mgmt:domain/shared-operations
+    type: relates_to
+    props:
+      home: true
+      role: "Device provisioning and disposal, joiner and leaver setup, administration of company software and of the HR/payroll, finance and billing-console accounts, the asset register, and custody of break-glass access"
+      subdomains: [mgmt:subdomain/workplace-technology-support]
+  - from: mgmt:role/workplace-technology-administrator
+    to: mgmt:domain/human-resources
+    type: relates_to
+    props:
+      role: "Device recovery and account closure when a person leaves"
+      subdomains: [mgmt:subdomain/employment-separation]
+  - from: mgmt:role/workplace-support-agent
+    to: mgmt:domain/shared-operations
+    type: relates_to
+    props:
+      home: true
+      role: "Receipt, resolution and recording of support requests, and reporting on support performance"
+      subdomains: [mgmt:subdomain/workplace-technology-support]
+  - from: mgmt:role/workplace-technology-planner
+    to: mgmt:domain/shared-operations
+    type: relates_to
+    props:
+      home: true
+      role: "Gathering of needs, the add, refresh and retire plan for devices and systems, internal systems review, and input on what to buy"
+      subdomains: [mgmt:subdomain/workplace-technology-support, mgmt:subdomain/procurement]
+  - from: mgmt:role/corporate-buyer
+    to: mgmt:domain/shared-operations
+    type: relates_to
+    props:
+      home: true
+      role: "Sourcing and selection of suppliers, placement of the corporation's orders, vendor management and renewal and licence tracking"
+      subdomains: [mgmt:subdomain/procurement]
+  - from: mgmt:role/corporate-buyer
+    to: mgmt:domain/finance-investor-relations
+    type: relates_to
+    props:
+      role: "Hand-off of the corporation's orders and invoices for payment"
+      subdomains: [mgmt:subdomain/payables]
+  - from: mgmt:role/chief-executive-officer
+    to: mgmt:domain/strategy-governance
+    type: relates_to
+    props:
+      home: true
+      role: "Leadership of corporate strategy, the decisions named for the CEO in Governance's list, and decisions on complaints about members below C-level together with the CTO"
+      subdomains: [mgmt:subdomain/strategy, mgmt:subdomain/governance, mgmt:subdomain/product-portfolio-management]
+  - from: mgmt:role/chief-executive-officer
+    to: mgmt:domain/finance-investor-relations
+    type: relates_to
+    props:
+      role: "Representation of the company to investors and strategic partners (Proposal)"
+      subdomains: [mgmt:subdomain/new-investor-relations, mgmt:subdomain/existing-investor-relations]
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:domain/strategy-governance
+    type: relates_to
+    props:
+      home: true
+      role: "Technology input to corporate strategy and the portfolio, the decisions named for the CTO in Governance's list, and decisions on complaints about members below C-level together with the CEO"
+      subdomains: [mgmt:subdomain/strategy, mgmt:subdomain/governance, mgmt:subdomain/product-portfolio-management]
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:domain/shared-operations
+    type: relates_to
+    props:
+      role: "Technical judgement on standards proposed by the Technical Team (Proposal)"
+      subdomains: [mgmt:subdomain/standards]
+  - from: mgmt:role/corporate-secretary
+    to: mgmt:domain/strategy-governance
+    type: relates_to
+    props:
+      home: true
+      role: "Keeping of the corporate records, the signatory list and Governance's list of CEO and CTO decisions; preparation of board reporting; arrangement of the outside auditor's engagement with the board"
+      subdomains: [mgmt:subdomain/governance]
+  - from: mgmt:role/governance-rules-steward
+    to: mgmt:domain/strategy-governance
+    type: relates_to
+    props:
+      home: true
+      role: "Drafting, upkeep and publication of the operating rules and limits, and stewardship of the durion-organization repository and its tooling"
+      subdomains: [mgmt:subdomain/governance]
+  - from: mgmt:role/governance-rules-steward
+    to: mgmt:domain/team-management
+    type: relates_to
+    props:
+      role: "Alignment of the Management Team's own TMLU practice with the TMLU procedures (Proposal)"
+      subdomains: [mgmt:subdomain/responsibilities-tmlus]
+  - from: mgmt:role/portfolio-steward
+    to: mgmt:domain/strategy-governance
+    type: relates_to
+    props:
+      home: true
+      role: "Preparation of portfolio decisions against the corporate strategy, and approval of IP assignments prepared by Business Support"
+      subdomains: [mgmt:subdomain/product-portfolio-management, mgmt:subdomain/strategy]
+  - from: mgmt:role/portfolio-steward
+    to: mgmt:domain/finance-investor-relations
+    type: relates_to
+    props:
+      role: "Linking of portfolio investment cases to capital planning (Proposal)"
+      subdomains: [mgmt:subdomain/capital-planning]
+  - from: mgmt:role/brand-communications-steward
+    to: mgmt:domain/strategy-governance
+    type: relates_to
+    props:
+      home: true
+      role: "Upkeep of the corporate brand assets and rules, and preparation of corporate communications"
+      subdomains: [mgmt:subdomain/brand-corporate-communications]
+  - from: mgmt:role/management-consensus-facilitator
+    to: mgmt:domain/team-management
+    type: relates_to
+    props:
+      home: true
+      role: "Facilitation and record-keeping of the Management Team's own consensus decisions and preparation of deadlocks for resolution"
+      subdomains: [mgmt:subdomain/consensus-decisions-escalation]
+  - from: mgmt:role/management-consensus-facilitator
+    to: mgmt:domain/strategy-governance
+    type: relates_to
+    props:
+      role: "Application of Governance's conflict-of-interest rule and its list of decisions reserved to the CEO or CTO when framing a team decision"
+      subdomains: [mgmt:subdomain/governance]
+  - from: mgmt:role/management-membership-steward
+    to: mgmt:domain/team-management
+    type: relates_to
+    props:
+      home: true
+      role: "Coordination of the team's selection and hiring of its own members and intake of a member's resignation"
+      subdomains: [mgmt:subdomain/membership-hiring]
+  - from: mgmt:role/management-membership-steward
+    to: mgmt:domain/human-resources
+    type: relates_to
+    props:
+      role: "Hand-over of hiring needs to Talent acquisition and of a resignation to Employment & separation"
+      subdomains: [mgmt:subdomain/talent-acquisition, mgmt:subdomain/employment-separation]
+  - from: mgmt:role/management-responsibilities-steward
+    to: mgmt:domain/team-management
+    type: relates_to
+    props:
+      home: true
+      role: "Maintenance of the team's allocation of responsibilities, reallocation and cover planning for long absences"
+      subdomains: [mgmt:subdomain/responsibilities-tmlus]
+  - from: mgmt:role/management-responsibilities-steward
+    to: mgmt:domain/strategy-governance
+    type: relates_to
+    props:
+      role: "Use of Governance's TMLU procedures and hand-over of originals needed for termination cases"
+      subdomains: [mgmt:subdomain/governance]
+  - from: mgmt:role/management-work-coordinator
+    to: mgmt:domain/team-management
+    type: relates_to
+    props:
+      home: true
+      role: "Planning, scheduling against members' commitments and progress tracking of the team's own work"
+      subdomains: [mgmt:subdomain/project-management]
+  - from: mgmt:role/management-budget-steward
+    to: mgmt:domain/team-management
+    type: relates_to
+    props:
+      home: true
+      role: "Preparation and tracking of the team's operating budget and corporate capital spending plan, and preparation of the profit-share allocation for the board"
+      subdomains: [mgmt:subdomain/team-budget]
+  - from: mgmt:role/management-budget-steward
+    to: mgmt:domain/finance-investor-relations
+    type: relates_to
+    props:
+      role: "Liaison with Capital planning on retained funds and with Accounting & financial reporting on profit participation figures and spend reports"
+      subdomains: [mgmt:subdomain/capital-planning, mgmt:subdomain/accounting-financial-reporting]
+
+  # Candidate roles: the role accountable for each capability (owned_by) and contributing roles (relates_to)
+  - from: mgmt:capability/capital-allocation
+    to: mgmt:role/treasurer
+    type: owned_by
+  - from: mgmt:role/portfolio-steward
+    to: mgmt:capability/capital-allocation
+    type: relates_to
+    props:
+      role: "Investment cases from the product portfolio as input to the funding envelopes"
+  - from: mgmt:role/management-budget-steward
+    to: mgmt:capability/capital-allocation
+    type: relates_to
+    props:
+      role: "Liaison on retained funds and the corporation's own capital spending plan"
+  - from: mgmt:role/financial-controller
+    to: mgmt:capability/capital-allocation
+    type: relates_to
+    props:
+      role: "Actuals and spend against envelopes from the books"
+  - from: mgmt:capability/cash-flow-and-treasury-management
+    to: mgmt:role/treasurer
+    type: owned_by
+  - from: mgmt:role/billing-operations-specialist
+    to: mgmt:capability/cash-flow-and-treasury-management
+    type: relates_to
+    props:
+      role: "Cash receipts from central revenue collection"
+  - from: mgmt:role/financial-controller
+    to: mgmt:capability/cash-flow-and-treasury-management
+    type: relates_to
+    props:
+      role: "Actuals from the closed books"
+  - from: mgmt:capability/credit-facility-management
+    to: mgmt:role/treasurer
+    type: owned_by
+  - from: mgmt:role/financial-controller
+    to: mgmt:capability/credit-facility-management
+    type: relates_to
+    props:
+      role: "Financial figures for covenant reporting"
+  - from: mgmt:capability/payment-run-planning
+    to: mgmt:role/treasurer
+    type: owned_by
+  - from: mgmt:role/payables-specialist
+    to: mgmt:capability/payment-run-planning
+    type: relates_to
+    props:
+      role: "Payment proposals due for each run and execution of released runs"
+  - from: mgmt:capability/treasury-controls-administration
+    to: mgmt:role/treasurer
+    type: owned_by
+  - from: mgmt:role/financial-controller
+    to: mgmt:capability/treasury-controls-administration
+    type: relates_to
+    props:
+      role: "Alignment of payment-release controls with the fraud controls"
+  - from: mgmt:role/payables-specialist
+    to: mgmt:capability/treasury-controls-administration
+    type: relates_to
+    props:
+      role: "Operation of supplier payment release under the controls"
+  - from: mgmt:capability/investor-pitching
+    to: mgmt:role/investor-relations-officer
+    type: owned_by
+  - from: mgmt:role/chief-executive-officer
+    to: mgmt:capability/investor-pitching
+    type: relates_to
+    props:
+      role: "Representation of the company to prospective investors"
+  - from: mgmt:role/treasurer
+    to: mgmt:capability/investor-pitching
+    type: relates_to
+    props:
+      role: "Funding needs from the capital plan"
+  - from: mgmt:capability/due-diligence-support
+    to: mgmt:role/investor-relations-officer
+    type: owned_by
+  - from: mgmt:role/financial-controller
+    to: mgmt:capability/due-diligence-support
+    type: relates_to
+    props:
+      role: "Financial statements and accounting records for the data room"
+  - from: mgmt:role/treasurer
+    to: mgmt:capability/due-diligence-support
+    type: relates_to
+    props:
+      role: "Cash, funding and credit facility information"
+  - from: mgmt:capability/term-sheet-negotiation
+    to: mgmt:role/investor-relations-officer
+    type: owned_by
+  - from: mgmt:role/chief-executive-officer
+    to: mgmt:capability/term-sheet-negotiation
+    type: relates_to
+    props:
+      role: "Representation of the company in negotiation with prospective investors"
+  - from: mgmt:role/treasurer
+    to: mgmt:capability/term-sheet-negotiation
+    type: relates_to
+    props:
+      role: "Assessment of terms against the capital plan"
+  - from: mgmt:capability/offering-filings
+    to: mgmt:role/investor-relations-officer
+    type: owned_by
+  - from: mgmt:role/financial-controller
+    to: mgmt:capability/offering-filings
+    type: relates_to
+    props:
+      role: "Financial information required in the filings"
+  - from: mgmt:capability/investor-reporting
+    to: mgmt:role/investor-relations-officer
+    type: owned_by
+  - from: mgmt:role/financial-controller
+    to: mgmt:capability/investor-reporting
+    type: relates_to
+    props:
+      role: "Financial statements and use of capital against funding envelopes"
+  - from: mgmt:role/treasurer
+    to: mgmt:capability/investor-reporting
+    type: relates_to
+    props:
+      role: "Use of capital and returns from capital planning"
+  - from: mgmt:role/chief-executive-officer
+    to: mgmt:capability/investor-reporting
+    type: relates_to
+    props:
+      role: "Presentation of portfolio progress to investors and shareholders"
+  - from: mgmt:capability/shareholder-vote-administration
+    to: mgmt:role/investor-relations-officer
+    type: owned_by
+  - from: mgmt:capability/investor-feedback-handling
+    to: mgmt:role/investor-relations-officer
+    type: owned_by
+  - from: mgmt:role/chief-executive-officer
+    to: mgmt:capability/investor-feedback-handling
+    type: relates_to
+    props:
+      role: "Receipt of investor feedback for strategy"
+  - from: mgmt:capability/periodic-regulatory-disclosure
+    to: mgmt:role/investor-relations-officer
+    type: owned_by
+  - from: mgmt:role/financial-controller
+    to: mgmt:capability/periodic-regulatory-disclosure
+    type: relates_to
+    props:
+      role: "Financial content of the periodic disclosures"
+  - from: mgmt:capability/billing-operations
+    to: mgmt:role/billing-operations-specialist
+    type: owned_by
+  - from: mgmt:capability/central-revenue-collection
+    to: mgmt:role/billing-operations-specialist
+    type: owned_by
+  - from: mgmt:role/financial-controller
+    to: mgmt:capability/central-revenue-collection
+    type: relates_to
+    props:
+      role: "Recording of revenue by team in the books"
+  - from: mgmt:role/treasurer
+    to: mgmt:capability/central-revenue-collection
+    type: relates_to
+    props:
+      role: "Receipt of cash into the cash plan"
+  - from: mgmt:capability/overdue-payment-follow-up
+    to: mgmt:role/billing-operations-specialist
+    type: owned_by
+  - from: mgmt:capability/billing-provider-management
+    to: mgmt:role/billing-operations-specialist
+    type: owned_by
+  - from: mgmt:role/financial-controller
+    to: mgmt:capability/billing-provider-management
+    type: relates_to
+    props:
+      role: "Review of the provider's sales tax handling for the tax position"
+  - from: mgmt:capability/refund-and-credit-issuance
+    to: mgmt:role/billing-operations-specialist
+    type: owned_by
+  - from: mgmt:role/financial-controller
+    to: mgmt:capability/refund-and-credit-issuance
+    type: relates_to
+    props:
+      role: "Recording of credits and refunds against the team's revenue"
+  - from: mgmt:capability/payment-dispute-handling
+    to: mgmt:role/billing-operations-specialist
+    type: owned_by
+  - from: mgmt:role/financial-controller
+    to: mgmt:capability/payment-dispute-handling
+    type: relates_to
+    props:
+      role: "Recording of reversed revenue and dispute costs"
+  - from: mgmt:capability/non-payment-service-stop
+    to: mgmt:role/billing-operations-specialist
+    type: owned_by
+  - from: mgmt:capability/billing-service-configuration
+    to: mgmt:role/billing-operations-specialist
+    type: owned_by
+  - from: mgmt:role/financial-controller
+    to: mgmt:capability/billing-service-configuration
+    type: relates_to
+    props:
+      role: "Consistency of billing data with the separate finance system"
+  - from: mgmt:capability/team-and-consolidated-bookkeeping
+    to: mgmt:role/financial-controller
+    type: owned_by
+  - from: mgmt:role/billing-operations-specialist
+    to: mgmt:capability/team-and-consolidated-bookkeeping
+    type: relates_to
+    props:
+      role: "Revenue by team from central billing"
+  - from: mgmt:role/payables-specialist
+    to: mgmt:capability/team-and-consolidated-bookkeeping
+    type: relates_to
+    props:
+      role: "Payment, expense and card records by team"
+  - from: mgmt:capability/period-close
+    to: mgmt:role/financial-controller
+    type: owned_by
+  - from: mgmt:role/billing-operations-specialist
+    to: mgmt:capability/period-close
+    type: relates_to
+    props:
+      role: "Cut-off of billing and collection data for the period"
+  - from: mgmt:role/payables-specialist
+    to: mgmt:capability/period-close
+    type: relates_to
+    props:
+      role: "Cut-off of payables, expenses and card spend for the period"
+  - from: mgmt:role/treasurer
+    to: mgmt:capability/period-close
+    type: relates_to
+    props:
+      role: "Bank and cash reconciliation for the period"
+  - from: mgmt:capability/financial-statement-preparation
+    to: mgmt:role/financial-controller
+    type: owned_by
+  - from: mgmt:capability/profit-participation-rule-setting
+    to: mgmt:role/financial-controller
+    type: owned_by
+  - from: mgmt:role/management-budget-steward
+    to: mgmt:capability/profit-participation-rule-setting
+    type: relates_to
+    props:
+      role: "Liaison on profit participation figures for the Management Team's own share"
+  - from: mgmt:capability/accounting-policy-maintenance
+    to: mgmt:role/financial-controller
+    type: owned_by
+  - from: mgmt:capability/fixed-asset-accounting
+    to: mgmt:role/financial-controller
+    type: owned_by
+  - from: mgmt:role/management-budget-steward
+    to: mgmt:capability/fixed-asset-accounting
+    type: relates_to
+    props:
+      role: "Corporate capital spending plan behind the asset register"
+  - from: mgmt:role/payables-specialist
+    to: mgmt:capability/fixed-asset-accounting
+    type: relates_to
+    props:
+      role: "Payment records for asset purchases"
+  - from: mgmt:capability/funding-envelope-accounting
+    to: mgmt:role/financial-controller
+    type: owned_by
+  - from: mgmt:role/treasurer
+    to: mgmt:capability/funding-envelope-accounting
+    type: relates_to
+    props:
+      role: "Funding envelopes set in capital planning"
+  - from: mgmt:role/portfolio-steward
+    to: mgmt:capability/funding-envelope-accounting
+    type: relates_to
+    props:
+      role: "Use of funded-product results in the investment cases"
+  - from: mgmt:capability/provision-and-liability-accounting
+    to: mgmt:role/financial-controller
+    type: owned_by
+  - from: mgmt:capability/financial-fraud-controls
+    to: mgmt:role/financial-controller
+    type: owned_by
+  - from: mgmt:role/payables-specialist
+    to: mgmt:capability/financial-fraud-controls
+    type: relates_to
+    props:
+      role: "Application of the controls to supplier payments, expenses and cards"
+  - from: mgmt:role/billing-operations-specialist
+    to: mgmt:capability/financial-fraud-controls
+    type: relates_to
+    props:
+      role: "Application of the controls to billing, refunds and credits"
+  - from: mgmt:role/treasurer
+    to: mgmt:capability/financial-fraud-controls
+    type: relates_to
+    props:
+      role: "Application of the controls to bank accounts and payment release"
+  - from: mgmt:capability/financial-fraud-investigation
+    to: mgmt:role/financial-controller
+    type: owned_by
+  - from: mgmt:role/payables-specialist
+    to: mgmt:capability/financial-fraud-investigation
+    type: relates_to
+    props:
+      role: "Payment, expense and card records relevant to the case"
+  - from: mgmt:role/billing-operations-specialist
+    to: mgmt:capability/financial-fraud-investigation
+    type: relates_to
+    props:
+      role: "Billing, refund and credit records relevant to the case"
+  - from: mgmt:capability/finance-system-configuration
+    to: mgmt:role/financial-controller
+    type: owned_by
+  - from: mgmt:capability/supplier-invoice-processing
+    to: mgmt:role/payables-specialist
+    type: owned_by
+  - from: mgmt:role/corporate-buyer
+    to: mgmt:capability/supplier-invoice-processing
+    type: relates_to
+    props:
+      role: "Hand-off of the corporation's orders and invoices for matching"
+  - from: mgmt:capability/supplier-payment
+    to: mgmt:role/payables-specialist
+    type: owned_by
+  - from: mgmt:role/treasurer
+    to: mgmt:capability/supplier-payment
+    type: relates_to
+    props:
+      role: "Scheduling and release of the payment runs"
+  - from: mgmt:role/corporate-buyer
+    to: mgmt:capability/supplier-payment
+    type: relates_to
+    props:
+      role: "Confirmation of the corporation's orders behind the invoices"
+  - from: mgmt:capability/team-purchase-payment
+    to: mgmt:role/payables-specialist
+    type: owned_by
+  - from: mgmt:role/treasurer
+    to: mgmt:capability/team-purchase-payment
+    type: relates_to
+    props:
+      role: "Scheduling and release of the payment runs"
+  - from: mgmt:capability/employee-expense-reimbursement
+    to: mgmt:role/payables-specialist
+    type: owned_by
+  - from: mgmt:role/treasurer
+    to: mgmt:capability/employee-expense-reimbursement
+    type: relates_to
+    props:
+      role: "Payment runs the reimbursements are paid in"
+  - from: mgmt:capability/company-card-administration
+    to: mgmt:role/payables-specialist
+    type: owned_by
+  - from: mgmt:role/treasurer
+    to: mgmt:capability/company-card-administration
+    type: relates_to
+    props:
+      role: "Bank controls the card programme runs under"
+  - from: mgmt:capability/team-spend-reporting
+    to: mgmt:role/payables-specialist
+    type: owned_by
+  - from: mgmt:role/financial-controller
+    to: mgmt:capability/team-spend-reporting
+    type: relates_to
+    props:
+      role: "Per-team books the spend reports agree with"
+  - from: mgmt:role/management-budget-steward
+    to: mgmt:capability/team-spend-reporting
+    type: relates_to
+    props:
+      role: "Receipt of the Management Team's spend against its own budget"
+  - from: mgmt:capability/tax-return-preparation
+    to: mgmt:role/financial-controller
+    type: owned_by
+  - from: mgmt:capability/statutory-financial-filing
+    to: mgmt:role/financial-controller
+    type: owned_by
+  - from: mgmt:capability/tax-assessment-handling
+    to: mgmt:role/financial-controller
+    type: owned_by
+  - from: mgmt:role/payables-specialist
+    to: mgmt:capability/tax-assessment-handling
+    type: relates_to
+    props:
+      role: "Payment and expense records requested by the tax authority"
+  - from: mgmt:role/billing-operations-specialist
+    to: mgmt:capability/tax-assessment-handling
+    type: relates_to
+    props:
+      role: "Billing and sales tax records requested by the tax authority"
+  - from: mgmt:capability/sales-tax-oversight
+    to: mgmt:role/financial-controller
+    type: owned_by
+  - from: mgmt:role/billing-operations-specialist
+    to: mgmt:capability/sales-tax-oversight
+    type: relates_to
+    props:
+      role: "Sales tax reports from the billing provider"
+  - from: mgmt:capability/tax-planning
+    to: mgmt:role/financial-controller
+    type: owned_by
+  - from: mgmt:role/treasurer
+    to: mgmt:capability/tax-planning
+    type: relates_to
+    props:
+      role: "Expected tax payments in the cash plan"
+  - from: mgmt:role/billing-operations-specialist
+    to: mgmt:capability/tax-planning
+    type: relates_to
+    props:
+      role: "Where customers are billed, from the billing service"
+  - from: mgmt:capability/hiring-procedures
+    to: mgmt:role/people-and-pay-framework-steward
+    type: owned_by
+  - from: mgmt:role/employment-and-separation-officer
+    to: mgmt:capability/hiring-procedures
+    type: relates_to
+    props:
+      role: "Employment-agreement and record steps within the procedures"
+  - from: mgmt:role/management-membership-steward
+    to: mgmt:capability/hiring-procedures
+    type: relates_to
+    props:
+      role: "Feedback from the Management Team's own use of the procedures"
+  - from: mgmt:capability/role-and-pay-frameworks
+    to: mgmt:role/people-and-pay-framework-steward
+    type: owned_by
+  - from: mgmt:role/reward-and-retention-specialist
+    to: mgmt:capability/role-and-pay-frameworks
+    type: relates_to
+    props:
+      role: "Yearly inflation adjustment of the published base pay rates"
+  - from: mgmt:role/payroll-and-benefits-administrator
+    to: mgmt:capability/role-and-pay-frameworks
+    type: relates_to
+    props:
+      role: "Loading of the published rates into the HR/payroll system"
+  - from: mgmt:capability/new-hire-intake
+    to: mgmt:role/people-and-pay-framework-steward
+    type: owned_by
+  - from: mgmt:role/employment-and-separation-officer
+    to: mgmt:capability/new-hire-intake
+    type: relates_to
+    props:
+      role: "Issue of the employment agreement and opening of the employee record"
+  - from: mgmt:role/payroll-and-benefits-administrator
+    to: mgmt:capability/new-hire-intake
+    type: relates_to
+    props:
+      role: "Enrolment in payroll and benefits"
+  - from: mgmt:role/workplace-technology-administrator
+    to: mgmt:capability/new-hire-intake
+    type: relates_to
+    props:
+      role: "Device and account setup for the new hire"
+  - from: mgmt:capability/technical-team-placement
+    to: mgmt:role/people-and-pay-framework-steward
+    type: owned_by
+  - from: mgmt:role/employment-and-separation-officer
+    to: mgmt:capability/technical-team-placement
+    type: relates_to
+    props:
+      role: "Update of the employment record and work location on placement"
+  - from: mgmt:capability/role-competency-definition
+    to: mgmt:role/people-and-pay-framework-steward
+    type: owned_by
+  - from: mgmt:role/reward-and-retention-specialist
+    to: mgmt:capability/role-competency-definition
+    type: relates_to
+    props:
+      role: "Alignment of competencies with reward and advancement signals"
+  - from: mgmt:capability/people-strategy
+    to: mgmt:role/people-and-pay-framework-steward
+    type: owned_by
+  - from: mgmt:role/reward-and-retention-specialist
+    to: mgmt:capability/people-strategy
+    type: relates_to
+    props:
+      role: "Carrying of the strategy into pay and reward"
+  - from: mgmt:role/well-being-and-safety-coordinator
+    to: mgmt:capability/people-strategy
+    type: relates_to
+    props:
+      role: "Carrying of the strategy into benefits and well-being programmes"
+  - from: mgmt:capability/workforce-planning
+    to: mgmt:role/people-and-pay-framework-steward
+    type: owned_by
+  - from: mgmt:role/management-membership-steward
+    to: mgmt:capability/workforce-planning
+    type: relates_to
+    props:
+      role: "The Management Team's own hiring needs"
+  - from: mgmt:role/employment-and-separation-officer
+    to: mgmt:capability/workforce-planning
+    type: relates_to
+    props:
+      role: "Separation side of the plan, including collective measures"
+  - from: mgmt:capability/pay-and-reward-decisions
+    to: mgmt:role/reward-and-retention-specialist
+    type: owned_by
+  - from: mgmt:role/payroll-and-benefits-administrator
+    to: mgmt:capability/pay-and-reward-decisions
+    type: relates_to
+    props:
+      role: "Payment of the decided pay and reward"
+  - from: mgmt:role/people-and-pay-framework-steward
+    to: mgmt:capability/pay-and-reward-decisions
+    type: relates_to
+    props:
+      role: "The published pay rates the decisions stay within"
+  - from: mgmt:capability/retention-risk-review
+    to: mgmt:role/reward-and-retention-specialist
+    type: owned_by
+  - from: mgmt:role/well-being-and-safety-coordinator
+    to: mgmt:capability/retention-risk-review
+    type: relates_to
+    props:
+      role: "Engagement and well-being signals for the review"
+  - from: mgmt:capability/advancement-outcome-intake
+    to: mgmt:role/reward-and-retention-specialist
+    type: owned_by
+  - from: mgmt:role/people-and-pay-framework-steward
+    to: mgmt:capability/advancement-outcome-intake
+    type: relates_to
+    props:
+      role: "Use of advancement and transfer outcomes in placement and workforce planning"
+  - from: mgmt:capability/exit-feedback-collection
+    to: mgmt:role/reward-and-retention-specialist
+    type: owned_by
+  - from: mgmt:role/employment-and-separation-officer
+    to: mgmt:capability/exit-feedback-collection
+    type: relates_to
+    props:
+      role: "Signal of each departure during offboarding"
+  - from: mgmt:role/well-being-and-safety-coordinator
+    to: mgmt:capability/exit-feedback-collection
+    type: relates_to
+    props:
+      role: "Use of the feedback as an aggregate engagement signal"
+  - from: mgmt:capability/benefits-programme-design
+    to: mgmt:role/well-being-and-safety-coordinator
+    type: owned_by
+  - from: mgmt:role/payroll-and-benefits-administrator
+    to: mgmt:capability/benefits-programme-design
+    type: relates_to
+    props:
+      role: "Administrability of the plans"
+  - from: mgmt:role/reward-and-retention-specialist
+    to: mgmt:capability/benefits-programme-design
+    type: relates_to
+    props:
+      role: "Fit of benefits with the overall reward offer"
+  - from: mgmt:capability/well-being-programmes
+    to: mgmt:role/well-being-and-safety-coordinator
+    type: owned_by
+  - from: mgmt:capability/engagement-measurement
+    to: mgmt:role/well-being-and-safety-coordinator
+    type: owned_by
+  - from: mgmt:role/reward-and-retention-specialist
+    to: mgmt:capability/engagement-measurement
+    type: relates_to
+    props:
+      role: "Use of engagement signals in retention measures"
+  - from: mgmt:capability/aggregate-people-risk-reporting
+    to: mgmt:role/well-being-and-safety-coordinator
+    type: owned_by
+  - from: mgmt:role/employee-relations-investigator
+    to: mgmt:capability/aggregate-people-risk-reporting
+    type: relates_to
+    props:
+      role: "Aggregate complaint trends, never individual cases"
+  - from: mgmt:role/reward-and-retention-specialist
+    to: mgmt:capability/aggregate-people-risk-reporting
+    type: relates_to
+    props:
+      role: "Aggregate retention-risk trends"
+  - from: mgmt:capability/complainant-protection-and-support
+    to: mgmt:role/well-being-and-safety-coordinator
+    type: owned_by
+  - from: mgmt:role/employee-relations-investigator
+    to: mgmt:capability/complainant-protection-and-support
+    type: relates_to
+    props:
+      role: "Hand-off of complainants needing protection from intake and investigation"
+  - from: mgmt:capability/workplace-health-and-safety
+    to: mgmt:role/well-being-and-safety-coordinator
+    type: owned_by
+  - from: mgmt:capability/payroll-processing
+    to: mgmt:role/payroll-and-benefits-administrator
+    type: owned_by
+  - from: mgmt:role/reward-and-retention-specialist
+    to: mgmt:capability/payroll-processing
+    type: relates_to
+    props:
+      role: "Pay and reward decisions feeding each cycle"
+  - from: mgmt:capability/benefits-administration
+    to: mgmt:role/payroll-and-benefits-administrator
+    type: owned_by
+  - from: mgmt:role/well-being-and-safety-coordinator
+    to: mgmt:capability/benefits-administration
+    type: relates_to
+    props:
+      role: "Design of the programmes being administered"
+  - from: mgmt:capability/bonus-payout
+    to: mgmt:role/payroll-and-benefits-administrator
+    type: owned_by
+  - from: mgmt:capability/payroll-tax-withholding
+    to: mgmt:role/payroll-and-benefits-administrator
+    type: owned_by
+  - from: mgmt:capability/employee-hr-enquiries
+    to: mgmt:role/payroll-and-benefits-administrator
+    type: owned_by
+  - from: mgmt:role/employment-and-separation-officer
+    to: mgmt:capability/employee-hr-enquiries
+    type: relates_to
+    props:
+      role: "Answers on employment agreements"
+  - from: mgmt:role/well-being-and-safety-coordinator
+    to: mgmt:capability/employee-hr-enquiries
+    type: relates_to
+    props:
+      role: "Answers on benefits and well-being programmes"
+  - from: mgmt:role/employee-relations-investigator
+    to: mgmt:capability/employee-hr-enquiries
+    type: relates_to
+    props:
+      role: "Receipt of enquiries that turn out to be complaints"
+  - from: mgmt:capability/time-recording
+    to: mgmt:role/payroll-and-benefits-administrator
+    type: owned_by
+  - from: mgmt:role/employee-relations-investigator
+    to: mgmt:capability/time-recording
+    type: relates_to
+    props:
+      role: "Use of time records in wage-complaint investigations"
+  - from: mgmt:capability/leave-administration
+    to: mgmt:role/payroll-and-benefits-administrator
+    type: owned_by
+  - from: mgmt:role/well-being-and-safety-coordinator
+    to: mgmt:capability/leave-administration
+    type: relates_to
+    props:
+      role: "Support for people on long absence"
+  - from: mgmt:role/employment-and-separation-officer
+    to: mgmt:capability/leave-administration
+    type: relates_to
+    props:
+      role: "Work-location record determining the applicable leave rules"
+  - from: mgmt:capability/hr-payroll-system-configuration
+    to: mgmt:role/payroll-and-benefits-administrator
+    type: owned_by
+  - from: mgmt:role/workplace-technology-administrator
+    to: mgmt:capability/hr-payroll-system-configuration
+    type: relates_to
+    props:
+      role: "Platform administration: accounts, integrations and vendor contact"
+  - from: mgmt:capability/employment-agreements
+    to: mgmt:role/employment-and-separation-officer
+    type: owned_by
+  - from: mgmt:role/people-and-pay-framework-steward
+    to: mgmt:capability/employment-agreements
+    type: relates_to
+    props:
+      role: "Role and base-pay terms from the published frameworks"
+  - from: mgmt:role/employment-and-separation-officer
+    to: mgmt:capability/termination-decision
+    type: relates_to
+    props:
+      role: "Preparation of the termination case from the original TMLU held by Governance"
+  - from: mgmt:role/employee-relations-investigator
+    to: mgmt:capability/termination-decision
+    type: relates_to
+    props:
+      role: "Investigation findings behind a conduct-based case"
+  - from: mgmt:capability/termination-execution
+    to: mgmt:role/employment-and-separation-officer
+    type: owned_by
+  - from: mgmt:role/payroll-and-benefits-administrator
+    to: mgmt:capability/termination-execution
+    type: relates_to
+    props:
+      role: "Settlement of final pay and benefits"
+  - from: mgmt:role/workplace-technology-administrator
+    to: mgmt:capability/termination-execution
+    type: relates_to
+    props:
+      role: "Device recovery and account closure"
+  - from: mgmt:capability/offboarding
+    to: mgmt:role/employment-and-separation-officer
+    type: owned_by
+  - from: mgmt:role/payroll-and-benefits-administrator
+    to: mgmt:capability/offboarding
+    type: relates_to
+    props:
+      role: "Final pay and ending of benefits"
+  - from: mgmt:role/workplace-technology-administrator
+    to: mgmt:capability/offboarding
+    type: relates_to
+    props:
+      role: "Device recovery and account closure"
+  - from: mgmt:role/management-membership-steward
+    to: mgmt:capability/offboarding
+    type: relates_to
+    props:
+      role: "Hand-over of a Management Team member's resignation"
+  - from: mgmt:capability/complaint-intake
+    to: mgmt:role/employee-relations-investigator
+    type: owned_by
+  - from: mgmt:role/well-being-and-safety-coordinator
+    to: mgmt:capability/complaint-intake
+    type: relates_to
+    props:
+      role: "Protection and support of the complainant from intake onward"
+  - from: mgmt:capability/complaint-investigation
+    to: mgmt:role/employee-relations-investigator
+    type: owned_by
+  - from: mgmt:role/payroll-and-benefits-administrator
+    to: mgmt:capability/complaint-investigation
+    type: relates_to
+    props:
+      role: "Pay and time records for wage complaints"
+  - from: mgmt:capability/corrective-outcome-decisions
+    to: mgmt:role/employee-relations-investigator
+    type: owned_by
+  - from: mgmt:role/payroll-and-benefits-administrator
+    to: mgmt:capability/corrective-outcome-decisions
+    type: relates_to
+    props:
+      role: "Correction of pay where a wage complaint is upheld"
+  - from: mgmt:role/well-being-and-safety-coordinator
+    to: mgmt:capability/corrective-outcome-decisions
+    type: relates_to
+    props:
+      role: "Continued protection and support after the outcome"
+  - from: mgmt:capability/employee-record-keeping
+    to: mgmt:role/employment-and-separation-officer
+    type: owned_by
+  - from: mgmt:role/payroll-and-benefits-administrator
+    to: mgmt:capability/employee-record-keeping
+    type: relates_to
+    props:
+      role: "Pay, time and leave data held in the HR/payroll system"
+  - from: mgmt:role/people-and-pay-framework-steward
+    to: mgmt:capability/employee-record-keeping
+    type: relates_to
+    props:
+      role: "Opening of the record at new-hire intake"
+  - from: mgmt:capability/collective-separation-measures
+    to: mgmt:role/employment-and-separation-officer
+    type: owned_by
+  - from: mgmt:role/payroll-and-benefits-administrator
+    to: mgmt:capability/collective-separation-measures
+    type: relates_to
+    props:
+      role: "Final pay and benefits for the people affected"
+  - from: mgmt:role/people-and-pay-framework-steward
+    to: mgmt:capability/collective-separation-measures
+    type: relates_to
+    props:
+      role: "Workforce-planning link to the measures"
+  - from: mgmt:role/well-being-and-safety-coordinator
+    to: mgmt:capability/collective-separation-measures
+    type: relates_to
+    props:
+      role: "Support for the people affected"
+  - from: mgmt:capability/outplacement-support
+    to: mgmt:role/employment-and-separation-officer
+    type: owned_by
+  - from: mgmt:role/well-being-and-safety-coordinator
+    to: mgmt:capability/outplacement-support
+    type: relates_to
+    props:
+      role: "Support for the people affected during the transition"
+  - from: mgmt:capability/governance-report-handling
+    to: mgmt:role/employee-relations-investigator
+    type: owned_by
+  - from: mgmt:role/well-being-and-safety-coordinator
+    to: mgmt:capability/governance-report-handling
+    type: relates_to
+    props:
+      role: "Protection and support of the person reporting"
+  - from: mgmt:capability/enterprise-risk-register
+    to: mgmt:role/enterprise-risk-officer
+    type: owned_by
+  - from: mgmt:role/compliance-officer
+    to: mgmt:capability/enterprise-risk-register
+    type: relates_to
+    props:
+      role: "Control status and obligations arising from risks"
+  - from: mgmt:role/continuity-and-emergency-coordinator
+    to: mgmt:capability/enterprise-risk-register
+    type: relates_to
+    props:
+      role: "Continuity and supplier-dependence risks for the register"
+  - from: mgmt:capability/risk-appetite-reporting
+    to: mgmt:role/enterprise-risk-officer
+    type: owned_by
+  - from: mgmt:role/compliance-officer
+    to: mgmt:capability/risk-appetite-reporting
+    type: relates_to
+    props:
+      role: "Control status behind the reported risk position"
+  - from: mgmt:capability/insurance-programme-management
+    to: mgmt:role/enterprise-risk-officer
+    type: owned_by
+  - from: mgmt:role/disputes-and-claims-coordinator
+    to: mgmt:capability/insurance-programme-management
+    type: relates_to
+    props:
+      role: "Coordination of insurance claims alongside the defence of a claim"
+  - from: mgmt:capability/revenue-concentration-monitoring
+    to: mgmt:role/enterprise-risk-officer
+    type: owned_by
+  - from: mgmt:capability/corporate-continuity-planning
+    to: mgmt:role/continuity-and-emergency-coordinator
+    type: owned_by
+  - from: mgmt:role/enterprise-risk-officer
+    to: mgmt:capability/corporate-continuity-planning
+    type: relates_to
+    props:
+      role: "Risk scenarios and supplier exposure the plan addresses"
+  - from: mgmt:capability/continuity-plan-exercising
+    to: mgmt:role/continuity-and-emergency-coordinator
+    type: owned_by
+  - from: mgmt:role/enterprise-risk-officer
+    to: mgmt:capability/continuity-plan-exercising
+    type: relates_to
+    props:
+      role: "Feeding of exercise results into risk reporting"
+  - from: mgmt:capability/risk-assessment-and-treatment
+    to: mgmt:role/enterprise-risk-officer
+    type: owned_by
+  - from: mgmt:role/compliance-officer
+    to: mgmt:capability/risk-assessment-and-treatment
+    type: relates_to
+    props:
+      role: "Control status for assessment and obligations a treatment creates"
+  - from: mgmt:capability/risk-insight-sharing
+    to: mgmt:role/enterprise-risk-officer
+    type: owned_by
+  - from: mgmt:capability/emergency-declaration-and-coordination
+    to: mgmt:role/continuity-and-emergency-coordinator
+    type: owned_by
+  - from: mgmt:role/enterprise-risk-officer
+    to: mgmt:capability/emergency-declaration-and-coordination
+    type: relates_to
+    props:
+      role: "Risk picture and insurer notification during the emergency"
+  - from: mgmt:capability/obligations-register-publication
+    to: mgmt:role/compliance-officer
+    type: owned_by
+  - from: mgmt:role/standards-steward
+    to: mgmt:capability/obligations-register-publication
+    type: relates_to
+    props:
+      role: "Translation of published regulatory requirements into working standards"
+  - from: mgmt:role/trade-compliance-officer
+    to: mgmt:capability/obligations-register-publication
+    type: relates_to
+    props:
+      role: "Sanctions and export-control obligations for the register"
+  - from: mgmt:capability/control-testing
+    to: mgmt:role/compliance-officer
+    type: owned_by
+  - from: mgmt:role/enterprise-risk-officer
+    to: mgmt:capability/control-testing
+    type: relates_to
+    props:
+      role: "Receipt of control status into the risk register"
+  - from: mgmt:capability/regulatory-filings-and-inspections
+    to: mgmt:role/compliance-officer
+    type: owned_by
+  - from: mgmt:capability/outbound-disclosure-compliance-check
+    to: mgmt:role/compliance-officer
+    type: owned_by
+  - from: mgmt:capability/control-remediation-follow-up
+    to: mgmt:role/compliance-officer
+    type: owned_by
+  - from: mgmt:role/standards-steward
+    to: mgmt:capability/control-remediation-follow-up
+    type: relates_to
+    props:
+      role: "Update of a working standard when a fix requires it"
+  - from: mgmt:role/enterprise-risk-officer
+    to: mgmt:capability/control-remediation-follow-up
+    type: relates_to
+    props:
+      role: "Recording of open shortfalls as control status"
+  - from: mgmt:capability/regulator-relationship-management
+    to: mgmt:role/compliance-officer
+    type: owned_by
+  - from: mgmt:role/trade-compliance-officer
+    to: mgmt:capability/regulator-relationship-management
+    type: relates_to
+    props:
+      role: "Dealings with sanctions and export-control authorities"
+  - from: mgmt:capability/government-inquiry-response
+    to: mgmt:role/compliance-officer
+    type: owned_by
+  - from: mgmt:role/disputes-and-claims-coordinator
+    to: mgmt:capability/government-inquiry-response
+    type: relates_to
+    props:
+      role: "Coordination where an inquiry overlaps a dispute or legal hold already in place"
+  - from: mgmt:capability/health-and-safety-obligation-tracking
+    to: mgmt:role/compliance-officer
+    type: owned_by
+  - from: mgmt:capability/fraud-prevention-strategy
+    to: mgmt:role/compliance-officer
+    type: owned_by
+  - from: mgmt:role/enterprise-risk-officer
+    to: mgmt:capability/fraud-prevention-strategy
+    type: relates_to
+    props:
+      role: "Fraud risk in the enterprise register"
+  - from: mgmt:capability/trade-compliance-programme
+    to: mgmt:role/trade-compliance-officer
+    type: owned_by
+  - from: mgmt:role/compliance-officer
+    to: mgmt:capability/trade-compliance-programme
+    type: relates_to
+    props:
+      role: "Alignment of the programme with the obligations register"
+  - from: mgmt:capability/sanctions-and-export-screening
+    to: mgmt:role/trade-compliance-officer
+    type: owned_by
+  - from: mgmt:capability/lawsuit-and-claim-intake
+    to: mgmt:role/disputes-and-claims-coordinator
+    type: owned_by
+  - from: mgmt:role/enterprise-risk-officer
+    to: mgmt:capability/lawsuit-and-claim-intake
+    type: relates_to
+    props:
+      role: "Notification of insurers and recording of the exposure"
+  - from: mgmt:capability/defence-direction
+    to: mgmt:role/disputes-and-claims-coordinator
+    type: owned_by
+  - from: mgmt:role/enterprise-risk-officer
+    to: mgmt:capability/defence-direction
+    type: relates_to
+    props:
+      role: "Management of the insurance claim alongside the defence"
+  - from: mgmt:capability/outside-counsel-instruction
+    to: mgmt:role/disputes-and-claims-coordinator
+    type: owned_by
+  - from: mgmt:capability/supplier-claim-pursuit
+    to: mgmt:role/disputes-and-claims-coordinator
+    type: owned_by
+  - from: mgmt:capability/dispute-settlement-and-resolution
+    to: mgmt:role/disputes-and-claims-coordinator
+    type: owned_by
+  - from: mgmt:role/enterprise-risk-officer
+    to: mgmt:capability/dispute-settlement-and-resolution
+    type: relates_to
+    props:
+      role: "Insurance recovery and update of the risk register"
+  - from: mgmt:capability/escalated-chargeback-takeover
+    to: mgmt:role/disputes-and-claims-coordinator
+    type: owned_by
+  - from: mgmt:capability/technical-standards-approval
+    to: mgmt:role/standards-steward
+    type: owned_by
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/technical-standards-approval
+    type: relates_to
+    props:
+      role: "Technical judgement on each proposed standard and retirement"
+  - from: mgmt:capability/regulatory-requirements-translation
+    to: mgmt:role/standards-steward
+    type: owned_by
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/regulatory-requirements-translation
+    type: relates_to
+    props:
+      role: "Technical judgement on the resulting working standards"
+  - from: mgmt:capability/standards-publication-and-versioning
+    to: mgmt:role/standards-steward
+    type: owned_by
+  - from: mgmt:role/shared-services-agreement-owner
+    to: mgmt:capability/standards-publication-and-versioning
+    type: relates_to
+    props:
+      role: "Hand-on of the published service standards to the service agreements"
+  - from: mgmt:capability/product-ontology-guideline-approval
+    to: mgmt:role/standards-steward
+    type: owned_by
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/product-ontology-guideline-approval
+    type: relates_to
+    props:
+      role: "Technical judgement on the proposed guidelines"
+  - from: mgmt:capability/certification-and-external-audits
+    to: mgmt:role/standards-steward
+    type: owned_by
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/certification-and-external-audits
+    type: relates_to
+    props:
+      role: "Technical input to the choice of certifications and to audit evidence"
+  - from: mgmt:role/workplace-technology-administrator
+    to: mgmt:capability/certification-and-external-audits
+    type: relates_to
+    props:
+      role: "Evidence from the workplace systems and asset register for audits"
+  - from: mgmt:capability/ai-agent-standards-approval
+    to: mgmt:role/standards-steward
+    type: owned_by
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/ai-agent-standards-approval
+    type: relates_to
+    props:
+      role: "Technical judgement on the proposed agent requirements"
+  - from: mgmt:capability/backup-and-recovery-requirements-approval
+    to: mgmt:role/standards-steward
+    type: owned_by
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/backup-and-recovery-requirements-approval
+    type: relates_to
+    props:
+      role: "Technical judgement on the proposed backup and recovery requirements"
+  - from: mgmt:capability/standards-exception-and-non-conformance-handling
+    to: mgmt:role/standards-steward
+    type: owned_by
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/standards-exception-and-non-conformance-handling
+    type: relates_to
+    props:
+      role: "Technical judgement alongside the Technical Team's advice on an exception or shortfall"
+  - from: mgmt:capability/service-agreement-management
+    to: mgmt:role/shared-services-agreement-owner
+    type: owned_by
+  - from: mgmt:capability/service-performance-review
+    to: mgmt:role/shared-services-agreement-owner
+    type: owned_by
+  - from: mgmt:capability/service-standards-alignment
+    to: mgmt:role/shared-services-agreement-owner
+    type: owned_by
+  - from: mgmt:role/standards-steward
+    to: mgmt:capability/service-standards-alignment
+    type: relates_to
+    props:
+      role: "Supply of the current approved service standards and their versions"
+  - from: mgmt:capability/mandatory-cross-team-change-coordination
+    to: mgmt:role/shared-services-agreement-owner
+    type: owned_by
+  - from: mgmt:role/corporate-buyer
+    to: mgmt:capability/mandatory-cross-team-change-coordination
+    type: relates_to
+    props:
+      role: "Signal of a shared vendor change or exit behind the change"
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/mandatory-cross-team-change-coordination
+    type: relates_to
+    props:
+      role: "Technical judgement on the scope and feasibility of the change"
+  - from: mgmt:capability/device-provisioning-and-lifecycle
+    to: mgmt:role/workplace-technology-administrator
+    type: owned_by
+  - from: mgmt:role/corporate-buyer
+    to: mgmt:capability/device-provisioning-and-lifecycle
+    type: relates_to
+    props:
+      role: "Purchase of the devices"
+  - from: mgmt:role/workplace-support-agent
+    to: mgmt:capability/device-provisioning-and-lifecycle
+    type: relates_to
+    props:
+      role: "Day-to-day repair and replacement requests from users"
+  - from: mgmt:capability/company-software-administration
+    to: mgmt:role/workplace-technology-administrator
+    type: owned_by
+  - from: mgmt:role/corporate-buyer
+    to: mgmt:capability/company-software-administration
+    type: relates_to
+    props:
+      role: "Purchase of the software and subscriptions"
+  - from: mgmt:role/workplace-support-agent
+    to: mgmt:capability/company-software-administration
+    type: relates_to
+    props:
+      role: "First-line help with accounts and access problems"
+  - from: mgmt:capability/workplace-user-support
+    to: mgmt:role/workplace-support-agent
+    type: owned_by
+  - from: mgmt:role/workplace-technology-administrator
+    to: mgmt:capability/workplace-user-support
+    type: relates_to
+    props:
+      role: "Resolution of requests that need administrative access"
+  - from: mgmt:capability/joiner-and-leaver-setup
+    to: mgmt:role/workplace-technology-administrator
+    type: owned_by
+  - from: mgmt:role/workplace-support-agent
+    to: mgmt:capability/joiner-and-leaver-setup
+    type: relates_to
+    props:
+      role: "Help to new people with first setup of their devices and software"
+  - from: mgmt:capability/break-glass-access-custody
+    to: mgmt:role/workplace-technology-administrator
+    type: owned_by
+  - from: mgmt:capability/workplace-asset-register
+    to: mgmt:role/workplace-technology-administrator
+    type: owned_by
+  - from: mgmt:role/corporate-buyer
+    to: mgmt:capability/workplace-asset-register
+    type: relates_to
+    props:
+      role: "Record of what was bought, with licences and renewals"
+  - from: mgmt:capability/workplace-technology-planning
+    to: mgmt:role/workplace-technology-planner
+    type: owned_by
+  - from: mgmt:role/workplace-technology-administrator
+    to: mgmt:capability/workplace-technology-planning
+    type: relates_to
+    props:
+      role: "State of the current devices and systems from the asset register"
+  - from: mgmt:role/workplace-support-agent
+    to: mgmt:capability/workplace-technology-planning
+    type: relates_to
+    props:
+      role: "Recurring problems and needs from support requests"
+  - from: mgmt:role/corporate-buyer
+    to: mgmt:capability/workplace-technology-planning
+    type: relates_to
+    props:
+      role: "Market and cost input on what the plan calls for"
+  - from: mgmt:capability/workplace-service-management
+    to: mgmt:role/workplace-support-agent
+    type: owned_by
+  - from: mgmt:role/workplace-technology-planner
+    to: mgmt:capability/workplace-service-management
+    type: relates_to
+    props:
+      role: "Fit of the support offering with the workplace technology plan"
+  - from: mgmt:capability/equipment-disposal
+    to: mgmt:role/workplace-technology-administrator
+    type: owned_by
+  - from: mgmt:role/corporate-buyer
+    to: mgmt:capability/equipment-disposal
+    type: relates_to
+    props:
+      role: "Arrangement of any outside disposal vendor"
+  - from: mgmt:role/workplace-technology-planner
+    to: mgmt:capability/equipment-disposal
+    type: relates_to
+    props:
+      role: "Retirement schedule from the workplace technology plan"
+  - from: mgmt:capability/corporate-purchasing
+    to: mgmt:role/corporate-buyer
+    type: owned_by
+  - from: mgmt:role/workplace-technology-planner
+    to: mgmt:capability/corporate-purchasing
+    type: relates_to
+    props:
+      role: "Input on what to buy"
+  - from: mgmt:capability/corporate-vendor-management
+    to: mgmt:role/corporate-buyer
+    type: owned_by
+  - from: mgmt:role/workplace-technology-administrator
+    to: mgmt:capability/corporate-vendor-management
+    type: relates_to
+    props:
+      role: "Day-to-day experience of vendor service for performance review"
+  - from: mgmt:capability/vendor-sourcing-and-selection
+    to: mgmt:role/corporate-buyer
+    type: owned_by
+  - from: mgmt:role/workplace-technology-planner
+    to: mgmt:capability/vendor-sourcing-and-selection
+    type: relates_to
+    props:
+      role: "Requirements for the workplace technology being sourced"
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/vendor-sourcing-and-selection
+    type: relates_to
+    props:
+      role: "Technical judgement on candidate suppliers of technology"
+  - from: mgmt:capability/renewal-and-licence-tracking
+    to: mgmt:role/corporate-buyer
+    type: owned_by
+  - from: mgmt:role/workplace-technology-administrator
+    to: mgmt:capability/renewal-and-licence-tracking
+    type: relates_to
+    props:
+      role: "Licence use from the asset register"
+  - from: mgmt:capability/shared-vendor-contract-ownership
+    to: mgmt:role/corporate-buyer
+    type: owned_by
+  - from: mgmt:role/workplace-technology-administrator
+    to: mgmt:capability/shared-vendor-contract-ownership
+    type: relates_to
+    props:
+      role: "Staff accounts and access to the billing provider's console"
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/shared-vendor-contract-ownership
+    type: relates_to
+    props:
+      role: "Technical judgement on the shared vendor's fit for every product"
+  - from: mgmt:capability/supplier-risk-and-exit-planning
+    to: mgmt:role/corporate-buyer
+    type: owned_by
+  - from: mgmt:role/shared-services-agreement-owner
+    to: mgmt:capability/supplier-risk-and-exit-planning
+    type: relates_to
+    props:
+      role: "Planning of the mandatory cross-team change an exit requires"
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/supplier-risk-and-exit-planning
+    type: relates_to
+    props:
+      role: "Technical judgement on replacement vendors"
+  - from: mgmt:capability/sourcing-strategy-and-spend-overview
+    to: mgmt:role/corporate-buyer
+    type: owned_by
+  - from: mgmt:role/workplace-technology-planner
+    to: mgmt:capability/sourcing-strategy-and-spend-overview
+    type: relates_to
+    props:
+      role: "Workplace technology buying categories from the plan"
+  - from: mgmt:capability/strategic-theme-setting
+    to: mgmt:role/chief-executive-officer
+    type: owned_by
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/strategic-theme-setting
+    type: relates_to
+    props:
+      role: "Technology input to the corporate themes and goals"
+  - from: mgmt:role/portfolio-steward
+    to: mgmt:capability/strategic-theme-setting
+    type: relates_to
+    props:
+      role: "Translation of the themes into portfolio priorities"
+  - from: mgmt:capability/market-intelligence-gathering
+    to: mgmt:role/chief-executive-officer
+    type: owned_by
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/market-intelligence-gathering
+    type: relates_to
+    props:
+      role: "Interpretation of technology market trends"
+  - from: mgmt:role/portfolio-steward
+    to: mgmt:capability/market-intelligence-gathering
+    type: relates_to
+    props:
+      role: "Market signals relevant to the products and new ventures"
+  - from: mgmt:capability/strategic-partnership-planning
+    to: mgmt:role/chief-executive-officer
+    type: owned_by
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/strategic-partnership-planning
+    type: relates_to
+    props:
+      role: "Assessment of technology partners and alliances"
+  - from: mgmt:role/portfolio-steward
+    to: mgmt:capability/strategic-partnership-planning
+    type: relates_to
+    props:
+      role: "Fit of a partnership with the product portfolio"
+  - from: mgmt:capability/investor-feedback-intake
+    to: mgmt:role/chief-executive-officer
+    type: owned_by
+  - from: mgmt:role/governance-rules-steward
+    to: mgmt:capability/investor-feedback-intake
+    type: relates_to
+    props:
+      role: "Check of the intake against the disclosure policy"
+  - from: mgmt:capability/vision-and-mission-stewardship
+    to: mgmt:role/chief-executive-officer
+    type: owned_by
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/vision-and-mission-stewardship
+    type: relates_to
+    props:
+      role: "Technology side of the vision"
+  - from: mgmt:role/brand-communications-steward
+    to: mgmt:capability/vision-and-mission-stewardship
+    type: relates_to
+    props:
+      role: "Wording and communication of the vision and mission"
+  - from: mgmt:role/corporate-secretary
+    to: mgmt:capability/vision-and-mission-stewardship
+    type: relates_to
+    props:
+      role: "Submission to the board for oversight and approval"
+  - from: mgmt:capability/business-model-development
+    to: mgmt:role/chief-executive-officer
+    type: owned_by
+  - from: mgmt:role/portfolio-steward
+    to: mgmt:capability/business-model-development
+    type: relates_to
+    props:
+      role: "Feedback from the products and Product Teams on the model in practice"
+  - from: mgmt:role/governance-rules-steward
+    to: mgmt:capability/business-model-development
+    type: relates_to
+    props:
+      role: "Rules on who may change the business model and how"
+  - from: mgmt:capability/internal-capability-assessment
+    to: mgmt:role/chief-executive-officer
+    type: owned_by
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/internal-capability-assessment
+    type: relates_to
+    props:
+      role: "Assessment of the corporation's technical competencies"
+  - from: mgmt:role/portfolio-steward
+    to: mgmt:capability/internal-capability-assessment
+    type: relates_to
+    props:
+      role: "State of the products and Product Teams"
+  - from: mgmt:capability/corporate-performance-measurement
+    to: mgmt:role/chief-executive-officer
+    type: owned_by
+  - from: mgmt:role/portfolio-steward
+    to: mgmt:capability/corporate-performance-measurement
+    type: relates_to
+    props:
+      role: "Product and portfolio measures"
+  - from: mgmt:role/corporate-secretary
+    to: mgmt:capability/corporate-performance-measurement
+    type: relates_to
+    props:
+      role: "Inclusion of the measures in board reporting"
+  - from: mgmt:capability/industry-and-analyst-relations
+    to: mgmt:role/chief-executive-officer
+    type: owned_by
+  - from: mgmt:role/brand-communications-steward
+    to: mgmt:capability/industry-and-analyst-relations
+    type: relates_to
+    props:
+      role: "Preparation of briefings and statements in the corporation's name"
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/industry-and-analyst-relations
+    type: relates_to
+    props:
+      role: "Technical briefings to analysts and industry groups"
+  - from: mgmt:capability/company-benchmarking
+    to: mgmt:role/chief-executive-officer
+    type: owned_by
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/company-benchmarking
+    type: relates_to
+    props:
+      role: "Comparison of technology practices"
+  - from: mgmt:role/portfolio-steward
+    to: mgmt:capability/company-benchmarking
+    type: relates_to
+    props:
+      role: "Comparisons relevant to the products and Product Teams"
+  - from: mgmt:capability/corporate-restructuring-and-transactions
+    to: mgmt:role/chief-executive-officer
+    type: owned_by
+  - from: mgmt:role/corporate-secretary
+    to: mgmt:capability/corporate-restructuring-and-transactions
+    type: relates_to
+    props:
+      role: "Board submission and corporate records of the transaction"
+  - from: mgmt:role/portfolio-steward
+    to: mgmt:capability/corporate-restructuring-and-transactions
+    type: relates_to
+    props:
+      role: "Product-level consequences of the transaction"
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/corporate-restructuring-and-transactions
+    type: relates_to
+    props:
+      role: "Technical due diligence"
+  - from: mgmt:capability/delegated-limit-setting
+    to: mgmt:role/governance-rules-steward
+    type: owned_by
+  - from: mgmt:role/chief-executive-officer
+    to: mgmt:capability/delegated-limit-setting
+    type: relates_to
+    props:
+      role: "Agreement of the limits within the Management Team"
+  - from: mgmt:capability/above-limit-contract-signature
+    to: mgmt:role/chief-executive-officer
+    type: owned_by
+  - from: mgmt:role/corporate-secretary
+    to: mgmt:capability/above-limit-contract-signature
+    type: relates_to
+    props:
+      role: "Check of the signatory list and record of the signed contract"
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/above-limit-contract-signature
+    type: relates_to
+    props:
+      role: "Review of technical commitments in the contract"
+  - from: mgmt:capability/escalated-deadlock-resolution
+    to: mgmt:role/chief-executive-officer
+    type: owned_by
+  - from: mgmt:role/management-consensus-facilitator
+    to: mgmt:capability/escalated-deadlock-resolution
+    type: relates_to
+    props:
+      role: "Framing of the escalated decision with the conflict-of-interest rule applied"
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/escalated-deadlock-resolution
+    type: relates_to
+    props:
+      role: "Technical judgement on escalated technical deadlocks"
+  - from: mgmt:role/governance-rules-steward
+    to: mgmt:capability/escalated-deadlock-resolution
+    type: relates_to
+    props:
+      role: "Record of the resolution against the operating rules"
+  - from: mgmt:capability/tmlu-procedure-stewardship
+    to: mgmt:role/governance-rules-steward
+    type: owned_by
+  - from: mgmt:role/management-responsibilities-steward
+    to: mgmt:capability/tmlu-procedure-stewardship
+    type: relates_to
+    props:
+      role: "Use of the procedures in the Management Team's own TMLUs and hand-over of originals for termination cases"
+  - from: mgmt:role/corporate-secretary
+    to: mgmt:capability/tmlu-procedure-stewardship
+    type: relates_to
+    props:
+      role: "Safekeeping of the original TMLUs for termination cases"
+  - from: mgmt:capability/disclosure-policy
+    to: mgmt:role/governance-rules-steward
+    type: owned_by
+  - from: mgmt:role/corporate-secretary
+    to: mgmt:capability/disclosure-policy
+    type: relates_to
+    props:
+      role: "Board-level disclosures and official notices"
+  - from: mgmt:role/brand-communications-steward
+    to: mgmt:capability/disclosure-policy
+    type: relates_to
+    props:
+      role: "Application of the policy to corporate communications"
+  - from: mgmt:capability/board-reporting
+    to: mgmt:role/corporate-secretary
+    type: owned_by
+  - from: mgmt:role/chief-executive-officer
+    to: mgmt:capability/board-reporting
+    type: relates_to
+    props:
+      role: "Presentation of strategy and corporate measures to the board"
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/board-reporting
+    type: relates_to
+    props:
+      role: "Technology reporting to the board"
+  - from: mgmt:capability/organization-ontology-stewardship
+    to: mgmt:role/governance-rules-steward
+    type: owned_by
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/organization-ontology-stewardship
+    type: relates_to
+    props:
+      role: "Technical oversight of the repository tooling"
+  - from: mgmt:capability/reserved-authority-definition
+    to: mgmt:role/governance-rules-steward
+    type: owned_by
+  - from: mgmt:role/chief-executive-officer
+    to: mgmt:capability/reserved-authority-definition
+    type: relates_to
+    props:
+      role: "Agreement of the reserved and delegated decision rights"
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/reserved-authority-definition
+    type: relates_to
+    props:
+      role: "Agreement of the reserved and delegated decision rights"
+  - from: mgmt:capability/operating-procedure-documentation
+    to: mgmt:role/governance-rules-steward
+    type: owned_by
+  - from: mgmt:role/corporate-secretary
+    to: mgmt:capability/operating-procedure-documentation
+    type: relates_to
+    props:
+      role: "Procedures for the corporate records and signing authority"
+  - from: mgmt:capability/corporate-records-keeping
+    to: mgmt:role/corporate-secretary
+    type: owned_by
+  - from: mgmt:capability/signing-authority-register
+    to: mgmt:role/corporate-secretary
+    type: owned_by
+  - from: mgmt:role/chief-executive-officer
+    to: mgmt:capability/signing-authority-register
+    type: relates_to
+    props:
+      role: "Approval of changes to the signatory list and bank mandate"
+  - from: mgmt:capability/code-of-conduct-stewardship
+    to: mgmt:role/governance-rules-steward
+    type: owned_by
+  - from: mgmt:role/chief-executive-officer
+    to: mgmt:capability/code-of-conduct-stewardship
+    type: relates_to
+    props:
+      role: "Agreement of the code within the Management Team"
+  - from: mgmt:capability/conflict-of-interest-rule-setting
+    to: mgmt:role/governance-rules-steward
+    type: owned_by
+  - from: mgmt:role/management-consensus-facilitator
+    to: mgmt:capability/conflict-of-interest-rule-setting
+    type: relates_to
+    props:
+      role: "Feedback from applying the rule in the Management Team's own decisions"
+  - from: mgmt:capability/outside-auditor-arrangement
+    to: mgmt:role/corporate-secretary
+    type: owned_by
+  - from: mgmt:role/chief-executive-officer
+    to: mgmt:capability/outside-auditor-arrangement
+    type: relates_to
+    props:
+      role: "Management Team side of the audit engagement"
+  - from: mgmt:capability/management-member-complaint-intake
+    to: mgmt:role/corporate-secretary
+    type: owned_by
+  - from: mgmt:role/chief-executive-officer
+    to: mgmt:capability/management-member-complaint-intake
+    type: relates_to
+    props:
+      role: "Decision on outcomes for members below C-level, with the CTO"
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/management-member-complaint-intake
+    type: relates_to
+    props:
+      role: "Decision on outcomes for members below C-level, with the CEO"
+  - from: mgmt:capability/executive-decision-list
+    to: mgmt:role/corporate-secretary
+    type: owned_by
+  - from: mgmt:role/chief-executive-officer
+    to: mgmt:capability/executive-decision-list
+    type: relates_to
+    props:
+      role: "Proposal of the decisions named for the CEO"
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/executive-decision-list
+    type: relates_to
+    props:
+      role: "Proposal of the decisions named for the CTO"
+  - from: mgmt:role/management-consensus-facilitator
+    to: mgmt:capability/executive-decision-list
+    type: relates_to
+    props:
+      role: "Application of the list when framing team decisions"
+  - from: mgmt:capability/investment-case-management
+    to: mgmt:role/portfolio-steward
+    type: owned_by
+  - from: mgmt:role/chief-executive-officer
+    to: mgmt:capability/investment-case-management
+    type: relates_to
+    props:
+      role: "Alignment of the cases with the corporate strategy"
+  - from: mgmt:capability/new-venture-authorization
+    to: mgmt:role/portfolio-steward
+    type: owned_by
+  - from: mgmt:role/chief-executive-officer
+    to: mgmt:capability/new-venture-authorization
+    type: relates_to
+    props:
+      role: "Strategic fit of the proposed venture"
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/new-venture-authorization
+    type: relates_to
+    props:
+      role: "Technical feasibility of the proposed product or ontology"
+  - from: mgmt:capability/product-succession-and-retirement
+    to: mgmt:role/portfolio-steward
+    type: owned_by
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/product-succession-and-retirement
+    type: relates_to
+    props:
+      role: "Technical side of succession, transfer and retirement"
+  - from: mgmt:capability/team-failure-determination
+    to: mgmt:role/portfolio-steward
+    type: owned_by
+  - from: mgmt:role/chief-executive-officer
+    to: mgmt:capability/team-failure-determination
+    type: relates_to
+    props:
+      role: "Weighing of product results against the corporate goals"
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/team-failure-determination
+    type: relates_to
+    props:
+      role: "Weighing of technical and delivery signals"
+  - from: mgmt:capability/ip-ownership-and-assignment-approval
+    to: mgmt:role/portfolio-steward
+    type: owned_by
+  - from: mgmt:role/corporate-secretary
+    to: mgmt:capability/ip-ownership-and-assignment-approval
+    type: relates_to
+    props:
+      role: "Record of executed IP assignments"
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/ip-ownership-and-assignment-approval
+    type: relates_to
+    props:
+      role: "Identification of the technical assets an assignment covers"
+  - from: mgmt:capability/venture-establishment
+    to: mgmt:role/portfolio-steward
+    type: owned_by
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/venture-establishment
+    type: relates_to
+    props:
+      role: "Selection of first members with technical skills"
+  - from: mgmt:capability/product-cover-arrangement
+    to: mgmt:role/portfolio-steward
+    type: owned_by
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/product-cover-arrangement
+    type: relates_to
+    props:
+      role: "Identification of people able to keep the product running"
+  - from: mgmt:capability/product-team-rebuilding
+    to: mgmt:role/portfolio-steward
+    type: owned_by
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/product-team-rebuilding
+    type: relates_to
+    props:
+      role: "Choice of members with the technical skills the product needs"
+  - from: mgmt:capability/product-sale-and-spin-off
+    to: mgmt:role/portfolio-steward
+    type: owned_by
+  - from: mgmt:role/chief-executive-officer
+    to: mgmt:capability/product-sale-and-spin-off
+    type: relates_to
+    props:
+      role: "Leadership of negotiations and signature for the corporation"
+  - from: mgmt:role/corporate-secretary
+    to: mgmt:capability/product-sale-and-spin-off
+    type: relates_to
+    props:
+      role: "Board submission and corporate records of the transaction"
+  - from: mgmt:capability/corporate-brand-stewardship
+    to: mgmt:role/brand-communications-steward
+    type: owned_by
+  - from: mgmt:capability/brand-usage-rules
+    to: mgmt:role/brand-communications-steward
+    type: owned_by
+  - from: mgmt:capability/corporate-communications
+    to: mgmt:role/brand-communications-steward
+    type: owned_by
+  - from: mgmt:role/chief-executive-officer
+    to: mgmt:capability/corporate-communications
+    type: relates_to
+    props:
+      role: "Approval and delivery of statements in the corporation's name"
+  - from: mgmt:role/governance-rules-steward
+    to: mgmt:capability/corporate-communications
+    type: relates_to
+    props:
+      role: "Check against the disclosure policy"
+  - from: mgmt:capability/internal-corporate-announcements
+    to: mgmt:role/brand-communications-steward
+    type: owned_by
+  - from: mgmt:role/chief-executive-officer
+    to: mgmt:capability/internal-corporate-announcements
+    type: relates_to
+    props:
+      role: "Content of corporate decisions and news"
+  - from: mgmt:capability/emergency-communications-coordination
+    to: mgmt:role/brand-communications-steward
+    type: owned_by
+  - from: mgmt:role/chief-executive-officer
+    to: mgmt:capability/emergency-communications-coordination
+    type: relates_to
+    props:
+      role: "Approval of emergency messages and spokesperson duty"
+  - from: mgmt:role/governance-rules-steward
+    to: mgmt:capability/emergency-communications-coordination
+    type: relates_to
+    props:
+      role: "Check of messages against the disclosure policy"
+  - from: mgmt:capability/media-relations
+    to: mgmt:role/brand-communications-steward
+    type: owned_by
+  - from: mgmt:role/chief-executive-officer
+    to: mgmt:capability/media-relations
+    type: relates_to
+    props:
+      role: "Spokesperson duty for the corporation"
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/media-relations
+    type: relates_to
+    props:
+      role: "Spokesperson duty on technology topics"
+  - from: mgmt:capability/consensus-decision-making
+    to: mgmt:role/management-consensus-facilitator
+    type: owned_by
+  - from: mgmt:role/management-work-coordinator
+    to: mgmt:capability/consensus-decision-making
+    type: relates_to
+    props:
+      role: "Scheduling of decision items in the team's work plan"
+  - from: mgmt:capability/team-decision-recording
+    to: mgmt:role/management-consensus-facilitator
+    type: owned_by
+  - from: mgmt:role/management-work-coordinator
+    to: mgmt:capability/team-decision-recording
+    type: relates_to
+    props:
+      role: "Conversion of recorded decisions into planned work"
+  - from: mgmt:capability/own-deadlock-handling
+    to: mgmt:role/management-consensus-facilitator
+    type: owned_by
+  - from: mgmt:capability/decision-conflict-handling
+    to: mgmt:role/management-consensus-facilitator
+    type: owned_by
+  - from: mgmt:capability/code-of-conduct-application
+    to: mgmt:role/management-consensus-facilitator
+    type: owned_by
+  - from: mgmt:role/management-membership-steward
+    to: mgmt:capability/code-of-conduct-application
+    type: relates_to
+    props:
+      role: "Application of the code to the team's own membership matters"
+  - from: mgmt:capability/member-selection
+    to: mgmt:role/management-membership-steward
+    type: owned_by
+  - from: mgmt:role/management-consensus-facilitator
+    to: mgmt:capability/member-selection
+    type: relates_to
+    props:
+      role: "Facilitation of the team's consensus decision on the selected member"
+  - from: mgmt:capability/team-hiring-within-procedures
+    to: mgmt:role/management-membership-steward
+    type: owned_by
+  - from: mgmt:role/management-budget-steward
+    to: mgmt:capability/team-hiring-within-procedures
+    type: relates_to
+    props:
+      role: "Confirmation of the hire's fit with the team budget"
+  - from: mgmt:capability/membership-needs-assessment
+    to: mgmt:role/management-membership-steward
+    type: owned_by
+  - from: mgmt:role/management-responsibilities-steward
+    to: mgmt:capability/membership-needs-assessment
+    type: relates_to
+    props:
+      role: "View of uncovered responsibilities"
+  - from: mgmt:capability/new-member-onboarding
+    to: mgmt:role/management-membership-steward
+    type: owned_by
+  - from: mgmt:role/management-responsibilities-steward
+    to: mgmt:capability/new-member-onboarding
+    type: relates_to
+    props:
+      role: "Hand-over of the responsibilities the new member takes on"
+  - from: mgmt:role/management-work-coordinator
+    to: mgmt:capability/new-member-onboarding
+    type: relates_to
+    props:
+      role: "Introduction of the new member into the team's planned work"
+  - from: mgmt:capability/member-resignation-intake
+    to: mgmt:role/management-membership-steward
+    type: owned_by
+  - from: mgmt:role/management-responsibilities-steward
+    to: mgmt:capability/member-resignation-intake
+    type: relates_to
+    props:
+      role: "Reallocation of the resigning member's responsibilities"
+  - from: mgmt:capability/responsibility-allocation
+    to: mgmt:role/management-responsibilities-steward
+    type: owned_by
+  - from: mgmt:role/management-consensus-facilitator
+    to: mgmt:capability/responsibility-allocation
+    type: relates_to
+    props:
+      role: "Facilitation of the team's consensus on the allocation"
+  - from: mgmt:capability/member-tmlu-agreement
+    to: mgmt:role/management-responsibilities-steward
+    type: owned_by
+  - from: mgmt:role/governance-rules-steward
+    to: mgmt:capability/member-tmlu-agreement
+    type: relates_to
+    props:
+      role: "Alignment of the team's TMLU practice with the TMLU procedures"
+  - from: mgmt:capability/responsibility-coverage-review
+    to: mgmt:role/management-responsibilities-steward
+    type: owned_by
+  - from: mgmt:role/management-membership-steward
+    to: mgmt:capability/responsibility-coverage-review
+    type: relates_to
+    props:
+      role: "Intake of gaps that need a new member"
+  - from: mgmt:role/management-work-coordinator
+    to: mgmt:capability/responsibility-coverage-review
+    type: relates_to
+    props:
+      role: "Evidence of member overcommitment from the work plan"
+  - from: mgmt:capability/responsibility-deputy-cover
+    to: mgmt:role/management-responsibilities-steward
+    type: owned_by
+  - from: mgmt:role/management-work-coordinator
+    to: mgmt:capability/responsibility-deputy-cover
+    type: relates_to
+    props:
+      role: "Replanning of the absent member's work"
+  - from: mgmt:capability/member-departure-handover
+    to: mgmt:role/management-responsibilities-steward
+    type: owned_by
+  - from: mgmt:role/management-membership-steward
+    to: mgmt:capability/member-departure-handover
+    type: relates_to
+    props:
+      role: "Intake of the resulting gap that needs a new member"
+  - from: mgmt:role/management-work-coordinator
+    to: mgmt:capability/member-departure-handover
+    type: relates_to
+    props:
+      role: "Replanning of the departing member's open commitments"
+  - from: mgmt:capability/key-person-dependency-management
+    to: mgmt:role/management-responsibilities-steward
+    type: owned_by
+  - from: mgmt:role/management-membership-steward
+    to: mgmt:capability/key-person-dependency-management
+    type: relates_to
+    props:
+      role: "Intake of dependencies only a new member can relieve"
+  - from: mgmt:capability/team-work-planning
+    to: mgmt:role/management-work-coordinator
+    type: owned_by
+  - from: mgmt:capability/commitment-matching
+    to: mgmt:role/management-work-coordinator
+    type: owned_by
+  - from: mgmt:role/management-responsibilities-steward
+    to: mgmt:capability/commitment-matching
+    type: relates_to
+    props:
+      role: "Source of members' responsibilities and commitments"
+  - from: mgmt:capability/progress-tracking
+    to: mgmt:role/management-work-coordinator
+    type: owned_by
+  - from: mgmt:capability/team-process-improvement
+    to: mgmt:role/management-work-coordinator
+    type: owned_by
+  - from: mgmt:role/management-consensus-facilitator
+    to: mgmt:capability/team-process-improvement
+    type: relates_to
+    props:
+      role: "Facilitation of the team's decision on which process changes to adopt"
+  - from: mgmt:capability/cross-team-improvement-sharing
+    to: mgmt:role/management-work-coordinator
+    type: owned_by
+  - from: mgmt:capability/operating-budget-planning
+    to: mgmt:role/management-budget-steward
+    type: owned_by
+  - from: mgmt:role/management-work-coordinator
+    to: mgmt:capability/operating-budget-planning
+    type: relates_to
+    props:
+      role: "Planned work to be costed"
+  - from: mgmt:capability/budget-spend-tracking
+    to: mgmt:role/management-budget-steward
+    type: owned_by
+  - from: mgmt:capability/team-spending-decisions
+    to: mgmt:role/management-budget-steward
+    type: owned_by
+  - from: mgmt:role/management-consensus-facilitator
+    to: mgmt:capability/team-spending-decisions
+    type: relates_to
+    props:
+      role: "Facilitation of the team's consensus on spending"
+  - from: mgmt:capability/profit-share-allocation
+    to: mgmt:role/management-budget-steward
+    type: owned_by
+  - from: mgmt:role/management-consensus-facilitator
+    to: mgmt:capability/profit-share-allocation
+    type: relates_to
+    props:
+      role: "Facilitation of the team's allocation decision before board approval"
+  - from: mgmt:capability/corporate-capital-spending-planning
+    to: mgmt:role/management-budget-steward
+    type: owned_by
+  - from: mgmt:role/management-consensus-facilitator
+    to: mgmt:capability/corporate-capital-spending-planning
+    type: relates_to
+    props:
+      role: "Facilitation of the team's decision on routine items and on items for the board"

@@ -22,7 +22,7 @@ edges:
     props: {}
 ```
 
-**Node ids** are `<prefix>:<kind>/<slug>` (the team node is `<prefix>:team`; domains are `<prefix>:domain/<slug>` and subdomains `<prefix>:subdomain/<slug>`). Ids are stable: rename the `label`, not the id.
+**Node ids** are `<prefix>:<kind>/<slug>` (the team node is `<prefix>:team`; domains are `<prefix>:domain/<slug>`, subdomains `<prefix>:subdomain/<slug>`, capabilities `<prefix>:capability/<slug>` and roles `<prefix>:role/<slug>`). Ids are stable: rename the `label`, not the id.
 
 **Node types:** `Team`, `Domain`, `Subdomain`, `Capability`, `Concept`, `Actor`, `Entity`, `Rule`, `Activity`, `Document`.
 
@@ -43,6 +43,10 @@ edges:
 | `documented_by` | Evidence or catalog entry for this node |
 
 **Capabilities** are `Capability` nodes with id `<prefix>:capability/<slug>`. Each is `part_of` the one subdomain that owns it, and `relates_to` every other subdomain or domain it spans, in any team, with `props.role` saying what that node contributes or receives. `props.status` is `candidate` until the capability is agreed, and `props.basis` is `map` (it restates the domain map's responsibility text) or `proposal` (a domain agent inferred it). The candidates were proposed by the domain agents in December 2026 for breadth, not depth.
+
+**Roles** are `Actor` nodes with id `<prefix>:role/<slug>`. A role is a named set of responsibilities that someone holds, not a person or a position: one person may hold several roles, and one role may be held by several people or rotate. Each role `relates_to` the domains of its own team that it works in; the edge to its home domain has `props.home: true`, and every edge has `props.role` (what the role does there) and `props.subdomains` (the subdomains of that domain it works in). `props.status` and `props.basis` work as for capabilities.
+
+A capability is `owned_by` the one role of its team that is accountable for it, and contributing roles `relates_to` the capability with `props.role` saying what they contribute. Both come from the domain agents and are candidates, like the roles.
 
 Edges may point at nodes in other teams' graphs by full id. Add a new node or edge type here, and to [`knowledge-graph.schema.json`](knowledge-graph.schema.json), before using it.
 

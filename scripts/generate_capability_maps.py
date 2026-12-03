@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Write each team's domain-models/capability-map.md from the knowledge graphs.
+"""Write each team's domain-models/capability-map.md and role-map.md from the knowledge graphs.
 
-The capability map is a readable view of the Capability nodes in graph.yaml:
-edit the graph, then run this script. Never edit a capability map by hand.
+The capability map is a readable view of the Capability nodes in graph.yaml, and
+the role map of the candidate roles (Actor nodes with ids <prefix>:role/<slug>):
+edit the graph, then run this script. Never edit either map by hand.
 Usage: python3 scripts/generate_capability_maps.py [--check]   (needs PyYAML)
 """
 import pathlib, sys
@@ -28,9 +29,18 @@ def render(g, nodes, team):
     parent = {e["from"]: e["to"] for e in g["edges"] if e["type"] == "part_of"}
     spans = {}
     for e in g["edges"]:
-        if e["type"] == "relates_to":
+        if e["type"] == "relates_to" and e["from"].startswith(f"{prefix}:capability/"):
             spans.setdefault(e["from"], []).append(e)
     caps = [n for n in g["nodes"] if n["type"] == "Capability"]
+    owner = {e["from"]: e["to"] for e in g["edges"] if e["type"] == "owned_by" and e["to"].startswith(f"{prefix}:role/")}
+    helpers = {}
+    for e in g["edges"]:
+        if e["type"] == "relates_to" and e["from"].startswith(f"{prefix}:role/") and e["to"].startswith(f"{prefix}:capability/"):
+            helpers.setdefault(e["to"], []).append(nodes[e["from"]]["label"])
+
+    def roles(c):
+        out = [f"**{cell(nodes[owner[c]]['label'])}**"] if c in owner else []
+        return ", ".join(out + [cell(h) for h in helpers.get(c, [])]) or "–"
 
     def span(e):
         n = nodes[e["to"]]
@@ -56,15 +66,84 @@ def render(g, nodes, team):
         "A capability belongs to one subdomain and may span others, in this team or another.", "",
         "- **Basis:** *map* restates the responsibility in the [domain map](domain-map.md); *proposal* was inferred by the domain agent.",
         "- **Spans:** the other subdomains and domains the capability touches, and what each contributes or receives.",
+        "- **Roles:** the candidate role accountable for the capability (bold) and the roles that contribute to it, from the [role map](role-map.md).",
         "- To change a capability, edit the graph and run `python3 scripts/generate_capability_maps.py`.", "",
     ]
     for d in (n for n in g["nodes"] if n["type"] == "Domain"):
         out += [f"## {d['label']}", ""]
         for s in (n for n in g["nodes"] if n["type"] == "Subdomain" and parent.get(n["id"]) == d["id"]):
-            out += [f"### {s['label']}", "", "| Capability | What it does | Basis | Spans |", "| --- | --- | --- | --- |"]
+            out += [f"### {s['label']}", "", "| Capability | What it does | Basis | Spans | Roles |", "| --- | --- | --- | --- | --- |"]
             for c in (c for c in caps if parent.get(c["id"]) == s["id"]):
                 sp = "<br>".join(span(e) for e in spans.get(c["id"], [])) or "–"
-                out.append(f"| **{cell(c['label'])}** | {cell(c.get('description', ''))} | {c['props'].get('basis', '')} | {sp} |")
+                out.append(f"| **{cell(c['label'])}** | {cell(c.get('description', ''))} | {c['props'].get('basis', '')} | {sp} | {roles(c['id'])} |")
+            out.append("")
+    return "\n".join(out).rstrip("\n") + "\n"
+
+
+def render_roles(g, nodes, team):
+    prefix = g["prefix"]
+    roles = [n for n in g["nodes"] if n["type"] == "Actor" and n["id"].startswith(f"{prefix}:role/")]
+    links = {}
+    for e in g["edges"]:
+        if e["type"] == "relates_to" and e["from"].startswith(f"{prefix}:role/") and e["to"].startswith(f"{prefix}:domain/"):
+            links.setdefault(e["from"], []).append(e)
+    acc, con = {}, {}
+    for e in g["edges"]:
+        if e["type"] == "owned_by" and e["to"].startswith(f"{prefix}:role/"):
+            acc.setdefault(e["to"], []).append(nodes[e["from"]]["label"])
+        if e["type"] == "relates_to" and e["from"].startswith(f"{prefix}:role/") and e["to"].startswith(f"{prefix}:capability/"):
+            con.setdefault(e["from"], []).append(nodes[e["to"]]["label"])
+
+    def capcell(r):
+        parts = []
+        if acc.get(r):
+            parts.append("**Accountable:** " + cell(", ".join(acc[r])))
+        if con.get(r):
+            parts.append("**Contributes:** " + cell(", ".join(con[r])))
+        return "<br>".join(parts) or "–"
+    home = {r: next((e["to"] for e in v if (e.get("props") or {}).get("home")), None) for r, v in links.items()}
+
+    def works(e):
+        pr = e.get("props") or {}
+        subs = ", ".join(nodes[s]["label"] for s in pr.get("subdomains") or [])
+        text = f"**{cell(nodes[e['to']]['label'])}**" + (f" ({cell(subs)})" if subs else "")
+        return text + (f": {cell(pr['role'])}" if pr.get("role") else "")
+
+    n_prop = sum(1 for r in roles if r["props"].get("basis") == "proposal")
+    out = [
+        "---", f"id: {prefix}:model/role-map", "status: draft", "owner: TBD",
+        f"sources: [{prefix}:model/domain-map]", "---", "",
+        "<!-- Generated by scripts/generate_capability_maps.py from ../knowledge-graph/graph.yaml. Do not edit by hand. -->",
+        "", f"# {team[prefix]} role map", "",
+        f"A readable view of the **candidate roles** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): "
+        f"{len(roles)} roles, of which {n_prop} are proposals, each tied to the domains it works in and to the "
+        f"[capabilities](capability-map.md) it is accountable for or contributes to "
+        f"({sum(map(len, acc.values()))} accountabilities, {sum(map(len, con.values()))} contributions).", "",
+        "**A role is not a person and not a position.** It is a named set of responsibilities that someone holds: "
+        "one person may hold several roles, and one role may be held by several people or rotate. "
+        "The domain agents proposed these in December 2026. **None is agreed.**", "",
+        "- **Home:** the domain the role belongs to; it may also work in other domains of the team.",
+        "- **Capabilities:** each capability has one accountable role; other roles may contribute.",
+        "- **Basis:** *map* means the [domain map](domain-map.md) names the role; *proposal* was inferred by the domain agent.",
+        "- To change a role, edit the graph and run `python3 scripts/generate_capability_maps.py`.", "",
+    ]
+    for d in (n for n in g["nodes"] if n["type"] == "Domain"):
+        own = [r for r in roles if home.get(r["id"]) == d["id"]]
+        visiting = [(r, e) for r in roles if home.get(r["id"]) != d["id"] for e in links.get(r["id"], []) if e["to"] == d["id"]]
+        if not own and not visiting:
+            continue
+        out += [f"## {d['label']}", ""]
+        if own:
+            out += ["| Role | Responsibility | Basis | Works in | Capabilities |", "| --- | --- | --- | --- | --- |"]
+            for r in own:
+                w = "<br>".join(works(e) for e in links.get(r["id"], []))
+                out.append(f"| **{cell(r['label'])}** | {cell(r.get('description', ''))} | {r['props'].get('basis', '')} | {w} | {capcell(r['id'])} |")
+            out.append("")
+        if visiting:
+            out += ["Roles from other domains working here:", ""]
+            for r, e in visiting:
+                hl = nodes[home[r['id']]]["label"] if home.get(r["id"]) else "?"
+                out.append(f"- **{r['label']}** ({hl}): {cell((e.get('props') or {}).get('role', ''))}")
             out.append("")
     return "\n".join(out).rstrip("\n") + "\n"
 
@@ -73,19 +152,20 @@ def main():
     graphs, nodes, team = load()
     stale = []
     for folder, g in graphs.items():
-        path = ROOT / "ontologies" / folder / "domain-models/capability-map.md"
-        text = render(g, nodes, team)
-        if "--check" in sys.argv:
-            if not path.exists() or path.read_text() != text:
-                stale.append(str(path.relative_to(ROOT)))
-        else:
-            path.write_text(text)
+        for name, fn in (("capability-map.md", render), ("role-map.md", render_roles)):
+            path = ROOT / "ontologies" / folder / "domain-models" / name
+            text = fn(g, nodes, team)
+            if "--check" in sys.argv:
+                if not path.exists() or path.read_text() != text:
+                    stale.append(str(path.relative_to(ROOT)))
+            else:
+                path.write_text(text)
     if "--check" in sys.argv:
         for p in stale:
             print("stale:", p)
-        print("Capability maps are up to date." if not stale else "Run python3 scripts/generate_capability_maps.py")
+        print("Capability and role maps are up to date." if not stale else "Run python3 scripts/generate_capability_maps.py")
         sys.exit(1 if stale else 0)
-    print(f"Wrote {len(graphs)} capability maps")
+    print(f"Wrote {len(graphs)} capability maps and {len(graphs)} role maps")
 
 
 if __name__ == "__main__":

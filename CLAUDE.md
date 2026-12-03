@@ -27,6 +27,7 @@ ontologies/
       domain-map.md         domains, subdomains, scope decisions, decisions from review
       context-map.md        subdomain links, coupling, external parties, other teams
       capability-map.md     candidate capabilities per subdomain (generated from graph.yaml)
+      role-map.md           candidate roles per domain (generated from graph.yaml)
       diagrams/*.dot        Graphviz sources (edit these)
       diagrams/*.svg        rendered from the .dot files (never edit by hand)
     rag/manifest.yaml       every RAG document, with provenance
@@ -39,7 +40,7 @@ guidelines/
 poster/                     v1 (original raster) and v2 (vector, current)
 scripts/validate_graphs.py  checks every graph.yaml
 scripts/generate_agents.py  writes the domain agents and .claude/README.md from the domain maps
-scripts/generate_capability_maps.py  writes each team's capability-map.md from its graph.yaml
+scripts/generate_capability_maps.py  writes each team's capability-map.md and role-map.md from its graph.yaml
 .claude/
   README.md                 index of agents, skills and the research allow-list (generated)
   research-sources.yaml     every external site agents may research, per agent
@@ -66,11 +67,11 @@ Don't skip steps. In particular, **don't change a `graph.yaml` to reflect a draf
 - **Portfolio** always means the *product* portfolio. Financial holdings are "investments" or "capital".
 - **Durion Support Services** is the company name. "Durion Software Solutions" is wrong.
 
-**Subdomains are not roles.** A domain or subdomain says where a responsibility lives; it is not a person and does not act. Write "X sits in" or "X is handled in" a subdomain, and ask "where does X sit", not "who does X". Who does the work is a role question: roles (actors) are not modelled yet, so park it in the Management domain map's open questions instead of answering it with a subdomain.
+**Subdomains are not roles.** A domain or subdomain says where a responsibility lives; it is not a person and does not act. Write "X sits in" or "X is handled in" a subdomain, and ask "where does X sit", not "who does X". Who does the work is a role question. **A role is not a person or a position:** it is a named set of responsibilities that someone holds; one person may hold several roles and one role may be held by several people or rotate. Candidate roles are in each team's `role-map.md`, none agreed yet, so until a role is agreed, park role questions in the Management domain map's open questions instead of answering them with a subdomain.
 
 **Jurisdiction: the US is primary, Canada secondary, global goals in the background.** Durion Support Services is a Delaware (USA) entity from 1 January 2027, its people work remotely across the US, and its customers are in the US to start, possibly Canada next. For legal, tax, employment, privacy or trade questions, apply US law first (Delaware for the entity; federal law plus the states involved for people and customers), then say where Canada differs. Always name the jurisdiction a rule comes from and never present one country's rule as universal. Durion still aims to act globally: note briefly where going beyond the US and Canada would change the answer, without researching it in depth unless asked. Which US state a rule depends on stays an open question when it isn't known. Published base pay for every role is benchmarked to the South Carolina market in the US, and to the market of the corporate headquarters in each other country or region; that is a pay benchmark, not a statement of where people work.
 
-**Knowledge-graph ids:** `<prefix>:<kind>/<slug>` with prefixes `mgmt`, `bss`, `tech`, `pt` (the team node is `<prefix>:team`; domains are `<prefix>:domain/<slug>`, subdomains `<prefix>:subdomain/<slug>` and capabilities `<prefix>:capability/<slug>`). Ids are stable: rename the `label`, never the id. Only the node and edge types listed in [`ontologies/_schemas/README.md`](ontologies/_schemas/README.md) are allowed; add a type there and to the JSON Schema before using it.
+**Knowledge-graph ids:** `<prefix>:<kind>/<slug>` with prefixes `mgmt`, `bss`, `tech`, `pt` (the team node is `<prefix>:team`; domains are `<prefix>:domain/<slug>`, subdomains `<prefix>:subdomain/<slug>`, capabilities `<prefix>:capability/<slug>` and roles `<prefix>:role/<slug>`, type `Actor`). Ids are stable: rename the `label`, never the id. Only the node and edge types listed in [`ontologies/_schemas/README.md`](ontologies/_schemas/README.md) are allowed; add a type there and to the JSON Schema before using it.
 
 **Front matter:** domain models and catalog entries start with YAML front matter (`id`, `status`, `owner`/`steward`, `version` or `sources`). Statuses: `draft`, `proposed`, `accepted`, `retired`.
 
@@ -114,10 +115,10 @@ There is one **domain agent** per domain (for example `mgmt-finance-investor-rel
 ```sh
 python3 scripts/validate_graphs.py         # needs PyYAML; uses jsonschema if installed
 python3 scripts/generate_agents.py --check # domain agents match the domain maps
-python3 scripts/generate_capability_maps.py --check # capability maps match the graphs
+python3 scripts/generate_capability_maps.py --check # capability and role maps match the graphs
 ```
 
-The first checks the schema, id prefixes, duplicate ids and edges to missing nodes; run it before every commit that touches a graph. The second fails if a domain map changed without regenerating the agents. The third fails if a graph's capabilities changed without regenerating the capability maps (`python3 scripts/generate_capability_maps.py`; never hand-edit a `capability-map.md`). All three run in CI on every pull request and on pushes to `main` (`.github/workflows/checks.yml`).
+The first checks the schema, id prefixes, duplicate ids and edges to missing nodes; run it before every commit that touches a graph. The second fails if a domain map changed without regenerating the agents. The third fails if a graph's capabilities or roles changed without regenerating the capability and role maps (`python3 scripts/generate_capability_maps.py`; never hand-edit a `capability-map.md` or `role-map.md`). All three run in CI on every pull request and on pushes to `main` (`.github/workflows/checks.yml`).
 
 ## Working agreements
 
@@ -129,7 +130,7 @@ The first checks the schema, id prefixes, duplicate ids and edges to missing nod
 
 ## Known gaps
 
-- The knowledge graphs hold teams, domains, subdomains and **candidate capabilities** (666 `Capability` nodes proposed by the domain agents, `props.status: candidate`; none is agreed yet). Concepts, actors, entities and rules are not in them yet, and links between teams appear only as the capabilities' `relates_to` edges.
+- The knowledge graphs hold teams, domains, subdomains and **candidate capabilities** (666 `Capability` nodes proposed by the domain agents, `props.status: candidate`; none is agreed yet) and **candidate roles** (133 `Actor` nodes with ids `<prefix>:role/<slug>`, proposed by the domain agents, each `relates_to` the domains it works in; every capability but one is `owned_by` an accountable role, and contributing roles `relates_to` it; only the CEO and CTO are named in a domain map, and none is agreed yet). Concepts, entities and rules are not in them yet, and links between teams appear only as the capabilities' `relates_to` edges.
 - `product-team/` is generic: it describes how every Product Team runs. No product's own ontology exists yet; Workshop (for Positivity) is the expected first one, and it lives with the product, not here.
 - The knowledge catalogs are nearly empty, and the limits for pricing, outside buying and delegated signature are not yet defined.
 - Durion's locations are recorded (Delaware entity from 1 January 2027, remote US workforce, US customers and possibly Canada), but the corporate documents are not yet in the RAG or the knowledge catalog, and the US states where people and customers are located aren't listed.

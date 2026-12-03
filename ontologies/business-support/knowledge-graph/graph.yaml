@@ -1232,6 +1232,274 @@ nodes:
       status: candidate
       basis: proposal
 
+  # Candidate roles of the Business Support Team
+  - id: bss:role/self-management-coach
+    type: Actor
+    label: "Self-management coach"
+    description: "Responsibility for coaching colleagues and whole teams on working without managers so they build their own sustainable solutions, keeping coaching content confidential."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/mediator
+    type: Actor
+    label: "Mediator"
+    description: "Responsibility for mediating disagreements between colleagues or teams, including the mediation step when a TMLU commitment is not fulfilled, so the parties reach their own resolution."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/consensus-facilitator
+    type: Actor
+    label: "Consensus facilitator"
+    description: "Responsibility for facilitating a team's discussion so it reaches its own consensus decision, and for telling the Management Team on escalation which earlier steps were taken, never their content."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/tmlu-facilitator
+    type: Actor
+    label: "TMLU facilitator"
+    description: "Responsibility for supporting teams through identifying needs, negotiating commitments and the quarterly reviews of the Team Member Letter of Understanding, without holding any TMLU record."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/improvement-walk-host
+    type: Actor
+    label: "Improvement walk host"
+    description: "Responsibility for organizing and hosting the kaizen and gemba walks through which teams show each other their process improvements, leaving each team to decide what it adopts."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/data-steward
+    type: Actor
+    label: "Data steward"
+    description: "Responsibility for advising teams on business data ownership, the data catalog and data quality, and for leading help to a Product Team when customer data is lost or corrupted without a security breach."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/privacy-officer
+    type: Actor
+    label: "Privacy officer"
+    description: "Responsibility for Durion's privacy requirements, data protection impact checks and breach notification, including joining non-breach data loss work when personal data is involved."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/records-manager
+    type: Actor
+    label: "Records manager"
+    description: "Responsibility for the retention schedule, restricted repositories for company records and the placing and lifting of legal holds requested by Legal, Disputes & claims or Compliance."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/security-risk-architect
+    type: Actor
+    label: "Security risk architect"
+    description: "Responsibility for Durion's security policies and standards and for security risk assessments, offered to Product Teams with help to meet them."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/security-incident-responder
+    type: Actor
+    label: "Security incident responder"
+    description: "Responsibility for security monitoring and for coordinating the handling of security incidents with the Product Team that runs the affected product."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/access-administrator
+    type: Actor
+    label: "Access administrator"
+    description: "Responsibility for granting, reviewing and revoking access across Durion, including on joining and leaving."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/product-economics-analyst
+    type: Actor
+    label: "Product economics analyst"
+    description: "Responsibility for explaining each Product Team's numbers through a product-level P&L with consistent cost allocation, built from the books the Management Team keeps."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/profit-participation-calculator
+    type: Actor
+    label: "Profit participation calculator"
+    description: "Responsibility for calculating each team's profit participation under the Management Team's rules and explaining the result to the team."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/pricing-and-budget-advisor
+    type: Actor
+    label: "Pricing and budget advisor"
+    description: "Responsibility for advising Product Teams on pricing within the published limits, budgets, funding and expenses, and on phasing or cost alternatives when a plan does not fit."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/service-credit-financial-advisor
+    type: Actor
+    label: "Service credit financial advisor"
+    description: "Responsibility for advising a Product Team on the financial effect of a service credit or refund, alongside Legal's advice on what the contract obliges."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/contract-counsel
+    type: Actor
+    label: "Contract counsel"
+    description: "Responsibility for drafting and negotiating the customer, partner and vendor contracts Product Teams need, and for advising on what a contract obliges."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/delegated-contract-signatory
+    type: Actor
+    label: "Delegated contract signatory"
+    description: "Responsibility for signing external contracts that fall within delegated limits, and for passing those above the limits to the Management Team for signature."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/regulatory-advisor
+    type: Actor
+    label: "Regulatory advisor"
+    description: "Responsibility for explaining the legal constraints that apply to a team's work and designing compliant alternatives with the team, without holding a veto."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/ip-recorder
+    type: Actor
+    label: "IP recorder"
+    description: "Responsibility for recording Durion's intellectual property and its origin, and for preparing IP assignments and registrations for Management Team approval."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/legal-hold-requester
+    type: Actor
+    label: "Legal hold requester"
+    description: "Responsibility for deciding when a legal matter needs records preserved and for requesting and releasing legal holds through Records management & retention."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/marketing-methods-steward
+    type: Actor
+    label: "Marketing methods steward"
+    description: "Responsibility for keeping the shared marketing methods, templates and market-research methods current, usable and starting from a compliant pattern, so that teams can run their own marketing."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/analytics-methods-steward
+    type: Actor
+    label: "Analytics methods steward"
+    description: "Responsibility for keeping the shared analytics methods, reporting standards and common metric definitions current and consistent, so that teams produce their own comparable analysis."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/marketing-analytics-trainer
+    type: Actor
+    label: "Marketing and analytics trainer"
+    description: "Responsibility for designing and delivering marketing and analytics training, in-house or through external training providers, so that team members can do their own marketing and analysis."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/people-practice-trainer
+    type: Actor
+    label: "People-practice trainer"
+    description: "Responsibility for training and materials that equip teams to hire, interview, onboard and give feedback, kept aligned with the Management Team's published role and pay frameworks."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/candidate-screener
+    type: Actor
+    label: "Candidate screener"
+    description: "Responsibility for preliminary filtering of candidates at a requesting team's request, against criteria the team sets, with the hiring decision left to that team."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/recruiting-partner-liaison
+    type: Actor
+    label: "Recruiting partner liaison"
+    description: "Responsibility for finding suitable outside recruiting partners and helping teams engage them, and for passing partner candidates into preliminary screening when a team asks."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/sourcing-advisor
+    type: Actor
+    label: "Sourcing advisor"
+    description: "Responsibility for advising a Product Team on what to buy and how, including sourcing options, quote comparison and buying within the team's own budget and limits."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/vendor-relationship-advisor
+    type: Actor
+    label: "Vendor relationship advisor"
+    description: "Responsibility for guidance to Product Teams on choosing vendors, reviewing vendor performance and preparing renewals of the vendors each team manages itself."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/vendor-security-liaison
+    type: Actor
+    label: "Vendor security liaison"
+    description: "Responsibility for helping Product Teams understand and check the security requirements their vendors must meet, using Business Support's published security and privacy policies."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/procurement-guidance-curator
+    type: Actor
+    label: "Procurement guidance curator"
+    description: "Responsibility for keeping Procurement Advisory's published buying and vendor guides, templates and checklists current and easy for Product Teams to use."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/service-catalog-owner
+    type: Actor
+    label: "Service catalog owner"
+    description: "Responsibility for keeping the published Business Support service catalog, its service levels and the Management Team's delegated limits accurate, findable and current for every team."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/service-request-coordinator
+    type: Actor
+    label: "Service request coordinator"
+    description: "Responsibility for receiving each team's request for a Business Support service, recording it and routing it to the domain that provides it, as a service to the requesting team and never as an approval gate."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/service-demand-analyst
+    type: Actor
+    label: "Service demand analyst"
+    description: "Responsibility for turning the record of Business Support service use into transparent usage reports for teams, service level performance and satisfaction results, and a view of demand for planning Business Support's capacity, never a basis for charging."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/bss-consensus-steward
+    type: Actor
+    label: "Business Support consensus steward"
+    description: "Responsibility for convening the Business Support Team's own consensus decisions, keeping their record, and carrying unresolved issues to the Management Team, without authority over members."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/bss-membership-coordinator
+    type: Actor
+    label: "Business Support membership coordinator"
+    description: "Responsibility for running the Business Support Team's own hiring within corporate personnel and budget procedures and for receiving a member's resignation on the team's side before it passes to Employment & separation."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/bss-tmlu-record-keeper
+    type: Actor
+    label: "Business Support TMLU record keeper"
+    description: "Responsibility for keeping the Business Support Team's own TMLU records current, scheduling their reviews, and tracking reallocation of responsibilities and cover during a member's long absence."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/bss-work-coordinator
+    type: Actor
+    label: "Business Support work coordinator"
+    description: "Responsibility for planning and coordinating the Business Support Team's own work, matching it to members' commitments and tracking progress."
+    props:
+      status: candidate
+      basis: proposal
+  - id: bss:role/bss-budget-steward
+    type: Actor
+    label: "Business Support budget steward"
+    description: "Responsibility for preparing and tracking the Business Support Team's operating budget and preparing the proposal for allocating its agreed share of company profits for the team's consensus decision."
+    props:
+      status: candidate
+      basis: proposal
+
 edges:
   - from: bss:domain/service-management
     to: bss:team
@@ -3373,3 +3641,1452 @@ edges:
     type: relates_to
     props:
       role: "reallocation of the departing member's responsibilities"
+
+  # Candidate roles: the domains each works in
+  - from: bss:role/self-management-coach
+    to: bss:domain/coaching-mediation
+    type: relates_to
+    props:
+      home: true
+      role: "Individual and team management coaching, engagement of outside coaches, anonymised pattern sharing and signposting of conduct or wage concerns to their complaint routes"
+      subdomains: [bss:subdomain/team-individual-coaching]
+  - from: bss:role/mediator
+    to: bss:domain/coaching-mediation
+    type: relates_to
+    props:
+      home: true
+      role: "Mediation of disagreements and unfulfilled TMLU commitments, suitability screening, engagement of outside mediators and handover of unsettled collective issues without their content"
+      subdomains: [bss:subdomain/mediation-conflict-resolution]
+  - from: bss:role/consensus-facilitator
+    to: bss:domain/coaching-mediation
+    type: relates_to
+    props:
+      home: true
+      role: "Consensus facilitation, escalation readiness guidance and reporting of escalation process history"
+      subdomains: [bss:subdomain/consensus-facilitation-escalation-support]
+  - from: bss:role/tmlu-facilitator
+    to: bss:domain/coaching-mediation
+    type: relates_to
+    props:
+      home: true
+      role: "Facilitation of TMLU needs identification, commitment negotiation and quarterly reviews, and guidance on the Management Team's TMLU procedures"
+      subdomains: [bss:subdomain/tmlu-facilitation]
+  - from: bss:role/improvement-walk-host
+    to: bss:domain/coaching-mediation
+    type: relates_to
+    props:
+      home: true
+      role: "Organization and hosting of kaizen and gemba walks between teams"
+      subdomains: [bss:subdomain/team-individual-coaching]
+  - from: bss:role/data-steward
+    to: bss:domain/data-management-security
+    type: relates_to
+    props:
+      home: true
+      role: "Upkeep of the business data catalog, data-quality guidance and support on non-breach data loss"
+      subdomains: [bss:subdomain/data-governance-stewardship]
+  - from: bss:role/privacy-officer
+    to: bss:domain/data-management-security
+    type: relates_to
+    props:
+      home: true
+      role: "Privacy requirements, impact checks, and breach-notification assessment alongside incident response and data-loss support"
+      subdomains: [bss:subdomain/privacy-data-protection, bss:subdomain/data-governance-stewardship, bss:subdomain/security-operations-incident-response]
+  - from: bss:role/records-manager
+    to: bss:domain/data-management-security
+    type: relates_to
+    props:
+      home: true
+      role: "Upkeep of retention rules and restricted repositories, and issue and tracking of legal holds across every record holder"
+      subdomains: [bss:subdomain/records-management-retention]
+  - from: bss:role/security-risk-architect
+    to: bss:domain/data-management-security
+    type: relates_to
+    props:
+      home: true
+      role: "Authoring of security policies and standards, including access-control policy, and security risk assessment"
+      subdomains: [bss:subdomain/security-policy-risk, bss:subdomain/identity-access-management]
+  - from: bss:role/security-incident-responder
+    to: bss:domain/data-management-security
+    type: relates_to
+    props:
+      home: true
+      role: "Security monitoring, triage and incident coordination with the product's SRE work"
+      subdomains: [bss:subdomain/security-operations-incident-response]
+  - from: bss:role/access-administrator
+    to: bss:domain/data-management-security
+    type: relates_to
+    props:
+      home: true
+      role: "Access grants, periodic access reviews and revocation"
+      subdomains: [bss:subdomain/identity-access-management]
+  - from: bss:role/product-economics-analyst
+    to: bss:domain/financial-advisory
+    type: relates_to
+    props:
+      home: true
+      role: "Preparation and explanation of product-level P&L and cost allocation for each Product Team"
+      subdomains: [bss:subdomain/product-economics-profit-participation]
+  - from: bss:role/profit-participation-calculator
+    to: bss:domain/financial-advisory
+    type: relates_to
+    props:
+      home: true
+      role: "Calculation and explanation of each team's profit participation under Management's rules, without deciding its allocation"
+      subdomains: [bss:subdomain/product-economics-profit-participation]
+  - from: bss:role/pricing-and-budget-advisor
+    to: bss:domain/financial-advisory
+    type: relates_to
+    props:
+      home: true
+      role: "Advice on pricing within limits, budgets, funding, expenses and phasing or cost alternatives, with the Product Team deciding"
+      subdomains: [bss:subdomain/pricing-budgeting-expense-advisory]
+  - from: bss:role/service-credit-financial-advisor
+    to: bss:domain/financial-advisory
+    type: relates_to
+    props:
+      home: true
+      role: "Assessment of the effect of a service credit or refund on the product's P&L and profit participation"
+      subdomains: [bss:subdomain/pricing-budgeting-expense-advisory, bss:subdomain/product-economics-profit-participation]
+  - from: bss:role/contract-counsel
+    to: bss:domain/legal
+    type: relates_to
+    props:
+      home: true
+      role: "Drafting and negotiation of contracts, advice on contract obligations such as service credits and refunds, and design of the customer off-boarding process"
+      subdomains: [bss:subdomain/contract-support]
+  - from: bss:role/delegated-contract-signatory
+    to: bss:domain/legal
+    type: relates_to
+    props:
+      home: true
+      role: "Signature of contracts under delegated authority and referral of contracts above the limits to the Management Team"
+      subdomains: [bss:subdomain/contract-support]
+  - from: bss:role/regulatory-advisor
+    to: bss:domain/legal
+    type: relates_to
+    props:
+      home: true
+      role: "Explanation of legal constraints, design of compliant paths, tracking of legal obligations and legal-awareness training for teams"
+      subdomains: [bss:subdomain/regulatory-compliance-advisory]
+  - from: bss:role/ip-recorder
+    to: bss:domain/legal
+    type: relates_to
+    props:
+      home: true
+      role: "Recording of IP assets and preparation of assignments and registrations for approval"
+      subdomains: [bss:subdomain/intellectual-property-support]
+  - from: bss:role/legal-hold-requester
+    to: bss:domain/legal
+    type: relates_to
+    props:
+      home: true
+      role: "Requests for legal holds arising from contract and regulatory matters, and requests to lift them when the matter ends"
+      subdomains: [bss:subdomain/contract-support, bss:subdomain/regulatory-compliance-advisory]
+  - from: bss:role/marketing-methods-steward
+    to: bss:domain/marketing-analytics-enablement
+    type: relates_to
+    props:
+      home: true
+      role: "Upkeep of the marketing method library, templates, market and competitor research methods, and the advertising and consent constraints built into them"
+      subdomains: [bss:subdomain/marketing-methods-training]
+  - from: bss:role/analytics-methods-steward
+    to: bss:domain/marketing-analytics-enablement
+    type: relates_to
+    props:
+      home: true
+      role: "Upkeep of the analytics method library, the reporting standards and metric definitions, and the guidance on using business data within the published data-governance and privacy policies"
+      subdomains: [bss:subdomain/business-analytics-methods-training]
+  - from: bss:role/marketing-analytics-trainer
+    to: bss:domain/marketing-analytics-enablement
+    type: relates_to
+    props:
+      home: true
+      role: "Design and delivery of marketing and analytics training for Product Teams and the Management Team"
+      subdomains: [bss:subdomain/marketing-methods-training, bss:subdomain/business-analytics-methods-training]
+  - from: bss:role/people-practice-trainer
+    to: bss:domain/people-enablement
+    type: relates_to
+    props:
+      home: true
+      role: "Design, delivery and upkeep of hiring, interviewing, onboarding and feedback training and materials"
+      subdomains: [bss:subdomain/people-practice-training-materials]
+  - from: bss:role/candidate-screener
+    to: bss:domain/people-enablement
+    type: relates_to
+    props:
+      home: true
+      role: "Preliminary review and shortlisting of candidates for a requesting team, without hiring authority"
+      subdomains: [bss:subdomain/candidate-screening-support]
+  - from: bss:role/recruiting-partner-liaison
+    to: bss:domain/people-enablement
+    type: relates_to
+    props:
+      home: true
+      role: "Search for recruiting partners, support for their engagement by teams, and hand-off of partner-sourced candidates"
+      subdomains: [bss:subdomain/recruiting-partner-sourcing, bss:subdomain/candidate-screening-support]
+  - from: bss:role/sourcing-advisor
+    to: bss:domain/procurement-vendors
+    type: relates_to
+    props:
+      home: true
+      role: "Advice on sourcing options, comparison of quotes and buying within a team's budget and limits"
+      subdomains: [bss:subdomain/sourcing-purchasing]
+  - from: bss:role/sourcing-advisor
+    to: bss:domain/financial-advisory
+    type: relates_to
+    props:
+      role: "Coordination of purchase advice with the team's budget and expense advice"
+      subdomains: [bss:subdomain/pricing-budgeting-expense-advisory]
+  - from: bss:role/vendor-relationship-advisor
+    to: bss:domain/procurement-vendors
+    type: relates_to
+    props:
+      home: true
+      role: "Guidance on vendor selection, performance review and renewal preparation"
+      subdomains: [bss:subdomain/vendor-management]
+  - from: bss:role/vendor-relationship-advisor
+    to: bss:domain/legal
+    type: relates_to
+    props:
+      role: "Hand-off of vendor contract questions to contract support"
+      subdomains: [bss:subdomain/contract-support]
+  - from: bss:role/vendor-security-liaison
+    to: bss:domain/procurement-vendors
+    type: relates_to
+    props:
+      home: true
+      role: "Guidance on vendor security requirements and on the evidence a vendor offers to meet them"
+      subdomains: [bss:subdomain/vendor-management]
+  - from: bss:role/vendor-security-liaison
+    to: bss:domain/data-management-security
+    type: relates_to
+    props:
+      role: "Translation of security and privacy policy into vendor requirements, without owning the policy"
+      subdomains: [bss:subdomain/security-policy-risk, bss:subdomain/privacy-data-protection]
+  - from: bss:role/procurement-guidance-curator
+    to: bss:domain/procurement-vendors
+    type: relates_to
+    props:
+      home: true
+      role: "Upkeep of buying guides, quote-comparison templates and vendor checklists for self-service use"
+      subdomains: [bss:subdomain/sourcing-purchasing, bss:subdomain/vendor-management]
+  - from: bss:role/service-catalog-owner
+    to: bss:domain/service-management
+    type: relates_to
+    props:
+      home: true
+      role: "Upkeep of the service list, the request routes, the published service levels and the publication of the limits for outside buying, delegated signature and team pricing as the Management Team sets them"
+      subdomains: [bss:subdomain/service-catalog-service-levels]
+  - from: bss:role/service-request-coordinator
+    to: bss:domain/service-management
+    type: relates_to
+    props:
+      home: true
+      role: "Intake, recording and routing of service requests, and the record of use each request leaves behind"
+      subdomains: [bss:subdomain/service-catalog-service-levels, bss:subdomain/service-usage-demand-reporting]
+  - from: bss:role/service-demand-analyst
+    to: bss:domain/service-management
+    type: relates_to
+    props:
+      home: true
+      role: "Usage reporting back to each team, measurement of service levels and satisfaction against the catalog, and demand and capacity planning"
+      subdomains: [bss:subdomain/service-usage-demand-reporting, bss:subdomain/service-catalog-service-levels]
+  - from: bss:role/bss-consensus-steward
+    to: bss:domain/team-management
+    type: relates_to
+    props:
+      home: true
+      role: "Convening of the team's decision meetings, record of decisions reached, and escalation of unresolved issues to the Management Team"
+      subdomains: [bss:subdomain/consensus-decisions-escalation]
+  - from: bss:role/bss-membership-coordinator
+    to: bss:domain/team-management
+    type: relates_to
+    props:
+      home: true
+      role: "Coordination of the team's selection and hiring of its own members, and intake of resignations before hand-off to Employment & separation"
+      subdomains: [bss:subdomain/membership-hiring]
+  - from: bss:role/bss-tmlu-record-keeper
+    to: bss:domain/team-management
+    type: relates_to
+    props:
+      home: true
+      role: "Custody of the team's TMLU records, scheduling of TMLU reviews, and tracking of responsibility reallocation and cover plans"
+      subdomains: [bss:subdomain/responsibilities-tmlus]
+  - from: bss:role/bss-work-coordinator
+    to: bss:domain/team-management
+    type: relates_to
+    props:
+      home: true
+      role: "Planning of the team's work, matching of work to members' TMLU commitments, and progress tracking"
+      subdomains: [bss:subdomain/project-management]
+  - from: bss:role/bss-budget-steward
+    to: bss:domain/team-management
+    type: relates_to
+    props:
+      home: true
+      role: "Preparation and tracking of the team's operating budget, and preparation of the profit-share allocation proposal for team decision"
+      subdomains: [bss:subdomain/team-budget-profit-share-allocation]
+
+  # Candidate roles: the role accountable for each capability (owned_by) and contributing roles (relates_to)
+  - from: bss:capability/individual-management-coaching
+    to: bss:role/self-management-coach
+    type: owned_by
+  - from: bss:capability/team-coaching
+    to: bss:role/self-management-coach
+    type: owned_by
+  - from: bss:role/consensus-facilitator
+    to: bss:capability/team-coaching
+    type: relates_to
+    props:
+      role: "Coaching on the team's consensus practice alongside facilitated decisions"
+  - from: bss:role/tmlu-facilitator
+    to: bss:capability/team-coaching
+    type: relates_to
+    props:
+      role: "Coaching on how commitments and responsibilities work without managers"
+  - from: bss:capability/external-coach-engagement
+    to: bss:role/self-management-coach
+    type: owned_by
+  - from: bss:capability/anonymised-pattern-sharing
+    to: bss:role/self-management-coach
+    type: owned_by
+  - from: bss:role/mediator
+    to: bss:capability/anonymised-pattern-sharing
+    type: relates_to
+    props:
+      role: "Anonymised recurring themes from mediation, without case content"
+  - from: bss:role/improvement-walk-host
+    to: bss:capability/anonymised-pattern-sharing
+    type: relates_to
+    props:
+      role: "Recurring improvement themes seen across the kaizen and gemba walks"
+  - from: bss:capability/complaint-route-signposting
+    to: bss:role/self-management-coach
+    type: owned_by
+  - from: bss:role/mediator
+    to: bss:capability/complaint-route-signposting
+    type: relates_to
+    props:
+      role: "Consistent wording of the complaint routes with mediation suitability screening"
+  - from: bss:capability/kaizen-and-gemba-walk-organization
+    to: bss:role/improvement-walk-host
+    type: owned_by
+  - from: bss:role/self-management-coach
+    to: bss:capability/kaizen-and-gemba-walk-organization
+    type: relates_to
+    props:
+      role: "Follow-up coaching for teams wishing to adopt an improvement seen on a walk"
+  - from: bss:capability/disagreement-mediation
+    to: bss:role/mediator
+    type: owned_by
+  - from: bss:capability/tmlu-commitment-mediation
+    to: bss:role/mediator
+    type: owned_by
+  - from: bss:role/tmlu-facilitator
+    to: bss:capability/tmlu-commitment-mediation
+    type: relates_to
+    props:
+      role: "Hand-over of the unfulfilled commitment after direct discussion and renegotiation, without the TMLU record"
+  - from: bss:capability/external-mediator-engagement
+    to: bss:role/mediator
+    type: owned_by
+  - from: bss:capability/unresolved-issue-handover
+    to: bss:role/mediator
+    type: owned_by
+  - from: bss:role/consensus-facilitator
+    to: bss:capability/unresolved-issue-handover
+    type: relates_to
+    props:
+      role: "Receipt of the unresolved collective issue, without what was said in mediation"
+  - from: bss:capability/mediation-suitability-screening
+    to: bss:role/mediator
+    type: owned_by
+  - from: bss:role/consensus-facilitator
+    to: bss:capability/mediation-suitability-screening
+    type: relates_to
+    props:
+      role: "Recording that mediation was not the applicable step, for the escalation process history"
+  - from: bss:capability/consensus-facilitation
+    to: bss:role/consensus-facilitator
+    type: owned_by
+  - from: bss:capability/escalation-process-history
+    to: bss:role/consensus-facilitator
+    type: owned_by
+  - from: bss:role/mediator
+    to: bss:capability/escalation-process-history
+    type: relates_to
+    props:
+      role: "Confirmation of whether mediation took place, never its content"
+  - from: bss:capability/escalation-readiness-guidance
+    to: bss:role/consensus-facilitator
+    type: owned_by
+  - from: bss:role/mediator
+    to: bss:capability/escalation-readiness-guidance
+    type: relates_to
+    props:
+      role: "Advice on whether mediation remains an open step before escalation"
+  - from: bss:capability/tmlu-needs-identification
+    to: bss:role/tmlu-facilitator
+    type: owned_by
+  - from: bss:capability/tmlu-commitment-negotiation-support
+    to: bss:role/tmlu-facilitator
+    type: owned_by
+  - from: bss:capability/quarterly-tmlu-review-facilitation
+    to: bss:role/tmlu-facilitator
+    type: owned_by
+  - from: bss:capability/tmlu-procedure-guidance
+    to: bss:role/tmlu-facilitator
+    type: owned_by
+  - from: bss:capability/business-data-ownership-assignment
+    to: bss:role/data-steward
+    type: owned_by
+  - from: bss:capability/data-catalog-maintenance
+    to: bss:role/data-steward
+    type: owned_by
+  - from: bss:role/privacy-officer
+    to: bss:capability/data-catalog-maintenance
+    type: relates_to
+    props:
+      role: "Marking of catalog entries that hold personal data, for the personal data inventory"
+  - from: bss:capability/data-quality-management
+    to: bss:role/data-steward
+    type: owned_by
+  - from: bss:capability/data-classification
+    to: bss:role/data-steward
+    type: owned_by
+  - from: bss:role/security-risk-architect
+    to: bss:capability/data-classification
+    type: relates_to
+    props:
+      role: "Security controls tied to each classification level"
+  - from: bss:role/privacy-officer
+    to: bss:capability/data-classification
+    type: relates_to
+    props:
+      role: "Classification criteria for personal data"
+  - from: bss:role/records-manager
+    to: bss:capability/data-classification
+    type: relates_to
+    props:
+      role: "Retention rules tied to each classification"
+  - from: bss:capability/data-loss-recovery-support
+    to: bss:role/data-steward
+    type: owned_by
+  - from: bss:role/security-incident-responder
+    to: bss:capability/data-loss-recovery-support
+    type: relates_to
+    props:
+      role: "Confirmation that no security incident lies behind the loss, or takeover if one does"
+  - from: bss:role/privacy-officer
+    to: bss:capability/data-loss-recovery-support
+    type: relates_to
+    props:
+      role: "Participation when personal data is involved, including the notification-duty check"
+  - from: bss:capability/privacy-requirements-publication
+    to: bss:role/privacy-officer
+    type: owned_by
+  - from: bss:role/vendor-security-liaison
+    to: bss:capability/privacy-requirements-publication
+    type: relates_to
+    props:
+      role: "Translation of the privacy requirements into vendor requirements"
+  - from: bss:capability/data-protection-impact-checks
+    to: bss:role/privacy-officer
+    type: owned_by
+  - from: bss:role/data-steward
+    to: bss:capability/data-protection-impact-checks
+    type: relates_to
+    props:
+      role: "Data inventory and catalog facts behind each check"
+  - from: bss:role/security-risk-architect
+    to: bss:capability/data-protection-impact-checks
+    type: relates_to
+    props:
+      role: "Security risk view of the planned feature, process or vendor"
+  - from: bss:capability/breach-notification
+    to: bss:role/privacy-officer
+    type: owned_by
+  - from: bss:role/security-incident-responder
+    to: bss:capability/breach-notification
+    type: relates_to
+    props:
+      role: "Incident facts and scope that trigger the notification assessment"
+  - from: bss:capability/privacy-request-handling
+    to: bss:role/privacy-officer
+    type: owned_by
+  - from: bss:role/records-manager
+    to: bss:capability/privacy-request-handling
+    type: relates_to
+    props:
+      role: "Retrieval of retained records for an individual's request or an authority's inquiry"
+  - from: bss:role/data-steward
+    to: bss:capability/privacy-request-handling
+    type: relates_to
+    props:
+      role: "Location of the individual's data through the business data catalog"
+  - from: bss:capability/personal-data-inventory
+    to: bss:role/privacy-officer
+    type: owned_by
+  - from: bss:role/data-steward
+    to: bss:capability/personal-data-inventory
+    type: relates_to
+    props:
+      role: "Business data catalog as the base of the inventory"
+  - from: bss:capability/retention-schedule-management
+    to: bss:role/records-manager
+    type: owned_by
+  - from: bss:role/privacy-officer
+    to: bss:capability/retention-schedule-management
+    type: relates_to
+    props:
+      role: "Retention rules for personal data"
+  - from: bss:capability/restricted-repository-management
+    to: bss:role/records-manager
+    type: owned_by
+  - from: bss:role/access-administrator
+    to: bss:capability/restricted-repository-management
+    type: relates_to
+    props:
+      role: "Access control for the restricted repositories"
+  - from: bss:capability/records-disposal
+    to: bss:role/records-manager
+    type: owned_by
+  - from: bss:role/privacy-officer
+    to: bss:capability/records-disposal
+    type: relates_to
+    props:
+      role: "Privacy requirements for deletion of personal data"
+  - from: bss:capability/legal-hold-handling
+    to: bss:role/records-manager
+    type: owned_by
+  - from: bss:capability/subscription-end-data-handling
+    to: bss:role/records-manager
+    type: owned_by
+  - from: bss:role/privacy-officer
+    to: bss:capability/subscription-end-data-handling
+    type: relates_to
+    props:
+      role: "Privacy requirements for return and deletion of personal data"
+  - from: bss:role/data-steward
+    to: bss:capability/subscription-end-data-handling
+    type: relates_to
+    props:
+      role: "Identification of the customer data in scope"
+  - from: bss:capability/records-production
+    to: bss:role/records-manager
+    type: owned_by
+  - from: bss:role/access-administrator
+    to: bss:capability/records-production
+    type: relates_to
+    props:
+      role: "Time-limited access grants for the handover"
+  - from: bss:capability/security-policy-and-standards
+    to: bss:role/security-risk-architect
+    type: owned_by
+  - from: bss:role/access-administrator
+    to: bss:capability/security-policy-and-standards
+    type: relates_to
+    props:
+      role: "Operational input to the access-control policy"
+  - from: bss:capability/security-risk-assessment
+    to: bss:role/security-risk-architect
+    type: owned_by
+  - from: bss:role/security-incident-responder
+    to: bss:capability/security-risk-assessment
+    type: relates_to
+    props:
+      role: "Incident and threat evidence for risk ratings"
+  - from: bss:capability/vendor-security-requirements
+    to: bss:role/security-risk-architect
+    type: owned_by
+  - from: bss:role/vendor-security-liaison
+    to: bss:capability/vendor-security-requirements
+    type: relates_to
+    props:
+      role: "Translation of the requirements into vendor checks and vendor evidence review"
+  - from: bss:role/privacy-officer
+    to: bss:capability/vendor-security-requirements
+    type: relates_to
+    props:
+      role: "Privacy requirements for vendors handling personal data"
+  - from: bss:capability/security-awareness-guidance
+    to: bss:role/security-risk-architect
+    type: owned_by
+  - from: bss:role/security-incident-responder
+    to: bss:capability/security-awareness-guidance
+    type: relates_to
+    props:
+      role: "Lessons from incidents for awareness material"
+  - from: bss:capability/security-testing
+    to: bss:role/security-risk-architect
+    type: owned_by
+  - from: bss:role/security-incident-responder
+    to: bss:capability/security-testing
+    type: relates_to
+    props:
+      role: "Tracking of the findings alongside known vulnerabilities"
+  - from: bss:capability/policy-non-conformance-handling
+    to: bss:role/security-risk-architect
+    type: owned_by
+  - from: bss:role/privacy-officer
+    to: bss:capability/policy-non-conformance-handling
+    type: relates_to
+    props:
+      role: "Assessment of shortfalls against privacy requirements"
+  - from: bss:capability/security-monitoring
+    to: bss:role/security-incident-responder
+    type: owned_by
+  - from: bss:capability/security-incident-response
+    to: bss:role/security-incident-responder
+    type: owned_by
+  - from: bss:role/privacy-officer
+    to: bss:capability/security-incident-response
+    type: relates_to
+    props:
+      role: "Breach-notification assessment during the incident"
+  - from: bss:role/access-administrator
+    to: bss:capability/security-incident-response
+    type: relates_to
+    props:
+      role: "Emergency revocation of compromised access"
+  - from: bss:capability/post-incident-review
+    to: bss:role/security-incident-responder
+    type: owned_by
+  - from: bss:role/security-risk-architect
+    to: bss:capability/post-incident-review
+    type: relates_to
+    props:
+      role: "Feeding of lessons into policy and risk assessment"
+  - from: bss:capability/vulnerability-tracking
+    to: bss:role/security-incident-responder
+    type: owned_by
+  - from: bss:role/security-risk-architect
+    to: bss:capability/vulnerability-tracking
+    type: relates_to
+    props:
+      role: "Risk rating of vulnerabilities that affect Durion"
+  - from: bss:capability/security-incident-escalation
+    to: bss:role/security-incident-responder
+    type: owned_by
+  - from: bss:role/privacy-officer
+    to: bss:capability/security-incident-escalation
+    type: relates_to
+    props:
+      role: "Notification assessment that informs the escalation"
+  - from: bss:capability/out-of-hours-security-response
+    to: bss:role/security-incident-responder
+    type: owned_by
+  - from: bss:capability/access-provisioning
+    to: bss:role/access-administrator
+    type: owned_by
+  - from: bss:role/security-risk-architect
+    to: bss:capability/access-provisioning
+    type: relates_to
+    props:
+      role: "Access policy the grants follow"
+  - from: bss:capability/access-review
+    to: bss:role/access-administrator
+    type: owned_by
+  - from: bss:role/data-steward
+    to: bss:capability/access-review
+    type: relates_to
+    props:
+      role: "Data owners' confirmation of continued need for access to their data"
+  - from: bss:capability/access-revocation
+    to: bss:role/access-administrator
+    type: owned_by
+  - from: bss:role/security-incident-responder
+    to: bss:capability/access-revocation
+    type: relates_to
+    props:
+      role: "Revocation triggers from security findings"
+  - from: bss:capability/identity-lifecycle-management
+    to: bss:role/access-administrator
+    type: owned_by
+  - from: bss:role/records-manager
+    to: bss:capability/identity-lifecycle-management
+    type: relates_to
+    props:
+      role: "Identity requirements for access to restricted records"
+  - from: bss:capability/privileged-access-register
+    to: bss:role/access-administrator
+    type: owned_by
+  - from: bss:role/security-risk-architect
+    to: bss:capability/privileged-access-register
+    type: relates_to
+    props:
+      role: "Access policy for privileged accounts and risk rating of single-holder dependencies"
+  - from: bss:capability/product-p-l-reporting
+    to: bss:role/product-economics-analyst
+    type: owned_by
+  - from: bss:role/profit-participation-calculator
+    to: bss:capability/product-p-l-reporting
+    type: relates_to
+    props:
+      role: "Reconciliation of the P&L with the profit participation base"
+  - from: bss:capability/cost-allocation
+    to: bss:role/product-economics-analyst
+    type: owned_by
+  - from: bss:role/profit-participation-calculator
+    to: bss:capability/cost-allocation
+    type: relates_to
+    props:
+      role: "Check of allocated costs feeding the profit participation calculation"
+  - from: bss:capability/profit-participation-calculation
+    to: bss:role/profit-participation-calculator
+    type: owned_by
+  - from: bss:role/product-economics-analyst
+    to: bss:capability/profit-participation-calculation
+    type: relates_to
+    props:
+      role: "Supply of the product-level P&L the calculation starts from"
+  - from: bss:role/service-credit-financial-advisor
+    to: bss:capability/profit-participation-calculation
+    type: relates_to
+    props:
+      role: "Effect of service credits and refunds on the participation amount"
+  - from: bss:capability/product-results-explanation
+    to: bss:role/product-economics-analyst
+    type: owned_by
+  - from: bss:role/profit-participation-calculator
+    to: bss:capability/product-results-explanation
+    type: relates_to
+    props:
+      role: "Explanation of how the team's profit participation was derived"
+  - from: bss:role/pricing-and-budget-advisor
+    to: bss:capability/product-results-explanation
+    type: relates_to
+    props:
+      role: "Link from the period's results to the team's budget and pricing choices"
+  - from: bss:capability/cost-driver-analysis
+    to: bss:role/product-economics-analyst
+    type: owned_by
+  - from: bss:role/pricing-and-budget-advisor
+    to: bss:capability/cost-driver-analysis
+    type: relates_to
+    props:
+      role: "Use of the cost drivers in expense and budget advice"
+  - from: bss:capability/pricing-advice
+    to: bss:role/pricing-and-budget-advisor
+    type: owned_by
+  - from: bss:role/product-economics-analyst
+    to: bss:capability/pricing-advice
+    type: relates_to
+    props:
+      role: "Product margin and cost figures behind the pricing options"
+  - from: bss:capability/budget-planning-advice
+    to: bss:role/pricing-and-budget-advisor
+    type: owned_by
+  - from: bss:role/product-economics-analyst
+    to: bss:capability/budget-planning-advice
+    type: relates_to
+    props:
+      role: "Actual product results as the baseline for the budget"
+  - from: bss:role/sourcing-advisor
+    to: bss:capability/budget-planning-advice
+    type: relates_to
+    props:
+      role: "Purchase plans and quotes reflected in the budget"
+  - from: bss:capability/expense-advice
+    to: bss:role/pricing-and-budget-advisor
+    type: owned_by
+  - from: bss:role/sourcing-advisor
+    to: bss:capability/expense-advice
+    type: relates_to
+    props:
+      role: "Coordination of purchase advice with the expense advice"
+  - from: bss:role/product-economics-analyst
+    to: bss:capability/expense-advice
+    type: relates_to
+    props:
+      role: "Effect of planned and recurring expenses on product economics"
+  - from: bss:capability/funding-and-phasing-options
+    to: bss:role/pricing-and-budget-advisor
+    type: owned_by
+  - from: bss:role/product-economics-analyst
+    to: bss:capability/funding-and-phasing-options
+    type: relates_to
+    props:
+      role: "Modelling of each option's effect on product results"
+  - from: bss:role/sourcing-advisor
+    to: bss:capability/funding-and-phasing-options
+    type: relates_to
+    props:
+      role: "Lower-cost sourcing alternatives for the plan"
+  - from: bss:capability/credit-and-refund-advice
+    to: bss:role/service-credit-financial-advisor
+    type: owned_by
+  - from: bss:role/profit-participation-calculator
+    to: bss:capability/credit-and-refund-advice
+    type: relates_to
+    props:
+      role: "Effect of the credit or refund on the team's profit participation"
+  - from: bss:role/pricing-and-budget-advisor
+    to: bss:capability/credit-and-refund-advice
+    type: relates_to
+    props:
+      role: "Fit of the credit or refund within the team pricing limit and budget"
+  - from: bss:capability/contract-drafting
+    to: bss:role/contract-counsel
+    type: owned_by
+  - from: bss:role/regulatory-advisor
+    to: bss:capability/contract-drafting
+    type: relates_to
+    props:
+      role: "Regulatory terms the contract carries"
+  - from: bss:role/ip-recorder
+    to: bss:capability/contract-drafting
+    type: relates_to
+    props:
+      role: "IP ownership clauses and their record"
+  - from: bss:role/vendor-relationship-advisor
+    to: bss:capability/contract-drafting
+    type: relates_to
+    props:
+      role: "Hand-off of vendor contract questions for drafting"
+  - from: bss:capability/contract-negotiation-support
+    to: bss:role/contract-counsel
+    type: owned_by
+  - from: bss:role/vendor-relationship-advisor
+    to: bss:capability/contract-negotiation-support
+    type: relates_to
+    props:
+      role: "Vendor relationship context during negotiation"
+  - from: bss:capability/signature-routing
+    to: bss:role/delegated-contract-signatory
+    type: owned_by
+  - from: bss:role/contract-counsel
+    to: bss:capability/signature-routing
+    type: relates_to
+    props:
+      role: "Preparation of the final contract for signature"
+  - from: bss:capability/contract-template-maintenance
+    to: bss:role/contract-counsel
+    type: owned_by
+  - from: bss:role/ip-recorder
+    to: bss:capability/contract-template-maintenance
+    type: relates_to
+    props:
+      role: "Standard IP ownership clauses"
+  - from: bss:role/regulatory-advisor
+    to: bss:capability/contract-template-maintenance
+    type: relates_to
+    props:
+      role: "Standard regulatory and compliance clauses"
+  - from: bss:capability/contract-obligation-advice
+    to: bss:role/contract-counsel
+    type: owned_by
+  - from: bss:role/vendor-relationship-advisor
+    to: bss:capability/contract-obligation-advice
+    type: relates_to
+    props:
+      role: "Vendor contract questions routed to contract support"
+  - from: bss:capability/contract-ending-and-transfer-support
+    to: bss:role/contract-counsel
+    type: owned_by
+  - from: bss:role/ip-recorder
+    to: bss:capability/contract-ending-and-transfer-support
+    type: relates_to
+    props:
+      role: "IP assignments a sale or spin-off needs"
+  - from: bss:role/delegated-contract-signatory
+    to: bss:capability/contract-ending-and-transfer-support
+    type: relates_to
+    props:
+      role: "Signature or referral of the notices, terminations and assignments"
+  - from: bss:capability/off-boarding-process-development
+    to: bss:role/contract-counsel
+    type: owned_by
+  - from: bss:role/regulatory-advisor
+    to: bss:capability/off-boarding-process-development
+    type: relates_to
+    props:
+      role: "Legal constraints on the ending of a subscription"
+  - from: bss:capability/legal-constraint-explanation
+    to: bss:role/regulatory-advisor
+    type: owned_by
+  - from: bss:capability/compliant-path-design
+    to: bss:role/regulatory-advisor
+    type: owned_by
+  - from: bss:role/contract-counsel
+    to: bss:capability/compliant-path-design
+    type: relates_to
+    props:
+      role: "Contract terms that make the compliant path work"
+  - from: bss:capability/legal-obligation-tracking
+    to: bss:role/regulatory-advisor
+    type: owned_by
+  - from: bss:role/contract-counsel
+    to: bss:capability/legal-obligation-tracking
+    type: relates_to
+    props:
+      role: "Obligations arising from signed contracts"
+  - from: bss:capability/outside-counsel-engagement
+    to: bss:role/regulatory-advisor
+    type: owned_by
+  - from: bss:role/contract-counsel
+    to: bss:capability/outside-counsel-engagement
+    type: relates_to
+    props:
+      role: "Specialist drafting from the same law firms"
+  - from: bss:role/ip-recorder
+    to: bss:capability/outside-counsel-engagement
+    type: relates_to
+    props:
+      role: "Specialist IP advice and filings"
+  - from: bss:capability/dispute-case-support
+    to: bss:role/regulatory-advisor
+    type: owned_by
+  - from: bss:role/contract-counsel
+    to: bss:capability/dispute-case-support
+    type: relates_to
+    props:
+      role: "Contract and negotiation history for the case"
+  - from: bss:role/legal-hold-requester
+    to: bss:capability/dispute-case-support
+    type: relates_to
+    props:
+      role: "Preservation of the records the case needs"
+  - from: bss:capability/legal-hold-requests
+    to: bss:role/legal-hold-requester
+    type: owned_by
+  - from: bss:role/contract-counsel
+    to: bss:capability/legal-hold-requests
+    type: relates_to
+    props:
+      role: "Scope of records from contract matters"
+  - from: bss:role/regulatory-advisor
+    to: bss:capability/legal-hold-requests
+    type: relates_to
+    props:
+      role: "Scope of records from regulatory matters"
+  - from: bss:capability/legal-awareness-training
+    to: bss:role/regulatory-advisor
+    type: owned_by
+  - from: bss:role/contract-counsel
+    to: bss:capability/legal-awareness-training
+    type: relates_to
+    props:
+      role: "Recurring contract topics for the training"
+  - from: bss:role/ip-recorder
+    to: bss:capability/legal-awareness-training
+    type: relates_to
+    props:
+      role: "Recurring IP and licence topics for the training"
+  - from: bss:capability/trade-compliance-advice
+    to: bss:role/regulatory-advisor
+    type: owned_by
+  - from: bss:role/contract-counsel
+    to: bss:capability/trade-compliance-advice
+    type: relates_to
+    props:
+      role: "Trade-compliance terms in contracts"
+  - from: bss:capability/ip-recording
+    to: bss:role/ip-recorder
+    type: owned_by
+  - from: bss:capability/ip-assignment-preparation
+    to: bss:role/ip-recorder
+    type: owned_by
+  - from: bss:role/contract-counsel
+    to: bss:capability/ip-assignment-preparation
+    type: relates_to
+    props:
+      role: "IP clauses that decide ownership"
+  - from: bss:capability/ip-registration-preparation
+    to: bss:role/ip-recorder
+    type: owned_by
+  - from: bss:capability/open-source-licence-advice
+    to: bss:role/ip-recorder
+    type: owned_by
+  - from: bss:role/contract-counsel
+    to: bss:capability/open-source-licence-advice
+    type: relates_to
+    props:
+      role: "Reading of the licence terms as contract terms"
+  - from: bss:capability/licence-clearance-recording
+    to: bss:role/ip-recorder
+    type: owned_by
+  - from: bss:capability/marketing-method-library
+    to: bss:role/marketing-methods-steward
+    type: owned_by
+  - from: bss:role/marketing-analytics-trainer
+    to: bss:capability/marketing-method-library
+    type: relates_to
+    props:
+      role: "Feedback from training sessions on how usable the methods are"
+  - from: bss:capability/marketing-template-provision
+    to: bss:role/marketing-methods-steward
+    type: owned_by
+  - from: bss:role/marketing-analytics-trainer
+    to: bss:capability/marketing-template-provision
+    type: relates_to
+    props:
+      role: "Use of the templates as training material and report of adaptation difficulties"
+  - from: bss:capability/marketing-training-delivery
+    to: bss:role/marketing-analytics-trainer
+    type: owned_by
+  - from: bss:role/marketing-methods-steward
+    to: bss:capability/marketing-training-delivery
+    type: relates_to
+    props:
+      role: "Content of the marketing methods and templates taught in the training"
+  - from: bss:capability/marketing-compliance-guidance
+    to: bss:role/marketing-methods-steward
+    type: owned_by
+  - from: bss:role/marketing-analytics-trainer
+    to: bss:capability/marketing-compliance-guidance
+    type: relates_to
+    props:
+      role: "Coverage of the advertising and consent constraints in marketing training"
+  - from: bss:capability/market-and-competitor-research-methods
+    to: bss:role/marketing-methods-steward
+    type: owned_by
+  - from: bss:role/analytics-methods-steward
+    to: bss:capability/market-and-competitor-research-methods
+    type: relates_to
+    props:
+      role: "Analysis methods for the market and customer data the research produces"
+  - from: bss:capability/analytics-method-library
+    to: bss:role/analytics-methods-steward
+    type: owned_by
+  - from: bss:role/marketing-analytics-trainer
+    to: bss:capability/analytics-method-library
+    type: relates_to
+    props:
+      role: "Feedback from training sessions on how usable the methods are"
+  - from: bss:capability/reporting-standards-definition
+    to: bss:role/analytics-methods-steward
+    type: owned_by
+  - from: bss:role/marketing-analytics-trainer
+    to: bss:capability/reporting-standards-definition
+    type: relates_to
+    props:
+      role: "Teaching of the reporting standards and common metric definitions"
+  - from: bss:capability/analytics-training-delivery
+    to: bss:role/marketing-analytics-trainer
+    type: owned_by
+  - from: bss:role/analytics-methods-steward
+    to: bss:capability/analytics-training-delivery
+    type: relates_to
+    props:
+      role: "Content of the analytics methods and reporting standards taught in the training"
+  - from: bss:capability/analytics-data-use-guidance
+    to: bss:role/analytics-methods-steward
+    type: owned_by
+  - from: bss:role/marketing-analytics-trainer
+    to: bss:capability/analytics-data-use-guidance
+    type: relates_to
+    props:
+      role: "Coverage of data-use guidance in analytics training"
+  - from: bss:capability/goal-and-measure-setting-methods
+    to: bss:role/analytics-methods-steward
+    type: owned_by
+  - from: bss:role/marketing-methods-steward
+    to: bss:capability/goal-and-measure-setting-methods
+    type: relates_to
+    props:
+      role: "Fit of the method with marketing goals and measures"
+  - from: bss:role/marketing-analytics-trainer
+    to: bss:capability/goal-and-measure-setting-methods
+    type: relates_to
+    props:
+      role: "Training in the use of the goal and measure-setting method"
+  - from: bss:capability/hiring-and-interviewing-training
+    to: bss:role/people-practice-trainer
+    type: owned_by
+  - from: bss:role/candidate-screener
+    to: bss:capability/hiring-and-interviewing-training
+    type: relates_to
+    props:
+      role: "Screening guides built on the same hiring practices"
+  - from: bss:capability/onboarding-and-feedback-materials
+    to: bss:role/people-practice-trainer
+    type: owned_by
+  - from: bss:capability/role-and-pay-framework-alignment
+    to: bss:role/people-practice-trainer
+    type: owned_by
+  - from: bss:capability/external-training-programme-sourcing
+    to: bss:role/people-practice-trainer
+    type: owned_by
+  - from: bss:capability/preliminary-candidate-screening
+    to: bss:role/candidate-screener
+    type: owned_by
+  - from: bss:role/recruiting-partner-liaison
+    to: bss:capability/preliminary-candidate-screening
+    type: relates_to
+    props:
+      role: "Hand-off of partner-sourced candidates into screening"
+  - from: bss:capability/screening-criteria-definition
+    to: bss:role/candidate-screener
+    type: owned_by
+  - from: bss:role/people-practice-trainer
+    to: bss:capability/screening-criteria-definition
+    type: relates_to
+    props:
+      role: "Screening guides and interviewing practice as the basis for the criteria"
+  - from: bss:capability/application-intake
+    to: bss:role/candidate-screener
+    type: owned_by
+  - from: bss:role/recruiting-partner-liaison
+    to: bss:capability/application-intake
+    type: relates_to
+    props:
+      role: "Shortlists received from engaged recruiting partners"
+  - from: bss:capability/screened-shortlist-handover
+    to: bss:role/candidate-screener
+    type: owned_by
+  - from: bss:capability/applicant-record-keeping
+    to: bss:role/candidate-screener
+    type: owned_by
+  - from: bss:role/recruiting-partner-liaison
+    to: bss:capability/applicant-record-keeping
+    type: relates_to
+    props:
+      role: "Record of partner-sourced applications and their origin"
+  - from: bss:capability/non-hire-record-disposal
+    to: bss:role/candidate-screener
+    type: owned_by
+  - from: bss:capability/recruiting-partner-search
+    to: bss:role/recruiting-partner-liaison
+    type: owned_by
+  - from: bss:capability/recruiting-partner-engagement-support
+    to: bss:role/recruiting-partner-liaison
+    type: owned_by
+  - from: bss:capability/recruiting-partner-performance-review
+    to: bss:role/recruiting-partner-liaison
+    type: owned_by
+  - from: bss:role/candidate-screener
+    to: bss:capability/recruiting-partner-performance-review
+    type: relates_to
+    props:
+      role: "Screening outcomes of partner-sourced candidates as performance evidence"
+  - from: bss:capability/sourcing-options-advice
+    to: bss:role/sourcing-advisor
+    type: owned_by
+  - from: bss:role/vendor-relationship-advisor
+    to: bss:capability/sourcing-options-advice
+    type: relates_to
+    props:
+      role: "Pointers to vendors already in use and to the Management Team's corporate vendors"
+  - from: bss:role/procurement-guidance-curator
+    to: bss:capability/sourcing-options-advice
+    type: relates_to
+    props:
+      role: "Self-service guide to the open sourcing routes"
+  - from: bss:capability/quote-comparison
+    to: bss:role/sourcing-advisor
+    type: owned_by
+  - from: bss:role/procurement-guidance-curator
+    to: bss:capability/quote-comparison
+    type: relates_to
+    props:
+      role: "Upkeep of the quote-comparison template"
+  - from: bss:capability/budget-and-limit-guidance
+    to: bss:role/sourcing-advisor
+    type: owned_by
+  - from: bss:role/procurement-guidance-curator
+    to: bss:capability/budget-and-limit-guidance
+    type: relates_to
+    props:
+      role: "Plain-language guide to buying within the published outside-buying limits"
+  - from: bss:capability/purchase-requirements-definition
+    to: bss:role/sourcing-advisor
+    type: owned_by
+  - from: bss:role/vendor-security-liaison
+    to: bss:capability/purchase-requirements-definition
+    type: relates_to
+    props:
+      role: "Vendor security requirements for inclusion in the request"
+  - from: bss:role/procurement-guidance-curator
+    to: bss:capability/purchase-requirements-definition
+    type: relates_to
+    props:
+      role: "Request and requirements templates for self-service use"
+  - from: bss:capability/vendor-selection-guidance
+    to: bss:role/vendor-relationship-advisor
+    type: owned_by
+  - from: bss:role/sourcing-advisor
+    to: bss:capability/vendor-selection-guidance
+    type: relates_to
+    props:
+      role: "Hand-over of the shortlisted vendors and compared quotes"
+  - from: bss:role/vendor-security-liaison
+    to: bss:capability/vendor-selection-guidance
+    type: relates_to
+    props:
+      role: "Security criteria in the selection checklist"
+  - from: bss:role/procurement-guidance-curator
+    to: bss:capability/vendor-selection-guidance
+    type: relates_to
+    props:
+      role: "Upkeep of the vendor selection checklist"
+  - from: bss:capability/vendor-performance-review-guidance
+    to: bss:role/vendor-relationship-advisor
+    type: owned_by
+  - from: bss:role/procurement-guidance-curator
+    to: bss:capability/vendor-performance-review-guidance
+    type: relates_to
+    props:
+      role: "Vendor review template for the team's own use"
+  - from: bss:capability/renewal-and-exit-advice
+    to: bss:role/vendor-relationship-advisor
+    type: owned_by
+  - from: bss:role/sourcing-advisor
+    to: bss:capability/renewal-and-exit-advice
+    type: relates_to
+    props:
+      role: "Comparison with alternative sources at renewal"
+  - from: bss:role/vendor-security-liaison
+    to: bss:capability/renewal-and-exit-advice
+    type: relates_to
+    props:
+      role: "Re-check of the vendor against current security requirements before renewal"
+  - from: bss:capability/vendor-security-requirements-guidance
+    to: bss:role/vendor-security-liaison
+    type: owned_by
+  - from: bss:role/vendor-relationship-advisor
+    to: bss:capability/vendor-security-requirements-guidance
+    type: relates_to
+    props:
+      role: "Placement of the security check in vendor selection and renewal"
+  - from: bss:role/procurement-guidance-curator
+    to: bss:capability/vendor-security-requirements-guidance
+    type: relates_to
+    props:
+      role: "Vendor security checklist for self-service use"
+  - from: bss:capability/vendor-dependency-advice
+    to: bss:role/vendor-relationship-advisor
+    type: owned_by
+  - from: bss:role/sourcing-advisor
+    to: bss:capability/vendor-dependency-advice
+    type: relates_to
+    props:
+      role: "Identification of fallback sources"
+  - from: bss:role/vendor-security-liaison
+    to: bss:capability/vendor-dependency-advice
+    type: relates_to
+    props:
+      role: "Data-return and exit expectations from the security and privacy policies"
+  - from: bss:capability/service-catalog-publication
+    to: bss:role/service-catalog-owner
+    type: owned_by
+  - from: bss:role/service-request-coordinator
+    to: bss:capability/service-catalog-publication
+    type: relates_to
+    props:
+      role: "Request routes for each listed service"
+  - from: bss:role/service-demand-analyst
+    to: bss:capability/service-catalog-publication
+    type: relates_to
+    props:
+      role: "Usage evidence on which services teams find and use"
+  - from: bss:capability/service-request-intake
+    to: bss:role/service-request-coordinator
+    type: owned_by
+  - from: bss:role/service-catalog-owner
+    to: bss:capability/service-request-intake
+    type: relates_to
+    props:
+      role: "Upkeep of the published request routes"
+  - from: bss:capability/service-level-definition
+    to: bss:role/service-catalog-owner
+    type: owned_by
+  - from: bss:role/service-demand-analyst
+    to: bss:capability/service-level-definition
+    type: relates_to
+    props:
+      role: "Service level performance and demand evidence for the review of service levels"
+  - from: bss:capability/delegated-limits-publication
+    to: bss:role/service-catalog-owner
+    type: owned_by
+  - from: bss:capability/service-usage-recording
+    to: bss:role/service-request-coordinator
+    type: owned_by
+  - from: bss:role/service-demand-analyst
+    to: bss:capability/service-usage-recording
+    type: relates_to
+    props:
+      role: "Shape of the usage record needed for reporting and planning"
+  - from: bss:capability/team-usage-reporting
+    to: bss:role/service-demand-analyst
+    type: owned_by
+  - from: bss:role/service-request-coordinator
+    to: bss:capability/team-usage-reporting
+    type: relates_to
+    props:
+      role: "Supply of the recorded requests behind each report"
+  - from: bss:capability/demand-and-capacity-planning
+    to: bss:role/service-demand-analyst
+    type: owned_by
+  - from: bss:role/service-catalog-owner
+    to: bss:capability/demand-and-capacity-planning
+    type: relates_to
+    props:
+      role: "Catalog changes arising from the demand view"
+  - from: bss:capability/service-level-performance-reporting
+    to: bss:role/service-demand-analyst
+    type: owned_by
+  - from: bss:role/service-request-coordinator
+    to: bss:capability/service-level-performance-reporting
+    type: relates_to
+    props:
+      role: "Request and response records for the measurement"
+  - from: bss:role/service-catalog-owner
+    to: bss:capability/service-level-performance-reporting
+    type: relates_to
+    props:
+      role: "Published service levels as the measurement baseline"
+  - from: bss:capability/service-satisfaction-measurement
+    to: bss:role/service-demand-analyst
+    type: owned_by
+  - from: bss:role/service-request-coordinator
+    to: bss:capability/service-satisfaction-measurement
+    type: relates_to
+    props:
+      role: "Satisfaction prompts at the close of each request"
+  - from: bss:capability/consensus-decision-making
+    to: bss:role/bss-consensus-steward
+    type: owned_by
+  - from: bss:capability/escalation-to-management-team
+    to: bss:role/bss-consensus-steward
+    type: owned_by
+  - from: bss:capability/team-decision-log
+    to: bss:role/bss-consensus-steward
+    type: owned_by
+  - from: bss:capability/member-selection
+    to: bss:role/bss-membership-coordinator
+    type: owned_by
+  - from: bss:capability/hiring-under-corporate-procedures
+    to: bss:role/bss-membership-coordinator
+    type: owned_by
+  - from: bss:role/bss-budget-steward
+    to: bss:capability/hiring-under-corporate-procedures
+    type: relates_to
+    props:
+      role: "Confirmation of the team budget for the hire"
+  - from: bss:capability/staffing-needs-identification
+    to: bss:role/bss-membership-coordinator
+    type: owned_by
+  - from: bss:role/bss-work-coordinator
+    to: bss:capability/staffing-needs-identification
+    type: relates_to
+    props:
+      role: "View of where the team's work exceeds members' commitments"
+  - from: bss:capability/new-member-onboarding
+    to: bss:role/bss-membership-coordinator
+    type: owned_by
+  - from: bss:role/bss-tmlu-record-keeper
+    to: bss:capability/new-member-onboarding
+    type: relates_to
+    props:
+      role: "Recording of the new member's first TMLU"
+  - from: bss:capability/vacancy-definition
+    to: bss:role/bss-membership-coordinator
+    type: owned_by
+  - from: bss:role/bss-budget-steward
+    to: bss:capability/vacancy-definition
+    type: relates_to
+    props:
+      role: "Confirmation of the budget for the vacancy"
+  - from: bss:capability/resignation-receipt
+    to: bss:role/bss-membership-coordinator
+    type: owned_by
+  - from: bss:role/bss-tmlu-record-keeper
+    to: bss:capability/resignation-receipt
+    type: relates_to
+    props:
+      role: "Tracking of the reallocation of the departing member's responsibilities"
+  - from: bss:capability/responsibility-allocation
+    to: bss:role/bss-tmlu-record-keeper
+    type: owned_by
+  - from: bss:role/bss-work-coordinator
+    to: bss:capability/responsibility-allocation
+    type: relates_to
+    props:
+      role: "Matching of allocated responsibilities to the team's planned work"
+  - from: bss:capability/tmlu-negotiation
+    to: bss:role/bss-tmlu-record-keeper
+    type: owned_by
+  - from: bss:capability/tmlu-review
+    to: bss:role/bss-tmlu-record-keeper
+    type: owned_by
+  - from: bss:capability/tmlu-record-keeping
+    to: bss:role/bss-tmlu-record-keeper
+    type: owned_by
+  - from: bss:capability/member-departure-handover
+    to: bss:role/bss-tmlu-record-keeper
+    type: owned_by
+  - from: bss:role/bss-membership-coordinator
+    to: bss:capability/member-departure-handover
+    type: relates_to
+    props:
+      role: "Receipt of the resignation that starts the handover"
+  - from: bss:role/bss-work-coordinator
+    to: bss:capability/member-departure-handover
+    type: relates_to
+    props:
+      role: "Replanning of the team's work around the departure or absence"
+  - from: bss:capability/responsibility-cover-planning
+    to: bss:role/bss-tmlu-record-keeper
+    type: owned_by
+  - from: bss:role/bss-work-coordinator
+    to: bss:capability/responsibility-cover-planning
+    type: relates_to
+    props:
+      role: "View of work that depends on a single member"
+  - from: bss:capability/team-work-planning
+    to: bss:role/bss-work-coordinator
+    type: owned_by
+  - from: bss:capability/work-to-commitment-matching
+    to: bss:role/bss-work-coordinator
+    type: owned_by
+  - from: bss:role/bss-tmlu-record-keeper
+    to: bss:capability/work-to-commitment-matching
+    type: relates_to
+    props:
+      role: "Current members' commitments from the team's TMLU records"
+  - from: bss:capability/progress-tracking
+    to: bss:role/bss-work-coordinator
+    type: owned_by
+  - from: bss:capability/team-capacity-planning
+    to: bss:role/bss-work-coordinator
+    type: owned_by
+  - from: bss:role/bss-membership-coordinator
+    to: bss:capability/team-capacity-planning
+    type: relates_to
+    props:
+      role: "Staffing needs arising from capacity shortfalls"
+  - from: bss:capability/team-risk-reporting
+    to: bss:role/bss-work-coordinator
+    type: owned_by
+  - from: bss:role/bss-budget-steward
+    to: bss:capability/team-risk-reporting
+    type: relates_to
+    props:
+      role: "The team's budget risks"
+  - from: bss:capability/team-process-improvement
+    to: bss:role/bss-work-coordinator
+    type: owned_by
+  - from: bss:role/bss-consensus-steward
+    to: bss:capability/team-process-improvement
+    type: relates_to
+    props:
+      role: "Convening of the consensus decision on which process changes the team adopts"
+  - from: bss:capability/cross-team-improvement-sharing
+    to: bss:role/bss-work-coordinator
+    type: owned_by
+  - from: bss:capability/operating-budget-management
+    to: bss:role/bss-budget-steward
+    type: owned_by
+  - from: bss:capability/profit-share-allocation
+    to: bss:role/bss-budget-steward
+    type: owned_by
+  - from: bss:role/bss-consensus-steward
+    to: bss:capability/profit-share-allocation
+    type: relates_to
+    props:
+      role: "Convening of the team's consensus decision on the allocation proposal"
+  - from: bss:capability/budget-to-actuals-tracking
+    to: bss:role/bss-budget-steward
+    type: owned_by

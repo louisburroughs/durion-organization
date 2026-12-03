@@ -22,7 +22,7 @@ It is **not** a product ontology. What a product knows about its own business (f
 
 What a team decides and what is reserved outside it, and the questions still open (the limits, escalation, hiring and transfer, profit definitions, incubation and failure criteria, and the team constitution), are in the [domain map](domain-models/domain-map.md).
 
-The [knowledge graph](knowledge-graph/graph.yaml) holds these domains and subdomains as `Domain` and `Subdomain` nodes, and candidate capabilities for each subdomain as `Capability` nodes (proposed by the domain agents; not yet agreed). The [capability map](domain-models/capability-map.md) lists them in readable tables.
+The [knowledge graph](knowledge-graph/graph.yaml) holds these domains and subdomains as `Domain` and `Subdomain` nodes, and candidate capabilities for each subdomain as `Capability` nodes (proposed by the domain agents; not yet agreed). The [capability map](domain-models/capability-map.md) lists them in readable tables. The graph also holds candidate roles as `Actor` nodes, each tied to the domains it works in and to the capabilities it is accountable for or contributes to, listed in the [role map](domain-models/role-map.md); a role is a set of responsibilities, not a person or a position.
 
 ## Layout
 
