@@ -23,8 +23,6 @@ providers", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
     PD [label="Product engineering", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     DO [label="DevOps", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     RI [label="SRE", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
-    SB [label="Product-development
-sandboxes", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   subgraph cluster_GM { label="Go-to-Market"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
     MK [label="Marketing", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
@@ -87,7 +85,7 @@ ontology proposals", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   BILL -> PS [label="subscriptions, invoices", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   HOST -> DO [label="hosting, services", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   { rank=min; CUST PROS PRAC REF MCH OSP CAND BILL HOST }
-  { rank=same; PD DO RI SB MK SA PS BA SU CS FD DM KA CA CT }
+  { rank=same; PD DO RI MK SA PS BA SU CS FD DM KA CA CT }
   { rank=same; CD MB RT BU PP PU RM LI NP SC }
   subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;
     lg [shape=plain, style="", fillcolor="#ffffff", label=<<table border="0" cellpadding="6" cellspacing="0"><tr><td align="left"><font color="#2b4c78" point-size="18">━━  External interface (always through an anti-corruption layer)</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Arrow points from provider to consumer; two heads = two-way</font></td></tr></table>>];

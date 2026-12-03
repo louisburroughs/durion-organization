@@ -6,8 +6,6 @@ digraph G {
     PD [label="Product engineering", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     DO [label="DevOps", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     RI [label="SRE", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
-    SB [label="Product-development
-sandboxes", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   subgraph cluster_GM { label="Go-to-Market"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
     MK [label="Marketing", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
@@ -57,10 +55,9 @@ ontology proposals", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     SC [label="Product succession
 & continuity", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
-  SB -> PD [label="tested changes", color="#2b4c78", fontcolor="#1c2e48"];
   PD -> DO [label="releases", color="#2b4c78", fontcolor="#1c2e48"];
   DO -> RI [label="operational signals", color="#2b4c78", fontcolor="#1c2e48"];
-  RI -> PD [label="fixes", color="#2b4c78", fontcolor="#1c2e48"];
+  RI -> PD [label="fixes, sandbox environments", color="#2b4c78", fontcolor="#1c2e48"];
   MK -> SA [label="leads", color="#2b4c78", fontcolor="#1c2e48"];
   PS -> SA [label="plans & prices", color="#2b4c78", fontcolor="#1c2e48"];
   SA -> CS [label="new accounts", color="#2b4c78", fontcolor="#1c2e48"];

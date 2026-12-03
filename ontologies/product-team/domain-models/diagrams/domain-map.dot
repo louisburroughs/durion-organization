@@ -7,8 +7,6 @@ digraph G {
     PD [label="Product engineering", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     DO [label="DevOps", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     RI [label="SRE", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
-    SB [label="Product-development
-sandboxes", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   subgraph cluster_GM { label="Go-to-Market"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
     MK [label="Marketing", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
@@ -60,7 +58,6 @@ ontology proposals", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   PD -> DO [style=invis];
   DO -> RI [style=invis];
-  RI -> SB [style=invis];
   BSTN -> PD [lhead=cluster_DV, color="#2b4c78", penwidth=2, arrowhead=none];
   MK -> SA [style=invis];
   SA -> PS [style=invis];

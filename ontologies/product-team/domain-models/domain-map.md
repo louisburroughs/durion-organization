@@ -15,7 +15,7 @@ This model applies to every Product Team. It describes how a team runs, not what
 
 Autonomy has edges. The Management Team holds reserved decisions; Business Support and the Technical Team enable without gating; and a team accepts as given only approved standards, security and privacy policy, and legal and financial obligations.
 
-<a href="diagrams/domain-map.svg"><img src="diagrams/domain-map.svg" alt="Product Team domain map: 25 subdomains grouped into seven domains" width="100%"></a>
+<a href="diagrams/domain-map.svg"><img src="diagrams/domain-map.svg" alt="Product Team domain map: 24 subdomains grouped into seven domains" width="100%"></a>
 
 ## Domains and subdomains
 
@@ -26,8 +26,7 @@ Development and DevOps. The team builds, deploys and runs its product; the Techn
 | --- | --- |
 | Product engineering | Designing, coding and testing the product to the approved catalog and contracts, using the team's chosen architectures, frameworks and approved standards |
 | DevOps | Deploying and running the product in production, including its pipelines and embedded billing integration |
-| SRE | Site reliability engineering: keeping the product reliable, and handling incidents with Business Support's security operations where security is involved |
-| Product-development sandboxes | The team's own non-production environments for development and testing |
+| SRE | Site reliability engineering: keeping the product reliable, and handling incidents with Business Support's security operations where security is involved. SRE also provides the team's own product-development sandboxes, its non-production environments for development and testing. |
 
 ### Go-to-Market
 Sales and marketing. The team produces its own marketing and analysis using Business Support's methods and training.

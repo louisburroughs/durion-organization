@@ -21,16 +21,15 @@ Every interface with another Durion team here mirrors a link in that team's own 
 
 ## 1. Subdomain connections
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Product Team subdomain connections: 33 links between 25 subdomains in seven domains" width="100%"></a>
+<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Product Team subdomain connections: 32 links between 24 subdomains in seven domains" width="100%"></a>
 
 Click the diagram to open it full size.
 
 | From | To | What flows | Why |
 | --- | --- | --- | --- |
-| Product-development sandboxes | Product engineering | tested changes | Changes are tried in the team's own sandboxes first |
 | Product engineering | DevOps | releases | The team deploys what it builds |
 | DevOps | SRE | operational signals | Running the product shows how reliable it is |
-| SRE | Product engineering | fixes | Incidents become fixes |
+| SRE | Product engineering | fixes, sandbox environments | Incidents become fixes, and SRE provides the sandboxes where changes are tried first |
 | Marketing | Sales & customer contracts | leads | Marketing creates demand for sales |
 | Pricing & subscriptions | Sales & customer contracts | plans & prices | Sales sells the plans and prices the team set |
 | Sales & customer contracts | Customer success & accounts | new accounts | A sale starts a customer relationship |
