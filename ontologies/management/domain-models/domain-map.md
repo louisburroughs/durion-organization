@@ -78,7 +78,7 @@ How the Management Team runs itself. The same TMLU framework applies to every te
 | Membership & hiring | Selecting and hiring the team's own members within corporate personnel and budget procedures |
 | Responsibilities & TMLUs | Allocating responsibilities among Management Team members. The operating model proposes the TMLU for Management Team members too; that is not yet ratified. |
 | Project management | Planning and coordinating the team's own work, matching it to members' commitments and tracking progress |
-| Team budget & profit-share allocation | The Management Team's own operating budget, and allocating its share of corporate profits. Corporate retained funds belong to Capital planning. |
+| Team budget & profit-share allocation | The Management Team's own operating budget, and allocating its share of corporate profits to whatever the team decides, with the board's approval. Corporate retained funds belong to Capital planning. |
 
 ## Decisions from review
 
@@ -103,6 +103,8 @@ How the Management Team runs itself. The same TMLU framework applies to every te
 | How can team members earn more than base pay? | Through **profit sharing, team and corporate**. Base pay stays the published rate for the role. |
 | Is the Management Team included in corporate profit sharing? | **Yes.** This replaces the earlier reading that the Management Team has no profit share. Its Team Management subdomain is renamed from Team budget to **Team budget & profit-share allocation**, matching Business Support and the Technical Team. |
 | Do Product Team members share in corporate profits? | **No.** Product Team members share in their own product's profits only. |
+| What may the Management Team's profit share be used for? | **Whatever the team decides.** It is not limited to payments to members. |
+| The Management Team sets the profit rules it is paid under. Is there a check? | **Yes: the board approves.** |
 | Does the hiring and pay model change by country? | No. Durion uses the **same hiring and pay model in other countries**. |
 | Do the South Carolina rates carry over to other countries? | **No.** In another country or region, base pay is based on the market of Durion's **corporate headquarters in that country or region**. The South Carolina benchmark is for the US only. |
 
@@ -128,6 +130,7 @@ How the Management Team runs itself. The same TMLU framework applies to every te
 2. Whether Management Team members have TMLUs (proposed in the operating model, not ratified).
 3. Which Management subdomain uses Business Support's analytics methods. The context map places it in Strategy until decided.
 4. Whether there are pay adjustment bands for employees in high-wage areas of the US. To be decided once Durion has products.
+5. How the Management Team's share of corporate profits is set and who agrees it. Tabled for now.
 
 ## Connections and coupling
 

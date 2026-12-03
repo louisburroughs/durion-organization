@@ -20,7 +20,7 @@ How the Management Team runs itself. The same TMLU framework applies to every te
 | Membership & hiring | Selecting and hiring the team's own members within corporate personnel and budget procedures |
 | Responsibilities & TMLUs | Allocating responsibilities among Management Team members. The operating model proposes the TMLU for Management Team members too; that is not yet ratified. |
 | Project management | Planning and coordinating the team's own work, matching it to members' commitments and tracking progress |
-| Team budget & profit-share allocation | The Management Team's own operating budget, and allocating its share of corporate profits. Corporate retained funds belong to Capital planning. |
+| Team budget & profit-share allocation | The Management Team's own operating budget, and allocating its share of corporate profits to whatever the team decides, with the board's approval. Corporate retained funds belong to Capital planning. |
 
 ## Read before answering
 

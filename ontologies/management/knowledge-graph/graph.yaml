@@ -915,7 +915,7 @@ nodes:
   - id: mgmt:capability/profit-share-allocation
     type: Capability
     label: "Profit-share allocation"
-    description: "Allocating the Management Team's share of corporate profits."
+    description: "Allocating the Management Team's share of corporate profits to whatever the team decides, with the board's approval."
     props:
       status: candidate
       basis: map
