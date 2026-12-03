@@ -126,7 +126,7 @@ The first checks the schema, id prefixes, duplicate ids and edges to missing nod
 
 ## Known gaps
 
-- The knowledge graphs hold teams, domains, subdomains and **candidate capabilities** (653 `Capability` nodes proposed by the domain agents, `props.status: candidate`; none is agreed yet). Concepts, actors, entities and rules are not in them yet, and links between teams appear only as the capabilities' `relates_to` edges.
+- The knowledge graphs hold teams, domains, subdomains and **candidate capabilities** (665 `Capability` nodes proposed by the domain agents, `props.status: candidate`; none is agreed yet). Concepts, actors, entities and rules are not in them yet, and links between teams appear only as the capabilities' `relates_to` edges.
 - `product-team/` is generic: it describes how every Product Team runs. No product's own ontology exists yet; Workshop (for Positivity) is the expected first one, and it lives with the product, not here.
 - The knowledge catalogs are nearly empty, and the limits for pricing, outside buying and delegated signature are not yet defined.
 - Durion's locations are recorded (Delaware entity from 1 January 2027, remote US workforce, US customers and possibly Canada), but the corporate documents are not yet in the RAG or the knowledge catalog, and the US states where people and customers are located aren't listed.

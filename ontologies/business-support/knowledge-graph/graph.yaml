@@ -170,7 +170,7 @@ nodes:
   - id: bss:capability/delegated-limits-publication
     type: Capability
     label: "Delegated limits publication"
-    description: "Publishing in the service catalog the limits the Management Team sets for outside buying, delegated contract signature and team pricing."
+    description: "Publishing in the service catalog the limits the Management Team sets for outside buying, delegated contract signature and team pricing, the last of which also covers service credits and refunds."
     props:
       status: candidate
       basis: map
@@ -281,7 +281,7 @@ nodes:
   - id: bss:capability/credit-and-refund-advice
     type: Capability
     label: "Credit and refund advice"
-    description: "Advises a team on the financial effect of the service credits and refunds it is considering or has promised within its delegated limits, leaving the decision to the team."
+    description: "Advises a team on the financial effect of the service credits and refunds it is considering or has promised within the team pricing limit, leaving the decision to the team."
     props:
       status: candidate
       basis: map
@@ -376,10 +376,10 @@ nodes:
   - id: bss:capability/legal-hold-requests
     type: Capability
     label: "Legal hold requests"
-    description: "Working out which records, systems and people a hold must cover, requesting the hold from Records management and asking for it to be lifted when the matter ends."
+    description: "Working out which records, systems and people a hold must cover across everything Durion holds, requesting Legal's own holds directly from Records management and asking for them to be lifted when the matter ends."
     props:
       status: candidate
-      basis: proposal
+      basis: map
   - id: bss:capability/legal-awareness-training
     type: Capability
     label: "Legal awareness training"
@@ -839,7 +839,7 @@ nodes:
     description: "Helps a Product Team establish what customer data was lost or corrupted inside its product without a security breach, who owns it and what state it should be restored to, and helps prepare the account of actions taken that goes to the Management Team's Enterprise risk."
     props:
       status: candidate
-      basis: proposal
+      basis: map
 
   # Capabilities of Privacy & data protection
   - id: bss:capability/privacy-requirements-publication
@@ -882,7 +882,7 @@ nodes:
   - id: bss:capability/retention-schedule-management
     type: Capability
     label: "Retention schedule management"
-    description: "Sets and publishes how long each kind of company record is kept and when it is disposed of."
+    description: "Sets and publishes how long each kind of record Durion holds is kept and when it is disposed of, covering company records, customer data inside a product, workplace mail and chat, AI agent logs and the records each team keeps itself."
     props:
       status: candidate
       basis: map
@@ -896,17 +896,17 @@ nodes:
   - id: bss:capability/records-disposal
     type: Capability
     label: "Records disposal"
-    description: "Disposes of records at the end of their retention period in a controlled, evidenced way."
+    description: "Sets how records are disposed of at the end of their retention period in a controlled, evidenced way, and disposes of the records it holds itself, while whoever holds any other record carries out its disposal."
     props:
       status: candidate
       basis: proposal
   - id: bss:capability/legal-hold-handling
     type: Capability
     label: "Legal hold handling"
-    description: "Suspends disposal of records that must be preserved for a dispute, investigation or audit."
+    description: "Receives legal hold requests, sets what each hold covers across everything Durion holds, tells whoever holds the records to suspend their disposal, and lifts the hold when the matter ends."
     props:
       status: candidate
-      basis: proposal
+      basis: map
   - id: bss:capability/subscription-end-data-handling
     type: Capability
     label: "Subscription-end data handling"
@@ -1106,6 +1106,13 @@ nodes:
     props:
       status: candidate
       basis: proposal
+  - id: bss:capability/resignation-receipt
+    type: Capability
+    label: "Resignation receipt"
+    description: "Receiving a member's resignation on behalf of the team and passing it to Employment & separation."
+    props:
+      status: candidate
+      basis: map
 
   # Capabilities of Responsibilities & TMLUs
   - id: bss:capability/responsibility-allocation
@@ -1132,17 +1139,17 @@ nodes:
   - id: bss:capability/tmlu-record-keeping
     type: Capability
     label: "TMLU record keeping"
-    description: "Keeping the team's own TMLU records, outside this repository."
+    description: "Keeping the team's own TMLU records, outside this repository, and carrying out the retention rules and legal holds that apply to them."
     props:
       status: candidate
       basis: map
   - id: bss:capability/member-departure-handover
     type: Capability
     label: "Member departure handover"
-    description: "Reallocating a departing or long-absent member's responsibilities and commitments among the remaining members and handing over the work in progress."
+    description: "Reallocating a departing or long-absent member's responsibilities and commitments among the remaining members, planning cover for a long absence and handing over the work in progress."
     props:
       status: candidate
-      basis: proposal
+      basis: map
   - id: bss:capability/responsibility-cover-planning
     type: Capability
     label: "Responsibility cover planning"
@@ -1412,6 +1419,11 @@ edges:
     type: relates_to
     props:
       role: "applies the delegated signature limits"
+  - from: bss:capability/delegated-limits-publication
+    to: pt:subdomain/customer-success-accounts
+    type: relates_to
+    props:
+      role: "decides service credits and refunds within the team pricing limit"
   - from: bss:capability/service-usage-recording
     to: bss:subdomain/service-usage-demand-reporting
     type: part_of
@@ -1688,12 +1700,17 @@ edges:
     to: tech:subdomain/component-sourcing-build-or-buy
     type: relates_to
     props:
-      role: "decides build or buy for technical components and keeps the register of recommended components and who adopted them"
+      role: "decides build or buy for technical components"
   - from: bss:capability/open-source-licence-advice
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
       role: "records the components its product ships and asks for licence advice on them"
+  - from: bss:capability/open-source-licence-advice
+    to: tech:subdomain/reusable-frameworks-components
+    type: relates_to
+    props:
+      role: "keeps the one register of recommended components and packaged innovations and who adopted them"
   - from: bss:capability/individual-management-coaching
     to: bss:subdomain/team-individual-coaching
     type: part_of
@@ -2262,6 +2279,21 @@ edges:
     type: relates_to
     props:
       role: "keeps the corporation's own records under the schedule"
+  - from: bss:capability/retention-schedule-management
+    to: pt:team
+    type: relates_to
+    props:
+      role: "carries out the schedule for the customer data inside its product, its AI agent logs and the records it keeps itself"
+  - from: bss:capability/retention-schedule-management
+    to: tech:team
+    type: relates_to
+    props:
+      role: "carries out the schedule for the records it keeps itself"
+  - from: bss:capability/retention-schedule-management
+    to: mgmt:subdomain/workplace-technology-support
+    type: relates_to
+    props:
+      role: "carries out the schedule for the workplace mail and chat it runs"
   - from: bss:capability/restricted-repository-management
     to: bss:subdomain/records-management-retention
     type: part_of
@@ -2273,6 +2305,11 @@ edges:
   - from: bss:capability/records-disposal
     to: bss:subdomain/records-management-retention
     type: part_of
+  - from: bss:capability/records-disposal
+    to: pt:team
+    type: relates_to
+    props:
+      role: "disposes of the customer data inside its product and the records it keeps itself, under the schedule"
   - from: bss:capability/legal-hold-handling
     to: bss:subdomain/records-management-retention
     type: part_of
@@ -2280,17 +2317,37 @@ edges:
     to: bss:domain/legal
     type: relates_to
     props:
-      role: "requests and lifts holds"
+      role: "requests a hold directly and asks for it to be lifted"
   - from: bss:capability/legal-hold-handling
     to: mgmt:subdomain/disputes-claims
     type: relates_to
     props:
-      role: "has the records a dispute or claim needs preserved"
+      role: "requests a hold directly for the records a dispute or claim needs preserved"
   - from: bss:capability/legal-hold-handling
     to: mgmt:subdomain/compliance
     type: relates_to
     props:
-      role: "has the records a government inquiry or audit needs preserved"
+      role: "requests a hold directly for the records a government inquiry or audit needs preserved, and passes on requests from Tax & statutory filings"
+  - from: bss:capability/legal-hold-handling
+    to: mgmt:subdomain/tax-statutory-filings
+    type: relates_to
+    props:
+      role: "asks for a hold through Compliance"
+  - from: bss:capability/legal-hold-handling
+    to: pt:team
+    type: relates_to
+    props:
+      role: "carries out a hold on the customer data inside its product, its AI agent logs and the records it keeps itself"
+  - from: bss:capability/legal-hold-handling
+    to: tech:team
+    type: relates_to
+    props:
+      role: "carries out a hold on the records it keeps itself"
+  - from: bss:capability/legal-hold-handling
+    to: mgmt:subdomain/workplace-technology-support
+    type: relates_to
+    props:
+      role: "carries out a hold on the workplace mail and chat it runs"
   - from: bss:capability/security-policy-and-standards
     to: bss:subdomain/security-policy-risk
     type: part_of
@@ -2384,7 +2441,7 @@ edges:
     to: tech:subdomain/reusable-frameworks-components
     type: relates_to
     props:
-      role: "keeps the register of recommended components and who adopted them"
+      role: "keeps the one register of recommended components and packaged innovations and who adopted them"
   - from: bss:capability/access-provisioning
     to: bss:subdomain/identity-access-management
     type: part_of
@@ -2450,7 +2507,7 @@ edges:
     to: bss:subdomain/records-management-retention
     type: relates_to
     props:
-      role: "sets the retention rules the decision record follows"
+      role: "sets the retention rules and legal holds the team carries out on its decision record"
   - from: bss:capability/member-selection
     to: bss:subdomain/membership-hiring
     type: part_of
@@ -2534,7 +2591,7 @@ edges:
     to: bss:subdomain/records-management-retention
     type: relates_to
     props:
-      role: "sets the retention rules the team's TMLU records follow"
+      role: "sets the retention rules and legal holds the team carries out on its own TMLU records"
   - from: bss:capability/team-work-planning
     to: bss:subdomain/project-management
     type: part_of
@@ -2629,7 +2686,7 @@ edges:
     to: pt:subdomain/team-budget-pl
     type: relates_to
     props:
-      role: "receives the advice; carries the effect in its budget and product P&L"
+      role: "carries the effect of the credit or refund in its budget and product P&L"
   - from: bss:capability/credit-and-refund-advice
     to: mgmt:subdomain/revenue-collection-billing-operations
     type: relates_to
@@ -2640,6 +2697,16 @@ edges:
     type: relates_to
     props:
       role: "shows the effect on product results and profit participation"
+  - from: bss:capability/credit-and-refund-advice
+    to: pt:subdomain/customer-success-accounts
+    type: relates_to
+    props:
+      role: "receives the advice; decides the service credit or refund"
+  - from: bss:capability/credit-and-refund-advice
+    to: bss:subdomain/service-catalog-service-levels
+    type: relates_to
+    props:
+      role: "publishes the team pricing limit that credits and refunds fall under"
   - from: bss:capability/contract-obligation-advice
     to: bss:subdomain/contract-support
     type: part_of
@@ -2647,12 +2714,12 @@ edges:
     to: pt:subdomain/sales-customer-contracts
     type: relates_to
     props:
-      role: "owns the register of signed customer contracts and asks what they require"
+      role: "owns the register of signed customer contracts, which records the service levels promised, and asks what they require"
   - from: bss:capability/contract-obligation-advice
     to: pt:subdomain/customer-success-accounts
     type: relates_to
     props:
-      role: "handles the customer's claim for a credit or refund"
+      role: "decides the service credit or refund within the team pricing limit and asks what the contract requires"
   - from: bss:capability/contract-obligation-advice
     to: mgmt:subdomain/revenue-collection-billing-operations
     type: relates_to
@@ -2693,22 +2760,17 @@ edges:
     to: bss:subdomain/records-management-retention
     type: relates_to
     props:
-      role: "suspends and resumes disposal on Legal's request"
+      role: "receives the hold request, suspends and resumes disposal, and sets the hold rules that whoever holds the record carries out"
   - from: bss:capability/legal-hold-requests
     to: mgmt:subdomain/compliance
     type: relates_to
     props:
-      role: "raises the need for a hold from an inspection or audit"
-  - from: bss:capability/legal-hold-requests
-    to: mgmt:subdomain/tax-statutory-filings
-    type: relates_to
-    props:
-      role: "raises the need for a hold from a tax assessment"
+      role: "requests its own holds directly from Records management, including those Tax & statutory filings needs; not routed through Legal"
   - from: bss:capability/legal-hold-requests
     to: mgmt:subdomain/disputes-claims
     type: relates_to
     props:
-      role: "raises the need for a hold from a lawsuit or claim"
+      role: "requests its own holds for a lawsuit or claim directly from Records management; not routed through Legal"
   - from: bss:capability/legal-awareness-training
     to: bss:subdomain/regulatory-compliance-advisory
     type: part_of
@@ -2731,15 +2793,10 @@ edges:
     props:
       role: "records the components its product ships and asks for licence advice"
   - from: bss:capability/licence-clearance-recording
-    to: tech:subdomain/component-sourcing-build-or-buy
-    type: relates_to
-    props:
-      role: "keeps the register of recommended components and who adopted them"
-  - from: bss:capability/licence-clearance-recording
     to: tech:subdomain/reusable-frameworks-components
     type: relates_to
     props:
-      role: "asks for licence advice on shared components"
+      role: "keeps the one register of recommended components and who adopted them, and asks for licence advice on shared components"
   - from: bss:capability/complaint-route-signposting
     to: bss:subdomain/team-individual-coaching
     type: part_of
@@ -3025,6 +3082,16 @@ edges:
     type: relates_to
     props:
       role: "revokes or transfers the member's access"
+  - from: bss:capability/member-departure-handover
+    to: mgmt:subdomain/payroll-benefits
+    type: relates_to
+    props:
+      role: "administers the leave in a member's long absence"
+  - from: bss:capability/member-departure-handover
+    to: bss:subdomain/membership-hiring
+    type: relates_to
+    props:
+      role: "receives the resignation that starts a departure handover"
   - from: bss:capability/responsibility-cover-planning
     to: bss:subdomain/responsibilities-tmlus
     type: part_of
@@ -3119,7 +3186,7 @@ edges:
     to: bss:subdomain/privacy-data-protection
     type: relates_to
     props:
-      role: "checks whether the loss of personal data triggers a notification duty"
+      role: "joins the work when personal data is involved, including checking whether the loss triggers a notification duty"
   - from: bss:capability/data-loss-recovery-support
     to: pt:subdomain/customer-support
     type: relates_to
@@ -3283,3 +3350,16 @@ edges:
     type: relates_to
     props:
       role: "publishes the walks so teams know how to join or ask for one"
+  - from: bss:capability/resignation-receipt
+    to: bss:subdomain/membership-hiring
+    type: part_of
+  - from: bss:capability/resignation-receipt
+    to: mgmt:subdomain/employment-separation
+    type: relates_to
+    props:
+      role: "receives the resignation from the team and handles the employment side"
+  - from: bss:capability/resignation-receipt
+    to: bss:subdomain/responsibilities-tmlus
+    type: relates_to
+    props:
+      role: "reallocates the departing member's responsibilities"

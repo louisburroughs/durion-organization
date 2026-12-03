@@ -229,8 +229,8 @@ nodes:
       basis: proposal
   - id: tech:capability/innovation-adoption-register
     type: Capability
-    label: "Innovation adoption register"
-    description: "Keeping a record of which packaged innovations the Technical Team has recommended and which teams adopted them."
+    label: "Innovation adoption reporting"
+    description: "Passing each packaged innovation the Technical Team has recommended, and the teams that adopted it, to the one register kept in Reusable frameworks & components."
     props:
       status: candidate
       basis: proposal
@@ -281,10 +281,10 @@ nodes:
   - id: tech:capability/cross-team-migration-method
     type: Capability
     label: "Cross-team migration method"
-    description: "Supplying the method and tooling for a change that every Product Team must make to its product by a fixed date, such as moving off a shared technology or provider."
+    description: "Supplying the method for a change that every team must make by a fixed date, such as moving off a shared technology or provider."
     props:
       status: candidate
-      basis: proposal
+      basis: map
 
   # Capabilities of Tools-development sandboxes
   - id: tech:capability/sandbox-provisioning
@@ -385,7 +385,7 @@ nodes:
   - id: tech:capability/model-adoption-record
     type: Capability
     label: "Model adoption record"
-    description: "Keeps the record of which teams have adopted each registered model and in which version."
+    description: "Keeps the record of which teams have adopted each registered model and in which version, as a record of the registry that stays separate from the Technical Team's one register of recommended components and packaged innovations."
     props:
       status: candidate
       basis: proposal
@@ -486,6 +486,13 @@ nodes:
     props:
       status: candidate
       basis: proposal
+  - id: tech:capability/rule-correctness-review-method
+    type: Capability
+    label: "Rule correctness review method"
+    description: "Provides the method a catalog steward uses to check that an ontology rule is right, not only consistent with the rest of the ontology."
+    props:
+      status: candidate
+      basis: map
 
   # Capabilities of Domain agent methods
   - id: tech:capability/agent-led-domain-research
@@ -625,6 +632,13 @@ nodes:
     props:
       status: candidate
       basis: map
+  - id: tech:capability/model-provider-watch
+    type: Capability
+    label: "Model provider watch"
+    description: "Watches AI model providers for model changes and end of support, and tells the teams when a model they depend on changes or is ending."
+    props:
+      status: candidate
+      basis: map
 
   # Capabilities of Reference architectures & patterns
   - id: tech:capability/reference-architecture-publication
@@ -690,7 +704,7 @@ nodes:
   - id: tech:capability/standards-proposal-drafting
     type: Capability
     label: "Standards proposal drafting"
-    description: "Drafting architectural and coding standards, and revisions to approved ones, and submitting them for approval; only approved standards bind teams."
+    description: "Drafting architectural and coding standards, revisions to approved ones and proposals to retire one, which any team may ask for, and submitting them for approval; only approved standards bind teams."
     props:
       status: candidate
       basis: map
@@ -729,6 +743,13 @@ nodes:
     props:
       status: candidate
       basis: map
+  - id: tech:capability/standards-exception-advice
+    type: Capability
+    label: "Standards exception advice"
+    description: "Advising the Management Team's Standards subdomain on the technical effect of a team's request for an exception to an approved standard, before Standards decides it."
+    props:
+      status: candidate
+      basis: map
 
   # Capabilities of Reusable frameworks & components
   - id: tech:capability/component-maintenance-and-release
@@ -762,7 +783,7 @@ nodes:
   - id: tech:capability/recommendation-and-adoption-register
     type: Capability
     label: "Recommendation and adoption register"
-    description: "Keeping a register of the components, frameworks and other technology the Technical Team has recommended and of which teams adopted each one."
+    description: "Keeping the Technical Team's one register of what it has recommended, covering components, frameworks and packaged innovations, and of which teams adopted each one."
     props:
       status: candidate
       basis: map
@@ -894,10 +915,10 @@ nodes:
   - id: tech:capability/mandatory-change-tooling
     type: Capability
     label: "Mandatory change tooling"
-    description: "Supply the method and pipeline tooling with which each Product Team makes a declared mandatory cross-team change in its own product and shows that it is done."
+    description: "Supply the pipeline tooling with which each Product Team makes a declared mandatory cross-team change in its own product by its fixed date and shows that it is done."
     props:
       status: candidate
-      basis: proposal
+      basis: map
 
   # Capabilities of Reliability & observability practices
   - id: tech:capability/reliability-practice-guidance
@@ -1109,7 +1130,7 @@ nodes:
   - id: tech:capability/team-decision-record-keeping
     type: Capability
     label: "Team decision record keeping"
-    description: "Recording the team's collective decisions so members can find and revisit them."
+    description: "Recording the team's collective decisions so members can find and revisit them, and carrying out the retention schedule and any legal hold on those records."
     props:
       status: candidate
       basis: proposal
@@ -1153,10 +1174,10 @@ nodes:
   - id: tech:capability/membership-change-handling
     type: Capability
     label: "Membership change handling"
-    description: "Adjusting the team's membership when a member is selected by another team or leaves."
+    description: "Receiving a member's resignation and passing it to Employment & separation, and adjusting the team's membership when a member leaves or is selected by another team."
     props:
       status: candidate
-      basis: proposal
+      basis: map
 
   # Capabilities of Responsibilities & TMLUs
   - id: tech:capability/responsibility-allocation
@@ -1176,7 +1197,7 @@ nodes:
   - id: tech:capability/tmlu-record-keeping
     type: Capability
     label: "TMLU record keeping"
-    description: "Keeping the team's own TMLU records current and accessible to the team."
+    description: "Keeping the team's own TMLU records current and accessible to the team, and carrying out the retention schedule and any legal hold on them."
     props:
       status: candidate
       basis: map
@@ -1190,7 +1211,7 @@ nodes:
   - id: tech:capability/responsibility-cover-planning
     type: Capability
     label: "Responsibility cover planning"
-    description: "Identifying responsibilities, knowledge and tool or sandbox access held by a single Technical Team member and arranging a second member able to cover each."
+    description: "Identifying responsibilities, knowledge and tool or sandbox access held by a single Technical Team member and arranging a second member able to cover each, and reallocating a member's responsibilities and planning cover during a long absence."
     props:
       status: candidate
       basis: map
@@ -1628,6 +1649,11 @@ edges:
     type: relates_to
     props:
       role: "sets privacy policy the safeguards apply"
+  - from: tech:capability/practitioner-research-safeguards
+    to: bss:subdomain/records-management-retention
+    type: relates_to
+    props:
+      role: "sets the retention and legal-hold rules that whoever holds the research records carries out"
   - from: tech:capability/research-method-piloting
     to: tech:subdomain/practitioner-research-methods
     type: part_of
@@ -1857,7 +1883,7 @@ edges:
     to: mgmt:subdomain/standards
     type: relates_to
     props:
-      role: "approves or declines the proposed standards"
+      role: "approves or declines the proposed standards, revisions and retirements"
   - from: tech:capability/standards-proposal-drafting
     to: tech:subdomain/reference-architectures-patterns
     type: relates_to
@@ -2091,6 +2117,11 @@ edges:
     type: relates_to
     props:
       role: "owns security incident response"
+  - from: tech:capability/incident-practice-guidance
+    to: bss:subdomain/data-governance-stewardship
+    type: relates_to
+    props:
+      role: "leads Business Support's help when customer data is lost or corrupted without a security breach"
   - from: tech:capability/api-documentation-standards
     to: tech:subdomain/api-documentation-contract-tooling
     type: part_of
@@ -2262,7 +2293,7 @@ edges:
     to: bss:subdomain/records-management-retention
     type: relates_to
     props:
-      role: "sets the retention rules the records follow"
+      role: "sets the retention and legal-hold rules the team carries out on the records it keeps"
   - from: tech:capability/member-selection
     to: tech:subdomain/membership-hiring
     type: part_of
@@ -2314,7 +2345,7 @@ edges:
     to: mgmt:subdomain/employment-separation
     type: relates_to
     props:
-      role: "handles employment and separation"
+      role: "receives the resignation from the team and handles the employment side"
   - from: tech:capability/responsibility-allocation
     to: tech:subdomain/responsibilities-tmlus
     type: part_of
@@ -2343,7 +2374,7 @@ edges:
     to: bss:subdomain/records-management-retention
     type: relates_to
     props:
-      role: "sets the retention rules the records follow"
+      role: "sets the retention and legal-hold rules the team carries out on the records it keeps"
   - from: tech:capability/tmlu-review
     to: tech:subdomain/responsibilities-tmlus
     type: part_of
@@ -2360,6 +2391,16 @@ edges:
     type: relates_to
     props:
       role: "declares the change mandatory and sets the date the team plans its method and tooling work to"
+  - from: tech:capability/team-work-planning
+    to: tech:subdomain/technology-portability-migration-methods
+    type: relates_to
+    props:
+      role: "supplies the method for a mandatory cross-team change, whose work is planned here"
+  - from: tech:capability/team-work-planning
+    to: tech:subdomain/ci-cd-practices-pipeline-tooling
+    type: relates_to
+    props:
+      role: "supplies the tooling for a mandatory cross-team change, whose work is planned here"
   - from: tech:capability/commitment-matching
     to: tech:subdomain/project-management
     type: part_of
@@ -2428,17 +2469,12 @@ edges:
     to: tech:subdomain/reusable-frameworks-components
     type: relates_to
     props:
-      role: "records adoption of the components it maintains"
-  - from: tech:capability/innovation-adoption-register
-    to: tech:subdomain/component-sourcing-build-or-buy
-    type: relates_to
-    props:
-      role: "records the components and vendors it recommended"
+      role: "keeps the one register of what the Technical Team recommended and who adopted it"
   - from: tech:capability/innovation-adoption-register
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
-      role: "adopts recommendations and records what its own product ships"
+      role: "adopts packaged innovations and confirms what it adopted"
   - from: tech:capability/adopter-fault-notification
     to: tech:subdomain/packaging-dissemination
     type: part_of
@@ -2451,7 +2487,7 @@ edges:
     to: tech:subdomain/reusable-frameworks-components
     type: relates_to
     props:
-      role: "releases the corrected component"
+      role: "keeps the one register that shows which teams adopted the innovation; releases the corrected component"
   - from: tech:capability/adopter-fault-notification
     to: pt:subdomain/product-engineering
     type: relates_to
@@ -2493,6 +2529,11 @@ edges:
     type: relates_to
     props:
       role: "selects the replacement vendor or component"
+  - from: tech:capability/cross-team-migration-method
+    to: tech:subdomain/ci-cd-practices-pipeline-tooling
+    type: relates_to
+    props:
+      role: "supplies the tooling for the mandatory change"
   - from: tech:capability/ontology-practice-assessment
     to: tech:subdomain/ontology-engineering-methods
     type: part_of
@@ -2519,6 +2560,11 @@ edges:
     type: relates_to
     props:
       role: "aligns how agents pick up a corrected rule"
+  - from: tech:capability/ontology-rule-correction-method
+    to: tech:subdomain/ontology-quality-validation-tooling
+    type: relates_to
+    props:
+      role: "supplies the method for checking that a rule is right, which finds the rules to correct"
   - from: tech:capability/model-adoption-record
     to: tech:subdomain/shared-semantic-model-registry
     type: part_of
@@ -2532,6 +2578,11 @@ edges:
     type: relates_to
     props:
       role: "packages the shared models whose adoption is recorded"
+  - from: tech:capability/model-adoption-record
+    to: tech:subdomain/reusable-frameworks-components
+    type: relates_to
+    props:
+      role: "keeps the one register of recommended components and packaged innovations, from which the shared-model record stays separate"
   - from: tech:capability/shared-model-fault-notification
     to: tech:subdomain/shared-semantic-model-registry
     type: part_of
@@ -2624,7 +2675,7 @@ edges:
     to: bss:subdomain/records-management-retention
     type: relates_to
     props:
-      role: "sets the retention requirements the trail must allow for"
+      role: "sets the retention and legal-hold rules, which reach AI agent logs, that the trail must allow for"
   - from: tech:capability/agent-action-trail-tooling
     to: pt:subdomain/sre
     type: relates_to
@@ -2643,6 +2694,11 @@ edges:
     type: relates_to
     props:
       role: "receives the warning and applies the correction in its product"
+  - from: tech:capability/agent-tooling-fault-notification
+    to: tech:subdomain/reusable-frameworks-components
+    type: relates_to
+    props:
+      role: "keeps the one register of what the Technical Team recommended and who adopted it, which shows whom to warn"
   - from: tech:capability/ai-agent-standards-proposal
     to: tech:subdomain/technical-standards
     type: part_of
@@ -2706,12 +2762,22 @@ edges:
     to: tech:subdomain/packaging-dissemination
     type: relates_to
     props:
-      role: "supplies adoptions of packaged innovations"
+      role: "supplies the packaged innovations it recommended and their adoptions to the one register"
   - from: tech:capability/recommendation-and-adoption-register
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
       role: "records the components its own product ships and confirms what it adopted"
+  - from: tech:capability/recommendation-and-adoption-register
+    to: tech:subdomain/shared-semantic-model-registry
+    type: relates_to
+    props:
+      role: "keeps shared semantic models as a separate record, governed by the team that built each model"
+  - from: tech:capability/recommendation-and-adoption-register
+    to: bss:subdomain/records-management-retention
+    type: relates_to
+    props:
+      role: "sets the retention and legal-hold rules the register follows"
   - from: tech:capability/component-advisory-and-withdrawal
     to: tech:subdomain/reusable-frameworks-components
     type: part_of
@@ -2773,7 +2839,7 @@ edges:
     to: bss:subdomain/records-management-retention
     type: relates_to
     props:
-      role: "sets how long the record is kept"
+      role: "sets the retention and legal-hold rules the record follows"
   - from: tech:capability/component-inventory-tooling
     to: tech:subdomain/ci-cd-practices-pipeline-tooling
     type: part_of
@@ -2783,15 +2849,15 @@ edges:
     props:
       role: "runs the tooling in its pipeline and keeps its product's component record"
   - from: tech:capability/component-inventory-tooling
-    to: tech:subdomain/component-sourcing-build-or-buy
-    type: relates_to
-    props:
-      role: "uses the records alongside what it has recommended"
-  - from: tech:capability/component-inventory-tooling
     to: bss:subdomain/security-operations-incident-response
     type: relates_to
     props:
       role: "uses the component records to tell teams what needs fixing"
+  - from: tech:capability/component-inventory-tooling
+    to: tech:subdomain/reusable-frameworks-components
+    type: relates_to
+    props:
+      role: "keeps the one register of what the Technical Team has recommended and who adopted it, used alongside the component records"
   - from: tech:capability/dependency-watch-tooling
     to: tech:subdomain/ci-cd-practices-pipeline-tooling
     type: part_of
@@ -2835,7 +2901,7 @@ edges:
     to: tech:subdomain/technology-portability-migration-methods
     type: relates_to
     props:
-      role: "supplies migration methods where the change moves a product to another technology"
+      role: "supplies the method for the mandatory change"
   - from: tech:capability/backup-and-recovery-practice
     to: tech:subdomain/reliability-observability-practices
     type: part_of
@@ -2890,6 +2956,11 @@ edges:
     type: relates_to
     props:
       role: "operates the tooling and oversees its product's agent"
+  - from: tech:capability/agent-action-observability
+    to: bss:subdomain/records-management-retention
+    type: relates_to
+    props:
+      role: "sets the retention and legal-hold rules that the Product Team holding the agent logs carries out"
   - from: tech:capability/technical-skills-framework
     to: tech:subdomain/onboarding-capability-assessment
     type: part_of
@@ -2950,6 +3021,11 @@ edges:
     type: relates_to
     props:
       role: "receives cover gaps that need a new member"
+  - from: tech:capability/responsibility-cover-planning
+    to: mgmt:subdomain/payroll-benefits
+    type: relates_to
+    props:
+      role: "administers the absent member's leave"
   - from: tech:capability/team-risk-reporting
     to: tech:subdomain/project-management
     type: part_of
@@ -3015,3 +3091,42 @@ edges:
     type: relates_to
     props:
       role: "organizes the kaizen and gemba walks"
+  - from: tech:capability/rule-correctness-review-method
+    to: tech:subdomain/ontology-quality-validation-tooling
+    type: part_of
+  - from: tech:capability/rule-correctness-review-method
+    to: pt:subdomain/catalog-stewardship-change-control
+    type: relates_to
+    props:
+      role: "its catalog steward does the review with the method"
+  - from: tech:capability/rule-correctness-review-method
+    to: tech:subdomain/ontology-engineering-methods
+    type: relates_to
+    props:
+      role: "supplies the correction method used when the review finds a rule wrong"
+  - from: tech:capability/model-provider-watch
+    to: tech:subdomain/automation-agent-tooling
+    type: part_of
+  - from: tech:capability/model-provider-watch
+    to: pt:subdomain/product-engineering
+    type: relates_to
+    props:
+      role: "receives the notice of a model change or ending and acts on it in its own product"
+  - from: tech:capability/model-provider-watch
+    to: mgmt:subdomain/enterprise-risk
+    type: relates_to
+    props:
+      role: "receives each Product Team's report of its own agents' risk, which the provider watch does not replace"
+  - from: tech:capability/standards-exception-advice
+    to: tech:subdomain/technical-standards
+    type: part_of
+  - from: tech:capability/standards-exception-advice
+    to: mgmt:subdomain/standards
+    type: relates_to
+    props:
+      role: "receives the request and decides the exception after the advice"
+  - from: tech:capability/standards-exception-advice
+    to: pt:subdomain/product-engineering
+    type: relates_to
+    props:
+      role: "asks Standards for the exception for its product"
