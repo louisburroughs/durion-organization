@@ -66,6 +66,8 @@ Don't skip steps. In particular, **don't change a `graph.yaml` to reflect a draf
 - **Portfolio** always means the *product* portfolio. Financial holdings are "investments" or "capital".
 - **Durion Support Services** is the company name. "Durion Software Solutions" is wrong.
 
+**Subdomains are not roles.** A domain or subdomain says where a responsibility lives; it is not a person and does not act. Write "X sits in" or "X is handled in" a subdomain, and ask "where does X sit", not "who does X". Who does the work is a role question: roles (actors) are not modelled yet, so park it in the Management domain map's open questions instead of answering it with a subdomain.
+
 **Jurisdiction: the US is primary, Canada secondary, global goals in the background.** Durion Support Services is a Delaware (USA) entity from 1 January 2027, its people work remotely across the US, and its customers are in the US to start, possibly Canada next. For legal, tax, employment, privacy or trade questions, apply US law first (Delaware for the entity; federal law plus the states involved for people and customers), then say where Canada differs. Always name the jurisdiction a rule comes from and never present one country's rule as universal. Durion still aims to act globally: note briefly where going beyond the US and Canada would change the answer, without researching it in depth unless asked. Which US state a rule depends on stays an open question when it isn't known. Published base pay for every role is benchmarked to the South Carolina market in the US, and to the market of the corporate headquarters in each other country or region; that is a pay benchmark, not a statement of where people work.
 
 **Knowledge-graph ids:** `<prefix>:<kind>/<slug>` with prefixes `mgmt`, `bss`, `tech`, `pt` (the team node is `<prefix>:team`; domains are `<prefix>:domain/<slug>`, subdomains `<prefix>:subdomain/<slug>` and capabilities `<prefix>:capability/<slug>`). Ids are stable: rename the `label`, never the id. Only the node and edge types listed in [`ontologies/_schemas/README.md`](ontologies/_schemas/README.md) are allowed; add a type there and to the JSON Schema before using it.
@@ -122,11 +124,12 @@ The first checks the schema, id prefixes, duplicate ids and edges to missing nod
 - Work on a branch and open a pull request against `main`. Don't push to `main`.
 - When a decision changes something, look for its knock-on effects in the other teams' maps, the READMEs and the poster, and either fix them in the same PR or list them in the PR description.
 - Ask rather than guess when a change shifts responsibility between teams. Record the answer in the domain map's "Decisions from review" table.
+- When a decision is recorded, add the context-map links it implies (tables and diagrams, in both teams' maps) in the same piece of work, without waiting to be asked. Where a decision names a team but not a subdomain, use the subdomain the capability graph uses and list it in the PR for confirmation.
 - Never store personal data here: no individual TMLUs, personnel records or coaching and mediation content. Teams keep their own TMLUs; the Management Team keeps originals for termination cases elsewhere.
 
 ## Known gaps
 
-- The knowledge graphs hold teams, domains, subdomains and **candidate capabilities** (653 `Capability` nodes proposed by the domain agents, `props.status: candidate`; none is agreed yet). Concepts, actors, entities and rules are not in them yet, and links between teams appear only as the capabilities' `relates_to` edges.
+- The knowledge graphs hold teams, domains, subdomains and **candidate capabilities** (666 `Capability` nodes proposed by the domain agents, `props.status: candidate`; none is agreed yet). Concepts, actors, entities and rules are not in them yet, and links between teams appear only as the capabilities' `relates_to` edges.
 - `product-team/` is generic: it describes how every Product Team runs. No product's own ontology exists yet; Workshop (for Positivity) is the expected first one, and it lives with the product, not here.
 - The knowledge catalogs are nearly empty, and the limits for pricing, outside buying and delegated signature are not yet defined.
 - Durion's locations are recorded (Delaware entity from 1 January 2027, remote US workforce, US customers and possibly Canada), but the corporate documents are not yet in the RAG or the knowledge catalog, and the US states where people and customers are located aren't listed.

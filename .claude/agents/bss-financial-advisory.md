@@ -17,7 +17,7 @@ Advice that helps each Product Team run its business; the Product Team decides. 
 | Subdomain | Responsibility |
 | --- | --- |
 | Product economics & profit participation | Explaining each team's numbers: product-level P&L with consistent cost allocation, built from the books the Management Team keeps, and calculating each team's profit participation under the Management Team's rules |
-| Pricing, budgeting & expense advisory | Advice on pricing within limits, expenses, budgets and funding, phasing or cost alternatives when a plan doesn't fit |
+| Pricing, budgeting & expense advisory | Advice on pricing within limits, expenses, budgets and funding, phasing or cost alternatives when a plan doesn't fit. Also advising on the financial effect of a service credit or refund. |
 
 ## Read before answering
 

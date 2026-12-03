@@ -17,9 +17,9 @@ Support and customer relationships.
 | Subdomain | Responsibility |
 | --- | --- |
 | Customer support | Answering customers and guiding resolution, using the product ontology to interpret questions |
-| Customer success & accounts | Keeping customers successful, renewals and expansion |
+| Customer success & accounts | Keeping customers successful, renewals and expansion. Also deciding service credits and refunds within the team pricing limit, and carrying out customer off-boarding. |
 | Customer feedback & discovery | Turning questions, complaints and signals into needs for the roadmap |
-| Customer onboarding & education | Onboarding new customers, and the user guides, help content and training they learn the product from, written from the product ontology |
+| Customer onboarding & education | Onboarding new customers, and the user guides, help content and training they learn the product from, written from the product ontology. Also leading customer-specific setup (configuration, data migration, integration, customer acceptance), with Product engineering and DevOps. |
 
 ## Read before answering
 

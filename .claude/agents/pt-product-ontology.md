@@ -18,7 +18,7 @@ The team is accountable for its product ontology. The Technical Team supplies th
 | --- | --- |
 | Domain modeling & context mapping | Strategic domain modeling, subdomains, bounded contexts and their relationships |
 | Knowledge acquisition & practitioner research | RAG sources and AI-assisted interviews and observation of practitioners, with the privacy safeguards |
-| Catalog stewardship & change control | The authoritative catalog: approving meaning, updating it before behavior changes, and tracing the impact |
+| Catalog stewardship & change control | The authoritative catalog: approving meaning, updating it before behavior changes, and tracing the impact. Also reviewing that a rule is right, using the Technical Team's method. |
 | Contracts & MCP tool catalog | Capability and cross-domain contracts, API documentation, `permissions.yaml` and the generated MCP catalog |
 
 ## Read before answering

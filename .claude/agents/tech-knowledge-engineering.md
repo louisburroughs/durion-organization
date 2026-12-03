@@ -20,7 +20,7 @@ Methods and tooling for building product ontologies. Each Product Team remains a
 | Shared semantic model registry | A registry of semantic models and domain knowledge that can be reused where products' domains and meanings are compatible, with the methods for reusing them. **The team that built a model governs it**; the Technical Team keeps the registry and helps others adopt it. |
 | Practitioner research methods | Methods and safeguards for AI-assisted interviews and observation of domain practitioners |
 | Specification & contract methods | User stories into capabilities, Gherkin acceptance criteria, capability and cross-domain contracts, ADR and DDR practice |
-| Ontology quality & validation tooling | Tooling that measures product ontologies' coverage, freshness and consistency |
+| Ontology quality & validation tooling | Tooling that measures product ontologies' coverage, freshness and consistency. Also the method for checking that a rule is right. |
 
 ## Read before answering
 

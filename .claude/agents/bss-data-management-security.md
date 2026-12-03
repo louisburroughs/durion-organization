@@ -16,9 +16,9 @@ Company-wide data and security, for every team including the Technical Team.
 
 | Subdomain | Responsibility |
 | --- | --- |
-| Data governance & stewardship | Business data ownership, data catalog and quality (product ontologies stay with their teams) |
-| Privacy & data protection | Privacy requirements, data protection impact checks and breach notification |
-| Records management & retention | Retention rules and restricted repositories for company records |
+| Data governance & stewardship | Business data ownership, data catalog and quality (product ontologies stay with their teams). Also helping a Product Team when customer data is lost or corrupted without a security breach. |
+| Privacy & data protection | Privacy requirements, data protection impact checks and breach notification. It joins the work on a non-breach data loss when personal data is involved. |
+| Records management & retention | Retention rules and restricted repositories for company records. The retention schedule and legal holds reach everything Durion holds (customer data inside a product, workplace mail and chat, AI agent logs, team-kept records); whoever holds the record carries out the rule. Legal, Disputes & claims and Compliance may each request a hold. |
 | Security policy & risk | Security policies, standards and security risk assessment |
 | Security operations & incident response | Monitoring and handling security incidents |
 | Identity & access management | Granting, reviewing and revoking access across Durion |

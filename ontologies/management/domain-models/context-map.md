@@ -14,7 +14,7 @@ How the Management Team's subdomains depend on each other, how each pair of doma
 
 Arrows point from the subdomain that provides something (upstream) to the one that relies on it (downstream). A two-headed arrow is a two-way partnership.
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Management Team subdomain connections: 45 links between the 28 subdomains across six domains" width="100%"></a>
+<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Management Team subdomain connections: 51 links between the 28 subdomains across six domains" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -66,8 +66,14 @@ Click the diagram to open it full size.
 | Enterprise risk | Brand & corporate communications | Declared emergencies | Communications coordinates what Durion says outside during a declared emergency |
 | Tax & statutory filings | Compliance | Facts and records for a government inquiry | Compliance leads every inquiry as the single contact |
 | Payroll & benefits | Compliance | Facts and records for a government inquiry | Compliance leads every inquiry as the single contact |
+| Membership & hiring | Employment & separation | A Management Team member's resignation | A resignation starts in the team and the employment side sits in Employment & separation |
+| Governance | Employment & separation | Complaints about Management Team members, for investigation | Intake sits in Governance and investigation in Employment & separation, unless the complaint is about a C-level executive |
+| Tax & statutory filings | Compliance | The need for a legal hold | Tax requests a legal hold through Compliance |
+| Workplace technology & support | Payroll & benefits | Platform administration of the HR/payroll system (accounts, integrations, vendor contact) | Payroll & benefits owns the configuration and data; Workplace technology & support administers the platform |
+| Workplace technology & support | Accounting & financial reporting | Platform administration of the finance system (accounts, integrations, vendor contact) | Accounting & financial reporting owns the configuration and data; Workplace technology & support administers the platform |
+| Workplace technology & support | Revenue collection & billing operations | Staff accounts and access to the billing provider's console | The billing service is separate from the finance system; staff access to any company system sits in Workplace technology & support |
 
-The five Team Management subdomains have no recorded links yet.
+Four of the five Team Management subdomains have no recorded links yet (all but Membership & hiring).
 
 ## 2. Domain integration: tight coupling or anti-corruption layer
 
@@ -117,7 +123,7 @@ Every external interface goes through an anti-corruption layer. Outside models (
 
 | External party | Subdomain | What flows | Direction |
 | --- | --- | --- | --- |
-| Board of directors & advisors | Governance | Oversight, approvals, board reporting | Two-way |
+| Board of directors & advisors | Governance | Oversight, approvals, board reporting; complaints about a C-level executive, for which the board manages an external investigator | Two-way |
 | Banks & lenders | Capital planning | Credit facilities, covenants, covenant reporting | Two-way |
 | Prospective investors | New investor relations | Pitches, due diligence, term sheets | Two-way |
 | Existing investors & shareholders | Existing investor relations | Reports, votes, feedback | Two-way |
@@ -150,6 +156,7 @@ Every external interface goes through an anti-corruption layer. Outside models (
 | Suppliers | Procurement | Quotes, orders, renewals | Two-way |
 | External legal counsel | Disputes & claims | Instructions on disputes and litigation; advice and representation back | Two-way |
 | External auditors | Governance | The audit engagement Governance arranges; findings reported to the board | Two-way |
+| Board of directors & advisors | Team budget & profit-share allocation | Larger items of the corporation's own capital spending, for approval | Two-way |
 
 ### Other Durion teams
 
@@ -177,6 +184,10 @@ The Management Team publishes stable services and messages for the other teams. 
 | Product Teams | Revenue collection & billing operations | Status of service stopped or resumed for non-payment, for the team to see | Out to the team |
 | Product Teams | Governance | Code of conduct and conflict-of-interest rule | Out to the team |
 | Product Teams | Payables | Expense and company-card spend reported against the team's budget | Out to the team |
+| Product Teams | Revenue collection & billing operations | Service credits and refunds the team has decided, to be issued through central billing | Into the Management Team |
+| Product Teams | Employment & separation | A team member's resignation, passed on for the employment side | Into the Management Team |
+| Product Teams | Standards | Requests for an exception to an approved standard; the decision back | Two-way |
+| Product Teams | Enterprise risk | The risk from the team's own AI agents | Into the Management Team |
 | Business Support Team | Shared services management | Service agreements | Two-way |
 | Business Support Team | Accounting & financial reporting | Team books and actuals, so Business Support can explain each team's numbers | Out to the team |
 | Business Support Team | Accounting & financial reporting | Profit participation rules out; calculated allocations back | Two-way |
@@ -197,6 +208,9 @@ The Management Team publishes stable services and messages for the other teams. 
 | Business Support Team | Governance | Code of conduct and conflict-of-interest rule | Out to the team |
 | Business Support Team | Payables | Expense and company-card spend reported against the team's budget | Out to the team |
 | Business Support Team | Project management | Kaizen and gemba walks for sharing process improvements between teams | Two-way |
+| Business Support Team | Employment & separation | A team member's resignation, passed on for the employment side | Into the Management Team |
+| Business Support Team | Disputes & claims | Legal hold requests | Out to the team |
+| Business Support Team | Compliance | Legal hold requests, also on behalf of Tax & statutory filings | Out to the team |
 | Technical Team | Shared services management | Service agreements for research, tools and methods (the Technical Team runs nothing in production) | Two-way |
 | Technical Team | Revenue collection & billing operations | Billing requirements out; the standard billing service back | Two-way |
 | Technical Team | Standards | Technical standards | Out to the team |
@@ -209,6 +223,10 @@ The Management Team publishes stable services and messages for the other teams. 
 | Technical Team | Enterprise risk | Emergency referrals in; emergency declaration and coordination out | Two-way |
 | Technical Team | Governance | Code of conduct and conflict-of-interest rule | Out to the team |
 | Technical Team | Payables | Expense and company-card spend reported against the team's budget | Out to the team |
+| Technical Team | Employment & separation | A team member's resignation, passed on for the employment side | Into the Management Team |
+| Technical Team | Standards | Proposals to retire a standard, and advice on a team's request for an exception | Into the Management Team |
+| Technical Team | Shared services management | The method for a mandatory change every team must make by a fixed date | Into the Management Team |
+| Technical Team | Shared services management | The tooling for a mandatory change every team must make by a fixed date | Into the Management Team |
 
 ## Editing the diagrams
 

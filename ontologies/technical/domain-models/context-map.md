@@ -141,6 +141,8 @@ Product Teams are where innovation is discovered and where everything the Techni
 | Reliability & observability practices | observability practices & tooling | Out to the team |
 | Advancement & transfer pathways | members available for selection | Out to the team |
 | Automation & agent tooling | Tools that automate customer off-boarding | Out to the team |
+| Automation & agent tooling | Notice when an AI model provider changes a model or ends support | Out to the team |
+| Ontology quality & validation tooling | The method for checking that a rule is right | Out to the team |
 
 ### Business Support Team
 
@@ -175,6 +177,10 @@ The Management Team approves standards, receives technical priorities and risk, 
 | Consensus decisions & escalation | Emergency referrals to the Management Team; its emergency declaration and coordination back | Two-way |
 | Consensus decisions & escalation | Code of conduct and conflict-of-interest rule | Into the Technical Team |
 | Team budget & profit-share allocation | Expense and company-card spend reported against the team's budget | Into the Technical Team |
+| Membership & hiring | A team member's resignation, passed on for the employment side | Out to the team |
+| Technical standards | Proposals to retire a standard, and advice on a team's request for an exception | Out to the team |
+| Technology portability & migration methods | The method for a mandatory change every team must make by a fixed date | Out to the team |
+| CI/CD practices & pipeline tooling | The tooling for a mandatory change every team must make by a fixed date | Out to the team |
 
 ## Editing the diagrams
 

@@ -263,7 +263,7 @@ nodes:
   - id: mgmt:capability/benefits-administration
     type: Capability
     label: "Benefits administration"
-    description: "Administers benefit plans and enrolment with the benefits providers."
+    description: "Administers the benefit plans on offer, including enrolment and employees' claims, with the benefits providers."
     props:
       status: candidate
       basis: map
@@ -277,7 +277,7 @@ nodes:
   - id: mgmt:capability/payroll-tax-withholding
     type: Capability
     label: "Payroll tax withholding"
-    description: "Withholds and remits payroll taxes under the payroll tax and employment rules Compliance publishes."
+    description: "Withholds and remits payroll taxes and issues employees' annual tax statements, under the payroll tax and employment rules published in Compliance."
     props:
       status: candidate
       basis: proposal
@@ -298,7 +298,14 @@ nodes:
   - id: mgmt:capability/leave-administration
     type: Capability
     label: "Leave administration"
-    description: "Records leave requested, taken and remaining for each employee and applies it to pay and benefits."
+    description: "Records leave requested, taken and remaining for each employee, administers the leave in a long absence, and applies it to pay and benefits."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/hr-payroll-system-configuration
+    type: Capability
+    label: "HR/payroll system configuration"
+    description: "Owns the configuration and the data of the corporation's HR/payroll system, on the platform administered in Workplace technology & support."
     props:
       status: candidate
       basis: map
@@ -328,21 +335,21 @@ nodes:
   - id: mgmt:capability/offboarding
     type: Capability
     label: "Offboarding"
-    description: "Closes out a departing employee's employment, including pay, benefits and company equipment."
+    description: "Closes out the employment of anyone who leaves, whether by resignation passed on by the member's team, retirement, termination or death, including pay, benefits and company equipment."
     props:
       status: candidate
       basis: map
   - id: mgmt:capability/complaint-intake
     type: Capability
     label: "Complaint intake"
-    description: "Receives conduct and wage complaints from employees in any team and records them for handling."
+    description: "Receives conduct and wage complaints from employees in any team, other than complaints about Management Team members, which go to Governance, and records them for handling."
     props:
       status: candidate
       basis: map
   - id: mgmt:capability/complaint-investigation
     type: Capability
     label: "Complaint investigation"
-    description: "Investigates the conduct and wage complaints it has received and establishes what happened."
+    description: "Investigates conduct and wage complaints, and complaints about Management Team members other than C-level executives, whose complaints go to an external investigator managed by the board, and establishes what happened, with nobody investigating a complaint about themselves."
     props:
       status: candidate
       basis: map
@@ -377,7 +384,7 @@ nodes:
   - id: mgmt:capability/governance-report-handling
     type: Capability
     label: "Governance report handling"
-    description: "Receives and handles reports about Governance, so that a complaint about Governance is not handled by Governance itself."
+    description: "Receives reports about Governance and investigates them, other than a report about a C-level executive, which goes to an external investigator managed by the board, so that a complaint about Governance is not handled in Governance itself, and passes the findings to whoever decides the outcome for a Management Team member."
     props:
       status: candidate
       basis: map
@@ -400,7 +407,7 @@ nodes:
   - id: mgmt:capability/strategic-partnership-planning
     type: Capability
     label: "Strategic partnership planning"
-    description: "Forms alliances and joint plans with strategic partners in support of the corporate goals."
+    description: "Identifies and plans alliances with strategic partners in support of the corporate goals, up to the point a partnership is agreed."
     props:
       status: candidate
       basis: proposal
@@ -465,7 +472,7 @@ nodes:
   - id: mgmt:capability/delegated-limit-setting
     type: Capability
     label: "Delegated limit setting"
-    description: "Sets the limits for outside buying, delegated contract signature and team pricing that every team works within."
+    description: "Sets the limits for outside buying, delegated contract signature and team pricing that every team works within, the team pricing limit also covering service credits and refunds."
     props:
       status: candidate
       basis: map
@@ -500,7 +507,7 @@ nodes:
   - id: mgmt:capability/board-reporting
     type: Capability
     label: "Board reporting"
-    description: "Reports to the board of directors and advisors and brings back their oversight and approvals."
+    description: "Reports to the board of directors and advisors, including the corporate measures and audit and control findings, and brings back their oversight and approvals."
     props:
       status: candidate
       basis: map
@@ -514,7 +521,7 @@ nodes:
   - id: mgmt:capability/reserved-authority-definition
     type: Capability
     label: "Reserved authority definition"
-    description: "Defines which decisions are reserved to the Management Team and which are delegated to teams, including who may change the business model."
+    description: "Defines which decisions are reserved to the Management Team and which are delegated to teams, including who may change the business model, beside the named authority of the CEO and the CTO that the executive decision list records."
     props:
       status: candidate
       basis: map
@@ -528,7 +535,7 @@ nodes:
   - id: mgmt:capability/corporate-records-keeping
     type: Capability
     label: "Corporate records keeping"
-    description: "Keeps the corporation's own records: the register of directors and officers, board minutes and resolutions, and the registered agent and official mail."
+    description: "Keeps the corporation's own records: the register of directors and officers, board minutes and resolutions, including those by which the board sets the C-level roles, and the registered agent and official mail."
     props:
       status: candidate
       basis: map
@@ -563,7 +570,7 @@ nodes:
   - id: mgmt:capability/management-member-complaint-intake
     type: Capability
     label: "Management member complaint intake"
-    description: "Receives complaints about Management Team members and sees that each one is handled."
+    description: "Receives complaints about Management Team members and takes each one to whoever decides its outcome: the C-level executives for a member below C-level, and the board, which manages an external investigator, for a C-level executive."
     props:
       status: candidate
       basis: map
@@ -614,10 +621,10 @@ nodes:
   - id: mgmt:capability/venture-establishment
     type: Capability
     label: "Venture establishment"
-    description: "Stands up an authorized venture as a product with its mandate, funding envelope and first Product Team, and follows it until the team runs itself."
+    description: "Stands up an authorized venture as a product with its mandate and funding envelope, forms the first members of its Product Team, and follows it until the team runs itself."
     props:
       status: candidate
-      basis: proposal
+      basis: map
   - id: mgmt:capability/product-cover-arrangement
     type: Capability
     label: "Product cover arrangement"
@@ -688,14 +695,14 @@ nodes:
   - id: mgmt:capability/enterprise-risk-register
     type: Capability
     label: "Enterprise risk register"
-    description: "Collects the risks every domain and team reports in its own terms and translates them into one enterprise risk taxonomy and register."
+    description: "Collects the risks every domain and team reports in its own terms, including each Product Team's report of its own AI agents' risk and its report after customer data is lost or corrupted without a security breach, and translates them into one enterprise risk taxonomy and register."
     props:
       status: candidate
       basis: map
   - id: mgmt:capability/risk-appetite-reporting
     type: Capability
     label: "Risk appetite reporting"
-    description: "Reports the corporation's aggregate risk position against the risk appetite that Governance sets and checks."
+    description: "Reports the corporation's aggregate risk position against the risk appetite that is set and checked in Governance."
     props:
       status: candidate
       basis: map
@@ -760,14 +767,14 @@ nodes:
   - id: mgmt:capability/control-testing
     type: Capability
     label: "Control testing"
-    description: "Tests whether the controls that meet each obligation work, including testing by external auditors, and reports control status back to enterprise risk."
+    description: "Tests whether the controls that meet each obligation work, including testing by external auditors, and reports control status back to enterprise risk and the findings to Governance for board reporting."
     props:
       status: candidate
       basis: map
   - id: mgmt:capability/regulatory-filings-and-inspections
     type: Capability
     label: "Regulatory filings and inspections"
-    description: "Handles the corporation's compliance filings, inspections and notices with regulators and government agencies."
+    description: "Handles the corporation's routine compliance filings, inspections and notices with regulators and government agencies, passing a notice that opens an inquiry or audit to the government inquiry response."
     props:
       status: candidate
       basis: map
@@ -788,28 +795,28 @@ nodes:
   - id: mgmt:capability/regulator-relationship-management
     type: Capability
     label: "Regulator relationship management"
-    description: "Keeps track of which regulators and government agencies the corporation deals with, who its contacts are and the history of its dealings with each, beyond single filings and inspections."
+    description: "Keeps track of which regulators and government agencies the corporation deals with, who its contacts are and the history of its dealings with each, beyond single filings, inspections and inquiries."
     props:
       status: candidate
       basis: proposal
   - id: mgmt:capability/government-inquiry-response
     type: Capability
     label: "Government inquiry response"
-    description: "Leads the corporation's response to any government inquiry or audit as its single point of contact, gathering facts and records from the subdomain that knows the subject."
+    description: "Leads the corporation's response to any government inquiry or audit as its single point of contact, gathering facts and records from the subdomain that knows the subject and requesting a legal hold directly from Records management & retention, also on behalf of Tax & statutory filings."
     props:
       status: candidate
       basis: map
   - id: mgmt:capability/health-and-safety-obligation-tracking
     type: Capability
     label: "Health and safety obligation tracking"
-    description: "Tracks the workplace health and safety obligations that apply to the corporation and makes the reporting they require, from what Organizational well-being records day to day."
+    description: "Tracks the workplace health and safety obligations that apply to the corporation and makes the reporting they require, from what is recorded day to day in Organizational well-being."
     props:
       status: candidate
       basis: map
   - id: mgmt:capability/fraud-prevention-strategy
     type: Capability
     label: "Fraud-prevention strategy"
-    description: "Sets and keeps current the corporation's strategy for preventing financial fraud, which Finance operates through its fraud controls."
+    description: "Sets and keeps current the corporation's strategy for preventing financial fraud, which is operated in Finance through its fraud controls."
     props:
       status: candidate
       basis: map
@@ -832,7 +839,7 @@ nodes:
   - id: mgmt:capability/capital-allocation
     type: Capability
     label: "Capital allocation"
-    description: "Allocates capital across the product portfolio and sets the funding envelope for each product and team."
+    description: "Allocates capital across the product portfolio and sets the funding envelope for each product and team, leaving the corporation's own capital spending to the Management Team's own budget."
     props:
       status: candidate
       basis: map
@@ -860,10 +867,10 @@ nodes:
   - id: mgmt:capability/treasury-controls-administration
     type: Capability
     label: "Treasury controls administration"
-    description: "Maintains the corporation's treasury procedures, bank accounts and payment-release controls, and keeps the record of who may operate the accounts in line with the authority Governance grants."
+    description: "Maintains the corporation's treasury procedures, bank accounts and payment-release controls, operating them under the list of signatories and the bank mandate kept in Governance."
     props:
       status: candidate
-      basis: proposal
+      basis: map
 
   # Capabilities of New investor relations
   - id: mgmt:capability/investor-pitching
@@ -942,36 +949,43 @@ nodes:
       basis: map
   - id: mgmt:capability/overdue-payment-follow-up
     type: Capability
-    label: "Overdue payment follow-up"
-    description: "Follows up unpaid and failed customer payments until they are collected or resolved."
+    label: "Failed payment follow-up"
+    description: "Follows up customers' failed card payments and exhausted prepayments until they are paid or resolved."
     props:
       status: candidate
       basis: proposal
   - id: mgmt:capability/billing-provider-management
     type: Capability
     label: "Billing provider management"
-    description: "Manages the working relationship with the billing service provider, including its handling of card payments and sales tax."
+    description: "Works with the billing service provider day to day on its handling of card payments and sales tax, under the contract and vendor relationship held in Procurement."
     props:
       status: candidate
       basis: proposal
   - id: mgmt:capability/refund-and-credit-issuance
     type: Capability
     label: "Refund and credit issuance"
-    description: "Issues the service credits and refunds a Product Team has authorized within its delegated limits to the customer through central billing, and passes them to the books."
+    description: "Issues the service credits and refunds decided in a Product Team's Customer success & accounts within the team pricing limit to the customer through central billing, and passes them to the books."
     props:
       status: candidate
       basis: map
   - id: mgmt:capability/payment-dispute-handling
     type: Capability
     label: "Payment dispute handling"
-    description: "Responds to card chargebacks and other payment disputes raised through the billing provider, gathering the evidence from the Product Team concerned and recording the outcome."
+    description: "Handles card chargebacks and other payment disputes raised through the billing provider as routine, gathering the evidence from the Product Team concerned and recording the outcome, and hands a chargeback to Disputes & claims when the billing provider hands it back to Durion as a legal claim."
     props:
       status: candidate
-      basis: proposal
+      basis: map
   - id: mgmt:capability/non-payment-service-stop
     type: Capability
     label: "Non-payment service stop"
     description: "Stops service, mostly automatically, when a customer's card payment fails or prepayment runs out, resumes it once payment is received, and tells the customer, mostly in-app, in a way the Product Team can see."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/billing-service-configuration
+    type: Capability
+    label: "Billing service configuration"
+    description: "Configures the standard billing service and looks after the data in it, as a system separate from the finance system."
     props:
       status: candidate
       basis: map
@@ -1008,7 +1022,7 @@ nodes:
   - id: mgmt:capability/accounting-policy-maintenance
     type: Capability
     label: "Accounting policy maintenance"
-    description: "Sets, documents and publishes the accounting policies the per-team and consolidated books follow, and states what the accounting system must do to apply them."
+    description: "Sets, documents and publishes the accounting policies the per-team and consolidated books follow, and states what the finance system must do to apply them."
     props:
       status: candidate
       basis: proposal
@@ -1044,6 +1058,13 @@ nodes:
     type: Capability
     label: "Financial fraud investigation"
     description: "Investigates suspected financial fraud, establishes the facts and the loss, and reports the findings to those who must act on them."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:capability/finance-system-configuration
+    type: Capability
+    label: "Finance system configuration"
+    description: "Configures the corporation's finance system and looks after the data in it, on the platform administered in Workplace technology & support."
     props:
       status: candidate
       basis: map
@@ -1110,10 +1131,10 @@ nodes:
   - id: mgmt:capability/tax-assessment-handling
     type: Capability
     label: "Tax assessment handling"
-    description: "Responds to assessments and enquiries from tax authorities."
+    description: "Supplies the facts and records when a tax authority raises an assessment, enquiry or audit, for which the response is led from Compliance as the single point of contact, and asks for a legal hold on the records concerned to be requested through Compliance."
     props:
       status: candidate
-      basis: proposal
+      basis: map
   - id: mgmt:capability/sales-tax-oversight
     type: Capability
     label: "Sales tax oversight"
@@ -1133,14 +1154,14 @@ nodes:
   - id: mgmt:capability/technical-standards-approval
     type: Capability
     label: "Technical standards approval"
-    description: "Reviewing and approving the technical standards the Technical Team proposes, so that only approved standards bind teams."
+    description: "Reviewing and approving the technical standards the Technical Team proposes, and the retirement of a standard it proposes, so that only approved standards bind teams."
     props:
       status: candidate
       basis: map
   - id: mgmt:capability/regulatory-requirements-translation
     type: Capability
     label: "Regulatory requirements translation"
-    description: "Turning the regulatory requirements Compliance publishes into working standards that teams can apply."
+    description: "Turning the regulatory requirements published in Compliance into working standards that teams can apply."
     props:
       status: candidate
       basis: map
@@ -1182,10 +1203,10 @@ nodes:
   - id: mgmt:capability/standards-exception-and-non-conformance-handling
     type: Capability
     label: "Standards exception and non-conformance handling"
-    description: "Receiving requests for an exception to an approved standard and reports that a product or service does not meet one, and deciding what follows."
+    description: "Receiving a team's request for an exception to an approved standard and reports that a product or service does not meet one, and deciding what follows after the Technical Team's advice."
     props:
       status: candidate
-      basis: proposal
+      basis: map
 
   # Capabilities of Shared services management
   - id: mgmt:capability/service-agreement-management
@@ -1228,7 +1249,7 @@ nodes:
   - id: mgmt:capability/company-software-administration
     type: Capability
     label: "Company software administration"
-    description: "Running the company software and services people use for work, within Business Support's security and access policies."
+    description: "Running the company software and services people use for work, and administering the platform of the HR/payroll and finance systems (accounts, integrations, vendor contact) and staff accounts and access to the billing provider's console, within Business Support's security and access policies."
     props:
       status: candidate
       basis: map
@@ -1263,10 +1284,10 @@ nodes:
   - id: mgmt:capability/workplace-technology-planning
     type: Capability
     label: "Workplace technology planning"
-    description: "Gathering what the corporation's people and functions need from workplace technology and turning it into a plan for the devices and company systems to add, refresh, maintain and retire."
+    description: "Gathering what the corporation's people and functions need from workplace technology and the company's internal systems, turning it into a plan for the devices and systems to add, refresh, maintain and retire, and reviewing the internal systems against it."
     props:
       status: candidate
-      basis: proposal
+      basis: map
   - id: mgmt:capability/workplace-service-management
     type: Capability
     label: "Workplace service management"
@@ -1337,7 +1358,7 @@ nodes:
   - id: mgmt:capability/consensus-decision-making
     type: Capability
     label: "Consensus decision-making"
-    description: "Making the Management Team's own collective decisions by consensus among its members."
+    description: "Making the Management Team's own collective decisions by consensus among its members, apart from the decisions listed in Governance as belonging to the CEO or the CTO."
     props:
       status: candidate
       basis: map
@@ -1358,17 +1379,17 @@ nodes:
   - id: mgmt:capability/decision-conflict-handling
     type: Capability
     label: "Decision conflict handling"
-    description: "Recognizing when a Management Team member has a personal stake in one of the team's own decisions and handling that member's part in the decision under whatever rule is set."
+    description: "Recognizing when a Management Team member has a personal stake in one of the team's own decisions and handling that member's part in the decision under the conflict-of-interest rule set in Governance."
     props:
       status: candidate
-      basis: proposal
+      basis: map
   - id: mgmt:capability/code-of-conduct-application
     type: Capability
     label: "Code of conduct application"
-    description: "Applying the code of conduct that Governance sets to the Management Team's own members and its own decisions."
+    description: "Applying the code of conduct set in Governance to the Management Team's own members and its own decisions."
     props:
       status: candidate
-      basis: proposal
+      basis: map
 
   # Capabilities of Membership & hiring
   - id: mgmt:capability/member-selection
@@ -1399,6 +1420,13 @@ nodes:
     props:
       status: candidate
       basis: proposal
+  - id: mgmt:capability/member-resignation-intake
+    type: Capability
+    label: "Member resignation intake"
+    description: "Receiving a Management Team member's resignation and passing it to Employment & separation, where the employment side is handled."
+    props:
+      status: candidate
+      basis: map
 
   # Capabilities of Responsibilities & TMLUs
   - id: mgmt:capability/responsibility-allocation
@@ -1432,17 +1460,17 @@ nodes:
   - id: mgmt:capability/member-departure-handover
     type: Capability
     label: "Member departure handover"
-    description: "Reallocating a departing or long-absent Management Team member's responsibilities and handing over the knowledge and open commitments that go with them."
+    description: "Reallocating a departing or long-absent Management Team member's responsibilities, planning cover for a long absence, and handing over the knowledge and open commitments that go with them."
     props:
       status: candidate
-      basis: proposal
+      basis: map
   - id: mgmt:capability/key-person-dependency-management
     type: Capability
     label: "Key-person dependency management"
-    description: "Identifying where the Management Team's own work depends on a single member's knowledge, access or relationships, and reducing that dependency."
+    description: "Identifying where the Management Team's own work depends on a single member's knowledge, access or relationships, and reducing that dependency beyond the cover a named deputy gives."
     props:
       status: candidate
-      basis: proposal
+      basis: map
 
   # Capabilities of Project management
   - id: mgmt:capability/team-work-planning
@@ -1472,14 +1500,14 @@ nodes:
     description: "Measuring and improving the Management Team's own working processes."
     props:
       status: candidate
-      basis: proposal
+      basis: map
   - id: mgmt:capability/cross-team-improvement-sharing
     type: Capability
     label: "Cross-team improvement sharing"
-    description: "Sharing the Management Team's process improvements with the other teams, and taking up theirs, through kaizen and gemba walks."
+    description: "Sharing the Management Team's process improvements with the other teams, and taking up theirs, through the kaizen and gemba walks organized in Business Support's Team & individual coaching."
     props:
       status: candidate
-      basis: proposal
+      basis: map
 
   # Capabilities of Team budget & profit-share allocation
   - id: mgmt:capability/operating-budget-planning
@@ -1510,11 +1538,18 @@ nodes:
     props:
       status: candidate
       basis: map
+  - id: mgmt:capability/corporate-capital-spending-planning
+    type: Capability
+    label: "Corporate capital spending planning"
+    description: "Planning the corporation's own capital spending within the Management Team's own budget, deciding routine spending inside the team and taking larger items to the board, apart from the portfolio capital allocated in Capital planning."
+    props:
+      status: candidate
+      basis: map
   # Capabilities of Disputes & claims
   - id: mgmt:capability/lawsuit-and-claim-intake
     type: Capability
     label: "Lawsuit and claim intake"
-    description: "Receives lawsuits, claims and legal demands made against the corporation, records them and starts their handling."
+    description: "Receives lawsuits, claims and legal demands made against the corporation, and the claims the corporation has against others, records them, requests a legal hold directly from Records management & retention and starts their handling."
     props:
       status: candidate
       basis: map
@@ -1664,17 +1699,17 @@ edges:
     to: pt:subdomain/membership-hiring
     type: relates_to
     props:
-      role: "hires within the procedures"
+      role: "hiring within the procedures"
   - from: mgmt:capability/hiring-procedures
     to: mgmt:subdomain/compliance
     type: relates_to
     props:
-      role: "supplies employment rules"
+      role: "source of employment rules"
   - from: mgmt:capability/hiring-procedures
     to: bss:domain/people-enablement
     type: relates_to
     props:
-      role: "trains and screens within them"
+      role: "training and screening within them"
   - from: mgmt:capability/role-and-pay-frameworks
     to: mgmt:subdomain/talent-acquisition
     type: part_of
@@ -1682,12 +1717,12 @@ edges:
     to: mgmt:subdomain/talent-retention
     type: relates_to
     props:
-      role: "decides pay within the scales"
+      role: "pay decisions within the scales"
   - from: mgmt:capability/role-and-pay-frameworks
     to: bss:domain/people-enablement
     type: relates_to
     props:
-      role: "receives the frameworks"
+      role: "destination of the frameworks"
   - from: mgmt:capability/new-hire-intake
     to: mgmt:subdomain/talent-acquisition
     type: part_of
@@ -1695,17 +1730,17 @@ edges:
     to: pt:subdomain/membership-hiring
     type: relates_to
     props:
-      role: "supplies the selected hire"
+      role: "source of the selected hire"
   - from: mgmt:capability/new-hire-intake
     to: mgmt:subdomain/employment-separation
     type: relates_to
     props:
-      role: "provides the employment agreement"
+      role: "source of the employment agreement"
   - from: mgmt:capability/new-hire-intake
     to: mgmt:subdomain/talent-retention
     type: relates_to
     props:
-      role: "receives the new-hire handover"
+      role: "destination of the new-hire handover"
   - from: mgmt:capability/technical-team-placement
     to: mgmt:subdomain/talent-acquisition
     type: part_of
@@ -1713,7 +1748,7 @@ edges:
     to: tech:domain/talent-development
     type: relates_to
     props:
-      role: "receives and develops placed people"
+      role: "receipt and development of placed people"
   - from: mgmt:capability/pay-and-reward-decisions
     to: mgmt:subdomain/talent-retention
     type: part_of
@@ -1721,7 +1756,7 @@ edges:
     to: mgmt:subdomain/payroll-benefits
     type: relates_to
     props:
-      role: "pays what is decided"
+      role: "payment of what is decided"
   - from: mgmt:capability/retention-risk-review
     to: mgmt:subdomain/talent-retention
     type: part_of
@@ -1729,7 +1764,7 @@ edges:
     to: mgmt:subdomain/organizational-well-being
     type: relates_to
     props:
-      role: "exchanges engagement signals"
+      role: "exchange of engagement signals"
   - from: mgmt:capability/advancement-outcome-intake
     to: mgmt:subdomain/talent-retention
     type: part_of
@@ -1737,7 +1772,7 @@ edges:
     to: tech:subdomain/advancement-transfer-pathways
     type: relates_to
     props:
-      role: "supplies advancement and transfer outcomes"
+      role: "source of advancement and transfer outcomes"
   - from: mgmt:capability/benefits-programme-design
     to: mgmt:subdomain/organizational-well-being
     type: part_of
@@ -1745,7 +1780,7 @@ edges:
     to: mgmt:subdomain/payroll-benefits
     type: relates_to
     props:
-      role: "administers the plans"
+      role: "administration of the plans"
   - from: mgmt:capability/well-being-programmes
     to: mgmt:subdomain/organizational-well-being
     type: part_of
@@ -1756,7 +1791,7 @@ edges:
     to: mgmt:subdomain/talent-retention
     type: relates_to
     props:
-      role: "exchanges engagement signals"
+      role: "exchange of engagement signals"
   - from: mgmt:capability/aggregate-people-risk-reporting
     to: mgmt:subdomain/organizational-well-being
     type: part_of
@@ -1764,7 +1799,7 @@ edges:
     to: mgmt:subdomain/enterprise-risk
     type: relates_to
     props:
-      role: "receives aggregate people risk"
+      role: "destination of aggregate people risk"
   - from: mgmt:capability/payroll-processing
     to: mgmt:subdomain/payroll-benefits
     type: part_of
@@ -1772,12 +1807,12 @@ edges:
     to: mgmt:subdomain/talent-retention
     type: relates_to
     props:
-      role: "supplies pay and reward decisions"
+      role: "source of pay and reward decisions"
   - from: mgmt:capability/payroll-processing
     to: mgmt:subdomain/accounting-financial-reporting
     type: relates_to
     props:
-      role: "records payroll costs"
+      role: "recording of payroll costs"
   - from: mgmt:capability/benefits-administration
     to: mgmt:subdomain/payroll-benefits
     type: part_of
@@ -1785,7 +1820,7 @@ edges:
     to: mgmt:subdomain/organizational-well-being
     type: relates_to
     props:
-      role: "designs the programmes"
+      role: "design of the programmes"
   - from: mgmt:capability/bonus-payout
     to: mgmt:subdomain/payroll-benefits
     type: part_of
@@ -1793,17 +1828,17 @@ edges:
     to: pt:subdomain/profit-participation-allocation
     type: relates_to
     props:
-      role: "supplies bonus allocations"
+      role: "source of bonus allocations"
   - from: mgmt:capability/bonus-payout
     to: bss:subdomain/team-budget-profit-share-allocation
     type: relates_to
     props:
-      role: "supplies bonus allocations"
+      role: "source of bonus allocations"
   - from: mgmt:capability/bonus-payout
     to: tech:subdomain/team-budget-profit-share-allocation
     type: relates_to
     props:
-      role: "supplies bonus allocations"
+      role: "source of bonus allocations"
   - from: mgmt:capability/payroll-tax-withholding
     to: mgmt:subdomain/payroll-benefits
     type: part_of
@@ -1811,7 +1846,7 @@ edges:
     to: mgmt:subdomain/compliance
     type: relates_to
     props:
-      role: "supplies payroll tax rules"
+      role: "source of payroll tax rules"
   - from: mgmt:capability/employment-agreements
     to: mgmt:subdomain/employment-separation
     type: part_of
@@ -1819,7 +1854,7 @@ edges:
     to: mgmt:subdomain/talent-acquisition
     type: relates_to
     props:
-      role: "supplies the selected hire"
+      role: "source of the selected hire"
   - from: mgmt:capability/termination-decision
     to: mgmt:subdomain/employment-separation
     type: part_of
@@ -1827,7 +1862,7 @@ edges:
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "supplies the original TMLU"
+      role: "source of the original TMLU"
   - from: mgmt:capability/termination-execution
     to: mgmt:subdomain/employment-separation
     type: part_of
@@ -1835,7 +1870,7 @@ edges:
     to: mgmt:subdomain/payroll-benefits
     type: relates_to
     props:
-      role: "settles final pay and benefits"
+      role: "settlement of final pay and benefits"
   - from: mgmt:capability/offboarding
     to: mgmt:subdomain/employment-separation
     type: part_of
@@ -1843,12 +1878,32 @@ edges:
     to: mgmt:subdomain/payroll-benefits
     type: relates_to
     props:
-      role: "ends pay and benefits"
+      role: "ending of pay and benefits"
   - from: mgmt:capability/offboarding
     to: mgmt:subdomain/workplace-technology-support
     type: relates_to
     props:
-      role: "recovers devices and accounts"
+      role: "recovery of devices and accounts"
+  - from: mgmt:capability/offboarding
+    to: pt:subdomain/membership-hiring
+    type: relates_to
+    props:
+      role: "receipt and passing on of a Product Team member's resignation"
+  - from: mgmt:capability/offboarding
+    to: bss:subdomain/membership-hiring
+    type: relates_to
+    props:
+      role: "receipt and passing on of a Business Support Team member's resignation"
+  - from: mgmt:capability/offboarding
+    to: tech:subdomain/membership-hiring
+    type: relates_to
+    props:
+      role: "receipt and passing on of a Technical Team member's resignation"
+  - from: mgmt:capability/offboarding
+    to: mgmt:subdomain/membership-hiring
+    type: relates_to
+    props:
+      role: "receipt and passing on of a Management Team member's resignation"
   - from: mgmt:capability/strategic-theme-setting
     to: mgmt:subdomain/strategy
     type: part_of
@@ -1856,17 +1911,17 @@ edges:
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "grants decision rights and approvals"
+      role: "grant of decision rights and approvals"
   - from: mgmt:capability/strategic-theme-setting
     to: mgmt:subdomain/product-portfolio-management
     type: relates_to
     props:
-      role: "receives themes and goals"
+      role: "destination of themes and goals"
   - from: mgmt:capability/strategic-theme-setting
     to: mgmt:subdomain/capital-planning
     type: relates_to
     props:
-      role: "receives strategic priorities"
+      role: "destination of strategic priorities"
   - from: mgmt:capability/market-intelligence-gathering
     to: mgmt:subdomain/strategy
     type: part_of
@@ -1874,7 +1929,7 @@ edges:
     to: bss:subdomain/business-analytics-methods-training
     type: relates_to
     props:
-      role: "provides analytics methods and training (placement in Strategy is an open question)"
+      role: "source of analytics methods and training (placement in Strategy is an open question)"
   - from: mgmt:capability/strategic-partnership-planning
     to: mgmt:subdomain/strategy
     type: part_of
@@ -1885,7 +1940,7 @@ edges:
     to: mgmt:subdomain/existing-investor-relations
     type: relates_to
     props:
-      role: "supplies investor feedback"
+      role: "source of investor feedback"
   - from: mgmt:capability/delegated-limit-setting
     to: mgmt:subdomain/governance
     type: part_of
@@ -1893,22 +1948,32 @@ edges:
     to: bss:subdomain/service-catalog-service-levels
     type: relates_to
     props:
-      role: "publishes the limits in the service catalog"
+      role: "publication of the limits in the service catalog"
   - from: mgmt:capability/delegated-limit-setting
     to: bss:subdomain/pricing-budgeting-expense-advisory
     type: relates_to
     props:
-      role: "advises teams within the limits"
+      role: "advice to teams within the limits, including on the financial effect of a service credit or refund"
   - from: mgmt:capability/delegated-limit-setting
     to: pt:subdomain/pricing-subscriptions
     type: relates_to
     props:
-      role: "sets product prices within the limits"
+      role: "product prices set within the limits"
   - from: mgmt:capability/delegated-limit-setting
     to: pt:subdomain/purchasing-outside-services
     type: relates_to
     props:
-      role: "buys outside services within the limits"
+      role: "buying of outside services within the limits"
+  - from: mgmt:capability/delegated-limit-setting
+    to: pt:subdomain/customer-success-accounts
+    type: relates_to
+    props:
+      role: "decisions on service credits and refunds within the team pricing limit"
+  - from: mgmt:capability/delegated-limit-setting
+    to: bss:subdomain/contract-support
+    type: relates_to
+    props:
+      role: "advice to teams on what the contract obliges for a service credit or refund"
   - from: mgmt:capability/above-limit-contract-signature
     to: mgmt:subdomain/governance
     type: part_of
@@ -1916,12 +1981,12 @@ edges:
     to: bss:subdomain/contract-support
     type: relates_to
     props:
-      role: "prepares and passes contracts for signature"
+      role: "preparation and passing on of contracts for signature"
   - from: mgmt:capability/above-limit-contract-signature
     to: pt:subdomain/sales-customer-contracts
     type: relates_to
     props:
-      role: "originates customer contracts above the limit"
+      role: "origin of customer contracts above the limit"
   - from: mgmt:capability/escalated-deadlock-resolution
     to: mgmt:subdomain/governance
     type: part_of
@@ -1929,22 +1994,22 @@ edges:
     to: pt:subdomain/consensus-decisions-escalation
     type: relates_to
     props:
-      role: "escalates Product Team deadlocks"
+      role: "escalation of Product Team deadlocks"
   - from: mgmt:capability/escalated-deadlock-resolution
     to: bss:subdomain/consensus-decisions-escalation
     type: relates_to
     props:
-      role: "escalates Business Support Team deadlocks"
+      role: "escalation of Business Support Team deadlocks"
   - from: mgmt:capability/escalated-deadlock-resolution
     to: tech:subdomain/consensus-decisions-escalation
     type: relates_to
     props:
-      role: "escalates Technical Team deadlocks"
+      role: "escalation of Technical Team deadlocks"
   - from: mgmt:capability/escalated-deadlock-resolution
     to: bss:subdomain/consensus-facilitation-escalation-support
     type: relates_to
     props:
-      role: "reports the steps already taken, never coaching or mediation content"
+      role: "report of the steps already taken, never coaching or mediation content"
   - from: mgmt:capability/tmlu-procedure-stewardship
     to: mgmt:subdomain/governance
     type: part_of
@@ -1952,12 +2017,12 @@ edges:
     to: bss:subdomain/tmlu-facilitation
     type: relates_to
     props:
-      role: "facilitates TMLUs under the procedures"
+      role: "facilitation of TMLUs under the procedures"
   - from: mgmt:capability/tmlu-procedure-stewardship
     to: mgmt:subdomain/employment-separation
     type: relates_to
     props:
-      role: "draws on original TMLUs in termination cases"
+      role: "use of original TMLUs in termination cases"
   - from: mgmt:capability/disclosure-policy
     to: mgmt:subdomain/governance
     type: part_of
@@ -1965,12 +2030,12 @@ edges:
     to: mgmt:subdomain/existing-investor-relations
     type: relates_to
     props:
-      role: "reports to investors under the policy"
+      role: "reporting to investors under the policy"
   - from: mgmt:capability/disclosure-policy
     to: mgmt:subdomain/compliance
     type: relates_to
     props:
-      role: "shares the disclosure gate"
+      role: "the shared disclosure gate"
   - from: mgmt:capability/board-reporting
     to: mgmt:subdomain/governance
     type: part_of
@@ -1978,7 +2043,17 @@ edges:
     to: mgmt:subdomain/enterprise-risk
     type: relates_to
     props:
-      role: "supplies risk appetite reporting"
+      role: "source of risk appetite reporting"
+  - from: mgmt:capability/board-reporting
+    to: mgmt:subdomain/strategy
+    type: relates_to
+    props:
+      role: "source of the corporate performance measures"
+  - from: mgmt:capability/board-reporting
+    to: mgmt:subdomain/compliance
+    type: relates_to
+    props:
+      role: "source of audit and control findings"
   - from: mgmt:capability/organization-ontology-stewardship
     to: mgmt:subdomain/governance
     type: part_of
@@ -1986,12 +2061,12 @@ edges:
     to: tech:domain/knowledge-engineering
     type: relates_to
     props:
-      role: "provides ontology methods and validation tooling"
+      role: "source of ontology methods and validation tooling"
   - from: mgmt:capability/organization-ontology-stewardship
     to: mgmt:subdomain/standards
     type: relates_to
     props:
-      role: "approves the product-ontology guidelines held in the repository"
+      role: "approval of the product-ontology guidelines held in the repository"
   - from: mgmt:capability/investment-case-management
     to: mgmt:subdomain/product-portfolio-management
     type: part_of
@@ -1999,12 +2074,12 @@ edges:
     to: mgmt:subdomain/capital-planning
     type: relates_to
     props:
-      role: "receives investment cases and returns funding envelopes"
+      role: "destination of investment cases; source of funding envelopes"
   - from: mgmt:capability/investment-case-management
     to: mgmt:subdomain/strategy
     type: relates_to
     props:
-      role: "supplies themes and goals"
+      role: "source of themes and goals"
   - from: mgmt:capability/new-venture-authorization
     to: mgmt:subdomain/product-portfolio-management
     type: part_of
@@ -2012,12 +2087,12 @@ edges:
     to: pt:subdomain/new-product-ontology-proposals
     type: relates_to
     props:
-      role: "submits proposals and receives decisions"
+      role: "source of proposals; destination of decisions"
   - from: mgmt:capability/new-venture-authorization
     to: mgmt:subdomain/talent-acquisition
     type: relates_to
     props:
-      role: "receives team capacity needs"
+      role: "destination of team capacity needs"
   - from: mgmt:capability/product-succession-and-retirement
     to: mgmt:subdomain/product-portfolio-management
     type: part_of
@@ -2025,7 +2100,7 @@ edges:
     to: pt:subdomain/product-succession-continuity
     type: relates_to
     props:
-      role: "plans and carries out succession for the product"
+      role: "succession planning for the product; its succession, transfer or retirement carried out once decided"
   - from: mgmt:capability/team-failure-determination
     to: mgmt:subdomain/product-portfolio-management
     type: part_of
@@ -2033,7 +2108,7 @@ edges:
     to: mgmt:subdomain/enterprise-risk
     type: relates_to
     props:
-      role: "receives product and delivery risk"
+      role: "destination of product and delivery risk"
   - from: mgmt:capability/ip-ownership-and-assignment-approval
     to: mgmt:subdomain/product-portfolio-management
     type: part_of
@@ -2041,7 +2116,7 @@ edges:
     to: bss:subdomain/intellectual-property-support
     type: relates_to
     props:
-      role: "prepares assignments and registrations"
+      role: "preparation of assignments and registrations"
   - from: mgmt:capability/corporate-brand-stewardship
     to: mgmt:subdomain/brand-corporate-communications
     type: part_of
@@ -2049,7 +2124,7 @@ edges:
     to: bss:subdomain/marketing-methods-training
     type: relates_to
     props:
-      role: "provides marketing methods and training"
+      role: "source of marketing methods and training"
   - from: mgmt:capability/brand-usage-rules
     to: mgmt:subdomain/brand-corporate-communications
     type: part_of
@@ -2060,7 +2135,7 @@ edges:
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "sets the disclosure policy communications must pass"
+      role: "the disclosure policy communications must pass"
   - from: mgmt:capability/internal-corporate-announcements
     to: mgmt:subdomain/brand-corporate-communications
     type: part_of
@@ -2071,27 +2146,52 @@ edges:
     to: mgmt:subdomain/organizational-well-being
     type: relates_to
     props:
-      role: "sends aggregate people risk, never individual data"
+      role: "source of aggregate people risk, never individual data"
   - from: mgmt:capability/enterprise-risk-register
     to: mgmt:subdomain/product-portfolio-management
     type: relates_to
     props:
-      role: "sends product and delivery risk"
+      role: "source of product and delivery risk"
   - from: mgmt:capability/enterprise-risk-register
     to: mgmt:subdomain/capital-planning
     type: relates_to
     props:
-      role: "sends financial exposure"
+      role: "source of financial exposure"
   - from: mgmt:capability/enterprise-risk-register
     to: bss:subdomain/security-policy-risk
     type: relates_to
     props:
-      role: "sends security risk"
+      role: "source of security risk"
   - from: mgmt:capability/enterprise-risk-register
     to: mgmt:subdomain/compliance
     type: relates_to
     props:
-      role: "receives obligations arising from risks and returns control status"
+      role: "destination of obligations arising from risks; source of control status"
+  - from: mgmt:capability/enterprise-risk-register
+    to: pt:subdomain/devops
+    type: relates_to
+    props:
+      role: "source of delivery risk"
+  - from: mgmt:capability/enterprise-risk-register
+    to: pt:subdomain/sre
+    type: relates_to
+    props:
+      role: "source of the report of the actions taken after customer data is lost or corrupted without a security breach"
+  - from: mgmt:capability/enterprise-risk-register
+    to: tech:subdomain/architecture-decision-practice-adrs
+    type: relates_to
+    props:
+      role: "source of technical risk"
+  - from: mgmt:capability/enterprise-risk-register
+    to: mgmt:subdomain/procurement
+    type: relates_to
+    props:
+      role: "source of supplier risk for the vendors the corporation and every product depend on"
+  - from: mgmt:capability/enterprise-risk-register
+    to: pt:team
+    type: relates_to
+    props:
+      role: "source of the report of its own AI agents' risk, as of other product risk"
   - from: mgmt:capability/risk-appetite-reporting
     to: mgmt:subdomain/enterprise-risk
     type: part_of
@@ -2099,10 +2199,15 @@ edges:
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "sets and checks risk appetite, receives the report"
+      role: "setting and checking of risk appetite; destination of the report"
   - from: mgmt:capability/insurance-programme-management
     to: mgmt:subdomain/enterprise-risk
     type: part_of
+  - from: mgmt:capability/insurance-programme-management
+    to: mgmt:subdomain/disputes-claims
+    type: relates_to
+    props:
+      role: "direction of the defence and settlement of a claim while the insurance claim runs alongside"
   - from: mgmt:capability/revenue-concentration-monitoring
     to: mgmt:subdomain/enterprise-risk
     type: part_of
@@ -2113,37 +2218,37 @@ edges:
     to: mgmt:subdomain/standards
     type: relates_to
     props:
-      role: "turns regulatory requirements into working standards"
+      role: "conversion of regulatory requirements into working standards"
   - from: mgmt:capability/obligations-register-publication
     to: mgmt:subdomain/talent-acquisition
     type: relates_to
     props:
-      role: "receives employment rules"
+      role: "destination of employment rules"
   - from: mgmt:capability/obligations-register-publication
     to: mgmt:subdomain/payroll-benefits
     type: relates_to
     props:
-      role: "receives payroll tax and employment rules"
+      role: "destination of payroll tax and employment rules"
   - from: mgmt:capability/obligations-register-publication
     to: mgmt:subdomain/new-investor-relations
     type: relates_to
     props:
-      role: "receives securities and offering rules"
+      role: "destination of securities and offering rules"
   - from: mgmt:capability/obligations-register-publication
     to: mgmt:subdomain/tax-statutory-filings
     type: relates_to
     props:
-      role: "receives tax rules"
+      role: "destination of tax rules"
   - from: mgmt:capability/obligations-register-publication
     to: bss:subdomain/regulatory-compliance-advisory
     type: relates_to
     props:
-      role: "exchanges legal obligations and advises Product Teams on them"
+      role: "exchange of legal obligations; advice to Product Teams on them"
   - from: mgmt:capability/obligations-register-publication
     to: bss:subdomain/privacy-data-protection
     type: relates_to
     props:
-      role: "exchanges privacy obligations"
+      role: "exchange of privacy obligations"
   - from: mgmt:capability/control-testing
     to: mgmt:subdomain/compliance
     type: part_of
@@ -2151,7 +2256,12 @@ edges:
     to: mgmt:subdomain/enterprise-risk
     type: relates_to
     props:
-      role: "receives control status"
+      role: "destination of control status"
+  - from: mgmt:capability/control-testing
+    to: mgmt:subdomain/governance
+    type: relates_to
+    props:
+      role: "arrangement of the outside auditor; destination of audit and control findings for board reporting"
   - from: mgmt:capability/regulatory-filings-and-inspections
     to: mgmt:subdomain/compliance
     type: part_of
@@ -2162,7 +2272,7 @@ edges:
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "owns the disclosure policy and shares the gate"
+      role: "the disclosure policy; a share in the gate"
   - from: mgmt:capability/capital-allocation
     to: mgmt:subdomain/capital-planning
     type: part_of
@@ -2170,12 +2280,17 @@ edges:
     to: mgmt:subdomain/strategy
     type: relates_to
     props:
-      role: "provides strategic priorities"
+      role: "source of strategic priorities"
   - from: mgmt:capability/capital-allocation
     to: mgmt:subdomain/product-portfolio-management
     type: relates_to
     props:
-      role: "provides investment cases, receives funding envelopes"
+      role: "source of investment cases; destination of funding envelopes"
+  - from: mgmt:capability/capital-allocation
+    to: mgmt:subdomain/team-budget
+    type: relates_to
+    props:
+      role: "planning of the corporation's own capital spending"
   - from: mgmt:capability/cash-flow-and-treasury-management
     to: mgmt:subdomain/capital-planning
     type: part_of
@@ -2183,17 +2298,17 @@ edges:
     to: mgmt:subdomain/revenue-collection-billing-operations
     type: relates_to
     props:
-      role: "provides cash receipts"
+      role: "source of cash receipts"
   - from: mgmt:capability/cash-flow-and-treasury-management
     to: mgmt:subdomain/accounting-financial-reporting
     type: relates_to
     props:
-      role: "provides actuals"
+      role: "source of actuals"
   - from: mgmt:capability/cash-flow-and-treasury-management
     to: mgmt:subdomain/enterprise-risk
     type: relates_to
     props:
-      role: "receives financial exposure"
+      role: "destination of financial exposure"
   - from: mgmt:capability/credit-facility-management
     to: mgmt:subdomain/capital-planning
     type: part_of
@@ -2204,7 +2319,7 @@ edges:
     to: mgmt:subdomain/payables
     type: relates_to
     props:
-      role: "receives payment runs to execute"
+      role: "destination of payment runs to execute"
   - from: mgmt:capability/investor-pitching
     to: mgmt:subdomain/new-investor-relations
     type: part_of
@@ -2212,7 +2327,7 @@ edges:
     to: mgmt:subdomain/capital-planning
     type: relates_to
     props:
-      role: "provides funding needs"
+      role: "source of funding needs"
   - from: mgmt:capability/due-diligence-support
     to: mgmt:subdomain/new-investor-relations
     type: part_of
@@ -2226,12 +2341,12 @@ edges:
     to: mgmt:subdomain/compliance
     type: relates_to
     props:
-      role: "provides securities and offering rules"
+      role: "source of securities and offering rules"
   - from: mgmt:capability/offering-filings
     to: mgmt:subdomain/existing-investor-relations
     type: relates_to
     props:
-      role: "receives investor handover once committed"
+      role: "destination of the investor handover once committed"
   - from: mgmt:capability/investor-reporting
     to: mgmt:subdomain/existing-investor-relations
     type: part_of
@@ -2239,22 +2354,22 @@ edges:
     to: mgmt:subdomain/capital-planning
     type: relates_to
     props:
-      role: "provides use of capital and returns"
+      role: "source of use of capital and returns"
   - from: mgmt:capability/investor-reporting
     to: mgmt:subdomain/product-portfolio-management
     type: relates_to
     props:
-      role: "provides portfolio progress"
+      role: "source of portfolio progress"
   - from: mgmt:capability/investor-reporting
     to: mgmt:subdomain/accounting-financial-reporting
     type: relates_to
     props:
-      role: "provides financial statements"
+      role: "source of financial statements and the use of capital tracked against the funding envelopes"
   - from: mgmt:capability/investor-reporting
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "provides disclosure policy"
+      role: "source of disclosure policy"
   - from: mgmt:capability/shareholder-vote-administration
     to: mgmt:subdomain/existing-investor-relations
     type: part_of
@@ -2265,7 +2380,7 @@ edges:
     to: mgmt:subdomain/strategy
     type: relates_to
     props:
-      role: "receives investor feedback"
+      role: "destination of investor feedback"
   - from: mgmt:capability/periodic-regulatory-disclosure
     to: mgmt:subdomain/existing-investor-relations
     type: part_of
@@ -2273,7 +2388,7 @@ edges:
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "provides disclosure policy"
+      role: "source of disclosure policy"
   - from: mgmt:capability/billing-operations
     to: mgmt:subdomain/revenue-collection-billing-operations
     type: part_of
@@ -2281,17 +2396,17 @@ edges:
     to: tech:subdomain/component-sourcing-build-or-buy
     type: relates_to
     props:
-      role: "sources the standard billing service"
+      role: "sourcing of the standard billing service"
   - from: mgmt:capability/billing-operations
     to: pt:subdomain/devops
     type: relates_to
     props:
-      role: "embeds and runs billing in the product"
+      role: "embedding and running of billing in the product"
   - from: mgmt:capability/billing-operations
     to: bss:domain/data-management-security
     type: relates_to
     props:
-      role: "sets security and privacy policy for billing data"
+      role: "security and privacy policy for billing data"
   - from: mgmt:capability/central-revenue-collection
     to: mgmt:subdomain/revenue-collection-billing-operations
     type: part_of
@@ -2299,12 +2414,12 @@ edges:
     to: mgmt:subdomain/accounting-financial-reporting
     type: relates_to
     props:
-      role: "receives revenue by team"
+      role: "destination of revenue by team"
   - from: mgmt:capability/central-revenue-collection
     to: mgmt:subdomain/capital-planning
     type: relates_to
     props:
-      role: "receives cash receipts"
+      role: "destination of cash receipts"
   - from: mgmt:capability/overdue-payment-follow-up
     to: mgmt:subdomain/revenue-collection-billing-operations
     type: part_of
@@ -2315,7 +2430,12 @@ edges:
     to: mgmt:subdomain/tax-statutory-filings
     type: relates_to
     props:
-      role: "relies on the provider's sales tax handling"
+      role: "reliance on the provider's sales tax handling"
+  - from: mgmt:capability/billing-provider-management
+    to: mgmt:subdomain/procurement
+    type: relates_to
+    props:
+      role: "the contract and the vendor relationship, including supplier risk and exit planning"
   - from: mgmt:capability/team-and-consolidated-bookkeeping
     to: mgmt:subdomain/accounting-financial-reporting
     type: part_of
@@ -2323,22 +2443,27 @@ edges:
     to: mgmt:subdomain/revenue-collection-billing-operations
     type: relates_to
     props:
-      role: "provides revenue by team"
+      role: "source of revenue by team"
   - from: mgmt:capability/team-and-consolidated-bookkeeping
     to: mgmt:subdomain/payables
     type: relates_to
     props:
-      role: "provides payments"
+      role: "source of payments"
   - from: mgmt:capability/team-and-consolidated-bookkeeping
     to: mgmt:subdomain/payroll-benefits
     type: relates_to
     props:
-      role: "provides payroll costs"
+      role: "source of payroll costs"
   - from: mgmt:capability/team-and-consolidated-bookkeeping
     to: bss:subdomain/product-economics-profit-participation
     type: relates_to
     props:
-      role: "receives team books and actuals"
+      role: "destination of team books and actuals"
+  - from: mgmt:capability/team-and-consolidated-bookkeeping
+    to: bss:subdomain/records-management-retention
+    type: relates_to
+    props:
+      role: "the retention rules and legal holds the financial records follow"
   - from: mgmt:capability/period-close
     to: mgmt:subdomain/accounting-financial-reporting
     type: part_of
@@ -2346,7 +2471,7 @@ edges:
     to: mgmt:subdomain/capital-planning
     type: relates_to
     props:
-      role: "receives actuals"
+      role: "destination of actuals"
   - from: mgmt:capability/financial-statement-preparation
     to: mgmt:subdomain/accounting-financial-reporting
     type: part_of
@@ -2354,12 +2479,17 @@ edges:
     to: mgmt:subdomain/existing-investor-relations
     type: relates_to
     props:
-      role: "receives financial statements"
+      role: "destination of financial statements"
   - from: mgmt:capability/financial-statement-preparation
     to: mgmt:subdomain/tax-statutory-filings
     type: relates_to
     props:
-      role: "receives financial records"
+      role: "destination of financial records"
+  - from: mgmt:capability/financial-statement-preparation
+    to: mgmt:subdomain/governance
+    type: relates_to
+    props:
+      role: "arrangement of the outside auditor, who reports to the board"
   - from: mgmt:capability/profit-participation-rule-setting
     to: mgmt:subdomain/accounting-financial-reporting
     type: part_of
@@ -2367,12 +2497,12 @@ edges:
     to: bss:subdomain/product-economics-profit-participation
     type: relates_to
     props:
-      role: "applies the rules, returns calculated allocations"
+      role: "application of the rules; return of calculated allocations"
   - from: mgmt:capability/profit-participation-rule-setting
     to: pt:subdomain/profit-participation-allocation
     type: relates_to
     props:
-      role: "allocates the team's resulting share"
+      role: "allocation of the team's resulting share"
   - from: mgmt:capability/supplier-invoice-processing
     to: mgmt:subdomain/payables
     type: part_of
@@ -2380,7 +2510,7 @@ edges:
     to: mgmt:subdomain/procurement
     type: relates_to
     props:
-      role: "provides corporate purchases for payment"
+      role: "source of corporate purchases for payment"
   - from: mgmt:capability/supplier-payment
     to: mgmt:subdomain/payables
     type: part_of
@@ -2388,12 +2518,12 @@ edges:
     to: mgmt:subdomain/capital-planning
     type: relates_to
     props:
-      role: "provides payment runs"
+      role: "source of payment runs"
   - from: mgmt:capability/supplier-payment
     to: mgmt:subdomain/accounting-financial-reporting
     type: relates_to
     props:
-      role: "receives payments for recording"
+      role: "destination of payments for recording"
   - from: mgmt:capability/team-purchase-payment
     to: mgmt:subdomain/payables
     type: part_of
@@ -2401,7 +2531,7 @@ edges:
     to: pt:subdomain/purchasing-outside-services
     type: relates_to
     props:
-      role: "provides team purchases for payment"
+      role: "source of team purchases for payment"
   - from: mgmt:capability/tax-return-preparation
     to: mgmt:subdomain/tax-statutory-filings
     type: part_of
@@ -2409,12 +2539,12 @@ edges:
     to: mgmt:subdomain/accounting-financial-reporting
     type: relates_to
     props:
-      role: "provides financial records"
+      role: "source of financial records"
   - from: mgmt:capability/tax-return-preparation
     to: mgmt:subdomain/compliance
     type: relates_to
     props:
-      role: "provides tax rules"
+      role: "source of tax rules"
   - from: mgmt:capability/statutory-financial-filing
     to: mgmt:subdomain/tax-statutory-filings
     type: part_of
@@ -2422,10 +2552,20 @@ edges:
     to: mgmt:subdomain/accounting-financial-reporting
     type: relates_to
     props:
-      role: "provides financial records"
+      role: "source of financial records"
   - from: mgmt:capability/tax-assessment-handling
     to: mgmt:subdomain/tax-statutory-filings
     type: part_of
+  - from: mgmt:capability/tax-assessment-handling
+    to: mgmt:subdomain/compliance
+    type: relates_to
+    props:
+      role: "lead on the response to the tax authority as the single point of contact; request for a legal hold on behalf of Tax & statutory filings"
+  - from: mgmt:capability/tax-assessment-handling
+    to: bss:subdomain/records-management-retention
+    type: relates_to
+    props:
+      role: "destination of the legal hold request from Compliance"
   - from: mgmt:capability/sales-tax-oversight
     to: mgmt:subdomain/tax-statutory-filings
     type: part_of
@@ -2433,7 +2573,7 @@ edges:
     to: mgmt:subdomain/revenue-collection-billing-operations
     type: relates_to
     props:
-      role: "provides the billing provider's sales tax handling"
+      role: "source of the billing provider's sales tax handling"
   - from: mgmt:capability/technical-standards-approval
     to: mgmt:subdomain/standards
     type: part_of
@@ -2441,12 +2581,12 @@ edges:
     to: tech:subdomain/technical-standards
     type: relates_to
     props:
-      role: "proposes the standards for approval"
+      role: "proposal of the standards, and of the retirement of a standard, for approval"
   - from: mgmt:capability/technical-standards-approval
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "grants the approval authority"
+      role: "source of the approval authority"
   - from: mgmt:capability/regulatory-requirements-translation
     to: mgmt:subdomain/standards
     type: part_of
@@ -2454,7 +2594,7 @@ edges:
     to: mgmt:subdomain/compliance
     type: relates_to
     props:
-      role: "supplies the regulatory requirements"
+      role: "source of the regulatory requirements"
   - from: mgmt:capability/standards-publication-and-versioning
     to: mgmt:subdomain/standards
     type: part_of
@@ -2462,12 +2602,12 @@ edges:
     to: pt:domain/product-development
     type: relates_to
     props:
-      role: "works within the approved standards"
+      role: "work within the approved standards"
   - from: mgmt:capability/standards-publication-and-versioning
     to: mgmt:subdomain/shared-services-management
     type: relates_to
     props:
-      role: "receives service standards"
+      role: "destination of service standards"
   - from: mgmt:capability/product-ontology-guideline-approval
     to: mgmt:subdomain/standards
     type: part_of
@@ -2475,12 +2615,12 @@ edges:
     to: tech:domain/knowledge-engineering
     type: relates_to
     props:
-      role: "proposes the guidelines and methods"
+      role: "proposal of the guidelines and methods"
   - from: mgmt:capability/product-ontology-guideline-approval
     to: pt:domain/product-ontology
     type: relates_to
     props:
-      role: "follows the approved guidelines"
+      role: "adherence to the approved guidelines"
   - from: mgmt:capability/certification-and-external-audits
     to: mgmt:subdomain/standards
     type: part_of
@@ -2491,7 +2631,7 @@ edges:
     to: bss:subdomain/service-catalog-service-levels
     type: relates_to
     props:
-      role: "offers the service catalog and service levels"
+      role: "the service catalog and service levels on offer"
   - from: mgmt:capability/service-performance-review
     to: mgmt:subdomain/shared-services-management
     type: part_of
@@ -2499,7 +2639,7 @@ edges:
     to: bss:subdomain/service-usage-demand-reporting
     type: relates_to
     props:
-      role: "supplies usage and demand reports"
+      role: "source of usage and demand reports"
   - from: mgmt:capability/service-standards-alignment
     to: mgmt:subdomain/shared-services-management
     type: part_of
@@ -2507,7 +2647,7 @@ edges:
     to: mgmt:subdomain/standards
     type: relates_to
     props:
-      role: "supplies the service standards"
+      role: "source of the service standards"
   - from: mgmt:capability/device-provisioning-and-lifecycle
     to: mgmt:subdomain/workplace-technology-support
     type: part_of
@@ -2515,7 +2655,7 @@ edges:
     to: mgmt:subdomain/procurement
     type: relates_to
     props:
-      role: "buys the devices"
+      role: "purchase of the devices"
   - from: mgmt:capability/company-software-administration
     to: mgmt:subdomain/workplace-technology-support
     type: part_of
@@ -2523,17 +2663,37 @@ edges:
     to: mgmt:subdomain/procurement
     type: relates_to
     props:
-      role: "buys the software and subscriptions"
+      role: "purchase of the software and subscriptions"
   - from: mgmt:capability/company-software-administration
     to: bss:subdomain/identity-access-management
     type: relates_to
     props:
-      role: "sets the access policies it works within"
+      role: "the access policies it works within"
   - from: mgmt:capability/company-software-administration
     to: bss:subdomain/security-policy-risk
     type: relates_to
     props:
-      role: "sets the security policies it works within"
+      role: "the security policies it works within"
+  - from: mgmt:capability/company-software-administration
+    to: mgmt:subdomain/payroll-benefits
+    type: relates_to
+    props:
+      role: "the configuration and data of the HR/payroll system whose platform is administered"
+  - from: mgmt:capability/company-software-administration
+    to: mgmt:subdomain/accounting-financial-reporting
+    type: relates_to
+    props:
+      role: "the configuration and data of the finance system whose platform is administered"
+  - from: mgmt:capability/company-software-administration
+    to: bss:subdomain/records-management-retention
+    type: relates_to
+    props:
+      role: "the retention rules and legal holds carried out on workplace mail and chat"
+  - from: mgmt:capability/company-software-administration
+    to: mgmt:subdomain/revenue-collection-billing-operations
+    type: relates_to
+    props:
+      role: "the configuration and data of the standard billing service whose console access is administered"
   - from: mgmt:capability/workplace-user-support
     to: mgmt:subdomain/workplace-technology-support
     type: part_of
@@ -2544,17 +2704,17 @@ edges:
     to: mgmt:subdomain/talent-acquisition
     type: relates_to
     props:
-      role: "signals new hires to equip"
+      role: "signal of new hires to equip"
   - from: mgmt:capability/joiner-and-leaver-setup
     to: mgmt:subdomain/employment-separation
     type: relates_to
     props:
-      role: "signals offboarding"
+      role: "signal of offboarding"
   - from: mgmt:capability/joiner-and-leaver-setup
     to: bss:subdomain/identity-access-management
     type: relates_to
     props:
-      role: "sets the access policy for granting and removing access"
+      role: "the access policy for granting and removing access"
   - from: mgmt:capability/corporate-purchasing
     to: mgmt:subdomain/procurement
     type: part_of
@@ -2562,12 +2722,12 @@ edges:
     to: mgmt:subdomain/payables
     type: relates_to
     props:
-      role: "pays for the purchases"
+      role: "payment for the purchases"
   - from: mgmt:capability/corporate-purchasing
     to: mgmt:subdomain/workplace-technology-support
     type: relates_to
     props:
-      role: "receives the devices and software"
+      role: "destination of the devices and software"
   - from: mgmt:capability/corporate-vendor-management
     to: mgmt:subdomain/procurement
     type: part_of
@@ -2575,10 +2735,20 @@ edges:
     to: bss:subdomain/contract-support
     type: relates_to
     props:
-      role: "supports the vendor contracts"
+      role: "support for the vendor contracts"
+  - from: mgmt:capability/corporate-vendor-management
+    to: mgmt:subdomain/disputes-claims
+    type: relates_to
+    props:
+      role: "takeover of a claim against a vendor, with the vendor relationship and performance record supplied"
   - from: mgmt:capability/vendor-sourcing-and-selection
     to: mgmt:subdomain/procurement
     type: part_of
+  - from: mgmt:capability/vendor-sourcing-and-selection
+    to: mgmt:subdomain/compliance
+    type: relates_to
+    props:
+      role: "screening of the vendors under the trade-compliance programme"
   - from: mgmt:capability/renewal-and-licence-tracking
     to: mgmt:subdomain/procurement
     type: part_of
@@ -2586,7 +2756,7 @@ edges:
     to: mgmt:subdomain/workplace-technology-support
     type: relates_to
     props:
-      role: "uses the licences and reports the need"
+      role: "use of the licences and reporting of the need"
   - from: mgmt:capability/consensus-decision-making
     to: mgmt:subdomain/consensus-decisions-escalation
     type: part_of
@@ -2594,7 +2764,12 @@ edges:
     to: bss:subdomain/consensus-facilitation-escalation-support
     type: relates_to
     props:
-      role: "facilitates consensus on request"
+      role: "facilitation of consensus, on request"
+  - from: mgmt:capability/consensus-decision-making
+    to: mgmt:subdomain/governance
+    type: relates_to
+    props:
+      role: "the list of decisions that belong to the CEO or the CTO"
   - from: mgmt:capability/team-decision-recording
     to: mgmt:subdomain/consensus-decisions-escalation
     type: part_of
@@ -2602,7 +2777,12 @@ edges:
     to: mgmt:subdomain/project-management
     type: relates_to
     props:
-      role: "receives decisions as work to plan"
+      role: "destination of decisions as work to plan"
+  - from: mgmt:capability/team-decision-recording
+    to: bss:subdomain/records-management-retention
+    type: relates_to
+    props:
+      role: "the retention and legal-hold rules the team carries out for the records it keeps itself"
   - from: mgmt:capability/own-deadlock-handling
     to: mgmt:subdomain/consensus-decisions-escalation
     type: part_of
@@ -2610,12 +2790,12 @@ edges:
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "owns the operating rules a resolution route would sit in"
+      role: "the operating rules a resolution route would sit in"
   - from: mgmt:capability/own-deadlock-handling
     to: bss:subdomain/consensus-facilitation-escalation-support
     type: relates_to
     props:
-      role: "supports the steps taken before escalation"
+      role: "support for the steps taken before escalation"
   - from: mgmt:capability/member-selection
     to: mgmt:subdomain/membership-hiring
     type: part_of
@@ -2623,7 +2803,7 @@ edges:
     to: bss:subdomain/candidate-screening-support
     type: relates_to
     props:
-      role: "provides preliminary candidate screening"
+      role: "preliminary candidate screening"
   - from: mgmt:capability/team-hiring-within-procedures
     to: mgmt:subdomain/membership-hiring
     type: part_of
@@ -2631,12 +2811,12 @@ edges:
     to: mgmt:subdomain/talent-acquisition
     type: relates_to
     props:
-      role: "publishes hiring procedures and takes on selected people"
+      role: "publication of hiring procedures; taking-on of selected people"
   - from: mgmt:capability/team-hiring-within-procedures
     to: mgmt:subdomain/team-budget
     type: relates_to
     props:
-      role: "confirms the hire fits the team budget"
+      role: "confirmation that the hire fits the team budget"
   - from: mgmt:capability/membership-needs-assessment
     to: mgmt:subdomain/membership-hiring
     type: part_of
@@ -2644,7 +2824,7 @@ edges:
     to: mgmt:subdomain/responsibilities-tmlus
     type: relates_to
     props:
-      role: "shows which responsibilities are uncovered"
+      role: "view of which responsibilities are uncovered"
   - from: mgmt:capability/responsibility-allocation
     to: mgmt:subdomain/responsibilities-tmlus
     type: part_of
@@ -2655,12 +2835,12 @@ edges:
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "owns the TMLU procedures"
+      role: "the TMLU procedures"
   - from: mgmt:capability/member-tmlu-agreement
     to: bss:subdomain/tmlu-facilitation
     type: relates_to
     props:
-      role: "facilitates TMLU conversations"
+      role: "facilitation of TMLU conversations"
   - from: mgmt:capability/responsibility-coverage-review
     to: mgmt:subdomain/responsibilities-tmlus
     type: part_of
@@ -2668,7 +2848,7 @@ edges:
     to: mgmt:subdomain/membership-hiring
     type: relates_to
     props:
-      role: "receives gaps that need a new member"
+      role: "destination of gaps that need a new member"
   - from: mgmt:capability/team-work-planning
     to: mgmt:subdomain/project-management
     type: part_of
@@ -2679,7 +2859,7 @@ edges:
     to: mgmt:subdomain/responsibilities-tmlus
     type: relates_to
     props:
-      role: "supplies members' responsibilities and commitments"
+      role: "source of members' responsibilities and commitments"
   - from: mgmt:capability/progress-tracking
     to: mgmt:subdomain/project-management
     type: part_of
@@ -2690,7 +2870,7 @@ edges:
     to: mgmt:subdomain/project-management
     type: relates_to
     props:
-      role: "supplies the planned work to be costed"
+      role: "source of the planned work to be costed"
   - from: mgmt:capability/budget-spend-tracking
     to: mgmt:subdomain/team-budget
     type: part_of
@@ -2698,7 +2878,12 @@ edges:
     to: mgmt:subdomain/accounting-financial-reporting
     type: relates_to
     props:
-      role: "supplies the team's actuals from the books"
+      role: "source of the team's actuals from the books"
+  - from: mgmt:capability/budget-spend-tracking
+    to: mgmt:subdomain/payables
+    type: relates_to
+    props:
+      role: "reporting of the team's expense and company-card spend back against its budget"
   - from: mgmt:capability/team-spending-decisions
     to: mgmt:subdomain/team-budget
     type: part_of
@@ -2706,7 +2891,7 @@ edges:
     to: mgmt:subdomain/procurement
     type: relates_to
     props:
-      role: "buys for the corporation what the team decides to purchase"
+      role: "buying, for the corporation, of what the team decides to purchase"
   - from: mgmt:capability/profit-share-allocation
     to: mgmt:subdomain/team-budget
     type: part_of
@@ -2714,17 +2899,17 @@ edges:
     to: mgmt:subdomain/accounting-financial-reporting
     type: relates_to
     props:
-      role: "sets the profit participation rules the allocation follows"
+      role: "the profit participation rules the allocation follows"
   - from: mgmt:capability/profit-share-allocation
     to: mgmt:subdomain/payroll-benefits
     type: relates_to
     props:
-      role: "pays out what the team allocates"
+      role: "payout of what the team allocates"
   - from: mgmt:capability/profit-share-allocation
     to: bss:subdomain/product-economics-profit-participation
     type: relates_to
     props:
-      role: "calculates the team's profit participation under Management's rules"
+      role: "calculation of the team's profit participation under Management's rules"
   - from: mgmt:capability/role-competency-definition
     to: mgmt:subdomain/talent-acquisition
     type: part_of
@@ -2732,17 +2917,17 @@ edges:
     to: tech:subdomain/advancement-transfer-pathways
     type: relates_to
     props:
-      role: "defines advancement criteria against the role competencies"
+      role: "definition of advancement criteria against the role competencies"
   - from: mgmt:capability/role-competency-definition
     to: tech:subdomain/onboarding-capability-assessment
     type: relates_to
     props:
-      role: "assesses capability against the role competencies"
+      role: "assessment of capability against the role competencies"
   - from: mgmt:capability/role-competency-definition
     to: bss:subdomain/candidate-screening-support
     type: relates_to
     props:
-      role: "uses the competencies in screening criteria"
+      role: "use of the competencies in screening criteria"
   - from: mgmt:capability/exit-feedback-collection
     to: mgmt:subdomain/talent-retention
     type: part_of
@@ -2750,12 +2935,12 @@ edges:
     to: mgmt:subdomain/employment-separation
     type: relates_to
     props:
-      role: "signals a departure during offboarding"
+      role: "signal of a departure during offboarding"
   - from: mgmt:capability/exit-feedback-collection
     to: mgmt:subdomain/organizational-well-being
     type: relates_to
     props:
-      role: "receives the feedback as an engagement signal"
+      role: "destination of the feedback as an engagement signal"
   - from: mgmt:capability/complainant-protection-and-support
     to: mgmt:subdomain/organizational-well-being
     type: part_of
@@ -2763,7 +2948,7 @@ edges:
     to: mgmt:subdomain/employment-separation
     type: relates_to
     props:
-      role: "receives and investigates the complaint and decides the outcome"
+      role: "receipt and investigation of the complaint; decision on the outcome"
   - from: mgmt:capability/employee-hr-enquiries
     to: mgmt:subdomain/payroll-benefits
     type: part_of
@@ -2771,12 +2956,12 @@ edges:
     to: mgmt:subdomain/employment-separation
     type: relates_to
     props:
-      role: "answers questions about employment agreements and passes on complaints"
+      role: "answers to questions about employment agreements; passing on of complaints"
   - from: mgmt:capability/employee-hr-enquiries
     to: mgmt:subdomain/organizational-well-being
     type: relates_to
     props:
-      role: "answers questions about benefits and well-being programmes"
+      role: "answers to questions about benefits and well-being programmes"
   - from: mgmt:capability/complaint-intake
     to: mgmt:subdomain/employment-separation
     type: part_of
@@ -2784,12 +2969,17 @@ edges:
     to: mgmt:subdomain/organizational-well-being
     type: relates_to
     props:
-      role: "protects and supports the person who raised the complaint"
+      role: "protection and support for the person who raised the complaint"
   - from: mgmt:capability/complaint-intake
     to: bss:subdomain/mediation-conflict-resolution
     type: relates_to
     props:
-      role: "mediates peer disagreements separately"
+      role: "mediation of peer disagreements, separately"
+  - from: mgmt:capability/complaint-intake
+    to: mgmt:subdomain/governance
+    type: relates_to
+    props:
+      role: "intake of complaints about Management Team members; reports about Governance itself remaining with Human Resources"
   - from: mgmt:capability/complaint-investigation
     to: mgmt:subdomain/employment-separation
     type: part_of
@@ -2797,12 +2987,17 @@ edges:
     to: mgmt:subdomain/compliance
     type: relates_to
     props:
-      role: "supplies the employment rules an investigation works under"
+      role: "source of the employment rules an investigation works under"
   - from: mgmt:capability/complaint-investigation
     to: mgmt:subdomain/payroll-benefits
     type: relates_to
     props:
-      role: "supplies pay records for wage complaints"
+      role: "source of pay records for wage complaints"
+  - from: mgmt:capability/complaint-investigation
+    to: mgmt:subdomain/governance
+    type: relates_to
+    props:
+      role: "source of the code of conduct investigations use; passing on of the complaints received there about Management Team members; the link to the board, which manages the external investigator for a complaint about a C-level executive"
   - from: mgmt:capability/corrective-outcome-decisions
     to: mgmt:subdomain/employment-separation
     type: part_of
@@ -2810,12 +3005,12 @@ edges:
     to: mgmt:subdomain/payroll-benefits
     type: relates_to
     props:
-      role: "corrects pay where a wage complaint is upheld"
+      role: "correction of pay where a wage complaint is upheld"
   - from: mgmt:capability/corrective-outcome-decisions
     to: mgmt:subdomain/organizational-well-being
     type: relates_to
     props:
-      role: "continues protection and support after the outcome"
+      role: "continued protection and support after the outcome"
   - from: mgmt:capability/employee-record-keeping
     to: mgmt:subdomain/employment-separation
     type: part_of
@@ -2823,22 +3018,27 @@ edges:
     to: mgmt:subdomain/talent-acquisition
     type: relates_to
     props:
-      role: "opens the record at new-hire intake"
+      role: "opening of the record at new-hire intake"
   - from: mgmt:capability/employee-record-keeping
     to: mgmt:subdomain/payroll-benefits
     type: relates_to
     props:
-      role: "uses the record to pay and enrol people"
+      role: "use of the record, including where each person works, to pay, tax and enrol people"
   - from: mgmt:capability/employee-record-keeping
     to: bss:subdomain/records-management-retention
     type: relates_to
     props:
-      role: "sets the retention rules the record follows"
+      role: "the retention rules and legal holds, which the keeper of the record carries out"
   - from: mgmt:capability/employee-record-keeping
     to: bss:subdomain/privacy-data-protection
     type: relates_to
     props:
-      role: "sets the privacy requirements the record follows"
+      role: "the privacy requirements the record follows"
+  - from: mgmt:capability/employee-record-keeping
+    to: mgmt:subdomain/compliance
+    type: relates_to
+    props:
+      role: "source of the rules that depend on where each person works"
   - from: mgmt:capability/vision-and-mission-stewardship
     to: mgmt:subdomain/strategy
     type: part_of
@@ -2846,12 +3046,12 @@ edges:
     to: mgmt:subdomain/brand-corporate-communications
     type: relates_to
     props:
-      role: "communicates the vision and mission inside and outside the company"
+      role: "communication of the vision and mission inside and outside the company"
   - from: mgmt:capability/vision-and-mission-stewardship
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "takes them to the board for oversight and approval"
+      role: "their submission to the board for oversight and approval"
   - from: mgmt:capability/business-model-development
     to: mgmt:subdomain/strategy
     type: part_of
@@ -2859,17 +3059,17 @@ edges:
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "defines who may change the business model and how"
+      role: "definition of who may change the business model and how"
   - from: mgmt:capability/business-model-development
     to: mgmt:subdomain/accounting-financial-reporting
     type: relates_to
     props:
-      role: "holds the profit participation rules that are part of the model"
+      role: "the profit participation rules that are part of the model"
   - from: mgmt:capability/business-model-development
     to: pt:subdomain/new-product-ontology-proposals
     type: relates_to
     props:
-      role: "proposes each product's own business model within the corporate one"
+      role: "proposal of each product's own business model within the corporate one"
   - from: mgmt:capability/internal-capability-assessment
     to: mgmt:subdomain/strategy
     type: part_of
@@ -2877,17 +3077,17 @@ edges:
     to: mgmt:subdomain/accounting-financial-reporting
     type: relates_to
     props:
-      role: "supplies the financial position"
+      role: "source of the financial position"
   - from: mgmt:capability/internal-capability-assessment
     to: mgmt:subdomain/enterprise-risk
     type: relates_to
     props:
-      role: "supplies the enterprise risk picture"
+      role: "source of the enterprise risk picture"
   - from: mgmt:capability/internal-capability-assessment
     to: mgmt:subdomain/product-portfolio-management
     type: relates_to
     props:
-      role: "supplies the state of the products and Product Teams"
+      role: "source of the state of the products and Product Teams"
   - from: mgmt:capability/corporate-performance-measurement
     to: mgmt:subdomain/strategy
     type: part_of
@@ -2895,17 +3095,17 @@ edges:
     to: bss:subdomain/business-analytics-methods-training
     type: relates_to
     props:
-      role: "provides analytics methods and common metric definitions (placement in Strategy is an open question)"
+      role: "source of analytics methods and common metric definitions (placement in Strategy is an open question)"
   - from: mgmt:capability/corporate-performance-measurement
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "receives the measures for board reporting"
+      role: "destination of the measures for board reporting"
   - from: mgmt:capability/corporate-performance-measurement
     to: mgmt:subdomain/accounting-financial-reporting
     type: relates_to
     props:
-      role: "supplies financial actuals"
+      role: "source of financial actuals"
   - from: mgmt:capability/industry-and-analyst-relations
     to: mgmt:subdomain/strategy
     type: part_of
@@ -2913,12 +3113,12 @@ edges:
     to: mgmt:subdomain/brand-corporate-communications
     type: relates_to
     props:
-      role: "prepares what is said in the corporation's name"
+      role: "preparation of what is said in the corporation's name"
   - from: mgmt:capability/industry-and-analyst-relations
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "sets the disclosure policy that briefings must pass"
+      role: "the disclosure policy that briefings must pass"
   - from: mgmt:capability/reserved-authority-definition
     to: mgmt:subdomain/governance
     type: part_of
@@ -2926,22 +3126,22 @@ edges:
     to: mgmt:subdomain/strategy
     type: relates_to
     props:
-      role: "receives decision rights over strategy and the business model"
+      role: "destination of decision rights over strategy and the business model"
   - from: mgmt:capability/reserved-authority-definition
     to: pt:subdomain/consensus-decisions-escalation
     type: relates_to
     props:
-      role: "decides by consensus within what is delegated"
+      role: "consensus decisions within what is delegated"
   - from: mgmt:capability/reserved-authority-definition
     to: bss:subdomain/consensus-decisions-escalation
     type: relates_to
     props:
-      role: "decides by consensus within what is delegated"
+      role: "consensus decisions within what is delegated"
   - from: mgmt:capability/reserved-authority-definition
     to: tech:subdomain/consensus-decisions-escalation
     type: relates_to
     props:
-      role: "decides by consensus within what is delegated"
+      role: "consensus decisions within what is delegated"
   - from: mgmt:capability/operating-procedure-documentation
     to: mgmt:subdomain/governance
     type: part_of
@@ -2949,12 +3149,12 @@ edges:
     to: tech:subdomain/ontology-engineering-methods
     type: relates_to
     props:
-      role: "provides the methods for modelling and cataloguing"
+      role: "source of the methods for modelling and cataloguing"
   - from: mgmt:capability/operating-procedure-documentation
     to: mgmt:subdomain/standards
     type: relates_to
     props:
-      role: "approves the standards that procedures refer to"
+      role: "approval of the standards that procedures refer to"
   - from: mgmt:capability/venture-establishment
     to: mgmt:subdomain/product-portfolio-management
     type: part_of
@@ -2962,22 +3162,27 @@ edges:
     to: mgmt:subdomain/capital-planning
     type: relates_to
     props:
-      role: "provides the funding envelope"
+      role: "source of the funding envelope"
   - from: mgmt:capability/venture-establishment
     to: mgmt:subdomain/talent-acquisition
     type: relates_to
     props:
-      role: "receives team capacity needs and takes on the people selected"
+      role: "destination of team capacity needs; intake of the people selected"
   - from: mgmt:capability/venture-establishment
     to: pt:subdomain/new-product-ontology-proposals
     type: relates_to
     props:
-      role: "supplies the proposal the venture is built from"
+      role: "source of the proposal the venture is built from"
   - from: mgmt:capability/venture-establishment
     to: tech:subdomain/advancement-transfer-pathways
     type: relates_to
     props:
-      role: "supplies members available for transfer"
+      role: "source of members available for transfer"
+  - from: mgmt:capability/venture-establishment
+    to: pt:subdomain/membership-hiring
+    type: relates_to
+    props:
+      role: "the team's own selection and hiring, taken over once the first members are formed"
   - from: mgmt:capability/emergency-communications-coordination
     to: mgmt:subdomain/brand-corporate-communications
     type: part_of
@@ -2985,27 +3190,32 @@ edges:
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "sets the disclosure policy messages must pass"
+      role: "the disclosure policy messages must pass"
   - from: mgmt:capability/emergency-communications-coordination
     to: mgmt:subdomain/compliance
     type: relates_to
     props:
-      role: "handles regulators and checks messages against obligations"
+      role: "dealings with regulators; check of messages against obligations"
   - from: mgmt:capability/emergency-communications-coordination
     to: bss:subdomain/privacy-data-protection
     type: relates_to
     props:
-      role: "prepares breach notices"
+      role: "preparation of breach notices"
   - from: mgmt:capability/emergency-communications-coordination
     to: bss:subdomain/security-operations-incident-response
     type: relates_to
     props:
-      role: "supplies the facts of a security incident"
+      role: "source of the facts of a security incident"
   - from: mgmt:capability/emergency-communications-coordination
     to: pt:domain/customer-experience
     type: relates_to
     props:
-      role: "delivers approved messages to the product's own customers"
+      role: "delivery of approved messages to the product's own customers"
+  - from: mgmt:capability/emergency-communications-coordination
+    to: mgmt:subdomain/enterprise-risk
+    type: relates_to
+    props:
+      role: "declaration and coordination of the emergency in which the messages are approved"
   - from: mgmt:capability/media-relations
     to: mgmt:subdomain/brand-corporate-communications
     type: part_of
@@ -3013,12 +3223,12 @@ edges:
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "sets the disclosure policy statements must pass"
+      role: "the disclosure policy statements must pass"
   - from: mgmt:capability/media-relations
     to: pt:subdomain/marketing
     type: relates_to
     props:
-      role: "handles publicity for its own product brand"
+      role: "publicity for its own product brand"
   - from: mgmt:capability/corporate-continuity-planning
     to: mgmt:subdomain/enterprise-risk
     type: part_of
@@ -3026,27 +3236,27 @@ edges:
     to: mgmt:subdomain/standards
     type: relates_to
     props:
-      role: "approves the product backup and recovery requirements the plan relies on"
+      role: "approval of the product backup and recovery requirements the plan relies on"
   - from: mgmt:capability/corporate-continuity-planning
     to: mgmt:subdomain/procurement
     type: relates_to
     props:
-      role: "supplies supplier risk and exit planning for vendors every product depends on"
+      role: "source of supplier risk and exit planning for vendors every product depends on"
   - from: mgmt:capability/corporate-continuity-planning
     to: mgmt:subdomain/workplace-technology-support
     type: relates_to
     props:
-      role: "holds the emergency access the plan relies on"
+      role: "the emergency access the plan relies on"
   - from: mgmt:capability/corporate-continuity-planning
     to: mgmt:subdomain/capital-planning
     type: relates_to
     props:
-      role: "supplies the cash position and financial exposure"
+      role: "source of the cash position and financial exposure"
   - from: mgmt:capability/corporate-continuity-planning
     to: mgmt:subdomain/brand-corporate-communications
     type: relates_to
     props:
-      role: "coordinates outside communication when the plan is in use"
+      role: "coordination of outside communication when the plan is in use"
   - from: mgmt:capability/continuity-plan-exercising
     to: mgmt:subdomain/enterprise-risk
     type: part_of
@@ -3054,12 +3264,12 @@ edges:
     to: mgmt:subdomain/workplace-technology-support
     type: relates_to
     props:
-      role: "takes part in exercises of emergency access and corporate systems"
+      role: "participation in exercises of emergency access and corporate systems"
   - from: mgmt:capability/continuity-plan-exercising
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "receives exercise results through risk reporting"
+      role: "destination of exercise results through risk reporting"
   - from: mgmt:capability/risk-assessment-and-treatment
     to: mgmt:subdomain/enterprise-risk
     type: part_of
@@ -3067,27 +3277,27 @@ edges:
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "sets the risk appetite the assessment is measured against"
+      role: "setting of the risk appetite the assessment is measured against"
   - from: mgmt:capability/risk-assessment-and-treatment
     to: mgmt:subdomain/compliance
     type: relates_to
     props:
-      role: "supplies control status and takes on obligations a treatment creates"
+      role: "source of control status; destination of obligations a treatment creates"
   - from: mgmt:capability/risk-assessment-and-treatment
     to: mgmt:subdomain/product-portfolio-management
     type: relates_to
     props:
-      role: "owns treatment of product and delivery risk"
+      role: "the treatment of product and delivery risk"
   - from: mgmt:capability/risk-assessment-and-treatment
     to: mgmt:subdomain/capital-planning
     type: relates_to
     props:
-      role: "owns treatment of financial exposure"
+      role: "the treatment of financial exposure"
   - from: mgmt:capability/risk-assessment-and-treatment
     to: bss:subdomain/security-policy-risk
     type: relates_to
     props:
-      role: "owns treatment of security risk"
+      role: "the treatment of security risk"
   - from: mgmt:capability/risk-insight-sharing
     to: mgmt:subdomain/enterprise-risk
     type: part_of
@@ -3095,12 +3305,12 @@ edges:
     to: mgmt:subdomain/product-portfolio-management
     type: relates_to
     props:
-      role: "receives risk insight relevant to products and Product Teams"
+      role: "destination of risk insight relevant to products and Product Teams"
   - from: mgmt:capability/risk-insight-sharing
     to: bss:subdomain/security-policy-risk
     type: relates_to
     props:
-      role: "receives enterprise risk context for security risk"
+      role: "destination of enterprise risk context for security risk"
   - from: mgmt:capability/control-remediation-follow-up
     to: mgmt:subdomain/compliance
     type: part_of
@@ -3108,12 +3318,12 @@ edges:
     to: mgmt:subdomain/enterprise-risk
     type: relates_to
     props:
-      role: "receives open shortfalls as control status"
+      role: "destination of open shortfalls as control status"
   - from: mgmt:capability/control-remediation-follow-up
     to: mgmt:subdomain/standards
     type: relates_to
     props:
-      role: "updates a working standard when a fix requires it"
+      role: "update of a working standard when a fix requires it"
   - from: mgmt:capability/regulator-relationship-management
     to: mgmt:subdomain/compliance
     type: part_of
@@ -3121,12 +3331,12 @@ edges:
     to: mgmt:subdomain/tax-statutory-filings
     type: relates_to
     props:
-      role: "shares its dealings with tax authorities"
+      role: "sharing of its dealings with tax authorities"
   - from: mgmt:capability/regulator-relationship-management
     to: bss:subdomain/regulatory-compliance-advisory
     type: relates_to
     props:
-      role: "advises on legal obligations raised by a regulator"
+      role: "advice on legal obligations raised by a regulator"
   - from: mgmt:capability/treasury-controls-administration
     to: mgmt:subdomain/capital-planning
     type: part_of
@@ -3134,40 +3344,50 @@ edges:
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "grants the delegated authority the bank mandate reflects"
+      role: "the list of who may sign for the company and the bank mandate the controls operate under"
   - from: mgmt:capability/treasury-controls-administration
     to: mgmt:subdomain/payables
     type: relates_to
     props:
-      role: "releases supplier payments under the controls"
+      role: "release of supplier payments under the controls"
   - from: mgmt:capability/treasury-controls-administration
     to: mgmt:subdomain/payroll-benefits
     type: relates_to
     props:
-      role: "releases payroll payments under the controls"
+      role: "release of payroll payments under the controls"
   - from: mgmt:capability/treasury-controls-administration
     to: mgmt:subdomain/compliance
     type: relates_to
     props:
-      role: "tests the controls"
+      role: "testing of the controls"
   - from: mgmt:capability/refund-and-credit-issuance
     to: mgmt:subdomain/revenue-collection-billing-operations
     type: part_of
   - from: mgmt:capability/refund-and-credit-issuance
-    to: pt:team
-    type: relates_to
-    props:
-      role: "authorizes the credit or refund within delegated limits (owning Product Team subdomain not yet named)"
-  - from: mgmt:capability/refund-and-credit-issuance
-    to: bss:domain/financial-advisory
-    type: relates_to
-    props:
-      role: "advises the Product Team on the credit or refund"
-  - from: mgmt:capability/refund-and-credit-issuance
     to: mgmt:subdomain/accounting-financial-reporting
     type: relates_to
     props:
-      role: "records the credit or refund against the team's revenue"
+      role: "recording of the credit or refund against the team's revenue"
+  - from: mgmt:capability/refund-and-credit-issuance
+    to: pt:subdomain/customer-success-accounts
+    type: relates_to
+    props:
+      role: "decision on the credit or refund within the team pricing limit"
+  - from: mgmt:capability/refund-and-credit-issuance
+    to: mgmt:subdomain/governance
+    type: relates_to
+    props:
+      role: "the team pricing limit that credits and refunds fall under"
+  - from: mgmt:capability/refund-and-credit-issuance
+    to: bss:subdomain/pricing-budgeting-expense-advisory
+    type: relates_to
+    props:
+      role: "advice to the Product Team on the financial effect of the credit or refund"
+  - from: mgmt:capability/refund-and-credit-issuance
+    to: bss:subdomain/contract-support
+    type: relates_to
+    props:
+      role: "advice to the Product Team on what the contract obliges for the credit or refund"
   - from: mgmt:capability/payment-dispute-handling
     to: mgmt:subdomain/revenue-collection-billing-operations
     type: part_of
@@ -3175,12 +3395,17 @@ edges:
     to: pt:team
     type: relates_to
     props:
-      role: "supplies the facts of the customer's account and service"
+      role: "source of the facts of the customer's account and service"
   - from: mgmt:capability/payment-dispute-handling
     to: mgmt:subdomain/accounting-financial-reporting
     type: relates_to
     props:
-      role: "records reversed revenue and dispute costs"
+      role: "recording of reversed revenue and dispute costs"
+  - from: mgmt:capability/payment-dispute-handling
+    to: mgmt:subdomain/disputes-claims
+    type: relates_to
+    props:
+      role: "destination of a chargeback once the billing provider hands it back as a legal claim"
   - from: mgmt:capability/accounting-policy-maintenance
     to: mgmt:subdomain/accounting-financial-reporting
     type: part_of
@@ -3188,17 +3413,17 @@ edges:
     to: mgmt:subdomain/compliance
     type: relates_to
     props:
-      role: "supplies the financial reporting obligations the policies must meet"
+      role: "source of the financial reporting obligations the policies must meet"
   - from: mgmt:capability/accounting-policy-maintenance
     to: mgmt:subdomain/workplace-technology-support
     type: relates_to
     props:
-      role: "administers the company software the books run on"
+      role: "administration of the platform of the finance system the books run on"
   - from: mgmt:capability/accounting-policy-maintenance
     to: bss:subdomain/product-economics-profit-participation
     type: relates_to
     props:
-      role: "explains team numbers prepared under the policies"
+      role: "explanation of team numbers prepared under the policies"
   - from: mgmt:capability/fixed-asset-accounting
     to: mgmt:subdomain/accounting-financial-reporting
     type: part_of
@@ -3206,17 +3431,22 @@ edges:
     to: mgmt:subdomain/workplace-technology-support
     type: relates_to
     props:
-      role: "tracks the devices physically and reports those issued, recovered or disposed of"
+      role: "physical tracking of the devices; reports of those issued, recovered or disposed of"
   - from: mgmt:capability/fixed-asset-accounting
     to: mgmt:subdomain/procurement
     type: relates_to
     props:
-      role: "supplies the purchases that create assets"
+      role: "source of the purchases that create assets"
   - from: mgmt:capability/fixed-asset-accounting
     to: mgmt:subdomain/tax-statutory-filings
     type: relates_to
     props:
-      role: "receives asset and depreciation records for returns"
+      role: "destination of asset and depreciation records for returns"
+  - from: mgmt:capability/fixed-asset-accounting
+    to: mgmt:subdomain/team-budget
+    type: relates_to
+    props:
+      role: "planning of the corporation's own capital spending that the register records"
   - from: mgmt:capability/funding-envelope-accounting
     to: mgmt:subdomain/accounting-financial-reporting
     type: part_of
@@ -3224,17 +3454,17 @@ edges:
     to: mgmt:subdomain/capital-planning
     type: relates_to
     props:
-      role: "sets the funding envelopes and receives spend and returns against them"
+      role: "setting of the funding envelopes; destination of spend and returns against them"
   - from: mgmt:capability/funding-envelope-accounting
     to: mgmt:subdomain/existing-investor-relations
     type: relates_to
     props:
-      role: "reports the use of capital to investors"
+      role: "reporting of the use of capital to investors"
   - from: mgmt:capability/funding-envelope-accounting
     to: mgmt:subdomain/product-portfolio-management
     type: relates_to
     props:
-      role: "receives funded-product results for the investment cases"
+      role: "destination of funded-product results for the investment cases"
   - from: mgmt:capability/provision-and-liability-accounting
     to: mgmt:subdomain/accounting-financial-reporting
     type: part_of
@@ -3242,17 +3472,22 @@ edges:
     to: mgmt:subdomain/enterprise-risk
     type: relates_to
     props:
-      role: "supplies known financial exposures and insurance cover"
+      role: "source of known financial exposures and insurance cover"
   - from: mgmt:capability/provision-and-liability-accounting
     to: mgmt:subdomain/tax-statutory-filings
     type: relates_to
     props:
-      role: "supplies tax assessments and penalties"
+      role: "source of tax assessments and penalties"
   - from: mgmt:capability/provision-and-liability-accounting
     to: mgmt:subdomain/compliance
     type: relates_to
     props:
-      role: "supplies regulatory penalties and obligations"
+      role: "source of regulatory penalties and obligations"
+  - from: mgmt:capability/provision-and-liability-accounting
+    to: mgmt:subdomain/disputes-claims
+    type: relates_to
+    props:
+      role: "source of the claims by or against the company that give rise to provisions"
   - from: mgmt:capability/tax-planning
     to: mgmt:subdomain/tax-statutory-filings
     type: part_of
@@ -3260,22 +3495,22 @@ edges:
     to: mgmt:subdomain/compliance
     type: relates_to
     props:
-      role: "supplies the tax rules for each jurisdiction"
+      role: "source of the tax rules for each jurisdiction"
   - from: mgmt:capability/tax-planning
     to: mgmt:subdomain/payroll-benefits
     type: relates_to
     props:
-      role: "supplies where employees work and are paid"
+      role: "source of where employees work and are paid"
   - from: mgmt:capability/tax-planning
     to: mgmt:subdomain/revenue-collection-billing-operations
     type: relates_to
     props:
-      role: "supplies where customers are billed"
+      role: "source of where customers are billed"
   - from: mgmt:capability/tax-planning
     to: mgmt:subdomain/capital-planning
     type: relates_to
     props:
-      role: "receives expected tax payments for the cash plan"
+      role: "destination of expected tax payments for the cash plan"
   - from: mgmt:capability/ai-agent-standards-approval
     to: mgmt:subdomain/standards
     type: part_of
@@ -3283,17 +3518,17 @@ edges:
     to: tech:subdomain/technical-standards
     type: relates_to
     props:
-      role: "proposes the agent requirements for approval"
+      role: "proposal of the agent requirements for approval"
   - from: mgmt:capability/ai-agent-standards-approval
     to: tech:subdomain/domain-agent-methods
     type: relates_to
     props:
-      role: "supplies the agent methods the requirements build on"
+      role: "source of the agent methods the requirements build on"
   - from: mgmt:capability/ai-agent-standards-approval
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
-      role: "builds and oversees the product's own agent within the approved standards"
+      role: "building and oversight of the product's own agent within the approved standards"
   - from: mgmt:capability/backup-and-recovery-requirements-approval
     to: mgmt:subdomain/standards
     type: part_of
@@ -3301,22 +3536,22 @@ edges:
     to: tech:subdomain/technical-standards
     type: relates_to
     props:
-      role: "proposes the backup and recovery requirements"
+      role: "proposal of the backup and recovery requirements"
   - from: mgmt:capability/backup-and-recovery-requirements-approval
     to: tech:subdomain/reliability-observability-practices
     type: relates_to
     props:
-      role: "supplies the reliability practices the requirements build on"
+      role: "source of the reliability practices the requirements build on"
   - from: mgmt:capability/backup-and-recovery-requirements-approval
     to: pt:subdomain/sre
     type: relates_to
     props:
-      role: "meets the approved requirements for its product"
+      role: "fulfilment of the approved requirements for its product"
   - from: mgmt:capability/backup-and-recovery-requirements-approval
     to: mgmt:subdomain/enterprise-risk
     type: relates_to
     props:
-      role: "holds the corporation's own continuity plan that the requirements sit beside"
+      role: "the corporation's own continuity plan that the requirements sit beside"
   - from: mgmt:capability/standards-exception-and-non-conformance-handling
     to: mgmt:subdomain/standards
     type: part_of
@@ -3324,17 +3559,17 @@ edges:
     to: tech:subdomain/technical-standards
     type: relates_to
     props:
-      role: "advises on the technical effect of an exception or shortfall"
+      role: "advice before an exception is decided, and on the technical effect of a shortfall"
   - from: mgmt:capability/standards-exception-and-non-conformance-handling
     to: pt:subdomain/product-engineering
     type: relates_to
     props:
-      role: "requests exceptions and corrects shortfalls in its product"
+      role: "requests for exceptions and correction of shortfalls in its product"
   - from: mgmt:capability/standards-exception-and-non-conformance-handling
     to: mgmt:subdomain/enterprise-risk
     type: relates_to
     props:
-      role: "receives the risk an accepted exception or open shortfall creates"
+      role: "destination of the risk an accepted exception or open shortfall creates"
   - from: mgmt:capability/mandatory-cross-team-change-coordination
     to: mgmt:subdomain/shared-services-management
     type: part_of
@@ -3342,17 +3577,22 @@ edges:
     to: tech:subdomain/technology-portability-migration-methods
     type: relates_to
     props:
-      role: "supplies the method and tooling for the change"
+      role: "source of the method for the change"
   - from: mgmt:capability/mandatory-cross-team-change-coordination
     to: pt:subdomain/project-management
     type: relates_to
     props:
-      role: "plans and does the work in its own product"
+      role: "planning and doing of the work in its own product"
   - from: mgmt:capability/mandatory-cross-team-change-coordination
     to: mgmt:subdomain/procurement
     type: relates_to
     props:
-      role: "signals a shared vendor change or exit that forces the change"
+      role: "signal of a shared vendor change or exit that forces the change"
+  - from: mgmt:capability/mandatory-cross-team-change-coordination
+    to: tech:subdomain/ci-cd-practices-pipeline-tooling
+    type: relates_to
+    props:
+      role: "source of the pipeline tooling with which each team makes the change and shows it is done"
   - from: mgmt:capability/break-glass-access-custody
     to: mgmt:subdomain/workplace-technology-support
     type: part_of
@@ -3360,17 +3600,17 @@ edges:
     to: bss:subdomain/identity-access-management
     type: relates_to
     props:
-      role: "sets the access policy the emergency access works within"
+      role: "the access policy the emergency access works within"
   - from: mgmt:capability/break-glass-access-custody
     to: pt:subdomain/devops
     type: relates_to
     props:
-      role: "registers the product's critical accounts for emergency access"
+      role: "registration of the product's critical accounts for emergency access"
   - from: mgmt:capability/break-glass-access-custody
     to: mgmt:subdomain/enterprise-risk
     type: relates_to
     props:
-      role: "receives single-holder dependencies as risk"
+      role: "destination of single-holder dependencies as risk"
   - from: mgmt:capability/workplace-asset-register
     to: mgmt:subdomain/workplace-technology-support
     type: part_of
@@ -3378,12 +3618,12 @@ edges:
     to: mgmt:subdomain/accounting-financial-reporting
     type: relates_to
     props:
-      role: "uses the register for the asset entries in the books"
+      role: "use of the register for the asset entries in the books"
   - from: mgmt:capability/workplace-asset-register
     to: mgmt:subdomain/procurement
     type: relates_to
     props:
-      role: "supplies what was bought and tracks its licences and renewals"
+      role: "source of what was bought; tracking of its licences and renewals"
   - from: mgmt:capability/workplace-technology-planning
     to: mgmt:subdomain/workplace-technology-support
     type: part_of
@@ -3391,12 +3631,17 @@ edges:
     to: mgmt:subdomain/procurement
     type: relates_to
     props:
-      role: "sources and buys what the plan calls for"
+      role: "sourcing and purchase of what the plan calls for"
   - from: mgmt:capability/workplace-technology-planning
     to: bss:subdomain/security-policy-risk
     type: relates_to
     props:
-      role: "sets the security policies the plan works within"
+      role: "the security policies the plan works within"
+  - from: mgmt:capability/workplace-technology-planning
+    to: mgmt:subdomain/team-budget
+    type: relates_to
+    props:
+      role: "planning of the corporation's own capital spending that the plan calls for"
   - from: mgmt:capability/workplace-service-management
     to: mgmt:subdomain/workplace-technology-support
     type: part_of
@@ -3404,7 +3649,7 @@ edges:
     to: mgmt:subdomain/shared-services-management
     type: relates_to
     props:
-      role: "shares the practice of reviewing services against what was agreed"
+      role: "shared practice of reviewing services against what was agreed"
   - from: mgmt:capability/shared-vendor-contract-ownership
     to: mgmt:subdomain/procurement
     type: part_of
@@ -3412,22 +3657,32 @@ edges:
     to: tech:subdomain/component-sourcing-build-or-buy
     type: relates_to
     props:
-      role: "selects the vendor"
+      role: "selection of the vendor"
   - from: mgmt:capability/shared-vendor-contract-ownership
     to: bss:subdomain/contract-support
     type: relates_to
     props:
-      role: "drafts the vendor contract"
+      role: "drafting of the vendor contract"
   - from: mgmt:capability/shared-vendor-contract-ownership
     to: mgmt:subdomain/revenue-collection-billing-operations
     type: relates_to
     props:
-      role: "works with the billing provider day to day"
+      role: "the configuration and data of the standard billing service; day-to-day work with the billing provider"
   - from: mgmt:capability/shared-vendor-contract-ownership
     to: pt:subdomain/devops
     type: relates_to
     props:
-      role: "runs the vendor's service inside the product"
+      role: "running of the vendor's service inside the product"
+  - from: mgmt:capability/shared-vendor-contract-ownership
+    to: mgmt:subdomain/disputes-claims
+    type: relates_to
+    props:
+      role: "takeover of a claim against a shared vendor, with the contract facts supplied"
+  - from: mgmt:capability/shared-vendor-contract-ownership
+    to: mgmt:subdomain/workplace-technology-support
+    type: relates_to
+    props:
+      role: "handling of staff accounts and access to the billing provider's console"
   - from: mgmt:capability/supplier-risk-and-exit-planning
     to: mgmt:subdomain/procurement
     type: part_of
@@ -3435,17 +3690,17 @@ edges:
     to: mgmt:subdomain/enterprise-risk
     type: relates_to
     props:
-      role: "receives supplier risk for the enterprise register and continuity plan"
+      role: "destination of supplier risk for the enterprise register and continuity plan"
   - from: mgmt:capability/supplier-risk-and-exit-planning
     to: tech:subdomain/component-sourcing-build-or-buy
     type: relates_to
     props:
-      role: "evaluates replacement vendors"
+      role: "evaluation of replacement vendors"
   - from: mgmt:capability/supplier-risk-and-exit-planning
     to: mgmt:subdomain/shared-services-management
     type: relates_to
     props:
-      role: "runs the mandatory cross-team change an exit requires"
+      role: "running of the mandatory cross-team change an exit requires"
   - from: mgmt:capability/sourcing-strategy-and-spend-overview
     to: mgmt:subdomain/procurement
     type: part_of
@@ -3453,17 +3708,17 @@ edges:
     to: mgmt:subdomain/payables
     type: relates_to
     props:
-      role: "supplies what was paid to each supplier"
+      role: "source of what was paid to each supplier"
   - from: mgmt:capability/sourcing-strategy-and-spend-overview
     to: pt:subdomain/purchasing-outside-services
     type: relates_to
     props:
-      role: "supplies the team's own purchases and vendors to the overview"
+      role: "source of the team's own purchases and vendors for the overview"
   - from: mgmt:capability/sourcing-strategy-and-spend-overview
     to: bss:subdomain/sourcing-purchasing
     type: relates_to
     props:
-      role: "draws on the overview when advising Product Teams"
+      role: "use of the overview when advising Product Teams"
   - from: mgmt:capability/decision-conflict-handling
     to: mgmt:subdomain/consensus-decisions-escalation
     type: part_of
@@ -3471,12 +3726,12 @@ edges:
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "owns the operating rules a conflict-of-interest rule would sit in"
+      role: "the conflict-of-interest rule the team applies"
   - from: mgmt:capability/decision-conflict-handling
     to: bss:subdomain/consensus-facilitation-escalation-support
     type: relates_to
     props:
-      role: "facilitates the decision on request"
+      role: "facilitation of the decision, on request"
   - from: mgmt:capability/new-member-onboarding
     to: mgmt:subdomain/membership-hiring
     type: part_of
@@ -3484,17 +3739,17 @@ edges:
     to: mgmt:subdomain/responsibilities-tmlus
     type: relates_to
     props:
-      role: "supplies the responsibilities the new member takes on"
+      role: "source of the responsibilities the new member takes on"
   - from: mgmt:capability/new-member-onboarding
     to: mgmt:subdomain/workplace-technology-support
     type: relates_to
     props:
-      role: "sets up the joiner's devices and accounts"
+      role: "set-up of the joiner's devices and accounts"
   - from: mgmt:capability/new-member-onboarding
     to: bss:subdomain/people-practice-training-materials
     type: relates_to
     props:
-      role: "provides onboarding materials"
+      role: "onboarding materials"
   - from: mgmt:capability/responsibility-deputy-cover
     to: mgmt:subdomain/responsibilities-tmlus
     type: part_of
@@ -3502,12 +3757,12 @@ edges:
     to: mgmt:subdomain/workplace-technology-support
     type: relates_to
     props:
-      role: "holds emergency access to critical accounts the deputy may need"
+      role: "emergency access to critical accounts the deputy may need"
   - from: mgmt:capability/responsibility-deputy-cover
     to: mgmt:subdomain/project-management
     type: relates_to
     props:
-      role: "replans the absent member's work"
+      role: "replanning of the absent member's work"
   - from: mgmt:capability/member-departure-handover
     to: mgmt:subdomain/responsibilities-tmlus
     type: part_of
@@ -3515,17 +3770,22 @@ edges:
     to: mgmt:subdomain/employment-separation
     type: relates_to
     props:
-      role: "closes out the departing member's employment"
+      role: "close-out of the departing member's employment"
   - from: mgmt:capability/member-departure-handover
     to: mgmt:subdomain/membership-hiring
     type: relates_to
     props:
-      role: "receives the gap that needs a new member"
+      role: "destination of the gap that needs a new member"
   - from: mgmt:capability/member-departure-handover
     to: mgmt:subdomain/project-management
     type: relates_to
     props:
-      role: "receives the open commitments to replan"
+      role: "destination of the open commitments to replan"
+  - from: mgmt:capability/member-departure-handover
+    to: mgmt:subdomain/payroll-benefits
+    type: relates_to
+    props:
+      role: "administration of the leave in a long absence"
   - from: mgmt:capability/people-strategy
     to: mgmt:subdomain/talent-acquisition
     type: part_of
@@ -3533,17 +3793,17 @@ edges:
     to: mgmt:subdomain/strategy
     type: relates_to
     props:
-      role: "supplies the corporate themes and goals the people strategy follows"
+      role: "source of the corporate themes and goals the people strategy follows"
   - from: mgmt:capability/people-strategy
     to: mgmt:subdomain/talent-retention
     type: relates_to
     props:
-      role: "carries the strategy into pay and reward decisions"
+      role: "the strategy carried into pay and reward decisions"
   - from: mgmt:capability/people-strategy
     to: mgmt:subdomain/organizational-well-being
     type: relates_to
     props:
-      role: "carries the strategy into benefits and well-being programmes"
+      role: "the strategy carried into benefits and well-being programmes"
   - from: mgmt:capability/workforce-planning
     to: mgmt:subdomain/talent-acquisition
     type: part_of
@@ -3551,22 +3811,22 @@ edges:
     to: mgmt:subdomain/product-portfolio-management
     type: relates_to
     props:
-      role: "supplies the product and Product Team plans that drive staffing needs"
+      role: "source of the product and Product Team plans that drive staffing needs"
   - from: mgmt:capability/workforce-planning
     to: mgmt:subdomain/capital-planning
     type: relates_to
     props:
-      role: "supplies the funding envelopes the plan must fit"
+      role: "source of the funding envelopes the plan must fit"
   - from: mgmt:capability/workforce-planning
     to: pt:subdomain/membership-hiring
     type: relates_to
     props:
-      role: "supplies the team's own hiring intentions; the hiring decision stays with the team"
+      role: "source of the team's own hiring intentions, the hiring decision staying with the team"
   - from: mgmt:capability/workforce-planning
     to: mgmt:subdomain/employment-separation
     type: relates_to
     props:
-      role: "receives the plan where it leads to collective measures"
+      role: "destination of the plan where it leads to collective measures"
   - from: mgmt:capability/workplace-health-and-safety
     to: mgmt:subdomain/organizational-well-being
     type: part_of
@@ -3574,17 +3834,17 @@ edges:
     to: mgmt:subdomain/compliance
     type: relates_to
     props:
-      role: "tracks the health and safety obligations and does the reporting; receives incident facts"
+      role: "tracking of the health and safety obligations and the reporting; destination of incident facts"
   - from: mgmt:capability/workplace-health-and-safety
     to: mgmt:subdomain/workplace-technology-support
     type: relates_to
     props:
-      role: "supplies the devices and equipment people work with"
+      role: "source of the devices and equipment people work with"
   - from: mgmt:capability/workplace-health-and-safety
     to: mgmt:subdomain/enterprise-risk
     type: relates_to
     props:
-      role: "receives health and safety trends as aggregate people risk"
+      role: "destination of health and safety trends as aggregate people risk"
   - from: mgmt:capability/time-recording
     to: mgmt:subdomain/payroll-benefits
     type: part_of
@@ -3592,12 +3852,12 @@ edges:
     to: mgmt:subdomain/compliance
     type: relates_to
     props:
-      role: "supplies the wage and hour rules the records must meet"
+      role: "source of the wage and hour rules the records must meet"
   - from: mgmt:capability/time-recording
     to: mgmt:subdomain/employment-separation
     type: relates_to
     props:
-      role: "uses time records when investigating wage complaints"
+      role: "use of time records in the investigation of wage complaints"
   - from: mgmt:capability/leave-administration
     to: mgmt:subdomain/payroll-benefits
     type: part_of
@@ -3605,17 +3865,37 @@ edges:
     to: mgmt:subdomain/organizational-well-being
     type: relates_to
     props:
-      role: "designs the leave benefits that are administered"
+      role: "design of the leave benefits that are administered"
   - from: mgmt:capability/leave-administration
     to: mgmt:subdomain/compliance
     type: relates_to
     props:
-      role: "supplies the leave rules that apply where each person works"
+      role: "source of the leave rules that apply where each person works"
   - from: mgmt:capability/leave-administration
     to: mgmt:subdomain/employment-separation
     type: relates_to
     props:
-      role: "supplies where each person works and settles leave balances at separation"
+      role: "source of where each person works; settlement of leave balances at separation"
+  - from: mgmt:capability/leave-administration
+    to: pt:subdomain/responsibilities-tmlus
+    type: relates_to
+    props:
+      role: "reallocation of an absent Product Team member's responsibilities and planning of cover"
+  - from: mgmt:capability/leave-administration
+    to: bss:subdomain/responsibilities-tmlus
+    type: relates_to
+    props:
+      role: "reallocation of an absent Business Support Team member's responsibilities and planning of cover"
+  - from: mgmt:capability/leave-administration
+    to: tech:subdomain/responsibilities-tmlus
+    type: relates_to
+    props:
+      role: "reallocation of an absent Technical Team member's responsibilities and planning of cover"
+  - from: mgmt:capability/leave-administration
+    to: mgmt:subdomain/responsibilities-tmlus
+    type: relates_to
+    props:
+      role: "reallocation of an absent Management Team member's responsibilities and planning of cover"
   - from: mgmt:capability/collective-separation-measures
     to: mgmt:subdomain/employment-separation
     type: part_of
@@ -3623,27 +3903,27 @@ edges:
     to: mgmt:subdomain/talent-acquisition
     type: relates_to
     props:
-      role: "supplies the workforce plan behind the measure"
+      role: "source of the workforce plan behind the measure"
   - from: mgmt:capability/collective-separation-measures
     to: mgmt:subdomain/compliance
     type: relates_to
     props:
-      role: "supplies the notice and reporting obligations for each place people work"
+      role: "source of the notice and reporting obligations for each place people work"
   - from: mgmt:capability/collective-separation-measures
     to: mgmt:subdomain/payroll-benefits
     type: relates_to
     props:
-      role: "settles final pay and benefits for the people affected"
+      role: "settlement of final pay and benefits for the people affected"
   - from: mgmt:capability/collective-separation-measures
     to: mgmt:subdomain/product-portfolio-management
     type: relates_to
     props:
-      role: "signals a product retirement, sale or team change that causes the departures"
+      role: "signal of a product retirement, sale or team change that causes the departures"
   - from: mgmt:capability/collective-separation-measures
     to: mgmt:subdomain/strategy
     type: relates_to
     props:
-      role: "signals a company-level restructuring that causes the departures"
+      role: "signal of a company-level restructuring that causes the departures"
   - from: mgmt:capability/outplacement-support
     to: mgmt:subdomain/employment-separation
     type: part_of
@@ -3651,12 +3931,12 @@ edges:
     to: mgmt:subdomain/procurement
     type: relates_to
     props:
-      role: "contracts any outside outplacement provider"
+      role: "contracting of any outside outplacement provider"
   - from: mgmt:capability/outplacement-support
     to: mgmt:subdomain/organizational-well-being
     type: relates_to
     props:
-      role: "supports the people affected during the transition"
+      role: "support for the people affected during the transition"
   - from: mgmt:capability/governance-report-handling
     to: mgmt:subdomain/employment-separation
     type: part_of
@@ -3664,12 +3944,12 @@ edges:
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "is the subject of the report; takes complaints about every other Management Team member"
+      role: "the subject of the report; intake of complaints about every other Management Team member"
   - from: mgmt:capability/governance-report-handling
     to: mgmt:subdomain/organizational-well-being
     type: relates_to
     props:
-      role: "protects and supports the person who made the report"
+      role: "protection and support for the person who made the report"
   - from: mgmt:capability/company-benchmarking
     to: mgmt:subdomain/strategy
     type: part_of
@@ -3677,17 +3957,17 @@ edges:
     to: bss:subdomain/business-analytics-methods-training
     type: relates_to
     props:
-      role: "provides analytics methods and common metric definitions (placement in Strategy is an open question)"
+      role: "source of analytics methods and common metric definitions (placement in Strategy is an open question)"
   - from: mgmt:capability/company-benchmarking
     to: mgmt:subdomain/accounting-financial-reporting
     type: relates_to
     props:
-      role: "supplies the corporation's own financial figures for comparison"
+      role: "source of the corporation's own financial figures for comparison"
   - from: mgmt:capability/company-benchmarking
     to: mgmt:subdomain/product-portfolio-management
     type: relates_to
     props:
-      role: "receives comparisons relevant to the products and Product Teams"
+      role: "destination of comparisons relevant to the products and Product Teams"
   - from: mgmt:capability/corporate-restructuring-and-transactions
     to: mgmt:subdomain/strategy
     type: part_of
@@ -3695,32 +3975,32 @@ edges:
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "takes the transaction to the board and signs for the corporation"
+      role: "submission of the transaction to the board; signature for the corporation"
   - from: mgmt:capability/corporate-restructuring-and-transactions
     to: mgmt:subdomain/product-portfolio-management
     type: relates_to
     props:
-      role: "handles product-level moves, such as selling or spinning off a product"
+      role: "product-level moves, such as selling or spinning off a product"
   - from: mgmt:capability/corporate-restructuring-and-transactions
     to: mgmt:subdomain/capital-planning
     type: relates_to
     props:
-      role: "supplies the capital position and funding for a transaction"
+      role: "source of the capital position and funding for a transaction"
   - from: mgmt:capability/corporate-restructuring-and-transactions
     to: mgmt:subdomain/existing-investor-relations
     type: relates_to
     props:
-      role: "reports to investors and shareholders and organizes their votes"
+      role: "reporting to investors and shareholders; organization of their votes"
   - from: mgmt:capability/corporate-restructuring-and-transactions
     to: mgmt:subdomain/employment-separation
     type: relates_to
     props:
-      role: "carries out collective measures when a restructuring affects many people"
+      role: "collective measures when a restructuring affects many people"
   - from: mgmt:capability/corporate-restructuring-and-transactions
     to: bss:domain/legal
     type: relates_to
     props:
-      role: "supports the contracts and legal work of a transaction"
+      role: "support for the contracts and legal work of a transaction"
   - from: mgmt:capability/corporate-records-keeping
     to: mgmt:subdomain/governance
     type: part_of
@@ -3728,22 +4008,22 @@ edges:
     to: mgmt:subdomain/compliance
     type: relates_to
     props:
-      role: "receives official notices that create obligations or open an inquiry"
+      role: "destination of official notices that create obligations or open an inquiry"
   - from: mgmt:capability/corporate-records-keeping
     to: mgmt:subdomain/disputes-claims
     type: relates_to
     props:
-      role: "receives lawsuits and claims served on the corporation"
+      role: "destination of lawsuits and claims served on the corporation"
   - from: mgmt:capability/corporate-records-keeping
     to: mgmt:subdomain/tax-statutory-filings
     type: relates_to
     props:
-      role: "uses the corporate records in statutory filings"
+      role: "use of the corporate records in statutory filings"
   - from: mgmt:capability/corporate-records-keeping
     to: bss:subdomain/records-management-retention
     type: relates_to
     props:
-      role: "sets the retention rules the records follow"
+      role: "the retention rules and legal holds, carried out in Governance on the records held there"
   - from: mgmt:capability/signing-authority-register
     to: mgmt:subdomain/governance
     type: part_of
@@ -3751,17 +4031,17 @@ edges:
     to: mgmt:subdomain/capital-planning
     type: relates_to
     props:
-      role: "operates the bank controls under that authority"
+      role: "operation of the bank controls under that authority"
   - from: mgmt:capability/signing-authority-register
     to: mgmt:subdomain/employment-separation
     type: relates_to
     props:
-      role: "signals when a person with authority leaves"
+      role: "signal when a person with authority leaves"
   - from: mgmt:capability/signing-authority-register
     to: bss:subdomain/contract-support
     type: relates_to
     props:
-      role: "checks who may sign when preparing a contract"
+      role: "check of who may sign when preparing a contract"
   - from: mgmt:capability/code-of-conduct-stewardship
     to: mgmt:subdomain/governance
     type: part_of
@@ -3769,17 +4049,17 @@ edges:
     to: mgmt:subdomain/employment-separation
     type: relates_to
     props:
-      role: "uses the code in complaint investigations"
+      role: "use of the code in complaint investigations"
   - from: mgmt:capability/code-of-conduct-stewardship
     to: mgmt:subdomain/compliance
     type: relates_to
     props:
-      role: "supplies the legal obligations the code must reflect"
+      role: "source of the legal obligations the code must reflect"
   - from: mgmt:capability/code-of-conduct-stewardship
     to: bss:subdomain/people-practice-training-materials
     type: relates_to
     props:
-      role: "includes the code in training and onboarding materials"
+      role: "inclusion of the code in training and onboarding materials"
   - from: mgmt:capability/conflict-of-interest-rule-setting
     to: mgmt:subdomain/governance
     type: part_of
@@ -3787,27 +4067,27 @@ edges:
     to: mgmt:subdomain/consensus-decisions-escalation
     type: relates_to
     props:
-      role: "applies the rule in the Management Team's own decisions"
+      role: "application of the rule in the Management Team's own decisions"
   - from: mgmt:capability/conflict-of-interest-rule-setting
     to: pt:subdomain/consensus-decisions-escalation
     type: relates_to
     props:
-      role: "applies the rule in Product Team decisions"
+      role: "application of the rule in Product Team decisions"
   - from: mgmt:capability/conflict-of-interest-rule-setting
     to: bss:subdomain/consensus-decisions-escalation
     type: relates_to
     props:
-      role: "applies the rule in Business Support Team decisions"
+      role: "application of the rule in Business Support Team decisions"
   - from: mgmt:capability/conflict-of-interest-rule-setting
     to: tech:subdomain/consensus-decisions-escalation
     type: relates_to
     props:
-      role: "applies the rule in Technical Team decisions"
+      role: "application of the rule in Technical Team decisions"
   - from: mgmt:capability/conflict-of-interest-rule-setting
     to: bss:subdomain/consensus-facilitation-escalation-support
     type: relates_to
     props:
-      role: "facilitates decisions in which the rule comes into play"
+      role: "facilitation of decisions in which the rule comes into play"
   - from: mgmt:capability/outside-auditor-arrangement
     to: mgmt:subdomain/governance
     type: part_of
@@ -3815,17 +4095,17 @@ edges:
     to: mgmt:subdomain/accounting-financial-reporting
     type: relates_to
     props:
-      role: "supplies the books and financial statements for audit"
+      role: "source of the books and financial statements for audit"
   - from: mgmt:capability/outside-auditor-arrangement
     to: mgmt:subdomain/compliance
     type: relates_to
     props:
-      role: "supplies control testing results and follows up the shortfalls an audit finds"
+      role: "source of control testing results; follow-up of the shortfalls an audit finds"
   - from: mgmt:capability/outside-auditor-arrangement
     to: mgmt:subdomain/procurement
     type: relates_to
     props:
-      role: "supports the engagement of the audit firm as a corporate vendor"
+      role: "support for the engagement of the audit firm as a corporate vendor"
   - from: mgmt:capability/management-member-complaint-intake
     to: mgmt:subdomain/governance
     type: part_of
@@ -3833,12 +4113,12 @@ edges:
     to: mgmt:subdomain/employment-separation
     type: relates_to
     props:
-      role: "takes reports about Governance itself and handles complaints about everyone else"
+      role: "investigation of complaints about Management Team members other than C-level executives, by default; intake of reports about Governance itself"
   - from: mgmt:capability/management-member-complaint-intake
     to: mgmt:subdomain/organizational-well-being
     type: relates_to
     props:
-      role: "protects and supports the person who raised the complaint"
+      role: "protection and support of the person who raised the complaint"
   - from: mgmt:capability/product-cover-arrangement
     to: mgmt:subdomain/product-portfolio-management
     type: part_of
@@ -3846,22 +4126,22 @@ edges:
     to: pt:subdomain/product-succession-continuity
     type: relates_to
     props:
-      role: "supplies the product's continuity plan and hands over what is needed to run it"
+      role: "source of the product's continuity plan; hand-over of what is needed to run it"
   - from: mgmt:capability/product-cover-arrangement
     to: mgmt:subdomain/workplace-technology-support
     type: relates_to
     props:
-      role: "uses break-glass access to recover the product's critical accounts"
+      role: "use of break-glass access to recover the product's critical accounts"
   - from: mgmt:capability/product-cover-arrangement
     to: mgmt:subdomain/enterprise-risk
     type: relates_to
     props:
-      role: "receives the situation as a risk and coordinates if it becomes a declared emergency"
+      role: "destination of the situation as a risk; coordination if it becomes a declared emergency"
   - from: mgmt:capability/product-cover-arrangement
     to: mgmt:subdomain/talent-acquisition
     type: relates_to
     props:
-      role: "helps find available people"
+      role: "help finding available people"
   - from: mgmt:capability/product-team-rebuilding
     to: mgmt:subdomain/product-portfolio-management
     type: part_of
@@ -3869,22 +4149,22 @@ edges:
     to: mgmt:subdomain/talent-acquisition
     type: relates_to
     props:
-      role: "takes on the people selected"
+      role: "intake of the people selected"
   - from: mgmt:capability/product-team-rebuilding
     to: tech:subdomain/advancement-transfer-pathways
     type: relates_to
     props:
-      role: "supplies members available for transfer"
+      role: "source of members available for transfer"
   - from: mgmt:capability/product-team-rebuilding
     to: pt:subdomain/membership-hiring
     type: relates_to
     props:
-      role: "resumes the team's own selection and hiring once rebuilt"
+      role: "the team's own selection and hiring, resumed once rebuilt"
   - from: mgmt:capability/product-team-rebuilding
     to: pt:subdomain/product-succession-continuity
     type: relates_to
     props:
-      role: "supplies the product knowledge the new members take over"
+      role: "source of the product knowledge the new members take over"
   - from: mgmt:capability/product-sale-and-spin-off
     to: mgmt:subdomain/product-portfolio-management
     type: part_of
@@ -3892,32 +4172,32 @@ edges:
     to: mgmt:subdomain/strategy
     type: relates_to
     props:
-      role: "supplies the themes and goals the move must serve and handles company-level transactions"
+      role: "source of the themes and goals the move must serve; company-level transactions"
   - from: mgmt:capability/product-sale-and-spin-off
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "signs for the corporation and takes the transaction to the board"
+      role: "signature for the corporation; submission of the transaction to the board"
   - from: mgmt:capability/product-sale-and-spin-off
     to: mgmt:subdomain/capital-planning
     type: relates_to
     props:
-      role: "receives the proceeds and adjusts funding envelopes"
+      role: "destination of the proceeds; adjustment of funding envelopes"
   - from: mgmt:capability/product-sale-and-spin-off
     to: bss:subdomain/intellectual-property-support
     type: relates_to
     props:
-      role: "prepares the IP assignments the move requires"
+      role: "preparation of the IP assignments the move requires"
   - from: mgmt:capability/product-sale-and-spin-off
     to: bss:subdomain/contract-support
     type: relates_to
     props:
-      role: "supports the transaction contracts"
+      role: "support for the transaction contracts"
   - from: mgmt:capability/product-sale-and-spin-off
     to: pt:subdomain/product-succession-continuity
     type: relates_to
     props:
-      role: "carries out the transfer of the product"
+      role: "transfer of the product"
   - from: mgmt:capability/emergency-declaration-and-coordination
     to: mgmt:subdomain/enterprise-risk
     type: part_of
@@ -3925,27 +4205,27 @@ edges:
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "defines the reserved authority the declaration rests on"
+      role: "definition of the reserved authority the declaration rests on"
   - from: mgmt:capability/emergency-declaration-and-coordination
     to: mgmt:subdomain/brand-corporate-communications
     type: relates_to
     props:
-      role: "coordinates and approves what is said outside during the emergency"
+      role: "coordination and approval of what is said outside during the emergency"
   - from: mgmt:capability/emergency-declaration-and-coordination
     to: mgmt:subdomain/workplace-technology-support
     type: relates_to
     props:
-      role: "uses the emergency access it holds when the response needs it"
+      role: "use of the emergency access held there, when the response needs it"
   - from: mgmt:capability/emergency-declaration-and-coordination
     to: bss:subdomain/security-operations-incident-response
     type: relates_to
     props:
-      role: "handles security incidents below that level and refers those that cross it"
+      role: "handling of security incidents below that level; referral of those that cross it"
   - from: mgmt:capability/emergency-declaration-and-coordination
     to: pt:subdomain/sre
     type: relates_to
     props:
-      role: "handles product incidents below that level and refers those that cross it"
+      role: "handling of product incidents below that level; referral of those that cross it"
   - from: mgmt:capability/government-inquiry-response
     to: mgmt:subdomain/compliance
     type: part_of
@@ -3953,27 +4233,32 @@ edges:
     to: mgmt:subdomain/tax-statutory-filings
     type: relates_to
     props:
-      role: "supplies facts and records for a tax inquiry"
+      role: "source of facts and records for a tax inquiry; request for a legal hold through Compliance"
   - from: mgmt:capability/government-inquiry-response
     to: mgmt:subdomain/employment-separation
     type: relates_to
     props:
-      role: "supplies facts and records for an employment inquiry"
+      role: "source of facts and records for an employment inquiry"
   - from: mgmt:capability/government-inquiry-response
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "supplies corporate records and receives the outcome for board reporting"
+      role: "source of corporate records; destination of the outcome for board reporting"
   - from: mgmt:capability/government-inquiry-response
     to: bss:subdomain/regulatory-compliance-advisory
     type: relates_to
     props:
-      role: "advises on the legal position during the inquiry"
+      role: "advice on the legal position during the inquiry"
   - from: mgmt:capability/government-inquiry-response
     to: bss:subdomain/privacy-data-protection
     type: relates_to
     props:
-      role: "supplies facts and records for a privacy inquiry"
+      role: "source of facts and records for a privacy inquiry"
+  - from: mgmt:capability/government-inquiry-response
+    to: bss:subdomain/records-management-retention
+    type: relates_to
+    props:
+      role: "application of the legal hold requested from Compliance; preservation of the records the inquiry or audit needs"
   - from: mgmt:capability/health-and-safety-obligation-tracking
     to: mgmt:subdomain/compliance
     type: part_of
@@ -3981,7 +4266,7 @@ edges:
     to: mgmt:subdomain/organizational-well-being
     type: relates_to
     props:
-      role: "runs health and safety day to day and supplies the records to report from"
+      role: "day-to-day running of health and safety; source of the records to report from"
   - from: mgmt:capability/fraud-prevention-strategy
     to: mgmt:subdomain/compliance
     type: part_of
@@ -3989,30 +4274,30 @@ edges:
     to: mgmt:subdomain/accounting-financial-reporting
     type: relates_to
     props:
-      role: "operates the fraud controls under the strategy and reports what they find"
+      role: "operation of the fraud controls under the strategy; reporting of what they find"
   - from: mgmt:capability/fraud-prevention-strategy
     to: mgmt:subdomain/payables
     type: relates_to
     props:
-      role: "applies the strategy to expenses and company cards"
+      role: "application of the strategy to expenses and company cards"
   - from: mgmt:capability/fraud-prevention-strategy
     to: mgmt:subdomain/enterprise-risk
     type: relates_to
     props:
-      role: "receives fraud risk for the enterprise register"
+      role: "destination of fraud risk for the enterprise register"
   - from: mgmt:capability/trade-compliance-programme
     to: mgmt:subdomain/compliance
     type: part_of
   - from: mgmt:capability/trade-compliance-programme
-    to: pt:domain/product-development
-    type: relates_to
-    props:
-      role: "classifies its own product under the programme (owning Product Team subdomain not yet named)"
-  - from: mgmt:capability/trade-compliance-programme
     to: bss:subdomain/regulatory-compliance-advisory
     type: relates_to
     props:
-      role: "advises Product Teams on trade-compliance questions"
+      role: "advice to Product Teams on trade-compliance questions"
+  - from: mgmt:capability/trade-compliance-programme
+    to: pt:subdomain/product-engineering
+    type: relates_to
+    props:
+      role: "classification of the team's own product under the programme; return of the classification"
   - from: mgmt:capability/sanctions-and-export-screening
     to: mgmt:subdomain/compliance
     type: part_of
@@ -4020,17 +4305,17 @@ edges:
     to: pt:subdomain/sales-customer-contracts
     type: relates_to
     props:
-      role: "supplies the customers to be screened and acts on the result"
+      role: "source of the customers to be screened; action on the result"
   - from: mgmt:capability/sanctions-and-export-screening
     to: mgmt:subdomain/procurement
     type: relates_to
     props:
-      role: "supplies the corporation's vendors to be screened"
+      role: "source of the corporation's vendors to be screened"
   - from: mgmt:capability/sanctions-and-export-screening
     to: mgmt:subdomain/revenue-collection-billing-operations
     type: relates_to
     props:
-      role: "holds the customer billing records screening may draw on"
+      role: "the customer billing records screening may draw on"
   - from: mgmt:capability/lawsuit-and-claim-intake
     to: mgmt:subdomain/disputes-claims
     type: part_of
@@ -4038,17 +4323,32 @@ edges:
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "passes on legal papers arriving through the registered agent and official mail"
+      role: "forwarding of legal papers arriving through the registered agent and official mail"
   - from: mgmt:capability/lawsuit-and-claim-intake
     to: mgmt:subdomain/enterprise-risk
     type: relates_to
     props:
-      role: "notifies insurers and records the exposure in the risk register"
+      role: "notification of insurers; recording of the exposure in the risk register"
   - from: mgmt:capability/lawsuit-and-claim-intake
     to: bss:subdomain/regulatory-compliance-advisory
     type: relates_to
     props:
-      role: "gives a first legal reading of the claim"
+      role: "a first legal reading of the claim"
+  - from: mgmt:capability/lawsuit-and-claim-intake
+    to: pt:subdomain/sales-customer-contracts
+    type: relates_to
+    props:
+      role: "referral of a customer disagreement that has become a dispute or claim; source of the contract and the facts"
+  - from: mgmt:capability/lawsuit-and-claim-intake
+    to: mgmt:subdomain/revenue-collection-billing-operations
+    type: relates_to
+    props:
+      role: "hand-over of a card chargeback once the third-party billing provider has handed it back to Durion"
+  - from: mgmt:capability/lawsuit-and-claim-intake
+    to: bss:subdomain/records-management-retention
+    type: relates_to
+    props:
+      role: "application of the legal hold requested from Disputes & claims"
   - from: mgmt:capability/defence-direction
     to: mgmt:subdomain/disputes-claims
     type: part_of
@@ -4056,27 +4356,27 @@ edges:
     to: bss:subdomain/regulatory-compliance-advisory
     type: relates_to
     props:
-      role: "supports the case with legal analysis and earlier advice"
+      role: "support for the case with legal analysis and earlier advice"
   - from: mgmt:capability/defence-direction
     to: bss:subdomain/contract-support
     type: relates_to
     props:
-      role: "supplies the contract history the case needs"
+      role: "source of the contract history the case needs"
   - from: mgmt:capability/defence-direction
     to: bss:subdomain/records-management-retention
     type: relates_to
     props:
-      role: "preserves and supplies the records the case needs"
+      role: "keeping of the records under the legal hold requested from Disputes & claims; source of those the case needs"
   - from: mgmt:capability/defence-direction
     to: mgmt:subdomain/enterprise-risk
     type: relates_to
     props:
-      role: "manages the insurance claim alongside the defence"
+      role: "management of the insurance claim alongside the defence"
   - from: mgmt:capability/defence-direction
     to: mgmt:subdomain/accounting-financial-reporting
     type: relates_to
     props:
-      role: "records provisions and costs arising from the case"
+      role: "recording of provisions and costs arising from the case"
   - from: mgmt:capability/outside-counsel-instruction
     to: mgmt:subdomain/disputes-claims
     type: part_of
@@ -4084,17 +4384,17 @@ edges:
     to: mgmt:subdomain/procurement
     type: relates_to
     props:
-      role: "handles the engagement as a corporate purchase"
+      role: "handling of the engagement as a corporate purchase"
   - from: mgmt:capability/outside-counsel-instruction
     to: mgmt:subdomain/payables
     type: relates_to
     props:
-      role: "pays counsel's invoices"
+      role: "payment of counsel's invoices"
   - from: mgmt:capability/outside-counsel-instruction
     to: bss:subdomain/regulatory-compliance-advisory
     type: relates_to
     props:
-      role: "briefs counsel on the legal background and earlier advice"
+      role: "briefing of counsel on the legal background and earlier advice"
   - from: mgmt:capability/supplier-claim-pursuit
     to: mgmt:subdomain/disputes-claims
     type: part_of
@@ -4102,17 +4402,17 @@ edges:
     to: mgmt:subdomain/procurement
     type: relates_to
     props:
-      role: "raises the supplier failure and supplies the vendor relationship and performance record"
+      role: "raising of the supplier failure; source of the vendor relationship and performance record"
   - from: mgmt:capability/supplier-claim-pursuit
     to: bss:subdomain/contract-support
     type: relates_to
     props:
-      role: "supplies the supplier contract and its history"
+      role: "source of the supplier contract and its history"
   - from: mgmt:capability/supplier-claim-pursuit
     to: pt:subdomain/purchasing-outside-services
     type: relates_to
     props:
-      role: "reports a failure by a supplier the team bought from"
+      role: "report of a failure by a supplier the team bought from"
   - from: mgmt:capability/dispute-settlement-and-resolution
     to: mgmt:subdomain/disputes-claims
     type: part_of
@@ -4120,17 +4420,17 @@ edges:
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "signs a settlement above delegated limits and receives outcomes for board reporting"
+      role: "signature of a settlement above delegated limits; destination of outcomes for board reporting"
   - from: mgmt:capability/dispute-settlement-and-resolution
     to: mgmt:subdomain/accounting-financial-reporting
     type: relates_to
     props:
-      role: "records the settlement or award in the books"
+      role: "recording of the settlement or award in the books"
   - from: mgmt:capability/dispute-settlement-and-resolution
     to: mgmt:subdomain/enterprise-risk
     type: relates_to
     props:
-      role: "recovers what the insurance covers and updates the risk register"
+      role: "recovery of what the insurance covers; update of the risk register"
   - from: mgmt:capability/non-payment-service-stop
     to: mgmt:subdomain/revenue-collection-billing-operations
     type: part_of
@@ -4138,17 +4438,17 @@ edges:
     to: pt:subdomain/devops
     type: relates_to
     props:
-      role: "stops and resumes service in the product"
+      role: "embedding of the billing integration through which service is stopped and resumed, without action on a stop itself"
   - from: mgmt:capability/non-payment-service-stop
     to: pt:subdomain/pricing-subscriptions
     type: relates_to
     props:
-      role: "defines the subscriptions and payment terms billed"
+      role: "definition of the subscriptions and payment terms billed"
   - from: mgmt:capability/non-payment-service-stop
     to: pt:subdomain/customer-success-accounts
     type: relates_to
     props:
-      role: "is told which customer accounts are stopped"
+      role: "visibility of which customer accounts are stopped and resumed"
   - from: mgmt:capability/financial-fraud-controls
     to: mgmt:subdomain/accounting-financial-reporting
     type: part_of
@@ -4156,22 +4456,22 @@ edges:
     to: mgmt:subdomain/compliance
     type: relates_to
     props:
-      role: "sets the fraud-prevention strategy and tests the controls"
+      role: "the fraud-prevention strategy; testing of the controls"
   - from: mgmt:capability/financial-fraud-controls
     to: mgmt:subdomain/payables
     type: relates_to
     props:
-      role: "applies the controls to supplier payments, expenses and cards"
+      role: "application of the controls to supplier payments, expenses and cards"
   - from: mgmt:capability/financial-fraud-controls
     to: mgmt:subdomain/capital-planning
     type: relates_to
     props:
-      role: "applies the controls to bank accounts and payment release"
+      role: "application of the controls to bank accounts and payment release"
   - from: mgmt:capability/financial-fraud-controls
     to: mgmt:subdomain/revenue-collection-billing-operations
     type: relates_to
     props:
-      role: "applies the controls to billing, refunds and credits"
+      role: "application of the controls to billing, refunds and credits"
   - from: mgmt:capability/financial-fraud-investigation
     to: mgmt:subdomain/accounting-financial-reporting
     type: part_of
@@ -4179,22 +4479,22 @@ edges:
     to: mgmt:subdomain/compliance
     type: relates_to
     props:
-      role: "receives findings under the fraud-prevention strategy"
+      role: "destination of findings under the fraud-prevention strategy"
   - from: mgmt:capability/financial-fraud-investigation
     to: mgmt:subdomain/employment-separation
     type: relates_to
     props:
-      role: "handles the conduct of an employee involved"
+      role: "handling of the conduct of an employee involved"
   - from: mgmt:capability/financial-fraud-investigation
     to: mgmt:subdomain/disputes-claims
     type: relates_to
     props:
-      role: "receives cases that lead to a claim"
+      role: "destination of cases that lead to a claim"
   - from: mgmt:capability/financial-fraud-investigation
     to: mgmt:subdomain/enterprise-risk
     type: relates_to
     props:
-      role: "receives the loss for risk reporting and insurance"
+      role: "destination of the loss for risk reporting and insurance"
   - from: mgmt:capability/employee-expense-reimbursement
     to: mgmt:subdomain/payables
     type: part_of
@@ -4202,17 +4502,17 @@ edges:
     to: mgmt:subdomain/capital-planning
     type: relates_to
     props:
-      role: "provides the payment runs reimbursements are paid in"
+      role: "source of the payment runs reimbursements are paid in"
   - from: mgmt:capability/employee-expense-reimbursement
     to: mgmt:subdomain/accounting-financial-reporting
     type: relates_to
     props:
-      role: "receives reimbursed expenses for recording by team"
+      role: "destination of reimbursed expenses for recording by team"
   - from: mgmt:capability/employee-expense-reimbursement
     to: mgmt:subdomain/payroll-benefits
     type: relates_to
     props:
-      role: "pays reimbursements that are paid with payroll"
+      role: "payment of reimbursements that are paid with payroll"
   - from: mgmt:capability/company-card-administration
     to: mgmt:subdomain/payables
     type: part_of
@@ -4220,17 +4520,17 @@ edges:
     to: mgmt:subdomain/capital-planning
     type: relates_to
     props:
-      role: "operates the bank controls the card programme runs under"
+      role: "operation of the bank controls the card programme runs under"
   - from: mgmt:capability/company-card-administration
     to: mgmt:subdomain/accounting-financial-reporting
     type: relates_to
     props:
-      role: "receives card spend for recording by team"
+      role: "destination of card spend for recording by team"
   - from: mgmt:capability/company-card-administration
     to: mgmt:subdomain/employment-separation
     type: relates_to
     props:
-      role: "signals a leaver whose card must be withdrawn"
+      role: "signal of a leaver whose card must be withdrawn"
   - from: mgmt:capability/team-spend-reporting
     to: mgmt:subdomain/payables
     type: part_of
@@ -4238,27 +4538,27 @@ edges:
     to: pt:subdomain/team-budget-pl
     type: relates_to
     props:
-      role: "receives the Product Team's spend against its budget"
+      role: "destination of the Product Team's spend against its budget"
   - from: mgmt:capability/team-spend-reporting
     to: mgmt:subdomain/team-budget
     type: relates_to
     props:
-      role: "receives the Management Team's spend against its budget"
+      role: "destination of the Management Team's spend against its budget"
   - from: mgmt:capability/team-spend-reporting
     to: bss:subdomain/team-budget-profit-share-allocation
     type: relates_to
     props:
-      role: "receives the Business Support Team's spend against its budget"
+      role: "destination of the Business Support Team's spend against its budget"
   - from: mgmt:capability/team-spend-reporting
     to: tech:subdomain/team-budget-profit-share-allocation
     type: relates_to
     props:
-      role: "receives the Technical Team's spend against its budget"
+      role: "destination of the Technical Team's spend against its budget"
   - from: mgmt:capability/team-spend-reporting
     to: mgmt:subdomain/accounting-financial-reporting
     type: relates_to
     props:
-      role: "provides the per-team books the report agrees with"
+      role: "source of the per-team books the report agrees with"
   - from: mgmt:capability/equipment-disposal
     to: mgmt:subdomain/workplace-technology-support
     type: part_of
@@ -4266,17 +4566,17 @@ edges:
     to: mgmt:subdomain/accounting-financial-reporting
     type: relates_to
     props:
-      role: "records the disposal of the asset in the books"
+      role: "recording of the disposal of the asset in the books"
   - from: mgmt:capability/equipment-disposal
     to: bss:subdomain/security-policy-risk
     type: relates_to
     props:
-      role: "sets the security policies that removing company data from equipment works within"
+      role: "the security policies that removing company data from equipment works within"
   - from: mgmt:capability/equipment-disposal
     to: mgmt:subdomain/procurement
     type: relates_to
     props:
-      role: "arranges any outside vendor used for disposal"
+      role: "arrangement of any outside vendor used for disposal"
   - from: mgmt:capability/code-of-conduct-application
     to: mgmt:subdomain/consensus-decisions-escalation
     type: part_of
@@ -4284,12 +4584,12 @@ edges:
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "sets the code of conduct and receives complaints about Management Team members"
+      role: "the code of conduct; intake of complaints about Management Team members; the external investigator for a complaint about a C-level executive, managed by the board, not here"
   - from: mgmt:capability/code-of-conduct-application
     to: mgmt:subdomain/employment-separation
     type: relates_to
     props:
-      role: "uses the code in investigations"
+      role: "investigation of a complaint about a Management Team member, by default, using the code"
   - from: mgmt:capability/key-person-dependency-management
     to: mgmt:subdomain/responsibilities-tmlus
     type: part_of
@@ -4297,17 +4597,17 @@ edges:
     to: mgmt:subdomain/membership-hiring
     type: relates_to
     props:
-      role: "receives dependencies that only a new member can relieve"
+      role: "destination of dependencies that only a new member can relieve"
   - from: mgmt:capability/key-person-dependency-management
     to: mgmt:subdomain/workplace-technology-support
     type: relates_to
     props:
-      role: "holds emergency access to critical accounts held by one person"
+      role: "emergency access to critical accounts held by one person"
   - from: mgmt:capability/key-person-dependency-management
     to: mgmt:subdomain/enterprise-risk
     type: relates_to
     props:
-      role: "receives the team's aggregate people-risk signal"
+      role: "destination of the team's aggregate people-risk signal"
   - from: mgmt:capability/team-process-improvement
     to: mgmt:subdomain/project-management
     type: part_of
@@ -4315,7 +4615,7 @@ edges:
     to: mgmt:subdomain/consensus-decisions-escalation
     type: relates_to
     props:
-      role: "decides which process changes the team adopts"
+      role: "decision on which process changes the team adopts"
   - from: mgmt:capability/cross-team-improvement-sharing
     to: mgmt:subdomain/project-management
     type: part_of
@@ -4323,17 +4623,22 @@ edges:
     to: bss:subdomain/project-management
     type: relates_to
     props:
-      role: "shares and receives improvements for the Business Support Team"
+      role: "sharing and receipt of improvements for the Business Support Team"
   - from: mgmt:capability/cross-team-improvement-sharing
     to: tech:subdomain/project-management
     type: relates_to
     props:
-      role: "shares and receives improvements for the Technical Team"
+      role: "sharing and receipt of improvements for the Technical Team"
   - from: mgmt:capability/cross-team-improvement-sharing
     to: pt:subdomain/project-management
     type: relates_to
     props:
-      role: "shares and receives improvements for a Product Team"
+      role: "sharing and receipt of improvements for a Product Team"
+  - from: mgmt:capability/cross-team-improvement-sharing
+    to: bss:subdomain/team-individual-coaching
+    type: relates_to
+    props:
+      role: "organization of the kaizen and gemba walks"
   - from: mgmt:capability/executive-decision-list
     to: mgmt:subdomain/governance
     type: part_of
@@ -4341,12 +4646,12 @@ edges:
     to: mgmt:subdomain/consensus-decisions-escalation
     type: relates_to
     props:
-      role: "decides by consensus everything that is not on the list"
+      role: "consensus decisions on everything that is not on the list"
   - from: mgmt:capability/executive-decision-list
     to: mgmt:subdomain/employment-separation
     type: relates_to
     props:
-      role: "investigates a complaint whose outcome the list gives to an executive"
+      role: "investigation of a complaint whose outcome the list gives to an executive"
   - from: mgmt:capability/escalated-chargeback-takeover
     to: mgmt:subdomain/disputes-claims
     type: part_of
@@ -4354,19 +4659,79 @@ edges:
     to: mgmt:subdomain/revenue-collection-billing-operations
     type: relates_to
     props:
-      role: "handles the chargeback as routine and hands it over, with the evidence gathered, only if it becomes a legal claim"
+      role: "routine handling of the chargeback; hand-over, with the evidence gathered, when the third-party billing provider hands the issue back to Durion"
   - from: mgmt:capability/escalated-chargeback-takeover
     to: bss:subdomain/regulatory-compliance-advisory
     type: relates_to
     props:
-      role: "advises on whether and how the payment dispute stands as a legal claim"
+      role: "advice on whether and how the payment dispute stands as a legal claim"
   - from: mgmt:capability/escalated-chargeback-takeover
     to: pt:subdomain/customer-success-accounts
     type: relates_to
     props:
-      role: "supplies the history of the customer's account and keeps the relationship going"
+      role: "source of the history of the customer's account; continuation of the relationship"
   - from: mgmt:capability/escalated-chargeback-takeover
     to: mgmt:subdomain/accounting-financial-reporting
     type: relates_to
     props:
-      role: "records the reversed revenue and the costs of the claim"
+      role: "recording of the reversed revenue and the costs of the claim"
+  - from: mgmt:capability/hr-payroll-system-configuration
+    to: mgmt:subdomain/payroll-benefits
+    type: part_of
+  - from: mgmt:capability/hr-payroll-system-configuration
+    to: mgmt:subdomain/workplace-technology-support
+    type: relates_to
+    props:
+      role: "administration of the platform: accounts, integrations and vendor contact"
+  - from: mgmt:capability/finance-system-configuration
+    to: mgmt:subdomain/accounting-financial-reporting
+    type: part_of
+  - from: mgmt:capability/finance-system-configuration
+    to: mgmt:subdomain/workplace-technology-support
+    type: relates_to
+    props:
+      role: "administration of the platform: accounts, integrations and vendor contact"
+  - from: mgmt:capability/member-resignation-intake
+    to: mgmt:subdomain/membership-hiring
+    type: part_of
+  - from: mgmt:capability/member-resignation-intake
+    to: mgmt:subdomain/employment-separation
+    type: relates_to
+    props:
+      role: "destination of the resignation from the team; handling of the employment side"
+  - from: mgmt:capability/member-resignation-intake
+    to: mgmt:subdomain/responsibilities-tmlus
+    type: relates_to
+    props:
+      role: "reallocation of the resigning member's responsibilities"
+  - from: mgmt:capability/corporate-capital-spending-planning
+    to: mgmt:subdomain/team-budget
+    type: part_of
+  - from: mgmt:capability/corporate-capital-spending-planning
+    to: mgmt:subdomain/capital-planning
+    type: relates_to
+    props:
+      role: "capital allocation and funding envelopes for the portfolio, and cash flow and treasury"
+  - from: mgmt:capability/corporate-capital-spending-planning
+    to: mgmt:subdomain/procurement
+    type: relates_to
+    props:
+      role: "buying, for the corporation, of what the plan provides for"
+  - from: mgmt:capability/billing-service-configuration
+    to: mgmt:subdomain/revenue-collection-billing-operations
+    type: part_of
+  - from: mgmt:capability/billing-service-configuration
+    to: mgmt:subdomain/workplace-technology-support
+    type: relates_to
+    props:
+      role: "handling of staff accounts and access to the billing provider's console"
+  - from: mgmt:capability/billing-service-configuration
+    to: mgmt:subdomain/procurement
+    type: relates_to
+    props:
+      role: "the vendor relationship with the billing provider"
+  - from: mgmt:capability/billing-service-configuration
+    to: mgmt:subdomain/accounting-financial-reporting
+    type: relates_to
+    props:
+      role: "the configuration and data of the separate finance system"

@@ -99,6 +99,10 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   CS -> PTM [label="customer off-boarding process", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
   RM -> PTM [label="data rules for customer off-boarding", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
   TC -> PTM [label="kaizen and gemba walks", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
+  DG -> PTM [label="help with non-breach loss or corruption of customer data", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  PV -> PTM [label="help with non-breach loss of personal data", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  CS -> PTM [label="advice on contract obligations for a service credit or refund", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  FA -> PTM [label="advice on the financial effect of a service credit or refund", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
   SC -> TT [label="service catalog", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   PE -> TT [label="profit participation", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
   SR -> TT [label="security policies", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
@@ -127,6 +131,9 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   TMC -> MT [label="code of conduct, conflict-of-interest rule", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   TMB -> MT [label="expense and company-card spend", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   TC -> MT [label="kaizen and gemba walks", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
+  TMM -> MT [label="a team member's resignation", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  RM -> MT [label="legal hold requests", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
+  RM -> MT [label="legal hold requests, also for Tax & statutory filings", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   { rank=same; SC IC PE FA CS RA IP TC MD CF TF }
   { rank=same; PT SS RP MM AN SP VM DG PV RM SR SO AM TMC TMM TMR TMP TMB }
   { rank=max; PTM TT MT }

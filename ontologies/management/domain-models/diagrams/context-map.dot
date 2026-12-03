@@ -93,7 +93,7 @@ Positivity · Product B · Product C", fillcolor="#ffffff", color="#158f83", fon
   { rank=same; ST GV PM ER CO }
   { rank=same; CP NIR EIR TA TR OW SD SSM ES BC WT PRC TMC TMM TMR TMP TMB }
   { rank=max; PT BST TT }
-  BOARD -> GV [label="oversight, approvals", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  BOARD -> GV [label="oversight, approvals; C-level complaints\n(board manages an external investigator)", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   BANK -> CP [label="credit facilities, covenants", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   PINV -> NIR [label="pitches, term sheets", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   SHR -> EIR [label="reports, votes, feedback", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
@@ -179,6 +179,18 @@ screening support", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both
   ER -> TT [label="emergency referrals ⇄\ndeclaration & coordination", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   GV -> TT [label="code of conduct,\nconflict-of-interest rule", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
   PY -> TT [label="expense & card spend\nagainst team budget", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
+  RV -> PT [label="service credits & refunds\nthe team has decided", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  ES -> PT [label="team member's resignation", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  SD -> PT [label="requests for an exception to\nan approved standard ⇄ decision", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
+  ER -> PT [label="risk from the team's\nown AI agents", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  ES -> BST [label="team member's resignation", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  DC -> BST [label="legal hold requests", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
+  CO -> BST [label="legal hold requests, also for\nTax & statutory filings", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
+  ES -> TT [label="team member's resignation", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  SD -> TT [label="proposals to retire a standard;\nadvice on exception requests", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  SSM -> TT [label="method for a mandatory change\nby a fixed date", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  SSM -> TT [label="tooling for a mandatory change\nby a fixed date", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  BOARD -> TMB [label="larger items of the corporation's own\ncapital spending, for approval", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;
     lg [shape=plain, style="", fillcolor="#ffffff", label=<<table border="0" cellpadding="6" cellspacing="0"><tr><td align="left"><font color="#2b4c78" point-size="18">━━  External interface (always through an anti-corruption layer)</font></td></tr><tr><td align="left"><font color="#158f83" point-size="18">━━  Interface with another Durion team (published service, ACL at the team boundary)</font></td></tr><tr><td align="left"><font color="#727986" point-size="18">Links between Management Team subdomains: see section 1 of context-map.md</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Arrow points from provider to consumer; two heads = two-way</font></td></tr></table>>];
   }
