@@ -1,30 +1,220 @@
+# Generated once from domain-models/domain-map.md (December 2026). Ids are stable:
+# when a domain or subdomain is renamed, change its label, never its id.
 graph: product-team
 prefix: pt
-version: 0.1.0
+version: 0.2.0
 
 nodes:
   - id: pt:team
     type: Team
     label: Product Team
     props:
-      subtitle: Autonomous enterprise (one per product)
-  - id: pt:capability/engineering
-    type: Capability
-    label: "Engineering"
-  - id: pt:capability/sales-and-marketing
-    type: Capability
-    label: "Sales & Marketing"
-  - id: pt:capability/customer-experience
-    type: Capability
+      subtitle: "Autonomous enterprise (one per product)"
+
+  # Product Development
+  - id: pt:domain/product-development
+    type: Domain
+    label: "Product Development"
+  - id: pt:subdomain/product-engineering
+    type: Subdomain
+    label: "Product engineering"
+  - id: pt:subdomain/devops
+    type: Subdomain
+    label: "DevOps"
+  - id: pt:subdomain/sre
+    type: Subdomain
+    label: "SRE"
+
+  # Go-to-Market
+  - id: pt:domain/go-to-market
+    type: Domain
+    label: "Go-to-Market"
+  - id: pt:subdomain/marketing
+    type: Subdomain
+    label: "Marketing"
+  - id: pt:subdomain/sales-customer-contracts
+    type: Subdomain
+    label: "Sales & customer contracts"
+  - id: pt:subdomain/pricing-subscriptions
+    type: Subdomain
+    label: "Pricing & subscriptions"
+  - id: pt:subdomain/business-analytics
+    type: Subdomain
+    label: "Business analytics"
+
+  # Customer Experience
+  - id: pt:domain/customer-experience
+    type: Domain
     label: "Customer Experience"
+  - id: pt:subdomain/customer-support
+    type: Subdomain
+    label: "Customer support"
+  - id: pt:subdomain/customer-success-accounts
+    type: Subdomain
+    label: "Customer success & accounts"
+  - id: pt:subdomain/customer-feedback-discovery
+    type: Subdomain
+    label: "Customer feedback & discovery"
+
+  # Product Ontology
+  - id: pt:domain/product-ontology
+    type: Domain
+    label: "Product Ontology"
+  - id: pt:subdomain/domain-modeling-context-mapping
+    type: Subdomain
+    label: "Domain modeling & context mapping"
+  - id: pt:subdomain/knowledge-acquisition-practitioner-research
+    type: Subdomain
+    label: "Knowledge acquisition & practitioner research"
+  - id: pt:subdomain/catalog-stewardship-change-control
+    type: Subdomain
+    label: "Catalog stewardship & change control"
+  - id: pt:subdomain/contracts-mcp-tool-catalog
+    type: Subdomain
+    label: "Contracts & MCP tool catalog"
+
+  # Management
+  - id: pt:domain/management
+    type: Domain
+    label: "Management"
+  - id: pt:subdomain/consensus-decisions-escalation
+    type: Subdomain
+    label: "Consensus decisions & escalation"
+  - id: pt:subdomain/membership-hiring
+    type: Subdomain
+    label: "Membership & hiring"
+  - id: pt:subdomain/responsibilities-tmlus
+    type: Subdomain
+    label: "Responsibilities & TMLUs"
+  - id: pt:subdomain/project-management
+    type: Subdomain
+    label: "Project management"
+
+  # Finance
+  - id: pt:domain/finance
+    type: Domain
+    label: "Finance"
+  - id: pt:subdomain/team-budget-pl
+    type: Subdomain
+    label: "Team budget & P&L"
+  - id: pt:subdomain/profit-participation-allocation
+    type: Subdomain
+    label: "Profit participation allocation"
+  - id: pt:subdomain/purchasing-outside-services
+    type: Subdomain
+    label: "Purchasing & outside services"
+
+  # Product Evolution
+  - id: pt:domain/product-evolution
+    type: Domain
+    label: "Product Evolution"
+  - id: pt:subdomain/product-roadmap-improvement
+    type: Subdomain
+    label: "Product roadmap & improvement"
+  - id: pt:subdomain/local-innovation
+    type: Subdomain
+    label: "Local innovation"
+  - id: pt:subdomain/new-product-ontology-proposals
+    type: Subdomain
+    label: "New product & ontology proposals"
+  - id: pt:subdomain/product-succession-continuity
+    type: Subdomain
+    label: "Product succession & continuity"
 
 edges:
-  - from: pt:capability/engineering
+  - from: pt:domain/product-development
     to: pt:team
     type: owned_by
-  - from: pt:capability/sales-and-marketing
+  - from: pt:subdomain/product-engineering
+    to: pt:domain/product-development
+    type: part_of
+  - from: pt:subdomain/devops
+    to: pt:domain/product-development
+    type: part_of
+  - from: pt:subdomain/sre
+    to: pt:domain/product-development
+    type: part_of
+  - from: pt:domain/go-to-market
     to: pt:team
     type: owned_by
-  - from: pt:capability/customer-experience
+  - from: pt:subdomain/marketing
+    to: pt:domain/go-to-market
+    type: part_of
+  - from: pt:subdomain/sales-customer-contracts
+    to: pt:domain/go-to-market
+    type: part_of
+  - from: pt:subdomain/pricing-subscriptions
+    to: pt:domain/go-to-market
+    type: part_of
+  - from: pt:subdomain/business-analytics
+    to: pt:domain/go-to-market
+    type: part_of
+  - from: pt:domain/customer-experience
     to: pt:team
     type: owned_by
+  - from: pt:subdomain/customer-support
+    to: pt:domain/customer-experience
+    type: part_of
+  - from: pt:subdomain/customer-success-accounts
+    to: pt:domain/customer-experience
+    type: part_of
+  - from: pt:subdomain/customer-feedback-discovery
+    to: pt:domain/customer-experience
+    type: part_of
+  - from: pt:domain/product-ontology
+    to: pt:team
+    type: owned_by
+  - from: pt:subdomain/domain-modeling-context-mapping
+    to: pt:domain/product-ontology
+    type: part_of
+  - from: pt:subdomain/knowledge-acquisition-practitioner-research
+    to: pt:domain/product-ontology
+    type: part_of
+  - from: pt:subdomain/catalog-stewardship-change-control
+    to: pt:domain/product-ontology
+    type: part_of
+  - from: pt:subdomain/contracts-mcp-tool-catalog
+    to: pt:domain/product-ontology
+    type: part_of
+  - from: pt:domain/management
+    to: pt:team
+    type: owned_by
+  - from: pt:subdomain/consensus-decisions-escalation
+    to: pt:domain/management
+    type: part_of
+  - from: pt:subdomain/membership-hiring
+    to: pt:domain/management
+    type: part_of
+  - from: pt:subdomain/responsibilities-tmlus
+    to: pt:domain/management
+    type: part_of
+  - from: pt:subdomain/project-management
+    to: pt:domain/management
+    type: part_of
+  - from: pt:domain/finance
+    to: pt:team
+    type: owned_by
+  - from: pt:subdomain/team-budget-pl
+    to: pt:domain/finance
+    type: part_of
+  - from: pt:subdomain/profit-participation-allocation
+    to: pt:domain/finance
+    type: part_of
+  - from: pt:subdomain/purchasing-outside-services
+    to: pt:domain/finance
+    type: part_of
+  - from: pt:domain/product-evolution
+    to: pt:team
+    type: owned_by
+  - from: pt:subdomain/product-roadmap-improvement
+    to: pt:domain/product-evolution
+    type: part_of
+  - from: pt:subdomain/local-innovation
+    to: pt:domain/product-evolution
+    type: part_of
+  - from: pt:subdomain/new-product-ontology-proposals
+    to: pt:domain/product-evolution
+    type: part_of
+  - from: pt:subdomain/product-succession-continuity
+    to: pt:domain/product-evolution
+    type: part_of

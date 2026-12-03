@@ -28,7 +28,7 @@ How that reads in practice, each recorded in the [domain map](domain-models/doma
 | Shared semantic models | The registry | The team that built a model governs it |
 | Security, identity & compliance | Moved to the Business Support Team ([Data Management & Security](../business-support/domain-models/domain-map.md)); the Technical Team applies its policies in standards and tooling | Business Support Team |
 
-The domain map is a draft until the Management Team agrees it. Until then the [knowledge graph](knowledge-graph/graph.yaml) keeps the six capability nodes from the original poster; replacing them with these domains and subdomains is a separate, deliberate step.
+The [knowledge graph](knowledge-graph/graph.yaml) holds these domains and subdomains as `Domain` and `Subdomain` nodes.
 
 ## Layout
 

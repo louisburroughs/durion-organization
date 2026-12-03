@@ -1,54 +1,222 @@
+# Generated once from domain-models/domain-map.md (December 2026). Ids are stable:
+# when a domain or subdomain is renamed, change its label, never its id.
 graph: business-support
 prefix: bss
-version: 0.1.0
+version: 0.2.0
 
 nodes:
   - id: bss:team
     type: Team
     label: Business Support Team
     props:
-      subtitle: Shared Services
-  - id: bss:capability/finance-accounting-and-operations
-    type: Capability
-    label: "Finance, accounting & operations"
-  - id: bss:capability/people-and-talent-enablement
-    type: Capability
-    label: "People & talent enablement"
-  - id: bss:capability/legal-privacy-and-contracts
-    type: Capability
-    label: "Legal, privacy & contracts"
-  - id: bss:capability/data-management-and-security
-    type: Capability
-    label: "Data management & security"
-  - id: bss:capability/procurement-and-vendor-relations
-    type: Capability
-    label: "Procurement & vendor relations"
-  - id: bss:capability/marketing-services-and-brand
-    type: Capability
-    label: "Marketing services & brand"
-  - id: bss:capability/business-analytics-and-reporting
-    type: Capability
-    label: "Business analytics & reporting"
+      subtitle: "Back office: Product Teams are customers"
+
+  # Service Management
+  - id: bss:domain/service-management
+    type: Domain
+    label: "Service Management"
+  - id: bss:subdomain/service-catalog-service-levels
+    type: Subdomain
+    label: "Service catalog & service levels"
+  - id: bss:subdomain/service-usage-demand-reporting
+    type: Subdomain
+    label: "Service usage & demand reporting"
+
+  # Financial Advisory
+  - id: bss:domain/financial-advisory
+    type: Domain
+    label: "Financial Advisory"
+  - id: bss:subdomain/product-economics-profit-participation
+    type: Subdomain
+    label: "Product economics & profit participation"
+  - id: bss:subdomain/pricing-budgeting-expense-advisory
+    type: Subdomain
+    label: "Pricing, budgeting & expense advisory"
+
+  # Legal
+  - id: bss:domain/legal
+    type: Domain
+    label: "Legal"
+  - id: bss:subdomain/contract-support
+    type: Subdomain
+    label: "Contract support"
+  - id: bss:subdomain/regulatory-compliance-advisory
+    type: Subdomain
+    label: "Regulatory & compliance advisory"
+  - id: bss:subdomain/intellectual-property-support
+    type: Subdomain
+    label: "Intellectual property support"
+
+  # Coaching & Mediation
+  - id: bss:domain/coaching-mediation
+    type: Domain
+    label: "Coaching & Mediation"
+  - id: bss:subdomain/team-individual-coaching
+    type: Subdomain
+    label: "Team & individual coaching"
+  - id: bss:subdomain/mediation-conflict-resolution
+    type: Subdomain
+    label: "Mediation & conflict resolution"
+  - id: bss:subdomain/consensus-facilitation-escalation-support
+    type: Subdomain
+    label: "Consensus facilitation & escalation support"
+  - id: bss:subdomain/tmlu-facilitation
+    type: Subdomain
+    label: "TMLU facilitation"
+
+  # People Enablement
+  - id: bss:domain/people-enablement
+    type: Domain
+    label: "People Enablement"
+  - id: bss:subdomain/people-practice-training-materials
+    type: Subdomain
+    label: "People-practice training & materials"
+  - id: bss:subdomain/candidate-screening-support
+    type: Subdomain
+    label: "Candidate screening support"
+  - id: bss:subdomain/recruiting-partner-sourcing
+    type: Subdomain
+    label: "Recruiting partner sourcing"
+
+  # Marketing & Analytics Enablement
+  - id: bss:domain/marketing-analytics-enablement
+    type: Domain
+    label: "Marketing & Analytics Enablement"
+  - id: bss:subdomain/marketing-methods-training
+    type: Subdomain
+    label: "Marketing methods & training"
+  - id: bss:subdomain/business-analytics-methods-training
+    type: Subdomain
+    label: "Business analytics methods & training"
+
+  # Procurement & Vendors
+  - id: bss:domain/procurement-vendors
+    type: Domain
+    label: "Procurement & Vendors"
+  - id: bss:subdomain/sourcing-purchasing
+    type: Subdomain
+    label: "Sourcing & purchasing"
+  - id: bss:subdomain/vendor-management
+    type: Subdomain
+    label: "Vendor management"
+
+  # Data Management & Security
+  - id: bss:domain/data-management-security
+    type: Domain
+    label: "Data Management & Security"
+  - id: bss:subdomain/data-governance-stewardship
+    type: Subdomain
+    label: "Data governance & stewardship"
+  - id: bss:subdomain/privacy-data-protection
+    type: Subdomain
+    label: "Privacy & data protection"
+  - id: bss:subdomain/records-management-retention
+    type: Subdomain
+    label: "Records management & retention"
+  - id: bss:subdomain/security-policy-risk
+    type: Subdomain
+    label: "Security policy & risk"
+  - id: bss:subdomain/security-operations-incident-response
+    type: Subdomain
+    label: "Security operations & incident response"
+  - id: bss:subdomain/identity-access-management
+    type: Subdomain
+    label: "Identity & access management"
 
 edges:
-  - from: bss:capability/finance-accounting-and-operations
+  - from: bss:domain/service-management
     to: bss:team
     type: owned_by
-  - from: bss:capability/people-and-talent-enablement
+  - from: bss:subdomain/service-catalog-service-levels
+    to: bss:domain/service-management
+    type: part_of
+  - from: bss:subdomain/service-usage-demand-reporting
+    to: bss:domain/service-management
+    type: part_of
+  - from: bss:domain/financial-advisory
     to: bss:team
     type: owned_by
-  - from: bss:capability/legal-privacy-and-contracts
+  - from: bss:subdomain/product-economics-profit-participation
+    to: bss:domain/financial-advisory
+    type: part_of
+  - from: bss:subdomain/pricing-budgeting-expense-advisory
+    to: bss:domain/financial-advisory
+    type: part_of
+  - from: bss:domain/legal
     to: bss:team
     type: owned_by
-  - from: bss:capability/data-management-and-security
+  - from: bss:subdomain/contract-support
+    to: bss:domain/legal
+    type: part_of
+  - from: bss:subdomain/regulatory-compliance-advisory
+    to: bss:domain/legal
+    type: part_of
+  - from: bss:subdomain/intellectual-property-support
+    to: bss:domain/legal
+    type: part_of
+  - from: bss:domain/coaching-mediation
     to: bss:team
     type: owned_by
-  - from: bss:capability/procurement-and-vendor-relations
+  - from: bss:subdomain/team-individual-coaching
+    to: bss:domain/coaching-mediation
+    type: part_of
+  - from: bss:subdomain/mediation-conflict-resolution
+    to: bss:domain/coaching-mediation
+    type: part_of
+  - from: bss:subdomain/consensus-facilitation-escalation-support
+    to: bss:domain/coaching-mediation
+    type: part_of
+  - from: bss:subdomain/tmlu-facilitation
+    to: bss:domain/coaching-mediation
+    type: part_of
+  - from: bss:domain/people-enablement
     to: bss:team
     type: owned_by
-  - from: bss:capability/marketing-services-and-brand
+  - from: bss:subdomain/people-practice-training-materials
+    to: bss:domain/people-enablement
+    type: part_of
+  - from: bss:subdomain/candidate-screening-support
+    to: bss:domain/people-enablement
+    type: part_of
+  - from: bss:subdomain/recruiting-partner-sourcing
+    to: bss:domain/people-enablement
+    type: part_of
+  - from: bss:domain/marketing-analytics-enablement
     to: bss:team
     type: owned_by
-  - from: bss:capability/business-analytics-and-reporting
+  - from: bss:subdomain/marketing-methods-training
+    to: bss:domain/marketing-analytics-enablement
+    type: part_of
+  - from: bss:subdomain/business-analytics-methods-training
+    to: bss:domain/marketing-analytics-enablement
+    type: part_of
+  - from: bss:domain/procurement-vendors
     to: bss:team
     type: owned_by
+  - from: bss:subdomain/sourcing-purchasing
+    to: bss:domain/procurement-vendors
+    type: part_of
+  - from: bss:subdomain/vendor-management
+    to: bss:domain/procurement-vendors
+    type: part_of
+  - from: bss:domain/data-management-security
+    to: bss:team
+    type: owned_by
+  - from: bss:subdomain/data-governance-stewardship
+    to: bss:domain/data-management-security
+    type: part_of
+  - from: bss:subdomain/privacy-data-protection
+    to: bss:domain/data-management-security
+    type: part_of
+  - from: bss:subdomain/records-management-retention
+    to: bss:domain/data-management-security
+    type: part_of
+  - from: bss:subdomain/security-policy-risk
+    to: bss:domain/data-management-security
+    type: part_of
+  - from: bss:subdomain/security-operations-incident-response
+    to: bss:domain/data-management-security
+    type: part_of
+  - from: bss:subdomain/identity-access-management
+    to: bss:domain/data-management-security
+    type: part_of

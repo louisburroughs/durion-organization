@@ -1,48 +1,206 @@
+# Generated once from domain-models/domain-map.md (December 2026). Ids are stable:
+# when a domain or subdomain is renamed, change its label, never its id.
 graph: technical
 prefix: tech
-version: 0.1.0
+version: 0.2.0
 
 nodes:
   - id: tech:team
     type: Team
     label: Technical Team
     props:
-      subtitle: Platform & Product Engineering
-  - id: tech:capability/architecture-and-platform-services
-    type: Capability
-    label: "Architecture & platform services"
-  - id: tech:capability/ai-data-and-knowledge-engineering
-    type: Capability
-    label: "AI, data & knowledge engineering"
-  - id: tech:capability/devops-ci-cd-and-reliability
-    type: Capability
-    label: "DevOps, CI/CD & reliability"
-  - id: tech:capability/tooling-automation-and-agents
-    type: Capability
-    label: "Tooling, automation & agents"
-  - id: tech:capability/security-identity-and-compliance
-    type: Capability
-    label: "Security, identity & compliance"
-  - id: tech:capability/reusable-frameworks-and-standards
-    type: Capability
-    label: "Reusable frameworks & standards"
+      subtitle: "Lab & talent pipeline: runs nothing in production"
+
+  # Experimentation & Innovation
+  - id: tech:domain/experimentation-innovation
+    type: Domain
+    label: "Experimentation & Innovation"
+  - id: tech:subdomain/technology-research-experiments
+    type: Subdomain
+    label: "Technology research & experiments"
+  - id: tech:subdomain/generalization-validation
+    type: Subdomain
+    label: "Generalization & validation"
+  - id: tech:subdomain/packaging-dissemination
+    type: Subdomain
+    label: "Packaging & dissemination"
+  - id: tech:subdomain/technology-portability-migration-methods
+    type: Subdomain
+    label: "Technology portability & migration methods"
+  - id: tech:subdomain/tools-development-sandboxes
+    type: Subdomain
+    label: "Tools-development sandboxes"
+
+  # Knowledge Engineering
+  - id: tech:domain/knowledge-engineering
+    type: Domain
+    label: "Knowledge Engineering"
+  - id: tech:subdomain/ontology-engineering-methods
+    type: Subdomain
+    label: "Ontology engineering methods"
+  - id: tech:subdomain/shared-semantic-model-registry
+    type: Subdomain
+    label: "Shared semantic model registry"
+  - id: tech:subdomain/practitioner-research-methods
+    type: Subdomain
+    label: "Practitioner research methods"
+  - id: tech:subdomain/specification-contract-methods
+    type: Subdomain
+    label: "Specification & contract methods"
+  - id: tech:subdomain/ontology-quality-validation-tooling
+    type: Subdomain
+    label: "Ontology quality & validation tooling"
+
+  # AI & Agent Engineering
+  - id: tech:domain/ai-agent-engineering
+    type: Domain
+    label: "AI & Agent Engineering"
+  - id: tech:subdomain/domain-agent-methods
+    type: Subdomain
+    label: "Domain agent methods"
+  - id: tech:subdomain/mcp-tool-generation
+    type: Subdomain
+    label: "MCP tool generation"
+  - id: tech:subdomain/automation-agent-tooling
+    type: Subdomain
+    label: "Automation & agent tooling"
+
+  # Architecture & Standards
+  - id: tech:domain/architecture-standards
+    type: Domain
+    label: "Architecture & Standards"
+  - id: tech:subdomain/reference-architectures-patterns
+    type: Subdomain
+    label: "Reference architectures & patterns"
+  - id: tech:subdomain/architecture-decision-practice-adrs
+    type: Subdomain
+    label: "Architecture decision practice (ADRs)"
+  - id: tech:subdomain/technical-standards
+    type: Subdomain
+    label: "Technical standards"
+  - id: tech:subdomain/reusable-frameworks-components
+    type: Subdomain
+    label: "Reusable frameworks & components"
+  - id: tech:subdomain/component-sourcing-build-or-buy
+    type: Subdomain
+    label: "Component sourcing (build or buy)"
+
+  # Delivery Practices & Tooling
+  - id: tech:domain/delivery-practices-tooling
+    type: Domain
+    label: "Delivery Practices & Tooling"
+  - id: tech:subdomain/ci-cd-practices-pipeline-tooling
+    type: Subdomain
+    label: "CI/CD practices & pipeline tooling"
+  - id: tech:subdomain/reliability-observability-practices
+    type: Subdomain
+    label: "Reliability & observability practices"
+  - id: tech:subdomain/api-documentation-contract-tooling
+    type: Subdomain
+    label: "API documentation & contract tooling"
+
+  # Talent Development
+  - id: tech:domain/talent-development
+    type: Domain
+    label: "Talent Development"
+  - id: tech:subdomain/onboarding-capability-assessment
+    type: Subdomain
+    label: "Onboarding & capability assessment"
+  - id: tech:subdomain/mentoring-skill-growth
+    type: Subdomain
+    label: "Mentoring & skill growth"
+  - id: tech:subdomain/advancement-transfer-pathways
+    type: Subdomain
+    label: "Advancement & transfer pathways"
 
 edges:
-  - from: tech:capability/architecture-and-platform-services
+  - from: tech:domain/experimentation-innovation
     to: tech:team
     type: owned_by
-  - from: tech:capability/ai-data-and-knowledge-engineering
+  - from: tech:subdomain/technology-research-experiments
+    to: tech:domain/experimentation-innovation
+    type: part_of
+  - from: tech:subdomain/generalization-validation
+    to: tech:domain/experimentation-innovation
+    type: part_of
+  - from: tech:subdomain/packaging-dissemination
+    to: tech:domain/experimentation-innovation
+    type: part_of
+  - from: tech:subdomain/technology-portability-migration-methods
+    to: tech:domain/experimentation-innovation
+    type: part_of
+  - from: tech:subdomain/tools-development-sandboxes
+    to: tech:domain/experimentation-innovation
+    type: part_of
+  - from: tech:domain/knowledge-engineering
     to: tech:team
     type: owned_by
-  - from: tech:capability/devops-ci-cd-and-reliability
+  - from: tech:subdomain/ontology-engineering-methods
+    to: tech:domain/knowledge-engineering
+    type: part_of
+  - from: tech:subdomain/shared-semantic-model-registry
+    to: tech:domain/knowledge-engineering
+    type: part_of
+  - from: tech:subdomain/practitioner-research-methods
+    to: tech:domain/knowledge-engineering
+    type: part_of
+  - from: tech:subdomain/specification-contract-methods
+    to: tech:domain/knowledge-engineering
+    type: part_of
+  - from: tech:subdomain/ontology-quality-validation-tooling
+    to: tech:domain/knowledge-engineering
+    type: part_of
+  - from: tech:domain/ai-agent-engineering
     to: tech:team
     type: owned_by
-  - from: tech:capability/tooling-automation-and-agents
+  - from: tech:subdomain/domain-agent-methods
+    to: tech:domain/ai-agent-engineering
+    type: part_of
+  - from: tech:subdomain/mcp-tool-generation
+    to: tech:domain/ai-agent-engineering
+    type: part_of
+  - from: tech:subdomain/automation-agent-tooling
+    to: tech:domain/ai-agent-engineering
+    type: part_of
+  - from: tech:domain/architecture-standards
     to: tech:team
     type: owned_by
-  - from: tech:capability/security-identity-and-compliance
+  - from: tech:subdomain/reference-architectures-patterns
+    to: tech:domain/architecture-standards
+    type: part_of
+  - from: tech:subdomain/architecture-decision-practice-adrs
+    to: tech:domain/architecture-standards
+    type: part_of
+  - from: tech:subdomain/technical-standards
+    to: tech:domain/architecture-standards
+    type: part_of
+  - from: tech:subdomain/reusable-frameworks-components
+    to: tech:domain/architecture-standards
+    type: part_of
+  - from: tech:subdomain/component-sourcing-build-or-buy
+    to: tech:domain/architecture-standards
+    type: part_of
+  - from: tech:domain/delivery-practices-tooling
     to: tech:team
     type: owned_by
-  - from: tech:capability/reusable-frameworks-and-standards
+  - from: tech:subdomain/ci-cd-practices-pipeline-tooling
+    to: tech:domain/delivery-practices-tooling
+    type: part_of
+  - from: tech:subdomain/reliability-observability-practices
+    to: tech:domain/delivery-practices-tooling
+    type: part_of
+  - from: tech:subdomain/api-documentation-contract-tooling
+    to: tech:domain/delivery-practices-tooling
+    type: part_of
+  - from: tech:domain/talent-development
     to: tech:team
     type: owned_by
+  - from: tech:subdomain/onboarding-capability-assessment
+    to: tech:domain/talent-development
+    type: part_of
+  - from: tech:subdomain/mentoring-skill-growth
+    to: tech:domain/talent-development
+    type: part_of
+  - from: tech:subdomain/advancement-transfer-pathways
+    to: tech:domain/talent-development
+    type: part_of

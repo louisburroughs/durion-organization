@@ -27,7 +27,7 @@ What moved since the original poster, each recorded in the [domain map](domain-m
 - **Service Management** and **Coaching & Mediation** were added.
 - **Data Management & Security** took over the Technical Team's "Security, identity & compliance".
 
-The domain map is a draft until the Management Team agrees it. Until then the [knowledge graph](knowledge-graph/graph.yaml) keeps the seven capability nodes from the original poster; replacing them with these domains and subdomains is a separate, deliberate step.
+The [knowledge graph](knowledge-graph/graph.yaml) holds these domains and subdomains as `Domain` and `Subdomain` nodes.
 
 ## Layout
 

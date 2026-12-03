@@ -1,48 +1,162 @@
+# Generated once from domain-models/domain-map.md (December 2026). Ids are stable:
+# when a domain or subdomain is renamed, change its label, never its id.
 graph: management
 prefix: mgmt
-version: 0.1.0
+version: 0.2.0
 
 nodes:
   - id: mgmt:team
     type: Team
     label: Management Team
     props:
-      subtitle: Corporate
-  - id: mgmt:capability/strategy-and-governance
-    type: Capability
-    label: "Strategy & governance"
-  - id: mgmt:capability/investor-relations
-    type: Capability
-    label: "Investor relations"
-  - id: mgmt:capability/portfolio-and-capital-planning
-    type: Capability
-    label: "Portfolio & capital planning"
-  - id: mgmt:capability/enterprise-risk-and-compliance
-    type: Capability
-    label: "Enterprise risk & compliance"
-  - id: mgmt:capability/talent-and-organizational-health
-    type: Capability
-    label: "Talent & organizational health"
-  - id: mgmt:capability/standards-and-shared-services
-    type: Capability
-    label: "Standards & shared services"
+      subtitle: "Reserved authority, not line management"
+
+  # Human Resources
+  - id: mgmt:domain/human-resources
+    type: Domain
+    label: "Human Resources"
+  - id: mgmt:subdomain/talent-acquisition
+    type: Subdomain
+    label: "Talent acquisition"
+  - id: mgmt:subdomain/talent-retention
+    type: Subdomain
+    label: "Talent retention"
+  - id: mgmt:subdomain/organizational-well-being
+    type: Subdomain
+    label: "Organizational well-being"
+  - id: mgmt:subdomain/payroll-benefits
+    type: Subdomain
+    label: "Payroll & benefits"
+
+  # Strategy & Governance
+  - id: mgmt:domain/strategy-governance
+    type: Domain
+    label: "Strategy & Governance"
+  - id: mgmt:subdomain/strategy
+    type: Subdomain
+    label: "Strategy"
+  - id: mgmt:subdomain/governance
+    type: Subdomain
+    label: "Governance"
+  - id: mgmt:subdomain/product-portfolio-management
+    type: Subdomain
+    label: "Product portfolio management"
+
+  # Risk & Compliance
+  - id: mgmt:domain/risk-compliance
+    type: Domain
+    label: "Risk & Compliance"
+  - id: mgmt:subdomain/enterprise-risk
+    type: Subdomain
+    label: "Enterprise risk"
+  - id: mgmt:subdomain/compliance
+    type: Subdomain
+    label: "Compliance"
+
+  # Finance & Investor Relations
+  - id: mgmt:domain/finance-investor-relations
+    type: Domain
+    label: "Finance & Investor Relations"
+  - id: mgmt:subdomain/capital-planning
+    type: Subdomain
+    label: "Capital planning"
+  - id: mgmt:subdomain/new-investor-relations
+    type: Subdomain
+    label: "New investor relations"
+  - id: mgmt:subdomain/existing-investor-relations
+    type: Subdomain
+    label: "Existing investor relations"
+  - id: mgmt:subdomain/revenue-collection-billing-operations
+    type: Subdomain
+    label: "Revenue collection & billing operations"
+  - id: mgmt:subdomain/accounting-financial-reporting
+    type: Subdomain
+    label: "Accounting & financial reporting"
+  - id: mgmt:subdomain/payables
+    type: Subdomain
+    label: "Payables"
+  - id: mgmt:subdomain/tax-statutory-filings
+    type: Subdomain
+    label: "Tax & statutory filings"
+
+  # Shared Operations
+  - id: mgmt:domain/shared-operations
+    type: Domain
+    label: "Shared Operations"
+  - id: mgmt:subdomain/standards
+    type: Subdomain
+    label: "Standards"
+  - id: mgmt:subdomain/shared-services-management
+    type: Subdomain
+    label: "Shared services management"
 
 edges:
-  - from: mgmt:capability/strategy-and-governance
+  - from: mgmt:domain/human-resources
     to: mgmt:team
     type: owned_by
-  - from: mgmt:capability/investor-relations
+  - from: mgmt:subdomain/talent-acquisition
+    to: mgmt:domain/human-resources
+    type: part_of
+  - from: mgmt:subdomain/talent-retention
+    to: mgmt:domain/human-resources
+    type: part_of
+  - from: mgmt:subdomain/organizational-well-being
+    to: mgmt:domain/human-resources
+    type: part_of
+  - from: mgmt:subdomain/payroll-benefits
+    to: mgmt:domain/human-resources
+    type: part_of
+  - from: mgmt:domain/strategy-governance
     to: mgmt:team
     type: owned_by
-  - from: mgmt:capability/portfolio-and-capital-planning
+  - from: mgmt:subdomain/strategy
+    to: mgmt:domain/strategy-governance
+    type: part_of
+  - from: mgmt:subdomain/governance
+    to: mgmt:domain/strategy-governance
+    type: part_of
+  - from: mgmt:subdomain/product-portfolio-management
+    to: mgmt:domain/strategy-governance
+    type: part_of
+  - from: mgmt:domain/risk-compliance
     to: mgmt:team
     type: owned_by
-  - from: mgmt:capability/enterprise-risk-and-compliance
+  - from: mgmt:subdomain/enterprise-risk
+    to: mgmt:domain/risk-compliance
+    type: part_of
+  - from: mgmt:subdomain/compliance
+    to: mgmt:domain/risk-compliance
+    type: part_of
+  - from: mgmt:domain/finance-investor-relations
     to: mgmt:team
     type: owned_by
-  - from: mgmt:capability/talent-and-organizational-health
+  - from: mgmt:subdomain/capital-planning
+    to: mgmt:domain/finance-investor-relations
+    type: part_of
+  - from: mgmt:subdomain/new-investor-relations
+    to: mgmt:domain/finance-investor-relations
+    type: part_of
+  - from: mgmt:subdomain/existing-investor-relations
+    to: mgmt:domain/finance-investor-relations
+    type: part_of
+  - from: mgmt:subdomain/revenue-collection-billing-operations
+    to: mgmt:domain/finance-investor-relations
+    type: part_of
+  - from: mgmt:subdomain/accounting-financial-reporting
+    to: mgmt:domain/finance-investor-relations
+    type: part_of
+  - from: mgmt:subdomain/payables
+    to: mgmt:domain/finance-investor-relations
+    type: part_of
+  - from: mgmt:subdomain/tax-statutory-filings
+    to: mgmt:domain/finance-investor-relations
+    type: part_of
+  - from: mgmt:domain/shared-operations
     to: mgmt:team
     type: owned_by
-  - from: mgmt:capability/standards-and-shared-services
-    to: mgmt:team
-    type: owned_by
+  - from: mgmt:subdomain/standards
+    to: mgmt:domain/shared-operations
+    type: part_of
+  - from: mgmt:subdomain/shared-services-management
+    to: mgmt:domain/shared-operations
+    type: part_of

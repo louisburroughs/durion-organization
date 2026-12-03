@@ -22,7 +22,7 @@ It is **not** a product ontology. What a product knows about its own business (f
 
 What a team decides and what is reserved outside it, and the questions still open (the limits, escalation, hiring and transfer, profit definitions, incubation and failure criteria, and the team constitution), are in the [domain map](domain-models/domain-map.md).
 
-The domain map is a draft until the Management Team agrees it. Until then the [knowledge graph](knowledge-graph/graph.yaml) keeps the three capability nodes from the original poster; replacing them with these domains and subdomains is a separate, deliberate step.
+The [knowledge graph](knowledge-graph/graph.yaml) holds these domains and subdomains as `Domain` and `Subdomain` nodes.
 
 ## Layout
 

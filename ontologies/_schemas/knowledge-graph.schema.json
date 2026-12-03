@@ -40,6 +40,8 @@
           "type": {
             "enum": [
               "Team",
+              "Domain",
+              "Subdomain",
               "Capability",
               "Concept",
               "Actor",

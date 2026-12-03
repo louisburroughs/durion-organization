@@ -33,14 +33,18 @@ The Management Team's 18 subdomains, grouped into five domains.
 | **Shared Operations** | Standards | Standards & shared services |
 | | Shared services management | Standards & shared services |
 
-The last column links each subdomain to the Management Team responsibility it belongs to on the poster. Each responsibility is already a node in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml).
+The last column shows where each subdomain sat on the original poster. Each domain and subdomain is a node in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml).
 
-## Grouping decisions to confirm
+## Decisions from review
 
-- **Product portfolio management sits in Strategy & Governance.** It manages the portfolio of products and product teams (Positivity, Product B, Product C), not financial investments, so it belongs with the strategy it carries out. Its link to capital planning is defined in the [context map](context-map.md).
-- **Investor relations is part of Finance.** New and existing investor relations sit with capital planning and the finance transactions (revenue collection, accounting, payables, tax) because all of them concern raising, collecting and accounting for money. If investor relations should report on its own, it can become a sixth domain.
-- **Standards goes with shared services, not governance.** The poster pairs them ("Standards & shared services"), and both are services the Management Team provides to every other team. Moving Standards under Strategy & Governance would also make sense if standards are mainly a governance tool.
-- **Strategy and governance are separate subdomains in one domain.** The poster treats them as one responsibility area.
+| Question | Decision |
+| --- | --- |
+| Where does product portfolio management sit? | In **Strategy & Governance**. It manages the portfolio of products and product teams (Positivity, Product B, Product C), not financial investments, so it belongs with the strategy it carries out. Its link to capital planning is defined in the [context map](context-map.md). |
+| Is investor relations its own domain? | No. New and existing investor relations are part of **Finance & Investor Relations**, with capital planning and the finance transactions (revenue collection, accounting, payables, tax), because all of them concern raising, collecting and accounting for money. |
+| Does Standards belong with governance or shared services? | With shared services, in **Shared Operations**. Both are services the Management Team provides to every other team. |
+| Are strategy and governance one subdomain? | No. They are separate subdomains in one domain, **Strategy & Governance**. |
+| How are domains and subdomains held in the knowledge graphs? | As `Domain` and `Subdomain` nodes, added to the shared schema: a subdomain is `part_of` its domain, and a domain is `owned_by` its team. This applies to all four team graphs. |
+| What happens to the original poster's capability nodes? | They are **deleted** from all four graphs. The v1 poster and the git history keep the record. |
 
 ## Responsibilities confirmed in review
 
@@ -64,4 +68,4 @@ How the subdomains depend on each other, and where domains must be kept apart wi
 
 ## Next steps
 
-When the grouping is agreed, add each domain and subdomain to the knowledge graph and give each subdomain its own domain model in this folder.
+Give each subdomain its own domain model in this folder.

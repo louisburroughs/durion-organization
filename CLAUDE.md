@@ -55,7 +55,7 @@ Start with a team's `domain-models/domain-map.md`. It is the most up-to-date des
 3. Once agreed, meaning goes into the **knowledge catalog** (authoritative) and concepts and relationships go into the **knowledge graph**.
 4. **Tools** come last and are still to be decided.
 
-Don't skip steps. In particular, **don't change a `graph.yaml` to reflect a draft domain model** unless asked. The graphs still hold the poster's original capability nodes, and replacing them is a deliberate, separate step.
+Don't skip steps. In particular, **don't change a `graph.yaml` to reflect a draft domain model** unless asked. The graphs hold each team's domains and subdomains (`Domain` and `Subdomain` nodes, decided in December 2026); when a domain map changes, the `change-subdomain` skill covers the graph too.
 
 ## Conventions
 
@@ -66,7 +66,7 @@ Don't skip steps. In particular, **don't change a `graph.yaml` to reflect a draf
 
 **Durion acts globally.** Never assume one country. For legal, tax, employment, privacy or trade questions, start from the international baseline, compare the jurisdictions that matter (at least the EU, the US and the UK), and list the location a rule depends on as an open question.
 
-**Knowledge-graph ids:** `<prefix>:<kind>/<slug>` with prefixes `mgmt`, `bss`, `tech`, `pt` (the team node is `<prefix>:team`). Ids are stable: rename the `label`, never the id. Only the node and edge types listed in [`ontologies/_schemas/README.md`](ontologies/_schemas/README.md) are allowed; add a type there and to the JSON Schema before using it.
+**Knowledge-graph ids:** `<prefix>:<kind>/<slug>` with prefixes `mgmt`, `bss`, `tech`, `pt` (the team node is `<prefix>:team`; domains are `<prefix>:domain/<slug>` and subdomains `<prefix>:subdomain/<slug>`). Ids are stable: rename the `label`, never the id. Only the node and edge types listed in [`ontologies/_schemas/README.md`](ontologies/_schemas/README.md) are allowed; add a type there and to the JSON Schema before using it.
 
 **Front matter:** domain models and catalog entries start with YAML front matter (`id`, `status`, `owner`/`steward`, `version` or `sources`). Statuses: `draft`, `proposed`, `accepted`, `retired`.
 
@@ -123,7 +123,7 @@ The first checks the schema, id prefixes, duplicate ids and edges to missing nod
 
 ## Known gaps
 
-- The knowledge graphs still reflect the original poster, not the agreed domain maps.
+- The knowledge graphs hold only teams, domains and subdomains. Concepts, actors, entities, rules and the links between teams are not in them yet.
 - `product-team/` is generic: it describes how every Product Team runs. No product's own ontology exists yet; Workshop (for Positivity) is the expected first one, and it lives with the product, not here.
 - The knowledge catalogs are nearly empty, and the limits for pricing, outside buying and delegated signature are not yet defined.
 - Durion acts globally, but where its entities, teams and customers are located isn't recorded, so agents compare jurisdictions instead of applying one.

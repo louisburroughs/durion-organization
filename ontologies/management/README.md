@@ -18,7 +18,7 @@ The Management Team holds the decisions that are reserved for the company as a w
 
 > In certain circumstances, the Management Team will take actions to maintain each Team’s autonomy and performance.
 
-The domain map is a draft until the Management Team agrees it. Until then the [knowledge graph](knowledge-graph/graph.yaml) keeps the six capability nodes from the original poster; replacing them with these domains and subdomains is a separate, deliberate step.
+The [knowledge graph](knowledge-graph/graph.yaml) holds these domains and subdomains as `Domain` and `Subdomain` nodes.
 
 ## Layout
 
