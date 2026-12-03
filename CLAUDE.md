@@ -122,6 +122,7 @@ The first checks the schema, id prefixes, duplicate ids and edges to missing nod
 - Work on a branch and open a pull request against `main`. Don't push to `main`.
 - When a decision changes something, look for its knock-on effects in the other teams' maps, the READMEs and the poster, and either fix them in the same PR or list them in the PR description.
 - Ask rather than guess when a change shifts responsibility between teams. Record the answer in the domain map's "Decisions from review" table.
+- When a decision is recorded, add the context-map links it implies (tables and diagrams, in both teams' maps) in the same piece of work, without waiting to be asked. Where a decision names a team but not a subdomain, use the subdomain the capability graph uses and list it in the PR for confirmation.
 - Never store personal data here: no individual TMLUs, personnel records or coaching and mediation content. Teams keep their own TMLUs; the Management Team keeps originals for termination cases elsewhere.
 
 ## Known gaps
