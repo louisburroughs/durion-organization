@@ -1,0 +1,86 @@
+---
+id: mgmt:catalog/contract/role-and-pay-frameworks
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/role-and-pay-frameworks
+graph_nodes: [mgmt:capability/role-and-pay-frameworks]
+sources:
+  - mgmt:catalog/capability/role-and-pay-frameworks
+  - mgmt:catalog/specification/role-and-pay-frameworks
+  - mgmt:catalog/policy/published-roles-and-base-pay
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+---
+
+# Role and pay frameworks: capability contract
+
+Promises every team that each role it may hire into is published with a known base pay rate. In `pt:journey/member-hiring` (stage 3) the capability is used, not started: the team reads the published role and its rate when it opens the vacancy.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| A reason to set or revise roles or rates | A workforce plan, a new country or region, or a market review | Talent acquisition (people strategy and workforce planning) | no | when roles or rates are set or revised |
+| The yearly inflation adjustment | The decided adjustment to the published rates | Talent retention | no | yearly |
+| The pay benchmark | The market the rate is based on: South Carolina for the US; the corporate headquarters' market in each other country or region | Talent acquisition. Open: the pay data sources (entry, open question 2) | no | always |
+| The role a team wants to hire for | Which published role the vacancy is for | Membership & hiring (Product Team) | no | when the frameworks are read for a vacancy |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The published roles and their base pay rates | Published role; published pay rate (Management glossary) | Every team, on the company intranet | no |
+| The same frameworks, for training and materials | Role and pay frameworks | People-practice training & materials (Business Support) | no |
+
+No output states the pay of a named person: the rate belongs to the role.
+
+## Preconditions
+
+1. The Management Team has determined the roles and their base pay rates (`mgmt:catalog/policy/published-roles-and-base-pay`, point 1).
+2. For a role outside the US: Durion has a corporate headquarters in that country or region (specification, "A role in another country is benchmarked to the corporate headquarters' market there"). Open: none is named (entry, open question 3).
+
+## Guarantees
+
+1. A team that opens a vacancy for a published role can see the base pay rate, and the vacancy carries that rate ("A team finds the role and its base pay when it opens a vacancy").
+2. A US rate is based on the South Carolina market, and the benchmark does not say where the person works ("A US role is benchmarked to the South Carolina market wherever the person works").
+3. A rate in another country or region is based on the corporate headquarters' market there; the South Carolina rates do not carry over ("A role in another country is benchmarked to the corporate headquarters' market there").
+4. Base pay stays the published rate; extra earnings are profit sharing, never a change to base pay ("Base pay stays the published rate and extra earnings come from profit sharing").
+5. After the yearly adjustment every role still has a known, published rate, and teams hire within the adjusted rates from then on ("The published rates carry the yearly inflation adjustment").
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| The role a team wants to hire for is not in the published frameworks | `mgmt.not-found.role-not-published` | No rate exists for the vacancy to carry. Open: whether a team may request a new role, and what it does while it waits (entry, open question 4) | Stops. The Management journey map proposes "Adding a role a team needs"; not decided |
+| The person will work in a high-wage area of the US | `mgmt.undecided.high-wage-area-adjustment` | The published rate is still the South Carolina benchmark | Uses the published rate; the question is parked (Management domain map, open question 4) |
+
+## Rules enforced
+
+- `mgmt:catalog/policy/published-roles-and-base-pay`: preconditions 1 and 2, guarantees 1 to 5.
+- `mgmt:catalog/policy/hiring-within-corporate-procedures`: the frameworks are what teams hire within (guarantee 1).
+
+## Related capabilities
+
+| Capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Role and pay framework alignment (`bss:capability/role-and-pay-framework-alignment`) | requires | Role and pay frameworks | Materials are aligned to what the Management Team has published (Business Support entry; `bss:catalog/policy/people-practice-materials-follow-management-frameworks`) |
+| New-hire intake (`mgmt:capability/new-hire-intake`) | requires | Role and pay frameworks | The employee holds the published role at its published rate (intake specification, "The new employee's role and base pay are the published ones") |
+| Employment agreements (`mgmt:capability/employment-agreements`) | requires | Role and pay frameworks | The agreement carries the published role and rate (agreements specification, first scenario) |
+| Role and pay frameworks | parallel_with | Hiring procedures (`mgmt:capability/hiring-procedures`) | Both are published for stage 3; neither is produced from the other |
+
+## Links
+
+- Capability entry: [`../capabilities/role-and-pay-frameworks.md`](../capabilities/role-and-pay-frameworks.md)
+- Specification: [`../specifications/role-and-pay-frameworks.feature`](../specifications/role-and-pay-frameworks.feature)
+- Rules: [`../policies/published-roles-and-base-pay.md`](../policies/published-roles-and-base-pay.md), [`../policies/hiring-within-corporate-procedures.md`](../policies/hiring-within-corporate-procedures.md)
+- Decisions: Management domain map, Decisions from review, "How are roles and base pay set?", "Does the hiring and pay model change by country?", "Do the South Carolina rates carry over to other countries?", "How can team members earn more than base pay?"
+- Cross-domain contracts it relies on: [`talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks`](talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks.md); [`talent-acquisition-to-membership-hiring-procedures-and-hires`](talent-acquisition-to-membership-hiring-procedures-and-hires.md)
+
+## Open questions
+
+1. Whether a published rate is a single figure or a range (entry, open question 5). Guarantee 1 assumes neither.
+2. Who may see the published rates beyond the intranet, which may depend on US state pay-transparency rules; the states are not listed (entry, open question 6). US federal and state first, then Canada; no evidence is in the RAG.
+3. No context-map row to the Product Teams names the role and pay frameworks; the domain map says only that they are published on the company intranet.

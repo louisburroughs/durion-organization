@@ -1,0 +1,106 @@
+---
+id: mgmt:catalog/contract/new-hire-intake
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/new-hire-intake
+graph_nodes: [mgmt:capability/new-hire-intake]
+sources:
+  - mgmt:catalog/capability/new-hire-intake
+  - mgmt:catalog/specification/new-hire-intake
+  - mgmt:catalog/policy/hire-approval-on-published-conditions
+  - mgmt:catalog/policy/hiring-within-corporate-procedures
+  - mgmt:catalog/policy/published-roles-and-base-pay
+  - mgmt:catalog/invariant/only-management-ends-employment
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+---
+
+# New-hire intake: capability contract
+
+Promises a team that the person it has selected is approved against the published conditions of employment only, taken on as an employee of Durion and handed back to the team, and that intake never weighs or replaces the team's choice.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The selected hire | The selected person's identity. Open: which further facts are handed over (entry, open question 4) | Membership & hiring (Product Team); held in Talent acquisition | yes | always |
+| The published role the person was selected for | Which published role | Membership & hiring (Product Team) | no | always |
+| The outcome of the background check | Whether the published condition is met (met / not met), never the findings | Employment & separation (candidate placement); held there | yes | when a published condition calls for a check |
+| That the offer is accepted | A fact about the hire | Offer of employment (Talent acquisition; proposed capability) | yes | before eligibility is verified. *Proposed order:* also before the background check starts |
+| The outcome of the eligibility verification | Whether the published condition is met (met / not met) | Employment & separation (candidate placement); held there | yes | when a published condition calls for it; after the offer is accepted |
+| That the employment agreement is in force | A fact about the hire's agreement | Employment & separation | yes | before the person is handed back as an employee |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The hire approval, or the decline with the condition it rests on | Hire approval (Management glossary). Open: what the team is told beyond the condition (background-check entry, open question 9) | Membership & hiring (Product Team); Employment & separation | yes |
+| The employee, handed back to the team | That the person is employed by Durion and is a member of the team | Membership & hiring (Product Team) | yes |
+| The new-hire handover | That a hire has become an employee to keep (context map) | Talent retention | yes |
+
+## Preconditions
+
+1. A team has selected the person by consensus within the hiring procedures (`pt:capability/member-selection-and-hiring`; specification, first scenario) and passes the person on.
+2. The person was selected for a published role (`mgmt:capability/role-and-pay-frameworks`; "The new employee's role and base pay are the published ones").
+3. The conditions the hire is tested against are published (`mgmt:capability/conditions-of-employment-publication`).
+
+## Guarantees
+
+1. A hire that meets every published condition is approved, and the approval rests only on those conditions ("A hire that meets the published conditions of employment is approved").
+2. A hire is declined only where a published condition is not met, and on that condition ("A hire is declined only where a published condition is not met"; "Intake does not weigh the team's choice of person").
+3. The choice of person remains the team's; no other candidate is put in the selected person's place ("Intake takes on the team's choice and does not choose for the team").
+4. The approval comes before the employment agreement and is given on condition that employment eligibility is verified ("A hire is approved on condition that employment eligibility is verified"; decisions of 4 December 2026).
+5. The employee holds the published role at its published base pay rate ("The new employee's role and base pay are the published ones").
+6. The person is taken on as an employee of Durion, handed back to the team as an employee, and is a member of the team ("A person the team has selected becomes an employee and a member of the team").
+7. When intake is complete the new-hire handover has passed to Talent retention ("The new hire is handed over to be kept").
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A published condition of employment is not met | `mgmt.declined.published-condition-not-met` | The hire is declined on that condition and no employment agreement is prepared. Open: what happens to the vacancy and the selection | The team decides what to do with its vacancy; Open |
+| The selected person withdraws or declines before employment starts, including declining the offer | `mgmt.withdrawn.selected-person-withdrew` | Open | Open (entry, Exceptions) |
+| The selection does not fit the hiring procedures, the team budget or a published role and rate | `mgmt.undecided.hire-outside-procedures-budget-or-rate` | The hire is not declined on it unless it is a published condition (guarantee 2). Open: whether these count as conditions | Stops and raises the open question (entry, open question 1) |
+| No condition has been published to test against | `mgmt.undecided.conditions-not-defined` | See [conditions of employment publication](conditions-of-employment-publication.md) | Stops and raises the open question |
+| A check cannot be completed | the check's own code, passed on | See the two check contracts | See the two check contracts |
+
+## Rules enforced
+
+- `mgmt:catalog/policy/hire-approval-on-published-conditions`: guarantees 1 to 4 and the decline.
+- `mgmt:catalog/policy/hiring-within-corporate-procedures`: precondition 1 and guarantee 6 (point 5, taking on).
+- `mgmt:catalog/policy/published-roles-and-base-pay`: precondition 2 and guarantee 5.
+- `mgmt:catalog/invariant/only-management-ends-employment`: the employment created is one the team cannot end.
+- `pt:catalog/policy/team-selects-its-own-members`: guarantee 3.
+
+## Related capabilities
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| New-hire intake | requires | Member selection and hiring (`pt:capability/member-selection-and-hiring`) | Intake starts only when a team passes on the person it has selected |
+| New-hire intake | requires | Conditions of employment publication (`mgmt:capability/conditions-of-employment-publication`) | The approval tests published conditions only |
+| New-hire intake | requires | Role and pay frameworks (`mgmt:capability/role-and-pay-frameworks`) | The employee holds a published role at its published rate |
+| New-hire intake | triggers | Offer of employment (`mgmt:capability/offer-of-employment`; proposed capability) | Receipt of the selected hire starts the offer, which the Management Team makes on the team's selection (decision of 4 December 2026, who makes the offer) |
+| New-hire intake | triggers | Pre-employment background check (`mgmt:capability/pre-employment-background-check`) | Receipt of the selected hire starts the check where a published condition calls for one; the approval inside intake then waits for its outcome (Management journey, stages 1 and 3). *Proposed order:* the check starts once the offer is accepted |
+| New-hire intake | precedes | Non-hire record disposal (`bss:capability/non-hire-record-disposal`) | Disposal follows the hand-over of the selected hire (hiring journey, stages 6 and 7) |
+
+Edges from Employment agreements and Employment eligibility verification to intake are in their own contracts.
+
+## Links
+
+- Capability entry: [`../capabilities/new-hire-intake.md`](../capabilities/new-hire-intake.md)
+- Specification: [`../specifications/new-hire-intake.feature`](../specifications/new-hire-intake.feature)
+- Rules: [`../policies/hire-approval-on-published-conditions.md`](../policies/hire-approval-on-published-conditions.md), [`../policies/hiring-within-corporate-procedures.md`](../policies/hiring-within-corporate-procedures.md), [`../policies/published-roles-and-base-pay.md`](../policies/published-roles-and-base-pay.md), [`../invariants/only-management-ends-employment.md`](../invariants/only-management-ends-employment.md)
+- Decisions: Management domain map, Decisions from review (4 December 2026): hire approval; order of checks and agreement; eligibility timing; who makes the offer
+- Cross-domain contracts it relies on: [`talent-acquisition-to-membership-hiring-procedures-and-hires`](talent-acquisition-to-membership-hiring-procedures-and-hires.md)
+
+## Open questions
+
+1. Intake both starts the background check and waits for its outcome, so the pair is reported as `triggers`, not as a two-way `requires`. Whether the receipt and the approval are one capability or two is not stated in the sources.
+2. *Decided (4 December 2026):* the Management Team, in Talent acquisition, makes the offer on the team's selection (Management domain map, Decisions from review, "Who makes the offer to the person a team has selected: the team or the Management Team?"). The input "That the offer is accepted" now marks the moment eligibility may be verified; it comes from the proposed capability [offer of employment](offer-of-employment.md). Still open: where the offer falls in the order of checks, approval and agreement (entry, open question 2).
+3. When a person counts as employed and as a team member (entry, open question 7): guarantee 6 does not say at which moment.
+4. How Business Support's applicant record of the selected person reaches Human Resources: no context-map row carries it (see the cross-domain contract). Runs into parked point (Management domain map, open question 8, second item) on "personal data stays inside this domain".
+5. Runs into parked point (open question 8, fifth item): whether the other journeys that use intake use the checks, and whether the conditions apply to a transfer or member exchange.

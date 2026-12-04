@@ -74,6 +74,10 @@ The journey's outcome, "the selected person is employed by Durion and is a membe
 
 [`../specifications/member-selection-and-hiring.feature`](../specifications/member-selection-and-hiring.feature)
 
+## Contract
+
+[`../contracts/member-selection-and-hiring.md`](../contracts/member-selection-and-hiring.md) (draft)
+
 ## Evidence
 
 Outside evidence gathered on 4 December 2026 (how-to step 17), at US federal and Canadian federal level only. Evidence is not policy: nothing below is a rule for Durion until a catalog entry states it.
@@ -85,7 +89,7 @@ Still missing: the US states and Canadian provinces involved, so no state, provi
 ## Open questions
 
 1. **Corporate personnel and budget procedures are not defined** (domain map, open question 3). No scenario covers a hire that does not fit them, or who says that it does not.
-2. **Boundary of the capability.** The graph description says "selecting and hiring", but the journey uses it only at stage 5; the offer, the employment agreement and intake sit with the Management Team (stage 6). Does "hiring" here mean more than the selection decision and the hand-over? In particular, **who makes the offer to the selected candidate, and can the Management Team decline to employ a person the team has selected** (for example on the terms of the employment agreement or a pre-employment check)? Not recorded. Needs agreement from `mgmt-human-resources`.
+2. **Boundary of the capability.** The graph description says "selecting and hiring", but the journey uses it only at stage 5; the offer, the employment agreement and intake sit with the Management Team (stage 6). Does "hiring" here mean more than the selection decision and the hand-over? In particular, who makes the offer to the selected candidate? *Decided (4 December 2026):* the Management Team makes the offer, in Talent acquisition, on the team's selection (Product Team domain map, Decisions from review; `mgmt:capability/offer-of-employment`, candidate). *Decided (4 December 2026):* the Management Team may decline to employ a person the team has selected only where a published condition of employment is not met ([hire approval on published conditions only](../../../management/knowledge-catalog/policies/hire-approval-on-published-conditions.md)).
 3. **Who interviews.** No source says whether every member, or members the team chooses, interview candidates, or what record of the interviews the team keeps and for how long. Retention of candidate records depends on Business Support's Records management & retention and on law (see the missing-evidence notes).
 4. **AI assistance in comparing candidates.** The graph's mode reason says automated hiring decisions "may be restricted by law (jurisdiction to check)". No source is in the RAG. Until checked, the specification keeps the decision with the members and says nothing about what AI may do.
 5. **Lawful selection criteria.** Anti-discrimination and related employment law binds the team's selection; no external constraint is recorded in any catalog yet, and which US states apply is unknown.

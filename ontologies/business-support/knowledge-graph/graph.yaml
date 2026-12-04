@@ -321,6 +321,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft and check a budget against actuals; a role reviews the assumptions because the team commits spending on them."
+    sources: ["bss:catalog/capability/budget-planning-advice", "bss:catalog/contract/budget-planning-advice"]
   - id: bss:capability/expense-advice
     type: Capability
     label: "Expense advice"
@@ -760,6 +761,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "AI drafts and updates materials and self-serve training; a role approves each release, and live sessions need a person with AI help."
+    sources: ["bss:catalog/capability/hiring-and-interviewing-training", "bss:catalog/contract/hiring-and-interviewing-training"]
   - id: bss:capability/onboarding-and-feedback-materials
     type: Capability
     label: "Onboarding and feedback training and materials"
@@ -781,6 +783,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI compares materials against the Management Team's frameworks and drafts corrections; a role approves each change because pay wording carries accountability."
+    sources: ["bss:catalog/capability/role-and-pay-framework-alignment", "bss:catalog/contract/role-and-pay-framework-alignment"]
   - id: bss:capability/external-training-programme-sourcing
     type: Capability
     label: "External training programme sourcing"
@@ -803,6 +806,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI filters against agreed criteria; a role reviews each result for fairness, and human review may be required by law (jurisdiction to check)."
+    sources: ["bss:catalog/capability/preliminary-candidate-screening", "bss:catalog/contract/preliminary-candidate-screening"]
   - id: bss:capability/screening-criteria-definition
     type: Capability
     label: "Screening criteria definition"
@@ -857,6 +861,7 @@ nodes:
       mode_reason: "The retention schedule drives retention, disposal and the evidence by rule; a role approves exceptions such as records held for a dispute."
 
   # Capabilities of Recruiting partner sourcing
+    sources: ["bss:catalog/capability/non-hire-record-disposal", "bss:catalog/contract/non-hire-record-disposal"]
   - id: bss:capability/recruiting-partner-search
     type: Capability
     label: "Recruiting partner search"
@@ -867,6 +872,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI researches and ranks partners against the team's need; a role approves each recommendation because Durion's name stands behind it."
+    sources: ["bss:catalog/capability/recruiting-partner-search", "bss:catalog/contract/recruiting-partner-search"]
   - id: bss:capability/recruiting-partner-engagement-support
     type: Capability
     label: "Recruiting partner engagement support"
@@ -877,6 +883,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Agreeing terms with a partner is negotiation and relationship work for a person; AI prepares drafts and comparisons, and Legal supports the contract."
+    sources: ["bss:catalog/capability/recruiting-partner-engagement-support", "bss:catalog/contract/recruiting-partner-engagement-support"]
   - id: bss:capability/recruiting-partner-performance-review
     type: Capability
     label: "Recruiting partner performance review"
@@ -5239,6 +5246,243 @@ nodes:
         - name: "Production of records when required"
           roles: ["bss:role/records-manager", "bss:role/bss-tmlu-record-keeper"]
           gap: "How the team's TMLU records are produced for a case without exposing other members' records is not described."
+  - id: bss:policy/financial-advice-is-advisory
+    type: Rule
+    label: "Financial advice is advisory"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["bss:catalog/policy/financial-advice-is-advisory"]
+  - id: bss:policy/people-practice-materials-follow-management-frameworks
+    type: Rule
+    label: "People-practice training and materials follow the Management Team's role and pay frameworks"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["bss:catalog/policy/people-practice-materials-follow-management-frameworks"]
+  - id: bss:policy/screening-is-advisory
+    type: Rule
+    label: "Screening is advisory: Business Support equips and hands back, the team decides"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["bss:catalog/policy/screening-is-advisory"]
+  - id: bss:specification/budget-planning-advice
+    type: Document
+    label: "Budget planning advice (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/budget-planning-advice"]
+  - id: bss:specification/hiring-and-interviewing-training
+    type: Document
+    label: "Hiring and interviewing training and materials (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/hiring-and-interviewing-training"]
+  - id: bss:specification/non-hire-record-disposal
+    type: Document
+    label: "Non-hire record disposal (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/non-hire-record-disposal"]
+  - id: bss:specification/preliminary-candidate-screening
+    type: Document
+    label: "Preliminary candidate screening (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/preliminary-candidate-screening"]
+  - id: bss:specification/recruiting-partner-engagement-support
+    type: Document
+    label: "Recruiting partner engagement support (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/recruiting-partner-engagement-support"]
+  - id: bss:specification/recruiting-partner-search
+    type: Document
+    label: "Recruiting partner search (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/recruiting-partner-search"]
+  - id: bss:specification/role-and-pay-framework-alignment
+    type: Document
+    label: "Role and pay framework alignment (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/role-and-pay-framework-alignment"]
+  - id: bss:term/advice-as-opposed-to-approval
+    type: Concept
+    label: "Advice (as opposed to approval)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/budget-planning-advice
+    type: Concept
+    label: "Budget planning advice"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/product-results
+    type: Concept
+    label: "Product results"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/preliminary-screening
+    type: Concept
+    label: "Preliminary screening"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/recruiting-partner
+    type: Concept
+    label: "Recruiting partner"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/candidate-shortlist
+    type: Concept
+    label: "Candidate shortlist"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/screened-candidates
+    type: Concept
+    label: "Screened candidates"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/people-practice-materials
+    type: Concept
+    label: "People-practice materials"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/screening-guides
+    type: Concept
+    label: "Screening guides"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/non-hire-record
+    type: Concept
+    label: "Non-hire record"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/retention-schedule
+    type: Concept
+    label: "Retention schedule"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/legal-hold
+    type: Concept
+    label: "Legal hold"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:contract/budget-planning-advice
+    type: Document
+    label: "Budget planning advice: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/budget-planning-advice"]
+  - id: bss:contract/candidate-screening-support-to-membership-hiring-screened-candidates
+    type: Document
+    label: "Candidate screening support to Membership & hiring, screened candidates: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/candidate-screening-support-to-membership-hiring-screened-candidates"]
+  - id: bss:contract/hiring-and-interviewing-training
+    type: Document
+    label: "Hiring and interviewing training and materials: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/hiring-and-interviewing-training"]
+  - id: bss:contract/non-hire-record-disposal
+    type: Document
+    label: "Non-hire record disposal: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/non-hire-record-disposal"]
+  - id: bss:contract/people-practice-training-materials-to-membership-hiring-training
+    type: Document
+    label: "People-practice training & materials to Membership & hiring, people-practice training: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/people-practice-training-materials-to-membership-hiring-training"]
+  - id: bss:contract/preliminary-candidate-screening
+    type: Document
+    label: "Preliminary candidate screening: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/preliminary-candidate-screening"]
+  - id: bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
+    type: Document
+    label: "Financial advice to a Product Team's budget: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice"]
+  - id: bss:contract/recruiting-partner-engagement-support
+    type: Document
+    label: "Recruiting partner engagement support: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/recruiting-partner-engagement-support"]
+  - id: bss:contract/recruiting-partner-search
+    type: Document
+    label: "Recruiting partner search: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/recruiting-partner-search"]
+  - id: bss:contract/role-and-pay-framework-alignment
+    type: Document
+    label: "Role and pay framework alignment: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/role-and-pay-framework-alignment"]
 
 edges:
   - from: bss:domain/service-management
@@ -16085,3 +16329,296 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: bss:domain/financial-advisory
+    to: bss:policy/financial-advice-is-advisory
+    type: governed_by
+  - from: bss:capability/budget-planning-advice
+    to: bss:policy/financial-advice-is-advisory
+    type: governed_by
+  - from: bss:subdomain/people-practice-training-materials
+    to: bss:policy/people-practice-materials-follow-management-frameworks
+    type: governed_by
+  - from: bss:capability/role-and-pay-framework-alignment
+    to: bss:policy/people-practice-materials-follow-management-frameworks
+    type: governed_by
+  - from: bss:subdomain/candidate-screening-support
+    to: bss:policy/screening-is-advisory
+    type: governed_by
+  - from: bss:capability/preliminary-candidate-screening
+    to: bss:policy/screening-is-advisory
+    type: governed_by
+  - from: bss:capability/budget-planning-advice
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: bss:capability/budget-planning-advice
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: bss:capability/budget-planning-advice
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: bss:capability/budget-planning-advice
+    to: bss:specification/budget-planning-advice
+    type: documented_by
+  - from: bss:capability/hiring-and-interviewing-training
+    to: bss:policy/people-practice-materials-follow-management-frameworks
+    type: governed_by
+  - from: bss:capability/hiring-and-interviewing-training
+    to: bss:policy/screening-is-advisory
+    type: governed_by
+  - from: bss:capability/hiring-and-interviewing-training
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: bss:capability/hiring-and-interviewing-training
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: bss:capability/hiring-and-interviewing-training
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: bss:capability/hiring-and-interviewing-training
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: bss:capability/hiring-and-interviewing-training
+    to: bss:specification/hiring-and-interviewing-training
+    type: documented_by
+  - from: bss:capability/non-hire-record-disposal
+    to: bss:specification/non-hire-record-disposal
+    type: documented_by
+  - from: bss:capability/preliminary-candidate-screening
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: bss:capability/preliminary-candidate-screening
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: bss:capability/preliminary-candidate-screening
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: bss:capability/preliminary-candidate-screening
+    to: bss:specification/preliminary-candidate-screening
+    type: documented_by
+  - from: bss:capability/recruiting-partner-engagement-support
+    to: bss:specification/recruiting-partner-engagement-support
+    type: documented_by
+  - from: bss:capability/recruiting-partner-search
+    to: bss:specification/recruiting-partner-search
+    type: documented_by
+  - from: bss:capability/role-and-pay-framework-alignment
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: bss:capability/role-and-pay-framework-alignment
+    to: bss:specification/role-and-pay-framework-alignment
+    type: documented_by
+  - from: bss:term/advice-as-opposed-to-approval
+    to: bss:policy/financial-advice-is-advisory
+    type: relates_to
+    props:
+      role: "named in the glossary entry"
+  - from: bss:term/advice-as-opposed-to-approval
+    to: bss:policy/screening-is-advisory
+    type: relates_to
+    props:
+      role: "named in the glossary entry"
+  - from: bss:term/budget-planning-advice
+    to: bss:capability/budget-planning-advice
+    type: relates_to
+    props:
+      role: "named in the glossary entry"
+  - from: bss:term/preliminary-screening
+    to: bss:capability/preliminary-candidate-screening
+    type: relates_to
+    props:
+      role: "named in the glossary entry"
+  - from: bss:term/non-hire-record
+    to: bss:capability/non-hire-record-disposal
+    type: relates_to
+    props:
+      role: "named in the glossary entry"
+  - from: bss:capability/budget-planning-advice
+    to: bss:contract/budget-planning-advice
+    type: documented_by
+  - from: bss:capability/hiring-and-interviewing-training
+    to: bss:contract/hiring-and-interviewing-training
+    type: documented_by
+  - from: bss:capability/non-hire-record-disposal
+    to: bss:contract/non-hire-record-disposal
+    type: documented_by
+  - from: bss:capability/preliminary-candidate-screening
+    to: bss:contract/preliminary-candidate-screening
+    type: documented_by
+  - from: bss:capability/recruiting-partner-engagement-support
+    to: bss:contract/recruiting-partner-engagement-support
+    type: documented_by
+  - from: bss:capability/recruiting-partner-search
+    to: bss:contract/recruiting-partner-search
+    type: documented_by
+  - from: bss:capability/role-and-pay-framework-alignment
+    to: bss:contract/role-and-pay-framework-alignment
+    type: documented_by
+  - from: bss:capability/budget-planning-advice
+    to: pt:capability/operating-budget-planning
+    type: requires
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/specifications/budget-planning-advice.feature (Background); ontologies/product-team/knowledge-catalog/capabilities/operating-budget-planning.md (Ends when)"
+      note: "The draft operating budget with the planned hire in it is produced there. Note it has started, not finished; it ends after the advice comes back, so the two interleave within stage 2."
+  - from: bss:capability/budget-planning-advice
+    to: pt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "budget-planning-advice.feature (Background); ontologies/product-team/domain-models/journey-map.md (member-hiring trigger, stage 1)"
+      note: "The need for a new member is identified by consensus at stage 1; the specification's Background depends on it."
+  - from: bss:capability/budget-planning-advice
+    to: mgmt:capability/hiring-procedures
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (member-hiring, stages 2-3); capability entry open question 2"
+      note: "Stage 2 before stage 3. Not requires, because no source makes the advice mandatory before a vacancy opens."
+  - from: bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
+    to: bss:term/advice-as-opposed-to-approval
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
+    to: bss:term/budget-planning-advice
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
+    to: bss:term/product-results
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
+    to: pt:term/operating-budget
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
+    to: pt:term/consensus
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:capability/role-and-pay-framework-alignment
+    to: mgmt:capability/role-and-pay-frameworks
+    type: requires
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/specifications/role-and-pay-framework-alignment.feature (first scenario)"
+      note: "There is nothing to align to until the frameworks are published."
+  - from: bss:capability/hiring-and-interviewing-training
+    to: mgmt:capability/role-and-pay-frameworks
+    type: requires
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/specifications/hiring-and-interviewing-training.feature (third scenario)"
+      note: "Materials can match the frameworks only once they are published."
+  - from: bss:capability/role-and-pay-framework-alignment
+    to: bss:capability/hiring-and-interviewing-training
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (stages 3, 5); training capability entry, Exceptions"
+      note: "Stage 3 before stage 5; alignment corrects the materials where they differ."
+  - from: bss:capability/preliminary-candidate-screening
+    to: pt:capability/member-selection-and-hiring
+    type: precedes
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/capabilities/member-selection-and-hiring.md (Starts when); bss:catalog/policy/screening-is-advisory"
+      note: "Stage 4 before stage 5; selection starts \"with or without\" screening, so not requires."
+  - from: bss:capability/preliminary-candidate-screening
+    to: bss:capability/recruiting-partner-search
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (stage 4); screening specification"
+      note: "Both at stage 4; screening can run on direct applications alone and the search needs no screening result."
+  - from: bss:capability/recruiting-partner-search
+    to: bss:capability/recruiting-partner-engagement-support
+    type: precedes
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/capabilities/recruiting-partner-search.md (Ends when)"
+      note: "Search ends with the team's choice; engagement starts from a chosen partner. No source says a team cannot choose without a search."
+  - from: bss:capability/hiring-and-interviewing-training
+    to: pt:capability/member-selection-and-hiring
+    type: precedes
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/capabilities/hiring-and-interviewing-training.md (open questions 1, 2)"
+      note: "The trainer equips the team before it interviews; training is offered, not a condition."
+  - from: bss:capability/non-hire-record-disposal
+    to: bss:capability/preliminary-candidate-screening
+    type: requires
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/specifications/non-hire-record-disposal.feature (Given \"Candidate screening support holds records\")"
+      note: "Candidate screening support holds non-hire records only because screening ran."
+  - from: bss:contract/candidate-screening-support-to-membership-hiring-screened-candidates
+    to: bss:term/screened-candidates
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/candidate-screening-support-to-membership-hiring-screened-candidates
+    to: bss:term/preliminary-screening
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/candidate-screening-support-to-membership-hiring-screened-candidates
+    to: pt:term/candidate-person
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/candidate-screening-support-to-membership-hiring-screened-candidates
+    to: pt:term/selection-of-a-member
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/candidate-screening-support-to-membership-hiring-screened-candidates
+    to: bss:term/candidate-shortlist
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/candidate-screening-support-to-membership-hiring-screened-candidates
+    to: bss:term/non-hire-record
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/people-practice-training-materials-to-membership-hiring-training
+    to: bss:term/people-practice-materials
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/people-practice-training-materials-to-membership-hiring-training
+    to: mgmt:term/role-and-pay-frameworks
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/people-practice-training-materials-to-membership-hiring-training
+    to: mgmt:term/published-role
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/people-practice-training-materials-to-membership-hiring-training
+    to: mgmt:term/vacancy
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/people-practice-training-materials-to-membership-hiring-training
+    to: pt:term/selection-of-a-member
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/people-practice-training-materials-to-membership-hiring-training
+    to: pt:term/consensus
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:capability/hiring-and-interviewing-training
+    to: mgmt:capability/hiring-procedures
+    type: requires
+    props:
+      basis: "mgmt:catalog/specification/hiring-procedures (\"Business Support equips teams from the current procedures\")"
+      note: "Training teams receive matches the published procedures."
+  - from: bss:subdomain/people-practice-training-materials
+    to: mgmt:contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks
+    type: documented_by
+  - from: bss:subdomain/candidate-screening-support
+    to: bss:contract/candidate-screening-support-to-membership-hiring-screened-candidates
+    type: documented_by
+  - from: bss:subdomain/people-practice-training-materials
+    to: bss:contract/people-practice-training-materials-to-membership-hiring-training
+    type: documented_by
+  - from: bss:subdomain/pricing-budgeting-expense-advisory
+    to: bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
+    type: documented_by

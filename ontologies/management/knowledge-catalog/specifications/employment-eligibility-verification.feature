@@ -4,7 +4,7 @@
 # capability: mgmt:capability/employment-eligibility-verification
 # sources: ontologies/management/domain-models/domain-map.md (Decisions from review, "Does new-hire
 #          intake approve the hire a team has selected?"),
-#          ontologies/management/domain-models/journey-map.md (mgmt:journey/new-hire-employment, stage 4)
+#          ontologies/management/domain-models/journey-map.md (mgmt:journey/new-hire-employment, stage 5)
 # rules: mgmt:catalog/policy/hire-approval-on-published-conditions
 # Not covered, because undecided or without evidence: what the law requires (US federal and state
 # first, then Canada); how, when and by whom the verification is done; a verification that cannot be

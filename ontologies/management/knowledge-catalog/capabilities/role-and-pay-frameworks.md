@@ -66,6 +66,10 @@ Every role has a known base pay rate, published on the company intranet, that te
 
 [`../specifications/role-and-pay-frameworks.feature`](../specifications/role-and-pay-frameworks.feature)
 
+## Contract
+
+[`../contracts/role-and-pay-frameworks.md`](../contracts/role-and-pay-frameworks.md) (draft)
+
 ## Open questions
 
 1. Whether there are pay adjustment bands for employees in high-wage areas of the US (Management domain map, open question 4).

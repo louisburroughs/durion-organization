@@ -138,6 +138,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft and maintain the procedures; a role holder must approve them because every team is bound by them."
+    sources: ["mgmt:catalog/capability/hiring-procedures", "mgmt:catalog/contract/hiring-procedures"]
   - id: mgmt:capability/role-and-pay-frameworks
     type: Capability
     label: "Role and pay frameworks"
@@ -148,6 +149,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can benchmark market pay and draft the rates; setting published pay is an accountable decision a role holder approves."
+    sources: ["mgmt:catalog/capability/role-and-pay-frameworks", "mgmt:catalog/contract/role-and-pay-frameworks"]
   - id: mgmt:capability/new-hire-intake
     type: Capability
     label: "New-hire intake"
@@ -159,6 +161,19 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Intake steps are mostly programmable; a person approves each hire, and identity or eligibility checks may be required by law (jurisdiction to check)."
+    sources: ["mgmt:catalog/capability/new-hire-intake", "mgmt:catalog/contract/new-hire-intake"]
+  - id: mgmt:capability/offer-of-employment
+    type: Capability
+    label: "Offer of employment"
+    description: "Making the corporation's offer of employment to the person a team has selected, carrying the published role, its base pay and the published conditions of employment, and recording whether the person accepts. It does not reopen the team's choice, approve the hire or replace the employment agreement."
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "The offer is assembled from the published role, rate and conditions, which is programmable; a role holder approves it before it is made because it commits the corporation as employer."
+    sources: ["mgmt:catalog/capability/offer-of-employment", "mgmt:catalog/contract/offer-of-employment"]
   - id: mgmt:capability/conditions-of-employment-publication
     type: Capability
     label: "Conditions of employment publication"
@@ -169,6 +184,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft each condition from its source and keep the published list current; a role holder approves every condition because a hire can be declined on it."
+    sources: ["mgmt:catalog/capability/conditions-of-employment-publication", "mgmt:catalog/contract/conditions-of-employment-publication"]
   - id: mgmt:capability/employment-eligibility-verification
     type: Capability
     label: "Employment eligibility verification"
@@ -180,6 +196,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "The steps and the record can be programmed, but whether a person must examine the evidence is set by law that is not yet in the RAG (US federal and state first, then Canada), so a role holder does the verification until that is known."
+    sources: ["mgmt:catalog/capability/employment-eligibility-verification", "mgmt:catalog/contract/employment-eligibility-verification"]
   - id: mgmt:capability/pre-employment-background-check
     type: Capability
     label: "Pre-employment background check"
@@ -190,6 +207,7 @@ nodes:
       mode: ai-led-human-approved
       provider: third-party
       mode_reason: "An outside screening provider carries out the check; Durion's part is to order it, read the result against the published condition and have a role holder confirm whether the condition is met."
+    sources: ["mgmt:catalog/capability/pre-employment-background-check", "mgmt:catalog/contract/pre-employment-background-check"]
   - id: mgmt:capability/technical-team-placement
     type: Capability
     label: "Technical Team placement"
@@ -435,6 +453,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "Agreements can be generated from approved templates; a person approves and signs for the corporation, which may be required by law (jurisdiction to check)."
+    sources: ["mgmt:catalog/capability/employment-agreements", "mgmt:catalog/contract/employment-agreements"]
   - id: mgmt:capability/termination-decision
     type: Capability
     label: "Termination decision"
@@ -3289,6 +3308,9 @@ nodes:
       stages:
         - name: "Receipt of the selected hire from the team"
           roles: ["mgmt:role/people-and-pay-framework-steward", "pt:role/membership-coordinator", "bss:role/bss-membership-coordinator", "tech:role/membership-coordinator", "mgmt:role/management-membership-steward"]
+        - name: "Offer of employment on the team's selection, and its acceptance"
+          roles: ["mgmt:role/people-and-pay-framework-steward", "mgmt:role/employment-and-separation-officer"]
+          gap: "To be decided: whether the offer comes before the checks and approval (as a conditional offer) or after them; its place here does not fix the order. Which role may make an offer that binds the corporation is not decided (the signing-authority list sits with Governance). Whether an accepted conditional offer is in law an agreement depends on the US state or Canadian province and is not in the RAG."
         - name: "Checks and approval against the published conditions of employment"
           roles: ["mgmt:role/employment-and-separation-officer", "mgmt:role/people-and-pay-framework-steward"]
           gap: "The conditions of employment are not yet defined, and the law behind each check is not in the RAG (US federal and the states involved first, then Canada)."
@@ -6210,6 +6232,315 @@ nodes:
           roles: ["mgmt:role/corporate-secretary"]
         - name: "Notice of the change to investors and the teams"
           roles: ["mgmt:role/investor-relations-officer", "mgmt:role/brand-communications-steward"]
+  - id: mgmt:policy/hire-approval-on-published-conditions
+    type: Rule
+    label: "Hire approval on published conditions only"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/hire-approval-on-published-conditions"]
+  - id: mgmt:policy/hiring-within-corporate-procedures
+    type: Rule
+    label: "Hiring within corporate procedures"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/hiring-within-corporate-procedures"]
+  - id: mgmt:policy/published-roles-and-base-pay
+    type: Rule
+    label: "Published roles and base pay"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/published-roles-and-base-pay"]
+  - id: mgmt:invariant/only-management-ends-employment
+    type: Rule
+    label: "Only the Management Team ends employment"
+    props:
+      status: draft
+      kind: invariant
+      rule_kind: invariant
+    sources: ["mgmt:catalog/invariant/only-management-ends-employment"]
+  - id: mgmt:specification/conditions-of-employment-publication
+    type: Document
+    label: "Conditions of employment publication (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/conditions-of-employment-publication"]
+  - id: mgmt:specification/employment-agreements
+    type: Document
+    label: "Employment agreements (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/employment-agreements"]
+  - id: mgmt:specification/employment-eligibility-verification
+    type: Document
+    label: "Employment eligibility verification (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/employment-eligibility-verification"]
+  - id: mgmt:specification/hiring-procedures
+    type: Document
+    label: "Hiring procedures (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/hiring-procedures"]
+  - id: mgmt:specification/new-hire-intake
+    type: Document
+    label: "New-hire intake (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/new-hire-intake"]
+  - id: mgmt:specification/pre-employment-background-check
+    type: Document
+    label: "Pre-employment background check (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/pre-employment-background-check"]
+  - id: mgmt:specification/role-and-pay-frameworks
+    type: Document
+    label: "Role and pay frameworks (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/role-and-pay-frameworks"]
+  - id: mgmt:term/product-portfolio-management
+    type: Concept
+    label: "Product portfolio management"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/portfolio
+    type: Concept
+    label: "Portfolio"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/published-role
+    type: Concept
+    label: "Published role"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/base-pay
+    type: Concept
+    label: "Base pay"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/published-pay-rate
+    type: Concept
+    label: "Published pay rate"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/pay-benchmark
+    type: Concept
+    label: "Pay benchmark"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/role-and-pay-frameworks
+    type: Concept
+    label: "Role and pay frameworks"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/hiring-procedures
+    type: Concept
+    label: "Hiring procedures"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/corporate-personnel-and-budget-procedures
+    type: Concept
+    label: "Corporate personnel and budget procedures"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/vacancy
+    type: Concept
+    label: "Vacancy"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/selected-hire
+    type: Concept
+    label: "Selected hire"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/published-conditions-of-employment
+    type: Concept
+    label: "Published conditions of employment"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/hire-approval
+    type: Concept
+    label: "Hire approval"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/employment-eligibility-verification
+    type: Concept
+    label: "Employment eligibility verification"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/background-check
+    type: Concept
+    label: "Background check"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/new-hire-handover
+    type: Concept
+    label: "New-hire handover"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/employment-agreement
+    type: Concept
+    label: "Employment agreement"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/delegated-limits
+    type: Concept
+    label: "Delegated limits"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:contract/conditions-of-employment-publication
+    type: Document
+    label: "Conditions of employment publication: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/conditions-of-employment-publication"]
+  - id: mgmt:contract/employment-agreements
+    type: Document
+    label: "Employment agreements: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/employment-agreements"]
+  - id: mgmt:contract/employment-eligibility-verification
+    type: Document
+    label: "Employment eligibility verification: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/employment-eligibility-verification"]
+  - id: mgmt:contract/enterprise-risk-to-talent-acquisition-conditions-required
+    type: Document
+    label: "Conditions insurers and the risk position require: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/enterprise-risk-to-talent-acquisition-conditions-required"]
+  - id: mgmt:contract/hiring-procedures
+    type: Document
+    label: "Hiring procedures: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/hiring-procedures"]
+  - id: mgmt:contract/new-hire-intake
+    type: Document
+    label: "New-hire intake: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/new-hire-intake"]
+  - id: mgmt:contract/pre-employment-background-check
+    type: Document
+    label: "Pre-employment background check: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/pre-employment-background-check"]
+  - id: mgmt:contract/role-and-pay-frameworks
+    type: Document
+    label: "Role and pay frameworks: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/role-and-pay-frameworks"]
+  - id: mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
+    type: Document
+    label: "Talent acquisition to Membership & hiring, hiring procedures and hires: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/talent-acquisition-to-membership-hiring-procedures-and-hires"]
+  - id: mgmt:contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks
+    type: Document
+    label: "Talent acquisition to People-practice training & materials, role and pay frameworks: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks"]
+  - id: mgmt:specification/offer-of-employment
+    type: Document
+    label: "Offer of employment (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/offer-of-employment"]
+  - id: mgmt:term/offer-of-employment
+    type: Concept
+    label: "Offer of employment"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:contract/offer-of-employment
+    type: Document
+    label: "Offer of employment: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/offer-of-employment"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -13219,67 +13550,67 @@ edges:
     to: mgmt:capability/employment-agreements
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/employee-record-keeping
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/payroll-processing
     type: uses
     props:
-      stage: 6
+      stage: 7
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/payroll-tax-withholding
     type: uses
     props:
-      stage: 6
+      stage: 7
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/benefits-administration
     type: uses
     props:
-      stage: 6
+      stage: 7
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/joiner-and-leaver-setup
     type: uses
     props:
-      stage: 7
+      stage: 8
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/device-provisioning-and-lifecycle
     type: uses
     props:
-      stage: 7
+      stage: 8
   - from: mgmt:journey/new-hire-employment
     to: bss:capability/access-provisioning
     type: uses
     props:
-      stage: 7
+      stage: 8
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/new-hire-intake
     type: uses
     props:
-      stage: 8
+      stage: 9
   - from: mgmt:journey/new-hire-employment
     to: pt:capability/new-member-onboarding
     type: uses
     props:
-      stage: 8
+      stage: 9
   - from: mgmt:journey/new-hire-employment
     to: bss:capability/new-member-onboarding
     type: uses
     props:
-      stage: 8
+      stage: 9
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/new-member-onboarding
     type: uses
     props:
-      stage: 8
+      stage: 9
   - from: mgmt:journey/new-hire-employment
     to: tech:capability/new-hire-onboarding
     type: uses
     props:
-      stage: 8
+      stage: 9
   - from: mgmt:journey/new-hire-employment
     to: mgmt:domain/human-resources
     type: relates_to
@@ -20447,19 +20778,465 @@ edges:
     to: mgmt:capability/conditions-of-employment-publication
     type: uses
     props:
-      stage: 2
+      stage: 3
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/employment-eligibility-verification
     type: uses
     props:
-      stage: 4
+      stage: 5
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/pre-employment-background-check
     type: uses
     props:
-      stage: 2
+      stage: 3
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/new-hire-intake
     type: uses
     props:
+      stage: 3
+  - from: mgmt:capability/new-hire-intake
+    to: mgmt:policy/hire-approval-on-published-conditions
+    type: governed_by
+  - from: mgmt:subdomain/talent-acquisition
+    to: mgmt:policy/hire-approval-on-published-conditions
+    type: governed_by
+  - from: mgmt:capability/hiring-procedures
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: mgmt:capability/new-hire-intake
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: mgmt:subdomain/talent-acquisition
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: mgmt:capability/role-and-pay-frameworks
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:subdomain/talent-acquisition
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:subdomain/talent-retention
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:subdomain/employment-separation
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/employment-agreements
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/conditions-of-employment-publication
+    to: mgmt:policy/hire-approval-on-published-conditions
+    type: governed_by
+  - from: mgmt:capability/conditions-of-employment-publication
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: mgmt:capability/conditions-of-employment-publication
+    to: mgmt:specification/conditions-of-employment-publication
+    type: documented_by
+  - from: mgmt:capability/employment-agreements
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/employment-agreements
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: mgmt:capability/employment-agreements
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: mgmt:capability/employment-agreements
+    to: mgmt:specification/employment-agreements
+    type: documented_by
+  - from: mgmt:capability/employment-eligibility-verification
+    to: mgmt:policy/hire-approval-on-published-conditions
+    type: governed_by
+  - from: mgmt:capability/employment-eligibility-verification
+    to: mgmt:specification/employment-eligibility-verification
+    type: documented_by
+  - from: mgmt:capability/hiring-procedures
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/hiring-procedures
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: mgmt:capability/hiring-procedures
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/hiring-procedures
+    to: bss:policy/screening-is-advisory
+    type: governed_by
+  - from: mgmt:capability/hiring-procedures
+    to: mgmt:specification/hiring-procedures
+    type: documented_by
+  - from: mgmt:capability/new-hire-intake
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/new-hire-intake
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/new-hire-intake
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: mgmt:capability/new-hire-intake
+    to: bss:policy/screening-is-advisory
+    type: governed_by
+  - from: mgmt:capability/new-hire-intake
+    to: mgmt:specification/new-hire-intake
+    type: documented_by
+  - from: mgmt:capability/pre-employment-background-check
+    to: mgmt:policy/hire-approval-on-published-conditions
+    type: governed_by
+  - from: mgmt:capability/pre-employment-background-check
+    to: mgmt:specification/pre-employment-background-check
+    type: documented_by
+  - from: mgmt:capability/role-and-pay-frameworks
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: mgmt:capability/role-and-pay-frameworks
+    to: mgmt:specification/role-and-pay-frameworks
+    type: documented_by
+  - from: mgmt:term/published-role
+    to: mgmt:policy/published-roles-and-base-pay
+    type: relates_to
+    props:
+      role: "named in the glossary entry"
+  - from: mgmt:term/role-and-pay-frameworks
+    to: mgmt:capability/role-and-pay-frameworks
+    type: relates_to
+    props:
+      role: "named in the glossary entry"
+  - from: mgmt:term/hiring-procedures
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: relates_to
+    props:
+      role: "named in the glossary entry"
+  - from: mgmt:term/vacancy
+    to: pt:journey/member-hiring
+    type: relates_to
+    props:
+      role: "named in the glossary entry"
+  - from: mgmt:term/selected-hire
+    to: mgmt:capability/new-hire-intake
+    type: relates_to
+    props:
+      role: "named in the glossary entry"
+  - from: mgmt:term/published-conditions-of-employment
+    to: mgmt:capability/conditions-of-employment-publication
+    type: relates_to
+    props:
+      role: "named in the glossary entry"
+  - from: mgmt:term/published-conditions-of-employment
+    to: mgmt:policy/hire-approval-on-published-conditions
+    type: relates_to
+    props:
+      role: "named in the glossary entry"
+  - from: mgmt:term/employment-eligibility-verification
+    to: mgmt:capability/employment-eligibility-verification
+    type: relates_to
+    props:
+      role: "named in the glossary entry"
+  - from: mgmt:term/background-check
+    to: mgmt:capability/pre-employment-background-check
+    type: relates_to
+    props:
+      role: "named in the glossary entry"
+  - from: mgmt:term/employment-agreement
+    to: mgmt:capability/employment-agreements
+    type: relates_to
+    props:
+      role: "named in the glossary entry"
+  - from: mgmt:capability/conditions-of-employment-publication
+    to: mgmt:contract/conditions-of-employment-publication
+    type: documented_by
+  - from: mgmt:capability/employment-agreements
+    to: mgmt:contract/employment-agreements
+    type: documented_by
+  - from: mgmt:capability/employment-eligibility-verification
+    to: mgmt:contract/employment-eligibility-verification
+    type: documented_by
+  - from: mgmt:capability/hiring-procedures
+    to: mgmt:contract/hiring-procedures
+    type: documented_by
+  - from: mgmt:capability/new-hire-intake
+    to: mgmt:contract/new-hire-intake
+    type: documented_by
+  - from: mgmt:capability/pre-employment-background-check
+    to: mgmt:contract/pre-employment-background-check
+    type: documented_by
+  - from: mgmt:capability/role-and-pay-frameworks
+    to: mgmt:contract/role-and-pay-frameworks
+    type: documented_by
+  - from: mgmt:capability/hiring-procedures
+    to: bss:capability/preliminary-candidate-screening
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (stages 3, 4)"
+      note: "The vacancy is opened at stage 3; screening is for an open role at stage 4."
+  - from: mgmt:capability/new-hire-intake
+    to: bss:capability/non-hire-record-disposal
+    type: precedes
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/capabilities/non-hire-record-disposal.md (Starts when)"
+      note: "Disposal starts after the selected hire is handed over for employment."
+  - from: mgmt:capability/hiring-procedures
+    to: mgmt:capability/role-and-pay-frameworks
+    type: parallel_with
+    props:
+      basis: "pt:journey/member-hiring stage 3"
+      note: "Both are published for stage 3; neither is produced from the other."
+  - from: mgmt:capability/new-hire-intake
+    to: mgmt:capability/role-and-pay-frameworks
+    type: requires
+    props:
+      basis: "mgmt:catalog/specification/new-hire-intake (\"The new employee's role and base pay are the published ones\")"
+      note: "The employee holds the published role at its published rate."
+  - from: mgmt:capability/employment-agreements
+    to: mgmt:capability/role-and-pay-frameworks
+    type: requires
+    props:
+      basis: "mgmt:catalog/specification/employment-agreements (first scenario)"
+      note: "The agreement carries the published role and rate."
+  - from: mgmt:capability/new-hire-intake
+    to: pt:capability/member-selection-and-hiring
+    type: requires
+    props:
+      basis: "mgmt:catalog/capability/new-hire-intake (\"Starts when\"); pt:journey/member-hiring stages 5 and 6"
+      note: "Intake starts only when a team passes on the person it has selected."
+  - from: mgmt:capability/new-hire-intake
+    to: mgmt:capability/conditions-of-employment-publication
+    type: requires
+    props:
+      basis: "mgmt:catalog/policy/hire-approval-on-published-conditions"
+      note: "The approval tests the hire against published conditions only."
+  - from: mgmt:capability/pre-employment-background-check
+    to: mgmt:capability/conditions-of-employment-publication
+    type: requires
+    props:
+      basis: "mgmt:catalog/capability/pre-employment-background-check (\"Starts when\")"
+      note: "The check starts only where a published condition calls for one."
+  - from: mgmt:capability/employment-eligibility-verification
+    to: mgmt:capability/conditions-of-employment-publication
+    type: requires
+    props:
+      basis: "mgmt:catalog/capability/employment-eligibility-verification (\"Starts when\")"
+      note: "The verification starts only where a published condition calls for it."
+  - from: mgmt:capability/new-hire-intake
+    to: mgmt:capability/pre-employment-background-check
+    type: triggers
+    props:
+      basis: "mgmt:journey/new-hire-employment stages 1 and 2"
+      note: "Receipt of the selected hire starts the check where a published condition calls for one; the approval inside intake then waits for the outcome."
+  - from: mgmt:capability/employment-agreements
+    to: mgmt:capability/new-hire-intake
+    type: requires
+    props:
+      basis: "Decisions from review, 4 December 2026 (order of checks); mgmt:catalog/specification/employment-agreements"
+      note: "An agreement is prepared only for a hire approved at intake."
+  - from: mgmt:capability/pre-employment-background-check
+    to: mgmt:capability/employment-agreements
+    type: precedes
+    props:
+      basis: "Decisions from review, 4 December 2026; mgmt:journey/new-hire-employment stages 2 and 3"
+      note: "The check and the approval come before the agreement."
+  - from: mgmt:capability/employment-agreements
+    to: mgmt:capability/employment-eligibility-verification
+    type: precedes
+    props:
+      basis: "mgmt:journey/new-hire-employment stages 3 and 4"
+      note: "Agreement is stage 3 and verification stage 4; no source says the verification needs the signed agreement (the decision says \"after the offer is accepted\")."
+  - from: mgmt:capability/employment-eligibility-verification
+    to: mgmt:capability/new-hire-intake
+    type: requires
+    props:
+      basis: "mgmt:catalog/specification/employment-eligibility-verification (\"Eligibility is verified after the offer is accepted\")"
+      note: "It tests the condition attached to an approval given at intake."
+  - from: mgmt:capability/pre-employment-background-check
+    to: mgmt:capability/employment-eligibility-verification
+    type: parallel_with
+    props:
+      basis: "the two capability entries (\"Ends when: intake has been told whether the condition is met\")"
+      note: "Neither uses the other's outcome; each reports only to intake. (In time the background check comes first, by decision.)"
+  - from: mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
+    to: mgmt:term/hiring-procedures
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
+    to: mgmt:term/published-conditions-of-employment
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
+    to: mgmt:term/published-role
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
+    to: mgmt:term/base-pay
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
+    to: mgmt:term/published-pay-rate
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
+    to: mgmt:term/selected-hire
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
+    to: mgmt:term/hire-approval
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
+    to: mgmt:term/vacancy
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
+    to: pt:term/selection-of-a-member
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks
+    to: mgmt:term/role-and-pay-frameworks
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks
+    to: mgmt:term/published-role
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks
+    to: mgmt:term/base-pay
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks
+    to: mgmt:term/published-pay-rate
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks
+    to: mgmt:term/pay-benchmark
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks
+    to: bss:term/people-practice-materials
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/enterprise-risk-to-talent-acquisition-conditions-required
+    to: mgmt:term/published-conditions-of-employment
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/enterprise-risk-to-talent-acquisition-conditions-required
+    to: mgmt:term/hire-approval
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:subdomain/enterprise-risk
+    to: mgmt:contract/enterprise-risk-to-talent-acquisition-conditions-required
+    type: documented_by
+  - from: mgmt:subdomain/talent-acquisition
+    to: mgmt:contract/enterprise-risk-to-talent-acquisition-conditions-required
+    type: documented_by
+  - from: mgmt:subdomain/talent-acquisition
+    to: mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
+    type: documented_by
+  - from: mgmt:subdomain/talent-acquisition
+    to: mgmt:contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks
+    type: documented_by
+  - from: mgmt:capability/offer-of-employment
+    to: mgmt:subdomain/talent-acquisition
+    type: part_of
+  - from: mgmt:capability/offer-of-employment
+    to: mgmt:role/people-and-pay-framework-steward
+    type: owned_by
+  - from: mgmt:capability/offer-of-employment
+    to: mgmt:subdomain/employment-separation
+    type: relates_to
+    props:
+      role: "Receives the fact that the offer is accepted (start of eligibility verification) and prepares the agreement that follows"
+  - from: mgmt:capability/offer-of-employment
+    to: pt:subdomain/membership-hiring
+    type: relates_to
+    props:
+      role: "Source of the selection the offer is made on"
+  - from: mgmt:role/employment-and-separation-officer
+    to: mgmt:capability/offer-of-employment
+    type: relates_to
+    props:
+      role: "The offer's terms are the ones the employment agreement will carry"
+  - from: mgmt:journey/new-hire-employment
+    to: mgmt:capability/offer-of-employment
+    type: uses
+    props:
       stage: 2
+  - from: mgmt:journey/new-hire-employment
+    to: mgmt:capability/role-and-pay-frameworks
+    type: uses
+    props:
+      stage: 2
+  - from: mgmt:journey/new-hire-employment
+    to: mgmt:capability/conditions-of-employment-publication
+    type: uses
+    props:
+      stage: 2
+  - from: mgmt:capability/offer-of-employment
+    to: mgmt:policy/hire-approval-on-published-conditions
+    type: governed_by
+  - from: mgmt:capability/offer-of-employment
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/offer-of-employment
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: mgmt:capability/offer-of-employment
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: mgmt:capability/offer-of-employment
+    to: mgmt:specification/offer-of-employment
+    type: documented_by
+  - from: mgmt:term/offer-of-employment
+    to: mgmt:capability/offer-of-employment
+    type: relates_to
+    props:
+      role: "named in the glossary entry"
+  - from: mgmt:capability/offer-of-employment
+    to: mgmt:contract/offer-of-employment
+    type: documented_by
+  - from: mgmt:capability/new-hire-intake
+    to: mgmt:capability/offer-of-employment
+    type: triggers
+    props:
+      basis: "decision (who makes the offer) for the dependency; proposal for the capability split"
+      note: "Receipt of the selected hire starts the offer, which the Management Team makes on the team's selection"
+  - from: mgmt:capability/offer-of-employment
+    to: mgmt:capability/role-and-pay-frameworks
+    type: requires
+    props:
+      basis: "decision (who makes the offer)"
+      note: "The offer carries the published role and its base pay"
+  - from: mgmt:capability/offer-of-employment
+    to: mgmt:capability/conditions-of-employment-publication
+    type: requires
+    props:
+      basis: "decision (who makes the offer)"
+      note: "The offer carries the published conditions of employment"
+  - from: mgmt:capability/employment-eligibility-verification
+    to: mgmt:capability/offer-of-employment
+    type: requires
+    props:
+      basis: "decision (eligibility timing)"
+      note: "Eligibility is verified only after the offer is accepted"
+  - from: mgmt:capability/offer-of-employment
+    to: mgmt:capability/employment-agreements
+    type: precedes
+    props:
+      basis: "proposal (holds in both the proposed order and the alternative)"
+      note: "The offer is made before the agreement in either order considered; the agreement still requires the approval at intake"

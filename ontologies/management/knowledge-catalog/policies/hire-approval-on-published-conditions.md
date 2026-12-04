@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 supersedes:
-graph_nodes: [mgmt:capability/new-hire-intake, mgmt:subdomain/talent-acquisition]
+graph_nodes: [mgmt:capability/new-hire-intake, mgmt:capability/offer-of-employment, mgmt:subdomain/talent-acquisition]
 rule_kind: application-policy
 sources:
   - ontologies/management/domain-models/domain-map.md
@@ -23,10 +23,13 @@ Draft. Not agreed until the steward approves it.
 4. The background check and the approval come before the employment agreement: an agreement is prepared and signed only for an approved hire.
 5. Employment eligibility is verified after the offer is accepted, and before or at the start of work. The hire is approved on condition that eligibility is verified.
 6. Otherwise the Management Team **does not substitute its judgment for the team's**. The choice of person stays with the team ([the team selects its own members](../../../product-team/knowledge-catalog/policies/team-selects-its-own-members.md)).
+7. The offer to the selected person is made by the Management Team, in Talent acquisition, on the team's selection. The corporation is the employer; the offer carries the published role, its base pay and the published conditions of employment, and does not reopen the team's choice.
 
 ## Where it comes from
 
 Management Team domain map, Decisions from review, "Does new-hire intake approve the hire a team has selected?" "Do the checks and the approval of a hire come before or after the employment agreement?" and "When is employment eligibility verified, given that the other checks come before the employment agreement?", and the matching row in the Product Team domain map (decided 4 December 2026).
+
+Point 7 comes from the same table, "Who makes the offer to the person a team has selected: the team or the Management Team?", and the matching row in the Product Team domain map (decided 4 December 2026). That decision does not say where the offer falls in the order of checks, approval and agreement, so this policy does not either.
 
 The decision gives a background check and the right to work in the jurisdiction as examples of conditions that insurance, risk or the law are expected to require. They are examples, not the list: the conditions are still to be defined.
 
@@ -50,6 +53,7 @@ Still missing: the US states and Canadian provinces involved, so no state, provi
 ## Open questions
 
 - The list of conditions, and where each comes from (an insurer, Risk & Compliance, or a law, with the jurisdiction named: US federal and state first, then Canada).
+- Where the offer falls in the order of checks, approval and agreement. *Proposed:* after receipt of the selected hire and before the checks, as a conditional offer ([offer of employment](../capabilities/offer-of-employment.md), a candidate capability only). Whether an accepted conditional offer is in law an agreement that might have to be undone, which point 4 is meant to avoid, is not in the RAG and depends on the US state or Canadian province.
 - The checks are candidate capabilities only ([employment eligibility verification](../capabilities/employment-eligibility-verification.md), [pre-employment background check](../capabilities/pre-employment-background-check.md)).
 - Whether the conditions are known to the team before it selects (published with the hiring procedures) or only tested at intake. The context-map link carries them out to the teams with the procedures.
 - What happens to the vacancy and the team's selection when a hire is declined.

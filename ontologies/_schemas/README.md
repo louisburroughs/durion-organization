@@ -52,6 +52,17 @@ A capability is `owned_by` the one role of its team that is accountable for it, 
 
 **Journeys** are `Journey` nodes with id `<prefix>:journey/<slug>`: a sequence of stages that takes something from a trigger to an outcome, usually across subdomains and teams. A journey belongs to the team whose domain answers for its outcome; it `relates_to` that domain with `props.home: true`. `props.kind` is `lifecycle`, `cycle`, `event` or `request`; `props.trigger` and `props.outcome` are text; `props.stages` lists the ordered stages, each with a `name`, the `roles` involved (role ids from any team) and an optional `gap`. The journey `uses` each capability a stage uses (from any team), with `props.stage` giving the stage's number. `props.status` is `candidate` and `props.basis` is `proposal`.
 
+**Catalog concepts** (*Proposed* by the Technical Team, first used for the journey *Hiring a team member*; not yet approved as a standard) use the existing types. Each carries `props.status` and names its catalog entry in `sources`.
+
+| Catalog concept | Node | Id | Edges |
+| --- | --- | --- | --- |
+| Policy, invariant | `Rule`, with `props.kind` and `props.rule_kind` | `<prefix>:policy/<slug>`, `<prefix>:invariant/<slug>` | a capability or subdomain is `governed_by` it |
+| Specification | `Document`, `props.kind: specification` | `<prefix>:specification/<slug>` | its capability is `documented_by` it |
+| Contract | `Document`, `props.kind: contract`, `props.contract_kind` | `<prefix>:contract/<slug>` | its capability is `documented_by` it; for a cross-domain contract, each subdomain of this prefix's and other teams' graphs it joins is `documented_by` it |
+| Glossary term | `Concept`, `props.glossary` | `<prefix>:term/<slug>` | a contract `relates_to` it with `props.role: shared-meaning`; the term `relates_to` the capabilities and rules its glossary row names |
+
+A capability node lists its catalog entry and its contract in `sources`. Between capabilities, `requires` means a precondition of the source is true only because the target produced it (in any journey); `precedes` means the source merely comes first in a journey; `triggers` means finishing or starting the source starts the target with no separate request; `parallel_with` means neither needs the other's output. These edges carry `props.basis` and `props.note` and come from the contracts' "Related capabilities" tables.
+
 Edges may point at nodes in other teams' graphs by full id. Add a new node or edge type here, and to [`knowledge-graph.schema.json`](knowledge-graph.schema.json), before using it.
 
 Validate every graph with `python3 scripts/validate_graphs.py` (needs PyYAML).

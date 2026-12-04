@@ -69,11 +69,15 @@ Not settled; each is an open question:
 Proposed:
 
 - `pt:journey/member-hiring`, stage 6, "Hand-over of the selected hire for employment".
-- `mgmt:journey/new-hire-employment`, stage 2.
+- `mgmt:journey/new-hire-employment`, stage 3.
 
 ## Specification
 
 [`../specifications/pre-employment-background-check.feature`](../specifications/pre-employment-background-check.feature)
+
+## Contract
+
+[`../contracts/pre-employment-background-check.md`](../contracts/pre-employment-background-check.md) (draft)
 
 ## Evidence
 
@@ -90,7 +94,7 @@ Still missing: the US states and Canadian provinces involved, so no state, provi
 3. Whether an insurer requires a check, and for which roles: insurers connect to Enterprise risk; needs agreement from `mgmt-risk-compliance`.
 4. *Decided (4 December 2026):* a background check sits only here, after selection; Business Support's preliminary screening never includes it (Business Support and Management domain maps, Decisions from review). Whether screening includes a reference check is still open.
 5. Where the capability sits: Employment & separation (proposed) or Talent acquisition (beside intake).
-6. Order. *Decided (4 December 2026):* the background check and the approval come before the employment agreement; employment eligibility is verified after the offer is accepted and before or at the start of work, and the hire is approved on condition that it is verified. In `mgmt:journey/new-hire-employment` the background check and approval are stage 2, the agreement stage 3 and eligibility verification stage 4. Whether the check comes before or after the offer is still open.
+6. Order. *Decided (4 December 2026):* the background check and the approval come before the employment agreement; employment eligibility is verified after the offer is accepted and before or at the start of work, and the hire is approved on condition that it is verified. In `mgmt:journey/new-hire-employment` the background check and approval are stage 3, the agreement stage 4 and eligibility verification stage 5 (the offer is a candidate stage 2). *Decided (4 December 2026):* the Management Team, in Talent acquisition, makes the offer on the team's selection (Management domain map, Decisions from review, "Who makes the offer to the person a team has selected: the team or the Management Team?"). Whether the check comes before or after the offer is still open: that decision leaves the order to the journey. *Proposed:* the check starts after the selected person accepts a conditional offer, which would make the offer stage 2 and the check and approval stage 3 ([Offer of employment](offer-of-employment.md), "Proposed order", with the evidence that bears on it: `mgmt:rag/research-note-background-checks`, findings 2, 4, 6, 12 and 15; US federal only, no state surveyed).
 7. The screening provider: who buys it (Procurement buys for the corporation), the vendor security and privacy requirements it must meet, and the new external-party link in the context map. Needs agreement from `mgmt-shared-operations` and `bss-data-management-security`.
 8. "Personal data stays inside this domain" as written does not allow for a provider holding the result outside Human Resources; how far the statement reaches is already open (new-hire intake, open question 5).
 9. What the team is told when a hire is declined on this condition, given that the result is personal data.

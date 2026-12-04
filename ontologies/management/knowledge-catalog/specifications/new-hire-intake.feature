@@ -7,7 +7,10 @@
 #          Talent acquisition and Talent retention, new-hire handover)
 # rules: mgmt:catalog/policy/hire-approval-on-published-conditions, mgmt:catalog/policy/hiring-within-corporate-procedures, mgmt:catalog/policy/published-roles-and-base-pay
 # Not covered, because undecided: a selection that does not fit the procedures, the budget or the
-# published rate; a selected person who withdraws; eligibility and identity checks; who makes the offer.
+# published rate; a selected person who withdraws; eligibility and identity checks; where the offer falls
+# in the order of checks, approval and agreement.
+# Decided (4 December 2026): the Management Team, in Talent acquisition, makes the offer on the team's
+# selection; its scenarios are in offer-of-employment.feature (proposed capability).
 # See Open questions in capabilities/new-hire-intake.md.
 Feature: New-hire intake
 

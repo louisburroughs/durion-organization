@@ -413,7 +413,7 @@ Before writing specifications, find out what the business has to be able to do. 
 
 A candidate is not yet a catalog concept; step 15 turns agreed candidates into capability concepts.
 
-> **Reference: this repository.** The 29 domain agents proposed the first candidates in one batch; later rounds brought the total to 679. None is agreed yet.
+> **Reference: this repository.** The 29 domain agents proposed the first candidates in one batch; later rounds brought the total to 680. None is agreed yet.
 
 ### Step 12. Review the gaps
 
@@ -467,7 +467,7 @@ Knowing how each capability would be done shows how much of people's time the pr
 
 Bought software is not a provider value. Build or buy is a separate question for when applications are chosen.
 
-> **Reference: this repository.** The attributes and the primary-mode rule are decisions in the Management Team's domain map. Of 679 capabilities, 39 were proposed as human-only and 33 as third-party.
+> **Reference: this repository.** The attributes and the primary-mode rule are decisions in the Management Team's domain map. Of 680 capabilities, 39 were proposed as human-only and 33 as third-party.
 
 ---
 
@@ -596,6 +596,8 @@ OKF links are untyped, and OKF has deferred typed relationships. The knowledge g
 
 Author the graph from the catalog. Runtime artifacts that need graph-like data are generated from the graph and glossary (step 22), never kept beside them by hand.
 
+> **Reference: this repository.** For the first slice (the journey *Hiring a team member*) no type was added to the schema: policies and invariants became `Rule` nodes, specifications and contracts `Document` nodes with a `kind` property, glossary terms `Concept` nodes, and the edges were `governed_by`, `documented_by` and `relates_to`. The Technical Team's agent proposed that representation and listed the types to ask for later. The typed edges between capabilities came from the contracts of step 19, so the two steps ran together: 43 edges from 19 contracts, with two pairs where the agents disagreed kept in the review notes.
+
 > **Reference: durion.** No product graph. Two partial ones show the need: the navigation generator links domains, modules and ADRs, and the assistant's entity lexicon links entities to each other and to schemas, tools and screens. Both are evidence for nodes and edges; neither is a source of meaning.
 
 ### Step 19. Write the contracts
@@ -610,6 +612,8 @@ Author the graph from the catalog. Runtime artifacts that need graph-like data a
 4. Link each contract to its capability, specification, rules, ADRs and decisions. Its `status` and `verified` tell a consumer whether it can rely on it.
 
 Write the contract from the business side. The OpenAPI document describes the exposed interface; it does not replace the contract.
+
+> **Reference: this repository.** The Technical Team's agent proposed the method first (a contract template, an error scheme of `<prefix>.<class>.<condition>` codes in seven classes, one error file per team); then six domain agents wrote 19 capability contracts and 6 cross-domain contracts for the journey. Writing them surfaced what the earlier steps had not: hand-overs with no context-map row (the selected person's applicant record, the recruiting-partner services), context-map rows the two teams word differently, and a missing stage (nobody made the offer). That last one went to the steward, was decided the same day, and came back as a new candidate capability, a new journey stage and a nineteenth contract. Nearly half of the 56 error codes (27) are `undecided`: cases no rule covers yet.
 
 > **Reference: durion.** Per-domain contract guides with their own readiness markers (`draft`, `stable-for-ui`), cross-domain contracts still in draft, and error codes split across a shared envelope document, per-domain files and module READMEs.
 

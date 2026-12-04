@@ -1,5 +1,5 @@
 ---
-id: <prefix>:catalog/<kind>/<slug>   # kind: capability | policy | invariant | state-model | decision | glossary
+id: <prefix>:catalog/<kind>/<slug>   # kind: capability | policy | invariant | state-model | decision | glossary (contracts use contract.md, error vocabularies errors.md)
 status: draft                        # draft | proposed | accepted | retired
 steward: TBD                         # person or role who validates changes
 version: 0.1.0
