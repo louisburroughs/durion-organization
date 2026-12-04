@@ -61,8 +61,8 @@ A published constraint with help to meet it (the procedures, conditions, roles a
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Talent acquisition | Publish and revise the procedures, conditions, roles and pay; approve a hire against published conditions; decline where a published condition is not met | Choose, weigh or replace the person; decline on any other ground; test a requirement that is not published |
-| Membership & hiring (Product Team) | Select its own members by consensus within the procedures; hand over the selected hire; receive the employee | Employ the person itself or end the employment ([only the Management Team ends employment](../invariants/only-management-ends-employment.md)); hire outside the published roles and rates |
+| Talent acquisition | Publish and revise the procedures, conditions, roles and pay; make the offer of employment to the selected person, on the team's selection (decision of 4 December 2026); approve a hire against published conditions; decline where a published condition is not met | Choose, weigh or replace the person; reopen the team's choice through the offer, or offer anything but the published role, base pay and conditions; decline on any other ground; test a requirement that is not published |
+| Membership & hiring (Product Team) | Select its own members by consensus within the procedures; hand over the selected hire; receive the employee | Make the offer of employment itself (the offer comes from the corporation as employer; same decision); employ the person itself or end the employment ([only the Management Team ends employment](../invariants/only-management-ends-employment.md)); hire outside the published roles and rates |
 | Either side | | Pass the findings of a check across this link: only the approval or the decline and its condition cross |
 
 ## Shared meaning
@@ -75,6 +75,7 @@ A published constraint with help to meet it (the procedures, conditions, roles a
 | Selected hire | Management | Paired with Selection (of a member) |
 | Selection (of a member) | Product Team | Distinct from employment and from the hire approval |
 | Hire approval | Management | Never weighs the team's choice |
+| Offer of employment | Management | Made by the Management Team on the team's selection; not the selection, the approval or the agreement |
 | Vacancy | Management | A journey term; candidate only |
 
 ## Error behaviour
@@ -89,15 +90,15 @@ A published constraint with help to meet it (the procedures, conditions, roles a
 
 ## Links
 
-- Capability contracts on each side: [hiring-procedures](hiring-procedures.md), [role-and-pay-frameworks](role-and-pay-frameworks.md), [conditions-of-employment-publication](conditions-of-employment-publication.md), [new-hire-intake](new-hire-intake.md); Product Team: `pt:catalog/contract/member-selection-and-hiring` (expected id)
+- Capability contracts on each side: [hiring-procedures](hiring-procedures.md), [role-and-pay-frameworks](role-and-pay-frameworks.md), [conditions-of-employment-publication](conditions-of-employment-publication.md), [new-hire-intake](new-hire-intake.md), [offer-of-employment](offer-of-employment.md) (proposed capability); Product Team: `pt:catalog/contract/member-selection-and-hiring` (expected id)
 - Specifications: [`../specifications/hiring-procedures.feature`](../specifications/hiring-procedures.feature), [`../specifications/conditions-of-employment-publication.feature`](../specifications/conditions-of-employment-publication.feature), [`../specifications/new-hire-intake.feature`](../specifications/new-hire-intake.feature), [`../../../product-team/knowledge-catalog/specifications/member-selection-and-hiring.feature`](../../../product-team/knowledge-catalog/specifications/member-selection-and-hiring.feature)
 - Rules: [`../policies/hiring-within-corporate-procedures.md`](../policies/hiring-within-corporate-procedures.md), [`../policies/hire-approval-on-published-conditions.md`](../policies/hire-approval-on-published-conditions.md), [`../policies/published-roles-and-base-pay.md`](../policies/published-roles-and-base-pay.md)
-- Decisions: Management domain map, Decisions from review (4 December 2026): hire approval; order of checks; eligibility timing. Upstream: `mgmt:catalog/contract/enterprise-risk-to-talent-acquisition-conditions-required` (expected id)
+- Decisions: Management domain map, Decisions from review (4 December 2026): hire approval; order of checks; eligibility timing; who makes the offer. Upstream: `mgmt:catalog/contract/enterprise-risk-to-talent-acquisition-conditions-required` (expected id)
 
 ## Open questions
 
 1. The two maps word the row differently (quoted above). The Product Team's wording does not say that the hire is approved at intake against the conditions only.
 2. Neither map's row names the published roles and pay or the employee handed back. Both are supported elsewhere (domain map; intake specification), so they are listed under Exposed with that note; whether the row should name them is open.
 3. What the team is told when a hire is declined, given that a check outcome is personal data (background-check entry, open question 9). "May not pass the findings of a check" is *Proposed:* from "personal data stays inside this domain" (Management domain map).
-4. Who makes the offer to the selected person: the team or Talent acquisition (intake entry, open question 2; Product Team entry, open question 2).
+4. Who makes the offer to the selected person. *Decided (4 December 2026):* the Management Team, in Talent acquisition, on the team's selection; the offer carries the published role, its base pay and the published conditions of employment and does not reopen the team's choice (Management domain map, Decisions from review, "Who makes the offer to the person a team has selected: the team or the Management Team?"; Product Team domain map, the matching row). The offer goes to the selected person, not across this link, so it is not listed under Exposed; it shows under Permitted interactions. Still open: where the offer falls in the order of checks, approval and agreement, and what the team is told about the offer and its answer ([offer-of-employment](offer-of-employment.md), open questions). The Product Team entry (open question 2) still lists the question as open.
 5. Which facts about the selected person are handed over, and how Business Support's applicant record of that person reaches Human Resources: no context-map row carries it (intake entry, open question 4).

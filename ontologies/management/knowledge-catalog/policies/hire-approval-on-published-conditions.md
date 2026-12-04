@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 supersedes:
-graph_nodes: [mgmt:capability/new-hire-intake, mgmt:subdomain/talent-acquisition]
+graph_nodes: [mgmt:capability/new-hire-intake, mgmt:subdomain/talent-acquisition]   # mgmt:capability/offer-of-employment to be added once it is in the graph
 rule_kind: application-policy
 sources:
   - ontologies/management/domain-models/domain-map.md
