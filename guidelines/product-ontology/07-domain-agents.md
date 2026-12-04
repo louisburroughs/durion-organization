@@ -32,7 +32,7 @@ For most domains, the domain agent is the foremost expert. A human steward still
 - **Ask about placement, not policy.** While modelling, ask where something sits, which domain holds it and which capabilities it touches. Leave policy detail (thresholds, procedures, special cases) for the catalog's policies. If a question turns out to be policy-level, drop it and note it as "not asked, policy-level detail".
 - **Record each answer as it comes** ([guide 3](03-knowledge-authority.md#decisions-while-modelling-proposed)).
 
-Documents go through several rounds of review, so a first version doesn't need to be perfect. Approve what is good enough and improve it in the next round ([guide 8, step 8](08-how-to-build.md#step-8-scope-the-domain-agents)).
+Documents go through several rounds of review, so a first version doesn't need to be perfect. Approve what is good enough and improve it in the next round ([guide 8, step 9](08-how-to-build.md#step-9-scope-the-domain-agents)).
 
 ## Proposing in batches
 

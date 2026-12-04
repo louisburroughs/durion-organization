@@ -41,7 +41,7 @@ Words like *must* and *should* are used in their ordinary sense: *must* for esta
 | [5. Contracts and MCP tools](05-contracts-and-tools.md) | Capability and cross-domain contracts, API documentation, `permissions.yaml`, and keeping the MCP catalog in sync |
 | [6. Quality and safeguards](06-quality.md) | Provenance, coverage, freshness, consistency and the checks to run |
 | [7. Domain agents](07-domain-agents.md) | One agent per domain, who may invent, cross-referencing agents on shared topics, research sources and jurisdiction |
-| [8. How to build a product ontology](08-how-to-build.md) | A step-by-step guide, from naming the ontology to change control, writing it as an Open Knowledge Format (OKF) v0.3 bundle |
+| [8. How to build a product ontology](08-how-to-build.md) | A step-by-step guide, from drawing the organization and what it produces to change control, writing it as an Open Knowledge Format (OKF) v0.3 bundle |
 | [9. Capabilities, roles and journeys](09-capabilities-and-roles.md) | Where a responsibility sits versus who carries it: candidate capabilities, roles, accountable and contributing roles; journeys from trigger to outcome and the steps to build them; and the generated capability, role and journey maps |
 | [Appendix: durion reference map](appendix-durion-reference-map.md) | What reverse engineering the Positivity workspace found: where its artifacts would go, what to keep and what to avoid |
 
