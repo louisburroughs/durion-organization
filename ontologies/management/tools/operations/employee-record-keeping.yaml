@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/employee-record-keeping"
 mode: "deterministic"
 provider: "in-house"
 
-realization: not_decided
-realization_note: "Covers the opening of the record for a new employee only; the other journeys that use the capability are not designed."
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: human-resources information system (core employee record)."
 
 operations:
   - id: "mgmt:operation/employee-record-keeping/record-new-employee"

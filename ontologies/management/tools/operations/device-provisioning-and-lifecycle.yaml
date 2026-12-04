@@ -12,8 +12,8 @@ contract: "mgmt:catalog/contract/device-provisioning-and-lifecycle"
 mode: "deterministic"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: device management with a hardware asset inventory."
 
 operations:
   - id: "mgmt:operation/device-provisioning-and-lifecycle/issue-device"

@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/payroll-tax-withholding"
 mode: "deterministic"
 provider: "in-house"
 
-realization: not_decided
-realization_note: "Covers the set-up of a new employee's withholding only; withholding in a pay run, remitting and annual statements are not designed."
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: payroll tax withholding, as a function of the payroll product."
 
 operations:
   - id: "mgmt:operation/payroll-tax-withholding/record-withholding-set-up"

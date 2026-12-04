@@ -10,8 +10,8 @@ contract: "tech:catalog/contract/new-hire-onboarding"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided."
 
 operations:
   - id: "tech:operation/new-hire-onboarding/record-handover-received"

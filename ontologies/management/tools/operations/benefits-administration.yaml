@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/benefits-administration"
 mode: "deterministic"
 provider: "in-house"
 
-realization: not_decided
-realization_note: "Covers the enrolment of a new employee only; life-event changes, claims and programme renewal are not designed."
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: benefits administration and enrolment, as a module of or integrated with the human-resources information system, with a hand-over to the benefits providers."
 
 operations:
   - id: "mgmt:operation/benefits-administration/list-plans-on-offer"

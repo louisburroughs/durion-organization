@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/payroll-processing"
 mode: "deterministic"
 provider: "in-house"
 
-realization: not_decided
-realization_note: "Covers the set-up of a new employee on payroll only; the pay run, its approval and the posting to the books are not designed."
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: payroll, as a module of or integrated with the human-resources information system."
 
 operations:
   - id: "mgmt:operation/payroll-processing/record-employee-on-payroll"

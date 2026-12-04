@@ -51,7 +51,10 @@ def load_notes(folder):
 
 def each(notes, key):
     for run, n in notes.items():
-        for x in n.get(key) or []:
+        items = n.get(key) or []
+        if isinstance(items, dict):  # an agent nested the list under a key of its own
+            items = next((v for v in items.values() if isinstance(v, list)), [])
+        for x in items:
             yield run, x
 
 

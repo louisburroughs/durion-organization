@@ -6810,6 +6810,38 @@ nodes:
       status: draft
       glossary: mgmt:catalog/glossary
     sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:policy/benefits-notices-to-a-new-employee
+    type: Rule
+    label: "Benefits notices and enrolment limits for a new employee (US federal; Canada federal)"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: external-constraint
+    sources: ["mgmt:catalog/policy/benefits-notices-to-a-new-employee"]
+  - id: mgmt:policy/employment-and-payroll-records-kept
+    type: Rule
+    label: "Employment and payroll records an employer must keep (US federal; Canada federal)"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: external-constraint
+    sources: ["mgmt:catalog/policy/employment-and-payroll-records-kept"]
+  - id: mgmt:policy/new-hire-reporting-to-the-state-directory
+    type: Rule
+    label: "Every new hire is reported to the State Directory of New Hires (US federal)"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: external-constraint
+    sources: ["mgmt:catalog/policy/new-hire-reporting-to-the-state-directory"]
+  - id: mgmt:policy/payroll-tax-withholding-for-a-new-employee
+    type: Rule
+    label: "Payroll tax withholding for a new employee (US federal; Canada federal)"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: external-constraint
+    sources: ["mgmt:catalog/policy/payroll-tax-withholding-for-a-new-employee"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -21750,3 +21782,24 @@ edges:
     props:
       basis: "ontologies/management/domain-models/journey-map.md, mgmt:journey/new-hire-employment stage 1; mgmt:catalog/contract/new-hire-intake precondition 1"
       note: "For a Technical Team hire, intake starts only when the team passes on the person it has selected. The other teams' hiring capabilities are alternative sources of the same precondition, so an unconditional requires may overstate it."
+  - from: mgmt:capability/benefits-administration
+    to: mgmt:policy/benefits-notices-to-a-new-employee
+    type: governed_by
+  - from: mgmt:capability/employee-record-keeping
+    to: mgmt:policy/employment-and-payroll-records-kept
+    type: governed_by
+  - from: mgmt:capability/payroll-processing
+    to: mgmt:policy/employment-and-payroll-records-kept
+    type: governed_by
+  - from: mgmt:capability/payroll-processing
+    to: mgmt:policy/new-hire-reporting-to-the-state-directory
+    type: governed_by
+  - from: mgmt:capability/employee-record-keeping
+    to: mgmt:policy/new-hire-reporting-to-the-state-directory
+    type: governed_by
+  - from: mgmt:capability/payroll-tax-withholding
+    to: mgmt:policy/payroll-tax-withholding-for-a-new-employee
+    type: governed_by
+  - from: mgmt:capability/payroll-processing
+    to: mgmt:policy/payroll-tax-withholding-for-a-new-employee
+    type: governed_by

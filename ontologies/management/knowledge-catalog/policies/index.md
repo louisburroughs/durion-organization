@@ -6,7 +6,11 @@ Rules Durion has chosen. Back to the [catalog index](../index.md).
 
 | Entry | Description | Status |
 | --- | --- | --- |
+| [Benefits notices and enrolment limits for a new employee (US federal; Canada federal)](benefits-notices-to-a-new-employee.md) | US federal law requires few benefits, but it requires one notice to every new employee and, once a plan is offered, sets notices and time limits that start at hire or enrolment. | draft |
+| [Employment and payroll records an employer must keep (US federal; Canada federal)](employment-and-payroll-records-kept.md) | Federal law fixes what an employer records about each employee and each payment, for at least how long, and that the records can be produced for inspection. | draft |
 | [Hire approval on published conditions only](hire-approval-on-published-conditions.md) | The Management Team approves each hire a team has selected before the person is employed. | draft |
 | [Hiring within corporate procedures](hiring-within-corporate-procedures.md) | Every team selects and hires its own members **within corporate personnel and budget procedures**. | draft |
+| [Every new hire is reported to the State Directory of New Hires (US federal)](new-hire-reporting-to-the-state-directory.md) | US federal law requires an employer to report each newly hired employee to the directory of new hires of the state where the employee works. | draft |
+| [Payroll tax withholding for a new employee (US federal; Canada federal)](payroll-tax-withholding-for-a-new-employee.md) | An employer must withhold payroll taxes from a new employee's pay from the first wage payment, on the certificate the employee gives or, without one, on the default the law sets. | draft |
 | [Published roles and base pay](published-roles-and-base-pay.md) | The Management Team determines the roles and their base pay and publishes them on the company intranet. | draft |
 | [Workplace technology stays within Business Support's security and access policies](workplace-technology-within-security-and-access-policies.md) | The corporation's workplace technology is run within Business Support's security and access policies, and what it needs is bought through Procurement. | draft |
