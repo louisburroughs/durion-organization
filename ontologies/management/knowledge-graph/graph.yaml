@@ -1067,8 +1067,8 @@ nodes:
       status: candidate
       basis: map
       mode: ai-led-human-approved
-      provider: in-house
-      mode_reason: "AI can find and draft obligations and controls, but each published version binds every domain and needs a role holder's approval."
+      provider: third-party
+      mode_reason: "Identifying which legal obligations bind the corporation is legal judgement from outside counsel; a role holder approves each published version."
   - id: mgmt:capability/control-testing
     type: Capability
     label: "Control testing"
@@ -1162,8 +1162,8 @@ nodes:
       status: candidate
       basis: map
       mode: ai-assisted
-      provider: in-house
-      mode_reason: "Programme design and guidance to Product Teams need judgement on how rules apply to Durion; AI helps research and draft."
+      provider: third-party
+      mode_reason: "How sanctions and export rules apply to Durion is legal judgement from outside counsel; a role holder works with it to run the programme."
   - id: mgmt:capability/sanctions-and-export-screening
     type: Capability
     label: "Sanctions and export screening"
@@ -2256,8 +2256,8 @@ nodes:
       status: candidate
       basis: map
       mode: ai-assisted
-      provider: in-house
-      mode_reason: "Whether and how hard to pursue a party is a commercial judgement; AI can assemble the facts and draft demands."
+      provider: third-party
+      mode_reason: "Assessing a claim and pursuing it is legal work by outside counsel; a role holder decides whether and how hard to pursue."
   - id: mgmt:capability/dispute-settlement-and-resolution
     type: Capability
     label: "Dispute settlement and resolution"
