@@ -16841,12 +16841,6 @@ edges:
     to: bss:contract/new-member-onboarding
     type: documented_by
   - from: bss:capability/access-provisioning
-    to: mgmt:capability/joiner-and-leaver-setup
-    type: parallel_with
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md, Employing a person a team has selected, stage 8; Management graph edge joiner-and-leaver-setup relates_to bss:subdomain/identity-access-management ('the access policy for granting and removing access')"
-      note: "Both are used at stage 8, 'Provision of devices and accounts'. No source says one starts or waits for the other; which of them creates a joiner's accounts is open."
-  - from: bss:capability/access-provisioning
     to: mgmt:capability/device-provisioning-and-lifecycle
     type: parallel_with
     props:

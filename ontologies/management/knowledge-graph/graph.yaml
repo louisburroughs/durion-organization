@@ -21803,3 +21803,9 @@ edges:
   - from: mgmt:capability/payroll-processing
     to: mgmt:policy/payroll-tax-withholding-for-a-new-employee
     type: governed_by
+  - from: mgmt:capability/joiner-and-leaver-setup
+    to: bss:capability/access-provisioning
+    type: triggers
+    props:
+      basis: "Management and Business Support domain maps, Decisions from review, 4 December 2026"
+      note: "Joiner setup creates the accounts and triggers access provisioning, which grants access under the access policy."
