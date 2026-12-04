@@ -1337,6 +1337,7 @@ nodes:
       mode: human-only
       provider: in-house
       mode_reason: "Consensus is the members' own agreement and accountability; AI may prepare material but cannot consent for anyone."
+    sources: ["pt:catalog/capability/consensus-decision-making"]
   - id: pt:capability/facilitation-and-mediation-requests
     type: Capability
     label: "Facilitation, coaching and advice requests"
@@ -1401,6 +1402,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "The team chooses who it will work with; AI helps prepare and compare, and automated hiring decisions may be restricted by law (jurisdiction to check)."
+    sources: ["pt:catalog/capability/member-selection-and-hiring"]
   - id: pt:capability/technical-team-member-selection
     type: Capability
     label: "Technical Team member selection"
@@ -1476,6 +1478,7 @@ nodes:
       mode_secondary: [ai-autonomous]
       provider: in-house
       mode_reason: "AI can find gaps, overlaps and single-holder responsibilities unprompted, but members must agree who takes each responsibility."
+    sources: ["pt:catalog/capability/responsibility-allocation"]
   - id: pt:capability/tmlu-negotiation
     type: Capability
     label: "TMLU negotiation"
@@ -1603,6 +1606,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "AI can draft the budget from history and plans, but the team must agree it by consensus and answer for it."
+    sources: ["pt:catalog/capability/operating-budget-planning"]
   - id: pt:capability/product-p-l-review
     type: Capability
     label: "Product P&L review"
@@ -5365,6 +5369,134 @@ nodes:
         - name: "Report of findings for the team's release decision"
           roles: ["pt:role/catalog-steward", "pt:role/delivery-engineer"]
           gap: "How a failed ontology check bears on the team's release decision is not decided."
+  - id: pt:policy/team-selects-its-own-members
+    type: Rule
+    label: "The team selects its own members"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["pt:catalog/policy/team-selects-its-own-members"]
+  - id: pt:invariant/consensus-not-voting
+    type: Rule
+    label: "Consensus, never voting"
+    props:
+      status: draft
+      kind: invariant
+      rule_kind: invariant
+    sources: ["pt:catalog/invariant/consensus-not-voting"]
+  - id: pt:specification/consensus-decision-making
+    type: Document
+    label: "Consensus decision-making (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/consensus-decision-making"]
+  - id: pt:specification/member-selection-and-hiring
+    type: Document
+    label: "Member selection and hiring (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/member-selection-and-hiring"]
+  - id: pt:specification/operating-budget-planning
+    type: Document
+    label: "Operating budget planning (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/operating-budget-planning"]
+  - id: pt:specification/responsibility-allocation
+    type: Document
+    label: "Responsibility allocation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/responsibility-allocation"]
+  - id: pt:term/product-team
+    type: Concept
+    label: "Product Team"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/consensus
+    type: Concept
+    label: "Consensus"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/profit-participation
+    type: Concept
+    label: "Profit participation"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/team-removal
+    type: Concept
+    label: "Team removal"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/collective-decision
+    type: Concept
+    label: "Collective decision"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/delegated-authority-of-a-member
+    type: Concept
+    label: "Delegated authority (of a member)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/responsibility
+    type: Concept
+    label: "Responsibility"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/responsibility-gap-overlap-single-holder
+    type: Concept
+    label: "Responsibility gap, overlap, single holder"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/membership-need
+    type: Concept
+    label: "Membership need"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/candidate-person
+    type: Concept
+    label: "Candidate (person)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/selection-of-a-member
+    type: Concept
+    label: "Selection (of a member)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/operating-budget
+    type: Concept
+    label: "Operating budget"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
 
 edges:
   - from: pt:domain/product-development
@@ -17724,3 +17856,72 @@ edges:
     type: uses
     props:
       stage: 6
+  - from: pt:capability/member-selection-and-hiring
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: pt:subdomain/membership-hiring
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: pt:capability/consensus-decision-making
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:subdomain/consensus-decisions-escalation
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/consensus-decision-making
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: pt:capability/consensus-decision-making
+    to: pt:specification/consensus-decision-making
+    type: documented_by
+  - from: pt:capability/member-selection-and-hiring
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/member-selection-and-hiring
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: pt:capability/member-selection-and-hiring
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: pt:capability/member-selection-and-hiring
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: pt:capability/member-selection-and-hiring
+    to: bss:policy/screening-is-advisory
+    type: governed_by
+  - from: pt:capability/member-selection-and-hiring
+    to: pt:specification/member-selection-and-hiring
+    type: documented_by
+  - from: pt:capability/operating-budget-planning
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/operating-budget-planning
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: pt:capability/operating-budget-planning
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: pt:capability/operating-budget-planning
+    to: pt:specification/operating-budget-planning
+    type: documented_by
+  - from: pt:capability/responsibility-allocation
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/responsibility-allocation
+    to: pt:specification/responsibility-allocation
+    type: documented_by
+  - from: pt:term/responsibility-gap-overlap-single-holder
+    to: pt:capability/responsibility-allocation
+    type: relates_to
+    props:
+      role: "named in the glossary entry"
+  - from: pt:term/membership-need
+    to: pt:journey/member-hiring
+    type: relates_to
+    props:
+      role: "named in the glossary entry"
+  - from: pt:term/selection-of-a-member
+    to: pt:policy/team-selects-its-own-members
+    type: relates_to
+    props:
+      role: "named in the glossary entry"

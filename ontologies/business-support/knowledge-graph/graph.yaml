@@ -321,6 +321,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft and check a budget against actuals; a role reviews the assumptions because the team commits spending on them."
+    sources: ["bss:catalog/capability/budget-planning-advice"]
   - id: bss:capability/expense-advice
     type: Capability
     label: "Expense advice"
@@ -760,6 +761,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "AI drafts and updates materials and self-serve training; a role approves each release, and live sessions need a person with AI help."
+    sources: ["bss:catalog/capability/hiring-and-interviewing-training"]
   - id: bss:capability/onboarding-and-feedback-materials
     type: Capability
     label: "Onboarding and feedback training and materials"
@@ -781,6 +783,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI compares materials against the Management Team's frameworks and drafts corrections; a role approves each change because pay wording carries accountability."
+    sources: ["bss:catalog/capability/role-and-pay-framework-alignment"]
   - id: bss:capability/external-training-programme-sourcing
     type: Capability
     label: "External training programme sourcing"
@@ -803,6 +806,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI filters against agreed criteria; a role reviews each result for fairness, and human review may be required by law (jurisdiction to check)."
+    sources: ["bss:catalog/capability/preliminary-candidate-screening"]
   - id: bss:capability/screening-criteria-definition
     type: Capability
     label: "Screening criteria definition"
@@ -857,6 +861,7 @@ nodes:
       mode_reason: "The retention schedule drives retention, disposal and the evidence by rule; a role approves exceptions such as records held for a dispute."
 
   # Capabilities of Recruiting partner sourcing
+    sources: ["bss:catalog/capability/non-hire-record-disposal"]
   - id: bss:capability/recruiting-partner-search
     type: Capability
     label: "Recruiting partner search"
@@ -867,6 +872,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI researches and ranks partners against the team's need; a role approves each recommendation because Durion's name stands behind it."
+    sources: ["bss:catalog/capability/recruiting-partner-search"]
   - id: bss:capability/recruiting-partner-engagement-support
     type: Capability
     label: "Recruiting partner engagement support"
@@ -877,6 +883,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Agreeing terms with a partner is negotiation and relationship work for a person; AI prepares drafts and comparisons, and Legal supports the contract."
+    sources: ["bss:catalog/capability/recruiting-partner-engagement-support"]
   - id: bss:capability/recruiting-partner-performance-review
     type: Capability
     label: "Recruiting partner performance review"
@@ -5239,6 +5246,163 @@ nodes:
         - name: "Production of records when required"
           roles: ["bss:role/records-manager", "bss:role/bss-tmlu-record-keeper"]
           gap: "How the team's TMLU records are produced for a case without exposing other members' records is not described."
+  - id: bss:policy/financial-advice-is-advisory
+    type: Rule
+    label: "Financial advice is advisory"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["bss:catalog/policy/financial-advice-is-advisory"]
+  - id: bss:policy/people-practice-materials-follow-management-frameworks
+    type: Rule
+    label: "People-practice training and materials follow the Management Team's role and pay frameworks"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["bss:catalog/policy/people-practice-materials-follow-management-frameworks"]
+  - id: bss:policy/screening-is-advisory
+    type: Rule
+    label: "Screening is advisory: Business Support equips and hands back, the team decides"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["bss:catalog/policy/screening-is-advisory"]
+  - id: bss:specification/budget-planning-advice
+    type: Document
+    label: "Budget planning advice (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/budget-planning-advice"]
+  - id: bss:specification/hiring-and-interviewing-training
+    type: Document
+    label: "Hiring and interviewing training and materials (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/hiring-and-interviewing-training"]
+  - id: bss:specification/non-hire-record-disposal
+    type: Document
+    label: "Non-hire record disposal (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/non-hire-record-disposal"]
+  - id: bss:specification/preliminary-candidate-screening
+    type: Document
+    label: "Preliminary candidate screening (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/preliminary-candidate-screening"]
+  - id: bss:specification/recruiting-partner-engagement-support
+    type: Document
+    label: "Recruiting partner engagement support (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/recruiting-partner-engagement-support"]
+  - id: bss:specification/recruiting-partner-search
+    type: Document
+    label: "Recruiting partner search (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/recruiting-partner-search"]
+  - id: bss:specification/role-and-pay-framework-alignment
+    type: Document
+    label: "Role and pay framework alignment (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/role-and-pay-framework-alignment"]
+  - id: bss:term/advice-as-opposed-to-approval
+    type: Concept
+    label: "Advice (as opposed to approval)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/budget-planning-advice
+    type: Concept
+    label: "Budget planning advice"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/product-results
+    type: Concept
+    label: "Product results"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/preliminary-screening
+    type: Concept
+    label: "Preliminary screening"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/recruiting-partner
+    type: Concept
+    label: "Recruiting partner"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/candidate-shortlist
+    type: Concept
+    label: "Candidate shortlist"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/screened-candidates
+    type: Concept
+    label: "Screened candidates"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/people-practice-materials
+    type: Concept
+    label: "People-practice materials"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/screening-guides
+    type: Concept
+    label: "Screening guides"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/non-hire-record
+    type: Concept
+    label: "Non-hire record"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/retention-schedule
+    type: Concept
+    label: "Retention schedule"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/legal-hold
+    type: Concept
+    label: "Legal hold"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
 
 edges:
   - from: bss:domain/service-management
@@ -16085,3 +16249,106 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: bss:domain/financial-advisory
+    to: bss:policy/financial-advice-is-advisory
+    type: governed_by
+  - from: bss:capability/budget-planning-advice
+    to: bss:policy/financial-advice-is-advisory
+    type: governed_by
+  - from: bss:subdomain/people-practice-training-materials
+    to: bss:policy/people-practice-materials-follow-management-frameworks
+    type: governed_by
+  - from: bss:capability/role-and-pay-framework-alignment
+    to: bss:policy/people-practice-materials-follow-management-frameworks
+    type: governed_by
+  - from: bss:subdomain/candidate-screening-support
+    to: bss:policy/screening-is-advisory
+    type: governed_by
+  - from: bss:capability/preliminary-candidate-screening
+    to: bss:policy/screening-is-advisory
+    type: governed_by
+  - from: bss:capability/budget-planning-advice
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: bss:capability/budget-planning-advice
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: bss:capability/budget-planning-advice
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: bss:capability/budget-planning-advice
+    to: bss:specification/budget-planning-advice
+    type: documented_by
+  - from: bss:capability/hiring-and-interviewing-training
+    to: bss:policy/people-practice-materials-follow-management-frameworks
+    type: governed_by
+  - from: bss:capability/hiring-and-interviewing-training
+    to: bss:policy/screening-is-advisory
+    type: governed_by
+  - from: bss:capability/hiring-and-interviewing-training
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: bss:capability/hiring-and-interviewing-training
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: bss:capability/hiring-and-interviewing-training
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: bss:capability/hiring-and-interviewing-training
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: bss:capability/hiring-and-interviewing-training
+    to: bss:specification/hiring-and-interviewing-training
+    type: documented_by
+  - from: bss:capability/non-hire-record-disposal
+    to: bss:specification/non-hire-record-disposal
+    type: documented_by
+  - from: bss:capability/preliminary-candidate-screening
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: bss:capability/preliminary-candidate-screening
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: bss:capability/preliminary-candidate-screening
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: bss:capability/preliminary-candidate-screening
+    to: bss:specification/preliminary-candidate-screening
+    type: documented_by
+  - from: bss:capability/recruiting-partner-engagement-support
+    to: bss:specification/recruiting-partner-engagement-support
+    type: documented_by
+  - from: bss:capability/recruiting-partner-search
+    to: bss:specification/recruiting-partner-search
+    type: documented_by
+  - from: bss:capability/role-and-pay-framework-alignment
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: bss:capability/role-and-pay-framework-alignment
+    to: bss:specification/role-and-pay-framework-alignment
+    type: documented_by
+  - from: bss:term/advice-as-opposed-to-approval
+    to: bss:policy/financial-advice-is-advisory
+    type: relates_to
+    props:
+      role: "named in the glossary entry"
+  - from: bss:term/advice-as-opposed-to-approval
+    to: bss:policy/screening-is-advisory
+    type: relates_to
+    props:
+      role: "named in the glossary entry"
+  - from: bss:term/budget-planning-advice
+    to: bss:capability/budget-planning-advice
+    type: relates_to
+    props:
+      role: "named in the glossary entry"
+  - from: bss:term/preliminary-screening
+    to: bss:capability/preliminary-candidate-screening
+    type: relates_to
+    props:
+      role: "named in the glossary entry"
+  - from: bss:term/non-hire-record
+    to: bss:capability/non-hire-record-disposal
+    type: relates_to
+    props:
+      role: "named in the glossary entry"
