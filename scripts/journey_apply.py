@@ -220,7 +220,7 @@ def add_graph(notes):
         if pair in typed and typed[pair] != e["type"]:
             report.append(f"edge clash ({run}): {e['from']} {e['type']} {e['to']}, but the graph holds {typed[pair]}; kept the graph's")
             continue
-        if (e["to"], e["from"]) in typed and e["type"] != "parallel_with":
+        if (e["to"], e["from"]) in typed and not (e["type"] == "parallel_with" == typed[(e["to"], e["from"])]):
             report.append(f"edge clash ({run}): {e['from']} {e['type']} {e['to']}, but the graph holds the reverse "
                           f"({typed[(e['to'], e['from'])]}); not added")
             continue
@@ -328,6 +328,9 @@ def review(journey, label, notes, checks):
         o.append("")
 
     table("for_steward", ["question", "would_change"], "None reported.")
+    if any(True for _ in each(notes, "decided")):
+        o.append("### Decided since the run\n")
+        table("decided", ["question", "decision"], "")
     s = notes.get("sourcing") or {}
     if s.get("capabilities"):
         o.append("## Proposal: how the capabilities would be delivered\n\nFrom the Technical Team's Component sourcing agent. "

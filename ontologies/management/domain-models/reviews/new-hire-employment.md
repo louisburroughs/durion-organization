@@ -7,7 +7,7 @@ version: 0.1.0
 
 # Review notes: Employing a person a team has selected
 
-Written by `scripts/journey.py apply` from the notes of the agents that took the journey `mgmt:journey/new-hire-employment` through phases 5 to 8 of the [how-to](../../../../guidelines/product-ontology/08-how-to-build.md). Everything here is an agent's report or Proposal, not a decision. Runs: `bss-data-management-security-1`, `bss-data-management-security-2`, `bss-team-management-1`, `mgmt-human-resources-1`, `mgmt-human-resources-2`, `mgmt-shared-operations-1`, `mgmt-team-management-1`, `pt-management-1`, `pt-management-2`, `sourcing`, `tech-talent-development-1`, `tech-team-management-1`, `tech-team-management-2`.
+Written by `scripts/journey.py apply` from the notes of the agents that took the journey `mgmt:journey/new-hire-employment` through phases 5 to 8 of the [how-to](../../../../guidelines/product-ontology/08-how-to-build.md). Everything here is an agent's report or Proposal, not a decision. Runs: `bss-data-management-security-1`, `bss-data-management-security-2`, `bss-team-management-1`, `decisions`, `mgmt-human-resources-1`, `mgmt-human-resources-2`, `mgmt-shared-operations-1`, `mgmt-team-management-1`, `pt-management-1`, `pt-management-2`, `sourcing`, `tech-talent-development-1`, `tech-team-management-1`, `tech-team-management-2`.
 
 ## For the steward
 
@@ -51,6 +51,12 @@ Only points whose answer would change a journey's stages, a capability's owner o
 | `tech-team-management-1` | What does the Membership coordinator approve before a hire proceeds (the graph says 'a role holder approves each hire'), given that the choice of person is the team's by consensus? | A specification's outcome (scenario 3) and whether the capability's mode stays AI-led and human-approved. |
 | `tech-team-management-2` | Does a person the Technical Team itself selected and hired pass through mgmt:capability/technical-team-placement before onboarding? tech:journey/member-hiring uses it at stage 8, mgmt:journey/new-hire-employment has no placement step, and new-hire onboarding stops on tech.undecided.placement-or-own-selection when a selected person has no placement. (The reverse direction, a placed person without the team's selection, is already in the review notes.) | A journey's stages (a placement step before stage 9 of mgmt:journey/new-hire-employment for a Technical Team hire, or its removal from tech:journey/member-hiring stage 8) and the outcome of the new-hire-onboarding specification (precondition 2). |
 | `tech-team-management-2` | For the Technical Team's own hire, does the employee come back to Membership & hiring, which handed the hire over, or only to Onboarding & capability assessment? The other three teams have a new-member-onboarding capability in their own team-management domain at stage 9; the Technical Team has none, and tech:role/membership-coordinator is not named at stage 9. | A capability's owner (whether Team Management needs an onboarding or receipt capability of its own) and the roles of stage 9. |
+
+### Decided since the run
+
+| From | Question | Decision |
+| --- | --- | --- |
+| `decisions` | Where does granting a new employee's access to company systems sit? (asked above by bss-data-management-security-1, mgmt-shared-operations-1 and sourcing, and reported as a cross-team conflict) | Split, 4 December 2026 (Management and Business Support domain maps, Decisions from review). Workplace technology & support creates the accounts and issues the device as part of joiner setup; Identity & access management grants, reviews and revokes access under the access policy; joiner setup triggers access provisioning. Carried into both context maps, the graph edge and the two capabilities' files. Still open: when the joiner signal is given, and the cross-domain contract for the new context-map row. |
 
 ## Proposal: how the capabilities would be delivered
 
@@ -189,7 +195,7 @@ From the Technical Team's Component sourcing agent. Categories only; no vendor o
 
 ## Found while applying the notes
 
-- edge clash (mgmt-shared-operations-1): mgmt:capability/joiner-and-leaver-setup triggers bss:capability/access-provisioning, but the graph holds the reverse (parallel_with); not added
+- edge clash (bss-data-management-security-1): bss:capability/access-provisioning parallel_with mgmt:capability/joiner-and-leaver-setup, but the graph holds the reverse (triggers); not added
 
 ## Parked
 

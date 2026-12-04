@@ -59,17 +59,25 @@ operations:
     purpose: "Record a request for a new employee's access."
     kind: command
     when_to_use: >-
-      Use it when a new employee is being equipped at the journey's stage "Provision of devices
-      and accounts" and needs access to Durion systems or data.
+      Use it when joiner setup has triggered access provisioning for a new employee at the
+      journey's stage "Provision of devices and accounts" (Business Support domain map, Decisions
+      from review, 4 December 2026), or when access to Durion systems or data is asked for the
+      new employee.
     when_not_to_use: >-
       Do not use it for emergency (break-glass) access, which is held in Workplace technology &
-      support. It grants nothing by itself, and it is not for a device or for the joiner setup.
+      support. It grants nothing by itself, and it is not for a device or for creating an
+      account, which sit in the joiner setup (Workplace technology & support).
     inputs:
+      - fact: "The trigger from joiner setup"
+        from: "open"
+        personal_data: true
+        required: conditional
+        note: "From Joiner and leaver setup (mgmt:capability/joiner-and-leaver-setup), which triggers access provisioning (Decisions from review, 4 December 2026). Open: what it carries; no cross-domain contract is written (contract open question 1)."
       - fact: "The access request for a new employee"
         from: "open"
         personal_data: true
-        required: always
-        note: "Open: which role makes the request and what signals it (contract open question 1)."
+        required: conditional
+        note: "When access is asked for by request. Open: which role makes the request (contract open question 1)."
       - fact: "The new employee's role"
         from: "open"
         personal_data: true
@@ -90,7 +98,6 @@ operations:
       - "bss.not-ready.new-employee-not-confirmed"
       - "bss.not-ready.identity-not-created"
       - "bss.undecided.access-requester-not-defined"
-      - "bss.undecided.joiner-account-or-access-split"
       - "bss.declined.emergency-access-not-held-here"
     permission: "bss:permission/access-provisioning/request-access"
     callers:
@@ -100,7 +107,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Who may ask for a new employee's access is not decided; the callers listed are the roles the journey names at stage 8, not a rule (contract open question 1). Which accounts the joiner setup creates and which access is asked for here is open (open question 2)."
+    open_note: "Joiner setup triggers access provisioning (Decisions from review, 4 December 2026), but what the trigger carries has no cross-domain contract yet. Who may ask for further access is not decided; the callers listed are the roles the journey names at stage 8, not a rule (contract open question 1)."
 
   - id: "bss:operation/access-provisioning/issue-access"
     purpose: "Grant a new employee the access the access policy sets, or the access a role has approved."
@@ -215,9 +222,9 @@ operations:
     open_note: "Who receives the decline is open, because the requester is (contract open question 1)."
 
 open_questions:
-  - "No event is defined: no cross-domain contract and no context-map row carries a joiner signal or an access request between the Management Team and Identity & access management (contract open question 1)."
+  - "No event is defined. Joiner setup triggers access provisioning (Business Support domain map, Decisions from review, 4 December 2026) and a context-map row for the hand-over is being added, but no cross-domain contract yet says what the trigger carries; writing it is the next step (contract open question 1)."
   - "The access policy is not written, so check-standard-access and issue-access have nothing to apply yet (contract open question 3)."
   - "The capability is rule-driven, but the template names only roles and AI agents as callers: whether standard access is granted by rule with nobody calling it is not expressible here."
-  - "Which accounts the Management Team's joiner setup creates and which access is granted here is open; a builder cannot draw the line between the two tool designs until it is decided (contract open question 2)."
+  - "Answered (Decisions from review, 4 December 2026; contract open question 2): split. Identity & access management grants, reviews and revokes access under the access policy; Workplace technology & support creates the accounts and issues the device as part of joiner setup; joiner setup triggers access provisioning."
   - "No operation removes access that was granted when the person does not start; Access revocation is another capability and is not in this journey (contract open question 6)."
   - "Identity lifecycle management is not in this journey's stage 8, so the identity that issue-access needs has no operation here (contract open question 4)."
