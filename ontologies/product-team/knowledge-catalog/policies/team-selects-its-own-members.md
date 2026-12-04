@@ -40,10 +40,10 @@ Draft. A policy, not an invariant: it is a choice of the operating model that a 
 
 ## Depends on rules held elsewhere
 
-- Corporate hiring procedures: [`../../management/knowledge-catalog/policies/hiring-within-corporate-procedures.md`](../../../management/knowledge-catalog/policies/hiring-within-corporate-procedures.md). The procedures themselves are not yet defined (Product Team domain map, open question 3).
-- Published roles and base pay: [`../../management/knowledge-catalog/policies/published-roles-and-base-pay.md`](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md).
-- Screening is advisory: [`../../business-support/knowledge-catalog/policies/screening-is-advisory.md`](../../../business-support/knowledge-catalog/policies/screening-is-advisory.md).
-- Only the Management Team ends employment: [`../../management/knowledge-catalog/invariants/only-management-ends-employment.md`](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md).
+- Corporate hiring procedures: [`../../../management/knowledge-catalog/policies/hiring-within-corporate-procedures.md`](../../../management/knowledge-catalog/policies/hiring-within-corporate-procedures.md). The procedures themselves are not yet defined (Product Team domain map, open question 3).
+- Published roles and base pay: [`../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md`](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md).
+- Screening is advisory: [`../../../business-support/knowledge-catalog/policies/screening-is-advisory.md`](../../../business-support/knowledge-catalog/policies/screening-is-advisory.md).
+- Only the Management Team ends employment: [`../../../management/knowledge-catalog/invariants/only-management-ends-employment.md`](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md).
 
 ## Governs
 
