@@ -9,7 +9,7 @@ sources: [bss:model/domain-map]
 
 # Business Support Team journey map
 
-A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 137 journeys with 692 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
+A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 136 journeys with 687 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
 
 The domain agents proposed these in December 2026. **None is agreed.**
 
@@ -33,7 +33,7 @@ Takes a Product Team's (or another team's) request for a Business Support servic
 | --- | --- | --- | --- |
 | 1 | Finding the service in the catalog | Service catalog publication, Service level definition | Service catalog owner |
 | 2 | Intake and recording of the request | Service request intake | Service request coordinator |
-| 3 | Routing to the providing domain<br>*Gap:* Requests that need confidential handling (coaching, mediation) are routed like any other service per the context map, but what the intake record may hold about them is not decided; only process history may be shared, never content. | Service request intake | Service request coordinator |
+| 3 | Routing to the providing domain<br>*Gap:* Requests that need confidential handling (coaching) are routed like any other service per the context map, but what the intake record may hold about them is not decided; only process history may be shared, never content. | Service request intake | Service request coordinator |
 | 4 | Scheduling of the work in Business Support | Team work planning, Work-to-commitment matching | Business Support work coordinator |
 | 5 | Delivery of the service<br>*Gap:* Delivery uses the providing domain's own capabilities (for example bss:capability/pricing-advice, bss:capability/contract-drafting, bss:capability/team-coaching); which ones depends on the service requested. | – | – |
 | 6 | Confirmation of completion with the requesting team<br>*Gap:* No capability covers closing a request with the requesting team; intake covers only receiving and routing it. | Service request intake | Service request coordinator |
@@ -138,7 +138,7 @@ Gives each team a transparent view of what it used from Business Support, as inf
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Collection of the period's usage records | Service usage recording | Service request coordinator, Service demand analyst |
-| 2 | Check of the records for confidential content<br>*Gap:* No capability covers making sure usage reports show no coaching, mediation or TMLU content; the repository forbids that content leaving its domain. | – | Service demand analyst |
+| 2 | Check of the records for confidential content<br>*Gap:* No capability covers making sure usage reports show no coaching or TMLU content; the repository forbids that content leaving its domain. | – | Service demand analyst |
 | 3 | Preparation of each team's report | Team usage reporting, Reporting standards definition | Service demand analyst |
 | 4 | Delivery of the report to the team | Team usage reporting | Service demand analyst, Team finance steward (Product Team) |
 
@@ -173,7 +173,7 @@ Restores the ability to meet service levels when demand for a service outruns Bu
 | 1 | Detection of the shortfall | Demand and capacity planning, Service level performance reporting | Service demand analyst |
 | 2 | Notice to affected teams<br>*Gap:* No capability covers telling requesting teams about a temporary service level shortfall. | Service catalog publication | Service request coordinator |
 | 3 | Choice of remedy | Consensus decision-making, Team capacity planning | Business Support consensus steward, Business Support work coordinator |
-| 4 | Reallocation or outside help | Responsibility allocation, External coach engagement, External mediator engagement, Outside counsel engagement | Business Support work coordinator |
+| 4 | Reallocation or outside help | Responsibility allocation, External coach engagement, Outside counsel engagement | Business Support work coordinator |
 | 5 | Hiring where the shortfall is lasting | Staffing needs identification, Vacancy definition | Business Support membership coordinator |
 
 ### Gathering teams' satisfaction with services
@@ -186,7 +186,7 @@ Asks the teams that used Business Support how well they were served and turns th
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Asking teams after their requests<br>*Gap:* Feedback about coaching or mediation must not expose their content; how to ask about those services is not decided. | Service satisfaction measurement | Service demand analyst |
+| 1 | Asking teams after their requests<br>*Gap:* Feedback about coaching must not expose their content; how to ask about those services is not decided. | Service satisfaction measurement | Service demand analyst |
 | 2 | Consolidation and reporting of results | Service satisfaction measurement, Service level performance reporting | Service demand analyst |
 | 3 | Improvement of the services | Team process improvement | Business Support work coordinator, Service catalog owner |
 | 4 | Telling teams what changed<br>*Gap:* No capability covers closing the loop with teams that gave feedback. | Service catalog publication | Service catalog owner |
@@ -205,7 +205,7 @@ Takes a team's complaint about how a Business Support service was delivered (lat
 | 1 | Receipt of the complaint<br>*Gap:* No capability covers receiving and tracking complaints about Business Support services. | Service request intake | Service request coordinator |
 | 2 | Investigation with the providing domain<br>*Gap:* No capability covers investigating a service complaint. Complaints about conduct or pay go elsewhere (bss:capability/complaint-route-signposting); this journey is about service quality only. | – | Service catalog owner |
 | 3 | Remedy agreed with the team | Team work planning | Business Support work coordinator, Service catalog owner |
-| 4 | Escalation when no remedy is agreed<br>*Gap:* Whether an unresolved service complaint between teams goes to mediation, to the Management Team's shared services management or to escalated deadlock resolution is not decided. | Escalation to Management Team, Escalated deadlock resolution (Management Team) | Business Support consensus steward |
+| 4 | Escalation when no remedy is agreed<br>*Gap:* Whether an unresolved service complaint between teams goes to conflict coaching, to the Management Team's shared services management or to escalated deadlock resolution is not decided. | Escalation to Management Team, Escalated deadlock resolution (Management Team) | Business Support consensus steward |
 | 5 | Recording for performance review | Service level performance reporting, Service satisfaction measurement | Service demand analyst |
 
 ### Introducing a new team to Business Support services
@@ -305,7 +305,7 @@ Handles a team's challenge to its product P&L or profit participation figure, tr
 - **Kind:** event
 - **Trigger:** A team questions or disputes its product P&L or profit participation figure
 - **Outcome:** The team has an answer it can check; any error is corrected at its source and the figures are reissued
-- **Leads to:** Profit rule review (mgmt-finance-investor-relations); Mediation if the disagreement is between people (bss-coaching-advice)
+- **Leads to:** Profit rule review (mgmt-finance-investor-relations); Conflict coaching if the disagreement is between people (bss-coaching-advice)
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
@@ -794,7 +794,7 @@ Takes a colleague's request for management coaching to the point where the colle
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Intake of the coaching request<br>*Gap:* Whether an individual's request goes through Service request intake or reaches the coach directly (to protect confidentiality) is not decided. | Service request intake, Facilitation and mediation requests (Product Team) | Service request coordinator, Self-management coach |
+| 1 | Intake of the coaching request<br>*Gap:* Whether an individual's request goes through Service request intake or reaches the coach directly (to protect confidentiality) is not decided. | Service request intake, Facilitation, coaching and advice requests (Product Team) | Service request coordinator, Self-management coach |
 | 2 | Agreement of the coaching focus | Individual management coaching | Self-management coach |
 | 3 | Coaching sessions | Individual management coaching | Self-management coach |
 | 4 | Signposting of complaints raised in coaching<br>*Gap:* Only applies when a conduct or wage concern surfaces; the capability is a proposal. | Complaint route signposting | Self-management coach |
@@ -813,7 +813,7 @@ Supports a whole team, in any of the four teams, until it has its own sustainabl
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Intake of the team's request | Service request intake, Facilitation and mediation requests (Product Team) | Service request coordinator, Consensus facilitator (Product Team) |
+| 1 | Intake of the team's request | Service request intake, Facilitation, coaching and advice requests (Product Team) | Service request coordinator, Consensus facilitator (Product Team) |
 | 2 | Exploration of how the team works today | Team coaching | Self-management coach |
 | 3 | Coaching of the team | Team coaching | Self-management coach, Consensus facilitator, TMLU facilitator |
 | 4 | Team's own adoption of practices<br>*Gap:* The team decides what it adopts; Coaching & Advice does not approve it. | Team process improvement (Product Team), Consensus decision-making (Product Team) | Work coordinator (Product Team), Consensus facilitator (Product Team) |
@@ -874,32 +874,32 @@ Organizes a walk in which teams show each other their process improvements and t
 | 4 | Each team's decision on what to adopt<br>*Gap:* There is no central quality function; adoption is each team's own decision. | Consensus decision-making (Product Team), Consensus decision-making (Technical Team), Consensus decision-making (Management Team), Consensus decision-making | Consensus facilitator (Product Team), Consensus facilitator (Technical Team), Management Team consensus facilitator (Management Team), Business Support consensus steward |
 | 5 | Review of how the walk worked<br>*Gap:* How a walk's usefulness is judged is not defined; pt:capability/improvement-outcome-review covers product improvements, not walks. | Kaizen and gemba walk organization, Improvement outcome review (Product Team) | Improvement walk host |
 
-### Mediating a disagreement
+### Coaching the people in a disagreement
 
-Helps colleagues or teams in a disagreement reach their own resolution.
+Coaches colleagues or teams in a disagreement and advises them on ways through it, so they reach their own resolution.
 
 - **Kind:** event
-- **Trigger:** Colleagues or teams ask for mediation of a disagreement
-- **Outcome:** The parties have reached their own resolution, or the matter has been handed on without its content
+- **Trigger:** Colleagues or teams in a disagreement ask for conflict coaching
+- **Outcome:** The people have reached their own resolution, or the matter has been handed on without its content
 - **Comes from:** Consensus decisions & escalation (any team)
 - **Leads to:** Consensus facilitation (this domain); Human Resources: complaint intake; Governance: Management Team member complaint intake
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Request for mediation | Facilitation and mediation requests (Product Team), Service request intake | Consensus facilitator (Product Team), Mediator |
-| 2 | Suitability screening<br>*Gap:* Proposal: separates disagreements from conduct or wage complaints, which belong to Human Resources or Governance. | Mediation suitability screening | Mediator |
-| 3 | Choice of mediator<br>*Gap:* When independence requires an outside mediator is not decided. | Disagreement mediation, External mediator engagement | Mediator |
-| 4 | Mediation sessions | Disagreement mediation | Mediator |
-| 5 | Recording that mediation took place<br>*Gap:* Where the process history (not the content) is kept, and for how long, is not decided. | Escalation process history | Mediator |
-| 6 | Hand-over of unresolved collective issues<br>*Gap:* Proposal. | Unresolved issue handover | Mediator, Consensus facilitator |
+| 1 | Request for conflict coaching | Facilitation, coaching and advice requests (Product Team), Service request intake | Consensus facilitator (Product Team), Conflict coach |
+| 2 | Suitability check<br>*Gap:* Proposal: separates disagreements from conduct or wage complaints, which belong to Human Resources or Governance. | Conflict coaching suitability check | Conflict coach |
+| 3 | Agreement of the coaching focus<br>*Gap:* Business Support does not arrange an outside mediator; a team that wants one buys it itself within its limits. | Conflict coaching | Conflict coach |
+| 4 | Conflict coaching sessions | Conflict coaching | Conflict coach |
+| 5 | Recording that conflict coaching took place<br>*Gap:* Where the process history (not the content) is kept, and for how long, is not decided. | Escalation process history | Conflict coach |
+| 6 | Hand-over of unresolved collective issues<br>*Gap:* Proposal. | Unresolved issue handover | Conflict coach, Consensus facilitator |
 
 ### Resolving an unfulfilled TMLU commitment
 
-Takes a TMLU commitment a member has not fulfilled through direct discussion, renegotiation and mediation.
+Takes a TMLU commitment a member has not fulfilled through direct discussion, renegotiation and conflict coaching.
 
 - **Kind:** event
 - **Trigger:** A team finds that a member's TMLU commitment is not being fulfilled
-- **Outcome:** The commitment is fulfilled, renegotiated or settled in mediation, or the team escalates with a known process history
+- **Outcome:** The commitment is fulfilled or renegotiated, or the people concerned settle it themselves with conflict coaching, or the team escalates with a known process history
 - **Comes from:** Quarterly TMLU review (this domain)
 - **Leads to:** Escalation support (this domain); Governance (Management Team): escalated deadlock resolution; Employment & separation (Management Team) where termination follows
 
@@ -907,11 +907,11 @@ Takes a TMLU commitment a member has not fulfilled through direct discussion, re
 | --- | --- | --- | --- |
 | 1 | Direct discussion within the team<br>*Gap:* Coaching & Advice is not involved unless asked. | TMLU review (Product Team) | TMLU steward (Product Team) |
 | 2 | Renegotiation of the commitment | TMLU negotiation (Product Team), TMLU commitment negotiation support | TMLU steward (Product Team), TMLU facilitator |
-| 3 | Hand-over to mediation | TMLU commitment mediation, Facilitation and mediation requests (Product Team) | TMLU facilitator, Mediator |
-| 4 | Suitability screening<br>*Gap:* Proposal. | Mediation suitability screening | Mediator |
-| 5 | Mediation of the commitment | TMLU commitment mediation | Mediator |
+| 3 | Request for conflict coaching | TMLU commitment conflict coaching, Facilitation, coaching and advice requests (Product Team) | TMLU facilitator, Conflict coach |
+| 4 | Suitability check<br>*Gap:* Proposal. | Conflict coaching suitability check | Conflict coach |
+| 5 | Conflict coaching on the commitment | TMLU commitment conflict coaching | Conflict coach |
 | 6 | Recording of the outcome in the team's TMLU record<br>*Gap:* The team keeps the record; Business Support holds none. | TMLU record keeping (Product Team) | TMLU steward (Product Team) |
-| 7 | Escalation when mediation fails | Escalation readiness guidance, Deadlock escalation (Product Team), Escalation process history | Consensus facilitator, Consensus facilitator (Product Team) |
+| 7 | Escalation when the commitment stays unresolved | Escalation readiness guidance, Deadlock escalation (Product Team), Escalation process history | Consensus facilitator, Consensus facilitator (Product Team) |
 
 ### Facilitating a team's consensus decision
 
@@ -920,12 +920,12 @@ Facilitates a team's discussion so it can reach its own consensus decision.
 - **Kind:** request
 - **Trigger:** A team asks for help reaching consensus on a decision
 - **Outcome:** The team has made its own consensus decision, or knows it is deadlocked and what steps remain
-- **Comes from:** Consensus decisions & escalation (any team); Disagreement mediation (this domain)
+- **Comes from:** Consensus decisions & escalation (any team); Coaching the people in a disagreement (this domain)
 - **Leads to:** Escalation support (this domain)
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Request for facilitation | Facilitation and mediation requests (Product Team), Service request intake | Consensus facilitator (Product Team), Service request coordinator |
+| 1 | Request for facilitation | Facilitation, coaching and advice requests (Product Team), Service request intake | Consensus facilitator (Product Team), Service request coordinator |
 | 2 | Preparation of the discussion | Consensus facilitation | Consensus facilitator |
 | 3 | Facilitated discussion<br>*Gap:* When Business Support facilitates its own team's decision, independence of the facilitator is not addressed. | Consensus facilitation, Consensus decision-making (Product Team), Consensus decision-making (Technical Team), Consensus decision-making (Management Team), Consensus decision-making | Consensus facilitator, Consensus facilitator (Product Team), Consensus facilitator (Technical Team), Management Team consensus facilitator (Management Team), Business Support consensus steward |
 | 4 | Handling of conflicts of interest raised | Conflict of interest handling (Product Team), Conflict-of-interest rule setting (Management Team) | Consensus facilitator (Product Team), Governance rules steward (Management Team) |
@@ -938,7 +938,7 @@ Gives the Management Team the history of which steps were taken on an escalated 
 
 - **Kind:** event
 - **Trigger:** A team escalates an unresolved issue to the Management Team
-- **Outcome:** The Management Team knows which earlier steps (direct discussion, renegotiation, mediation) were taken and can decide its next step
+- **Outcome:** The Management Team knows which earlier steps (direct discussion, renegotiation, conflict coaching) were taken and can decide its next step
 - **Comes from:** Consensus facilitation (this domain); Resolving an unfulfilled TMLU commitment (this domain)
 - **Leads to:** Governance (Management Team): escalated deadlock resolution
 
@@ -946,8 +946,8 @@ Gives the Management Team the history of which steps were taken on an escalated 
 | --- | --- | --- | --- |
 | 1 | Escalation by the team | Deadlock escalation (Product Team), Escalation to Management (Technical Team), Escalation to Management Team | Consensus facilitator (Product Team), Consensus facilitator (Technical Team), Business Support consensus steward |
 | 2 | Management Team's enquiry to Business Support<br>*Gap:* How the enquiry reaches Business Support is not defined. | Escalated deadlock resolution (Management Team), Escalation process history | Chief executive officer (CEO) (Management Team), Consensus facilitator |
-| 3 | Report of the process history<br>*Gap:* Format of the process history and the consent needed to share it are not decided. | Escalation process history | Consensus facilitator, Mediator |
-| 4 | Offer of mediation if not yet tried<br>*Gap:* Whether the Management Team may send an issue back for mediation is not recorded. | Disagreement mediation, TMLU commitment mediation | Mediator |
+| 3 | Report of the process history<br>*Gap:* Format of the process history and the consent needed to share it are not decided. | Escalation process history | Consensus facilitator, Conflict coach |
+| 4 | Offer of conflict coaching if not yet tried<br>*Gap:* Whether the Management Team may send an issue back for conflict coaching is not recorded. | Conflict coaching, TMLU commitment conflict coaching | Conflict coach |
 | 5 | Resolution under reserved authority<br>*Gap:* Management Team's step; outside this domain. | Escalated deadlock resolution (Management Team) | Chief executive officer (CEO) (Management Team) |
 
 ### Facilitating a new member's first TMLU
@@ -1004,56 +1004,38 @@ Carries a change in the Management Team's TMLU procedures into the guidance team
 
 ### Signposting a conduct or wage concern
 
-Points a colleague who raises a conduct or wage concern during coaching or mediation to where complaints are received, leaving the choice to them.
+Points a colleague who raises a conduct or wage concern during coaching, including conflict coaching, to where complaints are received, leaving the choice to them.
 
 - **Kind:** event
-- **Trigger:** A conduct or wage concern surfaces in coaching or mediation
+- **Trigger:** A conduct or wage concern surfaces in coaching or conflict coaching
 - **Outcome:** The colleague knows the complaint route and decides for themselves whether to use it; nothing said is passed on
-- **Comes from:** Coaching or mediation engagements (this domain)
+- **Comes from:** Coaching and conflict coaching engagements (this domain)
 - **Leads to:** Human Resources (Management Team): complaint intake and investigation; Governance (Management Team): complaints about a Management Team member
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Recognition that the matter is a complaint<br>*Gap:* Both capabilities are proposals. | Mediation suitability screening, Complaint route signposting | Mediator, Self-management coach |
-| 2 | Pausing of mediation where needed<br>*Gap:* Whether mediation stops or continues alongside a complaint is not decided. | Mediation suitability screening | Mediator |
-| 3 | Signposting of the route<br>*Gap:* Whether the coach or mediator has any reporting duty under US federal or state law is not researched; the state involved is open. | Complaint route signposting | Self-management coach, Mediator |
+| 1 | Recognition that the matter is a complaint<br>*Gap:* Both capabilities are proposals. | Conflict coaching suitability check, Complaint route signposting | Conflict coach, Self-management coach |
+| 2 | Pausing of conflict coaching where needed<br>*Gap:* Whether conflict coaching stops or continues alongside a complaint is not decided. | Conflict coaching suitability check | Conflict coach |
+| 3 | Signposting of the route<br>*Gap:* Whether a coach has any reporting duty under US federal or state law is not researched; the state involved is open. | Complaint route signposting | Self-management coach, Conflict coach |
 | 4 | Complaint intake if the colleague reports<br>*Gap:* Management Team's step; outside this domain. | Complaint intake (Management Team), Management member complaint intake (Management Team) | Employee relations investigator (Management Team), Corporate secretary (Management Team) |
 
-### Sharing anonymised patterns from coaching and mediation
+### Sharing anonymised patterns from coaching
 
 Turns recurring themes into anonymised patterns that improve training and practice without naming anyone.
 
 - **Kind:** cycle
-- **Trigger:** Recurring themes appear across coaching and mediation engagements
+- **Trigger:** Recurring themes appear across coaching and conflict coaching engagements
 - **Outcome:** Anonymised patterns have reached the places that can act on them, with no content or person identifiable
-- **Comes from:** Coaching and mediation engagements (this domain)
+- **Comes from:** Coaching and conflict coaching engagements (this domain)
 - **Leads to:** People Enablement: people-practice training and materials; Privacy & data protection: impact checks
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Distillation of recurring themes<br>*Gap:* Proposal; the test for adequate anonymisation is not defined. | Anonymised pattern sharing | Self-management coach, Mediator |
+| 1 | Distillation of recurring themes<br>*Gap:* Proposal; the test for adequate anonymisation is not defined. | Anonymised pattern sharing | Self-management coach, Conflict coach |
 | 2 | Check for re-identification risk | Data protection impact checks | Privacy officer |
-| 3 | Exchange between coaching and mediation | Anonymised pattern sharing | Self-management coach, Mediator |
+| 3 | Exchange between self-management coaching and conflict coaching | Anonymised pattern sharing | Self-management coach, Conflict coach |
 | 4 | Use in people-practice training | Onboarding and feedback training and materials, Hiring and interviewing training and materials | People-practice trainer |
 | 5 | Use in kaizen and gemba walks | Kaizen and gemba walk organization | Improvement walk host |
-
-### Engaging an outside mediator
-
-Brings in a professional mediator from outside when a case needs independence or specialist skill.
-
-- **Kind:** request
-- **Trigger:** A mediation case needs independence or skill the in-house mediator cannot provide
-- **Outcome:** An outside mediator has mediated the case under terms translated at the edge
-- **Comes from:** Mediating a disagreement (this domain); Resolving an unfulfilled TMLU commitment (this domain)
-- **Leads to:** Procurement Advisory: sourcing advice; Legal: contract support
-
-| # | Stage | Capabilities | Roles |
-| --- | --- | --- | --- |
-| 1 | Decision that an outside mediator is needed<br>*Gap:* Proposal; the conditions are not decided. | External mediator engagement | Mediator |
-| 2 | Sourcing advice on mediators | Sourcing options advice, Vendor selection guidance | Sourcing advisor |
-| 3 | Purchase of the mediation service<br>*Gap:* Who buys and pays is not decided. | Corporate purchasing (Management Team), Outside service contracting (Product Team) | Corporate buyer (Management Team), Team purchasing coordinator (Product Team) |
-| 4 | Agreement of confidentiality terms<br>*Gap:* Mediation confidentiality differs by US state; the states involved are open. | Contract drafting | Contract counsel |
-| 5 | Outside mediation and closure | External mediator engagement, Escalation process history | Mediator |
 
 ## People Enablement
 
@@ -2170,18 +2152,18 @@ Periodically reviews each member's TMLU commitments with the team and renegotiat
 
 ### Resolving an unfulfilled TMLU commitment
 
-Takes a member's unmet TMLU commitment through direct discussion, renegotiation, mediation and, if needed, escalation, so the team's commitments are reliable again.
+Takes a member's unmet TMLU commitment through direct discussion, renegotiation, conflict coaching and, if needed, escalation, so the team's commitments are reliable again.
 
 - **Kind:** event
 - **Trigger:** A member's TMLU commitment is not being met
-- **Outcome:** The commitment is met, renegotiated, settled through mediation, or decided by the Management Team after escalation
+- **Outcome:** The commitment is met, renegotiated, settled through conflict coaching, or decided by the Management Team after escalation
 - **Leads to:** Termination decision and execution (Management Team, Human Resources); Member departure (this domain)
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Direct discussion within the team<br>*Gap:* No capability names the direct discussion between members that comes before renegotiation. | TMLU review | Business Support TMLU record keeper |
 | 2 | Renegotiation of the commitment | TMLU negotiation, TMLU commitment negotiation support | Business Support TMLU record keeper, TMLU facilitator |
-| 3 | Mediation of the unfulfilled commitment<br>*Gap:* When the Business Support Team's own member is in mediation, whether a Business Support mediator may act or an external mediator is needed is not decided. | Mediation suitability screening, TMLU commitment mediation | Mediator |
+| 3 | Conflict coaching over the unfulfilled commitment<br>*Gap:* When the Business Support Team's own member is in the disagreement, whether a conflict coach from the same team may coach it is not decided. | Conflict coaching suitability check, TMLU commitment conflict coaching | Conflict coach |
 | 4 | Escalation to the Management Team | Escalation to Management Team, Unresolved issue handover, Escalation process history, Escalated deadlock resolution (Management Team) | Business Support consensus steward, Consensus facilitator, Chief executive officer (CEO) (Management Team) |
 | 5 | Recording of the outcome in the TMLU record<br>*Gap:* How the team passes the original TMLU to the Management Team in a case that leads to termination is not described. | TMLU record keeping | Business Support TMLU record keeper |
 
@@ -2412,4 +2394,4 @@ Carries out the retention schedule and any legal hold on the records the Busines
 
 ## Capabilities in no journey
 
-Every one of this team's 147 capabilities is used by at least one journey.
+Every one of this team's 146 capabilities is used by at least one journey.

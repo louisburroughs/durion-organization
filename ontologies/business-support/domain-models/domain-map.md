@@ -9,7 +9,7 @@ sources: [mgmt:rag/organizational-operating-model]
 
 ## Purpose
 
-Durion's Product Teams are meant to approximate **autonomous enterprises**: each runs its own product end to end, sets its own prices within limits, keeps its own profit-and-loss view and makes its own operational and commercial decisions. The Business Support Team is the shared back office those enterprises draw on. It brings financial advice, legal support, coaching and mediation, people enablement, marketing and analytics methods, procurement advice, and data management and security together as **services that Product Teams consume as customers**.
+Durion's Product Teams are meant to approximate **autonomous enterprises**: each runs its own product end to end, sets its own prices within limits, keeps its own profit-and-loss view and makes its own operational and commercial decisions. The Business Support Team is the shared back office those enterprises draw on. It brings financial advice, legal support, coaching and advice, people enablement, marketing and analytics methods, procurement advice, and data management and security together as **services that Product Teams consume as customers**.
 
 Its stance comes from the operating model: help teams achieve their objectives in financially sound and legally compliant ways, *not* restrict or review them by default. "If a path is blocked, help find a viable path forward. Do not simply say no." Enablers explain non-negotiable constraints and help teams meet them, but they do not gain routine veto authority by providing expertise.
 
@@ -49,7 +49,7 @@ Helps self-managing teams work without managers. It also organizes the kaizen an
 | --- | --- |
 | Team & individual coaching | Management coaching for colleagues and teams, helping them build their own sustainable solutions. Also organizing the kaizen and gemba walks through which teams share process improvements with each other. |
 | Conflict coaching & advice | Coaching the people in a disagreement and advising them on ways through it, including when a TMLU commitment is not fulfilled. Business Support is never a neutral go-between within a team. |
-| Consensus facilitation & escalation support | Helping teams reach consensus. When an issue escalates, the Management Team talks with Business Support first to learn which earlier steps (direct discussion, renegotiation, conflict coaching) have been taken; it learns the process history, not the content of coaching or mediation. Also coaching the Management Team through its own deadlocks, which it brings here first. |
+| Consensus facilitation & escalation support | Helping teams reach consensus. When an issue escalates, the Management Team talks with Business Support first to learn which earlier steps (direct discussion, renegotiation, conflict coaching) have been taken; it learns the process history, not the content of coaching. Also coaching the Management Team through its own deadlocks, which it brings here first. |
 | TMLU facilitation | Supporting teams through identifying needs, negotiating commitments and the quarterly reviews of the Team Member Letter of Understanding. Teams keep their own TMLU records; Business Support does not hold them. |
 
 ### People Enablement
@@ -124,7 +124,7 @@ How the Business Support Team runs itself. The same TMLU framework applies to ev
 | Who provides the billing automation? | The **Technical Team** sources one standard billing service, most likely a third party so card payments (PCI) and sales tax stay with the provider. Each product embeds it. The Technical Team runs nothing: each product runs its own billing, and the Management Team collects revenue centrally. |
 | Treasury and cash management | The **Management Team** manages cash flow. |
 | Who handles finance transactions? | The **Management Team**: revenue collection, accounting, payables and tax. Business Support keeps financial advice for Product Teams (pricing, expenses, budgets) and product economics, to explain each team's numbers. |
-| What is shared on escalation? | The Management Team talks with Business Support before mediation to learn which earlier steps have been taken. Only that process history is shared, not the content of coaching or mediation. |
+| What is shared on escalation? | The Management Team talks with Business Support on escalation to learn which earlier steps have been taken. Only that process history is shared, not the content of coaching. |
 | Who keeps TMLU records? | **Each team keeps its own.** The Management Team holds the original copy for cases that lead to termination. |
 | Insurance | Part of the **Management Team's enterprise risk**, not Procurement. |
 | Who buys, and who advises? | Activities for the corporation belong to the **Management Team**; advice and guidance for Product Teams belong to Business Support. Procurement & Vendors becomes **Procurement Advisory**: a Product Team places its own orders and manages its own vendors, with Business Support's advice, and the Management Team's Payables pays. |

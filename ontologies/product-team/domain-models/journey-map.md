@@ -1618,7 +1618,7 @@ Reviews each member's TMLU against what was committed and revises it where respo
 | --- | --- | --- | --- |
 | 1 | Preparation of the review | TMLU review, Progress tracking | TMLU steward, Work coordinator |
 | 2 | Facilitated review of commitments against results | TMLU review, Quarterly TMLU review facilitation (Business Support Team), Individual management coaching (Business Support Team) | TMLU steward, TMLU facilitator (Business Support Team), Self-management coach (Business Support Team) |
-| 3 | Settling of disagreements over commitments | TMLU commitment mediation (Business Support Team), Facilitation and mediation requests | Mediator (Business Support Team), Consensus facilitator |
+| 3 | Working through disagreements over commitments, with conflict coaching and advice where the members ask for it | TMLU commitment conflict coaching (Business Support Team), Facilitation, coaching and advice requests | Conflict coach (Business Support Team), Consensus facilitator |
 | 4 | Agreement of revisions, with conflicts of interest handled | Consensus decision-making, Conflict of interest handling | Consensus facilitator, TMLU steward |
 | 5 | Recording of the reviewed TMLU | TMLU record keeping | TMLU steward |
 
@@ -1684,7 +1684,7 @@ Removes a member from the team by the team's decision, without ending their empl
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Attempt to resolve the concern<br>*Gap:* Whether resolution must be attempted before a removal is not defined. | TMLU review, Team coaching (Business Support Team), Disagreement mediation (Business Support Team) | TMLU steward, Self-management coach (Business Support Team), Mediator (Business Support Team) |
+| 1 | Attempt to resolve the concern, with coaching and advice where asked<br>*Gap:* Whether resolution must be attempted before a removal is not defined. | TMLU review, Team coaching (Business Support Team), Conflict coaching (Business Support Team) | TMLU steward, Self-management coach (Business Support Team), Conflict coach (Business Support Team) |
 | 2 | Removal decision by consensus, with conflicts of interest handled<br>*Gap:* Whether the member being removed takes part in the consensus is not defined. | Member removal from team, Consensus decision-making, Conflict of interest handling, Conflict-of-interest rule setting (Management Team) | Membership coordinator, Consensus facilitator |
 | 3 | Recording of the decision | Team decision record | Consensus facilitator |
 | 4 | Reallocation of the removed member's responsibilities | Responsibility allocation, Commitment and capacity matching | TMLU steward, Work coordinator |
@@ -1743,18 +1743,18 @@ Takes a matter the team must decide from being raised to a recorded consensus de
 
 ### Resolving a disagreement between members
 
-Helps members settle a working disagreement that is not a decision deadlock, so the team can keep working together.
+Takes a working disagreement between members that is not a decision deadlock to the point where the members have settled it themselves, with coaching and advice from Business Support where they ask for it, so the team can keep working together.
 
 - **Kind:** event
 - **Trigger:** A disagreement between members affects how the team works
-- **Outcome:** The disagreement is settled or referred to the right route
+- **Outcome:** The members have settled the disagreement themselves, or it is referred to the right route
 - **Leads to:** Complaint intake and investigation (Management Team, Human Resources)
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Attempt to resolve within the team<br>*Gap:* No team-side capability covers interpersonal disagreements as distinct from decisions. | Team process improvement | Consensus facilitator |
-| 2 | Request for coaching or mediation | Facilitation and mediation requests, Mediation suitability screening (Business Support Team), Disagreement mediation (Business Support Team), Team coaching (Business Support Team) | Consensus facilitator, Mediator (Business Support Team), Self-management coach (Business Support Team) |
-| 3 | Referral of conduct complaints to the formal route | Complaint route signposting (Business Support Team), Complaint intake (Management Team) | Mediator (Business Support Team), Employee relations investigator (Management Team) |
+| 2 | Request for conflict coaching or advice | Facilitation, coaching and advice requests, Conflict coaching suitability check (Business Support Team), Conflict coaching (Business Support Team), Team coaching (Business Support Team) | Consensus facilitator, Conflict coach (Business Support Team), Self-management coach (Business Support Team) |
+| 3 | Referral of conduct complaints to the formal route | Complaint route signposting (Business Support Team), Complaint intake (Management Team) | Conflict coach (Business Support Team), Employee relations investigator (Management Team) |
 
 ### Referring an emergency and carrying out the binding decisions
 

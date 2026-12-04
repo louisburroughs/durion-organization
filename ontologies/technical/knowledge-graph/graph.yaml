@@ -4053,7 +4053,7 @@ nodes:
   - id: tech:journey/tmlu-commitment-shortfall
     type: Journey
     label: "Resolving a TMLU commitment shortfall"
-    description: "Settles a disagreement or shortfall over a member's TMLU commitments within the team, with mediation if needed and escalation as a last step."
+    description: "Settles a disagreement or shortfall over a member's TMLU commitments within the team, with conflict coaching if needed and escalation as a last step."
     props:
       status: candidate
       basis: proposal
@@ -4067,9 +4067,9 @@ nodes:
           roles: ["tech:role/tmlu-steward", "tech:role/work-coordinator"]
         - name: "Team attempt to resolve by consensus"
           roles: ["tech:role/consensus-facilitator", "bss:role/consensus-facilitator"]
-        - name: "Mediation on request"
+        - name: "Conflict coaching on request"
           roles: ["bss:role/mediator"]
-          gap: "Mediation content is never recorded in the repository or the team's records."
+          gap: "Conflict coaching content is never recorded in the repository or the team's records."
         - name: "Revision and recording of the TMLU"
           roles: ["tech:role/tmlu-steward"]
         - name: "Escalation if unresolved"
@@ -4115,7 +4115,7 @@ nodes:
           roles: ["tech:role/consensus-facilitator"]
         - name: "Resolution by the Management Team"
           roles: ["mgmt:role/chief-executive-officer", "mgmt:role/governance-rules-steward"]
-          gap: "Which Management role resolves a Technical Team deadlock is not agreed; Management consults Coaching & Advice on steps already taken before mediating."
+          gap: "Which Management role resolves a Technical Team deadlock is not agreed; Management consults Coaching & Advice on steps already taken before it decides."
         - name: "Recording and carrying out of the resolution"
           roles: ["tech:role/consensus-facilitator", "tech:role/work-coordinator"]
   - id: tech:journey/conflict-of-interest-declaration

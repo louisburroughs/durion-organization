@@ -371,11 +371,11 @@ Takes an employee's conduct complaint about someone below the Management Team fr
 - **Kind:** event
 - **Trigger:** An employee raises a conduct complaint
 - **Outcome:** The complaint is investigated, an outcome is decided and applied, and the complainant is protected throughout
-- **Leads to:** termination if the outcome would be termination (this domain); Peer mediation where the issue is a disagreement (bss-coaching-advice); Disputes & claims if it becomes a legal claim (mgmt-risk-compliance)
+- **Leads to:** termination if the outcome would be termination (this domain); Conflict coaching where the issue is a disagreement (bss-coaching-advice); Disputes & claims if it becomes a legal claim (mgmt-risk-compliance)
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Signposting to the right route | Complaint route signposting (Business Support Team), Mediation suitability screening (Business Support Team) | Self-management coach (Business Support Team), Mediator (Business Support Team) |
+| 1 | Signposting to the right route | Complaint route signposting (Business Support Team), Conflict coaching suitability check (Business Support Team) | Self-management coach (Business Support Team), Conflict coach (Business Support Team) |
 | 2 | Intake and recording of the complaint<br>*Gap:* How a complaint passes from intake to investigation is a parked role question (open question 7). | Complaint intake | Employee relations investigator |
 | 3 | Protection and support for the complainant | Complainant protection and support | Well-being and safety coordinator |
 | 4 | Investigation under the code of conduct | Complaint investigation, Code of conduct stewardship, Obligations register publication | Employee relations investigator, Governance rules steward, Compliance officer |
@@ -636,7 +636,7 @@ Brings the corporate measures, risk and control findings and matters for approva
 
 ### Resolving a team's deadlock
 
-Takes a decision a Product, Business Support or Technical Team cannot reach by consensus through facilitation and mediation and, if still unresolved, to the Management Team, which resolves it and returns it to the team.
+Takes a decision a Product, Business Support or Technical Team cannot reach by consensus through facilitation and conflict coaching and, if still unresolved, to the Management Team, which resolves it and returns it to the team.
 
 - **Kind:** event
 - **Trigger:** A team cannot reach consensus on a matter
@@ -646,10 +646,10 @@ Takes a decision a Product, Business Support or Technical Team cannot reach by c
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Team attempt at consensus and request for facilitation | Consensus decision-making (Product Team), Facilitation and mediation requests (Product Team), Consensus facilitation (Business Support Team) | Consensus facilitator (Product Team), Consensus facilitator (Business Support Team) |
-| 2 | Mediation | Mediation suitability screening (Business Support Team), Disagreement mediation (Business Support Team), External mediator engagement (Business Support Team) | Mediator (Business Support Team), Consensus facilitator (Product Team) |
+| 1 | Team attempt at consensus and request for facilitation | Consensus decision-making (Product Team), Facilitation, coaching and advice requests (Product Team), Consensus facilitation (Business Support Team) | Consensus facilitator (Product Team), Consensus facilitator (Business Support Team) |
+| 2 | Conflict coaching | Conflict coaching suitability check (Business Support Team), Conflict coaching (Business Support Team) | Conflict coach (Business Support Team), Consensus facilitator (Product Team) |
 | 3 | Preparation and escalation to the Management Team<br>*Gap:* The escalation procedure and the criteria for persistent deadlock are not yet defined (Product Team domain map open question 2). | Deadlock escalation (Product Team), Escalation readiness guidance (Business Support Team), Escalation to Management Team (Business Support Team), Escalation to Management (Technical Team) | Team governance liaison (Product Team), Business Support consensus steward (Business Support Team), Consensus facilitator (Technical Team), Consensus facilitator (Business Support Team) |
-| 4 | Consultation on the steps already taken<br>*Gap:* The record must carry steps taken only, never coaching or mediation content. | Escalation process history (Business Support Team), Unresolved issue handover (Business Support Team) | Consensus facilitator (Business Support Team), Mediator (Business Support Team), Management Team consensus facilitator |
+| 4 | Consultation on the steps already taken<br>*Gap:* The record must carry steps taken only, never coaching content. | Escalation process history (Business Support Team), Unresolved issue handover (Business Support Team) | Consensus facilitator (Business Support Team), Conflict coach (Business Support Team), Management Team consensus facilitator |
 | 5 | Check for conflicts of interest | Conflict-of-interest rule setting, Decision conflict handling | Governance rules steward, Management Team consensus facilitator |
 | 6 | Resolution of the deadlock by the Management Team | Escalated deadlock resolution, Consensus decision-making, Own-deadlock handling | Chief executive officer (CEO), Chief technology officer (CTO), Governance rules steward, Management Team consensus facilitator, Team governance liaison (Product Team) |
 | 7 | Recording, return and carrying out of the decision | Team decision recording, Team decision record (Product Team) | Management Team consensus facilitator, Team governance liaison (Product Team), Consensus facilitator (Product Team) |
@@ -2486,7 +2486,7 @@ Gives each Management Team member an agreed and current TMLU, if the proposal th
 | 2 | Negotiation of the commitments | Member TMLU agreement, TMLU commitment negotiation support (Business Support Team) | Management Team responsibilities steward, TMLU facilitator (Business Support Team) |
 | 3 | Agreement and keeping of the TMLU<br>*Gap:* How the Management Team keeps its own TMLU records is not modelled (Business Support has bss:capability/tmlu-record-keeping for itself; no Management equivalent). | Member TMLU agreement, TMLU procedure stewardship | Management Team responsibilities steward, Governance rules steward |
 | 4 | Periodic review of the TMLU | Member TMLU agreement, Quarterly TMLU review facilitation (Business Support Team) | Management Team responsibilities steward, TMLU facilitator (Business Support Team) |
-| 5 | Mediation of a disputed commitment | TMLU commitment mediation (Business Support Team), Mediation suitability screening (Business Support Team) | Mediator (Business Support Team), Management Team responsibilities steward |
+| 5 | Conflict coaching over a disputed commitment | TMLU commitment conflict coaching (Business Support Team), Conflict coaching suitability check (Business Support Team) | Conflict coach (Business Support Team), Management Team responsibilities steward |
 
 ### Making a Management Team decision by consensus
 

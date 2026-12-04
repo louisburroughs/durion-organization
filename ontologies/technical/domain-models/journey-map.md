@@ -1886,7 +1886,7 @@ Keeps every Technical Team member's TMLU matched to what was agreed and to the r
 
 ### Resolving a TMLU commitment shortfall
 
-Settles a disagreement or shortfall over a member's TMLU commitments within the team, with mediation if needed and escalation as a last step.
+Settles a disagreement or shortfall over a member's TMLU commitments within the team, with conflict coaching if needed and escalation as a last step.
 
 - **Kind:** event
 - **Trigger:** A member or the team finds that TMLU commitments are not being met or are disputed
@@ -1898,7 +1898,7 @@ Settles a disagreement or shortfall over a member's TMLU commitments within the 
 | --- | --- | --- | --- |
 | 1 | Raising of the shortfall in the team | TMLU review, Progress tracking | TMLU steward, Work coordinator |
 | 2 | Team attempt to resolve by consensus | Consensus decision-making, Consensus facilitation (Business Support Team) | Consensus facilitator, Consensus facilitator (Business Support Team) |
-| 3 | Mediation on request<br>*Gap:* Mediation content is never recorded in the repository or the team's records. | Mediation suitability screening (Business Support Team), TMLU commitment mediation (Business Support Team) | Mediator (Business Support Team) |
+| 3 | Conflict coaching on request<br>*Gap:* Conflict coaching content is never recorded in the repository or the team's records. | Conflict coaching suitability check (Business Support Team), TMLU commitment conflict coaching (Business Support Team) | Conflict coach (Business Support Team) |
 | 4 | Revision and recording of the TMLU | TMLU negotiation, TMLU record keeping | TMLU steward |
 | 5 | Escalation if unresolved | Escalation to Management, Escalation readiness guidance (Business Support Team) | Consensus facilitator, Consensus facilitator (Business Support Team) |
 
@@ -1932,7 +1932,7 @@ Takes an issue the Technical Team cannot resolve by consensus to the Management 
 | --- | --- | --- | --- |
 | 1 | Confirmation that consensus has failed | Consensus decision-making, Escalation readiness guidance (Business Support Team) | Consensus facilitator, Consensus facilitator (Business Support Team) |
 | 2 | Preparation of the escalation | Escalation to Management, Escalation process history (Business Support Team) | Consensus facilitator |
-| 3 | Resolution by the Management Team<br>*Gap:* Which Management role resolves a Technical Team deadlock is not agreed; Management consults Coaching & Advice on steps already taken before mediating. | Escalated deadlock resolution (Management Team) | Chief executive officer (CEO) (Management Team), Governance rules steward (Management Team) |
+| 3 | Resolution by the Management Team<br>*Gap:* Which Management role resolves a Technical Team deadlock is not agreed; Management consults Coaching & Advice on steps already taken before it decides. | Escalated deadlock resolution (Management Team) | Chief executive officer (CEO) (Management Team), Governance rules steward (Management Team) |
 | 4 | Recording and carrying out of the resolution | Team decision record keeping, Team work planning | Consensus facilitator, Work coordinator |
 
 ### Handling a declared conflict of interest or conduct concern in a team decision

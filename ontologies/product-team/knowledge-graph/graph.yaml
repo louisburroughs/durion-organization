@@ -955,15 +955,15 @@ nodes:
       basis: map
   - id: pt:capability/facilitation-and-mediation-requests
     type: Capability
-    label: "Facilitation and mediation requests"
-    description: "Asking Business Support to facilitate or mediate when the team cannot reach consensus on its own."
+    label: "Facilitation, coaching and advice requests"
+    description: "Asking Business Support for consensus facilitation, coaching or advice when the team cannot reach consensus or settle a disagreement on its own. The team and its members stay the ones who settle it."
     props:
       status: candidate
       basis: map
   - id: pt:capability/deadlock-escalation
     type: Capability
     label: "Deadlock escalation"
-    description: "Taking an issue that stays unresolved after facilitation and mediation to the Management Team."
+    description: "Taking an issue that stays unresolved after direct discussion, renegotiation, facilitation and conflict coaching to the Management Team."
     props:
       status: candidate
       basis: map
@@ -2929,7 +2929,7 @@ nodes:
           roles: ["pt:role/tmlu-steward", "pt:role/work-coordinator"]
         - name: "Facilitated review of commitments against results"
           roles: ["pt:role/tmlu-steward", "bss:role/tmlu-facilitator", "bss:role/self-management-coach"]
-        - name: "Settling of disagreements over commitments"
+        - name: "Working through disagreements over commitments, with conflict coaching and advice where the members ask for it"
           roles: ["bss:role/mediator", "pt:role/consensus-facilitator"]
         - name: "Agreement of revisions, with conflicts of interest handled"
           roles: ["pt:role/consensus-facilitator", "pt:role/tmlu-steward"]
@@ -3012,7 +3012,7 @@ nodes:
       outcome: "The person is no longer a member of the team, their responsibilities are reallocated, and any employment question sits with Employment & separation"
       hands_to: ["Termination decision and execution (Management Team, Employment & separation)"]
       stages:
-        - name: "Attempt to resolve the concern"
+        - name: "Attempt to resolve the concern, with coaching and advice where asked"
           roles: ["pt:role/tmlu-steward", "bss:role/self-management-coach", "bss:role/mediator"]
           gap: "Whether resolution must be attempted before a removal is not defined."
         - name: "Removal decision by consensus, with conflicts of interest handled"
@@ -3094,19 +3094,19 @@ nodes:
   - id: pt:journey/member-disagreement-resolution
     type: Journey
     label: "Resolving a disagreement between members"
-    description: "Helps members settle a working disagreement that is not a decision deadlock, so the team can keep working together."
+    description: "Takes a working disagreement between members that is not a decision deadlock to the point where the members have settled it themselves, with coaching and advice from Business Support where they ask for it, so the team can keep working together."
     props:
       status: candidate
       basis: proposal
       kind: event
       trigger: "A disagreement between members affects how the team works"
-      outcome: "The disagreement is settled or referred to the right route"
+      outcome: "The members have settled the disagreement themselves, or it is referred to the right route"
       hands_to: ["Complaint intake and investigation (Management Team, Human Resources)"]
       stages:
         - name: "Attempt to resolve within the team"
           roles: ["pt:role/consensus-facilitator"]
           gap: "No team-side capability covers interpersonal disagreements as distinct from decisions."
-        - name: "Request for coaching or mediation"
+        - name: "Request for conflict coaching or advice"
           roles: ["pt:role/consensus-facilitator", "bss:role/mediator", "bss:role/self-management-coach"]
         - name: "Referral of conduct complaints to the formal route"
           roles: ["bss:role/mediator", "mgmt:role/employee-relations-investigator"]
@@ -5616,7 +5616,7 @@ edges:
     to: bss:subdomain/mediation-conflict-resolution
     type: relates_to
     props:
-      role: "mediation"
+      role: "conflict coaching and advice"
   - from: pt:capability/deadlock-escalation
     to: pt:subdomain/consensus-decisions-escalation
     type: part_of
@@ -7388,7 +7388,7 @@ edges:
     type: relates_to
     props:
       home: true
-      role: "Facilitation of consensus meetings, the decision record and the preparation of escalations to Business Support mediation or the Management Team"
+      role: "Facilitation of consensus meetings, the decision record and requests to Business Support for facilitation, coaching or advice, and the preparation of escalations to the Management Team"
       subdomains: [pt:subdomain/consensus-decisions-escalation]
   - from: pt:role/membership-coordinator
     to: pt:domain/management
@@ -12244,61 +12244,6 @@ edges:
     type: relates_to
     props:
       home: true
-  - from: pt:journey/tmlu-review
-    to: pt:capability/tmlu-review
-    type: uses
-    props:
-      stage: 1
-  - from: pt:journey/tmlu-review
-    to: pt:capability/progress-tracking
-    type: uses
-    props:
-      stage: 1
-  - from: pt:journey/tmlu-review
-    to: pt:capability/tmlu-review
-    type: uses
-    props:
-      stage: 2
-  - from: pt:journey/tmlu-review
-    to: bss:capability/quarterly-tmlu-review-facilitation
-    type: uses
-    props:
-      stage: 2
-  - from: pt:journey/tmlu-review
-    to: bss:capability/individual-management-coaching
-    type: uses
-    props:
-      stage: 2
-  - from: pt:journey/tmlu-review
-    to: bss:capability/tmlu-commitment-mediation
-    type: uses
-    props:
-      stage: 3
-  - from: pt:journey/tmlu-review
-    to: pt:capability/facilitation-and-mediation-requests
-    type: uses
-    props:
-      stage: 3
-  - from: pt:journey/tmlu-review
-    to: pt:capability/consensus-decision-making
-    type: uses
-    props:
-      stage: 4
-  - from: pt:journey/tmlu-review
-    to: pt:capability/conflict-of-interest-handling
-    type: uses
-    props:
-      stage: 4
-  - from: pt:journey/tmlu-review
-    to: pt:capability/tmlu-record-keeping
-    type: uses
-    props:
-      stage: 5
-  - from: pt:journey/tmlu-review
-    to: pt:domain/management
-    type: relates_to
-    props:
-      home: true
   - from: pt:journey/tmlu-record-retention
     to: pt:capability/tmlu-record-keeping
     type: uses
@@ -12439,71 +12384,6 @@ edges:
     type: relates_to
     props:
       home: true
-  - from: pt:journey/member-removal
-    to: pt:capability/tmlu-review
-    type: uses
-    props:
-      stage: 1
-  - from: pt:journey/member-removal
-    to: bss:capability/team-coaching
-    type: uses
-    props:
-      stage: 1
-  - from: pt:journey/member-removal
-    to: bss:capability/disagreement-mediation
-    type: uses
-    props:
-      stage: 1
-  - from: pt:journey/member-removal
-    to: pt:capability/member-removal-from-team
-    type: uses
-    props:
-      stage: 2
-  - from: pt:journey/member-removal
-    to: pt:capability/consensus-decision-making
-    type: uses
-    props:
-      stage: 2
-  - from: pt:journey/member-removal
-    to: pt:capability/conflict-of-interest-handling
-    type: uses
-    props:
-      stage: 2
-  - from: pt:journey/member-removal
-    to: mgmt:capability/conflict-of-interest-rule-setting
-    type: uses
-    props:
-      stage: 2
-  - from: pt:journey/member-removal
-    to: pt:capability/team-decision-record
-    type: uses
-    props:
-      stage: 3
-  - from: pt:journey/member-removal
-    to: pt:capability/responsibility-allocation
-    type: uses
-    props:
-      stage: 4
-  - from: pt:journey/member-removal
-    to: pt:capability/commitment-and-capacity-matching
-    type: uses
-    props:
-      stage: 4
-  - from: pt:journey/member-removal
-    to: pt:capability/member-removal-from-team
-    type: uses
-    props:
-      stage: 5
-  - from: pt:journey/member-removal
-    to: mgmt:capability/termination-decision
-    type: uses
-    props:
-      stage: 5
-  - from: pt:journey/member-removal
-    to: pt:domain/management
-    type: relates_to
-    props:
-      home: true
   - from: pt:journey/member-resignation
     to: pt:capability/member-departure-handling
     type: uses
@@ -12615,46 +12495,6 @@ edges:
     props:
       stage: 4
   - from: pt:journey/consensus-decision
-    to: pt:domain/management
-    type: relates_to
-    props:
-      home: true
-  - from: pt:journey/member-disagreement-resolution
-    to: pt:capability/team-process-improvement
-    type: uses
-    props:
-      stage: 1
-  - from: pt:journey/member-disagreement-resolution
-    to: pt:capability/facilitation-and-mediation-requests
-    type: uses
-    props:
-      stage: 2
-  - from: pt:journey/member-disagreement-resolution
-    to: bss:capability/mediation-suitability-screening
-    type: uses
-    props:
-      stage: 2
-  - from: pt:journey/member-disagreement-resolution
-    to: bss:capability/disagreement-mediation
-    type: uses
-    props:
-      stage: 2
-  - from: pt:journey/member-disagreement-resolution
-    to: bss:capability/team-coaching
-    type: uses
-    props:
-      stage: 2
-  - from: pt:journey/member-disagreement-resolution
-    to: bss:capability/complaint-route-signposting
-    type: uses
-    props:
-      stage: 3
-  - from: pt:journey/member-disagreement-resolution
-    to: mgmt:capability/complaint-intake
-    type: uses
-    props:
-      stage: 3
-  - from: pt:journey/member-disagreement-resolution
     to: pt:domain/management
     type: relates_to
     props:
@@ -17127,3 +16967,165 @@ edges:
     type: uses
     props:
       stage: 13
+
+  # Merged journeys and capabilities decided in review
+  - from: pt:journey/tmlu-review
+    to: pt:capability/tmlu-review
+    type: uses
+    props:
+      stage: 1
+  - from: pt:journey/tmlu-review
+    to: pt:capability/progress-tracking
+    type: uses
+    props:
+      stage: 1
+  - from: pt:journey/tmlu-review
+    to: pt:capability/tmlu-review
+    type: uses
+    props:
+      stage: 2
+  - from: pt:journey/tmlu-review
+    to: bss:capability/quarterly-tmlu-review-facilitation
+    type: uses
+    props:
+      stage: 2
+  - from: pt:journey/tmlu-review
+    to: bss:capability/individual-management-coaching
+    type: uses
+    props:
+      stage: 2
+  - from: pt:journey/tmlu-review
+    to: bss:capability/tmlu-commitment-mediation
+    type: uses
+    props:
+      stage: 3
+  - from: pt:journey/tmlu-review
+    to: pt:capability/facilitation-and-mediation-requests
+    type: uses
+    props:
+      stage: 3
+  - from: pt:journey/tmlu-review
+    to: pt:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 4
+  - from: pt:journey/tmlu-review
+    to: pt:capability/conflict-of-interest-handling
+    type: uses
+    props:
+      stage: 4
+  - from: pt:journey/tmlu-review
+    to: pt:capability/tmlu-record-keeping
+    type: uses
+    props:
+      stage: 5
+  - from: pt:journey/tmlu-review
+    to: pt:domain/management
+    type: relates_to
+    props:
+      home: true
+  - from: pt:journey/member-removal
+    to: pt:capability/tmlu-review
+    type: uses
+    props:
+      stage: 1
+  - from: pt:journey/member-removal
+    to: bss:capability/team-coaching
+    type: uses
+    props:
+      stage: 1
+  - from: pt:journey/member-removal
+    to: bss:capability/disagreement-mediation
+    type: uses
+    props:
+      stage: 1
+  - from: pt:journey/member-removal
+    to: pt:capability/member-removal-from-team
+    type: uses
+    props:
+      stage: 2
+  - from: pt:journey/member-removal
+    to: pt:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 2
+  - from: pt:journey/member-removal
+    to: pt:capability/conflict-of-interest-handling
+    type: uses
+    props:
+      stage: 2
+  - from: pt:journey/member-removal
+    to: mgmt:capability/conflict-of-interest-rule-setting
+    type: uses
+    props:
+      stage: 2
+  - from: pt:journey/member-removal
+    to: pt:capability/team-decision-record
+    type: uses
+    props:
+      stage: 3
+  - from: pt:journey/member-removal
+    to: pt:capability/responsibility-allocation
+    type: uses
+    props:
+      stage: 4
+  - from: pt:journey/member-removal
+    to: pt:capability/commitment-and-capacity-matching
+    type: uses
+    props:
+      stage: 4
+  - from: pt:journey/member-removal
+    to: pt:capability/member-removal-from-team
+    type: uses
+    props:
+      stage: 5
+  - from: pt:journey/member-removal
+    to: mgmt:capability/termination-decision
+    type: uses
+    props:
+      stage: 5
+  - from: pt:journey/member-removal
+    to: pt:domain/management
+    type: relates_to
+    props:
+      home: true
+  - from: pt:journey/member-disagreement-resolution
+    to: pt:capability/team-process-improvement
+    type: uses
+    props:
+      stage: 1
+  - from: pt:journey/member-disagreement-resolution
+    to: pt:capability/facilitation-and-mediation-requests
+    type: uses
+    props:
+      stage: 2
+  - from: pt:journey/member-disagreement-resolution
+    to: bss:capability/mediation-suitability-screening
+    type: uses
+    props:
+      stage: 2
+  - from: pt:journey/member-disagreement-resolution
+    to: bss:capability/disagreement-mediation
+    type: uses
+    props:
+      stage: 2
+  - from: pt:journey/member-disagreement-resolution
+    to: bss:capability/team-coaching
+    type: uses
+    props:
+      stage: 2
+  - from: pt:journey/member-disagreement-resolution
+    to: bss:capability/complaint-route-signposting
+    type: uses
+    props:
+      stage: 3
+  - from: pt:journey/member-disagreement-resolution
+    to: mgmt:capability/complaint-intake
+    type: uses
+    props:
+      stage: 3
+  - from: pt:journey/member-disagreement-resolution
+    to: pt:domain/management
+    type: relates_to
+    props:
+      home: true

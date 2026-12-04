@@ -2946,7 +2946,7 @@ nodes:
       kind: event
       trigger: "An employee raises a conduct complaint"
       outcome: "The complaint is investigated, an outcome is decided and applied, and the complainant is protected throughout"
-      hands_to: ["termination if the outcome would be termination (this domain)", "Peer mediation where the issue is a disagreement (bss-coaching-advice)", "Disputes & claims if it becomes a legal claim (mgmt-risk-compliance)"]
+      hands_to: ["termination if the outcome would be termination (this domain)", "Conflict coaching where the issue is a disagreement (bss-coaching-advice)", "Disputes & claims if it becomes a legal claim (mgmt-risk-compliance)"]
       stages:
         - name: "Signposting to the right route"
           roles: ["bss:role/self-management-coach", "bss:role/mediator"]
@@ -4520,7 +4520,7 @@ nodes:
   - id: mgmt:journey/escalated-deadlock-resolution
     type: Journey
     label: "Resolving a team's deadlock"
-    description: "Takes a decision a Product, Business Support or Technical Team cannot reach by consensus through facilitation and mediation and, if still unresolved, to the Management Team, which resolves it and returns it to the team."
+    description: "Takes a decision a Product, Business Support or Technical Team cannot reach by consensus through facilitation and conflict coaching and, if still unresolved, to the Management Team, which resolves it and returns it to the team."
     props:
       status: candidate
       basis: proposal
@@ -4532,14 +4532,14 @@ nodes:
       stages:
         - name: "Team attempt at consensus and request for facilitation"
           roles: ["pt:role/consensus-facilitator", "bss:role/consensus-facilitator"]
-        - name: "Mediation"
+        - name: "Conflict coaching"
           roles: ["bss:role/mediator", "pt:role/consensus-facilitator"]
         - name: "Preparation and escalation to the Management Team"
           roles: ["pt:role/team-governance-liaison", "bss:role/bss-consensus-steward", "tech:role/consensus-facilitator", "bss:role/consensus-facilitator"]
           gap: "The escalation procedure and the criteria for persistent deadlock are not yet defined (Product Team domain map open question 2)."
         - name: "Consultation on the steps already taken"
           roles: ["bss:role/consensus-facilitator", "bss:role/mediator", "mgmt:role/management-consensus-facilitator"]
-          gap: "The record must carry steps taken only, never coaching or mediation content."
+          gap: "The record must carry steps taken only, never coaching content."
         - name: "Check for conflicts of interest"
           roles: ["mgmt:role/governance-rules-steward", "mgmt:role/management-consensus-facilitator"]
         - name: "Resolution of the deadlock by the Management Team"
@@ -5239,7 +5239,7 @@ nodes:
           gap: "How the Management Team keeps its own TMLU records is not modelled (Business Support has bss:capability/tmlu-record-keeping for itself; no Management equivalent)."
         - name: "Periodic review of the TMLU"
           roles: ["mgmt:role/management-responsibilities-steward", "bss:role/tmlu-facilitator"]
-        - name: "Mediation of a disputed commitment"
+        - name: "Conflict coaching over a disputed commitment"
           roles: ["bss:role/mediator", "mgmt:role/management-responsibilities-steward"]
   - id: mgmt:journey/mgmt-consensus-decision
     type: Journey
@@ -5913,7 +5913,7 @@ edges:
     to: bss:subdomain/consensus-facilitation-escalation-support
     type: relates_to
     props:
-      role: "report of the steps already taken, never coaching or mediation content"
+      role: "report of the steps already taken, never coaching content"
   - from: mgmt:capability/tmlu-procedure-stewardship
     to: mgmt:subdomain/governance
     type: part_of
@@ -6878,7 +6878,7 @@ edges:
     to: bss:subdomain/mediation-conflict-resolution
     type: relates_to
     props:
-      role: "mediation of peer disagreements, separately"
+      role: "conflict coaching in peer disagreements, separately"
   - from: mgmt:capability/complaint-intake
     to: mgmt:subdomain/governance
     type: relates_to
@@ -19422,11 +19422,6 @@ edges:
       stage: 2
   - from: mgmt:journey/escalated-deadlock-resolution
     to: bss:capability/disagreement-mediation
-    type: uses
-    props:
-      stage: 2
-  - from: mgmt:journey/escalated-deadlock-resolution
-    to: bss:capability/external-mediator-engagement
     type: uses
     props:
       stage: 2

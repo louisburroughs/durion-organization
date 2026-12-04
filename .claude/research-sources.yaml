@@ -73,7 +73,7 @@ hosts:
   spdx.org:                      {name: "SPDX licence list", kind: standards-body}
   choosealicense.com:            {name: "Choose a License", kind: practitioner}
 
-  # Coaching and mediation
+  # Coaching and advice
   coachingfederation.org:        {name: "International Coaching Federation (competencies, ethics)", kind: professional-body}
   www.adr.org:                   {name: "American Arbitration Association (mediation rules)", kind: professional-body}
   www.pon.harvard.edu:           {name: "Harvard Program on Negotiation", kind: research}

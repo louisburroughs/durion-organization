@@ -479,36 +479,29 @@ nodes:
   # Capabilities of Conflict coaching & advice
   - id: bss:capability/disagreement-mediation
     type: Capability
-    label: "Disagreement mediation"
-    description: "Mediates a disagreement between colleagues or teams so the parties reach their own resolution."
+    label: "Conflict coaching"
+    description: "Coaches the people in a disagreement and advises them on ways through it, so they reach their own resolution. Business Support is never a neutral go-between within a team."
     props:
       status: candidate
       basis: map
   - id: bss:capability/tmlu-commitment-mediation
     type: Capability
-    label: "TMLU commitment mediation"
-    description: "Runs the mediation step when a TMLU commitment is not fulfilled, after direct discussion and renegotiation."
+    label: "TMLU commitment conflict coaching"
+    description: "Coaches and advises the people concerned when a TMLU commitment is not fulfilled, after direct discussion and renegotiation, so they settle it themselves. It is the conflict coaching step before escalation to the Management Team."
     props:
       status: candidate
       basis: map
-  - id: bss:capability/external-mediator-engagement
-    type: Capability
-    label: "External mediator engagement"
-    description: "Engages a professional mediator from outside when a case needs independence or specialist skill."
-    props:
-      status: candidate
-      basis: proposal
   - id: bss:capability/unresolved-issue-handover
     type: Capability
     label: "Unresolved issue handover"
-    description: "Passes a collective issue that mediation could not settle on to consensus facilitation, without passing on what was said."
+    description: "Passes a collective issue that the people could not settle with conflict coaching on to consensus facilitation, without passing on what was said."
     props:
       status: candidate
       basis: proposal
   - id: bss:capability/mediation-suitability-screening
     type: Capability
-    label: "Mediation suitability screening"
-    description: "Checks, before and during a mediation, whether the matter is a disagreement mediation can take or a conduct or wage complaint that belongs to Human Resources (or to Governance when it is about a Management Team member), and points the parties to that route without passing on what was said."
+    label: "Conflict coaching suitability check"
+    description: "Checks, before and during conflict coaching, whether the matter is a disagreement that coaching and advice can help with, or a conduct or wage complaint that belongs to Human Resources (or to Governance when it is about a Management Team member). Where it is a complaint, complaint route signposting tells the person the route; nothing said is passed on."
     props:
       status: candidate
       basis: proposal
@@ -524,7 +517,7 @@ nodes:
   - id: bss:capability/escalation-process-history
     type: Capability
     label: "Escalation process history"
-    description: "Tells the Management Team which earlier steps (direct discussion, renegotiation, mediation) have been taken on an escalated issue, never their content."
+    description: "Tells the Management Team which earlier steps (direct discussion, renegotiation, conflict coaching) have been taken on an escalated issue, never their content."
     props:
       status: candidate
       basis: map
@@ -1242,8 +1235,8 @@ nodes:
       basis: proposal
   - id: bss:role/mediator
     type: Actor
-    label: "Mediator"
-    description: "Responsibility for mediating disagreements between colleagues or teams, including the mediation step when a TMLU commitment is not fulfilled, so the parties reach their own resolution."
+    label: "Conflict coach"
+    description: "Responsibility for coaching the people in a disagreement and advising them on ways through it, including when a TMLU commitment is not fulfilled, so they reach their own resolution. The role never acts as a neutral go-between within a team and keeps what is said confidential."
     props:
       status: candidate
       basis: proposal
@@ -1634,28 +1627,28 @@ nodes:
           gap: "How a walk's usefulness is judged is not defined; pt:capability/improvement-outcome-review covers product improvements, not walks."
   - id: bss:journey/disagreement-mediation
     type: Journey
-    label: "Mediating a disagreement"
-    description: "Helps colleagues or teams in a disagreement reach their own resolution."
+    label: "Coaching the people in a disagreement"
+    description: "Coaches colleagues or teams in a disagreement and advises them on ways through it, so they reach their own resolution."
     props:
       status: candidate
       basis: proposal
       kind: event
-      trigger: "Colleagues or teams ask for mediation of a disagreement"
-      outcome: "The parties have reached their own resolution, or the matter has been handed on without its content"
+      trigger: "Colleagues or teams in a disagreement ask for conflict coaching"
+      outcome: "The people have reached their own resolution, or the matter has been handed on without its content"
       hands_from: ["Consensus decisions & escalation (any team)"]
       hands_to: ["Consensus facilitation (this domain)", "Human Resources: complaint intake", "Governance: Management Team member complaint intake"]
       stages:
-        - name: "Request for mediation"
+        - name: "Request for conflict coaching"
           roles: ["pt:role/consensus-facilitator", "bss:role/mediator"]
-        - name: "Suitability screening"
+        - name: "Suitability check"
           roles: ["bss:role/mediator"]
           gap: "Proposal: separates disagreements from conduct or wage complaints, which belong to Human Resources or Governance."
-        - name: "Choice of mediator"
+        - name: "Agreement of the coaching focus"
           roles: ["bss:role/mediator"]
-          gap: "When independence requires an outside mediator is not decided."
-        - name: "Mediation sessions"
+          gap: "Business Support does not arrange an outside mediator; a team that wants one buys it itself within its limits."
+        - name: "Conflict coaching sessions"
           roles: ["bss:role/mediator"]
-        - name: "Recording that mediation took place"
+        - name: "Recording that conflict coaching took place"
           roles: ["bss:role/mediator"]
           gap: "Where the process history (not the content) is kept, and for how long, is not decided."
         - name: "Hand-over of unresolved collective issues"
@@ -1664,13 +1657,13 @@ nodes:
   - id: bss:journey/tmlu-commitment-dispute
     type: Journey
     label: "Resolving an unfulfilled TMLU commitment"
-    description: "Takes a TMLU commitment a member has not fulfilled through direct discussion, renegotiation and mediation."
+    description: "Takes a TMLU commitment a member has not fulfilled through direct discussion, renegotiation and conflict coaching."
     props:
       status: candidate
       basis: proposal
       kind: event
       trigger: "A team finds that a member's TMLU commitment is not being fulfilled"
-      outcome: "The commitment is fulfilled, renegotiated or settled in mediation, or the team escalates with a known process history"
+      outcome: "The commitment is fulfilled or renegotiated, or the people concerned settle it themselves with conflict coaching, or the team escalates with a known process history"
       hands_from: ["Quarterly TMLU review (this domain)"]
       hands_to: ["Escalation support (this domain)", "Governance (Management Team): escalated deadlock resolution", "Employment & separation (Management Team) where termination follows"]
       stages:
@@ -1679,17 +1672,17 @@ nodes:
           gap: "Coaching & Advice is not involved unless asked."
         - name: "Renegotiation of the commitment"
           roles: ["pt:role/tmlu-steward", "bss:role/tmlu-facilitator"]
-        - name: "Hand-over to mediation"
+        - name: "Request for conflict coaching"
           roles: ["bss:role/tmlu-facilitator", "bss:role/mediator"]
-        - name: "Suitability screening"
+        - name: "Suitability check"
           roles: ["bss:role/mediator"]
           gap: "Proposal."
-        - name: "Mediation of the commitment"
+        - name: "Conflict coaching on the commitment"
           roles: ["bss:role/mediator"]
         - name: "Recording of the outcome in the team's TMLU record"
           roles: ["pt:role/tmlu-steward"]
           gap: "The team keeps the record; Business Support holds none."
-        - name: "Escalation when mediation fails"
+        - name: "Escalation when the commitment stays unresolved"
           roles: ["bss:role/consensus-facilitator", "pt:role/consensus-facilitator"]
   - id: bss:journey/consensus-facilitation
     type: Journey
@@ -1701,7 +1694,7 @@ nodes:
       kind: request
       trigger: "A team asks for help reaching consensus on a decision"
       outcome: "The team has made its own consensus decision, or knows it is deadlocked and what steps remain"
-      hands_from: ["Consensus decisions & escalation (any team)", "Disagreement mediation (this domain)"]
+      hands_from: ["Consensus decisions & escalation (any team)", "Coaching the people in a disagreement (this domain)"]
       hands_to: ["Escalation support (this domain)"]
       stages:
         - name: "Request for facilitation"
@@ -1728,7 +1721,7 @@ nodes:
       basis: proposal
       kind: event
       trigger: "A team escalates an unresolved issue to the Management Team"
-      outcome: "The Management Team knows which earlier steps (direct discussion, renegotiation, mediation) were taken and can decide its next step"
+      outcome: "The Management Team knows which earlier steps (direct discussion, renegotiation, conflict coaching) were taken and can decide its next step"
       hands_from: ["Consensus facilitation (this domain)", "Resolving an unfulfilled TMLU commitment (this domain)"]
       hands_to: ["Governance (Management Team): escalated deadlock resolution"]
       stages:
@@ -1740,9 +1733,9 @@ nodes:
         - name: "Report of the process history"
           roles: ["bss:role/consensus-facilitator", "bss:role/mediator"]
           gap: "Format of the process history and the consent needed to share it are not decided."
-        - name: "Offer of mediation if not yet tried"
+        - name: "Offer of conflict coaching if not yet tried"
           roles: ["bss:role/mediator"]
-          gap: "Whether the Management Team may send an issue back for mediation is not recorded."
+          gap: "Whether the Management Team may send an issue back for conflict coaching is not recorded."
         - name: "Resolution under reserved authority"
           roles: ["mgmt:role/chief-executive-officer"]
           gap: "Management Team's step; outside this domain."
@@ -1817,39 +1810,39 @@ nodes:
   - id: bss:journey/complaint-signposting
     type: Journey
     label: "Signposting a conduct or wage concern"
-    description: "Points a colleague who raises a conduct or wage concern during coaching or mediation to where complaints are received, leaving the choice to them."
+    description: "Points a colleague who raises a conduct or wage concern during coaching, including conflict coaching, to where complaints are received, leaving the choice to them."
     props:
       status: candidate
       basis: proposal
       kind: event
-      trigger: "A conduct or wage concern surfaces in coaching or mediation"
+      trigger: "A conduct or wage concern surfaces in coaching or conflict coaching"
       outcome: "The colleague knows the complaint route and decides for themselves whether to use it; nothing said is passed on"
-      hands_from: ["Coaching or mediation engagements (this domain)"]
+      hands_from: ["Coaching and conflict coaching engagements (this domain)"]
       hands_to: ["Human Resources (Management Team): complaint intake and investigation", "Governance (Management Team): complaints about a Management Team member"]
       stages:
         - name: "Recognition that the matter is a complaint"
           roles: ["bss:role/mediator", "bss:role/self-management-coach"]
           gap: "Both capabilities are proposals."
-        - name: "Pausing of mediation where needed"
+        - name: "Pausing of conflict coaching where needed"
           roles: ["bss:role/mediator"]
-          gap: "Whether mediation stops or continues alongside a complaint is not decided."
+          gap: "Whether conflict coaching stops or continues alongside a complaint is not decided."
         - name: "Signposting of the route"
           roles: ["bss:role/self-management-coach", "bss:role/mediator"]
-          gap: "Whether the coach or mediator has any reporting duty under US federal or state law is not researched; the state involved is open."
+          gap: "Whether a coach has any reporting duty under US federal or state law is not researched; the state involved is open."
         - name: "Complaint intake if the colleague reports"
           roles: ["mgmt:role/employee-relations-investigator", "mgmt:role/corporate-secretary"]
           gap: "Management Team's step; outside this domain."
   - id: bss:journey/anonymised-pattern-sharing
     type: Journey
-    label: "Sharing anonymised patterns from coaching and mediation"
+    label: "Sharing anonymised patterns from coaching"
     description: "Turns recurring themes into anonymised patterns that improve training and practice without naming anyone."
     props:
       status: candidate
       basis: proposal
       kind: cycle
-      trigger: "Recurring themes appear across coaching and mediation engagements"
+      trigger: "Recurring themes appear across coaching and conflict coaching engagements"
       outcome: "Anonymised patterns have reached the places that can act on them, with no content or person identifiable"
-      hands_from: ["Coaching and mediation engagements (this domain)"]
+      hands_from: ["Coaching and conflict coaching engagements (this domain)"]
       hands_to: ["People Enablement: people-practice training and materials", "Privacy & data protection: impact checks"]
       stages:
         - name: "Distillation of recurring themes"
@@ -1857,38 +1850,12 @@ nodes:
           gap: "Proposal; the test for adequate anonymisation is not defined."
         - name: "Check for re-identification risk"
           roles: ["bss:role/privacy-officer"]
-        - name: "Exchange between coaching and mediation"
+        - name: "Exchange between self-management coaching and conflict coaching"
           roles: ["bss:role/self-management-coach", "bss:role/mediator"]
         - name: "Use in people-practice training"
           roles: ["bss:role/people-practice-trainer"]
         - name: "Use in kaizen and gemba walks"
           roles: ["bss:role/improvement-walk-host"]
-  - id: bss:journey/external-mediator-engagement
-    type: Journey
-    label: "Engaging an outside mediator"
-    description: "Brings in a professional mediator from outside when a case needs independence or specialist skill."
-    props:
-      status: candidate
-      basis: proposal
-      kind: request
-      trigger: "A mediation case needs independence or skill the in-house mediator cannot provide"
-      outcome: "An outside mediator has mediated the case under terms translated at the edge"
-      hands_from: ["Mediating a disagreement (this domain)", "Resolving an unfulfilled TMLU commitment (this domain)"]
-      hands_to: ["Procurement Advisory: sourcing advice", "Legal: contract support"]
-      stages:
-        - name: "Decision that an outside mediator is needed"
-          roles: ["bss:role/mediator"]
-          gap: "Proposal; the conditions are not decided."
-        - name: "Sourcing advice on mediators"
-          roles: ["bss:role/sourcing-advisor"]
-        - name: "Purchase of the mediation service"
-          roles: ["mgmt:role/corporate-buyer", "pt:role/team-purchasing-coordinator"]
-          gap: "Who buys and pays is not decided."
-        - name: "Agreement of confidentiality terms"
-          roles: ["bss:role/contract-counsel"]
-          gap: "Mediation confidentiality differs by US state; the states involved are open."
-        - name: "Outside mediation and closure"
-          roles: ["bss:role/mediator"]
   - id: bss:journey/security-incident-response
     type: Journey
     label: "Responding to a security incident"
@@ -2508,7 +2475,7 @@ nodes:
       kind: event
       trigger: "A team questions or disputes its product P&L or profit participation figure"
       outcome: "The team has an answer it can check; any error is corrected at its source and the figures are reissued"
-      hands_to: ["Profit rule review (mgmt-finance-investor-relations)", "Mediation if the disagreement is between people (bss-coaching-advice)"]
+      hands_to: ["Profit rule review (mgmt-finance-investor-relations)", "Conflict coaching if the disagreement is between people (bss-coaching-advice)"]
       stages:
         - name: "Intake of the team's question"
           roles: ["bss:role/service-request-coordinator", "pt:role/team-finance-steward", "pt:role/profit-participation-steward"]
@@ -4063,7 +4030,7 @@ nodes:
           roles: ["bss:role/service-request-coordinator"]
         - name: "Routing to the providing domain"
           roles: ["bss:role/service-request-coordinator"]
-          gap: "Requests that need confidential handling (coaching, mediation) are routed like any other service per the context map, but what the intake record may hold about them is not decided; only process history may be shared, never content."
+          gap: "Requests that need confidential handling (coaching) are routed like any other service per the context map, but what the intake record may hold about them is not decided; only process history may be shared, never content."
         - name: "Scheduling of the work in Business Support"
           roles: ["bss:role/bss-work-coordinator"]
         - name: "Delivery of the service"
@@ -4214,7 +4181,7 @@ nodes:
           roles: ["bss:role/service-request-coordinator", "bss:role/service-demand-analyst"]
         - name: "Check of the records for confidential content"
           roles: ["bss:role/service-demand-analyst"]
-          gap: "No capability covers making sure usage reports show no coaching, mediation or TMLU content; the repository forbids that content leaving its domain."
+          gap: "No capability covers making sure usage reports show no coaching or TMLU content; the repository forbids that content leaving its domain."
         - name: "Preparation of each team's report"
           roles: ["bss:role/service-demand-analyst"]
         - name: "Delivery of the report to the team"
@@ -4279,7 +4246,7 @@ nodes:
       stages:
         - name: "Asking teams after their requests"
           roles: ["bss:role/service-demand-analyst"]
-          gap: "Feedback about coaching or mediation must not expose their content; how to ask about those services is not decided."
+          gap: "Feedback about coaching must not expose their content; how to ask about those services is not decided."
         - name: "Consolidation and reporting of results"
           roles: ["bss:role/service-demand-analyst"]
         - name: "Improvement of the services"
@@ -4309,7 +4276,7 @@ nodes:
           roles: ["bss:role/bss-work-coordinator", "bss:role/service-catalog-owner"]
         - name: "Escalation when no remedy is agreed"
           roles: ["bss:role/bss-consensus-steward"]
-          gap: "Whether an unresolved service complaint between teams goes to mediation, to the Management Team's shared services management or to escalated deadlock resolution is not decided."
+          gap: "Whether an unresolved service complaint between teams goes to conflict coaching, to the Management Team's shared services management or to escalated deadlock resolution is not decided."
         - name: "Recording for performance review"
           roles: ["bss:role/service-demand-analyst"]
   - id: bss:journey/new-team-service-onboarding
@@ -4456,13 +4423,13 @@ nodes:
   - id: bss:journey/unfulfilled-commitment-resolution
     type: Journey
     label: "Resolving an unfulfilled TMLU commitment"
-    description: "Takes a member's unmet TMLU commitment through direct discussion, renegotiation, mediation and, if needed, escalation, so the team's commitments are reliable again."
+    description: "Takes a member's unmet TMLU commitment through direct discussion, renegotiation, conflict coaching and, if needed, escalation, so the team's commitments are reliable again."
     props:
       status: candidate
       basis: proposal
       kind: event
       trigger: "A member's TMLU commitment is not being met"
-      outcome: "The commitment is met, renegotiated, settled through mediation, or decided by the Management Team after escalation"
+      outcome: "The commitment is met, renegotiated, settled through conflict coaching, or decided by the Management Team after escalation"
       hands_to: ["Termination decision and execution (Management Team, Human Resources)", "Member departure (this domain)"]
       stages:
         - name: "Direct discussion within the team"
@@ -4470,9 +4437,9 @@ nodes:
           gap: "No capability names the direct discussion between members that comes before renegotiation."
         - name: "Renegotiation of the commitment"
           roles: ["bss:role/bss-tmlu-record-keeper", "bss:role/tmlu-facilitator"]
-        - name: "Mediation of the unfulfilled commitment"
+        - name: "Conflict coaching over the unfulfilled commitment"
           roles: ["bss:role/mediator"]
-          gap: "When the Business Support Team's own member is in mediation, whether a Business Support mediator may act or an external mediator is needed is not decided."
+          gap: "When the Business Support Team's own member is in the disagreement, whether a conflict coach from the same team may coach it is not decided."
         - name: "Escalation to the Management Team"
           roles: ["bss:role/bss-consensus-steward", "bss:role/consensus-facilitator", "mgmt:role/chief-executive-officer"]
         - name: "Recording of the outcome in the TMLU record"
@@ -4919,7 +4886,7 @@ edges:
     to: bss:subdomain/team-individual-coaching
     type: relates_to
     props:
-      role: "destination of coaching and mediation requests"
+      role: "destination of coaching requests"
   - from: bss:capability/service-request-intake
     to: pt:subdomain/purchasing-outside-services
     type: relates_to
@@ -5311,9 +5278,6 @@ edges:
     type: relates_to
     props:
       role: "team whose TMLU commitment is in dispute"
-  - from: bss:capability/external-mediator-engagement
-    to: bss:subdomain/mediation-conflict-resolution
-    type: part_of
   - from: bss:capability/unresolved-issue-handover
     to: bss:subdomain/mediation-conflict-resolution
     type: part_of
@@ -5357,7 +5321,7 @@ edges:
     to: bss:subdomain/mediation-conflict-resolution
     type: relates_to
     props:
-      role: "source of whether mediation took place"
+      role: "source of whether conflict coaching took place"
   - from: bss:capability/escalation-readiness-guidance
     to: bss:subdomain/consensus-facilitation-escalation-support
     type: part_of
@@ -6120,7 +6084,7 @@ edges:
     to: bss:subdomain/mediation-conflict-resolution
     type: relates_to
     props:
-      role: "mediation of unfulfilled commitments"
+      role: "conflict coaching over unfulfilled commitments"
   - from: bss:capability/tmlu-record-keeping
     to: bss:subdomain/responsibilities-tmlus
     type: part_of
@@ -6374,7 +6338,7 @@ edges:
     to: mgmt:subdomain/employment-separation
     type: relates_to
     props:
-      role: "intake and investigation of the complaints mediation does not take"
+      role: "intake and investigation of the complaints conflict coaching does not take"
   - from: bss:capability/mediation-suitability-screening
     to: mgmt:subdomain/organizational-well-being
     type: relates_to
@@ -6384,12 +6348,12 @@ edges:
     to: bss:subdomain/consensus-facilitation-escalation-support
     type: relates_to
     props:
-      role: "notice that mediation was not the applicable step, for the process history"
+      role: "notice that conflict coaching was not the applicable step, for the process history"
   - from: bss:capability/mediation-suitability-screening
     to: mgmt:subdomain/governance
     type: relates_to
     props:
-      role: "intake of the complaints about Management Team members that mediation does not take"
+      role: "intake of the complaints about Management Team members that conflict coaching does not take"
   - from: bss:capability/applicant-record-keeping
     to: bss:subdomain/candidate-screening-support
     type: part_of
@@ -6929,7 +6893,7 @@ edges:
     type: relates_to
     props:
       home: true
-      role: "Mediation of disagreements and unfulfilled TMLU commitments, suitability screening, engagement of outside mediators and handover of unsettled collective issues without their content"
+      role: "Conflict coaching in disagreements and over unfulfilled TMLU commitments, the suitability check and handover of unsettled collective issues without their content"
       subdomains: [bss:subdomain/mediation-conflict-resolution]
   - from: bss:role/consensus-facilitator
     to: bss:domain/coaching-mediation
@@ -7229,7 +7193,7 @@ edges:
     to: bss:capability/anonymised-pattern-sharing
     type: relates_to
     props:
-      role: "Anonymised recurring themes from mediation, without case content"
+      role: "Anonymised recurring themes from conflict coaching, without case content"
   - from: bss:role/improvement-walk-host
     to: bss:capability/anonymised-pattern-sharing
     type: relates_to
@@ -7242,7 +7206,7 @@ edges:
     to: bss:capability/complaint-route-signposting
     type: relates_to
     props:
-      role: "Consistent wording of the complaint routes with mediation suitability screening"
+      role: "Consistent wording of the complaint routes with the conflict coaching suitability check"
   - from: bss:capability/kaizen-and-gemba-walk-organization
     to: bss:role/improvement-walk-host
     type: owned_by
@@ -7262,9 +7226,6 @@ edges:
     type: relates_to
     props:
       role: "Hand-over of the unfulfilled commitment after direct discussion and renegotiation, without the TMLU record"
-  - from: bss:capability/external-mediator-engagement
-    to: bss:role/mediator
-    type: owned_by
   - from: bss:capability/unresolved-issue-handover
     to: bss:role/mediator
     type: owned_by
@@ -7272,7 +7233,7 @@ edges:
     to: bss:capability/unresolved-issue-handover
     type: relates_to
     props:
-      role: "Receipt of the unresolved collective issue, without what was said in mediation"
+      role: "Receipt of the unresolved collective issue, without what was said in conflict coaching"
   - from: bss:capability/mediation-suitability-screening
     to: bss:role/mediator
     type: owned_by
@@ -7280,7 +7241,7 @@ edges:
     to: bss:capability/mediation-suitability-screening
     type: relates_to
     props:
-      role: "Recording that mediation was not the applicable step, for the escalation process history"
+      role: "Recording that conflict coaching was not the applicable step, for the escalation process history"
   - from: bss:capability/consensus-facilitation
     to: bss:role/consensus-facilitator
     type: owned_by
@@ -7291,7 +7252,7 @@ edges:
     to: bss:capability/escalation-process-history
     type: relates_to
     props:
-      role: "Confirmation of whether mediation took place, never its content"
+      role: "Confirmation of whether conflict coaching took place, never its content"
   - from: bss:capability/escalation-readiness-guidance
     to: bss:role/consensus-facilitator
     type: owned_by
@@ -7299,7 +7260,7 @@ edges:
     to: bss:capability/escalation-readiness-guidance
     type: relates_to
     props:
-      role: "Advice on whether mediation remains an open step before escalation"
+      role: "Advice on whether conflict coaching remains an open step before escalation"
   - from: bss:capability/tmlu-needs-identification
     to: bss:role/tmlu-facilitator
     type: owned_by
@@ -8641,226 +8602,6 @@ edges:
     type: relates_to
     props:
       home: true
-  - from: bss:journey/disagreement-mediation
-    to: pt:capability/facilitation-and-mediation-requests
-    type: uses
-    props:
-      stage: 1
-  - from: bss:journey/disagreement-mediation
-    to: bss:capability/service-request-intake
-    type: uses
-    props:
-      stage: 1
-  - from: bss:journey/disagreement-mediation
-    to: bss:capability/mediation-suitability-screening
-    type: uses
-    props:
-      stage: 2
-  - from: bss:journey/disagreement-mediation
-    to: bss:capability/disagreement-mediation
-    type: uses
-    props:
-      stage: 3
-  - from: bss:journey/disagreement-mediation
-    to: bss:capability/external-mediator-engagement
-    type: uses
-    props:
-      stage: 3
-  - from: bss:journey/disagreement-mediation
-    to: bss:capability/disagreement-mediation
-    type: uses
-    props:
-      stage: 4
-  - from: bss:journey/disagreement-mediation
-    to: bss:capability/escalation-process-history
-    type: uses
-    props:
-      stage: 5
-  - from: bss:journey/disagreement-mediation
-    to: bss:capability/unresolved-issue-handover
-    type: uses
-    props:
-      stage: 6
-  - from: bss:journey/disagreement-mediation
-    to: bss:domain/coaching-mediation
-    type: relates_to
-    props:
-      home: true
-  - from: bss:journey/tmlu-commitment-dispute
-    to: pt:capability/tmlu-review
-    type: uses
-    props:
-      stage: 1
-  - from: bss:journey/tmlu-commitment-dispute
-    to: pt:capability/tmlu-negotiation
-    type: uses
-    props:
-      stage: 2
-  - from: bss:journey/tmlu-commitment-dispute
-    to: bss:capability/tmlu-commitment-negotiation-support
-    type: uses
-    props:
-      stage: 2
-  - from: bss:journey/tmlu-commitment-dispute
-    to: bss:capability/tmlu-commitment-mediation
-    type: uses
-    props:
-      stage: 3
-  - from: bss:journey/tmlu-commitment-dispute
-    to: pt:capability/facilitation-and-mediation-requests
-    type: uses
-    props:
-      stage: 3
-  - from: bss:journey/tmlu-commitment-dispute
-    to: bss:capability/mediation-suitability-screening
-    type: uses
-    props:
-      stage: 4
-  - from: bss:journey/tmlu-commitment-dispute
-    to: bss:capability/tmlu-commitment-mediation
-    type: uses
-    props:
-      stage: 5
-  - from: bss:journey/tmlu-commitment-dispute
-    to: pt:capability/tmlu-record-keeping
-    type: uses
-    props:
-      stage: 6
-  - from: bss:journey/tmlu-commitment-dispute
-    to: bss:capability/escalation-readiness-guidance
-    type: uses
-    props:
-      stage: 7
-  - from: bss:journey/tmlu-commitment-dispute
-    to: pt:capability/deadlock-escalation
-    type: uses
-    props:
-      stage: 7
-  - from: bss:journey/tmlu-commitment-dispute
-    to: bss:capability/escalation-process-history
-    type: uses
-    props:
-      stage: 7
-  - from: bss:journey/tmlu-commitment-dispute
-    to: bss:domain/coaching-mediation
-    type: relates_to
-    props:
-      home: true
-  - from: bss:journey/consensus-facilitation
-    to: pt:capability/facilitation-and-mediation-requests
-    type: uses
-    props:
-      stage: 1
-  - from: bss:journey/consensus-facilitation
-    to: bss:capability/service-request-intake
-    type: uses
-    props:
-      stage: 1
-  - from: bss:journey/consensus-facilitation
-    to: bss:capability/consensus-facilitation
-    type: uses
-    props:
-      stage: 2
-  - from: bss:journey/consensus-facilitation
-    to: bss:capability/consensus-facilitation
-    type: uses
-    props:
-      stage: 3
-  - from: bss:journey/consensus-facilitation
-    to: pt:capability/consensus-decision-making
-    type: uses
-    props:
-      stage: 3
-  - from: bss:journey/consensus-facilitation
-    to: tech:capability/consensus-decision-making
-    type: uses
-    props:
-      stage: 3
-  - from: bss:journey/consensus-facilitation
-    to: mgmt:capability/consensus-decision-making
-    type: uses
-    props:
-      stage: 3
-  - from: bss:journey/consensus-facilitation
-    to: bss:capability/consensus-decision-making
-    type: uses
-    props:
-      stage: 3
-  - from: bss:journey/consensus-facilitation
-    to: pt:capability/conflict-of-interest-handling
-    type: uses
-    props:
-      stage: 4
-  - from: bss:journey/consensus-facilitation
-    to: mgmt:capability/conflict-of-interest-rule-setting
-    type: uses
-    props:
-      stage: 4
-  - from: bss:journey/consensus-facilitation
-    to: bss:capability/team-decision-log
-    type: uses
-    props:
-      stage: 5
-  - from: bss:journey/consensus-facilitation
-    to: bss:capability/escalation-readiness-guidance
-    type: uses
-    props:
-      stage: 6
-  - from: bss:journey/consensus-facilitation
-    to: bss:domain/coaching-mediation
-    type: relates_to
-    props:
-      home: true
-  - from: bss:journey/escalation-support
-    to: pt:capability/deadlock-escalation
-    type: uses
-    props:
-      stage: 1
-  - from: bss:journey/escalation-support
-    to: tech:capability/escalation-to-management
-    type: uses
-    props:
-      stage: 1
-  - from: bss:journey/escalation-support
-    to: bss:capability/escalation-to-management-team
-    type: uses
-    props:
-      stage: 1
-  - from: bss:journey/escalation-support
-    to: mgmt:capability/escalated-deadlock-resolution
-    type: uses
-    props:
-      stage: 2
-  - from: bss:journey/escalation-support
-    to: bss:capability/escalation-process-history
-    type: uses
-    props:
-      stage: 2
-  - from: bss:journey/escalation-support
-    to: bss:capability/escalation-process-history
-    type: uses
-    props:
-      stage: 3
-  - from: bss:journey/escalation-support
-    to: bss:capability/disagreement-mediation
-    type: uses
-    props:
-      stage: 4
-  - from: bss:journey/escalation-support
-    to: bss:capability/tmlu-commitment-mediation
-    type: uses
-    props:
-      stage: 4
-  - from: bss:journey/escalation-support
-    to: mgmt:capability/escalated-deadlock-resolution
-    type: uses
-    props:
-      stage: 5
-  - from: bss:journey/escalation-support
-    to: bss:domain/coaching-mediation
-    type: relates_to
-    props:
-      home: true
   - from: bss:journey/tmlu-establishment-for-new-member
     to: bss:capability/tmlu-needs-identification
     type: uses
@@ -9012,121 +8753,6 @@ edges:
     props:
       stage: 4
   - from: bss:journey/tmlu-procedure-change-rollout
-    to: bss:domain/coaching-mediation
-    type: relates_to
-    props:
-      home: true
-  - from: bss:journey/complaint-signposting
-    to: bss:capability/mediation-suitability-screening
-    type: uses
-    props:
-      stage: 1
-  - from: bss:journey/complaint-signposting
-    to: bss:capability/complaint-route-signposting
-    type: uses
-    props:
-      stage: 1
-  - from: bss:journey/complaint-signposting
-    to: bss:capability/mediation-suitability-screening
-    type: uses
-    props:
-      stage: 2
-  - from: bss:journey/complaint-signposting
-    to: bss:capability/complaint-route-signposting
-    type: uses
-    props:
-      stage: 3
-  - from: bss:journey/complaint-signposting
-    to: mgmt:capability/complaint-intake
-    type: uses
-    props:
-      stage: 4
-  - from: bss:journey/complaint-signposting
-    to: mgmt:capability/management-member-complaint-intake
-    type: uses
-    props:
-      stage: 4
-  - from: bss:journey/complaint-signposting
-    to: bss:domain/coaching-mediation
-    type: relates_to
-    props:
-      home: true
-  - from: bss:journey/anonymised-pattern-sharing
-    to: bss:capability/anonymised-pattern-sharing
-    type: uses
-    props:
-      stage: 1
-  - from: bss:journey/anonymised-pattern-sharing
-    to: bss:capability/data-protection-impact-checks
-    type: uses
-    props:
-      stage: 2
-  - from: bss:journey/anonymised-pattern-sharing
-    to: bss:capability/anonymised-pattern-sharing
-    type: uses
-    props:
-      stage: 3
-  - from: bss:journey/anonymised-pattern-sharing
-    to: bss:capability/onboarding-and-feedback-materials
-    type: uses
-    props:
-      stage: 4
-  - from: bss:journey/anonymised-pattern-sharing
-    to: bss:capability/hiring-and-interviewing-training
-    type: uses
-    props:
-      stage: 4
-  - from: bss:journey/anonymised-pattern-sharing
-    to: bss:capability/kaizen-and-gemba-walk-organization
-    type: uses
-    props:
-      stage: 5
-  - from: bss:journey/anonymised-pattern-sharing
-    to: bss:domain/coaching-mediation
-    type: relates_to
-    props:
-      home: true
-  - from: bss:journey/external-mediator-engagement
-    to: bss:capability/external-mediator-engagement
-    type: uses
-    props:
-      stage: 1
-  - from: bss:journey/external-mediator-engagement
-    to: bss:capability/sourcing-options-advice
-    type: uses
-    props:
-      stage: 2
-  - from: bss:journey/external-mediator-engagement
-    to: bss:capability/vendor-selection-guidance
-    type: uses
-    props:
-      stage: 2
-  - from: bss:journey/external-mediator-engagement
-    to: mgmt:capability/corporate-purchasing
-    type: uses
-    props:
-      stage: 3
-  - from: bss:journey/external-mediator-engagement
-    to: pt:capability/outside-service-contracting
-    type: uses
-    props:
-      stage: 3
-  - from: bss:journey/external-mediator-engagement
-    to: bss:capability/contract-drafting
-    type: uses
-    props:
-      stage: 4
-  - from: bss:journey/external-mediator-engagement
-    to: bss:capability/external-mediator-engagement
-    type: uses
-    props:
-      stage: 5
-  - from: bss:journey/external-mediator-engagement
-    to: bss:capability/escalation-process-history
-    type: uses
-    props:
-      stage: 5
-  - from: bss:journey/external-mediator-engagement
     to: bss:domain/coaching-mediation
     type: relates_to
     props:
@@ -14512,11 +14138,6 @@ edges:
     props:
       stage: 4
   - from: bss:journey/capacity-shortfall-response
-    to: bss:capability/external-mediator-engagement
-    type: uses
-    props:
-      stage: 4
-  - from: bss:journey/capacity-shortfall-response
     to: bss:capability/outside-counsel-engagement
     type: uses
     props:
@@ -15678,3 +15299,290 @@ edges:
     type: relates_to
     props:
       role: "Steps already taken, passed on when the Management Team's own deadlock goes to the CEO or the CTO"
+
+  # Merged journeys and capabilities decided in review
+  - from: bss:journey/disagreement-mediation
+    to: pt:capability/facilitation-and-mediation-requests
+    type: uses
+    props:
+      stage: 1
+  - from: bss:journey/disagreement-mediation
+    to: bss:capability/service-request-intake
+    type: uses
+    props:
+      stage: 1
+  - from: bss:journey/disagreement-mediation
+    to: bss:capability/mediation-suitability-screening
+    type: uses
+    props:
+      stage: 2
+  - from: bss:journey/disagreement-mediation
+    to: bss:capability/disagreement-mediation
+    type: uses
+    props:
+      stage: 3
+  - from: bss:journey/disagreement-mediation
+    to: bss:capability/disagreement-mediation
+    type: uses
+    props:
+      stage: 4
+  - from: bss:journey/disagreement-mediation
+    to: bss:capability/escalation-process-history
+    type: uses
+    props:
+      stage: 5
+  - from: bss:journey/disagreement-mediation
+    to: bss:capability/unresolved-issue-handover
+    type: uses
+    props:
+      stage: 6
+  - from: bss:journey/disagreement-mediation
+    to: bss:domain/coaching-mediation
+    type: relates_to
+    props:
+      home: true
+  - from: bss:journey/tmlu-commitment-dispute
+    to: pt:capability/tmlu-review
+    type: uses
+    props:
+      stage: 1
+  - from: bss:journey/tmlu-commitment-dispute
+    to: pt:capability/tmlu-negotiation
+    type: uses
+    props:
+      stage: 2
+  - from: bss:journey/tmlu-commitment-dispute
+    to: bss:capability/tmlu-commitment-negotiation-support
+    type: uses
+    props:
+      stage: 2
+  - from: bss:journey/tmlu-commitment-dispute
+    to: bss:capability/tmlu-commitment-mediation
+    type: uses
+    props:
+      stage: 3
+  - from: bss:journey/tmlu-commitment-dispute
+    to: pt:capability/facilitation-and-mediation-requests
+    type: uses
+    props:
+      stage: 3
+  - from: bss:journey/tmlu-commitment-dispute
+    to: bss:capability/mediation-suitability-screening
+    type: uses
+    props:
+      stage: 4
+  - from: bss:journey/tmlu-commitment-dispute
+    to: bss:capability/tmlu-commitment-mediation
+    type: uses
+    props:
+      stage: 5
+  - from: bss:journey/tmlu-commitment-dispute
+    to: pt:capability/tmlu-record-keeping
+    type: uses
+    props:
+      stage: 6
+  - from: bss:journey/tmlu-commitment-dispute
+    to: bss:capability/escalation-readiness-guidance
+    type: uses
+    props:
+      stage: 7
+  - from: bss:journey/tmlu-commitment-dispute
+    to: pt:capability/deadlock-escalation
+    type: uses
+    props:
+      stage: 7
+  - from: bss:journey/tmlu-commitment-dispute
+    to: bss:capability/escalation-process-history
+    type: uses
+    props:
+      stage: 7
+  - from: bss:journey/tmlu-commitment-dispute
+    to: bss:domain/coaching-mediation
+    type: relates_to
+    props:
+      home: true
+  - from: bss:journey/consensus-facilitation
+    to: pt:capability/facilitation-and-mediation-requests
+    type: uses
+    props:
+      stage: 1
+  - from: bss:journey/consensus-facilitation
+    to: bss:capability/service-request-intake
+    type: uses
+    props:
+      stage: 1
+  - from: bss:journey/consensus-facilitation
+    to: bss:capability/consensus-facilitation
+    type: uses
+    props:
+      stage: 2
+  - from: bss:journey/consensus-facilitation
+    to: bss:capability/consensus-facilitation
+    type: uses
+    props:
+      stage: 3
+  - from: bss:journey/consensus-facilitation
+    to: pt:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 3
+  - from: bss:journey/consensus-facilitation
+    to: tech:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 3
+  - from: bss:journey/consensus-facilitation
+    to: mgmt:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 3
+  - from: bss:journey/consensus-facilitation
+    to: bss:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 3
+  - from: bss:journey/consensus-facilitation
+    to: pt:capability/conflict-of-interest-handling
+    type: uses
+    props:
+      stage: 4
+  - from: bss:journey/consensus-facilitation
+    to: mgmt:capability/conflict-of-interest-rule-setting
+    type: uses
+    props:
+      stage: 4
+  - from: bss:journey/consensus-facilitation
+    to: bss:capability/team-decision-log
+    type: uses
+    props:
+      stage: 5
+  - from: bss:journey/consensus-facilitation
+    to: bss:capability/escalation-readiness-guidance
+    type: uses
+    props:
+      stage: 6
+  - from: bss:journey/consensus-facilitation
+    to: bss:domain/coaching-mediation
+    type: relates_to
+    props:
+      home: true
+  - from: bss:journey/escalation-support
+    to: pt:capability/deadlock-escalation
+    type: uses
+    props:
+      stage: 1
+  - from: bss:journey/escalation-support
+    to: tech:capability/escalation-to-management
+    type: uses
+    props:
+      stage: 1
+  - from: bss:journey/escalation-support
+    to: bss:capability/escalation-to-management-team
+    type: uses
+    props:
+      stage: 1
+  - from: bss:journey/escalation-support
+    to: mgmt:capability/escalated-deadlock-resolution
+    type: uses
+    props:
+      stage: 2
+  - from: bss:journey/escalation-support
+    to: bss:capability/escalation-process-history
+    type: uses
+    props:
+      stage: 2
+  - from: bss:journey/escalation-support
+    to: bss:capability/escalation-process-history
+    type: uses
+    props:
+      stage: 3
+  - from: bss:journey/escalation-support
+    to: bss:capability/disagreement-mediation
+    type: uses
+    props:
+      stage: 4
+  - from: bss:journey/escalation-support
+    to: bss:capability/tmlu-commitment-mediation
+    type: uses
+    props:
+      stage: 4
+  - from: bss:journey/escalation-support
+    to: mgmt:capability/escalated-deadlock-resolution
+    type: uses
+    props:
+      stage: 5
+  - from: bss:journey/escalation-support
+    to: bss:domain/coaching-mediation
+    type: relates_to
+    props:
+      home: true
+  - from: bss:journey/complaint-signposting
+    to: bss:capability/mediation-suitability-screening
+    type: uses
+    props:
+      stage: 1
+  - from: bss:journey/complaint-signposting
+    to: bss:capability/complaint-route-signposting
+    type: uses
+    props:
+      stage: 1
+  - from: bss:journey/complaint-signposting
+    to: bss:capability/mediation-suitability-screening
+    type: uses
+    props:
+      stage: 2
+  - from: bss:journey/complaint-signposting
+    to: bss:capability/complaint-route-signposting
+    type: uses
+    props:
+      stage: 3
+  - from: bss:journey/complaint-signposting
+    to: mgmt:capability/complaint-intake
+    type: uses
+    props:
+      stage: 4
+  - from: bss:journey/complaint-signposting
+    to: mgmt:capability/management-member-complaint-intake
+    type: uses
+    props:
+      stage: 4
+  - from: bss:journey/complaint-signposting
+    to: bss:domain/coaching-mediation
+    type: relates_to
+    props:
+      home: true
+  - from: bss:journey/anonymised-pattern-sharing
+    to: bss:capability/anonymised-pattern-sharing
+    type: uses
+    props:
+      stage: 1
+  - from: bss:journey/anonymised-pattern-sharing
+    to: bss:capability/data-protection-impact-checks
+    type: uses
+    props:
+      stage: 2
+  - from: bss:journey/anonymised-pattern-sharing
+    to: bss:capability/anonymised-pattern-sharing
+    type: uses
+    props:
+      stage: 3
+  - from: bss:journey/anonymised-pattern-sharing
+    to: bss:capability/onboarding-and-feedback-materials
+    type: uses
+    props:
+      stage: 4
+  - from: bss:journey/anonymised-pattern-sharing
+    to: bss:capability/hiring-and-interviewing-training
+    type: uses
+    props:
+      stage: 4
+  - from: bss:journey/anonymised-pattern-sharing
+    to: bss:capability/kaizen-and-gemba-walk-organization
+    type: uses
+    props:
+      stage: 5
+  - from: bss:journey/anonymised-pattern-sharing
+    to: bss:domain/coaching-mediation
+    type: relates_to
+    props:
+      home: true
