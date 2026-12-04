@@ -11,7 +11,6 @@ offices", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
     CAND [label="Candidates", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
     TRN [label="Training &
 coaching providers", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
-    MED [label="Professional mediators", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
     DPA [label="Data protection
 authorities", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
     SEC [label="Security vendors &
@@ -96,10 +95,9 @@ access management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   CAND -> SS [label="applications", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=forward];
   TRN -> PT [label="programmes, materials", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   TRN -> TC [label="external coaching", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
-  MED -> MD [label="external mediation", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   DPA -> PV [label="notifications, inquiries", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   SEC -> SO [label="monitoring, incident response", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
-  { rank=min; LAW IPO REC CAND TRN MED DPA SEC }
+  { rank=min; LAW IPO REC CAND TRN DPA SEC }
   { rank=same; SC IC PE FA CS RA IP TC MD CF TF }
   { rank=same; PT SS RP MM AN SP VM DG PV RM SR SO AM TMC TMM TMR TMP TMB }
   subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;

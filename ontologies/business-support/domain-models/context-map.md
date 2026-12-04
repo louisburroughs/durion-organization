@@ -95,7 +95,7 @@ Click the diagram to open it full size.
 
 Every external interface goes through an anti-corruption layer: an outside party's terms (a law firm's templates, a vendor's contract, a regulator's notice) are translated at the edge and never become Business Support's model.
 
-<a href="diagrams/context-map-external.svg"><img src="diagrams/context-map-external.svg" alt="Business Support external parties: 8 external parties and the subdomains they deal with" width="100%"></a>
+<a href="diagrams/context-map-external.svg"><img src="diagrams/context-map-external.svg" alt="Business Support external parties: 7 external parties and the subdomains they deal with" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -110,7 +110,6 @@ Click the diagram to open it full size.
 | Candidates | Candidate screening support | applications | Into Business Support |
 | Training & coaching providers | People-practice training & materials | programmes, materials | Two-way |
 | Training & coaching providers | Team & individual coaching | external coaching | Two-way |
-| Professional mediators | Conflict coaching & advice | external mediation | Two-way |
 | Data protection authorities | Privacy & data protection | notifications, inquiries | Two-way |
 | Security vendors & incident responders | Security operations & incident response | monitoring, incident response | Two-way |
 
