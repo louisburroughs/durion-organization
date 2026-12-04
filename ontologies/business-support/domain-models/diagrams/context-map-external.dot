@@ -89,6 +89,7 @@ access management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   TRN -> MM [label="external programmes", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   LAW -> CS [label="specialist drafting", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   LAW -> RA [label="specialist advice", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  LAW -> IP [label="specialist advice", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   IPO -> IP [label="registrations", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   REC -> RP [label="partner services", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   REC -> SS [label="candidate shortlists", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=forward];

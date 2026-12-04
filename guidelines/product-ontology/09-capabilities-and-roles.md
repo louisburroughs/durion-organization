@@ -15,13 +15,13 @@ A domain or subdomain says **where** a responsibility sits. It is not a person a
 
 ## Candidate capabilities
 
-A capability is something the business can do, not a screen or an endpoint ([guide 8, step 7](08-how-to-build.md#step-7-organize-capabilities-and-write-specifications)). Before stories and specifications exist, collect candidates for **breadth, not depth**:
+A capability is something the business can do, not a screen or an endpoint ([guide 8, step 15](08-how-to-build.md#step-15-organize-capabilities-and-write-specifications)). Before stories and specifications exist, collect candidates for **breadth, not depth**:
 
 1. Ask each domain agent to propose the capabilities of its own subdomains ([guide 7](07-domain-agents.md)).
 2. Each candidate is `part_of` **exactly one** subdomain, the one that owns it.
 3. It `relates_to` every other subdomain or domain it spans, in the product or in the organization, with a note saying what that node contributes or receives.
 4. It records `status: candidate` and a **basis**: *map* when it restates a responsibility the domain map already gives, *proposal* when the agent inferred it.
-5. A candidate becomes a capability concept in the catalog ([guide 8, step 7](08-how-to-build.md#step-7-organize-capabilities-and-write-specifications)) only once it is agreed.
+5. A candidate becomes a capability concept in the catalog ([guide 8, step 15](08-how-to-build.md#step-15-organize-capabilities-and-write-specifications)) only once it is agreed.
 
 ## Roles
 

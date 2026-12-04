@@ -104,6 +104,7 @@ Click the diagram to open it full size.
 | Training & coaching providers | Marketing methods & training | external programmes | Two-way |
 | External law firms | Contract support | specialist drafting | Two-way |
 | External law firms | Regulatory & compliance advisory | specialist advice | Two-way |
+| External law firms | Intellectual property support | specialist advice | Two-way |
 | Patent & trademark offices | Intellectual property support | registrations | Two-way |
 | Recruiting partners & agencies | Recruiting partner sourcing | partner services | Two-way |
 | Recruiting partners & agencies | Candidate screening support | candidate shortlists | Into Business Support |

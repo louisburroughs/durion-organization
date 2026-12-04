@@ -146,6 +146,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-autonomous
+      provider: in-house
+      mode_reason: "AI can scan and track sources continuously within a set scope; a role reviews the resulting watch list afterwards."
   - id: tech:capability/practical-experimentation
     type: Capability
     label: "Practical experimentation"
@@ -153,6 +156,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      mode_secondary: [ai-led-human-approved]
+      provider: in-house
+      mode_reason: "Choosing what an experiment should prove and reading its results needs a person; AI can build and run much of it."
   - id: tech:capability/product-team-innovation-intake
     type: Capability
     label: "Product Team innovation intake"
@@ -160,6 +167,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Understanding a Product Team's innovation depends on conversation and trust with that team; AI helps record and investigate it."
   - id: tech:capability/research-partnership-coordination
     type: Capability
     label: "Research partnership coordination"
@@ -167,6 +177,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: human-only
+      mode_secondary: [ai-assisted]
+      provider: in-house
+      mode_reason: "Relationships with universities and researchers rest on trust between people; AI only helps prepare material and follow-ups."
   - id: tech:capability/research-agenda-setting
     type: Capability
     label: "Research agenda setting"
@@ -174,6 +188,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Choosing priorities is a judgement the team makes by consensus; AI gathers and ranks the scouting results and stated needs."
 
   # Capabilities of Generalization & validation
   - id: tech:capability/innovation-generalization
@@ -183,6 +200,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can restate a team-specific innovation in general terms; a role holder checks each result keeps the original meaning."
   - id: tech:capability/cross-context-validation
     type: Capability
     label: "Cross-context validation"
@@ -190,6 +210,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "AI can set up and run trials in other contexts with automated tests; a role holder approves each validation result."
   - id: tech:capability/reuse-readiness-assessment
     type: Capability
     label: "Reuse readiness assessment"
@@ -197,6 +221,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Declaring an innovation ready for other teams is an accountable judgement; AI summarizes the validation evidence for the person deciding."
 
   # Capabilities of Packaging & dissemination
   - id: tech:capability/innovation-packaging
@@ -206,6 +233,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "AI can assemble the package and scripted builds can produce it; a role holder approves each package before release."
   - id: tech:capability/adoption-documentation
     type: Capability
     label: "Adoption documentation"
@@ -213,6 +244,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can draft documentation from the package and experiment records; a role holder checks each document is accurate and sufficient."
   - id: tech:capability/adoption-support
     type: Capability
     label: "Adoption support"
@@ -220,6 +254,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      mode_secondary: [ai-autonomous]
+      provider: in-house
+      mode_reason: "Helping a team adopt by demonstrated value needs a person working with it; AI can answer routine questions unattended."
   - id: tech:capability/technical-service-offering
     type: Capability
     label: "Technical service offering"
@@ -227,6 +265,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can draft the service descriptions from what exists; a role holder approves each because agreements commit the team."
   - id: tech:capability/innovation-adoption-register
     type: Capability
     label: "Innovation adoption reporting"
@@ -234,6 +275,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: deterministic
+      provider: in-house
+      mode_reason: "Passing recommended innovations and their adopters to the register is a rule-based data transfer needing no judgement."
   - id: tech:capability/adopter-fault-notification
     type: Capability
     label: "Adopter fault notification"
@@ -241,6 +285,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Adopters come from the register by rule and AI drafts the warning; a role holder approves the advice given."
   - id: tech:capability/tooling-needs-gathering
     type: Capability
     label: "Tooling needs gathering"
@@ -248,6 +296,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      mode_secondary: [ai-autonomous]
+      provider: in-house
+      mode_reason: "Real needs surface in conversation with the teams; AI can collect usage signals and survey answers and keep the view current."
 
   # Capabilities of Technology portability & migration methods
   - id: tech:capability/migration-method-development
@@ -257,6 +309,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Designing a method that preserves an ontology across technologies is novel design work; AI helps analyse and draft."
   - id: tech:capability/technology-transfer-experiments
     type: Capability
     label: "Technology transfer experiments"
@@ -264,6 +319,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      mode_secondary: [ai-assisted]
+      provider: in-house
+      mode_reason: "AI can carry out trial transfers in a sandbox; a role holder judges whether each one preserved the ontology."
   - id: tech:capability/technology-transfer-support
     type: Capability
     label: "Technology transfer support"
@@ -271,6 +330,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Supporting a Product Team through its own migration is advisory work between people; AI helps with analysis and examples."
   - id: tech:capability/portability-pattern-capture
     type: Capability
     label: "Portability pattern capture"
@@ -278,6 +340,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can draft patterns from transfer records; a role holder approves each before reference architectures rely on it."
   - id: tech:capability/cross-team-migration-method
     type: Capability
     label: "Cross-team migration method"
@@ -285,6 +350,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "A method every team must follow by a fixed date carries high stakes and accountability; a person leads with AI help."
 
   # Capabilities of Tools-development sandboxes
   - id: tech:capability/sandbox-provisioning
@@ -294,6 +362,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: deterministic
+      provider: in-house
+      mode_reason: "Environments can be created from scripted definitions with no judgement; a role owns the definitions."
   - id: tech:capability/sandbox-upkeep
     type: Capability
     label: "Sandbox upkeep"
@@ -301,6 +372,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-autonomous
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Non-production environments carry low risk, so AI can update and retire them within set limits; a role reviews afterwards."
   - id: tech:capability/non-production-isolation
     type: Capability
     label: "Non-production isolation"
@@ -308,6 +383,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: deterministic
+      provider: in-house
+      mode_reason: "Separation from production and from Product Team sandboxes is best enforced by access and network rules a role owns."
 
   # Capabilities of Ontology engineering methods
   - id: tech:capability/domain-modeling-and-context-mapping-method
@@ -317,6 +395,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Shaping the strategic modeling method needs a person's judgement about how domains are cut; AI helps draft and compare options."
   - id: tech:capability/knowledge-graph-and-catalog-method
     type: Capability
     label: "Knowledge graph and catalog method"
@@ -324,6 +405,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "The promotion steps are procedural, so AI can draft method revisions; a role holder approves each change before teams follow it."
   - id: tech:capability/ontology-method-coaching
     type: Capability
     label: "Ontology method coaching"
@@ -331,6 +415,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      mode_secondary: [ai-autonomous]
+      provider: in-house
+      mode_reason: "Coaching rests on trust between people and reading a team's situation; an agent can answer routine method questions unaided."
   - id: tech:capability/product-ontology-guideline-drafting
     type: Capability
     label: "Product-ontology guideline drafting"
@@ -338,6 +426,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can draft and revise guideline text from recorded decisions; a role holder must approve it before it goes forward as a standard."
   - id: tech:capability/ontology-practice-assessment
     type: Capability
     label: "Ontology practice assessment"
@@ -345,6 +436,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Tooling gathers the measurements and AI drafts the assessment; a role holder judges which gaps justify changing the methods."
   - id: tech:capability/ontology-rule-correction-method
     type: Capability
     label: "Ontology rule correction method"
@@ -352,6 +447,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Tracing what was built on an entry is mechanical and AI can draft the method; a role holder approves it."
   - id: tech:capability/reverse-engineer-existing-product
     type: Capability
     label: "Reverse engineer existing product"
@@ -359,6 +458,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI produces ontology drafts from code and documents; the method and its outputs need a person's review before a Product Team relies on them."
 
   # Capabilities of Shared semantic model registry
   - id: tech:capability/semantic-model-registration
@@ -368,6 +470,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: deterministic
+      mode_secondary: [ai-led-human-approved]
+      provider: in-house
+      mode_reason: "Recording a model with its governing team is rule-driven record keeping; a role checks an entry only where its description is unclear."
   - id: tech:capability/model-reuse-compatibility-assessment
     type: Capability
     label: "Model reuse compatibility assessment"
@@ -375,6 +481,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Judging whether meanings are compatible between products needs a person's domain judgement; AI can compare definitions and flag differences."
   - id: tech:capability/shared-model-adoption-support
     type: Capability
     label: "Shared model adoption support"
@@ -382,6 +491,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-autonomous
+      mode_secondary: [ai-assisted]
+      provider: in-house
+      mode_reason: "An agent can help teams find and adopt registered models within the registry's limits; a person steps in for difficult adoptions."
   - id: tech:capability/registry-and-data-catalog-alignment
     type: Capability
     label: "Registry and data catalog alignment"
@@ -389,6 +502,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Format comparison is automatable and AI can propose alignments; changes touch another team's catalog, so a role holder approves each one."
   - id: tech:capability/model-adoption-record
     type: Capability
     label: "Model adoption record"
@@ -396,6 +513,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: deterministic
+      provider: in-house
+      mode_reason: "Recording which team adopted which model version is plain record keeping that rules or code can do without judgement."
   - id: tech:capability/shared-model-fault-notification
     type: Capability
     label: "Shared model fault notification"
@@ -403,6 +523,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: deterministic
+      provider: in-house
+      mode_reason: "Once the governing team raises a warning, sending it to every recorded adopter is a rule-driven fan-out from the adoption record."
 
   # Capabilities of Practitioner research methods
   - id: tech:capability/ai-assisted-interview-method
@@ -412,6 +535,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Designing how practitioners are interviewed needs a person's judgement about people and trust; AI helps draft guides and analyse results."
   - id: tech:capability/practitioner-observation-method
     type: Capability
     label: "Practitioner observation method"
@@ -419,6 +545,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Deciding how to observe people at work and what counts as evidence needs human judgement; AI helps structure and summarise."
   - id: tech:capability/practitioner-research-safeguards
     type: Capability
     label: "Practitioner research safeguards"
@@ -426,6 +555,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Safeguards on consent and confidentiality need an accountable person; a named person may be required by law (jurisdiction to check)."
   - id: tech:capability/research-method-piloting
     type: Capability
     label: "Research method piloting"
@@ -433,6 +565,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Pilots happen with real practitioners, which needs a person present to build trust and judge how the method worked."
 
   # Capabilities of Specification & contract methods
   - id: tech:capability/story-to-capability-decomposition-method
@@ -442,6 +577,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can draft and refine the decomposition method and templates from worked examples; a role holder approves each revision."
   - id: tech:capability/gherkin-acceptance-criteria-method
     type: Capability
     label: "Gherkin acceptance criteria method"
@@ -449,6 +587,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "Gherkin practice is well documented, so AI can draft the practice and templates; a role holder approves them."
   - id: tech:capability/capability-and-cross-domain-contract-method
     type: Capability
     label: "Capability and cross-domain contract method"
@@ -456,6 +597,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can draft contract methods and templates; a role holder approves them because contracts between domains bind several teams."
   - id: tech:capability/adr-and-ddr-practice
     type: Capability
     label: "ADR and DDR practice"
@@ -463,6 +607,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "The decision-record practice is largely template and convention that AI can maintain; a role holder approves changes to it."
 
   # Capabilities of Ontology quality & validation tooling
   - id: tech:capability/ontology-coverage-measurement
@@ -472,6 +619,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-autonomous
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Estimating how much of a domain is covered needs AI comparison against sources, within set limits; counting entries is plain code."
   - id: tech:capability/ontology-freshness-measurement
     type: Capability
     label: "Ontology freshness measurement"
@@ -479,6 +630,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: deterministic
+      provider: in-house
+      mode_reason: "Comparing ontology entries with their sources' dates and versions is a programmable check needing no judgement."
   - id: tech:capability/ontology-consistency-checking
     type: Capability
     label: "Ontology consistency checking"
@@ -486,6 +640,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: deterministic
+      mode_secondary: [ai-autonomous]
+      provider: in-house
+      mode_reason: "Broken references and schema faults are found by code; AI flags contradictions in meaning that rules cannot detect."
   - id: tech:capability/pipeline-ontology-checks
     type: Capability
     label: "Pipeline ontology checks"
@@ -493,6 +651,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: deterministic
+      provider: in-house
+      mode_reason: "Packaging the measurements as pipeline checks is code that runs the same way every time in each team's pipeline."
   - id: tech:capability/rule-correctness-review-method
     type: Capability
     label: "Rule correctness review method"
@@ -500,6 +661,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Whether a rule is right, not merely consistent, rests on human domain judgement, so the method is designed by a person with AI help."
 
   # Capabilities of Domain agent methods
   - id: tech:capability/agent-led-domain-research
@@ -509,6 +673,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can draft and test the research method on real domains; a role holder approves each version before teams rely on it."
   - id: tech:capability/ambiguity-detection
     type: Capability
     label: "Ambiguity detection"
@@ -516,6 +683,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI drafts the detection method and trial results; a role holder approves it, since missed ambiguities mislead stewards."
   - id: tech:capability/rule-proposal-for-stewards
     type: Capability
     label: "Rule proposal for stewards"
@@ -523,6 +693,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI drafts how proposals are written and labelled; a role holder approves, because the method fixes where human stewards decide."
   - id: tech:capability/agent-conducted-practitioner-interviews
     type: Capability
     label: "Agent-conducted practitioner interviews"
@@ -530,6 +703,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Adapting interviews for agents depends on practitioners' trust and consent, so a person designs and trials it with AI help."
 
   # Capabilities of MCP tool generation
   - id: tech:capability/mcp-tool-catalog-generation
@@ -539,6 +715,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "AI writes and maintains the generators and a role holder approves each release; the generators themselves run as code."
   - id: tech:capability/generator-validation-for-other-languages
     type: Capability
     label: "Generator validation for other languages"
@@ -546,6 +726,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: deterministic
+      mode_secondary: [ai-led-human-approved]
+      provider: in-house
+      mode_reason: "Equivalence of two catalogs is a programmable comparison; AI-written test suites and unexplained differences need a role holder's approval."
   - id: tech:capability/tool-catalog-refresh-in-pipelines
     type: Capability
     label: "Tool-catalog refresh in pipelines"
@@ -553,6 +737,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: deterministic
+      provider: in-house
+      mode_reason: "Once packaged, regeneration on every delivery is a pipeline step with no judgement; a role owns the packaging rules."
   - id: tech:capability/mcp-specification-tracking
     type: Capability
     label: "MCP specification tracking"
@@ -560,6 +747,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      mode_secondary: [ai-autonomous]
+      provider: in-house
+      mode_reason: "AI can watch the specification unattended, but each resulting generator change is approved by a role holder before release."
   - id: tech:capability/generator-fault-notification
     type: Capability
     label: "Generator fault notification"
@@ -567,6 +758,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "AI drafts the warning and the fix, but a wrong permission mapping is serious enough that a role holder approves both."
 
   # Capabilities of Automation & agent tooling
   - id: tech:capability/agent-framework-evaluation
@@ -576,6 +771,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "AI can run trials and comparisons, but judging fit for teams and demonstrating to them needs a person."
   - id: tech:capability/model-integration
     type: Capability
     label: "Model integration"
@@ -583,6 +781,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI writes the integration and anti-corruption layer; a role holder approves each release that teams will depend on."
   - id: tech:capability/agent-tooling-from-methods
     type: Capability
     label: "Agent tooling from methods"
@@ -590,6 +791,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI builds tooling from the written methods; a role holder checks it still matches the method before teams run it."
   - id: tech:capability/pipeline-automation
     type: Capability
     label: "Pipeline automation"
@@ -597,6 +801,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "AI builds the automation and a role holder approves each release; once adopted it runs as code in teams' pipelines."
   - id: tech:capability/agent-requirements-drafting
     type: Capability
     label: "Agent requirements drafting"
@@ -604,6 +812,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Requirements on agent autonomy and checks set who is accountable, so a person writes them with AI help before proposing."
   - id: tech:capability/agent-evaluation-tooling
     type: Capability
     label: "Agent evaluation tooling"
@@ -611,6 +822,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI builds the evaluation tooling; a role holder approves it, since teams rely on it to judge their agents' correctness."
   - id: tech:capability/agent-confirmation-and-halt-controls
     type: Capability
     label: "Agent confirmation and halt controls"
@@ -618,6 +832,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "These are the safeguards over agents, so a person designs and verifies them with AI help; the controls run as code."
   - id: tech:capability/agent-action-trail-tooling
     type: Capability
     label: "Agent action trail tooling"
@@ -625,6 +843,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "AI builds the recording tooling and a role holder approves its completeness; the recording itself is plain code."
   - id: tech:capability/agent-tooling-fault-notification
     type: Capability
     label: "Agent tooling fault notification"
@@ -632,6 +854,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI drafts the warning and corrected version; a role holder confirms the fault and approves what is sent to teams."
   - id: tech:capability/customer-off-boarding-automation-tooling
     type: Capability
     label: "Customer off-boarding automation tooling"
@@ -639,6 +864,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI builds tools from Business Support's process; a role holder approves, because errors affect customer data and obligations."
   - id: tech:capability/model-provider-watch
     type: Capability
     label: "Model provider watch"
@@ -646,6 +874,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-autonomous
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Watching provider announcements and notifying dependent teams is routine within set limits; a role reviews missed or false alerts afterwards."
 
   # Capabilities of Reference architectures & patterns
   - id: tech:capability/reference-architecture-publication
@@ -655,6 +887,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can draft and assemble the architecture from proven work; a role must vouch that it is proven before teams rely on it."
   - id: tech:capability/pattern-catalog-curation
     type: Capability
     label: "Pattern catalog curation"
@@ -662,6 +897,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can collect, describe and refresh patterns; a role confirms each was really proven in use before it enters the catalog."
   - id: tech:capability/observability-pattern-design
     type: Capability
     label: "Observability pattern design"
@@ -669,6 +907,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can derive signals and dashboards from a reference architecture; a role checks they are workable for a team that runs it."
   - id: tech:capability/architecture-demonstration
     type: Capability
     label: "Architecture demonstration"
@@ -676,6 +917,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      mode_secondary: [ai-assisted]
+      provider: in-house
+      mode_reason: "Coding agents can build the demonstration; a role sets what it must show and confirms it honestly demonstrates the value."
 
   # Capabilities of Architecture decision practice (ADRs)
   - id: tech:capability/adr-method-and-templates
@@ -685,6 +930,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Choosing how teams record decisions is infrequent judgement about working habits; AI helps draft the templates and guidance."
   - id: tech:capability/business-decision-traceability
     type: Capability
     label: "Business decision traceability"
@@ -692,6 +940,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-autonomous
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Matching a decision record to its business decision is pattern work AI can do, with link checks in code and sampled review."
   - id: tech:capability/technical-risk-reporting
     type: Capability
     label: "Technical risk reporting"
@@ -699,6 +951,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can spot and summarise risk in decision records; a role is accountable for what is put to the Management Team."
   - id: tech:capability/decision-input-to-standards
     type: Capability
     label: "Decision input to standards"
@@ -706,6 +961,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-autonomous
+      provider: in-house
+      mode_reason: "AI can flag recurring or significant decisions as input; nothing binds until drafting and approval, so review afterwards is enough."
 
   # Capabilities of Technical standards
   - id: tech:capability/standards-proposal-drafting
@@ -715,6 +973,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      mode_secondary: [ai-assisted]
+      provider: in-house
+      mode_reason: "AI can draft, revise or propose retirement; a role must own each proposal submitted because approved standards bind every team."
   - id: tech:capability/security-policy-incorporation
     type: Capability
     label: "Security policy incorporation"
@@ -722,6 +984,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can map policy clauses into draft standards; a role confirms nothing in Business Support's policy was lost or altered."
   - id: tech:capability/standards-check-definition
     type: Capability
     label: "Standards check definition"
@@ -729,6 +994,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "AI can turn a standard into testable rules; a role confirms the rules mean what was approved, then code applies them."
   - id: tech:capability/standards-publication-and-guidance
     type: Capability
     label: "Standards publication and guidance"
@@ -736,6 +1005,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-autonomous
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Publishing approved text and marking proposals as advice is rule-driven; AI can answer teams' questions on meeting a standard."
   - id: tech:capability/ai-agent-standards-proposal
     type: Capability
     label: "AI agent standards proposal"
@@ -743,6 +1016,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "How much autonomy product agents get and how they are checked is an accountability judgement people must make; AI helps draft."
   - id: tech:capability/backup-and-recovery-requirements-proposal
     type: Capability
     label: "Backup and recovery requirements proposal"
@@ -750,6 +1026,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can draft testable requirements from established practice; a role owns the proposal since every product must meet it."
   - id: tech:capability/standards-exception-advice
     type: Capability
     label: "Standards exception advice"
@@ -757,6 +1036,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Each request is a particular case needing technical judgement and talk with the team; AI helps analyse the effect."
 
   # Capabilities of Reusable frameworks & components
   - id: tech:capability/component-maintenance-and-release
@@ -766,6 +1048,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Agents can make changes and pipelines can version and build; a role approves each release because products embed it."
   - id: tech:capability/standard-billing-integration
     type: Capability
     label: "Standard billing integration"
@@ -773,6 +1059,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "Agents can build and update the integration; a role approves each change because it touches revenue collection in every product."
   - id: tech:capability/component-intake
     type: Capability
     label: "Component intake"
@@ -780,6 +1069,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can check a candidate against intake criteria; a role accepts the lasting duty to maintain whatever is taken in."
   - id: tech:capability/component-adoption-support
     type: Capability
     label: "Component adoption support"
@@ -787,6 +1079,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-autonomous
+      mode_secondary: [ai-assisted]
+      provider: in-house
+      mode_reason: "AI can write documentation and answer most embedding and upgrade questions; a person steps in only for hard cases."
   - id: tech:capability/recommendation-and-adoption-register
     type: Capability
     label: "Recommendation and adoption register"
@@ -794,6 +1090,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: deterministic
+      provider: in-house
+      mode_reason: "A register of recommendations and adopters is record keeping that a system can update from recommendation and adoption events."
   - id: tech:capability/component-advisory-and-withdrawal
     type: Capability
     label: "Component advisory and withdrawal"
@@ -801,6 +1100,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "AI can draft the warning and the fix and the register gives the recipients; a role decides to warn, correct or withdraw."
 
   # Capabilities of Component sourcing (build or buy)
   - id: tech:capability/build-or-buy-evaluation
@@ -810,6 +1113,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "The decision weighs cost, risk and strategy and needs an accountable role; AI gathers options and compares them."
   - id: tech:capability/billing-service-sourcing
     type: Capability
     label: "Billing service sourcing"
@@ -817,6 +1123,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "A rare, high-stakes choice involving provider dealings and several teams' agreement; AI helps compare, a person leads."
   - id: tech:capability/vendor-and-licence-assessment
     type: Capability
     label: "Vendor and licence assessment"
@@ -824,6 +1133,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can read licences and vendor material and report technical fit; a role approves each assessment and refers legal doubts on."
   - id: tech:capability/shared-vendor-selection
     type: Capability
     label: "Shared vendor selection"
@@ -831,6 +1143,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Every product depends on the choice and it is handed over for contracting, so an accountable person decides with AI analysis."
   - id: tech:capability/recommended-component-watch
     type: Capability
     label: "Recommended component watch"
@@ -838,6 +1153,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-autonomous
+      mode_secondary: [deterministic, ai-led-human-approved]
+      provider: in-house
+      mode_reason: "Scanning feeds for vulnerabilities, licence changes and end of support needs nobody per case; a role approves any changed recommendation."
   - id: tech:capability/licence-clearance-record-keeping
     type: Capability
     label: "Licence clearance record keeping"
@@ -845,6 +1164,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: deterministic
+      provider: in-house
+      mode_reason: "Storing each approved assessment against its component is record keeping a system can do when the assessment is approved."
 
   # Capabilities of Design systems & UX practices
   - id: tech:capability/design-system-maintenance
@@ -854,6 +1176,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "Agents can build and update design-system components; a role approves each release for design quality and consistency."
   - id: tech:capability/design-method-guidance
     type: Capability
     label: "Design method guidance"
@@ -861,6 +1186,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Choosing and teaching design methods rests on judgement about users and on working with teams; AI helps prepare material."
   - id: tech:capability/accessibility-practice-guidance
     type: Capability
     label: "Accessibility practice guidance"
@@ -868,6 +1196,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can draft guidance from published accessibility standards; a role approves it because teams may rely on it for legal duties."
 
   # Capabilities of CI/CD practices & pipeline tooling
   - id: tech:capability/pipeline-tooling-provision
@@ -877,6 +1208,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "AI builds and maintains templates and tooling; a role approves each release because every Product Team's pipeline inherits it."
   - id: tech:capability/documentation-and-permissions-checks
     type: Capability
     label: "Documentation and permissions checks"
@@ -884,6 +1219,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: deterministic
+      mode_secondary: [ai-led-human-approved]
+      provider: in-house
+      mode_reason: "Presence and staleness checks are rules in code; a role owns the rules and approves AI-drafted changes to them."
   - id: tech:capability/mcp-catalog-refresh
     type: Capability
     label: "MCP catalog refresh"
@@ -891,6 +1230,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: deterministic
+      provider: in-house
+      mode_reason: "The refresh is a scripted pipeline step that regenerates the catalog from its sources with no judgement on each run."
   - id: tech:capability/ontology-check-integration
     type: Capability
     label: "Ontology check integration"
@@ -898,6 +1240,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "AI packages the checks and agent automation as pipeline steps; a role approves the packaging, and the steps then run as code."
   - id: tech:capability/component-inventory-tooling
     type: Capability
     label: "Component inventory tooling"
@@ -905,6 +1251,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: deterministic
+      provider: in-house
+      mode_reason: "Listing the components and versions a release ships is generated from build manifests by code, with no judgement on each release."
   - id: tech:capability/dependency-watch-tooling
     type: Capability
     label: "Dependency watch tooling"
@@ -912,6 +1261,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: deterministic
+      mode_secondary: [ai-led-human-approved]
+      provider: in-house
+      mode_reason: "Matching shipped components against advisory, licence and support data is rule-based; AI-drafted upgrades need the Product Team's approval."
   - id: tech:capability/release-and-roll-back-practice
     type: Capability
     label: "Release and roll-back practice"
@@ -919,6 +1272,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Defining how deployment risk is judged and demonstrating it to teams needs a person's judgement; the roll-back tooling itself is code."
   - id: tech:capability/mandatory-change-tooling
     type: Capability
     label: "Mandatory change tooling"
@@ -926,6 +1283,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "AI builds the change tooling for each declared change; a role approves it before every team must use it; completion evidence is generated."
 
   # Capabilities of Reliability & observability practices
   - id: tech:capability/reliability-practice-guidance
@@ -935,6 +1296,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Choosing service-level targets and procedures to recommend, and demonstrating them to teams, needs a person's judgement and credibility; AI drafts."
   - id: tech:capability/monitoring-tooling-provision
     type: Capability
     label: "Monitoring tooling provision"
@@ -942,6 +1306,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "AI assembles and maintains the tooling teams install; a role approves each version because teams rely on it in production."
   - id: tech:capability/observability-pattern-adoption
     type: Capability
     label: "Observability pattern adoption"
@@ -949,6 +1317,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI turns the reference-architecture patterns into usable practices and tooling; a role checks each result is faithful and practical."
   - id: tech:capability/incident-practice-guidance
     type: Capability
     label: "Incident practice guidance"
@@ -956,6 +1327,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Incident handling and post-incident review practice rests on trust between people and experience; AI helps draft and summarise."
   - id: tech:capability/backup-and-recovery-practice
     type: Capability
     label: "Backup and recovery practice"
@@ -963,6 +1337,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "A person must judge that the practice meets the approved requirements and demonstrate recovery; backup and restore tooling runs as code."
   - id: tech:capability/capacity-planning-practice
     type: Capability
     label: "Capacity planning practice"
@@ -970,6 +1348,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "AI builds forecasting practices and tooling for a role to approve; comparing actual use with the forecast is computed."
   - id: tech:capability/agent-action-observability
     type: Capability
     label: "Agent action observability"
@@ -977,6 +1359,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "AI builds the trail and monitoring tooling; a role approves it because accountability for agent actions depends on a complete trail."
 
   # Capabilities of API documentation & contract tooling
   - id: tech:capability/api-documentation-standards
@@ -986,6 +1372,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI drafts and maintains the standards; a role approves each revision before it is proposed for standards approval."
   - id: tech:capability/openapi-specification-generation
     type: Capability
     label: "OpenAPI specification generation"
@@ -993,6 +1382,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: deterministic
+      provider: in-house
+      mode_reason: "The specification is generated from the API source by code, with no judgement on each run."
   - id: tech:capability/contract-compatibility-checking
     type: Capability
     label: "Contract compatibility checking"
@@ -1000,6 +1392,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: deterministic
+      provider: in-house
+      mode_reason: "Comparing two versions of a contract for incompatible changes is rule-based and runs as code."
   - id: tech:capability/permissions-file-tooling
     type: Capability
     label: "Permissions file tooling"
@@ -1007,6 +1402,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: deterministic
+      provider: in-house
+      mode_reason: "Keeping permissions.yaml in step with the OpenAPI document is a scripted generation and consistency check."
 
   # Capabilities of Onboarding & capability assessment
   - id: tech:capability/new-hire-onboarding
@@ -1016,6 +1414,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Welcoming someone and building trust needs a person; lab access and setup steps can be scripted."
   - id: tech:capability/capability-assessment
     type: Capability
     label: "Capability assessment"
@@ -1023,6 +1425,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Judging what a person can do needs an experienced person's judgement and the member's trust; AI can prepare exercises and summarise evidence."
   - id: tech:capability/development-planning
     type: Capability
     label: "Development planning"
@@ -1030,6 +1435,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can draft a plan from the assessment and skills framework; the mentor role and the member must agree each plan."
   - id: tech:capability/graduate-intake
     type: Capability
     label: "Graduate intake"
@@ -1037,6 +1445,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Relationships with universities and incoming graduates need a person; intake records and scheduling can follow fixed rules."
   - id: tech:capability/technical-skills-framework
     type: Capability
     label: "Technical skills framework"
@@ -1044,6 +1456,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can draft and maintain skill and level descriptions; a role must approve them because assessments and advancement depend on them."
 
   # Capabilities of Mentoring & skill growth
   - id: tech:capability/mentor-matching
@@ -1053,6 +1468,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can propose pairings from plans, skills and capacity; mentor and member must accept each pairing for it to work."
   - id: tech:capability/experiment-based-learning
     type: Capability
     label: "Experiment-based learning"
@@ -1060,6 +1478,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Learning happens through a member working with a mentor on real experiments; AI helps with the work but cannot replace the mentoring."
   - id: tech:capability/external-training-and-certification
     type: Capability
     label: "External training and certification"
@@ -1067,6 +1488,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can find and arrange suitable courses; a role approves each one because it spends budget and the member's time."
   - id: tech:capability/mentor-capacity-monitoring
     type: Capability
     label: "Mentor capacity monitoring"
@@ -1074,6 +1498,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: deterministic
+      provider: in-house
+      mode_reason: "Comparing mentor numbers with people in development is a count against a set threshold, with shortfalls raised automatically."
   - id: tech:capability/learning-effectiveness-review
     type: Capability
     label: "Learning effectiveness review"
@@ -1081,6 +1508,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      mode_secondary: [ai-led-human-approved]
+      provider: in-house
+      mode_reason: "AI can compare progress against plans, but deciding why growth stalled and what to change needs confidential conversations with people."
 
   # Capabilities of Advancement & transfer pathways
   - id: tech:capability/advancement-criteria-definition
@@ -1090,6 +1521,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Criteria shape people's careers and must be agreed by people who answer for them; AI helps draft and check consistency."
   - id: tech:capability/readiness-review
     type: Capability
     label: "Readiness review"
@@ -1097,6 +1531,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "A judgement about a person's readiness needs accountable people; AI can assemble the evidence against the published criteria."
   - id: tech:capability/transfer-candidate-availability
     type: Capability
     label: "Transfer candidate availability"
@@ -1104,6 +1541,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "AI can prepare the profile of a ready member; the member and a role confirm it before it is listed for selection."
   - id: tech:capability/advancement-and-transfer-reporting
     type: Capability
     label: "Advancement and transfer reporting"
@@ -1111,6 +1552,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Outcome figures and long-unselected members can be compiled automatically; a role approves the report because it concerns individuals."
   - id: tech:capability/member-transfer-handover
     type: Capability
     label: "Member transfer handover"
@@ -1118,6 +1563,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Handover is done with the member and the receiving team and involves confidential development needs; AI can draft the summary."
 
   # Capabilities of Consensus decisions & escalation
   - id: tech:capability/consensus-decision-making
@@ -1127,6 +1575,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Members must reach consensus themselves; AI can prepare options, evidence and summaries but cannot consent on a member's behalf."
   - id: tech:capability/escalation-to-management
     type: Capability
     label: "Escalation to Management"
@@ -1134,6 +1585,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Members judge that consensus has failed and own the case; AI can assemble the steps already taken and draft the referral."
   - id: tech:capability/team-decision-record-keeping
     type: Capability
     label: "Team decision record keeping"
@@ -1141,6 +1595,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-autonomous
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "AI can capture and index decisions as they are made; retention and legal hold follow set rules, with a role reviewing afterwards."
   - id: tech:capability/emergency-referral-and-response
     type: Capability
     label: "Emergency referral and response"
@@ -1148,6 +1606,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Deciding a matter cannot wait and carrying out binding decisions needs accountable people; AI can draft the referral and track actions."
   - id: tech:capability/conduct-and-conflict-of-interest-application
     type: Capability
     label: "Conduct and conflict-of-interest application"
@@ -1155,6 +1616,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: human-only
+      provider: in-house
+      mode_reason: "Declaring an interest and standing aside is a personal act of integrity and trust between members that AI cannot perform."
 
   # Capabilities of Membership & hiring
   - id: tech:capability/member-selection
@@ -1164,6 +1628,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: human-only
+      provider: in-house
+      mode_reason: "The team chooses whom it will work with by consensus; trust, fit and accountability for a selection decision rest with people."
   - id: tech:capability/hiring-within-corporate-procedures
     type: Capability
     label: "Hiring within corporate procedures"
@@ -1171,6 +1638,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Procedure and budget checks are largely rule-following paperwork AI can prepare; a role holder approves each hire before it proceeds."
   - id: tech:capability/staffing-needs-planning
     type: Capability
     label: "Staffing needs planning"
@@ -1178,6 +1649,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "AI can analyse workload and skill gaps, but judging needed skills and mentor capacity depends on members' knowledge of the team."
   - id: tech:capability/membership-change-handling
     type: Capability
     label: "Membership change handling"
@@ -1185,6 +1659,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Receiving a resignation is a conversation between people; the hand-off to Employment & separation and membership updates can follow rules."
 
   # Capabilities of Responsibilities & TMLUs
   - id: tech:capability/responsibility-allocation
@@ -1194,6 +1672,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Members agree who takes what; AI can show load, skills and gaps but the allocation is a negotiated team decision."
   - id: tech:capability/tmlu-negotiation
     type: Capability
     label: "TMLU negotiation"
@@ -1201,6 +1682,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: human-only
+      provider: in-house
+      mode_reason: "A TMLU is a personal commitment negotiated between a member and the team; it needs trust and confidentiality between people."
   - id: tech:capability/tmlu-record-keeping
     type: Capability
     label: "TMLU record keeping"
@@ -1208,6 +1692,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: deterministic
+      provider: in-house
+      mode_reason: "Storing, versioning, access control, retention and legal hold on confidential records are rule-driven and need no case-by-case judgement."
   - id: tech:capability/tmlu-review
     type: Capability
     label: "TMLU review"
@@ -1215,6 +1702,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Reviewing a member against their commitments is a confidential conversation between people; AI can only gather evidence of what was agreed."
   - id: tech:capability/responsibility-cover-planning
     type: Capability
     label: "Responsibility cover planning"
@@ -1222,6 +1712,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      mode_secondary: [ai-assisted]
+      provider: in-house
+      mode_reason: "AI can find single-holder responsibilities and access and propose cover; members must agree to take on each cover arrangement."
 
   # Capabilities of Project management
   - id: tech:capability/team-work-planning
@@ -1231,6 +1725,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Choosing and ordering experiments and tooling work is the team's judgement; AI can draft plans and check fixed dates."
   - id: tech:capability/commitment-matching
     type: Capability
     label: "Commitment matching"
@@ -1238,6 +1735,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "Comparing planned work with recorded commitments is analysis AI can do; members confirm each match since commitments are theirs."
   - id: tech:capability/progress-tracking
     type: Capability
     label: "Progress tracking"
@@ -1245,6 +1745,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-autonomous
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Status can be gathered from work systems and published without anyone acting on each item; a role reviews accuracy afterwards."
   - id: tech:capability/work-coordination
     type: Capability
     label: "Work coordination"
@@ -1252,6 +1756,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      mode_secondary: [ai-autonomous]
+      provider: in-house
+      mode_reason: "AI can watch dependencies and prompt hand-offs, but resolving clashes between domains needs members to agree priorities."
   - id: tech:capability/team-risk-reporting
     type: Capability
     label: "Team risk reporting"
@@ -1259,6 +1767,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can draft the risk report from plans, commitments and budget data; a role holder is accountable for what Management is told."
   - id: tech:capability/team-process-improvement
     type: Capability
     label: "Team process improvement"
@@ -1266,6 +1777,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Measurement can be automated, but deciding what to change in how members work together is the members' own judgement."
   - id: tech:capability/cross-team-improvement-sharing
     type: Capability
     label: "Cross-team improvement sharing"
@@ -1273,6 +1788,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Kaizen and gemba walks depend on people observing and talking with other teams; AI can prepare and write up material."
 
   # Capabilities of Team budget & profit-share allocation
   - id: tech:capability/operating-budget-planning
@@ -1282,6 +1800,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can draft the budget from plans and past spending; the team agrees it by consensus and is accountable for it."
   - id: tech:capability/budget-tracking
     type: Capability
     label: "Budget tracking"
@@ -1289,6 +1810,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: deterministic
+      mode_secondary: [ai-led-human-approved]
+      provider: in-house
+      mode_reason: "Comparing spending with budget is calculation; only adjusting plans when a variance appears needs members' approval."
   - id: tech:capability/profit-share-allocation
     type: Capability
     label: "Profit-share allocation"
@@ -1296,6 +1821,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: human-only
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "How members share profit among themselves is a matter of fairness and trust they must settle; only the arithmetic is rule-based."
 
   # Candidate roles of the Technical Team
   - id: tech:role/agent-methods-engineer

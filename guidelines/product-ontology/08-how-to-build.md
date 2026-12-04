@@ -4,21 +4,25 @@ Guides 1 to 7 say what a product ontology must contain and who decides. This gui
 
 The ontology is written in the **[Open Knowledge Format (OKF) v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)**: a directory of Markdown files with YAML front matter, which people can read without tools and agents can parse without an SDK. Guide 1 already says the catalog is "Markdown / OKF"; this guide applies OKF to the whole ontology and shows how its fields carry the provenance, status, stewardship and approval history that [guide 6](06-quality.md) asks for. Where OKF and a house convention differ, this guide follows OKF and says how the house convention maps to it.
 
-Each step ends with a short **Reference** note on durion, the Positivity workspace. durion was not built as a product ontology and is not a model to copy: it predates these guidelines, follows an older OKF version (v0.2) and mixes generated, current and historical material. It is useful because it shows what a real product accumulates and where reverse engineering gets hard. The [durion reference map](appendix-durion-reference-map.md) lists its artifacts against the layers.
+The order of the steps is the order in which the organization ontology in this repository was built (*Proposed* for product ontologies): frame, model the domain, set up agents and checks, find capabilities, roles and journeys, then capture meaning, connect, check, and last of all build the tools. Most steps end with a short **Reference** note on durion, the Positivity workspace; the steps that come from this repository's own practice refer to it instead. durion was not built as a product ontology and is not a model to copy: it predates these guidelines, follows an older OKF version (v0.2) and mixes generated, current and historical material. It is useful because it shows what a real product accumulates and where reverse engineering gets hard. The [durion reference map](appendix-durion-reference-map.md) lists its artifacts against the layers.
 
 Every step is guidance on applying guides 1 to 6. Where this guide adds to them, the addition is marked **Proposed** and follows the same rules as any proposed rule: follow it unless your team has a reason not to, and record that reason.
 
 ## Contents
 
 - [The ontology as an OKF bundle](#the-ontology-as-an-okf-bundle) (read this first)
-- Phase 1, set up: [1. Name it](#step-1-name-the-ontology-its-stewards-and-its-bundle) · [2. Inventory](#step-2-inventory-what-already-exists)
-- Phase 2, model the domain: [3. Domain map](#step-3-draw-the-domain-map) · [4. Context map](#step-4-draw-the-context-map) · [5. Glossary](#step-5-start-the-glossary) · [6. Actors, roles and journeys](#step-6-describe-actors-roles-and-journeys)
-- Phase 3, capture meaning: [7. Capabilities and specifications](#step-7-organize-capabilities-and-write-specifications) · [8. Rules, decisions, states](#step-8-classify-rules-record-decisions-and-model-states) · [9. Evidence](#step-9-gather-the-evidence)
-- Phase 4, connect and expose: [10. Graph](#step-10-build-the-knowledge-graph) · [11. Contracts](#step-11-write-the-contracts) · [12. Tools](#step-12-produce-the-tool-artifacts)
-- Phase 5, operate: [13. Agents](#step-13-scope-the-domain-agents) · [14. Index and check](#step-14-index-and-check-the-bundle) · [15. Keep it current](#step-15-keep-it-current)
+- [How the ontology grows](#how-the-ontology-grows)
+- Phase 1, frame and set up: [1. Organization and output](#step-1-draw-the-organization-and-what-it-produces) · [2. Name it](#step-2-name-the-ontology-its-stewards-and-its-bundle) · [3. Inventory](#step-3-inventory-what-already-exists) · [4. Working rules](#step-4-write-the-working-rules-down)
+- Phase 2, model the domain: [5. Domain map](#step-5-draw-the-domain-map) · [6. Review by question](#step-6-review-the-domain-map-by-question-and-answer) · [7. Context map](#step-7-draw-the-context-map) · [8. Glossary](#step-8-start-the-glossary)
+- Phase 3, set up agents and checks: [9. Agents](#step-9-scope-the-domain-agents) · [10. Checks](#step-10-add-the-checks-early)
+- Phase 4, find capabilities, roles and journeys: [11. Candidate capabilities](#step-11-propose-candidate-capabilities) · [12. Gap review](#step-12-review-the-gaps) · [13. Actors, roles and journeys](#step-13-describe-actors-roles-and-journeys) · [14. Degree of automation](#step-14-classify-capabilities-by-degree-of-automation)
+- Phase 5, capture meaning: [15. Capabilities and specifications](#step-15-organize-capabilities-and-write-specifications) · [16. Rules, decisions, states](#step-16-classify-rules-record-decisions-and-model-states) · [17. Evidence](#step-17-gather-the-evidence)
+- Phase 6, connect: [18. Graph](#step-18-build-the-knowledge-graph) · [19. Contracts](#step-19-write-the-contracts)
+- Phase 7, check and keep current: [20. Index and check](#step-20-index-and-check-the-bundle) · [21. Keep it current](#step-21-keep-it-current)
+- Phase 8, build the tools: [22. Tools](#step-22-build-the-tools)
 - [Checklist](#checklist)
 
-The steps are a discovery sequence, not a waterfall ([guide 2](02-lifecycle.md)). Do them roughly in order the first time, then loop: each pass through steps 3 to 12 sharpens the others.
+The steps are a discovery sequence, not a waterfall ([guide 2](02-lifecycle.md)). Do them roughly in order the first time, then loop: each pass through steps 5 to 19 sharpens the others.
 
 ---
 
@@ -39,39 +43,39 @@ This is the layout from [guide 1](01-structure.md). Lines marked `+` are Propose
 
 ```
 <product>-ontology/                 the bundle root
-  index.md                          OKF bundle metadata and listing (step 1)
-  log.md                            dated history of changes (step 15)
+  index.md                          OKF bundle metadata and listing (step 2)
+  log.md                            dated history of changes (step 21)
   README.md                         for people: scope, team, stewards, prefix
   domain-models/
     domain-map.md                   core, supporting and generic domains
     context-map.md                  bounded contexts, relationships
     capability-map.md             + generated from the graph (guide 9)
     role-map.md                   + generated from the graph (guide 9)
-    domains/<domain>.md           + one concept per domain (step 3)
-    actors/<actor>.md             + personas and external actors (step 6)
-    roles/<role>.md               + roles: sets of responsibilities (step 6)
-    journeys/<journey>.md         + journeys and their stages (step 6)
+    domains/<domain>.md           + one concept per domain (step 5)
+    actors/<actor>.md             + personas and external actors (step 13)
+    roles/<role>.md               + roles: sets of responsibilities (step 13)
+    journeys/<journey>.md         + journeys and their stages (step 13)
     diagrams/                       Graphviz sources and rendered SVGs
   rag/
     manifest.yaml                   every source, with provenance and licence
     sources/<slug>.md               text copies as Reference concepts, beside the originals
   knowledge-graph/
-    graph.yaml                      typed nodes and edges (step 10)
+    graph.yaml                      typed nodes and edges (step 18)
   knowledge-catalog/
     glossary.md                     the ubiquitous language
     concepts/<slug>.md            + terms that need more than a glossary line
     entities/<slug>.md            + business entities
-    capabilities/<slug>.md        + one per capability: the traceability record (step 7)
+    capabilities/<slug>.md        + one per capability: the traceability record (step 15)
     specifications/<slug>.md        one per capability, linking its .feature files
     specifications/<slug>/*.feature
     policies/  invariants/  state-models/
     decisions/                      DDRs
   contracts/
-    <slug>.md                     + capability and cross-domain contracts (step 11)
+    <slug>.md                     + capability and cross-domain contracts (step 19)
     errors.md                     + the product's error vocabulary
   tools/                            OpenAPI.yaml, permissions.yaml, generated MCP catalog
-    access-capabilities/          + job-shaped bundles of permissions (step 12)
-  agents/<domain>.md              + one contract per domain agent (step 13)
+    access-capabilities/          + job-shaped bundles of permissions (step 22)
+  agents/<domain>.md              + one contract per domain agent (step 9)
 adr/                                architecture decisions, linked from the catalog
 ```
 
@@ -100,7 +104,7 @@ So `wks:decision/inventory-adjustment-approval` **is** `/knowledge-catalog/decis
 
 Ids are still stable ([guide 1](01-structure.md)): rename the `title`, never the file. When a concept really must move, OKF's rule applies: leave a short concept at the old path with `status: deprecated` and `superseded_by` pointing at the new one, so old links and stored ids keep working.
 
-Graph nodes for things that are not knowledge documents (a single state, an API operation, a permission, an event) have no concept file. Their `sources` point at the concept or asset that defines them (step 10).
+Graph nodes for things that are not knowledge documents (a single state, an API operation, a permission, an event) have no concept file. Their `sources` point at the concept or asset that defines them (step 18).
 
 ### Front matter
 
@@ -126,7 +130,7 @@ sources:
     author: "team:business-support-finance"
 stale_after: "2027-06-01"
 x-durion-steward: "human:asmith"
-x-durion-rule-kind: application-policy         # step 8
+x-durion-rule-kind: application-policy         # step 16
 x-durion-scope: [inventory]
 ---
 ```
@@ -136,7 +140,7 @@ How OKF carries the record-keeping fields of [guide 6](06-quality.md):
 | Guide 6 asks for | OKF field |
 | --- | --- |
 | Stable id | The path (above) |
-| Typed relationships | The knowledge graph (step 10). OKF links are untyped by design, and OKF has deferred typed relationships. |
+| Typed relationships | The knowledge graph (step 18). OKF links are untyped by design, and OKF has deferred typed relationships. |
 | Provenance | `sources`, with a `[^id]` footnote on each claim that needs attribution |
 | Status | `status` (mapping below) |
 | Scope | `tags` and `x-durion-scope` |
@@ -164,11 +168,49 @@ An agent that writes an entry sets `generated.by` to its own actor (`<tool>/<mod
 
 ---
 
-## Phase 1: Set up
+## How the ontology grows
 
-### Step 1. Name the ontology, its stewards and its bundle
+The four layers ([guide 1](01-structure.md)) are not built one after another. Each phase adds a little to several of them, and every step below says what it adds. Tools come last, because they are generated from the other three. *(Proposed)*
+
+| Phase | RAG (evidence) | Knowledge graph (relationships) | Knowledge catalog (meaning) | Tools |
+| --- | --- | --- | --- | --- |
+| 1. Frame and set up | Founding documents | – | – | – |
+| 2. Model the domain | – | Domains and subdomains, once agreed | Glossary terms | – |
+| 3. Set up agents and checks | – | Checked from here on | – | – |
+| 4. Find capabilities, roles and journeys | Outside frameworks used in the gap review | Candidate capabilities, roles and journeys; mode and provider | – | – |
+| 5. Capture meaning | Sources for every constraint and invariant | Agreed candidates stop being candidates | Capabilities, specifications, rules, decisions, state models | – |
+| 6. Connect | – | Every concept a node; typed relationships | Contracts | – |
+| 7. Check and keep current | Review dates | Validated | Indexed and verified | – |
+| 8. Build the tools | – | – | – | API documentation, permissions, lexicon, MCP tool catalog |
+
+The domain models sit between the layers: a model is drafted and decided there, and only what is agreed moves into the graph and the catalog ([guide 3](03-knowledge-authority.md)). Candidates are the exception: they go into the graph early, marked `candidate`, so they can be counted, checked and linked while they are still being discussed.
+
+---
+
+## Phase 1: Frame and set up
+
+### Step 1. Draw the organization and what it produces
+
+**Output:** a one-page diagram (*Proposed*)
+
+**Adds to the ontology:** Nothing yet. The diagram frames what the layers will describe.
+
+Start with a picture, before any folder or file. It gives everyone the same frame for everything that follows.
+
+1. Draw the organization the ontology describes: its teams or parts, and how they relate.
+2. Show **what the organization produces**: its products, services or other outputs, and who receives them. Start from the output, not from the parts of the ontology.
+3. Show how the organization works where that shapes everything else (who decides, who serves whom).
+4. Keep it to one page. Keep the source so it can be redrawn, and bring it up to date when a decision changes what it shows.
+
+The diagram is a frame, not a model: the domain map (step 5) is where the modelling starts.
+
+> **Reference: this repository.** The first thing added was the [poster](../../poster/): Durion's teams, how they work together, and what Durion produces. Durion's output is product ontologies, which is why the poster shows the layers of an ontology; another organization's diagram would show its own output instead.
+
+### Step 2. Name the ontology, its stewards and its bundle
 
 **Outputs:** `index.md` (bundle root), `README.md`
+
+**Adds to the ontology:** The empty bundle: the folders for the RAG, the domain models, the knowledge graph, the knowledge catalog and the tools.
 
 1. Choose a name and a short prefix (for example `wks` for Workshop, Positivity's ontology). The prefix is permanent.
 2. Name a steward for each domain as an OKF actor (`human:<id>`), and record the team's decision rights for substantive changes, reached by consensus ([guide 3](03-knowledge-authority.md)).
@@ -188,11 +230,15 @@ An agent that writes an entry sets `generated.by` to its own actor (`<tool>/<mod
 
 > **Reference: durion.** No statement of scope or stewardship exists. Ownership is implied: each domain agent calls itself "authoritative", each `AGENT_GUIDE.md` is "normative", and decisions carry an owner *recommendation*. No human steward is named anywhere, which is the first gap to close.
 
-### Step 2. Inventory what already exists
+### Step 3. Inventory what already exists
 
 **Output:** an inventory table (a working note, not part of the bundle)
 
-List every existing artifact before writing anything:
+**Adds to the ontology:** **RAG:** the founding documents, each with a manifest entry.
+
+List every existing artifact before writing anything. Bring the founding documents (an operating model, a product brief) into the RAG first, as evidence with a manifest entry (step 17): they are what the first domain map is drafted from, and they are not policy.
+
+Inventory columns:
 
 | Column | What to write |
 | --- | --- |
@@ -207,39 +253,80 @@ Mark **currency** carefully. In OKF, a missing `status` means `stable`, so an un
 
 > **Reference: durion.** Typical findings ([full map](appendix-durion-reference-map.md)): decision records that still say "Vue calls Moqui proxy" although the frontend is now Angular; a domain model with an `organizationId` field that two later ADRs retired; generated API references stored beside hand-written contract guides. Its accounting index has a useful habit: a table saying what each historical report is still good for.
 
+### Step 4. Write the working rules down
+
+**Output:** `CLAUDE.md` (or the team's equivalent), at the root of the repository (*Proposed*)
+
+**Adds to the ontology:** Nothing in the layers. These are the rules for building them.
+
+Agents and people need the same short set of rules from the first day, and the rules change as decisions are made.
+
+1. Write down what the ontology is, its layout, and the order knowledge moves through the layers ([guide 1](01-structure.md), [guide 3](03-knowledge-authority.md)).
+2. Record the vocabulary as it is settled: the preferred words and the ones never to use.
+3. Record the working agreements: one branch and pull request per piece of work, knock-on effects fixed or listed, questions asked instead of guessed.
+4. State what must never be stored (personal data, unlicensed material) and which jurisdiction comes first ([guide 7](07-domain-agents.md)).
+5. Update the file in the same change as each decision that alters a rule. Keep a short list of known gaps at the end.
+
+> **Reference: this repository.** [`CLAUDE.md`](../../CLAUDE.md) was added after the first three domain models and has been edited with almost every decision since. Its "Known gaps" section carries the current counts of candidates.
+
 ---
 
 ## Phase 2: Model the domain
 
-### Step 3. Draw the domain map
+### Step 5. Draw the domain map
 
 **Outputs:** `domain-models/domain-map.md`, one `domain-models/domains/<domain>.md` per domain (*Proposed*)
 
+**Adds to the ontology:** **Domain models:** the first draft. Nothing goes into the graph from a draft.
+
 1. List candidate domains from documents, code modules and agent scopes. Expect them not to match one to one.
 2. Decide the domains. A domain is a business area with its own language and owner, not a module. Several modules may serve one domain; a platform utility belongs to none.
-3. Classify each domain as **core**, **supporting** or **generic** ([guide 2](02-lifecycle.md), step 1), as `status: draft` until the stewards verify it.
+3. Classify each domain as **core**, **supporting** or **generic** ([guide 2](02-lifecycle.md), its first step), as `status: draft` until the stewards verify it.
 4. For each domain write a concept (`type: Domain`): purpose, subdomains, owner, the modules that implement it and why, and its open questions in a `# Open questions` section.
 5. Resolve naming clashes now. A domain named like the product, or named differently in code and in conversation, causes errors in every later step.
 
 > **Reference: durion.** 17 domain folders, 50 backend modules, no core/supporting/generic classification. Module ownership is inferred by a script that counts mentions, then corrected by hand-written pins whose comments record owner decisions ("the image store is a platform utility owned by no business domain"). Those are domain-boundary decisions and belong in the domain concepts with their reasons, not in a generator's configuration. Two naming clashes: a domain called `positivity` (integrations, not the product), and `workexec` versus "Work Order".
 
-### Step 4. Draw the context map
+### Step 6. Review the domain map by question and answer
+
+**Output:** a "Decisions from review" table in `domain-models/domain-map.md` (*Proposed*)
+
+**Adds to the ontology:** **Domain models:** the decisions table. **Knowledge graph:** once the domains and subdomains are agreed, one node for each.
+
+A first domain map always leaves questions open. Settle them before drawing links.
+
+1. List the open questions in the map itself.
+2. Put them to the steward **one at a time**, each with a short set of options and a recommendation ([guide 7](07-domain-agents.md#asking-the-steward)).
+3. Ask where a responsibility sits, never what the policy should be. A policy question is parked, not answered here.
+4. Record each answer in the "Decisions from review" table as soon as it is given, in the steward's meaning and plain words.
+5. Carry the answer through at once: move, rename, split or remove the subdomain, and fix every table, diagram and count that names it ([guide 3](03-knowledge-authority.md)).
+6. When an answer moves a responsibility between teams or products, record it in both.
+
+A proposal becomes a decision only when it is in that table.
+
+> **Reference: this repository.** Each team's domain map ends with its decisions table; the Management Team's holds over a hundred rows. Early answers moved payroll and finance transactions to the Management Team and kept financial advice in Business Support.
+
+### Step 7. Draw the context map
 
 **Output:** `domain-models/context-map.md` and its diagrams
+
+**Adds to the ontology:** **Domain models:** the links. Agreed relationships enter the graph in step 18.
 
 1. For each pair of domains that exchange anything, record what flows, in which direction, and the DDD relationship ([guide 2](02-lifecycle.md)).
 2. Put an anti-corruption layer between the product and every external party.
 3. Record which exchanges are messages and which are calls, and every permitted exception with its reason.
-4. Link each relationship to the contract that realizes it (step 11) and to any ADR that constrains it.
+4. Link each relationship to the contract that realizes it (step 19) and to any ADR that constrains it.
 5. *Proposed:* edit the diagram's source, render it and look at it before accepting it; keep the tables and diagrams in step, and record a link that crosses to another team or product in both maps ([guide 2](02-lifecycle.md)).
 
 APIs and events implement relationships; they don't define them.
 
 > **Reference: durion.** The relationships exist only as architecture: an ADR that makes domains communicate by events and lists each allowed synchronous call as an exception, enforced by architecture tests, plus per-domain lists of what each needs from the others. Lift the business relationship into the context map and keep the ADR as how it is implemented.
 
-### Step 5. Start the glossary
+### Step 8. Start the glossary
 
 **Outputs:** `knowledge-catalog/glossary.md` (`type: Glossary`), `knowledge-catalog/concepts/<term>.md` for terms that need more
+
+**Adds to the ontology:** **Knowledge catalog:** its first entries, the glossary terms.
 
 Start now and keep it growing. A term is ready when you can say what it is, what it is not, and which domain owns it.
 
@@ -255,29 +342,142 @@ Start now and keep it growing. A term is ready when you can say what it is, what
 
 When a term needs examples, rules or a lifecycle, give it its own concept and link to it from its row.
 
-Don't invent identifier formats: write "ask for the identifier as entered" until one is verified. Give each meaning of an overloaded word its own term before step 7 uses it.
+Don't invent identifier formats: write "ask for the identifier as entered" until one is verified. Give each meaning of an overloaded word its own term before step 15 uses it.
 
 > **Reference: durion.** No product glossary. The best raw material is an assistant document defining identifiers (`WO-YYYY-NNNN`), each with a note naming the code it was checked against, and an entity lexicon with terms in English, French and Spanish. "Capability" has three meanings there: a delivery unit (`CAP-002`), a bundle of permissions (ADR-0079), and the business capability these guidelines mean. This guide calls them *delivery capability*, *access capability* and *capability*.
 
-### Step 6. Describe actors, roles and journeys
+---
+
+## Phase 3: Set up agents and checks
+
+### Step 9. Scope the domain agents
+
+**Output:** `agents/<domain>.md` (*Proposed*; plain Markdown, not a concept)
+
+**Adds to the ontology:** Nothing in the layers. The agents read all of them and draft into them from here on.
+
+[Guide 7](07-domain-agents.md) sets the rules for domain agents. This step adds how they work with the steward.
+
+For most domains, the domain agent is the foremost expert. A human steward still makes the decisions, in two places:
+
+- **While writing.** When a document or specification needs a decision, the agent asks the steward to choose. It gives a short set of options, recommends one and says why. The choice goes into the document, or into a decision concept if it matters beyond that document.
+- **At approval.** The steward decides whether a document is approved. Approval is the steward's `verified` event (`human:<id>`), and it moves the concept to `status: stable`. The steward may approve a large batch at once; each concept still gets its own `verified` event.
+
+Expect several rounds of review. A first version doesn't need to be perfect: approve what is good enough and improve it in the next round. A change in meaning updates `generated.at`, so the changed document goes back to the steward in the next batch.
+
+For each domain agent, write a contract that states:
+
+- **Scope:** its domain, from the domain map.
+- **Inputs:** the bundle's root `index.md` first, then the concepts, specifications, contracts and References it needs.
+- **What it produces:** drafts (`status: draft`, `generated.by` set to its own actor), with sources, and options with a recommendation wherever a decision is needed. It never adds a `verified` event.
+- **What it reads as rules:** approved concepts (`status: stable`); everything else as proposals or evidence.
+- **Questions:** one at a time, about placement rather than policy, each recorded as it is answered ([guide 7](07-domain-agents.md#asking-the-steward)).
+- **Batches:** when every agent is asked the same thing, each writes a structured file that a script applies ([guide 7](07-domain-agents.md#proposing-in-batches)).
+- **Escalation:** when knowledge is missing or contradictory, it adds a question to the domain's `# Open questions` and tells the steward. It never fills a gap with a plausible rule.
+
+> **Reference: durion.** 17 domain agents, each with a navigation-first step, a validation checklist and a duty to escalate missing guidance; those parts transfer. Each is also described as the "final authority" on its domain with "creative authority" to author stories. Under this step, the agent stays the expert, and the steward makes the choices and approves the documents.
+
+### Step 10. Add the checks early
+
+**Output:** check scripts and a CI workflow (*Proposed*)
+
+**Adds to the ontology:** Nothing in the layers. The checks protect the graph and the generated views as they grow.
+
+Add the automatic checks as soon as there is a graph and a generated file, not at the end. They keep later steps honest while many candidates are being added.
+
+1. Validate every graph: schema, id prefixes, duplicate ids, edges to missing nodes ([guide 6](06-quality.md)).
+2. Check that every generated view (agents, indexes, capability, role and journey maps) matches its source.
+3. Run both on every pull request and on the main branch.
+
+Step 20 adds the OKF and ontology checks once the catalog has content.
+
+> **Reference: this repository.** Three checks run in CI: `validate_graphs.py`, `generate_agents.py --check` and `generate_capability_maps.py --check`.
+
+---
+
+## Phase 4: Find capabilities, roles and journeys
+
+### Step 11. Propose candidate capabilities
+
+**Outputs:** `Domain`, `Subdomain` and `Capability` nodes in `knowledge-graph/graph.yaml`; a generated `domain-models/capability-map.md` (*Proposed*)
+
+**Adds to the ontology:** **Knowledge graph:** candidate capability nodes, each tied to its subdomain and the subdomains it spans.
+
+Before writing specifications, find out what the business has to be able to do. [Guide 9](09-capabilities-and-roles.md#candidate-capabilities) sets the rules; these are the steps.
+
+1. Put the agreed domains and subdomains in the graph, with stable ids.
+2. Ask each domain agent to propose candidate capabilities for its own subdomains, for breadth and not depth. Each belongs to one subdomain and notes what every other subdomain it spans contributes or receives.
+3. Mark each as `candidate`, and as restating the domain map or as the agent's proposal.
+4. Have each agent write a structured file and apply the files with a script that validates them first ([guide 7](07-domain-agents.md#proposing-in-batches)).
+5. Generate the readable capability map from the graph. Never edit it by hand.
+
+A candidate is not yet a catalog concept; step 15 turns agreed candidates into capability concepts.
+
+> **Reference: this repository.** The 29 domain agents proposed the first candidates in one batch; later rounds brought the total to 676. None is agreed yet.
+
+### Step 12. Review the gaps
+
+**Outputs:** more rows in the decisions tables; added and corrected candidate capabilities; new context-map links (*Proposed*)
+
+**Adds to the ontology:** **RAG:** any outside framework used, as evidence. **Domain models:** more decisions and links. **Knowledge graph:** added and corrected candidates.
+
+A first list of capabilities has holes. Look for them deliberately.
+
+1. **Walk failure scenarios.** For each thing that can go wrong (a breach, a chargeback, a member leaving, a product being retired), ask which capability handles it and where it sits.
+2. **Compare with an outside framework** of business processes. Treat it as evidence of what may be missing, never as a requirement ([guide 3](03-knowledge-authority.md)).
+3. **Interview the steward on what the reviews found**, one question at a time, as in step 6.
+4. **Add or correct the capabilities** each answer calls for, through the domain agent that owns them.
+5. **Carry each decision through in the same piece of work:** the context-map links it implies (tables and diagrams, in both maps for a link that crosses), the capability wording, and the other documents that name what changed.
+
+> **Reference: this repository.** A failure-scenario review and a comparison with a published process framework led to several rounds of placement decisions and over two hundred added capabilities. The working agreement that links follow each decision was written down after links had been left behind once.
+
+### Step 13. Describe actors, roles and journeys
 
 **Outputs:** `domain-models/actors/<actor>.md`, `domain-models/roles/<role>.md`, `domain-models/journeys/<journey>.md` (*Proposed*)
+
+**Adds to the ontology:** **Knowledge graph:** role and journey nodes, the accountable role of each capability, and the capabilities each journey stage uses.
 
 1. Write one concept per actor: personas, external parties, and the system where it acts on its own.
 2. Keep personas apart from access roles. A persona describes who does the work; an access role grants permission.
 3. Write one concept per **role** (`type: Role`): a named set of responsibilities, not a person or a position. Give it a home domain and the other domains it works in ([guide 9](09-capabilities-and-roles.md)). A role is neither a persona nor an access role.
 4. Write one concept per journey: its family, start, end, outcome, stages, and the capabilities each stage uses (links).
-5. Use journeys to find gaps: stages with no capability, capabilities in no journey. [Guide 9](09-capabilities-and-roles.md#journeys) sets out how to build them and the steps this repository took.
+5. Use journeys to find gaps, both ways: stages with no capability, capabilities in no journey. Add the missing journeys and capabilities, merge journeys that duplicate one another across domains, and put the questions the journeys raise to the steward as in step 6. [Guide 9](09-capabilities-and-roles.md#journeys) sets out how to build them and the steps this repository took.
 
 > **Reference: durion.** A persona reconciliation that states a persona is "never evaluated for access", and a journey seed that defines journey family, journey and stage. Both are drafts; take the definitions, re-derive the content from the capabilities.
 
+### Step 14. Classify capabilities by degree of automation
+
+**Output:** `mode` and `provider` on each capability (*Proposed*)
+
+**Adds to the ontology:** **Knowledge graph:** mode and provider on every capability.
+
+Knowing how each capability would be done shows how much of people's time the product needs and which applications to build or source.
+
+1. Record two attributes on every capability:
+
+   | Attribute | Values |
+   | --- | --- |
+   | **Mode** (how the work is done) | Deterministic (rules or code, no judgement); AI-autonomous (AI within set limits, reviewed afterwards); AI-led and human-approved (AI does the work, a role approves each result); AI-assisted (a person does the work with AI help); human-only |
+   | **Provider** (who does it) | In-house; or a third-party expert service (legal and regulatory, tax, audit and the like), which may itself be a person, AI or both |
+
+2. Give one primary mode, the one that determines how much of a person's time the capability needs, and optional secondary modes. Don't split a capability by mode.
+3. For a third-party capability, the mode describes the team's own part in it.
+4. Ask each domain agent to classify its own capabilities, with a one-sentence reason each. The values are candidates.
+5. Record cross-cutting decisions (for example that legal advice comes from an outside service) in the decisions table, then reclassify what they touch.
+
+Bought software is not a provider value. Build or buy is a separate question for when applications are chosen.
+
+> **Reference: this repository.** The attributes and the primary-mode rule are decisions in the Management Team's domain map. Of 676 capabilities, 39 were proposed as human-only and 32 as third-party.
+
 ---
 
-## Phase 3: Capture meaning
+## Phase 5: Capture meaning
 
-### Step 7. Organize capabilities and write specifications
+### Step 15. Organize capabilities and write specifications
 
 **Outputs:** `knowledge-catalog/capabilities/<slug>.md`, `knowledge-catalog/specifications/<slug>.md` and `.feature` files
+
+**Adds to the ontology:** **Knowledge catalog:** capability concepts and specifications. An agreed candidate stops being a candidate here.
 
 1. Group user stories into capabilities. A capability is something the business can do ("create and manage estimates"), not a screen or an endpoint. *Proposed:* where stories are thin, start from **candidate capabilities** proposed by the domain agents per subdomain ([guide 9](09-capabilities-and-roles.md)); a candidate becomes a capability concept once it is agreed.
 2. Write one capability concept as the **traceability record**: actors, goal, preconditions, exceptions, and links to its specification, contract, journeys, owning domain and rules. Keep machine-read lists in extension keys:
@@ -300,13 +500,15 @@ Don't invent identifier formats: write "ask for the identifier as entered" until
    ```
 
 3. Write acceptance criteria as Gherkin in `.feature` files (assets) under `specifications/<slug>/`. The specification concept (`type: Specification`) lists and links them, names the rules each scenario depends on, and records its `sources`. A scenario names the business outcome, not the click path.
-4. New terms go to the glossary; rules a scenario depends on go to step 8.
+4. New terms go to the glossary; rules a scenario depends on go to step 16.
 
 > **Reference: durion.** 62 delivery capabilities. Their manifests already link issues, wireframes, rule documents and contract guides, and list API operation ids per story: that is the traceability to keep. Only 30 of 199 story files contain Gherkin, inline in Markdown, and no `.feature` files exist.
 
-### Step 8. Classify rules, record decisions and model states
+### Step 16. Classify rules, record decisions and model states
 
 **Outputs:** concepts in `policies/`, `invariants/`, `state-models/`, `decisions/`
+
+**Adds to the ontology:** **Knowledge catalog:** policies, invariants, state models and decisions.
 
 For every rule you found:
 
@@ -316,13 +518,15 @@ For every rule you found:
 4. **Model each important lifecycle** (`type: State Model`): states, allowed transitions, guards, and who or what triggers each transition. Describe meaning, not the enum that implements it.
 5. **Optional: attested computations.** When the product defines a figure that must always be computed one sanctioned way (a tax total, a margin, a ledger balance), OKF's `type: Attested Computation` records the computation, its parameters and how a consumer can check a run. Copy the computation from its sanctioned source; never write one.
 
-Everything you bring in starts as `status: draft`. It becomes `stable` when its steward approves it (step 13).
+Everything you bring in starts as `status: draft`. It becomes `stable` when its steward approves it (step 9).
 
 > **Reference: durion.** Most of the knowledge is here. Each domain's agent guide indexes decisions (`AD-`, `DECISION-<DOMAIN>-`, `SEC-`, `AUD-SEC-` series) and a companion notes file gives each one's alternatives and reasoning: DDRs in all but name. But they mix kinds (inventory's index puts an approval-threshold policy next to "no XSS" and correlation-id rules), and none records approval. State models exist as prose about the enum that implements them. Nine domains keep a separate questions file.
 
-### Step 9. Gather the evidence
+### Step 17. Gather the evidence
 
 **Outputs:** `rag/manifest.yaml`, `rag/sources/`
+
+**Adds to the ontology:** **RAG:** the sources behind every external constraint and invariant.
 
 1. Look at the gaps: every external constraint without a source, every invariant without evidence, every term people use differently.
 2. Find the evidence: standards, regulations, partner specifications, public datasets, manuals, practitioner interviews and observation ([guide 4](04-practitioner-research.md)), and the product's own help material.
@@ -344,15 +548,17 @@ Everything you bring in starts as `status: draft`. It becomes `stable` when its 
 
 ---
 
-## Phase 4: Connect and expose
+## Phase 6: Connect
 
-### Step 10. Build the knowledge graph
+### Step 18. Build the knowledge graph
 
 **Output:** `knowledge-graph/graph.yaml` (an asset in the bundle)
 
+**Adds to the ontology:** **Knowledge graph:** complete. Every catalog concept is a node, and the typed relationships between them are edges.
+
 OKF links are untyped, and OKF has deferred typed relationships. The knowledge graph supplies the types, in the [shared lightweight format](../../ontologies/_schemas/README.md).
 
-1. Add a node for every concept from steps 3 to 9. Its id is the concept's id (`wks:capability/create-and-manage-estimates`), so every node resolves to a file.
+1. The graph was started in step 11. Add a node for every concept from steps 5 to 17. Its id is the concept's id (`wks:capability/create-and-manage-estimates`), so every node resolves to a file.
 2. Add graph-only nodes for things that are not documents (a state, an API operation, a permission, an event). Their `sources` name the concept or asset that defines them.
 3. Add the edges that answer competency questions: which capabilities **require, enable, precede or trigger** one another, which entities a capability acts on, which rules govern it, which states an entity moves through.
 4. Keep the graph and the bundle's links consistent: an edge between two concepts should have a link between their files, and a link should usually have an edge.
@@ -384,13 +590,15 @@ OKF links are untyped, and OKF has deferred typed relationships. The knowledge g
 
 *Proposed:* candidate capabilities and roles use the types the organization graphs already use ([guide 9](09-capabilities-and-roles.md)): `Capability` and `Actor` nodes, `part_of` for the owning subdomain, `owned_by` from a capability to its accountable role, and `relates_to` with a note for spans, the domains a role works in, and contributing roles.
 
-Author the graph from the catalog. Runtime artifacts that need graph-like data are generated from the graph and glossary (step 12), never kept beside them by hand.
+Author the graph from the catalog. Runtime artifacts that need graph-like data are generated from the graph and glossary (step 22), never kept beside them by hand.
 
 > **Reference: durion.** No product graph. Two partial ones show the need: the navigation generator links domains, modules and ADRs, and the assistant's entity lexicon links entities to each other and to schemas, tools and screens. Both are evidence for nodes and edges; neither is a source of meaning.
 
-### Step 11. Write the contracts
+### Step 19. Write the contracts
 
 **Outputs:** `contracts/<slug>.md`, `contracts/errors.md` (*Proposed*)
+
+**Adds to the ontology:** **Knowledge catalog:** the contracts, which the tools are generated to honour.
 
 1. For each capability, write a **capability contract** (`type: Capability Contract`): inputs, outputs, preconditions, guarantees, error behaviour, and the rules it enforces ([guide 5](05-contracts-and-tools.md)).
 2. For each context-map relationship that carries information, write a **cross-domain contract** (`type: Cross-Domain Contract`): what is exposed and required, the owner, permitted interactions and shared meaning.
@@ -401,9 +609,48 @@ Write the contract from the business side. The OpenAPI document describes the ex
 
 > **Reference: durion.** Per-domain contract guides with their own readiness markers (`draft`, `stable-for-ui`), cross-domain contracts still in draft, and error codes split across a shared envelope document, per-domain files and module READMEs.
 
-### Step 12. Produce the tool artifacts
+---
+
+## Phase 7: Check and keep current
+
+### Step 20. Index and check the bundle
+
+**Outputs:** `index.md` in each folder, CI checks, competency questions
+
+**Adds to the ontology:** Nothing new. Every layer is indexed and checked.
+
+1. **Generate `index.md`** in each folder: one section per group, one line per concept with its `description` (OKF §8). Agents read the root index first and go one level at a time. The generator must keep the root `index.md` front matter. Curate the concepts, never the indexes.
+2. **Validate OKF conformance:** front matter parses as YAML; `index.md` and `log.md` follow OKF; every concept has `type`, `title`, `description`; every path field resolves.
+3. **Validate the ontology rules:** every concept's path matches a kind in the id table; every graph node resolves to a concept or has `sources`; every `stable` concept in the catalog has a steward and a current `human:` verification; every external constraint and invariant cites a source; no concept is past its `stale_after` at release.
+4. **Run the checks in [guide 6](06-quality.md):** graph, permissions, API documentation, contract compatibility, and that generated views (indexes, capability and role maps, agents) are current. Run the freshness checks on a schedule as well as on pull requests: a pull-request check cannot see a source that changed elsewhere.
+5. **Write competency questions** per domain ("Why is this workorder blocked?", "Which capabilities change if the approval threshold changes?") and test against them before a release.
+
+> **Reference: durion.** Its `knowledge-catalog/` folder is a generated OKF v0.2 index of pointers, with format and nightly freshness checks. Note the naming: there "knowledge catalog" means the navigation index; in these guidelines it means the authoritative content, and the index is just `index.md`. It also maps its own status words to OKF's and keeps the original in a non-namespaced key, which OKF v0.3 now asks to be written `x-<producer>-<name>`.
+
+### Step 21. Keep it current
+
+**Output:** `log.md`, and a working change-control loop
+
+**Adds to the ontology:** Nothing new. The loop that keeps every layer true.
+
+1. **Knowledge first.** When business meaning changes, change the concept, trace the impact through the graph, then update specifications, contracts, tests, code and tool metadata ([guide 3](03-knowledge-authority.md)). Changing the meaning updates `generated.at`, which drops the concept to unverified until its steward verifies it again.
+2. **Implementation fixes don't need a rule.** Only changes in meaning go through the catalog.
+3. **Retire, don't delete.** Set `status: deprecated` and `superseded_by`. To move a concept, leave a deprecated stub at the old path.
+4. **Review on schedule.** Set `stale_after` where a review date is known; don't invent one.
+5. **Log structural changes** in `log.md`: dated `YYYY-MM-DD` headings, newest first, one prose line per change, no front matter (OKF §9).
+6. **Feed discoveries back.** A question that support, sales or an agent could not answer is a gap: add it to the domain's open questions and the competency questions.
+
+---
+
+## Phase 8: Build the tools
+
+### Step 22. Build the tools
 
 **Output:** `tools/`
+
+**Adds to the ontology:** **Tools:** the layer that agents and applications run on.
+
+This is the last step of the build, and what the earlier ones are for: the tools are how agents and applications use the ontology, so they are only as good as the catalog, graph and contracts under them. *Proposed:* choose which capabilities get tools first from their degree of automation (step 14): deterministic and AI-autonomous capabilities need a tool to run at all, AI-led and AI-assisted ones need tools a person can check, and a third-party capability needs the hand-over to its provider.
 
 1. Every API operation carries complete OpenAPI documentation, generated from the implementation and never hand-edited ([guide 5](05-contracts-and-tools.md)).
 2. Keep `permissions.yaml` current, with a description a person can review for each permission.
@@ -417,74 +664,29 @@ These files are assets. Link each from the capability and contract concepts that
 
 ---
 
-## Phase 5: Operate
-
-### Step 13. Scope the domain agents
-
-**Output:** `agents/<domain>.md` (*Proposed*; plain Markdown, not a concept)
-
-[Guide 7](07-domain-agents.md) sets the rules for domain agents. This step adds how they work with the steward.
-
-For most domains, the domain agent is the foremost expert. A human steward still makes the decisions, in two places:
-
-- **While writing.** When a document or specification needs a decision, the agent asks the steward to choose. It gives a short set of options, recommends one and says why. The choice goes into the document, or into a decision concept if it matters beyond that document.
-- **At approval.** The steward decides whether a document is approved. Approval is the steward's `verified` event (`human:<id>`), and it moves the concept to `status: stable`. The steward may approve a large batch at once; each concept still gets its own `verified` event.
-
-Expect several rounds of review. A first version doesn't need to be perfect: approve what is good enough and improve it in the next round. A change in meaning updates `generated.at`, so the changed document goes back to the steward in the next batch.
-
-For each domain agent, write a contract that states:
-
-- **Scope:** its domain, from the domain map.
-- **Inputs:** the bundle's root `index.md` first, then the concepts, specifications, contracts and References it needs.
-- **What it produces:** drafts (`status: draft`, `generated.by` set to its own actor), with sources, and options with a recommendation wherever a decision is needed. It never adds a `verified` event.
-- **What it reads as rules:** approved concepts (`status: stable`); everything else as proposals or evidence.
-- **Questions:** one at a time, about placement rather than policy, each recorded as it is answered ([guide 7](07-domain-agents.md#asking-the-steward)).
-- **Batches:** when every agent is asked the same thing, each writes a structured file that a script applies ([guide 7](07-domain-agents.md#proposing-in-batches)).
-- **Escalation:** when knowledge is missing or contradictory, it adds a question to the domain's `# Open questions` and tells the steward. It never fills a gap with a plausible rule.
-
-> **Reference: durion.** 17 domain agents, each with a navigation-first step, a validation checklist and a duty to escalate missing guidance; those parts transfer. Each is also described as the "final authority" on its domain with "creative authority" to author stories. Under this step, the agent stays the expert, and the steward makes the choices and approves the documents.
-
-### Step 14. Index and check the bundle
-
-**Outputs:** `index.md` in each folder, CI checks, competency questions
-
-1. **Generate `index.md`** in each folder: one section per group, one line per concept with its `description` (OKF §8). Agents read the root index first and go one level at a time. The generator must keep the root `index.md` front matter. Curate the concepts, never the indexes.
-2. **Validate OKF conformance:** front matter parses as YAML; `index.md` and `log.md` follow OKF; every concept has `type`, `title`, `description`; every path field resolves.
-3. **Validate the ontology rules:** every concept's path matches a kind in the id table; every graph node resolves to a concept or has `sources`; every `stable` concept in the catalog has a steward and a current `human:` verification; every external constraint and invariant cites a source; no concept is past its `stale_after` at release.
-4. **Run the checks in [guide 6](06-quality.md):** graph, permissions, API documentation, contract compatibility, and that generated views (indexes, capability and role maps, agents) are current. Run the freshness checks on a schedule as well as on pull requests: a pull-request check cannot see a source that changed elsewhere.
-5. **Write competency questions** per domain ("Why is this workorder blocked?", "Which capabilities change if the approval threshold changes?") and test against them before a release.
-
-> **Reference: durion.** Its `knowledge-catalog/` folder is a generated OKF v0.2 index of pointers, with format and nightly freshness checks. Note the naming: there "knowledge catalog" means the navigation index; in these guidelines it means the authoritative content, and the index is just `index.md`. It also maps its own status words to OKF's and keeps the original in a non-namespaced key, which OKF v0.3 now asks to be written `x-<producer>-<name>`.
-
-### Step 15. Keep it current
-
-**Output:** `log.md`, and a working change-control loop
-
-1. **Knowledge first.** When business meaning changes, change the concept, trace the impact through the graph, then update specifications, contracts, tests, code and tool metadata ([guide 3](03-knowledge-authority.md)). Changing the meaning updates `generated.at`, which drops the concept to unverified until its steward verifies it again.
-2. **Implementation fixes don't need a rule.** Only changes in meaning go through the catalog.
-3. **Retire, don't delete.** Set `status: deprecated` and `superseded_by`. To move a concept, leave a deprecated stub at the old path.
-4. **Review on schedule.** Set `stale_after` where a review date is known; don't invent one.
-5. **Log structural changes** in `log.md`: dated `YYYY-MM-DD` headings, newest first, one prose line per change, no front matter (OKF §9).
-6. **Feed discoveries back.** A question that support, sales or an agent could not answer is a gap: add it to the domain's open questions and the competency questions.
-
----
-
 ## Checklist
 
 | Step | Done when |
 | --- | --- |
-| 1 | The root `index.md` declares `okf_version: "0.3"`, a routing `description` and a licence; stewards are named as `human:` actors |
-| 2 | Every existing artifact has a target, an authority and a currency; nothing historical comes in without `status: deprecated` |
-| 3 | Every domain is a concept with a classification, an owner and the reasons for its module mapping; every decision is in a decisions table and carried into the maps |
-| 4 | Every inter-domain flow has a relationship type; every external party has an anti-corruption layer |
-| 5 | Every term used in a specification is in the glossary |
-| 6 | Personas, roles and access roles are separate; every role has a home domain; every capability belongs to a journey |
-| 7 | Every capability is a concept with a specification and at least one `.feature` file, and one accountable role (or a recorded reason why not) |
-| 8 | Every rule has a rule kind; every material choice is a decision; accepted ones are `stable` with a current steward verification |
-| 9 | Every external constraint and invariant cites a Reference with a licence and a review date |
-| 10 | Every graph node resolves to a concept or has sources; the graph validates |
-| 11 | Every capability has a contract; every context-map flow with data has a cross-domain contract |
-| 12 | Every operation has documentation and a permission entry; the MCP catalog and lexicon are generated |
-| 13 | Every domain agent has a contract; the steward chose at each decision point and approved each stable document |
-| 14 | Indexes are generated, OKF and ontology checks pass, competency questions pass |
-| 15 | The last change in meaning went through the catalog first and is in `log.md` |
+| 1 | One page shows the organization, how it works and what it produces, and its source is kept |
+| 2 | The root `index.md` declares `okf_version: "0.3"`, a routing `description` and a licence; stewards are named as `human:` actors |
+| 3 | Every existing artifact has a target, an authority and a currency; nothing historical comes in without `status: deprecated` |
+| 4 | The working rules are in one file at the root, and the last decision that changed a rule changed the file too |
+| 5 | Every domain is a concept with a classification, an owner and the reasons for its module mapping; every decision is in a decisions table and carried into the maps |
+| 6 | Every open question about where something sits has an answer in a decisions table, or is listed as open |
+| 7 | Every inter-domain flow has a relationship type; every external party has an anti-corruption layer |
+| 8 | Every term used in a specification is in the glossary |
+| 9 | Every domain agent has a contract; the steward chose at each decision point and approved each stable document |
+| 10 | Graph validation and the generated-view checks run on every pull request |
+| 11 | Every subdomain has candidate capabilities in the graph, and the capability map is generated from it |
+| 12 | Failure scenarios and an outside comparison have been walked; every decision's links and wording are carried through |
+| 13 | Personas, roles and access roles are separate; every role has a home domain; every capability belongs to a journey |
+| 14 | Every capability has a primary mode and a provider, each with a reason |
+| 15 | Every capability is a concept with a specification and at least one `.feature` file, and one accountable role (or a recorded reason why not) |
+| 16 | Every rule has a rule kind; every material choice is a decision; accepted ones are `stable` with a current steward verification |
+| 17 | Every external constraint and invariant cites a Reference with a licence and a review date |
+| 18 | Every graph node resolves to a concept or has sources; the graph validates |
+| 19 | Every capability has a contract; every context-map flow with data has a cross-domain contract |
+| 20 | Indexes are generated, OKF and ontology checks pass, competency questions pass |
+| 21 | The last change in meaning went through the catalog first and is in `log.md` |
+| 22 | Every operation has documentation and a permission entry; the MCP catalog and lexicon are generated |

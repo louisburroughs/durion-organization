@@ -63,14 +63,14 @@ These are the patterns guide 8 is written to avoid or keep.
 | Finding | Why it matters | Guide 8 answer |
 | --- | --- | --- |
 | No named human stewards; agents described as the "final authority" on their domains, with no record of a person choosing or approving | The agent's expertise is right, but nothing shows which person made each decision | Steps 1, 13 |
-| Decisions and rules carry no status, approver or date | Nothing distinguishes a proposal from accepted meaning | OKF `status` and `verified` (step 8) |
-| Business decisions mixed with engineering standards in one index | Agents treat a logging rule and a business policy alike | Rule kinds; ADRs for technical choices (step 8) |
-| Stale statements read as current (retired frontend frameworks, a retired tenancy field) | In OKF, no `status` means `stable` | Currency in the inventory (step 2) |
-| "Knowledge catalog" names a generated pointer index | The guidelines use the term for the authoritative content | Indexes are `index.md` files (step 14) |
-| One word, "capability", with three meanings | Specifications and access reviews talk past each other | Separate terms (step 5) |
-| Domain boundaries decided in a generator's configuration | Boundary decisions are invisible to stewards | Domain concepts (step 3) |
+| Decisions and rules carry no status, approver or date | Nothing distinguishes a proposal from accepted meaning | OKF `status` and `verified` (step 16) |
+| Business decisions mixed with engineering standards in one index | Agents treat a logging rule and a business policy alike | Rule kinds; ADRs for technical choices (step 16) |
+| Stale statements read as current (retired frontend frameworks, a retired tenancy field) | In OKF, no `status` means `stable` | Currency in the inventory (step 3) |
+| "Knowledge catalog" names a generated pointer index | The guidelines use the term for the authoritative content | Indexes are `index.md` files (step 20) |
+| One word, "capability", with three meanings | Specifications and access reviews talk past each other | Separate terms (step 8) |
+| Domain boundaries decided in a generator's configuration | Boundary decisions are invisible to stewards | Domain concepts (step 5) |
 | No glossary, no core/supporting/generic classification, no product knowledge graph | The first three outputs of the lifecycle are missing | Steps 3, 5, 10 |
-| Gherkin inline in story Markdown, in a minority of stories | Specifications can't be run or traced | `.feature` files per capability (step 7) |
-| Evidence scattered and unlabelled | Comparisons and research can be mistaken for requirements | RAG kinds and Reference concepts (step 9) |
-| A domain named like the product (`positivity`), and a domain with two names (`workexec`, "Work Order") | Ambiguous ids and search results | Naming in the domain map (step 3) |
+| Gherkin inline in story Markdown, in a minority of stories | Specifications can't be run or traced | `.feature` files per capability (step 15) |
+| Evidence scattered and unlabelled | Comparisons and research can be mistaken for requirements | RAG kinds and Reference concepts (step 17) |
+| A domain named like the product (`positivity`), and a domain with two names (`workexec`, "Work Order") | Ambiguous ids and search results | Naming in the domain map (step 5) |
 | Non-namespaced extension keys (`adr_status`, `doc_status`) | OKF v0.3 asks for `x-<producer>-<name>` | `x-durion-` keys |
