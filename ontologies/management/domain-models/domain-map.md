@@ -210,6 +210,12 @@ How the Management Team runs itself. The same TMLU framework applies to every te
 5. How the Management Team's share of corporate profits is set and who agrees it. Tabled for now.
 6. Which other decisions belong to the CEO or the CTO, beyond the outcome of a complaint about a member below C-level. Tabled for now.
 7. Roles: who does the work inside a subdomain. Candidate roles are proposed in each team's role map (for example the [Management role map](role-map.md)), but none is agreed, so these stay open. Role questions raised so far: who in a team takes a member's resignation; how a complaint passes from intake to investigation; who supplies chargeback evidence; who in a team asks Standards for an exception, reports its AI agents' risk and takes model-provider notices; who carries out a legal hold on records a team holds; who feeds adoptions into the Technical Team's register.
+8. Parked from the first phase 5 slice (*Hiring a team member*); none changes the journey, and each waits until contracts or tools need it:
+   - How Compliance's obligations register and the published conditions of employment relate when a condition is required by law: whether the register is the single source and the condition cites it, or the condition is published only in Talent acquisition. Touches `mgmt:capability/obligations-register-publication` and `mgmt:capability/conditions-of-employment-publication`.
+   - How "personal data stays inside this domain" (Human Resources) fits an outside screening provider holding check results and Business Support holding applicant records during screening, and which retention and privacy rules cover check results and verification records. Touches `mgmt:capability/pre-employment-background-check`, `mgmt:capability/employment-eligibility-verification` and Business Support's Records management & retention and Privacy & data protection.
+   - Whether a screening provider is added to the context map as an external party, bought through Procurement and subject to Business Support's vendor security requirements.
+   - Whether the employment-eligibility and background checks sit in Employment & separation (as the capability graph has them) or beside intake in Talent acquisition.
+   - Whether the other journeys that use new-hire intake (the other teams' hiring, a new venture's first members, a team rebuild) use the three check capabilities, and whether the conditions apply to a transfer or member exchange.
 
 ## Connections and coupling
 
