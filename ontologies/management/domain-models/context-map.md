@@ -14,7 +14,7 @@ How the Management Team's subdomains depend on each other, how each pair of doma
 
 Arrows point from the subdomain that provides something (upstream) to the one that relies on it (downstream). A two-headed arrow is a two-way partnership.
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Management Team subdomain connections: 52 links between the 28 subdomains across six domains" width="100%"></a>
+<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Management Team subdomain connections: 53 links between the 28 subdomains across six domains" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -44,6 +44,7 @@ Click the diagram to open it full size.
 | Governance | Standards | Approval of standards | Standards carry governance authority |
 | Standards | Shared services management | Service standards | Shared services are run to the standards |
 | Compliance | Talent acquisition | Employment rules | Hiring must be lawful |
+| Enterprise risk | Talent acquisition | Conditions insurers and the risk position require | Published conditions of employment draw on what insurers and risk require |
 | Talent retention | Payroll & benefits | Pay and reward decisions | Payroll pays what retention decides |
 | Compliance | Payroll & benefits | Payroll tax and employment rules | Pay must be lawful |
 | Compliance | New investor relations | Securities and offering rules | Raising capital is regulated |

@@ -57,7 +57,7 @@ Not settled; each is an open question:
 - [Hire approval on published conditions only](../policies/hire-approval-on-published-conditions.md) (Management Team, draft).
 - [Hiring within corporate procedures](../policies/hiring-within-corporate-procedures.md) (Management Team, draft).
 - "Hiring must be lawful": Compliance sends employment rules to Talent acquisition (Management context map).
-- Insurers connect to Enterprise risk, not to Human Resources (Management context map, external parties).
+- Insurers connect to Enterprise risk, not to Human Resources (Management context map, external parties). Enterprise risk passes the conditions insurers and the risk position require to Talent acquisition (Management context map).
 
 ## Used by
 
@@ -75,7 +75,7 @@ Proposed:
 1. The list of conditions is not defined, and this entry does not define it. Each condition needs its source and, where the source is a law, the jurisdiction (US federal and the states involved first, then Canada). No outside evidence is in the RAG.
 2. Whether the conditions are one published list or a part of the hiring procedures, and where they are published (the company intranet is recorded for roles and pay only).
 3. Whether a condition a law requires is published here, in the obligations register that Compliance publishes, or in both with one pointing to the other. Needs agreement from `mgmt-risk-compliance`.
-4. How an insurer's requirement reaches this capability from Enterprise risk: no link between Enterprise risk and Talent acquisition is recorded for it.
+4. *Decided (4 December 2026):* an insurer's requirement reaches this capability through Enterprise risk, on the link "Conditions insurers and the risk position require" from Enterprise risk to Talent acquisition (Management context map and domain map, Decisions from review).
 5. Whether the hiring procedures, the team budget or the published rate count as conditions (open question 1 of new-hire intake).
 6. Whether the conditions are the same for every team's hires and for a transfer or member exchange.
 7. Whether teams know the conditions before they select or only meet them at intake (open in the policy; the context map sends them out with the procedures).
