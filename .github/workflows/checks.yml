@@ -24,3 +24,7 @@ jobs:
         run: python scripts/generate_agents.py --check
       - name: Capability maps match the knowledge graphs
         run: python scripts/generate_capability_maps.py --check
+      - name: Knowledge catalogs are consistent
+        run: python scripts/validate_catalog.py
+      - name: Catalog indexes match the entries
+        run: python scripts/generate_catalog_index.py --check

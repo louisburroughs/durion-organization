@@ -4,6 +4,8 @@ The authoritative, versioned statement of business meaning for this team, in Mar
 
 | Path | Contents |
 | --- | --- |
+| [`index.md`](index.md) | Generated index: read it first, then one folder's `index.md`. Never edit an index; change the entries and run `python3 scripts/generate_catalog_index.py` |
+| [`log.md`](log.md) | Structural changes to this catalog, newest first |
 | [`glossary.md`](glossary.md) | Terms and their agreed definitions |
 | `capabilities/` | Capability entries, one file each: what the business can do, where it sits, the roles, how it is done, the rules it depends on and its specification |
 | `policies/` | Policies, one file each |

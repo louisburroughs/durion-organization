@@ -34,7 +34,7 @@ ontologies/
     rag/manifest.yaml       every RAG document, with provenance
     rag/sources/            the documents
     knowledge-graph/graph.yaml
-    knowledge-catalog/      glossary.md, capabilities/, policies/, invariants/, state-models/, specifications/, contracts/
+    knowledge-catalog/      index.md (generated), log.md, glossary.md, capabilities/, policies/, invariants/, state-models/, specifications/, contracts/
     tools/                  MCP tools: to be decided
 guidelines/
   product-ontology/         rules for every product ontology (README + guides 01–07 and 09), how-to guide 08 and appendix
@@ -42,6 +42,8 @@ poster/                     v1 (original raster) and v2 (vector, current)
 scripts/validate_graphs.py  checks every graph.yaml
 scripts/generate_agents.py  writes the domain agents and .claude/README.md from the domain maps
 scripts/generate_capability_maps.py  writes each team's capability-map.md, role-map.md and journey-map.md from its graph.yaml
+scripts/validate_catalog.py  checks every knowledge catalog against the graphs, the RAG manifests and itself
+scripts/generate_catalog_index.py  writes index.md for each knowledge catalog and each of its folders
 .claude/
   README.md                 index of agents, skills and the research allow-list (generated)
   research-sources.yaml     every external site agents may research, per agent
@@ -117,9 +119,11 @@ There is one **domain agent** per domain (for example `mgmt-finance-investor-rel
 python3 scripts/validate_graphs.py         # needs PyYAML; uses jsonschema if installed
 python3 scripts/generate_agents.py --check # domain agents match the domain maps
 python3 scripts/generate_capability_maps.py --check # capability, role and journey maps match the graphs
+python3 scripts/validate_catalog.py        # catalog ids, links, sources, graph nodes and error codes resolve
+python3 scripts/generate_catalog_index.py --check # catalog index.md files match the entries
 ```
 
-The first checks the schema, id prefixes, duplicate ids and edges to missing nodes; run it before every commit that touches a graph. The second fails if a domain map changed without regenerating the agents. The third fails if a graph's capabilities, roles or journeys changed without regenerating the capability, role and journey maps (`python3 scripts/generate_capability_maps.py`; never hand-edit a `capability-map.md`, `role-map.md` or `journey-map.md`). All three run in CI on every pull request and on pushes to `main` (`.github/workflows/checks.yml`).
+The first checks the schema, id prefixes, duplicate ids and edges to missing nodes; run it before every commit that touches a graph. The second fails if a domain map changed without regenerating the agents. The third fails if a graph's capabilities, roles or journeys changed without regenerating the capability, role and journey maps (`python3 scripts/generate_capability_maps.py`; never hand-edit a `capability-map.md`, `role-map.md` or `journey-map.md`). The fourth checks every catalog entry: front matter and id against its path, links, sources (RAG and catalog ids), `graph_nodes`, that a capability entry has its specification, and that every error code a contract uses is defined; it prints coverage. The fifth fails if a catalog entry changed without regenerating the `index.md` files (`python3 scripts/generate_catalog_index.py`; never hand-edit an `index.md`). All five run in CI on every pull request and on pushes to `main` (`.github/workflows/checks.yml`).
 
 ## Working agreements
 

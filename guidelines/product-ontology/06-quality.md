@@ -50,3 +50,5 @@ A competency question the ontology can't answer is a gap to fill. Where useful, 
 | Competency questions | Before a release |
 | Generated domain agents match the domain map, as in [`scripts/generate_agents.py`](../../scripts/generate_agents.py) `--check` | Every change to the domain map |
 | Generated capability and role maps match the graph, as in [`scripts/generate_capability_maps.py`](../../scripts/generate_capability_maps.py) `--check` | Every change to the graph |
+| Catalog consistency (ids match paths, links and sources resolve, graph nodes exist, a capability entry has its specification, error codes are defined) and coverage, as in [`scripts/validate_catalog.py`](../../scripts/validate_catalog.py) | Every change to the catalog or the graph |
+| Generated catalog indexes match the entries, as in [`scripts/generate_catalog_index.py`](../../scripts/generate_catalog_index.py) `--check` | Every change to the catalog |
