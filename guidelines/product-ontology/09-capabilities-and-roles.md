@@ -35,6 +35,7 @@ A capability is something the business can do, not a screen or an endpoint ([gui
 
 Keep the three apart. A persona never grants access, and a role says what someone is answerable for, not what they may do in the software.
 
+- A role may be held by someone **outside** the organization (an outside auditor, a registered agent). The role says what they answer for; as an external party they still connect through an anti-corruption layer ([guide 2](02-lifecycle.md)). Who holds a role is a separate fact from the role.
 - Give each role **one home domain**, and tie it to every other domain it works in, naming the subdomains and adding a note on what it does there.
 - Propose roles per domain, from that domain's agent: 2 to 6 is usually enough to cover its subdomains.
 - **Respect the authority model.** Where the operating model rules out a kind of authority, no role holds it. Product Teams have no managers, so a Product Team role facilitates or keeps something going for the team; it never approves for or directs other members. A decision reserved to a group (a team, a board) stays with that group; a role may prepare it but doesn't take it.

@@ -174,6 +174,7 @@ How the Management Team runs itself. The same TMLU framework applies to every te
 | Where does Business Support's advice on service credits and refunds sit? | **In two places, by question.** **Contract support** advises on what the contract obliges; **Pricing, budgeting & expense advisory** advises on the financial effect. |
 | Can a Management Team member's complaint be investigated from inside? | **Nobody investigates a complaint about themselves.** A complaint about a C-level executive is investigated by an external investigator managed by the **board**. Further special cases are not modelled. |
 | Are the board member, the outside auditor and the registered agent roles? | **Yes, all three are roles.** Their home domain is Strategy & Governance, where Governance keeps board reporting, arranges the outside auditor and holds the registered agent and official mail. |
+| Can someone outside Durion hold a role, given that external parties connect through an anti-corruption layer? | **Yes, both apply.** A role says what someone answers for, and an external party says how the organization talks to them. An outside firm (for example the outside auditor or the registered agent) holds its role and still connects as an external party through an anti-corruption layer. Who holds a role, inside or outside, is a separate fact from the role. |
 
 ## Responsibilities confirmed in review
 
