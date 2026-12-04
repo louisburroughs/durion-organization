@@ -1,0 +1,76 @@
+---
+id: bss:catalog/capability/non-hire-record-disposal
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [bss:capability/non-hire-record-disposal]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml]
+---
+
+# Non-hire record disposal
+
+Retains the records of candidates who were not hired for the period the retention schedule sets and then disposes of them in an evidenced way.
+
+This capability is `basis: proposal` in the graph: no domain map names it. What the domain map does record is the rule it carries out (see Rules it depends on).
+
+## Where it sits
+
+Candidate screening support, in the People Enablement domain of the Business Support Team. The retention schedule, the disposal method and legal holds sit in Records management & retention; the retention rules for candidates' personal data come from Privacy & data protection (both in Data Management & Security). (A subdomain says where the responsibility lives; it does not act.)
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: `bss:role/candidate-screener`.
+- Contributing: none recorded on the capability. In `bss:journey/applicant-record-lifecycle` the retention and disposal stages also list `bss:role/records-manager`.
+- On the team's side, in `pt:journey/member-hiring` stage 7: `pt:role/membership-coordinator`.
+
+## How it is done
+
+Candidate, from the graph: **deterministic**, with **AI-led and human-approved** as a secondary mode; **in-house**. "The retention schedule drives retention, disposal and the evidence by rule; a role approves exceptions such as records held for a dispute."
+
+## Starts when
+
+A hiring ends and there are candidates who were not hired (in `pt:journey/member-hiring`, stage 7, after the selected hire is handed over for employment).
+
+## Ends when
+
+The period the retention schedule sets has passed, the records of the candidates who were not hired have been disposed of, and there is evidence of the disposal.
+
+## Exceptions
+
+- A legal hold covers the records: they are not disposed of while the hold applies. Legal, Disputes & claims and Compliance may each request a hold from Records management & retention (domain map, Decisions from review).
+- Records the team keeps itself: the retention schedule and legal holds reach "the records each team keeps itself", and "whoever holds the record carries out the rule". The team disposes of what it holds; Candidate screening support disposes of what it holds.
+- The record of the person who was hired is not disposed of here; its hand-over for employment is outside this capability.
+- Applicant records are never stored in this repository.
+
+## Rules it depends on
+
+No rule entry of People Enablement's own. The rules belong to the Data Management & Security domain and are recorded in the domain map but not yet written as catalog entries (see Open questions):
+
+- "Retention rules and restricted repositories for company records. The retention schedule and legal holds reach everything Durion holds ...; whoever holds the record carries out the rule." (domain map, Records management & retention)
+- "How far do legal holds and the retention schedule reach? Everything Durion holds ... Records management & retention sets the rules and whoever holds the record carries them out." (domain map, Decisions from review)
+- "Who may request a legal hold?" (domain map, Decisions from review)
+- "Retention follows privacy rules" (context map, section 1, Privacy & data protection → Records management & retention)
+
+## Used by
+
+- `pt:journey/member-hiring`, stage 7, "Disposal of unsuccessful candidates' records"
+- `bss:journey/applicant-record-lifecycle`, stages 5 and 6
+- `bss:journey/applicant-record-legal-hold`, stages 2 and 4
+- `bss:journey/retention-and-disposal-cycle`, stage 5
+- `bss:journey/member-hiring`, stage 8
+
+## Specification
+
+[`../specifications/non-hire-record-disposal.feature`](../specifications/non-hire-record-disposal.feature)
+
+## Open questions
+
+1. The retention period for candidate records is not set. It depends on US federal rules and on the states involved, which are not listed; Canada to be checked after. No source is in the RAG.
+2. Which system holds applicant records is not decided, so "evidenced disposal" has no defined form.
+3. What counts as a non-hire record (applications, screening notes, the team's interview notes, a recruiting partner's shortlist), and whether a recruiting partner must also dispose of its copies, is not stated.
+4. Whether a candidate may ask for earlier deletion, or for a copy, is a privacy question for Privacy & data protection and depends on the jurisdiction.
+5. Catalog entries for the retention and legal-hold rules above are needed in the Data Management & Security domain; needs agreement from `bss-data-management-security`.
+6. No state model is written: the sources describe the rule (retain, then dispose; hold suspends) but not a lifecycle with named states for an applicant record.
+7. The capability is a proposal, not in the domain map. Should the Candidate screening support responsibility text mention applicant records?
