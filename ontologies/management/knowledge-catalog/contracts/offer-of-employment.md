@@ -85,11 +85,10 @@ Codes marked *new* are proposed and not yet in [`errors.md`](errors.md).
 | --- | --- | --- | --- |
 | Offer of employment | requires | Role and pay frameworks (`mgmt:capability/role-and-pay-frameworks`) | The offer carries the published role and rate (decision) |
 | Offer of employment | requires | Conditions of employment publication (`mgmt:capability/conditions-of-employment-publication`) | The offer carries the published conditions (decision) |
-| Offer of employment | precedes | Employment eligibility verification (`mgmt:capability/employment-eligibility-verification`) | Eligibility is verified after the offer is accepted (decision); the `requires` edge is in that contract |
 | Offer of employment | precedes | Pre-employment background check (`mgmt:capability/pre-employment-background-check`) | *Proposed order* only: the check starts after the offer is accepted |
 | Offer of employment | precedes | Employment agreements (`mgmt:capability/employment-agreements`) | The offer is made before the agreement in either order considered; the agreement still requires the approval |
 
-New-hire intake `triggers` this capability (receipt of the selected hire starts the offer); that edge is in the intake contract.
+New-hire intake `triggers` this capability (receipt of the selected hire starts the offer); that edge is in the intake contract. Employment eligibility verification `requires` this capability (it starts only after the offer is accepted, by decision); that edge is in its contract.
 
 ## Links
 
