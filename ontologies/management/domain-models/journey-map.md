@@ -9,7 +9,7 @@ sources: [mgmt:model/domain-map]
 
 # Management Team journey map
 
-A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 152 journeys with 805 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
+A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 152 journeys with 806 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
 
 The domain agents proposed these in December 2026. **None is agreed.**
 
@@ -556,7 +556,7 @@ Turns market, investor, partner and internal evidence into the corporate themes 
 | 2 | Intake of investor expectations and feedback | Investor feedback intake, Investor feedback handling | Chief executive officer (CEO), Investor relations officer, Governance rules steward |
 | 3 | Assessment of the corporation's own capability and position | Internal capability assessment, Company benchmarking, Enterprise risk register | Chief executive officer (CEO), Chief technology officer (CTO), Portfolio steward, Enterprise risk officer, Financial controller |
 | 4 | Review of vision and mission | Vision and mission stewardship | Chief executive officer (CEO), Chief technology officer (CTO) |
-| 5 | Drafting of themes and goals by consensus<br>*Gap:* How the Management Team resolves its own deadlock is open question 1 in the Management domain map. | Strategic theme setting, Consensus decision-making | Chief executive officer (CEO), Chief technology officer (CTO), Portfolio steward, Management Team consensus facilitator |
+| 5 | Drafting of themes and goals by consensus | Strategic theme setting, Consensus decision-making, Own-deadlock handling | Chief executive officer (CEO), Chief technology officer (CTO), Portfolio steward, Management Team consensus facilitator |
 | 6 | Submission to the board for oversight and approval<br>*Gap:* Whether strategy needs board approval or only board oversight is not decided. | Board reporting, Corporate records keeping | Corporate secretary, Chief executive officer (CEO), Board member |
 | 7 | Setting of corporate performance measures | Corporate performance measurement, Goal and measure-setting methods (Business Support Team) | Chief executive officer (CEO), Portfolio steward, Analytics methods steward (Business Support Team) |
 | 8 | Publication of the strategy to teams and capital | Internal corporate announcements, Capital allocation | Brand and communications steward, Chief executive officer (CEO), Treasurer |
@@ -651,7 +651,7 @@ Takes a decision a Product, Business Support or Technical Team cannot reach by c
 | 3 | Preparation and escalation to the Management Team<br>*Gap:* The escalation procedure and the criteria for persistent deadlock are not yet defined (Product Team domain map open question 2). | Deadlock escalation (Product Team), Escalation readiness guidance (Business Support Team), Escalation to Management Team (Business Support Team), Escalation to Management (Technical Team) | Team governance liaison (Product Team), Business Support consensus steward (Business Support Team), Consensus facilitator (Technical Team), Consensus facilitator (Business Support Team) |
 | 4 | Consultation on the steps already taken<br>*Gap:* The record must carry steps taken only, never coaching or mediation content. | Escalation process history (Business Support Team), Unresolved issue handover (Business Support Team) | Consensus facilitator (Business Support Team), Mediator (Business Support Team), Management Team consensus facilitator |
 | 5 | Check for conflicts of interest | Conflict-of-interest rule setting, Decision conflict handling | Governance rules steward, Management Team consensus facilitator |
-| 6 | Resolution of the deadlock by the Management Team<br>*Gap:* How the Management Team decides if it also deadlocks is open question 1 in the Management domain map. | Escalated deadlock resolution, Consensus decision-making | Chief executive officer (CEO), Chief technology officer (CTO), Governance rules steward, Management Team consensus facilitator, Team governance liaison (Product Team) |
+| 6 | Resolution of the deadlock by the Management Team | Escalated deadlock resolution, Consensus decision-making, Own-deadlock handling | Chief executive officer (CEO), Chief technology officer (CTO), Governance rules steward, Management Team consensus facilitator, Team governance liaison (Product Team) |
 | 7 | Recording, return and carrying out of the decision | Team decision recording, Team decision record (Product Team) | Management Team consensus facilitator, Team governance liaison (Product Team), Consensus facilitator (Product Team) |
 
 ### Setting and revising delegated limits
@@ -2507,19 +2507,22 @@ Takes a matter that the Management Team must decide collectively from being rais
 
 ### Resolving a deadlock in the Management Team
 
-Takes a Management Team decision that cannot reach consensus to a resolution.
+Takes a Management Team decision that cannot reach consensus to coaching from Business Support and, if still unresolved, to a decision by the CEO or the CTO, then records it and carries it out.
 
 - **Kind:** event
 - **Trigger:** The Management Team cannot reach consensus on one of its own decisions
-- **Outcome:** The deadlocked matter is resolved and the resolution recorded
+- **Outcome:** The matter is resolved by the team after coaching, or decided by the CEO or the CTO; the outcome is recorded and carried out
+- **Comes from:** Any Management Team consensus decision that deadlocks, including Strategy & Governance's corporate-strategy-cycle and escalated-deadlock-resolution
+- **Leads to:** mgmt-work-planning-cycle (this domain): carrying out of the outcome
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Recognition of the deadlock | Own-deadlock handling | Management Team consensus facilitator |
-| 2 | Further facilitation and review of the steps taken | Consensus facilitation (Business Support Team), Escalation process history (Business Support Team), Escalation readiness guidance (Business Support Team) | Consensus facilitator (Business Support Team), Management Team consensus facilitator |
-| 3 | Mediation, where suitable | Mediation suitability screening (Business Support Team), Disagreement mediation (Business Support Team), External mediator engagement (Business Support Team) | Mediator (Business Support Team) |
-| 4 | Resolution by the decided route<br>*Gap:* How the Management Team's own deadlocks are resolved is an open question in the domain map. mgmt:capability/escalated-deadlock-resolution covers other teams' deadlocks, not the Management Team's own; the board, the executive decision list or another route are undecided. | – | Management Team consensus facilitator |
-| 5 | Recording of the resolution | Team decision recording | Management Team consensus facilitator |
+| 1 | Team attempt at consensus and recognition of the deadlock | Consensus decision-making, Own-deadlock handling | Management Team consensus facilitator |
+| 2 | Coaching through the deadlock by Business Support | Consensus facilitation (Business Support Team) | Consensus facilitator (Business Support Team), Management Team consensus facilitator |
+| 3 | Check of the steps taken and referral to the CEO or the CTO<br>*Gap:* Which domains' matters go to the CEO and which to the CTO is not set; the referral carries the steps taken only, never coaching content. | Own-deadlock handling, Escalation readiness guidance (Business Support Team), Escalation process history (Business Support Team) | Management Team consensus facilitator, Consensus facilitator (Business Support Team) |
+| 4 | Decision by the CEO or the CTO<br>*Gap:* Which matters count as weighty enough for the CEO or the CTO to decide is not set (Management domain map, Decisions from review). | Own-deadlock handling, Decision conflict handling | Chief executive officer (CEO), Chief technology officer (CTO) |
+| 5 | Recording of the outcome | Team decision recording | Management Team consensus facilitator |
+| 6 | Carrying out of the outcome | Team work planning, Progress tracking | Management Team work coordinator |
 
 ### Planning and tracking the Management Team's own work
 

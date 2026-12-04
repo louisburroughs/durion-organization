@@ -1379,7 +1379,7 @@ nodes:
   - id: mgmt:capability/own-deadlock-handling
     type: Capability
     label: "Own-deadlock handling"
-    description: "Recognizing when the Management Team cannot reach consensus and taking the matter to whatever resolution route is eventually decided (the route is an open question in the domain map)."
+    description: "Recognizing when the Management Team cannot reach consensus, taking the matter first to Business Support for coaching through it, and, if that does not resolve it, to the CEO or the CTO to decide, by the domain the matter belongs to and its weight."
     props:
       status: candidate
       basis: proposal
@@ -4407,7 +4407,6 @@ nodes:
           roles: ["mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer"]
         - name: "Drafting of themes and goals by consensus"
           roles: ["mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer", "mgmt:role/portfolio-steward", "mgmt:role/management-consensus-facilitator"]
-          gap: "How the Management Team resolves its own deadlock is open question 1 in the Management domain map."
         - name: "Submission to the board for oversight and approval"
           roles: ["mgmt:role/corporate-secretary", "mgmt:role/chief-executive-officer", "mgmt:role/board-member"]
           gap: "Whether strategy needs board approval or only board oversight is not decided."
@@ -4545,7 +4544,6 @@ nodes:
           roles: ["mgmt:role/governance-rules-steward", "mgmt:role/management-consensus-facilitator"]
         - name: "Resolution of the deadlock by the Management Team"
           roles: ["mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer", "mgmt:role/governance-rules-steward", "mgmt:role/management-consensus-facilitator", "pt:role/team-governance-liaison"]
-          gap: "How the Management Team decides if it also deadlocks is open question 1 in the Management domain map."
         - name: "Recording, return and carrying out of the decision"
           roles: ["mgmt:role/management-consensus-facilitator", "pt:role/team-governance-liaison", "pt:role/consensus-facilitator"]
   - id: mgmt:journey/delegated-limit-setting
@@ -5268,25 +5266,30 @@ nodes:
   - id: mgmt:journey/mgmt-own-deadlock
     type: Journey
     label: "Resolving a deadlock in the Management Team"
-    description: "Takes a Management Team decision that cannot reach consensus to a resolution."
+    description: "Takes a Management Team decision that cannot reach consensus to coaching from Business Support and, if still unresolved, to a decision by the CEO or the CTO, then records it and carries it out."
     props:
       status: candidate
       basis: proposal
       kind: event
       trigger: "The Management Team cannot reach consensus on one of its own decisions"
-      outcome: "The deadlocked matter is resolved and the resolution recorded"
+      outcome: "The matter is resolved by the team after coaching, or decided by the CEO or the CTO; the outcome is recorded and carried out"
+      hands_from: ["Any Management Team consensus decision that deadlocks, including Strategy & Governance's corporate-strategy-cycle and escalated-deadlock-resolution"]
+      hands_to: ["mgmt-work-planning-cycle (this domain): carrying out of the outcome"]
       stages:
-        - name: "Recognition of the deadlock"
+        - name: "Team attempt at consensus and recognition of the deadlock"
           roles: ["mgmt:role/management-consensus-facilitator"]
-        - name: "Further facilitation and review of the steps taken"
+        - name: "Coaching through the deadlock by Business Support"
           roles: ["bss:role/consensus-facilitator", "mgmt:role/management-consensus-facilitator"]
-        - name: "Mediation, where suitable"
-          roles: ["bss:role/mediator"]
-        - name: "Resolution by the decided route"
+        - name: "Check of the steps taken and referral to the CEO or the CTO"
+          roles: ["mgmt:role/management-consensus-facilitator", "bss:role/consensus-facilitator"]
+          gap: "Which domains' matters go to the CEO and which to the CTO is not set; the referral carries the steps taken only, never coaching content."
+        - name: "Decision by the CEO or the CTO"
+          roles: ["mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer"]
+          gap: "Which matters count as weighty enough for the CEO or the CTO to decide is not set (Management domain map, Decisions from review)."
+        - name: "Recording of the outcome"
           roles: ["mgmt:role/management-consensus-facilitator"]
-          gap: "How the Management Team's own deadlocks are resolved is an open question in the domain map. mgmt:capability/escalated-deadlock-resolution covers other teams' deadlocks, not the Management Team's own; the board, the executive decision list or another route are undecided."
-        - name: "Recording of the resolution"
-          roles: ["mgmt:role/management-consensus-facilitator"]
+        - name: "Carrying out of the outcome"
+          roles: ["mgmt:role/management-work-coordinator"]
   - id: mgmt:journey/mgmt-work-planning-cycle
     type: Journey
     label: "Planning and tracking the Management Team's own work"
@@ -18699,51 +18702,6 @@ edges:
     type: relates_to
     props:
       home: true
-  - from: mgmt:journey/mgmt-own-deadlock
-    to: mgmt:capability/own-deadlock-handling
-    type: uses
-    props:
-      stage: 1
-  - from: mgmt:journey/mgmt-own-deadlock
-    to: bss:capability/consensus-facilitation
-    type: uses
-    props:
-      stage: 2
-  - from: mgmt:journey/mgmt-own-deadlock
-    to: bss:capability/escalation-process-history
-    type: uses
-    props:
-      stage: 2
-  - from: mgmt:journey/mgmt-own-deadlock
-    to: bss:capability/escalation-readiness-guidance
-    type: uses
-    props:
-      stage: 2
-  - from: mgmt:journey/mgmt-own-deadlock
-    to: bss:capability/mediation-suitability-screening
-    type: uses
-    props:
-      stage: 3
-  - from: mgmt:journey/mgmt-own-deadlock
-    to: bss:capability/disagreement-mediation
-    type: uses
-    props:
-      stage: 3
-  - from: mgmt:journey/mgmt-own-deadlock
-    to: bss:capability/external-mediator-engagement
-    type: uses
-    props:
-      stage: 3
-  - from: mgmt:journey/mgmt-own-deadlock
-    to: mgmt:capability/team-decision-recording
-    type: uses
-    props:
-      stage: 5
-  - from: mgmt:journey/mgmt-own-deadlock
-    to: mgmt:domain/team-management
-    type: relates_to
-    props:
-      home: true
   - from: mgmt:journey/mgmt-work-planning-cycle
     to: mgmt:capability/team-work-planning
     type: uses
@@ -19587,3 +19545,75 @@ edges:
     type: uses
     props:
       stage: 8
+
+  # Merged journeys and capabilities decided in review
+  - from: mgmt:journey/mgmt-own-deadlock
+    to: mgmt:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 1
+  - from: mgmt:journey/mgmt-own-deadlock
+    to: mgmt:capability/own-deadlock-handling
+    type: uses
+    props:
+      stage: 1
+  - from: mgmt:journey/mgmt-own-deadlock
+    to: bss:capability/consensus-facilitation
+    type: uses
+    props:
+      stage: 2
+  - from: mgmt:journey/mgmt-own-deadlock
+    to: mgmt:capability/own-deadlock-handling
+    type: uses
+    props:
+      stage: 3
+  - from: mgmt:journey/mgmt-own-deadlock
+    to: bss:capability/escalation-readiness-guidance
+    type: uses
+    props:
+      stage: 3
+  - from: mgmt:journey/mgmt-own-deadlock
+    to: bss:capability/escalation-process-history
+    type: uses
+    props:
+      stage: 3
+  - from: mgmt:journey/mgmt-own-deadlock
+    to: mgmt:capability/own-deadlock-handling
+    type: uses
+    props:
+      stage: 4
+  - from: mgmt:journey/mgmt-own-deadlock
+    to: mgmt:capability/decision-conflict-handling
+    type: uses
+    props:
+      stage: 4
+  - from: mgmt:journey/mgmt-own-deadlock
+    to: mgmt:capability/team-decision-recording
+    type: uses
+    props:
+      stage: 5
+  - from: mgmt:journey/mgmt-own-deadlock
+    to: mgmt:capability/team-work-planning
+    type: uses
+    props:
+      stage: 6
+  - from: mgmt:journey/mgmt-own-deadlock
+    to: mgmt:capability/progress-tracking
+    type: uses
+    props:
+      stage: 6
+  - from: mgmt:journey/mgmt-own-deadlock
+    to: mgmt:domain/team-management
+    type: relates_to
+    props:
+      home: true
+  - from: mgmt:journey/corporate-strategy-cycle
+    to: mgmt:capability/own-deadlock-handling
+    type: uses
+    props:
+      stage: 5
+  - from: mgmt:journey/escalated-deadlock-resolution
+    to: mgmt:capability/own-deadlock-handling
+    type: uses
+    props:
+      stage: 6

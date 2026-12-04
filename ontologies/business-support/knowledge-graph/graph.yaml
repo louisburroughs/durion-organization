@@ -15666,3 +15666,15 @@ edges:
     type: relates_to
     props:
       home: true
+
+  # Spans implied by the decision on the Management Team's own deadlocks
+  - from: bss:capability/escalation-readiness-guidance
+    to: mgmt:subdomain/consensus-decisions-escalation
+    type: relates_to
+    props:
+      role: "Readiness check before the Management Team's own deadlock goes to the CEO or the CTO"
+  - from: bss:capability/escalation-process-history
+    to: mgmt:subdomain/consensus-decisions-escalation
+    type: relates_to
+    props:
+      role: "Steps already taken, passed on when the Management Team's own deadlock goes to the CEO or the CTO"

@@ -9,7 +9,7 @@ sources: [bss:model/domain-map]
 
 # Business Support Team capability map
 
-A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 147 capabilities, of which 52 are proposals, with 317 links to other subdomains and domains (188 of them in other teams).
+A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 147 capabilities, of which 52 are proposals, with 319 links to other subdomains and domains (190 of them in other teams).
 
 The domain agents proposed these in December 2026 for breadth, not depth. **None is agreed.** A capability belongs to one subdomain and may span others, in this team or another.
 
@@ -126,8 +126,8 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | Capability | What it does | Basis | Spans | Roles |
 | --- | --- | --- | --- | --- |
 | **Consensus facilitation** | Facilitates a team's discussion so it can reach its own consensus decision. | map | **Consensus decisions & escalation, Product Team**: the decision being facilitated<br>**Consensus decisions & escalation, Technical Team**: the decision being facilitated<br>**Consensus decisions & escalation**: the decision being facilitated<br>**Consensus decisions & escalation, Management Team**: the decision being facilitated | **Consensus facilitator** |
-| **Escalation process history** | Tells the Management Team which earlier steps (direct discussion, renegotiation, mediation) have been taken on an escalated issue, never their content. | map | **Governance, Management Team**: destination of the list of steps already taken<br>**Mediation & conflict resolution**: source of whether mediation took place | **Consensus facilitator**, Mediator |
-| **Escalation readiness guidance** | Helps a deadlocked team check which resolution steps remain before it escalates to the Management Team. | proposal | **Consensus decisions & escalation, Product Team**: the decision whether to escalate | **Consensus facilitator**, Mediator |
+| **Escalation process history** | Tells the Management Team which earlier steps (direct discussion, renegotiation, mediation) have been taken on an escalated issue, never their content. | map | **Governance, Management Team**: destination of the list of steps already taken<br>**Mediation & conflict resolution**: source of whether mediation took place<br>**Consensus decisions & escalation, Management Team**: Steps already taken, passed on when the Management Team's own deadlock goes to the CEO or the CTO | **Consensus facilitator**, Mediator |
+| **Escalation readiness guidance** | Helps a deadlocked team check which resolution steps remain before it escalates to the Management Team. | proposal | **Consensus decisions & escalation, Product Team**: the decision whether to escalate<br>**Consensus decisions & escalation, Management Team**: Readiness check before the Management Team's own deadlock goes to the CEO or the CTO | **Consensus facilitator**, Mediator |
 
 ### TMLU facilitation
 
