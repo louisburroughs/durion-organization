@@ -51,7 +51,7 @@ sources:
     url: "https://www.law.cornell.edu/uscode/text/8/1324b"
     area: human-resources
     owner: TBD
-    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    licence: "US federal government work; linked only, not stored"
     reviewed: 2026-12-04
     notes: "Cited in research note mgmt:rag/research-note-employment-eligibility."
   - id: mgmt:rag/cfr-8-274a-1
@@ -69,7 +69,7 @@ sources:
     url: "https://www.law.cornell.edu/cfr/text/8/274a.2"
     area: human-resources
     owner: TBD
-    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    licence: "US federal government work; linked only, not stored"
     reviewed: 2026-12-04
     notes: "Cited in research note mgmt:rag/research-note-employment-eligibility."
   - id: mgmt:rag/cfr-8-274a-10
@@ -78,7 +78,7 @@ sources:
     url: "https://www.law.cornell.edu/cfr/text/8/274a.10"
     area: human-resources
     owner: TBD
-    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    licence: "US federal government work; linked only, not stored"
     reviewed: 2026-12-04
     notes: "Cited in research note mgmt:rag/research-note-employment-eligibility."
   - id: mgmt:rag/uscis-i-9
@@ -222,7 +222,7 @@ sources:
     url: "https://www.law.cornell.edu/uscode/text/15/1681b"
     area: human-resources
     owner: TBD
-    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    licence: "US federal government work; linked only, not stored"
     reviewed: 2026-12-04
     notes: "Cited in research note mgmt:rag/research-note-background-checks."
   - id: mgmt:rag/fcra-1681d
@@ -231,7 +231,7 @@ sources:
     url: "https://www.law.cornell.edu/uscode/text/15/1681d"
     area: human-resources
     owner: TBD
-    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    licence: "US federal government work; linked only, not stored"
     reviewed: 2026-12-04
     notes: "Cited in research note mgmt:rag/research-note-background-checks."
   - id: mgmt:rag/fcra-1681m
@@ -240,7 +240,7 @@ sources:
     url: "https://www.law.cornell.edu/uscode/text/15/1681m"
     area: human-resources
     owner: TBD
-    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    licence: "US federal government work; linked only, not stored"
     reviewed: 2026-12-04
     notes: "Cited in research note mgmt:rag/research-note-background-checks."
   - id: mgmt:rag/fcra-1681t
@@ -249,7 +249,7 @@ sources:
     url: "https://www.law.cornell.edu/uscode/text/15/1681t"
     area: human-resources
     owner: TBD
-    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    licence: "US federal government work; linked only, not stored"
     reviewed: 2026-12-04
     notes: "Cited in research note mgmt:rag/research-note-background-checks."
   - id: mgmt:rag/ftc-disposal-rule-682
@@ -267,7 +267,7 @@ sources:
     url: "https://www.law.cornell.edu/cfr/text/29/1602.14"
     area: human-resources
     owner: TBD
-    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    licence: "US federal government work; linked only, not stored"
     reviewed: 2026-12-04
     notes: "Cited in research note mgmt:rag/research-note-background-checks."
   - id: mgmt:rag/ftc-using-consumer-reports-employers
@@ -342,3 +342,516 @@ sources:
     licence: "Government of Canada; reuse terms not checked; linked only, not stored"
     reviewed: 2026-12-04
     notes: "Cited in research note mgmt:rag/research-note-background-checks."
+  - id: mgmt:rag/research-note-payroll-setup-and-withholding
+    title: "Research note: payroll set-up and tax withholding for a new employee (US federal, Canada federal)"
+    kind: research-note
+    path: sources/research-notes/payroll-setup-withholding.md
+    area: human-resources
+    owner: TBD
+    licence: "Internal Durion research note; paraphrases public sources, which are linked and not stored"
+    reviewed: 2026-12-04
+    notes: "Evidence gathered for the journey Employing a person a team has selected (how-to step 17). Paraphrase of fetched pages, read through a fetch summary; verify wording against the source before relying on it. Not policy."
+  - id: mgmt:rag/irs-small-businesses-self-employed-employer-identification-n
+    title: "Employer identification number (IRS)"
+    kind: other
+    url: "https://www.irs.gov/businesses/small-businesses-self-employed/employer-identification-number"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-payroll-setup-and-withholding."
+  - id: mgmt:rag/irs-publications-p15
+    title: "Publication 15 (2026), (Circular E), Employer's Tax Guide (IRS)"
+    kind: other
+    url: "https://www.irs.gov/publications/p15"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-payroll-setup-and-withholding."
+  - id: mgmt:rag/irs-small-businesses-self-employed-hiring-employees
+    title: "Hiring employees (IRS)"
+    kind: other
+    url: "https://www.irs.gov/businesses/small-businesses-self-employed/hiring-employees"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-payroll-setup-and-withholding."
+  - id: mgmt:rag/irs-small-businesses-self-employed-understanding-employment
+    title: "Understanding employment taxes (IRS)"
+    kind: other
+    url: "https://www.irs.gov/businesses/small-businesses-self-employed/understanding-employment-taxes"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-payroll-setup-and-withholding."
+  - id: mgmt:rag/irs-small-businesses-self-employed-depositing-and-reporting
+    title: "Depositing and reporting employment taxes (IRS)"
+    kind: other
+    url: "https://www.irs.gov/businesses/small-businesses-self-employed/depositing-and-reporting-employment-taxes"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-payroll-setup-and-withholding."
+  - id: mgmt:rag/irs-small-businesses-self-employed-employment-tax-recordkeep
+    title: "Employment tax recordkeeping (IRS)"
+    kind: other
+    url: "https://www.irs.gov/businesses/small-businesses-self-employed/employment-tax-recordkeeping"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-payroll-setup-and-withholding."
+  - id: mgmt:rag/irs-taxtopics-tc751
+    title: "Topic no. 751, Social Security and Medicare withholding rates (IRS)"
+    kind: other
+    url: "https://www.irs.gov/taxtopics/tc751"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-payroll-setup-and-withholding."
+  - id: mgmt:rag/irs-taxtopics-tc753
+    title: "Topic no. 753, Form W-4, Employees Withholding Certificate (IRS)"
+    kind: other
+    url: "https://www.irs.gov/taxtopics/tc753"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-payroll-setup-and-withholding."
+  - id: mgmt:rag/irs-taxtopics-tc759
+    title: "Topic no. 759, Form 940, FUTA tax return, filing and deposit requirements (IRS)"
+    kind: other
+    url: "https://www.irs.gov/taxtopics/tc759"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-payroll-setup-and-withholding."
+  - id: mgmt:rag/law-26-3402
+    title: "26 U.S.C. \xA7 3402, Income tax collected at source (Cornell LII (US Code))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/uscode/text/26/3402"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-payroll-setup-and-withholding."
+  - id: mgmt:rag/law-26-3102
+    title: "26 U.S.C. \xA7 3102, Deduction of tax from wages (Cornell LII (US Code))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/uscode/text/26/3102"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-payroll-setup-and-withholding."
+  - id: mgmt:rag/law-26-3111
+    title: "26 U.S.C. \xA7 3111, Rate of tax (employers) (Cornell LII (US Code))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/uscode/text/26/3111"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-payroll-setup-and-withholding."
+  - id: mgmt:rag/law-26-3301
+    title: "26 U.S.C. \xA7 3301, Rate of tax (federal unemployment) (Cornell LII (US Code))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/uscode/text/26/3301"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-payroll-setup-and-withholding."
+  - id: mgmt:rag/law-42-653a
+    title: "42 U.S.C. \xA7 653a, State Directory of New Hires (Cornell LII (US Code))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/uscode/text/42/653a"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-payroll-setup-and-withholding."
+  - id: mgmt:rag/law-26-31-6001-1
+    title: "26 CFR \xA7 31.6001-1, Records in general (Cornell LII (CFR))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/cfr/text/26/31.6001-1"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-payroll-setup-and-withholding."
+  - id: mgmt:rag/law-26-31-6001-5
+    title: "26 CFR \xA7 31.6001-5, Additional records in connection with collection of income tax at source on wages (Cornell LII (CFR))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/cfr/text/26/31.6001-5"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-payroll-setup-and-withholding."
+  - id: mgmt:rag/sba-manage-your-business-hire-manage-employees
+    title: "Hire and manage employees (US Small Business Administration)"
+    kind: other
+    url: "https://www.sba.gov/business-guide/manage-your-business/hire-manage-employees"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-payroll-setup-and-withholding."
+  - id: mgmt:rag/dol-topic-unemployment-insurance
+    title: "Unemployment Insurance (US Department of Labor)"
+    kind: other
+    url: "https://www.dol.gov/general/topic/unemployment-insurance"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-payroll-setup-and-withholding."
+  - id: mgmt:rag/dol-topic-workcomp
+    title: "Workers' Compensation (US Department of Labor)"
+    kind: other
+    url: "https://www.dol.gov/general/topic/workcomp"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-payroll-setup-and-withholding."
+  - id: mgmt:rag/canada-t4001-employers-guide-payroll-deductions-remittances
+    title: "T4001 Employers' Guide \u2013 Payroll Deductions and Remittances (Rev. 25) (Canada Revenue Agency)"
+    kind: other
+    url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4001/employers-guide-payroll-deductions-remittances.html"
+    area: human-resources
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-payroll-setup-and-withholding."
+  - id: mgmt:rag/canada-topics-payroll-html
+    title: "Payroll (Canada Revenue Agency)"
+    kind: other
+    url: "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html"
+    area: human-resources
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-payroll-setup-and-withholding."
+  - id: mgmt:rag/canada-open-manage-payroll-account-determine-need-register-h
+    title: "Determine if you need to register (Canada Revenue Agency)"
+    kind: other
+    url: "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/open-manage-payroll-account/determine-need-register.html"
+    area: human-resources
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-payroll-setup-and-withholding."
+  - id: mgmt:rag/canada-payroll-set-up-new-employee-html
+    title: "Set up and manage employee payroll information (Canada Revenue Agency)"
+    kind: other
+    url: "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/set-up-new-employee.html"
+    area: human-resources
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-payroll-setup-and-withholding."
+  - id: mgmt:rag/canada-set-up-new-employee-social-insurance-number-html
+    title: "Get the social insurance number (SIN) from the individual (Canada Revenue Agency)"
+    kind: other
+    url: "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/set-up-new-employee/social-insurance-number.html"
+    area: human-resources
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-payroll-setup-and-withholding."
+  - id: mgmt:rag/canada-set-up-new-employee-filing-form-td1-html
+    title: "Get the completed TD1 forms from the individual (Canada Revenue Agency)"
+    kind: other
+    url: "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/set-up-new-employee/filing-form-td1.html"
+    area: human-resources
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-payroll-setup-and-withholding."
+  - id: mgmt:rag/canada-remitting-source-deductions-how-when-remit-due-dates
+    title: "When to remit (pay) (Canada Revenue Agency)"
+    kind: other
+    url: "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/remitting-source-deductions/how-when-remit-due-dates.html"
+    area: human-resources
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-payroll-setup-and-withholding."
+  - id: mgmt:rag/research-note-employee-records-and-benefits
+    title: "Research note: employee records and benefits at the start of employment (US federal, Canada federal)"
+    kind: research-note
+    path: sources/research-notes/employee-records-benefits.md
+    area: human-resources
+    owner: TBD
+    licence: "Internal Durion research note; paraphrases public sources, which are linked and not stored"
+    reviewed: 2026-12-04
+    notes: "Evidence gathered for the journey Employing a person a team has selected (how-to step 17). Paraphrase of fetched pages, read through a fetch summary; verify wording against the source before relying on it. Not policy."
+  - id: mgmt:rag/law-29-516-2
+    title: "29 CFR \xA7 516.2, Employees subject to minimum wage or minimum wage and overtime provisions (Cornell LII (CFR))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/cfr/text/29/516.2"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employee-records-and-benefits."
+  - id: mgmt:rag/law-29-516-3
+    title: "29 CFR \xA7 516.3, Bona fide executive, administrative, and professional employees, and outside sales employees (Cornell LII (CFR))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/cfr/text/29/516.3"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employee-records-and-benefits."
+  - id: mgmt:rag/law-29-516-5
+    title: "29 CFR \xA7 516.5, Records to be preserved 3 years (Cornell LII (CFR))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/cfr/text/29/516.5"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employee-records-and-benefits."
+  - id: mgmt:rag/law-29-516-6
+    title: "29 CFR \xA7 516.6, Records to be preserved 2 years (Cornell LII (CFR))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/cfr/text/29/516.6"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employee-records-and-benefits."
+  - id: mgmt:rag/law-29-516-7
+    title: "29 CFR \xA7 516.7, Place for keeping records and their availability for inspection (Cornell LII (CFR))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/cfr/text/29/516.7"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employee-records-and-benefits."
+  - id: mgmt:rag/dol-fact-sheets-21-flsa-recordkeeping
+    title: "Fact Sheet #21: Recordkeeping Requirements under the Fair Labor Standards Act (FLSA) (revised July 2008) (US Department of Labor, Wage and Hour Division)"
+    kind: other
+    url: "https://www.dol.gov/agencies/whd/fact-sheets/21-flsa-recordkeeping"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employee-records-and-benefits."
+  - id: mgmt:rag/eeoc-employers-recordkeeping-requirements
+    title: "Recordkeeping Requirements (EEOC)"
+    kind: other
+    url: "https://www.eeoc.gov/employers/recordkeeping-requirements"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employee-records-and-benefits."
+  - id: mgmt:rag/law-29-825-500
+    title: "29 CFR \xA7 825.500, Recordkeeping requirements (FMLA) (Cornell LII (CFR))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/cfr/text/29/825.500"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employee-records-and-benefits."
+  - id: mgmt:rag/law-29-825-300
+    title: "29 CFR \xA7 825.300, Employer notice requirements (FMLA) (Cornell LII (CFR))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/cfr/text/29/825.300"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employee-records-and-benefits."
+  - id: mgmt:rag/dol-whd-fmla
+    title: "Family and Medical Leave Act (US Department of Labor, Wage and Hour Division)"
+    kind: other
+    url: "https://www.dol.gov/agencies/whd/fmla"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employee-records-and-benefits."
+  - id: mgmt:rag/dol-workhours-vacation-leave
+    title: "Vacation Leave (US Department of Labor)"
+    kind: other
+    url: "https://www.dol.gov/general/topic/workhours/vacation_leave"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employee-records-and-benefits."
+  - id: mgmt:rag/dol-topic-benefits-other
+    title: "Other Benefits (US Department of Labor)"
+    kind: other
+    url: "https://www.dol.gov/general/topic/benefits-other"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employee-records-and-benefits."
+  - id: mgmt:rag/dol-health-plans-erisa
+    title: "ERISA (US Department of Labor)"
+    kind: other
+    url: "https://www.dol.gov/general/topic/health-plans/erisa"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employee-records-and-benefits."
+  - id: mgmt:rag/dol-health-plans-planinformation
+    title: "Plan Information (US Department of Labor)"
+    kind: other
+    url: "https://www.dol.gov/general/topic/health-plans/planinformation"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employee-records-and-benefits."
+  - id: mgmt:rag/law-29-1024
+    title: "29 U.S.C. \xA7 1024, Filing with Secretary and furnishing information to participants and certain employers (Cornell LII (US Code))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/uscode/text/29/1024"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employee-records-and-benefits."
+  - id: mgmt:rag/law-29-1027
+    title: "29 U.S.C. \xA7 1027, Retention of records (Cornell LII (US Code))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/uscode/text/29/1027"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employee-records-and-benefits."
+  - id: mgmt:rag/law-29-2590-715-2708
+    title: "29 CFR \xA7 2590.715-2708, Prohibition on waiting periods that exceed 90 days (Cornell LII (CFR))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/cfr/text/29/2590.715-2708"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employee-records-and-benefits."
+  - id: mgmt:rag/law-29-2590-701-6
+    title: "29 CFR \xA7 2590.701-6, Special enrollment periods (Cornell LII (CFR))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/cfr/text/29/2590.701-6"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employee-records-and-benefits."
+  - id: mgmt:rag/law-29-2590-715-2715
+    title: "29 CFR \xA7 2590.715-2715, Summary of benefits and coverage and uniform glossary (Cornell LII (CFR))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/cfr/text/29/2590.715-2715"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employee-records-and-benefits."
+  - id: mgmt:rag/law-29-1166
+    title: "29 U.S.C. \xA7 1166, Notice requirements (continuation coverage) (Cornell LII (US Code))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/uscode/text/29/1166"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employee-records-and-benefits."
+  - id: mgmt:rag/dol-health-plans-cobra
+    title: "Continuation of Health Coverage (COBRA) (US Department of Labor)"
+    kind: other
+    url: "https://www.dol.gov/general/topic/health-plans/cobra"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employee-records-and-benefits."
+  - id: mgmt:rag/law-29-218b
+    title: "29 U.S.C. \xA7 218b, Notice to employees (Cornell LII (US Code))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/uscode/text/29/218b"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employee-records-and-benefits."
+  - id: mgmt:rag/dol-for-employers-and-advisers-coverage-options-notice
+    title: "Notice to Employees of Coverage Options (US Department of Labor, Employee Benefits Security Administration)"
+    kind: other
+    url: "https://www.dol.gov/agencies/ebsa/laws-and-regulations/laws/affordable-care-act/for-employers-and-advisers/coverage-options-notice"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employee-records-and-benefits."
+  - id: mgmt:rag/dol-faqs-notice-of-coverage-options
+    title: "FAQ on Notice of Coverage Options (US Department of Labor, Employee Benefits Security Administration)"
+    kind: other
+    url: "https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/resource-center/faqs/notice-of-coverage-options"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employee-records-and-benefits."
+  - id: mgmt:rag/irs-employers-employer-shared-responsibility-provisions
+    title: "Employer shared responsibility provisions (IRS)"
+    kind: other
+    url: "https://www.irs.gov/affordable-care-act/employers/employer-shared-responsibility-provisions"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employee-records-and-benefits."
+  - id: mgmt:rag/dol-topics-posters
+    title: "Workplace Posters (US Department of Labor)"
+    kind: other
+    url: "https://www.dol.gov/general/topics/posters"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employee-records-and-benefits."
+  - id: mgmt:rag/canada-keeping-records-where-keep-your-records-long-request
+    title: "Where to keep your records, for how long and how to request the permission to destroy them early (Canada Revenue Agency)"
+    kind: other
+    url: "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/keeping-records/where-keep-your-records-long-request-permission-destroy-them-early.html"
+    area: human-resources
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employee-records-and-benefits."
+  - id: mgmt:rag/canada-labour-standards-employer-compliance-html
+    title: "Employer compliance with federal labour standards (Employment and Social Development Canada)"
+    kind: other
+    url: "https://www.canada.ca/en/employment-social-development/corporate/portfolio/labour/programs/labour-standards/employer-compliance.html"
+    area: human-resources
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employee-records-and-benefits."
+  - id: mgmt:rag/canada-workplace-federal-labour-standards-html
+    title: "Federal labour standards (Government of Canada)"
+    kind: other
+    url: "https://www.canada.ca/en/services/jobs/workplace/federal-labour-standards.html"
+    area: human-resources
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employee-records-and-benefits."

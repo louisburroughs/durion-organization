@@ -1,0 +1,98 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/payroll-tax-withholding"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/payroll-tax-withholding"
+contract: "mgmt:catalog/contract/payroll-tax-withholding"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: not_decided
+realization_note: "Covers the set-up of a new employee's withholding only; withholding in a pay run, remitting and annual statements are not designed."
+
+operations:
+  - id: "mgmt:operation/payroll-tax-withholding/record-withholding-set-up"
+    purpose: "Set up a new employee's tax withholding under the rules published for where the person works."
+    kind: command
+    when_to_use: >-
+      Use it when a new employee's employment record is open, states where the person works,
+      and Compliance has published the payroll tax and employment rules for that place.
+    when_not_to_use: >-
+      Do not use it where the rules for the place are not published, or to decide or change a
+      rule. Never take the work location from the pay benchmark. It withholds and remits nothing.
+    inputs:
+      - fact: "That the employment record is open, and where the person works"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+      - fact: "The payroll tax and employment rules that apply where the person works"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+      - fact: "The facts the employee must supply for withholding"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "Supplied by the new employee. Open: which facts is set by law that is not in the RAG."
+    outputs:
+      - fact: "That the employee's withholding is set up"
+        to: "mgmt:subdomain/payroll-benefits"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3]
+    errors:
+      - "mgmt.not-found.employee-record-not-opened"
+      - "mgmt.not-ready.work-location-not-recorded"
+      - "mgmt.not-ready.payroll-rules-not-published-for-work-location"
+      - "mgmt.undecided.payroll-tax-registration-in-new-state"
+      - "mgmt.undecided.withholding-facts-not-given"
+      - "mgmt.withdrawn.selected-person-withdrew"
+    permission: "mgmt:permission/payroll-tax-withholding/record-withholding-set-up"
+    callers:
+      roles:
+        - "mgmt:role/payroll-and-benefits-administrator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What must be collected, registered and reported for a new employee is law that is not in the RAG (contract open questions 1 to 3); nothing is built in beyond 'the published rules'."
+
+  - id: "mgmt:operation/payroll-tax-withholding/check-withholding-set-up"
+    purpose: "Say whether a new employee's tax withholding is set up."
+    kind: query
+    when_to_use: >-
+      Use it before the employee's first pay, or before the employee is handed to the team,
+      to confirm that withholding is set up.
+    when_not_to_use: >-
+      Do not use it to learn a person's tax details. It returns only whether the set-up is complete.
+    inputs:
+      - fact: "Which employee"
+        from: "mgmt:subdomain/payroll-benefits"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "That the employee's withholding is set up"
+        to: "mgmt:subdomain/payroll-benefits"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1]
+    errors:
+      - "mgmt.not-found.employee-record-not-opened"
+      - "mgmt.not-ready.payroll-rules-not-published-for-work-location"
+      - "mgmt.undecided.payroll-tax-registration-in-new-state"
+    permission: "mgmt:permission/payroll-tax-withholding/check-withholding-set-up"
+    callers:
+      roles:
+        - "mgmt:role/payroll-and-benefits-administrator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "The rules come from Compliance across a domain boundary; the context-map row has no cross-domain contract and Compliance owns what is exposed, so the rules are an input fact and no event is defined."
+  - "No operation passes anything to a tax authority: no context-map row connects one to Payroll & benefits, and whether anything must be passed at hire is not in the RAG."
+  - "State payroll tax registration has no capability (journey stage 7 gap); no operation is designed for it."
+  - "The AI-agent and personal-data flags are drafts, not reviewed by Data Management & Security."
