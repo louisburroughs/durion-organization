@@ -6,7 +6,7 @@ What each capability and each link between domains promises. Back to the [catalo
 
 | Entry | Description | Status |
 | --- | --- | --- |
-| [Access provisioning: capability contract](access-provisioning.md) | Promises whoever asks for a new employee's access that the person is granted the access the access policy sets and nothing beyond it, that anything outside the policy's rules waits for a role's approval, and that a request that cannot... | draft |
+| [Access provisioning: capability contract](access-provisioning.md) | Promises joiner setup, which triggers it, and whoever asks for a new employee's access, that the person is granted the access the access policy sets and nothing beyond it, that anything outside the policy's rules waits for a role's... | draft |
 | [Budget planning advice: capability contract](budget-planning-advice.md) | Promises a team that asks for it a review of its draft operating budget against its actual product results, handed back as advice. | draft |
 | [Candidate screening support to Membership & hiring, screened candidates: cross-domain contract](candidate-screening-support-to-membership-hiring-screened-candidates.md) | Promises a Product Team that asks for it a preliminary screening of the candidates for its open role, handed back for the team to decide. | draft |
 | [Business Support Team error vocabulary](errors.md) | The error conditions this team's contracts raise, in the scheme proposed in the errors template. | draft |

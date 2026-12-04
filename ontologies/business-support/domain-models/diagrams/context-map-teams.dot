@@ -135,6 +135,7 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   TMM -> MT [label="a team member's resignation", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   RM -> MT [label="legal hold requests", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   RM -> MT [label="legal hold requests, also for Tax & statutory filings", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
+  AM -> MT [label="joiner signal and accounts created", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   { rank=same; SC IC PE FA CS RA IP TC MD CF TF }
   { rank=same; PT SS RP MM AN SP VM DG PV RM SR SO AM TMC TMM TMR TMP TMB }
   { rank=max; PTM TT MT }

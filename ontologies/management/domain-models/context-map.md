@@ -215,6 +215,7 @@ The Management Team publishes stable services and messages for the other teams. 
 | Business Support Team | Consensus decisions & escalation | Coaching through the Management Team's own deadlocks | Two-way |
 | Business Support Team | Disputes & claims | Legal hold requests | Out to the team |
 | Business Support Team | Compliance | Legal hold requests, also on behalf of Tax & statutory filings | Out to the team |
+| Business Support Team | Workplace technology & support | The joiner signal and the accounts created, so that access is granted, reviewed and revoked under the access policy in Identity & access management | Out to the team |
 | Technical Team | Shared services management | Service agreements for research, tools and methods (the Technical Team runs nothing in production) | Two-way |
 | Technical Team | Revenue collection & billing operations | Billing requirements out; the standard billing service back | Two-way |
 | Technical Team | Standards | Technical standards | Out to the team |

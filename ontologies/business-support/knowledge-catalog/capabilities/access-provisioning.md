@@ -5,7 +5,7 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/access-provisioning]
 sources:
-  - ontologies/business-support/domain-models/domain-map.md (including Decisions from review, emergency access)
+  - ontologies/business-support/domain-models/domain-map.md (including Decisions from review, emergency access, and where granting a new employee's access sits, 4 December 2026)
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/management/domain-models/domain-map.md
@@ -24,6 +24,8 @@ This entry is written for one journey only: a new employee getting access (`mgmt
 
 Identity & access management subdomain, Data Management & Security domain, Business Support Team. (A subdomain says where the responsibility lives; it does not act.) The access policy the grants follow is set in Security policy & risk, in the same domain.
 
+Decided on 4 December 2026 (Business Support domain map, Decisions from review, "Where does granting a new employee's access to company systems sit"): **split**. Identity & access management grants, reviews and revokes access under the access policy (this capability); the policy is set in Security policy & risk, as before. The Management Team's Workplace technology & support creates the accounts and issues the device as part of joiner setup, and joiner setup triggers access provisioning.
+
 ## Roles
 
 Candidates from the graph; none is agreed.
@@ -38,7 +40,7 @@ Candidate. Mode: deterministic, with a secondary mode of AI-led and human-approv
 
 ## Starts when
 
-Access is requested for a new employee, at the stage "Provision of devices and accounts" of the journey. Open: which role makes the request and what signals it (see Open questions 2 and 3).
+Joiner setup (`mgmt:capability/joiner-and-leaver-setup`, Workplace technology & support, Management Team) triggers it for a new employee, at the stage "Provision of devices and accounts" of the journey (Decisions from review, 4 December 2026). Open: what the trigger carries and by what hand-over it arrives, and which role asks for any access beyond what the trigger starts (see Open questions 2 and 3).
 
 ## Ends when
 
@@ -66,7 +68,7 @@ Not settled; each is an open question:
 
 ## Used by
 
-- `mgmt:journey/new-hire-employment`, stage 8, "Provision of devices and accounts", beside Joiner and leaver setup (`mgmt:capability/joiner-and-leaver-setup`) and Device provisioning and lifecycle (`mgmt:capability/device-provisioning-and-lifecycle`), both Management Team.
+- `mgmt:journey/new-hire-employment`, stage 8, "Provision of devices and accounts", triggered by Joiner and leaver setup (`mgmt:capability/joiner-and-leaver-setup`) and beside Device provisioning and lifecycle (`mgmt:capability/device-provisioning-and-lifecycle`), both Management Team.
 - Also, per the graphs and not covered by this entry: `bss:journey/person-access-lifecycle` (stages 2 and 3), `bss:journey/agent-and-service-identity-lifecycle`, `bss:journey/restricted-record-custody`, `bss:journey/records-production`, `bss:journey/business-data-asset-onboarding`, `bss:journey/applicant-record-lifecycle`, `bss:journey/new-member-onboarding`, `mgmt:journey/employee-transfer-between-teams` and `mgmt:journey/finance-system-change`.
 
 ## Specification
@@ -79,9 +81,9 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. **Accounts and access for a joiner sit in two places.** The Business Support domain map puts "granting, reviewing and revoking access across Durion" in Identity & access management. The Management maps put "staff accounts and access to the billing provider's console" and the platform accounts of the HR/payroll and finance systems in Workplace technology & support, with the reason "staff access to any company system sits in Workplace technology & support"; the graph's Joiner and leaver setup runs "a fixed checklist of devices and accounts". Which accounts the joiner setup creates and which access this capability grants is not recorded. Reported as a cross-team conflict; not resolved here.
-2. Who asks for a new employee's access. The Business Support journey "Granting, changing and removing a person's access" records the gap: "Who in a manager-less team asks for or confirms a member's access is a role question, not decided."
-3. No context-map row links Identity & access management with the Management Team, so nothing carries a joiner signal or an access request from Talent acquisition, Employment & separation or Workplace technology & support. The rows that exist carry "access requests" with Product Teams and with the Technical Team only.
+1. **Answered (Decisions from review, 4 December 2026): split.** Where granting a new employee's access sits was raised as a cross-team conflict and is no longer open: Identity & access management grants, reviews and revokes access under the access policy; Workplace technology & support (Management Team) creates the accounts and issues the device as part of joiner setup; joiner setup triggers access provisioning. The decision does not list which accounts the joiner setup creates.
+2. Who asks for a new employee's access. Settled in part by the decision of 4 December 2026: joiner setup triggers access provisioning, so a new employee's access does not start on a separate request. Still open: which role asks for further access. The Business Support journey "Granting, changing and removing a person's access" records the gap: "Who in a manager-less team asks for or confirms a member's access is a role question, not decided."
+3. The hand-over from joiner setup. The decision of 4 December 2026 settles that joiner setup triggers access provisioning; a context-map row for the hand-over between Workplace technology & support and Identity & access management is being added with the decision. No cross-domain contract is written for it yet, so what the trigger carries is not recorded. No row carries anything from Talent acquisition or Employment & separation.
 4. Access is granted to an identity. Identity lifecycle management (`bss:capability/identity-lifecycle-management`) creates it, and is not a capability of this journey's stage 8.
 5. The access policy has no content in the repository: what a role's standard access is, and what counts as privileged, are not written.
 6. At which moment access may be granted (agreement signed, eligibility verified, employee record open, first day) is not recorded. The journey only orders the stages.

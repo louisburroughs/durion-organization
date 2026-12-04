@@ -197,6 +197,7 @@ The Management Team sets the rules Business Support applies (profit rules, role 
 | Membership & hiring | A team member's resignation, passed on for the employment side | Out to the team |
 | Records management & retention | Legal hold requests | Into Business Support |
 | Records management & retention | Legal hold requests, also on behalf of Tax & statutory filings | Into Business Support |
+| Identity & access management | The joiner signal and the accounts created in the Management Team's Workplace technology & support, so that access is granted, reviewed and revoked under the access policy | Into Business Support |
 
 ## Editing the diagrams
 

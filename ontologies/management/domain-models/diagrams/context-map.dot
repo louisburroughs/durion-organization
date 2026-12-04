@@ -189,6 +189,7 @@ screening support", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both
   ES -> BST [label="team member's resignation", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   DC -> BST [label="legal hold requests", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
   CO -> BST [label="legal hold requests, also for\nTax & statutory filings", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
+  WT -> BST [label="joiner signal & accounts created,\nfor access provisioning", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
   ES -> TT [label="team member's resignation", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   SD -> TT [label="proposals to retire a standard;\nadvice on exception requests", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   SSM -> TT [label="method for a mandatory change\nby a fixed date", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];

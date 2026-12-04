@@ -5,7 +5,7 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [mgmt:capability/joiner-and-leaver-setup]
 sources:
-  - ontologies/management/domain-models/domain-map.md (Shared Operations; Decisions from review, who runs workplace technology and buys for the corporation)
+  - ontologies/management/domain-models/domain-map.md (Shared Operations; Decisions from review, who runs workplace technology and buys for the corporation; where granting a new employee's access sits, 4 December 2026)
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md (Employing a person a team has selected, stage 8; Equipping a new joiner)
   - ontologies/business-support/domain-models/domain-map.md (Identity & access management)
@@ -22,7 +22,9 @@ Equipping new people with devices and software when they join, and recovering de
 
 ## Where it sits
 
-Workplace technology & support subdomain, Shared Operations domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The device itself is issued in [Device provisioning and lifecycle](device-provisioning-and-lifecycle.md), in the same subdomain. Granting access sits in Business Support, in Identity & access management (`bss:capability/access-provisioning`); see Open questions for where the line falls.
+Workplace technology & support subdomain, Shared Operations domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The device itself is issued in [Device provisioning and lifecycle](device-provisioning-and-lifecycle.md), in the same subdomain. 
+
+**The split with Business Support** (decided 4 December 2026; Management domain map, Decisions from review, "Where does granting a new employee's access to company systems sit"). This capability creates the new employee's accounts and, with Device provisioning and lifecycle, issues the device, as part of joiner setup. Granting, reviewing and revoking access under the access policy sits in Business Support, in Identity & access management (`bss:capability/access-provisioning`); the access policy stays with Business Support (Security policy & risk). Joiner setup triggers access provisioning. "Staff access to any company system sits in Workplace technology & support" is read as the accounts and their administration; what an account may reach is granted in Identity & access management.
 
 ## Roles
 
@@ -74,8 +76,8 @@ None of these is settled by a recorded decision; each is an open question.
 
 1. **When the joiner signal is given, and what it carries.** The trigger is "a selected person has been taken on", but when a person counts as taken on is not recorded ([New-hire intake](new-hire-intake.md), open question 7). This journey puts the setup at stage 8, after the agreement, the eligibility verification and the record; eligibility is verified "before or at the start of work", and the person is to be equipped "on the first day". Whether the setup may start earlier (on the hire approval or the signed agreement) is not decided. Which facts the signal carries (the person's identity, the published role, the team, the first day) is not stated either.
 2. No context-map row carries the joiner signal from Talent acquisition (Human Resources) to Workplace technology & support (Shared Operations), although the graph relates them. Between domains only agreed messages cross.
-3. **Where granting a new employee's access sits.** The Business Support domain map places "granting, reviewing and revoking access across Durion" in Identity & access management, and the journeys use `bss:capability/access-provisioning` beside this capability. The Management context map says "staff access to any company system sits in Workplace technology & support", and the domain map gives that subdomain "staff accounts and access to the billing provider's console" and the accounts of the HR/payroll and finance platforms. Which accounts the joiner setup creates itself and which access it asks Business Support to grant is not settled. Reported as a cross-team conflict.
-4. No context-map row carries an access request from Workplace technology & support to Identity & access management; the Business Support context map lists "access requests" for Product Teams and the Technical Team only.
+3. **Where granting a new employee's access sits. Answered on 4 December 2026: split** (Management domain map, Decisions from review; see Where it sits). The joiner setup creates the accounts and issues the device; Identity & access management grants, reviews and revokes access under the access policy; joiner setup triggers access provisioning. No longer a cross-team conflict.
+4. The hand-over of the access request from Workplace technology & support to Identity & access management had no context-map row; one is being added with the decision of 4 December 2026. No cross-domain contract is written for it yet (contract, open question 3).
 5. "The access their role needs": whether "role" means the published role or the responsibilities the person holds in the team is not stated. The Business Support journey says "the access their responsibilities need" and records as a gap who in a manager-less team asks for or confirms a member's access.
 6. Who is told that the new employee is equipped (Talent acquisition for the hand-over at stage 9, the team's own onboarding, or both), and whether the hand-over waits for it.
 7. What happens when the new employee is not equipped by the first day, and what happens to the device and the accounts when the hire does not go ahead.
