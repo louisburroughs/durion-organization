@@ -267,7 +267,7 @@ Don't invent identifier formats: write "ask for the identifier as entered" until
 2. Keep personas apart from access roles. A persona describes who does the work; an access role grants permission.
 3. Write one concept per **role** (`type: Role`): a named set of responsibilities, not a person or a position. Give it a home domain and the other domains it works in ([guide 9](09-capabilities-and-roles.md)). A role is neither a persona nor an access role.
 4. Write one concept per journey: its family, start, end, outcome, stages, and the capabilities each stage uses (links).
-5. Use journeys to find gaps: stages with no capability, capabilities in no journey.
+5. Use journeys to find gaps: stages with no capability, capabilities in no journey. [Guide 9](09-capabilities-and-roles.md#journeys) sets out how to build them and the steps this repository took.
 
 > **Reference: durion.** A persona reconciliation that states a persona is "never evaluated for access", and a journey seed that defines journey family, journey and stage. Both are drafts; take the definitions, re-derive the content from the capabilities.
 

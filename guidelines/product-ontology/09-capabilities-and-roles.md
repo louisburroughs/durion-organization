@@ -1,8 +1,8 @@
-# 9. Capabilities and roles
+# 9. Capabilities, roles and journeys
 
-How to say **where** a responsibility sits and **who** carries it, without mixing the two. *(Proposed)*
+How to say **where** a responsibility sits and **who** carries it, without mixing the two, and how work **flows** across them. *(Proposed)*
 
-These practices come from building this repository's own ontology in December 2026: the candidate capabilities and candidate roles in the four team graphs, and the decisions recorded in the team domain maps. The [Management](../../ontologies/management/domain-models/capability-map.md), [Business Support](../../ontologies/business-support/domain-models/capability-map.md), [Technical](../../ontologies/technical/domain-models/capability-map.md) and [Product Team](../../ontologies/product-team/domain-models/capability-map.md) capability maps, and the role map beside each, are the worked examples. They still need ratification for product ontologies.
+These practices come from building this repository's own ontology in December 2026: the candidate capabilities, roles and journeys in the four team graphs, and the decisions recorded in the team domain maps. The [Management](../../ontologies/management/domain-models/capability-map.md), [Business Support](../../ontologies/business-support/domain-models/capability-map.md), [Technical](../../ontologies/technical/domain-models/capability-map.md) and [Product Team](../../ontologies/product-team/domain-models/capability-map.md) capability maps, and the role and journey maps beside each, are the worked examples. They still need ratification for product ontologies.
 
 ## Where, not who
 
@@ -51,6 +51,31 @@ Once both exist, link them:
 - A capability that a group holds as a whole (for example a decision reserved to the whole team) may have no accountable role. Record why.
 - Every role should carry at least one capability. A role that carries none, or a capability that no role carries, is a gap to review.
 
+## Journeys
+
+A **journey** takes something from a **trigger** to an **outcome** through ordered **stages**. Each stage names the capabilities it uses and the roles involved, from any team. Capabilities say what the business can do; journeys show how that work actually flows, across subdomains and teams, which is what applications are later built or bought to support.
+
+- **One journey per flow**, in the domain that **answers for its outcome**, even when it starts in another team. The other domains appear in its stages.
+- Each journey has a **kind**: *lifecycle* (the start to the end of something), *cycle* (recurring work), *event* (something happens) or *request* (one team asks another). The kinds are a prompt for completeness; they don't change how a journey is recorded.
+- Record what comes before and after it (*comes from*, *leads to*), as text naming the other journeys.
+- Stage names and notes are **noun phrases** ("Approval of first meaning"), with no policy detail: no thresholds, terms, amounts or procedures.
+- Mark a stage with a **gap** when no capability fits it or a question is still open. A gap is information, not a fault: it shows where a capability, a role or a decision is missing.
+- **Never answer an open question by filling a stage.** Adding a role or a capability to a stage must not settle who decides or whether something needs approval; keep that question as the gap.
+- Personas come later, when applications are discussed. A journey names roles, not personas.
+
+### Steps taken to build them
+
+This repository's journeys were built in these steps, after the candidate capabilities and roles existed. *(Proposed for product ontologies)*
+
+1. **Brief every domain agent at once** ([guide 7](07-domain-agents.md), "Proposing in batches"). Each proposes **every journey whose outcome its domain answers for**, and is asked to be exhaustive across the four kinds: from about a dozen to thirty journeys per domain here. Each stage lists existing capability and role ids from any team.
+2. **Validate before applying.** A script checks every id, kind and required field, and reports unknown ids and how many capabilities the journeys use. Apply nothing until it reports no errors.
+3. **Check coverage.** Every capability should be used by at least one journey. Send each domain its unused capabilities to place in a journey, or to explain why none applies. (Here every capability was used on the first pass.)
+4. **Look for duplicates.** List pairs of journeys from different domains that share half or more of their capabilities. Most are one flow seen from two sides (one team advises, another acts) and stay as they are. Ask the steward about the rest, then have the **owning domain's agent merge** each set into the domain that answers for the outcome, keeping every capability, role and gap, and fix the *comes from* and *leads to* text that named the removed journeys.
+5. **Check that the central work is there.** Ask the steward whether each team's core work has a journey. Here the Product Team's most important journey, building its product ontology, was only partly covered, and comparing it with [guide 8](08-how-to-build.md) found missing capabilities as well. The domain agent proposed both.
+6. **Use the gaps.** Read the gaps for missing roles and missing capabilities, and ask the steward about them one at a time (here they led to the board member, outside auditor and registered agent roles, and to new capabilities). Ask **where** a capability or role sits, never what a policy should say; leave policy questions as gaps.
+7. **Carry each decision through** (rule 21): record it in the owning domain map, add the context-map links it implies on both sides, then have the owning agent update the stages it affects. A gap that only said something was missing is removed; a gap that also held a real question keeps that question.
+8. **Regenerate and check.** Regenerate the journey maps and run the checks before every commit.
+
 ## In the knowledge graph
 
 In the [shared format](../../ontologies/_schemas/README.md):
@@ -61,8 +86,10 @@ In the [shared format](../../ontologies/_schemas/README.md):
 | Role | `Actor` node `<prefix>:role/<slug>`, `relates_to` each domain it works in, with `props.home: true` on its home domain, `props.role` and `props.subdomains` |
 | Accountable role | The capability is `owned_by` the role |
 | Contributing role | The role `relates_to` the capability, with `props.role` |
-| Candidate status | `props.status: candidate` and `props.basis: map` or `proposal` on capabilities and roles |
+| Journey | `Journey` node `<prefix>:journey/<slug>`, `relates_to` its home domain with `props.home: true`; `props.kind`, `trigger`, `outcome`, `hands_from`, `hands_to` and the ordered `stages` (each with `name`, `roles` and an optional `gap`) |
+| Capabilities a stage uses | The journey `uses` each capability, with `props.stage` (1-based) |
+| Candidate status | `props.status: candidate` and `props.basis: map` or `proposal` on capabilities, roles and journeys |
 
 ## Readable views
 
-Generate a readable **capability map** and **role map** from the graph, as [`scripts/generate_capability_maps.py`](../../scripts/generate_capability_maps.py) does here, and never edit them by hand. The capability map lists, per subdomain, each capability, its basis, what it spans and its roles; the role map lists, per domain, the roles at home there, what each is accountable for and contributes to, and the roles from other domains that work in it. Check in CI that both are current ([guide 6](06-quality.md)).
+Generate a readable **capability map**, **role map** and **journey map** from the graph, as [`scripts/generate_capability_maps.py`](../../scripts/generate_capability_maps.py) does here, and never edit them by hand. The capability map lists, per subdomain, each capability, its basis, what it spans and its roles; the role map lists, per domain, the roles at home there, what each is accountable for and contributes to, and the roles from other domains that work in it; the journey map lists, per domain, each journey with its trigger, outcome, hand-offs and a stage table, and ends with any capability no journey uses. Check in CI that all three are current ([guide 6](06-quality.md)).
