@@ -58,7 +58,7 @@ For a new hire: an employment agreement between the corporation and the person i
 ## Used by
 
 - `pt:journey/member-hiring`, stage 6, "Hand-over of the selected hire for employment".
-- `mgmt:journey/new-hire-employment`, stage 2, "Preparation and signature of the employment agreement".
+- `mgmt:journey/new-hire-employment`, stage 3, "Preparation and signature of the employment agreement".
 - Also, per the journey maps: updates of the agreement after a record change, a move between teams or a pay change (Management); intake of the people chosen when a team is rebuilt (Management); the Management Team's, Business Support's and the Technical Team's own hiring. Business Support's graph also names it as the source of employment agreements carrying intellectual-property terms.
 
 ## Specification
@@ -67,7 +67,7 @@ For a new hire: an employment agreement between the corporation and the person i
 
 ## Open questions
 
-1. **Who signs the employment agreement for the corporation.** Not decided; the list of who may sign for or bind the company sits with Governance (gap in `mgmt:journey/new-hire-employment`, stage 2).
+1. **Who signs the employment agreement for the corporation.** Not decided; the list of who may sign for or bind the company sits with Governance (gap in `mgmt:journey/new-hire-employment`, stage 3).
 2. Who makes the offer and how the offer relates to the agreement (gap in the Technical Team journey map).
 3. Who approves the agreement templates, and where legal judgement on them comes from. The domain map says the Management Team gets legal advice from a third-party expert service; the graph marks this capability in-house.
 4. Which terms the agreement carries beyond role and base pay (for example intellectual-property terms, which Business Support's graph expects, and work location, which is recorded in Employment & separation).

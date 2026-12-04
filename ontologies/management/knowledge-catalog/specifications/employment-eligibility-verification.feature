@@ -4,11 +4,11 @@
 # capability: mgmt:capability/employment-eligibility-verification
 # sources: ontologies/management/domain-models/domain-map.md (Decisions from review, "Does new-hire
 #          intake approve the hire a team has selected?"),
-#          ontologies/management/domain-models/journey-map.md (mgmt:journey/new-hire-employment, stage 3)
+#          ontologies/management/domain-models/journey-map.md (mgmt:journey/new-hire-employment, stage 2)
 # rules: mgmt:catalog/policy/hire-approval-on-published-conditions
 # Not covered, because undecided or without evidence: what the law requires (US federal and state
 # first, then Canada); how, when and by whom the verification is done; a verification that cannot be
-# completed; the order of the verification and the employment agreement; the record and its retention.
+# completed; the record and its retention.
 # The right to work is an example in the decision, not yet a published condition.
 # See Open questions in capabilities/employment-eligibility-verification.md.
 Feature: Employment eligibility verification

@@ -35,3 +35,13 @@ Feature: Employment agreements
     Given an employee has an employment agreement carrying a published role and base pay rate
     When the employee moves to a different published role
     Then the employment agreement is updated to carry the new role and its published base pay rate
+
+  Scenario: An employment agreement is prepared only for an approved hire
+    Given a Product Team has handed over the person it has selected
+    And the hire has been approved at intake against the published conditions of employment
+    When the employment agreement is prepared
+    Then the agreement is for an approved hire
+
+  Scenario: No employment agreement is prepared for a hire that has been declined
+    Given a hire has been declined because a published condition of employment is not met
+    Then no employment agreement is prepared for that hire

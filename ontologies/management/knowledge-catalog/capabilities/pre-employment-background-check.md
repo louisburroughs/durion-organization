@@ -68,7 +68,7 @@ Not settled; each is an open question:
 Proposed:
 
 - `pt:journey/member-hiring`, stage 6, "Hand-over of the selected hire for employment".
-- `mgmt:journey/new-hire-employment`, stage 3.
+- `mgmt:journey/new-hire-employment`, stage 2.
 
 ## Specification
 
@@ -81,7 +81,7 @@ Proposed:
 3. Whether an insurer requires a check, and for which roles: insurers connect to Enterprise risk; needs agreement from `mgmt-risk-compliance`.
 4. Whether any background or reference check is part of Business Support's preliminary screening is not decided in Business Support's maps; if it is, two capabilities in two teams would check the same person. Needs agreement from `bss-people-enablement`.
 5. Where the capability sits: Employment & separation (proposed) or Talent acquisition (beside intake).
-6. Order: whether the check comes before or after the offer and the employment agreement (stage 2 of `mgmt:journey/new-hire-employment` comes first today).
+6. Order. *Decided (4 December 2026):* the checks and the approval come before the employment agreement (stage 2 of `mgmt:journey/new-hire-employment`; the agreement is stage 3). Whether the check comes before or after the offer is still open.
 7. The screening provider: who buys it (Procurement buys for the corporation), the vendor security and privacy requirements it must meet, and the new external-party link in the context map. Needs agreement from `mgmt-shared-operations` and `bss-data-management-security`.
 8. "Personal data stays inside this domain" as written does not allow for a provider holding the result outside Human Resources; how far the statement reaches is already open (new-hire intake, open question 5).
 9. What the team is told when a hire is declined on this condition, given that the result is personal data.

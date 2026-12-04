@@ -3289,12 +3289,12 @@ nodes:
       stages:
         - name: "Receipt of the selected hire from the team"
           roles: ["mgmt:role/people-and-pay-framework-steward", "pt:role/membership-coordinator", "bss:role/bss-membership-coordinator", "tech:role/membership-coordinator", "mgmt:role/management-membership-steward"]
+        - name: "Checks and approval against the published conditions of employment"
+          roles: ["mgmt:role/employment-and-separation-officer", "mgmt:role/people-and-pay-framework-steward"]
+          gap: "The conditions of employment are not yet defined, and the law behind each check is not in the RAG (US federal and the states involved first, then Canada)."
         - name: "Preparation and signature of the employment agreement"
           roles: ["mgmt:role/employment-and-separation-officer", "mgmt:role/people-and-pay-framework-steward"]
           gap: "Who signs for the corporation is not decided; the signing-authority list sits with Governance."
-        - name: "Verification of employment eligibility"
-          roles: ["mgmt:role/employment-and-separation-officer"]
-          gap: "The conditions of employment are not yet defined, and the law behind each check is not in the RAG (US federal and the states involved first, then Canada)."
         - name: "Opening of the employee record, including work location"
           roles: ["mgmt:role/employment-and-separation-officer", "mgmt:role/payroll-and-benefits-administrator"]
         - name: "Set-up on payroll, tax withholding and benefits"
@@ -13216,7 +13216,7 @@ edges:
     to: mgmt:capability/employment-agreements
     type: uses
     props:
-      stage: 2
+      stage: 3
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/employee-record-keeping
     type: uses
@@ -20444,19 +20444,19 @@ edges:
     to: mgmt:capability/conditions-of-employment-publication
     type: uses
     props:
-      stage: 3
+      stage: 2
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/employment-eligibility-verification
     type: uses
     props:
-      stage: 3
+      stage: 2
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/pre-employment-background-check
     type: uses
     props:
-      stage: 3
+      stage: 2
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/new-hire-intake
     type: uses
     props:
-      stage: 3
+      stage: 2

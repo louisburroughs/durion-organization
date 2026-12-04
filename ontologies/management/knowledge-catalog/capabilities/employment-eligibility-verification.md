@@ -25,7 +25,7 @@ Proposed: Employment & separation subdomain, Human Resources domain, Management 
 
 Candidates from the graph; none is agreed.
 
-- Accountable (proposed): Employment and separation officer (`mgmt:role/employment-and-separation-officer`), the role already named on stage 3 of `mgmt:journey/new-hire-employment`.
+- Accountable (proposed): Employment and separation officer (`mgmt:role/employment-and-separation-officer`), the role already named on stage 2 of `mgmt:journey/new-hire-employment`.
 - Contributing (proposed): People and pay framework steward (receives the result for the approval at intake); Compliance officer (the obligation, its jurisdiction and its reporting).
 
 ## How it is done
@@ -64,7 +64,7 @@ Not settled; each is an open question:
 Proposed:
 
 - `pt:journey/member-hiring`, stage 6, "Hand-over of the selected hire for employment".
-- `mgmt:journey/new-hire-employment`, stage 3, "Verification of employment eligibility".
+- `mgmt:journey/new-hire-employment`, stage 2, "Checks and approval against the published conditions of employment".
 
 ## Specification
 
@@ -72,10 +72,10 @@ Proposed:
 
 ## Open questions
 
-1. Outside evidence is missing: what the law requires of the employer, by whom, when and with what record, in the US (federal, and the states where people work, which are not listed) and then in Canada. Nothing here states it. The stage 3 gap in the graph names a US form; no source for it is in the RAG.
+1. Outside evidence is missing: what the law requires of the employer, by whom, when and with what record, in the US (federal, and the states where people work, which are not listed) and then in Canada. Nothing here states it. An earlier gap text in the graph named a US form; no source for it is in the RAG.
 2. The right to work is not yet a published condition: the decision gives it as an example only.
 3. Where the capability sits: Employment & separation (proposed, with the employee record) or Talent acquisition (beside intake).
-4. Order: stage 3 of `mgmt:journey/new-hire-employment` follows the employment agreement in stage 2. Whether the agreement is conditional on the verification, or the verification comes first, is not decided.
+4. Order. *Decided (4 December 2026):* the checks and the approval come before the employment agreement (stage 2 of `mgmt:journey/new-hire-employment`; the agreement is stage 3).
 5. Whether a person must examine the evidence, and whether that can be done remotely for a remote workforce: depends on the law in question 1 and decides the mode.
 6. Where the verification record is kept, for how long and who may see it: the retention rule sits in Records management & retention and the privacy rule in Privacy & data protection (Business Support); needs agreement from `bss-data-management-security`.
 7. What Compliance tracks and reports about the verifications, and in what form (never individual data in enterprise risk signals).
