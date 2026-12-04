@@ -84,6 +84,7 @@ Agents in the same topic cross-reference each other and flag conflicts instead o
 | `render-diagrams` | Regenerate SVGs from the Graphviz .dot sources in a team's domain-models/diagrams folder and visually check them as PNGs before committing. Use after any .dot edit. |
 | `research-subdomain` | Research a domain or subdomain question from the repository and the allow-listed external sites, and report cited findings, gaps and RAG candidates. Use for any question that needs evidence beyond the domain maps. |
 | `route-to-domain-agent` | Find which domain agent owns a subdomain or question, and frame the question so the agent answers within the invention rule. Use before delegating any domain or subdomain question. |
+| `run-journey` | Take one journey through phases 5 to 8 of the how-to (catalog entries, specifications, contracts, tool design) in one standard run of two agent passes, then open the pull request. Use when the user names a journey to take through, or asks for the next one. |
 | `sync-agents` | Regenerate the domain agents and the .claude/README.md index after a domain map or research-sources.yaml changes, and add or adjust research sites. Use after any domain or subdomain change, or when the allow-list changes. |
 
 ## Network allow-list
