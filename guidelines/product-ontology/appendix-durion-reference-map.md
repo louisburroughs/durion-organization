@@ -66,7 +66,7 @@ These are the patterns guide 8 is written to avoid or keep.
 | Decisions and rules carry no status, approver or date | Nothing distinguishes a proposal from accepted meaning | OKF `status` and `verified` (step 16) |
 | Business decisions mixed with engineering standards in one index | Agents treat a logging rule and a business policy alike | Rule kinds; ADRs for technical choices (step 16) |
 | Stale statements read as current (retired frontend frameworks, a retired tenancy field) | In OKF, no `status` means `stable` | Currency in the inventory (step 3) |
-| "Knowledge catalog" names a generated pointer index | The guidelines use the term for the authoritative content | Indexes are `index.md` files (step 21) |
+| "Knowledge catalog" names a generated pointer index | The guidelines use the term for the authoritative content | Indexes are `index.md` files (step 20) |
 | One word, "capability", with three meanings | Specifications and access reviews talk past each other | Separate terms (step 8) |
 | Domain boundaries decided in a generator's configuration | Boundary decisions are invisible to stewards | Domain concepts (step 5) |
 | No glossary, no core/supporting/generic classification, no product knowledge graph | The first three outputs of the lifecycle are missing | Steps 3, 5, 10 |
