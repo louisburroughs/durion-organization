@@ -1,0 +1,147 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/application-intake.
+
+id: "bss:tools/operations/application-intake"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/application-intake"
+contract: "bss:catalog/contract/application-intake"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: applicant tracking (application intake, including submissions from a recruiting partner)."
+
+operations:
+  - id: "bss:operation/application-intake/record-application"
+    purpose: "File a candidate's application against the team's open role it was sent for."
+    kind: command
+    when_to_use: >-
+      Use it when a candidate's application arrives for a role a team has open. The
+      application is filed against that role and held in Candidate screening support.
+    when_not_to_use: >-
+      It makes no judgement: it never filters, selects or rejects a candidate. Do not use it
+      for a partner's shortlist; that has its own operation so the origin is recorded.
+    inputs:
+      - fact: "Open role"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: false
+        required: always
+        note: "The requesting team's Membership & hiring; for another team's role, that team's subdomain. No context-map row carries it for the Business Support Team's own hiring."
+      - fact: "Applications"
+        from: "external party: candidate"
+        personal_data: true
+        required: always
+        note: "Held in Candidate screening support."
+      - fact: "Privacy requirements for candidate data"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: open
+        note: "Not written (contract open question 5)."
+    outputs:
+      - fact: "Filed applications"
+        to: "bss:subdomain/candidate-screening-support"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 3]
+    errors:
+      - "bss.not-ready.role-not-open"
+      - "bss.undecided.intake-without-screening-request"
+      - "bss.undecided.candidate-privacy-requirements"
+      - "bss.declined.selection-stays-with-team"
+    permission: "bss:permission/application-intake/record-application"
+    callers:
+      roles:
+        - "bss:role/candidate-screener"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Whether intake runs without a screening request (contract open question 3), what happens to an application for a role that is not open (4) and the privacy requirements (5) are open."
+
+  - id: "bss:operation/application-intake/record-partner-shortlist"
+    purpose: "File a recruiting partner's candidate shortlist against the team's open role, recorded as coming from that partner."
+    kind: command
+    when_to_use: >-
+      Use it when a recruiting partner the team has engaged sends a candidate shortlist for
+      the team's open role. The partner's candidates are filed against the same role as the
+      direct applications.
+    when_not_to_use: >-
+      It makes no judgement about any candidate. No rule covers a shortlist from a partner
+      the team has not engaged: stop and raise the question.
+    inputs:
+      - fact: "Open role"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: false
+        required: always
+        note: "As for record-application."
+      - fact: "Candidate shortlist"
+        from: "external party: recruiting partner"
+        personal_data: true
+        required: always
+        note: "Held in Candidate screening support."
+    outputs:
+      - fact: "Filed applications"
+        to: "bss:subdomain/candidate-screening-support"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [2, 3]
+    errors:
+      - "bss.not-ready.role-not-open"
+      - "bss.undecided.shortlist-from-unengaged-partner"
+      - "bss.undecided.intake-without-screening-request"
+      - "bss.undecided.candidate-privacy-requirements"
+      - "bss.declined.selection-stays-with-team"
+    permission: "bss:permission/application-intake/record-partner-shortlist"
+    callers:
+      roles:
+        - "bss:role/recruiting-partner-liaison"
+        - "bss:role/candidate-screener"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "A shortlist from a partner not engaged has no rule (contract open question 4); no cross-domain contract carries the shortlist (1)."
+
+  - id: "bss:operation/application-intake/list-filed-applications"
+    purpose: "List what has been received and filed against a team's open role, with the origin of each."
+    kind: query
+    when_to_use: >-
+      Use it to see which applications and partner-sourced candidates have been received for
+      a role before screening.
+    when_not_to_use: >-
+      It changes nothing and ranks nobody. The requesting team's sight of the applicant record
+      is a separate operation of applicant record keeping.
+    inputs:
+      - fact: "Open role"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: false
+        required: always
+        note: "Which role the list is for."
+    outputs:
+      - fact: "Filed applications"
+        to: "bss:role/candidate-screener"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "bss.not-ready.role-not-open"
+    permission: "bss:permission/application-intake/list-filed-applications"
+    callers:
+      roles:
+        - "bss:role/candidate-screener"
+        - "bss:role/recruiting-partner-liaison"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No cross-domain contract carries applications or candidate shortlists from the external parties, so no event is defined for either (contract open question 1)."
+  - "No context-map row carries the open role from the Business Support Team's own Membership & hiring (contract open question 2)."
+  - "The graph's mode reason mentions acknowledging an application; what a candidate is told is open, so no notify operation is defined (contract open question 5)."
+  - "Which system holds applications is not decided."
+  - "The capability is rule-driven, but the template can name only roles and AI agents as callers: whether filing runs with nobody calling it is not expressible here."

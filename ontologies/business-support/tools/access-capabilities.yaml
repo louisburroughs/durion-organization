@@ -23,6 +23,17 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/security-risk-architect
+- id: bss:access/applicant-records-for-retention-and-privacy
+  label: Find applicant records for retention, holds and privacy requests
+  description: Finds which applicant records Candidate screening support holds so that the retention schedule, a legal hold or a candidate's privacy request can be carried out; the records manager can also see a record produced under a hold.
+  described: true
+  permissions:
+  - bss:permission/applicant-record-keeping/list-applicant-records
+  - bss:permission/applicant-record-keeping/read-applicant-record
+  basis: cross-team-caller
+  roles:
+  - bss:role/records-manager
+  - bss:role/privacy-officer
 - id: bss:access/budget-advice-giving
   label: Giving budget planning advice
   description: Prepares a review of a team's draft operating budget against its product results, checks the assumptions and gives the result to the team as advice.
@@ -33,6 +44,20 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/pricing-and-budget-advisor
+- id: bss:access/candidate-intake-and-records
+  label: Receive applications and keep the applicant record
+  description: Receives and files applications and partner shortlists for a team's open role, keeps the record of screening steps and outcomes, and can look up what is held.
+  described: true
+  permissions:
+  - bss:permission/application-intake/record-application
+  - bss:permission/application-intake/record-partner-shortlist
+  - bss:permission/application-intake/list-filed-applications
+  - bss:permission/applicant-record-keeping/record-screening-step
+  - bss:permission/applicant-record-keeping/read-applicant-record
+  - bss:permission/applicant-record-keeping/list-applicant-records
+  basis: owned_by
+  roles:
+  - bss:role/candidate-screener
 - id: bss:access/candidate-screening
   label: Screen candidates at a team's request
   description: Filter the candidates for a requesting team's open role, review and approve the result so it is handed back, and read the screening guides the filtering follows.
@@ -66,6 +91,28 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/bss-budget-steward
+- id: bss:access/demand-view-preparation-and-approval
+  label: Prepare and approve the demand view
+  description: Turning recorded service usage into a demand view and answering for it before Business Support plans its capacity from it.
+  described: true
+  permissions:
+  - bss:permission/demand-and-capacity-planning/propose-demand-view
+  - bss:permission/demand-and-capacity-planning/approve-demand-view
+  - bss:permission/demand-and-capacity-planning/read-demand-view
+  basis: owned_by
+  roles:
+  - bss:role/service-demand-analyst
+- id: bss:access/demand-view-reading-for-planning
+  label: Read the demand view for planning
+  description: Reading the approved demand view to plan the team's capacity, identify a staffing need or see what the catalog should change.
+  described: true
+  permissions:
+  - bss:permission/demand-and-capacity-planning/read-demand-view
+  basis: contributes
+  roles:
+  - bss:role/service-catalog-owner
+  - bss:role/bss-work-coordinator
+  - bss:role/bss-membership-coordinator
 - id: bss:access/new-employee-access-granting
   label: Granting a new employee's access
   description: Check what the access policy sets for a role, take in the request for a new employee and grant the access the policy sets or a person has approved.
@@ -118,6 +165,128 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/bss-membership-coordinator
+- id: bss:access/own-consensus-convening
+  label: Convening the team's consensus decisions
+  description: Bringing matters to the Business Support Team, recording whether the team reached consensus, and seeing the outcome; never deciding for the team.
+  described: true
+  permissions:
+  - bss:permission/consensus-decision-making/request-team-decision
+  - bss:permission/consensus-decision-making/record-consensus-outcome
+  - bss:permission/consensus-decision-making/check-team-decision
+  basis: owned_by
+  roles:
+  - bss:role/bss-consensus-steward
+- id: bss:access/own-member-selection-deliberation
+  label: Preparing the team's deliberation on candidates
+  description: Seeing that the team can select and who the candidates are, to convene the consensus decision on them; not recording the selection.
+  described: true
+  permissions:
+  - bss:permission/member-selection/check-selection-readiness
+  - bss:permission/member-selection/list-candidates
+  basis: contributes
+  roles:
+  - bss:role/bss-consensus-steward
+- id: bss:access/own-member-selection-running
+  label: Running the team's selection of a new member
+  description: Checking that the team can select, putting the candidates before the members and recording the person the team selected by consensus.
+  described: true
+  permissions:
+  - bss:permission/member-selection/check-selection-readiness
+  - bss:permission/member-selection/list-candidates
+  - bss:permission/member-selection/record-team-selection
+  basis: owned_by
+  roles:
+  - bss:role/bss-membership-coordinator
+- id: bss:access/own-staffing-need-drafting
+  label: Contributing to the team's staffing need
+  description: Checking the views a staffing need rests on and drafting the need from where the team's work exceeds members' commitments, without approving it.
+  described: true
+  permissions:
+  - bss:permission/staffing-needs-identification/check-staffing-need-inputs
+  - bss:permission/staffing-needs-identification/propose-staffing-need
+  basis: contributes
+  roles:
+  - bss:role/bss-work-coordinator
+- id: bss:access/own-staffing-need-stating
+  label: Stating the team's staffing need
+  description: Working out which skills and roles the Business Support Team lacks, approving or declining the drafted need, and putting it to the team.
+  described: true
+  permissions:
+  - bss:permission/staffing-needs-identification/check-staffing-need-inputs
+  - bss:permission/staffing-needs-identification/propose-staffing-need
+  - bss:permission/staffing-needs-identification/approve-staffing-need
+  - bss:permission/staffing-needs-identification/decline-staffing-need
+  basis: owned_by
+  roles:
+  - bss:role/bss-membership-coordinator
+- id: bss:access/own-team-decision-requesting
+  label: Bringing a matter to the team and seeing its outcome
+  description: Bringing a matter from one's own area of the team's self-management to the team's consensus decision and seeing whether it is decided.
+  described: true
+  permissions:
+  - bss:permission/consensus-decision-making/request-team-decision
+  - bss:permission/consensus-decision-making/check-team-decision
+  basis: contributes
+  roles:
+  - bss:role/bss-membership-coordinator
+  - bss:role/bss-budget-steward
+  - bss:role/bss-work-coordinator
+  - bss:role/bss-tmlu-record-keeper
+- id: bss:access/own-vacancy-budget-confirming
+  label: Confirming the team budget for a vacancy
+  description: Setting the cost of a planned vacancy against the Business Support Team's operating budget, confirming the budget for it, and proposing and recording a budget change the team agrees.
+  described: true
+  permissions:
+  - bss:permission/operating-budget-management/check-vacancy-budget-fit
+  - bss:permission/operating-budget-management/record-vacancy-budget-confirmation
+  - bss:permission/operating-budget-management/propose-budget-change
+  - bss:permission/operating-budget-management/record-agreed-budget-change
+  basis: owned_by
+  roles:
+  - bss:role/bss-budget-steward
+- id: bss:access/own-vacancy-budget-fit-viewing
+  label: Seeing whether a planned vacancy fits the team budget
+  description: Asking whether the cost of a planned vacancy fits the Business Support Team's operating budget, while defining the vacancy.
+  described: true
+  permissions:
+  - bss:permission/operating-budget-management/check-vacancy-budget-fit
+  basis: contributes
+  roles:
+  - bss:role/bss-membership-coordinator
+- id: bss:access/own-vacancy-definition
+  label: Define the team's vacancy
+  description: Draft and approve the role description for a vacancy the team agreed to open, ask for the vacancy to be opened under the corporate hiring procedures, and read it.
+  described: true
+  permissions:
+  - bss:permission/vacancy-definition/propose-role-description
+  - bss:permission/vacancy-definition/approve-role-description
+  - bss:permission/vacancy-definition/request-vacancy-opening
+  - bss:permission/vacancy-definition/read-vacancy
+  basis: owned_by
+  roles:
+  - bss:role/bss-membership-coordinator
+- id: bss:access/own-vacancy-reading
+  label: See the team's vacancy
+  description: Read the team's vacancy and its published role, to confirm the budget for it, prepare the team's decisions or screen candidates against the role's requirements.
+  described: true
+  permissions:
+  - bss:permission/vacancy-definition/read-vacancy
+  basis: contributes
+  roles:
+  - bss:role/bss-budget-steward
+  - bss:role/bss-consensus-steward
+  - bss:role/candidate-screener
+- id: bss:access/partner-shortlist-filing
+  label: File recruiting partners' shortlists
+  description: Files the shortlists engaged recruiting partners send, sees what has been received for a role, and records partner-sourced candidates and their origin in the applicant record.
+  described: true
+  permissions:
+  - bss:permission/application-intake/record-partner-shortlist
+  - bss:permission/application-intake/list-filed-applications
+  - bss:permission/applicant-record-keeping/record-screening-step
+  basis: contributes
+  roles:
+  - bss:role/recruiting-partner-liaison
 - id: bss:access/people-practice-materials-approval
   label: Approve releases and corrections of people-practice materials
   description: Read and approve each release of the materials and each correction to their role and pay wording. Kept apart from preparation so that approval is always a person's act.
@@ -158,6 +327,41 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/recruiting-partner-liaison
+- id: bss:access/requesting-team-screening-view
+  label: See the screening done for the team's own role
+  description: Lets the coordinator of the team that asked for screening see the criteria, the approved shortlist with reasons and the applicant record for its own role only.
+  described: true
+  permissions:
+  - bss:permission/screening-criteria-definition/read-screening-criteria
+  - bss:permission/screened-shortlist-handover/read-screened-shortlist
+  - bss:permission/applicant-record-keeping/read-applicant-record
+  basis: cross-team-caller
+  roles:
+  - bss:role/bss-membership-coordinator
+  - pt:role/membership-coordinator
+- id: bss:access/screening-criteria-and-shortlist
+  label: Agree screening criteria and hand over the shortlist
+  description: Draws up screening criteria with the requesting team, records the team's agreement, and prepares and approves the shortlist with reasons that the team receives.
+  described: true
+  permissions:
+  - bss:permission/screening-criteria-definition/propose-screening-criteria
+  - bss:permission/screening-criteria-definition/record-agreed-criteria
+  - bss:permission/screening-criteria-definition/read-screening-criteria
+  - bss:permission/screened-shortlist-handover/propose-shortlist-with-reasons
+  - bss:permission/screened-shortlist-handover/approve-shortlist-handover
+  - bss:permission/screened-shortlist-handover/read-screened-shortlist
+  basis: owned_by
+  roles:
+  - bss:role/candidate-screener
+- id: bss:access/screening-guides-into-criteria
+  label: Bring the screening guides into draft criteria
+  description: Helps draft screening criteria from the screening guides and interviewing practice. No candidate data.
+  described: true
+  permissions:
+  - bss:permission/screening-criteria-definition/propose-screening-criteria
+  basis: contributes
+  roles:
+  - bss:role/people-practice-trainer
 - id: bss:access/take-up-new-member-first-tmlu
   label: Take up a new member's first TMLU
   description: Pass a new member on, or pick the member up, for the negotiation and recording of the first TMLU in the team's own records.
@@ -166,6 +370,52 @@ access_capabilities:
   - bss:permission/new-member-onboarding/hand-over-new-member-for-first-tmlu
   basis: contributes
   roles:
+  - bss:role/bss-tmlu-record-keeper
+- id: bss:access/team-capacity-balance-reading
+  label: See the team's capacity balance
+  description: Read the approved capacity balance and any shortfall, to work out staffing needs, prepare the team's decision on a shortfall or supply the view of demand.
+  described: true
+  permissions:
+  - bss:permission/team-capacity-planning/read-capacity-balance
+  basis: contributes
+  roles:
+  - bss:role/bss-membership-coordinator
+  - bss:role/bss-consensus-steward
+  - bss:role/service-demand-analyst
+- id: bss:access/team-capacity-balancing
+  label: Balance the team's capacity against demand
+  description: Draft, approve and read the Business Support Team's capacity balance, so the team knows whether it can carry the work asked of it.
+  described: true
+  permissions:
+  - bss:permission/team-capacity-planning/propose-capacity-balance
+  - bss:permission/team-capacity-planning/approve-capacity-balance
+  - bss:permission/team-capacity-planning/read-capacity-balance
+  basis: owned_by
+  roles:
+  - bss:role/bss-work-coordinator
+- id: bss:access/team-decision-log-keeping
+  label: Keep the team's decision log
+  description: Draft entries for decisions the team reached by consensus, confirm their wording, read the log and dispose of the record under the retention schedule.
+  described: true
+  permissions:
+  - bss:permission/team-decision-log/propose-decision-entry
+  - bss:permission/team-decision-log/approve-decision-entry
+  - bss:permission/team-decision-log/read-team-decision
+  - bss:permission/team-decision-log/dispose-decision-record
+  basis: owned_by
+  roles:
+  - bss:role/bss-consensus-steward
+- id: bss:access/team-decision-log-reading
+  label: Find the team's decisions
+  description: Read a decision of the Business Support Team and its status before starting work that rests on it.
+  described: true
+  permissions:
+  - bss:permission/team-decision-log/read-team-decision
+  basis: contributes
+  roles:
+  - bss:role/bss-membership-coordinator
+  - bss:role/bss-work-coordinator
+  - bss:role/bss-budget-steward
   - bss:role/bss-tmlu-record-keeper
 - id: bss:access/team-purchase-of-partner-service
   label: Ask for engagement help as the team's buyer

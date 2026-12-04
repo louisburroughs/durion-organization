@@ -1,0 +1,27 @@
+# id: bss:catalog/specification/application-intake
+# status: draft
+# steward: TBD
+# capability: bss:capability/application-intake
+# Roles named here are candidate roles from the graph; none is agreed.
+Feature: Application intake
+  Applications from candidates and shortlists from recruiting partners are
+  received for a team's open role. Intake makes no judgement about a candidate.
+
+  Scenario: A candidate's application is received for a team's open role
+    Given a team has an open role
+    When a candidate's application for that role arrives in Candidate screening support
+    Then the application is filed against that role
+    And it is held in Candidate screening support, not in this repository
+
+  Scenario: A recruiting partner's shortlist is received for the same role
+    Given a team has an open role
+    And a recruiting partner the team has engaged sends a candidate shortlist for it
+    When the shortlist arrives in Candidate screening support
+    Then the partner's candidates are filed against the same role as the direct applications
+    And the shortlist is recorded as coming from that partner
+
+  Scenario: Intake does not filter or decide
+    Given applications and a candidate shortlist have been received for a team's open role
+    When they have been filed against the role
+    Then no candidate has been filtered out, selected or rejected by the intake
+    And the hiring decision remains the team's

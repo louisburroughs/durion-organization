@@ -1,0 +1,175 @@
+# Tool design for the capability "Consensus decision-making" (Business Support Team's own). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from bss:catalog/contract/consensus-decision-making, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# INVARIANT: CONSENSUS, NEVER VOTING (pt:catalog/invariant/consensus-not-voting, as the
+# Business Support domain map and the operating model extend it to this team).
+# - No operation here takes, counts or records a vote, a majority or a tie-breaker.
+#   A matter ends as a decision the team reached by consensus, or as no decision.
+# - No AI agent may call any operation here (mode human-only), and nothing here lets
+#   an AI agent, a role or a tool decide or agree for the team or for a member.
+# - No operation has an approval block: nobody approves the team's decision.
+
+id: "bss:tools/operations/consensus-decision-making"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/consensus-decision-making"
+contract: "bss:catalog/contract/consensus-decision-making"
+
+mode: "human-only"
+provider: "in-house"
+
+realization: manual
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided."
+
+operations:
+  - id: "bss:operation/consensus-decision-making/request-team-decision"
+    purpose: "Bring a collective matter to the Business Support Team for a decision by consensus."
+    kind: command
+    when_to_use: >-
+      Use it when a matter must be decided by the team collectively: in the hiring journey, opening a vacancy for a staffing need (stage 2) or the choice among the candidates (stage 6).
+    when_not_to_use: >-
+      Do not use it for a matter within one member's agreed delegated authority, or for a matter reserved to the Management Team.
+      It never proposes a vote or a tie-breaker as the way to settle the matter, and it decides nothing itself.
+    inputs:
+      - fact: "A question the team must decide collectively"
+        from: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "Comes from any Team Management subdomain. Whether it holds personal data depends on the matter."
+      - fact: "The skills and roles the team lacks, approved by the accountable role"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: false
+        required: conditional
+        note: "At stage 2 of the hiring journey."
+      - fact: "Who the candidates are and what the team learned of them"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: true
+        required: conditional
+        note: "At stage 6 of the hiring journey. Held in the team's own records, in Membership & hiring."
+    outputs:
+      - fact: "A question the team must decide collectively"
+        to: "bss:role/bss-consensus-steward"
+        personal_data: false
+    preconditions: [1, 2, 3, 4]
+    guarantees: [2, 6]
+    errors:
+      - "bss.declined.own-matter-within-delegated-authority"
+      - "bss.not-permitted.own-matter-reserved-to-management"
+      - "bss.declined.own-vote-or-tie-breaker"
+      - "bss.not-ready.staffing-need-not-put-to-team"
+      - "bss.not-ready.own-no-candidates-for-vacancy"
+      - "bss.undecided.own-personal-stake-in-decision"
+    permission: "bss:permission/consensus-decision-making/request-team-decision"
+    callers:
+      roles:
+        - "bss:role/bss-consensus-steward"
+        - "bss:role/bss-membership-coordinator"
+        - "bss:role/bss-budget-steward"
+        - "bss:role/bss-work-coordinator"
+        - "bss:role/bss-tmlu-record-keeper"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 3: whether a member with a personal stake takes part is not recorded. Open question 4: whether opening a vacancy or the selection may be delegated to one member."
+
+  - id: "bss:operation/consensus-decision-making/record-consensus-outcome"
+    purpose: "Record how a matter ended: the team reached consensus on it, or it stays undecided."
+    kind: command
+    when_to_use: >-
+      Use it when the members themselves have reached consensus on a matter, or when they have not and the matter stays undecided, so the subdomain that raised it knows the outcome.
+    when_not_to_use: >-
+      Never use it to record a vote, a majority, a tally of positions or a tie-breaker as the outcome: without consensus the only outcome is no decision.
+      Nobody gives a position for a member, and no caller or tool derives the outcome for the team.
+      It is not the team's lasting decision record, which is the Team decision log.
+    inputs:
+      - fact: "A question the team must decide collectively"
+        from: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "Whether it holds personal data depends on the matter."
+      - fact: "Agreement or not"
+        from: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: "Each member's own position, given by that member; held by the team. Never counted towards a majority. No role id exists for a team member as such (see open_questions)."
+    outputs:
+      - fact: "What the team decided"
+        to: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: false
+      - fact: "That the team has agreed to open a vacancy for the staffing need"
+        to: "bss:subdomain/membership-hiring"
+        personal_data: false
+      - fact: "That the team has agreed to open a vacancy for the staffing need"
+        to: "bss:subdomain/team-budget-profit-share-allocation"
+        personal_data: false
+      - fact: "The selected person's identity"
+        to: "bss:subdomain/membership-hiring"
+        personal_data: true
+      - fact: "That the matter is undecided"
+        to: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: false
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 5, 6]
+    errors:
+      - "bss.declined.own-consensus-not-reached"
+      - "bss.declined.own-vote-or-tie-breaker"
+      - "bss.undecided.own-personal-stake-in-decision"
+      - "bss.undecided.own-persistent-deadlock-criteria"
+    permission: "bss:permission/consensus-decision-making/record-consensus-outcome"
+    callers:
+      roles:
+        - "bss:role/bss-consensus-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: what counts as consensus, and who must take part for a decision to stand, are not defined. Open question 2: the criteria for persistent deadlock. Open question 5: no time limit is recorded."
+
+  - id: "bss:operation/consensus-decision-making/check-team-decision"
+    purpose: "Check whether a matter is a decision of the team or is still undecided."
+    kind: query
+    when_to_use: >-
+      Use it before work that depends on a team decision starts: in the hiring journey, before the vacancy is defined and its budget confirmed, and before a selection is recorded.
+    when_not_to_use: >-
+      It changes nothing and does not show any member's position.
+    inputs:
+      - fact: "A question the team must decide collectively"
+        from: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "What the team decided"
+        to: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: false
+      - fact: "That the matter is undecided"
+        to: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 3]
+    errors:
+      - "bss.declined.own-consensus-not-reached"
+    permission: "bss:permission/consensus-decision-making/check-team-decision"
+    callers:
+      roles:
+        - "bss:role/bss-consensus-steward"
+        - "bss:role/bss-membership-coordinator"
+        - "bss:role/bss-budget-steward"
+        - "bss:role/bss-work-coordinator"
+        - "bss:role/bss-tmlu-record-keeper"
+      ai_agent: none
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: every output stays inside Team Management, where subdomains may share a model, and the one context-map row for this subdomain (code of conduct and conflict-of-interest rule, into Business Support) is the Management Team's to realize."
+  - "A member's position must come from that member, but the graph has no role id for a Business Support Team member as such, so callers.roles cannot express that only the member gives it."
+  - "The graph gives ai-assisted as a secondary mode (AI can prepare options and summaries beforehand). Mode human-only closes every operation here to AI agents, so that preparation has no operation; whether it should have one is a mode question for the graph."
+  - "Whether record-consensus-outcome and bss:capability/team-decision-log are one recording or two is not settled by the contract; the log is written by another run."
+  - "No operation asks for facilitation of the team's own decision (contract open question 6) or takes an unresolved issue to the Management Team (bss:capability/escalation-to-management-team)."

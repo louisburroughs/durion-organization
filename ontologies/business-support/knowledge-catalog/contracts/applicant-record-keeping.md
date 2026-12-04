@@ -1,0 +1,97 @@
+---
+id: bss:catalog/contract/applicant-record-keeping
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: bss:capability/applicant-record-keeping
+graph_nodes: [bss:capability/applicant-record-keeping]
+sources: [bss:catalog/capability/applicant-record-keeping, bss:catalog/specification/applicant-record-keeping, bss:catalog/policy/access-follows-access-policy, bss:catalog/contract/non-hire-record-disposal, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md]
+---
+
+# Applicant record keeping: capability contract
+
+Promises that, for each role a team asks to have screened, there is a record of the applications received, the screening steps taken and their outcomes, held in Candidate screening support and never in this repository, and that the requesting team can see the record for its own role. The capability is a proposal in the graph; no domain map names it.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| Filed applications | The applications and partner-sourced candidates received for the role, each with its origin | Already in Candidate screening support (`bss:capability/application-intake`) | yes; held in Candidate screening support | always |
+| Screening steps and outcomes | What was done in screening and what came of it, including the handover of the shortlist | Already in Candidate screening support (`bss:capability/preliminary-candidate-screening`, `bss:capability/screened-shortlist-handover`) | yes; held in Candidate screening support | as they happen |
+| End of the hiring | That the team's hiring for the role has ended | The requesting team's Membership & hiring | no | to end |
+| Legal hold | That a hold covers the record, or has been lifted | Records management & retention | no | when a hold is requested |
+| Privacy requirements for candidate data | What the record must meet; not written | Privacy & data protection | no | Open |
+| Access rules for applicant records | Who may see the record; not written | Identity & access management, under the access policy | no | Open |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| Applicant record | For one screened role: the applications received, the screening steps taken and their outcomes | Stays in Candidate screening support | yes; held in Candidate screening support |
+| Sight of the record for its own role | The applicant record of the requesting team's own role | The requesting team's Membership & hiring | yes; held in Candidate screening support |
+| Non-hire records | The records of candidates who were not hired, once the hiring has ended | Stay in Candidate screening support, for `bss:capability/non-hire-record-disposal` | yes; held in Candidate screening support |
+| The selected candidate's details | Open: the graph names Talent acquisition (Management Team) as destination; nothing carries it | Open | yes |
+
+## Preconditions
+
+1. A team has asked to have candidates screened for its open role (scenario "The record of a screened role covers applications, steps and outcomes"; graph description).
+2. Applications for that role have been received (same scenario; made true by `bss:capability/application-intake`).
+
+## Guarantees
+
+1. The applicant record for the role shows the applications received, the screening steps taken and their outcomes (scenario "The record of a screened role covers applications, steps and outcomes").
+2. The record is held in Candidate screening support and never in this repository (same scenario; `CLAUDE.md`, working agreements).
+3. Partner-sourced candidates are in the record with the partner they came from (scenario "Partner-sourced applications are recorded with their origin").
+4. The requesting team sees the record for its own role and not that of another team's role (scenario "The requesting team sees the record for its own role only").
+5. When the hiring has ended, the records of candidates who were not hired are kept under the retention schedule; this capability disposes of nothing (scenario "Records of candidates not hired pass to retention and disposal").
+6. A record under a legal hold is still kept and can be produced (scenario "A record under a legal hold stays available").
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| No applicant record is held for the role (the team ran its own hiring, or nothing was received) | `bss.not-found.no-applicant-record-held` | Nothing is shown or changed | A team that kept its own records carries out the rules for them itself |
+| A team asks to see the record of another team's role | `bss.not-permitted.applicant-record-of-another-team` | Nothing is shown | Asks for its own role's record |
+| Someone other than the requesting team asks to see a record and no access rule covers it | `bss.undecided.applicant-record-access-rules` | Nothing is shown on an assumed rule | Raises the open question with Identity & access management |
+| The selected candidate's details are to pass to new-hire intake | `bss.undecided.selected-candidate-details-handover` | Open: nothing carries them | Stops and raises the open question; the team hands over its selected hire under its own capability |
+| A rule on what the record must meet, or a candidate's request about their data, is needed | `bss.undecided.candidate-privacy-requirements` | No requirement is assumed | Raises it with Privacy & data protection (`bss:journey/privacy-request-handling`) |
+| Disposal of the record is asked for here | `bss.declined.disposal-not-in-record-keeping` | Nothing is disposed of | Uses non-hire record disposal, under the retention schedule |
+| A change that would remove a record under a legal hold is asked for | `bss.declined.records-under-legal-hold` | The record is kept while the hold applies | Waits for Records management & retention to lift the hold |
+
+## Rules enforced
+
+No rule entry of People Enablement's own (entry, "Rules it depends on"):
+
+- The retention schedule and legal holds reach everything Durion holds; whoever holds the record carries out the rule (domain map, Records management & retention; Decisions from review): guarantees 5 and 6. Not yet a catalog entry; owned in Data Management & Security.
+- `bss:catalog/policy/access-follows-access-policy`: guarantee 4 and the access errors (the access policy's content is not written).
+
+## Related capabilities
+
+Edges to capabilities of `bss:journey/member-hiring`.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `bss:capability/applicant-record-keeping` | requires | `bss:capability/application-intake` | Precondition 2: there is a record only because applications were received |
+| `bss:capability/non-hire-record-disposal` | requires | `bss:capability/applicant-record-keeping` | The disposal contract's input "Non-hire records ... already held in Candidate screening support" holds only because the record was kept (guarantee 5) |
+| `bss:capability/applicant-record-keeping` | parallel_with | `bss:capability/preliminary-candidate-screening` | Screening steps are recorded as they happen (graph mode reason) |
+| `bss:capability/member-selection` | precedes | `bss:capability/applicant-record-keeping` | Only for its end: who was not hired is known once the team has selected (stage 6 before stage 8) |
+
+## Links
+
+- Capability entry: [`../capabilities/applicant-record-keeping.md`](../capabilities/applicant-record-keeping.md)
+- Specification: [`../specifications/applicant-record-keeping.feature`](../specifications/applicant-record-keeping.feature)
+- Rules: [`../policies/access-follows-access-policy.md`](../policies/access-follows-access-policy.md); the retention and legal-hold rules are not yet catalog entries.
+- Decisions: Business Support domain map, Decisions from review, "How far do legal holds and the retention schedule reach?", "Who may request a legal hold?" and "Is a background check part of Business Support's preliminary candidate screening?" (4 December 2026).
+- Cross-domain contracts it relies on: none exists. See open questions 1 to 3.
+
+## Open questions
+
+1. No context-map row and no capability carries the selected candidate's details from Candidate screening support to Talent acquisition (entry, open question 3). Needs agreement from `mgmt-human-resources`.
+2. No context-map row carries privacy requirements from Privacy & data protection, access control from Identity & access management, or the retention schedule and legal holds from Records management & retention, to Candidate screening support. Contracts for these are for `bss-data-management-security`.
+3. No context-map row gives the Business Support Team's own Membership & hiring sight of the record, or carries the end of its hiring; the cross-domain contract with Product Teams lists "End of the hiring" as *Proposed* only.
+4. The journey places this capability at stage 8 only; the record starts at stage 4 (entry, open question 1). The answer would change the journey's stages.
+5. What the record contains, and whether records of the impact of screening by group are kept (entry, open questions 5 and 6).
+6. Which system holds the record (entry, open question 4).
+7. How long a record is kept is the retention schedule's question (`bss.undecided.candidate-record-retention-period`, non-hire record disposal): US federal and the states involved, which are not listed; Canada after.

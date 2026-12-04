@@ -1,0 +1,92 @@
+---
+id: bss:catalog/capability/staffing-needs-identification
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [bss:capability/staffing-needs-identification]
+sources:
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/knowledge-graph/graph.yaml
+  - mgmt:rag/organizational-operating-model
+---
+
+# Staffing needs identification
+
+Working out which skills and roles the team lacks, from service demand and members' commitments. It is the Business Support Team's own-team step that turns a shortfall into a stated staffing need the team can decide on.
+
+## Where it sits
+
+Subdomain **Membership & hiring**, in the Business Support Team's **Team Management** domain. (A subdomain says where the responsibility sits; it does not act.) Team Management is the team's own self-management and mirrors the Management and Finance domains of a Product Team (domain map).
+
+The graph relates the capability to Service usage & demand reporting ("source of demand for capacity planning"), to the team's own Project management ("view of where work exceeds commitments") and to Talent acquisition in the Management Team ("people strategy and workforce planning for the company").
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** Business Support membership coordinator (`bss:role/bss-membership-coordinator`).
+- **Contributing:** Business Support work coordinator (`bss:role/bss-work-coordinator`): "View of where the team's work exceeds members' commitments".
+- **In the journey, stage 1:** Service demand analyst (`bss:role/service-demand-analyst`), through Demand and capacity planning.
+
+The coordinator is accountable for the need being worked out and stated. Whether the team acts on it is the team's own decision, made in Consensus decision-making (`bss:capability/consensus-decision-making`).
+
+## How it is done
+
+Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI can derive skill gaps from demand and commitment data; the team must agree that the gap is real."
+
+Two different agreements follow from that reason and are kept apart here. A person (the accountable role) approves the drafted need before it is put to the team. The team then agrees, by consensus, whether the gap is real and what to do about it; that is not part of this capability.
+
+## Starts when
+
+The team identifies skills or capacity it lacks to deliver its services (`bss:journey/member-hiring`, trigger and stage 1). The journey comes from "Reviewing team capacity against demand" (`bss:journey/capacity-and-staffing-review`), where this capability follows the comparison of demand with capacity. Other journeys also start it: a member's resignation (decision on refilling the place) and a capacity shortfall.
+
+## Ends when
+
+A staffing need (the skills and roles the team lacks) is stated and put to the team's consensus decision on opening a vacancy (`bss:journey/member-hiring`, stage 2); or the work ends with no need stated.
+
+Defining the vacancy, confirming the budget and deciding to open the vacancy are outside this capability.
+
+## Exceptions
+
+No recorded decision settles an exception for this capability. Each of these is an open question:
+
+- The demand view or the view of work against commitments is missing or out of date.
+- The shortfall could be closed without a hire (reallocating responsibilities, or buying an outside service within limits). The choice is the team's consensus decision, not this capability's; no Team Management capability covers buying help for the team itself (journey map, gap on "Reviewing team capacity against demand", stage 3).
+- The need conflicts with the company's workforce planning in Talent acquisition. The graph relates the two; no source says how.
+
+## Rules it depends on
+
+No new rule is written for this capability.
+
+- [Hiring within corporate procedures](../../../management/knowledge-catalog/policies/hiring-within-corporate-procedures.md) (Management Team, draft): "Every team selects and hires its own members within corporate personnel and budget procedures." It is the reason a stated need leads to a vacancy within those procedures; it sets nothing for this capability directly.
+- [Consensus, never voting](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md) (Product Team, draft). That entry is worded for a Product Team. For the Business Support Team the same rule rests on the domain map ("Making the team's own collective decisions by consensus") and on the operating model ("Teams must reach consensus on collective decisions"). It governs the decision that follows this capability, not the working-out of the need.
+
+## Used by
+
+- `bss:journey/member-hiring`, "Hiring a Business Support Team member", stage 1, Identification of the staffing need.
+- `bss:journey/capacity-and-staffing-review`, "Reviewing team capacity against demand", stage 2 (not taken through phase 5 yet).
+- `bss:journey/capacity-shortfall-response`, "Responding to a capacity shortfall", stage 5 (not taken through phase 5 yet).
+- `bss:journey/member-resignation`, "Handling a member's resignation", stage 6, Decision on refilling the place (not taken through phase 5 yet).
+
+## Specification
+
+[`../specifications/staffing-needs-identification.feature`](../specifications/staffing-needs-identification.feature)
+
+## Contract
+
+[`../contracts/staffing-needs-identification.md`](../contracts/staffing-needs-identification.md) (draft)
+
+## Personal data
+
+A stated staffing need names skills and roles, never a person. The view of work against members' commitments can show an individual member's commitments, which come from that member's TMLU; the team keeps its own TMLU records, in Responsibilities & TMLUs, and none is stored in this repository.
+
+## Open questions
+
+1. **No context-map row carries what this capability takes in from outside Team Management.** The demand view comes from Service usage & demand reporting (Service Management domain) and workforce planning from Talent acquisition (Management Team); the context map says "The five Team Management subdomains have no recorded links yet". No cross-domain contract was written.
+2. **What makes a shortfall a staffing need** is not defined: no source gives a measure, a threshold or a period.
+3. **Whether the membership coordinator's approval of the drafted need is wanted at all**, given that the team then decides by consensus. The approval comes from the graph's candidate mode only.
+4. **How the company's workforce planning bears on the team's own need** (information only, or a constraint) is not recorded.
+5. **Which capability supplies the view of work against commitments.** The graph names the subdomain (Project management) and the contributing role, not a capability; Team capacity planning and Work-to-commitment matching both sit there.
+6. **Role question, parked:** who holds the Business Support membership coordinator role is a role question for the Management domain map's open questions.

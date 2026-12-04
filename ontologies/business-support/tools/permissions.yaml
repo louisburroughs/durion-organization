@@ -56,6 +56,66 @@ permissions:
   ai_agent: none
   description: Decline a request outside the access policy's rules, naming the policy and offering a path within it; a person only.
   described: true
+- id: bss:permission/applicant-record-keeping/record-screening-step
+  capability: bss:capability/applicant-record-keeping
+  kind: command
+  operations:
+  - bss:operation/applicant-record-keeping/record-screening-step
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: Add to a screened role's applicant record what was received or done and its outcome. Writes candidates' personal data; disposes of nothing.
+  described: true
+- id: bss:permission/applicant-record-keeping/read-applicant-record
+  capability: bss:capability/applicant-record-keeping
+  kind: query
+  operations:
+  - bss:operation/applicant-record-keeping/read-applicant-record
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: See the applicant record of one screened role, including candidates' personal data; a team sees only the record of its own role.
+  described: true
+- id: bss:permission/applicant-record-keeping/list-applicant-records
+  capability: bss:capability/applicant-record-keeping
+  kind: query
+  operations:
+  - bss:operation/applicant-record-keeping/list-applicant-records
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: See which screened roles have an applicant record held in Candidate screening support, without seeing the records' content.
+  described: true
+- id: bss:permission/application-intake/record-application
+  capability: bss:capability/application-intake
+  kind: command
+  operations:
+  - bss:operation/application-intake/record-application
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: File a candidate's application, which holds the candidate's personal data, against the team's open role it was sent for.
+  described: true
+- id: bss:permission/application-intake/record-partner-shortlist
+  capability: bss:capability/application-intake
+  kind: command
+  operations:
+  - bss:operation/application-intake/record-partner-shortlist
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: File a recruiting partner's shortlist of candidates, which holds personal data, against the team's open role and record which partner it came from.
+  described: true
+- id: bss:permission/application-intake/list-filed-applications
+  capability: bss:capability/application-intake
+  kind: query
+  operations:
+  - bss:operation/application-intake/list-filed-applications
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: See which applications and partner-sourced candidates have been received for a role, including the candidates' personal data.
+  described: true
 - id: bss:permission/budget-planning-advice/propose-budget-advice
   capability: bss:capability/budget-planning-advice
   kind: command
@@ -75,6 +135,66 @@ permissions:
   approval: true
   ai_agent: none
   description: May confirm proposed budget advice so that it is given to the team as advice; this is never an approval or refusal of the team's budget or hire, and an AI agent cannot hold it.
+  described: true
+- id: bss:permission/consensus-decision-making/request-team-decision
+  capability: bss:capability/consensus-decision-making
+  kind: command
+  operations:
+  - bss:operation/consensus-decision-making/request-team-decision
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Bring a matter to the Business Support Team for a decision by consensus; may include who the candidates for a vacancy are.
+  described: true
+- id: bss:permission/consensus-decision-making/record-consensus-outcome
+  capability: bss:capability/consensus-decision-making
+  kind: command
+  operations:
+  - bss:operation/consensus-decision-making/record-consensus-outcome
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Record that the Business Support Team reached consensus on a matter, or that it stays undecided; touches each member's own position and, in hiring, the identity of the person selected.
+  described: true
+- id: bss:permission/consensus-decision-making/check-team-decision
+  capability: bss:capability/consensus-decision-making
+  kind: query
+  operations:
+  - bss:operation/consensus-decision-making/check-team-decision
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: See whether a matter is a decision of the Business Support Team or still undecided, without seeing any member's position.
+  described: true
+- id: bss:permission/demand-and-capacity-planning/propose-demand-view
+  capability: bss:capability/demand-and-capacity-planning
+  kind: command
+  operations:
+  - bss:operation/demand-and-capacity-planning/propose-demand-view
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder, or an AI agent acting for the holder, prepare a view of demand for Business Support's services from recorded usage; the view is not relied on until it is approved.
+  described: true
+- id: bss:permission/demand-and-capacity-planning/approve-demand-view
+  capability: bss:capability/demand-and-capacity-planning
+  kind: command
+  operations:
+  - bss:operation/demand-and-capacity-planning/approve-demand-view
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Lets a person approve a proposed demand view so that Business Support may plan its capacity from it; it approves no vacancy, hire or charge.
+  described: true
+- id: bss:permission/demand-and-capacity-planning/read-demand-view
+  capability: bss:capability/demand-and-capacity-planning
+  kind: query
+  operations:
+  - bss:operation/demand-and-capacity-planning/read-demand-view
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder read the approved view of where demand for Business Support's services needs capacity.
   described: true
 - id: bss:permission/hiring-and-interviewing-training/propose-materials-release
   capability: bss:capability/hiring-and-interviewing-training
@@ -156,6 +276,36 @@ permissions:
   ai_agent: with_person
   description: 'Record how the Business Support Team''s own hire ended: the person employed and placed in the team, declined on a published condition, or withdrawn. Never the findings of a check.'
   described: true
+- id: bss:permission/member-selection/check-selection-readiness
+  capability: bss:capability/member-selection
+  kind: query
+  operations:
+  - bss:operation/member-selection/check-selection-readiness
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: See whether the Business Support Team has an open vacancy and candidates for it.
+  described: true
+- id: bss:permission/member-selection/list-candidates
+  capability: bss:capability/member-selection
+  kind: query
+  operations:
+  - bss:operation/member-selection/list-candidates
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: See who the candidates for the team's vacancy are, what the team learned of them and any screening result; personal data of people outside Durion.
+  described: true
+- id: bss:permission/member-selection/record-team-selection
+  capability: bss:capability/member-selection
+  kind: command
+  operations:
+  - bss:operation/member-selection/record-team-selection
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Record the person the Business Support Team selected by consensus, or that nobody was selected; personal data of a candidate.
+  described: true
 - id: bss:permission/new-member-onboarding/check-new-member-arrival
   capability: bss:capability/new-member-onboarding
   kind: query
@@ -215,6 +365,46 @@ permissions:
   approval: false
   ai_agent: none
   description: Dispose of the non-hire records Candidate screening support holds once the retention period has passed and no legal hold applies, with evidence; this destroys personal data.
+  described: true
+- id: bss:permission/operating-budget-management/check-vacancy-budget-fit
+  capability: bss:capability/operating-budget-management
+  kind: query
+  operations:
+  - bss:operation/operating-budget-management/check-vacancy-budget-fit
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: See whether the cost of a planned vacancy fits the Business Support Team's operating budget; no person's pay is involved.
+  described: true
+- id: bss:permission/operating-budget-management/record-vacancy-budget-confirmation
+  capability: bss:capability/operating-budget-management
+  kind: command
+  operations:
+  - bss:operation/operating-budget-management/record-vacancy-budget-confirmation
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Record the budget steward's confirmation of the team budget for a planned vacancy.
+  described: true
+- id: bss:permission/operating-budget-management/propose-budget-change
+  capability: bss:capability/operating-budget-management
+  kind: command
+  operations:
+  - bss:operation/operating-budget-management/propose-budget-change
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Put a change to the Business Support Team's operating budget to the team for its consensus decision; the proposal changes nothing.
+  described: true
+- id: bss:permission/operating-budget-management/record-agreed-budget-change
+  capability: bss:capability/operating-budget-management
+  kind: command
+  operations:
+  - bss:operation/operating-budget-management/record-agreed-budget-change
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: Record a change to the operating budget that the Business Support Team has agreed by consensus.
   described: true
 - id: bss:permission/preliminary-candidate-screening/propose-screening-result
   capability: bss:capability/preliminary-candidate-screening
@@ -375,4 +565,214 @@ permissions:
   approval: true
   ai_agent: with_person
   description: Refer to the Management Team a difference that looks like a fault in a framework, without changing the framework or the materials.
+  described: true
+- id: bss:permission/screened-shortlist-handover/propose-shortlist-with-reasons
+  capability: bss:capability/screened-shortlist-handover
+  kind: command
+  operations:
+  - bss:operation/screened-shortlist-handover/propose-shortlist-with-reasons
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Prepare the shortlist of screened candidates with the reasons each passed, for a person to review before the team sees it. Holds candidates' personal data.
+  described: true
+- id: bss:permission/screened-shortlist-handover/approve-shortlist-handover
+  capability: bss:capability/screened-shortlist-handover
+  kind: command
+  operations:
+  - bss:operation/screened-shortlist-handover/approve-shortlist-handover
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Approve a shortlist and its reasons so the requesting team receives them. A person only; it is not a hiring decision. Holds candidates' personal data.
+  described: true
+- id: bss:permission/screened-shortlist-handover/read-screened-shortlist
+  capability: bss:capability/screened-shortlist-handover
+  kind: query
+  operations:
+  - bss:operation/screened-shortlist-handover/read-screened-shortlist
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Read the approved shortlist and reasons for the team's own role, including the candidates' personal data.
+  described: true
+- id: bss:permission/screening-criteria-definition/propose-screening-criteria
+  capability: bss:capability/screening-criteria-definition
+  kind: command
+  operations:
+  - bss:operation/screening-criteria-definition/propose-screening-criteria
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Draft the criteria candidates for a role would be filtered against, for discussion with the team that asked for screening. No personal data.
+  described: true
+- id: bss:permission/screening-criteria-definition/record-agreed-criteria
+  capability: bss:capability/screening-criteria-definition
+  kind: command
+  operations:
+  - bss:operation/screening-criteria-definition/record-agreed-criteria
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: Record that the requesting team has agreed the screening criteria for its role, which lets screening start against them. No personal data.
+  described: true
+- id: bss:permission/screening-criteria-definition/read-screening-criteria
+  capability: bss:capability/screening-criteria-definition
+  kind: query
+  operations:
+  - bss:operation/screening-criteria-definition/read-screening-criteria
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: See the screening criteria for a role and whether the requesting team has agreed them. No personal data.
+  described: true
+- id: bss:permission/staffing-needs-identification/check-staffing-need-inputs
+  capability: bss:capability/staffing-needs-identification
+  kind: query
+  operations:
+  - bss:operation/staffing-needs-identification/check-staffing-need-inputs
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: See whether the demand view and the view of the team's work against members' commitments exist, without seeing any member's commitments.
+  described: true
+- id: bss:permission/staffing-needs-identification/propose-staffing-need
+  capability: bss:capability/staffing-needs-identification
+  kind: command
+  operations:
+  - bss:operation/staffing-needs-identification/propose-staffing-need
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Draft the skills and roles the Business Support Team lacks from demand and commitments; the draft changes nothing until a person approves it.
+  described: true
+- id: bss:permission/staffing-needs-identification/approve-staffing-need
+  capability: bss:capability/staffing-needs-identification
+  kind: command
+  operations:
+  - bss:operation/staffing-needs-identification/approve-staffing-need
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Approve a drafted staffing need so that it is put to the Business Support Team for its own consensus decision.
+  described: true
+- id: bss:permission/staffing-needs-identification/decline-staffing-need
+  capability: bss:capability/staffing-needs-identification
+  kind: command
+  operations:
+  - bss:operation/staffing-needs-identification/decline-staffing-need
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Decline a drafted staffing need so that no need is stated from that draft.
+  described: true
+- id: bss:permission/team-capacity-planning/propose-capacity-balance
+  capability: bss:capability/team-capacity-planning
+  kind: command
+  operations:
+  - bss:operation/team-capacity-planning/propose-capacity-balance
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Draft a balance of the Business Support Team's capacity against expected demand; the draft changes nothing until it is approved.
+  described: true
+- id: bss:permission/team-capacity-planning/approve-capacity-balance
+  capability: bss:capability/team-capacity-planning
+  kind: command
+  operations:
+  - bss:operation/team-capacity-planning/approve-capacity-balance
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Approve a drafted capacity balance so that it stands and any shortfall is made known as a possible staffing need.
+  described: true
+- id: bss:permission/team-capacity-planning/read-capacity-balance
+  capability: bss:capability/team-capacity-planning
+  kind: query
+  operations:
+  - bss:operation/team-capacity-planning/read-capacity-balance
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: See the approved capacity balance and any shortfall it shows; no member's commitments are shown.
+  described: true
+- id: bss:permission/team-decision-log/propose-decision-entry
+  capability: bss:capability/team-decision-log
+  kind: command
+  operations:
+  - bss:operation/team-decision-log/propose-decision-entry
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Draft the log entry for a decision the Business Support Team has reached by consensus; the draft is not the team's record until its wording is confirmed.
+  described: true
+- id: bss:permission/team-decision-log/approve-decision-entry
+  capability: bss:capability/team-decision-log
+  kind: command
+  operations:
+  - bss:operation/team-decision-log/approve-decision-entry
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Confirm the wording of a drafted entry so that it stands in the team decision log; this confirms wording, not the decision.
+  described: true
+- id: bss:permission/team-decision-log/read-team-decision
+  capability: bss:capability/team-decision-log
+  kind: query
+  operations:
+  - bss:operation/team-decision-log/read-team-decision
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Find and read a decision of the Business Support Team and its status in the team decision log.
+  described: true
+- id: bss:permission/team-decision-log/dispose-decision-record
+  capability: bss:capability/team-decision-log
+  kind: command
+  operations:
+  - bss:operation/team-decision-log/dispose-decision-record
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Dispose of the part of the team's decision record that the retention schedule no longer requires to be kept, never while a legal hold applies.
+  described: true
+- id: bss:permission/vacancy-definition/propose-role-description
+  capability: bss:capability/vacancy-definition
+  kind: command
+  operations:
+  - bss:operation/vacancy-definition/propose-role-description
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Draft the description of the role the Business Support Team needs to fill, for a published role; the draft is not put forward until approved.
+  described: true
+- id: bss:permission/vacancy-definition/approve-role-description
+  capability: bss:capability/vacancy-definition
+  kind: command
+  operations:
+  - bss:operation/vacancy-definition/approve-role-description
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Approve a drafted role description so that the vacancy can be asked to be opened on it.
+  described: true
+- id: bss:permission/vacancy-definition/request-vacancy-opening
+  capability: bss:capability/vacancy-definition
+  kind: command
+  operations:
+  - bss:operation/vacancy-definition/request-vacancy-opening
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Ask for the Business Support Team's vacancy to be opened under the corporate hiring procedures, on the approved role description.
+  described: true
+- id: bss:permission/vacancy-definition/read-vacancy
+  capability: bss:capability/vacancy-definition
+  kind: query
+  operations:
+  - bss:operation/vacancy-definition/read-vacancy
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: 'See the Business Support Team''s vacancy: its published role, its approved role description and whether it is opened. Holds nothing about candidates.'
   described: true

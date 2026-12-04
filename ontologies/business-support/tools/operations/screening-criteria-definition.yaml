@@ -1,0 +1,148 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/screening-criteria-definition.
+
+id: "bss:tools/operations/screening-criteria-definition"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/screening-criteria-definition"
+contract: "bss:catalog/contract/screening-criteria-definition"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: applicant tracking (screening criteria per role)."
+
+operations:
+  - id: "bss:operation/screening-criteria-definition/propose-screening-criteria"
+    purpose: "Draw up draft screening criteria for a team's open role from the role's requirements and the screening guides, for the team to discuss."
+    kind: command
+    when_to_use: >-
+      Use it when a team with an open role has asked for screening and has given the role's
+      requirements. The draft is for conversation with the requesting team; nothing is
+      filtered against it until the team's agreement is recorded.
+    when_not_to_use: >-
+      Do not use it without a screening request. It never selects or rejects a candidate, and
+      a draft is not agreed criteria.
+    inputs:
+      - fact: "Screening request"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: false
+        required: always
+        note: "The requesting team's Membership & hiring; an input fact, not an approved command. No context-map row carries it for the Business Support Team's own hiring."
+      - fact: "The role's requirements"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Screening guides"
+        from: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Draft screening criteria for the team to discuss"
+        to: "bss:role/candidate-screener"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 4]
+    errors:
+      - "bss.not-ready.role-not-open"
+      - "bss.not-ready.screening-not-requested"
+      - "bss.undecided.criteria-equal-employment-check"
+      - "bss.declined.selection-stays-with-team"
+    permission: "bss:permission/screening-criteria-definition/propose-screening-criteria"
+    callers:
+      roles:
+        - "bss:role/candidate-screener"
+        - "bss:role/people-practice-trainer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether and how criteria are checked against equal-employment rules is open (contract open question 2), as is whether they must stay within published role competencies (3)."
+
+  - id: "bss:operation/screening-criteria-definition/record-agreed-criteria"
+    purpose: "Record that the requesting team has agreed the screening criteria for its role, so screening may start against them."
+    kind: command
+    when_to_use: >-
+      Use it when the requesting team has agreed the criteria in conversation. From then on
+      candidates for the role are filtered against these criteria only.
+    when_not_to_use: >-
+      Do not use it on Business Support's own view of the criteria: the agreement is the
+      team's. No rule covers a disagreement or a change during screening: stop and raise the
+      question.
+    inputs:
+      - fact: "The requesting team's agreement"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: false
+        required: always
+        note: "An input fact from the team, not an approval by Business Support."
+      - fact: "Draft screening criteria for the team to discuss"
+        from: "bss:subdomain/candidate-screening-support"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Agreed screening criteria"
+        to: "bss:subdomain/candidate-screening-support"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 3, 4]
+    errors:
+      - "bss.not-ready.screening-not-requested"
+      - "bss.undecided.criteria-disagreement"
+      - "bss.undecided.criteria-change-during-screening"
+    permission: "bss:permission/screening-criteria-definition/record-agreed-criteria"
+    callers:
+      roles:
+        - "bss:role/candidate-screener"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Disagreement on a criterion and a change of criteria during screening have no rule (contract open question 4)."
+
+  - id: "bss:operation/screening-criteria-definition/read-screening-criteria"
+    purpose: "Read the screening criteria for a role and whether the requesting team has agreed them."
+    kind: query
+    when_to_use: >-
+      Use it before screening starts, to confirm criteria are agreed, or when the requesting
+      team wants to see the criteria for its own role.
+    when_not_to_use: >-
+      It changes nothing. A team needs no criteria to make its hiring decision, so the
+      absence of criteria blocks only screening.
+    inputs:
+      - fact: "Screening request"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: false
+        required: always
+        note: "Which role the criteria are for."
+    outputs:
+      - fact: "Agreed screening criteria"
+        to: "bss:role/candidate-screener"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1, 3]
+    errors:
+      - "bss.not-ready.screening-not-requested"
+      - "bss.not-ready.screening-criteria-not-agreed"
+    permission: "bss:permission/screening-criteria-definition/read-screening-criteria"
+    callers:
+      roles:
+        - "bss:role/candidate-screener"
+        - "bss:role/bss-membership-coordinator"
+        - "pt:role/membership-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "The team's request, requirements and agreement are input facts, not commands: an approval on them would read as a gate on the team."
+  - "No context-map row carries them from the Business Support Team's own Membership & hiring; no event is defined (contract open question 1)."
+  - "The existing cross-domain contract with Product Teams lists screening criteria as Open in its Required table; no event for the criteria is defined on either side."
+  - "Whether criteria are checked against equal-employment rules before screening starts is open; US states not listed, Canada after (contract open question 2)."
+  - "The requesting-team callers of the read operation are the Business Support and Product Team coordinators; the Management and Technical Teams' own hiring journeys also use this capability and their roles are not listed."

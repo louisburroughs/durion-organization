@@ -21809,3 +21809,9 @@ edges:
     props:
       basis: "Management and Business Support domain maps, Decisions from review, 4 December 2026"
       note: "Joiner setup creates the accounts and triggers access provisioning, which grants access under the access policy."
+  - from: mgmt:capability/role-and-pay-frameworks
+    to: bss:capability/operating-budget-management
+    type: precedes
+    props:
+      basis: "journey map stage 3; mgmt:catalog/policy/published-roles-and-base-pay"
+      note: "The published role and base pay rate the cost of the planned vacancy rests on; same stage 3. Mere order: how a vacancy is costed is open."

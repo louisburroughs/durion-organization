@@ -1,0 +1,191 @@
+# Tool design for the capability "Team decision log". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from bss:catalog/contract/team-decision-log, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the log records what the team decided by consensus. No operation
+# here decides anything, takes or counts a vote, or records a member's position.
+
+id: "bss:tools/operations/team-decision-log"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/team-decision-log"
+contract: "bss:catalog/contract/team-decision-log"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided."
+
+operations:
+  - id: "bss:operation/team-decision-log/propose-decision-entry"
+    purpose: "Draft the log entry for a decision the team has reached by consensus."
+    kind: command
+    when_to_use: >-
+      Use it when the team has reached consensus on a matter and the decision is to be recorded: in the hiring journey, the decision to open a vacancy.
+      The draft is not the team's record until its wording is confirmed.
+    when_not_to_use: >-
+      Never use it for a matter the team has not reached consensus on, or to record a vote, a majority or any member's position.
+      It decides nothing.
+    inputs:
+      - fact: "What the team decided by consensus, and on which matter"
+        from: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "Whether it holds personal data depends on the decision; none for a decision to open a vacancy."
+    outputs:
+      - fact: "The drafted decision entry, awaiting confirmation of its wording"
+        to: "bss:role/bss-consensus-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "bss.not-ready.no-consensus-decision-to-record"
+    permission: "bss:permission/team-decision-log/propose-decision-entry"
+    callers:
+      roles:
+        - "bss:role/bss-consensus-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/bss-consensus-steward"
+      moment: before_effect
+      what_is_approved: "The wording of the decision entry, before it stands as the team's record."
+    open: true
+    open_note: "Contract open question 3: which member confirms the wording; the approver here is the capability's candidate owner. Open question 6: whether a decision that names a person is logged."
+
+  - id: "bss:operation/team-decision-log/approve-decision-entry"
+    purpose: "Confirm the wording of a drafted entry so that it stands in the log as the team's decision."
+    kind: command
+    when_to_use: >-
+      Use it when a member has read the drafted entry and agrees that it says what the team decided.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      It confirms wording only: it does not make, change or approve the team's decision.
+    inputs:
+      - fact: "The drafted decision entry"
+        from: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That a member has confirmed the drafted entry"
+        from: "bss:role/bss-consensus-steward"
+        personal_data: false
+        required: always
+        note: "Open: which member confirms."
+    outputs:
+      - fact: "The decision and its status, in confirmed wording"
+        to: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: false
+      - fact: "The decision and its status, in confirmed wording"
+        to: "bss:subdomain/membership-hiring"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3]
+    errors:
+      - "bss.not-ready.no-consensus-decision-to-record"
+      - "bss.declined.decision-entry-wording-not-accepted"
+      - "bss.undecided.decision-status-and-revisiting"
+    permission: "bss:permission/team-decision-log/approve-decision-entry"
+    callers:
+      roles:
+        - "bss:role/bss-consensus-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/bss-consensus-steward"
+      moment: before_effect
+      what_is_approved: "The wording of the decision entry, before it stands as the team's record."
+    open: true
+    open_note: "Contract open question 2: which statuses a decision has. Open question 3: which member confirms the wording."
+
+  - id: "bss:operation/team-decision-log/read-team-decision"
+    purpose: "Find a decision of the team in the log and read it with its status."
+    kind: query
+    when_to_use: >-
+      Use it before work that rests on a team decision starts: in the hiring journey, before the vacancy is defined.
+    when_not_to_use: >-
+      It changes nothing and shows no member's position.
+      A draft whose wording is not confirmed is not returned as a decision.
+    inputs:
+      - fact: "The matter asked about"
+        from: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The decision and its status, in confirmed wording"
+        to: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3]
+    errors:
+      - "bss.not-found.team-decision-not-recorded"
+      - "bss.not-ready.decision-entry-not-confirmed"
+    permission: "bss:permission/team-decision-log/read-team-decision"
+    callers:
+      roles:
+        - "bss:role/bss-consensus-steward"
+        - "bss:role/bss-membership-coordinator"
+        - "bss:role/bss-work-coordinator"
+        - "bss:role/bss-budget-steward"
+        - "bss:role/bss-tmlu-record-keeper"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "bss:operation/team-decision-log/dispose-decision-record"
+    purpose: "Dispose of the part of the decision record that the retention schedule no longer requires the team to keep, unless a legal hold covers it."
+    kind: command
+    when_to_use: >-
+      Use it when the retention schedule allows the team's decision record to be disposed of and no legal hold covers it.
+    when_not_to_use: >-
+      Never use it while a legal hold applies, and never assume a retention period the schedule does not set.
+      It is not the way to change or withdraw a decision.
+    inputs:
+      - fact: "How long the decision record is kept"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: always
+        note: "Open: no period is recorded and no context-map row carries the schedule."
+      - fact: "That a hold covers the decision record, or has been lifted"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: conditional
+        note: "When a hold is placed or lifted."
+    outputs:
+      - fact: "That the decision record was disposed of, or is kept under a hold"
+        to: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: false
+    preconditions: []
+    guarantees: [4]
+    errors:
+      - "bss.declined.records-under-legal-hold"
+      - "bss.undecided.decision-record-retention-period"
+    permission: "bss:permission/team-decision-log/dispose-decision-record"
+    callers:
+      roles:
+        - "bss:role/bss-consensus-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/bss-consensus-steward"
+      moment: before_effect
+      what_is_approved: "That the named part of the decision record is disposed of."
+    open: true
+    open_note: "Contract open questions 1 and 4: no retention period is recorded for the decision record, and no agreed message carries the schedule or a hold. Open question 7: whether Records management & retention is told."
+
+events: []
+
+open_questions:
+  - "No event is written: no context-map row and no cross-domain contract carries the retention schedule or a legal hold from Records management & retention to Consensus decisions & escalation (contract open question 1). They are named here as input facts."
+  - "No operation changes, replaces or gives another status to a recorded decision: how a decision is revisited is open (contract open question 2)."
+  - "The graph's mode reason says a member confirms the wording; the graph has no role id for a team member as such, so the approver named is the capability's candidate owner."
+  - "Whether propose-decision-entry and the outcome recorded in Consensus decision-making are one recording or two is not settled (contract open question 5)."

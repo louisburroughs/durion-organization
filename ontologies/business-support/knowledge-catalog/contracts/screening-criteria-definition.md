@@ -1,0 +1,87 @@
+---
+id: bss:catalog/contract/screening-criteria-definition
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: bss:capability/screening-criteria-definition
+graph_nodes: [bss:capability/screening-criteria-definition]
+sources: [bss:catalog/capability/screening-criteria-definition, bss:catalog/specification/screening-criteria-definition, bss:catalog/policy/screening-is-advisory, bss:catalog/policy/people-practice-materials-follow-management-frameworks, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md]
+---
+
+# Screening criteria definition: capability contract
+
+Promises a team that has asked for screening that candidates for its open role are filtered only against criteria agreed with it beforehand. It sits in Candidate screening support. The capability is a proposal in the graph; no domain map names it.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| Screening request | That a team with an open role asks for screening | The requesting team's Membership & hiring; in `bss:journey/member-hiring`, Membership & hiring (Business Support Team) | no | always |
+| The role's requirements | What the team needs of a person in the role | The requesting team's Membership & hiring | no | always |
+| Screening guides | The practices screening follows | People-practice training & materials | no | always |
+| The requesting team's agreement | That the team agrees the criteria drawn up | The requesting team's Membership & hiring | no | always, to end |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| Agreed screening criteria | What candidates for the role are filtered against, as agreed with the team | Stay in Candidate screening support, for `bss:capability/preliminary-candidate-screening`; known to the requesting team | no |
+
+## Preconditions
+
+1. The team has an open role (scenario "Criteria are agreed with the requesting team before screening starts").
+2. The team has asked for screening. No request, no criteria (scenario "No request, no criteria"; policy, point 1).
+
+## Guarantees
+
+1. Candidates for the role are filtered only against criteria agreed with the requesting team, and none is filtered before they are agreed (scenario "Criteria are agreed with the requesting team before screening starts").
+2. The criteria rest on the requirements of the role the team has given and follow the screening guides (scenario "The criteria rest on the role's requirements and the screening guides"; context map, section 1, "screening guides").
+3. Agreeing criteria is never a gate: without agreed criteria no candidate is filtered, and the team needs neither criteria nor a screening result to decide (scenario "No agreed criteria, no screening, and the team still decides").
+4. Agreeing criteria selects and rejects nobody; the hiring decision is the team's (policy, point 2).
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| The team has no open role | `bss.not-ready.role-not-open` | No criteria are drawn up | Opens the vacancy within corporate hiring procedures, then asks again |
+| The team has not asked for screening | `bss.not-ready.screening-not-requested` | No criteria are drawn up | Asks for screening if it wants it; it needs none to decide |
+| Screening is to start and the team has not agreed the criteria | `bss.not-ready.screening-criteria-not-agreed` | No candidate is filtered | Agrees the criteria, or goes on with its own hiring |
+| The criteria are to be checked against equal-employment rules | `bss.undecided.criteria-equal-employment-check` | No rule exists; none is assumed either way | Stops and raises the open question |
+| The team and Business Support cannot agree on a criterion | `bss.undecided.criteria-disagreement` | No candidate is filtered; the team's decision is unaffected | Raises the open question |
+| The criteria are to change while screening is under way | `bss.undecided.criteria-change-during-screening` | Open | Stops and raises the open question |
+| The criteria are asked to select or reject a candidate | `bss.declined.selection-stays-with-team` | Criteria remain a filter only | Decides itself, by consensus |
+
+## Rules enforced
+
+- `bss:catalog/policy/screening-is-advisory`: precondition 2, guarantees 3 and 4.
+- `bss:catalog/policy/people-practice-materials-follow-management-frameworks`: guarantee 2 (through the screening guides).
+- `pt:catalog/policy/team-selects-its-own-members`: guarantee 4 (the Product Team's rule, cited; whether it reads for every team is open).
+
+## Related capabilities
+
+Edges to capabilities of `bss:journey/member-hiring`.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `bss:capability/preliminary-candidate-screening` | requires | `bss:capability/screening-criteria-definition` | Guarantee 1: screening filters against the agreed criteria; the screening contract's input "Screening criteria" was open until this capability |
+| `bss:capability/vacancy-definition` | precedes | `bss:capability/screening-criteria-definition` | Stage 3 before stage 5; precondition 1 and the role's requirements |
+| `bss:capability/screening-criteria-definition` | parallel_with | `bss:capability/application-intake` | Neither needs the other's output: applications can arrive while criteria are agreed |
+
+## Links
+
+- Capability entry: [`../capabilities/screening-criteria-definition.md`](../capabilities/screening-criteria-definition.md)
+- Specification: [`../specifications/screening-criteria-definition.feature`](../specifications/screening-criteria-definition.feature)
+- Rules: [`../policies/screening-is-advisory.md`](../policies/screening-is-advisory.md); [`../policies/people-practice-materials-follow-management-frameworks.md`](../policies/people-practice-materials-follow-management-frameworks.md); [`../../../product-team/knowledge-catalog/policies/team-selects-its-own-members.md`](../../../product-team/knowledge-catalog/policies/team-selects-its-own-members.md)
+- Decisions: Business Support domain map, Scope decisions, "People enablement".
+- Cross-domain contracts it relies on: for a Product Team, [`candidate-screening-support-to-membership-hiring-screened-candidates.md`](candidate-screening-support-to-membership-hiring-screened-candidates.md) (its Required table lists "Screening criteria for the role" as Open); for the Business Support Team's own hiring, none exists. See open question 1.
+
+## Open questions
+
+1. No context-map row links the Business Support Team's own Membership & hiring to Candidate screening support, so the request, the role's requirements and the agreement have no agreed message to travel by in `bss:journey/member-hiring`.
+2. Whether criteria are checked against equal-employment rules before screening starts (entry, open question 1). US federal evidence only; states not listed; Canada after. The answer would change the specification.
+3. Whether criteria must stay within the competencies the Management Team publishes for the role (entry, open question 2); needs agreement from `mgmt-human-resources`.
+4. Disagreement on a criterion, and a change of criteria during screening (entry, open questions 3 and 4).
+5. Whether the agreed criteria are part of the applicant record and how long they are kept (entry, open question 5).
+6. The existing screening contract and cross-domain contract raise `bss.undecided.screening-criteria` and list criteria as Open; if this contract is agreed they need revising.

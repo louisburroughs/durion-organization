@@ -1,0 +1,185 @@
+# Tool design for the capability "Operating budget management". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from bss:catalog/contract/operating-budget-management, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: bss:journey/member-hiring, stage 3 only (the budget confirmation for a planned
+# vacancy). Setting the budget and managing spending through the period are not designed.
+# Kept visible: the budget changes only by the team's consensus, and a confirmation is
+# about a planned vacancy, never about a person.
+
+id: "bss:tools/operations/operating-budget-management"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/operating-budget-management"
+contract: "bss:catalog/contract/operating-budget-management"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: budgeting and financial planning, connected to the accounting system."
+
+operations:
+  - id: "bss:operation/operating-budget-management/check-vacancy-budget-fit"
+    purpose: "Set the cost of a planned vacancy against the team's operating budget and say whether it fits."
+    kind: query
+    when_to_use: >-
+      Use it at stage 3 of hiring, once the team has agreed by consensus to open a vacancy and the cost of the planned vacancy is known.
+      It may be asked again whenever the cost or the budget changes.
+    when_not_to_use: >-
+      Do not use it to ask whether the hire fits the corporate personnel and budget procedures: they are not defined, and only the result against the team's own budget is given.
+      It changes nothing and is not the budget confirmation.
+    inputs:
+      - fact: "That the team has agreed to open a vacancy for the staffing need"
+        from: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "A cost for a planned vacancy for a published role, not for a person"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: false
+        required: always
+        note: "How the cost is made up is Open (contract open question 4)."
+      - fact: "The budget the cost is set against"
+        from: "bss:subdomain/team-budget-profit-share-allocation"
+        personal_data: false
+        required: always
+        note: "Whether it must be the agreed budget for the current period is Open (contract open question 5)."
+    outputs:
+      - fact: "Whether the planned vacancy fits the team's operating budget (fits / does not fit)"
+        to: "bss:subdomain/membership-hiring"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 5]
+    errors:
+      - "bss.not-ready.own-vacancy-not-agreed"
+      - "bss.not-ready.own-vacancy-cost-not-supplied"
+      - "bss.not-ready.own-operating-budget-missing"
+      - "bss.undecided.corporate-budget-procedures-not-defined"
+    permission: "bss:permission/operating-budget-management/check-vacancy-budget-fit"
+    callers:
+      roles:
+        - "bss:role/bss-budget-steward"
+        - "bss:role/bss-membership-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 4: how a planned vacancy is costed is not recorded, so the rule of the check cannot be fixed."
+
+  - id: "bss:operation/operating-budget-management/record-vacancy-budget-confirmation"
+    purpose: "Record the budget steward's confirmation of the team budget for the planned vacancy."
+    kind: command
+    when_to_use: >-
+      Use it when the Business Support budget steward confirms the team budget for a planned vacancy that fits the operating budget.
+    when_not_to_use: >-
+      Never use it for a vacancy that does not fit, and never to name a candidate or a person's pay.
+      It does not open the vacancy, change the budget or say anything about corporate personnel and budget procedures.
+    inputs:
+      - fact: "Whether the planned vacancy fits the team's operating budget (fits / does not fit)"
+        from: "bss:subdomain/team-budget-profit-share-allocation"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the team budget for the vacancy is confirmed"
+        from: "bss:role/bss-budget-steward"
+        personal_data: false
+        required: always
+        note: "Open: what confirmed means."
+    outputs:
+      - fact: "That the team budget for the vacancy is confirmed"
+        to: "bss:subdomain/membership-hiring"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [2, 3, 5]
+    errors:
+      - "bss.not-ready.own-vacancy-not-agreed"
+      - "bss.not-ready.own-vacancy-cost-not-supplied"
+      - "bss.not-ready.own-operating-budget-missing"
+      - "bss.undecided.own-vacancy-not-fitting-budget"
+      - "bss.undecided.budget-confirmation-meaning"
+    permission: "bss:permission/operating-budget-management/record-vacancy-budget-confirmation"
+    callers:
+      roles:
+        - "bss:role/bss-budget-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 and 2: what confirmed means, whether it is a condition, and whether this recording and record-budget-confirmation in Hiring under corporate procedures are one. Open question 3: what follows a result of does not fit."
+
+  - id: "bss:operation/operating-budget-management/propose-budget-change"
+    purpose: "Put a change to the team's operating budget, made necessary by the planned vacancy, to the team for its consensus decision."
+    kind: command
+    when_to_use: >-
+      Use it when the planned vacancy would change the team's operating budget.
+    when_not_to_use: >-
+      Do not use it to set a budget from scratch; that belongs to the operating budget cycle.
+      A proposal changes nothing: the budget stays as it was until the team agrees the change by consensus.
+    inputs:
+      - fact: "A cost for a planned vacancy for a published role, not for a person"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The budget the cost is set against"
+        from: "bss:subdomain/team-budget-profit-share-allocation"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "A change put to the team for its consensus decision"
+        to: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [4]
+    errors:
+      - "bss.not-ready.own-vacancy-cost-not-supplied"
+      - "bss.not-ready.own-operating-budget-missing"
+    permission: "bss:permission/operating-budget-management/propose-budget-change"
+    callers:
+      roles:
+        - "bss:role/bss-budget-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 6: whether a budget change in this journey needs its own consensus decision at stage 3 is not decided."
+
+  - id: "bss:operation/operating-budget-management/record-agreed-budget-change"
+    purpose: "Record a change to the operating budget that the team has agreed by consensus."
+    kind: command
+    when_to_use: >-
+      Use it after the team has reached consensus on a proposed change, to put the changed budget on record.
+    when_not_to_use: >-
+      Never use it in place of the team's consensus, after a majority vote or a tie-breaker, or on the budget steward's own judgement.
+    inputs:
+      - fact: "A decision of the team"
+        from: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "The team's consensus decision on the budget change."
+    outputs:
+      - fact: "The team's consensus decision, recorded"
+        to: "bss:subdomain/team-budget-profit-share-allocation"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [4]
+    errors:
+      - "bss.declined.own-consensus-not-reached"
+    permission: "bss:permission/operating-budget-management/record-agreed-budget-change"
+    callers:
+      roles:
+        - "bss:role/bss-budget-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 6, as for propose-budget-change."
+
+events: []
+
+open_questions:
+  - "No event is written: the decision to open a vacancy, the cost, the result and the confirmation all stay inside Team Management, where subdomains may share a model."
+  - "The context-map row for spend reported against the team's budget (Management Team into Team budget & profit-share allocation) belongs to tracking spending, outside this journey."
+  - "Two operations record a budget confirmation: this file's record-vacancy-budget-confirmation (stage 3) and record-budget-confirmation in Hiring under corporate procedures (stage 7). Whether they are one is contract open question 2."
+  - "Setting the operating budget and managing spending through the period (bss:journey/operating-budget-cycle) have no operation here."

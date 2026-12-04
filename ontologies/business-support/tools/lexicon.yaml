@@ -35,10 +35,46 @@ entries:
   documents:
   - bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
   related: []
+- key: bss:term/applicant-record
+  terms:
+    en:
+    - Applicant record
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/application
+  terms:
+    en:
+    - Application
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/available-capacity
+  terms:
+    en:
+    - Available capacity
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/budget-confirmation-for-a-hire
   terms:
     en:
     - Budget confirmation (for a hire)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/budget-confirmation-for-a-vacancy
+  terms:
+    en:
+    - Budget confirmation (for a vacancy)
   capabilities: []
   rules: []
   operations: []
@@ -67,10 +103,82 @@ entries:
   documents:
   - bss:contract/candidate-screening-support-to-membership-hiring-screened-candidates
   related: []
+- key: bss:term/capacity-balance
+  terms:
+    en:
+    - Capacity balance
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/capacity-shortfall
+  terms:
+    en:
+    - Capacity shortfall
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/cost-of-a-planned-vacancy
+  terms:
+    en:
+    - Cost of a planned vacancy
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/decision-entry
+  terms:
+    en:
+    - Decision entry
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/decision-of-the-team-business-support-team
+  terms:
+    en:
+    - Decision of the team (Business Support Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/decision-record
+  terms:
+    en:
+    - Decision record
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/demand-view
+  terms:
+    en:
+    - Demand view
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/emergency-break-glass-access
   terms:
     en:
     - Emergency (break-glass) access
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/filed-applications
+  terms:
+    en:
+    - Filed applications
   capabilities: []
   rules: []
   operations: []
@@ -144,6 +252,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/open-role
+  terms:
+    en:
+    - Open role
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/operating-budget-business-support-team
+  terms:
+    en:
+    - Operating budget (Business Support Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/people-practice-materials
   terms:
     en:
@@ -197,6 +323,15 @@ entries:
   documents:
   - bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
   related: []
+- key: bss:term/reasons-a-candidate-passed
+  terms:
+    en:
+    - Reasons (a candidate passed)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/recruiting-partner
   terms:
     en:
@@ -206,10 +341,28 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/requesting-team
+  terms:
+    en:
+    - Requesting team
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/retention-schedule
   terms:
     en:
     - Retention schedule
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/role-description
+  terms:
+    en:
+    - Role description
   capabilities: []
   rules: []
   operations: []
@@ -225,10 +378,37 @@ entries:
   documents:
   - bss:contract/candidate-screening-support-to-membership-hiring-screened-candidates
   related: []
+- key: bss:term/screened-shortlist
+  terms:
+    en:
+    - Screened shortlist
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/screening-criteria
+  terms:
+    en:
+    - Screening criteria
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/screening-guides
   terms:
     en:
     - Screening guides
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/screening-request
+  terms:
+    en:
+    - Screening request
   capabilities: []
   rules: []
   operations: []
@@ -243,10 +423,55 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/service-usage
+  terms:
+    en:
+    - Service usage
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/staffing-need
+  terms:
+    en:
+    - Staffing need
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/team-decision-log
+  terms:
+    en:
+    - Team decision log
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/team-member-letter-of-understanding-tmlu
   terms:
     en:
     - Team Member Letter of Understanding (TMLU)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/team-s-selection-business-support-team
+  terms:
+    en:
+    - Team's selection (Business Support Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/view-of-expected-demand
+  terms:
+    en:
+    - View of expected demand
   capabilities: []
   rules: []
   operations: []

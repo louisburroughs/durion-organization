@@ -1,0 +1,158 @@
+# Tool design for the capability "Team capacity planning". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from bss:catalog/contract/team-capacity-planning, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here decides what the team does about a shortfall,
+# opens a vacancy or changes a member's commitments. Those are the team's own
+# decisions, by consensus.
+
+id: "bss:tools/operations/team-capacity-planning"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/team-capacity-planning"
+contract: "bss:catalog/contract/team-capacity-planning"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided."
+
+operations:
+  - id: "bss:operation/team-capacity-planning/propose-capacity-balance"
+    purpose: "Draft a balance of the team's available capacity against expected demand for its services."
+    kind: command
+    when_to_use: >-
+      Use it when a view of expected demand and the team's available capacity are both at hand and the team needs to know whether it can carry the work.
+      The draft does not stand until it is approved.
+    when_not_to_use: >-
+      Do not use it to decide what to do about a shortfall, or to open a vacancy.
+      It never changes a member's commitments or workload.
+    inputs:
+      - fact: "Expected demand for the team's services, drawn from usage"
+        from: "bss:subdomain/service-usage-demand-reporting"
+        personal_data: false
+        required: always
+        note: "Open: no context-map row carries it to Project management."
+      - fact: "What the team can carry"
+        from: "bss:subdomain/project-management"
+        personal_data: true
+        required: always
+        note: "Rests on members' commitments, held in Responsibilities & TMLUs; no TMLU content is handed over. Open: what it is measured from."
+    outputs:
+      - fact: "The drafted capacity balance, awaiting approval"
+        to: "bss:role/bss-work-coordinator"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [3]
+    errors:
+      - "bss.not-ready.demand-view-missing"
+      - "bss.not-ready.team-capacity-not-set-out"
+      - "bss.undecided.capacity-shortfall-measure"
+    permission: "bss:permission/team-capacity-planning/propose-capacity-balance"
+    callers:
+      roles:
+        - "bss:role/bss-work-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/bss-work-coordinator"
+      moment: before_effect
+      what_is_approved: "The capacity balance, before it stands and before any shortfall is made known as a possible staffing need."
+    open: true
+    open_note: "Contract open questions 2 and 3: what capacity is measured from, and when a difference is a shortfall. Open question 4: the approver is the capability's candidate owner."
+
+  - id: "bss:operation/team-capacity-planning/approve-capacity-balance"
+    purpose: "Approve a drafted capacity balance so that it stands and any shortfall is made known as a possible staffing need."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has read the drafted balance and agrees that it shows the team's capacity against demand.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      It does not approve a hire, a vacancy or a change to any member's commitments.
+    inputs:
+      - fact: "The drafted capacity balance"
+        from: "bss:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the drafted capacity balance is approved"
+        from: "bss:role/bss-work-coordinator"
+        personal_data: false
+        required: always
+        note: "Open: whether one role's approval or the team's by consensus."
+    outputs:
+      - fact: "Whether available capacity covers expected demand, and where it falls short"
+        to: "bss:subdomain/project-management"
+        personal_data: false
+      - fact: "That demand exceeds capacity, and for which services"
+        to: "bss:role/bss-membership-coordinator"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "bss.declined.capacity-balance-not-accepted"
+      - "bss.undecided.capacity-balance-approver"
+      - "bss.undecided.capacity-shortfall-measure"
+    permission: "bss:permission/team-capacity-planning/approve-capacity-balance"
+    callers:
+      roles:
+        - "bss:role/bss-work-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/bss-work-coordinator"
+      moment: before_effect
+      what_is_approved: "The capacity balance, before it stands and before any shortfall is made known as a possible staffing need."
+    open: true
+    open_note: "Contract open question 4: whether the approval is the work coordinator's or the team's by consensus."
+
+  - id: "bss:operation/team-capacity-planning/read-capacity-balance"
+    purpose: "Read the approved capacity balance and any shortfall it shows."
+    kind: query
+    when_to_use: >-
+      Use it when planning the team's work, or when working out whether a shortfall is a staffing need.
+    when_not_to_use: >-
+      It changes nothing and shows no member's commitments.
+      A drafted balance that is not approved is not returned as the balance.
+    inputs:
+      - fact: "The services or the period asked about"
+        from: "bss:subdomain/project-management"
+        personal_data: false
+        required: open
+        note: "Open: no source says how a balance is scoped."
+    outputs:
+      - fact: "Whether available capacity covers expected demand, and where it falls short"
+        to: "bss:subdomain/project-management"
+        personal_data: false
+      - fact: "That demand exceeds capacity, and for which services"
+        to: "bss:subdomain/membership-hiring"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3]
+    errors:
+      - "bss.not-ready.capacity-balance-not-approved"
+    permission: "bss:permission/team-capacity-planning/read-capacity-balance"
+    callers:
+      roles:
+        - "bss:role/bss-work-coordinator"
+        - "bss:role/bss-membership-coordinator"
+        - "bss:role/bss-consensus-steward"
+        - "bss:role/service-demand-analyst"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: no context-map row and no cross-domain contract carries the view of expected demand from Service usage & demand reporting to Project management (contract open question 1). It is named here as an input fact."
+  - "The shortfall passes to Membership & hiring inside Team Management, where subdomains may share a model; no event is defined."
+  - "No operation sets out the team's available capacity: which capability does so is open (contract open question 2)."
+  - "The graph's mode reason says the team approves the balance; callers.roles and approver_role can name only a role, and the graph has no role id for the team's members as such."

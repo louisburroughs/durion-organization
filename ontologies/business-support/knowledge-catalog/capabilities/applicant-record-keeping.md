@@ -1,0 +1,95 @@
+---
+id: bss:catalog/capability/applicant-record-keeping
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [bss:capability/applicant-record-keeping]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:rag/research-note-selection-and-applicant-records]
+---
+
+# Applicant record keeping
+
+Keeps, for each role a team asks to have screened, the record of the applications received, the screening steps taken and their outcomes, outside this repository.
+
+This capability is `basis: proposal` in the graph: no domain map names it.
+
+## Where it sits
+
+Candidate screening support, in the People Enablement domain of the Business Support Team. The privacy requirements the record must meet come from Privacy & data protection; control of who can see applicant records sits in Identity & access management; the retention schedule and legal holds sit in Records management & retention (all three in Data Management & Security). (A subdomain says where the responsibility lives; it does not act.)
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: `bss:role/candidate-screener`.
+- Contributing: `bss:role/recruiting-partner-liaison` ("Record of partner-sourced applications and their origin").
+- In `bss:journey/member-hiring` stage 8 the journey also lists `bss:role/records-manager`; on the requesting team's side, `bss:role/bss-membership-coordinator`.
+
+## How it is done
+
+Candidate, from the graph: **deterministic**, **in-house**. "Applications, screening steps and outcomes are logged by the system as they happen, under rules a role owns." The rules, and the system, are not decided (see Open questions).
+
+## Starts when
+
+Applications for a role a team has asked to have screened are received ([application intake](application-intake.md); `bss:journey/applicant-record-lifecycle`, trigger).
+
+## Ends when
+
+The hiring for the role has ended and the record has passed on: the records of candidates who were not hired to retention and disposal ([non-hire record disposal](non-hire-record-disposal.md)). What happens to the record of the person who was hired is not decided (see Open questions).
+
+## Exceptions
+
+- Applicant records are never stored in this repository.
+- Records the team keeps itself (for example its own interview notes) are not kept here: "whoever holds the record carries out the rule" (domain map, Decisions from review, on retention and legal holds).
+- A legal hold that reaches applicant records suspends their disposal; the record is still kept and can be produced (`bss:journey/applicant-record-legal-hold`). Holds sit in Records management & retention.
+- The result of a background check is never in this record: screening never includes one (decision of 4 December 2026); it sits in Human Resources.
+- Not decided, so not specified: the hand-over of the selected candidate's details to new-hire intake; a candidate's request for a copy, a correction or deletion; who may see the record besides the requesting team for its own role.
+
+## Rules it depends on
+
+No rule entry of People Enablement's own. The rules belong to the Data Management & Security domain and are recorded in the domain map but not yet written as catalog entries:
+
+- "The retention schedule and legal holds reach everything Durion holds ...; whoever holds the record carries out the rule." (domain map, Records management & retention; Decisions from review)
+- "Restricted records need controlled access" (context map, section 1, Identity & access management → Records management & retention)
+- [`../policies/access-follows-access-policy.md`](../policies/access-follows-access-policy.md) (bss, draft): access to the record is granted under the access policy, whose content is not yet written.
+- [`../policies/screening-is-advisory.md`](../policies/screening-is-advisory.md) (bss, draft): the record evidences a filter, not a decision.
+
+## Used by
+
+- `bss:journey/member-hiring`, stage 8, "Disposal of records of candidates not hired"
+- `bss:journey/candidate-screening-request`, stage 3
+- `bss:journey/applicant-record-lifecycle`, stages 1 to 4
+- `bss:journey/applicant-record-legal-hold`, stage 3
+- `bss:journey/screening-challenge-review`, stage 2
+- `bss:journey/privacy-request-handling`, stage 3
+- `bss:journey/recruiting-partner-performance-cycle`, stage 1
+- `bss:journey/recruiting-partner-exit`, stage 3
+
+## Specification
+
+[`../specifications/applicant-record-keeping.feature`](../specifications/applicant-record-keeping.feature)
+
+## Contract
+
+[`../contracts/applicant-record-keeping.md`](../contracts/applicant-record-keeping.md) (draft)
+
+## Evidence
+
+Evidence is not policy: nothing below is a rule for Durion until a catalog entry states it. US federal and Canadian federal level only; whether the US federal rules apply depends on headcount, which the repository does not record (research note, finding 14).
+
+- [`bss:rag/research-note-selection-and-applicant-records`](../../rag/sources/research-notes/selection-and-applicant-records.md), US federal: finding 15 (personnel or employment records an employer makes or keeps, including application forms and hiring records, are preserved for one year from the making of the record or the personnel action, whichever is later; no general duty to create records); finding 16 (once a charge is filed, records relevant to it are kept until final disposition); finding 17 (ADEA rules: applications, resumes, job orders to agencies and test papers kept one year from the personnel action); finding 10 (the Uniform Guidelines say users should keep records showing the impact of selection procedures by group); finding 5 (medical information is kept confidential in separate files).
+- Same note, Canada federal: findings 20 and 21 (PIPEDA applies to employee information only in federally regulated businesses and the page does not address applicants; the Privacy Commissioner's guidance sets no fixed period, and says information used to make a decision about a person should be kept long enough for the person to understand and challenge it, then destroyed).
+
+Still missing: the US states and Canadian provinces involved; the detail of the Uniform Guidelines' record-keeping (29 CFR § 1607.15, not checked).
+
+## Open questions
+
+1. **The stage in `bss:journey/member-hiring`.** The journey uses this capability at stage 8 only, but the record starts when applications are received (stage 4) and grows through screening (stage 5). The answer would change the journey's stages.
+2. Is a record kept only for a role the team asked to have screened (the graph's description), so that a team running its own hiring keeps its own? This follows the same answer as application intake, open question 1.
+3. No capability and no context-map row hands the selected candidate's details from Candidate screening support to Talent acquisition for new-hire intake, though the graph names that destination and `bss:journey/applicant-record-lifecycle` has it as stage 4. Needs agreement from `mgmt-human-resources`; runs into the Management domain map, open question 8, second point.
+4. Which system holds applicant records is not decided (gap in `bss:journey/applicant-record-lifecycle`, stage 1).
+5. What the record contains: the criteria, the reasons each candidate passed, reasons a candidate did not pass, a partner's shortlist. The evidence (finding 15) covers what is made or kept; what Durion chooses to make is not decided.
+6. Whether records of the impact of screening by group are kept (evidence, finding 10; US federal), which would mean holding protected characteristics apart from the screening itself. Not decided; for `bss-legal` and `bss-data-management-security`.
+7. The privacy requirements the record must meet are not written (Privacy & data protection); a candidate's request for a copy, a correction or deletion goes to `bss:journey/privacy-request-handling`. US federal and the states involved, which are not listed; Canada after.
+8. Who may see the record besides the requesting team for its own role, and the access rules: Identity & access management and the access policy, not yet written.
+9. No state model is written for an applicant record.
