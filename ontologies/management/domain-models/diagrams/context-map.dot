@@ -13,6 +13,7 @@ digraph ContextMap {
     REG [label="Regulators &
 government agencies", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
     AUD [label="External auditors", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
+    RAGT [label="Registered agent", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
     LEGAL [label="External legal counsel", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
     INS [label="Insurers", fillcolor="#ffffff", color="#727986", fontcolor="#121213"];
     CLIENT [label="Large clients
@@ -89,7 +90,7 @@ Positivity · Product B · Product C", fillcolor="#ffffff", color="#158f83", fon
     BST [label="Business Support Team", fillcolor="#ffffff", color="#158f83", fontcolor="#121213", fontsize=22, penwidth=3];
     TT [label="Technical Team", fillcolor="#ffffff", color="#158f83", fontcolor="#121213", fontsize=22, penwidth=3];
   }
-  { rank=min; BOARD BANK PINV SHR SEC REG AUD LEGAL INS CLIENT PARTNER MKT REC BEN CUST BPRV TAXA SUPP CERT }
+  { rank=min; BOARD BANK PINV SHR SEC REG AUD RAGT LEGAL INS CLIENT PARTNER MKT REC BEN CUST BPRV TAXA SUPP CERT }
   { rank=same; ST GV PM ER CO }
   { rank=same; CP NIR EIR TA TR OW SD SSM ES BC WT PRC TMC TMM TMR TMP TMB }
   { rank=max; PT BST TT }
@@ -157,6 +158,7 @@ screening support", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both
   TR -> TT [label="advancement & transfer outcomes", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   PY -> PT [label="team purchases for payment", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   LEGAL -> DC [label="dispute & litigation instructions ⇄\nadvice, representation", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  RAGT -> GV [label="official mail and legal notices ⇄\nappointment and contact details", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   AUD -> GV [label="audit engagement ⇄\nfindings to the board", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   ER -> PT [label="emergency referrals ⇄\ndeclaration & coordination", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   ER -> PT [label="actions taken after data loss\nwithout a security breach", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
@@ -172,6 +174,7 @@ screening support", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both
   PRC -> BST [label="contract drafting for vendors\nevery product depends on", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   ER -> BST [label="emergency referrals ⇄\ndeclaration & coordination", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   GV -> BST [label="code of conduct,\nconflict-of-interest rule", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
+  TMC -> BST [label="coaching through the team's\nown deadlocks", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   PY -> BST [label="expense & card spend\nagainst team budget", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
   TMP -> BST [label="kaizen & gemba walks", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   SD -> TT [label="AI agent & backup-and-recovery\nrequirements for approval", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];

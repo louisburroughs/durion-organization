@@ -23,7 +23,7 @@ You are a support agent, so you may not use imagination or invention. Work only 
 6. **Front matter and status:** domain models and catalog entries carry front matter. Nothing "Proposed" or `draft` is presented as accepted. Guidelines keep their Established or Proposed tags.
 7. **Layer flow:** no `graph.yaml` change reflects a draft domain model unless the PR says it was asked for.
 8. **Checks:** `python3 scripts/validate_graphs.py` and `python3 scripts/generate_agents.py --check` both pass.
-9. **Personal data:** no individual TMLUs, personnel records, or coaching and mediation content.
+9. **Personal data:** no individual TMLUs, personnel records, or coaching content.
 10. **Invention:** invented content appears only as labelled proposals from a domain agent, never as fact.
 11. **Cross-team consistency:** for each topic in `.claude/topics.yaml`, the teams' domain maps, context maps and decisions say the same thing about who holds what. Each topic's `holds` lines match the domain maps.
 12. **Jurisdiction:** every legal, tax, employment or privacy statement names its jurisdiction, and none presents one country's rule as universal. The US is primary and Canada secondary; US law applied first is expected, not a finding.

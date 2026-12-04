@@ -26,7 +26,23 @@ For most domains, the domain agent is the foremost expert. A human steward still
 - **While a document or specification is being written,** the agent asks the steward to choose whenever a decision is needed. It gives a short set of options and says which one it recommends and why.
 - **When a document is approved,** the steward decides. The steward may approve a large batch of documents at once.
 
+### Asking the steward
+
+- **One question at a time.** Each question names the item it is about, offers a few options and recommends one, so the steward can answer it on its own.
+- **Ask about placement, not policy.** While modelling, ask where something sits, which domain holds it and which capabilities it touches. Leave policy detail (thresholds, procedures, special cases) for the catalog's policies. If a question turns out to be policy-level, drop it and note it as "not asked, policy-level detail".
+- **Record each answer as it comes** ([guide 3](03-knowledge-authority.md#decisions-while-modelling-proposed)).
+
 Documents go through several rounds of review, so a first version doesn't need to be perfect. Approve what is good enough and improve it in the next round ([guide 8, step 13](08-how-to-build.md#step-13-scope-the-domain-agents)).
+
+## Proposing in batches
+
+To cover a whole ontology at once (candidate capabilities, roles, or a wording pass), send the same question to every domain agent:
+
+1. **Write one brief** with the rules, the output format and the limits: what each agent may propose, what is out of bounds (for example roles from other teams, or policy detail) and how to report a gap instead of filling it.
+2. **Run the domain agents in parallel**, each on its own domain. Each writes a structured file (YAML) outside the ontology; it doesn't edit the ontology itself.
+3. **Apply the files with a script that doesn't invent.** It checks that every id exists, that each item belongs to the agent's domain, that required fields are present and nothing is missing, and it edits the ontology files without reformatting them.
+4. **Review before committing.** A person, or a session that works only from the ontology, removes what a decision doesn't support and collects the agents' caveats and gaps.
+5. **Regenerate the views, run the checks** ([guide 6](06-quality.md)) and put the result in one reviewable change, listing the caveats, gaps and knock-on effects.
 
 ## Agents on the same topic cross-reference each other
 

@@ -9,7 +9,7 @@ sources: [tech:model/domain-map]
 
 # Technical Team capability map
 
-A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 156 capabilities, of which 63 are proposals, with 252 links to other subdomains and domains (150 of them in other teams).
+A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 157 capabilities, of which 63 are proposals, with 257 links to other subdomains and domains (153 of them in other teams).
 
 The domain agents proposed these in December 2026 for breadth, not depth. **None is agreed.** A capability belongs to one subdomain and may span others, in this team or another.
 
@@ -80,6 +80,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Product-ontology guideline drafting** | Drafts and revises the product-ontology guidelines that are put forward for approval as standards. | proposal | **Standards, Management Team**: approval of the guidelines as standards | **Ontology methodologist**, Specification practice coach, Practitioner research methodologist, Agent methods engineer |
 | **Ontology practice assessment** | Assesses how well the ontology engineering methods are working across products and where the knowledge practice itself has gaps, as input to revising the methods. | proposal | **Ontology quality & validation tooling**: source of coverage, freshness and consistency measurements<br>**Domain modeling & context mapping, Product Team**: reports on the working of the methods on the Product Team's own product | **Ontology methodologist**, Ontology quality toolsmith |
 | **Ontology rule correction method** | Provides the method for correcting a catalog or graph entry found to be wrong after acceptance and tracing what was built on it. | proposal | **Catalog stewardship & change control, Product Team**: application of the method to correct the product's own catalog<br>**Domain agent methods**: alignment of agents' pick-up of a corrected rule<br>**Ontology quality & validation tooling**: source of the method for checking that a rule is right, the means of finding the rules to correct | **Ontology methodologist**, Ontology quality toolsmith, Agent methods engineer |
+| **Reverse engineer existing product** | Maintains the method and tooling for turning an existing product's code, decision records, stories and business-rule documents into ontology drafts that the Product Team reviews and agrees. | map | **Knowledge acquisition & practitioner research, Product Team**: Inventory of the existing product's artifacts as evidence<br>**Domain modeling & context mapping, Product Team**: Drafting of the product's domain and context maps from the recovered knowledge<br>**Product engineering, Product Team**: Source of the existing code, decision records, stories and business-rule documents<br>**Specification & contract methods**: Conversion of recovered stories and decision records into capabilities and decision records<br>**Ontology quality & validation tooling**: Checking of recovered rules against the running product | **Ontology methodologist**, Specification practice coach, Practitioner research methodologist, Ontology quality toolsmith |
 
 ### Shared semantic model registry
 

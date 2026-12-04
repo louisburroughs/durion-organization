@@ -75,7 +75,7 @@ How the Management Team runs itself. The same TMLU framework applies to every te
 
 | Subdomain | Responsibility |
 | --- | --- |
-| Consensus decisions & escalation | Making the Management Team's own collective decisions by consensus. How its own deadlocks are resolved is an open question. |
+| Consensus decisions & escalation | Making the Management Team's own collective decisions by consensus. When the team deadlocks, it first brings the matter to Business Support for coaching through it; if that doesn't resolve it, the CEO or the CTO decides, depending on the domain the matter belongs to and how weighty it is. |
 | Membership & hiring | Selecting and hiring the team's own members within corporate personnel and budget procedures. Also the team's side of a member's resignation, before it passes to Employment & separation. |
 | Responsibilities & TMLUs | Allocating responsibilities among Management Team members. The operating model proposes the TMLU for Management Team members too; that is not yet ratified. Also reallocating responsibilities and planning cover in a member's long absence. |
 | Project management | Planning and coordinating the team's own work, matching it to members' commitments and tracking progress |
@@ -144,14 +144,14 @@ How the Management Team runs itself. The same TMLU framework applies to every te
 | Who owns customer data that is lost or corrupted inside a product without a security breach? | The **Product Team, with Business Support**, reporting the actions taken back to the Management Team. |
 | Is there an independent audit of Durion's books and controls? | **Governance arranges it**: an outside auditor who reports to the board. |
 | Who handles a complaint about a Management Team member? | **Governance** takes complaints about Management Team members. **Human Resources** takes reports about Governance. |
-| Who organizes the kaizen and gemba walks through which teams share process improvements? | Business Support's **Coaching & Mediation** domain, in **Team & individual coaching**. |
+| Who organizes the kaizen and gemba walks through which teams share process improvements? | Business Support's **Coaching & Advice** domain, in **Team & individual coaching**. |
 | Which subdomains hold customer off-boarding in each team? | Product Team: **Customer success & accounts** carries it out, with DevOps closing the customer's environment and Pricing & subscriptions ending the subscription. Technical Team: **Automation & agent tooling** builds the tools. Business Support: **Contract support** develops the process, with Records management & retention supplying the data rules. |
 | Who stops and resumes service on non-payment, and who tells the customer? | The process is mostly automated and **Revenue collection & billing operations** does all of it, including telling the customer, mostly in-app. The Product Team does not act but can see what has happened to its customers. |
 | Which Management subdomain receives the report after customer data is lost or corrupted without a security breach? | **Enterprise risk.** |
 | Who decides the outcome of a complaint about a Management Team member? | There is still some hierarchy in management: **C-level executives decide for team members below C-level, and the board decides for C-level executives.** |
 | Which roles are C-level executives? | To start, a **CEO** and a **CTO**. |
 | How do the executives fit a Management Team that decides by consensus? | **Named authority in specific areas.** Consensus stays the rule, and **Governance** keeps the list of decisions that belong to the CEO or the CTO. The only entry named so far is the outcome of a complaint about a member below C-level. |
-| Which Coaching & Mediation subdomain organizes the kaizen and gemba walks? | **Team & individual coaching.** |
+| Which Coaching & Advice subdomain organizes the kaizen and gemba walks? | **Team & individual coaching.** |
 | Where do card chargebacks end and disputes begin, and does Disputes & claims cover claims against parties other than suppliers? | **Hand-over on escalation.** Revenue collection & billing operations handles a chargeback as routine and hands it to **Disputes & claims** only if it becomes a legal claim. Disputes & claims covers every claim by or against the company, whoever the other party is. |
 | Who sets the C-level roles? | The **board**. To start, the board is the founders and whoever the investors decide to put on it. |
 | When does a card chargeback become a legal claim? | When the **third-party billing provider hands the issue back to Durion**. From then it is a legal claim that the Management Team handles, in **Disputes & claims**. |
@@ -173,6 +173,10 @@ How the Management Team runs itself. The same TMLU framework applies to every te
 | Is the standard billing service part of the finance system? | **No, it is separate.** Its configuration and data sit in **Revenue collection & billing operations** and the vendor relationship stays with Procurement. **Workplace technology & support** handles staff accounts and access to the provider's console. |
 | Where does Business Support's advice on service credits and refunds sit? | **In two places, by question.** **Contract support** advises on what the contract obliges; **Pricing, budgeting & expense advisory** advises on the financial effect. |
 | Can a Management Team member's complaint be investigated from inside? | **Nobody investigates a complaint about themselves.** A complaint about a C-level executive is investigated by an external investigator managed by the **board**. Further special cases are not modelled. |
+| Are the board member, the outside auditor and the registered agent roles? | **Yes, all three are roles.** Their home domain is Strategy & Governance, where Governance keeps board reporting, arranges the outside auditor and holds the registered agent and official mail. |
+| Can someone outside Durion hold a role, given that external parties connect through an anti-corruption layer? | **Yes, both apply.** A role says what someone answers for, and an external party says how the organization talks to them. An outside firm (for example the outside auditor or the registered agent) holds its role and still connects as an external party through an anti-corruption layer. Who holds a role, inside or outside, is a separate fact from the role. |
+| Where do changes to the board's membership (adding and removing board members) sit? | **Governance**, which keeps the register of directors. Existing investor relations contributes the investors' board nominations. |
+| How are the Management Team's own deadlocks resolved? | **First, Business Support coaches the team through it** (Consensus facilitation & escalation support). **If that doesn't resolve it, the CEO or the CTO decides**, depending on the domain the matter belongs to and how weighty it is. Which matters count as weighty enough is not set here. |
 
 ## Responsibilities confirmed in review
 
@@ -192,7 +196,7 @@ How the Management Team runs itself. The same TMLU framework applies to every te
 
 ## Open questions
 
-1. How the Management Team's own deadlocks are resolved.
+1. *Resolved:* how the Management Team's own deadlocks are resolved (see Decisions from review).
 2. Whether Management Team members have TMLUs (proposed in the operating model, not ratified).
 3. Which Management subdomain uses Business Support's analytics methods. The context map places it in Strategy until decided.
 4. Whether there are pay adjustment bands for employees in high-wage areas of the US. To be decided once Durion has products.

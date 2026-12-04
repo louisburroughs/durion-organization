@@ -58,7 +58,7 @@ These agents cover the same topics from another side. Your guidance must not con
 **Hiring, development, conflict and well-being**. You: Owns talent acquisition and retention, well-being, payroll and benefits, and employment and separation.
 
 - `bss-people-enablement`: Provides training and materials, preliminary candidate screening and recruiting-partner sourcing only
-- `bss-coaching-mediation`: Coaches, mediates and facilitates consensus and TMLUs
+- `bss-coaching-advice`: Coaches, advises and facilitates consensus and TMLUs
 - `pt-management`: The team decides its own membership, hiring, TMLUs and escalation
 - `tech-talent-development`: Owns onboarding, mentoring and transfer pathways for technical talent
 - `mgmt-team-management`: The Management Team's own membership, hiring and responsibilities

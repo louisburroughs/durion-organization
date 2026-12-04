@@ -53,7 +53,7 @@ These agents cover the same topics from another side. Your guidance must not con
 **Consensus, escalation and governance**. You: Holds reserved authority, resolves escalated deadlocks, and owns the TMLU procedures and the original TMLUs for termination cases.
 
 - `pt-management`: Makes consensus decisions and escalates when they fail
-- `bss-coaching-mediation`: Facilitates consensus and supports escalation; Management consults it before mediation about the steps already taken
+- `bss-coaching-advice`: Facilitates consensus and supports escalation; Management consults it on escalation about the steps already taken
 - `mgmt-team-management`: Makes the Management Team's own consensus decisions
 - `bss-team-management`: Makes the Business Support Team's own consensus decisions and escalates to the Management Team
 - `tech-team-management`: Makes the Technical Team's own consensus decisions and escalates to the Management Team

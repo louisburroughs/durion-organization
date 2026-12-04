@@ -62,6 +62,7 @@ funding envelopes", color="#2b4c78", fontcolor="#1c2e48", dir=both];
   PM -> EIR [label="portfolio progress", color="#2b4c78", fontcolor="#1c2e48"];
   EIR -> ST [label="investor feedback", color="#2b4c78", fontcolor="#1c2e48"];
   GV -> EIR [label="disclosure policy", color="#2b4c78", fontcolor="#1c2e48"];
+  EIR -> GV [label="board nominations", color="#2b4c78", fontcolor="#1c2e48"];
   PM -> TA [label="capacity needs", color="#2b4c78", fontcolor="#1c2e48"];
   TA -> TR [label="new-hire handover", color="#2b4c78", fontcolor="#1c2e48"];
   OW -> TR [label="engagement signals", color="#2b4c78", fontcolor="#1c2e48", dir=both];

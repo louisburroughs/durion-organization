@@ -13,7 +13,7 @@ Business Support provides advice and services. It enables rather than gates: "If
 | **Service Management** | Service catalog & service levels, Service usage & demand reporting | `bss-service-management` |
 | **Financial Advisory** | Product economics & profit participation, Pricing, budgeting & expense advisory | `bss-financial-advisory` |
 | **Legal** | Contract support, Regulatory & compliance advisory, Intellectual property support | `bss-legal` |
-| **Coaching & Mediation** | Team & individual coaching, Mediation & conflict resolution, Consensus facilitation & escalation support, TMLU facilitation | `bss-coaching-mediation` |
+| **Coaching & Advice** | Team & individual coaching, Conflict coaching & advice, Consensus facilitation & escalation support, TMLU facilitation | `bss-coaching-advice` |
 | **People Enablement** | People-practice training & materials, Candidate screening support, Recruiting partner sourcing | `bss-people-enablement` |
 | **Marketing & Analytics Enablement** | Marketing methods & training, Business analytics methods & training | `bss-marketing-analytics-enablement` |
 | **Procurement Advisory** | Sourcing & purchasing advice, Vendor management advice | `bss-procurement-advisory` |
@@ -25,12 +25,12 @@ What moved since the original poster, each recorded in the [domain map](domain-m
 - **Finance** is advice only. The Management Team handles finance transactions: revenue collection, accounting, payables and tax.
 - **Marketing and business analytics** are methods and training only. Each team produces its own.
 - **People enablement** is training, materials, preliminary screening and finding recruiting partners. Payroll and benefits belong to the Management Team; hiring decisions stay with the Product Teams and the Management Team.
-- **Service Management** and **Coaching & Mediation** were added.
+- **Service Management** and **Coaching & Advice** were added.
 - **Procurement** is advice only (Procurement Advisory). Product Teams place their own orders and manage their own vendors within their limits; the Management Team buys for the corporation and pays suppliers.
 - **Team Management** was added: how the team runs itself.
 - **Data Management & Security** took over the Technical Team's "Security, identity & compliance".
 
-The [knowledge graph](knowledge-graph/graph.yaml) holds these domains and subdomains as `Domain` and `Subdomain` nodes, and candidate capabilities for each subdomain as `Capability` nodes (proposed by the domain agents; not yet agreed). The [capability map](domain-models/capability-map.md) lists them in readable tables. The graph also holds candidate roles as `Actor` nodes, each tied to the domains it works in and to the capabilities it is accountable for or contributes to, listed in the [role map](domain-models/role-map.md); a role is a set of responsibilities, not a person or a position.
+The [knowledge graph](knowledge-graph/graph.yaml) holds these domains and subdomains as `Domain` and `Subdomain` nodes, and candidate capabilities for each subdomain as `Capability` nodes (proposed by the domain agents; not yet agreed). The [capability map](domain-models/capability-map.md) lists them in readable tables. The graph also holds candidate roles as `Actor` nodes, each tied to the domains it works in and to the capabilities it is accountable for or contributes to, listed in the [role map](domain-models/role-map.md); a role is a set of responsibilities, not a person or a position. Candidate journeys, each taking something from a trigger to an outcome through ordered stages that use capabilities and involve roles from any team, are `Journey` nodes listed in the [journey map](domain-models/journey-map.md).
 
 ## Layout
 

@@ -42,6 +42,7 @@ Words like *must* and *should* are used in their ordinary sense: *must* for esta
 | [6. Quality and safeguards](06-quality.md) | Provenance, coverage, freshness, consistency and the checks to run |
 | [7. Domain agents](07-domain-agents.md) | One agent per domain, who may invent, cross-referencing agents on shared topics, research sources and jurisdiction |
 | [8. How to build a product ontology](08-how-to-build.md) | A step-by-step guide, from naming the ontology to change control, writing it as an Open Knowledge Format (OKF) v0.3 bundle |
+| [9. Capabilities, roles and journeys](09-capabilities-and-roles.md) | Where a responsibility sits versus who carries it: candidate capabilities, roles, accountable and contributing roles; journeys from trigger to outcome and the steps to build them; and the generated capability, role and journey maps |
 | [Appendix: durion reference map](appendix-durion-reference-map.md) | What reverse engineering the Positivity workspace found: where its artifacts would go, what to keep and what to avoid |
 
 ## The rules on one page
@@ -64,9 +65,16 @@ Words like *must* and *should* are used in their ordinary sense: *must* for esta
 16. **Only domain agents may invent,** only to answer the question put to them and only inside their own domain, and they label it as a proposal. All other agents and tooling work only from the ontology and cited sources. *(Proposed)*
 17. Agents that cover the same topic, in the product or across teams, cross-reference each other and report contradictions for a human to resolve. They don't pick a winner. *(Proposed)*
 18. **The US is primary, Canada secondary, global goals in the background.** Every external constraint records its jurisdiction. Apply US law first, say where Canada differs, and never present one country's rule as universal. *(Proposed)*
+19. **Domains and subdomains say where a responsibility sits; they don't act.** Who does the work is a role, and a role is a named set of responsibilities, not a person or a position. *(Proposed)*
+20. Every capability belongs to one subdomain and records what each other domain it spans contributes or receives. Once roles exist, it has one accountable role, and other roles may contribute. *(Proposed)*
+21. **Record each steward decision where it is owned, and carry it through in the same change:** the domain map's decisions table, the context-map links it implies on both sides, the graph and the generated views. List the knock-on effects you leave for later. *(Proposed)*
+22. Readable views (capability, role and journey maps, domain agents, indexes) are generated from the graph and the domain map, never edited by hand, and CI checks that they are current. *(Proposed)*
+23. **Journeys show how work flows** from a trigger to an outcome through stages that use capabilities and involve roles from any team. Each journey sits in the domain that answers for its outcome, there is one journey per flow, every capability is used by at least one journey, and a stage with no fitting capability or an open question is marked as a gap. *(Proposed)*
 
 ## Status
 
 Draft, drawn from the [Organizational and Operating Model (Rev 8)](../../ontologies/management/rag/sources/Durion_Organizational_Operating_Model_Rev8.md), sections 03 to 08. The operating model lists these as decisions to ratify before scaling: ontology stewardship, approval and publication boundaries; practitioner research safeguards; DDR adoption; and language-portable API documentation and tool catalog validation practices. The first Product Team's ontology is meant to pilot them.
 
 Rules 16 to 18 don't come from the operating model. They come from decisions made in December 2026 for this repository's own domain agents ([`.claude/README.md`](../../.claude/README.md)), and are proposed here so that product ontologies work the same way.
+
+Rules 19 to 23 don't come from the operating model either. They come from how this repository's own ontology was built in December 2026: the candidate capabilities, roles and journeys in the team graphs, the decisions recorded in the team domain maps (including the Management Team's "Does a subdomain say who does the work?"), and the working agreements in [`CLAUDE.md`](../../CLAUDE.md). Guides [3](03-knowledge-authority.md), [7](07-domain-agents.md) and [9](09-capabilities-and-roles.md) describe them.

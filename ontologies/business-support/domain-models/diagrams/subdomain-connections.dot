@@ -21,11 +21,11 @@ compliance advisory", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"]
     IP [label="Intellectual
 property support", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
-  subgraph cluster_CM { label="Coaching & Mediation"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+  subgraph cluster_CM { label="Coaching & Advice"; fontsize=24; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
     TC [label="Team & individual
 coaching", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
-    MD [label="Mediation &
-conflict resolution", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    MD [label="Conflict coaching
+& advice", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     CF [label="Consensus facilitation
 & escalation support", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     TF [label="TMLU facilitation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
@@ -72,7 +72,7 @@ access management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   SC -> IC [label="service usage", color="#2b4c78", fontcolor="#1c2e48"];
   IC -> SC [label="demand for capacity planning", color="#2b4c78", fontcolor="#1c2e48"];
-  SC -> TC [label="coaching and mediation services", color="#2b4c78", fontcolor="#1c2e48"];
+  SC -> TC [label="coaching and conflict\ncoaching services", color="#2b4c78", fontcolor="#1c2e48"];
   PE -> FA [label="product results", color="#2b4c78", fontcolor="#1c2e48"];
   RA -> CS [label="regulatory terms", color="#2b4c78", fontcolor="#1c2e48"];
   CS -> IP [label="IP clauses", color="#2b4c78", fontcolor="#1c2e48"];

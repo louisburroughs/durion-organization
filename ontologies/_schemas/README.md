@@ -24,7 +24,7 @@ edges:
 
 **Node ids** are `<prefix>:<kind>/<slug>` (the team node is `<prefix>:team`; domains are `<prefix>:domain/<slug>`, subdomains `<prefix>:subdomain/<slug>`, capabilities `<prefix>:capability/<slug>` and roles `<prefix>:role/<slug>`). Ids are stable: rename the `label`, not the id.
 
-**Node types:** `Team`, `Domain`, `Subdomain`, `Capability`, `Concept`, `Actor`, `Entity`, `Rule`, `Activity`, `Document`.
+**Node types:** `Team`, `Domain`, `Subdomain`, `Capability`, `Journey`, `Concept`, `Actor`, `Entity`, `Rule`, `Activity`, `Document`.
 
 **Edge types:**
 
@@ -47,6 +47,8 @@ edges:
 **Roles** are `Actor` nodes with id `<prefix>:role/<slug>`. A role is a named set of responsibilities that someone holds, not a person or a position: one person may hold several roles, and one role may be held by several people or rotate. Each role `relates_to` the domains of its own team that it works in; the edge to its home domain has `props.home: true`, and every edge has `props.role` (what the role does there) and `props.subdomains` (the subdomains of that domain it works in). `props.status` and `props.basis` work as for capabilities.
 
 A capability is `owned_by` the one role of its team that is accountable for it, and contributing roles `relates_to` the capability with `props.role` saying what they contribute. Both come from the domain agents and are candidates, like the roles.
+
+**Journeys** are `Journey` nodes with id `<prefix>:journey/<slug>`: a sequence of stages that takes something from a trigger to an outcome, usually across subdomains and teams. A journey belongs to the team whose domain answers for its outcome; it `relates_to` that domain with `props.home: true`. `props.kind` is `lifecycle`, `cycle`, `event` or `request`; `props.trigger` and `props.outcome` are text; `props.stages` lists the ordered stages, each with a `name`, the `roles` involved (role ids from any team) and an optional `gap`. The journey `uses` each capability a stage uses (from any team), with `props.stage` giving the stage's number. `props.status` is `candidate` and `props.basis` is `proposal`.
 
 Edges may point at nodes in other teams' graphs by full id. Add a new node or edge type here, and to [`knowledge-graph.schema.json`](knowledge-graph.schema.json), before using it.
 

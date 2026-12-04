@@ -22,11 +22,11 @@ compliance advisory", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"]
     IP [label="Intellectual
 property support", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
-  subgraph cluster_CM { label="Coaching & Mediation"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
+  subgraph cluster_CM { label="Coaching & Advice"; fontsize=26; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=30;
     TC [label="Team & individual
 coaching", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
-    MD [label="Mediation &
-conflict resolution", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    MD [label="Conflict coaching
+& advice", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     CF [label="Consensus facilitation
 & escalation support", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     TF [label="TMLU facilitation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];

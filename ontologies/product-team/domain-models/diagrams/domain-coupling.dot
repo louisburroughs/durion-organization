@@ -21,7 +21,7 @@ digraph G {
   EV -> DV [label="partnership:\npriorities ⇄ discoveries", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4, dir=both];
   EV -> ON [label="scope changes,\nproposed ontologies", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4];
   SG -> EV [label="consensus decisions", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4];
-  BST -> SG [label="ACL in the team: coaching & mediation\nteam keeps its own TMLUs", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.4];
+  BST -> SG [label="ACL in the team: coaching & advice\nteam keeps its own TMLUs", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.4];
   BST -> EC [label="open host: advice\nteam decides", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.4];
   TT -> DV [label="open host: tooling & assets\nadopted by demonstrated value", color="#158f83", fontcolor="#158f83", penwidth=2.4];
   TT -> ON [label="open host: methods\nteam stays accountable", color="#158f83", fontcolor="#158f83", penwidth=2.4];

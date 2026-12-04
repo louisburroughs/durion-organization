@@ -9,7 +9,7 @@ sources: [mgmt:rag/organizational-operating-model]
 
 ## Purpose
 
-Durion's Product Teams are meant to approximate **autonomous enterprises**: each runs its own product end to end, sets its own prices within limits, keeps its own profit-and-loss view and makes its own operational and commercial decisions. The Business Support Team is the shared back office those enterprises draw on. It brings financial advice, legal support, coaching and mediation, people enablement, marketing and analytics methods, procurement advice, and data management and security together as **services that Product Teams consume as customers**.
+Durion's Product Teams are meant to approximate **autonomous enterprises**: each runs its own product end to end, sets its own prices within limits, keeps its own profit-and-loss view and makes its own operational and commercial decisions. The Business Support Team is the shared back office those enterprises draw on. It brings financial advice, legal support, coaching and advice, people enablement, marketing and analytics methods, procurement advice, and data management and security together as **services that Product Teams consume as customers**.
 
 Its stance comes from the operating model: help teams achieve their objectives in financially sound and legally compliant ways, *not* restrict or review them by default. "If a path is blocked, help find a viable path forward. Do not simply say no." Enablers explain non-negotiable constraints and help teams meet them, but they do not gain routine veto authority by providing expertise.
 
@@ -42,14 +42,14 @@ Helps teams design compliant paths. External contracts are signed, and IP assign
 | Regulatory & compliance advisory | Explaining legal constraints and designing compliant alternatives with teams |
 | Intellectual property support | Recording IP and preparing assignments and registrations for Management Team approval |
 
-### Coaching & Mediation
+### Coaching & Advice
 Helps self-managing teams work without managers. It also organizes the kaizen and gemba walks through which teams share process improvements with each other.
 
 | Subdomain | Responsibility |
 | --- | --- |
 | Team & individual coaching | Management coaching for colleagues and teams, helping them build their own sustainable solutions. Also organizing the kaizen and gemba walks through which teams share process improvements with each other. |
-| Mediation & conflict resolution | Resolving disagreements, including the mediation step when a TMLU commitment is not fulfilled |
-| Consensus facilitation & escalation support | Helping teams reach consensus. When an issue escalates, the Management Team talks with Business Support first to learn which earlier steps (direct discussion, renegotiation, mediation) have been taken; it learns the process history, not the content of coaching or mediation. |
+| Conflict coaching & advice | Coaching the people in a disagreement and advising them on ways through it, including when a TMLU commitment is not fulfilled. Business Support is never a neutral go-between within a team. |
+| Consensus facilitation & escalation support | Helping teams reach consensus. When an issue escalates, the Management Team talks with Business Support first to learn which earlier steps (direct discussion, renegotiation, conflict coaching) have been taken; it learns the process history, not the content of coaching. Also coaching the Management Team through its own deadlocks, which it brings here first. |
 | TMLU facilitation | Supporting teams through identifying needs, negotiating commitments and the quarterly reviews of the Team Member Letter of Understanding. Teams keep their own TMLU records; Business Support does not hold them. |
 
 ### People Enablement
@@ -104,7 +104,7 @@ How the Business Support Team runs itself. The same TMLU framework applies to ev
 
 | Area | Decision |
 | --- | --- |
-| Legal, coaching, mediation | In scope (from the operating model) |
+| Legal, coaching, mediation | In scope (from the operating model). Mediation within a team was later replaced by conflict coaching and advice (see Decisions from review). |
 | Financial advice | In scope: pricing, expenses, budgets and product economics for Product Teams. |
 | Finance transactions | **Management Team**: revenue collection, accounting and financial reporting, payables, and tax. Billing is automated in each product and all revenue is collected centrally. |
 | People enablement | In scope, limited to training, materials, preliminary screening and finding recruiting partners. Hiring stays with Product Teams. |
@@ -124,7 +124,7 @@ How the Business Support Team runs itself. The same TMLU framework applies to ev
 | Who provides the billing automation? | The **Technical Team** sources one standard billing service, most likely a third party so card payments (PCI) and sales tax stay with the provider. Each product embeds it. The Technical Team runs nothing: each product runs its own billing, and the Management Team collects revenue centrally. |
 | Treasury and cash management | The **Management Team** manages cash flow. |
 | Who handles finance transactions? | The **Management Team**: revenue collection, accounting, payables and tax. Business Support keeps financial advice for Product Teams (pricing, expenses, budgets) and product economics, to explain each team's numbers. |
-| What is shared on escalation? | The Management Team talks with Business Support before mediation to learn which earlier steps have been taken. Only that process history is shared, not the content of coaching or mediation. |
+| What is shared on escalation? | The Management Team talks with Business Support on escalation to learn which earlier steps have been taken. Only that process history is shared, not the content of coaching. |
 | Who keeps TMLU records? | **Each team keeps its own.** The Management Team holds the original copy for cases that lead to termination. |
 | Insurance | Part of the **Management Team's enterprise risk**, not Procurement. |
 | Who buys, and who advises? | Activities for the corporation belong to the **Management Team**; advice and guidance for Product Teams belong to Business Support. Procurement & Vendors becomes **Procurement Advisory**: a Product Team places its own orders and manages its own vendors, with Business Support's advice, and the Management Team's Payables pays. |
@@ -138,9 +138,9 @@ How the Business Support Team runs itself. The same TMLU framework applies to ev
 | Who measures and improves the company's own processes, and is there a company-wide quality system? | **Each team improves its own processes.** Teams share improvements with each other through kaizen and gemba walks. There is no central quality function. Who organizes the walks is an open question. |
 | Who holds the company-wide view of key-person dependency? | Nobody centrally. **Each team manages its own**, including the Management, Business Support and Technical Teams. |
 | Who owns customer data that is lost or corrupted inside a product without a security breach? | The **Product Team, with Business Support**, reporting the actions taken back to the Management Team. |
-| Who organizes the kaizen and gemba walks through which teams share process improvements? | Business Support's **Coaching & Mediation** domain, in **Team & individual coaching**. |
+| Who organizes the kaizen and gemba walks through which teams share process improvements? | Business Support's **Coaching & Advice** domain, in **Team & individual coaching**. |
 | Which subdomains hold customer off-boarding in each team? | Product Team: **Customer success & accounts** carries it out, with DevOps closing the customer's environment and Pricing & subscriptions ending the subscription. Technical Team: **Automation & agent tooling** builds the tools. Business Support: **Contract support** develops the process, with Records management & retention supplying the data rules. |
-| Which Coaching & Mediation subdomain organizes the kaizen and gemba walks? | **Team & individual coaching.** |
+| Which Coaching & Advice subdomain organizes the kaizen and gemba walks? | **Team & individual coaching.** |
 | Which Product Team subdomain decides a service credit or refund for a customer? | **Customer success & accounts.** Revenue collection & billing operations issues it through central billing and Business Support advises, as already decided. |
 | Is there a separate delegated limit for service credits and refunds? | **No.** Credits and refunds fall under the **team pricing limit** that Governance already sets and Business Support publishes in the service catalog. |
 | Where is a team member's resignation handled? | It starts in **the member's own team**, in Membership & hiring, and passes to **Employment & separation** for the employment side. |
@@ -149,6 +149,9 @@ How the Business Support Team runs itself. The same TMLU framework applies to ev
 | How far do legal holds and the retention schedule reach? | **Everything Durion holds**: company records, customer data inside a product, workplace mail and chat, AI agent logs and the records each team keeps itself. **Records management & retention** sets the rules and whoever holds the record carries them out. |
 | Which Business Support subdomain helps a Product Team when customer data is lost or corrupted without a security breach? | **Data governance & stewardship** leads. **Privacy & data protection** joins when personal data is involved. |
 | Where does Business Support's advice on service credits and refunds sit? | **In two places, by question.** **Contract support** advises on what the contract obliges; **Pricing, budgeting & expense advisory** advises on the financial effect. |
+| Does Business Support act as a neutral go-between (a mediator) inside a team? | **No.** Business Support coaches and advises. It is not a neutral go-between within a team. |
+| What happens to the Mediation & conflict resolution subdomain? | **It becomes Conflict coaching & advice**: coaching the people in a disagreement and advising them on ways through it. Business Support doesn't mediate. The domain is renamed **Coaching & Advice**; the ids stay the same. |
+| Does Business Support arrange outside professional mediators? | **No.** The Professional mediators external party and its link are removed. A team that wants an outside mediator buys one itself, like any outside service within its limits. |
 
 There are no open questions left from review. New ones will be added here as the model is used.
 

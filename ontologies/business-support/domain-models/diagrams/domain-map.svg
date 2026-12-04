@@ -29,7 +29,7 @@
 <g id="clust4" class="cluster">
 <title>cluster_CM</title>
 <path fill="#f4f8fe" stroke="#2b4c78" stroke-width="2" d="M958,-331C958,-331 1248,-331 1248,-331 1254,-331 1260,-337 1260,-343 1260,-343 1260,-935 1260,-935 1260,-941 1254,-947 1248,-947 1248,-947 958,-947 958,-947 952,-947 946,-941 946,-935 946,-935 946,-343 946,-343 946,-337 952,-331 958,-331"/>
-<text text-anchor="middle" x="1103" y="-922.2" font-family="Helvetica,sans-Serif" font-size="26.00" fill="#1c2e48">Coaching &amp; Mediation</text>
+<text text-anchor="middle" x="1103" y="-922.2" font-family="Helvetica,sans-Serif" font-size="26.00" fill="#1c2e48">Coaching &amp; Advice</text>
 </g>
 <g id="clust5" class="cluster">
 <title>cluster_PN</title>
@@ -205,9 +205,9 @@
 <!-- MD -->
 <g id="node10" class="node">
 <title>MD</title>
-<path fill="#ffffff" stroke="#158f83" stroke-width="2" d="M1202.5,-724C1202.5,-724 1013.5,-724 1013.5,-724 1007.5,-724 1001.5,-718 1001.5,-712 1001.5,-712 1001.5,-674 1001.5,-674 1001.5,-668 1007.5,-662 1013.5,-662 1013.5,-662 1202.5,-662 1202.5,-662 1208.5,-662 1214.5,-668 1214.5,-674 1214.5,-674 1214.5,-712 1214.5,-712 1214.5,-718 1208.5,-724 1202.5,-724"/>
-<text text-anchor="middle" x="1108" y="-699" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Mediation &amp;</text>
-<text text-anchor="middle" x="1108" y="-677" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">conflict resolution</text>
+<path fill="#ffffff" stroke="#158f83" stroke-width="2" d="M1200,-724C1200,-724 1016,-724 1016,-724 1010,-724 1004,-718 1004,-712 1004,-712 1004,-674 1004,-674 1004,-668 1010,-662 1016,-662 1016,-662 1200,-662 1200,-662 1206,-662 1212,-668 1212,-674 1212,-674 1212,-712 1212,-712 1212,-718 1206,-724 1200,-724"/>
+<text text-anchor="middle" x="1108" y="-699" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Conflict coaching</text>
+<text text-anchor="middle" x="1108" y="-677" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">&amp; advice</text>
 </g>
 <!-- TC&#45;&gt;MD -->
 <!-- CF -->

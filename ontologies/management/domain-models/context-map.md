@@ -14,7 +14,7 @@ How the Management Team's subdomains depend on each other, how each pair of doma
 
 Arrows point from the subdomain that provides something (upstream) to the one that relies on it (downstream). A two-headed arrow is a two-way partnership.
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Management Team subdomain connections: 51 links between the 28 subdomains across six domains" width="100%"></a>
+<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Management Team subdomain connections: 52 links between the 28 subdomains across six domains" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -31,6 +31,7 @@ Click the diagram to open it full size.
 | Product portfolio management | Existing investor relations | Portfolio progress | Investors follow product results |
 | Existing investor relations | Strategy | Investor feedback | Investor expectations inform strategy |
 | Governance | Existing investor relations | Disclosure policy | Controls what may be said to investors |
+| Existing investor relations | Governance | The investors' board nominations | Board membership changes sit in Governance, which keeps the register of directors |
 | Product portfolio management | Talent acquisition | Team capacity needs | Hiring follows the product teams' plans |
 | Talent acquisition | Talent retention | New-hire handover | A hire becomes an employee to keep |
 | Organizational well-being | Talent retention (both ways) | Engagement signals | Well-being and retention inform each other |
@@ -157,6 +158,7 @@ Every external interface goes through an anti-corruption layer. Outside models (
 | External legal counsel | Disputes & claims | Instructions on disputes and litigation; advice and representation back | Two-way |
 | External auditors | Governance | The audit engagement Governance arranges; findings reported to the board | Two-way |
 | Board of directors & advisors | Team budget & profit-share allocation | Larger items of the corporation's own capital spending, for approval | Two-way |
+| Registered agent | Governance | Official mail and legal notices served on the corporation; the agent's appointment and contact details | Two-way |
 
 ### Other Durion teams
 
@@ -194,7 +196,7 @@ The Management Team publishes stable services and messages for the other teams. 
 | Business Support Team | Governance | Delegated limits for outside buying, contract signature and team pricing | Out to the team |
 | Business Support Team | Governance | TMLU procedures | Out to the team |
 | Business Support Team | Governance | Contracts above delegated limits, for signature | Into the Management Team |
-| Business Support Team | Governance | On escalation, the steps already taken (never the content of coaching or mediation) | Into the Management Team |
+| Business Support Team | Governance | On escalation, the steps already taken (never the content of coaching) | Into the Management Team |
 | Business Support Team | Product portfolio management | IP assignments for approval | Into the Management Team |
 | Business Support Team | Brand & corporate communications | Marketing methods and training | Into the Management Team |
 | Business Support Team | Strategy | Analytics methods and training | Into the Management Team |
@@ -209,6 +211,7 @@ The Management Team publishes stable services and messages for the other teams. 
 | Business Support Team | Payables | Expense and company-card spend reported against the team's budget | Out to the team |
 | Business Support Team | Project management | Kaizen and gemba walks for sharing process improvements between teams | Two-way |
 | Business Support Team | Employment & separation | A team member's resignation, passed on for the employment side | Into the Management Team |
+| Business Support Team | Consensus decisions & escalation | Coaching through the Management Team's own deadlocks | Two-way |
 | Business Support Team | Disputes & claims | Legal hold requests | Out to the team |
 | Business Support Team | Compliance | Legal hold requests, also on behalf of Tax & statutory filings | Out to the team |
 | Technical Team | Shared services management | Service agreements for research, tools and methods (the Technical Team runs nothing in production) | Two-way |

@@ -98,7 +98,7 @@ ontology proposals", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   MB -> BST [label="people-practice training", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
   MB -> BST [label="screened candidates", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   RT -> BST [label="coaching", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
-  CD -> BST [label="mediation", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
+  CD -> BST [label="conflict coaching", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   RT -> BST [label="TMLU negotiation & reviews", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   PU -> BST [label="sourcing & vendor advice", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
   PD -> BST [label="security policies", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];

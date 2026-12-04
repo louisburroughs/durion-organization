@@ -93,13 +93,13 @@
 <!-- CM -->
 <g id="node4" class="node">
 <title>CM</title>
-<path fill="#f4f8fe" stroke="#2b4c78" stroke-width="2" d="M1425,-201C1425,-201 1134,-201 1134,-201 1128,-201 1122,-195 1122,-189 1122,-189 1122,-159 1122,-159 1122,-153 1128,-147 1134,-147 1134,-147 1425,-147 1425,-147 1431,-147 1437,-153 1437,-159 1437,-159 1437,-189 1437,-189 1437,-195 1431,-201 1425,-201"/>
-<text text-anchor="middle" x="1279.5" y="-167.8" font-family="Helvetica,sans-Serif" font-size="24.00" fill="#1c2e48">Coaching &amp; Mediation</text>
+<path fill="#f4f8fe" stroke="#2b4c78" stroke-width="2" d="M1405.5,-201C1405.5,-201 1153.5,-201 1153.5,-201 1147.5,-201 1141.5,-195 1141.5,-189 1141.5,-189 1141.5,-159 1141.5,-159 1141.5,-153 1147.5,-147 1153.5,-147 1153.5,-147 1405.5,-147 1405.5,-147 1411.5,-147 1417.5,-153 1417.5,-159 1417.5,-159 1417.5,-189 1417.5,-189 1417.5,-195 1411.5,-201 1405.5,-201"/>
+<text text-anchor="middle" x="1279.5" y="-167.8" font-family="Helvetica,sans-Serif" font-size="24.00" fill="#1c2e48">Coaching &amp; Advice</text>
 </g>
 <!-- CM&#45;&gt;PTM -->
 <g id="edge8" class="edge">
 <title>CM&#45;&gt;PTM</title>
-<path fill="none" stroke="#a06a1a" stroke-width="2.4" d="M1437.24,-169.42C1549.98,-171.77 1703.16,-186.77 1826,-242 1909.99,-279.77 1985.82,-358.02 2027.59,-406.75"/>
+<path fill="none" stroke="#a06a1a" stroke-width="2.4" d="M1417.61,-169.13C1531.69,-170.13 1695.87,-183.49 1826,-242 1909.99,-279.77 1985.82,-358.02 2027.59,-406.75"/>
 <polygon fill="#a06a1a" stroke="#a06a1a" stroke-width="2.4" points="2025.28,-408.9 2033.51,-413.72 2030.09,-404.82 2025.28,-408.9"/>
 <text text-anchor="middle" x="1671" y="-264" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#a06a1a">confidentiality wall: process support only</text>
 <text text-anchor="middle" x="1671" y="-247" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#a06a1a">teams keep their own TMLUs</text>
@@ -113,9 +113,9 @@
 <!-- PN&#45;&gt;CM -->
 <g id="edge7" class="edge">
 <title>PN&#45;&gt;CM</title>
-<path fill="none" stroke="#2b4c78" stroke-width="2.4" d="M720.74,-136.95C835.57,-144.58 993.97,-155.1 1112.64,-162.98"/>
+<path fill="none" stroke="#2b4c78" stroke-width="2.4" d="M720.87,-136.96C842.11,-145.01 1011.86,-156.29 1132.15,-164.28"/>
 <polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.4" points="720.81,-133.8 711.63,-136.34 720.4,-140.08 720.81,-133.8"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.4" points="1112.64,-166.14 1121.83,-163.59 1113.06,-159.85 1112.64,-166.14"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.4" points="1132.26,-167.44 1141.45,-164.9 1132.68,-161.16 1132.26,-167.44"/>
 <text text-anchor="middle" x="948" y="-180" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">partnership:</text>
 <text text-anchor="middle" x="948" y="-163" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">people&#45;practice coaching</text>
 </g>
