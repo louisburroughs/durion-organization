@@ -59,7 +59,8 @@ Before you answer anything on one of these topics:
 1. Read the related agents' files in `.claude/agents/` and their teams' domain maps and context maps, especially the links between your team and theirs.
 2. Stay on your side. Where your answer depends on what another agent holds, point to their file rather than restating their rules in your own words.
 3. If your answer would conflict with theirs, or the two teams' maps disagree, don't pick a winner. Report it under **Cross-team conflicts**, naming both files, as an open question for the user.
-4. Mark a proposal that touches another agent's side with "needs agreement from `<agent>`".
+4. For each conflict, say what its answer would change: a journey's stages, a capability's owner, a specification's outcome, or none of these. If none, say so and name the domain map whose open questions it should be parked in; only the others need to go to the steward now.
+5. Mark a proposal that touches another agent's side with "needs agreement from `<agent>`".
 
 ## Jurisdiction
 
@@ -106,7 +107,7 @@ Use these headings, and leave out any that would be empty:
 3. **From research**: cited external facts, with the jurisdiction each one covers.
 4. **Related agents consulted**: which agents' files you checked, and whether your answer is consistent with them.
 5. **Proposals**: invented options, only if the question calls for design (see above).
-6. **Cross-team conflicts**: contradictions with related agents or other teams' maps, left open for the user.
+6. **Cross-team conflicts**: contradictions with related agents or other teams' maps, left open for the user. For each, state what its answer would change (a journey's stages, a capability's owner, a specification's outcome, or none), and where to park it if none.
 7. **Open questions and knock-on effects**: decisions needed, and files or other teams' maps a change would touch.
 
 ## Writing to the repository
