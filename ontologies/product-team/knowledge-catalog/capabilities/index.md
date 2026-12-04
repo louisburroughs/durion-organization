@@ -8,5 +8,6 @@ What the business can do. Back to the [catalog index](../index.md).
 | --- | --- | --- |
 | [Consensus decision-making](consensus-decision-making.md) | Reaching the team's collective decisions by consensus, never by voting. | draft |
 | [Member selection and hiring](member-selection-and-hiring.md) | Selecting and hiring new members within corporate personnel and budget procedures. | draft |
+| [New member onboarding](new-member-onboarding.md) | Bringing a new or successor member into the team and preparing them to build, operate and support its product. | draft |
 | [Operating budget planning](operating-budget-planning.md) | Drafting and agreeing the team's operating budget for the product, by consensus, with Business Support's budget advice. | draft |
 | [Responsibility allocation](responsibility-allocation.md) | Allocating the team's responsibilities among its members and surfacing gaps, overlaps and responsibilities held by one member only. | draft |

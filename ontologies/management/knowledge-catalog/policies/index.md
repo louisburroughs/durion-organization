@@ -9,3 +9,4 @@ Rules Durion has chosen. Back to the [catalog index](../index.md).
 | [Hire approval on published conditions only](hire-approval-on-published-conditions.md) | The Management Team approves each hire a team has selected before the person is employed. | draft |
 | [Hiring within corporate procedures](hiring-within-corporate-procedures.md) | Every team selects and hires its own members **within corporate personnel and budget procedures**. | draft |
 | [Published roles and base pay](published-roles-and-base-pay.md) | The Management Team determines the roles and their base pay and publishes them on the company intranet. | draft |
+| [Workplace technology stays within Business Support's security and access policies](workplace-technology-within-security-and-access-policies.md) | The corporation's workplace technology is run within Business Support's security and access policies, and what it needs is bought through Procurement. | draft |

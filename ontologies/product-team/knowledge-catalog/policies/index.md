@@ -6,4 +6,5 @@ Rules Durion has chosen. Back to the [catalog index](../index.md).
 
 | Entry | Description | Status |
 | --- | --- | --- |
+| [The team keeps its own TMLU records](team-keeps-its-own-tmlu-records.md) | Each member's Team Member Letter of Understanding (TMLU) is a record of the member's own team. | draft |
 | [The team selects its own members](team-selects-its-own-members.md) | Selecting and hiring a Product Team's members is delegated to that team, within corporate personnel and budget procedures. | draft |

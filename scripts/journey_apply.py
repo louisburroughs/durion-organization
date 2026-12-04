@@ -75,6 +75,16 @@ def add_errors(notes, journey_label):
         added = 0
         for e in sorted(rows, key=lambda e: e["code"]):
             if f"| `{e['code']}` |" in text:
+                # a code that exists: add any contract that now raises it too
+                lines = text.split("\n")
+                for i, line in enumerate(lines):
+                    if line.startswith(f"| `{e['code']}` |"):
+                        c = line.split(" | ")
+                        more = [x for x in (e.get("raised_by") or []) if f"`{x}`" not in c[2]]
+                        if more and len(c) >= 7:
+                            c[2] += ", " + ", ".join(f"`{x}`" for x in more)
+                            lines[i] = " | ".join(c)
+                text = "\n".join(lines)
                 continue
             by = e.get("raised_by") or []
             by = ", ".join(f"`{b}`" for b in (by if isinstance(by, list) else [by]))
