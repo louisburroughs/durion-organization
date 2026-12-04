@@ -49,6 +49,8 @@ The selected person has accepted the offer, and intake has been told so; or the 
 
 ## Proposed order
 
+**To be decided.** The steward left the order open on 4 December 2026: it does not change much in the journey. `mgmt:journey/new-hire-employment` lists the offer as stage 2 without fixing whether it comes before or after the checks and approval. What follows is the proposal and its alternative, kept for when the order is decided.
+
 **Proposal.** The decision leaves open where the offer falls. Proposed order for `mgmt:journey/new-hire-employment` (nine stages; today the journey has eight and no offer stage):
 
 1. Receipt of the selected hire from the team.

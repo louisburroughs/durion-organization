@@ -85,7 +85,6 @@ Codes marked *new* are proposed and not yet in [`errors.md`](errors.md).
 | --- | --- | --- | --- |
 | Offer of employment | requires | Role and pay frameworks (`mgmt:capability/role-and-pay-frameworks`) | The offer carries the published role and rate (decision) |
 | Offer of employment | requires | Conditions of employment publication (`mgmt:capability/conditions-of-employment-publication`) | The offer carries the published conditions (decision) |
-| Offer of employment | precedes | Pre-employment background check (`mgmt:capability/pre-employment-background-check`) | *Proposed order* only: the check starts after the offer is accepted |
 | Offer of employment | precedes | Employment agreements (`mgmt:capability/employment-agreements`) | The offer is made before the agreement in either order considered; the agreement still requires the approval |
 
 New-hire intake `triggers` this capability (receipt of the selected hire starts the offer); that edge is in the intake contract. Employment eligibility verification `requires` this capability (it starts only after the offer is accepted, by decision); that edge is in its contract.
@@ -100,7 +99,7 @@ New-hire intake `triggers` this capability (receipt of the selected hire starts 
 
 ## Open questions
 
-1. Where the offer falls in the order of checks, approval and agreement is not decided (entry, "Proposed order" and open question 1). Guarantee 6 and the `precedes` edge to the background check hold only in the proposed order.
+1. Where the offer falls in the order of checks, approval and agreement is to be decided: the steward left it open on 4 December 2026 (entry, "Proposed order" and open question 1), so no edge to the background check is reported or held in the graph. Guarantee 6 and the `precedes` edge to the background check hold only in the proposed order.
 2. Whether an accepted conditional offer is, in law, an agreement that would have to be undone when a condition is not met (entry, open question 2). Depends on the US state or Canadian province; not in the RAG. A point for the steward.
 3. Which role may make an offer that binds the corporation is a role question (Management domain map, open question 7; Governance keeps the list of who may bind the corporation).
 4. What the offer states beyond the published role, base pay and conditions, and how long it stays open (entry, open question 5).
