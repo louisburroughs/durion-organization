@@ -10,6 +10,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - mgmt:rag/organizational-operating-model
+  - bss:rag/research-note-selection-and-applicant-records
 ---
 
 # Hiring procedures
@@ -65,6 +66,14 @@ Current hiring procedures are published and available to every team, and reflect
 
 [`../specifications/hiring-procedures.feature`](../specifications/hiring-procedures.feature)
 
+## Evidence
+
+Outside evidence gathered on 4 December 2026 (how-to step 17), at US federal and Canadian federal level only. Evidence is not policy: nothing below is a rule for Durion until a catalog entry states it.
+
+- [`bss:rag/research-note-selection-and-applicant-records`](../../../business-support/rag/sources/research-notes/selection-and-applicant-records.md): research note on selection of candidates and applicant records, with its sources listed in the Business Support RAG manifest.
+
+Still missing: the US states and Canadian provinces involved, so no state, provincial or local rule is covered.
+
 ## Open questions
 
 1. The content of the hiring procedures is not defined (operating model, "To define"; Product Team domain map, open question 3). No scenario states what a procedure requires.
@@ -74,4 +83,4 @@ Current hiring procedures are published and available to every team, and reflect
 5. No capability collects the teams' feedback on the procedures (gap in `mgmt:journey/hiring-procedure-maintenance`, stage 1).
 6. No agreed message tells Business Support's People Enablement when the procedures change (gap in the Business Support journey map).
 7. Whether the same procedures cover a transfer from the Technical Team or a member exchange, or only an outside hire.
-8. Outside evidence is missing for the employment rules the procedures must carry (US federal and state first, then Canada): see the phase 5 notes.
+8. Outside evidence was missing; part is now gathered (see Evidence). Original note: outside evidence is missing for the employment rules the procedures must carry (US federal and state first, then Canada): see the phase 5 notes.

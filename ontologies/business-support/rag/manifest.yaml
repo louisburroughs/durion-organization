@@ -2,11 +2,200 @@
 # Fields:
 #   id        stable id, "bss:rag/<slug>"
 #   title     document title
-#   kind      manual | standard | regulation | certification-guide | interview | observation | practitioner-note | other
+#   kind      manual | standard | regulation | certification-guide | interview | observation | practitioner-note | research-note | other
 #   path      file under sources/ (omit if only linked)
 #   url       original location (optional)
 #   area      responsibility slug, e.g. finance-accounting-and-operations
 #   owner     person or role responsible for keeping it current
 #   licence   how we may store and use it
 #   reviewed  date last checked, YYYY-MM-DD
-sources: []
+sources:
+  - id: bss:rag/research-note-selection-and-applicant-records
+    title: "Research note: selection of candidates and applicant records (US federal, Canada federal)"
+    kind: research-note
+    path: sources/research-notes/selection-and-applicant-records.md
+    area: people-enablement
+    owner: TBD
+    licence: "Internal Durion research note; paraphrases public sources, which are linked and not stored"
+    reviewed: 2026-12-04
+    notes: "Evidence gathered for the journey Hiring a team member (how-to step 17). Paraphrase of fetched pages, read through a fetch summary; verify wording against the source before relying on it. Not policy."
+  - id: bss:rag/usc-42-2000e-2
+    title: "42 U.S.C. § 2000e-2, Unlawful employment practices (Cornell LII (US Code))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/uscode/text/42/2000e-2"
+    area: people-enablement
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note bss:rag/research-note-selection-and-applicant-records."
+  - id: bss:rag/usc-42-2000e-7
+    title: "42 U.S.C. § 2000e-7, Effect on State laws (Cornell LII)"
+    kind: regulation
+    url: "https://www.law.cornell.edu/uscode/text/42/2000e-7"
+    area: people-enablement
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note bss:rag/research-note-selection-and-applicant-records."
+  - id: bss:rag/usc-42-12112
+    title: "42 U.S.C. § 12112, Discrimination (ADA Title I) (Cornell LII)"
+    kind: regulation
+    url: "https://www.law.cornell.edu/uscode/text/42/12112"
+    area: people-enablement
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note bss:rag/research-note-selection-and-applicant-records."
+  - id: bss:rag/usc-42-2000ff-1
+    title: "42 U.S.C. § 2000ff-1, Employer practices (GINA) (Cornell LII)"
+    kind: regulation
+    url: "https://www.law.cornell.edu/uscode/text/42/2000ff-1"
+    area: people-enablement
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note bss:rag/research-note-selection-and-applicant-records."
+  - id: bss:rag/usc-29-623
+    title: "29 U.S.C. § 623, Prohibition of age discrimination (Cornell LII)"
+    kind: regulation
+    url: "https://www.law.cornell.edu/uscode/text/29/623"
+    area: people-enablement
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note bss:rag/research-note-selection-and-applicant-records."
+  - id: bss:rag/usc-29-631
+    title: "29 U.S.C. § 631, Age limits (Cornell LII)"
+    kind: regulation
+    url: "https://www.law.cornell.edu/uscode/text/29/631"
+    area: people-enablement
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note bss:rag/research-note-selection-and-applicant-records."
+  - id: bss:rag/cfr-29-1602-12
+    title: "29 CFR § 1602.12, Records to be made or kept (Cornell LII)"
+    kind: regulation
+    url: "https://www.law.cornell.edu/cfr/text/29/1602.12"
+    area: people-enablement
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note bss:rag/research-note-selection-and-applicant-records."
+  - id: bss:rag/cfr-29-1627-3
+    title: "29 CFR § 1627.3, Records to be kept by employers (ADEA) (Cornell LII)"
+    kind: regulation
+    url: "https://www.law.cornell.edu/cfr/text/29/1627.3"
+    area: people-enablement
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note bss:rag/research-note-selection-and-applicant-records."
+  - id: bss:rag/cfr-29-1607-4
+    title: "29 CFR § 1607.4, Information on impact (Uniform Guidelines) (Cornell LII)"
+    kind: regulation
+    url: "https://www.law.cornell.edu/cfr/text/29/1607.4"
+    area: people-enablement
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note bss:rag/research-note-selection-and-applicant-records."
+  - id: bss:rag/eeoc-prohibited-practices
+    title: "Prohibited Employment Policies/Practices (EEOC)"
+    kind: other
+    url: "https://www.eeoc.gov/prohibited-employment-policiespractices"
+    area: people-enablement
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note bss:rag/research-note-selection-and-applicant-records."
+  - id: bss:rag/eeoc-recordkeeping
+    title: "Recordkeeping Requirements (EEOC)"
+    kind: other
+    url: "https://www.eeoc.gov/employers/recordkeeping-requirements"
+    area: people-enablement
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note bss:rag/research-note-selection-and-applicant-records."
+  - id: bss:rag/eeoc-tests-selection
+    title: "Employment Tests and Selection Procedures (2007) (EEOC)"
+    kind: other
+    url: "https://www.eeoc.gov/laws/guidance/employment-tests-and-selection-procedures"
+    area: people-enablement
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note bss:rag/research-note-selection-and-applicant-records."
+  - id: bss:rag/eeoc-cm-631
+    title: "CM-631: Employment Agencies (1990) (EEOC)"
+    kind: manual
+    url: "https://www.eeoc.gov/laws/guidance/cm-631-employment-agencies"
+    area: people-enablement
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note bss:rag/research-note-selection-and-applicant-records."
+  - id: bss:rag/eeoc-contingent-workers
+    title: "Enforcement Guidance: Application of EEO Laws to Contingent Workers (1997) (EEOC)"
+    kind: other
+    url: "https://www.eeoc.gov/laws/guidance/enforcement-guidance-application-eeo-laws-contingent-workers-placed-temporary"
+    area: people-enablement
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note bss:rag/research-note-selection-and-applicant-records."
+  - id: bss:rag/eeoc-small-business-facts
+    title: "Get the Facts Series: Small Business Information (EEOC)"
+    kind: other
+    url: "https://www.eeoc.gov/publications/get-facts-series-small-business-information"
+    area: people-enablement
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note bss:rag/research-note-selection-and-applicant-records."
+  - id: bss:rag/eeoc-who-is-protected
+    title: "3. Who is protected from employment discrimination? (EEOC)"
+    kind: other
+    url: "https://www.eeoc.gov/employers/small-business/3-who-protected-employment-discrimination"
+    area: people-enablement
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note bss:rag/research-note-selection-and-applicant-records."
+  - id: bss:rag/eeoc-arrest-conviction
+    title: "Pre-Employment Inquiries and Arrest & Conviction (EEOC)"
+    kind: other
+    url: "https://www.eeoc.gov/pre-employment-inquiries-and-arrest-conviction"
+    area: people-enablement
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note bss:rag/research-note-selection-and-applicant-records."
+  - id: bss:rag/canada-rights-workplace
+    title: "Rights in the workplace (Government of Canada (Canadian Heritage))"
+    kind: other
+    url: "https://www.canada.ca/en/canadian-heritage/services/rights-workplace.html"
+    area: people-enablement
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note bss:rag/research-note-selection-and-applicant-records."
+  - id: bss:rag/opc-pipeda-employee-records
+    title: "Application of PIPEDA to Employee Records (Office of the Privacy Commissioner of Canada)"
+    kind: other
+    url: "https://www.priv.gc.ca/en/privacy-topics/employers-and-employees/02_05_d_18/"
+    area: people-enablement
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note bss:rag/research-note-selection-and-applicant-records."
+  - id: bss:rag/opc-retention-disposal
+    title: "Personal Information Retention and Disposal: Principles and Best Practices (Office of the Privacy Commissioner of Canada)"
+    kind: other
+    url: "https://www.priv.gc.ca/en/privacy-topics/business-privacy/safeguards-and-breaches/safeguarding-personal-information/gd_rd_201406/"
+    area: people-enablement
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note bss:rag/research-note-selection-and-applicant-records."

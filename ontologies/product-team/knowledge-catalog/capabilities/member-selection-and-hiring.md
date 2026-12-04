@@ -11,6 +11,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/domain-models/domain-map.md
   - ontologies/business-support/domain-models/domain-map.md
+  - bss:rag/research-note-selection-and-applicant-records
 ---
 
 # Member selection and hiring
@@ -72,6 +73,14 @@ The journey's outcome, "the selected person is employed by Durion and is a membe
 ## Specification
 
 [`../specifications/member-selection-and-hiring.feature`](../specifications/member-selection-and-hiring.feature)
+
+## Evidence
+
+Outside evidence gathered on 4 December 2026 (how-to step 17), at US federal and Canadian federal level only. Evidence is not policy: nothing below is a rule for Durion until a catalog entry states it.
+
+- [`bss:rag/research-note-selection-and-applicant-records`](../../../business-support/rag/sources/research-notes/selection-and-applicant-records.md): research note on selection of candidates and applicant records, with its sources listed in the Business Support RAG manifest.
+
+Still missing: the US states and Canadian provinces involved, so no state, provincial or local rule is covered.
 
 ## Open questions
 

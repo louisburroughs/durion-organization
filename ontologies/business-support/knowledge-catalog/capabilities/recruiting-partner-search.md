@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/recruiting-partner-search]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, mgmt:rag/organizational-operating-model]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, mgmt:rag/organizational-operating-model, bss:rag/research-note-selection-and-applicant-records]
 ---
 
 # Recruiting partner search
@@ -62,6 +62,14 @@ No rule entry of People Enablement's own. This capability depends on rules that 
 ## Specification
 
 [`../specifications/recruiting-partner-search.feature`](../specifications/recruiting-partner-search.feature)
+
+## Evidence
+
+Outside evidence gathered on 4 December 2026 (how-to step 17), at US federal and Canadian federal level only. Evidence is not policy: nothing below is a rule for Durion until a catalog entry states it.
+
+- [`bss:rag/research-note-selection-and-applicant-records`](../../../business-support/rag/sources/research-notes/selection-and-applicant-records.md): research note on selection of candidates and applicant records, with its sources listed in the Business Support RAG manifest.
+
+Still missing: the US states and Canadian provinces involved, so no state, provincial or local rule is covered.
 
 ## Open questions
 

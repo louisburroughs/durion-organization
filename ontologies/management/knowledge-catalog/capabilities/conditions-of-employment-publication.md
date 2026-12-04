@@ -9,6 +9,8 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/journey-map.md
+  - mgmt:rag/research-note-employment-eligibility
+  - mgmt:rag/research-note-background-checks
 ---
 
 # Conditions of employment publication
@@ -69,6 +71,15 @@ Proposed:
 ## Specification
 
 [`../specifications/conditions-of-employment-publication.feature`](../specifications/conditions-of-employment-publication.feature)
+
+## Evidence
+
+Outside evidence gathered on 4 December 2026 (how-to step 17), at US federal and Canadian federal level only. Evidence is not policy: nothing below is a rule for Durion until a catalog entry states it.
+
+- [`mgmt:rag/research-note-employment-eligibility`](../../../management/rag/sources/research-notes/employment-eligibility.md): research note on employment eligibility verification, with its sources listed in the Management RAG manifest.
+- [`mgmt:rag/research-note-background-checks`](../../../management/rag/sources/research-notes/background-checks.md): research note on background checks on a person to be hired, with its sources listed in the Management RAG manifest.
+
+Still missing: the US states and Canadian provinces involved, so no state, provincial or local rule is covered.
 
 ## Open questions
 

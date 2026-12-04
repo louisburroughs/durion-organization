@@ -2,7 +2,7 @@
 # Fields:
 #   id        stable id, "mgmt:rag/<slug>"
 #   title     document title
-#   kind      manual | standard | regulation | certification-guide | interview | observation | practitioner-note | other
+#   kind      manual | standard | regulation | certification-guide | interview | observation | practitioner-note | research-note | other
 #   path      file under sources/ (omit if only linked)
 #   url       original location (optional)
 #   area      responsibility slug, e.g. strategy-and-governance
@@ -27,3 +27,318 @@ sources:
       Figure 1, corrects the page header to Durion Support Services, and gives the Technical
       Team and corporate governance their own pages (16 pages). Rev 7 replaced "Pod" with
       "Team" and PMLU with TMLU. The .md file is a text copy for retrieval.
+  - id: mgmt:rag/research-note-employment-eligibility
+    title: "Research note: employment eligibility verification (US federal, Canada federal)"
+    kind: research-note
+    path: sources/research-notes/employment-eligibility.md
+    area: human-resources
+    owner: TBD
+    licence: "Internal Durion research note; paraphrases public sources, which are linked and not stored"
+    reviewed: 2026-12-04
+    notes: "Evidence gathered for the journey Hiring a team member (how-to step 17). Paraphrase of fetched pages, read through a fetch summary; verify wording against the source before relying on it. Not policy."
+  - id: mgmt:rag/usc-8-1324a
+    title: "8 U.S.C. § 1324a, Unlawful employment of aliens (Cornell LII (US Code))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/uscode/text/8/1324a"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employment-eligibility."
+  - id: mgmt:rag/usc-8-1324b
+    title: "8 U.S.C. § 1324b, Unfair immigration-related employment practices (Cornell LII)"
+    kind: regulation
+    url: "https://www.law.cornell.edu/uscode/text/8/1324b"
+    area: human-resources
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employment-eligibility."
+  - id: mgmt:rag/cfr-8-274a-1
+    title: "8 CFR § 274a.1, Definitions (Cornell LII (CFR))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/cfr/text/8/274a.1"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employment-eligibility."
+  - id: mgmt:rag/cfr-8-274a-2
+    title: "8 CFR § 274a.2, Verification of identity and employment authorization (Cornell LII)"
+    kind: regulation
+    url: "https://www.law.cornell.edu/cfr/text/8/274a.2"
+    area: human-resources
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employment-eligibility."
+  - id: mgmt:rag/cfr-8-274a-10
+    title: "8 CFR § 274a.10, Penalties (Cornell LII)"
+    kind: regulation
+    url: "https://www.law.cornell.edu/cfr/text/8/274a.10"
+    area: human-resources
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employment-eligibility."
+  - id: mgmt:rag/uscis-i-9
+    title: "I-9, Employment Eligibility Verification (form page) (USCIS)"
+    kind: other
+    url: "https://www.uscis.gov/i-9"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employment-eligibility."
+  - id: mgmt:rag/uscis-m274-2-0
+    title: "M-274 2.0 Who Must Complete Form I-9 (USCIS)"
+    kind: manual
+    url: "https://www.uscis.gov/i-9-central/form-i-9-resources/handbook-for-employers-m-274/20-who-must-complete-form-i-9"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employment-eligibility."
+  - id: mgmt:rag/uscis-m274-1-2
+    title: "M-274 1.2 E-Verify: The Web-Based Verification Companion to Form I-9 (USCIS)"
+    kind: manual
+    url: "https://www.uscis.gov/i-9-central/form-i-9-resources/handbook-for-employers-m-274/10-why-employers-must-verify-employment-authorization-and-identity-of-new-employees/12-e-verify-the-web-based-verification-companion-to-form-i-9"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employment-eligibility."
+  - id: mgmt:rag/uscis-m274-retaining
+    title: "M-274 Retaining Form I-9 (USCIS)"
+    kind: manual
+    url: "https://www.uscis.gov/i-9-central/form-i-9-resources/handbook-for-employers-m-274/90-retaining-form-i-9"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employment-eligibility."
+  - id: mgmt:rag/uscis-m274-11-2
+    title: "M-274 11.2 Types of Employment Discrimination Prohibited Under the INA (USCIS)"
+    kind: manual
+    url: "https://www.uscis.gov/i-9-central/form-i-9-resources/handbook-for-employers-m-274/110-unlawful-discrimination-and-penalties-for-prohibited-practices/112-types-of-employment-discrimination-prohibited-under-the-ina"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employment-eligibility."
+  - id: mgmt:rag/uscis-m274-11-4
+    title: "M-274 11.4 Avoiding Discrimination in Recruiting, Hiring and the Form I-9 Process (USCIS)"
+    kind: manual
+    url: "https://www.uscis.gov/i-9-central/form-i-9-resources/handbook-for-employers-m-274/110-unlawful-discrimination-and-penalties-for-prohibited-practices/114-avoiding-discrimination-in-recruiting-hiring-and-the-form-i-9-process"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employment-eligibility."
+  - id: mgmt:rag/uscis-section-1
+    title: "Completing Section 1, Employee Information and Attestation (USCIS)"
+    kind: manual
+    url: "https://www.uscis.gov/i-9-central/complete-correct-form-i-9/completing-section-1-employee-information-and-attestation"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employment-eligibility."
+  - id: mgmt:rag/uscis-section-2
+    title: "Completing Section 2, Employer Review and Attestation (USCIS)"
+    kind: manual
+    url: "https://www.uscis.gov/i-9-central/complete-correct-form-i-9/completing-section-2-employer-review-and-attestation"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employment-eligibility."
+  - id: mgmt:rag/uscis-remote-examination
+    title: "Remote Examination of Documents (Optional Alternative Procedure) (USCIS)"
+    kind: manual
+    url: "https://www.uscis.gov/i-9-central/remote-examination-of-documents"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employment-eligibility."
+  - id: mgmt:rag/eeoc-national-origin
+    title: "National Origin Discrimination (EEOC)"
+    kind: other
+    url: "https://www.eeoc.gov/national-origin-discrimination"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employment-eligibility."
+  - id: mgmt:rag/canada-sin-employers
+    title: "Employer information – Social Insurance Number (SIN) (Employment and Social Development Canada)"
+    kind: manual
+    url: "https://www.canada.ca/en/employment-social-development/programs/ei/ei-list/ei-employers-sin.html"
+    area: human-resources
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employment-eligibility."
+  - id: mgmt:rag/canada-imp-after-hiring
+    title: "Hire a worker without an LMIA: after you hire a temporary worker (IRCC)"
+    kind: manual
+    url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/hire-temporary-foreign/international-mobility-program/after-hiring.html"
+    area: human-resources
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employment-eligibility."
+  - id: mgmt:rag/canada-employer-compliance
+    title: "Employer compliance (Temporary Foreign Worker Program) (ESDC)"
+    kind: manual
+    url: "https://www.canada.ca/en/employment-social-development/services/foreign-workers/employer-compliance.html"
+    area: human-resources
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-employment-eligibility."
+  - id: mgmt:rag/research-note-background-checks
+    title: "Research note: background checks on a person to be hired (US federal, Canada federal)"
+    kind: research-note
+    path: sources/research-notes/background-checks.md
+    area: human-resources
+    owner: TBD
+    licence: "Internal Durion research note; paraphrases public sources, which are linked and not stored"
+    reviewed: 2026-12-04
+    notes: "Evidence gathered for the journey Hiring a team member (how-to step 17). Paraphrase of fetched pages, read through a fetch summary; verify wording against the source before relying on it. Not policy."
+  - id: mgmt:rag/fcra-1681a
+    title: "15 U.S.C. § 1681a Definitions (Cornell LII (US Code))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/uscode/text/15/1681a"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-background-checks."
+  - id: mgmt:rag/fcra-1681b
+    title: "15 U.S.C. § 1681b Permissible purposes of consumer reports (Cornell LII (US Code))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/uscode/text/15/1681b"
+    area: human-resources
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-background-checks."
+  - id: mgmt:rag/fcra-1681d
+    title: "15 U.S.C. § 1681d Disclosure of investigative consumer reports (Cornell LII (US Code))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/uscode/text/15/1681d"
+    area: human-resources
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-background-checks."
+  - id: mgmt:rag/fcra-1681m
+    title: "15 U.S.C. § 1681m Requirements on users of consumer reports (Cornell LII (US Code))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/uscode/text/15/1681m"
+    area: human-resources
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-background-checks."
+  - id: mgmt:rag/fcra-1681t
+    title: "15 U.S.C. § 1681t Relation to State laws (Cornell LII (US Code))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/uscode/text/15/1681t"
+    area: human-resources
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-background-checks."
+  - id: mgmt:rag/ftc-disposal-rule-682
+    title: "16 CFR Part 682 (§§ 682.1, 682.3) Disposal of consumer report information and records (Cornell LII (CFR))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/cfr/text/16/682.3"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-background-checks."
+  - id: mgmt:rag/eeoc-recordkeeping-1602-14
+    title: "29 CFR § 1602.14 Preservation of records made or kept (Cornell LII (CFR))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/cfr/text/29/1602.14"
+    area: human-resources
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-background-checks."
+  - id: mgmt:rag/ftc-using-consumer-reports-employers
+    title: "Using Consumer Reports: What Employers Need to Know (Oct 2016) (Federal Trade Commission)"
+    kind: manual
+    url: "https://www.ftc.gov/business-guidance/resources/using-consumer-reports-what-employers-need-know"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-background-checks."
+  - id: mgmt:rag/eeoc-ftc-background-checks-employers
+    title: "Background Checks: What Employers Need to Know (11 Mar 2014) (EEOC with FTC)"
+    kind: manual
+    url: "https://www.eeoc.gov/laws/guidance/background-checks-what-employers-need-know"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-background-checks."
+  - id: mgmt:rag/eeoc-rescission-arrest-conviction-2026
+    title: "EEOC Votes to Rescind Enforcement Guidance on Arrest and Conviction Records (29 Oct 2026) (EEOC)"
+    kind: other
+    url: "https://www.eeoc.gov/newsroom/eeoc-votes-rescind-enforcement-guidance-arrest-and-conviction-records"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-background-checks."
+  - id: mgmt:rag/eeoc-arrest-conviction-resources
+    title: "Arrest and Conviction Records: Resources for Job Seekers, Workers and Employers (EEOC)"
+    kind: other
+    url: "https://www.eeoc.gov/arrestandconviction"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-background-checks."
+  - id: mgmt:rag/eeoc-financial-information-inquiries
+    title: "Pre-Employment Inquiries and Financial Information (EEOC)"
+    kind: other
+    url: "https://www.eeoc.gov/pre-employment-inquiries-and-financial-information"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-background-checks."
+  - id: mgmt:rag/cfpb-fcra-model-forms
+    title: "FCRA model forms and disclosures (Summary of consumer rights, Appendix K to 12 CFR Part 1022; Notice of user responsibilities, Appendix N) (CFPB)"
+    kind: manual
+    url: "https://www.consumerfinance.gov/compliance/compliance-resources/other-applicable-requirements/fair-credit-reporting-act/model-forms-and-disclosures/"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-background-checks."
+  - id: mgmt:rag/opc-privacy-in-the-workplace
+    title: "Privacy in the Workplace (2025-05-29); PIPEDA requirements in brief (2024-05-01); Privacy and social media in the workplace (2019-08-01) (Office of the Privacy Commissioner of Canada)"
+    kind: manual
+    url: "https://www.priv.gc.ca/en/privacy-topics/employers-and-employees/02_05_d_17/"
+    area: human-resources
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-background-checks."
+  - id: mgmt:rag/canada-human-rights-complaints
+    title: "About human rights complaints (2024-08-08) (Government of Canada (Canadian Heritage))"
+    kind: other
+    url: "https://www.canada.ca/en/canadian-heritage/services/human-rights-complaints/about.html"
+    area: human-resources
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-04
+    notes: "Cited in research note mgmt:rag/research-note-background-checks."

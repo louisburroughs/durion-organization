@@ -10,6 +10,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - mgmt:rag/research-note-background-checks
 ---
 
 # Pre-employment background check
@@ -74,9 +75,17 @@ Proposed:
 
 [`../specifications/pre-employment-background-check.feature`](../specifications/pre-employment-background-check.feature)
 
+## Evidence
+
+Outside evidence gathered on 4 December 2026 (how-to step 17), at US federal and Canadian federal level only. Evidence is not policy: nothing below is a rule for Durion until a catalog entry states it.
+
+- [`mgmt:rag/research-note-background-checks`](../../../management/rag/sources/research-notes/background-checks.md): research note on background checks on a person to be hired, with its sources listed in the Management RAG manifest.
+
+Still missing: the US states and Canadian provinces involved, so no state, provincial or local rule is covered.
+
 ## Open questions
 
-1. Outside evidence is missing: what the law allows and requires for a background check on a person to be employed (what may be checked, the person's part in it, what must happen before a hire is declined on a result), in the US (federal, and the states where people work, which are not listed) and then in Canada. Nothing here states it.
+1. Outside evidence was missing; part is now gathered (see Evidence). Original note: outside evidence is missing: what the law allows and requires for a background check on a person to be employed (what may be checked, the person's part in it, what must happen before a hire is declined on a result), in the US (federal, and the states where people work, which are not listed) and then in Canada. Nothing here states it.
 2. A background check is not yet a published condition: the decision gives it as an example only. What a check covers, and for which roles, belongs to the condition and is not defined here.
 3. Whether an insurer requires a check, and for which roles: insurers connect to Enterprise risk; needs agreement from `mgmt-risk-compliance`.
 4. *Decided (4 December 2026):* a background check sits only here, after selection; Business Support's preliminary screening never includes it (Business Support and Management domain maps, Decisions from review). Whether screening includes a reference check is still open.

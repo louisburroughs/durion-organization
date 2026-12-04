@@ -10,6 +10,8 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - mgmt:rag/organizational-operating-model
+  - mgmt:rag/research-note-employment-eligibility
+  - mgmt:rag/research-note-background-checks
 ---
 
 # New-hire intake
@@ -72,6 +74,15 @@ Settled by a recorded decision:
 
 [`../specifications/new-hire-intake.feature`](../specifications/new-hire-intake.feature)
 
+## Evidence
+
+Outside evidence gathered on 4 December 2026 (how-to step 17), at US federal and Canadian federal level only. Evidence is not policy: nothing below is a rule for Durion until a catalog entry states it.
+
+- [`mgmt:rag/research-note-employment-eligibility`](../../../management/rag/sources/research-notes/employment-eligibility.md): research note on employment eligibility verification, with its sources listed in the Management RAG manifest.
+- [`mgmt:rag/research-note-background-checks`](../../../management/rag/sources/research-notes/background-checks.md): research note on background checks on a person to be hired, with its sources listed in the Management RAG manifest.
+
+Still missing: the US states and Canadian provinces involved, so no state, provincial or local rule is covered.
+
 ## Open questions
 
 1. *Partly decided (4 December 2026):* intake approves each hire against specific published conditions of employment and does not otherwise substitute its judgment for the team's. Still open: the list of conditions, and what intake does when a selected hire does not fit the hiring procedures, the team budget or the published rate (whether those count as conditions).
@@ -82,4 +93,4 @@ Settled by a recorded decision:
 6. The order of intake and the employment agreement: the graph has Employment & separation as "source of the employment agreement" for intake, and Talent acquisition as "source of the selected hire" for the agreement. *Decided (4 December 2026):* in the Management journey, receipt comes first, the checks and approval second and the agreement third; the hiring journey lists them in one stage.
 7. When a person counts as employed and when as a team member (signature, start date, first day) is not recorded, so no state model was written.
 8. A transfer or member exchange is not received by any Human Resources capability explicitly (gap in the Management journey map); whether intake covers it is open.
-9. Outside evidence is missing for the checks and records intake may need (US federal and state first, then Canada): see the phase 5 notes.
+9. Outside evidence was missing; part is now gathered (see Evidence). Original note: outside evidence is missing for the checks and records intake may need (US federal and state first, then Canada): see the phase 5 notes.

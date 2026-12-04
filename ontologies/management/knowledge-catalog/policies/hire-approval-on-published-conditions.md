@@ -9,6 +9,8 @@ rule_kind: application-policy
 sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/product-team/domain-models/domain-map.md
+  - mgmt:rag/research-note-employment-eligibility
+  - mgmt:rag/research-note-background-checks
 ---
 
 # Hire approval on published conditions only
@@ -34,6 +36,15 @@ The decision gives a background check and the right to work in the jurisdiction 
 ## How it fits the design rules
 
 The context-map design rules say interfaces to Product Teams are never routine approval gates, and that the only constraints a team must accept as they are include legal and financial obligations. This approval is limited to published conditions of that kind; it is not a review of the team's choice.
+
+## Evidence
+
+Outside evidence gathered on 4 December 2026 (how-to step 17), at US federal and Canadian federal level only. Evidence is not policy: nothing below is a rule for Durion until a catalog entry states it.
+
+- [`mgmt:rag/research-note-employment-eligibility`](../../../management/rag/sources/research-notes/employment-eligibility.md): research note on employment eligibility verification, with its sources listed in the Management RAG manifest.
+- [`mgmt:rag/research-note-background-checks`](../../../management/rag/sources/research-notes/background-checks.md): research note on background checks on a person to be hired, with its sources listed in the Management RAG manifest.
+
+Still missing: the US states and Canadian provinces involved, so no state, provincial or local rule is covered.
 
 ## Open questions
 

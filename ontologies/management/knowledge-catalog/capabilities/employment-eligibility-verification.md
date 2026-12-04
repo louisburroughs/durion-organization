@@ -9,6 +9,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/journey-map.md
+  - mgmt:rag/research-note-employment-eligibility
 ---
 
 # Employment eligibility verification
@@ -70,9 +71,17 @@ Proposed:
 
 [`../specifications/employment-eligibility-verification.feature`](../specifications/employment-eligibility-verification.feature)
 
+## Evidence
+
+Outside evidence gathered on 4 December 2026 (how-to step 17), at US federal and Canadian federal level only. Evidence is not policy: nothing below is a rule for Durion until a catalog entry states it.
+
+- [`mgmt:rag/research-note-employment-eligibility`](../../../management/rag/sources/research-notes/employment-eligibility.md): research note on employment eligibility verification, with its sources listed in the Management RAG manifest.
+
+Still missing: the US states and Canadian provinces involved, so no state, provincial or local rule is covered.
+
 ## Open questions
 
-1. Outside evidence is missing: what the law requires of the employer, by whom, when and with what record, in the US (federal, and the states where people work, which are not listed) and then in Canada. Nothing here states it. An earlier gap text in the graph named a US form; no source for it is in the RAG.
+1. Outside evidence was missing; part is now gathered (see Evidence). Original note: outside evidence is missing: what the law requires of the employer, by whom, when and with what record, in the US (federal, and the states where people work, which are not listed) and then in Canada. Nothing here states it. An earlier gap text in the graph named a US form; no source for it is in the RAG.
 2. The right to work is not yet a published condition: the decision gives it as an example only.
 3. Where the capability sits: Employment & separation (proposed, with the employee record) or Talent acquisition (beside intake).
 4. Order. *Decided (4 December 2026):* the checks and the approval come before the employment agreement (stage 2 of `mgmt:journey/new-hire-employment`; the agreement is stage 3).
