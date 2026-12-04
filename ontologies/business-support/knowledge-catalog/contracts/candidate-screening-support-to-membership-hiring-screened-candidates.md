@@ -1,0 +1,90 @@
+---
+id: bss:catalog/contract/candidate-screening-support-to-membership-hiring-screened-candidates
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: cross-domain
+context_map_link:
+  from: bss:subdomain/candidate-screening-support
+  to: pt:subdomain/membership-hiring
+  carries: screened candidates
+  maps: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
+graph_nodes: [bss:subdomain/candidate-screening-support, pt:subdomain/membership-hiring]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/preliminary-candidate-screening, bss:catalog/specification/preliminary-candidate-screening, bss:catalog/policy/screening-is-advisory, pt:catalog/capability/member-selection-and-hiring]
+---
+
+# Candidate screening support to Membership & hiring, screened candidates: cross-domain contract
+
+Promises a Product Team that asks for it a preliminary screening of the candidates for its open role, handed back for the team to decide.
+
+## Context-map link realized
+
+- Business Support context map, section 4, Product Teams: "Candidate screening support | screened candidates | Two-way" (`ontologies/business-support/domain-models/context-map.md`).
+- Product Team context map, Business Support Team: "Membership & hiring | screened candidates | Two-way" (`ontologies/product-team/domain-models/context-map.md`).
+
+The two maps word it the same. Neither says what travels in each direction of "Two-way"; this contract reads it as the request in and the result back (*Proposed:* a reading, from the capability entry's "Starts when" and "Ends when").
+
+## Owner
+
+Candidate screening support (Business Support Team, People Enablement) owns the meaning of "screened candidates". Membership & hiring (Product Team) is its customer. (A subdomain says where the responsibility lives; the accountable role is a separate question.)
+
+## Exposed
+
+| What | Kind of fact | Personal data | When it is available |
+| --- | --- | --- | --- |
+| Screened candidates | The result of filtering the candidates for the team's role, direct and partner-sourced | yes; held in Candidate screening support, and by the team once handed back | When the filtering is done, after a request |
+
+## Required
+
+| What | Kind of fact | Personal data | When it is needed |
+| --- | --- | --- | --- |
+| Screening request | That the team has an open role and asks for screening | no | To start; no request, no screening |
+| Screening criteria for the role | What candidates are filtered against | no | Open (capability entry, open question 2) |
+| End of the hiring | That the hiring has ended, so non-hire records fall under the retention schedule | no | *Proposed:* the disposal specification's "a Product Team's hiring has ended" needs it; no source says how it is told |
+
+## Permitted interactions
+
+This is a **service the team requests**. It is never a routine approval gate (context-map design rules; `bss:catalog/policy/screening-is-advisory`, point 3).
+
+| Who (subdomain or role) | May | May not |
+| --- | --- | --- |
+| Membership & hiring (Product Team) | Ask for screening, or not; use the result as it sees fit; make the hiring decision by consensus | Hand the hiring decision to Business Support |
+| Candidate screening support | Filter candidates and hand the result back | Select a candidate or reject one on the team's behalf; make screening a condition of hiring; carry out a background check (decision of 4 December 2026) |
+
+## Shared meaning
+
+| Term | Glossary | Note |
+| --- | --- | --- |
+| Screened candidates | Business Support | |
+| Preliminary screening | Business Support | "It never includes a background check." |
+| Candidate (person) | Product Team | Not a *candidate* capability or role |
+| Selection (of a member) | Product Team | The team's consensus choice; distinct from employment |
+| Candidate shortlist | Business Support | From a recruiting partner the team engaged |
+| Non-hire record | Business Support | The Product Team journey says "unsuccessful candidates"; one term is still to be chosen |
+
+## Error behaviour
+
+| When | Code | What the other side does next |
+| --- | --- | --- |
+| The team has no open role | `bss.not-ready.role-not-open` | Opens the vacancy within corporate hiring procedures, then asks again |
+| The request asks Business Support to select or reject | `bss.declined.selection-stays-with-team` | Decides itself, by consensus |
+| The request asks for a background check | `bss.declined.background-check-not-in-screening` | Nothing: it sits in Human Resources after selection |
+| The request asks for a reference check | `bss.undecided.reference-check-in-screening` | Raises the open question |
+| No criteria are agreed | `bss.undecided.screening-criteria` | Raises the open question |
+| The team challenges a result | `bss.undecided.screening-result-challenge` | Decides as it sees fit; raises the open question |
+
+## Links
+
+- Capability contracts on each side: [`preliminary-candidate-screening.md`](preliminary-candidate-screening.md); [`non-hire-record-disposal.md`](non-hire-record-disposal.md); Product Team side: the contract for `pt:capability/member-selection-and-hiring`, written by the Product Team's agent (entry: [`../../../product-team/knowledge-catalog/capabilities/member-selection-and-hiring.md`](../../../product-team/knowledge-catalog/capabilities/member-selection-and-hiring.md)).
+- Specifications: [`../specifications/preliminary-candidate-screening.feature`](../specifications/preliminary-candidate-screening.feature); [`../../../product-team/knowledge-catalog/specifications/member-selection-and-hiring.feature`](../../../product-team/knowledge-catalog/specifications/member-selection-and-hiring.feature)
+- Rules: [`../policies/screening-is-advisory.md`](../policies/screening-is-advisory.md); [`../../../product-team/knowledge-catalog/policies/team-selects-its-own-members.md`](../../../product-team/knowledge-catalog/policies/team-selects-its-own-members.md)
+- Decisions: Business Support domain map, Scope decisions, "People enablement"; Decisions from review, 4 December 2026 (background check never in screening).
+
+## Open questions
+
+1. What each direction of "Two-way" carries is not stated in either map.
+2. Whether a reference check is part of screening (left open on 4 December 2026).
+3. How Candidate screening support learns that a hiring has ended, and who tells candidates who were not hired the outcome (Product Team entry, open question 7).
+4. Privacy requirements for candidate data crossing this link are not written (Privacy & data protection); runs into the Management domain map, open question 8, second point.
+5. Whether the same contract serves the other teams' own hiring (policy, open question 1).

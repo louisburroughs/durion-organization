@@ -1,0 +1,91 @@
+---
+id: mgmt:catalog/contract/employment-eligibility-verification
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/employment-eligibility-verification
+graph_nodes: [mgmt:capability/employment-eligibility-verification]
+sources:
+  - mgmt:catalog/capability/employment-eligibility-verification
+  - mgmt:catalog/specification/employment-eligibility-verification
+  - mgmt:catalog/policy/hire-approval-on-published-conditions
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - mgmt:rag/research-note-employment-eligibility
+---
+
+# Employment eligibility verification: capability contract
+
+Promises new-hire intake one answer about a selected person, whether the published condition on the right to work in the jurisdiction is met, after the offer is accepted and before or at the start of work. The capability is a proposal (`basis: proposal`), not agreed. It does not approve or decline the hire.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The hire approved on condition | The selected person's identity, and that the hire is approved on condition that eligibility is verified | New-hire intake (Talent acquisition); held in Employment & separation (candidate placement) | yes | always |
+| That the offer is accepted | A fact about the hire. Open: who makes the offer (intake entry, open question 2) | Open | yes | always |
+| The published condition on the right to work | What the verification tests | Conditions of employment publication (Talent acquisition) | no | always |
+| The jurisdiction where the person will work | The place the right to work is tested for. Open: the US states are not listed | Open: the work-location record sits in Employment & separation | yes | always |
+| Evidence of the right to work | Evidence of the right to work in that jurisdiction. Open: what the law requires, and whether a person must examine it (entry, open questions 1 and 5) | The selected person | yes | always |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The outcome of the verification | Whether the published condition is met (met / not met), and nothing else. The verification record stays in the holding subdomain | New-hire intake (Talent acquisition) | yes |
+
+## Preconditions
+
+1. The right to work in the jurisdiction is a published condition of employment (`mgmt:capability/conditions-of-employment-publication`; specification, first two scenarios). It is an example in the decision, not yet a published condition (entry, open question 2).
+2. The hire has been approved on condition that eligibility is verified (`mgmt:capability/new-hire-intake`; "Eligibility is verified after the offer is accepted").
+3. The selected person has accepted the offer (same scenario; decision "When is employment eligibility verified ...?").
+
+## Guarantees
+
+1. Intake is told that the condition is met when the verification finds it met ("A met condition is reported to intake").
+2. Intake is told that the condition is not met when the verification finds it unmet; the decline is intake's, on that condition ("An unmet condition is reported to intake, which declines on that condition").
+3. The result says only whether the published condition is met, and the choice of person remains the team's ("The verification does not weigh the team's choice of person").
+4. When eligibility is verified before or at the start of work, the condition on the approval is met ("Eligibility is verified after the offer is accepted").
+5. Verification records are never recorded in this repository (entry, "Rules it depends on").
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| No published condition calls for the verification | `mgmt.not-ready.no-published-condition` | No verification is started and the hire is not tested on it | Intake proceeds on the conditions that are published |
+| The offer is not accepted yet | `mgmt.not-ready.offer-not-accepted` | No verification is started | Waits for the acceptance |
+| The verification finds the condition not met | `mgmt.declined.published-condition-not-met` (raised by intake on this outcome) | Intake has been told "not met". Open: what happens to an agreement already signed | See `mgmt.undecided.eligibility-unverified-after-agreement` |
+| The verification cannot be completed before or at the start of work | `mgmt.undecided.eligibility-unverified-after-agreement` | The condition on the approval is not met. Open: what happens to the agreement and the hire (Management journey, stage 4 gap) | Stops and raises the open question |
+
+## Rules enforced
+
+- `mgmt:catalog/policy/hire-approval-on-published-conditions` (points 2, 3 and 5): preconditions 1 to 3, guarantees 2 to 4.
+- "Hiring must be lawful" (Management context map, Compliance to Talent acquisition; no catalog entry): the condition this capability tests.
+- "Personal data stays inside this domain" (Management domain map; no catalog entry): the shape of the output and guarantee 5.
+
+## Related capabilities
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Employment eligibility verification | requires | New-hire intake (`mgmt:capability/new-hire-intake`) | It tests the condition attached to an approval given at intake |
+| Employment eligibility verification | requires | Conditions of employment publication (`mgmt:capability/conditions-of-employment-publication`) | It starts only where a published condition calls for it |
+| Employment eligibility verification | parallel_with | Pre-employment background check (`mgmt:capability/pre-employment-background-check`) | Neither uses the other's outcome; each reports only to intake |
+
+Employment agreements `precedes` this capability; that edge is in the agreements contract.
+
+## Links
+
+- Capability entry: [`../capabilities/employment-eligibility-verification.md`](../capabilities/employment-eligibility-verification.md)
+- Specification: [`../specifications/employment-eligibility-verification.feature`](../specifications/employment-eligibility-verification.feature)
+- Rules: [`../policies/hire-approval-on-published-conditions.md`](../policies/hire-approval-on-published-conditions.md)
+- Decisions: Management domain map, Decisions from review (4 December 2026), "When is employment eligibility verified, given that the other checks come before the employment agreement?"
+- Cross-domain contracts it relies on: none (Talent acquisition and Employment & separation are in one domain).
+
+## Open questions
+
+1. What follows when eligibility is not verified after the agreement is signed is a recorded gap (Management journey, stage 4); this contract cannot state a guarantee for it.
+2. What the law requires of the employer is evidenced at US federal and Canadian federal level only (`mgmt:rag/research-note-employment-eligibility`; evidence, not legal advice). The US states where people work are not listed. Work outside the US and Canada would need its own rule.
+3. Runs into parked points (Management domain map, open question 8): where verification records are kept and which retention and privacy rules cover them (second item); whether the capability sits in Employment & separation or Talent acquisition (fourth item); whether a transfer or member exchange needs it (fifth item).
+4. What Compliance tracks and reports about verifications, never as individual data (entry, open question 7).

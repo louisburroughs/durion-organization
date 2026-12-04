@@ -61,8 +61,6 @@ Promises a team that what the people-practice training and materials say about r
 | --- | --- | --- | --- |
 | `bss:capability/role-and-pay-framework-alignment` | requires | `mgmt:capability/role-and-pay-frameworks` | There is nothing to align to until the frameworks are published (specification, first scenario) |
 | `bss:capability/role-and-pay-framework-alignment` | precedes | `bss:capability/hiring-and-interviewing-training` | Stage 3 comes before stage 5; the training entry says alignment corrects the materials where they differ |
-| `bss:capability/role-and-pay-framework-alignment` | parallel_with | `mgmt:capability/hiring-procedures` | Both are used at stage 3; no source shows either needing the other's output |
-
 ## Links
 
 - Capability entry: [`../capabilities/role-and-pay-framework-alignment.md`](../capabilities/role-and-pay-framework-alignment.md)
