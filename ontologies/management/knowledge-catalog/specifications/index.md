@@ -6,11 +6,19 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 
 | Entry | Description | Status |
 | --- | --- | --- |
+| [Benefits administration](benefits-administration.feature) | 3 scenarios. | draft |
 | [Conditions of employment publication](conditions-of-employment-publication.feature) | 3 scenarios. | draft |
+| [Device provisioning and lifecycle](device-provisioning-and-lifecycle.feature) | 3 scenarios. | draft |
+| [Employee record keeping](employee-record-keeping.feature) | 3 scenarios. | draft |
 | [Employment agreements](employment-agreements.feature) | 6 scenarios. | draft |
 | [Employment eligibility verification](employment-eligibility-verification.feature) | 4 scenarios. | draft |
 | [Hiring procedures](hiring-procedures.feature) | 4 scenarios. | draft |
+| [Joiner and leaver setup](joiner-and-leaver-setup.feature) | 3 scenarios. | draft |
 | [New-hire intake](new-hire-intake.feature) | 8 scenarios. | draft |
+| [New member onboarding](new-member-onboarding.feature) | 4 scenarios. | draft |
 | [Offer of employment](offer-of-employment.feature) | 7 scenarios. | draft |
+| [Payroll processing](payroll-processing.feature) | 3 scenarios. | draft |
+| [Payroll tax withholding](payroll-tax-withholding.feature) | 3 scenarios. | draft |
 | [Pre-employment background check](pre-employment-background-check.feature) | 3 scenarios. | draft |
 | [Role and pay frameworks](role-and-pay-frameworks.feature) | 5 scenarios. | draft |
+| [Team hiring within procedures](team-hiring-within-procedures.feature) | 4 scenarios. | draft |

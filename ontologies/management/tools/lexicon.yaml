@@ -30,6 +30,51 @@ entries:
   - mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
   - mgmt:contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks
   related: []
+- key: mgmt:term/benefit-plans-on-offer
+  terms:
+    en:
+    - Benefit plans on offer
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/benefits-enrolment
+  terms:
+    en:
+    - Benefits enrolment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/budget-confirmation-of-a-hire
+  terms:
+    en:
+    - Budget confirmation (of a hire)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/company-software
+  terms:
+    en:
+    - Company software
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/consensus-management-team
+  terms:
+    en:
+    - Consensus (Management Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/corporate-personnel-and-budget-procedures
   terms:
     en:
@@ -43,6 +88,15 @@ entries:
   terms:
     en:
     - Delegated limits
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/developing-employee
+  terms:
+    en:
+    - Developing employee
   capabilities: []
   rules: []
   operations: []
@@ -74,6 +128,15 @@ entries:
   - mgmt:operation/employment-eligibility-verification/record-verification-outcome
   documents: []
   related: []
+- key: mgmt:term/employment-record
+  terms:
+    en:
+    - Employment record
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/hire-approval
   terms:
     en:
@@ -96,10 +159,55 @@ entries:
   documents:
   - mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
   related: []
+- key: mgmt:term/hr-payroll-system
+  terms:
+    en:
+    - HR/payroll system
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/joiner-setup
+  terms:
+    en:
+    - Joiner setup
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/joiner-signal
+  terms:
+    en:
+    - Joiner signal
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/new-employee
+  terms:
+    en:
+    - New employee
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/new-hire-handover
   terms:
     en:
     - New-hire handover
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/new-member-onboarding
+  terms:
+    en:
+    - New member onboarding
   capabilities: []
   rules: []
   operations: []
@@ -118,6 +226,24 @@ entries:
   - mgmt:operation/offer-of-employment/record-offer-answer
   documents: []
   related: []
+- key: mgmt:term/on-payroll
+  terms:
+    en:
+    - On payroll
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/pay-and-reward-decision
+  terms:
+    en:
+    - Pay and reward decision
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/pay-benchmark
   terms:
     en:
@@ -127,6 +253,25 @@ entries:
   operations: []
   documents:
   - mgmt:contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks
+  related: []
+- key: mgmt:term/payroll-tax-and-employment-rules
+  terms:
+    en:
+    - Payroll tax and employment rules
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/placement-in-the-technical-team
+  terms:
+    en:
+    - Placement in the Technical Team
+  capabilities:
+  - mgmt:capability/technical-team-placement
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: mgmt:term/portfolio
   terms:
@@ -218,6 +363,15 @@ entries:
   documents:
   - mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
   related: []
+- key: mgmt:term/tax-withholding-set-up
+  terms:
+    en:
+    - Tax withholding set-up
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/vacancy
   terms:
     en:
@@ -230,3 +384,21 @@ entries:
   - mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
   related:
   - pt:journey/member-hiring
+- key: mgmt:term/work-location
+  terms:
+    en:
+    - Work location
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/workplace-device
+  terms:
+    en:
+    - Workplace device
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []

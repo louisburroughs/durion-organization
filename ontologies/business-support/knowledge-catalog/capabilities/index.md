@@ -6,8 +6,11 @@ What the business can do. Back to the [catalog index](../index.md).
 
 | Entry | Description | Status |
 | --- | --- | --- |
+| [Access provisioning](access-provisioning.md) | Grants access to Durion systems and data on request, in line with access policy. | draft |
 | [Budget planning advice](budget-planning-advice.md) | Helps a team draft and review its budget against its actual product results. | draft |
 | [Hiring and interviewing training and materials](hiring-and-interviewing-training.md) | Trains teams in how to hire and interview, and publishes the materials they use, so they can run their own hiring. | draft |
+| [Hiring under corporate procedures](hiring-under-corporate-procedures.md) | Carrying a selected candidate through hiring within corporate personnel and budget procedures. | draft |
+| [New member onboarding](new-member-onboarding.md) | Bringing a new member into the team's ways of working and first responsibilities. | draft |
 | [Non-hire record disposal](non-hire-record-disposal.md) | Retains the records of candidates who were not hired for the period the retention schedule sets and then disposes of them in an evidenced way. | draft |
 | [Preliminary candidate screening](preliminary-candidate-screening.md) | Filters candidates at a team's request and hands the result back for the team to decide. | draft |
 | [Recruiting partner engagement support](recruiting-partner-engagement-support.md) | Helps a team engage a chosen recruiting partner, including getting terms and a contract in place. | draft |

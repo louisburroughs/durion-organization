@@ -1,0 +1,154 @@
+# Tool design for the capability "New member onboarding" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/new-member-onboarding, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: onboarding in the team never employs, pays or equips the
+# member, and never decides whether the employment continues.
+
+id: "mgmt:tools/operations/new-member-onboarding"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/new-member-onboarding"
+contract: "mgmt:catalog/contract/new-member-onboarding"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided."
+
+operations:
+  - id: "mgmt:operation/new-member-onboarding/read-onboarding-context"
+    purpose: "Read what a new Management Team member is to be brought into: the team's planned work, the responsibilities the member takes on and any onboarding materials."
+    kind: query
+    when_to_use: >-
+      Use it to prepare or follow a new member's onboarding, or to answer the new member's
+      questions about the team's work and ways of working.
+    when_not_to_use: >-
+      It does not show the member's employment, pay or check records, which stay in Human Resources,
+      and it never stands in for the member's working relationships with the team.
+    inputs:
+      - fact: "That the person the team selected is employed by Durion and is a member of the team"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        required: always
+      - fact: "Which of the team's responsibilities the member is to carry"
+        from: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: open
+        note: "Whether they are allocated before or after onboarding is open (contract open question 3)."
+      - fact: "The team's work items and members' commitments"
+        from: "mgmt:subdomain/project-management"
+        personal_data: false
+        required: always
+      - fact: "How to onboard a new member"
+        from: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+        required: conditional
+        note: "When the team chooses to use Business Support's materials; never a condition."
+    outputs:
+      - fact: "The team's planned work, the responsibilities the member is to carry and the onboarding materials"
+        to: "mgmt:role/management-membership-steward"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [3, 4]
+    errors:
+      - "mgmt.not-ready.member-not-employed"
+    permission: "mgmt:permission/new-member-onboarding/read-onboarding-context"
+    callers:
+      roles:
+        - "mgmt:role/management-membership-steward"
+        - "mgmt:role/management-responsibilities-steward"
+        - "mgmt:role/management-work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries Business Support's onboarding materials to the Management Team's Membership & hiring (contract open question 1)."
+
+  - id: "mgmt:operation/new-member-onboarding/record-onboarding-start"
+    purpose: "Record that a newly employed Management Team member's onboarding has started."
+    kind: command
+    when_to_use: >-
+      Use it when the person the team selected has been handed to the team as an employee and
+      the team begins to bring the member into its work.
+    when_not_to_use: >-
+      Never use it for a person who is not yet employed. It does not set up devices or accounts
+      and does not allocate responsibilities.
+    inputs:
+      - fact: "That the person the team selected is employed by Durion and is a member of the team"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        required: always
+      - fact: "A fact about the joiner's set-up"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+        required: open
+        note: "Whether onboarding waits for devices and accounts is open (contract open question 5)."
+    outputs:
+      - fact: "That onboarding has started"
+        to: "mgmt:subdomain/membership-hiring"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3]
+    errors:
+      - "mgmt.not-ready.member-not-employed"
+      - "mgmt.undecided.management-tmlu-not-ratified"
+    permission: "mgmt:permission/new-member-onboarding/record-onboarding-start"
+    callers:
+      roles:
+        - "mgmt:role/management-membership-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries the employee from Talent acquisition to the Management Team's Membership & hiring (contract open question 1)."
+
+  - id: "mgmt:operation/new-member-onboarding/record-onboarding-completion"
+    purpose: "Record that the new member can carry their responsibilities and onboarding is complete."
+    kind: command
+    when_to_use: >-
+      Use it when the team finds that the new member can carry their responsibilities.
+    when_not_to_use: >-
+      Never called by an AI agent. It is not an assessment of the member's employment and never
+      ends or conditions it; that sits in Employment & separation.
+    inputs:
+      - fact: "That onboarding has started"
+        from: "mgmt:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+      - fact: "That the member can carry their responsibilities"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "Who judges it is not recorded (contract open question 2)."
+    outputs:
+      - fact: "That onboarding is complete"
+        to: "mgmt:subdomain/membership-hiring"
+        personal_data: true
+      - fact: "That onboarding is complete"
+        to: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 3]
+    errors:
+      - "mgmt.undecided.onboarding-completion-not-defined"
+      - "mgmt.withdrawn.selected-person-withdrew"
+      - "mgmt.undecided.eligibility-unverified-after-agreement"
+    permission: "mgmt:permission/new-member-onboarding/record-onboarding-completion"
+    callers:
+      roles:
+        - "mgmt:role/management-membership-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Who judges completion, and what follows when the member cannot carry the responsibilities, is open (contract open question 2)."
+
+events: []
+
+open_questions:
+  - "No event is defined: no context-map row or cross-domain contract carries the employee, the joiner's set-up or Business Support's onboarding materials to the Management Team's Membership & hiring."
+  - "Asking Business Support for onboarding training or materials is not an operation here; the request belongs to Business Support's own design."
+  - "Whether Management Team members have TMLUs is not ratified, so no TMLU operation is written."
+  - "From when the new member takes part in the team's consensus decisions is not recorded; no operation marks it."

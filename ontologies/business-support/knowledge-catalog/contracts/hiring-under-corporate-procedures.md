@@ -1,0 +1,111 @@
+---
+id: bss:catalog/contract/hiring-under-corporate-procedures
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: bss:capability/hiring-under-corporate-procedures
+graph_nodes: [bss:capability/hiring-under-corporate-procedures]
+sources:
+  - bss:catalog/capability/hiring-under-corporate-procedures
+  - bss:catalog/specification/hiring-under-corporate-procedures
+  - mgmt:catalog/policy/hiring-within-corporate-procedures
+  - mgmt:catalog/policy/hire-approval-on-published-conditions
+  - mgmt:catalog/policy/published-roles-and-base-pay
+  - mgmt:catalog/invariant/only-management-ends-employment
+  - pt:catalog/invariant/consensus-not-voting
+  - mgmt:catalog/contract/new-hire-intake
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/management/domain-models/journey-map.md
+---
+
+# Hiring under corporate procedures: capability contract
+
+Promises the Business Support Team that the person it selected for itself, and nobody else, is handed over for employment within corporate personnel and budget procedures and, once employed, is placed in the team; and promises Talent acquisition that a Business Support hire reaches intake only on the team's selection by consensus. It sits in **Membership & hiring** (Business Support Team, Team Management). The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The team's selection | The selected person's identity, as the team's consensus decision | Membership & hiring (Member selection); the decision is made in Consensus decisions & escalation. Held in Membership & hiring, the team's own records | yes | always |
+| The vacancy and its published role | A vacancy opened within corporate hiring procedures, for a published role | Membership & hiring (Vacancy definition); the role is published in Talent acquisition, Management Team | no | always |
+| The budget confirmation | That the team budget for the hire is confirmed. Open: what "confirmed" means | Team budget & profit-share allocation; Business Support budget steward | no | always, for the hand-over (Open: entry, open question 3) |
+| The hiring procedures | The corporate procedures a team hires within; content Open | Talent acquisition, Management Team | no | always; Open while none is published |
+| The hire approval, or the decline with the condition it rests on | Hire approval (Management glossary); never the findings of a check | Talent acquisition, Management Team (New-hire intake) | yes; held in Talent acquisition | after the hand-over |
+| The employee, handed back to the team | That the person is employed by Durion | Talent acquisition, Management Team (New-hire intake) | yes; held in Human Resources | when intake is complete |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The selected hire, handed over for employment | The selected person's identity and the published role the person was selected for. Open: what else is handed over | Talent acquisition, Management Team (New-hire intake); held in Membership & hiring until hand-over, then in Human Resources | yes |
+| The new member, placed in the team | That the person is employed by Durion and placed in the Business Support Team | Membership & hiring (New member onboarding) | yes; held in Membership & hiring |
+| The hire ended without a new member | That the hire was declined on a published condition, or that the person withdrew | The team (Membership & hiring) | yes; held in Membership & hiring |
+
+## Preconditions
+
+1. The Business Support Team has selected the candidate by consensus (specification, "The team's selected candidate is handed over for employment"; made true by `bss:capability/member-selection` and `bss:capability/consensus-decision-making`).
+2. The person was selected for a vacancy opened within corporate hiring procedures, for a published role (specification, Background; made true by `bss:capability/vacancy-definition`, `mgmt:capability/hiring-procedures` and `mgmt:capability/role-and-pay-frameworks`).
+3. The Business Support budget steward has confirmed the team budget for the hire (specification, first scenario; graph, the budget steward's contribution). Needed for the hand-over only; recording the confirmation is part of this capability. Whether it is a condition rests on candidates only (Open questions).
+
+## Guarantees
+
+1. The person the team selected by consensus is handed over to Talent acquisition for employment, with the published role, and the choice of person remains the team's ("The team's selected candidate is handed over for employment").
+2. Without the team's selection by consensus, nobody is handed over ("Nobody is handed over without the team's selection").
+3. Carrying the hire through never offers and never employs: the offer and the hire approval sit in Talent acquisition and the employment agreement in the Management Team ("Carrying the hire through does not offer or employ").
+4. A person whose hire is declined on a published condition of employment is not placed in the team; this capability takes the decline as given and tests nothing itself ("A hire declined on a published condition does not place the person in the team").
+5. A person handed back as an employee of Durion is placed in the Business Support Team and passes to onboarding by the team ("The new employee is placed in the team").
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A hand-over is asked for and the team has not selected a candidate by consensus | `bss.not-ready.own-member-not-selected` | Nobody is handed over | Take the selection to the team's consensus decision. Open: what the team does when it cannot reach consensus on a candidate |
+| No vacancy has been opened within corporate hiring procedures | `bss.not-ready.own-vacancy-not-opened` | Nobody is handed over | Define the vacancy (`bss:capability/vacancy-definition`) and have it opened within the hiring procedures |
+| The role is not in the published role and pay frameworks | `mgmt.not-found.role-not-published` | Nobody is handed over | See the Management Team's role and pay frameworks contract |
+| A hand-over is asked for and the team budget for the hire is not confirmed | `bss.not-ready.team-budget-not-confirmed` | Nobody is handed over | Ask the Business Support budget steward for the confirmation |
+| The hire does not fit corporate personnel and budget procedures | `bss.undecided.own-hire-outside-corporate-procedures` | Open: the procedures are not defined | Stops and raises the open question |
+| No hiring procedures are published yet | `mgmt.undecided.hiring-procedures-not-defined` | Open | Stops and raises the open question |
+| After the hand-over, a published condition of employment is not met | `mgmt.declined.published-condition-not-met`, passed on from intake | The person is not placed in the team (guarantee 4) | The team decides what to do with its vacancy; Open |
+| After the hand-over, the selected person withdraws or declines the offer | `mgmt.withdrawn.selected-person-withdrew`, passed on from intake | Open | Open (entry, open question 6) |
+| The hand-over or the hand-back has no agreed message to travel by | `bss.undecided.own-hire-handover-message` | Open: no context-map row and no cross-domain contract carries the Business Support Team's own hire | Stops and raises the open question (Open questions, 1) |
+
+## Rules enforced
+
+- `mgmt:catalog/policy/hiring-within-corporate-procedures`: preconditions 2 and 3, guarantee 1, and the procedure errors.
+- `mgmt:catalog/policy/hire-approval-on-published-conditions`: guarantees 3 and 4 (the approval and the offer are the Management Team's; a decline rests on a published condition only).
+- `mgmt:catalog/policy/published-roles-and-base-pay`: precondition 2.
+- `pt:catalog/invariant/consensus-not-voting` (points 1 and 2, as far as the Business Support domain map and the operating model extend them to this team; entry, Rules): precondition 1 and guarantee 2.
+- `mgmt:catalog/invariant/only-management-ends-employment`: the employment that follows is not one this capability can end.
+
+## Related capabilities
+
+Edges to capabilities of `mgmt:journey/new-hire-employment` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| New-hire intake (`mgmt:capability/new-hire-intake`) | requires | Hiring under corporate procedures | For a Business Support hire, intake's precondition 1 (a team passes on the person it has selected) holds only through this hand-over (`mgmt:journey/new-hire-employment`, stage 1) |
+| Hiring under corporate procedures | precedes | New member onboarding (`bss:capability/new-member-onboarding`) | Guarantee 5; `bss:journey/member-hiring` leads to the team's onboarding. Mere order: onboarding is also used for a member who arrives by transfer |
+
+Dependencies on Member selection, Consensus decision-making, Vacancy definition and Operating budget management belong to `bss:journey/member-hiring`, which has not been taken through these phases; they are named in the preconditions only.
+
+## Links
+
+- Capability entry: [`../capabilities/hiring-under-corporate-procedures.md`](../capabilities/hiring-under-corporate-procedures.md)
+- Specification: [`../specifications/hiring-under-corporate-procedures.feature`](../specifications/hiring-under-corporate-procedures.feature)
+- Rules: [`hiring-within-corporate-procedures`](../../../management/knowledge-catalog/policies/hiring-within-corporate-procedures.md), [`hire-approval-on-published-conditions`](../../../management/knowledge-catalog/policies/hire-approval-on-published-conditions.md), [`published-roles-and-base-pay`](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md), [`only-management-ends-employment`](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md), [`consensus-not-voting`](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md)
+- Decisions: Business Support domain map, Decisions from review, "How does Business Support run itself?"; Management domain map, Decisions from review, "Does new-hire intake approve the hire a team has selected?" and "Who makes the offer to the person a team has selected: the team or the Management Team?" (4 December 2026).
+- Cross-domain contracts it relies on: none exists. [`talent-acquisition-to-membership-hiring-procedures-and-hires`](../../../management/knowledge-catalog/contracts/talent-acquisition-to-membership-hiring-procedures-and-hires.md) covers Product Teams only. The other side's capability contract is [`new-hire-intake`](../../../management/knowledge-catalog/contracts/new-hire-intake.md).
+
+## Open questions
+
+1. No context-map row carries the selected hire from Membership & hiring (Business Support Team) to Talent acquisition, or the hire approval and the employee back. No cross-domain contract was written and the tool design has no event.
+2. No context-map row carries the budget confirmation from Team budget & profit-share allocation; both subdomains are in Team Management, where a model may be shared.
+3. Whether the budget confirmation is a condition of the hand-over (precondition 3) rests on the graph and a candidate journey stage only, not on a recorded decision.
+4. Corporate personnel and budget procedures are not defined, so a hire that does not fit them has no outcome.
+5. What the team does when a hire is declined at intake, the person withdraws, or the team changes its selection after the hand-over.
+6. What the team is told with a decline beyond the condition it rests on is open in the intake contract; guarantee 4 assumes only that the decline and its condition reach the team.
+7. When a person counts as placed in the team (hand-back, start date, first day) is not recorded (New-hire intake entry, open question 7).

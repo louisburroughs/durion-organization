@@ -1,0 +1,94 @@
+---
+id: tech:catalog/capability/new-hire-onboarding
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/new-hire-onboarding]
+sources:
+  - ontologies/technical/domain-models/domain-map.md (Talent Development; scope decision "Production operations"; Decisions from review, lab environments)
+  - ontologies/technical/domain-models/context-map.md (Management Team, "new hires placed"; Onboarding & capability assessment to Mentoring & skill growth)
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/management/domain-models/domain-map.md (Human Resources; Talent acquisition)
+  - ontologies/management/domain-models/context-map.md (Technical Team and Talent acquisition)
+  - ontologies/management/domain-models/journey-map.md
+  - mgmt:catalog/contract/new-hire-intake
+  - mgmt:rag/organizational-operating-model
+---
+
+# New-hire onboarding
+
+Welcomes new hires and developing employees placed in the Technical Team and gets them working in its lab environment.
+
+## Where it sits
+
+Onboarding & capability assessment subdomain, Talent Development domain, Technical Team. (A subdomain says where the responsibility lives; it does not act.) The employment of the person, and the placement in the Technical Team, sit with the Management Team in Talent acquisition (Management domain map, Human Resources).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Onboarding guide (`tech:role/onboarding-guide`).
+- Contributing: Capability assessor (`tech:role/capability-assessor`; initial capability assessment during onboarding); Talent pathway steward (`tech:role/talent-pathway-steward`; mentor assignment at the end of onboarding).
+- In the journey *Employing a person a team has selected* (`mgmt:journey/new-hire-employment`, stage 9), the Management Team's People and pay framework steward (`mgmt:role/people-and-pay-framework-steward`) hands the employee to the team and the Onboarding guide receives them.
+
+## How it is done
+
+Candidate. Mode: AI-assisted, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: welcoming someone and building trust needs a person; lab access and setup steps can be scripted.
+
+## Starts when
+
+The Management Team hands a new hire to the Technical Team as an employee for onboarding (`mgmt:journey/new-hire-employment`, stage 9; `mgmt:catalog/contract/new-hire-intake`, guarantee 6), or places a developing employee in the Technical Team (both context maps: "new hires placed"; "New hires and developing employees placed in the Technical Team").
+
+## Ends when
+
+The person works in the Technical Team's lab environment (graph description; `tech:journey/new-hire-onboarding-and-assessment`, stage 3) and passes on to capability assessment in the same subdomain (stage 4). The lab environment is the Technical Team's own non-production tools-development sandboxes (Technical domain map, scope decision "Production operations").
+
+Whether onboarding ends there or only when a development plan and a mentor are in place is open: see Open questions, 2.
+
+## Exceptions
+
+None of these is settled by a recorded decision; each is an open question.
+
+- The person arrives by the Management Team's placement without the Technical Team's own selection, or by the team's own selection without a placement (gap in `tech:journey/new-hire-onboarding-and-assessment`, stage 1, and in `mgmt:journey/technical-team-placement`, stage 2).
+- The person is handed over before devices and accounts are provided (`mgmt:journey/new-hire-employment`, stage 8 comes before stage 9; nothing says whether onboarding waits).
+- No lab environment is ready for the person.
+- The person leaves, or the placement ends, before onboarding ends.
+
+Settled by the domain map:
+
+- Onboarding gives the person no work in production: the Technical Team runs nothing in production (Technical domain map, purpose and scope decision "Production operations").
+
+## Rules it depends on
+
+- [Hiring within corporate procedures](../../../management/knowledge-catalog/policies/hiring-within-corporate-procedures.md) (Management Team, draft): the person arrives as an employee taken on under it.
+- [Only the Management Team ends employment](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md) (Management Team, draft): onboarding changes nothing about the person's employment.
+- "Practices and tooling, not execution. The Technical Team runs nothing in production." (Technical domain map, purpose). Recorded, but no catalog entry was written: the rule belongs to the whole team, not to Talent Development. See Open questions, 6.
+- "Personal data stays inside this domain" (Management domain map, Human Resources). Recorded, with no catalog entry; its reach over what the Technical Team may be told about a placed person is unclear. See Open questions, 4.
+
+## Used by
+
+- `mgmt:journey/new-hire-employment`, stage 9, "Handover to the team for onboarding".
+- `mgmt:journey/technical-team-placement`, stage 4, "Onboarding and capability assessment in the Technical Team".
+- `tech:journey/new-hire-onboarding-and-assessment`, stage 3, "Welcome and introduction to the lab environment".
+- `tech:journey/graduate-intake`, stage 3, "Graduate intake into onboarding".
+- Also, per the graphs: `bss:journey/person-access-lifecycle` (stage 2), `bss:journey/new-member-method-introduction` (stage 1), `bss:journey/onboarding-feedback-training` (stage 2) and `pt:journey/new-member-integration` (stage 2).
+
+## Specification
+
+[`../specifications/new-hire-onboarding.feature`](../specifications/new-hire-onboarding.feature)
+
+## Contract
+
+[`../contracts/new-hire-onboarding.md`](../contracts/new-hire-onboarding.md) (draft)
+
+## Open questions
+
+1. Whether a person the Management Team places in the Technical Team also needs the team's own selection (Membership & hiring), or arrives by placement alone. The Technical domain map says the team selects and hires its own members; the Management domain map says Talent acquisition places new hires and developing employees in the Technical Team. Recorded as a gap in the Technical journey map (three journeys) and the Management journey map. Linked: whether this capability also onboards a member the Technical Team selected and hired itself (the graph description says "placed"; the Management journey lists the team's own hiring in stage 1 and this capability in stage 9, and the Technical Team has no separate new-member onboarding capability).
+2. When onboarding ends. The capability's description ends it when the person works in the lab environment; the Onboarding guide role's description runs "until a mentor and development plan are in place"; the graduate-intake journey's outcome has "an assessment scheduled and an onboarding guide assigned". No source settles it, so no state model was written.
+3. What the Management Team hands over at stage 9 (which facts about the person, in what form). `mgmt:catalog/contract/new-hire-intake` leaves the same point open on its side, and its cross-domain contract covers Product Teams only; no cross-domain contract carries the context-map row "new hires placed" to the Technical Team.
+4. How far "Personal data stays inside this domain" (Human Resources) reaches: which facts about a placed person the Technical Team may hold during onboarding, and where it holds them.
+5. Whether onboarding waits for devices and accounts (stage 8), and what the Onboarding guide does when they are missing on the first day.
+6. Hand-overs with no context-map row: the lab environment from Tools-development sandboxes (Experimentation & Innovation); onboarding materials from Business Support's people-practice training and materials; the onboarded person passing to Responsibilities & TMLUs (Team Management) for first responsibilities and a first TMLU. The Technical journey map shows each; no context map carries them.
+7. No time limit, checklist or content for onboarding is recorded anywhere, and the lab environment's access rules (Business Support's security policies apply to the Technical Team) are not linked to this capability.
+8. Whether anything is reported back to the Management Team when onboarding ends. Nothing is recorded.
+9. No outside evidence has been gathered. Whether any US federal or state rule, or a Canadian federal or provincial one, bears on what must happen on or before an employee's first day beyond what the Management Team's capabilities cover is not in the RAG (see the run notes, `evidence_needed`).

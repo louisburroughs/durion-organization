@@ -4,6 +4,15 @@
 id: mgmt:tools/access-capabilities
 status: draft
 access_capabilities:
+- id: mgmt:access/benefit-plans-on-offer-reading
+  label: Seeing the benefit plans on offer
+  description: Reading the list of benefit plans being administered, for the role that designs the programmes.
+  described: true
+  permissions:
+  - mgmt:permission/benefits-administration/list-plans-on-offer
+  basis: contributes
+  roles:
+  - mgmt:role/well-being-and-safety-coordinator
 - id: mgmt:access/condition-sourcing
   label: Bringing a required condition to be published
   description: Proposing a condition of employment that an insurer, the risk position or a law requires, with its source, and reading the published list.
@@ -15,6 +24,18 @@ access_capabilities:
   roles:
   - mgmt:role/enterprise-risk-officer
   - mgmt:role/compliance-officer
+- id: mgmt:access/employee-record-opening
+  label: Opening and keeping a new employee's record
+  description: Opening the employment record of an approved hire with where the person works, reading it, and confirming the person is on payroll before the hand-over.
+  described: true
+  permissions:
+  - mgmt:permission/employee-record-keeping/record-new-employee
+  - mgmt:permission/employee-record-keeping/read-employee-record
+  - mgmt:permission/employee-record-keeping/check-work-location
+  - mgmt:permission/payroll-processing/check-payroll-set-up
+  basis: owned_by
+  roles:
+  - mgmt:role/employment-and-separation-officer
 - id: mgmt:access/employment-agreement-keeping
   label: Preparing and keeping employment agreements
   description: Preparing an employment agreement for an approved hire, approving it for the corporation, recording the person's acceptance and keeping the agreement current when the role changes.
@@ -28,6 +49,34 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/employment-and-separation-officer
+- id: mgmt:access/equip-a-new-employee
+  label: Equip a new employee
+  description: Start the setup of a new employee on the joiner signal, issue the workplace device, ask for a purchase and for access where needed, and record when the person is equipped.
+  described: true
+  permissions:
+  - mgmt:permission/joiner-and-leaver-setup/record-joiner-signal
+  - mgmt:permission/joiner-and-leaver-setup/request-joiner-access
+  - mgmt:permission/joiner-and-leaver-setup/record-joiner-equipped
+  - mgmt:permission/joiner-and-leaver-setup/check-joiner-setup
+  - mgmt:permission/device-provisioning-and-lifecycle/issue-device
+  - mgmt:permission/device-provisioning-and-lifecycle/request-device-purchase
+  - mgmt:permission/device-provisioning-and-lifecycle/record-device-issued
+  - mgmt:permission/device-provisioning-and-lifecycle/check-device-issue
+  basis: owned_by
+  roles:
+  - mgmt:role/workplace-technology-administrator
+- id: mgmt:access/help-a-new-employee-with-first-setup
+  label: Help a new employee with first setup
+  description: Follow a new employee's setup, and record that the device has arrived and works and that the person is equipped.
+  described: true
+  permissions:
+  - mgmt:permission/device-provisioning-and-lifecycle/record-device-issued
+  - mgmt:permission/device-provisioning-and-lifecycle/check-device-issue
+  - mgmt:permission/joiner-and-leaver-setup/record-joiner-equipped
+  - mgmt:permission/joiner-and-leaver-setup/check-joiner-setup
+  basis: contributes
+  roles:
+  - mgmt:role/workplace-support-agent
 - id: mgmt:access/hire-intake-and-offer
   label: Taking on a selected hire and making the offer
   description: Receiving the person a team selected, making the corporation's offer, approving or declining the hire on published conditions only, and handing the employee back to the team.
@@ -94,6 +143,74 @@ access_capabilities:
   - mgmt:role/management-membership-steward
   - bss:role/people-practice-trainer
   - bss:role/candidate-screener
+- id: mgmt:access/new-employee-pay-tax-and-benefits-set-up
+  label: Setting a new employee up on payroll, tax withholding and benefits
+  description: Reading the employment record and the work location, setting the person up on payroll at the published rate, setting up tax withholding under Compliance's published rules, and enrolling the person with the benefits provider in the plans the person chose.
+  described: true
+  permissions:
+  - mgmt:permission/employee-record-keeping/read-employee-record
+  - mgmt:permission/employee-record-keeping/check-work-location
+  - mgmt:permission/payroll-processing/record-employee-on-payroll
+  - mgmt:permission/payroll-processing/check-payroll-set-up
+  - mgmt:permission/payroll-tax-withholding/record-withholding-set-up
+  - mgmt:permission/payroll-tax-withholding/check-withholding-set-up
+  - mgmt:permission/benefits-administration/list-plans-on-offer
+  - mgmt:permission/benefits-administration/request-provider-enrolment
+  - mgmt:permission/benefits-administration/record-enrolment-confirmation
+  basis: owned_by
+  roles:
+  - mgmt:role/payroll-and-benefits-administrator
+- id: mgmt:access/new-employee-set-up-at-intake
+  label: Starting a new employee's record at intake and confirming the set-up
+  description: Opening the employment record when a hire is approved at intake, and confirming the person is on payroll before handing the employee to the team.
+  described: true
+  permissions:
+  - mgmt:permission/employee-record-keeping/record-new-employee
+  - mgmt:permission/payroll-processing/check-payroll-set-up
+  basis: contributes
+  roles:
+  - mgmt:role/people-and-pay-framework-steward
+- id: mgmt:access/own-team-hire-budget-confirmation
+  label: Confirm a Management Team hire against the team budget
+  description: See what a planned hire needs and record that it fits the Management Team's own operating budget.
+  described: true
+  permissions:
+  - mgmt:permission/team-hiring-within-procedures/check-hire-readiness
+  - mgmt:permission/team-hiring-within-procedures/record-budget-fit
+  basis: contributes
+  roles:
+  - mgmt:role/management-budget-steward
+- id: mgmt:access/own-team-hire-hand-over
+  label: Hand over the Management Team's own hire
+  description: 'Carry the team''s side of hiring a member the Management Team has selected: check that the hire is ready and hand the selected person over to be employed.'
+  described: true
+  permissions:
+  - mgmt:permission/team-hiring-within-procedures/check-hire-readiness
+  - mgmt:permission/team-hiring-within-procedures/hand-over-selected-member
+  basis: owned_by
+  roles:
+  - mgmt:role/management-membership-steward
+- id: mgmt:access/own-team-member-onboarding
+  label: Onboard a new Management Team member
+  description: Start, follow and complete a new member's onboarding into the Management Team's work and ways of working.
+  described: true
+  permissions:
+  - mgmt:permission/new-member-onboarding/read-onboarding-context
+  - mgmt:permission/new-member-onboarding/record-onboarding-start
+  - mgmt:permission/new-member-onboarding/record-onboarding-completion
+  basis: owned_by
+  roles:
+  - mgmt:role/management-membership-steward
+- id: mgmt:access/own-team-member-onboarding-support
+  label: Support a new Management Team member's onboarding
+  description: Read what the new member is being brought into, to hand over responsibilities or introduce the member to the team's planned work.
+  described: true
+  permissions:
+  - mgmt:permission/new-member-onboarding/read-onboarding-context
+  basis: contributes
+  roles:
+  - mgmt:role/management-responsibilities-steward
+  - mgmt:role/management-work-coordinator
 - id: mgmt:access/pay-framework-input
   label: Feeding and using the pay frameworks
   description: Bringing the yearly adjustment into a proposed revision of the rates, and reading the published roles and rates for reward and payroll work.
@@ -131,3 +248,13 @@ access_capabilities:
   roles:
   - pt:role/membership-coordinator
   - mgmt:role/management-membership-steward
+- id: mgmt:access/signal-and-follow-a-new-employee-setup
+  label: Signal and follow a new employee's setup
+  description: Give the signal that a selected person has been taken on and is to be equipped, and see whether the person is equipped before the hand-over to the team.
+  described: true
+  permissions:
+  - mgmt:permission/joiner-and-leaver-setup/record-joiner-signal
+  - mgmt:permission/joiner-and-leaver-setup/check-joiner-setup
+  basis: contributes
+  roles:
+  - mgmt:role/people-and-pay-framework-steward

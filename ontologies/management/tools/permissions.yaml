@@ -6,6 +6,36 @@ status: draft
 generated_from:
 - operations/*.yaml
 permissions:
+- id: mgmt:permission/benefits-administration/list-plans-on-offer
+  capability: mgmt:capability/benefits-administration
+  kind: query
+  operations:
+  - mgmt:operation/benefits-administration/list-plans-on-offer
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: See the benefit plans employees may choose among. No personal data.
+  described: true
+- id: mgmt:permission/benefits-administration/request-provider-enrolment
+  capability: mgmt:capability/benefits-administration
+  kind: command
+  operations:
+  - mgmt:operation/benefits-administration/request-provider-enrolment
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Send a new employee's chosen plans to the benefits provider to enrol the person. Passes personal data to an outside provider.
+  described: true
+- id: mgmt:permission/benefits-administration/record-enrolment-confirmation
+  capability: mgmt:capability/benefits-administration
+  kind: command
+  operations:
+  - mgmt:operation/benefits-administration/record-enrolment-confirmation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Record the provider's confirmation of an enrolment and pass the deductions that follow to payroll. Touches personal data.
+  described: true
 - id: mgmt:permission/conditions-of-employment-publication/list-published-conditions
   capability: mgmt:capability/conditions-of-employment-publication
   kind: query
@@ -35,6 +65,76 @@ permissions:
   approval: true
   ai_agent: none
   description: Lets a person approve a condition of employment, after which a hire can be tested and declined on it.
+  described: true
+- id: mgmt:permission/device-provisioning-and-lifecycle/issue-device
+  capability: mgmt:capability/device-provisioning-and-lifecycle
+  kind: command
+  operations:
+  - mgmt:operation/device-provisioning-and-lifecycle/issue-device
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: May issue a workplace device to a new employee and have it set up within the security and access policies.
+  described: true
+- id: mgmt:permission/device-provisioning-and-lifecycle/request-device-purchase
+  capability: mgmt:capability/device-provisioning-and-lifecycle
+  kind: command
+  operations:
+  - mgmt:operation/device-provisioning-and-lifecycle/request-device-purchase
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: May ask Procurement to buy a workplace device when none is available; places no order and commits no money.
+  described: true
+- id: mgmt:permission/device-provisioning-and-lifecycle/record-device-issued
+  capability: mgmt:capability/device-provisioning-and-lifecycle
+  kind: command
+  operations:
+  - mgmt:operation/device-provisioning-and-lifecycle/record-device-issued
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: May record that a new employee has received a working workplace device.
+  described: true
+- id: mgmt:permission/device-provisioning-and-lifecycle/check-device-issue
+  capability: mgmt:capability/device-provisioning-and-lifecycle
+  kind: query
+  operations:
+  - mgmt:operation/device-provisioning-and-lifecycle/check-device-issue
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: May see whether a new employee's workplace device is issued, on its way or waiting for a purchase.
+  described: true
+- id: mgmt:permission/employee-record-keeping/record-new-employee
+  capability: mgmt:capability/employee-record-keeping
+  kind: command
+  operations:
+  - mgmt:operation/employee-record-keeping/record-new-employee
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Open the employment record of a newly approved hire, including where the person works. Touches personal data.
+  described: true
+- id: mgmt:permission/employee-record-keeping/read-employee-record
+  capability: mgmt:capability/employee-record-keeping
+  kind: query
+  operations:
+  - mgmt:operation/employee-record-keeping/read-employee-record
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Read a new employee's employment record, inside Human Resources, to set the person up. Touches personal data.
+  described: true
+- id: mgmt:permission/employee-record-keeping/check-work-location
+  capability: mgmt:capability/employee-record-keeping
+  kind: query
+  operations:
+  - mgmt:operation/employee-record-keeping/check-work-location
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: See where an employee works, and nothing else from the record, so that pay, tax and benefits follow the right place. Touches personal data.
   described: true
 - id: mgmt:permission/employment-agreements/propose-employment-agreement
   capability: mgmt:capability/employment-agreements
@@ -126,6 +226,46 @@ permissions:
   ai_agent: none
   description: Lets a person approve a revision of the hiring procedures, which then binds every team that hires.
   described: true
+- id: mgmt:permission/joiner-and-leaver-setup/record-joiner-signal
+  capability: mgmt:capability/joiner-and-leaver-setup
+  kind: command
+  operations:
+  - mgmt:operation/joiner-and-leaver-setup/record-joiner-signal
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: May record that a new employee is to be equipped and start the setup of their device, software and accounts.
+  described: true
+- id: mgmt:permission/joiner-and-leaver-setup/request-joiner-access
+  capability: mgmt:capability/joiner-and-leaver-setup
+  kind: command
+  operations:
+  - mgmt:operation/joiner-and-leaver-setup/request-joiner-access
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: May ask Business Support's Identity & access management for the access a new employee needs; grants no access.
+  described: true
+- id: mgmt:permission/joiner-and-leaver-setup/record-joiner-equipped
+  capability: mgmt:capability/joiner-and-leaver-setup
+  kind: command
+  operations:
+  - mgmt:operation/joiner-and-leaver-setup/record-joiner-equipped
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: May record that a new employee has their device, company software and accounts in place.
+  described: true
+- id: mgmt:permission/joiner-and-leaver-setup/check-joiner-setup
+  capability: mgmt:capability/joiner-and-leaver-setup
+  kind: query
+  operations:
+  - mgmt:operation/joiner-and-leaver-setup/check-joiner-setup
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: May see how far the setup of a new employee has got and what it is waiting for.
+  described: true
 - id: mgmt:permission/new-hire-intake/record-selected-hire
   capability: mgmt:capability/new-hire-intake
   kind: command
@@ -176,6 +316,36 @@ permissions:
   ai_agent: with_person
   description: Lets the holder hand a new employee back to the team and pass the new hire on to be kept, once the agreement is in force.
   described: true
+- id: mgmt:permission/new-member-onboarding/read-onboarding-context
+  capability: mgmt:capability/new-member-onboarding
+  kind: query
+  operations:
+  - mgmt:operation/new-member-onboarding/read-onboarding-context
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: 'Read what a new Management Team member is being brought into: the team''s planned work, the responsibilities the member is to carry and onboarding materials. Shows that the person is a new member and which responsibilities are theirs.'
+  described: true
+- id: mgmt:permission/new-member-onboarding/record-onboarding-start
+  capability: mgmt:capability/new-member-onboarding
+  kind: command
+  operations:
+  - mgmt:operation/new-member-onboarding/record-onboarding-start
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Record that a newly employed Management Team member's onboarding in the team has started.
+  described: true
+- id: mgmt:permission/new-member-onboarding/record-onboarding-completion
+  capability: mgmt:capability/new-member-onboarding
+  kind: command
+  operations:
+  - mgmt:operation/new-member-onboarding/record-onboarding-completion
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Record that a new Management Team member can carry their responsibilities and onboarding is complete. Only a person may do this; it says nothing about the member's employment.
+  described: true
 - id: mgmt:permission/offer-of-employment/propose-offer
   capability: mgmt:capability/offer-of-employment
   kind: command
@@ -205,6 +375,46 @@ permissions:
   approval: true
   ai_agent: with_person
   description: Lets the holder record that the selected person accepted or declined the offer and tell intake.
+  described: true
+- id: mgmt:permission/payroll-processing/record-employee-on-payroll
+  capability: mgmt:capability/payroll-processing
+  kind: command
+  operations:
+  - mgmt:operation/payroll-processing/record-employee-on-payroll
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Set a new employee up on payroll at the published rate for the role, against the employee's team; it pays nothing and decides no pay. Touches personal data.
+  described: true
+- id: mgmt:permission/payroll-processing/check-payroll-set-up
+  capability: mgmt:capability/payroll-processing
+  kind: query
+  operations:
+  - mgmt:operation/payroll-processing/check-payroll-set-up
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: See whether a new employee is on payroll, without seeing what the person is paid. Touches personal data.
+  described: true
+- id: mgmt:permission/payroll-tax-withholding/record-withholding-set-up
+  capability: mgmt:capability/payroll-tax-withholding
+  kind: command
+  operations:
+  - mgmt:operation/payroll-tax-withholding/record-withholding-set-up
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Set up a new employee's tax withholding under the rules Compliance has published for where the person works. Touches personal data.
+  described: true
+- id: mgmt:permission/payroll-tax-withholding/check-withholding-set-up
+  capability: mgmt:capability/payroll-tax-withholding
+  kind: query
+  operations:
+  - mgmt:operation/payroll-tax-withholding/check-withholding-set-up
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: See whether a new employee's tax withholding is set up, without seeing the person's tax details. Touches personal data.
   described: true
 - id: mgmt:permission/pre-employment-background-check/hand-over-check-request
   capability: mgmt:capability/pre-employment-background-check
@@ -285,4 +495,34 @@ permissions:
   approval: true
   ai_agent: none
   description: Lets a person determine the roles and base pay rates that are published and that every team hires within.
+  described: true
+- id: mgmt:permission/team-hiring-within-procedures/check-hire-readiness
+  capability: mgmt:capability/team-hiring-within-procedures
+  kind: query
+  operations:
+  - mgmt:operation/team-hiring-within-procedures/check-hire-readiness
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: 'See whether a planned Management Team hire may be handed over for employment: that the team has selected the person by consensus, the role is published and the fit with the team budget is confirmed. Shows who the selected person is.'
+  described: true
+- id: mgmt:permission/team-hiring-within-procedures/record-budget-fit
+  capability: mgmt:capability/team-hiring-within-procedures
+  kind: command
+  operations:
+  - mgmt:operation/team-hiring-within-procedures/record-budget-fit
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Record that a planned Management Team hire fits the team's own operating budget. Involves no personal data.
+  described: true
+- id: mgmt:permission/team-hiring-within-procedures/hand-over-selected-member
+  capability: mgmt:capability/team-hiring-within-procedures
+  kind: command
+  operations:
+  - mgmt:operation/team-hiring-within-procedures/hand-over-selected-member
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Pass the person the Management Team has selected, and the published role, to Talent acquisition to be employed. Passes on the selected person's identity.
   described: true

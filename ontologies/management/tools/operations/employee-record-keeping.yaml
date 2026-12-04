@@ -1,0 +1,144 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/employee-record-keeping"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/employee-record-keeping"
+contract: "mgmt:catalog/contract/employee-record-keeping"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: human-resources information system (core employee record)."
+
+operations:
+  - id: "mgmt:operation/employee-record-keeping/record-new-employee"
+    purpose: "Open the employment record of a new employee, with where the person works."
+    kind: command
+    when_to_use: >-
+      Use it when a hire a team selected has been approved at intake and the person is to be
+      set up as an employee. It opens the record that payroll, tax withholding and benefits
+      enrolment then rely on.
+    when_not_to_use: >-
+      Do not use it for a person whose hire is not approved, or to change an existing record.
+      Never take the work location from the pay benchmark.
+    inputs:
+      - fact: "The approved hire"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        required: always
+      - fact: "Where the person works"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "Open: who supplies it and what counts as a work location (contract open question 2)."
+      - fact: "The published role the person holds"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: open
+        note: "Open: what the record holds beyond the work location is not defined."
+      - fact: "The team the person is a member of"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: open
+        note: "Open: as above."
+      - fact: "That the employment agreement is in force"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: open
+        note: "Open: the journey gives an order only."
+    outputs:
+      - fact: "The opened employment record"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
+      - fact: "That the record is open, and where the person works"
+        to: "mgmt:subdomain/payroll-benefits"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.not-ready.hire-not-approved"
+      - "mgmt.not-ready.work-location-not-recorded"
+      - "mgmt.withdrawn.selected-person-withdrew"
+      - "mgmt.undecided.eligibility-unverified-after-agreement"
+    permission: "mgmt:permission/employee-record-keeping/record-new-employee"
+    callers:
+      roles:
+        - "mgmt:role/employment-and-separation-officer"
+        - "mgmt:role/people-and-pay-framework-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What the record holds beyond the work location, who supplies the work location, and whether the agreement or the eligibility verification must come first are open (contract Inputs; entry open questions 1, 2 and 4)."
+
+  - id: "mgmt:operation/employee-record-keeping/read-employee-record"
+    purpose: "Read a new employee's employment record."
+    kind: query
+    when_to_use: >-
+      Use it inside Human Resources when the set-up of a new employee needs the facts the
+      record holds.
+    when_not_to_use: >-
+      Do not use it when only the work location is needed; check the work location instead.
+      It is not a way for another domain to obtain personal data.
+    inputs:
+      - fact: "Which employee"
+        from: "mgmt:subdomain/payroll-benefits"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The employee's employment record"
+        to: "mgmt:subdomain/payroll-benefits"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1]
+    errors:
+      - "mgmt.not-found.employee-record-not-opened"
+    permission: "mgmt:permission/employee-record-keeping/read-employee-record"
+    callers:
+      roles:
+        - "mgmt:role/employment-and-separation-officer"
+        - "mgmt:role/payroll-and-benefits-administrator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who may see the record, and under which privacy and retention rules, is open (entry open question 6)."
+
+  - id: "mgmt:operation/employee-record-keeping/check-work-location"
+    purpose: "Give where an employee works, as the record states it."
+    kind: query
+    when_to_use: >-
+      Use it when pay, tax withholding or benefits enrolment depends on where the person
+      works. The answer is the person's own work location.
+    when_not_to_use: >-
+      Do not use the pay benchmark instead of this check. It returns nothing else from the record.
+    inputs:
+      - fact: "Which employee"
+        from: "mgmt:subdomain/payroll-benefits"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "Where the person works"
+        to: "mgmt:subdomain/payroll-benefits"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "mgmt.not-found.employee-record-not-opened"
+      - "mgmt.not-ready.work-location-not-recorded"
+    permission: "mgmt:permission/employee-record-keeping/check-work-location"
+    callers:
+      roles:
+        - "mgmt:role/payroll-and-benefits-administrator"
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "The record's users in this journey are in Human Resources (one domain, shared model); no event is defined."
+  - "No context-map row carries the retention rules, the privacy requirements or Compliance's location-dependent rules to Employment & separation, so nothing is designed for them."
+  - "The record sits in Employment & separation; the HR/payroll system's configuration and data sit in Payroll & benefits. Whether one application holds both is not decided."
+  - "The AI-agent and personal-data flags are drafts, not reviewed by Data Management & Security."

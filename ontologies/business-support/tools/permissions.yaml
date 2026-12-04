@@ -6,6 +6,56 @@ status: draft
 generated_from:
 - operations/*.yaml
 permissions:
+- id: bss:permission/access-provisioning/check-standard-access
+  capability: bss:capability/access-provisioning
+  kind: query
+  operations:
+  - bss:operation/access-provisioning/check-standard-access
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: See which access the access policy sets for a role and whether a requested access would need approval; names no person and grants nothing.
+  described: true
+- id: bss:permission/access-provisioning/request-access
+  capability: bss:capability/access-provisioning
+  kind: command
+  operations:
+  - bss:operation/access-provisioning/request-access
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Ask for a new employee's access to Durion systems or data; this names the person and the person's role, and grants nothing by itself.
+  described: true
+- id: bss:permission/access-provisioning/issue-access
+  capability: bss:capability/access-provisioning
+  kind: command
+  operations:
+  - bss:operation/access-provisioning/issue-access
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Grant a new employee the access the access policy sets, or the access a person has approved; never more, and never emergency access.
+  described: true
+- id: bss:permission/access-provisioning/approve-access-exception
+  capability: bss:capability/access-provisioning
+  kind: command
+  operations:
+  - bss:operation/access-provisioning/approve-access-exception
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Approve access for a new employee that is outside the access policy's rules or is privileged; a person only.
+  described: true
+- id: bss:permission/access-provisioning/decline-access-request
+  capability: bss:capability/access-provisioning
+  kind: command
+  operations:
+  - bss:operation/access-provisioning/decline-access-request
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Decline a request outside the access policy's rules, naming the policy and offering a path within it; a person only.
+  described: true
 - id: bss:permission/budget-planning-advice/propose-budget-advice
   capability: bss:capability/budget-planning-advice
   kind: command
@@ -65,6 +115,76 @@ permissions:
   approval: true
   ai_agent: with_person
   description: Record that a team that asked for hiring and interviewing training has been trained; records nothing about individuals.
+  described: true
+- id: bss:permission/hiring-under-corporate-procedures/check-hire-readiness
+  capability: bss:capability/hiring-under-corporate-procedures
+  kind: query
+  operations:
+  - bss:operation/hiring-under-corporate-procedures/check-hire-readiness
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: 'See whether the Business Support Team''s own hire is ready to hand over: who the team selected, the open vacancy and its published role, and whether the budget for the hire is confirmed. Shows who the selected person is.'
+  described: true
+- id: bss:permission/hiring-under-corporate-procedures/record-budget-confirmation
+  capability: bss:capability/hiring-under-corporate-procedures
+  kind: command
+  operations:
+  - bss:operation/hiring-under-corporate-procedures/record-budget-confirmation
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Record that the Business Support Team's budget for a hire is confirmed. Touches no personal data.
+  described: true
+- id: bss:permission/hiring-under-corporate-procedures/hand-over-selected-hire
+  capability: bss:capability/hiring-under-corporate-procedures
+  kind: command
+  operations:
+  - bss:operation/hiring-under-corporate-procedures/hand-over-selected-hire
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Pass the person the Business Support Team selected for itself, with the published role, to the Management Team to be employed. Sends the selected person's identity outside the team.
+  described: true
+- id: bss:permission/hiring-under-corporate-procedures/record-hire-outcome
+  capability: bss:capability/hiring-under-corporate-procedures
+  kind: command
+  operations:
+  - bss:operation/hiring-under-corporate-procedures/record-hire-outcome
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: 'Record how the Business Support Team''s own hire ended: the person employed and placed in the team, declined on a published condition, or withdrawn. Never the findings of a check.'
+  described: true
+- id: bss:permission/new-member-onboarding/check-new-member-arrival
+  capability: bss:capability/new-member-onboarding
+  kind: query
+  operations:
+  - bss:operation/new-member-onboarding/check-new-member-arrival
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: See whether a person has been handed to the Business Support Team as its new member, so onboarding can start. Shows who the new member is, nothing from the employee record.
+  described: true
+- id: bss:permission/new-member-onboarding/record-ways-of-working-introduction
+  capability: bss:capability/new-member-onboarding
+  kind: command
+  operations:
+  - bss:operation/new-member-onboarding/record-ways-of-working-introduction
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Record that a new member of the Business Support Team has been introduced to the team's ways of working. Records no assessment of the person.
+  described: true
+- id: bss:permission/new-member-onboarding/hand-over-new-member-for-first-tmlu
+  capability: bss:capability/new-member-onboarding
+  kind: command
+  operations:
+  - bss:operation/new-member-onboarding/hand-over-new-member-for-first-tmlu
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Tell the team's Responsibilities & TMLUs that a new member's first responsibilities and first TMLU are due. Never carries the content of a TMLU.
   described: true
 - id: bss:permission/non-hire-record-disposal/record-end-of-hiring
   capability: bss:capability/non-hire-record-disposal

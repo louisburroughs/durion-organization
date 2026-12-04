@@ -1,0 +1,68 @@
+# For each glossary term: the capabilities, rules, operations and documents it leads to. Assembled by scripts/generate_tools.py from operations/*.yaml and the graphs.
+# Generated whole. Never edit by hand: change the glossary, the graph or operations/.
+# Draft: nothing here is implemented, and a permission listed here grants nothing.
+id: tech:tools/lexicon
+status: draft
+language_default: en
+entries:
+- key: tech:term/confirmation-of-budget-for-the-hire
+  terms:
+    en:
+    - Confirmation of budget for the hire
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/hand-over-of-the-selected-hire
+  terms:
+    en:
+    - Hand-over of the selected hire
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/lab-environment
+  terms:
+    en:
+    - Lab environment
+  capabilities:
+  - tech:capability/sandbox-provisioning
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/new-hire-onboarding
+  terms:
+    en:
+    - New-hire onboarding
+  capabilities:
+  - tech:capability/new-hire-onboarding
+  rules: []
+  operations:
+  - tech:operation/new-hire-onboarding/record-handover-received
+  - tech:operation/new-hire-onboarding/check-readiness
+  - tech:operation/new-hire-onboarding/record-welcome
+  - tech:operation/new-hire-onboarding/hand-over-to-assessment
+  documents: []
+  related: []
+- key: tech:term/onboarded-person
+  terms:
+    en:
+    - Onboarded person
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related:
+  - tech:journey/new-hire-onboarding-and-assessment
+- key: tech:term/staffing-need
+  terms:
+    en:
+    - Staffing need
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []

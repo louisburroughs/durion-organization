@@ -1,0 +1,32 @@
+# id: mgmt:catalog/specification/employee-record-keeping
+# status: draft
+# steward: TBD
+# capability: mgmt:capability/employee-record-keeping
+# sources: ontologies/management/domain-models/domain-map.md (Human Resources; Decisions from review,
+#          "Who owns time worked, leave and the record of where people work?" and "How are roles and
+#          base pay set?"), ontologies/management/domain-models/journey-map.md (new-hire-employment,
+#          stages 6 and 7), ontologies/management/knowledge-graph/graph.yaml (the capability's edges)
+# rules: mgmt:catalog/policy/published-roles-and-base-pay
+# Scope: the opening of the record for a new employee only (mgmt:journey/new-hire-employment, stage 6).
+# Not covered, because undecided: what the record holds beyond where the person works; a work location
+# that is not known, or outside the US; a person who withdraws after the record is opened; eligibility
+# not verified after the record is opened; retention, privacy and who may see the record.
+# See Open questions in capabilities/employee-record-keeping.md.
+Feature: Employee record keeping
+
+  Scenario: A new employee's record is opened with where the person works
+    Given a team's selected hire has been approved at new-hire intake
+    When the Employment and separation officer opens the person's employment record
+    Then the record states where the person works
+    And the record is kept inside the Human Resources domain
+
+  Scenario: Where a person works is recorded as a fact of its own, not taken from the pay benchmark
+    Given a new employee holds a published role whose base pay is based on the South Carolina market
+    When the person's employment record is opened
+    Then where the person works is recorded as the person's own work location
+    And the pay benchmark is not used as the work location
+
+  Scenario: The record is what Payroll & benefits uses to pay, tax and enrol the new employee
+    Given a new employee's employment record is open and states where the person works
+    When the Payroll and benefits administrator sets the person up on payroll, tax withholding and benefits
+    Then where the person works is taken from the employment record

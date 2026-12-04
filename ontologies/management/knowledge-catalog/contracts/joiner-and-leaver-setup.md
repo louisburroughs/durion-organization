@@ -1,0 +1,94 @@
+---
+id: mgmt:catalog/contract/joiner-and-leaver-setup
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/joiner-and-leaver-setup
+graph_nodes: [mgmt:capability/joiner-and-leaver-setup]
+sources:
+  - mgmt:catalog/capability/joiner-and-leaver-setup
+  - mgmt:catalog/specification/joiner-and-leaver-setup
+  - mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
+  - mgmt:catalog/contract/device-provisioning-and-lifecycle
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+---
+
+# Joiner and leaver setup: capability contract
+
+Promises that, on the signal that a selected person has been taken on, the new employee is equipped to work: a working workplace device, the company software and accounts with the access their role needs, all within Business Support's security and access policies. The setup creates the accounts and issues the device; the access is granted in Business Support's Identity & access management, which the setup triggers (decided 4 December 2026). It covers the joiner side only (`mgmt:journey/new-hire-employment`, stage 8); the leaver side is not in this draft.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The joiner signal | That a selected person has been taken on. Open: which facts about the person it carries, and when it is given (entry, open question 1) | Talent acquisition (New-hire intake); the record stays in Human Resources. Open: no context-map row carries it | yes | always |
+| The security and access policies | Published policies | Security policy & risk and Identity & access management (Business Support Team). Open: no context-map row carries them to the Management Team | no | always |
+| That the device is issued | That the new employee has a working workplace device | Device provisioning and lifecycle (Workplace technology & support) | yes; held in Workplace technology & support | before the setup is complete |
+| That the access is granted | That the new employee holds the access asked for | Identity & access management (Business Support Team; `bss:capability/access-provisioning`), which grants, reviews and revokes access under the access policy; the accounts themselves are created in this capability (decided 4 December 2026) | yes; held in Identity & access management | before the setup is complete |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The request for a device for a new employee | Which new employee needs a workplace device | Device provisioning and lifecycle (Workplace technology & support) | yes |
+| The request for access for a new employee | Which new employee needs access. Open: what it says about the access needed (entry, open question 5) | Identity & access management (Business Support Team). Open: no cross-domain contract yet (open question 3) | yes |
+| That the new employee is equipped | That the device, the company software and the accounts are in place | Open: who is told (entry, open question 6) | yes |
+
+## Preconditions
+
+1. Talent acquisition has signalled that a selected person has been taken on (`mgmt:capability/new-hire-intake`; "Equipping starts on the signal that a selected person has been taken on").
+2. Business Support's security and access policies for workplace technology are published (`mgmt:catalog/policy/workplace-technology-within-security-and-access-policies`; "The joiner setup stays within the security and access policies"). Open: their content is not in the repository.
+
+## Guarantees
+
+1. On the joiner signal the setup starts for the new employee and a workplace device is asked for ("Equipping starts on the signal that a selected person has been taken on").
+2. When the setup is complete the new employee has a working workplace device, the company software and accounts, created in the joiner setup, with the access their role needs, granted in Identity & access management ("A new employee is equipped to work").
+3. The device, the company software and the accounts are set up within Business Support's security and access policies ("The joiner setup stays within the security and access policies").
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A setup is asked for a person for whom Talent acquisition has given no signal | `mgmt.not-ready.no-joiner-signal` | No setup is started | Waits for the signal from Talent acquisition |
+| When the signal is given, or what it carries, is needed and no rule states it | `mgmt.undecided.joiner-signal-not-defined` | Open | Stops and raises the open question (entry, open questions 1 and 2) |
+| The security and access policies are not published | `mgmt.undecided.security-and-access-policies-not-defined` | Open | Stops and raises the open question |
+| The device is not issued yet | `mgmt.not-ready.no-device-available`, or another code of the device contract, passed on | The setup is not complete | See the [device contract](device-provisioning-and-lifecycle.md) |
+| The access asked for is not granted yet | `mgmt.not-ready.access-not-granted` | The setup is not complete. Open: what follows when access is refused | Waits for Identity & access management; see Business Support's access provisioning contract for its own codes |
+| The new employee is not equipped by the first day | `mgmt.undecided.not-equipped-by-first-day` | Open | Stops and raises the open question (entry, open question 7) |
+| The hire does not go ahead after the setup has started | `mgmt.withdrawn.selected-person-withdrew` (existing), or `mgmt.undecided.eligibility-unverified-after-agreement` (existing), passed on | Open: recovering the device and closing the accounts is the leaver side, not covered by this draft | Open (entry, open question 7) |
+
+## Rules enforced
+
+- `mgmt:catalog/policy/workplace-technology-within-security-and-access-policies`: precondition 2 and guarantee 3.
+
+## Related capabilities
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| New-hire intake (`mgmt:capability/new-hire-intake`) | triggers | Joiner and leaver setup | Talent acquisition gives the "signal of new hires to equip" (graph); *Equipping a new joiner*, trigger and stage 1 |
+| Joiner and leaver setup | triggers | Device provisioning and lifecycle (`mgmt:capability/device-provisioning-and-lifecycle`) | The setup asks for the device and waits for its outcome (graph: "a fixed checklist of devices and accounts"; stage 8) |
+| Joiner and leaver setup (`mgmt:capability/joiner-and-leaver-setup`) | triggers | Access provisioning (`bss:capability/access-provisioning`) | "Joiner setup triggers access provisioning" (Management domain map, Decisions from review, 4 December 2026; the graph holds the edge): the setup creates the accounts, and Identity & access management grants, reviews and revokes access under the access policy. Access is granted "on request, in line with access policy" (Business Support graph); the setup then waits for the outcome |
+| Employee record keeping (`mgmt:capability/employee-record-keeping`) | precedes | Joiner and leaver setup | Order of the journey only: the record is opened at stage 6, devices and accounts are provided at stage 8 |
+
+Stage 9 uses New-hire intake again for the hand-over to the team; no edge back to intake is reported, because no source says the hand-over waits for the setup.
+
+## Links
+
+- Capability entry: [`../capabilities/joiner-and-leaver-setup.md`](../capabilities/joiner-and-leaver-setup.md)
+- Specification: [`../specifications/joiner-and-leaver-setup.feature`](../specifications/joiner-and-leaver-setup.feature)
+- Rules: [`../policies/workplace-technology-within-security-and-access-policies.md`](../policies/workplace-technology-within-security-and-access-policies.md)
+- Decisions: Management domain map, Decisions from review, "Who runs workplace technology and buys for the corporation?"; "Where does granting a new employee's access to company systems sit" (4 December 2026: split).
+- Cross-domain contracts it relies on: none. Three things cross a domain or team boundary here (the joiner signal from Talent acquisition, the request for access to Identity & access management and its outcome back, and the security and access policies from Business Support). No context-map row carried any of them when this contract was written, so no cross-domain contract was written. A row for the access hand-over (Workplace technology & support and Identity & access management) is being added with the decision of 4 December 2026; its cross-domain contract is the next step (open question 3).
+
+## Open questions
+
+1. When the joiner signal is given and what it carries (entry, open question 1). It decides whether a new employee can be equipped by the first day.
+2. Answered on 4 December 2026 (Management domain map, Decisions from review): split. This capability creates the accounts and issues the device; Business Support's Identity & access management grants, reviews and revokes access under the access policy; joiner setup triggers access provisioning. Still open: what the request says about the access needed (entry, open question 5).
+3. The hand-overs across a domain or team boundary (see Links). Next step: write the cross-domain contract for the access hand-over between Workplace technology & support and Identity & access management, once its context-map row (being added with the decision of 4 December 2026) is in both teams' maps. The joiner signal and the security and access policies still have no context-map row.
+4. Who is told that the new employee is equipped, and whether the hand-over to the team waits for it (entry, open question 6).
+5. How "personal data stays inside this domain" (Human Resources) fits a joiner signal that names a person to Shared Operations and, from there, to Business Support. Runs into the parked point in the Management domain map, open question 8, second item.

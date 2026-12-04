@@ -6,6 +6,8 @@ Rules Durion has chosen. Back to the [catalog index](../index.md).
 
 | Entry | Description | Status |
 | --- | --- | --- |
+| [Access follows access policy](access-follows-access-policy.md) | Access to Durion systems and data is granted in line with the access policies set in Security policy & risk. | draft |
+| [Emergency access is not held in Identity & access management](emergency-access-not-held-in-identity-access-management.md) | Emergency (break-glass) access to critical accounts held by one person or one team is held by the Management Team, in Workplace technology & support. | draft |
 | [Financial advice is advisory](financial-advice-is-advisory.md) | Financial Advisory advises; the Product Team decides. | draft |
 | [People-practice training and materials follow the Management Team's role and pay frameworks](people-practice-materials-follow-management-frameworks.md) | Training and materials on hiring, interviewing, onboarding and feedback are aligned with the Management Team's role and pay frameworks. | draft |
 | [Screening is advisory: Business Support equips and hands back, the team decides](screening-is-advisory.md) | Preliminary screening of candidates is a service a team asks for. | draft |

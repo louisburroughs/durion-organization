@@ -5,6 +5,24 @@ id: bss:tools/lexicon
 status: draft
 language_default: en
 entries:
+- key: bss:term/access-policy
+  terms:
+    en:
+    - Access policy
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/access-request
+  terms:
+    en:
+    - Access request
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/advice-as-opposed-to-approval
   terms:
     en:
@@ -16,6 +34,15 @@ entries:
   operations: []
   documents:
   - bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
+  related: []
+- key: bss:term/budget-confirmation-for-a-hire
+  terms:
+    en:
+    - Budget confirmation (for a hire)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: bss:term/budget-planning-advice
   terms:
@@ -40,10 +67,55 @@ entries:
   documents:
   - bss:contract/candidate-screening-support-to-membership-hiring-screened-candidates
   related: []
+- key: bss:term/emergency-break-glass-access
+  terms:
+    en:
+    - Emergency (break-glass) access
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/first-tmlu
+  terms:
+    en:
+    - First TMLU
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/identity
+  terms:
+    en:
+    - Identity
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/legal-hold
   terms:
     en:
     - Legal hold
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/new-employee
+  terms:
+    en:
+    - New employee
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/new-member
+  terms:
+    en:
+    - New member
   capabilities: []
   rules: []
   operations: []
@@ -63,6 +135,15 @@ entries:
   documents:
   - bss:contract/candidate-screening-support-to-membership-hiring-screened-candidates
   related: []
+- key: bss:term/onboarding-of-a-new-member
+  terms:
+    en:
+    - Onboarding (of a new member)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/people-practice-materials
   terms:
     en:
@@ -73,6 +154,15 @@ entries:
   documents:
   - bss:contract/people-practice-training-materials-to-membership-hiring-training
   - mgmt:contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks
+  related: []
+- key: bss:term/placement-in-the-team
+  terms:
+    en:
+    - Placement in the team
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: bss:term/preliminary-screening
   terms:
@@ -87,6 +177,15 @@ entries:
   - bss:operation/preliminary-candidate-screening/read-screening-result
   documents:
   - bss:contract/candidate-screening-support-to-membership-hiring-screened-candidates
+  related: []
+- key: bss:term/privileged-access
+  terms:
+    en:
+    - Privileged access
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: bss:term/product-results
   terms:
@@ -130,6 +229,24 @@ entries:
   terms:
     en:
     - Screening guides
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/security-and-access-policies
+  terms:
+    en:
+    - Security and access policies
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/team-member-letter-of-understanding-tmlu
+  terms:
+    en:
+    - Team Member Letter of Understanding (TMLU)
   capabilities: []
   rules: []
   operations: []

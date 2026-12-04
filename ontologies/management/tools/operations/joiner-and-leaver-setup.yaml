@@ -1,0 +1,173 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/joiner-and-leaver-setup.
+# Scope: the joiner side only (journey mgmt:journey/new-hire-employment, stage 8).
+id: "mgmt:tools/operations/joiner-and-leaver-setup"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/joiner-and-leaver-setup"
+contract: "mgmt:catalog/contract/joiner-and-leaver-setup"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: identity lifecycle (joiner, mover, leaver) workflow, within the identity and device administration product."
+
+operations:
+  - id: "mgmt:operation/joiner-and-leaver-setup/record-joiner-signal"
+    purpose: "Record that Talent acquisition has signalled a new employee to equip, and start the joiner setup."
+    kind: command
+    when_to_use: >-
+      Use it when Talent acquisition signals that a selected person has been taken on. It starts
+      the setup and asks for a workplace device for the new employee.
+    when_not_to_use: >-
+      Do not use it for a person a team has only selected, or for a leaver. It issues no device
+      and grants no access itself.
+    inputs:
+      - fact: "The joiner signal"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        required: always
+        note: "Open: which facts about the person it carries and when it is given; no context-map row carries it."
+    outputs:
+      - fact: "The request for a device for a new employee"
+        to: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1]
+    errors:
+      - "mgmt.not-ready.no-joiner-signal"
+      - "mgmt.undecided.joiner-signal-not-defined"
+    permission: "mgmt:permission/joiner-and-leaver-setup/record-joiner-signal"
+    callers:
+      roles:
+        - "mgmt:role/workplace-technology-administrator"
+        - "mgmt:role/people-and-pay-framework-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "When the joiner signal is given and what it carries are open (contract open question 1), and no context-map row carries it (open question 3)."
+
+  - id: "mgmt:operation/joiner-and-leaver-setup/request-joiner-access"
+    purpose: "Ask Identity & access management for the access a new employee needs."
+    kind: command
+    when_to_use: >-
+      Use it once the joiner setup has started for a new employee, to ask for the access the
+      person needs, in line with the access policy.
+    when_not_to_use: >-
+      It grants nothing: granting, reviewing and revoking access is Business Support's access
+      provisioning (decided 4 December 2026). It does not create the accounts, which the joiner
+      setup does itself. Do not use it to change or remove access.
+    inputs:
+      - fact: "The joiner signal"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        required: always
+      - fact: "The security and access policies"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+        note: "Open: no context-map row carries them to the Management Team."
+    outputs:
+      - fact: "The request for access for a new employee"
+        to: "bss:subdomain/identity-access-management"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [3]
+    errors:
+      - "mgmt.not-ready.no-joiner-signal"
+      - "mgmt.undecided.security-and-access-policies-not-defined"
+    permission: "mgmt:permission/joiner-and-leaver-setup/request-joiner-access"
+    callers:
+      roles:
+        - "mgmt:role/workplace-technology-administrator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Where granting access sits was decided on 4 December 2026 (split: the joiner setup creates the accounts, Identity & access management grants the access; contract open question 2, answered). Still open: what the request says about the access needed (entry open question 5), and the cross-domain contract for the request, which is not yet written (contract open question 3)."
+
+  - id: "mgmt:operation/joiner-and-leaver-setup/record-joiner-equipped"
+    purpose: "Record that the new employee has a working device, the company software and the accounts, all within the policies."
+    kind: command
+    when_to_use: >-
+      Use it when the device is issued, the company software is set up and the access asked for
+      is granted.
+    when_not_to_use: >-
+      Do not use it while any of the three is missing. It does not hand the employee to the team
+      and it is not the team's own onboarding.
+    inputs:
+      - fact: "That the device is issued"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+        required: always
+      - fact: "That the access is granted"
+        from: "bss:subdomain/identity-access-management"
+        personal_data: true
+        required: always
+        note: "Open: no cross-domain contract carries the outcome back yet (contract open question 3)."
+    outputs:
+      - fact: "That the new employee is equipped"
+        to: "open"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [2, 3]
+    errors:
+      - "mgmt.not-ready.no-device-available"
+      - "mgmt.not-ready.access-not-granted"
+      - "mgmt.undecided.not-equipped-by-first-day"
+      - "mgmt.withdrawn.selected-person-withdrew"
+      - "mgmt.undecided.eligibility-unverified-after-agreement"
+    permission: "mgmt:permission/joiner-and-leaver-setup/record-joiner-equipped"
+    callers:
+      roles:
+        - "mgmt:role/workplace-technology-administrator"
+        - "mgmt:role/workplace-support-agent"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Who is told that the new employee is equipped, and what happens when the person is not equipped by the first day or the hire does not go ahead, are open (contract open question 4; entry open question 7)."
+
+  - id: "mgmt:operation/joiner-and-leaver-setup/check-joiner-setup"
+    purpose: "Tell how far the setup of a new employee has got: device, company software and accounts."
+    kind: query
+    when_to_use: >-
+      Use it to find out whether a new employee is equipped, or what the setup is waiting for.
+    when_not_to_use: >-
+      It changes nothing, and it shows no fact about the person beyond the state of the setup.
+    inputs:
+      - fact: "The joiner signal"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "Whether the new employee is equipped, or what the setup is waiting for"
+        to: "mgmt:role/workplace-technology-administrator"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "mgmt.not-ready.no-joiner-signal"
+      - "mgmt.not-ready.no-device-available"
+      - "mgmt.not-ready.access-not-granted"
+    permission: "mgmt:permission/joiner-and-leaver-setup/check-joiner-setup"
+    callers:
+      roles:
+        - "mgmt:role/workplace-technology-administrator"
+        - "mgmt:role/workplace-support-agent"
+        - "mgmt:role/people-and-pay-framework-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "Only the joiner side is designed. The leaver side (recovering devices, closing accounts, the role holder's confirmation in the graph's secondary mode) has no contract yet, so no operation is defined for it."
+  - "No event is defined: the joiner signal, the request for access and its outcome, and the security and access policies each cross a domain or team boundary with no cross-domain contract. A context-map row for the access hand-over (Workplace technology & support and Identity & access management) is being added with the decision of 4 December 2026; its cross-domain contract is the next step (contract open question 3). The joiner signal and the policies still have no context-map row."
+  - "The decision of 4 December 2026 places creating the new employee's accounts in this capability. No operation is defined for it: the contract has no separate guarantee for creating the accounts."
+  - "The joiner signal is an input fact from Talent acquisition, not a command with an approval: the setup never gates the hire."
+  - "The capability is rule-driven, but the template can name only roles and AI agents as callers: whether the checklist runs on the signal with nobody calling it is not expressible here."
+  - "Whether the setup of company software is this capability's own work or Company software administration's is open (entry open question 8); no separate operation is defined for it."

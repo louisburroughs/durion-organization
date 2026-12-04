@@ -1418,6 +1418,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Welcoming someone and building trust needs a person; lab access and setup steps can be scripted."
+    sources: ["tech:catalog/capability/new-hire-onboarding", "tech:catalog/contract/new-hire-onboarding"]
   - id: tech:capability/capability-assessment
     type: Capability
     label: "Capability assessment"
@@ -1642,6 +1643,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Procedure and budget checks are largely rule-following paperwork AI can prepare; a role holder approves each hire before it proceeds."
+    sources: ["tech:catalog/capability/hiring-within-corporate-procedures", "tech:catalog/contract/hiring-within-corporate-procedures"]
   - id: tech:capability/staffing-needs-planning
     type: Capability
     label: "Staffing needs planning"
@@ -4971,6 +4973,78 @@ nodes:
         - name: "Confirmation back to Records management"
           roles: ["tech:role/tmlu-steward", "bss:role/records-manager"]
           gap: "No capability names the confirmation that a holder has carried out a hold or disposal."
+  - id: tech:specification/hiring-within-corporate-procedures
+    type: Document
+    label: "Hiring within corporate procedures (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/hiring-within-corporate-procedures"]
+  - id: tech:specification/new-hire-onboarding
+    type: Document
+    label: "New-hire onboarding (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/new-hire-onboarding"]
+  - id: tech:contract/hiring-within-corporate-procedures
+    type: Document
+    label: "Hiring within corporate procedures: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/hiring-within-corporate-procedures"]
+  - id: tech:contract/new-hire-onboarding
+    type: Document
+    label: "New-hire onboarding: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/new-hire-onboarding"]
+  - id: tech:term/lab-environment
+    type: Concept
+    label: "Lab environment"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/new-hire-onboarding
+    type: Concept
+    label: "New-hire onboarding"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/onboarded-person
+    type: Concept
+    label: "Onboarded person"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/staffing-need
+    type: Concept
+    label: "Staffing need"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/confirmation-of-budget-for-the-hire
+    type: Concept
+    label: "Confirmation of budget for the hire"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/hand-over-of-the-selected-hire
+    type: Concept
+    label: "Hand-over of the selected hire"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -14515,3 +14589,84 @@ edges:
     type: uses
     props:
       stage: 3
+  - from: tech:capability/hiring-within-corporate-procedures
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: tech:capability/hiring-within-corporate-procedures
+    to: mgmt:policy/hire-approval-on-published-conditions
+    type: governed_by
+  - from: tech:capability/hiring-within-corporate-procedures
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: tech:capability/hiring-within-corporate-procedures
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: tech:capability/hiring-within-corporate-procedures
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: tech:capability/hiring-within-corporate-procedures
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: tech:capability/hiring-within-corporate-procedures
+    to: tech:specification/hiring-within-corporate-procedures
+    type: documented_by
+  - from: tech:capability/new-hire-onboarding
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: tech:capability/new-hire-onboarding
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: tech:capability/new-hire-onboarding
+    to: tech:specification/new-hire-onboarding
+    type: documented_by
+  - from: tech:capability/hiring-within-corporate-procedures
+    to: tech:contract/hiring-within-corporate-procedures
+    type: documented_by
+  - from: tech:capability/new-hire-onboarding
+    to: tech:contract/new-hire-onboarding
+    type: documented_by
+  - from: tech:term/lab-environment
+    to: tech:capability/sandbox-provisioning
+    type: relates_to
+    props:
+      role: "named in the glossary entry"
+  - from: tech:term/new-hire-onboarding
+    to: tech:capability/new-hire-onboarding
+    type: relates_to
+    props:
+      role: "named in the glossary entry"
+  - from: tech:term/onboarded-person
+    to: tech:journey/new-hire-onboarding-and-assessment
+    type: relates_to
+    props:
+      role: "named in the glossary entry"
+  - from: tech:capability/new-hire-onboarding
+    to: mgmt:capability/new-hire-intake
+    type: requires
+    props:
+      basis: "ontologies/management/knowledge-catalog/contracts/new-hire-intake.md guarantee 6; Management journey map, new-hire-employment stage 9"
+      note: "Onboarding's precondition 1 (the person is an employee handed to the team) holds only because intake hands the person back as an employee."
+  - from: tech:capability/hiring-within-corporate-procedures
+    to: tech:capability/member-selection
+    type: requires
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md, tech:journey/member-hiring stages 6 and 7. Note: member-selection is not a capability of mgmt:journey/new-hire-employment."
+      note: "The hand-over carries the team's selection (contract precondition 3)."
+  - from: tech:capability/hiring-within-corporate-procedures
+    to: tech:capability/operating-budget-planning
+    type: requires
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md, tech:journey/member-hiring stage 2. Not a capability of mgmt:journey/new-hire-employment."
+      note: "The budget the hire is confirmed against (contract precondition 2)."
+  - from: tech:capability/hiring-within-corporate-procedures
+    to: mgmt:capability/hiring-procedures
+    type: requires
+    props:
+      basis: "mgmt:catalog/policy/hiring-within-corporate-procedures point 2; graph relates_to edge to mgmt:subdomain/talent-acquisition"
+      note: "The procedures the team hires within are kept there (contract precondition 5)."
+  - from: tech:capability/staffing-needs-planning
+    to: tech:capability/hiring-within-corporate-procedures
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md, tech:journey/member-hiring. Not a capability of mgmt:journey/new-hire-employment."
+      note: "Stage 1 before stage 2."
