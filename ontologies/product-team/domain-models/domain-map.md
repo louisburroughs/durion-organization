@@ -146,7 +146,7 @@ The operating model lists these as still to define, and they set the real edges 
 4. **Profit definitions:** distributable profit, cost allocation, treatment of losses and reserves, and funding for products that aren't yet profitable.
 5. **Incubation and failure criteria** for new products and failing teams.
 6. **Team constitution:** the proposed document formalizing each team's authority.
-7. **From the contracts for *Hiring a team member*** (first phase 6 slice): who makes the offer to the selected person, where the journey goes after a decline at intake or a withdrawal, what follows when a planned hire does not fit the budget, and whether the need or the selection may be delegated to one member. Listed with the parked points in the [phase 6 review notes](reviews/member-hiring-phase-6.md); none is decided.
+7. **From the contracts for *Hiring a team member*** (first phase 6 slice): where the journey goes after a decline at intake or a withdrawal, what follows when a planned hire does not fit the budget, and whether the need or the selection may be delegated to one member. Listed with the parked points in the [phase 6 review notes](reviews/member-hiring-phase-6.md); none is decided.
 
 ## Connections and coupling
 

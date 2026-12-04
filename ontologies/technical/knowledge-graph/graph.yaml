@@ -4507,7 +4507,7 @@ nodes:
           roles: ["tech:role/membership-coordinator", "tech:role/talent-pathway-steward", "tech:role/consensus-facilitator"]
         - name: "Offer and employment within corporate procedures"
           roles: ["tech:role/membership-coordinator", "mgmt:role/employment-and-separation-officer", "mgmt:role/people-and-pay-framework-steward"]
-          gap: "Who makes the offer and who signs the employment agreement is not decided in the domain maps; roles are candidates only."
+          gap: "Who signs the employment agreement is not decided in the domain maps; roles are candidates only. (The Management Team makes the offer, in Talent acquisition: decided 4 December 2026.)"
         - name: "Placement in the team and workplace set-up"
           roles: ["tech:role/membership-coordinator", "mgmt:role/workplace-technology-administrator"]
   - id: tech:journey/graduate-and-developing-employee-placement

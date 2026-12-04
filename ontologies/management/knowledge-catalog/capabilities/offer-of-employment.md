@@ -105,7 +105,8 @@ Not settled; each is an open question:
 
 Proposed:
 
-- `mgmt:journey/new-hire-employment`, a new stage 2 in the order proposed above.
+- `mgmt:journey/new-hire-employment`, stage 2 (candidate; the order is proposed above and not decided).
+- `pt:journey/member-hiring`, stage 6, "Hand-over of the selected hire for employment".
 - `pt:journey/member-hiring`, stage 6, "Hand-over of the selected hire for employment" (the Product Team's agent owns that journey; a suggestion).
 - The Technical Team's journey map has a stage "Offer and employment within corporate procedures" whose gap asks who makes the offer; the other teams' hiring journeys use intake in the same way. Whether they use this capability is for their agents.
 

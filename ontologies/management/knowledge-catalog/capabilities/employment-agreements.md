@@ -58,7 +58,7 @@ For a new hire: an employment agreement between the corporation and the person i
 ## Used by
 
 - `pt:journey/member-hiring`, stage 6, "Hand-over of the selected hire for employment".
-- `mgmt:journey/new-hire-employment`, stage 3, "Preparation and signature of the employment agreement".
+- `mgmt:journey/new-hire-employment`, stage 4, "Preparation and signature of the employment agreement".
 - Also, per the journey maps: updates of the agreement after a record change, a move between teams or a pay change (Management); intake of the people chosen when a team is rebuilt (Management); the Management Team's, Business Support's and the Technical Team's own hiring. Business Support's graph also names it as the source of employment agreements carrying intellectual-property terms.
 
 ## Specification
@@ -71,7 +71,7 @@ For a new hire: an employment agreement between the corporation and the person i
 
 ## Open questions
 
-1. **Who signs the employment agreement for the corporation.** Not decided; the list of who may sign for or bind the company sits with Governance (gap in `mgmt:journey/new-hire-employment`, stage 3).
+1. **Who signs the employment agreement for the corporation.** Not decided; the list of who may sign for or bind the company sits with Governance (gap in `mgmt:journey/new-hire-employment`, stage 4).
 2. Who makes the offer and how the offer relates to the agreement. *Decided (4 December 2026):* the Management Team, in Talent acquisition, makes the offer on the team's selection; it carries the published role, its base pay and the published conditions of employment (Management domain map, Decisions from review, "Who makes the offer to the person a team has selected: the team or the Management Team?"). *Proposed:* the offer is a separate candidate capability, [Offer of employment](offer-of-employment.md), made before the agreement and not replacing it; the agreement is still prepared only for an approved hire. Still open: where the offer falls in the order of checks, approval and agreement, and whether an accepted conditional offer is in law an agreement that might have to be undone (that entry, open questions 1 and 2). The Technical Team journey map still records the gap.
 3. Who approves the agreement templates, and where legal judgement on them comes from. The domain map says the Management Team gets legal advice from a third-party expert service; the graph marks this capability in-house.
 4. Which terms the agreement carries beyond role and base pay (for example intellectual-property terms, which Business Support's graph expects, and work location, which is recorded in Employment & separation).

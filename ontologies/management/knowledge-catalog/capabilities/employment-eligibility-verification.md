@@ -26,7 +26,7 @@ Proposed: Employment & separation subdomain, Human Resources domain, Management 
 
 Candidates from the graph; none is agreed.
 
-- Accountable (proposed): Employment and separation officer (`mgmt:role/employment-and-separation-officer`), the role named on stage 4 of `mgmt:journey/new-hire-employment`.
+- Accountable (proposed): Employment and separation officer (`mgmt:role/employment-and-separation-officer`), the role named on stage 5 of `mgmt:journey/new-hire-employment`.
 - Contributing (proposed): People and pay framework steward (receives the result for the approval at intake); Compliance officer (the obligation, its jurisdiction and its reporting).
 
 ## How it is done
@@ -65,7 +65,7 @@ Not settled; each is an open question:
 Proposed:
 
 - `pt:journey/member-hiring`, stage 6, "Hand-over of the selected hire for employment".
-- `mgmt:journey/new-hire-employment`, stage 4, "Verification of employment eligibility, after the offer is accepted and before or at the start of work".
+- `mgmt:journey/new-hire-employment`, stage 5, "Verification of employment eligibility, after the offer is accepted and before or at the start of work".
 
 ## Specification
 
@@ -88,7 +88,7 @@ Still missing: the US states and Canadian provinces involved, so no state, provi
 1. Outside evidence was missing; part is now gathered (see Evidence). Original note: outside evidence is missing: what the law requires of the employer, by whom, when and with what record, in the US (federal, and the states where people work, which are not listed) and then in Canada. Nothing here states it. An earlier gap text in the graph named a US form; no source for it is in the RAG.
 2. The right to work is not yet a published condition: the decision gives it as an example only.
 3. Where the capability sits: Employment & separation (proposed, with the employee record) or Talent acquisition (beside intake).
-4. Order. *Decided (4 December 2026):* the background check and the approval come before the employment agreement; employment eligibility is verified after the offer is accepted and before or at the start of work, and the hire is approved on condition that it is verified. In `mgmt:journey/new-hire-employment` the background check and approval are stage 2, the agreement stage 3 and eligibility verification stage 4. *Decided (4 December 2026):* the offer whose acceptance this timing runs from is made by the Management Team, in Talent acquisition, on the team's selection (Management domain map, Decisions from review, "Who makes the offer to the person a team has selected: the team or the Management Team?"). *Proposed:* the acceptance comes from the candidate capability [Offer of employment](offer-of-employment.md), as a new journey stage after receipt, which would move this verification to stage 5; where the offer falls in the order is not decided.
+4. Order. *Decided (4 December 2026):* the background check and the approval come before the employment agreement; employment eligibility is verified after the offer is accepted and before or at the start of work, and the hire is approved on condition that it is verified. In `mgmt:journey/new-hire-employment` the background check and approval are stage 3, the agreement stage 4 and eligibility verification stage 5 (the offer is a candidate stage 2). *Decided (4 December 2026):* the offer whose acceptance this timing runs from is made by the Management Team, in Talent acquisition, on the team's selection (Management domain map, Decisions from review, "Who makes the offer to the person a team has selected: the team or the Management Team?"). *Proposed:* the acceptance comes from the candidate capability [Offer of employment](offer-of-employment.md), as a new journey stage after receipt, which would move this verification to stage 5; where the offer falls in the order is not decided.
 5. Whether a person must examine the evidence, and whether that can be done remotely for a remote workforce: depends on the law in question 1 and decides the mode.
 6. Where the verification record is kept, for how long and who may see it: the retention rule sits in Records management & retention and the privacy rule in Privacy & data protection (Business Support); needs agreement from `bss-data-management-security`.
 7. What Compliance tracks and reports about the verifications, and in what form (never individual data in enterprise risk signals).

@@ -52,7 +52,7 @@ None of these is settled by a recorded decision; each is an open question.
 Settled by a recorded decision:
 
 - A published condition of employment is not met: the hire is declined on that condition. Intake never declines a hire on any other ground ([hire approval on published conditions only](../policies/hire-approval-on-published-conditions.md)). What then happens to the vacancy is open.
-- A check that the law may require (identity, employment eligibility) cannot be completed. What then happens is open (`mgmt:journey/new-hire-employment`, stage 4).
+- A check that the law may require (identity, employment eligibility) cannot be completed. What then happens is open (`mgmt:journey/new-hire-employment`, stage 5).
 
 ## Rules it depends on
 
@@ -67,7 +67,7 @@ Settled by a recorded decision:
 ## Used by
 
 - `pt:journey/member-hiring`, stage 6, "Hand-over of the selected hire for employment".
-- `mgmt:journey/new-hire-employment`, stages 1, 2 and 8.
+- `mgmt:journey/new-hire-employment`, stages 1, 3 and 9.
 - Also, per the journey maps: forming the first members of a new venture and rebuilding a team (Management); the joiner signal for workplace technology (Management) and for identity creation (Business Support); the Management Team's own member hiring; Business Support's applicant-record transfer and its own hiring; the Technical Team's placement, graduate hiring and own hiring.
 
 ## Specification

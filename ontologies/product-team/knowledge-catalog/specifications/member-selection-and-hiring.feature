@@ -7,7 +7,8 @@
 #          ontologies/business-support/domain-models/domain-map.md ("Candidate screening support");
 #          ontologies/management/domain-models/domain-map.md (Human Resources: "Hiring decisions stay with the teams")
 # Not specified because undecided: a hire that does not fit corporate personnel and budget procedures (not yet defined);
-#          who makes the offer; whether the Management Team can decline a selected hire; what AI may do in comparing candidates.
+#          what AI may do in comparing candidates. (Decided 4 December 2026: the Management Team makes the offer, in
+#          Talent acquisition, and may decline a selected hire only where a published condition of employment is not met.)
 Feature: Member selection and hiring
   Selecting and hiring new members within corporate personnel and budget procedures.
 

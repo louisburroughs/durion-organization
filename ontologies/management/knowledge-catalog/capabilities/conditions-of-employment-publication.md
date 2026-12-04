@@ -66,7 +66,7 @@ Not settled; each is an open question:
 Proposed:
 
 - `pt:journey/member-hiring`, stage 3, "Opening of the vacancy within corporate hiring procedures".
-- `mgmt:journey/new-hire-employment`, stage 2.
+- `mgmt:journey/new-hire-employment`, stages 2 and 3.
 
 ## Specification
 

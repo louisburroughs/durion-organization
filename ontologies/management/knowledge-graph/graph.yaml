@@ -162,6 +162,18 @@ nodes:
       provider: in-house
       mode_reason: "Intake steps are mostly programmable; a person approves each hire, and identity or eligibility checks may be required by law (jurisdiction to check)."
     sources: ["mgmt:catalog/capability/new-hire-intake", "mgmt:catalog/contract/new-hire-intake"]
+  - id: mgmt:capability/offer-of-employment
+    type: Capability
+    label: "Offer of employment"
+    description: "Making the corporation's offer of employment to the person a team has selected, carrying the published role, its base pay and the published conditions of employment, and recording whether the person accepts. It does not reopen the team's choice, approve the hire or replace the employment agreement."
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "The offer is assembled from the published role, rate and conditions, which is programmable; a role holder approves it before it is made because it commits the corporation as employer."
+    sources: ["mgmt:catalog/capability/offer-of-employment", "mgmt:catalog/contract/offer-of-employment"]
   - id: mgmt:capability/conditions-of-employment-publication
     type: Capability
     label: "Conditions of employment publication"
@@ -3296,6 +3308,9 @@ nodes:
       stages:
         - name: "Receipt of the selected hire from the team"
           roles: ["mgmt:role/people-and-pay-framework-steward", "pt:role/membership-coordinator", "bss:role/bss-membership-coordinator", "tech:role/membership-coordinator", "mgmt:role/management-membership-steward"]
+        - name: "Offer of employment on the team's selection, conditional on the published conditions of employment, and its acceptance"
+          roles: ["mgmt:role/people-and-pay-framework-steward", "mgmt:role/employment-and-separation-officer"]
+          gap: "Where the offer falls in the order is a proposal, not decided. Which role may make an offer that binds the corporation is not decided (the signing-authority list sits with Governance). Whether an accepted conditional offer is in law an agreement depends on the US state or Canadian province and is not in the RAG."
         - name: "Checks and approval against the published conditions of employment"
           roles: ["mgmt:role/employment-and-separation-officer", "mgmt:role/people-and-pay-framework-steward"]
           gap: "The conditions of employment are not yet defined, and the law behind each check is not in the RAG (US federal and the states involved first, then Canada)."
@@ -6504,6 +6519,28 @@ nodes:
       kind: contract
       contract_kind: cross-domain
     sources: ["mgmt:catalog/contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks"]
+  - id: mgmt:specification/offer-of-employment
+    type: Document
+    label: "Offer of employment (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/offer-of-employment"]
+  - id: mgmt:term/offer-of-employment
+    type: Concept
+    label: "Offer of employment"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:contract/offer-of-employment
+    type: Document
+    label: "Offer of employment: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/offer-of-employment"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -13513,67 +13550,67 @@ edges:
     to: mgmt:capability/employment-agreements
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/employee-record-keeping
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/payroll-processing
     type: uses
     props:
-      stage: 6
+      stage: 7
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/payroll-tax-withholding
     type: uses
     props:
-      stage: 6
+      stage: 7
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/benefits-administration
     type: uses
     props:
-      stage: 6
+      stage: 7
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/joiner-and-leaver-setup
     type: uses
     props:
-      stage: 7
+      stage: 8
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/device-provisioning-and-lifecycle
     type: uses
     props:
-      stage: 7
+      stage: 8
   - from: mgmt:journey/new-hire-employment
     to: bss:capability/access-provisioning
     type: uses
     props:
-      stage: 7
+      stage: 8
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/new-hire-intake
     type: uses
     props:
-      stage: 8
+      stage: 9
   - from: mgmt:journey/new-hire-employment
     to: pt:capability/new-member-onboarding
     type: uses
     props:
-      stage: 8
+      stage: 9
   - from: mgmt:journey/new-hire-employment
     to: bss:capability/new-member-onboarding
     type: uses
     props:
-      stage: 8
+      stage: 9
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/new-member-onboarding
     type: uses
     props:
-      stage: 8
+      stage: 9
   - from: mgmt:journey/new-hire-employment
     to: tech:capability/new-hire-onboarding
     type: uses
     props:
-      stage: 8
+      stage: 9
   - from: mgmt:journey/new-hire-employment
     to: mgmt:domain/human-resources
     type: relates_to
@@ -20741,22 +20778,22 @@ edges:
     to: mgmt:capability/conditions-of-employment-publication
     type: uses
     props:
-      stage: 2
+      stage: 3
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/employment-eligibility-verification
     type: uses
     props:
-      stage: 4
+      stage: 5
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/pre-employment-background-check
     type: uses
     props:
-      stage: 2
+      stage: 3
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/new-hire-intake
     type: uses
     props:
-      stage: 2
+      stage: 3
   - from: mgmt:capability/new-hire-intake
     to: mgmt:policy/hire-approval-on-published-conditions
     type: governed_by
@@ -21114,3 +21151,98 @@ edges:
   - from: mgmt:subdomain/talent-acquisition
     to: mgmt:contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks
     type: documented_by
+  - from: mgmt:capability/offer-of-employment
+    to: mgmt:subdomain/talent-acquisition
+    type: part_of
+  - from: mgmt:capability/offer-of-employment
+    to: mgmt:role/people-and-pay-framework-steward
+    type: owned_by
+  - from: mgmt:capability/offer-of-employment
+    to: mgmt:subdomain/employment-separation
+    type: relates_to
+    props:
+      role: "Receives the fact that the offer is accepted (start of eligibility verification) and prepares the agreement that follows"
+  - from: mgmt:capability/offer-of-employment
+    to: pt:subdomain/membership-hiring
+    type: relates_to
+    props:
+      role: "Source of the selection the offer is made on"
+  - from: mgmt:role/employment-and-separation-officer
+    to: mgmt:capability/offer-of-employment
+    type: relates_to
+    props:
+      role: "The offer's terms are the ones the employment agreement will carry"
+  - from: mgmt:journey/new-hire-employment
+    to: mgmt:capability/offer-of-employment
+    type: uses
+    props:
+      stage: 2
+  - from: mgmt:journey/new-hire-employment
+    to: mgmt:capability/role-and-pay-frameworks
+    type: uses
+    props:
+      stage: 2
+  - from: mgmt:journey/new-hire-employment
+    to: mgmt:capability/conditions-of-employment-publication
+    type: uses
+    props:
+      stage: 2
+  - from: mgmt:capability/offer-of-employment
+    to: mgmt:policy/hire-approval-on-published-conditions
+    type: governed_by
+  - from: mgmt:capability/offer-of-employment
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/offer-of-employment
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: mgmt:capability/offer-of-employment
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: mgmt:capability/offer-of-employment
+    to: mgmt:specification/offer-of-employment
+    type: documented_by
+  - from: mgmt:term/offer-of-employment
+    to: mgmt:capability/offer-of-employment
+    type: relates_to
+    props:
+      role: "named in the glossary entry"
+  - from: mgmt:capability/offer-of-employment
+    to: mgmt:contract/offer-of-employment
+    type: documented_by
+  - from: mgmt:capability/new-hire-intake
+    to: mgmt:capability/offer-of-employment
+    type: triggers
+    props:
+      basis: "decision (who makes the offer) for the dependency; proposal for the capability split"
+      note: "Receipt of the selected hire starts the offer, which the Management Team makes on the team's selection"
+  - from: mgmt:capability/offer-of-employment
+    to: mgmt:capability/role-and-pay-frameworks
+    type: requires
+    props:
+      basis: "decision (who makes the offer)"
+      note: "The offer carries the published role and its base pay"
+  - from: mgmt:capability/offer-of-employment
+    to: mgmt:capability/conditions-of-employment-publication
+    type: requires
+    props:
+      basis: "decision (who makes the offer)"
+      note: "The offer carries the published conditions of employment"
+  - from: mgmt:capability/employment-eligibility-verification
+    to: mgmt:capability/offer-of-employment
+    type: requires
+    props:
+      basis: "decision (eligibility timing)"
+      note: "Eligibility is verified only after the offer is accepted"
+  - from: mgmt:capability/offer-of-employment
+    to: mgmt:capability/employment-agreements
+    type: precedes
+    props:
+      basis: "proposal (holds in both the proposed order and the alternative)"
+      note: "The offer is made before the agreement in either order considered; the agreement still requires the approval at intake"
+  - from: mgmt:capability/offer-of-employment
+    to: mgmt:capability/pre-employment-background-check
+    type: precedes
+    props:
+      basis: "proposal (proposed order only; drop it if the alternative order is chosen)"
+      note: "The check starts after the offer is accepted"

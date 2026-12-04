@@ -18047,3 +18047,13 @@ edges:
   - from: pt:subdomain/team-budget-pl
     to: bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
     type: documented_by
+  - from: pt:role/membership-coordinator
+    to: mgmt:capability/offer-of-employment
+    type: relates_to
+    props:
+      role: "Hands over the team's selection the offer is made on; does not make the offer"
+  - from: pt:journey/member-hiring
+    to: mgmt:capability/offer-of-employment
+    type: uses
+    props:
+      stage: 6

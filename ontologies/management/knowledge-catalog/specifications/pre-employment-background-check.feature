@@ -4,7 +4,7 @@
 # capability: mgmt:capability/pre-employment-background-check
 # sources: ontologies/management/domain-models/domain-map.md (Decisions from review, "Does new-hire
 #          intake approve the hire a team has selected?"),
-#          ontologies/management/domain-models/journey-map.md (mgmt:journey/new-hire-employment, stage 2)
+#          ontologies/management/domain-models/journey-map.md (mgmt:journey/new-hire-employment, stage 3)
 # rules: mgmt:catalog/policy/hire-approval-on-published-conditions
 # Not covered, because undecided or without evidence: what the law allows and requires (US federal and
 # state first, then Canada); what a check covers and for which roles; the person's agreement and any

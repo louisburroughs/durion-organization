@@ -57,7 +57,7 @@ Promises new-hire intake one answer about a selected person, whether the publish
 | No published condition calls for the verification | `mgmt.not-ready.no-published-condition` | No verification is started and the hire is not tested on it | Intake proceeds on the conditions that are published |
 | The offer is not accepted yet | `mgmt.not-ready.offer-not-accepted` | No verification is started | Waits for the acceptance |
 | The verification finds the condition not met | `mgmt.declined.published-condition-not-met` (raised by intake on this outcome) | Intake has been told "not met". Open: what happens to an agreement already signed | See `mgmt.undecided.eligibility-unverified-after-agreement` |
-| The verification cannot be completed before or at the start of work | `mgmt.undecided.eligibility-unverified-after-agreement` | The condition on the approval is not met. Open: what happens to the agreement and the hire (Management journey, stage 4 gap) | Stops and raises the open question |
+| The verification cannot be completed before or at the start of work | `mgmt.undecided.eligibility-unverified-after-agreement` | The condition on the approval is not met. Open: what happens to the agreement and the hire (Management journey, stage 5 gap) | Stops and raises the open question |
 
 ## Rules enforced
 
@@ -86,7 +86,7 @@ Employment agreements `precedes` this capability; that edge is in the agreements
 
 ## Open questions
 
-1. What follows when eligibility is not verified after the agreement is signed is a recorded gap (Management journey, stage 4); this contract cannot state a guarantee for it.
+1. What follows when eligibility is not verified after the agreement is signed is a recorded gap (Management journey, stage 5); this contract cannot state a guarantee for it.
 2. What the law requires of the employer is evidenced at US federal and Canadian federal level only (`mgmt:rag/research-note-employment-eligibility`; evidence, not legal advice). The US states where people work are not listed. Work outside the US and Canada would need its own rule.
 3. Runs into parked points (Management domain map, open question 8): where verification records are kept and which retention and privacy rules cover them (second item); whether the capability sits in Employment & separation or Talent acquisition (fourth item); whether a transfer or member exchange needs it (fifth item).
 4. What Compliance tracks and reports about verifications, never as individual data (entry, open question 7).

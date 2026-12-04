@@ -84,7 +84,7 @@ Promises a team that the person it has selected is approved against the publishe
 | New-hire intake | requires | Conditions of employment publication (`mgmt:capability/conditions-of-employment-publication`) | The approval tests published conditions only |
 | New-hire intake | requires | Role and pay frameworks (`mgmt:capability/role-and-pay-frameworks`) | The employee holds a published role at its published rate |
 | New-hire intake | triggers | Offer of employment (`mgmt:capability/offer-of-employment`; proposed capability) | Receipt of the selected hire starts the offer, which the Management Team makes on the team's selection (decision of 4 December 2026, who makes the offer) |
-| New-hire intake | triggers | Pre-employment background check (`mgmt:capability/pre-employment-background-check`) | Receipt of the selected hire starts the check where a published condition calls for one; the approval inside intake then waits for its outcome (Management journey, stages 1 and 2). *Proposed order:* the check starts once the offer is accepted |
+| New-hire intake | triggers | Pre-employment background check (`mgmt:capability/pre-employment-background-check`) | Receipt of the selected hire starts the check where a published condition calls for one; the approval inside intake then waits for its outcome (Management journey, stages 1 and 3). *Proposed order:* the check starts once the offer is accepted |
 | New-hire intake | precedes | Non-hire record disposal (`bss:capability/non-hire-record-disposal`) | Disposal follows the hand-over of the selected hire (hiring journey, stages 6 and 7) |
 
 Edges from Employment agreements and Employment eligibility verification to intake are in their own contracts.

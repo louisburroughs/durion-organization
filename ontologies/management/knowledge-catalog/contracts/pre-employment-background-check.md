@@ -68,7 +68,7 @@ Promises new-hire intake one answer about a selected person, whether the publish
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Pre-employment background check | requires | Conditions of employment publication (`mgmt:capability/conditions-of-employment-publication`) | The check starts only where a published condition calls for one |
-| Pre-employment background check | precedes | Employment agreements (`mgmt:capability/employment-agreements`) | The check and the approval come before the agreement (decision; Management journey, stages 2 and 3) |
+| Pre-employment background check | precedes | Employment agreements (`mgmt:capability/employment-agreements`) | The check and the approval come before the agreement (decision; Management journey, stages 3 and 4) |
 | Pre-employment background check | parallel_with | Employment eligibility verification (`mgmt:capability/employment-eligibility-verification`) | Neither uses the other's outcome; each reports only to intake |
 
 Intake `triggers` this capability; that edge is in the intake contract.

@@ -11,6 +11,8 @@ Notes from the six domain agents that drafted the contracts for the journey *Hir
 
 ## For the steward
 
+*Answered on 4 December 2026, after these notes were written:* who makes the offer. The Management Team does, in Talent acquisition, on the team's selection (Decisions from review in the Management and Product Team domain maps). The Human Resources agent then proposed a candidate capability, `mgmt:capability/offer-of-employment`, and a new stage 2 in `mgmt:journey/new-hire-employment`. Still open from that work: whether the offer comes before the checks and approval (proposed, as a conditional offer) or after them; whether an accepted conditional offer is in law an agreement (depends on the US state or Canadian province; not in the RAG); what happens when the selected person declines, does not answer or asks for other terms; and which role may make an offer that binds the corporation.
+
 | From | Question | Would change |
 | --- | --- | --- |
 | `bss-financial-advisory` | Is budget planning advice required before a hire, or optional? (capability entry open question 2; no recorded source makes it mandatory) | Stage 2 of pt:journey/member-hiring (whether the capability is a fixed part of it); the edge to mgmt:capability/hiring-procedures (precedes vs requires); a specification outcome for a hire opened without advice. |

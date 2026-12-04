@@ -29,7 +29,7 @@ Promises that an approved hire, and only an approved hire, receives an employmen
 | The published role and its base pay rate | Published role; published pay rate | Role and pay frameworks (Talent acquisition) | no | always |
 | A change to an employee's role, pay or other agreed terms | Which terms changed for an employee | Open: the source of each change is outside this journey (Management journey map) | yes | when an existing agreement is updated |
 | The person's acceptance | That the person has signed | The selected person | yes | for a new hire |
-| Signature for the corporation | Open: who signs is not decided; the signing-authority list sits with Governance (Management journey, stage 3 gap) | Open | no | for a new hire |
+| Signature for the corporation | Open: who signs is not decided; the signing-authority list sits with Governance (Management journey, stage 4 gap) | Open | no | for a new hire |
 
 ## Outputs
 
@@ -60,7 +60,7 @@ Promises that an approved hire, and only an approved hire, receives an employmen
 | The hire is not approved yet, or has been declined | `mgmt.not-ready.hire-not-approved` | No agreement is prepared (guarantees 2 and 3) | Waits for the approval at intake; for a declined hire, see the intake contract |
 | The selected person does not accept the agreement | `mgmt.withdrawn.selected-person-withdrew` | Open: the handling is not recorded | Open (entry, Exceptions) |
 | Nobody is named to sign for the corporation | `mgmt.undecided.signing-authority-not-named` | No agreement is in force | Stops and raises the open question with Governance |
-| Employment eligibility is not verified after the agreement is signed | `mgmt.undecided.eligibility-unverified-after-agreement` | Open: what happens to the agreement is not decided (Management journey, stage 4 gap) | Stops and raises the open question |
+| Employment eligibility is not verified after the agreement is signed | `mgmt.undecided.eligibility-unverified-after-agreement` | Open: what happens to the agreement is not decided (Management journey, stage 5 gap) | Stops and raises the open question |
 
 ## Rules enforced
 
@@ -74,7 +74,7 @@ Promises that an approved hire, and only an approved hire, receives an employmen
 | --- | --- | --- | --- |
 | Employment agreements | requires | New-hire intake (`mgmt:capability/new-hire-intake`) | An agreement is prepared only for a hire approved at intake |
 | Employment agreements | requires | Role and pay frameworks (`mgmt:capability/role-and-pay-frameworks`) | The agreement carries the published role and rate |
-| Employment agreements | precedes | Employment eligibility verification (`mgmt:capability/employment-eligibility-verification`) | Agreement is stage 3 and verification stage 4 of `mgmt:journey/new-hire-employment`; no source says the verification needs the signed agreement |
+| Employment agreements | precedes | Employment eligibility verification (`mgmt:capability/employment-eligibility-verification`) | Agreement is stage 4 and verification stage 5 of `mgmt:journey/new-hire-employment`; no source says the verification needs the signed agreement |
 
 ## Links
 

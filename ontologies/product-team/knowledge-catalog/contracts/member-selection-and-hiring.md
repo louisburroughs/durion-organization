@@ -96,7 +96,7 @@ A hire declined at intake on a published condition is the Management Team's erro
 ## Open questions
 
 1. What the team hands over at intake beyond the selected person's identity and the vacancy: no agreed message exists (New-hire intake entry, open question 4). To be checked against `mgmt:catalog/contract/new-hire-intake`.
-2. Who makes the offer to the selected person, and whether "hiring" here covers more than the selection and the hand-over.
+2. Whether "hiring" here covers more than the selection and the hand-over. *Decided (4 December 2026):* the Management Team makes the offer, in Talent acquisition, on the team's selection (Product Team domain map, Decisions from review; `mgmt:capability/offer-of-employment`, candidate).
 3. What the team does when a hire is declined at intake on a published condition, or when the selected person withdraws: neither is recorded.
 4. Corporate personnel and budget procedures are not defined, so a hire that does not fit them has no outcome (domain map, open question 3).
 5. Who interviews, what record of interviews the team keeps and for how long; and who tells unsuccessful candidates the outcome.
