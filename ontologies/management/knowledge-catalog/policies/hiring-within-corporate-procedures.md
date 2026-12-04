@@ -1,0 +1,44 @@
+---
+id: mgmt:catalog/policy/hiring-within-corporate-procedures
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+graph_nodes: [mgmt:capability/hiring-procedures, mgmt:capability/new-hire-intake, mgmt:subdomain/talent-acquisition]
+rule_kind: application-policy
+sources:
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/product-team/domain-models/domain-map.md
+  - mgmt:rag/organizational-operating-model
+---
+
+# Hiring within corporate procedures
+
+Draft. Not agreed until the steward approves it.
+
+Every team selects and hires its own members **within corporate personnel and budget procedures**. The hiring procedures and the role and pay frameworks that teams hire within are kept in Talent acquisition. Hiring decisions stay with the teams, and Business Support equips them.
+
+1. **The team decides.** Selecting and hiring a member is delegated to the team. For a Product Team this is stated in the operating model and in the Product Team domain map; the Management Team's own Membership & hiring subdomain has the same wording.[^1]
+2. **The procedures are corporate.** The hiring procedures, and the role and pay frameworks, that teams hire within sit in Talent acquisition (Human Resources).[^2]
+3. **The procedures are a published constraint, not an approval gate.** The interface to Product Teams is "hiring procedures out; hires the team has selected back".[^3] This entry records no approval step by the Management Team over a team's choice of person; none is stated in the sources.
+4. **Hiring must be lawful.** Compliance supplies the employment rules to Talent acquisition.[^4]
+5. **Taking on.** Talent acquisition takes on the people a team has selected.[^2]
+
+The team's side of this rule (that a team selects its own members) belongs to the Product Team: see [`team-selects-its-own-members`](../../../product-team/knowledge-catalog/policies/team-selects-its-own-members.md).
+
+## Classification
+
+`application-policy`: a choice about how hiring is organized, changeable by decision. It is not an invariant.
+
+## Open questions
+
+- **The procedures themselves are not yet defined.** The operating model lists "hiring and transfer procedures" under "To define", and the Product Team domain map keeps it as open question 3. This entry states only that teams hire within them, not what they require.
+- What happens when a team's selected hire does not fit the procedures, the team budget or a published role and rate is not recorded.
+- Whether opening a vacancy needs any Management Team step beyond following the procedures is not recorded.
+- Outside evidence is missing for point 4: the US federal and state employment rules that the procedures must carry (see the phase 5 notes).
+
+[^1]: `mgmt:rag/organizational-operating-model`, section 08, table "Delegated to the Product Team": "Select and hire team members within corporate personnel and budget procedures." (evidence, working draft). `ontologies/product-team/domain-models/domain-map.md`, delegated/reserved table. `ontologies/management/domain-models/domain-map.md`, Team Management, Membership & hiring row.
+[^2]: `ontologies/management/domain-models/domain-map.md`, Human Resources: introduction ("Hiring decisions stay with the teams, and Business Support equips them") and Talent acquisition row.
+[^3]: `ontologies/management/domain-models/context-map.md`, team interfaces, Product Teams and Talent acquisition; Business Support Team and Talent acquisition ("Hiring decisions stay with the Product Teams").
+[^4]: `ontologies/management/domain-models/context-map.md`, link Compliance to Talent acquisition, "Employment rules: Hiring must be lawful".
