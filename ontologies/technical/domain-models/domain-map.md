@@ -132,6 +132,7 @@ How the Technical Team runs itself. The same TMLU framework applies to every tea
 | Where does the method for checking that an ontology rule is right, not only consistent, come from? | The method is supplied from the Technical Team's **Ontology quality & validation tooling**. The review itself sits in the Product Team's **Catalog stewardship & change control**. |
 | Which Technical Team subdomain supplies the method and tooling for a mandatory change that every team must make by a fixed date? | **Technology portability & migration methods** supplies the method and **CI/CD practices & pipeline tooling** supplies the tooling. |
 | How many registers does the Technical Team keep of what it has recommended and who adopted it? | **One**, in Architecture & Standards (**Reusable frameworks & components**), covering components and packaged innovations. Shared semantic models stay a separate record in the **Shared semantic model registry**, because the team that built a model governs it. |
+| Is there a method for building an ontology from a product that already exists (its code, decision records, stories and business-rule documents)? | **Yes, a new Technical Team capability, *Reverse engineer existing product***, in **Ontology engineering methods**: the method and tooling for turning an existing product's artifacts into ontology drafts. Product Teams use it when they inventory and model an existing product (the Workshop case for Positivity), through the existing ontology-methods link. |
 
 There are no open questions left from review.
 
