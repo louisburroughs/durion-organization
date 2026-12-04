@@ -63,7 +63,7 @@ Promises a team that the person it has selected is approved against the publishe
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A published condition of employment is not met | `mgmt.declined.published-condition-not-met` | The hire is declined on that condition and no employment agreement is prepared. Open: what happens to the vacancy and the selection | The team decides what to do with its vacancy; Open |
-| The selected person withdraws or declines before employment starts | `mgmt.withdrawn.selected-person-withdrew` | Open | Open (entry, Exceptions) |
+| The selected person withdraws or declines before employment starts, including declining the offer | `mgmt.withdrawn.selected-person-withdrew` | Open | Open (entry, Exceptions) |
 | The selection does not fit the hiring procedures, the team budget or a published role and rate | `mgmt.undecided.hire-outside-procedures-budget-or-rate` | The hire is not declined on it unless it is a published condition (guarantee 2). Open: whether these count as conditions | Stops and raises the open question (entry, open question 1) |
 | No condition has been published to test against | `mgmt.undecided.conditions-not-defined` | See [conditions of employment publication](conditions-of-employment-publication.md) | Stops and raises the open question |
 | A check cannot be completed | the check's own code, passed on | See the two check contracts | See the two check contracts |
