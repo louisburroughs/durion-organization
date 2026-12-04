@@ -22,7 +22,7 @@ Every step is guidance on applying guides 1 to 6. Where this guide adds to them,
 - Phase 8, build the tools: [22. Tools](#step-22-build-the-tools)
 - [Checklist](#checklist)
 
-The steps are a discovery sequence, not a waterfall ([guide 2](02-lifecycle.md)). Do them roughly in order the first time, then loop: each pass through steps 5 to 20 sharpens the others.
+The steps are a discovery sequence, not a waterfall ([guide 2](02-lifecycle.md)). Do them roughly in order the first time, then loop: each pass through steps 5 to 19 sharpens the others.
 
 ---
 
