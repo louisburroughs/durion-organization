@@ -62,7 +62,7 @@ Drawn from the triggers of the journeys that use the capability (candidates):
 
 ## Exceptions
 
-- **The plan does not fit the budget.** Business Support explores funding, phasing, pricing or cost alternatives with the team; it does not simply say no. It advises and the Product Team decides. (Operating model, sections 09; evidence only, see "Rules it depends on".)
+- **The plan does not fit the budget.** Business Support explores funding, phasing, pricing or cost alternatives with the team; it does not simply say no. It advises and the Product Team decides. (Operating model, section 09; evidence only, see "Rules it depends on".)
 - **The team cannot reach consensus on the budget.** The budget is not settled by a vote or a tie-breaker. Business Support can coach and advise the team; an unresolved issue goes to the Management Team. (Domain map, Consensus decisions & escalation.)
 - **The need is not covered after reprioritization.** The journey "Revising the budget for an unplanned need" ends with the need covered by a revised agreed budget, deferred or refused. How a team asks for funding beyond its budget is a recorded gap (see Open questions).
 

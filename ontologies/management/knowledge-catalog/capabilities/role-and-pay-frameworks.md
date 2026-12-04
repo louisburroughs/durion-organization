@@ -1,0 +1,78 @@
+---
+id: mgmt:catalog/capability/role-and-pay-frameworks
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/role-and-pay-frameworks]
+sources:
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - mgmt:rag/organizational-operating-model
+---
+
+# Role and pay frameworks
+
+Determines the roles and their base pay rates, based on the South Carolina market in the US and the corporate headquarters' market in each other country or region, and publishes them on the company intranet for teams to hire within.
+
+Here "role" means a published role with a pay rate that a person is hired into. It is not the same thing as a candidate role in a role map (a named set of responsibilities); see the glossary note in Open questions.
+
+## Where it sits
+
+Talent acquisition subdomain, Human Resources domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) Pay and reward decisions within the published rates, including the yearly inflation adjustment, sit in Talent retention.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: People and pay framework steward (`mgmt:role/people-and-pay-framework-steward`).
+- Contributing: Reward and retention specialist (yearly inflation adjustment of the published base pay rates); Payroll and benefits administrator (loading of the published rates into the HR/payroll system).
+- In the hiring journey, the team's Membership coordinator (Product Team) reads the frameworks when it opens a vacancy.
+
+## How it is done
+
+Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can benchmark market pay and draft the rates; setting published pay is an accountable decision a role holder approves.
+
+## Starts when
+
+- A workforce plan, a new country or region, or a market review calls for roles or rates to be set or revised (journey `mgmt:journey/role-and-pay-framework-publication`).
+- The yearly inflation adjustment falls due.
+- In the hiring journey, the capability is used, not started: the team reads the published role and its base pay rate when it opens the vacancy.
+
+## Ends when
+
+Every role has a known base pay rate, published on the company intranet, that teams hire within.
+
+## Exceptions
+
+- The role a team wants to hire for is not in the published frameworks. The Management journey map proposes a request journey ("Adding a role a team needs"), but whether a team may request a new role, and how fast it is answered, is not decided (open question).
+- The person will work in a high-wage area of the US. The published rate is still the South Carolina benchmark; whether adjustment bands exist is undecided (Management domain map, open question 4).
+- The hire is in another country or region. The rate is based on the market of Durion's corporate headquarters there; the South Carolina rates do not carry over.
+
+## Rules it depends on
+
+- [Published roles and base pay](../policies/published-roles-and-base-pay.md) (Management Team, draft).
+- [Hiring within corporate procedures](../policies/hiring-within-corporate-procedures.md) (Management Team, draft).
+- Pay-transparency and equal-pay obligations: not in the catalog and no source in the RAG. See Open questions.
+
+## Used by
+
+- `pt:journey/member-hiring`, stage 3, "Opening of the vacancy within corporate hiring procedures".
+- `mgmt:journey/role-and-pay-framework-publication`, stages 3 and 6.
+- Also, per the journey maps: "Adding a role a team needs" (Management, stages 3 and 4); the yearly pay rate adjustment (Management, stages 1 and 4); the company-wide people strategy journey (stage 6); employee HR enquiries (stage 2); the Management Team's own member hiring (stage 3); Business Support's training-material and framework-change journeys and its own hiring; a Product Team's reading of the corporate bonus and pay rules; the Technical Team's role-framework intake and advancement check.
+
+## Specification
+
+[`../specifications/role-and-pay-frameworks.feature`](../specifications/role-and-pay-frameworks.feature)
+
+## Open questions
+
+1. Whether there are pay adjustment bands for employees in high-wage areas of the US (Management domain map, open question 4).
+2. Which pay data sources the benchmark uses, and which inflation measure the yearly adjustment uses and when.
+3. Which corporate headquarters applies in each country or region outside the US; none is named.
+4. Whether a team may request a role that is not published, and what a team does while it waits.
+5. Whether a published rate is a single figure or a range for a role. The domain map says "a known, published pay rate" and also "pay and reward decisions within the published pay rates"; the two readings differ and no scenario assumes either.
+6. Who may see the published rates: the domain map says "the company intranet", and does not say whether candidates or the public see them. The answer may also depend on US state pay-transparency rules.
+7. Glossary: "role" is used in two senses (published role with a pay rate; role as a set of responsibilities in the role maps). A term is proposed in the phase 5 notes.
+8. Outside evidence is missing for pay-transparency, equal-pay and minimum-pay and overtime-classification rules (US federal and state first, then Canada): see the phase 5 notes.
