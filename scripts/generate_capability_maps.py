@@ -25,6 +25,32 @@ def cell(text):
     return " ".join(str(text).split()).replace("|", "\\|")
 
 
+MODES = {"deterministic": "Deterministic", "ai-autonomous": "AI-autonomous", "ai-led-human-approved": "AI-led, human-approved",
+         "ai-assisted": "AI-assisted", "human-only": "Human-only"}
+
+
+def mode_cell(c):
+    p = c["props"]
+    if not p.get("mode"):
+        return "–"
+    t = f"**{MODES[p['mode']]}**"
+    if p.get("mode_secondary"):
+        t += " (also " + ", ".join(MODES[m].lower().replace("ai-", "AI-") for m in p["mode_secondary"]) + ")"
+    if p.get("provider") == "third-party":
+        t += "; third-party expert service"
+    return t + (f"<br>*{cell(p['mode_reason'])}*" if p.get("mode_reason") else "")
+
+
+def mode_summary(caps):
+    if not any(c["props"].get("mode") for c in caps):
+        return []
+    out = ["| Mode | Capabilities | Of which third-party |", "| --- | --- | --- |"]
+    for k, label in MODES.items():
+        cs = [c for c in caps if c["props"].get("mode") == k]
+        out.append(f"| {label} | {len(cs)} | {sum(1 for c in cs if c['props'].get('provider') == 'third-party')} |")
+    return out + [""]
+
+
 def render(g, nodes, team):
     prefix = g["prefix"]
     parent = {e["from"]: e["to"] for e in g["edges"] if e["type"] == "part_of"}
@@ -66,17 +92,19 @@ def render(g, nodes, team):
         "The domain agents proposed these in December 2026 for breadth, not depth. **None is agreed.** "
         "A capability belongs to one subdomain and may span others, in this team or another.", "",
         "- **Basis:** *map* restates the responsibility in the [domain map](domain-map.md); *proposal* was inferred by the domain agent.",
+        "- **Mode:** how the work would be done (bold), any secondary modes, whether an outside expert service provides it, and the agent's reason. "
+        "For a third-party capability the mode describes Durion's part in it. Proposed by the domain agents; none is agreed.",
         "- **Spans:** the other subdomains and domains the capability touches, and what each contributes or receives.",
         "- **Roles:** the candidate role accountable for the capability (bold) and the roles that contribute to it, from the [role map](role-map.md).",
         "- To change a capability, edit the graph and run `python3 scripts/generate_capability_maps.py`.", "",
-    ]
+    ] + mode_summary(caps)
     for d in (n for n in g["nodes"] if n["type"] == "Domain"):
         out += [f"## {d['label']}", ""]
         for s in (n for n in g["nodes"] if n["type"] == "Subdomain" and parent.get(n["id"]) == d["id"]):
-            out += [f"### {s['label']}", "", "| Capability | What it does | Basis | Spans | Roles |", "| --- | --- | --- | --- | --- |"]
+            out += [f"### {s['label']}", "", "| Capability | What it does | Basis | Mode | Spans | Roles |", "| --- | --- | --- | --- | --- | --- |"]
             for c in (c for c in caps if parent.get(c["id"]) == s["id"]):
                 sp = "<br>".join(span(e) for e in spans.get(c["id"], [])) or "–"
-                out.append(f"| **{cell(c['label'])}** | {cell(c.get('description', ''))} | {c['props'].get('basis', '')} | {sp} | {roles(c['id'])} |")
+                out.append(f"| **{cell(c['label'])}** | {cell(c.get('description', ''))} | {c['props'].get('basis', '')} | {mode_cell(c)} | {sp} | {roles(c['id'])} |")
             out.append("")
     return "\n".join(out).rstrip("\n") + "\n"
 
