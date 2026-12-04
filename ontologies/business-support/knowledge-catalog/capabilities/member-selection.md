@@ -1,0 +1,104 @@
+---
+id: bss:catalog/capability/member-selection
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [bss:capability/member-selection]
+sources:
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/domain-map.md
+  - bss:catalog/contract/hiring-under-corporate-procedures
+  - pt:catalog/capability/member-selection-and-hiring
+  - bss:rag/research-note-selection-and-applicant-records
+  - mgmt:rag/organizational-operating-model
+---
+
+# Member selection
+
+Choosing who joins the Business Support Team, with the team making the selection decision. It ends with the team's selection; carrying the selected person through to employment is a separate capability, Hiring under corporate procedures.
+
+## Where it sits
+
+Subdomain **Membership & hiring**, in the Business Support Team's **Team Management** domain. (A subdomain says where the responsibility sits; it does not act.) The domain map: "Selecting and hiring the team's own members within corporate personnel and budget procedures."
+
+The graph relates the capability to Candidate screening support ("preliminary candidate filtering on request"), a subdomain of the same team's People Enablement domain.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** Business Support membership coordinator (`bss:role/bss-membership-coordinator`).
+- **Contributing:** the graph lists no contributing role for this capability.
+- **In the journey, stage 6:** Business Support consensus steward (the team's consensus decision) and People-practice trainer (hiring and interviewing training and materials).
+
+The coordinator is accountable for the selection being run and recorded. The choice of person is the team's, made in Consensus decision-making (`bss:capability/consensus-decision-making`).
+
+## How it is done
+
+Candidate, from the graph: mode **human-only**; provider **in-house**. Reason given there: "Choosing a colleague rests on trust and the team's own judgement; automated selection may also be restricted by law (jurisdiction to check)." The legal part of that reason is not sourced; see Open questions.
+
+## Starts when
+
+The team has a vacancy opened within corporate hiring procedures and candidates for it (`bss:journey/member-hiring`, stages 3 to 5), and is to choose its new member (stage 6, "Selection of the new member by the team").
+
+## Ends when
+
+The candidate the team reached consensus on is recorded as the team's selection and passes to [Hiring under corporate procedures](hiring-under-corporate-procedures.md) (stage 7); or nobody is selected.
+
+## Exceptions
+
+Settled by a recorded decision:
+
+- **Preliminary screening never decides, and never includes a background check.** Screening is "at a team's request; the team makes the hiring decision" (domain map, Candidate screening support). A background check is carried out only in the Management Team's Human Resources domain, after the team has selected (domain map, Decisions from review, 4 December 2026).
+- **Selection does not offer or employ.** The Management Team makes the offer, in Talent acquisition, on the team's selection, and approves the hire against published conditions of employment only (Management domain map, Decisions from review, 4 December 2026).
+
+Not settled; each is an open question:
+
+- The team does not reach consensus on any candidate. Nobody is selected; what the team then does is not recorded.
+- A member of the team has a personal stake in a candidate.
+- The candidates were screened by a member of the same team (see Open questions, 2).
+- The member comes by transfer from the Technical Team (`tech:journey/transfer-to-business-support`), which does not use this capability.
+
+## Rules it depends on
+
+No new rule is written for this capability.
+
+- [Hiring within corporate procedures](../../../management/knowledge-catalog/policies/hiring-within-corporate-procedures.md) (Management Team, draft): "Every team selects and hires its own members within corporate personnel and budget procedures"; point 1, "The team decides".
+- [Consensus, never voting](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md) (Product Team, draft), as the Business Support domain map and the operating model extend it to this team: the selection is a collective decision.
+- [Screening is advisory](../policies/screening-is-advisory.md) (draft). Its open question 1 asks whether it reads for every requesting team; the domain-map row it rests on says "at a team's request".
+- [Hire approval on published conditions only](../../../management/knowledge-catalog/policies/hire-approval-on-published-conditions.md) (Management Team, draft): what follows the selection.
+- [The team selects its own members](../../../product-team/knowledge-catalog/policies/team-selects-its-own-members.md) (Product Team, draft) is the Product Team's counterpart, linked for comparison only; the Business Support Team's own statement is the domain-map row for Membership & hiring.
+
+## Used by
+
+- `bss:journey/member-hiring`, "Hiring a Business Support Team member", stage 6, Selection of the new member by the team.
+
+## Specification
+
+[`../specifications/member-selection.feature`](../specifications/member-selection.feature)
+
+## Contract
+
+[`../contracts/member-selection.md`](../contracts/member-selection.md) (draft)
+
+## Personal data
+
+Who the candidates are, what the team learned of them, any screening result and the team's selection are personal data, held in Membership & hiring, the team's own records (a screening result is held in Candidate screening support until it is handed back). Nothing about a person is stored in this repository.
+
+## Evidence
+
+Outside evidence on selection of candidates and applicant records is in the Business Support RAG: [`bss:rag/research-note-selection-and-applicant-records`](../../rag/sources/research-notes/selection-and-applicant-records.md), at US federal and Canadian federal level only. Evidence is not policy: no catalog entry yet states a rule for Durion from it, and this entry states none.
+
+## Open questions
+
+1. **No context-map row carries the Business Support Team's own selection.** The rows for screened candidates, people-practice training and candidates' applications are written for Product Teams; the context map says "The five Team Management subdomains have no recorded links yet". No cross-domain contract was written.
+2. **Screening of the team's own candidates.** In stage 5 Candidate screening support screens candidates for the team it belongs to. Whether the member who screens also takes part in the selection, and whether the screening is then still "preliminary" in any useful sense, is not recorded.
+3. **Does the team interview?** The journey names "Selection of the new member by the team" and lists hiring and interviewing training; unlike the Product Team journey it names no interviewing step. The specification says only that the team has considered the candidates.
+4. **Which selection criteria are lawful, and what AI may do in comparing candidates.** No rule is in a catalog. The research note (Evidence) holds general US federal findings on selection practices and tests (its findings 7 to 11) and records as gaps that no position specific to software or AI in selection could be fetched and that no US state was surveyed, state and local rules on automated hiring tools included. So the graph's remark that automated selection "may also be restricted by law" has no specific source in the RAG. US federal law first, then the states involved, which are not listed; Canada differs by province.
+5. **No consensus on any candidate.** Whether the team keeps looking, asks for facilitation or takes the matter to the Management Team is not recorded.
+6. **A personal stake in a candidate.** Depends on the Management Team's conflict-of-interest rule, which is not in a catalog.
+7. **Who tells the candidates not selected**, and what record of the selection the team keeps and for how long. The retention schedule sets no period for candidate records (Non-hire record disposal, open question 1).
+8. **Role question, parked:** who holds the Business Support membership coordinator role is a role question for the Management domain map's open questions.

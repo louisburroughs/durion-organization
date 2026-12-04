@@ -1,0 +1,151 @@
+# Tool design for the capability "Member selection". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from bss:catalog/contract/member-selection, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the selection is the Business Support Team's own decision by consensus.
+# No operation here ranks, scores, recommends, selects or rejects a candidate, records a
+# selection made by vote, by one member or by a screening result, makes an offer or
+# employs anyone. No AI agent may call any operation here (mode human-only).
+
+id: "bss:tools/operations/member-selection"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/member-selection"
+contract: "bss:catalog/contract/member-selection"
+
+mode: "human-only"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/member-selection/check-selection-readiness"
+    purpose: "Check that the team may select: a vacancy is open for a published role and the team has candidates for it."
+    kind: query
+    when_to_use: >-
+      Use it before the team takes the candidates to its consensus decision.
+    when_not_to_use: >-
+      It does not check a candidate and does not require preliminary screening, which happens only at the team's request.
+    inputs:
+      - fact: "A vacancy opened within corporate hiring procedures, for a published role"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: false
+        required: always
+        note: "From Vacancy definition; opened within the procedures kept in Talent acquisition."
+      - fact: "Who the candidates are and what the team learned of them"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: "Only whether candidates exist is used."
+    outputs:
+      - fact: "Whether the vacancy is open and the team has candidates for it"
+        to: "bss:role/bss-membership-coordinator"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [2]
+    errors:
+      - "bss.not-ready.own-vacancy-not-opened"
+      - "bss.not-ready.own-no-candidates-for-vacancy"
+    permission: "bss:permission/member-selection/check-selection-readiness"
+    callers:
+      roles:
+        - "bss:role/bss-membership-coordinator"
+        - "bss:role/bss-consensus-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 3: whether the team must have interviewed the candidates is not recorded."
+
+  - id: "bss:operation/member-selection/list-candidates"
+    purpose: "List the candidates for the vacancy with what the team learned of them and any requested screening result, for the members' own deliberation."
+    kind: query
+    when_to_use: >-
+      Use it when the team prepares its consensus decision on the candidates.
+    when_not_to_use: >-
+      It never ranks, scores, recommends, selects or rejects a candidate, and a screening result it shows never decides.
+      It shows no background check: none exists before the team has selected.
+    inputs:
+      - fact: "Who the candidates are and what the team learned of them"
+        from: "external party: candidate"
+        personal_data: true
+        required: always
+        note: "How candidates reach the team is Open (contract open question 1). Held in Membership & hiring, the team's own records."
+      - fact: "The result of preliminary screening; never a background check"
+        from: "bss:subdomain/candidate-screening-support"
+        personal_data: true
+        required: conditional
+        note: "When the team asked for screening."
+    outputs:
+      - fact: "Who the candidates are and what the team learned of them, with any screening result"
+        to: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [2, 5]
+    errors:
+      - "bss.not-ready.own-vacancy-not-opened"
+      - "bss.not-ready.own-no-candidates-for-vacancy"
+      - "bss.undecided.own-candidates-screened-by-team-member"
+    permission: "bss:permission/member-selection/list-candidates"
+    callers:
+      roles:
+        - "bss:role/bss-membership-coordinator"
+        - "bss:role/bss-consensus-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 2: whether a member who screened the team's own candidates takes part. Open question 5: lawful selection criteria have no rule in a catalog (US federal first, then the states involved, not listed; Canada differs by province)."
+
+  - id: "bss:operation/member-selection/record-team-selection"
+    purpose: "Record the candidate the team reached consensus on as the team's selection, or that nobody was selected."
+    kind: command
+    when_to_use: >-
+      Use it once the team's consensus decision on the candidates has ended, in a selection or in no decision.
+    when_not_to_use: >-
+      Never use it to record a selection made by vote, by one member alone, by a screening result or by an AI agent: without consensus the only record is that nobody was selected.
+      It makes no offer, employs nobody and hands nobody over; the hand-over is Hiring under corporate procedures.
+    inputs:
+      - fact: "A vacancy opened within corporate hiring procedures, for a published role"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The selected person's identity, or that the matter is undecided"
+        from: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: "The team's consensus decision on the candidates."
+    outputs:
+      - fact: "The selected person's identity, as the team's consensus decision, and the vacancy the person was selected for"
+        to: "bss:subdomain/membership-hiring"
+        personal_data: true
+      - fact: "That nobody was selected"
+        to: "bss:subdomain/membership-hiring"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "bss.not-ready.own-vacancy-not-opened"
+      - "bss.not-ready.own-no-candidates-for-vacancy"
+      - "bss.declined.own-consensus-not-reached"
+      - "bss.declined.own-selection-not-by-consensus"
+      - "bss.undecided.own-personal-stake-in-decision"
+    permission: "bss:permission/member-selection/record-team-selection"
+    callers:
+      roles:
+        - "bss:role/bss-membership-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 4: what the team does after no consensus on any candidate. Open question 6: who tells the candidates not selected, and what record is kept."
+
+events: []
+
+open_questions:
+  - "No event is written: no context-map row and no cross-domain contract carries screened candidates, training or candidates' applications into the Business Support Team's own Membership & hiring (contract open question 1). The existing cross-domain contracts realize rows with Product Teams."
+  - "Asking for screening or training is not an operation here: the requests belong to the People Enablement capabilities' own designs."
+  - "The recorded selection passes to Hiring under corporate procedures in the same subdomain; no event is defined."
+  - "Mode human-only closes the two queries to AI agents as well; whether a query could be opened is a mode question for the graph."

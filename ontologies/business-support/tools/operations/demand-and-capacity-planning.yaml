@@ -1,0 +1,167 @@
+# Tool design for the capability "Demand and capacity planning". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from bss:catalog/contract/demand-and-capacity-planning, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the demand view is for planning Business Support's capacity. No operation
+# here charges a team, opens a vacancy, decides a hire or carries coaching content.
+
+id: "bss:tools/operations/demand-and-capacity-planning"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/demand-and-capacity-planning"
+contract: "bss:catalog/contract/demand-and-capacity-planning"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/demand-and-capacity-planning/propose-demand-view"
+    purpose: "Prepare a demand view from recorded service usage, for the Service demand analyst to approve."
+    kind: command
+    when_to_use: >-
+      Use it when the Business Support Team needs to see where its capacity is needed,
+      for example when it looks at whether it lacks capacity to deliver its services.
+    when_not_to_use: >-
+      Do not use it to work out a charge to a team; usage is never a basis for charging.
+      It does not balance demand against members' capacity or name a staffing need; those sit in Team Management.
+      It never includes the content of any coaching.
+    inputs:
+      - fact: "Recorded service usage"
+        from: "bss:subdomain/service-usage-demand-reporting"
+        personal_data: false
+        required: always
+        note: "Open: whether a usage record names the person who asked (contract open question 5)."
+      - fact: "Unmet and unlisted requests"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Whether they count as usage is not decided."
+      - fact: "Demand that does not show in usage"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "No defined route into the demand view."
+    outputs:
+      - fact: "The proposed demand view"
+        to: "bss:role/service-demand-analyst"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 5, 6]
+    errors:
+      - "bss.not-ready.service-usage-not-recorded"
+      - "bss.declined.usage-not-a-basis-for-charging"
+      - "bss.undecided.unmet-requests-in-demand-view"
+      - "bss.undecided.demand-from-outside-usage"
+    permission: "bss:permission/demand-and-capacity-planning/propose-demand-view"
+    callers:
+      roles:
+        - "bss:role/service-demand-analyst"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/service-demand-analyst"
+      moment: before_effect
+      what_is_approved: "That the proposed demand view rests on recorded service usage and may be relied on for planning."
+    open: true
+    open_note: "Contract open question 6: unmet requests, demand from outside usage, the planning period and how coaching demand is shown are not decided."
+
+  - id: "bss:operation/demand-and-capacity-planning/approve-demand-view"
+    purpose: "Approve a proposed demand view so that it may be relied on for planning."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Service demand analyst role has reviewed a proposed demand view
+      and answers for it.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not decide that a vacancy is opened or that anyone is hired;
+      that is the team's decision by consensus.
+    inputs:
+      - fact: "The proposed demand view"
+        from: "bss:subdomain/service-usage-demand-reporting"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The approval of the demand view"
+        from: "bss:role/service-demand-analyst"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The approved demand view"
+        to: "bss:subdomain/service-catalog-service-levels"
+        personal_data: false
+      - fact: "The approved demand view"
+        to: "bss:subdomain/project-management"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 3, 4]
+    errors:
+      - "bss.not-ready.service-usage-not-recorded"
+      - "bss.undecided.demand-view-handover-message"
+    permission: "bss:permission/demand-and-capacity-planning/approve-demand-view"
+    callers:
+      roles:
+        - "bss:role/service-demand-analyst"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/service-demand-analyst"
+      moment: before_effect
+      what_is_approved: "The demand view, as a view of where Business Support's capacity is needed; never a vacancy, a hire or a charge."
+    open: true
+    open_note: "Contract open questions 1 to 3: no context-map row carries the view to Team Management; whether the approval also covers where capacity goes; what happens when a view is not approved."
+
+  - id: "bss:operation/demand-and-capacity-planning/read-demand-view"
+    purpose: "Read the approved demand view."
+    kind: query
+    when_to_use: >-
+      Use it in the team's own capacity planning and when identifying a staffing need,
+      to see where demand for Business Support's services needs capacity.
+    when_not_to_use: >-
+      Do not use it as a basis for charging a team. It returns no view that has not been approved,
+      and it is not a team's usage report; that is Team usage reporting.
+    inputs:
+      - fact: "The approved demand view"
+        from: "bss:subdomain/service-usage-demand-reporting"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The approved demand view"
+        to: "bss:subdomain/project-management"
+        personal_data: false
+      - fact: "The approved demand view"
+        to: "bss:subdomain/membership-hiring"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [2, 3, 5]
+    errors:
+      - "bss.not-ready.demand-view-not-approved"
+      - "bss.declined.usage-not-a-basis-for-charging"
+      - "bss.undecided.demand-view-handover-message"
+    permission: "bss:permission/demand-and-capacity-planning/read-demand-view"
+    callers:
+      roles:
+        - "bss:role/service-demand-analyst"
+        - "bss:role/service-catalog-owner"
+        - "bss:role/bss-work-coordinator"
+        - "bss:role/bss-membership-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: the hand-over to Team Management has no context-map row, so reading by the work coordinator and the membership coordinator rests on the graph and the journey only."
+
+events: []
+
+open_questions:
+  - "No event is written: the only context-map row (demand for capacity planning) is inside the Service Management domain, where subdomains may share a model, and no row or cross-domain contract carries the demand view to Team Management."
+  - "No operation declines a proposed demand view: what happens when one is not approved is not recorded (contract open question 3)."
+  - "Whether recorded service usage holds personal data is not defined; every fact is flagged as none until it is (contract open question 5)."
+  - "Other journeys use this capability for forecasting by planning period, catalog changes and shortfall detection; those uses are outside this design."

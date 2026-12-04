@@ -1,0 +1,161 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/applicant-record-keeping.
+
+id: "bss:tools/operations/applicant-record-keeping"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/applicant-record-keeping"
+contract: "bss:catalog/contract/applicant-record-keeping"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/applicant-record-keeping/record-screening-step"
+    purpose: "Add to a screened role's applicant record what was received or done and what came of it."
+    kind: command
+    when_to_use: >-
+      Use it as each thing happens for a role a team asked to have screened: applications or a
+      partner's shortlist received, candidates filtered, the shortlist handed over, the hiring
+      ended. Partner-sourced candidates are recorded with the partner they came from.
+    when_not_to_use: >-
+      It never disposes of anything and never records the result of a background check. It
+      does not cover records a team keeps itself, and it does not pass the selected
+      candidate's details to new-hire intake: nothing carries them yet.
+    inputs:
+      - fact: "Filed applications"
+        from: "bss:subdomain/candidate-screening-support"
+        personal_data: true
+        required: conditional
+        note: "When the step is a receipt."
+      - fact: "Screening steps and outcomes"
+        from: "bss:subdomain/candidate-screening-support"
+        personal_data: true
+        required: conditional
+        note: "When the step is a screening step or the handover."
+      - fact: "End of the hiring"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: false
+        required: conditional
+        note: "The requesting team's Membership & hiring. No source says how the team tells Business Support."
+      - fact: "Privacy requirements for candidate data"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: open
+        note: "Not written."
+    outputs:
+      - fact: "Applicant record"
+        to: "bss:subdomain/candidate-screening-support"
+        personal_data: true
+      - fact: "Non-hire records"
+        to: "bss:subdomain/candidate-screening-support"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 5]
+    errors:
+      - "bss.not-found.no-applicant-record-held"
+      - "bss.undecided.candidate-privacy-requirements"
+      - "bss.undecided.selected-candidate-details-handover"
+      - "bss.declined.disposal-not-in-record-keeping"
+      - "bss.declined.records-under-legal-hold"
+    permission: "bss:permission/applicant-record-keeping/record-screening-step"
+    callers:
+      roles:
+        - "bss:role/candidate-screener"
+        - "bss:role/recruiting-partner-liaison"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "What the record contains is open (contract open question 5), the privacy requirements are not written (2), and the hand-over of the selected candidate's details has no carrier (1)."
+
+  - id: "bss:operation/applicant-record-keeping/read-applicant-record"
+    purpose: "Show the applicant record of one screened role to the team that asked for the screening, or to the role that keeps it."
+    kind: query
+    when_to_use: >-
+      Use it when the requesting team wants to see the record for its own role, when a
+      challenged screening needs its steps evidenced, or when a record under a legal hold is
+      asked for.
+    when_not_to_use: >-
+      It shows a team nothing for another team's role. No rule yet says who else may see a
+      record: stop and raise the question.
+    inputs:
+      - fact: "Access rules for applicant records"
+        from: "bss:subdomain/identity-access-management"
+        personal_data: false
+        required: open
+        note: "Not written."
+      - fact: "Legal hold"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: conditional
+        note: "When a hold covers the record."
+    outputs:
+      - fact: "Sight of the record for its own role"
+        to: "bss:subdomain/membership-hiring"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2, 4, 6]
+    errors:
+      - "bss.not-found.no-applicant-record-held"
+      - "bss.not-permitted.applicant-record-of-another-team"
+      - "bss.undecided.applicant-record-access-rules"
+    permission: "bss:permission/applicant-record-keeping/read-applicant-record"
+    callers:
+      roles:
+        - "bss:role/candidate-screener"
+        - "bss:role/bss-membership-coordinator"
+        - "pt:role/membership-coordinator"
+        - "bss:role/records-manager"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who may see the record besides the requesting team for its own role is open (entry, open question 8)."
+
+  - id: "bss:operation/applicant-record-keeping/list-applicant-records"
+    purpose: "List which screened roles have an applicant record held in Candidate screening support, without showing their content."
+    kind: query
+    when_to_use: >-
+      Use it to find which records are held, for example when the retention schedule, a legal
+      hold or a candidate's privacy request has to be carried out for what Candidate
+      screening support holds.
+    when_not_to_use: >-
+      It shows no content of a record and nothing held by a team or a recruiting partner.
+    inputs:
+      - fact: "Access rules for applicant records"
+        from: "bss:subdomain/identity-access-management"
+        personal_data: false
+        required: open
+        note: "Not written."
+    outputs:
+      - fact: "Which screened roles have an applicant record held"
+        to: "bss:role/candidate-screener"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "bss.not-found.no-applicant-record-held"
+      - "bss.undecided.applicant-record-access-rules"
+    permission: "bss:permission/applicant-record-keeping/list-applicant-records"
+    callers:
+      roles:
+        - "bss:role/candidate-screener"
+        - "bss:role/records-manager"
+        - "bss:role/privacy-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Finding one person's data across records (bss:journey/privacy-request-handling, stage 3) would show personal data; the access rules for that are not written."
+
+events: []
+
+open_questions:
+  - "No operation hands the selected candidate's details to Talent acquisition: no context-map row, capability or cross-domain contract carries them (contract open question 1)."
+  - "No cross-domain contract carries privacy requirements, access control, the retention schedule or a legal hold into Candidate screening support; no event is defined (contract open question 2)."
+  - "End of the hiring is a Proposed requirement in the cross-domain contract with Product Teams, and has no row at all for the Business Support Team's own hiring (contract open question 3)."
+  - "Which system holds applicant records is not decided."
+  - "The capability is rule-driven (steps are logged as they happen), but the template can name only roles and AI agents as callers."
