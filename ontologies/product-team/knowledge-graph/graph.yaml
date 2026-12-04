@@ -763,6 +763,27 @@ nodes:
     props:
       status: candidate
       basis: proposal
+  - id: pt:capability/glossary-drafting
+    type: Capability
+    label: "Glossary drafting"
+    description: "Draft and grow the product's glossary of its ubiquitous language: each term with its definition, what it is not, its owner domain and its synonyms, and, once verified, its terms by language and identifier format."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:capability/actor-role-and-journey-modeling
+    type: Capability
+    label: "Actor, role and journey modeling"
+    description: "Describe the product's actors and personas, the roles in its domain and the journeys through it, keeping personas, roles and access roles apart, and use the journeys to find missing capabilities."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:capability/domain-agent-scoping
+    type: Capability
+    label: "Domain agent scoping"
+    description: "Scope one domain agent per product domain from the domain map and write each agent's contract: its inputs, the drafts it produces, what it reads as rules, how it asks the steward and when it escalates."
+    props:
+      status: candidate
+      basis: proposal
 
   # Capabilities of Knowledge acquisition & practitioner research
   - id: pt:capability/rag-source-curation
@@ -790,6 +811,13 @@ nodes:
     type: Capability
     label: "Evidence handoff"
     description: "Prepare gathered evidence, with its provenance, for the catalog to consider as approved knowledge."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:capability/existing-knowledge-inventory
+    type: Capability
+    label: "Existing knowledge inventory"
+    description: "List every artifact the product already holds (documents, code, decision records, stories, contracts, tool artifacts and agent configuration) and record for each its target in the ontology, its authority, its currency and whether it is generated."
     props:
       status: candidate
       basis: proposal
@@ -844,6 +872,34 @@ nodes:
     props:
       status: candidate
       basis: proposal
+  - id: pt:capability/ontology-bundle-setup
+    type: Capability
+    label: "Ontology bundle setup"
+    description: "Set up the product's ontology as one bundle: its name and permanent prefix, its root index with a routing description, its licence, the record of each domain's steward and of the team's decision rights, and the status of each layer."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:capability/rule-classification-and-state-modeling
+    type: Capability
+    label: "Rule classification and state modeling"
+    description: "Classify each rule found by its kind, separate business meaning from technical choice, and draft the product's policies, invariants and state models for approval."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:capability/knowledge-graph-authoring
+    type: Capability
+    label: "Knowledge graph authoring"
+    description: "Build and keep the product's knowledge graph from its catalog: a node for each concept, graph-only nodes for states, operations, permissions and events, and the typed edges that answer the product's competency questions."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:capability/bundle-indexing-and-competency-testing
+    type: Capability
+    label: "Bundle indexing and competency testing"
+    description: "Generate the bundle's indexes, run its format and ontology checks on every change and on a schedule, and write and test each domain's competency questions before a release."
+    props:
+      status: candidate
+      basis: proposal
 
   # Capabilities of Contracts & MCP tool catalog
   - id: pt:capability/contract-definition
@@ -878,6 +934,13 @@ nodes:
     type: Capability
     label: "Agent tool exposure"
     description: "Decide which contract capabilities are exposed as MCP tools to the product's AI agent and which permissions each tool requires, within the approved AI standards."
+    props:
+      status: candidate
+      basis: proposal
+  - id: pt:capability/capability-and-specification-writing
+    type: Capability
+    label: "Capability and specification writing"
+    description: "Organize the product's user stories into capabilities, write each capability's traceability record, and write its specification with acceptance criteria in Gherkin."
     props:
       status: candidate
       basis: proposal
@@ -4207,40 +4270,6 @@ nodes:
         - name: "Report of completion to the Management Team"
           roles: ["pt:role/team-governance-liaison", "mgmt:role/portfolio-steward"]
           gap: "What happens to the team and its members after retirement is not decided."
-  - id: pt:journey/initial-ontology-establishment
-    type: Journey
-    label: "Establishing a new product's ontology"
-    description: "Takes an authorized product from its proposed ontology to a first agreed model, approved catalog, contracts and MCP tool catalog that engineering can build to."
-    props:
-      status: candidate
-      basis: proposal
-      kind: lifecycle
-      trigger: "The Management Team authorizes a new venture and the proposed ontology is handed to the new team"
-      outcome: "The product has an agreed domain model, an approved first catalog, contracts and a generated MCP tool catalog"
-      hands_from: ["New product & ontology proposals: new venture proposal (pt-product-evolution)", "Product portfolio management: venture authorization and establishment (Management Team)"]
-      hands_to: ["Product engineering: building the product to the catalog and contracts (pt-product-development)", "Approved knowledge publishing into support, marketing and education (pt-customer-experience, pt-go-to-market)"]
-      stages:
-        - name: "Receipt of the proposed ontology"
-          roles: ["pt:role/venture-proposer", "pt:role/domain-modeler", "mgmt:role/portfolio-steward"]
-        - name: "Coaching in the ontology methods"
-          roles: ["tech:role/ontology-methodologist", "pt:role/domain-modeler"]
-        - name: "Gathering of first evidence"
-          roles: ["pt:role/practitioner-researcher", "pt:role/domain-modeler"]
-        - name: "Strategic modeling of the domain"
-          roles: ["pt:role/domain-modeler", "pt:role/practitioner-researcher", "pt:role/product-engineer"]
-        - name: "Reuse of shared semantic models"
-          roles: ["pt:role/domain-modeler", "tech:role/semantic-registry-curator"]
-        - name: "Team agreement of the model"
-          roles: ["pt:role/consensus-facilitator", "pt:role/domain-modeler"]
-          gap: "The guidelines do not yet say what agreement a product's model needs before meaning is approved, or who in the team gives it."
-        - name: "Approval of first meaning"
-          roles: ["pt:role/catalog-steward", "pt:role/practitioner-researcher"]
-        - name: "Definition of contracts and permissions"
-          roles: ["pt:role/contract-and-tool-curator", "pt:role/product-engineer", "tech:role/specification-practice-coach"]
-        - name: "Generation of the first MCP tool catalog"
-          roles: ["pt:role/contract-and-tool-curator", "pt:role/product-engineer", "tech:role/mcp-generator-maintainer"]
-        - name: "Recording of shared asset dependencies"
-          roles: ["pt:role/domain-modeler", "pt:role/contract-and-tool-curator"]
   - id: pt:journey/practitioner-research-round
     type: Journey
     label: "Running a round of practitioner research"
@@ -4613,6 +4642,162 @@ nodes:
           gap: "Whether RAG licences and research consents carry over to a receiving team is not stated."
         - name: "Hand-over of the ontology"
           roles: ["pt:role/continuity-steward", "pt:role/domain-modeler"]
+  - id: pt:journey/existing-product-ontology-build
+    type: Journey
+    label: "Building the ontology of an existing product"
+    description: "Takes a product that already runs, with its code, architecture decisions, stories and business-rule documents, from the team's decision to build its ontology to a first agreed bundle that the team works from."
+    props:
+      status: candidate
+      basis: proposal
+      kind: lifecycle
+      trigger: "The team decides by consensus to build the ontology of the product it already runs"
+      outcome: "A first agreed bundle (domain and context maps, glossary, actors, roles and journeys, capabilities and specifications, rules, decisions and state models, evidence, graph, contracts and tools, domain agents) passes its checks, the earlier documents are marked current, superseded or historical, and the team works from the bundle"
+      hands_from: ["Consensus decisions & escalation: the team's decision to build its ontology (pt-management)", "Product engineering: the product's existing code, architecture decisions, stories and business-rule documents (pt-product-development)"]
+      hands_to: ["Changing product behavior through the catalog first (this domain)", "Checking the ontology before a release (this domain)", "Product engineering: building to the catalog and contracts (pt-product-development)", "Approved knowledge publishing into support, marketing and education (pt-customer-experience, pt-go-to-market)"]
+      stages:
+        - name: "Team decision to build the ontology"
+          roles: ["pt:role/consensus-facilitator", "pt:role/catalog-steward", "pt:role/domain-modeler"]
+          gap: "Whether building the ontology of an existing product is the team's decision alone, or follows an expectation set by the Management Team or the approved guidelines, is not stated."
+        - name: "Planning of the build in the team's work"
+          roles: ["pt:role/work-coordinator", "pt:role/catalog-steward", "pt:role/domain-modeler"]
+        - name: "Coaching in the ontology methods"
+          roles: ["tech:role/ontology-methodologist", "pt:role/domain-modeler", "pt:role/catalog-steward"]
+        - name: "Setup of the bundle, its prefix and its stewards"
+          roles: ["pt:role/catalog-steward", "pt:role/consensus-facilitator", "pt:role/tmlu-steward"]
+          gap: "Whether a domain steward approves alone or the team decides by consensus is not decided; the guidelines leave the approval step to each team."
+        - name: "Inventory of existing artifacts"
+          roles: ["pt:role/practitioner-researcher", "pt:role/domain-modeler", "pt:role/product-engineer", "pt:role/catalog-steward"]
+          gap: "No Technical Team method covers recovering a product's knowledge from its existing code, decision records and stories."
+        - name: "Marking of historical and superseded material"
+          roles: ["pt:role/catalog-steward", "pt:role/practitioner-researcher"]
+        - name: "Drawing of the domain map"
+          roles: ["pt:role/domain-modeler", "pt:role/product-engineer", "pt:role/catalog-steward"]
+        - name: "Drawing of the context map"
+          roles: ["pt:role/domain-modeler", "pt:role/contract-and-tool-curator", "pt:role/product-engineer"]
+        - name: "Reuse of shared semantic models"
+          roles: ["pt:role/domain-modeler", "tech:role/semantic-registry-curator"]
+        - name: "Drafting of the glossary"
+          roles: ["pt:role/domain-modeler", "pt:role/practitioner-researcher", "pt:role/education-content-author"]
+        - name: "Description of actors, roles and journeys"
+          roles: ["pt:role/domain-modeler", "pt:role/practitioner-researcher", "pt:role/product-designer"]
+        - name: "Organization of capabilities and writing of specifications"
+          roles: ["pt:role/contract-and-tool-curator", "pt:role/domain-modeler", "pt:role/product-engineer", "tech:role/specification-practice-coach"]
+        - name: "Classification of rules, decision records and state models"
+          roles: ["pt:role/catalog-steward", "pt:role/domain-modeler", "pt:role/product-engineer"]
+          gap: "Whether Model decision record also holds the decision behind each business rule, or only modeling and context-boundary choices, is not stated."
+        - name: "Gathering of evidence for unsupported rules"
+          roles: ["pt:role/practitioner-researcher", "pt:role/domain-modeler"]
+        - name: "Team agreement of the model"
+          roles: ["pt:role/consensus-facilitator", "pt:role/domain-modeler"]
+          gap: "The guidelines do not yet say what agreement a product's model needs before meaning is approved, or who in the team gives it."
+        - name: "Approval of first meaning"
+          roles: ["pt:role/catalog-steward", "pt:role/domain-modeler"]
+        - name: "Building of the knowledge graph"
+          roles: ["pt:role/domain-modeler", "pt:role/catalog-steward", "tech:role/ontology-quality-toolsmith"]
+          gap: "The node and edge types guide 8 proposes for product graphs are not yet agreed with the Technical Team or added to the schema."
+        - name: "Writing of contracts from the business side"
+          roles: ["pt:role/contract-and-tool-curator", "pt:role/catalog-steward", "pt:role/product-engineer"]
+        - name: "Alignment of existing API documentation and permissions"
+          roles: ["pt:role/contract-and-tool-curator", "pt:role/product-engineer"]
+          gap: "No capability covers access capabilities (job-shaped bundles of permissions) or the generated lexicon that guide 8 proposes."
+        - name: "Generation of the MCP tool catalog"
+          roles: ["pt:role/contract-and-tool-curator", "pt:role/product-engineer", "tech:role/mcp-generator-maintainer"]
+        - name: "Rescoping of the product's domain agents"
+          roles: ["pt:role/domain-modeler", "pt:role/catalog-steward", "tech:role/agent-methods-engineer"]
+          gap: "Whether the approved AI agent standards apply to the agents that draft the ontology, or only to the product's agent in production, is not stated."
+        - name: "Indexing and checking of the bundle"
+          roles: ["pt:role/catalog-steward", "pt:role/product-engineer", "pt:role/delivery-engineer"]
+        - name: "Recording of shared asset dependencies"
+          roles: ["pt:role/domain-modeler", "pt:role/contract-and-tool-curator"]
+        - name: "Adoption of the bundle as the team's working source"
+          roles: ["pt:role/catalog-steward", "pt:role/product-engineer", "pt:role/education-content-author", "pt:role/product-marketer"]
+          gap: "Whether the bundle becomes the working source all at once or domain by domain, while the product keeps changing, is not decided."
+  - id: pt:journey/initial-ontology-establishment
+    type: Journey
+    label: "Establishing a new product's ontology"
+    description: "Takes an authorized product from its proposed ontology through the same build steps as an existing product to a first agreed bundle that engineering can build to."
+    props:
+      status: candidate
+      basis: proposal
+      kind: lifecycle
+      trigger: "The Management Team authorizes a new venture and the proposed ontology is handed to the new team"
+      outcome: "The product has a set-up bundle with an agreed domain model, glossary, actors, roles and journeys, capabilities and specifications, an approved first catalog, a knowledge graph, contracts, a generated MCP tool catalog and scoped domain agents, and its checks pass"
+      hands_from: ["New product & ontology proposals: new venture proposal (pt-product-evolution)", "Product portfolio management: venture authorization and establishment (Management Team)"]
+      hands_to: ["Product engineering: building the product to the catalog and contracts (pt-product-development)", "Approved knowledge publishing into support, marketing and education (pt-customer-experience, pt-go-to-market)", "Checking the ontology before a release (this domain)"]
+      stages:
+        - name: "Receipt of the proposed ontology"
+          roles: ["pt:role/venture-proposer", "pt:role/domain-modeler", "mgmt:role/portfolio-steward"]
+        - name: "Coaching in the ontology methods"
+          roles: ["tech:role/ontology-methodologist", "pt:role/domain-modeler", "pt:role/catalog-steward"]
+        - name: "Setup of the bundle, its prefix and its stewards"
+          roles: ["pt:role/catalog-steward", "pt:role/consensus-facilitator", "pt:role/tmlu-steward"]
+          gap: "Whether a domain steward approves alone or the team decides by consensus is not decided; the guidelines leave the approval step to each team."
+        - name: "Inventory of the proposal and the proposers' findings"
+          roles: ["pt:role/practitioner-researcher", "pt:role/venture-proposer", "pt:role/domain-modeler"]
+        - name: "Gathering of first evidence"
+          roles: ["pt:role/practitioner-researcher", "pt:role/domain-modeler"]
+        - name: "Drawing of the domain map"
+          roles: ["pt:role/domain-modeler", "pt:role/practitioner-researcher", "pt:role/product-engineer"]
+        - name: "Drawing of the context map"
+          roles: ["pt:role/domain-modeler", "pt:role/contract-and-tool-curator", "pt:role/product-engineer"]
+        - name: "Reuse of shared semantic models"
+          roles: ["pt:role/domain-modeler", "tech:role/semantic-registry-curator"]
+        - name: "Drafting of the glossary"
+          roles: ["pt:role/domain-modeler", "pt:role/practitioner-researcher"]
+        - name: "Description of actors, roles and journeys"
+          roles: ["pt:role/domain-modeler", "pt:role/practitioner-researcher", "pt:role/product-designer"]
+        - name: "Organization of capabilities and writing of specifications"
+          roles: ["pt:role/contract-and-tool-curator", "pt:role/domain-modeler", "pt:role/product-engineer", "tech:role/specification-practice-coach"]
+        - name: "Classification of rules, decision records and state models"
+          roles: ["pt:role/catalog-steward", "pt:role/domain-modeler", "pt:role/practitioner-researcher"]
+          gap: "Whether Model decision record also holds the decision behind each business rule, or only modeling and context-boundary choices, is not stated."
+        - name: "Team agreement of the model"
+          roles: ["pt:role/consensus-facilitator", "pt:role/domain-modeler"]
+          gap: "The guidelines do not yet say what agreement a product's model needs before meaning is approved, or who in the team gives it."
+        - name: "Approval of first meaning"
+          roles: ["pt:role/catalog-steward", "pt:role/practitioner-researcher"]
+        - name: "Building of the knowledge graph"
+          roles: ["pt:role/domain-modeler", "pt:role/catalog-steward", "tech:role/ontology-quality-toolsmith"]
+          gap: "The node and edge types guide 8 proposes for product graphs are not yet agreed with the Technical Team or added to the schema."
+        - name: "Definition of contracts and permissions"
+          roles: ["pt:role/contract-and-tool-curator", "pt:role/product-engineer", "tech:role/specification-practice-coach"]
+          gap: "No capability covers access capabilities (job-shaped bundles of permissions) or the generated lexicon that guide 8 proposes."
+        - name: "Generation of the first MCP tool catalog"
+          roles: ["pt:role/contract-and-tool-curator", "pt:role/product-engineer", "tech:role/mcp-generator-maintainer"]
+        - name: "Scoping of the product's domain agents"
+          roles: ["pt:role/domain-modeler", "pt:role/catalog-steward", "tech:role/agent-methods-engineer"]
+          gap: "Whether the approved AI agent standards apply to the agents that draft the ontology, or only to the product's agent in production, is not stated."
+        - name: "Indexing and checking of the bundle"
+          roles: ["pt:role/catalog-steward", "pt:role/product-engineer", "tech:role/ontology-quality-toolsmith"]
+        - name: "Recording of shared asset dependencies"
+          roles: ["pt:role/domain-modeler", "pt:role/contract-and-tool-curator"]
+  - id: pt:journey/pre-release-ontology-check
+    type: Journey
+    label: "Checking the ontology before a release"
+    description: "Confirms before a release, and on a schedule, that the bundle's indexes are current, its checks pass, its competency questions are answered and its accepted entries are within their review dates."
+    props:
+      status: candidate
+      basis: proposal
+      kind: cycle
+      trigger: "A release of the product is being prepared, or a scheduled freshness check is due"
+      outcome: "The bundle's indexes are current and its checks and competency questions pass, or the gaps found are before the team for its release decision"
+      hands_from: ["Releasing a product version to production (pt-product-development)", "Keeping contracts, API documentation and the MCP catalog in step (this domain)"]
+      hands_to: ["Releasing a product version to production (pt-product-development)", "Reviewing that approved rules are right in practice (this domain)", "Correcting a wrong catalog entry (this domain)"]
+      stages:
+        - name: "Regeneration of the bundle's indexes"
+          roles: ["pt:role/catalog-steward", "pt:role/product-engineer"]
+        - name: "Format and ontology rule checks"
+          roles: ["pt:role/catalog-steward", "pt:role/delivery-engineer", "tech:role/ontology-quality-toolsmith"]
+        - name: "Freshness and coverage check"
+          roles: ["pt:role/catalog-steward", "pt:role/practitioner-researcher"]
+          gap: "What follows when an accepted entry is past its review date at release is not decided."
+        - name: "Check of contracts, permissions and generated tools"
+          roles: ["pt:role/contract-and-tool-curator", "pt:role/product-engineer"]
+        - name: "Testing of competency questions"
+          roles: ["pt:role/domain-modeler", "pt:role/catalog-steward", "pt:role/support-specialist"]
+        - name: "Report of findings for the team's release decision"
+          roles: ["pt:role/catalog-steward", "pt:role/delivery-engineer"]
+          gap: "How a failed ontology check bears on the team's release decision is not decided."
 
 edges:
   - from: pt:domain/product-development
@@ -15162,141 +15347,6 @@ edges:
     type: relates_to
     props:
       home: true
-  - from: pt:journey/initial-ontology-establishment
-    to: pt:capability/authorized-venture-handover
-    type: uses
-    props:
-      stage: 1
-  - from: pt:journey/initial-ontology-establishment
-    to: pt:capability/proposed-ontology-drafting
-    type: uses
-    props:
-      stage: 1
-  - from: pt:journey/initial-ontology-establishment
-    to: mgmt:capability/venture-establishment
-    type: uses
-    props:
-      stage: 1
-  - from: pt:journey/initial-ontology-establishment
-    to: tech:capability/ontology-method-coaching
-    type: uses
-    props:
-      stage: 2
-  - from: pt:journey/initial-ontology-establishment
-    to: tech:capability/domain-modeling-and-context-mapping-method
-    type: uses
-    props:
-      stage: 2
-  - from: pt:journey/initial-ontology-establishment
-    to: pt:capability/rag-source-curation
-    type: uses
-    props:
-      stage: 3
-  - from: pt:journey/initial-ontology-establishment
-    to: pt:capability/practitioner-interviews-and-observation
-    type: uses
-    props:
-      stage: 3
-  - from: pt:journey/initial-ontology-establishment
-    to: pt:capability/research-privacy-safeguards
-    type: uses
-    props:
-      stage: 3
-  - from: pt:journey/initial-ontology-establishment
-    to: pt:capability/strategic-domain-modeling
-    type: uses
-    props:
-      stage: 4
-  - from: pt:journey/initial-ontology-establishment
-    to: pt:capability/bounded-context-mapping
-    type: uses
-    props:
-      stage: 4
-  - from: pt:journey/initial-ontology-establishment
-    to: pt:capability/model-decision-record
-    type: uses
-    props:
-      stage: 4
-  - from: pt:journey/initial-ontology-establishment
-    to: pt:capability/shared-model-registration
-    type: uses
-    props:
-      stage: 5
-  - from: pt:journey/initial-ontology-establishment
-    to: tech:capability/model-reuse-compatibility-assessment
-    type: uses
-    props:
-      stage: 5
-  - from: pt:journey/initial-ontology-establishment
-    to: tech:capability/shared-model-adoption-support
-    type: uses
-    props:
-      stage: 5
-  - from: pt:journey/initial-ontology-establishment
-    to: pt:capability/consensus-decision-making
-    type: uses
-    props:
-      stage: 6
-  - from: pt:journey/initial-ontology-establishment
-    to: pt:capability/evidence-handoff
-    type: uses
-    props:
-      stage: 7
-  - from: pt:journey/initial-ontology-establishment
-    to: pt:capability/meaning-approval
-    type: uses
-    props:
-      stage: 7
-  - from: pt:journey/initial-ontology-establishment
-    to: pt:capability/catalog-version-history
-    type: uses
-    props:
-      stage: 7
-  - from: pt:journey/initial-ontology-establishment
-    to: pt:capability/contract-definition
-    type: uses
-    props:
-      stage: 8
-  - from: pt:journey/initial-ontology-establishment
-    to: pt:capability/api-documentation
-    type: uses
-    props:
-      stage: 8
-  - from: pt:journey/initial-ontology-establishment
-    to: pt:capability/permissions-catalog-maintenance
-    type: uses
-    props:
-      stage: 8
-  - from: pt:journey/initial-ontology-establishment
-    to: tech:capability/capability-and-cross-domain-contract-method
-    type: uses
-    props:
-      stage: 8
-  - from: pt:journey/initial-ontology-establishment
-    to: pt:capability/mcp-catalog-generation
-    type: uses
-    props:
-      stage: 9
-  - from: pt:journey/initial-ontology-establishment
-    to: pt:capability/agent-tool-exposure
-    type: uses
-    props:
-      stage: 9
-  - from: pt:journey/initial-ontology-establishment
-    to: tech:capability/mcp-tool-catalog-generation
-    type: uses
-    props:
-      stage: 9
-  - from: pt:journey/initial-ontology-establishment
-    to: pt:capability/shared-asset-dependency-tracking
-    type: uses
-    props:
-      stage: 10
-  - from: pt:journey/initial-ontology-establishment
-    to: pt:domain/product-ontology
-    type: relates_to
-    props:
-      home: true
   - from: pt:journey/practitioner-research-round
     to: pt:capability/strategic-domain-modeling
     type: uses
@@ -16128,6 +16178,967 @@ edges:
     props:
       stage: 4
   - from: pt:journey/ontology-handover-readiness
+    to: pt:domain/product-ontology
+    type: relates_to
+    props:
+      home: true
+
+  # Product ontology build: capabilities, roles and journeys added after review
+  - from: pt:capability/ontology-bundle-setup
+    to: pt:subdomain/catalog-stewardship-change-control
+    type: part_of
+  - from: pt:capability/ontology-bundle-setup
+    to: tech:subdomain/ontology-engineering-methods
+    type: relates_to
+    props:
+      role: "Source of the bundle layout, identifier and front-matter conventions"
+  - from: pt:capability/ontology-bundle-setup
+    to: pt:subdomain/responsibilities-tmlus
+    type: relates_to
+    props:
+      role: "Allocation of the stewardship responsibilities the bundle records"
+  - from: pt:capability/ontology-bundle-setup
+    to: pt:subdomain/consensus-decisions-escalation
+    type: relates_to
+    props:
+      role: "The team's consensus decision on name, prefix and decision rights"
+  - from: pt:capability/ontology-bundle-setup
+    to: bss:subdomain/intellectual-property-support
+    type: relates_to
+    props:
+      role: "Advice on the bundle's licence and recording of the ontology as an IP asset"
+  - from: pt:capability/existing-knowledge-inventory
+    to: pt:subdomain/knowledge-acquisition-practitioner-research
+    type: part_of
+  - from: pt:capability/existing-knowledge-inventory
+    to: pt:subdomain/product-engineering
+    type: relates_to
+    props:
+      role: "Source of code, architecture decisions, stories and generated artifacts"
+  - from: pt:capability/existing-knowledge-inventory
+    to: pt:subdomain/new-product-ontology-proposals
+    type: relates_to
+    props:
+      role: "Source of the proposed ontology and the proposing team's findings, for a new venture"
+  - from: pt:capability/existing-knowledge-inventory
+    to: pt:subdomain/catalog-stewardship-change-control
+    type: relates_to
+    props:
+      role: "Destination of currency judgements; marking of historical material as superseded"
+  - from: pt:capability/existing-knowledge-inventory
+    to: tech:subdomain/ontology-engineering-methods
+    type: relates_to
+    props:
+      role: "Source of the layer and concept-kind definitions each artifact is mapped to"
+  - from: pt:capability/glossary-drafting
+    to: pt:subdomain/domain-modeling-context-mapping
+    type: part_of
+  - from: pt:capability/glossary-drafting
+    to: pt:subdomain/catalog-stewardship-change-control
+    type: relates_to
+    props:
+      role: "Destination of drafted terms for approval"
+  - from: pt:capability/glossary-drafting
+    to: pt:subdomain/knowledge-acquisition-practitioner-research
+    type: relates_to
+    props:
+      role: "Source of the words practitioners actually use"
+  - from: pt:capability/glossary-drafting
+    to: tech:subdomain/ontology-engineering-methods
+    type: relates_to
+    props:
+      role: "Source of the method for the authoritative catalog"
+  - from: pt:capability/actor-role-and-journey-modeling
+    to: pt:subdomain/domain-modeling-context-mapping
+    type: part_of
+  - from: pt:capability/actor-role-and-journey-modeling
+    to: pt:subdomain/product-design-ux
+    type: relates_to
+    props:
+      role: "Source of personas from design work"
+  - from: pt:capability/actor-role-and-journey-modeling
+    to: pt:subdomain/customer-feedback-discovery
+    type: relates_to
+    props:
+      role: "Source of customer needs and observed journeys"
+  - from: pt:capability/actor-role-and-journey-modeling
+    to: pt:subdomain/contracts-mcp-tool-catalog
+    type: relates_to
+    props:
+      role: "Access roles, kept apart from personas and roles"
+  - from: pt:capability/capability-and-specification-writing
+    to: pt:subdomain/contracts-mcp-tool-catalog
+    type: part_of
+  - from: pt:capability/capability-and-specification-writing
+    to: tech:subdomain/specification-contract-methods
+    type: relates_to
+    props:
+      role: "Source of the story-to-capability and Gherkin methods and templates"
+  - from: pt:capability/capability-and-specification-writing
+    to: pt:subdomain/catalog-stewardship-change-control
+    type: relates_to
+    props:
+      role: "Approval of capabilities and specifications as meaning"
+  - from: pt:capability/capability-and-specification-writing
+    to: pt:subdomain/product-engineering
+    type: relates_to
+    props:
+      role: "Source of existing stories; tests built from the acceptance criteria"
+  - from: pt:capability/rule-classification-and-state-modeling
+    to: pt:subdomain/catalog-stewardship-change-control
+    type: part_of
+  - from: pt:capability/rule-classification-and-state-modeling
+    to: tech:subdomain/specification-contract-methods
+    type: relates_to
+    props:
+      role: "Source of the ADR and DDR practice"
+  - from: pt:capability/rule-classification-and-state-modeling
+    to: tech:subdomain/domain-agent-methods
+    type: relates_to
+    props:
+      role: "Source of the method for agents' candidate rules for stewards"
+  - from: pt:capability/rule-classification-and-state-modeling
+    to: pt:subdomain/knowledge-acquisition-practitioner-research
+    type: relates_to
+    props:
+      role: "Source citations for external constraints and invariants"
+  - from: pt:capability/rule-classification-and-state-modeling
+    to: pt:subdomain/product-engineering
+    type: relates_to
+    props:
+      role: "Destination of technical choices as architecture decisions"
+  - from: pt:capability/knowledge-graph-authoring
+    to: pt:subdomain/catalog-stewardship-change-control
+    type: part_of
+  - from: pt:capability/knowledge-graph-authoring
+    to: tech:subdomain/ontology-engineering-methods
+    type: relates_to
+    props:
+      role: "Source of the knowledge graph and catalog method"
+  - from: pt:capability/knowledge-graph-authoring
+    to: tech:subdomain/ontology-quality-validation-tooling
+    type: relates_to
+    props:
+      role: "Source of graph validation and consistency checks"
+  - from: pt:capability/knowledge-graph-authoring
+    to: pt:subdomain/contracts-mcp-tool-catalog
+    type: relates_to
+    props:
+      role: "Source of operations and permissions as graph-only nodes"
+  - from: pt:capability/knowledge-graph-authoring
+    to: pt:subdomain/domain-modeling-context-mapping
+    type: relates_to
+    props:
+      role: "Source of domains, actors, roles and journeys as nodes"
+  - from: pt:capability/domain-agent-scoping
+    to: pt:subdomain/domain-modeling-context-mapping
+    type: part_of
+  - from: pt:capability/domain-agent-scoping
+    to: tech:subdomain/domain-agent-methods
+    type: relates_to
+    props:
+      role: "Source of the domain agent methods"
+  - from: pt:capability/domain-agent-scoping
+    to: tech:subdomain/automation-agent-tooling
+    type: relates_to
+    props:
+      role: "Source of agent tooling the team runs itself"
+  - from: pt:capability/domain-agent-scoping
+    to: pt:subdomain/catalog-stewardship-change-control
+    type: relates_to
+    props:
+      role: "Destination of agents' drafts for the steward's choices and approval"
+  - from: pt:capability/bundle-indexing-and-competency-testing
+    to: pt:subdomain/catalog-stewardship-change-control
+    type: part_of
+  - from: pt:capability/bundle-indexing-and-competency-testing
+    to: tech:subdomain/ontology-quality-validation-tooling
+    type: relates_to
+    props:
+      role: "Source of consistency, coverage and freshness tooling"
+  - from: pt:capability/bundle-indexing-and-competency-testing
+    to: tech:subdomain/ci-cd-practices-pipeline-tooling
+    type: relates_to
+    props:
+      role: "Source of the packaged pipeline checks"
+  - from: pt:capability/bundle-indexing-and-competency-testing
+    to: pt:subdomain/devops
+    type: relates_to
+    props:
+      role: "Running of the checks in the product's own pipelines"
+  - from: pt:capability/bundle-indexing-and-competency-testing
+    to: pt:subdomain/customer-support
+    type: relates_to
+    props:
+      role: "Source of unanswered questions as competency questions"
+  - from: pt:capability/ontology-bundle-setup
+    to: pt:role/catalog-steward
+    type: owned_by
+  - from: pt:role/domain-modeler
+    to: pt:capability/ontology-bundle-setup
+    type: relates_to
+    props:
+      role: "Domain list the stewardship follows"
+  - from: pt:role/contract-and-tool-curator
+    to: pt:capability/ontology-bundle-setup
+    type: relates_to
+    props:
+      role: "Use of the prefix in contracts, tools and graph ids"
+  - from: pt:capability/existing-knowledge-inventory
+    to: pt:role/practitioner-researcher
+    type: owned_by
+  - from: pt:role/domain-modeler
+    to: pt:capability/existing-knowledge-inventory
+    type: relates_to
+    props:
+      role: "Judgement of each artifact's target concept kind"
+  - from: pt:role/product-engineer
+    to: pt:capability/existing-knowledge-inventory
+    type: relates_to
+    props:
+      role: "Identification of generated artifacts and their generators"
+  - from: pt:role/catalog-steward
+    to: pt:capability/existing-knowledge-inventory
+    type: relates_to
+    props:
+      role: "Judgement of each artifact's authority and currency"
+  - from: pt:capability/glossary-drafting
+    to: pt:role/domain-modeler
+    type: owned_by
+  - from: pt:role/practitioner-researcher
+    to: pt:capability/glossary-drafting
+    type: relates_to
+    props:
+      role: "Evidence of usage and synonyms"
+  - from: pt:role/education-content-author
+    to: pt:capability/glossary-drafting
+    type: relates_to
+    props:
+      role: "Terms as customers meet them in help content"
+  - from: pt:role/catalog-steward
+    to: pt:capability/glossary-drafting
+    type: relates_to
+    props:
+      role: "Preparation of terms for approval"
+  - from: pt:capability/actor-role-and-journey-modeling
+    to: pt:role/domain-modeler
+    type: owned_by
+  - from: pt:role/practitioner-researcher
+    to: pt:capability/actor-role-and-journey-modeling
+    type: relates_to
+    props:
+      role: "Evidence of how practitioners work"
+  - from: pt:role/contract-and-tool-curator
+    to: pt:capability/actor-role-and-journey-modeling
+    type: relates_to
+    props:
+      role: "Separation of access roles from personas and roles"
+  - from: pt:capability/capability-and-specification-writing
+    to: pt:role/contract-and-tool-curator
+    type: owned_by
+  - from: pt:role/domain-modeler
+    to: pt:capability/capability-and-specification-writing
+    type: relates_to
+    props:
+      role: "Placement of each capability in its subdomain"
+  - from: pt:role/product-engineer
+    to: pt:capability/capability-and-specification-writing
+    type: relates_to
+    props:
+      role: "Source stories and the tests that run the acceptance criteria"
+  - from: pt:role/catalog-steward
+    to: pt:capability/capability-and-specification-writing
+    type: relates_to
+    props:
+      role: "Preparation of specifications for approval"
+  - from: pt:capability/rule-classification-and-state-modeling
+    to: pt:role/catalog-steward
+    type: owned_by
+  - from: pt:role/domain-modeler
+    to: pt:capability/rule-classification-and-state-modeling
+    type: relates_to
+    props:
+      role: "Lifecycles and states in the domain model"
+  - from: pt:role/practitioner-researcher
+    to: pt:capability/rule-classification-and-state-modeling
+    type: relates_to
+    props:
+      role: "Evidence behind external constraints and invariants"
+  - from: pt:role/product-engineer
+    to: pt:capability/rule-classification-and-state-modeling
+    type: relates_to
+    props:
+      role: "Separation of technical choices from business rules"
+  - from: pt:capability/knowledge-graph-authoring
+    to: pt:role/domain-modeler
+    type: owned_by
+  - from: pt:role/catalog-steward
+    to: pt:capability/knowledge-graph-authoring
+    type: relates_to
+    props:
+      role: "Consistency between graph edges and catalog links"
+  - from: pt:role/contract-and-tool-curator
+    to: pt:capability/knowledge-graph-authoring
+    type: relates_to
+    props:
+      role: "Operation and permission nodes"
+  - from: pt:capability/domain-agent-scoping
+    to: pt:role/domain-modeler
+    type: owned_by
+  - from: pt:role/catalog-steward
+    to: pt:capability/domain-agent-scoping
+    type: relates_to
+    props:
+      role: "Steward decision points and approval of agent drafts"
+  - from: pt:role/practitioner-researcher
+    to: pt:capability/domain-agent-scoping
+    type: relates_to
+    props:
+      role: "Agent-led research and agent-conducted interviews"
+  - from: pt:capability/bundle-indexing-and-competency-testing
+    to: pt:role/catalog-steward
+    type: owned_by
+  - from: pt:role/domain-modeler
+    to: pt:capability/bundle-indexing-and-competency-testing
+    type: relates_to
+    props:
+      role: "Competency questions per domain"
+  - from: pt:role/product-engineer
+    to: pt:capability/bundle-indexing-and-competency-testing
+    type: relates_to
+    props:
+      role: "Checks in the delivery pipeline"
+  - from: pt:role/contract-and-tool-curator
+    to: pt:capability/bundle-indexing-and-competency-testing
+    type: relates_to
+    props:
+      role: "Checks on contracts, permissions and generated tools"
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 1
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/team-decision-record
+    type: uses
+    props:
+      stage: 1
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/work-planning
+    type: uses
+    props:
+      stage: 2
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/commitment-and-capacity-matching
+    type: uses
+    props:
+      stage: 2
+  - from: pt:journey/existing-product-ontology-build
+    to: tech:capability/ontology-method-coaching
+    type: uses
+    props:
+      stage: 3
+  - from: pt:journey/existing-product-ontology-build
+    to: tech:capability/knowledge-graph-and-catalog-method
+    type: uses
+    props:
+      stage: 3
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/ontology-bundle-setup
+    type: uses
+    props:
+      stage: 4
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/responsibility-allocation
+    type: uses
+    props:
+      stage: 4
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 4
+  - from: pt:journey/existing-product-ontology-build
+    to: bss:capability/ip-recording
+    type: uses
+    props:
+      stage: 4
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/existing-knowledge-inventory
+    type: uses
+    props:
+      stage: 5
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/rag-source-curation
+    type: uses
+    props:
+      stage: 5
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/existing-knowledge-inventory
+    type: uses
+    props:
+      stage: 6
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/catalog-version-history
+    type: uses
+    props:
+      stage: 6
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/strategic-domain-modeling
+    type: uses
+    props:
+      stage: 7
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/model-decision-record
+    type: uses
+    props:
+      stage: 7
+  - from: pt:journey/existing-product-ontology-build
+    to: tech:capability/domain-modeling-and-context-mapping-method
+    type: uses
+    props:
+      stage: 7
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/bounded-context-mapping
+    type: uses
+    props:
+      stage: 8
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/model-decision-record
+    type: uses
+    props:
+      stage: 8
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/shared-model-registration
+    type: uses
+    props:
+      stage: 9
+  - from: pt:journey/existing-product-ontology-build
+    to: tech:capability/model-reuse-compatibility-assessment
+    type: uses
+    props:
+      stage: 9
+  - from: pt:journey/existing-product-ontology-build
+    to: tech:capability/shared-model-adoption-support
+    type: uses
+    props:
+      stage: 9
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/glossary-drafting
+    type: uses
+    props:
+      stage: 10
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/actor-role-and-journey-modeling
+    type: uses
+    props:
+      stage: 11
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/capability-and-specification-writing
+    type: uses
+    props:
+      stage: 12
+  - from: pt:journey/existing-product-ontology-build
+    to: tech:capability/story-to-capability-decomposition-method
+    type: uses
+    props:
+      stage: 12
+  - from: pt:journey/existing-product-ontology-build
+    to: tech:capability/gherkin-acceptance-criteria-method
+    type: uses
+    props:
+      stage: 12
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/rule-classification-and-state-modeling
+    type: uses
+    props:
+      stage: 13
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/model-decision-record
+    type: uses
+    props:
+      stage: 13
+  - from: pt:journey/existing-product-ontology-build
+    to: tech:capability/adr-and-ddr-practice
+    type: uses
+    props:
+      stage: 13
+  - from: pt:journey/existing-product-ontology-build
+    to: tech:capability/rule-proposal-for-stewards
+    type: uses
+    props:
+      stage: 13
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/rag-source-curation
+    type: uses
+    props:
+      stage: 14
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/practitioner-interviews-and-observation
+    type: uses
+    props:
+      stage: 14
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/research-privacy-safeguards
+    type: uses
+    props:
+      stage: 14
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/evidence-handoff
+    type: uses
+    props:
+      stage: 14
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 15
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/team-decision-record
+    type: uses
+    props:
+      stage: 15
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/meaning-approval
+    type: uses
+    props:
+      stage: 16
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/catalog-version-history
+    type: uses
+    props:
+      stage: 16
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/knowledge-graph-authoring
+    type: uses
+    props:
+      stage: 17
+  - from: pt:journey/existing-product-ontology-build
+    to: tech:capability/ontology-consistency-checking
+    type: uses
+    props:
+      stage: 17
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/contract-definition
+    type: uses
+    props:
+      stage: 18
+  - from: pt:journey/existing-product-ontology-build
+    to: tech:capability/capability-and-cross-domain-contract-method
+    type: uses
+    props:
+      stage: 18
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/api-documentation
+    type: uses
+    props:
+      stage: 19
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/permissions-catalog-maintenance
+    type: uses
+    props:
+      stage: 19
+  - from: pt:journey/existing-product-ontology-build
+    to: tech:capability/openapi-specification-generation
+    type: uses
+    props:
+      stage: 19
+  - from: pt:journey/existing-product-ontology-build
+    to: tech:capability/permissions-file-tooling
+    type: uses
+    props:
+      stage: 19
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/mcp-catalog-generation
+    type: uses
+    props:
+      stage: 20
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/agent-tool-exposure
+    type: uses
+    props:
+      stage: 20
+  - from: pt:journey/existing-product-ontology-build
+    to: tech:capability/mcp-tool-catalog-generation
+    type: uses
+    props:
+      stage: 20
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/domain-agent-scoping
+    type: uses
+    props:
+      stage: 21
+  - from: pt:journey/existing-product-ontology-build
+    to: tech:capability/agent-tooling-from-methods
+    type: uses
+    props:
+      stage: 21
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/bundle-indexing-and-competency-testing
+    type: uses
+    props:
+      stage: 22
+  - from: pt:journey/existing-product-ontology-build
+    to: tech:capability/pipeline-ontology-checks
+    type: uses
+    props:
+      stage: 22
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/delivery-pipeline-operation
+    type: uses
+    props:
+      stage: 22
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/shared-asset-dependency-tracking
+    type: uses
+    props:
+      stage: 23
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/catalog-change-control
+    type: uses
+    props:
+      stage: 24
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:capability/approved-knowledge-publishing
+    type: uses
+    props:
+      stage: 24
+  - from: pt:journey/existing-product-ontology-build
+    to: pt:domain/product-ontology
+    type: relates_to
+    props:
+      home: true
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:capability/authorized-venture-handover
+    type: uses
+    props:
+      stage: 1
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:capability/proposed-ontology-drafting
+    type: uses
+    props:
+      stage: 1
+  - from: pt:journey/initial-ontology-establishment
+    to: mgmt:capability/venture-establishment
+    type: uses
+    props:
+      stage: 1
+  - from: pt:journey/initial-ontology-establishment
+    to: tech:capability/ontology-method-coaching
+    type: uses
+    props:
+      stage: 2
+  - from: pt:journey/initial-ontology-establishment
+    to: tech:capability/domain-modeling-and-context-mapping-method
+    type: uses
+    props:
+      stage: 2
+  - from: pt:journey/initial-ontology-establishment
+    to: tech:capability/knowledge-graph-and-catalog-method
+    type: uses
+    props:
+      stage: 2
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:capability/ontology-bundle-setup
+    type: uses
+    props:
+      stage: 3
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:capability/responsibility-allocation
+    type: uses
+    props:
+      stage: 3
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 3
+  - from: pt:journey/initial-ontology-establishment
+    to: bss:capability/ip-recording
+    type: uses
+    props:
+      stage: 3
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:capability/existing-knowledge-inventory
+    type: uses
+    props:
+      stage: 4
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:capability/authorized-venture-handover
+    type: uses
+    props:
+      stage: 4
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:capability/rag-source-curation
+    type: uses
+    props:
+      stage: 5
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:capability/practitioner-interviews-and-observation
+    type: uses
+    props:
+      stage: 5
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:capability/research-privacy-safeguards
+    type: uses
+    props:
+      stage: 5
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:capability/strategic-domain-modeling
+    type: uses
+    props:
+      stage: 6
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:capability/model-decision-record
+    type: uses
+    props:
+      stage: 6
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:capability/bounded-context-mapping
+    type: uses
+    props:
+      stage: 7
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:capability/model-decision-record
+    type: uses
+    props:
+      stage: 7
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:capability/shared-model-registration
+    type: uses
+    props:
+      stage: 8
+  - from: pt:journey/initial-ontology-establishment
+    to: tech:capability/model-reuse-compatibility-assessment
+    type: uses
+    props:
+      stage: 8
+  - from: pt:journey/initial-ontology-establishment
+    to: tech:capability/shared-model-adoption-support
+    type: uses
+    props:
+      stage: 8
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:capability/glossary-drafting
+    type: uses
+    props:
+      stage: 9
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:capability/actor-role-and-journey-modeling
+    type: uses
+    props:
+      stage: 10
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:capability/capability-and-specification-writing
+    type: uses
+    props:
+      stage: 11
+  - from: pt:journey/initial-ontology-establishment
+    to: tech:capability/story-to-capability-decomposition-method
+    type: uses
+    props:
+      stage: 11
+  - from: pt:journey/initial-ontology-establishment
+    to: tech:capability/gherkin-acceptance-criteria-method
+    type: uses
+    props:
+      stage: 11
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:capability/rule-classification-and-state-modeling
+    type: uses
+    props:
+      stage: 12
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:capability/model-decision-record
+    type: uses
+    props:
+      stage: 12
+  - from: pt:journey/initial-ontology-establishment
+    to: tech:capability/adr-and-ddr-practice
+    type: uses
+    props:
+      stage: 12
+  - from: pt:journey/initial-ontology-establishment
+    to: tech:capability/rule-proposal-for-stewards
+    type: uses
+    props:
+      stage: 12
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 13
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:capability/team-decision-record
+    type: uses
+    props:
+      stage: 13
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:capability/evidence-handoff
+    type: uses
+    props:
+      stage: 14
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:capability/meaning-approval
+    type: uses
+    props:
+      stage: 14
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:capability/catalog-version-history
+    type: uses
+    props:
+      stage: 14
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:capability/knowledge-graph-authoring
+    type: uses
+    props:
+      stage: 15
+  - from: pt:journey/initial-ontology-establishment
+    to: tech:capability/ontology-consistency-checking
+    type: uses
+    props:
+      stage: 15
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:capability/contract-definition
+    type: uses
+    props:
+      stage: 16
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:capability/api-documentation
+    type: uses
+    props:
+      stage: 16
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:capability/permissions-catalog-maintenance
+    type: uses
+    props:
+      stage: 16
+  - from: pt:journey/initial-ontology-establishment
+    to: tech:capability/capability-and-cross-domain-contract-method
+    type: uses
+    props:
+      stage: 16
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:capability/mcp-catalog-generation
+    type: uses
+    props:
+      stage: 17
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:capability/agent-tool-exposure
+    type: uses
+    props:
+      stage: 17
+  - from: pt:journey/initial-ontology-establishment
+    to: tech:capability/mcp-tool-catalog-generation
+    type: uses
+    props:
+      stage: 17
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:capability/domain-agent-scoping
+    type: uses
+    props:
+      stage: 18
+  - from: pt:journey/initial-ontology-establishment
+    to: tech:capability/agent-tooling-from-methods
+    type: uses
+    props:
+      stage: 18
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:capability/bundle-indexing-and-competency-testing
+    type: uses
+    props:
+      stage: 19
+  - from: pt:journey/initial-ontology-establishment
+    to: tech:capability/pipeline-ontology-checks
+    type: uses
+    props:
+      stage: 19
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:capability/shared-asset-dependency-tracking
+    type: uses
+    props:
+      stage: 20
+  - from: pt:journey/initial-ontology-establishment
+    to: pt:domain/product-ontology
+    type: relates_to
+    props:
+      home: true
+  - from: pt:journey/pre-release-ontology-check
+    to: pt:capability/bundle-indexing-and-competency-testing
+    type: uses
+    props:
+      stage: 1
+  - from: pt:journey/pre-release-ontology-check
+    to: pt:capability/bundle-indexing-and-competency-testing
+    type: uses
+    props:
+      stage: 2
+  - from: pt:journey/pre-release-ontology-check
+    to: tech:capability/pipeline-ontology-checks
+    type: uses
+    props:
+      stage: 2
+  - from: pt:journey/pre-release-ontology-check
+    to: tech:capability/ontology-consistency-checking
+    type: uses
+    props:
+      stage: 2
+  - from: pt:journey/pre-release-ontology-check
+    to: pt:capability/delivery-pipeline-operation
+    type: uses
+    props:
+      stage: 2
+  - from: pt:journey/pre-release-ontology-check
+    to: tech:capability/ontology-freshness-measurement
+    type: uses
+    props:
+      stage: 3
+  - from: pt:journey/pre-release-ontology-check
+    to: tech:capability/ontology-coverage-measurement
+    type: uses
+    props:
+      stage: 3
+  - from: pt:journey/pre-release-ontology-check
+    to: pt:capability/rag-source-curation
+    type: uses
+    props:
+      stage: 3
+  - from: pt:journey/pre-release-ontology-check
+    to: tech:capability/documentation-and-permissions-checks
+    type: uses
+    props:
+      stage: 4
+  - from: pt:journey/pre-release-ontology-check
+    to: tech:capability/contract-compatibility-checking
+    type: uses
+    props:
+      stage: 4
+  - from: pt:journey/pre-release-ontology-check
+    to: pt:capability/mcp-catalog-generation
+    type: uses
+    props:
+      stage: 4
+  - from: pt:journey/pre-release-ontology-check
+    to: pt:capability/bundle-indexing-and-competency-testing
+    type: uses
+    props:
+      stage: 5
+  - from: pt:journey/pre-release-ontology-check
+    to: pt:capability/support-issue-pattern-capture
+    type: uses
+    props:
+      stage: 5
+  - from: pt:journey/pre-release-ontology-check
+    to: pt:capability/catalog-change-control
+    type: uses
+    props:
+      stage: 6
+  - from: pt:journey/pre-release-ontology-check
+    to: pt:capability/release-planning-and-rollback
+    type: uses
+    props:
+      stage: 6
+  - from: pt:journey/pre-release-ontology-check
     to: pt:domain/product-ontology
     type: relates_to
     props:

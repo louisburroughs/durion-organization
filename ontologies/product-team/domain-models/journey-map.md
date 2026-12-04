@@ -9,7 +9,7 @@ sources: [pt:model/domain-map]
 
 # Product Team journey map
 
-A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 129 journeys with 682 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
+A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 131 journeys with 722 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
 
 The domain agents proposed these in December 2026. **None is agreed.**
 
@@ -1153,29 +1153,6 @@ Corrects the support answers and help content that customers received from a cat
 
 ## Product Ontology
 
-### Establishing a new product's ontology
-
-Takes an authorized product from its proposed ontology to a first agreed model, approved catalog, contracts and MCP tool catalog that engineering can build to.
-
-- **Kind:** lifecycle
-- **Trigger:** The Management Team authorizes a new venture and the proposed ontology is handed to the new team
-- **Outcome:** The product has an agreed domain model, an approved first catalog, contracts and a generated MCP tool catalog
-- **Comes from:** New product & ontology proposals: new venture proposal (pt-product-evolution); Product portfolio management: venture authorization and establishment (Management Team)
-- **Leads to:** Product engineering: building the product to the catalog and contracts (pt-product-development); Approved knowledge publishing into support, marketing and education (pt-customer-experience, pt-go-to-market)
-
-| # | Stage | Capabilities | Roles |
-| --- | --- | --- | --- |
-| 1 | Receipt of the proposed ontology | Authorized venture handover, Proposed ontology drafting, Venture establishment (Management Team) | Venture proposer, Domain modeler, Portfolio steward (Management Team) |
-| 2 | Coaching in the ontology methods | Ontology method coaching (Technical Team), Domain modeling and context mapping method (Technical Team) | Ontology methodologist (Technical Team), Domain modeler |
-| 3 | Gathering of first evidence | RAG source curation, Practitioner interviews and observation, Research privacy safeguards | Practitioner researcher, Domain modeler |
-| 4 | Strategic modeling of the domain | Strategic domain modeling, Bounded context mapping, Model decision record | Domain modeler, Practitioner researcher, Product engineer |
-| 5 | Reuse of shared semantic models | Shared model registration, Model reuse compatibility assessment (Technical Team), Shared model adoption support (Technical Team) | Domain modeler, Semantic registry curator (Technical Team) |
-| 6 | Team agreement of the model<br>*Gap:* The guidelines do not yet say what agreement a product's model needs before meaning is approved, or who in the team gives it. | Consensus decision-making | Consensus facilitator, Domain modeler |
-| 7 | Approval of first meaning | Evidence handoff, Meaning approval, Catalog version history | Catalog steward, Practitioner researcher |
-| 8 | Definition of contracts and permissions | Contract definition, API documentation, Permissions catalog maintenance, Capability and cross-domain contract method (Technical Team) | Contract and tool curator, Product engineer, Specification practice coach (Technical Team) |
-| 9 | Generation of the first MCP tool catalog | MCP catalog generation, Agent tool exposure, MCP tool catalog generation (Technical Team) | Contract and tool curator, Product engineer, MCP generator maintainer (Technical Team) |
-| 10 | Recording of shared asset dependencies | Shared asset dependency tracking | Domain modeler, Contract and tool curator |
-
 ### Running a round of practitioner research
 
 Turns a question the model cannot yet answer into evidence with provenance, gathered from practitioners under the privacy safeguards.
@@ -1445,6 +1422,95 @@ Leaves the product ontology understandable and continuable by others when the pr
 | 2 | Completion of decision records | Model decision record, Catalog version history | Domain modeler, Catalog steward |
 | 3 | Review of dependencies and sources<br>*Gap:* Whether RAG licences and research consents carry over to a receiving team is not stated. | Shared asset dependency tracking, RAG source curation | Domain modeler, Practitioner researcher |
 | 4 | Hand-over of the ontology | Product handover | Continuity steward, Domain modeler |
+
+### Building the ontology of an existing product
+
+Takes a product that already runs, with its code, architecture decisions, stories and business-rule documents, from the team's decision to build its ontology to a first agreed bundle that the team works from.
+
+- **Kind:** lifecycle
+- **Trigger:** The team decides by consensus to build the ontology of the product it already runs
+- **Outcome:** A first agreed bundle (domain and context maps, glossary, actors, roles and journeys, capabilities and specifications, rules, decisions and state models, evidence, graph, contracts and tools, domain agents) passes its checks, the earlier documents are marked current, superseded or historical, and the team works from the bundle
+- **Comes from:** Consensus decisions & escalation: the team's decision to build its ontology (pt-management); Product engineering: the product's existing code, architecture decisions, stories and business-rule documents (pt-product-development)
+- **Leads to:** Changing product behavior through the catalog first (this domain); Checking the ontology before a release (this domain); Product engineering: building to the catalog and contracts (pt-product-development); Approved knowledge publishing into support, marketing and education (pt-customer-experience, pt-go-to-market)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Team decision to build the ontology<br>*Gap:* Whether building the ontology of an existing product is the team's decision alone, or follows an expectation set by the Management Team or the approved guidelines, is not stated. | Consensus decision-making, Team decision record | Consensus facilitator, Catalog steward, Domain modeler |
+| 2 | Planning of the build in the team's work | Work planning, Commitment and capacity matching | Work coordinator, Catalog steward, Domain modeler |
+| 3 | Coaching in the ontology methods | Ontology method coaching (Technical Team), Knowledge graph and catalog method (Technical Team) | Ontology methodologist (Technical Team), Domain modeler, Catalog steward |
+| 4 | Setup of the bundle, its prefix and its stewards<br>*Gap:* Whether a domain steward approves alone or the team decides by consensus is not decided; the guidelines leave the approval step to each team. | Ontology bundle setup, Responsibility allocation, Consensus decision-making, IP recording (Business Support Team) | Catalog steward, Consensus facilitator, TMLU steward |
+| 5 | Inventory of existing artifacts<br>*Gap:* No Technical Team method covers recovering a product's knowledge from its existing code, decision records and stories. | Existing knowledge inventory, RAG source curation | Practitioner researcher, Domain modeler, Product engineer, Catalog steward |
+| 6 | Marking of historical and superseded material | Existing knowledge inventory, Catalog version history | Catalog steward, Practitioner researcher |
+| 7 | Drawing of the domain map | Strategic domain modeling, Model decision record, Domain modeling and context mapping method (Technical Team) | Domain modeler, Product engineer, Catalog steward |
+| 8 | Drawing of the context map | Bounded context mapping, Model decision record | Domain modeler, Contract and tool curator, Product engineer |
+| 9 | Reuse of shared semantic models | Shared model registration, Model reuse compatibility assessment (Technical Team), Shared model adoption support (Technical Team) | Domain modeler, Semantic registry curator (Technical Team) |
+| 10 | Drafting of the glossary | Glossary drafting | Domain modeler, Practitioner researcher, Education content author |
+| 11 | Description of actors, roles and journeys | Actor, role and journey modeling | Domain modeler, Practitioner researcher, Product designer |
+| 12 | Organization of capabilities and writing of specifications | Capability and specification writing, Story-to-capability decomposition method (Technical Team), Gherkin acceptance criteria method (Technical Team) | Contract and tool curator, Domain modeler, Product engineer, Specification practice coach (Technical Team) |
+| 13 | Classification of rules, decision records and state models<br>*Gap:* Whether Model decision record also holds the decision behind each business rule, or only modeling and context-boundary choices, is not stated. | Rule classification and state modeling, Model decision record, ADR and DDR practice (Technical Team), Rule proposal for stewards (Technical Team) | Catalog steward, Domain modeler, Product engineer |
+| 14 | Gathering of evidence for unsupported rules | RAG source curation, Practitioner interviews and observation, Research privacy safeguards, Evidence handoff | Practitioner researcher, Domain modeler |
+| 15 | Team agreement of the model<br>*Gap:* The guidelines do not yet say what agreement a product's model needs before meaning is approved, or who in the team gives it. | Consensus decision-making, Team decision record | Consensus facilitator, Domain modeler |
+| 16 | Approval of first meaning | Meaning approval, Catalog version history | Catalog steward, Domain modeler |
+| 17 | Building of the knowledge graph<br>*Gap:* The node and edge types guide 8 proposes for product graphs are not yet agreed with the Technical Team or added to the schema. | Knowledge graph authoring, Ontology consistency checking (Technical Team) | Domain modeler, Catalog steward, Ontology quality toolsmith (Technical Team) |
+| 18 | Writing of contracts from the business side | Contract definition, Capability and cross-domain contract method (Technical Team) | Contract and tool curator, Catalog steward, Product engineer |
+| 19 | Alignment of existing API documentation and permissions<br>*Gap:* No capability covers access capabilities (job-shaped bundles of permissions) or the generated lexicon that guide 8 proposes. | API documentation, Permissions catalog maintenance, OpenAPI specification generation (Technical Team), Permissions file tooling (Technical Team) | Contract and tool curator, Product engineer |
+| 20 | Generation of the MCP tool catalog | MCP catalog generation, Agent tool exposure, MCP tool catalog generation (Technical Team) | Contract and tool curator, Product engineer, MCP generator maintainer (Technical Team) |
+| 21 | Rescoping of the product's domain agents<br>*Gap:* Whether the approved AI agent standards apply to the agents that draft the ontology, or only to the product's agent in production, is not stated. | Domain agent scoping, Agent tooling from methods (Technical Team) | Domain modeler, Catalog steward, Agent methods engineer (Technical Team) |
+| 22 | Indexing and checking of the bundle | Bundle indexing and competency testing, Pipeline ontology checks (Technical Team), Delivery pipeline operation | Catalog steward, Product engineer, Delivery engineer |
+| 23 | Recording of shared asset dependencies | Shared asset dependency tracking | Domain modeler, Contract and tool curator |
+| 24 | Adoption of the bundle as the team's working source<br>*Gap:* Whether the bundle becomes the working source all at once or domain by domain, while the product keeps changing, is not decided. | Catalog change control, Approved knowledge publishing | Catalog steward, Product engineer, Education content author, Product marketer |
+
+### Establishing a new product's ontology
+
+Takes an authorized product from its proposed ontology through the same build steps as an existing product to a first agreed bundle that engineering can build to.
+
+- **Kind:** lifecycle
+- **Trigger:** The Management Team authorizes a new venture and the proposed ontology is handed to the new team
+- **Outcome:** The product has a set-up bundle with an agreed domain model, glossary, actors, roles and journeys, capabilities and specifications, an approved first catalog, a knowledge graph, contracts, a generated MCP tool catalog and scoped domain agents, and its checks pass
+- **Comes from:** New product & ontology proposals: new venture proposal (pt-product-evolution); Product portfolio management: venture authorization and establishment (Management Team)
+- **Leads to:** Product engineering: building the product to the catalog and contracts (pt-product-development); Approved knowledge publishing into support, marketing and education (pt-customer-experience, pt-go-to-market); Checking the ontology before a release (this domain)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Receipt of the proposed ontology | Authorized venture handover, Proposed ontology drafting, Venture establishment (Management Team) | Venture proposer, Domain modeler, Portfolio steward (Management Team) |
+| 2 | Coaching in the ontology methods | Ontology method coaching (Technical Team), Domain modeling and context mapping method (Technical Team), Knowledge graph and catalog method (Technical Team) | Ontology methodologist (Technical Team), Domain modeler, Catalog steward |
+| 3 | Setup of the bundle, its prefix and its stewards<br>*Gap:* Whether a domain steward approves alone or the team decides by consensus is not decided; the guidelines leave the approval step to each team. | Ontology bundle setup, Responsibility allocation, Consensus decision-making, IP recording (Business Support Team) | Catalog steward, Consensus facilitator, TMLU steward |
+| 4 | Inventory of the proposal and the proposers' findings | Existing knowledge inventory, Authorized venture handover | Practitioner researcher, Venture proposer, Domain modeler |
+| 5 | Gathering of first evidence | RAG source curation, Practitioner interviews and observation, Research privacy safeguards | Practitioner researcher, Domain modeler |
+| 6 | Drawing of the domain map | Strategic domain modeling, Model decision record | Domain modeler, Practitioner researcher, Product engineer |
+| 7 | Drawing of the context map | Bounded context mapping, Model decision record | Domain modeler, Contract and tool curator, Product engineer |
+| 8 | Reuse of shared semantic models | Shared model registration, Model reuse compatibility assessment (Technical Team), Shared model adoption support (Technical Team) | Domain modeler, Semantic registry curator (Technical Team) |
+| 9 | Drafting of the glossary | Glossary drafting | Domain modeler, Practitioner researcher |
+| 10 | Description of actors, roles and journeys | Actor, role and journey modeling | Domain modeler, Practitioner researcher, Product designer |
+| 11 | Organization of capabilities and writing of specifications | Capability and specification writing, Story-to-capability decomposition method (Technical Team), Gherkin acceptance criteria method (Technical Team) | Contract and tool curator, Domain modeler, Product engineer, Specification practice coach (Technical Team) |
+| 12 | Classification of rules, decision records and state models<br>*Gap:* Whether Model decision record also holds the decision behind each business rule, or only modeling and context-boundary choices, is not stated. | Rule classification and state modeling, Model decision record, ADR and DDR practice (Technical Team), Rule proposal for stewards (Technical Team) | Catalog steward, Domain modeler, Practitioner researcher |
+| 13 | Team agreement of the model<br>*Gap:* The guidelines do not yet say what agreement a product's model needs before meaning is approved, or who in the team gives it. | Consensus decision-making, Team decision record | Consensus facilitator, Domain modeler |
+| 14 | Approval of first meaning | Evidence handoff, Meaning approval, Catalog version history | Catalog steward, Practitioner researcher |
+| 15 | Building of the knowledge graph<br>*Gap:* The node and edge types guide 8 proposes for product graphs are not yet agreed with the Technical Team or added to the schema. | Knowledge graph authoring, Ontology consistency checking (Technical Team) | Domain modeler, Catalog steward, Ontology quality toolsmith (Technical Team) |
+| 16 | Definition of contracts and permissions<br>*Gap:* No capability covers access capabilities (job-shaped bundles of permissions) or the generated lexicon that guide 8 proposes. | Contract definition, API documentation, Permissions catalog maintenance, Capability and cross-domain contract method (Technical Team) | Contract and tool curator, Product engineer, Specification practice coach (Technical Team) |
+| 17 | Generation of the first MCP tool catalog | MCP catalog generation, Agent tool exposure, MCP tool catalog generation (Technical Team) | Contract and tool curator, Product engineer, MCP generator maintainer (Technical Team) |
+| 18 | Scoping of the product's domain agents<br>*Gap:* Whether the approved AI agent standards apply to the agents that draft the ontology, or only to the product's agent in production, is not stated. | Domain agent scoping, Agent tooling from methods (Technical Team) | Domain modeler, Catalog steward, Agent methods engineer (Technical Team) |
+| 19 | Indexing and checking of the bundle | Bundle indexing and competency testing, Pipeline ontology checks (Technical Team) | Catalog steward, Product engineer, Ontology quality toolsmith (Technical Team) |
+| 20 | Recording of shared asset dependencies | Shared asset dependency tracking | Domain modeler, Contract and tool curator |
+
+### Checking the ontology before a release
+
+Confirms before a release, and on a schedule, that the bundle's indexes are current, its checks pass, its competency questions are answered and its accepted entries are within their review dates.
+
+- **Kind:** cycle
+- **Trigger:** A release of the product is being prepared, or a scheduled freshness check is due
+- **Outcome:** The bundle's indexes are current and its checks and competency questions pass, or the gaps found are before the team for its release decision
+- **Comes from:** Releasing a product version to production (pt-product-development); Keeping contracts, API documentation and the MCP catalog in step (this domain)
+- **Leads to:** Releasing a product version to production (pt-product-development); Reviewing that approved rules are right in practice (this domain); Correcting a wrong catalog entry (this domain)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Regeneration of the bundle's indexes | Bundle indexing and competency testing | Catalog steward, Product engineer |
+| 2 | Format and ontology rule checks | Bundle indexing and competency testing, Pipeline ontology checks (Technical Team), Ontology consistency checking (Technical Team), Delivery pipeline operation | Catalog steward, Delivery engineer, Ontology quality toolsmith (Technical Team) |
+| 3 | Freshness and coverage check<br>*Gap:* What follows when an accepted entry is past its review date at release is not decided. | Ontology freshness measurement (Technical Team), Ontology coverage measurement (Technical Team), RAG source curation | Catalog steward, Practitioner researcher |
+| 4 | Check of contracts, permissions and generated tools | Documentation and permissions checks (Technical Team), Contract compatibility checking (Technical Team), MCP catalog generation | Contract and tool curator, Product engineer |
+| 5 | Testing of competency questions | Bundle indexing and competency testing, Support issue pattern capture | Domain modeler, Catalog steward, Support specialist |
+| 6 | Report of findings for the team's release decision<br>*Gap:* How a failed ontology check bears on the team's release decision is not decided. | Catalog change control, Release planning and rollback | Catalog steward, Delivery engineer |
 
 ## Management
 
@@ -2315,4 +2381,4 @@ Carries out a retirement the Management Team has decided, so customers are notif
 
 ## Capabilities in no journey
 
-Every one of this team's 162 capabilities is used by at least one journey.
+Every one of this team's 171 capabilities is used by at least one journey.
