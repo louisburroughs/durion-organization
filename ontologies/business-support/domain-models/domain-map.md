@@ -152,6 +152,7 @@ How the Business Support Team runs itself. The same TMLU framework applies to ev
 | Does Business Support act as a neutral go-between (a mediator) inside a team? | **No.** Business Support coaches and advises. It is not a neutral go-between within a team. |
 | What happens to the Mediation & conflict resolution subdomain? | **It becomes Conflict coaching & advice**: coaching the people in a disagreement and advising them on ways through it. Business Support doesn't mediate. The domain is renamed **Coaching & Advice**; the ids stay the same. |
 | Does Business Support arrange outside professional mediators? | **No.** The Professional mediators external party and its link are removed. A team that wants an outside mediator buys one itself, like any outside service within its limits. |
+| Is legal advice given in-house or by an outside expert service? | **By a third-party expert service.** The Legal domain's legal-advice capabilities are provided by outside legal experts (a person, AI or any combination); a Business Support role instructs them and approves or works with the result. Recorded on each capability as `provider: third-party`. |
 
 There are no open questions left from review. New ones will be added here as the model is used.
 

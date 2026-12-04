@@ -107,13 +107,6 @@
 <polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1077.93,-2628.39 1087.26,-2626.43 1078.74,-2622.14 1077.93,-2628.39"/>
 <text text-anchor="middle" x="834" y="-2612" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">specialist advice</text>
 </g>
-<!-- IPO -->
-<g id="node2" class="node">
-<title>IPO</title>
-<path fill="#ffffff" stroke="#727986" stroke-width="2" d="M417.5,-2477C417.5,-2477 210.5,-2477 210.5,-2477 204.5,-2477 198.5,-2471 198.5,-2465 198.5,-2465 198.5,-2427 198.5,-2427 198.5,-2421 204.5,-2415 210.5,-2415 210.5,-2415 417.5,-2415 417.5,-2415 423.5,-2415 429.5,-2421 429.5,-2427 429.5,-2427 429.5,-2465 429.5,-2465 429.5,-2471 423.5,-2477 417.5,-2477"/>
-<text text-anchor="middle" x="314" y="-2452" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Patent &amp; trademark</text>
-<text text-anchor="middle" x="314" y="-2430" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">offices</text>
-</g>
 <!-- IP -->
 <g id="node14" class="node">
 <title>IP</title>
@@ -121,13 +114,28 @@
 <text text-anchor="middle" x="1208" y="-2557" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Intellectual</text>
 <text text-anchor="middle" x="1208" y="-2535" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">property support</text>
 </g>
-<!-- IPO&#45;&gt;IP -->
+<!-- LAW&#45;&gt;IP -->
 <g id="edge4" class="edge">
+<title>LAW&#45;&gt;IP</title>
+<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M430.3,-2529.23C603.06,-2534.07 926.87,-2543.15 1096.67,-2547.91"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="430.35,-2526.08 421.27,-2528.98 430.18,-2532.38 430.35,-2526.08"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1096.8,-2551.06 1105.89,-2548.17 1096.98,-2544.77 1096.8,-2551.06"/>
+<text text-anchor="middle" x="834" y="-2548" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">specialist advice</text>
+</g>
+<!-- IPO -->
+<g id="node2" class="node">
+<title>IPO</title>
+<path fill="#ffffff" stroke="#727986" stroke-width="2" d="M417.5,-2477C417.5,-2477 210.5,-2477 210.5,-2477 204.5,-2477 198.5,-2471 198.5,-2465 198.5,-2465 198.5,-2427 198.5,-2427 198.5,-2421 204.5,-2415 210.5,-2415 210.5,-2415 417.5,-2415 417.5,-2415 423.5,-2415 429.5,-2421 429.5,-2427 429.5,-2427 429.5,-2465 429.5,-2465 429.5,-2471 423.5,-2477 417.5,-2477"/>
+<text text-anchor="middle" x="314" y="-2452" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Patent &amp; trademark</text>
+<text text-anchor="middle" x="314" y="-2430" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">offices</text>
+</g>
+<!-- IPO&#45;&gt;IP -->
+<g id="edge5" class="edge">
 <title>IPO&#45;&gt;IP</title>
-<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M438.75,-2456.1C566.35,-2467.03 770.95,-2486.03 947,-2509 996.31,-2515.43 1050.64,-2523.98 1096.83,-2531.68"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="438.94,-2452.95 429.7,-2455.32 438.4,-2459.23 438.94,-2452.95"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1096.56,-2534.83 1105.96,-2533.21 1097.6,-2528.62 1096.56,-2534.83"/>
-<text text-anchor="middle" x="834" y="-2514" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">registrations</text>
+<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M438.67,-2457.65C566.19,-2470.01 770.74,-2490.79 947,-2513 996.22,-2519.2 1050.54,-2526.99 1096.75,-2533.9"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="438.88,-2454.51 429.62,-2456.78 438.27,-2460.78 438.88,-2454.51"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1096.51,-2537.05 1105.88,-2535.27 1097.44,-2530.82 1096.51,-2537.05"/>
+<text text-anchor="middle" x="834" y="-2518" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">registrations</text>
 </g>
 <!-- REC -->
 <g id="node3" class="node">
@@ -144,7 +152,7 @@
 <text text-anchor="middle" x="1208" y="-2270" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">screening support</text>
 </g>
 <!-- REC&#45;&gt;SS -->
-<g id="edge6" class="edge">
+<g id="edge7" class="edge">
 <title>REC&#45;&gt;SS</title>
 <path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M427.52,-2346.3C597.54,-2333.14 918.29,-2308.33 1090.58,-2295.01"/>
 <polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1090.96,-2298.14 1099.69,-2294.3 1090.47,-2291.85 1090.96,-2298.14"/>
@@ -158,7 +166,7 @@
 <text text-anchor="middle" x="1208" y="-2361" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">sourcing</text>
 </g>
 <!-- REC&#45;&gt;RP -->
-<g id="edge5" class="edge">
+<g id="edge6" class="edge">
 <title>REC&#45;&gt;RP</title>
 <path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M436.52,-2358C608.49,-2362.24 920.74,-2369.94 1090.14,-2374.12"/>
 <polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="436.6,-2354.85 427.52,-2357.78 436.44,-2361.15 436.6,-2354.85"/>
@@ -172,7 +180,7 @@
 <text text-anchor="middle" x="314" y="-2270" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Candidates</text>
 </g>
 <!-- CAND&#45;&gt;SS -->
-<g id="edge7" class="edge">
+<g id="edge8" class="edge">
 <title>CAND&#45;&gt;SS</title>
 <path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M388,-2273.44C505.69,-2271.21 744.62,-2267.94 947,-2273 994.02,-2274.17 1045.79,-2276.54 1090.66,-2278.94"/>
 <polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1090.68,-2282.1 1099.84,-2279.44 1091.02,-2275.8 1090.68,-2282.1"/>
@@ -193,7 +201,7 @@
 <text text-anchor="middle" x="1208" y="-2005" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">coaching</text>
 </g>
 <!-- TRN&#45;&gt;TC -->
-<g id="edge9" class="edge">
+<g id="edge10" class="edge">
 <title>TRN&#45;&gt;TC</title>
 <path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M436.46,-2179.06C492.49,-2171.2 559.78,-2161.05 620,-2150 785.04,-2119.73 974.36,-2076.59 1092.33,-2048.69"/>
 <polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="435.69,-2175.99 427.21,-2180.35 436.56,-2182.23 435.69,-2175.99"/>
@@ -208,7 +216,7 @@
 <text text-anchor="middle" x="1208" y="-2179" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">training &amp; materials</text>
 </g>
 <!-- TRN&#45;&gt;PT -->
-<g id="edge8" class="edge">
+<g id="edge9" class="edge">
 <title>TRN&#45;&gt;PT</title>
 <path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M436.18,-2195C605.39,-2195 910.91,-2195 1082.1,-2195"/>
 <polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="436.07,-2191.85 427.07,-2195 436.07,-2198.15 436.07,-2191.85"/>
@@ -245,7 +253,7 @@
 <text text-anchor="middle" x="1208" y="-935" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">data protection</text>
 </g>
 <!-- DPA&#45;&gt;PV -->
-<g id="edge10" class="edge">
+<g id="edge11" class="edge">
 <title>DPA&#45;&gt;PV</title>
 <path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M418.12,-2114.57C483.08,-2115.54 564.8,-2105.55 620,-2059 730.44,-1965.85 672.81,-1886.21 721,-1750 735.93,-1707.79 974.25,-1026.42 1008,-997 1034.75,-973.69 1070.99,-961.57 1105.21,-955.46"/>
 <polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="418.14,-2111.42 409.07,-2114.36 418,-2117.72 418.14,-2111.42"/>
@@ -267,7 +275,7 @@
 <text text-anchor="middle" x="1208" y="-662" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">&amp; incident response</text>
 </g>
 <!-- SEC&#45;&gt;SO -->
-<g id="edge11" class="edge">
+<g id="edge12" class="edge">
 <title>SEC&#45;&gt;SO</title>
 <path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M322.45,-1972.93C358.57,-1791.17 533.54,-1039.35 1008,-724 1030.02,-709.36 1056.1,-699.35 1082,-692.51"/>
 <polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="319.33,-1972.45 320.69,-1981.89 325.52,-1973.67 319.33,-1972.45"/>

@@ -363,8 +363,8 @@ nodes:
       status: candidate
       basis: map
       mode: ai-led-human-approved
-      provider: in-house
-      mode_reason: "AI drafts from templates and deal facts; a role holder must approve each contract because it binds Durion."
+      provider: third-party
+      mode_reason: "Drafting contract terms is legal judgement, so the outside legal service drafts; a role holder supplies deal facts and approves each contract."
   - id: bss:capability/contract-negotiation-support
     type: Capability
     label: "Contract negotiation support"
@@ -373,8 +373,8 @@ nodes:
       status: candidate
       basis: map
       mode: ai-assisted
-      provider: in-house
-      mode_reason: "Negotiation turns on judgement and trust with the other party; AI helps with redlines, fallback positions and comparisons."
+      provider: third-party
+      mode_reason: "Positions on terms are legal judgement from the outside service; a role holder works closely with it and the team throughout."
   - id: bss:capability/signature-routing
     type: Capability
     label: "Signature routing"
@@ -384,7 +384,7 @@ nodes:
       basis: map
       mode: deterministic
       provider: in-house
-      mode_reason: "Comparing a contract's value and type with the delegated limits is a rule check once the limits are defined."
+      mode_reason: "Not legal advice: comparing a contract's value and type with the delegated limits is a rule check once the limits are defined."
   - id: bss:capability/contract-template-maintenance
     type: Capability
     label: "Contract template maintenance"
@@ -393,8 +393,8 @@ nodes:
       status: candidate
       basis: proposal
       mode: ai-led-human-approved
-      provider: in-house
-      mode_reason: "AI can propose template and clause updates; each change needs approval because every later contract inherits it."
+      provider: third-party
+      mode_reason: "Template and clause wording is legal judgement drafted by the outside service; a role holder approves each change because later contracts inherit it."
   - id: bss:capability/contract-obligation-advice
     type: Capability
     label: "Contract obligation advice"
@@ -403,8 +403,8 @@ nodes:
       status: candidate
       basis: map
       mode: ai-led-human-approved
-      provider: in-house
-      mode_reason: "AI reads the signed contract and drafts the advice; a role holder approves because teams act on it with money at stake."
+      provider: third-party
+      mode_reason: "Reading what a contract obliges is legal advice from the outside service; a role holder approves it before a team acts."
   - id: bss:capability/contract-ending-and-transfer-support
     type: Capability
     label: "Contract ending and transfer support"
@@ -414,8 +414,8 @@ nodes:
       basis: proposal
       mode: ai-led-human-approved
       mode_secondary: [ai-assisted]
-      provider: in-house
-      mode_reason: "AI prepares notices and assignments from the contracts; each needs approval, and a sale or spin-off needs a person's judgement."
+      provider: third-party
+      mode_reason: "The outside service prepares notices and assignments for approval; a sale or spin-off needs a role holder working closely with it."
   - id: bss:capability/off-boarding-process-development
     type: Capability
     label: "Off-boarding process development"
@@ -425,7 +425,7 @@ nodes:
       basis: map
       mode: ai-assisted
       provider: in-house
-      mode_reason: "Process design is occasional work agreed with Product Teams and Records management; a person leads and AI drafts."
+      mode_reason: "Not legal advice: process design agreed with Product Teams and Records management; a person leads, AI drafts, contract questions go to the provider."
 
   # Capabilities of Regulatory & compliance advisory
   - id: bss:capability/legal-constraint-explanation
@@ -436,8 +436,8 @@ nodes:
       status: candidate
       basis: map
       mode: ai-led-human-approved
-      provider: in-house
-      mode_reason: "AI researches and drafts the explanation; a person stays accountable for legal advice, which may be required by law (jurisdiction to check)."
+      provider: third-party
+      mode_reason: "Saying which legal constraints apply is legal advice from the outside service; a role holder reviews and passes it to the team."
   - id: bss:capability/compliant-path-design
     type: Capability
     label: "Compliant-path design"
@@ -446,8 +446,8 @@ nodes:
       status: candidate
       basis: map
       mode: ai-assisted
-      provider: in-house
-      mode_reason: "Designing an alternative is joint, creative work with the team that weighs risk; a person leads and AI supplies options."
+      provider: third-party
+      mode_reason: "The outside service judges what is compliant; a role holder works closely with it and the team to shape the alternative."
   - id: bss:capability/legal-obligation-tracking
     type: Capability
     label: "Legal obligation tracking"
@@ -456,9 +456,8 @@ nodes:
       status: candidate
       basis: proposal
       mode: ai-led-human-approved
-      mode_secondary: [ai-autonomous]
-      provider: in-house
-      mode_reason: "AI can watch sources and update the view unattended; a person approves changes to what Durion treats as binding."
+      provider: third-party
+      mode_reason: "Deciding which obligations bind Durion is legal judgement from the outside service; a role holder approves changes to the view."
   - id: bss:capability/outside-counsel-engagement
     type: Capability
     label: "Outside counsel engagement"
@@ -467,8 +466,8 @@ nodes:
       status: candidate
       basis: proposal
       mode: ai-assisted
-      provider: third-party
-      mode_reason: "Law firms bring specialist expertise Durion lacks; a person must brief counsel and judge the advice, with AI helping translate it."
+      provider: in-house
+      mode_reason: "Not legal advice itself: a Durion role selects, briefs and instructs the provider and translates its advice, with AI help."
   - id: bss:capability/dispute-case-support
     type: Capability
     label: "Dispute case support"
@@ -477,8 +476,8 @@ nodes:
       status: candidate
       basis: map
       mode: ai-assisted
-      provider: in-house
-      mode_reason: "AI can gather contract history and earlier advice, but analysis for a live dispute needs a person's judgement and confidentiality."
+      provider: third-party
+      mode_reason: "Legal analysis for a live dispute comes from the outside service; a role holder works closely with it and supplies confidential history."
   - id: bss:capability/legal-hold-requests
     type: Capability
     label: "Legal hold requests"
@@ -488,8 +487,8 @@ nodes:
       basis: map
       mode: ai-led-human-approved
       mode_secondary: [deterministic]
-      provider: in-house
-      mode_reason: "AI can map the records, systems and people in scope; a person approves each hold and its lifting because errors are costly."
+      provider: third-party
+      mode_reason: "What a hold must cover is legal judgement from the outside service; a role holder approves, and requests to Records follow rules."
   - id: bss:capability/legal-awareness-training
     type: Capability
     label: "Legal awareness training"
@@ -498,8 +497,8 @@ nodes:
       status: candidate
       basis: proposal
       mode: ai-led-human-approved
-      provider: in-house
-      mode_reason: "AI can produce and deliver training material; a role holder approves the content so teams are not taught wrong constraints."
+      provider: third-party
+      mode_reason: "Training content states legal constraints, so the outside service supplies or checks it; a role holder approves before teams are taught."
   - id: bss:capability/trade-compliance-advice
     type: Capability
     label: "Trade compliance advice"
@@ -508,8 +507,8 @@ nodes:
       status: candidate
       basis: map
       mode: ai-led-human-approved
-      provider: in-house
-      mode_reason: "AI can draft sanctions and export-control analysis; a person approves each advice because errors carry serious liability."
+      provider: third-party
+      mode_reason: "Sanctions and export-control analysis is specialist legal advice from the outside service; a role holder approves each piece because errors carry serious liability."
 
   # Capabilities of Intellectual property support
   - id: bss:capability/ip-recording
@@ -522,7 +521,7 @@ nodes:
       mode: ai-autonomous
       mode_secondary: [deterministic]
       provider: in-house
-      mode_reason: "Registering assets and their origin from repositories and contracts is routine capture that a role can review afterwards."
+      mode_reason: "Not legal advice: registering assets and their origin from repositories and contracts is routine capture a role reviews afterwards."
   - id: bss:capability/ip-assignment-preparation
     type: Capability
     label: "IP assignment preparation"
@@ -531,8 +530,8 @@ nodes:
       status: candidate
       basis: map
       mode: ai-led-human-approved
-      provider: in-house
-      mode_reason: "AI drafts the assignment from the IP record; a person checks it before it goes for Management Team approval."
+      provider: third-party
+      mode_reason: "Drafting an assignment is legal judgement by the outside service; a role holder checks it before Management Team approval."
   - id: bss:capability/ip-registration-preparation
     type: Capability
     label: "IP registration preparation"
@@ -552,8 +551,8 @@ nodes:
       basis: proposal
       mode: ai-autonomous
       mode_secondary: [ai-led-human-approved]
-      provider: in-house
-      mode_reason: "Most components carry well-known licences AI can clear against set rules; unusual licences or uses go to a person."
+      provider: third-party
+      mode_reason: "Licence advice is legal advice from the outside service; routine clearances flow through within set limits, unusual ones need a role holder's approval."
   - id: bss:capability/licence-clearance-recording
     type: Capability
     label: "Licence clearance recording"
@@ -563,7 +562,7 @@ nodes:
       basis: proposal
       mode: deterministic
       provider: in-house
-      mode_reason: "Each piece of licence advice can be logged automatically as it is given, with no judgement involved."
+      mode_reason: "Not legal advice: each piece of licence advice is logged automatically as it is received, with no judgement involved."
 
   # Capabilities of Team & individual coaching
   - id: bss:capability/individual-management-coaching
