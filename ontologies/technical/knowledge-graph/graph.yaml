@@ -352,6 +352,13 @@ nodes:
     props:
       status: candidate
       basis: proposal
+  - id: tech:capability/reverse-engineer-existing-product
+    type: Capability
+    label: "Reverse engineer existing product"
+    description: "Maintains the method and tooling for turning an existing product's code, decision records, stories and business-rule documents into ontology drafts that the Product Team reviews and agrees."
+    props:
+      status: candidate
+      basis: map
 
   # Capabilities of Shared semantic model registry
   - id: tech:capability/semantic-model-registration
@@ -2078,29 +2085,6 @@ nodes:
         - name: "Release of the new version with updated checks"
           roles: ["mgmt:role/standards-steward", "tech:role/standards-proposer", "tech:role/pipeline-tooling-engineer"]
           gap: "How teams are given time to move to a revised standard is not decided."
-  - id: tech:journey/technical-standard-retirement
-    type: Journey
-    label: "Retiring an approved technical standard"
-    description: "Takes a standard that no longer serves from a request to retire it to a decided retirement that teams are told about."
-    props:
-      status: candidate
-      basis: proposal
-      kind: request
-      trigger: "Any team asks for a standard to be retired, or the Technical Team finds it obsolete"
-      outcome: "Standards decides the retirement; if approved, the standard and its checks stop binding and teams are told"
-      hands_to: ["Pipeline tooling update (tech-delivery-practices-tooling)"]
-      stages:
-        - name: "Receipt of the retirement request"
-          roles: ["tech:role/standards-proposer"]
-          gap: "No intake capability for retirement requests from other teams."
-        - name: "Assessment of what depends on the standard"
-          roles: ["tech:role/standards-proposer", "tech:role/component-maintainer"]
-        - name: "Drafting of the retirement proposal"
-          roles: ["tech:role/standards-proposer", "tech:role/reference-architect"]
-        - name: "Decision on the retirement in Standards"
-          roles: ["mgmt:role/standards-steward"]
-        - name: "Removal of the related checks and guidance"
-          roles: ["tech:role/standards-proposer", "tech:role/pipeline-tooling-engineer"]
   - id: tech:journey/standards-exception-advice
     type: Journey
     label: "Advising on a request for an exception to a standard"
@@ -2146,26 +2130,6 @@ nodes:
           roles: ["tech:role/standards-proposer", "tech:role/agent-tooling-engineer"]
         - name: "Oversight of the product agent within the requirements"
           roles: ["pt:role/site-reliability-engineer", "pt:role/product-engineer"]
-  - id: tech:journey/backup-recovery-requirements-proposal
-    type: Journey
-    label: "Proposing backup and recovery requirements for products"
-    description: "Takes the backup and recovery requirements every product must meet through the standards path, in a form each Product Team can test against."
-    props:
-      status: candidate
-      basis: proposal
-      kind: lifecycle
-      trigger: "Products need backup and recovery requirements, or the corporate continuity plan or an incident shows they need revising"
-      outcome: "Approved backup and recovery requirements are published with testable checks and practices to meet them"
-      hands_to: ["Backup and recovery practice (tech-delivery-practices-tooling)"]
-      stages:
-        - name: "Drafting of the requirements beside the corporate continuity plan"
-          roles: ["tech:role/standards-proposer", "tech:role/reference-architect", "mgmt:role/continuity-and-emergency-coordinator"]
-        - name: "Decision in Standards"
-          roles: ["mgmt:role/standards-steward"]
-        - name: "Definition of testable checks and supporting practice"
-          roles: ["tech:role/standards-proposer", "tech:role/reliability-practice-engineer"]
-        - name: "Meeting of the requirements in each product"
-          roles: ["pt:role/site-reliability-engineer", "pt:role/delivery-engineer"]
   - id: tech:journey/reference-architecture-lifecycle
     type: Journey
     label: "Reference architecture from proven pattern to retirement"
@@ -2711,26 +2675,6 @@ nodes:
           roles: ["tech:role/reliability-practice-engineer", "tech:role/observability-tooling-engineer"]
         - name: "Offering of the revision to teams"
           roles: ["tech:role/innovation-disseminator"]
-  - id: tech:journey/backup-and-recovery-practice-provision
-    type: Journey
-    label: "Providing backup and recovery practice"
-    description: "Supplies the practice and tooling with which each Product Team backs up, restores and exercises recovery of its product to meet the approved requirements."
-    props:
-      status: candidate
-      basis: proposal
-      kind: lifecycle
-      trigger: "Standards approves or revises the backup and recovery requirements"
-      outcome: "Every Product Team can back up, restore and exercise recovery of its product to the approved requirements"
-      hands_from: ["Approval of backup and recovery requirements (Management Team, Standards)"]
-      stages:
-        - name: "Proposal and approval of requirements"
-          roles: ["tech:role/standards-proposer", "mgmt:role/standards-steward"]
-        - name: "Definition of practice and tooling"
-          roles: ["tech:role/reliability-practice-engineer", "tech:role/pipeline-tooling-engineer"]
-        - name: "Backup and restore operation by the team"
-          roles: ["pt:role/delivery-engineer"]
-        - name: "Recovery exercises by the team"
-          roles: ["pt:role/site-reliability-engineer"]
   - id: tech:journey/capacity-planning-practice-adoption
     type: Journey
     label: "Adopting capacity planning practice"
@@ -9119,46 +9063,6 @@ edges:
     type: relates_to
     props:
       home: true
-  - from: tech:journey/technical-standard-retirement
-    to: tech:capability/recommendation-and-adoption-register
-    type: uses
-    props:
-      stage: 2
-  - from: tech:journey/technical-standard-retirement
-    to: tech:capability/standards-check-definition
-    type: uses
-    props:
-      stage: 2
-  - from: tech:journey/technical-standard-retirement
-    to: tech:capability/standards-proposal-drafting
-    type: uses
-    props:
-      stage: 3
-  - from: tech:journey/technical-standard-retirement
-    to: mgmt:capability/technical-standards-approval
-    type: uses
-    props:
-      stage: 4
-  - from: tech:journey/technical-standard-retirement
-    to: mgmt:capability/standards-publication-and-versioning
-    type: uses
-    props:
-      stage: 4
-  - from: tech:journey/technical-standard-retirement
-    to: tech:capability/standards-check-definition
-    type: uses
-    props:
-      stage: 5
-  - from: tech:journey/technical-standard-retirement
-    to: tech:capability/standards-publication-and-guidance
-    type: uses
-    props:
-      stage: 5
-  - from: tech:journey/technical-standard-retirement
-    to: tech:domain/architecture-standards
-    type: relates_to
-    props:
-      home: true
   - from: tech:journey/standards-exception-advice
     to: mgmt:capability/standards-exception-and-non-conformance-handling
     type: uses
@@ -9230,41 +9134,6 @@ edges:
     props:
       stage: 5
   - from: tech:journey/ai-agent-requirements-proposal
-    to: tech:domain/architecture-standards
-    type: relates_to
-    props:
-      home: true
-  - from: tech:journey/backup-recovery-requirements-proposal
-    to: tech:capability/backup-and-recovery-requirements-proposal
-    type: uses
-    props:
-      stage: 1
-  - from: tech:journey/backup-recovery-requirements-proposal
-    to: mgmt:capability/corporate-continuity-planning
-    type: uses
-    props:
-      stage: 1
-  - from: tech:journey/backup-recovery-requirements-proposal
-    to: mgmt:capability/backup-and-recovery-requirements-approval
-    type: uses
-    props:
-      stage: 2
-  - from: tech:journey/backup-recovery-requirements-proposal
-    to: tech:capability/standards-check-definition
-    type: uses
-    props:
-      stage: 3
-  - from: tech:journey/backup-recovery-requirements-proposal
-    to: tech:capability/backup-and-recovery-practice
-    type: uses
-    props:
-      stage: 3
-  - from: tech:journey/backup-recovery-requirements-proposal
-    to: pt:capability/backup-and-restore-operation
-    type: uses
-    props:
-      stage: 4
-  - from: tech:journey/backup-recovery-requirements-proposal
     to: tech:domain/architecture-standards
     type: relates_to
     props:
@@ -10345,36 +10214,6 @@ edges:
     props:
       stage: 5
   - from: tech:journey/incident-practice-learning
-    to: tech:domain/delivery-practices-tooling
-    type: relates_to
-    props:
-      home: true
-  - from: tech:journey/backup-and-recovery-practice-provision
-    to: tech:capability/backup-and-recovery-requirements-proposal
-    type: uses
-    props:
-      stage: 1
-  - from: tech:journey/backup-and-recovery-practice-provision
-    to: mgmt:capability/backup-and-recovery-requirements-approval
-    type: uses
-    props:
-      stage: 1
-  - from: tech:journey/backup-and-recovery-practice-provision
-    to: tech:capability/backup-and-recovery-practice
-    type: uses
-    props:
-      stage: 2
-  - from: tech:journey/backup-and-recovery-practice-provision
-    to: pt:capability/backup-and-restore-operation
-    type: uses
-    props:
-      stage: 3
-  - from: tech:journey/backup-and-recovery-practice-provision
-    to: pt:capability/recovery-exercising
-    type: uses
-    props:
-      stage: 4
-  - from: tech:journey/backup-and-recovery-practice-provision
     to: tech:domain/delivery-practices-tooling
     type: relates_to
     props:
@@ -14094,3 +13933,56 @@ edges:
     type: relates_to
     props:
       home: true
+
+  # Merged journeys and capabilities decided in review
+  - from: tech:capability/reverse-engineer-existing-product
+    to: tech:subdomain/ontology-engineering-methods
+    type: part_of
+  - from: tech:capability/reverse-engineer-existing-product
+    to: pt:subdomain/knowledge-acquisition-practitioner-research
+    type: relates_to
+    props:
+      role: "Inventory of the existing product's artifacts as evidence"
+  - from: tech:capability/reverse-engineer-existing-product
+    to: pt:subdomain/domain-modeling-context-mapping
+    type: relates_to
+    props:
+      role: "Drafting of the product's domain and context maps from the recovered knowledge"
+  - from: tech:capability/reverse-engineer-existing-product
+    to: pt:subdomain/product-engineering
+    type: relates_to
+    props:
+      role: "Source of the existing code, decision records, stories and business-rule documents"
+  - from: tech:capability/reverse-engineer-existing-product
+    to: tech:subdomain/specification-contract-methods
+    type: relates_to
+    props:
+      role: "Conversion of recovered stories and decision records into capabilities and decision records"
+  - from: tech:capability/reverse-engineer-existing-product
+    to: tech:subdomain/ontology-quality-validation-tooling
+    type: relates_to
+    props:
+      role: "Checking of recovered rules against the running product"
+  - from: tech:capability/reverse-engineer-existing-product
+    to: tech:role/ontology-methodologist
+    type: owned_by
+  - from: tech:role/specification-practice-coach
+    to: tech:capability/reverse-engineer-existing-product
+    type: relates_to
+    props:
+      role: "Method for recovering capabilities and specifications from stories and decision records"
+  - from: tech:role/practitioner-research-methodologist
+    to: tech:capability/reverse-engineer-existing-product
+    type: relates_to
+    props:
+      role: "Treatment of existing artifacts as evidence alongside practitioner research"
+  - from: tech:role/ontology-quality-toolsmith
+    to: tech:capability/reverse-engineer-existing-product
+    type: relates_to
+    props:
+      role: "Tooling for checking recovered rules and drafts for consistency"
+  - from: tech:journey/ontology-method-development
+    to: tech:capability/reverse-engineer-existing-product
+    type: uses
+    props:
+      stage: 3

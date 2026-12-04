@@ -4152,28 +4152,6 @@ nodes:
           gap: "No capability covers transitioning open requests when a service changes or ends."
         - name: "Update of the catalog and service levels"
           roles: ["bss:role/service-catalog-owner"]
-  - id: bss:journey/service-level-agreement-cycle
-    type: Journey
-    label: "Agreeing and renewing service levels"
-    description: "Keeps the published service levels and the Management Team's service agreements in step, so teams know what to expect."
-    props:
-      status: candidate
-      basis: proposal
-      kind: cycle
-      trigger: "A service agreement comes up for renewal, or the approved service standards change"
-      outcome: "Renewed service agreements and matching published service levels"
-      stages:
-        - name: "Review of current service levels against performance and demand"
-          roles: ["bss:role/service-demand-analyst"]
-        - name: "Proposal of revised service levels"
-          roles: ["bss:role/service-catalog-owner"]
-        - name: "Alignment with approved service standards"
-          roles: ["mgmt:role/shared-services-agreement-owner", "mgmt:role/standards-steward"]
-        - name: "Agreement of the service agreements"
-          roles: ["mgmt:role/shared-services-agreement-owner", "bss:role/service-catalog-owner"]
-          gap: "Whether Product Teams, as customers, have a voice in setting service levels beyond satisfaction feedback is not decided."
-        - name: "Publication of the agreed service levels"
-          roles: ["bss:role/service-catalog-owner"]
   - id: bss:journey/delegated-limits-publication
     type: Journey
     label: "Publishing changed delegated limits"
@@ -4288,29 +4266,6 @@ nodes:
           roles: ["bss:role/bss-work-coordinator"]
         - name: "Hiring where the shortfall is lasting"
           roles: ["bss:role/bss-membership-coordinator"]
-  - id: bss:journey/service-level-performance-review
-    type: Journey
-    label: "Reviewing service performance against service levels"
-    description: "Measures how each Business Support service performed against its published service level and takes the result to the Management Team's review of the service agreements."
-    props:
-      status: candidate
-      basis: proposal
-      kind: cycle
-      trigger: "A review period ends"
-      outcome: "A performance report reviewed with the Management Team, with improvement actions agreed where a service fell short"
-      stages:
-        - name: "Measurement against the published service levels"
-          roles: ["bss:role/service-demand-analyst"]
-        - name: "Combination with usage and satisfaction"
-          roles: ["bss:role/service-demand-analyst"]
-        - name: "Review with the Management Team"
-          roles: ["mgmt:role/shared-services-agreement-owner", "bss:role/service-catalog-owner"]
-          gap: "Shared services review is enabling, not a gate; what follows from a poor review is not decided."
-        - name: "Improvement actions"
-          roles: ["bss:role/bss-work-coordinator"]
-        - name: "Publication of results to teams"
-          roles: ["bss:role/service-demand-analyst"]
-          gap: "Whether service level performance is published to Product Teams, not only to the Management Team, is not decided."
   - id: bss:journey/service-satisfaction-feedback
     type: Journey
     label: "Gathering teams' satisfaction with services"
@@ -4342,7 +4297,7 @@ nodes:
       kind: event
       trigger: "A team complains about a service it received or a missed service level"
       outcome: "The complaint is resolved with the team, the cause is fixed where possible, and the complaint is recorded for performance review"
-      hands_to: ["service-level-performance-review (this domain)"]
+      hands_to: ["Reviewing shared-service performance (mgmt-shared-operations)"]
       stages:
         - name: "Receipt of the complaint"
           roles: ["bss:role/service-request-coordinator"]
@@ -14376,46 +14331,6 @@ edges:
     type: relates_to
     props:
       home: true
-  - from: bss:journey/service-level-agreement-cycle
-    to: bss:capability/service-level-performance-reporting
-    type: uses
-    props:
-      stage: 1
-  - from: bss:journey/service-level-agreement-cycle
-    to: bss:capability/demand-and-capacity-planning
-    type: uses
-    props:
-      stage: 1
-  - from: bss:journey/service-level-agreement-cycle
-    to: bss:capability/service-level-definition
-    type: uses
-    props:
-      stage: 2
-  - from: bss:journey/service-level-agreement-cycle
-    to: mgmt:capability/service-standards-alignment
-    type: uses
-    props:
-      stage: 3
-  - from: bss:journey/service-level-agreement-cycle
-    to: mgmt:capability/service-agreement-management
-    type: uses
-    props:
-      stage: 4
-  - from: bss:journey/service-level-agreement-cycle
-    to: bss:capability/service-level-definition
-    type: uses
-    props:
-      stage: 5
-  - from: bss:journey/service-level-agreement-cycle
-    to: bss:capability/service-catalog-publication
-    type: uses
-    props:
-      stage: 5
-  - from: bss:journey/service-level-agreement-cycle
-    to: bss:domain/service-management
-    type: relates_to
-    props:
-      home: true
   - from: bss:journey/delegated-limits-publication
     to: mgmt:capability/delegated-limit-setting
     type: uses
@@ -14617,46 +14532,6 @@ edges:
     props:
       stage: 5
   - from: bss:journey/capacity-shortfall-response
-    to: bss:domain/service-management
-    type: relates_to
-    props:
-      home: true
-  - from: bss:journey/service-level-performance-review
-    to: bss:capability/service-level-performance-reporting
-    type: uses
-    props:
-      stage: 1
-  - from: bss:journey/service-level-performance-review
-    to: bss:capability/team-usage-reporting
-    type: uses
-    props:
-      stage: 2
-  - from: bss:journey/service-level-performance-review
-    to: bss:capability/service-satisfaction-measurement
-    type: uses
-    props:
-      stage: 2
-  - from: bss:journey/service-level-performance-review
-    to: mgmt:capability/service-performance-review
-    type: uses
-    props:
-      stage: 3
-  - from: bss:journey/service-level-performance-review
-    to: bss:capability/team-process-improvement
-    type: uses
-    props:
-      stage: 4
-  - from: bss:journey/service-level-performance-review
-    to: bss:capability/team-work-planning
-    type: uses
-    props:
-      stage: 4
-  - from: bss:journey/service-level-performance-review
-    to: bss:capability/team-usage-reporting
-    type: uses
-    props:
-      stage: 5
-  - from: bss:journey/service-level-performance-review
     to: bss:domain/service-management
     type: relates_to
     props:

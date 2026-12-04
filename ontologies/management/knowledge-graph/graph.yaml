@@ -581,6 +581,13 @@ nodes:
     props:
       status: candidate
       basis: map
+  - id: mgmt:capability/board-membership-changes
+    type: Capability
+    label: "Board membership changes"
+    description: "Takes a change to the board's membership, adding or removing a board member, from nomination to the register of directors, and keeps the board's membership current."
+    props:
+      status: candidate
+      basis: map
 
   # Capabilities of Product portfolio management
   - id: mgmt:capability/investment-case-management
@@ -1881,7 +1888,7 @@ nodes:
       trigger: "The capital plan shows a funding need that retained funds and credit facilities do not cover"
       outcome: "Capital is received, the offering is filed and the new investors are on the register and in existing investor relations"
       hands_from: ["Portfolio capital allocation (this domain)"]
-      hands_to: ["Investor reporting cycle (this domain)", "Board composition: investors may put members on the board (mgmt-strategy-governance)"]
+      hands_to: ["Investor reporting cycle (this domain)", "Changing the board's membership: investors may put members on the board (this domain)"]
       stages:
         - name: "Sizing of the funding need"
           roles: ["mgmt:role/treasurer"]
@@ -1900,7 +1907,7 @@ nodes:
         - name: "Receipt and recording of the capital"
           roles: ["mgmt:role/treasurer", "mgmt:role/financial-controller"]
         - name: "Recording of new shareholders and handover to existing investor relations"
-          roles: ["mgmt:role/corporate-secretary", "mgmt:role/investor-relations-officer"]
+          roles: ["mgmt:role/corporate-secretary", "mgmt:role/investor-relations-officer", "mgmt:role/board-member"]
           gap: "Where the shareholder (cap table) register is kept is not stated: Governance keeps directors and officers, but the share register is not named."
   - id: mgmt:journey/investor-reporting-cycle
     type: Journey
@@ -3575,26 +3582,6 @@ nodes:
           roles: ["mgmt:role/financial-controller", "mgmt:role/compliance-officer"]
         - name: "Recording of fraud risk"
           roles: ["mgmt:role/enterprise-risk-officer"]
-  - id: mgmt:journey/product-trade-classification
-    type: Journey
-    label: "Classifying a product for trade compliance"
-    description: "Has each Product Team classify its own product under the trade-compliance programme and keeps the classification current as the product changes."
-    props:
-      status: candidate
-      basis: proposal
-      kind: request
-      trigger: "A product is launched, changes materially, or the trade-compliance programme changes"
-      outcome: "Compliance holds a current trade classification for every product and screening uses it"
-      stages:
-        - name: "Publication of the programme and classification guidance"
-          roles: ["mgmt:role/trade-compliance-officer"]
-        - name: "Classification of the product by its Product Team"
-          roles: ["pt:role/product-engineer", "bss:role/regulatory-advisor"]
-        - name: "Return and recording of the classification"
-          roles: ["mgmt:role/trade-compliance-officer"]
-          gap: "Whether Compliance reviews a team's classification or records it as given is not decided."
-        - name: "Use of the classification in screening"
-          roles: ["mgmt:role/trade-compliance-officer"]
   - id: mgmt:journey/sanctions-screening
     type: Journey
     label: "Screening a party against sanctions and export restrictions"
@@ -3879,25 +3866,31 @@ nodes:
   - id: mgmt:journey/standard-retirement
     type: Journey
     label: "Retiring an approved standard"
-    description: "Takes an approved standard that is no longer needed out of force, with teams told what replaces it."
+    description: "Takes an approved standard that is no longer needed from a request or proposal to retire it, through the Technical Team's proposal and the Standards decision, to a retirement that teams are told about, with its successor named and its checks removed."
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "The Technical Team proposes retiring a standard, on its own or because any team asked it to"
-      outcome: "The standard is marked retired in the published set, with its successor named if any, and no longer binds teams"
+      trigger: "Any team asks for a standard to be retired, or the Technical Team finds it obsolete and proposes retiring it"
+      outcome: "Standards decides the retirement; if approved, the standard is marked retired in the published set with its successor named if any, and it and its checks no longer bind teams"
+      hands_to: ["Pipeline tooling update (tech-delivery-practices-tooling)"]
       stages:
-        - name: "Request or proposal to retire"
+        - name: "Receipt of the retirement request"
           roles: ["tech:role/standards-proposer", "pt:role/product-engineer"]
-        - name: "Impact review"
+          gap: "No intake capability for retirement requests from other teams."
+        - name: "Technical assessment of what depends on the standard"
+          roles: ["tech:role/standards-proposer", "tech:role/component-maintainer"]
+        - name: "Drafting of the retirement proposal"
+          roles: ["tech:role/standards-proposer", "tech:role/reference-architect"]
+        - name: "Impact review in Standards"
           roles: ["mgmt:role/standards-steward", "mgmt:role/shared-services-agreement-owner"]
           gap: "No capability traces which teams, service agreements and controls depend on a standard."
-        - name: "Retirement decision"
+        - name: "Retirement decision in Standards"
           roles: ["mgmt:role/standards-steward", "mgmt:role/chief-technology-officer"]
         - name: "Publication of the retirement and any successor"
           roles: ["mgmt:role/standards-steward", "tech:role/standards-proposer"]
-        - name: "Removal of checks and closure of related exceptions"
-          roles: ["tech:role/pipeline-tooling-engineer", "mgmt:role/standards-steward"]
+        - name: "Removal of related checks and guidance, and closure of related exceptions"
+          roles: ["tech:role/pipeline-tooling-engineer", "tech:role/standards-proposer", "mgmt:role/standards-steward"]
           gap: "No exception register exists to close (see standard-exception-request)."
   - id: mgmt:journey/certification-and-external-audit
     type: Journey
@@ -3926,47 +3919,55 @@ nodes:
   - id: mgmt:journey/service-agreement-lifecycle
     type: Journey
     label: "Agreeing and renewing a shared-service agreement"
-    description: "Puts in place, maintains and renews the agreement under which the Business Support or Technical Team provides a service."
+    description: "Puts in place, maintains and renews the agreement under which the Business Support or Technical Team provides a service, keeping the published service levels in step with the agreement so teams know what to expect."
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "A new shared service is offered, an existing agreement falls due for renewal, or a service changes"
-      outcome: "A current agreement for the service is in force, or the service is withdrawn by agreement"
+      trigger: "A new shared service is offered, an existing agreement falls due for renewal, the approved service standards change, or a service changes"
+      outcome: "A current agreement for the service is in force with matching published service levels, or the service is withdrawn by agreement"
+      hands_from: ["service-performance-review"]
       hands_to: ["service-performance-review"]
       stages:
-        - name: "Description of the service on offer"
+        - name: "Review of current service levels against performance and demand, for a renewal or change"
+          roles: ["bss:role/service-demand-analyst"]
+        - name: "Description of the service on offer and its proposed service levels"
           roles: ["bss:role/service-catalog-owner", "tech:role/innovation-disseminator"]
         - name: "Check against approved service standards"
           roles: ["mgmt:role/shared-services-agreement-owner", "mgmt:role/standards-steward"]
-        - name: "Agreement of terms"
+        - name: "Agreement of terms and service levels"
           roles: ["mgmt:role/shared-services-agreement-owner", "bss:role/service-catalog-owner"]
-          gap: "How Product Teams, as customers, are heard on the terms of a service agreement is not modelled."
-        - name: "Publication of the agreed service"
+          gap: "How Product Teams, as customers, are heard on the terms and service levels of a service agreement, beyond satisfaction feedback, is not decided."
+        - name: "Publication of the agreed service and service levels"
           roles: ["bss:role/service-catalog-owner"]
         - name: "Renewal, change or withdrawal"
           roles: ["mgmt:role/shared-services-agreement-owner"]
   - id: mgmt:journey/service-performance-review
     type: Journey
     label: "Reviewing shared-service performance"
-    description: "Compares how the Business Support and Technical Team services performed with what was agreed, and acts on the gaps."
+    description: "Measures how the Business Support and Technical Team services performed against their agreements and published service levels, reviews the result with the Management Team, and acts on the gaps."
     props:
       status: candidate
       basis: proposal
       kind: cycle
-      trigger: "A review point under a service agreement, or a pattern of complaints from Product Teams"
+      trigger: "A review period or review point under a service agreement ends, or a pattern of complaints from Product Teams"
       outcome: "A reviewed service with agreed improvements, or an agreement changed to match reality"
+      hands_from: ["service-complaint-resolution (Business Support Service management)"]
       hands_to: ["service-agreement-lifecycle"]
       stages:
-        - name: "Collection of usage, demand and service-level data"
+        - name: "Measurement of usage, demand and performance against the published service levels"
           roles: ["bss:role/service-demand-analyst", "bss:role/service-request-coordinator"]
-        - name: "Collection of customer satisfaction"
+        - name: "Combination with customer satisfaction"
           roles: ["bss:role/service-demand-analyst"]
           gap: "Equivalent measurement for Technical Team services has no capability."
-        - name: "Review against the agreement"
-          roles: ["mgmt:role/shared-services-agreement-owner"]
-        - name: "Agreement of improvements"
+        - name: "Review against the agreement with the Management Team"
+          roles: ["mgmt:role/shared-services-agreement-owner", "bss:role/service-catalog-owner"]
+          gap: "Shared-services review enables rather than gates; what follows from a poor review is not decided."
+        - name: "Agreement of improvements and improvement actions"
           roles: ["mgmt:role/shared-services-agreement-owner", "bss:role/bss-work-coordinator", "tech:role/work-coordinator"]
+        - name: "Publication of results to teams"
+          roles: ["bss:role/service-demand-analyst"]
+          gap: "Whether service-level performance is published to Product Teams, not only to the Management Team, is not decided."
         - name: "Follow-up at the next review"
           roles: ["mgmt:role/shared-services-agreement-owner"]
   - id: mgmt:journey/mandatory-cross-team-change
@@ -4519,30 +4520,34 @@ nodes:
           roles: ["mgmt:role/corporate-secretary", "mgmt:role/brand-communications-steward"]
   - id: mgmt:journey/escalated-deadlock-resolution
     type: Journey
-    label: "Resolving a team's escalated deadlock"
-    description: "Resolves a decision a Product, Business Support or Technical Team could not reach by consensus, and returns it to the team."
+    label: "Resolving a team's deadlock"
+    description: "Takes a decision a Product, Business Support or Technical Team cannot reach by consensus through facilitation and mediation and, if still unresolved, to the Management Team, which resolves it and returns it to the team."
     props:
       status: candidate
       basis: proposal
-      kind: request
-      trigger: "A team cannot reach consensus after facilitation and escalates the decision to the Management Team"
-      outcome: "The decision is resolved, recorded and returned to the team, which carries it out"
-      hands_from: ["Team Management in each team: consensus decisions & escalation"]
+      kind: event
+      trigger: "A team cannot reach consensus on a matter"
+      outcome: "The matter is resolved, by the team or by the Management Team, recorded, and the team carries out the outcome"
+      hands_from: ["Consensus decision in each team (pt:journey/consensus-decision and the Team Management domains of Business Support and the Technical Team)"]
+      hands_to: ["The team concerned: carrying out of the outcome"]
       stages:
-        - name: "Team attempt at consensus and facilitation"
+        - name: "Team attempt at consensus and request for facilitation"
           roles: ["pt:role/consensus-facilitator", "bss:role/consensus-facilitator"]
-        - name: "Escalation to the Management Team"
-          roles: ["pt:role/team-governance-liaison", "bss:role/bss-consensus-steward", "tech:role/consensus-facilitator"]
+        - name: "Mediation"
+          roles: ["bss:role/mediator", "pt:role/consensus-facilitator"]
+        - name: "Preparation and escalation to the Management Team"
+          roles: ["pt:role/team-governance-liaison", "bss:role/bss-consensus-steward", "tech:role/consensus-facilitator", "bss:role/consensus-facilitator"]
+          gap: "The escalation procedure and the criteria for persistent deadlock are not yet defined (Product Team domain map open question 2)."
         - name: "Consultation on the steps already taken"
           roles: ["bss:role/consensus-facilitator", "bss:role/mediator", "mgmt:role/management-consensus-facilitator"]
           gap: "The record must carry steps taken only, never coaching or mediation content."
         - name: "Check for conflicts of interest"
           roles: ["mgmt:role/governance-rules-steward", "mgmt:role/management-consensus-facilitator"]
-        - name: "Resolution of the deadlock"
-          roles: ["mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer", "mgmt:role/governance-rules-steward", "mgmt:role/management-consensus-facilitator"]
-          gap: "How the Management Team decides if it also deadlocks is open question 1."
-        - name: "Recording and return of the decision"
-          roles: ["mgmt:role/management-consensus-facilitator", "pt:role/team-governance-liaison"]
+        - name: "Resolution of the deadlock by the Management Team"
+          roles: ["mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer", "mgmt:role/governance-rules-steward", "mgmt:role/management-consensus-facilitator", "pt:role/team-governance-liaison"]
+          gap: "How the Management Team decides if it also deadlocks is open question 1 in the Management domain map."
+        - name: "Recording, return and carrying out of the decision"
+          roles: ["mgmt:role/management-consensus-facilitator", "pt:role/team-governance-liaison", "pt:role/consensus-facilitator"]
   - id: mgmt:journey/delegated-limit-setting
     type: Journey
     label: "Setting and revising delegated limits"
@@ -5459,6 +5464,31 @@ nodes:
         - name: "Adjustment of the team's work while a complaint is open"
           roles: ["mgmt:role/management-responsibilities-steward", "mgmt:role/management-work-coordinator"]
           gap: "Whether and how responsibilities change during an investigation is not modelled."
+  - id: mgmt:journey/board-membership-change
+    type: Journey
+    label: "Changing the board's membership"
+    description: "Takes the addition or removal of a board member, including a member the investors put on the board, from nomination to the register of directors and notice of the change."
+    props:
+      status: candidate
+      basis: proposal
+      kind: event
+      trigger: "Investors nominate a board member, a capital raise brings new investors with board seats, or a board member is to be added or removed"
+      outcome: "The board's membership is changed, the register of directors is current and the change is known to investors and the teams"
+      hands_from: ["Capital raise (mgmt-finance-investor-relations): investors may put members on the board", "Existing investor relations: investors' board nominations"]
+      hands_to: ["Board reporting cycle (this domain)", "Investor reporting cycle (mgmt-finance-investor-relations)"]
+      stages:
+        - name: "Nomination or proposal of the change"
+          roles: ["mgmt:role/investor-relations-officer", "mgmt:role/corporate-secretary", "mgmt:role/board-member"]
+          gap: "The board's size, the investors' nomination rights and the grounds for removal are not recorded; to start, the board is the founders and whoever the investors decide to put on it."
+        - name: "Check of the nominee against the conflict-of-interest rule"
+          roles: ["mgmt:role/governance-rules-steward", "mgmt:role/corporate-secretary"]
+        - name: "Approval of the change"
+          roles: ["mgmt:role/board-member", "mgmt:role/corporate-secretary", "mgmt:role/investor-relations-officer"]
+          gap: "How a change to the board is approved (board resolution, shareholder vote or investor agreement) is not recorded."
+        - name: "Recording in the register of directors and the board minutes"
+          roles: ["mgmt:role/corporate-secretary"]
+        - name: "Notice of the change to investors and the teams"
+          roles: ["mgmt:role/investor-relations-officer", "mgmt:role/brand-communications-steward"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -14899,36 +14929,6 @@ edges:
     type: relates_to
     props:
       home: true
-  - from: mgmt:journey/product-trade-classification
-    to: mgmt:capability/trade-compliance-programme
-    type: uses
-    props:
-      stage: 1
-  - from: mgmt:journey/product-trade-classification
-    to: pt:capability/product-trade-classification
-    type: uses
-    props:
-      stage: 2
-  - from: mgmt:journey/product-trade-classification
-    to: bss:capability/trade-compliance-advice
-    type: uses
-    props:
-      stage: 2
-  - from: mgmt:journey/product-trade-classification
-    to: mgmt:capability/trade-compliance-programme
-    type: uses
-    props:
-      stage: 3
-  - from: mgmt:journey/product-trade-classification
-    to: mgmt:capability/sanctions-and-export-screening
-    type: uses
-    props:
-      stage: 4
-  - from: mgmt:journey/product-trade-classification
-    to: mgmt:domain/risk-compliance
-    type: relates_to
-    props:
-      home: true
   - from: mgmt:journey/sanctions-screening
     to: pt:capability/customer-screening-referral
     type: uses
@@ -15604,51 +15604,6 @@ edges:
     type: relates_to
     props:
       home: true
-  - from: mgmt:journey/standard-retirement
-    to: tech:capability/standards-proposal-drafting
-    type: uses
-    props:
-      stage: 1
-  - from: mgmt:journey/standard-retirement
-    to: tech:capability/component-advisory-and-withdrawal
-    type: uses
-    props:
-      stage: 1
-  - from: mgmt:journey/standard-retirement
-    to: mgmt:capability/technical-standards-approval
-    type: uses
-    props:
-      stage: 2
-  - from: mgmt:journey/standard-retirement
-    to: mgmt:capability/service-standards-alignment
-    type: uses
-    props:
-      stage: 2
-  - from: mgmt:journey/standard-retirement
-    to: mgmt:capability/technical-standards-approval
-    type: uses
-    props:
-      stage: 3
-  - from: mgmt:journey/standard-retirement
-    to: mgmt:capability/standards-publication-and-versioning
-    type: uses
-    props:
-      stage: 4
-  - from: mgmt:journey/standard-retirement
-    to: tech:capability/standards-publication-and-guidance
-    type: uses
-    props:
-      stage: 4
-  - from: mgmt:journey/standard-retirement
-    to: tech:capability/standards-check-definition
-    type: uses
-    props:
-      stage: 5
-  - from: mgmt:journey/standard-retirement
-    to: mgmt:domain/shared-operations
-    type: relates_to
-    props:
-      home: true
   - from: mgmt:journey/certification-and-external-audit
     to: mgmt:capability/certification-and-external-audits
     type: uses
@@ -15705,106 +15660,6 @@ edges:
     props:
       stage: 5
   - from: mgmt:journey/certification-and-external-audit
-    to: mgmt:domain/shared-operations
-    type: relates_to
-    props:
-      home: true
-  - from: mgmt:journey/service-agreement-lifecycle
-    to: bss:capability/service-catalog-publication
-    type: uses
-    props:
-      stage: 1
-  - from: mgmt:journey/service-agreement-lifecycle
-    to: bss:capability/service-level-definition
-    type: uses
-    props:
-      stage: 1
-  - from: mgmt:journey/service-agreement-lifecycle
-    to: tech:capability/technical-service-offering
-    type: uses
-    props:
-      stage: 1
-  - from: mgmt:journey/service-agreement-lifecycle
-    to: mgmt:capability/service-standards-alignment
-    type: uses
-    props:
-      stage: 2
-  - from: mgmt:journey/service-agreement-lifecycle
-    to: mgmt:capability/service-agreement-management
-    type: uses
-    props:
-      stage: 3
-  - from: mgmt:journey/service-agreement-lifecycle
-    to: bss:capability/service-catalog-publication
-    type: uses
-    props:
-      stage: 4
-  - from: mgmt:journey/service-agreement-lifecycle
-    to: mgmt:capability/service-agreement-management
-    type: uses
-    props:
-      stage: 5
-  - from: mgmt:journey/service-agreement-lifecycle
-    to: mgmt:capability/service-performance-review
-    type: uses
-    props:
-      stage: 5
-  - from: mgmt:journey/service-agreement-lifecycle
-    to: mgmt:domain/shared-operations
-    type: relates_to
-    props:
-      home: true
-  - from: mgmt:journey/service-performance-review
-    to: bss:capability/service-usage-recording
-    type: uses
-    props:
-      stage: 1
-  - from: mgmt:journey/service-performance-review
-    to: bss:capability/team-usage-reporting
-    type: uses
-    props:
-      stage: 1
-  - from: mgmt:journey/service-performance-review
-    to: bss:capability/service-level-performance-reporting
-    type: uses
-    props:
-      stage: 1
-  - from: mgmt:journey/service-performance-review
-    to: bss:capability/service-satisfaction-measurement
-    type: uses
-    props:
-      stage: 2
-  - from: mgmt:journey/service-performance-review
-    to: mgmt:capability/service-performance-review
-    type: uses
-    props:
-      stage: 3
-  - from: mgmt:journey/service-performance-review
-    to: mgmt:capability/service-agreement-management
-    type: uses
-    props:
-      stage: 4
-  - from: mgmt:journey/service-performance-review
-    to: bss:capability/demand-and-capacity-planning
-    type: uses
-    props:
-      stage: 4
-  - from: mgmt:journey/service-performance-review
-    to: bss:capability/team-process-improvement
-    type: uses
-    props:
-      stage: 4
-  - from: mgmt:journey/service-performance-review
-    to: tech:capability/team-process-improvement
-    type: uses
-    props:
-      stage: 4
-  - from: mgmt:journey/service-performance-review
-    to: mgmt:capability/service-performance-review
-    type: uses
-    props:
-      stage: 5
-  - from: mgmt:journey/service-performance-review
     to: mgmt:domain/shared-operations
     type: relates_to
     props:
@@ -17170,86 +17025,6 @@ edges:
     props:
       stage: 6
   - from: mgmt:journey/board-reporting-cycle
-    to: mgmt:domain/strategy-governance
-    type: relates_to
-    props:
-      home: true
-  - from: mgmt:journey/escalated-deadlock-resolution
-    to: pt:capability/consensus-decision-making
-    type: uses
-    props:
-      stage: 1
-  - from: mgmt:journey/escalated-deadlock-resolution
-    to: pt:capability/facilitation-and-mediation-requests
-    type: uses
-    props:
-      stage: 1
-  - from: mgmt:journey/escalated-deadlock-resolution
-    to: bss:capability/consensus-facilitation
-    type: uses
-    props:
-      stage: 1
-  - from: mgmt:journey/escalated-deadlock-resolution
-    to: bss:capability/escalation-readiness-guidance
-    type: uses
-    props:
-      stage: 1
-  - from: mgmt:journey/escalated-deadlock-resolution
-    to: pt:capability/deadlock-escalation
-    type: uses
-    props:
-      stage: 2
-  - from: mgmt:journey/escalated-deadlock-resolution
-    to: bss:capability/escalation-to-management-team
-    type: uses
-    props:
-      stage: 2
-  - from: mgmt:journey/escalated-deadlock-resolution
-    to: tech:capability/escalation-to-management
-    type: uses
-    props:
-      stage: 2
-  - from: mgmt:journey/escalated-deadlock-resolution
-    to: bss:capability/escalation-process-history
-    type: uses
-    props:
-      stage: 3
-  - from: mgmt:journey/escalated-deadlock-resolution
-    to: bss:capability/unresolved-issue-handover
-    type: uses
-    props:
-      stage: 3
-  - from: mgmt:journey/escalated-deadlock-resolution
-    to: mgmt:capability/conflict-of-interest-rule-setting
-    type: uses
-    props:
-      stage: 4
-  - from: mgmt:journey/escalated-deadlock-resolution
-    to: mgmt:capability/decision-conflict-handling
-    type: uses
-    props:
-      stage: 4
-  - from: mgmt:journey/escalated-deadlock-resolution
-    to: mgmt:capability/escalated-deadlock-resolution
-    type: uses
-    props:
-      stage: 5
-  - from: mgmt:journey/escalated-deadlock-resolution
-    to: mgmt:capability/consensus-decision-making
-    type: uses
-    props:
-      stage: 5
-  - from: mgmt:journey/escalated-deadlock-resolution
-    to: mgmt:capability/team-decision-recording
-    type: uses
-    props:
-      stage: 6
-  - from: mgmt:journey/escalated-deadlock-resolution
-    to: pt:capability/team-decision-record
-    type: uses
-    props:
-      stage: 6
-  - from: mgmt:journey/escalated-deadlock-resolution
     to: mgmt:domain/strategy-governance
     type: relates_to
     props:
@@ -19449,3 +19224,366 @@ edges:
     type: relates_to
     props:
       role: "Receipt and hand-over of service of process and official mail"
+
+  # Merged journeys and capabilities decided in review
+  - from: mgmt:journey/standard-retirement
+    to: tech:capability/recommendation-and-adoption-register
+    type: uses
+    props:
+      stage: 2
+  - from: mgmt:journey/standard-retirement
+    to: tech:capability/standards-check-definition
+    type: uses
+    props:
+      stage: 2
+  - from: mgmt:journey/standard-retirement
+    to: tech:capability/standards-proposal-drafting
+    type: uses
+    props:
+      stage: 3
+  - from: mgmt:journey/standard-retirement
+    to: tech:capability/component-advisory-and-withdrawal
+    type: uses
+    props:
+      stage: 3
+  - from: mgmt:journey/standard-retirement
+    to: mgmt:capability/technical-standards-approval
+    type: uses
+    props:
+      stage: 4
+  - from: mgmt:journey/standard-retirement
+    to: mgmt:capability/service-standards-alignment
+    type: uses
+    props:
+      stage: 4
+  - from: mgmt:journey/standard-retirement
+    to: mgmt:capability/technical-standards-approval
+    type: uses
+    props:
+      stage: 5
+  - from: mgmt:journey/standard-retirement
+    to: mgmt:capability/standards-publication-and-versioning
+    type: uses
+    props:
+      stage: 6
+  - from: mgmt:journey/standard-retirement
+    to: tech:capability/standards-publication-and-guidance
+    type: uses
+    props:
+      stage: 6
+  - from: mgmt:journey/standard-retirement
+    to: tech:capability/standards-check-definition
+    type: uses
+    props:
+      stage: 7
+  - from: mgmt:journey/standard-retirement
+    to: tech:capability/standards-publication-and-guidance
+    type: uses
+    props:
+      stage: 7
+  - from: mgmt:journey/standard-retirement
+    to: mgmt:capability/standards-exception-and-non-conformance-handling
+    type: uses
+    props:
+      stage: 7
+  - from: mgmt:journey/standard-retirement
+    to: mgmt:domain/shared-operations
+    type: relates_to
+    props:
+      home: true
+  - from: mgmt:journey/service-agreement-lifecycle
+    to: bss:capability/service-level-performance-reporting
+    type: uses
+    props:
+      stage: 1
+  - from: mgmt:journey/service-agreement-lifecycle
+    to: bss:capability/demand-and-capacity-planning
+    type: uses
+    props:
+      stage: 1
+  - from: mgmt:journey/service-agreement-lifecycle
+    to: bss:capability/service-catalog-publication
+    type: uses
+    props:
+      stage: 2
+  - from: mgmt:journey/service-agreement-lifecycle
+    to: bss:capability/service-level-definition
+    type: uses
+    props:
+      stage: 2
+  - from: mgmt:journey/service-agreement-lifecycle
+    to: tech:capability/technical-service-offering
+    type: uses
+    props:
+      stage: 2
+  - from: mgmt:journey/service-agreement-lifecycle
+    to: mgmt:capability/service-standards-alignment
+    type: uses
+    props:
+      stage: 3
+  - from: mgmt:journey/service-agreement-lifecycle
+    to: mgmt:capability/service-agreement-management
+    type: uses
+    props:
+      stage: 4
+  - from: mgmt:journey/service-agreement-lifecycle
+    to: bss:capability/service-catalog-publication
+    type: uses
+    props:
+      stage: 5
+  - from: mgmt:journey/service-agreement-lifecycle
+    to: bss:capability/service-level-definition
+    type: uses
+    props:
+      stage: 5
+  - from: mgmt:journey/service-agreement-lifecycle
+    to: mgmt:capability/service-agreement-management
+    type: uses
+    props:
+      stage: 6
+  - from: mgmt:journey/service-agreement-lifecycle
+    to: mgmt:capability/service-performance-review
+    type: uses
+    props:
+      stage: 6
+  - from: mgmt:journey/service-agreement-lifecycle
+    to: mgmt:domain/shared-operations
+    type: relates_to
+    props:
+      home: true
+  - from: mgmt:journey/service-performance-review
+    to: bss:capability/service-usage-recording
+    type: uses
+    props:
+      stage: 1
+  - from: mgmt:journey/service-performance-review
+    to: bss:capability/team-usage-reporting
+    type: uses
+    props:
+      stage: 1
+  - from: mgmt:journey/service-performance-review
+    to: bss:capability/service-level-performance-reporting
+    type: uses
+    props:
+      stage: 1
+  - from: mgmt:journey/service-performance-review
+    to: bss:capability/service-satisfaction-measurement
+    type: uses
+    props:
+      stage: 2
+  - from: mgmt:journey/service-performance-review
+    to: bss:capability/team-usage-reporting
+    type: uses
+    props:
+      stage: 2
+  - from: mgmt:journey/service-performance-review
+    to: mgmt:capability/service-performance-review
+    type: uses
+    props:
+      stage: 3
+  - from: mgmt:journey/service-performance-review
+    to: mgmt:capability/service-agreement-management
+    type: uses
+    props:
+      stage: 4
+  - from: mgmt:journey/service-performance-review
+    to: bss:capability/demand-and-capacity-planning
+    type: uses
+    props:
+      stage: 4
+  - from: mgmt:journey/service-performance-review
+    to: bss:capability/team-process-improvement
+    type: uses
+    props:
+      stage: 4
+  - from: mgmt:journey/service-performance-review
+    to: bss:capability/team-work-planning
+    type: uses
+    props:
+      stage: 4
+  - from: mgmt:journey/service-performance-review
+    to: tech:capability/team-process-improvement
+    type: uses
+    props:
+      stage: 4
+  - from: mgmt:journey/service-performance-review
+    to: bss:capability/team-usage-reporting
+    type: uses
+    props:
+      stage: 5
+  - from: mgmt:journey/service-performance-review
+    to: mgmt:capability/service-performance-review
+    type: uses
+    props:
+      stage: 6
+  - from: mgmt:journey/service-performance-review
+    to: mgmt:domain/shared-operations
+    type: relates_to
+    props:
+      home: true
+  - from: mgmt:capability/board-membership-changes
+    to: mgmt:subdomain/governance
+    type: part_of
+  - from: mgmt:capability/board-membership-changes
+    to: mgmt:subdomain/existing-investor-relations
+    type: relates_to
+    props:
+      role: "Investors' board nominations"
+  - from: mgmt:capability/board-membership-changes
+    to: mgmt:role/corporate-secretary
+    type: owned_by
+  - from: mgmt:role/board-member
+    to: mgmt:capability/board-membership-changes
+    type: relates_to
+    props:
+      role: "Part of the board as a group in a change to its own membership"
+  - from: mgmt:role/governance-rules-steward
+    to: mgmt:capability/board-membership-changes
+    type: relates_to
+    props:
+      role: "Check of an incoming member against the conflict-of-interest rule"
+  - from: mgmt:journey/escalated-deadlock-resolution
+    to: pt:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 1
+  - from: mgmt:journey/escalated-deadlock-resolution
+    to: pt:capability/facilitation-and-mediation-requests
+    type: uses
+    props:
+      stage: 1
+  - from: mgmt:journey/escalated-deadlock-resolution
+    to: bss:capability/consensus-facilitation
+    type: uses
+    props:
+      stage: 1
+  - from: mgmt:journey/escalated-deadlock-resolution
+    to: bss:capability/mediation-suitability-screening
+    type: uses
+    props:
+      stage: 2
+  - from: mgmt:journey/escalated-deadlock-resolution
+    to: bss:capability/disagreement-mediation
+    type: uses
+    props:
+      stage: 2
+  - from: mgmt:journey/escalated-deadlock-resolution
+    to: bss:capability/external-mediator-engagement
+    type: uses
+    props:
+      stage: 2
+  - from: mgmt:journey/escalated-deadlock-resolution
+    to: pt:capability/deadlock-escalation
+    type: uses
+    props:
+      stage: 3
+  - from: mgmt:journey/escalated-deadlock-resolution
+    to: bss:capability/escalation-readiness-guidance
+    type: uses
+    props:
+      stage: 3
+  - from: mgmt:journey/escalated-deadlock-resolution
+    to: bss:capability/escalation-to-management-team
+    type: uses
+    props:
+      stage: 3
+  - from: mgmt:journey/escalated-deadlock-resolution
+    to: tech:capability/escalation-to-management
+    type: uses
+    props:
+      stage: 3
+  - from: mgmt:journey/escalated-deadlock-resolution
+    to: bss:capability/escalation-process-history
+    type: uses
+    props:
+      stage: 4
+  - from: mgmt:journey/escalated-deadlock-resolution
+    to: bss:capability/unresolved-issue-handover
+    type: uses
+    props:
+      stage: 4
+  - from: mgmt:journey/escalated-deadlock-resolution
+    to: mgmt:capability/conflict-of-interest-rule-setting
+    type: uses
+    props:
+      stage: 5
+  - from: mgmt:journey/escalated-deadlock-resolution
+    to: mgmt:capability/decision-conflict-handling
+    type: uses
+    props:
+      stage: 5
+  - from: mgmt:journey/escalated-deadlock-resolution
+    to: mgmt:capability/escalated-deadlock-resolution
+    type: uses
+    props:
+      stage: 6
+  - from: mgmt:journey/escalated-deadlock-resolution
+    to: mgmt:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 6
+  - from: mgmt:journey/escalated-deadlock-resolution
+    to: mgmt:capability/team-decision-recording
+    type: uses
+    props:
+      stage: 7
+  - from: mgmt:journey/escalated-deadlock-resolution
+    to: pt:capability/team-decision-record
+    type: uses
+    props:
+      stage: 7
+  - from: mgmt:journey/escalated-deadlock-resolution
+    to: mgmt:domain/strategy-governance
+    type: relates_to
+    props:
+      home: true
+  - from: mgmt:journey/board-membership-change
+    to: mgmt:capability/board-membership-changes
+    type: uses
+    props:
+      stage: 1
+  - from: mgmt:journey/board-membership-change
+    to: mgmt:capability/conflict-of-interest-rule-setting
+    type: uses
+    props:
+      stage: 2
+  - from: mgmt:journey/board-membership-change
+    to: mgmt:capability/board-membership-changes
+    type: uses
+    props:
+      stage: 3
+  - from: mgmt:journey/board-membership-change
+    to: mgmt:capability/shareholder-vote-administration
+    type: uses
+    props:
+      stage: 3
+  - from: mgmt:journey/board-membership-change
+    to: mgmt:capability/board-membership-changes
+    type: uses
+    props:
+      stage: 4
+  - from: mgmt:journey/board-membership-change
+    to: mgmt:capability/corporate-records-keeping
+    type: uses
+    props:
+      stage: 4
+  - from: mgmt:journey/board-membership-change
+    to: mgmt:capability/investor-reporting
+    type: uses
+    props:
+      stage: 5
+  - from: mgmt:journey/board-membership-change
+    to: mgmt:capability/corporate-communications
+    type: uses
+    props:
+      stage: 5
+  - from: mgmt:journey/board-membership-change
+    to: mgmt:domain/strategy-governance
+    type: relates_to
+    props:
+      home: true
+  - from: mgmt:journey/capital-raise
+    to: mgmt:capability/board-membership-changes
+    type: uses
+    props:
+      stage: 8

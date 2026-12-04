@@ -9,7 +9,7 @@ sources: [bss:model/domain-map]
 
 # Business Support Team journey map
 
-A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 139 journeys with 702 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
+A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 137 journeys with 692 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
 
 The domain agents proposed these in December 2026. **None is agreed.**
 
@@ -92,22 +92,6 @@ Changes the scope, request route or service level of a catalog service, or withd
 | 3 | Update of the service agreements | Service agreement management (Management Team) | Shared services agreement owner (Management Team), Service catalog owner |
 | 4 | Handling of open requests<br>*Gap:* No capability covers transitioning open requests when a service changes or ends. | Service request intake | Service request coordinator |
 | 5 | Update of the catalog and service levels | Service catalog publication, Service level definition | Service catalog owner |
-
-### Agreeing and renewing service levels
-
-Keeps the published service levels and the Management Team's service agreements in step, so teams know what to expect.
-
-- **Kind:** cycle
-- **Trigger:** A service agreement comes up for renewal, or the approved service standards change
-- **Outcome:** Renewed service agreements and matching published service levels
-
-| # | Stage | Capabilities | Roles |
-| --- | --- | --- | --- |
-| 1 | Review of current service levels against performance and demand | Service level performance reporting, Demand and capacity planning | Service demand analyst |
-| 2 | Proposal of revised service levels | Service level definition | Service catalog owner |
-| 3 | Alignment with approved service standards | Service standards alignment (Management Team) | Shared services agreement owner (Management Team), Standards steward (Management Team) |
-| 4 | Agreement of the service agreements<br>*Gap:* Whether Product Teams, as customers, have a voice in setting service levels beyond satisfaction feedback is not decided. | Service agreement management (Management Team) | Shared services agreement owner (Management Team), Service catalog owner |
-| 5 | Publication of the agreed service levels | Service level definition, Service catalog publication | Service catalog owner |
 
 ### Publishing changed delegated limits
 
@@ -192,22 +176,6 @@ Restores the ability to meet service levels when demand for a service outruns Bu
 | 4 | Reallocation or outside help | Responsibility allocation, External coach engagement, External mediator engagement, Outside counsel engagement | Business Support work coordinator |
 | 5 | Hiring where the shortfall is lasting | Staffing needs identification, Vacancy definition | Business Support membership coordinator |
 
-### Reviewing service performance against service levels
-
-Measures how each Business Support service performed against its published service level and takes the result to the Management Team's review of the service agreements.
-
-- **Kind:** cycle
-- **Trigger:** A review period ends
-- **Outcome:** A performance report reviewed with the Management Team, with improvement actions agreed where a service fell short
-
-| # | Stage | Capabilities | Roles |
-| --- | --- | --- | --- |
-| 1 | Measurement against the published service levels | Service level performance reporting | Service demand analyst |
-| 2 | Combination with usage and satisfaction | Team usage reporting, Service satisfaction measurement | Service demand analyst |
-| 3 | Review with the Management Team<br>*Gap:* Shared services review is enabling, not a gate; what follows from a poor review is not decided. | Service performance review (Management Team) | Shared services agreement owner (Management Team), Service catalog owner |
-| 4 | Improvement actions | Team process improvement, Team work planning | Business Support work coordinator |
-| 5 | Publication of results to teams<br>*Gap:* Whether service level performance is published to Product Teams, not only to the Management Team, is not decided. | Team usage reporting | Service demand analyst |
-
 ### Gathering teams' satisfaction with services
 
 Asks the teams that used Business Support how well they were served and turns the answers into improvements.
@@ -230,7 +198,7 @@ Takes a team's complaint about how a Business Support service was delivered (lat
 - **Kind:** event
 - **Trigger:** A team complains about a service it received or a missed service level
 - **Outcome:** The complaint is resolved with the team, the cause is fixed where possible, and the complaint is recorded for performance review
-- **Leads to:** service-level-performance-review (this domain)
+- **Leads to:** Reviewing shared-service performance (mgmt-shared-operations)
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |

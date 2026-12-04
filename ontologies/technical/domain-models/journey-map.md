@@ -9,7 +9,7 @@ sources: [tech:model/domain-map]
 
 # Technical Team journey map
 
-A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 128 journeys with 643 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
+A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 125 journeys with 630 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
 
 The domain agents proposed these in December 2026. **None is agreed.**
 
@@ -286,7 +286,7 @@ Takes a need or a promising practice from discovery to a tested, documented onto
 | --- | --- | --- | --- |
 | 1 | Identification of the method gap | Ontology practice assessment, Tooling needs gathering, Product Team innovation intake | Ontology methodologist, Innovation disseminator, Innovation liaison (Product Team) |
 | 2 | Experimentation with candidate practices | Practical experimentation, Sandbox provisioning | Ontology methodologist, Technology researcher, Sandbox steward |
-| 3 | Drafting of the method and templates | Domain modeling and context mapping method, Knowledge graph and catalog method | Ontology methodologist, Ontology quality toolsmith |
+| 3 | Drafting of the method and templates | Domain modeling and context mapping method, Knowledge graph and catalog method, Reverse engineer existing product | Ontology methodologist, Ontology quality toolsmith |
 | 4 | Alignment with domain agent methods<br>*Gap:* Needs agreement from tech-ai-agent-engineering on how a method change reaches the agent methods; the partnership exists in the context map but no hand-off step is defined. | Agent-led domain research, Rule proposal for stewards | Agent methods engineer, Ontology methodologist |
 | 5 | Validation of the method beyond its origin<br>*Gap:* No capability names piloting an ontology method with a Product Team; research-method-piloting covers practitioner research methods only. | Cross-context validation | Innovation generalizer, Ontology methodologist, Domain modeler (Product Team) |
 | 6 | Packaging and documentation of the method | Innovation packaging, Adoption documentation | Innovation disseminator, Ontology methodologist |
@@ -987,23 +987,6 @@ Keeps an approved standard current when practice, technology, security policy or
 | 3 | Decision on the revision in Standards | Technical standards approval (Management Team) | Standards steward (Management Team), Standards proposer |
 | 4 | Release of the new version with updated checks<br>*Gap:* How teams are given time to move to a revised standard is not decided. | Standards publication and versioning (Management Team), Standards check definition, Standards publication and guidance | Standards steward (Management Team), Standards proposer, Pipeline tooling engineer |
 
-### Retiring an approved technical standard
-
-Takes a standard that no longer serves from a request to retire it to a decided retirement that teams are told about.
-
-- **Kind:** request
-- **Trigger:** Any team asks for a standard to be retired, or the Technical Team finds it obsolete
-- **Outcome:** Standards decides the retirement; if approved, the standard and its checks stop binding and teams are told
-- **Leads to:** Pipeline tooling update (tech-delivery-practices-tooling)
-
-| # | Stage | Capabilities | Roles |
-| --- | --- | --- | --- |
-| 1 | Receipt of the retirement request<br>*Gap:* No intake capability for retirement requests from other teams. | – | Standards proposer |
-| 2 | Assessment of what depends on the standard | Recommendation and adoption register, Standards check definition | Standards proposer, Component maintainer |
-| 3 | Drafting of the retirement proposal | Standards proposal drafting | Standards proposer, Reference architect |
-| 4 | Decision on the retirement in Standards | Technical standards approval (Management Team), Standards publication and versioning (Management Team) | Standards steward (Management Team) |
-| 5 | Removal of the related checks and guidance | Standards check definition, Standards publication and guidance | Standards proposer, Pipeline tooling engineer |
-
 ### Advising on a request for an exception to a standard
 
 Gives the Standards subdomain the technical effect of a team's requested exception so it can decide.
@@ -1037,22 +1020,6 @@ Takes the requirements for product AI agents' behaviour, autonomy and checks thr
 | 3 | Decision in Standards | AI agent standards approval (Management Team) | Standards steward (Management Team), Chief technology officer (CTO) (Management Team) |
 | 4 | Definition of testable agent checks | Standards check definition, Agent evaluation tooling, Agent confirmation and halt controls | Standards proposer, Agent tooling engineer |
 | 5 | Oversight of the product agent within the requirements | Production AI agent oversight (Product Team) | Site reliability engineer (Product Team), Product engineer (Product Team) |
-
-### Proposing backup and recovery requirements for products
-
-Takes the backup and recovery requirements every product must meet through the standards path, in a form each Product Team can test against.
-
-- **Kind:** lifecycle
-- **Trigger:** Products need backup and recovery requirements, or the corporate continuity plan or an incident shows they need revising
-- **Outcome:** Approved backup and recovery requirements are published with testable checks and practices to meet them
-- **Leads to:** Backup and recovery practice (tech-delivery-practices-tooling)
-
-| # | Stage | Capabilities | Roles |
-| --- | --- | --- | --- |
-| 1 | Drafting of the requirements beside the corporate continuity plan | Backup and recovery requirements proposal, Corporate continuity planning (Management Team) | Standards proposer, Reference architect, Continuity and emergency coordinator (Management Team) |
-| 2 | Decision in Standards | Backup and recovery requirements approval (Management Team) | Standards steward (Management Team) |
-| 3 | Definition of testable checks and supporting practice | Standards check definition, Backup and recovery practice | Standards proposer, Reliability practice engineer |
-| 4 | Meeting of the requirements in each product | Backup and restore operation (Product Team) | Site reliability engineer (Product Team), Delivery engineer (Product Team) |
 
 ### Reference architecture from proven pattern to retirement
 
@@ -1463,22 +1430,6 @@ Feeds what Product Teams learn from their own reliability incidents back into th
 | 3 | Intake of the lesson<br>*Gap:* No agreed message carries post-incident findings from a Product Team to the Technical Team; sharing is voluntary. | Incident practice guidance, Product Team innovation intake | Reliability practice engineer |
 | 4 | Revision of practice or tooling | Incident practice guidance, Reliability practice guidance, Monitoring tooling provision | Reliability practice engineer, Observability tooling engineer |
 | 5 | Offering of the revision to teams | Adoption documentation, Adoption support | Innovation disseminator |
-
-### Providing backup and recovery practice
-
-Supplies the practice and tooling with which each Product Team backs up, restores and exercises recovery of its product to meet the approved requirements.
-
-- **Kind:** lifecycle
-- **Trigger:** Standards approves or revises the backup and recovery requirements
-- **Outcome:** Every Product Team can back up, restore and exercise recovery of its product to the approved requirements
-- **Comes from:** Approval of backup and recovery requirements (Management Team, Standards)
-
-| # | Stage | Capabilities | Roles |
-| --- | --- | --- | --- |
-| 1 | Proposal and approval of requirements | Backup and recovery requirements proposal, Backup and recovery requirements approval (Management Team) | Standards proposer, Standards steward (Management Team) |
-| 2 | Definition of practice and tooling | Backup and recovery practice | Reliability practice engineer, Pipeline tooling engineer |
-| 3 | Backup and restore operation by the team | Backup and restore operation (Product Team) | Delivery engineer (Product Team) |
-| 4 | Recovery exercises by the team | Recovery exercising (Product Team) | Site reliability engineer (Product Team) |
 
 ### Adopting capacity planning practice
 
@@ -2235,4 +2186,4 @@ Carries out the retention schedule and any legal hold on the decision and TMLU r
 
 ## Capabilities in no journey
 
-Every one of this team's 156 capabilities is used by at least one journey.
+Every one of this team's 157 capabilities is used by at least one journey.

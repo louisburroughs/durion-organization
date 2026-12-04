@@ -9,7 +9,7 @@ sources: [pt:model/domain-map]
 
 # Product Team journey map
 
-A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 131 journeys with 722 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
+A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 130 journeys with 722 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
 
 The domain agents proposed these in December 2026. **None is agreed.**
 
@@ -250,21 +250,25 @@ Carries out the production side of customer off-boarding: closing the environmen
 
 ### Assuring backup and recovery
 
-Keeps the product's backups meeting the approved requirements and proves by rehearsal that the product can recover.
+Takes backup and recovery requirements from their proposal and approval, through the Technical Team's practice and tooling, to backups that meet them in the product and rehearsals that prove the product can recover.
 
 - **Kind:** cycle
-- **Trigger:** Approved backup and recovery requirements apply, or the product changes in a way that affects recovery
+- **Trigger:** Products need backup and recovery requirements, the corporate continuity plan or an incident shows they need revising, approved requirements newly apply, or the product changes in a way that affects recovery
 - **Outcome:** Backups meet the approved requirements and recovery results are recorded and passed to Enterprise risk
+- **Comes from:** Corporate continuity planning (mgmt-risk-compliance)
 - **Leads to:** Corporate continuity planning (mgmt-risk-compliance)
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Intake of the approved requirements | Backup and recovery requirements approval (Management Team), Backup and recovery requirements proposal (Technical Team), Backup and recovery practice (Technical Team) | Site reliability engineer, Standards steward (Management Team) |
-| 2 | Operation of backups | Backup and restore operation | Delivery engineer |
-| 3 | Rehearsal of recovery | Recovery exercising | Site reliability engineer, Delivery engineer |
-| 4 | Recording of whether recovery met the requirements | Recovery exercising | Site reliability engineer |
-| 5 | Report to corporate continuity | Corporate continuity planning (Management Team), Continuity plan exercising (Management Team) | Site reliability engineer, Continuity and emergency coordinator (Management Team) |
-| 6 | Correction of shortfalls | Backup and restore operation, Work planning | Delivery engineer, Work coordinator |
+| 1 | Drafting of the requirements beside the corporate continuity plan | Backup and recovery requirements proposal (Technical Team), Corporate continuity planning (Management Team) | Standards proposer (Technical Team), Reference architect (Technical Team), Continuity and emergency coordinator (Management Team) |
+| 2 | Decision in Standards | Backup and recovery requirements approval (Management Team) | Standards steward (Management Team) |
+| 3 | Definition of testable checks, practice and tooling | Standards check definition (Technical Team), Backup and recovery practice (Technical Team) | Standards proposer (Technical Team), Reliability practice engineer (Technical Team), Pipeline tooling engineer (Technical Team) |
+| 4 | Intake of the approved requirements and practice by the team | Backup and recovery practice (Technical Team) | Site reliability engineer, Standards steward (Management Team) |
+| 5 | Operation of backups | Backup and restore operation | Delivery engineer |
+| 6 | Rehearsal of recovery | Recovery exercising | Site reliability engineer, Delivery engineer |
+| 7 | Recording of whether recovery met the requirements | Recovery exercising | Site reliability engineer |
+| 8 | Report to corporate continuity | Corporate continuity planning (Management Team), Continuity plan exercising (Management Team) | Site reliability engineer, Continuity and emergency coordinator (Management Team) |
+| 9 | Correction of shortfalls | Backup and restore operation, Work planning | Delivery engineer, Work coordinator |
 
 ### Choosing and recording the product's architecture
 
@@ -487,19 +491,21 @@ Keeps the product's own design system consistent, aligned with shared design sys
 
 ### Classifying the product for trade compliance
 
-Keeps the product's trade classification correct as its technical characteristics change.
+Has each Product Team classify its own product under the trade-compliance programme, keeps the classification current as the product changes, and passes it to Compliance for recording and screening.
 
 - **Kind:** cycle
-- **Trigger:** A new product, or a change to the product's technical characteristics such as encryption or shipped components
-- **Outcome:** A current classification is recorded and passed to Compliance
-- **Leads to:** Trade compliance programme (mgmt-risk-compliance)
+- **Trigger:** A new product, a change to the product's technical characteristics such as encryption or shipped components, or a change to the trade-compliance programme
+- **Outcome:** A current classification is recorded by the team, held by Compliance for every product and used in screening
+- **Leads to:** Sanctions and export screening (mgmt-risk-compliance)
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Description of the product's technical characteristics | Product trade classification, Shipped component inventory | Product engineer |
-| 2 | Advice on the classification | Trade compliance advice (Business Support Team) | Product engineer |
-| 3 | Classification and its recording | Product trade classification | Product engineer |
-| 4 | Hand-over to Compliance<br>*Gap:* Which product changes trigger reclassification is not defined | Trade-compliance programme (Management Team) | Product engineer, Trade compliance officer (Management Team) |
+| 1 | Publication of the programme and classification guidance | Trade-compliance programme (Management Team) | Trade compliance officer (Management Team) |
+| 2 | Description of the product's technical characteristics<br>*Gap:* Which product changes trigger reclassification is not defined | Product trade classification, Shipped component inventory | Product engineer |
+| 3 | Advice on the classification | Trade compliance advice (Business Support Team) | Product engineer, Regulatory advisor (Business Support Team) |
+| 4 | Classification and its recording by the team | Product trade classification | Product engineer |
+| 5 | Hand-over to Compliance and recording of the classification<br>*Gap:* Whether Compliance reviews a team's classification or records it as given is not decided | Trade-compliance programme (Management Team) | Product engineer, Trade compliance officer (Management Team) |
+| 6 | Use of the classification in screening | Sanctions and export screening (Management Team) | Trade compliance officer (Management Team) |
 
 ## Go-to-Market
 
@@ -1439,15 +1445,15 @@ Takes a product that already runs, with its code, architecture decisions, storie
 | 2 | Planning of the build in the team's work | Work planning, Commitment and capacity matching | Work coordinator, Catalog steward, Domain modeler |
 | 3 | Coaching in the ontology methods | Ontology method coaching (Technical Team), Knowledge graph and catalog method (Technical Team) | Ontology methodologist (Technical Team), Domain modeler, Catalog steward |
 | 4 | Setup of the bundle, its prefix and its stewards<br>*Gap:* Whether a domain steward approves alone or the team decides by consensus is not decided; the guidelines leave the approval step to each team. | Ontology bundle setup, Responsibility allocation, Consensus decision-making, IP recording (Business Support Team) | Catalog steward, Consensus facilitator, TMLU steward |
-| 5 | Inventory of existing artifacts<br>*Gap:* No Technical Team method covers recovering a product's knowledge from its existing code, decision records and stories. | Existing knowledge inventory, RAG source curation | Practitioner researcher, Domain modeler, Product engineer, Catalog steward |
+| 5 | Inventory of existing artifacts | Existing knowledge inventory, RAG source curation, Reverse engineer existing product (Technical Team) | Practitioner researcher, Domain modeler, Product engineer, Catalog steward, Ontology methodologist (Technical Team) |
 | 6 | Marking of historical and superseded material | Existing knowledge inventory, Catalog version history | Catalog steward, Practitioner researcher |
-| 7 | Drawing of the domain map | Strategic domain modeling, Model decision record, Domain modeling and context mapping method (Technical Team) | Domain modeler, Product engineer, Catalog steward |
-| 8 | Drawing of the context map | Bounded context mapping, Model decision record | Domain modeler, Contract and tool curator, Product engineer |
+| 7 | Drawing of the domain map | Strategic domain modeling, Model decision record, Domain modeling and context mapping method (Technical Team), Reverse engineer existing product (Technical Team) | Domain modeler, Product engineer, Catalog steward |
+| 8 | Drawing of the context map | Bounded context mapping, Model decision record, Reverse engineer existing product (Technical Team) | Domain modeler, Contract and tool curator, Product engineer |
 | 9 | Reuse of shared semantic models | Shared model registration, Model reuse compatibility assessment (Technical Team), Shared model adoption support (Technical Team) | Domain modeler, Semantic registry curator (Technical Team) |
 | 10 | Drafting of the glossary | Glossary drafting | Domain modeler, Practitioner researcher, Education content author |
 | 11 | Description of actors, roles and journeys | Actor, role and journey modeling | Domain modeler, Practitioner researcher, Product designer |
-| 12 | Organization of capabilities and writing of specifications | Capability and specification writing, Story-to-capability decomposition method (Technical Team), Gherkin acceptance criteria method (Technical Team) | Contract and tool curator, Domain modeler, Product engineer, Specification practice coach (Technical Team) |
-| 13 | Classification of rules, decision records and state models<br>*Gap:* Whether Model decision record also holds the decision behind each business rule, or only modeling and context-boundary choices, is not stated. | Rule classification and state modeling, Model decision record, ADR and DDR practice (Technical Team), Rule proposal for stewards (Technical Team) | Catalog steward, Domain modeler, Product engineer |
+| 12 | Organization of capabilities and writing of specifications | Capability and specification writing, Story-to-capability decomposition method (Technical Team), Gherkin acceptance criteria method (Technical Team), Reverse engineer existing product (Technical Team) | Contract and tool curator, Domain modeler, Product engineer, Specification practice coach (Technical Team) |
+| 13 | Classification of rules, decision records and state models<br>*Gap:* Whether Model decision record also holds the decision behind each business rule, or only modeling and context-boundary choices, is not stated. | Rule classification and state modeling, Model decision record, ADR and DDR practice (Technical Team), Rule proposal for stewards (Technical Team), Reverse engineer existing product (Technical Team) | Catalog steward, Domain modeler, Product engineer |
 | 14 | Gathering of evidence for unsupported rules | RAG source curation, Practitioner interviews and observation, Research privacy safeguards, Evidence handoff | Practitioner researcher, Domain modeler |
 | 15 | Team agreement of the model<br>*Gap:* The guidelines do not yet say what agreement a product's model needs before meaning is approved, or who in the team gives it. | Consensus decision-making, Team decision record | Consensus facilitator, Domain modeler |
 | 16 | Approval of first meaning | Meaning approval, Catalog version history | Catalog steward, Domain modeler |
@@ -1726,7 +1732,7 @@ Takes a matter the team must decide from being raised to a recorded consensus de
 - **Trigger:** A member or another domain of the team raises a matter for the team to decide
 - **Outcome:** The decision is made by consensus, recorded and passed to whoever carries it out
 - **Comes from:** Any of the team's domains that needs a team decision
-- **Leads to:** deadlock-escalation (this file), when consensus fails
+- **Leads to:** Resolving a team's escalated deadlock (mgmt-strategy-governance), when consensus fails
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
@@ -1734,24 +1740,6 @@ Takes a matter the team must decide from being raised to a recorded consensus de
 | 2 | Check for conflicts of interest | Conflict of interest handling | Consensus facilitator |
 | 3 | Deliberation and decision by consensus | Consensus decision-making, Consensus facilitation (Business Support Team) | Consensus facilitator, Consensus facilitator (Business Support Team) |
 | 4 | Recording of the decision | Team decision record | Consensus facilitator |
-
-### Resolving a deadlock
-
-Takes a decision the team cannot reach by consensus through facilitation and mediation and, if still unresolved, to the Management Team.
-
-- **Kind:** event
-- **Trigger:** The team cannot reach consensus on a matter
-- **Outcome:** The matter is resolved, by the team or by the Management Team, and the team carries out the outcome
-- **Comes from:** consensus-decision (this file)
-- **Leads to:** Escalated deadlock resolution (Management Team, Governance)
-
-| # | Stage | Capabilities | Roles |
-| --- | --- | --- | --- |
-| 1 | Request for facilitation | Facilitation and mediation requests, Consensus facilitation (Business Support Team) | Consensus facilitator, Consensus facilitator (Business Support Team) |
-| 2 | Mediation | Mediation suitability screening (Business Support Team), Disagreement mediation (Business Support Team), External mediator engagement (Business Support Team) | Mediator (Business Support Team), Consensus facilitator |
-| 3 | Preparation of the escalation<br>*Gap:* The escalation procedure and the criteria for persistent deadlock are not yet defined (domain map open question 2). | Deadlock escalation, Escalation readiness guidance (Business Support Team), Escalation process history (Business Support Team) | Team governance liaison, Consensus facilitator (Business Support Team) |
-| 4 | Resolution by the Management Team | Escalated deadlock resolution (Management Team) | Chief executive officer (CEO) (Management Team), Team governance liaison |
-| 5 | Recording and carrying out of the outcome | Team decision record | Consensus facilitator, Team governance liaison |
 
 ### Resolving a disagreement between members
 

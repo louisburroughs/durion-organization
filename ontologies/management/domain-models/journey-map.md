@@ -9,7 +9,7 @@ sources: [mgmt:model/domain-map]
 
 # Management Team journey map
 
-A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 152 journeys with 799 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
+A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 152 journeys with 805 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
 
 The domain agents proposed these in December 2026. **None is agreed.**
 
@@ -634,23 +634,25 @@ Brings the corporate measures, risk and control findings and matters for approva
 | 5 | Minuting and recording of resolutions | Corporate records keeping | Corporate secretary |
 | 6 | Passing of decisions to the teams concerned | Internal corporate announcements, Operating procedure documentation | Corporate secretary, Brand and communications steward |
 
-### Resolving a team's escalated deadlock
+### Resolving a team's deadlock
 
-Resolves a decision a Product, Business Support or Technical Team could not reach by consensus, and returns it to the team.
+Takes a decision a Product, Business Support or Technical Team cannot reach by consensus through facilitation and mediation and, if still unresolved, to the Management Team, which resolves it and returns it to the team.
 
-- **Kind:** request
-- **Trigger:** A team cannot reach consensus after facilitation and escalates the decision to the Management Team
-- **Outcome:** The decision is resolved, recorded and returned to the team, which carries it out
-- **Comes from:** Team Management in each team: consensus decisions & escalation
+- **Kind:** event
+- **Trigger:** A team cannot reach consensus on a matter
+- **Outcome:** The matter is resolved, by the team or by the Management Team, recorded, and the team carries out the outcome
+- **Comes from:** Consensus decision in each team (pt:journey/consensus-decision and the Team Management domains of Business Support and the Technical Team)
+- **Leads to:** The team concerned: carrying out of the outcome
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Team attempt at consensus and facilitation | Consensus decision-making (Product Team), Facilitation and mediation requests (Product Team), Consensus facilitation (Business Support Team), Escalation readiness guidance (Business Support Team) | Consensus facilitator (Product Team), Consensus facilitator (Business Support Team) |
-| 2 | Escalation to the Management Team | Deadlock escalation (Product Team), Escalation to Management Team (Business Support Team), Escalation to Management (Technical Team) | Team governance liaison (Product Team), Business Support consensus steward (Business Support Team), Consensus facilitator (Technical Team) |
-| 3 | Consultation on the steps already taken<br>*Gap:* The record must carry steps taken only, never coaching or mediation content. | Escalation process history (Business Support Team), Unresolved issue handover (Business Support Team) | Consensus facilitator (Business Support Team), Mediator (Business Support Team), Management Team consensus facilitator |
-| 4 | Check for conflicts of interest | Conflict-of-interest rule setting, Decision conflict handling | Governance rules steward, Management Team consensus facilitator |
-| 5 | Resolution of the deadlock<br>*Gap:* How the Management Team decides if it also deadlocks is open question 1. | Escalated deadlock resolution, Consensus decision-making | Chief executive officer (CEO), Chief technology officer (CTO), Governance rules steward, Management Team consensus facilitator |
-| 6 | Recording and return of the decision | Team decision recording, Team decision record (Product Team) | Management Team consensus facilitator, Team governance liaison (Product Team) |
+| 1 | Team attempt at consensus and request for facilitation | Consensus decision-making (Product Team), Facilitation and mediation requests (Product Team), Consensus facilitation (Business Support Team) | Consensus facilitator (Product Team), Consensus facilitator (Business Support Team) |
+| 2 | Mediation | Mediation suitability screening (Business Support Team), Disagreement mediation (Business Support Team), External mediator engagement (Business Support Team) | Mediator (Business Support Team), Consensus facilitator (Product Team) |
+| 3 | Preparation and escalation to the Management Team<br>*Gap:* The escalation procedure and the criteria for persistent deadlock are not yet defined (Product Team domain map open question 2). | Deadlock escalation (Product Team), Escalation readiness guidance (Business Support Team), Escalation to Management Team (Business Support Team), Escalation to Management (Technical Team) | Team governance liaison (Product Team), Business Support consensus steward (Business Support Team), Consensus facilitator (Technical Team), Consensus facilitator (Business Support Team) |
+| 4 | Consultation on the steps already taken<br>*Gap:* The record must carry steps taken only, never coaching or mediation content. | Escalation process history (Business Support Team), Unresolved issue handover (Business Support Team) | Consensus facilitator (Business Support Team), Mediator (Business Support Team), Management Team consensus facilitator |
+| 5 | Check for conflicts of interest | Conflict-of-interest rule setting, Decision conflict handling | Governance rules steward, Management Team consensus facilitator |
+| 6 | Resolution of the deadlock by the Management Team<br>*Gap:* How the Management Team decides if it also deadlocks is open question 1 in the Management domain map. | Escalated deadlock resolution, Consensus decision-making | Chief executive officer (CEO), Chief technology officer (CTO), Governance rules steward, Management Team consensus facilitator, Team governance liaison (Product Team) |
+| 7 | Recording, return and carrying out of the decision | Team decision recording, Team decision record (Product Team) | Management Team consensus facilitator, Team governance liaison (Product Team), Consensus facilitator (Product Team) |
 
 ### Setting and revising delegated limits
 
@@ -1042,6 +1044,24 @@ Coordinates and approves what Durion says to every outside audience during a dec
 | 5 | Delivery to customers and other audiences | Incident intake and reporting (Product Team), Corporate communications, Media relations, Regulator relationship management | Support specialist (Product Team), Brand and communications steward, Compliance officer |
 | 6 | Record for the post-emergency review<br>*Gap:* No capability names the post-emergency review on the Management side. | Corporate records keeping | Brand and communications steward |
 
+### Changing the board's membership
+
+Takes the addition or removal of a board member, including a member the investors put on the board, from nomination to the register of directors and notice of the change.
+
+- **Kind:** event
+- **Trigger:** Investors nominate a board member, a capital raise brings new investors with board seats, or a board member is to be added or removed
+- **Outcome:** The board's membership is changed, the register of directors is current and the change is known to investors and the teams
+- **Comes from:** Capital raise (mgmt-finance-investor-relations): investors may put members on the board; Existing investor relations: investors' board nominations
+- **Leads to:** Board reporting cycle (this domain); Investor reporting cycle (mgmt-finance-investor-relations)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Nomination or proposal of the change<br>*Gap:* The board's size, the investors' nomination rights and the grounds for removal are not recorded; to start, the board is the founders and whoever the investors decide to put on it. | Board membership changes | Investor relations officer, Corporate secretary, Board member |
+| 2 | Check of the nominee against the conflict-of-interest rule | Conflict-of-interest rule setting | Governance rules steward, Corporate secretary |
+| 3 | Approval of the change<br>*Gap:* How a change to the board is approved (board resolution, shareholder vote or investor agreement) is not recorded. | Board membership changes, Shareholder vote administration | Board member, Corporate secretary, Investor relations officer |
+| 4 | Recording in the register of directors and the board minutes | Board membership changes, Corporate records keeping | Corporate secretary |
+| 5 | Notice of the change to investors and the teams | Investor reporting, Corporate communications | Investor relations officer, Brand and communications steward |
+
 ## Risk & Compliance
 
 ### Reporting the enterprise risk position
@@ -1330,21 +1350,6 @@ Sets the strategy for preventing financial fraud, has Finance operate it, and re
 | 4 | Intake of fraud findings | Financial fraud investigation, Fraud-prevention strategy | Financial controller, Compliance officer |
 | 5 | Recording of fraud risk | Enterprise risk register | Enterprise risk officer |
 
-### Classifying a product for trade compliance
-
-Has each Product Team classify its own product under the trade-compliance programme and keeps the classification current as the product changes.
-
-- **Kind:** request
-- **Trigger:** A product is launched, changes materially, or the trade-compliance programme changes
-- **Outcome:** Compliance holds a current trade classification for every product and screening uses it
-
-| # | Stage | Capabilities | Roles |
-| --- | --- | --- | --- |
-| 1 | Publication of the programme and classification guidance | Trade-compliance programme | Trade compliance officer |
-| 2 | Classification of the product by its Product Team | Product trade classification (Product Team), Trade compliance advice (Business Support Team) | Product engineer (Product Team), Regulatory advisor (Business Support Team) |
-| 3 | Return and recording of the classification<br>*Gap:* Whether Compliance reviews a team's classification or records it as given is not decided. | Trade-compliance programme | Trade compliance officer |
-| 4 | Use of the classification in screening | Sanctions and export screening | Trade compliance officer |
-
 ### Screening a party against sanctions and export restrictions
 
 Screens a prospective customer, vendor or other counterparty and decides what follows a match.
@@ -1479,7 +1484,7 @@ Takes a funding need in the capital plan to committed capital from new investors
 - **Trigger:** The capital plan shows a funding need that retained funds and credit facilities do not cover
 - **Outcome:** Capital is received, the offering is filed and the new investors are on the register and in existing investor relations
 - **Comes from:** Portfolio capital allocation (this domain)
-- **Leads to:** Investor reporting cycle (this domain); Board composition: investors may put members on the board (mgmt-strategy-governance)
+- **Leads to:** Investor reporting cycle (this domain); Changing the board's membership: investors may put members on the board (this domain)
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
@@ -1490,7 +1495,7 @@ Takes a funding need in the capital plan to committed capital from new investors
 | 5 | Negotiation of the term sheet<br>*Gap:* No capability covers Legal's support of financing documents; bss:capability/contract-drafting is framed for product contracts. Signature authority for financing documents is not recorded. | Term sheet negotiation | Investor relations officer, Chief executive officer (CEO), Contract counsel (Business Support Team) |
 | 6 | Offering filing with securities regulators | Offering filings, Regulatory filings and inspections | Investor relations officer, Compliance officer |
 | 7 | Receipt and recording of the capital | Treasury controls administration, Team and consolidated bookkeeping | Treasurer, Financial controller |
-| 8 | Recording of new shareholders and handover to existing investor relations<br>*Gap:* Where the shareholder (cap table) register is kept is not stated: Governance keeps directors and officers, but the share register is not named. | Corporate records keeping, Investor reporting | Corporate secretary, Investor relations officer |
+| 8 | Recording of new shareholders and handover to existing investor relations<br>*Gap:* Where the shareholder (cap table) register is kept is not stated: Governance keeps directors and officers, but the share register is not named. | Corporate records keeping, Investor reporting, Board membership changes | Corporate secretary, Investor relations officer, Board member |
 
 ### Reporting to investors and shareholders
 
@@ -1994,19 +1999,22 @@ Takes a report that a product or service does not meet an approved standard to c
 
 ### Retiring an approved standard
 
-Takes an approved standard that is no longer needed out of force, with teams told what replaces it.
+Takes an approved standard that is no longer needed from a request or proposal to retire it, through the Technical Team's proposal and the Standards decision, to a retirement that teams are told about, with its successor named and its checks removed.
 
 - **Kind:** lifecycle
-- **Trigger:** The Technical Team proposes retiring a standard, on its own or because any team asked it to
-- **Outcome:** The standard is marked retired in the published set, with its successor named if any, and no longer binds teams
+- **Trigger:** Any team asks for a standard to be retired, or the Technical Team finds it obsolete and proposes retiring it
+- **Outcome:** Standards decides the retirement; if approved, the standard is marked retired in the published set with its successor named if any, and it and its checks no longer bind teams
+- **Leads to:** Pipeline tooling update (tech-delivery-practices-tooling)
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Request or proposal to retire | Standards proposal drafting (Technical Team), Component advisory and withdrawal (Technical Team) | Standards proposer (Technical Team), Product engineer (Product Team) |
-| 2 | Impact review<br>*Gap:* No capability traces which teams, service agreements and controls depend on a standard. | Technical standards approval, Service standards alignment | Standards steward, Shared services agreement owner |
-| 3 | Retirement decision | Technical standards approval | Standards steward, Chief technology officer (CTO) |
-| 4 | Publication of the retirement and any successor | Standards publication and versioning, Standards publication and guidance (Technical Team) | Standards steward, Standards proposer (Technical Team) |
-| 5 | Removal of checks and closure of related exceptions<br>*Gap:* No exception register exists to close (see standard-exception-request). | Standards check definition (Technical Team) | Pipeline tooling engineer (Technical Team), Standards steward |
+| 1 | Receipt of the retirement request<br>*Gap:* No intake capability for retirement requests from other teams. | – | Standards proposer (Technical Team), Product engineer (Product Team) |
+| 2 | Technical assessment of what depends on the standard | Recommendation and adoption register (Technical Team), Standards check definition (Technical Team) | Standards proposer (Technical Team), Component maintainer (Technical Team) |
+| 3 | Drafting of the retirement proposal | Standards proposal drafting (Technical Team), Component advisory and withdrawal (Technical Team) | Standards proposer (Technical Team), Reference architect (Technical Team) |
+| 4 | Impact review in Standards<br>*Gap:* No capability traces which teams, service agreements and controls depend on a standard. | Technical standards approval, Service standards alignment | Standards steward, Shared services agreement owner |
+| 5 | Retirement decision in Standards | Technical standards approval | Standards steward, Chief technology officer (CTO) |
+| 6 | Publication of the retirement and any successor | Standards publication and versioning, Standards publication and guidance (Technical Team) | Standards steward, Standards proposer (Technical Team) |
+| 7 | Removal of related checks and guidance, and closure of related exceptions<br>*Gap:* No exception register exists to close (see standard-exception-request). | Standards check definition (Technical Team), Standards publication and guidance (Technical Team), Standards exception and non-conformance handling | Pipeline tooling engineer (Technical Team), Standards proposer (Technical Team), Standards steward |
 
 ### Gaining and keeping a certification
 
@@ -2027,37 +2035,41 @@ Takes Durion from a decision to seek a certification through the external audits
 
 ### Agreeing and renewing a shared-service agreement
 
-Puts in place, maintains and renews the agreement under which the Business Support or Technical Team provides a service.
+Puts in place, maintains and renews the agreement under which the Business Support or Technical Team provides a service, keeping the published service levels in step with the agreement so teams know what to expect.
 
 - **Kind:** lifecycle
-- **Trigger:** A new shared service is offered, an existing agreement falls due for renewal, or a service changes
-- **Outcome:** A current agreement for the service is in force, or the service is withdrawn by agreement
+- **Trigger:** A new shared service is offered, an existing agreement falls due for renewal, the approved service standards change, or a service changes
+- **Outcome:** A current agreement for the service is in force with matching published service levels, or the service is withdrawn by agreement
+- **Comes from:** service-performance-review
 - **Leads to:** service-performance-review
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Description of the service on offer | Service catalog publication (Business Support Team), Service level definition (Business Support Team), Technical service offering (Technical Team) | Service catalog owner (Business Support Team), Innovation disseminator (Technical Team) |
-| 2 | Check against approved service standards | Service standards alignment | Shared services agreement owner, Standards steward |
-| 3 | Agreement of terms<br>*Gap:* How Product Teams, as customers, are heard on the terms of a service agreement is not modelled. | Service agreement management | Shared services agreement owner, Service catalog owner (Business Support Team) |
-| 4 | Publication of the agreed service | Service catalog publication (Business Support Team) | Service catalog owner (Business Support Team) |
-| 5 | Renewal, change or withdrawal | Service agreement management, Service performance review | Shared services agreement owner |
+| 1 | Review of current service levels against performance and demand, for a renewal or change | Service level performance reporting (Business Support Team), Demand and capacity planning (Business Support Team) | Service demand analyst (Business Support Team) |
+| 2 | Description of the service on offer and its proposed service levels | Service catalog publication (Business Support Team), Service level definition (Business Support Team), Technical service offering (Technical Team) | Service catalog owner (Business Support Team), Innovation disseminator (Technical Team) |
+| 3 | Check against approved service standards | Service standards alignment | Shared services agreement owner, Standards steward |
+| 4 | Agreement of terms and service levels<br>*Gap:* How Product Teams, as customers, are heard on the terms and service levels of a service agreement, beyond satisfaction feedback, is not decided. | Service agreement management | Shared services agreement owner, Service catalog owner (Business Support Team) |
+| 5 | Publication of the agreed service and service levels | Service catalog publication (Business Support Team), Service level definition (Business Support Team) | Service catalog owner (Business Support Team) |
+| 6 | Renewal, change or withdrawal | Service agreement management, Service performance review | Shared services agreement owner |
 
 ### Reviewing shared-service performance
 
-Compares how the Business Support and Technical Team services performed with what was agreed, and acts on the gaps.
+Measures how the Business Support and Technical Team services performed against their agreements and published service levels, reviews the result with the Management Team, and acts on the gaps.
 
 - **Kind:** cycle
-- **Trigger:** A review point under a service agreement, or a pattern of complaints from Product Teams
+- **Trigger:** A review period or review point under a service agreement ends, or a pattern of complaints from Product Teams
 - **Outcome:** A reviewed service with agreed improvements, or an agreement changed to match reality
+- **Comes from:** service-complaint-resolution (Business Support Service management)
 - **Leads to:** service-agreement-lifecycle
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Collection of usage, demand and service-level data | Service usage recording (Business Support Team), Team usage reporting (Business Support Team), Service level performance reporting (Business Support Team) | Service demand analyst (Business Support Team), Service request coordinator (Business Support Team) |
-| 2 | Collection of customer satisfaction<br>*Gap:* Equivalent measurement for Technical Team services has no capability. | Service satisfaction measurement (Business Support Team) | Service demand analyst (Business Support Team) |
-| 3 | Review against the agreement | Service performance review | Shared services agreement owner |
-| 4 | Agreement of improvements | Service agreement management, Demand and capacity planning (Business Support Team), Team process improvement (Business Support Team), Team process improvement (Technical Team) | Shared services agreement owner, Business Support work coordinator (Business Support Team), Work coordinator (Technical Team) |
-| 5 | Follow-up at the next review | Service performance review | Shared services agreement owner |
+| 1 | Measurement of usage, demand and performance against the published service levels | Service usage recording (Business Support Team), Team usage reporting (Business Support Team), Service level performance reporting (Business Support Team) | Service demand analyst (Business Support Team), Service request coordinator (Business Support Team) |
+| 2 | Combination with customer satisfaction<br>*Gap:* Equivalent measurement for Technical Team services has no capability. | Service satisfaction measurement (Business Support Team), Team usage reporting (Business Support Team) | Service demand analyst (Business Support Team) |
+| 3 | Review against the agreement with the Management Team<br>*Gap:* Shared-services review enables rather than gates; what follows from a poor review is not decided. | Service performance review | Shared services agreement owner, Service catalog owner (Business Support Team) |
+| 4 | Agreement of improvements and improvement actions | Service agreement management, Demand and capacity planning (Business Support Team), Team process improvement (Business Support Team), Team work planning (Business Support Team), Team process improvement (Technical Team) | Shared services agreement owner, Business Support work coordinator (Business Support Team), Work coordinator (Technical Team) |
+| 5 | Publication of results to teams<br>*Gap:* Whether service-level performance is published to Product Teams, not only to the Management Team, is not decided. | Team usage reporting (Business Support Team) | Service demand analyst (Business Support Team) |
+| 6 | Follow-up at the next review | Service performance review | Shared services agreement owner |
 
 ### Running a mandatory cross-team change
 
@@ -2643,4 +2655,4 @@ Keeps the Management Team's own decisions and members' conduct within the code o
 
 ## Capabilities in no journey
 
-Every one of this team's 201 capabilities is used by at least one journey.
+Every one of this team's 202 capabilities is used by at least one journey.

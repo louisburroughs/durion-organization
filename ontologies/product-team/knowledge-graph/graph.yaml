@@ -3080,7 +3080,7 @@ nodes:
       trigger: "A member or another domain of the team raises a matter for the team to decide"
       outcome: "The decision is made by consensus, recorded and passed to whoever carries it out"
       hands_from: ["Any of the team's domains that needs a team decision"]
-      hands_to: ["deadlock-escalation (this file), when consensus fails"]
+      hands_to: ["Resolving a team's escalated deadlock (mgmt-strategy-governance), when consensus fails"]
       stages:
         - name: "Framing of the matter, including whether it is within the team's authority"
           roles: ["pt:role/consensus-facilitator", "pt:role/team-governance-liaison"]
@@ -3091,30 +3091,6 @@ nodes:
           roles: ["pt:role/consensus-facilitator", "bss:role/consensus-facilitator"]
         - name: "Recording of the decision"
           roles: ["pt:role/consensus-facilitator"]
-  - id: pt:journey/deadlock-escalation
-    type: Journey
-    label: "Resolving a deadlock"
-    description: "Takes a decision the team cannot reach by consensus through facilitation and mediation and, if still unresolved, to the Management Team."
-    props:
-      status: candidate
-      basis: proposal
-      kind: event
-      trigger: "The team cannot reach consensus on a matter"
-      outcome: "The matter is resolved, by the team or by the Management Team, and the team carries out the outcome"
-      hands_from: ["consensus-decision (this file)"]
-      hands_to: ["Escalated deadlock resolution (Management Team, Governance)"]
-      stages:
-        - name: "Request for facilitation"
-          roles: ["pt:role/consensus-facilitator", "bss:role/consensus-facilitator"]
-        - name: "Mediation"
-          roles: ["bss:role/mediator", "pt:role/consensus-facilitator"]
-        - name: "Preparation of the escalation"
-          roles: ["pt:role/team-governance-liaison", "bss:role/consensus-facilitator"]
-          gap: "The escalation procedure and the criteria for persistent deadlock are not yet defined (domain map open question 2)."
-        - name: "Resolution by the Management Team"
-          roles: ["mgmt:role/chief-executive-officer", "pt:role/team-governance-liaison"]
-        - name: "Recording and carrying out of the outcome"
-          roles: ["pt:role/consensus-facilitator", "pt:role/team-governance-liaison"]
   - id: pt:journey/member-disagreement-resolution
     type: Journey
     label: "Resolving a disagreement between members"
@@ -3543,16 +3519,23 @@ nodes:
   - id: pt:journey/backup-and-recovery-assurance
     type: Journey
     label: "Assuring backup and recovery"
-    description: "Keeps the product's backups meeting the approved requirements and proves by rehearsal that the product can recover."
+    description: "Takes backup and recovery requirements from their proposal and approval, through the Technical Team's practice and tooling, to backups that meet them in the product and rehearsals that prove the product can recover."
     props:
       status: candidate
       basis: proposal
       kind: cycle
-      trigger: "Approved backup and recovery requirements apply, or the product changes in a way that affects recovery"
+      trigger: "Products need backup and recovery requirements, the corporate continuity plan or an incident shows they need revising, approved requirements newly apply, or the product changes in a way that affects recovery"
       outcome: "Backups meet the approved requirements and recovery results are recorded and passed to Enterprise risk"
+      hands_from: ["Corporate continuity planning (mgmt-risk-compliance)"]
       hands_to: ["Corporate continuity planning (mgmt-risk-compliance)"]
       stages:
-        - name: "Intake of the approved requirements"
+        - name: "Drafting of the requirements beside the corporate continuity plan"
+          roles: ["tech:role/standards-proposer", "tech:role/reference-architect", "mgmt:role/continuity-and-emergency-coordinator"]
+        - name: "Decision in Standards"
+          roles: ["mgmt:role/standards-steward"]
+        - name: "Definition of testable checks, practice and tooling"
+          roles: ["tech:role/standards-proposer", "tech:role/reliability-practice-engineer", "tech:role/pipeline-tooling-engineer"]
+        - name: "Intake of the approved requirements and practice by the team"
           roles: ["pt:role/site-reliability-engineer", "mgmt:role/standards-steward"]
         - name: "Operation of backups"
           roles: ["pt:role/delivery-engineer"]
@@ -3857,24 +3840,29 @@ nodes:
   - id: pt:journey/product-trade-classification
     type: Journey
     label: "Classifying the product for trade compliance"
-    description: "Keeps the product's trade classification correct as its technical characteristics change."
+    description: "Has each Product Team classify its own product under the trade-compliance programme, keeps the classification current as the product changes, and passes it to Compliance for recording and screening."
     props:
       status: candidate
       basis: proposal
       kind: cycle
-      trigger: "A new product, or a change to the product's technical characteristics such as encryption or shipped components"
-      outcome: "A current classification is recorded and passed to Compliance"
-      hands_to: ["Trade compliance programme (mgmt-risk-compliance)"]
+      trigger: "A new product, a change to the product's technical characteristics such as encryption or shipped components, or a change to the trade-compliance programme"
+      outcome: "A current classification is recorded by the team, held by Compliance for every product and used in screening"
+      hands_to: ["Sanctions and export screening (mgmt-risk-compliance)"]
       stages:
+        - name: "Publication of the programme and classification guidance"
+          roles: ["mgmt:role/trade-compliance-officer"]
         - name: "Description of the product's technical characteristics"
           roles: ["pt:role/product-engineer"]
-        - name: "Advice on the classification"
-          roles: ["pt:role/product-engineer"]
-        - name: "Classification and its recording"
-          roles: ["pt:role/product-engineer"]
-        - name: "Hand-over to Compliance"
-          roles: ["pt:role/product-engineer", "mgmt:role/trade-compliance-officer"]
           gap: "Which product changes trigger reclassification is not defined"
+        - name: "Advice on the classification"
+          roles: ["pt:role/product-engineer", "bss:role/regulatory-advisor"]
+        - name: "Classification and its recording by the team"
+          roles: ["pt:role/product-engineer"]
+        - name: "Hand-over to Compliance and recording of the classification"
+          roles: ["pt:role/product-engineer", "mgmt:role/trade-compliance-officer"]
+          gap: "Whether Compliance reviews a team's classification or records it as given is not decided"
+        - name: "Use of the classification in screening"
+          roles: ["mgmt:role/trade-compliance-officer"]
   - id: pt:journey/roadmap-cycle
     type: Journey
     label: "Agreeing the product roadmap"
@@ -4666,8 +4654,7 @@ nodes:
           roles: ["pt:role/catalog-steward", "pt:role/consensus-facilitator", "pt:role/tmlu-steward"]
           gap: "Whether a domain steward approves alone or the team decides by consensus is not decided; the guidelines leave the approval step to each team."
         - name: "Inventory of existing artifacts"
-          roles: ["pt:role/practitioner-researcher", "pt:role/domain-modeler", "pt:role/product-engineer", "pt:role/catalog-steward"]
-          gap: "No Technical Team method covers recovering a product's knowledge from its existing code, decision records and stories."
+          roles: ["pt:role/practitioner-researcher", "pt:role/domain-modeler", "pt:role/product-engineer", "pt:role/catalog-steward", "tech:role/ontology-methodologist"]
         - name: "Marking of historical and superseded material"
           roles: ["pt:role/catalog-steward", "pt:role/practitioner-researcher"]
         - name: "Drawing of the domain map"
@@ -12632,61 +12619,6 @@ edges:
     type: relates_to
     props:
       home: true
-  - from: pt:journey/deadlock-escalation
-    to: pt:capability/facilitation-and-mediation-requests
-    type: uses
-    props:
-      stage: 1
-  - from: pt:journey/deadlock-escalation
-    to: bss:capability/consensus-facilitation
-    type: uses
-    props:
-      stage: 1
-  - from: pt:journey/deadlock-escalation
-    to: bss:capability/mediation-suitability-screening
-    type: uses
-    props:
-      stage: 2
-  - from: pt:journey/deadlock-escalation
-    to: bss:capability/disagreement-mediation
-    type: uses
-    props:
-      stage: 2
-  - from: pt:journey/deadlock-escalation
-    to: bss:capability/external-mediator-engagement
-    type: uses
-    props:
-      stage: 2
-  - from: pt:journey/deadlock-escalation
-    to: pt:capability/deadlock-escalation
-    type: uses
-    props:
-      stage: 3
-  - from: pt:journey/deadlock-escalation
-    to: bss:capability/escalation-readiness-guidance
-    type: uses
-    props:
-      stage: 3
-  - from: pt:journey/deadlock-escalation
-    to: bss:capability/escalation-process-history
-    type: uses
-    props:
-      stage: 3
-  - from: pt:journey/deadlock-escalation
-    to: mgmt:capability/escalated-deadlock-resolution
-    type: uses
-    props:
-      stage: 4
-  - from: pt:journey/deadlock-escalation
-    to: pt:capability/team-decision-record
-    type: uses
-    props:
-      stage: 5
-  - from: pt:journey/deadlock-escalation
-    to: pt:domain/management
-    type: relates_to
-    props:
-      home: true
   - from: pt:journey/member-disagreement-resolution
     to: pt:capability/team-process-improvement
     type: uses
@@ -13742,61 +13674,6 @@ edges:
     type: relates_to
     props:
       home: true
-  - from: pt:journey/backup-and-recovery-assurance
-    to: mgmt:capability/backup-and-recovery-requirements-approval
-    type: uses
-    props:
-      stage: 1
-  - from: pt:journey/backup-and-recovery-assurance
-    to: tech:capability/backup-and-recovery-requirements-proposal
-    type: uses
-    props:
-      stage: 1
-  - from: pt:journey/backup-and-recovery-assurance
-    to: tech:capability/backup-and-recovery-practice
-    type: uses
-    props:
-      stage: 1
-  - from: pt:journey/backup-and-recovery-assurance
-    to: pt:capability/backup-and-restore-operation
-    type: uses
-    props:
-      stage: 2
-  - from: pt:journey/backup-and-recovery-assurance
-    to: pt:capability/recovery-exercising
-    type: uses
-    props:
-      stage: 3
-  - from: pt:journey/backup-and-recovery-assurance
-    to: pt:capability/recovery-exercising
-    type: uses
-    props:
-      stage: 4
-  - from: pt:journey/backup-and-recovery-assurance
-    to: mgmt:capability/corporate-continuity-planning
-    type: uses
-    props:
-      stage: 5
-  - from: pt:journey/backup-and-recovery-assurance
-    to: mgmt:capability/continuity-plan-exercising
-    type: uses
-    props:
-      stage: 5
-  - from: pt:journey/backup-and-recovery-assurance
-    to: pt:capability/backup-and-restore-operation
-    type: uses
-    props:
-      stage: 6
-  - from: pt:journey/backup-and-recovery-assurance
-    to: pt:capability/work-planning
-    type: uses
-    props:
-      stage: 6
-  - from: pt:journey/backup-and-recovery-assurance
-    to: pt:domain/product-development
-    type: relates_to
-    props:
-      home: true
   - from: pt:journey/architecture-decision
     to: pt:capability/architecture-and-framework-selection
     type: uses
@@ -14393,36 +14270,6 @@ edges:
     props:
       stage: 5
   - from: pt:journey/design-system-upkeep
-    to: pt:domain/product-development
-    type: relates_to
-    props:
-      home: true
-  - from: pt:journey/product-trade-classification
-    to: pt:capability/product-trade-classification
-    type: uses
-    props:
-      stage: 1
-  - from: pt:journey/product-trade-classification
-    to: pt:capability/shipped-component-inventory
-    type: uses
-    props:
-      stage: 1
-  - from: pt:journey/product-trade-classification
-    to: bss:capability/trade-compliance-advice
-    type: uses
-    props:
-      stage: 2
-  - from: pt:journey/product-trade-classification
-    to: pt:capability/product-trade-classification
-    type: uses
-    props:
-      stage: 3
-  - from: pt:journey/product-trade-classification
-    to: mgmt:capability/trade-compliance-programme
-    type: uses
-    props:
-      stage: 4
-  - from: pt:journey/product-trade-classification
     to: pt:domain/product-development
     type: relates_to
     props:
@@ -17143,3 +16990,140 @@ edges:
     type: relates_to
     props:
       home: true
+
+  # Merged journeys and capabilities decided in review
+  - from: pt:journey/product-trade-classification
+    to: mgmt:capability/trade-compliance-programme
+    type: uses
+    props:
+      stage: 1
+  - from: pt:journey/product-trade-classification
+    to: pt:capability/product-trade-classification
+    type: uses
+    props:
+      stage: 2
+  - from: pt:journey/product-trade-classification
+    to: pt:capability/shipped-component-inventory
+    type: uses
+    props:
+      stage: 2
+  - from: pt:journey/product-trade-classification
+    to: bss:capability/trade-compliance-advice
+    type: uses
+    props:
+      stage: 3
+  - from: pt:journey/product-trade-classification
+    to: pt:capability/product-trade-classification
+    type: uses
+    props:
+      stage: 4
+  - from: pt:journey/product-trade-classification
+    to: mgmt:capability/trade-compliance-programme
+    type: uses
+    props:
+      stage: 5
+  - from: pt:journey/product-trade-classification
+    to: mgmt:capability/sanctions-and-export-screening
+    type: uses
+    props:
+      stage: 6
+  - from: pt:journey/product-trade-classification
+    to: pt:domain/product-development
+    type: relates_to
+    props:
+      home: true
+  - from: pt:journey/backup-and-recovery-assurance
+    to: tech:capability/backup-and-recovery-requirements-proposal
+    type: uses
+    props:
+      stage: 1
+  - from: pt:journey/backup-and-recovery-assurance
+    to: mgmt:capability/corporate-continuity-planning
+    type: uses
+    props:
+      stage: 1
+  - from: pt:journey/backup-and-recovery-assurance
+    to: mgmt:capability/backup-and-recovery-requirements-approval
+    type: uses
+    props:
+      stage: 2
+  - from: pt:journey/backup-and-recovery-assurance
+    to: tech:capability/standards-check-definition
+    type: uses
+    props:
+      stage: 3
+  - from: pt:journey/backup-and-recovery-assurance
+    to: tech:capability/backup-and-recovery-practice
+    type: uses
+    props:
+      stage: 3
+  - from: pt:journey/backup-and-recovery-assurance
+    to: tech:capability/backup-and-recovery-practice
+    type: uses
+    props:
+      stage: 4
+  - from: pt:journey/backup-and-recovery-assurance
+    to: pt:capability/backup-and-restore-operation
+    type: uses
+    props:
+      stage: 5
+  - from: pt:journey/backup-and-recovery-assurance
+    to: pt:capability/recovery-exercising
+    type: uses
+    props:
+      stage: 6
+  - from: pt:journey/backup-and-recovery-assurance
+    to: pt:capability/recovery-exercising
+    type: uses
+    props:
+      stage: 7
+  - from: pt:journey/backup-and-recovery-assurance
+    to: mgmt:capability/corporate-continuity-planning
+    type: uses
+    props:
+      stage: 8
+  - from: pt:journey/backup-and-recovery-assurance
+    to: mgmt:capability/continuity-plan-exercising
+    type: uses
+    props:
+      stage: 8
+  - from: pt:journey/backup-and-recovery-assurance
+    to: pt:capability/backup-and-restore-operation
+    type: uses
+    props:
+      stage: 9
+  - from: pt:journey/backup-and-recovery-assurance
+    to: pt:capability/work-planning
+    type: uses
+    props:
+      stage: 9
+  - from: pt:journey/backup-and-recovery-assurance
+    to: pt:domain/product-development
+    type: relates_to
+    props:
+      home: true
+  - from: pt:journey/existing-product-ontology-build
+    to: tech:capability/reverse-engineer-existing-product
+    type: uses
+    props:
+      stage: 5
+  - from: pt:journey/existing-product-ontology-build
+    to: tech:capability/reverse-engineer-existing-product
+    type: uses
+    props:
+      stage: 7
+  - from: pt:journey/existing-product-ontology-build
+    to: tech:capability/reverse-engineer-existing-product
+    type: uses
+    props:
+      stage: 8
+  - from: pt:journey/existing-product-ontology-build
+    to: tech:capability/reverse-engineer-existing-product
+    type: uses
+    props:
+      stage: 12
+  - from: pt:journey/existing-product-ontology-build
+    to: tech:capability/reverse-engineer-existing-product
+    type: uses
+    props:
+      stage: 13

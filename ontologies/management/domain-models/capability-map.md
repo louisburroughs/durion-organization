@@ -9,7 +9,7 @@ sources: [mgmt:model/domain-map]
 
 # Management Team capability map
 
-A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 201 capabilities, of which 56 are proposals, with 488 links to other subdomains and domains (163 of them in other teams).
+A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 202 capabilities, of which 56 are proposals, with 489 links to other subdomains and domains (163 of them in other teams).
 
 The domain agents proposed these in December 2026 for breadth, not depth. **None is agreed.** A capability belongs to one subdomain and may span others, in this team or another.
 
@@ -119,6 +119,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Outside auditor arrangement** | Arranges the independent audit of Durion's books and controls by an outside auditor who reports to the board. | map | **Accounting & financial reporting**: source of the books and financial statements for audit<br>**Compliance**: source of control testing results; follow-up of the shortfalls an audit finds<br>**Procurement**: support for the engagement of the audit firm as a corporate vendor | **Corporate secretary**, Chief executive officer (CEO), Board member, Outside auditor |
 | **Management member complaint intake** | Receives complaints about Management Team members and takes each one to whoever decides its outcome: the C-level executives for a member below C-level, and the board, which manages an external investigator, for a C-level executive. | map | **Employment & separation**: investigation of complaints about Management Team members other than C-level executives, by default; intake of reports about Governance itself<br>**Organizational well-being**: protection and support of the person who raised the complaint | **Corporate secretary**, Chief executive officer (CEO), Chief technology officer (CTO), Board member |
 | **Executive decision list** | Keeps and publishes the list of decisions that belong to the CEO or the CTO, so that everything not on it stays a consensus decision. | map | **Consensus decisions & escalation**: consensus decisions on everything that is not on the list<br>**Employment & separation**: investigation of a complaint whose outcome the list gives to an executive | **Corporate secretary**, Chief executive officer (CEO), Chief technology officer (CTO), Management Team consensus facilitator |
+| **Board membership changes** | Takes a change to the board's membership, adding or removing a board member, from nomination to the register of directors, and keeps the board's membership current. | map | **Existing investor relations**: Investors' board nominations | **Corporate secretary**, Board member, Governance rules steward |
 
 ### Product portfolio management
 
