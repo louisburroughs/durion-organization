@@ -1,0 +1,288 @@
+# Every permission this team's tool design defines. Assembled by scripts/generate_tools.py from operations/*.yaml and the graphs.
+# Edit only `description`, and set `described: true` to keep it.
+# Draft: nothing here is implemented, and a permission listed here grants nothing.
+id: mgmt:tools/permissions
+status: draft
+generated_from:
+- operations/*.yaml
+permissions:
+- id: mgmt:permission/conditions-of-employment-publication/list-published-conditions
+  capability: mgmt:capability/conditions-of-employment-publication
+  kind: query
+  operations:
+  - mgmt:operation/conditions-of-employment-publication/list-published-conditions
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Lets the holder read the published conditions of employment, each with its source; the list holds nothing about any person.
+  described: true
+- id: mgmt:permission/conditions-of-employment-publication/propose-condition
+  capability: mgmt:capability/conditions-of-employment-publication
+  kind: command
+  operations:
+  - mgmt:operation/conditions-of-employment-publication/propose-condition
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder prepare a new or changed condition of employment from its source; nothing is published until a person approves it.
+  described: true
+- id: mgmt:permission/conditions-of-employment-publication/approve-condition
+  capability: mgmt:capability/conditions-of-employment-publication
+  kind: command
+  operations:
+  - mgmt:operation/conditions-of-employment-publication/approve-condition
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Lets a person approve a condition of employment, after which a hire can be tested and declined on it.
+  described: true
+- id: mgmt:permission/employment-agreements/propose-employment-agreement
+  capability: mgmt:capability/employment-agreements
+  kind: command
+  operations:
+  - mgmt:operation/employment-agreements/propose-employment-agreement
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder prepare an employment agreement for an approved hire; nothing goes to the person until a person approves it.
+  described: true
+- id: mgmt:permission/employment-agreements/propose-agreement-update
+  capability: mgmt:capability/employment-agreements
+  kind: command
+  operations:
+  - mgmt:operation/employment-agreements/propose-agreement-update
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder prepare an update to an employee's agreement when the role or agreed terms change.
+  described: true
+- id: mgmt:permission/employment-agreements/approve-employment-agreement
+  capability: mgmt:capability/employment-agreements
+  kind: command
+  operations:
+  - mgmt:operation/employment-agreements/approve-employment-agreement
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Lets a person approve an employment agreement or an update for the corporation so that it goes to the person.
+  described: true
+- id: mgmt:permission/employment-agreements/record-agreement-acceptance
+  capability: mgmt:capability/employment-agreements
+  kind: command
+  operations:
+  - mgmt:operation/employment-agreements/record-agreement-acceptance
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: Lets the holder record that the person has signed and tell intake that an employment agreement is in force.
+  described: true
+- id: mgmt:permission/employment-eligibility-verification/request-eligibility-verification
+  capability: mgmt:capability/employment-eligibility-verification
+  kind: command
+  operations:
+  - mgmt:operation/employment-eligibility-verification/request-eligibility-verification
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder ask for a selected person's right to work to be verified after the offer is accepted.
+  described: true
+- id: mgmt:permission/employment-eligibility-verification/record-verification-outcome
+  capability: mgmt:capability/employment-eligibility-verification
+  kind: command
+  operations:
+  - mgmt:operation/employment-eligibility-verification/record-verification-outcome
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder examine a person's evidence of the right to work and record whether the published condition is met; intake is told the answer only.
+  described: true
+- id: mgmt:permission/hiring-procedures/read-hiring-procedures
+  capability: mgmt:capability/hiring-procedures
+  kind: query
+  operations:
+  - mgmt:operation/hiring-procedures/read-hiring-procedures
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Lets the holder read the published corporate hiring procedures that every team hires within.
+  described: true
+- id: mgmt:permission/hiring-procedures/propose-procedures-revision
+  capability: mgmt:capability/hiring-procedures
+  kind: command
+  operations:
+  - mgmt:operation/hiring-procedures/propose-procedures-revision
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder prepare a revision of the hiring procedures; nothing is published until a person approves it.
+  described: true
+- id: mgmt:permission/hiring-procedures/approve-procedures-revision
+  capability: mgmt:capability/hiring-procedures
+  kind: command
+  operations:
+  - mgmt:operation/hiring-procedures/approve-procedures-revision
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Lets a person approve a revision of the hiring procedures, which then binds every team that hires.
+  described: true
+- id: mgmt:permission/new-hire-intake/record-selected-hire
+  capability: mgmt:capability/new-hire-intake
+  kind: command
+  operations:
+  - mgmt:operation/new-hire-intake/record-selected-hire
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: Lets the holder hand over, or record the hand-over of, the person a team has selected; this handles the selected person's personal data.
+  described: true
+- id: mgmt:permission/new-hire-intake/propose-hire-decision
+  capability: mgmt:capability/new-hire-intake
+  kind: command
+  operations:
+  - mgmt:operation/new-hire-intake/propose-hire-decision
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder prepare the approval or decline of a selected hire from the published conditions and the met or not-met outcomes; it sees outcomes, never the findings of a check.
+  described: true
+- id: mgmt:permission/new-hire-intake/approve-hire
+  capability: mgmt:capability/new-hire-intake
+  kind: command
+  operations:
+  - mgmt:operation/new-hire-intake/approve-hire
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Lets a person approve a selected hire because it meets the published conditions of employment, and on no other ground.
+  described: true
+- id: mgmt:permission/new-hire-intake/decline-hire
+  capability: mgmt:capability/new-hire-intake
+  kind: command
+  operations:
+  - mgmt:operation/new-hire-intake/decline-hire
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Lets a person decline a selected hire, only on a published condition that is not met.
+  described: true
+- id: mgmt:permission/new-hire-intake/hand-over-employee
+  capability: mgmt:capability/new-hire-intake
+  kind: command
+  operations:
+  - mgmt:operation/new-hire-intake/hand-over-employee
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: Lets the holder hand a new employee back to the team and pass the new hire on to be kept, once the agreement is in force.
+  described: true
+- id: mgmt:permission/offer-of-employment/propose-offer
+  capability: mgmt:capability/offer-of-employment
+  kind: command
+  operations:
+  - mgmt:operation/offer-of-employment/propose-offer
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder prepare the corporation's offer to a selected person from the published role, base pay and conditions; nothing is sent until a person approves it.
+  described: true
+- id: mgmt:permission/offer-of-employment/approve-offer
+  capability: mgmt:capability/offer-of-employment
+  kind: command
+  operations:
+  - mgmt:operation/offer-of-employment/approve-offer
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Lets a person make the offer of employment to the selected person for the corporation.
+  described: true
+- id: mgmt:permission/offer-of-employment/record-offer-answer
+  capability: mgmt:capability/offer-of-employment
+  kind: command
+  operations:
+  - mgmt:operation/offer-of-employment/record-offer-answer
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: Lets the holder record that the selected person accepted or declined the offer and tell intake.
+  described: true
+- id: mgmt:permission/pre-employment-background-check/hand-over-check-request
+  capability: mgmt:capability/pre-employment-background-check
+  kind: command
+  operations:
+  - mgmt:operation/pre-employment-background-check/hand-over-check-request
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: Lets the holder send a selected person's details to the outside screening provider for a background check a published condition calls for.
+  described: true
+- id: mgmt:permission/pre-employment-background-check/record-provider-findings
+  capability: mgmt:capability/pre-employment-background-check
+  kind: command
+  operations:
+  - mgmt:operation/pre-employment-background-check/record-provider-findings
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: Lets the holder record and see what the screening provider reports about a selected person; the most sensitive permission in this set.
+  described: true
+- id: mgmt:permission/pre-employment-background-check/propose-check-outcome
+  capability: mgmt:capability/pre-employment-background-check
+  kind: command
+  operations:
+  - mgmt:operation/pre-employment-background-check/propose-check-outcome
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder read the provider's findings against the published condition and prepare the answer met or not met.
+  described: true
+- id: mgmt:permission/pre-employment-background-check/approve-check-outcome
+  capability: mgmt:capability/pre-employment-background-check
+  kind: command
+  operations:
+  - mgmt:operation/pre-employment-background-check/approve-check-outcome
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Lets a person confirm whether the published condition is met and report that answer, without the findings, to intake.
+  described: true
+- id: mgmt:permission/role-and-pay-frameworks/list-published-roles
+  capability: mgmt:capability/role-and-pay-frameworks
+  kind: query
+  operations:
+  - mgmt:operation/role-and-pay-frameworks/list-published-roles
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Lets the holder see every published role with its base pay rate; never the pay of a named person.
+  described: true
+- id: mgmt:permission/role-and-pay-frameworks/read-published-role
+  capability: mgmt:capability/role-and-pay-frameworks
+  kind: query
+  operations:
+  - mgmt:operation/role-and-pay-frameworks/read-published-role
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Lets the holder read one published role and the base pay rate a vacancy, offer or agreement for it carries.
+  described: true
+- id: mgmt:permission/role-and-pay-frameworks/propose-framework-revision
+  capability: mgmt:capability/role-and-pay-frameworks
+  kind: command
+  operations:
+  - mgmt:operation/role-and-pay-frameworks/propose-framework-revision
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder prepare new or revised roles and base pay rates, including the yearly adjustment; nothing is published until a person approves it.
+  described: true
+- id: mgmt:permission/role-and-pay-frameworks/approve-framework-revision
+  capability: mgmt:capability/role-and-pay-frameworks
+  kind: command
+  operations:
+  - mgmt:operation/role-and-pay-frameworks/approve-framework-revision
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Lets a person determine the roles and base pay rates that are published and that every team hires within.
+  described: true

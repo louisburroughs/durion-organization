@@ -43,7 +43,7 @@ A competency question the ontology can't answer is a gap to fill. Where useful, 
 | Check | When |
 | --- | --- |
 | Graph validation (schema, id prefixes, duplicates, dangling edges), as in [`scripts/validate_graphs.py`](../../scripts/validate_graphs.py) | Every change to the graph |
-| Tool permission validation | Every change to tools or permissions |
+| Tool permission validation, as in [`scripts/validate_tools.py`](../../scripts/validate_tools.py) and [`scripts/generate_tools.py --check`](../../scripts/generate_tools.py) | Every change to tools or permissions |
 | Missing or stale OpenAPI documentation and `permissions.yaml` entries | Every build |
 | Contract compatibility | Every build |
 | Coverage, freshness and consistency report | Regularly, and before a release |

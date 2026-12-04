@@ -1,0 +1,137 @@
+# For each glossary term: the capabilities, rules, operations and documents it leads to. Assembled by scripts/generate_tools.py from operations/*.yaml and the graphs.
+# Generated whole. Never edit by hand: change the glossary, the graph or operations/.
+# Draft: nothing here is implemented, and a permission listed here grants nothing.
+id: bss:tools/lexicon
+status: draft
+language_default: en
+entries:
+- key: bss:term/advice-as-opposed-to-approval
+  terms:
+    en:
+    - Advice (as opposed to approval)
+  capabilities: []
+  rules:
+  - bss:policy/financial-advice-is-advisory
+  - bss:policy/screening-is-advisory
+  operations: []
+  documents:
+  - bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
+  related: []
+- key: bss:term/budget-planning-advice
+  terms:
+    en:
+    - Budget planning advice
+  capabilities:
+  - bss:capability/budget-planning-advice
+  rules: []
+  operations:
+  - bss:operation/budget-planning-advice/propose-budget-advice
+  - bss:operation/budget-planning-advice/approve-budget-advice
+  documents:
+  - bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
+  related: []
+- key: bss:term/candidate-shortlist
+  terms:
+    en:
+    - Candidate shortlist
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/candidate-screening-support-to-membership-hiring-screened-candidates
+  related: []
+- key: bss:term/legal-hold
+  terms:
+    en:
+    - Legal hold
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/non-hire-record
+  terms:
+    en:
+    - Non-hire record
+  capabilities:
+  - bss:capability/non-hire-record-disposal
+  rules: []
+  operations:
+  - bss:operation/non-hire-record-disposal/record-end-of-hiring
+  - bss:operation/non-hire-record-disposal/check-disposal-due
+  - bss:operation/non-hire-record-disposal/dispose-non-hire-records
+  documents:
+  - bss:contract/candidate-screening-support-to-membership-hiring-screened-candidates
+  related: []
+- key: bss:term/people-practice-materials
+  terms:
+    en:
+    - People-practice materials
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/people-practice-training-materials-to-membership-hiring-training
+  - mgmt:contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks
+  related: []
+- key: bss:term/preliminary-screening
+  terms:
+    en:
+    - Preliminary screening
+  capabilities:
+  - bss:capability/preliminary-candidate-screening
+  rules: []
+  operations:
+  - bss:operation/preliminary-candidate-screening/propose-screening-result
+  - bss:operation/preliminary-candidate-screening/approve-screening-result
+  - bss:operation/preliminary-candidate-screening/read-screening-result
+  documents:
+  - bss:contract/candidate-screening-support-to-membership-hiring-screened-candidates
+  related: []
+- key: bss:term/product-results
+  terms:
+    en:
+    - Product results
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
+  related: []
+- key: bss:term/recruiting-partner
+  terms:
+    en:
+    - Recruiting partner
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/retention-schedule
+  terms:
+    en:
+    - Retention schedule
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/screened-candidates
+  terms:
+    en:
+    - Screened candidates
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/candidate-screening-support-to-membership-hiring-screened-candidates
+  related: []
+- key: bss:term/screening-guides
+  terms:
+    en:
+    - Screening guides
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []

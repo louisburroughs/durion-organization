@@ -28,3 +28,7 @@ jobs:
         run: python scripts/validate_catalog.py
       - name: Catalog indexes match the entries
         run: python scripts/generate_catalog_index.py --check
+      - name: Tool designs are consistent
+        run: python scripts/validate_tools.py
+      - name: Assembled tools files match the operations
+        run: python scripts/generate_tools.py --check

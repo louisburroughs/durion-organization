@@ -1,0 +1,133 @@
+# Job-shaped bundles of permissions, each described as work a role does. Assembled by scripts/generate_tools.py from operations/*.yaml and the graphs.
+# A bundle marked `described: true` is kept as written; the others are drafts.
+# Draft: nothing here is implemented, and a permission listed here grants nothing.
+id: mgmt:tools/access-capabilities
+status: draft
+access_capabilities:
+- id: mgmt:access/condition-sourcing
+  label: Bringing a required condition to be published
+  description: Proposing a condition of employment that an insurer, the risk position or a law requires, with its source, and reading the published list.
+  described: true
+  permissions:
+  - mgmt:permission/conditions-of-employment-publication/propose-condition
+  - mgmt:permission/conditions-of-employment-publication/list-published-conditions
+  basis: contributes
+  roles:
+  - mgmt:role/enterprise-risk-officer
+  - mgmt:role/compliance-officer
+- id: mgmt:access/employment-agreement-keeping
+  label: Preparing and keeping employment agreements
+  description: Preparing an employment agreement for an approved hire, approving it for the corporation, recording the person's acceptance and keeping the agreement current when the role changes.
+  described: true
+  permissions:
+  - mgmt:permission/employment-agreements/propose-employment-agreement
+  - mgmt:permission/employment-agreements/propose-agreement-update
+  - mgmt:permission/employment-agreements/approve-employment-agreement
+  - mgmt:permission/employment-agreements/record-agreement-acceptance
+  - mgmt:permission/role-and-pay-frameworks/read-published-role
+  basis: owned_by
+  roles:
+  - mgmt:role/employment-and-separation-officer
+- id: mgmt:access/hire-intake-and-offer
+  label: Taking on a selected hire and making the offer
+  description: Receiving the person a team selected, making the corporation's offer, approving or declining the hire on published conditions only, and handing the employee back to the team.
+  described: true
+  permissions:
+  - mgmt:permission/new-hire-intake/record-selected-hire
+  - mgmt:permission/new-hire-intake/propose-hire-decision
+  - mgmt:permission/new-hire-intake/approve-hire
+  - mgmt:permission/new-hire-intake/decline-hire
+  - mgmt:permission/new-hire-intake/hand-over-employee
+  - mgmt:permission/offer-of-employment/propose-offer
+  - mgmt:permission/offer-of-employment/approve-offer
+  - mgmt:permission/offer-of-employment/record-offer-answer
+  - mgmt:permission/employment-eligibility-verification/request-eligibility-verification
+  basis: owned_by
+  roles:
+  - mgmt:role/people-and-pay-framework-steward
+- id: mgmt:access/hiring-framework-stewardship
+  label: Keeping the hiring procedures, roles, pay and conditions
+  description: Preparing, approving and publishing the hiring procedures, the roles and their base pay rates, and the conditions of employment that every team hires within.
+  described: true
+  permissions:
+  - mgmt:permission/hiring-procedures/read-hiring-procedures
+  - mgmt:permission/hiring-procedures/propose-procedures-revision
+  - mgmt:permission/hiring-procedures/approve-procedures-revision
+  - mgmt:permission/role-and-pay-frameworks/list-published-roles
+  - mgmt:permission/role-and-pay-frameworks/read-published-role
+  - mgmt:permission/role-and-pay-frameworks/propose-framework-revision
+  - mgmt:permission/role-and-pay-frameworks/approve-framework-revision
+  - mgmt:permission/conditions-of-employment-publication/list-published-conditions
+  - mgmt:permission/conditions-of-employment-publication/propose-condition
+  - mgmt:permission/conditions-of-employment-publication/approve-condition
+  basis: owned_by
+  roles:
+  - mgmt:role/people-and-pay-framework-steward
+- id: mgmt:access/hiring-preparation-support
+  label: Preparing hiring work for the owner to approve
+  description: Drafting procedure revisions, offers, hire decisions and agreements and recording answers, without being able to approve any of them.
+  described: true
+  permissions:
+  - mgmt:permission/hiring-procedures/propose-procedures-revision
+  - mgmt:permission/new-hire-intake/propose-hire-decision
+  - mgmt:permission/new-hire-intake/hand-over-employee
+  - mgmt:permission/offer-of-employment/propose-offer
+  - mgmt:permission/offer-of-employment/record-offer-answer
+  - mgmt:permission/employment-agreements/propose-employment-agreement
+  - mgmt:permission/pre-employment-background-check/hand-over-check-request
+  basis: contributes
+  roles:
+  - mgmt:role/employment-and-separation-officer
+  - mgmt:role/people-and-pay-framework-steward
+- id: mgmt:access/hiring-rules-reading
+  label: Reading the rules a team hires within
+  description: Looking up the published hiring procedures, roles, base pay rates and conditions of employment when opening a vacancy, selecting a member or preparing training and screening.
+  described: true
+  permissions:
+  - mgmt:permission/hiring-procedures/read-hiring-procedures
+  - mgmt:permission/role-and-pay-frameworks/list-published-roles
+  - mgmt:permission/role-and-pay-frameworks/read-published-role
+  - mgmt:permission/conditions-of-employment-publication/list-published-conditions
+  basis: cross-team-caller
+  roles:
+  - pt:role/membership-coordinator
+  - mgmt:role/management-membership-steward
+  - bss:role/people-practice-trainer
+  - bss:role/candidate-screener
+- id: mgmt:access/pay-framework-input
+  label: Feeding and using the pay frameworks
+  description: Bringing the yearly adjustment into a proposed revision of the rates, and reading the published roles and rates for reward and payroll work.
+  described: true
+  permissions:
+  - mgmt:permission/role-and-pay-frameworks/propose-framework-revision
+  - mgmt:permission/role-and-pay-frameworks/list-published-roles
+  - mgmt:permission/role-and-pay-frameworks/read-published-role
+  basis: contributes
+  roles:
+  - mgmt:role/reward-and-retention-specialist
+  - mgmt:role/payroll-and-benefits-administrator
+- id: mgmt:access/pre-employment-checks
+  label: Running the checks a published condition calls for
+  description: Ordering a background check from the screening provider, examining evidence of the right to work, and reporting to intake only whether each published condition is met.
+  described: true
+  permissions:
+  - mgmt:permission/pre-employment-background-check/hand-over-check-request
+  - mgmt:permission/pre-employment-background-check/record-provider-findings
+  - mgmt:permission/pre-employment-background-check/propose-check-outcome
+  - mgmt:permission/pre-employment-background-check/approve-check-outcome
+  - mgmt:permission/employment-eligibility-verification/request-eligibility-verification
+  - mgmt:permission/employment-eligibility-verification/record-verification-outcome
+  - mgmt:permission/conditions-of-employment-publication/list-published-conditions
+  basis: owned_by
+  roles:
+  - mgmt:role/employment-and-separation-officer
+- id: mgmt:access/selected-hire-hand-over
+  label: Handing over the person a team has selected
+  description: Passing the person a team has selected by consensus, and the published role, to the Management Team to be taken on as an employee.
+  described: true
+  permissions:
+  - mgmt:permission/new-hire-intake/record-selected-hire
+  basis: cross-team-caller
+  roles:
+  - pt:role/membership-coordinator
+  - mgmt:role/management-membership-steward

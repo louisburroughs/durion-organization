@@ -1,0 +1,176 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/employment-agreements"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/employment-agreements"
+contract: "mgmt:catalog/contract/employment-agreements"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: human-resources information system with document generation and electronic signature."
+
+operations:
+  - id: "mgmt:operation/employment-agreements/propose-employment-agreement"
+    purpose: "Prepare the employment agreement between the corporation and an approved hire, carrying the published role and base pay."
+    kind: command
+    when_to_use: >-
+      Use it when a hire has been approved at intake against the published conditions of employment.
+    when_not_to_use: >-
+      Do not use it for a hire that is not yet approved or has been declined. It does not prepare
+      a TMLU, which supplements the agreement and stays with the team.
+    inputs:
+      - fact: "The approved hire"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        required: always
+      - fact: "The published role and its base pay rate"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The proposed employment agreement, awaiting approval"
+        to: "mgmt:role/employment-and-separation-officer"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3]
+    errors:
+      - "mgmt.not-ready.hire-not-approved"
+    permission: "mgmt:permission/employment-agreements/propose-employment-agreement"
+    callers:
+      roles:
+        - "mgmt:role/employment-and-separation-officer"
+        - "mgmt:role/people-and-pay-framework-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/employment-and-separation-officer"
+      moment: before_effect
+      what_is_approved: "The agreement, before it goes to the person for the corporation."
+    open: true
+    open_note: "Which terms the agreement carries beyond role and base pay, and its legal form outside the US, are open (contract open question 3)."
+
+  - id: "mgmt:operation/employment-agreements/propose-agreement-update"
+    purpose: "Prepare an update to an employee's agreement when the employee moves to a different published role."
+    kind: command
+    when_to_use: >-
+      Use it when an employee's role, pay or other agreed terms change and the agreement must be
+      kept current.
+    when_not_to_use: >-
+      Do not use it to set pay outside the published rate for the role, to end an employment, or
+      when a team removes a member: the agreement stays in force then.
+    inputs:
+      - fact: "A change to an employee's role, pay or other agreed terms"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: open
+        note: "Open: the source of each change is outside this journey (contract Inputs)."
+      - fact: "The published role and its base pay rate"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The proposed update to the agreement, awaiting approval"
+        to: "mgmt:role/employment-and-separation-officer"
+        personal_data: true
+    preconditions: [2]
+    guarantees: [6]
+    errors: []
+    permission: "mgmt:permission/employment-agreements/propose-agreement-update"
+    callers:
+      roles:
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/employment-and-separation-officer"
+      moment: before_effect
+      what_is_approved: "The updated agreement, before it goes to the employee for the corporation."
+    open: true
+    open_note: "The source of a change is open; the contract defines no error for an update."
+
+  - id: "mgmt:operation/employment-agreements/approve-employment-agreement"
+    purpose: "Approve a prepared agreement or update for the corporation so that it goes to the person."
+    kind: command
+    when_to_use: >-
+      Use it when a person who may sign for the corporation has read the prepared agreement, or
+      the prepared update, and agrees to it.
+    when_not_to_use: >-
+      Never called by an AI agent. It is not the hire approval, and it does not put the agreement
+      in force: that needs the person's acceptance.
+    inputs:
+      - fact: "The proposed employment agreement, or the proposed update"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The agreement, to the person"
+        to: "external party: candidate"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 6]
+    errors:
+      - "mgmt.not-ready.hire-not-approved"
+      - "mgmt.undecided.signing-authority-not-named"
+    permission: "mgmt:permission/employment-agreements/approve-employment-agreement"
+    callers:
+      roles:
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/employment-and-separation-officer"
+      moment: before_effect
+      what_is_approved: "The agreement or update, before it goes to the person for the corporation."
+    open: true
+    open_note: "Who signs for the corporation is open (contract Inputs and open question 4; Governance keeps the list). The approver here is the capability's candidate owner, not a decision. For an update the person is an employee, not a candidate."
+
+  - id: "mgmt:operation/employment-agreements/record-agreement-acceptance"
+    purpose: "Record that the person has signed, and tell intake that an employment agreement is in force."
+    kind: command
+    when_to_use: >-
+      Use it when the person has accepted the approved agreement.
+    when_not_to_use: >-
+      Do not use it before the agreement is approved for the corporation. It passes on only the
+      fact that an agreement is in force; the agreement itself stays where it is held.
+    inputs:
+      - fact: "The person's acceptance"
+        from: "external party: candidate"
+        personal_data: true
+        required: conditional
+        note: "For a new hire."
+    outputs:
+      - fact: "That an employment agreement is in force"
+        to: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.withdrawn.selected-person-withdrew"
+      - "mgmt.undecided.signing-authority-not-named"
+    permission: "mgmt:permission/employment-agreements/record-agreement-acceptance"
+    callers:
+      roles:
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/employment-and-separation-officer"
+      moment: before_effect
+      what_is_approved: "That the person has signed and the agreement is in force."
+    open: true
+    open_note: "The handling when the person does not accept is open (contract error behaviour)."
+
+open_questions:
+  - "No operation raises mgmt.undecided.eligibility-unverified-after-agreement: what happens to a signed agreement when eligibility is then not verified is a recorded gap (contract open question 1), so no operation to undo or suspend an agreement is designed."
+  - "Guarantees 4 and 5 are upheld by the absence of an operation: nothing here ends an agreement when a team removes a member, and nothing here touches a TMLU. Ending employment sits in termination, outside this file."
+  - "The approved hire and the fact that an agreement is in force pass inside Human Resources (one domain, shared model); no cross-domain contract is needed or referenced, and no event is defined."
+  - "No contract is written for the link to the selected person, so no event is defined for the agreement going out or the signature coming in."
+  - "Whether an accepted conditional offer is in law already an agreement is open and depends on the US state or Canadian province (contract open question 2)."

@@ -1,0 +1,188 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/role-and-pay-framework-alignment.
+
+id: "bss:tools/operations/role-and-pay-framework-alignment"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/role-and-pay-framework-alignment"
+contract: "bss:catalog/contract/role-and-pay-framework-alignment"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided."
+
+operations:
+  - id: "bss:operation/role-and-pay-framework-alignment/check-materials-alignment"
+    purpose: "Compare what the people-practice training and materials say about roles and pay with the published frameworks."
+    kind: query
+    when_to_use: >-
+      Use it when a framework is published or changed, when materials are written or revised,
+      or when a team is about to use the materials for a vacancy. It tells whether the wording
+      matches and where it differs.
+    when_not_to_use: >-
+      It changes nothing: to correct a difference, propose a correction. It is not a condition
+      of opening a vacancy and must not be used as a gate on a team's hiring.
+    inputs:
+      - fact: "Published role and pay frameworks"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "People-practice training and materials (what they currently say about roles and pay)"
+        from: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Notice of a framework change"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: open
+        note: "Open: no agreed message exists (contract open question 1)."
+    outputs:
+      - fact: "Whether the materials' role and pay wording matches the current frameworks, and where it differs"
+        to: "bss:role/people-practice-trainer"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 4]
+    errors:
+      - "bss.not-ready.frameworks-not-published"
+    permission: "bss:permission/role-and-pay-framework-alignment/check-materials-alignment"
+    callers:
+      roles:
+        - "bss:role/people-practice-trainer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "bss:operation/role-and-pay-framework-alignment/propose-materials-correction"
+    purpose: "Prepare a correction that brings the materials' role and pay wording into line with the published frameworks."
+    kind: command
+    when_to_use: >-
+      Use it after a check has found a difference whose cause lies in the materials. The
+      correction changes nothing until a person approves it.
+    when_not_to_use: >-
+      Do not use it when the difference looks like a fault in the framework itself: hand that
+      over as a referral. It never states a role or a pay rate the framework does not state.
+    inputs:
+      - fact: "Published role and pay frameworks"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "People-practice training and materials (what they currently say about roles and pay)"
+        from: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "A proposed correction awaiting approval"
+        to: "bss:role/people-practice-trainer"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 3]
+    errors:
+      - "bss.not-ready.frameworks-not-published"
+      - "bss.declined.framework-fault-referred"
+      - "bss.undecided.framework-change-during-open-vacancy"
+    permission: "bss:permission/role-and-pay-framework-alignment/propose-materials-correction"
+    callers:
+      roles:
+        - "bss:role/people-practice-trainer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/people-practice-trainer"
+      moment: before_effect
+      what_is_approved: "The correction to the materials' role and pay wording, before the materials change."
+    open: false
+    open_note: ""
+
+  - id: "bss:operation/role-and-pay-framework-alignment/approve-materials-correction"
+    purpose: "Approve a proposed correction so that the materials carry it."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has read a proposed correction and
+      agrees that it matches the published framework.
+    when_not_to_use: >-
+      An AI agent never calls it. It does not approve a vacancy, a role or a pay rate, which
+      are not Business Support's to approve.
+    inputs:
+      - fact: "A proposed correction awaiting approval"
+        from: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Approved corrections"
+        to: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+      - fact: "Aligned training and materials"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 3]
+    errors:
+      - "bss.not-ready.frameworks-not-published"
+      - "bss.undecided.framework-change-during-open-vacancy"
+    permission: "bss:permission/role-and-pay-framework-alignment/approve-materials-correction"
+    callers:
+      roles:
+        - "bss:role/people-practice-trainer"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/people-practice-trainer"
+      moment: before_effect
+      what_is_approved: "The correction to the materials' role and pay wording, before the materials change."
+    open: false
+    open_note: ""
+
+  - id: "bss:operation/role-and-pay-framework-alignment/hand-over-framework-fault-referral"
+    purpose: "Refer to the Management Team a difference that looks like a fault in the framework itself."
+    kind: command
+    when_to_use: >-
+      Use it when a check shows a difference that the materials cannot be corrected for
+      without saying something the framework does not say.
+    when_not_to_use: >-
+      It never corrects or rewords a framework, and it does not change the materials. Teams go
+      on using the published framework meanwhile.
+    inputs:
+      - fact: "A difference that looks like a fault in the framework itself"
+        from: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Referral of a suspected framework fault"
+        to: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3]
+    errors:
+      - "bss.declined.framework-fault-referred"
+    permission: "bss:permission/role-and-pay-framework-alignment/hand-over-framework-fault-referral"
+    callers:
+      roles:
+        - "bss:role/people-practice-trainer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/people-practice-trainer"
+      moment: before_effect
+      what_is_approved: "That the difference is referred to the Management Team as a suspected framework fault."
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No cross-domain contract carries the role and pay frameworks into Business Support or the referral of a suspected fault back; it is the Management Team's to write, so no event is defined here."
+  - "How People Enablement learns of a framework change is open (contract open question 1); the notice is an open input."
+  - "What happens to a vacancy open when a framework changes is undecided (contract open question 3)."
+  - "Whether the capability is used at stage 3 of the journey at all is open (contract open question 2)."

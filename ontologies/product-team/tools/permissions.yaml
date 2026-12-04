@@ -1,0 +1,158 @@
+# Every permission this team's tool design defines. Assembled by scripts/generate_tools.py from operations/*.yaml and the graphs.
+# Edit only `description`, and set `described: true` to keep it.
+# Draft: nothing here is implemented, and a permission listed here grants nothing.
+id: pt:tools/permissions
+status: draft
+generated_from:
+- operations/*.yaml
+permissions:
+- id: pt:permission/consensus-decision-making/request-team-decision
+  capability: pt:capability/consensus-decision-making
+  kind: command
+  operations:
+  - pt:operation/consensus-decision-making/request-team-decision
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Bring a collective matter to the team for a decision by consensus; people only, and never with a vote or tie-breaker proposed.
+  described: true
+- id: pt:permission/consensus-decision-making/record-consensus-outcome
+  capability: pt:capability/consensus-decision-making
+  kind: command
+  operations:
+  - pt:operation/consensus-decision-making/record-consensus-outcome
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Record that the team reached consensus on a matter, or that it stays undecided; people only, never a vote, a majority or a decision made for the team.
+  described: true
+- id: pt:permission/consensus-decision-making/check-team-decision
+  capability: pt:capability/consensus-decision-making
+  kind: query
+  operations:
+  - pt:operation/consensus-decision-making/check-team-decision
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: See whether a matter is a decision of the team or still undecided, without seeing any member's position.
+  described: true
+- id: pt:permission/member-selection-and-hiring/check-selection-readiness
+  capability: pt:capability/member-selection-and-hiring
+  kind: query
+  operations:
+  - pt:operation/member-selection-and-hiring/check-selection-readiness
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: See whether the team has agreed it needs a new member and whether a vacancy is open, before selection starts.
+  described: true
+- id: pt:permission/member-selection-and-hiring/list-candidates
+  capability: pt:capability/member-selection-and-hiring
+  kind: query
+  operations:
+  - pt:operation/member-selection-and-hiring/list-candidates
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: See the candidates for the team's vacancy with what interviews and any requested screening show; personal data of candidates, with no ranking or recommendation.
+  described: true
+- id: pt:permission/member-selection-and-hiring/record-team-selection
+  capability: pt:capability/member-selection-and-hiring
+  kind: command
+  operations:
+  - pt:operation/member-selection-and-hiring/record-team-selection
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Record the candidate the team selected by consensus, or that nobody was selected; people only.
+  described: true
+- id: pt:permission/member-selection-and-hiring/hand-over-selected-hire
+  capability: pt:capability/member-selection-and-hiring
+  kind: command
+  operations:
+  - pt:operation/member-selection-and-hiring/hand-over-selected-hire
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Pass the team's selected person and the vacancy to the Management Team for employment; personal data leaves the team's records.
+  described: true
+- id: pt:permission/operating-budget-planning/check-hire-budget-fit
+  capability: pt:capability/operating-budget-planning
+  kind: query
+  operations:
+  - pt:operation/operating-budget-planning/check-hire-budget-fit
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: May ask whether the cost of a planned hire fits the team's operating budget; changes nothing.
+  described: true
+- id: pt:permission/operating-budget-planning/record-alternative-decision
+  capability: pt:capability/operating-budget-planning
+  kind: command
+  operations:
+  - pt:operation/operating-budget-planning/record-alternative-decision
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: May prepare the record of which funding, phasing, pricing or cost alternative the team took after a hire did not fit; nothing is recorded until a person approves it.
+  described: true
+- id: pt:permission/operating-budget-planning/propose-revised-budget
+  capability: pt:capability/operating-budget-planning
+  kind: command
+  operations:
+  - pt:operation/operating-budget-planning/propose-revised-budget
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: May draft a change to the team's operating budget for the team to agree; the budget does not change.
+  described: true
+- id: pt:permission/operating-budget-planning/approve-budget-decision
+  capability: pt:capability/operating-budget-planning
+  kind: command
+  operations:
+  - pt:operation/operating-budget-planning/approve-budget-decision
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: May confirm, as a person, that a prepared alternative decision or revised budget is what the team agreed by consensus, so that it goes on record.
+  described: true
+- id: pt:permission/responsibility-allocation/read-allocation
+  capability: pt:capability/responsibility-allocation
+  kind: query
+  operations:
+  - pt:operation/responsibility-allocation/read-allocation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: See which member of the team holds which responsibility, for planning the team's work.
+  described: true
+- id: pt:permission/responsibility-allocation/check-allocation-coverage
+  capability: pt:capability/responsibility-allocation
+  kind: query
+  operations:
+  - pt:operation/responsibility-allocation/check-allocation-coverage
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: See which of the team's responsibilities nobody holds, which are held twice and which are held by one member only.
+  described: true
+- id: pt:permission/responsibility-allocation/record-allocation
+  capability: pt:capability/responsibility-allocation
+  kind: command
+  operations:
+  - pt:operation/responsibility-allocation/record-allocation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Record that a member holds a responsibility that member agreed to take; it cannot assign a responsibility without the member's agreement or change a TMLU.
+  described: true
+- id: pt:permission/responsibility-allocation/hand-over-allocation-finding
+  capability: pt:capability/responsibility-allocation
+  kind: command
+  operations:
+  - pt:operation/responsibility-allocation/hand-over-allocation-finding
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Bring a gap or an overlap to the team's collective decision, or pass a responsibility held by one member only to key dependency tracking; it decides nothing.
+  described: true

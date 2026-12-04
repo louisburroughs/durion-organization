@@ -1,0 +1,182 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/pre-employment-background-check"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/pre-employment-background-check"
+contract: "mgmt:catalog/contract/pre-employment-background-check"
+
+mode: "ai-led-human-approved"
+provider: "third-party"
+
+realization: provider_handover
+realization_note: "An outside screening provider carries out the check; the operations describe the hand-over and the hand-back, not the provider's work."
+
+operations:
+  - id: "mgmt:operation/pre-employment-background-check/hand-over-check-request"
+    purpose: "Hand a background check on a selected person to the outside screening provider, limited to what the published condition covers."
+    kind: command
+    when_to_use: >-
+      Use it when a team has handed over the person it selected and a published condition of
+      employment calls for a background check.
+    when_not_to_use: >-
+      Do not use it during preliminary screening or before a team has selected the person.
+      Do not use it where no published condition calls for a check, or to ask for more than the condition covers.
+    inputs:
+      - fact: "The selected hire"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        required: always
+        note: "As needed for the check. Open: which facts."
+      - fact: "The published condition that calls for the check"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: always
+      - fact: "The person's part in the check"
+        from: "external party: candidate"
+        personal_data: true
+        required: open
+        note: "Open: what the law requires of and for the person (US federal and state first, then Canada)."
+    outputs:
+      - fact: "The check request, as needed for the check"
+        to: "external party: screening provider"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [3]
+    errors:
+      - "mgmt.not-ready.no-published-condition"
+      - "mgmt.undecided.background-check-consent-or-dispute"
+      - "mgmt.provider-unavailable.background-check-not-delivered"
+    permission: "mgmt:permission/pre-employment-background-check/hand-over-check-request"
+    callers:
+      roles:
+        - "mgmt:role/employment-and-separation-officer"
+        - "mgmt:role/people-and-pay-framework-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/employment-and-separation-officer"
+      moment: before_effect
+      what_is_approved: "That personal data about the selected person goes to the screening provider for a check a published condition calls for."
+    open: true
+    open_note: "The person's part in the check is open, as is whether the check comes before or after the offer (contract open question 2); no precondition on the offer is built in."
+
+  - id: "mgmt:operation/pre-employment-background-check/record-provider-findings"
+    purpose: "Record what the screening provider reports back, inside the holding subdomain."
+    kind: command
+    when_to_use: >-
+      Use it when the provider delivers its findings for a check that was handed over.
+    when_not_to_use: >-
+      Do not use it to pass findings to intake, to a team or to anyone outside the holding subdomain.
+      It does not say whether the condition is met.
+    inputs:
+      - fact: "The provider's findings"
+        from: "external party: screening provider"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The provider's findings, held where the check sits"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [5]
+    errors:
+      - "mgmt.provider-unavailable.background-check-not-delivered"
+    permission: "mgmt:permission/pre-employment-background-check/record-provider-findings"
+    callers:
+      roles:
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/employment-and-separation-officer"
+      moment: before_effect
+      what_is_approved: "That the findings recorded are the provider's findings for this check."
+    open: true
+    open_note: "Where results are held, a provider holding results outside Human Resources, and the retention and privacy rules are parked (contract open question 1). The holding subdomain follows the graph's candidate placement."
+
+  - id: "mgmt:operation/pre-employment-background-check/propose-check-outcome"
+    purpose: "Read the findings against the published condition and prepare the answer: met or not met."
+    kind: command
+    when_to_use: >-
+      Use it when the provider's findings are recorded and the answer for intake is to be prepared.
+    when_not_to_use: >-
+      Do not use it to weigh the person or the team's choice. A finding that no published
+      condition covers is left out of the answer.
+    inputs:
+      - fact: "The provider's findings"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+      - fact: "The published condition that calls for the check"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The proposed outcome of the background check, awaiting confirmation"
+        to: "mgmt:role/employment-and-separation-officer"
+        personal_data: true
+    preconditions: [2]
+    guarantees: [3]
+    errors:
+      - "mgmt.undecided.background-check-consent-or-dispute"
+    permission: "mgmt:permission/pre-employment-background-check/propose-check-outcome"
+    callers:
+      roles:
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/employment-and-separation-officer"
+      moment: before_effect
+      what_is_approved: "Whether the published condition is met, before intake is told."
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/pre-employment-background-check/approve-check-outcome"
+    purpose: "Confirm whether the published condition is met and report that answer, and nothing more, to intake."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the confirming role has read the proposed outcome against the
+      published condition.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not approve or decline the hire; the decline is intake's.
+      It never passes the findings on.
+    inputs:
+      - fact: "The proposed outcome of the background check"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The outcome of the background check"
+        to: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "mgmt.undecided.background-check-consent-or-dispute"
+    permission: "mgmt:permission/pre-employment-background-check/approve-check-outcome"
+    callers:
+      roles:
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/employment-and-separation-officer"
+      moment: before_effect
+      what_is_approved: "Whether the published condition is met, before intake is told."
+    open: true
+    open_note: "What the team is told when a hire is declined on this condition is open (contract open question 3)."
+
+open_questions:
+  - "The screening provider is not an external party on the context map and no contract covers the link (contract open question 1), so no event is defined for the hand-over or the hand-back. Its purchase is parked too."
+  - "The outcome passes to intake inside Human Resources (one domain, shared model); no cross-domain contract is needed or referenced."
+  - "Whether the check starts before or after the offer is accepted is to be decided (Management domain map, open question 9). If the proposed order is adopted, hand-over-check-request gains a precondition and the error mgmt.not-ready.offer-not-accepted."
+  - "What happens to the hire when the provider cannot deliver, when the person does not agree, or when the person disputes the result is open; no operation is designed for a dispute."
+  - "What the law requires is evidenced at US federal and Canadian federal level only; the US states where people work are not listed (contract open question 4)."
+  - "mgmt.declined.published-condition-not-met is raised by intake on a not-met outcome, not by an operation here."

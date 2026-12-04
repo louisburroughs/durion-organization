@@ -1,0 +1,207 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/recruiting-partner-engagement-support.
+
+id: "bss:tools/operations/recruiting-partner-engagement-support"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/recruiting-partner-engagement-support"
+contract: "bss:catalog/contract/recruiting-partner-engagement-support"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: manual
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided."
+
+operations:
+  - id: "bss:operation/recruiting-partner-engagement-support/request-engagement-support"
+    purpose: "Ask Business Support for help engaging the recruiting partner the team has chosen."
+    kind: command
+    when_to_use: >-
+      Use it when the team has chosen a recruiting partner and wants help getting terms and a
+      contract in place.
+    when_not_to_use: >-
+      Do not use it before the team has chosen: ask for a partner search first if the team
+      wants one. It places no order; the team is the buyer.
+    inputs:
+      - fact: "Request for help engaging a partner"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: false
+        required: always
+        note: "Proposed in the contract: the sources name the team, not the subdomain."
+      - fact: "The chosen partner"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: false
+        required: always
+        note: "A business, not a person."
+    outputs:
+      - fact: "That the request for engagement help was received"
+        to: "bss:role/recruiting-partner-liaison"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [4]
+    errors:
+      - "bss.not-ready.recruiting-partner-not-chosen"
+    permission: "bss:permission/recruiting-partner-engagement-support/request-engagement-support"
+    callers:
+      roles:
+        - "pt:role/membership-coordinator"
+        - "pt:role/team-purchasing-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "bss:operation/recruiting-partner-engagement-support/hand-over-contract-drafting-request"
+    purpose: "Ask Contract support to draft and negotiate the partner contract."
+    kind: command
+    when_to_use: >-
+      Use it once the team's request is in and the partner's terms are known. Drafting and
+      negotiating the contract sit in Contract support; this operation only asks for that work.
+    when_not_to_use: >-
+      It drafts nothing and negotiates nothing itself.
+    inputs:
+      - fact: "The chosen partner"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The partner's terms"
+        from: "external party: recruiting partner"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Request for a partner contract draft"
+        to: "bss:subdomain/contract-support"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [5]
+    errors: []
+    permission: "bss:permission/recruiting-partner-engagement-support/hand-over-contract-drafting-request"
+    callers:
+      roles:
+        - "bss:role/recruiting-partner-liaison"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What happens when Contract support's third-party expert service cannot deliver the draft is open, with a code for Legal to define (contract error behaviour; open question 5)."
+
+  - id: "bss:operation/recruiting-partner-engagement-support/record-agreed-terms"
+    purpose: "Record that terms have been agreed with the partner and give them to the requesting team."
+    kind: command
+    when_to_use: >-
+      Use it when the team and the partner have agreed terms, with a person present who took
+      part in agreeing them.
+    when_not_to_use: >-
+      It does not agree terms on the team's behalf and does not sign anything.
+    inputs:
+      - fact: "The partner's terms"
+        from: "external party: recruiting partner"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Partner contract draft"
+        from: "bss:subdomain/contract-support"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Agreed terms"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 5]
+    errors: []
+    permission: "bss:permission/recruiting-partner-engagement-support/record-agreed-terms"
+    callers:
+      roles:
+        - "bss:role/recruiting-partner-liaison"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What happens when the partner stops before terms are agreed is open: no source covers it (contract error behaviour; open question 5)."
+
+  - id: "bss:operation/recruiting-partner-engagement-support/record-signed-contract"
+    purpose: "Record that a contract within the delegated signature limits has been signed and is in place with the partner."
+    kind: command
+    when_to_use: >-
+      Use it when the contract is within the delegated signature limits and has been signed
+      under that authority. From then on the partner is the team's vendor.
+    when_not_to_use: >-
+      Do not use it for a contract above the limits, or when it cannot be told which side of
+      the limits the contract falls. It signs nothing itself and places no order.
+    inputs:
+      - fact: "Partner contract draft"
+        from: "bss:subdomain/contract-support"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Delegated signature and outside-buying limits"
+        from: "bss:subdomain/service-catalog-service-levels"
+        personal_data: false
+        required: always
+        note: "Set in Governance (Management Team) and published in Service catalog & service levels; values not yet defined."
+    outputs:
+      - fact: "Signed partner contract"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 4]
+    errors:
+      - "bss.undecided.delegated-limit-values"
+    permission: "bss:permission/recruiting-partner-engagement-support/record-signed-contract"
+    callers:
+      roles:
+        - "bss:role/recruiting-partner-liaison"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The limits have no values (contract open question 2), and the contracting party on Durion's side is open (contract open question 3)."
+
+  - id: "bss:operation/recruiting-partner-engagement-support/hand-over-contract-for-signature"
+    purpose: "Send a contract above the delegated limits towards Management Team signature, by way of Contract support."
+    kind: command
+    when_to_use: >-
+      Use it when the contract is above the delegated signature limits, so the team is helped
+      to get it to the Management Team.
+    when_not_to_use: >-
+      Do not use it for a contract within the limits. It is not a request for approval of the
+      team's hiring.
+    inputs:
+      - fact: "Partner contract draft"
+        from: "bss:subdomain/contract-support"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Delegated signature and outside-buying limits"
+        from: "bss:subdomain/service-catalog-service-levels"
+        personal_data: false
+        required: always
+        note: "Set in Governance (Management Team) and published in Service catalog & service levels; values not yet defined."
+    outputs:
+      - fact: "Contract for Management Team signature"
+        to: "mgmt:subdomain/governance"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [3]
+    errors:
+      - "bss.undecided.delegated-limit-values"
+    permission: "bss:permission/recruiting-partner-engagement-support/hand-over-contract-for-signature"
+    callers:
+      roles:
+        - "bss:role/recruiting-partner-liaison"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The limits have no values, so which contracts go this way cannot be told (contract open question 2)."
+
+open_questions:
+  - "No context-map row links Recruiting partner sourcing to the Product Teams, so no cross-domain contract exists and no event is defined for the request in or the terms and contract out (contract open question 1)."
+  - "No cross-domain contract carries the drafting request to Contract support, the draft back, or a contract above the limits on to Governance; no event is defined for them."
+  - "No error code exists for the partner stopping before terms are agreed, or for Contract support's third-party expert service not delivering the draft (the second is for Legal to define)."
+  - "The values of the outside-buying and delegated-signature limits are not defined (contract open question 2)."
+  - "Who is the contracting party on Durion's side, and whether one partner contract can serve several teams (contract open question 3)."
+  - "What a partner contract must say about candidates' personal data is not written (contract open question 4)."
