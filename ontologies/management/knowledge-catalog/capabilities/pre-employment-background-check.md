@@ -22,7 +22,7 @@ Has a background check carried out on a person a team has selected, where a publ
 
 Proposed: Employment & separation subdomain, Human Resources domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The alternative is Talent acquisition, beside intake; see Open questions. The approval itself stays in Talent acquisition, as the recorded decision says.
 
-It is not part of Business Support's preliminary candidate screening, which is advisory and happens before the team selects ([screening is advisory](../../../business-support/knowledge-catalog/policies/screening-is-advisory.md)). Business Support's own maps leave open whether screening includes a background or reference check; see Open questions.
+It is not part of Business Support's preliminary candidate screening, which is advisory and happens before the team selects ([screening is advisory](../../../business-support/knowledge-catalog/policies/screening-is-advisory.md)). By decision, screening never includes a background check; see Open questions.
 
 ## Roles
 
@@ -79,7 +79,7 @@ Proposed:
 1. Outside evidence is missing: what the law allows and requires for a background check on a person to be employed (what may be checked, the person's part in it, what must happen before a hire is declined on a result), in the US (federal, and the states where people work, which are not listed) and then in Canada. Nothing here states it.
 2. A background check is not yet a published condition: the decision gives it as an example only. What a check covers, and for which roles, belongs to the condition and is not defined here.
 3. Whether an insurer requires a check, and for which roles: insurers connect to Enterprise risk; needs agreement from `mgmt-risk-compliance`.
-4. Whether any background or reference check is part of Business Support's preliminary screening is not decided in Business Support's maps; if it is, two capabilities in two teams would check the same person. Needs agreement from `bss-people-enablement`.
+4. *Decided (4 December 2026):* a background check sits only here, after selection; Business Support's preliminary screening never includes it (Business Support and Management domain maps, Decisions from review). Whether screening includes a reference check is still open.
 5. Where the capability sits: Employment & separation (proposed) or Talent acquisition (beside intake).
 6. Order. *Decided (4 December 2026):* the checks and the approval come before the employment agreement (stage 2 of `mgmt:journey/new-hire-employment`; the agreement is stage 3). Whether the check comes before or after the offer is still open.
 7. The screening provider: who buys it (Procurement buys for the corporation), the vendor security and privacy requirements it must meet, and the new external-party link in the context map. Needs agreement from `mgmt-shared-operations` and `bss-data-management-security`.

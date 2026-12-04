@@ -33,3 +33,8 @@ Feature: Preliminary candidate screening
     When the team runs its own hiring
     Then no screening is carried out for that role
     And the team does not need a screening result to make its hiring decision
+
+  Scenario: Screening does not include a background check
+    Given a team has asked for preliminary screening of its candidates
+    When the candidates are screened
+    Then no background check is carried out as part of the screening

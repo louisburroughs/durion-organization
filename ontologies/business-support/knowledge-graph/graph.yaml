@@ -4087,7 +4087,7 @@ nodes:
           gap: "Where job adverts are published and who runs them is not placed in any domain map."
         - name: "Preliminary filtering of candidates"
           roles: ["bss:role/candidate-screener", "bss:role/recruiting-partner-liaison"]
-          gap: "Whether any background or reference check is part of preliminary screening is not decided; if it is, US FCRA and state rules apply."
+          gap: "Whether any reference check is part of preliminary screening is not decided. A background check is not: it sits in the Management Team's Human Resources domain, after selection."
         - name: "Handover of the screened shortlist with reasons"
           roles: ["bss:role/candidate-screener", "pt:role/membership-coordinator"]
         - name: "Hiring decision by the team"

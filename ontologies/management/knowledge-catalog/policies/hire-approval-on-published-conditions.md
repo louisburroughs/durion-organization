@@ -38,7 +38,7 @@ The context-map design rules say interfaces to Product Teams are never routine a
 ## Open questions
 
 - The list of conditions, and where each comes from (an insurer, Risk & Compliance, or a law, with the jurisdiction named: US federal and state first, then Canada).
-- No capability yet covers carrying out the checks (employment eligibility, background check); see open question 3 in [new-hire intake](../capabilities/new-hire-intake.md).
+- The checks are candidate capabilities only ([employment eligibility verification](../capabilities/employment-eligibility-verification.md), [pre-employment background check](../capabilities/pre-employment-background-check.md)).
 - Whether the conditions are known to the team before it selects (published with the hiring procedures) or only tested at intake. The context-map link carries them out to the teams with the procedures.
 - What happens to the vacancy and the team's selection when a hire is declined.
 - Which role gives the approval is a candidate only (the graph's accountable role for intake).

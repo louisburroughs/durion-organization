@@ -39,7 +39,7 @@ The result of the filtering has been handed back to the requesting team. What th
 
 - No request from the team: no screening. Screening is a service a team asks for, not a step every hire passes through.
 - The result does not bind the team. Business Support does not select a candidate or reject one on the team's behalf.
-- Not decided, so not specified: a challenge to a screening result; a change of framework or law while a screening is under way; whether any background or reference check is part of preliminary screening (all recorded as gaps in the Business Support journeys).
+- Not decided, so not specified: a challenge to a screening result; a change of framework or law while a screening is under way; whether any reference check is part of preliminary screening (all recorded as gaps in the Business Support journeys).
 
 ## Rules it depends on
 
@@ -67,7 +67,7 @@ The result of the filtering has been handed back to the requesting team. What th
 
 1. Is human review of each screening result required by law, and where? The graph raises it; no source is in the RAG. It depends on US federal law and on the states where candidates and the role are located, which are not listed; Canada to be checked after.
 2. What criteria candidates are filtered against, and whether criteria are checked against equal-employment rules before screening starts, is not decided (gap in `bss:journey/candidate-screening-request`; the criteria sit in the candidate capability `bss:capability/screening-criteria-definition`).
-3. Is any background or reference check part of preliminary screening? Not decided.
+3. *Decided (4 December 2026):* a background check is never part of preliminary screening; it sits in the Management Team's Human Resources domain, after the team has selected ([pre-employment background check](../../../management/knowledge-catalog/capabilities/pre-employment-background-check.md)). Whether a reference check is part of screening is not decided.
 4. Privacy & data protection supplies "privacy requirements for candidate data" (graph). Those requirements are not written; they belong to the Data Management & Security domain (`bss-data-management-security`).
 5. `pt:journey/member-hiring` stage 4 uses this capability but not the candidate capabilities it relies on (`screening-criteria-definition`, `application-intake`, `screened-shortlist-handover`, `applicant-record-keeping`). Either the stage should use them or this capability's description should be read as covering them.
 6. Where job adverts are published, and where that sits, is not placed in any domain map.
