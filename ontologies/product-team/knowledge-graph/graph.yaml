@@ -1444,6 +1444,7 @@ nodes:
       mode_secondary: [ai-autonomous]
       provider: in-house
       mode_reason: "AI can deliver product and process learning on demand, but joining a team and earning its trust takes members' time."
+    sources: ["pt:catalog/capability/new-member-onboarding", "pt:catalog/contract/new-member-onboarding"]
   - id: pt:capability/member-departure-handling
     type: Capability
     label: "Member departure handling"
@@ -5529,6 +5530,64 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["pt:catalog/contract/responsibility-allocation"]
+  - id: pt:policy/team-keeps-its-own-tmlu-records
+    type: Rule
+    label: "The team keeps its own TMLU records"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["pt:catalog/policy/team-keeps-its-own-tmlu-records"]
+  - id: pt:specification/new-member-onboarding
+    type: Document
+    label: "New member onboarding (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/new-member-onboarding"]
+  - id: pt:contract/new-member-onboarding
+    type: Document
+    label: "New member onboarding: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/new-member-onboarding"]
+  - id: pt:term/new-member
+    type: Concept
+    label: "New member"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/successor-member
+    type: Concept
+    label: "Successor member"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/first-commitments
+    type: Concept
+    label: "First commitments"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/tmlu-team-member-letter-of-understanding
+    type: Concept
+    label: "TMLU (Team Member Letter of Understanding)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/hand-back-of-an-employee
+    type: Concept
+    label: "Hand-back (of an employee)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
 
 edges:
   - from: pt:domain/product-development
@@ -18067,3 +18126,48 @@ edges:
     type: governed_by
     props:
       basis: "Rules enforced in pt:catalog/contract/operating-budget-planning"
+  - from: pt:subdomain/responsibilities-tmlus
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: pt:capability/tmlu-record-keeping
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: pt:capability/new-member-onboarding
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: pt:capability/new-member-onboarding
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: pt:capability/new-member-onboarding
+    to: mgmt:policy/hire-approval-on-published-conditions
+    type: governed_by
+  - from: pt:capability/new-member-onboarding
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: pt:capability/new-member-onboarding
+    to: bss:policy/people-practice-materials-follow-management-frameworks
+    type: governed_by
+  - from: pt:capability/new-member-onboarding
+    to: pt:specification/new-member-onboarding
+    type: documented_by
+  - from: pt:capability/new-member-onboarding
+    to: pt:contract/new-member-onboarding
+    type: documented_by
+  - from: pt:capability/new-member-onboarding
+    to: mgmt:capability/new-hire-intake
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (new-hire-employment, stage 9); mgmt:catalog/contract/new-hire-intake, guarantee 6"
+      note: "Onboarding of a hired person starts only because intake handed the employee back to the team."
+  - from: pt:capability/new-member-onboarding
+    to: pt:capability/tmlu-negotiation
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (new-member-integration, stages 2 and 4); context map row 'new members'"
+      note: "The new member is passed on to negotiate first commitments. Outside mgmt:journey/new-hire-employment; tmlu-negotiation has no catalog entry yet."
+  - from: pt:capability/new-member-onboarding
+    to: pt:capability/responsibility-allocation
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (new-member-integration, stages 2 and 4); pt:catalog/contract/responsibility-allocation, Inputs"
+      note: "The new member becomes one of the members available to hold the team's responsibilities. Outside mgmt:journey/new-hire-employment."

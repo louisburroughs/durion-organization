@@ -1418,6 +1418,7 @@ nodes:
       mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "Standard access follows policy rules by role; requests outside the rules or for privileged access need a role's approval."
+    sources: ["bss:catalog/capability/access-provisioning", "bss:catalog/contract/access-provisioning"]
   - id: bss:capability/access-review
     type: Capability
     label: "Access review"
@@ -1516,6 +1517,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Procedure steps and budget checks can be rule-driven, but a member deals with the candidate and with Management's hiring side."
+    sources: ["bss:catalog/capability/hiring-under-corporate-procedures", "bss:catalog/contract/hiring-under-corporate-procedures"]
   - id: bss:capability/staffing-needs-identification
     type: Capability
     label: "Staffing needs identification"
@@ -1536,6 +1538,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "AI can supply materials and answer questions, but joining a team's ways of working depends on contact with its members."
+    sources: ["bss:catalog/capability/new-member-onboarding", "bss:catalog/contract/new-member-onboarding"]
   - id: bss:capability/vacancy-definition
     type: Capability
     label: "Vacancy definition"
@@ -5483,6 +5486,158 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["bss:catalog/contract/role-and-pay-framework-alignment"]
+  - id: bss:policy/access-follows-access-policy
+    type: Rule
+    label: "Access follows access policy"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["bss:catalog/policy/access-follows-access-policy"]
+  - id: bss:policy/emergency-access-not-held-in-identity-access-management
+    type: Rule
+    label: "Emergency access is not held in Identity & access management"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["bss:catalog/policy/emergency-access-not-held-in-identity-access-management"]
+  - id: bss:specification/access-provisioning
+    type: Document
+    label: "Access provisioning (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/access-provisioning"]
+  - id: bss:specification/hiring-under-corporate-procedures
+    type: Document
+    label: "Hiring under corporate procedures (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/hiring-under-corporate-procedures"]
+  - id: bss:specification/new-member-onboarding
+    type: Document
+    label: "New member onboarding (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/new-member-onboarding"]
+  - id: bss:contract/access-provisioning
+    type: Document
+    label: "Access provisioning: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/access-provisioning"]
+  - id: bss:contract/hiring-under-corporate-procedures
+    type: Document
+    label: "Hiring under corporate procedures: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/hiring-under-corporate-procedures"]
+  - id: bss:contract/new-member-onboarding
+    type: Document
+    label: "New member onboarding: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/new-member-onboarding"]
+  - id: bss:term/access-policy
+    type: Concept
+    label: "Access policy"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/access-request
+    type: Concept
+    label: "Access request"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/privileged-access
+    type: Concept
+    label: "Privileged access"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/emergency-break-glass-access
+    type: Concept
+    label: "Emergency (break-glass) access"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/identity
+    type: Concept
+    label: "Identity"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/new-employee
+    type: Concept
+    label: "New employee"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/new-member
+    type: Concept
+    label: "New member"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/onboarding-of-a-new-member
+    type: Concept
+    label: "Onboarding (of a new member)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/first-tmlu
+    type: Concept
+    label: "First TMLU"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/team-member-letter-of-understanding-tmlu
+    type: Concept
+    label: "Team Member Letter of Understanding (TMLU)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/budget-confirmation-for-a-hire
+    type: Concept
+    label: "Budget confirmation (for a hire)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/placement-in-the-team
+    type: Concept
+    label: "Placement in the team"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/security-and-access-policies
+    type: Concept
+    label: "Security and access policies"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
 
 edges:
   - from: bss:domain/service-management
@@ -16622,3 +16777,108 @@ edges:
   - from: bss:subdomain/pricing-budgeting-expense-advisory
     to: bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
     type: documented_by
+  - from: bss:subdomain/identity-access-management
+    to: bss:policy/access-follows-access-policy
+    type: governed_by
+  - from: bss:subdomain/security-policy-risk
+    to: bss:policy/access-follows-access-policy
+    type: governed_by
+  - from: bss:capability/access-provisioning
+    to: bss:policy/access-follows-access-policy
+    type: governed_by
+  - from: bss:subdomain/identity-access-management
+    to: bss:policy/emergency-access-not-held-in-identity-access-management
+    type: governed_by
+  - from: bss:capability/access-provisioning
+    to: bss:policy/emergency-access-not-held-in-identity-access-management
+    type: governed_by
+  - from: bss:capability/access-provisioning
+    to: bss:specification/access-provisioning
+    type: documented_by
+  - from: bss:capability/hiring-under-corporate-procedures
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: bss:capability/hiring-under-corporate-procedures
+    to: mgmt:policy/hire-approval-on-published-conditions
+    type: governed_by
+  - from: bss:capability/hiring-under-corporate-procedures
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: bss:capability/hiring-under-corporate-procedures
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: bss:capability/hiring-under-corporate-procedures
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: bss:capability/hiring-under-corporate-procedures
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: bss:capability/hiring-under-corporate-procedures
+    to: bss:specification/hiring-under-corporate-procedures
+    type: documented_by
+  - from: bss:capability/new-member-onboarding
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: bss:capability/new-member-onboarding
+    to: mgmt:policy/hire-approval-on-published-conditions
+    type: governed_by
+  - from: bss:capability/new-member-onboarding
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: bss:capability/new-member-onboarding
+    to: bss:policy/people-practice-materials-follow-management-frameworks
+    type: governed_by
+  - from: bss:capability/new-member-onboarding
+    to: bss:specification/new-member-onboarding
+    type: documented_by
+  - from: bss:capability/access-provisioning
+    to: bss:contract/access-provisioning
+    type: documented_by
+  - from: bss:capability/hiring-under-corporate-procedures
+    to: bss:contract/hiring-under-corporate-procedures
+    type: documented_by
+  - from: bss:capability/new-member-onboarding
+    to: bss:contract/new-member-onboarding
+    type: documented_by
+  - from: bss:capability/access-provisioning
+    to: mgmt:capability/joiner-and-leaver-setup
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Employing a person a team has selected, stage 8; Management graph edge joiner-and-leaver-setup relates_to bss:subdomain/identity-access-management ('the access policy for granting and removing access')"
+      note: "Both are used at stage 8, 'Provision of devices and accounts'. No source says one starts or waits for the other; which of them creates a joiner's accounts is open."
+  - from: bss:capability/access-provisioning
+    to: mgmt:capability/device-provisioning-and-lifecycle
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, stage 8"
+      note: "Both are used at stage 8; no source orders them."
+  - from: bss:capability/access-provisioning
+    to: pt:capability/new-member-onboarding
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, stages 8 and 9"
+      note: "Stage 8 comes before stage 9, 'Handover to the team for onboarding'. Order only."
+  - from: bss:capability/access-provisioning
+    to: bss:capability/new-member-onboarding
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, stages 8 and 9"
+      note: "Stage 8 before stage 9, for a Business Support Team hire. Order only."
+  - from: bss:capability/access-provisioning
+    to: mgmt:capability/new-member-onboarding
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, stages 8 and 9"
+      note: "Stage 8 before stage 9, for a Management Team hire. Order only."
+  - from: bss:capability/access-provisioning
+    to: tech:capability/new-hire-onboarding
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, stages 8 and 9"
+      note: "Stage 8 before stage 9, for a Technical Team hire. Order only."
+  - from: bss:capability/hiring-under-corporate-procedures
+    to: bss:capability/new-member-onboarding
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, 'Hiring a Business Support Team member' leads to 'Onboarding a new Business Support Team member'"
+      note: "The person is placed in the team before the team onboards; mere order, since onboarding is also used for a member arriving by transfer."

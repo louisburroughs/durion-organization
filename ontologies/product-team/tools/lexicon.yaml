@@ -44,6 +44,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/first-commitments
+  terms:
+    en:
+    - First commitments
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/hand-back-of-an-employee
+  terms:
+    en:
+    - Hand-back (of an employee)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/membership-need
   terms:
     en:
@@ -54,6 +72,15 @@ entries:
   documents: []
   related:
   - pt:journey/member-hiring
+- key: pt:term/new-member
+  terms:
+    en:
+    - New member
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/operating-budget
   terms:
     en:
@@ -118,10 +145,28 @@ entries:
   - bss:contract/people-practice-training-materials-to-membership-hiring-training
   - mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
   related: []
+- key: pt:term/successor-member
+  terms:
+    en:
+    - Successor member
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/team-removal
   terms:
     en:
     - Team removal
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/tmlu-team-member-letter-of-understanding
+  terms:
+    en:
+    - TMLU (Team Member Letter of Understanding)
   capabilities: []
   rules: []
   operations: []

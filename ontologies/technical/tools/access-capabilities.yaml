@@ -1,0 +1,41 @@
+# Job-shaped bundles of permissions, each described as work a role does. Assembled by scripts/generate_tools.py from operations/*.yaml and the graphs.
+# A bundle marked `described: true` is kept as written; the others are drafts.
+# Draft: nothing here is implemented, and a permission listed here grants nothing.
+id: tech:tools/access-capabilities
+status: draft
+access_capabilities:
+- id: tech:access/hire-budget-confirmation
+  label: Confirming the budget for a hire
+  description: See what a planned hire needs and confirm that the team's operating budget covers it. No access to facts about a person.
+  described: true
+  permissions:
+  - tech:permission/hiring-within-corporate-procedures/check-hire-readiness
+  - tech:permission/hiring-within-corporate-procedures/record-budget-confirmation
+  basis: contributes
+  roles:
+  - tech:role/team-budget-steward
+- id: tech:access/hire-coordination
+  label: Coordinating a Technical Team hire
+  description: 'Carry a hire the Technical Team has selected through the team''s side of the corporate procedures: check what it lacks, prepare and approve the hand-over, and hand the selected hire to the Management Team.'
+  described: true
+  permissions:
+  - tech:permission/hiring-within-corporate-procedures/check-hire-readiness
+  - tech:permission/hiring-within-corporate-procedures/record-budget-confirmation
+  - tech:permission/hiring-within-corporate-procedures/propose-hire-hand-over
+  - tech:permission/hiring-within-corporate-procedures/approve-hire-hand-over
+  - tech:permission/hiring-within-corporate-procedures/hand-over-selected-hire
+  basis: owned_by
+  roles:
+  - tech:role/membership-coordinator
+- id: tech:access/new-hire-onboarding-guide
+  label: Onboard a person placed in the Technical Team
+  description: Receive a person handed to the team, check that the lab environment is ready, record the welcome and pass the person on to capability assessment.
+  described: true
+  permissions:
+  - tech:permission/new-hire-onboarding/record-handover-received
+  - tech:permission/new-hire-onboarding/check-readiness
+  - tech:permission/new-hire-onboarding/record-welcome
+  - tech:permission/new-hire-onboarding/hand-over-to-assessment
+  basis: owned_by
+  roles:
+  - tech:role/onboarding-guide

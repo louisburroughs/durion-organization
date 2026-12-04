@@ -1,0 +1,98 @@
+# Every permission this team's tool design defines. Assembled by scripts/generate_tools.py from operations/*.yaml and the graphs.
+# Edit only `description`, and set `described: true` to keep it.
+# Draft: nothing here is implemented, and a permission listed here grants nothing.
+id: tech:tools/permissions
+status: draft
+generated_from:
+- operations/*.yaml
+permissions:
+- id: tech:permission/hiring-within-corporate-procedures/check-hire-readiness
+  capability: tech:capability/hiring-within-corporate-procedures
+  kind: query
+  operations:
+  - tech:operation/hiring-within-corporate-procedures/check-hire-readiness
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: See what a Technical Team hire still lacks before it can be handed over (staffing need, confirmed budget, the team's selection, published role). Shows no facts about a person.
+  described: true
+- id: tech:permission/hiring-within-corporate-procedures/record-budget-confirmation
+  capability: tech:capability/hiring-within-corporate-procedures
+  kind: command
+  operations:
+  - tech:operation/hiring-within-corporate-procedures/record-budget-confirmation
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Record that the budget for a planned Technical Team hire is confirmed against the team's operating budget.
+  described: true
+- id: tech:permission/hiring-within-corporate-procedures/propose-hire-hand-over
+  capability: tech:capability/hiring-within-corporate-procedures
+  kind: command
+  operations:
+  - tech:operation/hiring-within-corporate-procedures/propose-hire-hand-over
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Prepare the hand-over of the person the Technical Team has selected, for the Membership coordinator to approve. Touches the selected person's identity; hands nothing over.
+  described: true
+- id: tech:permission/hiring-within-corporate-procedures/approve-hire-hand-over
+  capability: tech:capability/hiring-within-corporate-procedures
+  kind: command
+  operations:
+  - tech:operation/hiring-within-corporate-procedures/approve-hire-hand-over
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Approve, as a person, that a prepared hand-over reflects the team's selection, the published role and the confirmed budget. Never the choice of person. Touches the selected person's identity.
+  described: true
+- id: tech:permission/hiring-within-corporate-procedures/hand-over-selected-hire
+  capability: tech:capability/hiring-within-corporate-procedures
+  kind: command
+  operations:
+  - tech:operation/hiring-within-corporate-procedures/hand-over-selected-hire
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: Pass the selected person's identity and published role to the Management Team's new-hire intake for employment. Sends personal data to Human Resources.
+  described: true
+- id: tech:permission/new-hire-onboarding/record-handover-received
+  capability: tech:capability/new-hire-onboarding
+  kind: command
+  operations:
+  - tech:operation/new-hire-onboarding/record-handover-received
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder record that a person placed in the Technical Team has been handed to the team for onboarding; it touches personal data and changes nothing about the person's employment.
+  described: true
+- id: tech:permission/new-hire-onboarding/check-readiness
+  capability: tech:capability/new-hire-onboarding
+  kind: query
+  operations:
+  - tech:operation/new-hire-onboarding/check-readiness
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder see whether a lab environment, devices and accounts are ready for a person about to be onboarded.
+  described: true
+- id: tech:permission/new-hire-onboarding/record-welcome
+  capability: tech:capability/new-hire-onboarding
+  kind: command
+  operations:
+  - tech:operation/new-hire-onboarding/record-welcome
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder record that a person has been welcomed and has started work in the Technical Team's non-production lab environment.
+  described: true
+- id: tech:permission/new-hire-onboarding/hand-over-to-assessment
+  capability: tech:capability/new-hire-onboarding
+  kind: command
+  operations:
+  - tech:operation/new-hire-onboarding/hand-over-to-assessment
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder pass an onboarded person on to capability assessment and tell the Talent pathway steward that onboarding has ended.
+  described: true

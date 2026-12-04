@@ -76,6 +76,46 @@ permissions:
   ai_agent: with_person
   description: Pass the team's selected person and the vacancy to the Management Team for employment; personal data leaves the team's records.
   described: true
+- id: pt:permission/new-member-onboarding/record-member-arrival
+  capability: pt:capability/new-member-onboarding
+  kind: command
+  operations:
+  - pt:operation/new-member-onboarding/record-member-arrival
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder record that the person the team selected has been handed back as an employee and has joined the team. Touches personal data (who the new member is).
+  described: true
+- id: pt:permission/new-member-onboarding/read-onboarding-progress
+  capability: pt:capability/new-member-onboarding
+  kind: query
+  operations:
+  - pt:operation/new-member-onboarding/read-onboarding-progress
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder see whether a new member has been received, introduced and passed on to negotiate first commitments. Touches personal data; never shows a commitment or any part of a TMLU.
+  described: true
+- id: pt:permission/new-member-onboarding/record-member-introduction
+  capability: pt:capability/new-member-onboarding
+  kind: command
+  operations:
+  - pt:operation/new-member-onboarding/record-member-introduction
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder record that a new member has been introduced to the team, its product and its ways of working. Touches personal data; never records a commitment.
+  described: true
+- id: pt:permission/new-member-onboarding/hand-over-new-member
+  capability: pt:capability/new-member-onboarding
+  kind: command
+  operations:
+  - pt:operation/new-member-onboarding/hand-over-new-member
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder pass a new member on to Responsibilities & TMLUs so that their first TMLU negotiation is scheduled. Carries only the fact that the member has joined; touches personal data.
+  described: true
 - id: pt:permission/operating-budget-planning/check-hire-budget-fit
   capability: pt:capability/operating-budget-planning
   kind: query

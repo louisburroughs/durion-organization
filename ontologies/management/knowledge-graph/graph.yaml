@@ -368,6 +368,7 @@ nodes:
       mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "Pay calculation and posting to the books are rule-based; a role holder approves each pay run before money moves."
+    sources: ["mgmt:catalog/capability/payroll-processing", "mgmt:catalog/contract/payroll-processing"]
   - id: mgmt:capability/benefits-administration
     type: Capability
     label: "Benefits administration"
@@ -379,6 +380,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "Enrolment and plan changes follow rules; a person handles claim problems and exceptions with the providers."
+    sources: ["mgmt:catalog/capability/benefits-administration", "mgmt:catalog/contract/benefits-administration"]
   - id: mgmt:capability/bonus-payout
     type: Capability
     label: "Bonus payout"
@@ -399,6 +401,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Withholding, remitting and annual statements follow published rules and run in the payroll system; a role owns the rules."
+    sources: ["mgmt:catalog/capability/payroll-tax-withholding", "mgmt:catalog/contract/payroll-tax-withholding"]
   - id: mgmt:capability/employee-hr-enquiries
     type: Capability
     label: "Employee HR enquiries"
@@ -526,6 +529,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Keeping the employment record, including work location, is a system-of-record function under rules a role owns."
+    sources: ["mgmt:catalog/capability/employee-record-keeping", "mgmt:catalog/contract/employee-record-keeping"]
   - id: mgmt:capability/collective-separation-measures
     type: Capability
     label: "Collective separation measures"
@@ -1824,6 +1828,7 @@ nodes:
       mode_secondary: [ai-autonomous]
       provider: in-house
       mode_reason: "Device enrolment, configuration, refresh and recovery follow set rules in device-management tooling; AI can handle the routine exceptions."
+    sources: ["mgmt:catalog/capability/device-provisioning-and-lifecycle", "mgmt:catalog/contract/device-provisioning-and-lifecycle"]
   - id: mgmt:capability/company-software-administration
     type: Capability
     label: "Company software administration"
@@ -1857,6 +1862,7 @@ nodes:
       mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "Joining and leaving trigger a fixed checklist of devices and accounts that code can run; a role holder confirms a leaver's access is closed."
+    sources: ["mgmt:catalog/capability/joiner-and-leaver-setup", "mgmt:catalog/contract/joiner-and-leaver-setup"]
   - id: mgmt:capability/break-glass-access-custody
     type: Capability
     label: "Break-glass access custody"
@@ -2062,6 +2068,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Procedure and budget checks are programmable, but a member carries the offer and the conversation with the candidate."
+    sources: ["mgmt:catalog/capability/team-hiring-within-procedures", "mgmt:catalog/contract/team-hiring-within-procedures"]
   - id: mgmt:capability/membership-needs-assessment
     type: Capability
     label: "Membership needs assessment"
@@ -2082,6 +2089,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "AI can supply records, context and answers, but joining a consensus team means building working relationships with its members."
+    sources: ["mgmt:catalog/capability/new-member-onboarding", "mgmt:catalog/contract/new-member-onboarding"]
   - id: mgmt:capability/member-resignation-intake
     type: Capability
     label: "Member resignation intake"
@@ -6541,6 +6549,267 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["mgmt:catalog/contract/offer-of-employment"]
+  - id: mgmt:policy/workplace-technology-within-security-and-access-policies
+    type: Rule
+    label: "Workplace technology stays within Business Support's security and access policies"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/workplace-technology-within-security-and-access-policies"]
+  - id: mgmt:specification/benefits-administration
+    type: Document
+    label: "Benefits administration (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/benefits-administration"]
+  - id: mgmt:specification/device-provisioning-and-lifecycle
+    type: Document
+    label: "Device provisioning and lifecycle (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/device-provisioning-and-lifecycle"]
+  - id: mgmt:specification/employee-record-keeping
+    type: Document
+    label: "Employee record keeping (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/employee-record-keeping"]
+  - id: mgmt:specification/joiner-and-leaver-setup
+    type: Document
+    label: "Joiner and leaver setup (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/joiner-and-leaver-setup"]
+  - id: mgmt:specification/new-member-onboarding
+    type: Document
+    label: "New member onboarding (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/new-member-onboarding"]
+  - id: mgmt:specification/payroll-processing
+    type: Document
+    label: "Payroll processing (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/payroll-processing"]
+  - id: mgmt:specification/payroll-tax-withholding
+    type: Document
+    label: "Payroll tax withholding (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/payroll-tax-withholding"]
+  - id: mgmt:specification/team-hiring-within-procedures
+    type: Document
+    label: "Team hiring within procedures (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/team-hiring-within-procedures"]
+  - id: mgmt:contract/benefits-administration
+    type: Document
+    label: "Benefits administration: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/benefits-administration"]
+  - id: mgmt:contract/device-provisioning-and-lifecycle
+    type: Document
+    label: "Device provisioning and lifecycle: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/device-provisioning-and-lifecycle"]
+  - id: mgmt:contract/employee-record-keeping
+    type: Document
+    label: "Employee record keeping: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/employee-record-keeping"]
+  - id: mgmt:contract/joiner-and-leaver-setup
+    type: Document
+    label: "Joiner and leaver setup: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/joiner-and-leaver-setup"]
+  - id: mgmt:contract/new-member-onboarding
+    type: Document
+    label: "New member onboarding: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/new-member-onboarding"]
+  - id: mgmt:contract/payroll-processing
+    type: Document
+    label: "Payroll processing: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/payroll-processing"]
+  - id: mgmt:contract/payroll-tax-withholding
+    type: Document
+    label: "Payroll tax withholding: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/payroll-tax-withholding"]
+  - id: mgmt:contract/team-hiring-within-procedures
+    type: Document
+    label: "Team hiring within procedures: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/team-hiring-within-procedures"]
+  - id: mgmt:term/employment-record
+    type: Concept
+    label: "Employment record"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/work-location
+    type: Concept
+    label: "Work location"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/on-payroll
+    type: Concept
+    label: "On payroll"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/pay-and-reward-decision
+    type: Concept
+    label: "Pay and reward decision"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/tax-withholding-set-up
+    type: Concept
+    label: "Tax withholding set-up"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/payroll-tax-and-employment-rules
+    type: Concept
+    label: "Payroll tax and employment rules"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/benefit-plans-on-offer
+    type: Concept
+    label: "Benefit plans on offer"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/benefits-enrolment
+    type: Concept
+    label: "Benefits enrolment"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/hr-payroll-system
+    type: Concept
+    label: "HR/payroll system"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/joiner-signal
+    type: Concept
+    label: "Joiner signal"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/joiner-setup
+    type: Concept
+    label: "Joiner setup"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/new-employee
+    type: Concept
+    label: "New employee"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/workplace-device
+    type: Concept
+    label: "Workplace device"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/company-software
+    type: Concept
+    label: "Company software"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/budget-confirmation-of-a-hire
+    type: Concept
+    label: "Budget confirmation (of a hire)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/new-member-onboarding
+    type: Concept
+    label: "New member onboarding"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/consensus-management-team
+    type: Concept
+    label: "Consensus (Management Team)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/placement-in-the-technical-team
+    type: Concept
+    label: "Placement in the Technical Team"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/developing-employee
+    type: Concept
+    label: "Developing employee"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -21245,3 +21514,239 @@ edges:
     type: governed_by
     props:
       basis: "Rules enforced in mgmt:catalog/contract/employment-agreements"
+  - from: mgmt:subdomain/workplace-technology-support
+    to: mgmt:policy/workplace-technology-within-security-and-access-policies
+    type: governed_by
+  - from: mgmt:capability/device-provisioning-and-lifecycle
+    to: mgmt:policy/workplace-technology-within-security-and-access-policies
+    type: governed_by
+  - from: mgmt:capability/joiner-and-leaver-setup
+    to: mgmt:policy/workplace-technology-within-security-and-access-policies
+    type: governed_by
+  - from: mgmt:capability/benefits-administration
+    to: mgmt:specification/benefits-administration
+    type: documented_by
+  - from: mgmt:capability/device-provisioning-and-lifecycle
+    to: mgmt:specification/device-provisioning-and-lifecycle
+    type: documented_by
+  - from: mgmt:capability/employee-record-keeping
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/employee-record-keeping
+    to: mgmt:specification/employee-record-keeping
+    type: documented_by
+  - from: mgmt:capability/joiner-and-leaver-setup
+    to: mgmt:specification/joiner-and-leaver-setup
+    type: documented_by
+  - from: mgmt:capability/new-member-onboarding
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/new-member-onboarding
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/new-member-onboarding
+    to: mgmt:specification/new-member-onboarding
+    type: documented_by
+  - from: mgmt:capability/payroll-processing
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/payroll-processing
+    to: mgmt:specification/payroll-processing
+    type: documented_by
+  - from: mgmt:capability/payroll-tax-withholding
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/payroll-tax-withholding
+    to: mgmt:specification/payroll-tax-withholding
+    type: documented_by
+  - from: mgmt:capability/team-hiring-within-procedures
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: mgmt:capability/team-hiring-within-procedures
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/team-hiring-within-procedures
+    to: mgmt:policy/hire-approval-on-published-conditions
+    type: governed_by
+  - from: mgmt:capability/team-hiring-within-procedures
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/team-hiring-within-procedures
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/team-hiring-within-procedures
+    to: mgmt:specification/team-hiring-within-procedures
+    type: documented_by
+  - from: mgmt:capability/benefits-administration
+    to: mgmt:contract/benefits-administration
+    type: documented_by
+  - from: mgmt:capability/device-provisioning-and-lifecycle
+    to: mgmt:contract/device-provisioning-and-lifecycle
+    type: documented_by
+  - from: mgmt:capability/employee-record-keeping
+    to: mgmt:contract/employee-record-keeping
+    type: documented_by
+  - from: mgmt:capability/joiner-and-leaver-setup
+    to: mgmt:contract/joiner-and-leaver-setup
+    type: documented_by
+  - from: mgmt:capability/new-member-onboarding
+    to: mgmt:contract/new-member-onboarding
+    type: documented_by
+  - from: mgmt:capability/payroll-processing
+    to: mgmt:contract/payroll-processing
+    type: documented_by
+  - from: mgmt:capability/payroll-tax-withholding
+    to: mgmt:contract/payroll-tax-withholding
+    type: documented_by
+  - from: mgmt:capability/team-hiring-within-procedures
+    to: mgmt:contract/team-hiring-within-procedures
+    type: documented_by
+  - from: mgmt:term/placement-in-the-technical-team
+    to: mgmt:capability/technical-team-placement
+    type: relates_to
+    props:
+      role: "named in the glossary entry"
+  - from: mgmt:capability/new-hire-intake
+    to: bss:capability/hiring-under-corporate-procedures
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, new-hire-employment stage 1; mgmt:catalog/contract/new-hire-intake precondition 1"
+      note: "For a Business Support hire, intake's precondition 1 (a team passes on the person it has selected) holds only through this hand-over."
+  - from: mgmt:capability/new-hire-intake
+    to: bss:capability/new-member-onboarding
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, new-hire-employment stage 9 'Handover to the team for onboarding'; mgmt:catalog/contract/new-hire-intake guarantee 6"
+      note: "The hand-back of the employee to the team starts the team's onboarding."
+  - from: mgmt:capability/joiner-and-leaver-setup
+    to: bss:capability/new-member-onboarding
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, new-hire-employment stages 8 and 9; ontologies/business-support/domain-models/journey-map.md, onboarding journey stages 1 and 2"
+      note: "Devices and accounts (stage 8) come before the handover for onboarding (stage 9); no source makes it a condition."
+  - from: mgmt:capability/employee-record-keeping
+    to: mgmt:capability/new-hire-intake
+    type: requires
+    props:
+      basis: "graph edge employee-record-keeping to Talent acquisition ('opening of the record at new-hire intake'); contracts/employee-record-keeping.md precondition 1"
+      note: "The record is opened for a hire approved at intake."
+  - from: mgmt:capability/employment-agreements
+    to: mgmt:capability/employee-record-keeping
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (new-hire-employment)"
+      note: "Stage 4 and stage 6 of the journey; no source says the record needs the agreement."
+  - from: mgmt:capability/employment-eligibility-verification
+    to: mgmt:capability/employee-record-keeping
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (new-hire-employment)"
+      note: "Stage 5 and stage 6 of the journey; no source says the record needs the verification."
+  - from: mgmt:capability/payroll-processing
+    to: mgmt:capability/employee-record-keeping
+    type: requires
+    props:
+      basis: "graph edge employee-record-keeping to Payroll & benefits ('use of the record ... to pay, tax and enrol people'); contracts/payroll-processing.md precondition 1"
+      note: "The payroll set-up uses the record, including where the person works."
+  - from: mgmt:capability/payroll-processing
+    to: mgmt:capability/role-and-pay-frameworks
+    type: requires
+    props:
+      basis: "mgmt:catalog/policy/published-roles-and-base-pay; contracts/payroll-processing.md precondition 2"
+      note: "The base pay set up is the published rate for the published role."
+  - from: mgmt:capability/payroll-tax-withholding
+    to: mgmt:capability/employee-record-keeping
+    type: requires
+    props:
+      basis: "same graph edge; contracts/payroll-tax-withholding.md precondition 1"
+      note: "Withholding is set up for the place the record says the person works."
+  - from: mgmt:capability/benefits-administration
+    to: mgmt:capability/employee-record-keeping
+    type: requires
+    props:
+      basis: "same graph edge; contracts/benefits-administration.md precondition 1"
+      note: "The enrolment uses the record, including where the person works."
+  - from: mgmt:capability/payroll-processing
+    to: mgmt:capability/payroll-tax-withholding
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (new-hire-employment, stage 7)"
+      note: "Both in stage 7; no source orders them."
+  - from: mgmt:capability/payroll-processing
+    to: mgmt:capability/benefits-administration
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (new-hire-employment, stage 7)"
+      note: "Both in stage 7. Another journey (benefits-enrolment-and-claims) puts the deduction adjustment after the enrolment; left as an open question."
+  - from: mgmt:capability/payroll-tax-withholding
+    to: mgmt:capability/benefits-administration
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (new-hire-employment, stage 7)"
+      note: "Both in stage 7; no source orders them."
+  - from: mgmt:capability/new-hire-intake
+    to: mgmt:capability/joiner-and-leaver-setup
+    type: triggers
+    props:
+      basis: "Management graph (joiner-and-leaver-setup relates_to talent-acquisition, 'signal of new hires to equip'); Management journey map, Equipping a new joiner, trigger and stage 1"
+      note: "Talent acquisition gives the signal of new hires to equip, which starts the joiner setup."
+  - from: mgmt:capability/joiner-and-leaver-setup
+    to: mgmt:capability/device-provisioning-and-lifecycle
+    type: triggers
+    props:
+      basis: "Management graph (mode_reason: 'a fixed checklist of devices and accounts'); mgmt:journey/new-hire-employment stage 8. Note: Equipping a new joiner lists the device at stage 2 and the joiner setup at stage 3."
+      note: "The joiner setup asks for the device and waits for its outcome; reported as triggers, not a two-way requires (same pattern as intake and the background check)."
+  - from: mgmt:capability/employee-record-keeping
+    to: mgmt:capability/joiner-and-leaver-setup
+    type: precedes
+    props:
+      basis: "Management journey map, Employing a person a team has selected, stages 6 and 8"
+      note: "Mere order of the journey: the record is opened at stage 6, devices and accounts are provided at stage 8."
+  - from: mgmt:capability/team-hiring-within-procedures
+    to: mgmt:capability/role-and-pay-frameworks
+    type: requires
+    props:
+      basis: "mgmt:catalog/policy/published-roles-and-base-pay; contracts/team-hiring-within-procedures.md"
+      note: "The hand-over names a published role (precondition 2)."
+  - from: mgmt:capability/new-hire-intake
+    to: mgmt:capability/team-hiring-within-procedures
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, new-hire-employment stage 1"
+      note: "For a Management Team hire, intake's precondition 1 (a team passes on the person it has selected) holds only through this hand-over."
+  - from: mgmt:capability/new-member-onboarding
+    to: mgmt:capability/new-hire-intake
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, new-hire-employment stage 9; mgmt:catalog/contract/new-hire-intake guarantee 6"
+      note: "Onboarding starts only for a person intake has handed to the team as an employee."
+  - from: mgmt:capability/joiner-and-leaver-setup
+    to: mgmt:capability/new-member-onboarding
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, new-hire-employment stages 8 and 9"
+      note: "Stage 8 before stage 9; whether onboarding waits for the set-up is open, so not a requires."
+  - from: mgmt:capability/joiner-and-leaver-setup
+    to: pt:capability/new-member-onboarding
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (stages 8 and 9); ontologies/product-team/domain-models/journey-map.md (new-member-integration, stages 1 and 2)"
+      note: "Devices and accounts are provided at stage 8, before the hand-over for onboarding at stage 9; order only, no source makes it a condition."
+  - from: mgmt:capability/joiner-and-leaver-setup
+    to: tech:capability/new-hire-onboarding
+    type: precedes
+    props:
+      basis: "Management journey map, new-hire-employment stages 8 and 9; Technical journey map, new-hire-onboarding-and-assessment stages 2 and 3"
+      note: "Order only: devices and accounts are stage 8, hand-over for onboarding stage 9."
+  - from: mgmt:capability/device-provisioning-and-lifecycle
+    to: tech:capability/new-hire-onboarding
+    type: precedes
+    props:
+      basis: "Management journey map, new-hire-employment stages 8 and 9; Technical journey map stages 2 and 3"
+      note: "Order only: stage 8 before stage 9."
+  - from: mgmt:capability/new-hire-intake
+    to: tech:capability/hiring-within-corporate-procedures
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, mgmt:journey/new-hire-employment stage 1; mgmt:catalog/contract/new-hire-intake precondition 1"
+      note: "For a Technical Team hire, intake starts only when the team passes on the person it has selected. The other teams' hiring capabilities are alternative sources of the same precondition, so an unconditional requires may overstate it."

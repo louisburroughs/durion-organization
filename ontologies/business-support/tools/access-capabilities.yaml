@@ -4,6 +4,25 @@
 id: bss:tools/access-capabilities
 status: draft
 access_capabilities:
+- id: bss:access/access-exception-decision
+  label: Deciding access outside the policy's rules
+  description: Approve or decline a request that is outside the access policy's rules or is for privileged access. Kept apart from granting so that the decision is always a person's act and can be held separately from the grant.
+  described: true
+  permissions:
+  - bss:permission/access-provisioning/approve-access-exception
+  - bss:permission/access-provisioning/decline-access-request
+  basis: owned_by
+  roles:
+  - bss:role/access-administrator
+- id: bss:access/access-policy-check
+  label: Checking a request against the access policy
+  description: 'As the role that keeps the access policy: see what the policy sets for a role, without seeing any person or request.'
+  described: true
+  permissions:
+  - bss:permission/access-provisioning/check-standard-access
+  basis: contributes
+  roles:
+  - bss:role/security-risk-architect
 - id: bss:access/budget-advice-giving
   label: Giving budget planning advice
   description: Prepares a review of a team's draft operating budget against its product results, checks the assumptions and gives the result to the team as advice.
@@ -26,6 +45,48 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/candidate-screener
+- id: bss:access/carry-own-team-hire-through
+  label: Carry the Business Support Team's own hire through
+  description: Check that the team's selected hire is ready, hand the person over to the Management Team for employment, and record how the hire ended.
+  described: true
+  permissions:
+  - bss:permission/hiring-under-corporate-procedures/check-hire-readiness
+  - bss:permission/hiring-under-corporate-procedures/hand-over-selected-hire
+  - bss:permission/hiring-under-corporate-procedures/record-hire-outcome
+  basis: owned_by
+  roles:
+  - bss:role/bss-membership-coordinator
+- id: bss:access/confirm-own-team-hire-budget
+  label: Confirm the team budget for a hire
+  description: See what a planned hire of the Business Support Team still needs and record that the team budget for it is confirmed.
+  described: true
+  permissions:
+  - bss:permission/hiring-under-corporate-procedures/check-hire-readiness
+  - bss:permission/hiring-under-corporate-procedures/record-budget-confirmation
+  basis: contributes
+  roles:
+  - bss:role/bss-budget-steward
+- id: bss:access/new-employee-access-granting
+  label: Granting a new employee's access
+  description: Check what the access policy sets for a role, take in the request for a new employee and grant the access the policy sets or a person has approved.
+  described: true
+  permissions:
+  - bss:permission/access-provisioning/check-standard-access
+  - bss:permission/access-provisioning/request-access
+  - bss:permission/access-provisioning/issue-access
+  basis: owned_by
+  roles:
+  - bss:role/access-administrator
+- id: bss:access/new-employee-access-requesting
+  label: Asking for a new employee's access while equipping the person
+  description: 'As the role equipping a new employee with devices and software: check what the access policy sets for the role and ask for the person''s access. Proposed only: who may ask is not decided.'
+  described: true
+  permissions:
+  - bss:permission/access-provisioning/check-standard-access
+  - bss:permission/access-provisioning/request-access
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/workplace-technology-administrator
 - id: bss:access/non-hire-record-keeping-and-disposal
   label: Keep and dispose of non-hire records
   description: Record the end of a hiring, see whether the records of candidates not hired are due for disposal, and dispose of them with evidence once the retention period has passed and no legal hold applies.
@@ -46,6 +107,17 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/records-manager
+- id: bss:access/onboard-own-team-member
+  label: Onboard a new Business Support Team member
+  description: Confirm a new member has been handed to the team, record the introduction to the team's ways of working, and pass the member on for first responsibilities and the first TMLU.
+  described: true
+  permissions:
+  - bss:permission/new-member-onboarding/check-new-member-arrival
+  - bss:permission/new-member-onboarding/record-ways-of-working-introduction
+  - bss:permission/new-member-onboarding/hand-over-new-member-for-first-tmlu
+  basis: owned_by
+  roles:
+  - bss:role/bss-membership-coordinator
 - id: bss:access/people-practice-materials-approval
   label: Approve releases and corrections of people-practice materials
   description: Read and approve each release of the materials and each correction to their role and pay wording. Kept apart from preparation so that approval is always a person's act.
@@ -86,6 +158,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/recruiting-partner-liaison
+- id: bss:access/take-up-new-member-first-tmlu
+  label: Take up a new member's first TMLU
+  description: Pass a new member on, or pick the member up, for the negotiation and recording of the first TMLU in the team's own records.
+  described: true
+  permissions:
+  - bss:permission/new-member-onboarding/hand-over-new-member-for-first-tmlu
+  basis: contributes
+  roles:
+  - bss:role/bss-tmlu-record-keeper
 - id: bss:access/team-purchase-of-partner-service
   label: Ask for engagement help as the team's buyer
   description: 'As the role that places the team''s order for the partner''s service: ask for help engaging the chosen partner.'
