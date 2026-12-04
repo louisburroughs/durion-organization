@@ -1,0 +1,83 @@
+---
+id: mgmt:catalog/capability/joiner-and-leaver-setup
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/joiner-and-leaver-setup]
+sources:
+  - ontologies/management/domain-models/domain-map.md (Shared Operations; Decisions from review, who runs workplace technology and buys for the corporation)
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md (Employing a person a team has selected, stage 8; Equipping a new joiner)
+  - ontologies/business-support/domain-models/domain-map.md (Identity & access management)
+  - ontologies/business-support/domain-models/journey-map.md (Granting, changing and removing a person's access, stages 1 and 2)
+  - ontologies/management/knowledge-graph/graph.yaml
+  - mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
+---
+
+# Joiner and leaver setup
+
+Equipping new people with devices and software when they join, and recovering devices and closing accounts when they leave.
+
+**Scope of this draft.** Written for the journey *Employing a person a team has selected* (`mgmt:journey/new-hire-employment`), so it covers only the **joiner side: a new employee being set up**. The leaver side (recovering devices and closing accounts) belongs to other journeys and is not described here.
+
+## Where it sits
+
+Workplace technology & support subdomain, Shared Operations domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The device itself is issued in [Device provisioning and lifecycle](device-provisioning-and-lifecycle.md), in the same subdomain. Granting access sits in Business Support, in Identity & access management (`bss:capability/access-provisioning`); see Open questions for where the line falls.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Workplace technology administrator (`mgmt:role/workplace-technology-administrator`).
+- Contributing: Workplace support agent (`mgmt:role/workplace-support-agent`; help to new people with first setup of their devices and software).
+- In this journey's stage 8, Business Support's Access administrator (`bss:role/access-administrator`) works beside them on access.
+
+## How it is done
+
+Candidate. Mode: deterministic, with an AI-led and human-approved secondary mode. Provider: in-house. Reason given in the graph: joining and leaving trigger a fixed checklist of devices and accounts that code can run; a role holder confirms a leaver's access is closed. The confirmation named there concerns a leaver and is outside this draft.
+
+## Starts when
+
+Talent acquisition signals that a selected person has been taken on (trigger of *Equipping a new joiner*; graph: Talent acquisition is the "signal of new hires to equip"). In this journey it is stage 8, after the employee record is opened (stage 6) and payroll, tax withholding and benefits are set up (stage 7).
+
+## Ends when
+
+The new employee has a working device, accounts with the access their role needs, and the company software (outcome of *Equipping a new joiner*). In this journey the person is then handed to the team for onboarding (stage 9); the journey's outcome is that the person is "equipped, and handed to the team on the first day".
+
+## Exceptions
+
+None of these is settled by a recorded decision; each is an open question.
+
+- The signal comes too late for the new employee to be equipped by the first day, or the device or the access is not ready by then.
+- The hire does not go ahead after the setup has started (the selected person withdraws, or employment eligibility is not verified before or at the start of work).
+- The access asked for is not granted.
+
+## Rules it depends on
+
+- [Workplace technology stays within Business Support's security and access policies](../policies/workplace-technology-within-security-and-access-policies.md) (Management Team, draft).
+- "Personal data stays inside this domain" (Management domain map, Human Resources). Recorded, with no catalog entry; the joiner signal carries facts about a person out of Human Resources. See Open questions.
+
+## Used by
+
+- `mgmt:journey/new-hire-employment`, stage 8, "Provision of devices and accounts".
+- Also, per the graphs, and not covered by this draft: `mgmt:journey/workplace-joiner-equipping` (stage 3), `mgmt:journey/mgmt-member-hiring` (stage 7), `bss:journey/person-access-lifecycle` (stages 1 and 5), Business Support's onboarding of its own new member (stage 1), and on the leaver side `mgmt:journey/workplace-leaver-recovery`, `mgmt:journey/voluntary-separation`, `mgmt:journey/death-in-service`, `mgmt:journey/employee-transfer-between-teams`, `mgmt:journey/mgmt-member-departure-handover` and `mgmt:journey/signing-authority-change`.
+
+## Specification
+
+[`../specifications/joiner-and-leaver-setup.feature`](../specifications/joiner-and-leaver-setup.feature)
+
+## Contract
+
+[`../contracts/joiner-and-leaver-setup.md`](../contracts/joiner-and-leaver-setup.md) (draft)
+
+## Open questions
+
+1. **When the joiner signal is given, and what it carries.** The trigger is "a selected person has been taken on", but when a person counts as taken on is not recorded ([New-hire intake](new-hire-intake.md), open question 7). This journey puts the setup at stage 8, after the agreement, the eligibility verification and the record; eligibility is verified "before or at the start of work", and the person is to be equipped "on the first day". Whether the setup may start earlier (on the hire approval or the signed agreement) is not decided. Which facts the signal carries (the person's identity, the published role, the team, the first day) is not stated either.
+2. No context-map row carries the joiner signal from Talent acquisition (Human Resources) to Workplace technology & support (Shared Operations), although the graph relates them. Between domains only agreed messages cross.
+3. **Where granting a new employee's access sits.** The Business Support domain map places "granting, reviewing and revoking access across Durion" in Identity & access management, and the journeys use `bss:capability/access-provisioning` beside this capability. The Management context map says "staff access to any company system sits in Workplace technology & support", and the domain map gives that subdomain "staff accounts and access to the billing provider's console" and the accounts of the HR/payroll and finance platforms. Which accounts the joiner setup creates itself and which access it asks Business Support to grant is not settled. Reported as a cross-team conflict.
+4. No context-map row carries an access request from Workplace technology & support to Identity & access management; the Business Support context map lists "access requests" for Product Teams and the Technical Team only.
+5. "The access their role needs": whether "role" means the published role or the responsibilities the person holds in the team is not stated. The Business Support journey says "the access their responsibilities need" and records as a gap who in a manager-less team asks for or confirms a member's access.
+6. Who is told that the new employee is equipped (Talent acquisition for the hand-over at stage 9, the team's own onboarding, or both), and whether the hand-over waits for it.
+7. What happens when the new employee is not equipped by the first day, and what happens to the device and the accounts when the hire does not go ahead.
+8. Setting up company software is a stage of its own in *Equipping a new joiner* (`mgmt:capability/company-software-administration`) but that capability is not listed in stage 8 of this journey.
+9. The leaver side of this capability has no specification or contract yet.
