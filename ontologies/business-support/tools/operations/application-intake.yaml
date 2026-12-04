@@ -12,8 +12,8 @@ contract: "bss:catalog/contract/application-intake"
 mode: "deterministic"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: applicant tracking (application intake, including submissions from a recruiting partner)."
 
 operations:
   - id: "bss:operation/application-intake/record-application"
