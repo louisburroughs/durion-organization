@@ -1,7 +1,7 @@
 # id: mgmt:catalog/specification/employment-eligibility-verification
 # status: draft
 # steward: TBD
-# capability: mgmt:capability/employment-eligibility-verification (proposed; not yet in the graph)
+# capability: mgmt:capability/employment-eligibility-verification
 # sources: ontologies/management/domain-models/domain-map.md (Decisions from review, "Does new-hire
 #          intake approve the hire a team has selected?"),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/new-hire-employment, stage 3)

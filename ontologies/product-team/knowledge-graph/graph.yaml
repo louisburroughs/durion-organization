@@ -17709,3 +17709,18 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: pt:journey/member-hiring
+    to: mgmt:capability/conditions-of-employment-publication
+    type: uses
+    props:
+      stage: 3
+  - from: pt:journey/member-hiring
+    to: mgmt:capability/employment-eligibility-verification
+    type: uses
+    props:
+      stage: 6
+  - from: pt:journey/member-hiring
+    to: mgmt:capability/pre-employment-background-check
+    type: uses
+    props:
+      stage: 6

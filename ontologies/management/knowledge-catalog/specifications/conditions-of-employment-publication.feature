@@ -1,7 +1,7 @@
 # id: mgmt:catalog/specification/conditions-of-employment-publication
 # status: draft
 # steward: TBD
-# capability: mgmt:capability/conditions-of-employment-publication (proposed; not yet in the graph)
+# capability: mgmt:capability/conditions-of-employment-publication
 # sources: ontologies/management/domain-models/domain-map.md (Decisions from review, "Does new-hire
 #          intake approve the hire a team has selected?"),
 #          ontologies/management/domain-models/context-map.md (Product Teams and Talent acquisition)

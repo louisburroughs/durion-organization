@@ -13,7 +13,7 @@ sources:
 
 # Employment eligibility verification
 
-**Proposal.** This capability is proposed by the Human Resources domain agent to close a gap; it is not in the graph or the domain map yet, and the graph node named above does not exist until the proposal is adopted.
+**Proposal.** This capability is proposed by the Human Resources domain agent to close a gap; it is in the graph as a candidate (`basis: proposal`) and is not agreed.
 
 Verifies that a person a team has selected may lawfully be employed in the jurisdiction where the person will work, where a published condition of employment calls for it, and reports whether the condition is met. It does not approve or decline the hire: that sits in [new-hire intake](new-hire-intake.md).
 

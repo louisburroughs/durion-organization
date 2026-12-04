@@ -159,6 +159,37 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Intake steps are mostly programmable; a person approves each hire, and identity or eligibility checks may be required by law (jurisdiction to check)."
+  - id: mgmt:capability/conditions-of-employment-publication
+    type: Capability
+    label: "Conditions of employment publication"
+    description: "Keeps the specific conditions of employment a hire must meet, each with its source, and publishes them to the teams with the hiring procedures."
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can draft each condition from its source and keep the published list current; a role holder approves every condition because a hire can be declined on it."
+  - id: mgmt:capability/employment-eligibility-verification
+    type: Capability
+    label: "Employment eligibility verification"
+    description: "Verifies that a person a team has selected may lawfully be employed in the jurisdiction where the person will work, where a published condition calls for it, and reports whether the condition is met."
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-assisted
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "The steps and the record can be programmed, but whether a person must examine the evidence is set by law that is not yet in the RAG (US federal and state first, then Canada), so a role holder does the verification until that is known."
+  - id: mgmt:capability/pre-employment-background-check
+    type: Capability
+    label: "Pre-employment background check"
+    description: "Has a background check carried out on a person a team has selected, where a published condition calls for one, and reports whether the condition is met."
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-led-human-approved
+      provider: third-party
+      mode_reason: "An outside screening provider carries out the check; Durion's part is to order it, read the result against the published condition and have a role holder confirm whether the condition is met."
   - id: mgmt:capability/technical-team-placement
     type: Capability
     label: "Technical Team placement"
@@ -3263,7 +3294,7 @@ nodes:
           gap: "Who signs for the corporation is not decided; the signing-authority list sits with Governance."
         - name: "Verification of employment eligibility"
           roles: ["mgmt:role/employment-and-separation-officer"]
-          gap: "No capability covers employment eligibility verification (in the US, Form I-9) or background checks; it would fit in New-hire intake or Employment agreements."
+          gap: "The conditions of employment are not yet defined, and the law behind each check is not in the RAG (US federal and the states involved first, then Canada)."
         - name: "Opening of the employee record, including work location"
           roles: ["mgmt:role/employment-and-separation-officer", "mgmt:role/payroll-and-benefits-administrator"]
         - name: "Set-up on payroll, tax withholding and benefits"
@@ -20296,3 +20327,136 @@ edges:
     type: uses
     props:
       stage: 6
+  - from: mgmt:capability/conditions-of-employment-publication
+    to: mgmt:subdomain/talent-acquisition
+    type: part_of
+  - from: mgmt:capability/conditions-of-employment-publication
+    to: mgmt:subdomain/compliance
+    type: relates_to
+    props:
+      role: "source of the employment rules a condition rests on"
+  - from: mgmt:capability/conditions-of-employment-publication
+    to: mgmt:subdomain/enterprise-risk
+    type: relates_to
+    props:
+      role: "source of insurers' and risk requirements"
+  - from: mgmt:capability/conditions-of-employment-publication
+    to: mgmt:subdomain/employment-separation
+    type: relates_to
+    props:
+      role: "destination of the conditions the checks test"
+  - from: mgmt:capability/conditions-of-employment-publication
+    to: pt:subdomain/membership-hiring
+    type: relates_to
+    props:
+      role: "destination of the published conditions"
+  - from: mgmt:capability/conditions-of-employment-publication
+    to: mgmt:role/people-and-pay-framework-steward
+    type: owned_by
+  - from: mgmt:role/compliance-officer
+    to: mgmt:capability/conditions-of-employment-publication
+    type: relates_to
+    props:
+      role: "Conditions a law requires, with jurisdiction and source"
+  - from: mgmt:role/enterprise-risk-officer
+    to: mgmt:capability/conditions-of-employment-publication
+    type: relates_to
+    props:
+      role: "Conditions an insurer or the risk position requires"
+  - from: bss:role/privacy-officer
+    to: mgmt:capability/conditions-of-employment-publication
+    type: relates_to
+    props:
+      role: "Privacy requirements for what a condition asks of a person"
+  - from: mgmt:capability/employment-eligibility-verification
+    to: mgmt:subdomain/employment-separation
+    type: part_of
+  - from: mgmt:capability/employment-eligibility-verification
+    to: mgmt:subdomain/talent-acquisition
+    type: relates_to
+    props:
+      role: "destination of the result, for approval at intake"
+  - from: mgmt:capability/employment-eligibility-verification
+    to: mgmt:subdomain/compliance
+    type: relates_to
+    props:
+      role: "source of the obligation and its required control"
+  - from: mgmt:capability/employment-eligibility-verification
+    to: bss:subdomain/records-management-retention
+    type: relates_to
+    props:
+      role: "source of the retention rule for the verification record"
+  - from: mgmt:capability/employment-eligibility-verification
+    to: mgmt:role/employment-and-separation-officer
+    type: owned_by
+  - from: mgmt:role/people-and-pay-framework-steward
+    to: mgmt:capability/employment-eligibility-verification
+    type: relates_to
+    props:
+      role: "Receives the result for the approval at intake"
+  - from: mgmt:role/compliance-officer
+    to: mgmt:capability/employment-eligibility-verification
+    type: relates_to
+    props:
+      role: "The obligation, its jurisdiction and its reporting"
+  - from: mgmt:capability/pre-employment-background-check
+    to: mgmt:subdomain/employment-separation
+    type: part_of
+  - from: mgmt:capability/pre-employment-background-check
+    to: mgmt:subdomain/talent-acquisition
+    type: relates_to
+    props:
+      role: "destination of the result, for approval at intake"
+  - from: mgmt:capability/pre-employment-background-check
+    to: mgmt:subdomain/procurement
+    type: relates_to
+    props:
+      role: "source of the screening provider"
+  - from: mgmt:capability/pre-employment-background-check
+    to: bss:subdomain/privacy-data-protection
+    type: relates_to
+    props:
+      role: "source of the privacy requirements for the check"
+  - from: mgmt:capability/pre-employment-background-check
+    to: bss:subdomain/records-management-retention
+    type: relates_to
+    props:
+      role: "source of the retention rule for the check result"
+  - from: mgmt:capability/pre-employment-background-check
+    to: mgmt:role/employment-and-separation-officer
+    type: owned_by
+  - from: mgmt:role/people-and-pay-framework-steward
+    to: mgmt:capability/pre-employment-background-check
+    type: relates_to
+    props:
+      role: "Receives the result for the approval at intake"
+  - from: mgmt:role/corporate-buyer
+    to: mgmt:capability/pre-employment-background-check
+    type: relates_to
+    props:
+      role: "Buys the screening provider for the corporation"
+  - from: bss:role/privacy-officer
+    to: mgmt:capability/pre-employment-background-check
+    type: relates_to
+    props:
+      role: "Privacy requirements for the provider and the result"
+  - from: mgmt:journey/new-hire-employment
+    to: mgmt:capability/conditions-of-employment-publication
+    type: uses
+    props:
+      stage: 3
+  - from: mgmt:journey/new-hire-employment
+    to: mgmt:capability/employment-eligibility-verification
+    type: uses
+    props:
+      stage: 3
+  - from: mgmt:journey/new-hire-employment
+    to: mgmt:capability/pre-employment-background-check
+    type: uses
+    props:
+      stage: 3
+  - from: mgmt:journey/new-hire-employment
+    to: mgmt:capability/new-hire-intake
+    type: uses
+    props:
+      stage: 3

@@ -13,7 +13,7 @@ sources:
 
 # Conditions of employment publication
 
-**Proposal.** This capability is proposed by the Human Resources domain agent to close a gap; it is not in the graph or the domain map yet, and the graph node named above does not exist until the proposal is adopted.
+**Proposal.** This capability is proposed by the Human Resources domain agent to close a gap; it is in the graph as a candidate (`basis: proposal`) and is not agreed.
 
 Keeps the specific conditions of employment a hire must meet, each with its source, and publishes them to the teams with the hiring procedures. It does not decide a hire: the approval against the conditions sits in [new-hire intake](new-hire-intake.md).
 
