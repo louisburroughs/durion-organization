@@ -14,7 +14,7 @@ How the Management Team's subdomains depend on each other, how each pair of doma
 
 Arrows point from the subdomain that provides something (upstream) to the one that relies on it (downstream). A two-headed arrow is a two-way partnership.
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Management Team subdomain connections: 51 links between the 28 subdomains across six domains" width="100%"></a>
+<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Management Team subdomain connections: 52 links between the 28 subdomains across six domains" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -31,6 +31,7 @@ Click the diagram to open it full size.
 | Product portfolio management | Existing investor relations | Portfolio progress | Investors follow product results |
 | Existing investor relations | Strategy | Investor feedback | Investor expectations inform strategy |
 | Governance | Existing investor relations | Disclosure policy | Controls what may be said to investors |
+| Existing investor relations | Governance | The investors' board nominations | Board membership changes sit in Governance, which keeps the register of directors |
 | Product portfolio management | Talent acquisition | Team capacity needs | Hiring follows the product teams' plans |
 | Talent acquisition | Talent retention | New-hire handover | A hire becomes an employee to keep |
 | Organizational well-being | Talent retention (both ways) | Engagement signals | Well-being and retention inform each other |
