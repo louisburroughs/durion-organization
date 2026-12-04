@@ -1,0 +1,70 @@
+---
+id: bss:catalog/capability/recruiting-partner-engagement-support
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [bss:capability/recruiting-partner-engagement-support]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, mgmt:rag/organizational-operating-model]
+---
+
+# Recruiting partner engagement support
+
+Helps a team engage a chosen recruiting partner, including getting terms and a contract in place. The team is the buyer.
+
+## Where it sits
+
+Recruiting partner sourcing, in the People Enablement domain of the Business Support Team. (A subdomain says where the responsibility lives; it does not act.)
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: `bss:role/recruiting-partner-liaison`.
+- Contributing: none recorded on the capability. In `bss:journey/recruiting-partner-engagement` the contract stage also lists `bss:role/contract-counsel`, `bss:role/delegated-contract-signatory` and `pt:role/team-purchasing-coordinator`.
+
+## How it is done
+
+Candidate, from the graph: **AI-assisted**, **in-house**. "Agreeing terms with a partner is negotiation and relationship work for a person; AI prepares drafts and comparisons, and Legal supports the contract."
+
+## Starts when
+
+A team has chosen a recruiting partner and asks for help engaging it.
+
+## Ends when
+
+Terms are agreed and a signed contract with the partner is in place. From then on the partner is the team's vendor: the team places its own orders and manages its own vendors, and the Management Team's Payables pays (domain map, Procurement Advisory).
+
+## Exceptions
+
+- The contract is within delegated limits: it is signed under that authority (domain map, Contract support).
+- The contract is above delegated limits: it goes to the Management Team for signature (domain map, Contract support; Scope decisions, "Contract signature").
+- Drafting and negotiating the partner contract sits in Contract support, in the Legal domain, whose legal-advice capabilities are provided by a third-party expert service (domain map, Decisions from review). This capability asks for that work; it does not do it.
+
+## Rules it depends on
+
+No rule entry of People Enablement's own. This capability depends on rules that belong elsewhere and are not yet written as catalog entries (see Open questions):
+
+- Contract signature: delegated authority within limits; above the limits, Management Team signature (domain map, Scope decisions): Legal domain and the Management Team.
+- The Product Team buys; Business Support advises; Payables pays (domain map, Decisions from review, "Who buys, and who advises?"): Procurement Advisory domain and the Management Team.
+- The Management Team sets the limits for outside buying and delegated signature; Business Support publishes them in the service catalog (domain map, Decisions from review).
+
+## Used by
+
+- `pt:journey/member-hiring`, stage 4, "Sourcing and preliminary screening of candidates"
+- `bss:journey/recruiting-partner-engagement`, stage 5
+- `bss:journey/new-team-hiring-readiness`, stage 4
+- `bss:journey/recruiting-partner-sourcing-advice`, stage 4
+- `bss:journey/member-hiring`, stage 4
+- `tech:journey/member-hiring`, stage 4
+
+## Specification
+
+[`../specifications/recruiting-partner-engagement-support.feature`](../specifications/recruiting-partner-engagement-support.feature)
+
+## Open questions
+
+1. The values of the outside-buying and delegated-signature limits are not defined (known gap in `CLAUDE.md`), so nothing here says which partner contracts fall above or below them.
+2. Which role holds delegated signature for a partner contract is a role question; no role is agreed.
+3. Who is the contracting party on Durion's side when a team engages a partner, and whether one partner contract can serve several teams, is not stated.
+4. What a partner contract must say about candidates' personal data depends on privacy requirements not yet written (Privacy & data protection) and on outside law not in the RAG.
+5. Catalog entries for the signature and buying rules above are needed in their owning domains; needs agreement from `bss-legal`, `bss-procurement-advisory` and `mgmt-governance`.

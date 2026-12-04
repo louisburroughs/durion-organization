@@ -1,0 +1,80 @@
+---
+id: mgmt:catalog/capability/new-hire-intake
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/new-hire-intake]
+sources:
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - mgmt:rag/organizational-operating-model
+---
+
+# New-hire intake
+
+Takes on the people a team has selected and hands them over as employees. The team has already made the hiring decision; intake turns the team's selection into employment by the corporation and returns the person to the team as an employee.
+
+## Where it sits
+
+Talent acquisition subdomain, Human Resources domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The employment agreement itself sits in Employment & separation; see [Employment agreements](employment-agreements.md).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: People and pay framework steward (`mgmt:role/people-and-pay-framework-steward`).
+- Contributing: Employment and separation officer (issue of the employment agreement and opening of the employee record); Payroll and benefits administrator (enrolment in payroll and benefits); Workplace technology administrator (device and account setup for the new hire).
+- In the hiring journey, the team's Membership coordinator (Product Team) hands over the selected hire and receives the employee back.
+
+## How it is done
+
+Candidate. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: intake steps are mostly programmable; a person approves each hire, and identity or eligibility checks may be required by law (jurisdiction to check).
+
+## Starts when
+
+A team passes on the person it has selected (in `pt:journey/member-hiring`, after the team's selection by consensus in stage 5).
+
+## Ends when
+
+The selected person is employed by Durion and handed to the team as an employee, and the new-hire handover has passed to Talent retention ("a hire becomes an employee to keep", Management context map). In the hiring journey the outcome is: the selected person is employed by Durion and is a member of the team.
+
+## Exceptions
+
+None of these is settled by a recorded decision; each is an open question.
+
+- The selected person withdraws or declines before employment starts.
+- The selection does not fit the hiring procedures, the team budget, or a published role and base pay rate.
+- A check that the law may require (identity, employment eligibility) cannot be completed. No capability covers it yet (gap in `mgmt:journey/new-hire-employment`, stage 3).
+
+## Rules it depends on
+
+- [Hiring within corporate procedures](../policies/hiring-within-corporate-procedures.md) (Management Team, draft).
+- [Published roles and base pay](../policies/published-roles-and-base-pay.md) (Management Team, draft).
+- [Only the Management Team ends employment](../invariants/only-management-ends-employment.md) (Management Team, draft): intake creates an employment that the team cannot end.
+- [The team selects its own members](../../../product-team/knowledge-catalog/policies/team-selects-its-own-members.md) (Product Team).
+- [Screening is advisory](../../../business-support/knowledge-catalog/policies/screening-is-advisory.md) (Business Support Team).
+- "Personal data stays inside this domain" (Management domain map, Human Resources). Recorded, but no catalog entry was written: its reach over applicant data is unclear. See Open questions.
+
+## Used by
+
+- `pt:journey/member-hiring`, stage 6, "Hand-over of the selected hire for employment".
+- `mgmt:journey/new-hire-employment`, stages 1 and 7.
+- Also, per the journey maps: forming the first members of a new venture and rebuilding a team (Management); the joiner signal for workplace technology (Management) and for identity creation (Business Support); the Management Team's own member hiring; Business Support's applicant-record transfer and its own hiring; the Technical Team's placement, graduate hiring and own hiring.
+
+## Specification
+
+[`../specifications/new-hire-intake.feature`](../specifications/new-hire-intake.feature)
+
+## Open questions
+
+1. **What Human Resources may do when a team's selected hire does not fit the procedures, the budget or the published rate.** The sources say the hiring decision stays with the team and that teams hire within the procedures, and do not say what intake does when the two pull apart. The graph's mode reason ("a person approves each hire") reads like an approval step; the context-map rule says interfaces to Product Teams are never routine approval gates. This needs a decision.
+2. Who makes the offer to the selected person: the team or Talent acquisition (the Technical Team journey map records the same gap).
+3. No capability covers employment eligibility verification or background checks (gap in `mgmt:journey/new-hire-employment`, stage 3); whether it belongs here or in Employment agreements is not decided.
+4. What the team hands over at intake (which facts about the selected person, in what form), and how Business Support's applicant record reaches Human Resources. This crosses three teams and no agreed message exists.
+5. How far "Personal data stays inside this domain" reaches: Business Support's screening holds applicant records before intake, so the statement cannot cover all personal data about candidates as written.
+6. The order of intake and the employment agreement: the graph has Employment & separation as "source of the employment agreement" for intake, and Talent acquisition as "source of the selected hire" for the agreement. The Management journey puts receipt first and the agreement second; the hiring journey lists both in one stage.
+7. When a person counts as employed and when as a team member (signature, start date, first day) is not recorded, so no state model was written.
+8. A transfer or member exchange is not received by any Human Resources capability explicitly (gap in the Management journey map); whether intake covers it is open.
+9. Outside evidence is missing for the checks and records intake may need (US federal and state first, then Canada): see the phase 5 notes.

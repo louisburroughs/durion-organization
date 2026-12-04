@@ -1,0 +1,77 @@
+---
+id: bss:catalog/capability/hiring-and-interviewing-training
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [bss:capability/hiring-and-interviewing-training]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, mgmt:rag/organizational-operating-model]
+---
+
+# Hiring and interviewing training and materials
+
+Trains teams in how to hire and interview, and publishes the materials they use, so they can run their own hiring.
+
+## Where it sits
+
+People-practice training & materials, in the People Enablement domain of the Business Support Team. (A subdomain says where the responsibility lives; it does not act.)
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: `bss:role/people-practice-trainer`.
+- Contributing: `bss:role/candidate-screener` ("Screening guides built on the same hiring practices").
+- On the team's side, in `pt:journey/member-hiring` stage 5: `pt:role/membership-coordinator` and `pt:role/consensus-facilitator`.
+
+## How it is done
+
+Candidate, from the graph: **AI-led and human-approved**, with **AI-assisted** as a secondary mode; **in-house**. "AI drafts and updates materials and self-serve training; a role approves each release, and live sessions need a person with AI help."
+
+## Starts when
+
+A team asks for hiring or interviewing training or materials, typically ahead of filling a vacancy; or the team picks up the published materials when it interviews (in `pt:journey/member-hiring`, stage 5).
+
+## Ends when
+
+The team's members have been trained and hold the current materials. The interviewing and the selection that follow are the team's own.
+
+## Exceptions
+
+- Business Support takes no part in the selection. The team interviews and selects; it decides by consensus.
+- The materials follow the Management Team's role and pay frameworks; where they differ, `bss:capability/role-and-pay-framework-alignment` corrects them.
+- Screening follows the same practices teams are trained in (context map, section 1, "screening guides").
+- Programmes and materials from outside training providers come through an anti-corruption layer (context map, section 3); adapting them is a separate candidate capability.
+
+## Rules it depends on
+
+- [`../policies/people-practice-materials-follow-management-frameworks.md`](../policies/people-practice-materials-follow-management-frameworks.md) (bss, draft)
+- [`../policies/screening-is-advisory.md`](../policies/screening-is-advisory.md) (bss, draft): the same principle, Business Support equips and the team decides.
+- [`../../../product-team/knowledge-catalog/policies/team-selects-its-own-members.md`](../../../product-team/knowledge-catalog/policies/team-selects-its-own-members.md) (pt)
+- [`../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md`](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md) (pt)
+- [`../../../management/knowledge-catalog/policies/hiring-within-corporate-procedures.md`](../../../management/knowledge-catalog/policies/hiring-within-corporate-procedures.md) (mgmt)
+- [`../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md`](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md) (mgmt)
+
+## Used by
+
+- `pt:journey/member-hiring`, stage 5, "Interviewing and selection of the candidate by the team"
+- `bss:journey/hiring-practice-training`, stages 2, 4 and 5
+- `bss:journey/people-practice-materials-upkeep`, stage 4
+- `bss:journey/framework-or-law-change-realignment`, stage 3
+- `bss:journey/screening-challenge-review`, stage 4
+- `bss:journey/new-team-hiring-readiness`, stage 2
+- `bss:journey/marketing-training-cycle`, stage 2
+- `bss:journey/anonymised-pattern-sharing`, stage 4
+- `bss:journey/member-hiring`, stage 6
+- `mgmt:journey/hiring-procedure-maintenance`, stage 4
+
+## Specification
+
+[`../specifications/hiring-and-interviewing-training.feature`](../specifications/hiring-and-interviewing-training.feature)
+
+## Open questions
+
+1. `pt:journey/member-hiring` stage 5 lists `bss:role/people-practice-trainer` among the roles of "Interviewing and selection of the candidate by the team". If that means the trainer takes part in interviews or selection, it conflicts with "the team makes the hiring decision". This entry reads it as: the trainer equips the team before it interviews. To confirm.
+2. Is training required before a team may interview, or offered? No source makes it a condition, and a condition would be an approval gate, which the context-map rules exclude. This entry treats it as offered.
+3. What the materials must say about lawful interviewing and selection (questions that may or may not be asked, equal-employment rules) needs outside sources not in the RAG, and depends on the US states involved, which are not listed.
+4. The corporate hiring procedures the training must reflect are not yet defined (operating model: "To define: ... hiring and transfer procedures").
+5. No capability covers publishing and versioning the materials, or telling teams they changed (gaps in the Business Support journeys).
