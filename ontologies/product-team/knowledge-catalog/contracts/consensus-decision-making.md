@@ -74,7 +74,7 @@ Promises whoever brings a collective matter to the team that it ends in one of t
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `pt:capability/consensus-decision-making` | requires | `pt:capability/responsibility-allocation` | At stage 1 the matter decided is the gap that allocation surfaced (precondition 3). Holds for this journey only |
+| `pt:capability/consensus-decision-making` | requires | `pt:capability/responsibility-allocation` | At stage 1 the matter decided is the gap that allocation surfaced (precondition 3). Holds for this journey only, so the graph does not hold this edge: `requires` must hold in any journey. The graph holds `responsibility-allocation` `triggers` this capability |
 | `pt:capability/operating-budget-planning` | requires | `pt:capability/consensus-decision-making` | The budget check starts from the membership need agreed by consensus (guarantee 4; operating-budget-planning entry, Starts when) |
 | `pt:capability/member-selection-and-hiring` | requires | `pt:capability/consensus-decision-making` | Selection starts only once the need is agreed by consensus, and its outcome is this capability's stage 5 decision |
 

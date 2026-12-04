@@ -9,7 +9,7 @@ The rules every Durion product ontology follows are in [`guidelines/product-onto
 
 ## Ontologies
 
-The team ontologies live in [`ontologies/`](ontologies/). Each has domain models, RAG documents, knowledge-graph data, knowledge-catalog documents and tools (to be decided).
+The team ontologies live in [`ontologies/`](ontologies/). Each has domain models, RAG documents, knowledge-graph data, knowledge-catalog documents and a tool design (nothing implemented yet).
 
 - [Management Team](ontologies/management/)
 - [Business Support Team](ontologies/business-support/)

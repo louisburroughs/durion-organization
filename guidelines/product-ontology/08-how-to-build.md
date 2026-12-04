@@ -633,6 +633,8 @@ Write the contract from the business side. The OpenAPI document describes the ex
 4. **Run the checks in [guide 6](06-quality.md):** graph, permissions, API documentation, contract compatibility, and that generated views (indexes, capability and role maps, agents) are current. Run the freshness checks on a schedule as well as on pull requests: a pull-request check cannot see a source that changed elsewhere.
 5. **Write competency questions** per domain ("Why is this workorder blocked?", "Which capabilities change if the approval threshold changes?") and test against them before a release.
 
+> **Reference: this repository.** For the first slice, two scripts were added to CI: `validate_catalog.py` (ids against paths, links, sources, graph nodes, error codes, and that every rule a contract enforces has a `governed_by` edge) and `generate_catalog_index.py` (an `index.md` per catalog and per folder, each entry described by its own first sentence, since the entries have no `description` field). Three domain agents then proposed 24 competency questions for the journey and tested them: 5 answered, 16 partly, 3 not. The questions found what the checks could not: contracts and graph that disagreed on an edge, a rule enforced in a contract but missing from the graph, stale stage numbers, and hand-overs with no agreed message. The repository's front matter is not OKF's (`id`, `status`, `steward` in place of `type`, `title`, `description`), and no `stable` status, `stale_after` or verification record is in use yet.
+
 > **Reference: durion.** Its `knowledge-catalog/` folder is a generated OKF v0.2 index of pointers, with format and nightly freshness checks. Note the naming: there "knowledge catalog" means the navigation index; in these guidelines it means the authoritative content, and the index is just `index.md`. It also maps its own status words to OKF's and keeps the original in a non-namespaced key, which OKF v0.3 now asks to be written `x-<producer>-<name>`.
 
 ### Step 21. Keep it current
@@ -647,6 +649,8 @@ Write the contract from the business side. The OpenAPI document describes the ex
 4. **Review on schedule.** Set `stale_after` where a review date is known; don't invent one.
 5. **Log structural changes** in `log.md`: dated `YYYY-MM-DD` headings, newest first, one prose line per change, no front matter (OKF §9).
 6. **Feed discoveries back.** A question that support, sales or an agent could not answer is a gap: add it to the domain's open questions and the competency questions.
+
+> **Reference: this repository.** Each team's catalog has a `log.md` from the first slice on, written by hand: one dated heading, one line per structural change. Changes of meaning go through the domain map's "Decisions from review" first and are then carried into the catalog, the graph and the generated views in the same pull request ([guide 3](03-knowledge-authority.md)); the decision on who makes the offer was the first to go round that loop after contracts existed, and it reached the catalog entries, contracts and specifications of two teams, three graphs and the generated maps.
 
 ---
 
@@ -667,6 +671,8 @@ This is the last step of the build, and what the earlier ones are for: the tools
 5. Generate the MCP tool catalog in the delivery pipeline, and enforce authorization when a tool runs.
 
 These files are assets. Link each from the capability and contract concepts that describe them, with `resource` where a concept describes one operation.
+
+> **Reference: this repository.** An organization's ontology has no implementation to generate from, so the first slice ran this step *specification-first*: for each of the journey's 19 capabilities the owning domain agent wrote one operations file from the contract (operations by kind, inputs and outputs by kind of fact, preconditions and guarantees by contract number, error codes, one permission per operation, who may call it, whether an AI agent may, and the human approval point the capability's mode requires). `permissions.yaml`, access capabilities and the lexicon are assembled from those files, and two scripts check them in CI. A separate agent then proposed, per capability, whether it would be bought, built, handed to a provider or left manual, and grouped the 19 into four applications, each with the contract points a bought product must honour: the acceptance test for sourcing. The step found that the approval rule for AI-led capabilities reads as a gate when applied to a team's own request, that the two sides of a hand-over name its event differently until they agree, and 17 failure cases no contract covers. Nothing is implemented; when something is, its generated OpenAPI replaces the design as the source.
 
 > **Reference: durion.** The most complete layer: generated OpenAPI per module, `permissions.yaml` per module, a workflow that regenerates specs and SDKs after every contract change, and an access-capability catalog with a check script. Its entity lexicon is hand-curated; in an ontology it would be generated.
 

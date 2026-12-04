@@ -1,0 +1,273 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/new-hire-intake"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/new-hire-intake"
+contract: "mgmt:catalog/contract/new-hire-intake"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: applicant tracking and onboarding, within or beside a human-resources information system."
+
+operations:
+  - id: "mgmt:operation/new-hire-intake/record-selected-hire"
+    purpose: "Record that a team has handed over the person it selected, and for which published role."
+    kind: command
+    when_to_use: >-
+      Use it when a team has selected a person by consensus within the hiring procedures and
+      passes the person on to be taken on as an employee.
+    when_not_to_use: >-
+      Do not use it for a candidate the team has not selected. It never weighs or replaces the
+      team's choice, and it does not approve the hire.
+    inputs:
+      - fact: "The selected hire"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: "Open: which further facts are handed over (contract Inputs)."
+      - fact: "The published role the person was selected for"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The selected hire, received at intake"
+        to: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [3]
+    errors:
+      - "mgmt.undecided.hire-outside-procedures-budget-or-rate"
+    permission: "mgmt:permission/new-hire-intake/record-selected-hire"
+    callers:
+      roles:
+        - "pt:role/membership-coordinator"
+        - "mgmt:role/management-membership-steward"
+        - "mgmt:role/people-and-pay-framework-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/people-and-pay-framework-steward"
+      moment: before_effect
+      what_is_approved: "That the hand-over is received from a team for a published role; never the choice of person."
+    open: true
+    open_note: "Which facts about the selected person are handed over, and how Business Support's applicant record reaches Human Resources, are open (contract open question 4). Whether the receipt and the approval are one capability or two is not stated (open question 1)."
+
+  - id: "mgmt:operation/new-hire-intake/propose-hire-decision"
+    purpose: "Prepare the approval or the decline of a selected hire from the published conditions and the reported outcomes."
+    kind: command
+    when_to_use: >-
+      Use it when the outcomes the published conditions call for have been reported to intake.
+      It reads only whether each published condition is met.
+    when_not_to_use: >-
+      Do not use it to compare candidates or to judge the person. A requirement that is not
+      published is never part of the proposal, and the findings of a check are never an input.
+    inputs:
+      - fact: "The selected hire"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        required: always
+      - fact: "The published conditions of employment"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: always
+      - fact: "The outcome of the background check"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: conditional
+        note: "When a published condition calls for a check; met or not met, never the findings."
+      - fact: "That the offer is accepted"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        required: open
+        note: "Open: where the offer falls in the order of checks and approval (contract open question 2)."
+    outputs:
+      - fact: "The proposed hire approval, or the proposed decline with the condition it rests on"
+        to: "mgmt:role/people-and-pay-framework-steward"
+        personal_data: true
+    preconditions: [3]
+    guarantees: [1, 2, 3]
+    errors:
+      - "mgmt.undecided.conditions-not-defined"
+      - "mgmt.undecided.hire-outside-procedures-budget-or-rate"
+      - "mgmt.provider-unavailable.background-check-not-delivered"
+      - "mgmt.undecided.background-check-consent-or-dispute"
+    permission: "mgmt:permission/new-hire-intake/propose-hire-decision"
+    callers:
+      roles:
+        - "mgmt:role/people-and-pay-framework-steward"
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/people-and-pay-framework-steward"
+      moment: before_effect
+      what_is_approved: "The approval or the decline of the hire, resting only on published conditions."
+    open: true
+    open_note: "The order of the offer, the checks and the approval is to be decided (Management domain map, open question 9); no order is built in beyond the contract's numbered items."
+
+  - id: "mgmt:operation/new-hire-intake/approve-hire"
+    purpose: "Approve a selected hire that meets every published condition, on condition that employment eligibility is verified."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role confirms that every published condition
+      tested so far is met.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not choose the person and is not the employment agreement.
+    inputs:
+      - fact: "The proposed hire approval"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The hire approval"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: true
+      - fact: "The hire approval"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 3, 4]
+    errors:
+      - "mgmt.undecided.conditions-not-defined"
+      - "mgmt.withdrawn.selected-person-withdrew"
+    permission: "mgmt:permission/new-hire-intake/approve-hire"
+    callers:
+      roles:
+        - "mgmt:role/people-and-pay-framework-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/people-and-pay-framework-steward"
+      moment: before_effect
+      what_is_approved: "That the hire meets the published conditions of employment, and nothing else."
+    open: true
+    open_note: "Whether a hire can be approved while no condition is published is open (conditions contract, error behaviour)."
+
+  - id: "mgmt:operation/new-hire-intake/decline-hire"
+    purpose: "Decline a selected hire on the published condition that is not met."
+    kind: command
+    when_to_use: >-
+      Use it only when a published condition of employment is reported as not met.
+      The decline names that condition.
+    when_not_to_use: >-
+      Never called by an AI agent. Never use it on any other ground, and never to put another
+      candidate in the selected person's place.
+    inputs:
+      - fact: "The proposed decline with the condition it rests on"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The decline with the condition it rests on"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: true
+      - fact: "The decline with the condition it rests on"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
+    preconditions: [3]
+    guarantees: [2, 3]
+    errors:
+      - "mgmt.declined.published-condition-not-met"
+    permission: "mgmt:permission/new-hire-intake/decline-hire"
+    callers:
+      roles:
+        - "mgmt:role/people-and-pay-framework-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/people-and-pay-framework-steward"
+      moment: before_effect
+      what_is_approved: "That a published condition is not met and the hire is declined on it."
+    open: true
+    open_note: "What the team is told beyond the condition, and what happens to the vacancy and the selection, are open (contract Outputs and error behaviour)."
+
+  - id: "mgmt:operation/new-hire-intake/hand-over-employee"
+    purpose: "Hand the new employee back to the team and pass the new hire on to be kept."
+    kind: command
+    when_to_use: >-
+      Use it when the hire is approved and the employment agreement is in force.
+    when_not_to_use: >-
+      Do not use it for a declined hire or before an agreement is in force. It does not onboard
+      the member into the team; that is the team's own work.
+    inputs:
+      - fact: "That the employment agreement is in force"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+      - fact: "The outcome of the eligibility verification"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: conditional
+        note: "When a published condition calls for it; met or not met."
+    outputs:
+      - fact: "The employee, handed back to the team"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: true
+      - fact: "The new-hire handover"
+        to: "mgmt:subdomain/talent-retention"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [5, 6, 7]
+    errors:
+      - "mgmt.withdrawn.selected-person-withdrew"
+      - "mgmt.undecided.eligibility-unverified-after-agreement"
+    permission: "mgmt:permission/new-hire-intake/hand-over-employee"
+    callers:
+      roles:
+        - "mgmt:role/people-and-pay-framework-steward"
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/people-and-pay-framework-steward"
+      moment: before_effect
+      what_is_approved: "That the person is employed by Durion in the published role and is handed back to the team."
+    open: true
+    open_note: "When a person counts as employed and as a team member is open (contract open question 3), as is what follows when eligibility is not verified after the agreement."
+
+events:
+  - id: "mgmt:event/new-hire-intake/selected-hire-handed-over"
+    direction: consumes
+    fact: "The selected hire and the published role the person was selected for"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-membership-hiring-procedures-and-hires"
+    counterpart: "pt:subdomain/membership-hiring"
+    operation: "mgmt:operation/new-hire-intake/record-selected-hire"
+  - id: "mgmt:event/new-hire-intake/hire-approved"
+    direction: emits
+    fact: "The hire approval"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-membership-hiring-procedures-and-hires"
+    counterpart: "pt:subdomain/membership-hiring"
+    operation: "mgmt:operation/new-hire-intake/approve-hire"
+  - id: "mgmt:event/new-hire-intake/hire-declined-on-condition"
+    direction: emits
+    fact: "The decline and the condition it rests on"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-membership-hiring-procedures-and-hires"
+    counterpart: "pt:subdomain/membership-hiring"
+    operation: "mgmt:operation/new-hire-intake/decline-hire"
+  - id: "mgmt:event/new-hire-intake/employee-handed-back"
+    direction: emits
+    fact: "The employee, handed back to the team"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-membership-hiring-procedures-and-hires"
+    counterpart: "pt:subdomain/membership-hiring"
+    operation: "mgmt:operation/new-hire-intake/hand-over-employee"
+
+open_questions:
+  - "The mode's rule puts an approval block on record-selected-hire and hand-over-employee. The receipt must not become a routine approval gate on a team's selection; whether these two steps are better treated under the capability's secondary mode (deterministic) is for the Technical Team's method and the steward."
+  - "Intake starts the offer and, where a published condition calls for it, the background check (contract Related capabilities, triggers). Both sit in Human Resources and may share a model, so no event is defined; the order between them is to be decided."
+  - "The new-hire handover to Talent retention stays inside Human Resources; no cross-domain contract is needed or referenced."
+  - "The cross-domain contract covers Product Teams only; the hand-over of a selected hire from the Business Support, Technical and Management Teams' own hiring has no contract."
+  - "No context-map row or contract carries Business Support's applicant record of the selected person to Human Resources (contract open question 4)."
+  - "What the handling is when the selected person withdraws is open; mgmt.withdrawn.selected-person-withdrew is listed where it can surface, with no operation to record the withdrawal."

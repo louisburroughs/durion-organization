@@ -1,0 +1,186 @@
+# Tool design for the capability "Responsibility allocation". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/responsibility-allocation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Invariant kept visible (pt:catalog/invariant/consensus-not-voting): no
+# operation here decides who takes a responsibility, decides that the team
+# needs a new member, or settles a disagreement. Members agree; a disagreement
+# or a gap goes to the team's consensus decision.
+
+id: "pt:tools/operations/responsibility-allocation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/responsibility-allocation"
+contract: "pt:catalog/contract/responsibility-allocation"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided."
+
+operations:
+  - id: "pt:operation/responsibility-allocation/read-allocation"
+    purpose: "Read which member holds which responsibility, for planning the team's work."
+    kind: query
+    when_to_use: >-
+      Use it when the team's work is being planned and who does what is needed.
+    when_not_to_use: >-
+      Do not use it to find gaps, overlaps or single-holder responsibilities: use check-allocation-coverage.
+      It never reads a member's TMLU.
+    inputs:
+      - fact: "The responsibilities the team has to cover"
+        from: "pt:subdomain/responsibilities-tmlus"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Which member holds which responsibility"
+        to: "pt:subdomain/project-management"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1]
+    errors:
+      - "pt.not-ready.responsibilities-not-set-out"
+    permission: "pt:permission/responsibility-allocation/read-allocation"
+    callers:
+      roles:
+        - "pt:role/tmlu-steward"
+        - "pt:role/work-coordinator"
+        - "pt:role/continuity-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 3: where the allocation is recorded, and for how long, is not stated."
+
+  - id: "pt:operation/responsibility-allocation/check-allocation-coverage"
+    purpose: "Check the allocation for gaps, overlaps and responsibilities held by one member only."
+    kind: query
+    when_to_use: >-
+      Use it after the team's responsibilities are set out or the membership changes, to see what is uncovered, held twice or held by one member only.
+    when_not_to_use: >-
+      It changes nothing and decides nothing: a gap it finds is not a decision that the team needs a new member.
+      To bring a finding to where it is dealt with, use hand-over-allocation-finding.
+    inputs:
+      - fact: "The responsibilities the team has to cover"
+        from: "pt:subdomain/responsibilities-tmlus"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Who is in the team and what each already holds"
+        from: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "New members arrive from Membership & hiring. Held in the team's own records."
+    outputs:
+      - fact: "A responsibility no present member takes, or one held twice"
+        to: "pt:role/tmlu-steward"
+        personal_data: true
+      - fact: "A single-holder responsibility"
+        to: "pt:role/tmlu-steward"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [3, 6]
+    errors:
+      - "pt.not-ready.responsibilities-not-set-out"
+    permission: "pt:permission/responsibility-allocation/check-allocation-coverage"
+    callers:
+      roles:
+        - "pt:role/tmlu-steward"
+        - "pt:role/continuity-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 6: what AI may read to surface gaps unprompted (the candidate secondary mode, ai-autonomous) is undecided, so the call is not unattended here."
+
+  - id: "pt:operation/responsibility-allocation/record-allocation"
+    purpose: "Record that a member holds a responsibility the member agreed to take."
+    kind: command
+    when_to_use: >-
+      Use it when a member has agreed to take a responsibility, to make who does what available for planning.
+    when_not_to_use: >-
+      Do not use it without the member's own agreement, and never to settle who takes a responsibility when members disagree: that goes to the team's consensus decision.
+      It never changes a member's TMLU and never assigns a responsibility on a member's behalf.
+    inputs:
+      - fact: "The responsibilities the team has to cover"
+        from: "pt:subdomain/responsibilities-tmlus"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Who is in the team and what each already holds"
+        from: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "Held in the team's own records."
+      - fact: "Agreement given or not given"
+        from: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "Given by the member concerned, in person; no role id exists for a team member as such (see open_questions)."
+    outputs:
+      - fact: "Which member holds which responsibility"
+        to: "pt:subdomain/project-management"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 6]
+    errors:
+      - "pt.not-ready.responsibilities-not-set-out"
+      - "pt.not-ready.allocation-not-agreed"
+    permission: "pt:permission/responsibility-allocation/record-allocation"
+    callers:
+      roles:
+        - "pt:role/tmlu-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: how an allocation is agreed (the member and the team by consensus, or the member alone) is not recorded. No approval block is written until it is."
+
+  - id: "pt:operation/responsibility-allocation/hand-over-allocation-finding"
+    purpose: "Hand a gap, an overlap or a single-holder responsibility to where it is dealt with."
+    kind: command
+    when_to_use: >-
+      Use it when check-allocation-coverage has found a gap or an overlap, to bring it to the team's collective decision, or a single-holder responsibility, to pass it to key dependency tracking.
+    when_not_to_use: >-
+      It never decides the matter it hands over: whether the team needs a new member is decided by consensus, not here.
+      Do not use it for a disagreement over who takes a responsibility that members can still settle themselves.
+    inputs:
+      - fact: "A responsibility no present member takes, or one held twice"
+        from: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: conditional
+        note: "For a gap or an overlap. A gap carries no personal data; an overlap does."
+      - fact: "A single-holder responsibility"
+        from: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: conditional
+        note: "For a responsibility held by one member only."
+    outputs:
+      - fact: "A responsibility no present member takes, or one held twice"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+      - fact: "A single-holder responsibility"
+        to: "pt:subdomain/product-succession-continuity"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [2, 3, 4, 5]
+    errors:
+      - "pt.not-ready.responsibilities-not-set-out"
+    permission: "pt:permission/responsibility-allocation/hand-over-allocation-finding"
+    callers:
+      roles:
+        - "pt:role/tmlu-steward"
+        - "pt:role/continuity-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 2: what makes a gap a membership need is not recorded; the hand-over leaves it to the consensus decision."
+
+open_questions:
+  - "No event is written for the single-holder responsibility passed to Product succession & continuity (another domain of the Product Team): no cross-domain contract carries it."
+  - "Contract open question 4: which capability sets the team's responsibilities out (precondition 2) is not named, so the source of that input is the subdomain only."
+  - "A member's agreement must come from the member concerned, but the graph has no role id for a team member as such; callers are the candidate roles only."
+  - "Guarantees 3 and 6 (never decides a new member is needed; never changes a TMLU) have no error code for an attempt to do either."
+  - "Contract open question 6: whether check-allocation-coverage may run unattended (secondary mode ai-autonomous) waits on what AI may read; TMLUs are confidential to the team."

@@ -1,0 +1,149 @@
+# Tool design for the capability "Budget planning advice".
+#
+# Written to the Technical Team's proposed template
+# (ontologies/_templates/tool-operations.yaml): a method, not an approved
+# standard. A specification-first design. NOTHING HERE IS IMPLEMENTED OR
+# DEPLOYED.
+#
+# Scope: pt:journey/member-hiring, stage 2, and the capability contract only.
+# The capability's other journeys were not examined (contract, first paragraph).
+
+id: "bss:tools/operations/budget-planning-advice"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/budget-planning-advice"
+contract: "bss:catalog/contract/budget-planning-advice"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided."
+
+operations:
+  - id: "bss:operation/budget-planning-advice/propose-budget-advice"
+    purpose: "Prepares, for a team that has asked, a review of its draft operating budget against its actual product results, as proposed advice that is not yet given to the team."
+    kind: command
+    when_to_use: >-
+      Use it when a team has asked for budget planning advice and has handed over its draft
+      operating budget, in the hiring journey with the planned hire in it. It prepares the
+      proposed advice on fit and, when the plan does not fit, the proposed offer of
+      alternatives. Nothing reaches the team until the proposal is approved.
+    when_not_to_use: >-
+      Do not use it when the team has not asked, or to give advice straight to the team: that
+      is the approve operation. It never approves or refuses a budget or a hire, never sets
+      pay, and never works out the funding, phasing or cost alternatives themselves. It does
+      not say whether a hire fits the corporate personnel and budget procedures.
+    inputs:
+      - fact: "Request for advice: that a team asks for budget planning advice"
+        from: "pt:subdomain/team-budget-pl"
+        personal_data: false
+        required: always
+        note: "Asking is the team's choice; whether it is required before a hire is open (contract open question 1)."
+      - fact: "Draft operating budget: the team's draft budget or a change to it, with the planned hire in it"
+        from: "pt:subdomain/team-budget-pl"
+        personal_data: false
+        required: always
+        note: "A planned hire is a role, not a person. Whether a draft budget shows any member's own pay is not recorded (contract open question 6); if it does, this flag changes."
+      - fact: "Product results: the product's actual figures"
+        from: "bss:subdomain/product-economics-profit-participation"
+        personal_data: false
+        required: always
+        note: "When none exist, the operation stops with the undecided error; what the baseline is then is open (contract open question 2)."
+    outputs:
+      - fact: "Proposed advice on fit: whether the planned hire fits the team's operating budget (fits / does not fit), awaiting approval"
+        to: "bss:role/pricing-and-budget-advisor"
+        personal_data: false
+      - fact: "Proposed offer of alternatives: that funding, phasing or cost alternatives are to be offered, when the plan does not fit"
+        to: "bss:role/pricing-and-budget-advisor"
+        personal_data: false
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 6]
+    errors:
+      - "bss.not-ready.draft-budget-missing"
+      - "bss.undecided.no-product-results-baseline"
+      - "bss.undecided.corporate-budget-procedures-not-defined"
+      - "bss.undecided.advice-for-other-teams"
+    permission: "bss:permission/budget-planning-advice/propose-budget-advice"
+    callers:
+      roles:
+        - "bss:role/pricing-and-budget-advisor"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/pricing-and-budget-advisor"
+      moment: before_effect
+      what_is_approved: "The proposed advice on fit and its assumptions, before any of it is given to the team; never the team's budget or hire."
+    open: false
+    open_note: ""
+
+  - id: "bss:operation/budget-planning-advice/approve-budget-advice"
+    purpose: "A person confirms the proposed advice, and with that it is given to the team as advice."
+    kind: command
+    when_to_use: >-
+      Use it once proposed advice exists and a person holding the approving role has reviewed
+      it and its assumptions. It gives the team the advice on fit and, when the plan does not
+      fit, the offer of alternatives.
+    when_not_to_use: >-
+      It is never an approval or a refusal of the team's budget or hire: the decision stays
+      with the team, by consensus, whatever the advice says. An AI agent may not call it.
+    inputs:
+      - fact: "Proposed advice on fit, and the proposed offer of alternatives when the plan does not fit"
+        from: "bss:subdomain/pricing-budgeting-expense-advisory"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Advice on fit: whether the planned hire fits the team's operating budget (fits / does not fit), from the review against product results"
+        to: "pt:subdomain/team-budget-pl"
+        personal_data: false
+      - fact: "Offer of alternatives: that funding, phasing or cost alternatives are offered, when the plan does not fit"
+        to: "pt:subdomain/team-budget-pl"
+        personal_data: false
+      - fact: "Record of the advice (open: whether, where and for how long it is recorded is not decided; contract open question 4)"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 2, 4]
+    guarantees: [1, 2, 3, 4, 5, 6]
+    errors: []
+    permission: "bss:permission/budget-planning-advice/approve-budget-advice"
+    callers:
+      roles:
+        - "bss:role/pricing-and-budget-advisor"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/pricing-and-budget-advisor"
+      moment: before_effect
+      what_is_approved: "That the proposed advice on fit, and the offer of alternatives when the plan does not fit, may be given to the team."
+    open: true
+    open_note: "Only the record of the advice is open, including its recipient and its personal-data status (contract, Outputs table and open question 4). The advice and the offer are not open."
+
+events:
+  - id: "pt:event/operating-budget-planning/budget-advice-request"
+    direction: consumes
+    fact: "That a team asks for budget planning advice, with its draft operating budget or the change to it"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice"
+    counterpart: "pt:subdomain/team-budget-pl"
+    operation: "bss:operation/budget-planning-advice/propose-budget-advice"
+  - id: "bss:event/budget-planning-advice/budget-advice"
+    direction: emits
+    fact: "Advice on whether the plan fits the team's operating budget and, when it does not, that alternatives are offered"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice"
+    counterpart: "pt:subdomain/team-budget-pl"
+    operation: "bss:operation/budget-planning-advice/approve-budget-advice"
+
+open_questions:
+  - "No operation for the team to make the request: under this mode's rule every command needs an approval before effect, which on a team's request would read as a gate, against the policy financial-advice-is-advisory. The request arrives as the consumed event. The id of that event is this file's guess at the Product Team's side; needs agreement from pt-finance."
+  - "Whether asking for the advice is required before a hire (contract open question 1); if it is, a later stage needs a way to check that advice was given, and no such operation is designed here."
+  - "No actual product results (contract open question 2): the propose operation stops with the undecided error and no fallback is designed."
+  - "Record of the advice (contract open question 4): no read or list operation is designed, because nothing says the advice is kept."
+  - "Hand-over to Funding and phasing options (bss:capability/funding-and-phasing-options) when the plan does not fit: no catalog entry, contract or cross-domain contract carries it (contract open question 8), so no hand-over operation or event is designed."
+  - "What happens when the approving role does not confirm proposed advice: the contract names no outcome and no error code, so no decline operation is designed; the proposal is prepared again."
+  - "Which teams other than Product Teams may ask (contract open question 5): the propose operation stops with the undecided error."

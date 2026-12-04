@@ -21041,7 +21041,7 @@ edges:
     type: precedes
     props:
       basis: "mgmt:journey/new-hire-employment stages 3 and 4"
-      note: "Agreement is stage 3 and verification stage 4; no source says the verification needs the signed agreement (the decision says \"after the offer is accepted\")."
+      note: "Agreement is stage 4 and verification stage 5 of mgmt:journey/new-hire-employment; no source says the verification needs the signed agreement (the decision says \"after the offer is accepted\")."
   - from: mgmt:capability/employment-eligibility-verification
     to: mgmt:capability/new-hire-intake
     type: requires
@@ -21240,3 +21240,8 @@ edges:
     props:
       basis: "proposal (holds in both the proposed order and the alternative)"
       note: "The offer is made before the agreement in either order considered; the agreement still requires the approval at intake"
+  - from: mgmt:capability/employment-agreements
+    to: mgmt:policy/hire-approval-on-published-conditions
+    type: governed_by
+    props:
+      basis: "Rules enforced in mgmt:catalog/contract/employment-agreements"

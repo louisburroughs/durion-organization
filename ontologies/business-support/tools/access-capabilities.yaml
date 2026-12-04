@@ -1,0 +1,110 @@
+# Job-shaped bundles of permissions, each described as work a role does. Assembled by scripts/generate_tools.py from operations/*.yaml and the graphs.
+# A bundle marked `described: true` is kept as written; the others are drafts.
+# Draft: nothing here is implemented, and a permission listed here grants nothing.
+id: bss:tools/access-capabilities
+status: draft
+access_capabilities:
+- id: bss:access/budget-advice-giving
+  label: Giving budget planning advice
+  description: Prepares a review of a team's draft operating budget against its product results, checks the assumptions and gives the result to the team as advice.
+  described: true
+  permissions:
+  - bss:permission/budget-planning-advice/propose-budget-advice
+  - bss:permission/budget-planning-advice/approve-budget-advice
+  basis: owned_by
+  roles:
+  - bss:role/pricing-and-budget-advisor
+- id: bss:access/candidate-screening
+  label: Screen candidates at a team's request
+  description: Filter the candidates for a requesting team's open role, review and approve the result so it is handed back, and read the screening guides the filtering follows.
+  described: true
+  permissions:
+  - bss:permission/preliminary-candidate-screening/propose-screening-result
+  - bss:permission/preliminary-candidate-screening/approve-screening-result
+  - bss:permission/preliminary-candidate-screening/read-screening-result
+  - bss:permission/hiring-and-interviewing-training/read-current-materials
+  basis: owned_by
+  roles:
+  - bss:role/candidate-screener
+- id: bss:access/non-hire-record-keeping-and-disposal
+  label: Keep and dispose of non-hire records
+  description: Record the end of a hiring, see whether the records of candidates not hired are due for disposal, and dispose of them with evidence once the retention period has passed and no legal hold applies.
+  described: true
+  permissions:
+  - bss:permission/non-hire-record-disposal/record-end-of-hiring
+  - bss:permission/non-hire-record-disposal/check-disposal-due
+  - bss:permission/non-hire-record-disposal/dispose-non-hire-records
+  basis: owned_by
+  roles:
+  - bss:role/candidate-screener
+- id: bss:access/non-hire-record-retention-oversight
+  label: See the retention status of non-hire records
+  description: See whether non-hire records are kept, held or due, to apply the retention schedule and legal holds, without seeing the records.
+  described: true
+  permissions:
+  - bss:permission/non-hire-record-disposal/check-disposal-due
+  basis: contributes
+  roles:
+  - bss:role/records-manager
+- id: bss:access/people-practice-materials-approval
+  label: Approve releases and corrections of people-practice materials
+  description: Read and approve each release of the materials and each correction to their role and pay wording. Kept apart from preparation so that approval is always a person's act.
+  described: true
+  permissions:
+  - bss:permission/role-and-pay-framework-alignment/approve-materials-correction
+  - bss:permission/hiring-and-interviewing-training/approve-materials-release
+  basis: owned_by
+  roles:
+  - bss:role/people-practice-trainer
+- id: bss:access/people-practice-materials-upkeep
+  label: Keep people-practice materials current and aligned
+  description: Prepare and release the hiring and interviewing materials and screening guides, check their role and pay wording against the published frameworks, prepare corrections, refer suspected framework faults, and record training delivered.
+  described: true
+  permissions:
+  - bss:permission/role-and-pay-framework-alignment/check-materials-alignment
+  - bss:permission/role-and-pay-framework-alignment/propose-materials-correction
+  - bss:permission/role-and-pay-framework-alignment/hand-over-framework-fault-referral
+  - bss:permission/hiring-and-interviewing-training/propose-materials-release
+  - bss:permission/hiring-and-interviewing-training/read-current-materials
+  - bss:permission/hiring-and-interviewing-training/record-training-delivered
+  basis: owned_by
+  roles:
+  - bss:role/people-practice-trainer
+- id: bss:access/recruiting-partner-sourcing
+  label: Find recruiting partners and help a team engage one
+  description: Search for partners that fit a team's need, approve each recommendation, pass partner requirements to sourcing advice, ask Contract support for the contract, record agreed terms and the signed contract, and send a contract above the limits for Management Team signature.
+  described: true
+  permissions:
+  - bss:permission/recruiting-partner-search/propose-partner-recommendation
+  - bss:permission/recruiting-partner-search/approve-partner-recommendation
+  - bss:permission/recruiting-partner-search/hand-over-partner-requirements
+  - bss:permission/recruiting-partner-search/read-partner-recommendation
+  - bss:permission/recruiting-partner-engagement-support/hand-over-contract-drafting-request
+  - bss:permission/recruiting-partner-engagement-support/record-agreed-terms
+  - bss:permission/recruiting-partner-engagement-support/record-signed-contract
+  - bss:permission/recruiting-partner-engagement-support/hand-over-contract-for-signature
+  basis: owned_by
+  roles:
+  - bss:role/recruiting-partner-liaison
+- id: bss:access/team-purchase-of-partner-service
+  label: Ask for engagement help as the team's buyer
+  description: 'As the role that places the team''s order for the partner''s service: ask for help engaging the chosen partner.'
+  described: true
+  permissions:
+  - bss:permission/recruiting-partner-engagement-support/request-engagement-support
+  basis: cross-team-caller
+  roles:
+  - pt:role/team-purchasing-coordinator
+- id: bss:access/team-use-of-people-enablement
+  label: Use People Enablement's hiring services as a team
+  description: 'As the team running its own hiring: pick up the current materials, read the screening result and the partner recommendation it asked for, ask for help engaging a chosen partner, and tell Business Support that the hiring has ended.'
+  described: true
+  permissions:
+  - bss:permission/hiring-and-interviewing-training/read-current-materials
+  - bss:permission/preliminary-candidate-screening/read-screening-result
+  - bss:permission/recruiting-partner-search/read-partner-recommendation
+  - bss:permission/recruiting-partner-engagement-support/request-engagement-support
+  - bss:permission/non-hire-record-disposal/record-end-of-hiring
+  basis: cross-team-caller
+  roles:
+  - pt:role/membership-coordinator

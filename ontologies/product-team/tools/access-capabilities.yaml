@@ -1,0 +1,114 @@
+# Job-shaped bundles of permissions, each described as work a role does. Assembled by scripts/generate_tools.py from operations/*.yaml and the graphs.
+# A bundle marked `described: true` is kept as written; the others are drafts.
+# Draft: nothing here is implemented, and a permission listed here grants nothing.
+id: pt:tools/access-capabilities
+status: draft
+access_capabilities:
+- id: pt:access/consensus-facilitation
+  label: Carrying the team's consensus decisions
+  description: Taking in collective matters, seeing that the decision is reached properly and recording whether the team reached consensus or the matter stays undecided. Never decides the content.
+  described: true
+  permissions:
+  - pt:permission/consensus-decision-making/request-team-decision
+  - pt:permission/consensus-decision-making/record-consensus-outcome
+  - pt:permission/consensus-decision-making/check-team-decision
+  basis: owned_by
+  roles:
+  - pt:role/consensus-facilitator
+- id: pt:access/consensus-matter-raising
+  label: Bringing a matter to the team and following its outcome
+  description: Bringing a collective matter from one's own area to the team for consensus and checking whether it has been decided.
+  described: true
+  permissions:
+  - pt:permission/consensus-decision-making/request-team-decision
+  - pt:permission/consensus-decision-making/check-team-decision
+  basis: contributes
+  roles:
+  - pt:role/work-coordinator
+  - pt:role/roadmap-steward
+  - pt:role/team-finance-steward
+  - pt:role/tmlu-steward
+  - pt:role/membership-coordinator
+- id: pt:access/hire-budget-check
+  label: Checking a planned hire against the team budget
+  description: Asking whether the cost of a planned position fits the team's operating budget, before the vacancy is opened.
+  described: true
+  permissions:
+  - pt:permission/operating-budget-planning/check-hire-budget-fit
+  basis: contributes
+  roles:
+  - pt:role/membership-coordinator
+- id: pt:access/member-selection-budget-check
+  label: Checking a planned hire is ready against the budget
+  description: Seeing whether the need is agreed and the vacancy is open, for the check of the planned hire against the team's operating budget.
+  described: true
+  permissions:
+  - pt:permission/member-selection-and-hiring/check-selection-readiness
+  basis: contributes
+  roles:
+  - pt:role/team-finance-steward
+- id: pt:access/member-selection-coordination
+  label: Coordinating the team's selection of a new member
+  description: Checking that selection may start, gathering the candidates for the team's deliberation, recording the team's selection by consensus and handing the selected hire over for employment.
+  described: true
+  permissions:
+  - pt:permission/member-selection-and-hiring/check-selection-readiness
+  - pt:permission/member-selection-and-hiring/list-candidates
+  - pt:permission/member-selection-and-hiring/record-team-selection
+  - pt:permission/member-selection-and-hiring/hand-over-selected-hire
+  basis: owned_by
+  roles:
+  - pt:role/membership-coordinator
+- id: pt:access/member-selection-facilitation
+  label: Facilitating the team's selection decision
+  description: Seeing the candidates' material in order to facilitate the team's consensus decision on them.
+  described: true
+  permissions:
+  - pt:permission/member-selection-and-hiring/list-candidates
+  basis: contributes
+  roles:
+  - pt:role/consensus-facilitator
+- id: pt:access/responsibility-allocation-continuity-watch
+  label: Watching for responsibilities held by one member only
+  description: Checking the allocation for single-holder responsibilities and passing them on for key dependency tracking.
+  described: true
+  permissions:
+  - pt:permission/responsibility-allocation/read-allocation
+  - pt:permission/responsibility-allocation/check-allocation-coverage
+  - pt:permission/responsibility-allocation/hand-over-allocation-finding
+  basis: contributes
+  roles:
+  - pt:role/continuity-steward
+- id: pt:access/responsibility-allocation-planning-use
+  label: Using who does what in planned work
+  description: Reading which member holds which responsibility when planning and coordinating the team's work.
+  described: true
+  permissions:
+  - pt:permission/responsibility-allocation/read-allocation
+  basis: contributes
+  roles:
+  - pt:role/work-coordinator
+- id: pt:access/responsibility-allocation-stewardship
+  label: Keeping the team's allocation of responsibilities
+  description: Recording who agreed to take which responsibility, checking for gaps, overlaps and single-holder responsibilities, and bringing them to where they are dealt with.
+  described: true
+  permissions:
+  - pt:permission/responsibility-allocation/read-allocation
+  - pt:permission/responsibility-allocation/check-allocation-coverage
+  - pt:permission/responsibility-allocation/record-allocation
+  - pt:permission/responsibility-allocation/hand-over-allocation-finding
+  basis: owned_by
+  roles:
+  - pt:role/tmlu-steward
+- id: pt:access/team-budget-stewardship
+  label: Keeping the team's budget record for a planned hire
+  description: Checking a planned hire against the budget, preparing the record of the alternative the team takes and any change to the budget, and confirming that what is recorded is what the team agreed by consensus.
+  described: true
+  permissions:
+  - pt:permission/operating-budget-planning/check-hire-budget-fit
+  - pt:permission/operating-budget-planning/record-alternative-decision
+  - pt:permission/operating-budget-planning/propose-revised-budget
+  - pt:permission/operating-budget-planning/approve-budget-decision
+  basis: owned_by
+  roles:
+  - pt:role/team-finance-steward

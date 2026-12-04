@@ -1,0 +1,147 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/offer-of-employment"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/offer-of-employment"
+contract: "mgmt:catalog/contract/offer-of-employment"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: applicant tracking and onboarding (offer generation with electronic acceptance)."
+
+operations:
+  - id: "mgmt:operation/offer-of-employment/propose-offer"
+    purpose: "Prepare the corporation's offer to the selected person from the published role, base pay and conditions."
+    kind: command
+    when_to_use: >-
+      Use it when intake has received the person a team selected and handed over.
+      The offer is assembled only from what is published.
+    when_not_to_use: >-
+      Do not use it for a person no team has selected, or to offer terms other than the published
+      ones. It never reopens the team's choice and makes no offer to another candidate.
+    inputs:
+      - fact: "The selected hire"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        required: always
+      - fact: "The published role and its base pay rate"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: always
+      - fact: "The published conditions of employment"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: always
+        note: "Open: whether an offer can be made while none is published."
+    outputs:
+      - fact: "The proposed offer of employment, awaiting approval"
+        to: "mgmt:role/people-and-pay-framework-steward"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [2, 3, 4]
+    errors:
+      - "mgmt.not-ready.no-team-selection"
+      - "mgmt.not-found.role-not-published"
+      - "mgmt.undecided.conditions-not-defined"
+    permission: "mgmt:permission/offer-of-employment/propose-offer"
+    callers:
+      roles:
+        - "mgmt:role/people-and-pay-framework-steward"
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/people-and-pay-framework-steward"
+      moment: before_effect
+      what_is_approved: "The offer, before it is made to the selected person for the corporation."
+    open: true
+    open_note: "What the offer states beyond the published role, base pay and conditions, and how long it stays open, are open (contract open question 4)."
+
+  - id: "mgmt:operation/offer-of-employment/approve-offer"
+    purpose: "Approve the offer for the corporation so that it is made to the selected person."
+    kind: command
+    when_to_use: >-
+      Use it when a person who may make an offer for the corporation has read the proposed offer
+      and makes it on the team's selection.
+    when_not_to_use: >-
+      Never called by an AI agent. It is not the hire approval and not the employment agreement.
+    inputs:
+      - fact: "The proposed offer of employment"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The offer of employment"
+        to: "external party: candidate"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "mgmt.undecided.offer-authority-not-named"
+      - "mgmt.not-ready.no-team-selection"
+    permission: "mgmt:permission/offer-of-employment/approve-offer"
+    callers:
+      roles:
+        - "mgmt:role/people-and-pay-framework-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/people-and-pay-framework-steward"
+      moment: before_effect
+      what_is_approved: "The offer, before it is made to the selected person for the corporation."
+    open: true
+    open_note: "Which role may make an offer that binds the corporation is open (contract Inputs and open question 3; Governance keeps the list). The approver here is the capability's candidate owner, not a decision."
+
+  - id: "mgmt:operation/offer-of-employment/record-offer-answer"
+    purpose: "Record that the selected person accepts or declines the offer, and tell intake."
+    kind: command
+    when_to_use: >-
+      Use it when the selected person has answered the offer.
+    when_not_to_use: >-
+      Do not use it to record changed terms or an answer the person has not given. An acceptance
+      recorded here is not the hire approval and not the employment agreement.
+    inputs:
+      - fact: "The person's answer"
+        from: "external party: candidate"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "That the offer is accepted"
+        to: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+      - fact: "That the offer is declined"
+        to: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [5, 7]
+    errors:
+      - "mgmt.withdrawn.selected-person-withdrew"
+      - "mgmt.undecided.offer-terms-outside-published"
+      - "mgmt.undecided.offer-unanswered-or-selection-withdrawn"
+    permission: "mgmt:permission/offer-of-employment/record-offer-answer"
+    callers:
+      roles:
+        - "mgmt:role/people-and-pay-framework-steward"
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/people-and-pay-framework-steward"
+      moment: before_effect
+      what_is_approved: "That the recorded answer is the answer the selected person gave."
+    open: true
+    open_note: "What the team is told about the offer and its answer is open (contract open question 5)."
+
+open_questions:
+  - "Where the offer falls in the order of checks, approval and agreement is to be decided (Management domain map, open question 9; contract open question 1). Guarantee 6 holds only in the proposed order, so no operation claims it."
+  - "No contract is written for the link to the selected person (context-map row Recruiters and candidates, through an anti-corruption layer), so no event is defined for the offer going out or the answer coming in."
+  - "The acceptance passes to intake inside Talent acquisition, and from there to eligibility verification inside Human Resources; no cross-domain contract is needed or referenced."
+  - "Whether an accepted conditional offer is in law an agreement that would have to be undone depends on the US state or Canadian province and is not in the RAG (contract open question 2)."
+  - "mgmt.declined.published-condition-not-met is raised by intake, not by an operation here."

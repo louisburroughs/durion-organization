@@ -1,0 +1,258 @@
+# Every permission this team's tool design defines. Assembled by scripts/generate_tools.py from operations/*.yaml and the graphs.
+# Edit only `description`, and set `described: true` to keep it.
+# Draft: nothing here is implemented, and a permission listed here grants nothing.
+id: bss:tools/permissions
+status: draft
+generated_from:
+- operations/*.yaml
+permissions:
+- id: bss:permission/budget-planning-advice/propose-budget-advice
+  capability: bss:capability/budget-planning-advice
+  kind: command
+  operations:
+  - bss:operation/budget-planning-advice/propose-budget-advice
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: May prepare proposed budget advice for a team that asked for it, from the team's draft operating budget and the product's actual results; nothing reaches the team until a person approves it.
+  described: true
+- id: bss:permission/budget-planning-advice/approve-budget-advice
+  capability: bss:capability/budget-planning-advice
+  kind: command
+  operations:
+  - bss:operation/budget-planning-advice/approve-budget-advice
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: May confirm proposed budget advice so that it is given to the team as advice; this is never an approval or refusal of the team's budget or hire, and an AI agent cannot hold it.
+  described: true
+- id: bss:permission/hiring-and-interviewing-training/propose-materials-release
+  capability: bss:capability/hiring-and-interviewing-training
+  kind: command
+  operations:
+  - bss:operation/hiring-and-interviewing-training/propose-materials-release
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Prepare a release of the hiring and interviewing materials and screening guides for a person to approve; nothing is released until approval.
+  described: true
+- id: bss:permission/hiring-and-interviewing-training/approve-materials-release
+  capability: bss:capability/hiring-and-interviewing-training
+  kind: command
+  operations:
+  - bss:operation/hiring-and-interviewing-training/approve-materials-release
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Approve a prepared release so it becomes the current materials and screening guides; a person only.
+  described: true
+- id: bss:permission/hiring-and-interviewing-training/read-current-materials
+  capability: bss:capability/hiring-and-interviewing-training
+  kind: query
+  operations:
+  - bss:operation/hiring-and-interviewing-training/read-current-materials
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Read the current released hiring and interviewing materials and screening guides.
+  described: true
+- id: bss:permission/hiring-and-interviewing-training/record-training-delivered
+  capability: bss:capability/hiring-and-interviewing-training
+  kind: command
+  operations:
+  - bss:operation/hiring-and-interviewing-training/record-training-delivered
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Record that a team that asked for hiring and interviewing training has been trained; records nothing about individuals.
+  described: true
+- id: bss:permission/non-hire-record-disposal/record-end-of-hiring
+  capability: bss:capability/non-hire-record-disposal
+  kind: command
+  operations:
+  - bss:operation/non-hire-record-disposal/record-end-of-hiring
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Record that a team's hiring has ended, which puts the records of candidates not hired under the retention schedule.
+  described: true
+- id: bss:permission/non-hire-record-disposal/check-disposal-due
+  capability: bss:capability/non-hire-record-disposal
+  kind: query
+  operations:
+  - bss:operation/non-hire-record-disposal/check-disposal-due
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: See whether the non-hire records of a hiring must still be kept, are under a legal hold, or are due for disposal, without seeing their content.
+  described: true
+- id: bss:permission/non-hire-record-disposal/dispose-non-hire-records
+  capability: bss:capability/non-hire-record-disposal
+  kind: command
+  operations:
+  - bss:operation/non-hire-record-disposal/dispose-non-hire-records
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Dispose of the non-hire records Candidate screening support holds once the retention period has passed and no legal hold applies, with evidence; this destroys personal data.
+  described: true
+- id: bss:permission/preliminary-candidate-screening/propose-screening-result
+  capability: bss:capability/preliminary-candidate-screening
+  kind: command
+  operations:
+  - bss:operation/preliminary-candidate-screening/propose-screening-result
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Filter the candidates for a team's open role and prepare the result for review; this reads candidates' personal data and decides nothing.
+  described: true
+- id: bss:permission/preliminary-candidate-screening/approve-screening-result
+  capability: bss:capability/preliminary-candidate-screening
+  kind: command
+  operations:
+  - bss:operation/preliminary-candidate-screening/approve-screening-result
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Approve a prepared screening result so it is handed back to the requesting team; a person only, and not a hiring decision.
+  described: true
+- id: bss:permission/preliminary-candidate-screening/read-screening-result
+  capability: bss:capability/preliminary-candidate-screening
+  kind: query
+  operations:
+  - bss:operation/preliminary-candidate-screening/read-screening-result
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Read the approved screening result for the team's own role; this shows candidates' personal data.
+  described: true
+- id: bss:permission/recruiting-partner-engagement-support/request-engagement-support
+  capability: bss:capability/recruiting-partner-engagement-support
+  kind: command
+  operations:
+  - bss:operation/recruiting-partner-engagement-support/request-engagement-support
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Ask Business Support for help engaging the recruiting partner the team has chosen.
+  described: true
+- id: bss:permission/recruiting-partner-engagement-support/hand-over-contract-drafting-request
+  capability: bss:capability/recruiting-partner-engagement-support
+  kind: command
+  operations:
+  - bss:operation/recruiting-partner-engagement-support/hand-over-contract-drafting-request
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Ask Contract support to draft and negotiate the contract with the chosen partner.
+  described: true
+- id: bss:permission/recruiting-partner-engagement-support/record-agreed-terms
+  capability: bss:capability/recruiting-partner-engagement-support
+  kind: command
+  operations:
+  - bss:operation/recruiting-partner-engagement-support/record-agreed-terms
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Record the terms agreed with a recruiting partner and give them to the requesting team.
+  described: true
+- id: bss:permission/recruiting-partner-engagement-support/record-signed-contract
+  capability: bss:capability/recruiting-partner-engagement-support
+  kind: command
+  operations:
+  - bss:operation/recruiting-partner-engagement-support/record-signed-contract
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Record that a partner contract within the delegated signature limits has been signed and is in place; does not sign.
+  described: true
+- id: bss:permission/recruiting-partner-engagement-support/hand-over-contract-for-signature
+  capability: bss:capability/recruiting-partner-engagement-support
+  kind: command
+  operations:
+  - bss:operation/recruiting-partner-engagement-support/hand-over-contract-for-signature
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Send a partner contract above the delegated limits towards Management Team signature, by way of Contract support.
+  described: true
+- id: bss:permission/recruiting-partner-search/propose-partner-recommendation
+  capability: bss:capability/recruiting-partner-search
+  kind: command
+  operations:
+  - bss:operation/recruiting-partner-search/propose-partner-recommendation
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Search for recruiting partners that fit a team's hiring need and prepare the recommendation, or the finding that none fits, for a person to approve.
+  described: true
+- id: bss:permission/recruiting-partner-search/approve-partner-recommendation
+  capability: bss:capability/recruiting-partner-search
+  kind: command
+  operations:
+  - bss:operation/recruiting-partner-search/approve-partner-recommendation
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Approve a prepared partner recommendation, or the notice that none fits, so the team receives it; a person only, and not a purchase.
+  described: true
+- id: bss:permission/recruiting-partner-search/hand-over-partner-requirements
+  capability: bss:capability/recruiting-partner-search
+  kind: command
+  operations:
+  - bss:operation/recruiting-partner-search/hand-over-partner-requirements
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Pass what a team needs from a recruiting partner to Sourcing & purchasing advice.
+  described: true
+- id: bss:permission/recruiting-partner-search/read-partner-recommendation
+  capability: bss:capability/recruiting-partner-search
+  kind: query
+  operations:
+  - bss:operation/recruiting-partner-search/read-partner-recommendation
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Read the approved partner recommendation, or the notice that none fits, for the team's own request.
+  described: true
+- id: bss:permission/role-and-pay-framework-alignment/check-materials-alignment
+  capability: bss:capability/role-and-pay-framework-alignment
+  kind: query
+  operations:
+  - bss:operation/role-and-pay-framework-alignment/check-materials-alignment
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Compare the role and pay wording of the people-practice materials with the Management Team's published frameworks, without changing anything.
+  described: true
+- id: bss:permission/role-and-pay-framework-alignment/propose-materials-correction
+  capability: bss:capability/role-and-pay-framework-alignment
+  kind: command
+  operations:
+  - bss:operation/role-and-pay-framework-alignment/propose-materials-correction
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Prepare a correction to the materials' role and pay wording for a person to approve; nothing changes until approval.
+  described: true
+- id: bss:permission/role-and-pay-framework-alignment/approve-materials-correction
+  capability: bss:capability/role-and-pay-framework-alignment
+  kind: command
+  operations:
+  - bss:operation/role-and-pay-framework-alignment/approve-materials-correction
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Approve a prepared correction so the materials carry it; a person only.
+  described: true
+- id: bss:permission/role-and-pay-framework-alignment/hand-over-framework-fault-referral
+  capability: bss:capability/role-and-pay-framework-alignment
+  kind: command
+  operations:
+  - bss:operation/role-and-pay-framework-alignment/hand-over-framework-fault-referral
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Refer to the Management Team a difference that looks like a fault in a framework, without changing the framework or the materials.
+  described: true

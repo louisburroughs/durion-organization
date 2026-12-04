@@ -1,0 +1,209 @@
+# Tool design for the capability "Member selection and hiring". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/member-selection-and-hiring, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Invariant kept visible (pt:catalog/invariant/consensus-not-voting;
+# pt:catalog/policy/team-selects-its-own-members): the selection is the team's
+# own decision by consensus. No operation here ranks, scores, selects or
+# rejects a candidate, records a selection by vote, or lets an AI agent or a
+# screening result decide. The selection is recorded only from the team's
+# consensus decision, and only a person may record it.
+
+id: "pt:tools/operations/member-selection-and-hiring"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/member-selection-and-hiring"
+contract: "pt:catalog/contract/member-selection-and-hiring"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: applicant tracking (vacancy, candidates, interviews, hand-over)."
+
+operations:
+  - id: "pt:operation/member-selection-and-hiring/check-selection-readiness"
+    purpose: "Check that the team may start selecting: the need is agreed by consensus and a vacancy is open."
+    kind: query
+    when_to_use: >-
+      Use it before the team interviews or selects, to confirm the agreed need and the open vacancy.
+    when_not_to_use: >-
+      It does not check a candidate and does not require preliminary screening, which happens only at the team's request.
+    inputs:
+      - fact: "A decision of the team"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "The agreed need for a new member."
+      - fact: "A vacancy opened within corporate hiring procedures, for a published role"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "A decision of the team"
+        to: "pt:role/membership-coordinator"
+        personal_data: false
+      - fact: "A vacancy opened within corporate hiring procedures, for a published role"
+        to: "pt:role/membership-coordinator"
+        personal_data: false
+    preconditions: [1, 2, 4]
+    guarantees: [2]
+    errors:
+      - "pt.not-ready.membership-need-not-agreed"
+      - "pt.not-ready.vacancy-not-opened"
+      - "pt.undecided.hire-outside-corporate-procedures"
+    permission: "pt:permission/member-selection-and-hiring/check-selection-readiness"
+    callers:
+      roles:
+        - "pt:role/membership-coordinator"
+        - "pt:role/team-finance-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 4: corporate personnel and budget procedures are not defined, so fit with them cannot be checked."
+
+  - id: "pt:operation/member-selection-and-hiring/list-candidates"
+    purpose: "List the candidates for the vacancy with what interviews and any requested screening show, for the members' own deliberation."
+    kind: query
+    when_to_use: >-
+      Use it when the team prepares its consensus decision on the candidates it has interviewed.
+    when_not_to_use: >-
+      It never ranks, scores, recommends, selects or rejects a candidate, and a screening result it shows never decides.
+    inputs:
+      - fact: "Applications and what interviews show"
+        from: "external party: candidate"
+        personal_data: true
+        required: always
+        note: "Through an anti-corruption layer. Held in Membership & hiring, the team's own records."
+      - fact: "The result of preliminary screening"
+        from: "bss:subdomain/candidate-screening-support"
+        personal_data: true
+        required: conditional
+        note: "When the team asked for screening."
+    outputs:
+      - fact: "Applications and what interviews show"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+      - fact: "The result of preliminary screening"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+    preconditions: [1, 2, 4]
+    guarantees: [2]
+    errors:
+      - "pt.not-ready.membership-need-not-agreed"
+      - "pt.not-ready.vacancy-not-opened"
+    permission: "pt:permission/member-selection-and-hiring/list-candidates"
+    callers:
+      roles:
+        - "pt:role/membership-coordinator"
+        - "pt:role/consensus-facilitator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 6: what AI may do in comparing candidates, and which selection criteria are lawful, has no rule (US federal law first, then the states involved, not yet listed; Canada differs by province). Open question 5: what record of interviews the team keeps and for how long."
+
+  - id: "pt:operation/member-selection-and-hiring/record-team-selection"
+    purpose: "Record the candidate the team reached consensus on as the team's selection, or that nobody was selected."
+    kind: command
+    when_to_use: >-
+      Use it once the team's consensus decision on the interviewed candidates has ended, in a selection or in no decision.
+    when_not_to_use: >-
+      Never use it to record a selection made by vote, by one member alone, by a screening result or by an AI agent: without consensus the only record is that nobody was selected.
+      It does not employ the person and makes no offer of employment.
+    inputs:
+      - fact: "A decision of the team"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "The agreed need for a new member."
+      - fact: "A vacancy opened within corporate hiring procedures, for a published role"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The selected person's identity"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: conditional
+        note: "The team's selection, when the team reached consensus on a candidate."
+    outputs:
+      - fact: "The selected person's identity and the vacancy (published role) the person was selected for"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: true
+      - fact: "That nobody was selected"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "pt.not-ready.membership-need-not-agreed"
+      - "pt.not-ready.vacancy-not-opened"
+      - "pt.declined.consensus-not-reached"
+    permission: "pt:permission/member-selection-and-hiring/record-team-selection"
+    callers:
+      roles:
+        - "pt:role/membership-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "What the team does after no consensus in hiring (keep looking, ask for facilitation, or escalate) is Open in the contract's error table. Open question 5: who tells unsuccessful candidates the outcome."
+
+  - id: "pt:operation/member-selection-and-hiring/hand-over-selected-hire"
+    purpose: "Hand the team's selected hire over to the Management Team for employment."
+    kind: command
+    when_to_use: >-
+      Use it when the team's selection is recorded, to pass the selected person and the vacancy to new-hire intake.
+    when_not_to_use: >-
+      Never use it when no candidate was selected by consensus.
+      It does not make the offer, employ the person or carry the findings of any check.
+    inputs:
+      - fact: "The selected person's identity and the vacancy (published role) the person was selected for"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "What else is handed over"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: true
+        required: open
+        note: "Contract open question 1: no agreed message exists beyond the identity and the vacancy."
+    outputs:
+      - fact: "The selected person's identity and the vacancy (published role) the person was selected for"
+        to: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 3, 4, 5]
+    errors:
+      - "pt.declined.consensus-not-reached"
+      - "pt.undecided.hire-outside-corporate-procedures"
+      - "mgmt.declined.published-condition-not-met"
+      - "mgmt.withdrawn.selected-person-withdrew"
+    permission: "pt:permission/member-selection-and-hiring/hand-over-selected-hire"
+    callers:
+      roles:
+        - "pt:role/membership-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1 (what is handed over) and open question 3 (what the team does when a hire is declined at intake on a published condition, or the selected person withdraws)."
+
+events:
+  - id: "pt:event/member-selection-and-hiring/selected-hire-handed-over"
+    direction: emits
+    fact: "The selected person's identity and the published role the person was selected for"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-membership-hiring-procedures-and-hires"
+    counterpart: "mgmt:subdomain/talent-acquisition"
+    operation: "pt:operation/member-selection-and-hiring/hand-over-selected-hire"
+
+open_questions:
+  - "Facts this capability consumes across a boundary are emitted by other teams, whose event ids are theirs to define: the open vacancy, the hire approval or decline, and the employee handed back (mgmt:catalog/contract/talent-acquisition-to-membership-hiring-procedures-and-hires); screened candidates (bss:catalog/contract/candidate-screening-support-to-membership-hiring-screened-candidates); training and materials (bss:catalog/contract/people-practice-training-materials-to-membership-hiring-training). No consuming event is written here until those ids exist."
+  - "Asking for screening or training is not an operation here: the requests belong to the Business Support capabilities' own designs."
+  - "No error code exists for precondition 3 not holding (the team has not interviewed the candidates)."
+  - "No error code of this team exists for a hand-over attempted with no recorded selection; pt.declined.consensus-not-reached is used as the nearest."
+  - "Contract open question 7: whether the team's own records of candidates it did not hire are handed to Business Support or disposed of by the team; no operation is written for either, and the end of the hiring is not told to Business Support by any operation here."
+  - "The agreed need arrives from Consensus decisions & escalation and the hire's fit with the team budget from Team budget & P&L; no cross-domain contract carries the budget result into Membership & hiring."

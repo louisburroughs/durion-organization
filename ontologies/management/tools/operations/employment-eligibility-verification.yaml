@@ -1,0 +1,111 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/employment-eligibility-verification"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/employment-eligibility-verification"
+contract: "mgmt:catalog/contract/employment-eligibility-verification"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/employment-eligibility-verification/request-eligibility-verification"
+    purpose: "Ask for the selected person's right to work in the jurisdiction to be verified against the published condition."
+    kind: command
+    when_to_use: >-
+      Use it when the hire is approved on condition that eligibility is verified, the selected
+      person has accepted the offer, and a published condition calls for the verification.
+    when_not_to_use: >-
+      Do not use it before the offer is accepted, or where no published condition calls for it.
+      It is not a background check and it never weighs the team's choice of person.
+    inputs:
+      - fact: "The hire approved on condition"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        required: always
+      - fact: "That the offer is accepted"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        required: always
+      - fact: "The published condition on the right to work"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: always
+      - fact: "The jurisdiction where the person will work"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+        note: "Open: the source is not settled (the work-location record sits in Employment & separation) and the US states are not listed."
+    outputs:
+      - fact: "The verification request, held where the verification sits"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [3]
+    errors:
+      - "mgmt.not-ready.no-published-condition"
+      - "mgmt.not-ready.offer-not-accepted"
+    permission: "mgmt:permission/employment-eligibility-verification/request-eligibility-verification"
+    callers:
+      roles:
+        - "mgmt:role/people-and-pay-framework-steward"
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The source of the jurisdiction is open. Preconditions 2 and 3 are the contract's own; no further order between the offer, the checks and the approval is built in."
+
+  - id: "mgmt:operation/employment-eligibility-verification/record-verification-outcome"
+    purpose: "Record whether the published condition on the right to work is met, and report that answer, and nothing else, to intake."
+    kind: command
+    when_to_use: >-
+      Use it when a person has examined the evidence of the right to work for the jurisdiction
+      where the selected person will work, before or at the start of work.
+    when_not_to_use: >-
+      Do not use it to pass the evidence or the verification record to intake, a team or anyone
+      outside the holding subdomain. It does not approve or decline the hire; the decline is intake's.
+    inputs:
+      - fact: "Evidence of the right to work"
+        from: "external party: candidate"
+        personal_data: true
+        required: always
+        note: "Open: what the law requires, and whether a person must examine it (US federal and state first, then Canada)."
+      - fact: "The jurisdiction where the person will work"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+        note: "Open: see the request operation."
+      - fact: "The published condition on the right to work"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The outcome of the verification"
+        to: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "mgmt.not-ready.offer-not-accepted"
+      - "mgmt.undecided.eligibility-unverified-after-agreement"
+    permission: "mgmt:permission/employment-eligibility-verification/record-verification-outcome"
+    callers:
+      roles:
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What the law requires of the employer and of the person is evidenced at US federal and Canadian federal level only; the states are not listed (contract open question 2). What follows when the outcome is not met, or cannot be reached, after the agreement is signed is a recorded gap (open question 1)."
+
+open_questions:
+  - "The request and the outcome pass inside Human Resources (one domain, shared model); no cross-domain contract is needed or referenced, and no event is defined."
+  - "No contract is written for the link to the selected person, so no event is defined for the evidence coming in."
+  - "Where verification records are kept and which retention and privacy rules cover them are parked (contract open question 3); the holding subdomain follows the graph's candidate placement."
+  - "What Compliance tracks and reports about verifications, never as individual data, is open (contract open question 4); no operation or event is designed for it."
+  - "mgmt.declined.published-condition-not-met is raised by intake on a not-met outcome, not by an operation here."
+  - "Work outside the US and Canada would need its own rule (contract open question 2)."

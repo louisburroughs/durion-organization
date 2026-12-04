@@ -1,0 +1,129 @@
+# For each glossary term: the capabilities, rules, operations and documents it leads to. Assembled by scripts/generate_tools.py from operations/*.yaml and the graphs.
+# Generated whole. Never edit by hand: change the glossary, the graph or operations/.
+# Draft: nothing here is implemented, and a permission listed here grants nothing.
+id: pt:tools/lexicon
+status: draft
+language_default: en
+entries:
+- key: pt:term/candidate-person
+  terms:
+    en:
+    - Candidate (person)
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/candidate-screening-support-to-membership-hiring-screened-candidates
+  related: []
+- key: pt:term/collective-decision
+  terms:
+    en:
+    - Collective decision
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/consensus
+  terms:
+    en:
+    - Consensus
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/people-practice-training-materials-to-membership-hiring-training
+  - bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
+  related: []
+- key: pt:term/delegated-authority-of-a-member
+  terms:
+    en:
+    - Delegated authority (of a member)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/membership-need
+  terms:
+    en:
+    - Membership need
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related:
+  - pt:journey/member-hiring
+- key: pt:term/operating-budget
+  terms:
+    en:
+    - Operating budget
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
+  related: []
+- key: pt:term/product-team
+  terms:
+    en:
+    - Product Team
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/profit-participation
+  terms:
+    en:
+    - Profit participation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/responsibility
+  terms:
+    en:
+    - Responsibility
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/responsibility-gap-overlap-single-holder
+  terms:
+    en:
+    - Responsibility gap, overlap, single holder
+  capabilities:
+  - pt:capability/responsibility-allocation
+  rules: []
+  operations:
+  - pt:operation/responsibility-allocation/read-allocation
+  - pt:operation/responsibility-allocation/check-allocation-coverage
+  - pt:operation/responsibility-allocation/record-allocation
+  - pt:operation/responsibility-allocation/hand-over-allocation-finding
+  documents: []
+  related: []
+- key: pt:term/selection-of-a-member
+  terms:
+    en:
+    - Selection (of a member)
+  capabilities: []
+  rules:
+  - pt:policy/team-selects-its-own-members
+  operations: []
+  documents:
+  - bss:contract/candidate-screening-support-to-membership-hiring-screened-candidates
+  - bss:contract/people-practice-training-materials-to-membership-hiring-training
+  - mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
+  related: []
+- key: pt:term/team-removal
+  terms:
+    en:
+    - Team removal
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []

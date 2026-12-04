@@ -1,0 +1,152 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/hiring-procedures"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/hiring-procedures"
+contract: "mgmt:catalog/contract/hiring-procedures"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: intranet / controlled-document publishing with versions and release approval."
+
+operations:
+  - id: "mgmt:operation/hiring-procedures/read-hiring-procedures"
+    purpose: "Read the published corporate hiring procedures a team hires within."
+    kind: query
+    when_to_use: >-
+      Use it when a team that has agreed it needs a new member opens a vacancy, or when training
+      and screening criteria are checked against the current procedures.
+    when_not_to_use: >-
+      Do not use it to find out who to hire. The procedures never name or choose a person.
+      For the role and its base pay, read the role and pay frameworks instead.
+    inputs:
+      - fact: "A team's membership need"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: false
+        required: conditional
+        note: "When the procedures are read to open a vacancy."
+    outputs:
+      - fact: "The published hiring procedures"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: false
+      - fact: "The current procedures, for training and screening criteria"
+        to: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.undecided.hiring-procedures-not-defined"
+    permission: "mgmt:permission/hiring-procedures/read-hiring-procedures"
+    callers:
+      roles:
+        - "pt:role/membership-coordinator"
+        - "bss:role/people-practice-trainer"
+        - "bss:role/candidate-screener"
+        - "mgmt:role/management-membership-steward"
+        - "mgmt:role/people-and-pay-framework-steward"
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 and 2: the content of the procedures and where they are published are not defined. The output to Business Support has no context-map row (open question 3)."
+
+  - id: "mgmt:operation/hiring-procedures/propose-procedures-revision"
+    purpose: "Prepare a revision of the hiring procedures from a changed employment rule or a request."
+    kind: command
+    when_to_use: >-
+      Use it when Compliance publishes a changed employment rule, or when a revision is asked for.
+      Nothing is published until the revision is approved.
+    when_not_to_use: >-
+      Do not use it to add a condition of employment; that is proposed in conditions of
+      employment publication. It never writes anything that names or chooses a person.
+    inputs:
+      - fact: "Employment rules"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: conditional
+        note: "When a rule changes."
+      - fact: "A lesson from a hire, or a team's request"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: false
+        required: open
+        note: "Any team may be the source. Open: no capability collects it (contract Inputs)."
+    outputs:
+      - fact: "The proposed revision of the hiring procedures, awaiting approval"
+        to: "mgmt:role/people-and-pay-framework-steward"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [2, 3]
+    errors:
+      - "mgmt.undecided.hiring-procedures-not-defined"
+    permission: "mgmt:permission/hiring-procedures/propose-procedures-revision"
+    callers:
+      roles:
+        - "mgmt:role/people-and-pay-framework-steward"
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/people-and-pay-framework-steward"
+      moment: before_effect
+      what_is_approved: "The revised hiring procedures, before they are published to every team."
+    open: true
+    open_note: "Precondition 3 is open: which role approves the procedures is a candidate only. The approver here is the capability's candidate owner."
+
+  - id: "mgmt:operation/hiring-procedures/approve-procedures-revision"
+    purpose: "Approve a proposed revision so that it becomes the published hiring procedures."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has read a proposed revision and agrees
+      that every team should hire within it from then on.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not approve a hire, a vacancy or a person.
+    inputs:
+      - fact: "The proposed revision of the hiring procedures"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The published hiring procedures"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: false
+      - fact: "The current procedures, for training and screening criteria"
+        to: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [2, 3, 4]
+    errors:
+      - "mgmt.undecided.hiring-procedures-not-defined"
+    permission: "mgmt:permission/hiring-procedures/approve-procedures-revision"
+    callers:
+      roles:
+        - "mgmt:role/people-and-pay-framework-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/people-and-pay-framework-steward"
+      moment: before_effect
+      what_is_approved: "The revised hiring procedures, before they are published to every team."
+    open: true
+    open_note: "Precondition 3 is open: which role approves the procedures is a candidate only."
+
+events:
+  - id: "mgmt:event/hiring-procedures/hiring-procedures-published"
+    direction: emits
+    fact: "The published hiring procedures"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-membership-hiring-procedures-and-hires"
+    counterpart: "pt:subdomain/membership-hiring"
+    operation: "mgmt:operation/hiring-procedures/approve-procedures-revision"
+
+open_questions:
+  - "No cross-domain contract carries the current procedures to Business Support (contract open question 3), so no event is defined for it; guarantee 4 rests on a specification scenario alone."
+  - "No cross-domain contract carries employment rules from Compliance to Talent acquisition, so no consumed event is defined for the rule change."
+  - "The cross-domain contract covers Product Teams only; how the procedures reach the Business Support, Technical and Management Teams' own hiring is not carried by a contract."
+  - "No operation raises mgmt.undecided.hire-outside-procedures-budget-or-rate: the contract supports no operation that tests a hire against the procedures, and the handling is open."
+  - "Whether the conditions of employment are part of the procedures or a separate published list (contract open question 4); they are read through conditions of employment publication here."

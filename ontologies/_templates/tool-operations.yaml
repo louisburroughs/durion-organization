@@ -1,0 +1,126 @@
+# Tool design for ONE capability. Template.
+#
+# Proposed by the Technical Team (AI & Agent Engineering, MCP tool generation).
+# A method, not an approved standard.
+#
+# Save as: ontologies/<team>/tools/operations/<capability-slug>.yaml
+# Written by hand, by the domain agent that owns the capability, from the
+# capability's contract. One file per capability; aim for under a page.
+#
+# WHAT THIS FILE IS. A specification-first design: the operations a tool,
+# a bought product or a provider hand-over would have to offer for this
+# capability, so that a builder, a buyer or a generator can work from it.
+# NOTHING HERE IS IMPLEMENTED OR DEPLOYED. There is no API, no OpenAPI
+# document and no MCP server behind it. When an implementation exists, its
+# generated OpenAPI replaces this file as the source for the tool catalog
+# (guide 5) and this file becomes the thing it is checked against.
+#
+# RULES
+# - Kinds of fact only. Never a field name, a data type, a value or an
+#   example record. The contract's Inputs and Outputs tables are the source.
+# - No personal data. No vendor, product or provider names.
+# - Do not restate the contract. Point to its numbered preconditions and
+#   guarantees and to its error codes.
+# - Where the contract says "Open", write `open: true` and a note. Never
+#   fill an open point with an assumption.
+# - Ids are stable. Change `purpose`, never an id. Retire, do not reuse.
+#
+# Replace every <...> placeholder. Delete optional blocks you do not use.
+
+id: "<prefix>:tools/operations/<capability-slug>"
+status: draft                # draft | proposed | accepted | retired
+steward: TBD                 # a role id once a steward is named; never a person
+version: 0.1.0
+
+capability: "<prefix>:capability/<capability-slug>"        # graph node id
+contract: "<prefix>:catalog/contract/<capability-slug>"    # capability contract id
+
+# Copied from the capability's graph node. Copies, not decisions: the
+# validator fails when they differ from the graph.
+mode: "<props.mode>"         # deterministic | ai-autonomous | ai-led-human-approved | ai-assisted | human-only
+provider: "<props.provider>" # in-house | third-party
+
+# How the capability is expected to be delivered. A sourcing expectation,
+# not a decision; the default is not_decided.
+#   not_decided        nothing chosen yet (default)
+#   build              a tool Durion builds
+#   buy                a product Durion buys or subscribes to, configured to these operations
+#   provider_handover  the work is handed to a third-party provider; the operations
+#                      describe the hand-over and the hand-back, not the provider's work
+#   manual             a person does the work with no tool; the operations describe
+#                      what is recorded so others can rely on it
+realization: not_decided
+realization_note: ""         # optional, one sentence; no vendor or product names
+
+operations:
+  - id: "<prefix>:operation/<capability-slug>/<action>"   # stable; <action> is verb-object, lower-case, hyphenated
+    purpose: "<one line: what this operation does, in business words>"
+    kind: command            # query (changes nothing) | command (changes something) | event (announces or notifies)
+
+    # Guide 5's documentation rule: together, up to eight sentences telling
+    # people and models the business intent, how to choose this operation
+    # over others, and its limits.
+    when_to_use: >-
+      <when a person or an agent should choose this operation>
+    when_not_to_use: >-
+      <when to choose something else, and what this operation never does>
+
+    # Inputs and outputs by KIND OF FACT, taken from the contract's tables.
+    inputs:
+      - fact: "<kind of fact, as the contract's Inputs table names it>"
+        from: "<subdomain id, role id or external party the fact comes from>"
+        personal_data: false     # true | false
+        required: always         # always | conditional | open
+        note: ""                 # the condition, or the open point; optional
+    outputs:
+      - fact: "<kind of fact, as the contract's Outputs table names it>"
+        to: "<subdomain id or role id the fact goes to>"
+        personal_data: false
+
+    # By reference to the contract's numbered items. Numbers only.
+    preconditions: [1]           # contract "Preconditions" numbers that must hold before the call
+    guarantees: [1]              # contract "Guarantees" numbers this operation delivers or upholds
+
+    # Codes from the raising team's contracts/errors.md, in full.
+    errors:
+      - "<prefix>.<class>.<slug>"
+
+    # Exactly one permission. Defined once, in the team's permissions.yaml.
+    permission: "<prefix>:permission/<capability-slug>/<action>"
+
+    callers:
+      roles:                     # role ids, any team; candidates until roles are agreed
+        - "<prefix>:role/<role-slug>"
+      ai_agent: with_person      # none | with_person | unattended
+                                 #   none         no AI agent may call it
+                                 #   with_person  an agent may call it in a session a person is driving
+                                 #   unattended   an agent may call it with no person present
+      on_behalf_of: required     # required | not_applicable: whether the call must carry the role it acts for
+
+    # The human approval point. Required on every command when mode is
+    # ai-led-human-approved; see the validator's rules for the other modes.
+    # Delete the block when no approval applies.
+    approval:
+      required: true
+      approver_role: "<prefix>:role/<role-slug>"   # normally the capability's owned_by role
+      moment: before_effect      # before_effect (nothing changes until approved) | after_effect (reviewed afterwards)
+      what_is_approved: "<one line: the result or decision the person approves>"
+
+    open: false                  # true when the contract leaves this operation's behaviour open
+    open_note: ""                # which contract open question; optional
+
+# Optional. Facts this capability emits or consumes ACROSS A DOMAIN BOUNDARY.
+# Only by reference to a cross-domain contract; if no cross-domain contract
+# carries the hand-over, do not invent one here: report it as an open question.
+events:
+  - id: "<prefix>:event/<capability-slug>/<fact-slug>"   # prefix of the team that emits it
+    direction: emits             # emits | consumes
+    fact: "<kind of fact that crosses>"
+    personal_data: false
+    cross_domain_contract: "<prefix>:catalog/contract/<from-subdomain>-to-<to-subdomain>-<what>"
+    counterpart: "<prefix>:subdomain/<slug>"   # the subdomain on the other side
+    operation: "<prefix>:operation/<capability-slug>/<action>"   # the operation above that emits or receives it; optional
+
+# Optional. Anything a builder or buyer must know that fits nowhere above:
+# contract open questions that block a design, in one line each.
+open_questions: []

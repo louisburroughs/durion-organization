@@ -1,0 +1,178 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/preliminary-candidate-screening.
+
+id: "bss:tools/operations/preliminary-candidate-screening"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/preliminary-candidate-screening"
+contract: "bss:catalog/contract/preliminary-candidate-screening"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: applicant tracking (candidate pipeline and screening)."
+
+operations:
+  - id: "bss:operation/preliminary-candidate-screening/propose-screening-result"
+    purpose: "Filter the candidates for a team's open role and prepare the result for a person to review."
+    kind: command
+    when_to_use: >-
+      Use it when a team with an open role has asked for screening and candidates have applied
+      directly or been put forward by a recruiting partner the team engaged. Both kinds of
+      candidate are filtered for the same role. Nothing reaches the team until a person
+      approves the result.
+    when_not_to_use: >-
+      Do not use it without a request from the team. It never selects or rejects a candidate,
+      and it never carries out a background check.
+    inputs:
+      - fact: "Screening request"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Applications"
+        from: "external party: candidate"
+        personal_data: true
+        required: conditional
+        note: "When candidates apply directly. Held in Candidate screening support."
+      - fact: "Candidate shortlist"
+        from: "external party: recruiting partner"
+        personal_data: true
+        required: conditional
+        note: "When the team uses a partner. Held in Candidate screening support."
+      - fact: "Screening guides"
+        from: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Screening criteria"
+        from: "bss:subdomain/candidate-screening-support"
+        personal_data: false
+        required: open
+        note: "Open: the contract names no source for the criteria; the subdomain given is only where screening sits. How they are set and checked is contract open question 2."
+    outputs:
+      - fact: "A proposed screening result awaiting approval"
+        to: "bss:role/candidate-screener"
+        personal_data: true
+      - fact: "Records of the candidates screened"
+        to: "bss:subdomain/candidate-screening-support"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [2, 3, 5]
+    errors:
+      - "bss.not-ready.role-not-open"
+      - "bss.declined.selection-stays-with-team"
+      - "bss.declined.background-check-not-in-screening"
+      - "bss.undecided.reference-check-in-screening"
+      - "bss.undecided.screening-criteria"
+    permission: "bss:permission/preliminary-candidate-screening/propose-screening-result"
+    callers:
+      roles:
+        - "bss:role/candidate-screener"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/candidate-screener"
+      moment: before_effect
+      what_is_approved: "The screening result, before it is handed back to the requesting team."
+    open: true
+    open_note: "Screening criteria are open (contract open question 2), and whether a reference check is part of screening is open (contract open question 1)."
+
+  - id: "bss:operation/preliminary-candidate-screening/approve-screening-result"
+    purpose: "Approve a proposed screening result so that it is handed back to the requesting team."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has reviewed the proposed result. On
+      approval the result is handed back to the team as a filter for the team to decide on.
+    when_not_to_use: >-
+      An AI agent never calls it. Approval is of the filtering only: it is not a hiring
+      decision and does not bind the team.
+    inputs:
+      - fact: "A proposed screening result awaiting approval"
+        from: "bss:subdomain/candidate-screening-support"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "Screened candidates"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "bss.declined.selection-stays-with-team"
+    permission: "bss:permission/preliminary-candidate-screening/approve-screening-result"
+    callers:
+      roles:
+        - "bss:role/candidate-screener"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/candidate-screener"
+      moment: before_effect
+      what_is_approved: "The screening result, before it is handed back to the requesting team."
+    open: true
+    open_note: "Whether human review of each result is required by law is open (contract open question 3)."
+
+  - id: "bss:operation/preliminary-candidate-screening/read-screening-result"
+    purpose: "Let the requesting team read the screening result handed back to it."
+    kind: query
+    when_to_use: >-
+      Use it when the team that asked for screening wants the approved result for its own
+      role. The team uses the result as it sees fit.
+    when_not_to_use: >-
+      It shows no result that has not been approved and none for another team's role. A team
+      needs no screening result to decide, so the absence of one blocks nothing.
+    inputs:
+      - fact: "Screening request"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: false
+        required: always
+        note: "Which request the result answers."
+    outputs:
+      - fact: "Screened candidates"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: true
+    preconditions: [2]
+    guarantees: [1, 4]
+    errors:
+      - "bss.undecided.screening-result-challenge"
+    permission: "bss:permission/preliminary-candidate-screening/read-screening-result"
+    callers:
+      roles:
+        - "pt:role/membership-coordinator"
+        - "bss:role/candidate-screener"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "pt:event/preliminary-candidate-screening/screening-request"
+    direction: consumes
+    fact: "Screening request"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/candidate-screening-support-to-membership-hiring-screened-candidates"
+    counterpart: "pt:subdomain/membership-hiring"
+    operation: "bss:operation/preliminary-candidate-screening/propose-screening-result"
+  - id: "bss:event/preliminary-candidate-screening/screened-candidates"
+    direction: emits
+    fact: "Screened candidates"
+    personal_data: true
+    cross_domain_contract: "bss:catalog/contract/candidate-screening-support-to-membership-hiring-screened-candidates"
+    counterpart: "pt:subdomain/membership-hiring"
+    operation: "bss:operation/preliminary-candidate-screening/approve-screening-result"
+
+open_questions:
+  - "The team's request is an input, not an operation: under this mode every command needs approval before effect, and an approved request would read as a gate on the team. How a request is recorded is open."
+  - "No operation covers a team challenging a result: no rule says how a challenge is handled (bss.undecided.screening-result-challenge)."
+  - "Screening criteria: source, agreement and any equal-employment check are open (contract open question 2)."
+  - "Whether a reference check is part of screening is open (contract open question 1)."
+  - "Whether the law requires human review of each result is open; US states not listed, Canada after (contract open question 3)."
+  - "Privacy requirements for candidate data are not written (contract open question 4); the personal-data flags here follow the contract's tables only."
+  - "No cross-domain contract carries a partner's candidate shortlist into Candidate screening support; no event is defined for it."

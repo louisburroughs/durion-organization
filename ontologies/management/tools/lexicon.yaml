@@ -1,0 +1,232 @@
+# For each glossary term: the capabilities, rules, operations and documents it leads to. Assembled by scripts/generate_tools.py from operations/*.yaml and the graphs.
+# Generated whole. Never edit by hand: change the glossary, the graph or operations/.
+# Draft: nothing here is implemented, and a permission listed here grants nothing.
+id: mgmt:tools/lexicon
+status: draft
+language_default: en
+entries:
+- key: mgmt:term/background-check
+  terms:
+    en:
+    - Background check
+  capabilities:
+  - mgmt:capability/pre-employment-background-check
+  rules: []
+  operations:
+  - mgmt:operation/pre-employment-background-check/hand-over-check-request
+  - mgmt:operation/pre-employment-background-check/record-provider-findings
+  - mgmt:operation/pre-employment-background-check/propose-check-outcome
+  - mgmt:operation/pre-employment-background-check/approve-check-outcome
+  documents: []
+  related: []
+- key: mgmt:term/base-pay
+  terms:
+    en:
+    - Base pay
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
+  - mgmt:contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks
+  related: []
+- key: mgmt:term/corporate-personnel-and-budget-procedures
+  terms:
+    en:
+    - Corporate personnel and budget procedures
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/delegated-limits
+  terms:
+    en:
+    - Delegated limits
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/employment-agreement
+  terms:
+    en:
+    - Employment agreement
+  capabilities:
+  - mgmt:capability/employment-agreements
+  rules: []
+  operations:
+  - mgmt:operation/employment-agreements/propose-employment-agreement
+  - mgmt:operation/employment-agreements/propose-agreement-update
+  - mgmt:operation/employment-agreements/approve-employment-agreement
+  - mgmt:operation/employment-agreements/record-agreement-acceptance
+  documents: []
+  related: []
+- key: mgmt:term/employment-eligibility-verification
+  terms:
+    en:
+    - Employment eligibility verification
+  capabilities:
+  - mgmt:capability/employment-eligibility-verification
+  rules: []
+  operations:
+  - mgmt:operation/employment-eligibility-verification/request-eligibility-verification
+  - mgmt:operation/employment-eligibility-verification/record-verification-outcome
+  documents: []
+  related: []
+- key: mgmt:term/hire-approval
+  terms:
+    en:
+    - Hire approval
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/enterprise-risk-to-talent-acquisition-conditions-required
+  - mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
+  related: []
+- key: mgmt:term/hiring-procedures
+  terms:
+    en:
+    - Hiring procedures
+  capabilities: []
+  rules:
+  - mgmt:policy/hiring-within-corporate-procedures
+  operations: []
+  documents:
+  - mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
+  related: []
+- key: mgmt:term/new-hire-handover
+  terms:
+    en:
+    - New-hire handover
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/offer-of-employment
+  terms:
+    en:
+    - Offer of employment
+  capabilities:
+  - mgmt:capability/offer-of-employment
+  rules: []
+  operations:
+  - mgmt:operation/offer-of-employment/propose-offer
+  - mgmt:operation/offer-of-employment/approve-offer
+  - mgmt:operation/offer-of-employment/record-offer-answer
+  documents: []
+  related: []
+- key: mgmt:term/pay-benchmark
+  terms:
+    en:
+    - Pay benchmark
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks
+  related: []
+- key: mgmt:term/portfolio
+  terms:
+    en:
+    - Portfolio
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/product-portfolio-management
+  terms:
+    en:
+    - Product portfolio management
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/published-conditions-of-employment
+  terms:
+    en:
+    - Published conditions of employment
+  capabilities:
+  - mgmt:capability/conditions-of-employment-publication
+  rules:
+  - mgmt:policy/hire-approval-on-published-conditions
+  operations:
+  - mgmt:operation/conditions-of-employment-publication/list-published-conditions
+  - mgmt:operation/conditions-of-employment-publication/propose-condition
+  - mgmt:operation/conditions-of-employment-publication/approve-condition
+  documents:
+  - mgmt:contract/enterprise-risk-to-talent-acquisition-conditions-required
+  - mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
+  related: []
+- key: mgmt:term/published-pay-rate
+  terms:
+    en:
+    - Published pay rate
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
+  - mgmt:contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks
+  related: []
+- key: mgmt:term/published-role
+  terms:
+    en:
+    - Published role
+  capabilities: []
+  rules:
+  - mgmt:policy/published-roles-and-base-pay
+  operations: []
+  documents:
+  - bss:contract/people-practice-training-materials-to-membership-hiring-training
+  - mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
+  - mgmt:contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks
+  related: []
+- key: mgmt:term/role-and-pay-frameworks
+  terms:
+    en:
+    - Role and pay frameworks
+  capabilities:
+  - mgmt:capability/role-and-pay-frameworks
+  rules: []
+  operations:
+  - mgmt:operation/role-and-pay-frameworks/list-published-roles
+  - mgmt:operation/role-and-pay-frameworks/read-published-role
+  - mgmt:operation/role-and-pay-frameworks/propose-framework-revision
+  - mgmt:operation/role-and-pay-frameworks/approve-framework-revision
+  documents:
+  - bss:contract/people-practice-training-materials-to-membership-hiring-training
+  - mgmt:contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks
+  related: []
+- key: mgmt:term/selected-hire
+  terms:
+    en:
+    - Selected hire
+  capabilities:
+  - mgmt:capability/new-hire-intake
+  rules: []
+  operations:
+  - mgmt:operation/new-hire-intake/record-selected-hire
+  - mgmt:operation/new-hire-intake/propose-hire-decision
+  - mgmt:operation/new-hire-intake/approve-hire
+  - mgmt:operation/new-hire-intake/decline-hire
+  - mgmt:operation/new-hire-intake/hand-over-employee
+  documents:
+  - mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
+  related: []
+- key: mgmt:term/vacancy
+  terms:
+    en:
+    - Vacancy
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/people-practice-training-materials-to-membership-hiring-training
+  - mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
+  related:
+  - pt:journey/member-hiring

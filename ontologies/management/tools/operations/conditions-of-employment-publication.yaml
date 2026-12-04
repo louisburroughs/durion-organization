@@ -1,0 +1,161 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/conditions-of-employment-publication"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/conditions-of-employment-publication"
+contract: "mgmt:catalog/contract/conditions-of-employment-publication"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: intranet / controlled-document publishing with versions and release approval."
+
+operations:
+  - id: "mgmt:operation/conditions-of-employment-publication/list-published-conditions"
+    purpose: "List the published conditions of employment, each with its source."
+    kind: query
+    when_to_use: >-
+      Use it when a team reads what a hire must meet, when an offer must state the conditions,
+      when a check asks whether a published condition calls for it, and when intake tests a hire.
+    when_not_to_use: >-
+      Do not use it to learn anything about a person. A condition names no person and holds no
+      result of a check. A requirement that is not in the list is not tested.
+    inputs: []
+    outputs:
+      - fact: "The published conditions of employment, each with its source"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: false
+      - fact: "The same conditions, as the only test for approval"
+        to: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+      - fact: "The same conditions, as the only test for approval"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2, 4]
+    errors:
+      - "mgmt.undecided.conditions-not-defined"
+    permission: "mgmt:permission/conditions-of-employment-publication/list-published-conditions"
+    callers:
+      roles:
+        - "pt:role/membership-coordinator"
+        - "mgmt:role/management-membership-steward"
+        - "mgmt:role/people-and-pay-framework-steward"
+        - "mgmt:role/employment-and-separation-officer"
+        - "mgmt:role/compliance-officer"
+        - "mgmt:role/enterprise-risk-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "The list itself is open (contract Outputs), as is whether it is one list or part of the hiring procedures and where it is published (contract open questions 3 and 4)."
+
+  - id: "mgmt:operation/conditions-of-employment-publication/propose-condition"
+    purpose: "Prepare a new or changed condition of employment from the source that calls for it."
+    kind: command
+    when_to_use: >-
+      Use it when an insurer's requirement or the risk position, received through Enterprise risk,
+      or a law, received through Compliance, calls for a condition or changes one.
+      Nothing is published until the condition is approved.
+    when_not_to_use: >-
+      Do not use it for a requirement that has no source, or for an insurer's requirement that
+      has not come through Enterprise risk. It never decides a hire and never records anything about a person.
+    inputs:
+      - fact: "A condition insurers or the risk position require"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: conditional
+        note: "When such a source calls for or changes a condition."
+      - fact: "A condition the law requires"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: conditional
+        note: "When a law calls for or changes a condition; with its jurisdiction."
+    outputs:
+      - fact: "The proposed condition with its source, awaiting approval"
+        to: "mgmt:role/people-and-pay-framework-steward"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [3, 4]
+    errors:
+      - "mgmt.not-ready.condition-source-missing"
+      - "mgmt.undecided.condition-scope"
+      - "mgmt.undecided.condition-changed-mid-hire"
+    permission: "mgmt:permission/conditions-of-employment-publication/propose-condition"
+    callers:
+      roles:
+        - "mgmt:role/people-and-pay-framework-steward"
+        - "mgmt:role/enterprise-risk-officer"
+        - "mgmt:role/compliance-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/people-and-pay-framework-steward"
+      moment: before_effect
+      what_is_approved: "The condition and its source, before it is published and can be tested at intake."
+    open: true
+    open_note: "Precondition 3 is open: which role approves a condition. Whether a condition the law requires is published here or in Compliance's obligations register is parked (contract open question 2)."
+
+  - id: "mgmt:operation/conditions-of-employment-publication/approve-condition"
+    purpose: "Approve a proposed condition so that it joins the published conditions of employment."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has read a proposed condition and its
+      source and agrees that a hire may be tested, and declined, on it.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not approve or decline a hire.
+    inputs:
+      - fact: "The proposed condition with its source"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The published conditions of employment, each with its source"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: false
+      - fact: "The same conditions, as the only test for approval"
+        to: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "mgmt.undecided.condition-scope"
+      - "mgmt.undecided.condition-changed-mid-hire"
+    permission: "mgmt:permission/conditions-of-employment-publication/approve-condition"
+    callers:
+      roles:
+        - "mgmt:role/people-and-pay-framework-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/people-and-pay-framework-steward"
+      moment: before_effect
+      what_is_approved: "The condition and its source, before it is published and can be tested at intake."
+    open: true
+    open_note: "Precondition 3 is open: which role approves a condition is not decided. The approver here is the capability's candidate owner."
+
+events:
+  - id: "mgmt:event/conditions-of-employment-publication/condition-required-by-insurer-or-risk-position"
+    direction: consumes
+    fact: "A condition insurers or the risk position require, with its source"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-talent-acquisition-conditions-required"
+    counterpart: "mgmt:subdomain/enterprise-risk"
+    operation: "mgmt:operation/conditions-of-employment-publication/propose-condition"
+  - id: "mgmt:event/conditions-of-employment-publication/conditions-published"
+    direction: emits
+    fact: "The published conditions of employment, each with its source"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-membership-hiring-procedures-and-hires"
+    counterpart: "pt:subdomain/membership-hiring"
+    operation: "mgmt:operation/conditions-of-employment-publication/approve-condition"
+
+open_questions:
+  - "No cross-domain contract is written for the Compliance to Talent acquisition row (Employment rules), so no consumed event is defined for a condition the law requires."
+  - "The contract speaks of a condition being changed but not of one being removed; no withdraw operation is designed."
+  - "How a published condition reaches the Business Support, Technical and Management Teams' own hiring is not carried by a cross-domain contract."
+  - "Guarantee 4 is proposed in the contract (its open question 1), not drawn from a scenario."
