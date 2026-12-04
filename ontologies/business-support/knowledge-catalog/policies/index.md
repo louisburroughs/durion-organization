@@ -11,3 +11,4 @@ Rules Durion has chosen. Back to the [catalog index](../index.md).
 | [Financial advice is advisory](financial-advice-is-advisory.md) | Financial Advisory advises; the Product Team decides. | draft |
 | [People-practice training and materials follow the Management Team's role and pay frameworks](people-practice-materials-follow-management-frameworks.md) | Training and materials on hiring, interviewing, onboarding and feedback are aligned with the Management Team's role and pay frameworks. | draft |
 | [Screening is advisory: Business Support equips and hands back, the team decides](screening-is-advisory.md) | Preliminary screening of candidates is a service a team asks for. | draft |
+| [Usage is for planning capacity, never a basis for charging a team](usage-is-not-a-basis-for-charging.md) | What each team uses of Business Support's services is recorded and reported transparently so that Business Support can plan its capacity. | draft |

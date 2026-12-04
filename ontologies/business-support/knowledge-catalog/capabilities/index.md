@@ -7,12 +7,24 @@ What the business can do. Back to the [catalog index](../index.md).
 | Entry | Description | Status |
 | --- | --- | --- |
 | [Access provisioning](access-provisioning.md) | Grants access to Durion systems and data on request, in line with access policy. | draft |
+| [Applicant record keeping](applicant-record-keeping.md) | Keeps, for each role a team asks to have screened, the record of the applications received, the screening steps taken and their outcomes, outside this repository. | draft |
+| [Application intake](application-intake.md) | Receives applications from candidates and shortlists from recruiting partners for a team's open role. | draft |
 | [Budget planning advice](budget-planning-advice.md) | Helps a team draft and review its budget against its actual product results. | draft |
+| [Consensus decision-making](consensus-decision-making.md) | Making the Business Support Team's own collective decisions by consensus of its members. | draft |
+| [Demand and capacity planning](demand-and-capacity-planning.md) | Turning usage into a view of demand so Business Support can plan where its capacity is needed. | draft |
 | [Hiring and interviewing training and materials](hiring-and-interviewing-training.md) | Trains teams in how to hire and interview, and publishes the materials they use, so they can run their own hiring. | draft |
 | [Hiring under corporate procedures](hiring-under-corporate-procedures.md) | Carrying a selected candidate through hiring within corporate personnel and budget procedures. | draft |
+| [Member selection](member-selection.md) | Choosing who joins the Business Support Team, with the team making the selection decision. | draft |
 | [New member onboarding](new-member-onboarding.md) | Bringing a new member into the team's ways of working and first responsibilities. | draft |
 | [Non-hire record disposal](non-hire-record-disposal.md) | Retains the records of candidates who were not hired for the period the retention schedule sets and then disposes of them in an evidenced way. | draft |
+| [Operating budget management](operating-budget-management.md) | Setting and managing the Business Support Team's own operating budget. | draft |
 | [Preliminary candidate screening](preliminary-candidate-screening.md) | Filters candidates at a team's request and hands the result back for the team to decide. | draft |
 | [Recruiting partner engagement support](recruiting-partner-engagement-support.md) | Helps a team engage a chosen recruiting partner, including getting terms and a contract in place. | draft |
 | [Recruiting partner search](recruiting-partner-search.md) | Finds outside recruiting partners and agencies that fit a team's hiring need, so the team can choose one. | draft |
 | [Role and pay framework alignment](role-and-pay-framework-alignment.md) | Keeps training and materials consistent with the Management Team's role and pay frameworks, so that what a team reads about roles and pay when it hires matches what the Management Team has published. | draft |
+| [Screened shortlist handover](screened-shortlist-handover.md) | Passes screened candidates to the requesting team with the reasons each one passed the filter. | draft |
+| [Screening criteria definition](screening-criteria-definition.md) | Agrees with the requesting team the criteria candidates are filtered against before screening starts. | draft |
+| [Staffing needs identification](staffing-needs-identification.md) | Working out which skills and roles the team lacks, from service demand and members' commitments. | draft |
+| [Team capacity planning](team-capacity-planning.md) | Balancing the team's available capacity against expected demand for its services. | draft |
+| [Team decision log](team-decision-log.md) | Recording the team's collective decisions and their status so members can find and revisit them. | draft |
+| [Vacancy definition](vacancy-definition.md) | Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. | draft |

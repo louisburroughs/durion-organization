@@ -221,6 +221,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI forecasts demand from usage, but deciding where capacity goes is a judgement a role holder must approve and answer for."
+    sources: ["bss:catalog/capability/demand-and-capacity-planning", "bss:catalog/contract/demand-and-capacity-planning"]
   - id: bss:capability/service-level-performance-reporting
     type: Capability
     label: "Service level performance reporting"
@@ -817,6 +818,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Criteria are agreed in conversation with the requesting team and need judgement on job-relatedness and fairness; AI drafts and checks them."
+    sources: ["bss:catalog/capability/screening-criteria-definition", "bss:catalog/contract/screening-criteria-definition"]
   - id: bss:capability/application-intake
     type: Capability
     label: "Application intake"
@@ -827,6 +829,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Receiving, acknowledging and filing applications and partner shortlists against an open role follows fixed rules with no judgement."
+    sources: ["bss:catalog/capability/application-intake", "bss:catalog/contract/application-intake"]
   - id: bss:capability/screened-shortlist-handover
     type: Capability
     label: "Screened shortlist handover"
@@ -838,6 +841,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI writes the reasons each candidate passed; a role approves them before the team sees them, and delivery itself is rule-based."
+    sources: ["bss:catalog/capability/screened-shortlist-handover", "bss:catalog/contract/screened-shortlist-handover"]
   - id: bss:capability/applicant-record-keeping
     type: Capability
     label: "Applicant record keeping"
@@ -848,6 +852,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Applications, screening steps and outcomes are logged by the system as they happen, under rules a role owns."
+    sources: ["bss:catalog/capability/applicant-record-keeping", "bss:catalog/contract/applicant-record-keeping"]
   - id: bss:capability/non-hire-record-disposal
     type: Capability
     label: "Non-hire record disposal"
@@ -1473,6 +1478,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "Consensus is the members' own agreement and accountability; AI can only prepare options and summaries beforehand."
+    sources: ["bss:catalog/capability/consensus-decision-making", "bss:catalog/contract/consensus-decision-making"]
   - id: bss:capability/escalation-to-management-team
     type: Capability
     label: "Escalation to Management Team"
@@ -1496,6 +1502,7 @@ nodes:
       mode_reason: "AI drafts each entry from the meeting; a member confirms the wording, since the log is what the team is held to."
 
   # Capabilities of Membership & hiring
+    sources: ["bss:catalog/capability/team-decision-log", "bss:catalog/contract/team-decision-log"]
   - id: bss:capability/member-selection
     type: Capability
     label: "Member selection"
@@ -1506,6 +1513,7 @@ nodes:
       mode: human-only
       provider: in-house
       mode_reason: "Choosing a colleague rests on trust and the team's own judgement; automated selection may also be restricted by law (jurisdiction to check)."
+    sources: ["bss:catalog/capability/member-selection", "bss:catalog/contract/member-selection"]
   - id: bss:capability/hiring-under-corporate-procedures
     type: Capability
     label: "Hiring under corporate procedures"
@@ -1528,6 +1536,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can derive skill gaps from demand and commitment data; the team must agree that the gap is real."
+    sources: ["bss:catalog/capability/staffing-needs-identification", "bss:catalog/contract/staffing-needs-identification"]
   - id: bss:capability/new-member-onboarding
     type: Capability
     label: "New member onboarding"
@@ -1549,6 +1558,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI drafts the role description from the identified need; the team approves it before asking for the vacancy to be opened."
+    sources: ["bss:catalog/capability/vacancy-definition", "bss:catalog/contract/vacancy-definition"]
   - id: bss:capability/resignation-receipt
     type: Capability
     label: "Resignation receipt"
@@ -1667,6 +1677,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can forecast demand against capacity; the team approves the balance because it changes members' workload."
+    sources: ["bss:catalog/capability/team-capacity-planning", "bss:catalog/contract/team-capacity-planning"]
   - id: bss:capability/team-risk-reporting
     type: Capability
     label: "Team risk reporting"
@@ -1711,6 +1722,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "AI can prepare figures and scenarios; setting the budget is a judgement the team makes and answers for."
+    sources: ["bss:catalog/capability/operating-budget-management", "bss:catalog/contract/operating-budget-management"]
   - id: bss:capability/profit-share-allocation
     type: Capability
     label: "Profit-share allocation"
@@ -5634,6 +5646,369 @@ nodes:
   - id: bss:term/security-and-access-policies
     type: Concept
     label: "Security and access policies"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:policy/usage-is-not-a-basis-for-charging
+    type: Rule
+    label: "Usage is for planning capacity, never a basis for charging a team"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["bss:catalog/policy/usage-is-not-a-basis-for-charging"]
+  - id: bss:specification/applicant-record-keeping
+    type: Document
+    label: "Applicant record keeping (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/applicant-record-keeping"]
+  - id: bss:specification/application-intake
+    type: Document
+    label: "Application intake (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/application-intake"]
+  - id: bss:specification/consensus-decision-making
+    type: Document
+    label: "Consensus decision-making (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/consensus-decision-making"]
+  - id: bss:specification/demand-and-capacity-planning
+    type: Document
+    label: "Demand and capacity planning (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/demand-and-capacity-planning"]
+  - id: bss:specification/member-selection
+    type: Document
+    label: "Member selection (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/member-selection"]
+  - id: bss:specification/operating-budget-management
+    type: Document
+    label: "Operating budget management (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/operating-budget-management"]
+  - id: bss:specification/screened-shortlist-handover
+    type: Document
+    label: "Screened shortlist handover (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/screened-shortlist-handover"]
+  - id: bss:specification/screening-criteria-definition
+    type: Document
+    label: "Screening criteria definition (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/screening-criteria-definition"]
+  - id: bss:specification/staffing-needs-identification
+    type: Document
+    label: "Staffing needs identification (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/staffing-needs-identification"]
+  - id: bss:specification/team-capacity-planning
+    type: Document
+    label: "Team capacity planning (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/team-capacity-planning"]
+  - id: bss:specification/team-decision-log
+    type: Document
+    label: "Team decision log (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/team-decision-log"]
+  - id: bss:specification/vacancy-definition
+    type: Document
+    label: "Vacancy definition (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/vacancy-definition"]
+  - id: bss:contract/applicant-record-keeping
+    type: Document
+    label: "Applicant record keeping: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/applicant-record-keeping"]
+  - id: bss:contract/application-intake
+    type: Document
+    label: "Application intake: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/application-intake"]
+  - id: bss:contract/consensus-decision-making
+    type: Document
+    label: "Consensus decision-making: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/consensus-decision-making"]
+  - id: bss:contract/demand-and-capacity-planning
+    type: Document
+    label: "Demand and capacity planning: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/demand-and-capacity-planning"]
+  - id: bss:contract/member-selection
+    type: Document
+    label: "Member selection: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/member-selection"]
+  - id: bss:contract/operating-budget-management
+    type: Document
+    label: "Operating budget management: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/operating-budget-management"]
+  - id: bss:contract/screened-shortlist-handover
+    type: Document
+    label: "Screened shortlist handover: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/screened-shortlist-handover"]
+  - id: bss:contract/screening-criteria-definition
+    type: Document
+    label: "Screening criteria definition: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/screening-criteria-definition"]
+  - id: bss:contract/staffing-needs-identification
+    type: Document
+    label: "Staffing needs identification: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/staffing-needs-identification"]
+  - id: bss:contract/team-capacity-planning
+    type: Document
+    label: "Team capacity planning: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/team-capacity-planning"]
+  - id: bss:contract/team-decision-log
+    type: Document
+    label: "Team decision log: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/team-decision-log"]
+  - id: bss:contract/vacancy-definition
+    type: Document
+    label: "Vacancy definition: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/vacancy-definition"]
+  - id: bss:term/application
+    type: Concept
+    label: "Application"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/filed-applications
+    type: Concept
+    label: "Filed applications"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/open-role
+    type: Concept
+    label: "Open role"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/requesting-team
+    type: Concept
+    label: "Requesting team"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/screening-request
+    type: Concept
+    label: "Screening request"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/screening-criteria
+    type: Concept
+    label: "Screening criteria"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/screened-shortlist
+    type: Concept
+    label: "Screened shortlist"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/reasons-a-candidate-passed
+    type: Concept
+    label: "Reasons (a candidate passed)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/applicant-record
+    type: Concept
+    label: "Applicant record"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/service-usage
+    type: Concept
+    label: "Service usage"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/demand-view
+    type: Concept
+    label: "Demand view"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/staffing-need
+    type: Concept
+    label: "Staffing need"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/decision-of-the-team-business-support-team
+    type: Concept
+    label: "Decision of the team (Business Support Team)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/team-s-selection-business-support-team
+    type: Concept
+    label: "Team's selection (Business Support Team)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/cost-of-a-planned-vacancy
+    type: Concept
+    label: "Cost of a planned vacancy"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/operating-budget-business-support-team
+    type: Concept
+    label: "Operating budget (Business Support Team)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/capacity-balance
+    type: Concept
+    label: "Capacity balance"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/capacity-shortfall
+    type: Concept
+    label: "Capacity shortfall"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/view-of-expected-demand
+    type: Concept
+    label: "View of expected demand"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/available-capacity
+    type: Concept
+    label: "Available capacity"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/team-decision-log
+    type: Concept
+    label: "Team decision log"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/decision-entry
+    type: Concept
+    label: "Decision entry"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/decision-record
+    type: Concept
+    label: "Decision record"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/role-description
+    type: Concept
+    label: "Role description"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/budget-confirmation-for-a-vacancy
+    type: Concept
+    label: "Budget confirmation (for a vacancy)"
     props:
       status: draft
       glossary: bss:catalog/glossary
@@ -16876,3 +17251,372 @@ edges:
     props:
       basis: "ontologies/business-support/domain-models/journey-map.md, 'Hiring a Business Support Team member' leads to 'Onboarding a new Business Support Team member'"
       note: "The person is placed in the team before the team onboards; mere order, since onboarding is also used for a member arriving by transfer."
+  - from: bss:subdomain/service-usage-demand-reporting
+    to: bss:policy/usage-is-not-a-basis-for-charging
+    type: governed_by
+  - from: bss:capability/demand-and-capacity-planning
+    to: bss:policy/usage-is-not-a-basis-for-charging
+    type: governed_by
+  - from: bss:capability/applicant-record-keeping
+    to: bss:policy/access-follows-access-policy
+    type: governed_by
+  - from: bss:capability/applicant-record-keeping
+    to: bss:policy/screening-is-advisory
+    type: governed_by
+  - from: bss:capability/applicant-record-keeping
+    to: bss:specification/applicant-record-keeping
+    type: documented_by
+  - from: bss:capability/application-intake
+    to: bss:policy/screening-is-advisory
+    type: governed_by
+  - from: bss:capability/application-intake
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: bss:capability/application-intake
+    to: bss:specification/application-intake
+    type: documented_by
+  - from: bss:capability/consensus-decision-making
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: bss:capability/consensus-decision-making
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: bss:capability/consensus-decision-making
+    to: bss:policy/screening-is-advisory
+    type: governed_by
+  - from: bss:capability/consensus-decision-making
+    to: bss:specification/consensus-decision-making
+    type: documented_by
+  - from: bss:capability/demand-and-capacity-planning
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: bss:capability/demand-and-capacity-planning
+    to: bss:specification/demand-and-capacity-planning
+    type: documented_by
+  - from: bss:capability/member-selection
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: bss:capability/member-selection
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: bss:capability/member-selection
+    to: bss:policy/screening-is-advisory
+    type: governed_by
+  - from: bss:capability/member-selection
+    to: mgmt:policy/hire-approval-on-published-conditions
+    type: governed_by
+  - from: bss:capability/member-selection
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: bss:capability/member-selection
+    to: bss:specification/member-selection
+    type: documented_by
+  - from: bss:capability/operating-budget-management
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: bss:capability/operating-budget-management
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: bss:capability/operating-budget-management
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: bss:capability/operating-budget-management
+    to: bss:policy/financial-advice-is-advisory
+    type: governed_by
+  - from: bss:capability/operating-budget-management
+    to: bss:specification/operating-budget-management
+    type: documented_by
+  - from: bss:capability/screened-shortlist-handover
+    to: bss:policy/screening-is-advisory
+    type: governed_by
+  - from: bss:capability/screened-shortlist-handover
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: bss:capability/screened-shortlist-handover
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: bss:capability/screened-shortlist-handover
+    to: bss:specification/screened-shortlist-handover
+    type: documented_by
+  - from: bss:capability/screening-criteria-definition
+    to: bss:policy/screening-is-advisory
+    type: governed_by
+  - from: bss:capability/screening-criteria-definition
+    to: bss:policy/people-practice-materials-follow-management-frameworks
+    type: governed_by
+  - from: bss:capability/screening-criteria-definition
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: bss:capability/screening-criteria-definition
+    to: bss:specification/screening-criteria-definition
+    type: documented_by
+  - from: bss:capability/staffing-needs-identification
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: bss:capability/staffing-needs-identification
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: bss:capability/staffing-needs-identification
+    to: bss:specification/staffing-needs-identification
+    type: documented_by
+  - from: bss:capability/team-capacity-planning
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: bss:capability/team-capacity-planning
+    to: bss:specification/team-capacity-planning
+    type: documented_by
+  - from: bss:capability/team-decision-log
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: bss:capability/team-decision-log
+    to: bss:specification/team-decision-log
+    type: documented_by
+  - from: bss:capability/vacancy-definition
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: bss:capability/vacancy-definition
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: bss:capability/vacancy-definition
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: bss:capability/vacancy-definition
+    to: bss:policy/screening-is-advisory
+    type: governed_by
+  - from: bss:capability/vacancy-definition
+    to: bss:specification/vacancy-definition
+    type: documented_by
+  - from: bss:capability/applicant-record-keeping
+    to: bss:contract/applicant-record-keeping
+    type: documented_by
+  - from: bss:capability/application-intake
+    to: bss:contract/application-intake
+    type: documented_by
+  - from: bss:capability/consensus-decision-making
+    to: bss:contract/consensus-decision-making
+    type: documented_by
+  - from: bss:capability/demand-and-capacity-planning
+    to: bss:contract/demand-and-capacity-planning
+    type: documented_by
+  - from: bss:capability/member-selection
+    to: bss:contract/member-selection
+    type: documented_by
+  - from: bss:capability/operating-budget-management
+    to: bss:contract/operating-budget-management
+    type: documented_by
+  - from: bss:capability/screened-shortlist-handover
+    to: bss:contract/screened-shortlist-handover
+    type: documented_by
+  - from: bss:capability/screening-criteria-definition
+    to: bss:contract/screening-criteria-definition
+    type: documented_by
+  - from: bss:capability/staffing-needs-identification
+    to: bss:contract/staffing-needs-identification
+    type: documented_by
+  - from: bss:capability/team-capacity-planning
+    to: bss:contract/team-capacity-planning
+    type: documented_by
+  - from: bss:capability/team-decision-log
+    to: bss:contract/team-decision-log
+    type: documented_by
+  - from: bss:capability/vacancy-definition
+    to: bss:contract/vacancy-definition
+    type: documented_by
+  - from: bss:capability/vacancy-definition
+    to: bss:capability/application-intake
+    type: precedes
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/contracts/application-intake.md; bss:journey/member-hiring"
+      note: "Stage 3 before stage 4; intake needs an open role, but the same intake serves other teams' open roles."
+  - from: bss:capability/recruiting-partner-engagement-support
+    to: bss:capability/application-intake
+    type: precedes
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/contracts/application-intake.md, precondition 2"
+      note: "Shortlists come from engaged partners; direct applications need no partner."
+  - from: bss:capability/application-intake
+    to: bss:capability/applicant-record-keeping
+    type: triggers
+    props:
+      basis: "bss:journey/applicant-record-lifecycle (trigger); graph mode reason of applicant-record-keeping"
+      note: "The applicant record is opened when applications for a role are received."
+  - from: bss:capability/preliminary-candidate-screening
+    to: bss:capability/application-intake
+    type: requires
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/contracts/application-intake.md; contracts/preliminary-candidate-screening.md Inputs"
+      note: "Screening's inputs (applications, candidate shortlist) are in Candidate screening support only because intake received them."
+  - from: bss:capability/preliminary-candidate-screening
+    to: bss:capability/screening-criteria-definition
+    type: requires
+    props:
+      basis: "graph description of screening-criteria-definition; contracts/screening-criteria-definition.md guarantee 1"
+      note: "Candidates are filtered only against criteria agreed before screening starts."
+  - from: bss:capability/vacancy-definition
+    to: bss:capability/screening-criteria-definition
+    type: precedes
+    props:
+      basis: "bss:journey/member-hiring"
+      note: "Stage 3 before stage 5; the open role and its requirements."
+  - from: bss:capability/screening-criteria-definition
+    to: bss:capability/application-intake
+    type: parallel_with
+    props:
+      basis: "contracts/screening-criteria-definition.md"
+      note: "Neither needs the other's output."
+  - from: bss:capability/screened-shortlist-handover
+    to: bss:capability/preliminary-candidate-screening
+    type: requires
+    props:
+      basis: "contracts/screened-shortlist-handover.md precondition 2"
+      note: "There is a shortlist only because screening filtered the candidates."
+  - from: bss:capability/screened-shortlist-handover
+    to: bss:capability/member-selection
+    type: precedes
+    props:
+      basis: "bss:journey/member-hiring; bss:catalog/policy/screening-is-advisory point 3"
+      note: "Stage 5 before stage 6; the team needs no shortlist to select."
+  - from: bss:capability/screened-shortlist-handover
+    to: bss:capability/applicant-record-keeping
+    type: triggers
+    props:
+      basis: "graph description of applicant-record-keeping"
+      note: "The handover is a screening outcome the applicant record keeps."
+  - from: bss:capability/non-hire-record-disposal
+    to: bss:capability/applicant-record-keeping
+    type: requires
+    props:
+      basis: "contracts/applicant-record-keeping.md guarantee 5; contracts/non-hire-record-disposal.md Inputs"
+      note: "Non-hire records are held in Candidate screening support only because the applicant record was kept."
+  - from: bss:capability/applicant-record-keeping
+    to: bss:capability/preliminary-candidate-screening
+    type: parallel_with
+    props:
+      basis: "graph mode reason of applicant-record-keeping"
+      note: "Screening steps are recorded as they happen."
+  - from: bss:capability/member-selection
+    to: bss:capability/applicant-record-keeping
+    type: precedes
+    props:
+      basis: "bss:journey/member-hiring stages 6 and 8"
+      note: "Only for the record's end at stage 8: who was not hired is known once the team has selected. Weak; drop if the journey's stage for record keeping is moved."
+  - from: bss:capability/team-capacity-planning
+    to: bss:capability/demand-and-capacity-planning
+    type: requires
+    props:
+      basis: "graph.yaml descriptions of both capabilities; bss journey map, member-hiring stage 1. The contract of team-capacity-planning belongs to bss-team-management: confirm against it."
+      note: "Team capacity planning balances capacity against expected demand; the demand view is where that demand comes from."
+  - from: bss:capability/staffing-needs-identification
+    to: bss:capability/demand-and-capacity-planning
+    type: requires
+    props:
+      basis: "graph.yaml description of staffing-needs-identification; bss journey map, member-hiring stage 1. The contract of staffing-needs-identification belongs to bss-team-management: confirm against it."
+      note: "Staffing needs are worked out from service demand and members' commitments."
+  - from: bss:capability/team-capacity-planning
+    to: bss:capability/staffing-needs-identification
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Same stage 1 here; in bss:journey/capacity-and-staffing-review (which this journey comes from) the comparison of demand with capacity is stage 1 and the staffing need stage 2. Mere order: no source names the capability that supplies the view of work against commitments. Written by run bss-team-management-2."
+  - from: bss:capability/staffing-needs-identification
+    to: bss:capability/consensus-decision-making
+    type: triggers
+    props:
+      basis: "bss:catalog/contract/staffing-needs-identification guarantee 1; bss:catalog/contract/consensus-decision-making precondition 3"
+      note: "The approved staffing need is put to the team for its consensus decision on opening a vacancy (stage 2). Not requires: consensus decision-making is used in many journeys without it."
+  - from: bss:capability/consensus-decision-making
+    to: bss:capability/team-decision-log
+    type: triggers
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md; graph description of bss:capability/team-decision-log"
+      note: "Stage 2 lists both; the log records the team's collective decisions and their status. Written by run bss-team-management-2, whose contract may state it as requires from its side."
+  - from: bss:capability/consensus-decision-making
+    to: bss:capability/vacancy-definition
+    type: precedes
+    props:
+      basis: "bss:catalog/contract/consensus-decision-making guarantee 4; journey map"
+      note: "Stage 2 before stage 3; no vacancy is defined while consensus is not reached (guarantee 4). Whether vacancy definition's own precondition makes this requires is for run bss-team-management-2."
+  - from: bss:capability/operating-budget-management
+    to: bss:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "bss:catalog/contract/operating-budget-management precondition 1"
+      note: "Its precondition 1 (the team has agreed by consensus to open a vacancy) holds only because of the stage 2 decision. Holds in this journey only; in the capability's own budget cycle the budget is drafted before the consensus on it."
+  - from: bss:capability/operating-budget-management
+    to: bss:capability/vacancy-definition
+    type: parallel_with
+    props:
+      basis: "journey map stage 3; graph edge bss:role/bss-budget-steward relates_to bss:capability/vacancy-definition"
+      note: "Same stage 3, each feeding the other: the vacancy supplies the published role the cost rests on; the graph gives the budget steward's confirmation of the budget as a contribution to vacancy definition."
+  - from: bss:capability/hiring-under-corporate-procedures
+    to: bss:capability/operating-budget-management
+    type: requires
+    props:
+      basis: "bss:catalog/contract/hiring-under-corporate-procedures precondition 3; bss:catalog/contract/operating-budget-management guarantee 2"
+      note: "Its precondition 3 (the budget steward has confirmed the team budget for the hire) holds only through the confirmation given here. Whether the stage 3 and stage 7 confirmations are one fact is open."
+  - from: bss:capability/member-selection
+    to: bss:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "bss:catalog/contract/member-selection guarantee 1"
+      note: "The selection is the stage 6 consensus decision; none exists without it."
+  - from: bss:capability/member-selection
+    to: bss:capability/vacancy-definition
+    type: requires
+    props:
+      basis: "bss:catalog/contract/member-selection precondition 1"
+      note: "Precondition 1: the vacancy the candidates are for. Written by run bss-team-management-2."
+  - from: bss:capability/member-selection
+    to: mgmt:capability/hiring-procedures
+    type: requires
+    props:
+      basis: "bss:catalog/contract/member-selection precondition 1; mgmt:catalog/policy/hiring-within-corporate-procedures"
+      note: "Precondition 1: the vacancy is opened within the corporate hiring procedures kept there."
+  - from: bss:capability/preliminary-candidate-screening
+    to: bss:capability/member-selection
+    type: precedes
+    props:
+      basis: "journey map; bss:catalog/policy/screening-is-advisory"
+      note: "Stage 5 before stage 6; on request only, never required."
+  - from: bss:capability/hiring-and-interviewing-training
+    to: bss:capability/member-selection
+    type: parallel_with
+    props:
+      basis: "journey map stage 6"
+      note: "Same stage 6; offered on request, not a condition. (The Product Team journey reports the same pair as precedes.)"
+  - from: bss:capability/hiring-under-corporate-procedures
+    to: bss:capability/member-selection
+    type: requires
+    props:
+      basis: "bss:catalog/contract/hiring-under-corporate-procedures precondition 1"
+      note: "Its precondition 1 (the team has selected the candidate by consensus) holds only through the recorded selection."
+  - from: bss:capability/team-decision-log
+    to: bss:capability/vacancy-definition
+    type: precedes
+    props:
+      basis: "bss:journey/member-hiring stages 2 and 3"
+      note: "Stage 2 before stage 3; the vacancy rests on the consensus decision, not on its log entry."
+  - from: bss:capability/vacancy-definition
+    to: bss:capability/staffing-needs-identification
+    type: requires
+    props:
+      basis: "contracts/vacancy-definition.md; graph mode_reason of bss:capability/vacancy-definition"
+      note: "Precondition 2: the role description is drafted from the identified need."
+  - from: bss:capability/vacancy-definition
+    to: mgmt:capability/hiring-procedures
+    type: requires
+    props:
+      basis: "contracts/vacancy-definition.md; mgmt:catalog/contract/hiring-procedures guarantee 1; graph edge to Talent acquisition"
+      note: "Precondition 3: the vacancy is opened within the published hiring procedures."
+  - from: bss:capability/vacancy-definition
+    to: mgmt:capability/role-and-pay-frameworks
+    type: requires
+    props:
+      basis: "contracts/vacancy-definition.md; mgmt:catalog/policy/published-roles-and-base-pay"
+      note: "Precondition 4: the vacancy is for a published role."
+  - from: bss:capability/hiring-under-corporate-procedures
+    to: bss:capability/vacancy-definition
+    type: requires
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/contracts/hiring-under-corporate-procedures.md precondition 2"
+      note: "That contract's precondition 2: the person was selected for a vacancy opened within corporate hiring procedures."

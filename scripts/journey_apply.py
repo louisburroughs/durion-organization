@@ -217,13 +217,22 @@ def add_graph(notes):
         if not isinstance(e, dict) or e.get("type") not in ORDER:
             continue
         pair = (e["from"], e["to"])
+        back = (e["to"], e["from"])
+
+        def first(a, b, typ):  # which capability the edge says comes first; None for parallel
+            return None if typ == "parallel_with" else (b if typ == "requires" else a)
+
+        mine = first(e["from"], e["to"], e["type"])
+        clash = None
         if pair in typed and typed[pair] != e["type"]:
-            report.append(f"edge clash ({run}): {e['from']} {e['type']} {e['to']}, but the graph holds {typed[pair]}; kept the graph's")
+            clash = f"the graph holds {typed[pair]} for the same pair"
+        elif back in typed and first(e["to"], e["from"], typed[back]) != mine:
+            clash = f"the graph holds the reverse as {typed[back]}, which gives the other order"
+        if clash:
+            report.append(f"edge clash ({run}): {e['from']} {e['type']} {e['to']}, but {clash}; not added")
             continue
-        if (e["to"], e["from"]) in typed and not (e["type"] == "parallel_with" == typed[(e["to"], e["from"])]):
-            report.append(f"edge clash ({run}): {e['from']} {e['type']} {e['to']}, but the graph holds the reverse "
-                          f"({typed[(e['to'], e['from'])]}); not added")
-            continue
+        if back in typed and e["type"] != "parallel_with":
+            continue  # the graph already says the same order from the other side
         typed[pair] = e["type"]
         edge(e["from"], e["to"], e["type"], {"basis": str(e.get("basis", "")), "note": str(e.get("why", ""))})
     for run, s in each(notes, "shared_terms"):
