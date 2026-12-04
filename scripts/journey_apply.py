@@ -332,6 +332,8 @@ def review(journey, label, notes, checks):
     table("handovers_without_row", ["from", "to", "what"], "None reported.")
     o.append("## Evidence still needed\n")
     table("evidence_needed", ["point", "jurisdiction", "kind_of_source"], "None reported.")
+    o.append("## Access review of earlier tool designs (Proposals)\n")
+    table("access_review", ["permission_or_bundle", "finding", "proposal"], "None reported.")
     o.append("## Cross-team conflicts\n")
     table("conflicts", ["conflict"], "None reported.")
     o.append("## Found while applying the notes\n")

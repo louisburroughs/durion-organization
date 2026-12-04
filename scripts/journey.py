@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Run one journey through phases 5 to 8 of the how-to: plan the work, then apply the agents' notes.
 
+  python3 scripts/journey.py next                         journeys not yet finished, those with most of
+                                                         their capabilities already written first
   python3 scripts/journey.py plan <journey-id>            the worklist: stages, capabilities, what
                                                          each still lacks, and one packet per agent
   python3 scripts/journey.py apply <journey-id> <notes>   carry the agents' notes (a folder of YAML)
@@ -77,8 +79,28 @@ def plan(journey):
     print(yaml.safe_dump(out, sort_keys=False, width=1000))
 
 
+def next_journeys():
+    nodes, edges = load()
+    uses = {}
+    for e in edges:
+        if e["type"] == "uses" and ":journey/" in e["from"]:
+            uses.setdefault(e["from"], set()).add(e["to"])
+    rows = []
+    for j, caps in uses.items():
+        left = [c for c in caps if missing(c)]
+        if left:
+            rows.append((len(caps) - len(left), len(left), j, nodes[j]["label"]))
+    rows.sort(key=lambda r: (-r[0], r[1]))
+    print("done  to write  journey")
+    for done, left, j, label in rows[:25]:
+        print(f"{done:4}  {left:8}  {j}  ({label})")
+    print(f"\n{len(uses) - len(rows)} of {len(uses)} journeys have every capability written.")
+
+
 if __name__ == "__main__":
-    if len(sys.argv) >= 3 and sys.argv[1] == "plan":
+    if len(sys.argv) == 2 and sys.argv[1] == "next":
+        next_journeys()
+    elif len(sys.argv) >= 3 and sys.argv[1] == "plan":
         plan(sys.argv[2])
     elif len(sys.argv) >= 4 and sys.argv[1] == "apply":
         from journey_apply import apply
