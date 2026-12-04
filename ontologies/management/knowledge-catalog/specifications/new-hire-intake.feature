@@ -53,3 +53,9 @@ Feature: New-hire intake
     And the person meets every published condition of employment
     When the hire is put forward for approval at intake
     Then the hire is not declined on any ground other than a published condition
+
+  Scenario: A hire is approved on condition that employment eligibility is verified
+    Given a Product Team hands over the person it has selected
+    And every published condition that can be tested before the employment agreement is met
+    When the hire is put forward for approval at intake
+    Then the hire is approved on condition that employment eligibility is verified

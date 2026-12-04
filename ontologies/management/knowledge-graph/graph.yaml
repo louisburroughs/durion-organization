@@ -3295,6 +3295,9 @@ nodes:
         - name: "Preparation and signature of the employment agreement"
           roles: ["mgmt:role/employment-and-separation-officer", "mgmt:role/people-and-pay-framework-steward"]
           gap: "Who signs for the corporation is not decided; the signing-authority list sits with Governance."
+        - name: "Verification of employment eligibility, after the offer is accepted and before or at the start of work"
+          roles: ["mgmt:role/employment-and-separation-officer"]
+          gap: "What happens to the agreement and the hire when eligibility cannot be verified is not decided."
         - name: "Opening of the employee record, including work location"
           roles: ["mgmt:role/employment-and-separation-officer", "mgmt:role/payroll-and-benefits-administrator"]
         - name: "Set-up on payroll, tax withholding and benefits"
@@ -13221,62 +13224,62 @@ edges:
     to: mgmt:capability/employee-record-keeping
     type: uses
     props:
-      stage: 4
+      stage: 5
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/payroll-processing
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/payroll-tax-withholding
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/benefits-administration
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/joiner-and-leaver-setup
     type: uses
     props:
-      stage: 6
+      stage: 7
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/device-provisioning-and-lifecycle
     type: uses
     props:
-      stage: 6
+      stage: 7
   - from: mgmt:journey/new-hire-employment
     to: bss:capability/access-provisioning
     type: uses
     props:
-      stage: 6
+      stage: 7
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/new-hire-intake
     type: uses
     props:
-      stage: 7
+      stage: 8
   - from: mgmt:journey/new-hire-employment
     to: pt:capability/new-member-onboarding
     type: uses
     props:
-      stage: 7
+      stage: 8
   - from: mgmt:journey/new-hire-employment
     to: bss:capability/new-member-onboarding
     type: uses
     props:
-      stage: 7
+      stage: 8
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/new-member-onboarding
     type: uses
     props:
-      stage: 7
+      stage: 8
   - from: mgmt:journey/new-hire-employment
     to: tech:capability/new-hire-onboarding
     type: uses
     props:
-      stage: 7
+      stage: 8
   - from: mgmt:journey/new-hire-employment
     to: mgmt:domain/human-resources
     type: relates_to
@@ -20449,7 +20452,7 @@ edges:
     to: mgmt:capability/employment-eligibility-verification
     type: uses
     props:
-      stage: 2
+      stage: 4
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/pre-employment-background-check
     type: uses

@@ -9,7 +9,7 @@ sources: [mgmt:model/domain-map]
 
 # Management Team journey map
 
-A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 152 journeys with 806 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
+A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 152 journeys with 807 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
 
 The domain agents proposed these in December 2026. **None is agreed.**
 
@@ -101,12 +101,13 @@ Takes a person a team has selected through to employee: agreement, eligibility, 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Receipt of the selected hire from the team | New-hire intake, Member selection and hiring (Product Team), Hiring under corporate procedures (Business Support Team), Hiring within corporate procedures (Technical Team), Team hiring within procedures | People and pay framework steward, Membership coordinator (Product Team), Business Support membership coordinator (Business Support Team), Membership coordinator (Technical Team), Management Team membership steward |
-| 2 | Checks and approval against the published conditions of employment<br>*Gap:* The conditions of employment are not yet defined, and the law behind each check is not in the RAG (US federal and the states involved first, then Canada). | Conditions of employment publication, Employment eligibility verification, Pre-employment background check, New-hire intake | Employment and separation officer, People and pay framework steward |
+| 2 | Checks and approval against the published conditions of employment<br>*Gap:* The conditions of employment are not yet defined, and the law behind each check is not in the RAG (US federal and the states involved first, then Canada). | Conditions of employment publication, Pre-employment background check, New-hire intake | Employment and separation officer, People and pay framework steward |
 | 3 | Preparation and signature of the employment agreement<br>*Gap:* Who signs for the corporation is not decided; the signing-authority list sits with Governance. | Employment agreements | Employment and separation officer, People and pay framework steward |
-| 4 | Opening of the employee record, including work location | Employee record keeping | Employment and separation officer, Payroll and benefits administrator |
-| 5 | Set-up on payroll, tax withholding and benefits<br>*Gap:* State payroll tax registration where Durion has no employee yet in that state has no capability. | Payroll processing, Payroll tax withholding, Benefits administration | Payroll and benefits administrator |
-| 6 | Provision of devices and accounts | Joiner and leaver setup, Device provisioning and lifecycle, Access provisioning (Business Support Team) | Workplace technology administrator, Access administrator (Business Support Team) |
-| 7 | Handover to the team for onboarding | New-hire intake, New member onboarding (Product Team), New member onboarding (Business Support Team), New member onboarding, New-hire onboarding (Technical Team) | People and pay framework steward, Membership coordinator (Product Team), Onboarding guide (Technical Team) |
+| 4 | Verification of employment eligibility, after the offer is accepted and before or at the start of work<br>*Gap:* What happens to the agreement and the hire when eligibility cannot be verified is not decided. | Employment eligibility verification | Employment and separation officer |
+| 5 | Opening of the employee record, including work location | Employee record keeping | Employment and separation officer, Payroll and benefits administrator |
+| 6 | Set-up on payroll, tax withholding and benefits<br>*Gap:* State payroll tax registration where Durion has no employee yet in that state has no capability. | Payroll processing, Payroll tax withholding, Benefits administration | Payroll and benefits administrator |
+| 7 | Provision of devices and accounts | Joiner and leaver setup, Device provisioning and lifecycle, Access provisioning (Business Support Team) | Workplace technology administrator, Access administrator (Business Support Team) |
+| 8 | Handover to the team for onboarding | New-hire intake, New member onboarding (Product Team), New member onboarding (Business Support Team), New member onboarding, New-hire onboarding (Technical Team) | People and pay framework steward, Membership coordinator (Product Team), Onboarding guide (Technical Team) |
 
 ### Placing a person in the Technical Team
 

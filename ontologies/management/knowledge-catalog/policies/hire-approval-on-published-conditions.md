@@ -20,12 +20,13 @@ Draft. Not agreed until the steward approves it.
 1. The Management Team approves each hire a team has selected before the person is employed. The approval sits in Talent acquisition, in [new-hire intake](../capabilities/new-hire-intake.md).
 2. The approval tests the hire against **specific published conditions of employment** and nothing else.
 3. A hire may be declined only where a published condition is not met.
-4. The checks and the approval come before the employment agreement: an agreement is prepared and signed only for an approved hire.
-5. Otherwise the Management Team **does not substitute its judgment for the team's**. The choice of person stays with the team ([the team selects its own members](../../../product-team/knowledge-catalog/policies/team-selects-its-own-members.md)).
+4. The background check and the approval come before the employment agreement: an agreement is prepared and signed only for an approved hire.
+5. Employment eligibility is verified after the offer is accepted, and before or at the start of work. The hire is approved on condition that eligibility is verified.
+6. Otherwise the Management Team **does not substitute its judgment for the team's**. The choice of person stays with the team ([the team selects its own members](../../../product-team/knowledge-catalog/policies/team-selects-its-own-members.md)).
 
 ## Where it comes from
 
-Management Team domain map, Decisions from review, "Does new-hire intake approve the hire a team has selected?" and "Do the checks and the approval of a hire come before or after the employment agreement?", and the matching row in the Product Team domain map (decided 4 December 2026).
+Management Team domain map, Decisions from review, "Does new-hire intake approve the hire a team has selected?" "Do the checks and the approval of a hire come before or after the employment agreement?" and "When is employment eligibility verified, given that the other checks come before the employment agreement?", and the matching row in the Product Team domain map (decided 4 December 2026).
 
 The decision gives a background check and the right to work in the jurisdiction as examples of conditions that insurance, risk or the law are expected to require. They are examples, not the list: the conditions are still to be defined.
 

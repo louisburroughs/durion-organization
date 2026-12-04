@@ -4,7 +4,7 @@
 # capability: mgmt:capability/employment-eligibility-verification
 # sources: ontologies/management/domain-models/domain-map.md (Decisions from review, "Does new-hire
 #          intake approve the hire a team has selected?"),
-#          ontologies/management/domain-models/journey-map.md (mgmt:journey/new-hire-employment, stage 2)
+#          ontologies/management/domain-models/journey-map.md (mgmt:journey/new-hire-employment, stage 4)
 # rules: mgmt:catalog/policy/hire-approval-on-published-conditions
 # Not covered, because undecided or without evidence: what the law requires (US federal and state
 # first, then Canada); how, when and by whom the verification is done; a verification that cannot be
@@ -31,3 +31,9 @@ Feature: Employment eligibility verification
     When the person's eligibility for employment is verified
     Then the result says only whether the published condition is met
     And the choice of person remains the team's decision
+
+  Scenario: Eligibility is verified after the offer is accepted
+    Given a hire has been approved on condition that employment eligibility is verified
+    And the selected person has accepted the offer
+    When employment eligibility is verified before or at the start of work
+    Then the condition on the approval is met
