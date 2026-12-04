@@ -177,6 +177,7 @@ The Management Team sets the rules Business Support applies (profit rules, role 
 | Product economics & profit participation | team books & actuals | Into Business Support |
 | Product economics & profit participation | profit rules ⇄ allocations | Two-way |
 | Consensus facilitation & escalation support | escalation: steps already taken | Out to the team |
+| Consensus facilitation & escalation support | Coaching through the Management Team's own deadlocks | Two-way |
 | Service catalog & service levels | limits: outside buying, signature, pricing | Into Business Support |
 | Contract support | contracts above delegated limits | Out to the team |
 | Marketing methods & training | marketing methods, training | Out to the team |

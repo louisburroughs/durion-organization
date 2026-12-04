@@ -211,6 +211,7 @@ The Management Team publishes stable services and messages for the other teams. 
 | Business Support Team | Payables | Expense and company-card spend reported against the team's budget | Out to the team |
 | Business Support Team | Project management | Kaizen and gemba walks for sharing process improvements between teams | Two-way |
 | Business Support Team | Employment & separation | A team member's resignation, passed on for the employment side | Into the Management Team |
+| Business Support Team | Consensus decisions & escalation | Coaching through the Management Team's own deadlocks | Two-way |
 | Business Support Team | Disputes & claims | Legal hold requests | Out to the team |
 | Business Support Team | Compliance | Legal hold requests, also on behalf of Tax & statutory filings | Out to the team |
 | Technical Team | Shared services management | Service agreements for research, tools and methods (the Technical Team runs nothing in production) | Two-way |

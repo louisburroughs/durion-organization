@@ -115,6 +115,7 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   PE -> MT [label="team books & actuals", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   PE -> MT [label="profit rules ⇄ allocations", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   CF -> MT [label="escalation: steps already taken", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  CF -> MT [label="coaching through the Management\nTeam's own deadlocks", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   SC -> MT [label="limits: outside buying, signature, pricing", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   CS -> MT [label="contracts above delegated limits", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   MM -> MT [label="marketing methods, training", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];

@@ -16,7 +16,7 @@ How the Management Team runs itself. The same TMLU framework applies to every te
 
 | Subdomain | Responsibility |
 | --- | --- |
-| Consensus decisions & escalation | Making the Management Team's own collective decisions by consensus. How its own deadlocks are resolved is an open question. |
+| Consensus decisions & escalation | Making the Management Team's own collective decisions by consensus. When the team deadlocks, it first brings the matter to Business Support for coaching through it; if that doesn't resolve it, the CEO or the CTO decides, depending on the domain the matter belongs to and how weighty it is. |
 | Membership & hiring | Selecting and hiring the team's own members within corporate personnel and budget procedures. Also the team's side of a member's resignation, before it passes to Employment & separation. |
 | Responsibilities & TMLUs | Allocating responsibilities among Management Team members. The operating model proposes the TMLU for Management Team members too; that is not yet ratified. Also reallocating responsibilities and planning cover in a member's long absence. |
 | Project management | Planning and coordinating the team's own work, matching it to members' commitments and tracking progress |

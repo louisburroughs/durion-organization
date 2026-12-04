@@ -18,7 +18,7 @@ Helps self-managing teams work without managers. It also organizes the kaizen an
 | --- | --- |
 | Team & individual coaching | Management coaching for colleagues and teams, helping them build their own sustainable solutions. Also organizing the kaizen and gemba walks through which teams share process improvements with each other. |
 | Mediation & conflict resolution | Resolving disagreements, including the mediation step when a TMLU commitment is not fulfilled |
-| Consensus facilitation & escalation support | Helping teams reach consensus. When an issue escalates, the Management Team talks with Business Support first to learn which earlier steps (direct discussion, renegotiation, mediation) have been taken; it learns the process history, not the content of coaching or mediation. |
+| Consensus facilitation & escalation support | Helping teams reach consensus. When an issue escalates, the Management Team talks with Business Support first to learn which earlier steps (direct discussion, renegotiation, mediation) have been taken; it learns the process history, not the content of coaching or mediation. Also coaching the Management Team through its own deadlocks, which it brings here first. |
 | TMLU facilitation | Supporting teams through identifying needs, negotiating commitments and the quarterly reviews of the Team Member Letter of Understanding. Teams keep their own TMLU records; Business Support does not hold them. |
 
 ## Read before answering

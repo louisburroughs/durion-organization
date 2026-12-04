@@ -75,7 +75,7 @@ How the Management Team runs itself. The same TMLU framework applies to every te
 
 | Subdomain | Responsibility |
 | --- | --- |
-| Consensus decisions & escalation | Making the Management Team's own collective decisions by consensus. How its own deadlocks are resolved is an open question. |
+| Consensus decisions & escalation | Making the Management Team's own collective decisions by consensus. When the team deadlocks, it first brings the matter to Business Support for coaching through it; if that doesn't resolve it, the CEO or the CTO decides, depending on the domain the matter belongs to and how weighty it is. |
 | Membership & hiring | Selecting and hiring the team's own members within corporate personnel and budget procedures. Also the team's side of a member's resignation, before it passes to Employment & separation. |
 | Responsibilities & TMLUs | Allocating responsibilities among Management Team members. The operating model proposes the TMLU for Management Team members too; that is not yet ratified. Also reallocating responsibilities and planning cover in a member's long absence. |
 | Project management | Planning and coordinating the team's own work, matching it to members' commitments and tracking progress |
@@ -176,6 +176,7 @@ How the Management Team runs itself. The same TMLU framework applies to every te
 | Are the board member, the outside auditor and the registered agent roles? | **Yes, all three are roles.** Their home domain is Strategy & Governance, where Governance keeps board reporting, arranges the outside auditor and holds the registered agent and official mail. |
 | Can someone outside Durion hold a role, given that external parties connect through an anti-corruption layer? | **Yes, both apply.** A role says what someone answers for, and an external party says how the organization talks to them. An outside firm (for example the outside auditor or the registered agent) holds its role and still connects as an external party through an anti-corruption layer. Who holds a role, inside or outside, is a separate fact from the role. |
 | Where do changes to the board's membership (adding and removing board members) sit? | **Governance**, which keeps the register of directors. Existing investor relations contributes the investors' board nominations. |
+| How are the Management Team's own deadlocks resolved? | **First, Business Support coaches the team through it** (Consensus facilitation & escalation support). **If that doesn't resolve it, the CEO or the CTO decides**, depending on the domain the matter belongs to and how weighty it is. Which matters count as weighty enough is not set here. |
 
 ## Responsibilities confirmed in review
 
@@ -195,7 +196,7 @@ How the Management Team runs itself. The same TMLU framework applies to every te
 
 ## Open questions
 
-1. How the Management Team's own deadlocks are resolved.
+1. *Resolved:* how the Management Team's own deadlocks are resolved (see Decisions from review).
 2. Whether Management Team members have TMLUs (proposed in the operating model, not ratified).
 3. Which Management subdomain uses Business Support's analytics methods. The context map places it in Strategy until decided.
 4. Whether there are pay adjustment bands for employees in high-wage areas of the US. To be decided once Durion has products.
