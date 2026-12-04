@@ -21,7 +21,7 @@ Only **domain agents** may use imagination and invention, only to answer the que
 | Business Support Team | Service Management | `bss-service-management` | Service catalog & service levels, Service usage & demand reporting |
 | Business Support Team | Financial Advisory | `bss-financial-advisory` | Product economics & profit participation, Pricing, budgeting & expense advisory |
 | Business Support Team | Legal | `bss-legal` | Contract support, Regulatory & compliance advisory, Intellectual property support |
-| Business Support Team | Coaching & Mediation | `bss-coaching-mediation` | Team & individual coaching, Mediation & conflict resolution, Consensus facilitation & escalation support, TMLU facilitation |
+| Business Support Team | Coaching & Advice | `bss-coaching-advice` | Team & individual coaching, Conflict coaching & advice, Consensus facilitation & escalation support, TMLU facilitation |
 | Business Support Team | People Enablement | `bss-people-enablement` | People-practice training & materials, Candidate screening support, Recruiting partner sourcing |
 | Business Support Team | Marketing & Analytics Enablement | `bss-marketing-analytics-enablement` | Marketing methods & training, Business analytics methods & training |
 | Business Support Team | Procurement Advisory | `bss-procurement-advisory` | Sourcing & purchasing advice, Vendor management advice |
@@ -54,8 +54,8 @@ Agents in the same topic cross-reference each other and flag conflicts instead o
 | Pricing, spending and signature limits | `mgmt-strategy-governance`, `bss-service-management`, `bss-financial-advisory`, `pt-go-to-market`, `pt-finance` |
 | Billing and revenue collection | `tech-architecture-standards`, `pt-product-development`, `mgmt-finance-investor-relations`, `bss-data-management-security` |
 | Procurement, vendors and outside services | `bss-procurement-advisory`, `pt-finance`, `mgmt-shared-operations`, `mgmt-finance-investor-relations`, `bss-legal`, `tech-architecture-standards` |
-| Hiring, development, conflict and well-being | `mgmt-human-resources`, `bss-people-enablement`, `bss-coaching-mediation`, `pt-management`, `tech-talent-development`, `mgmt-team-management`, `bss-team-management`, `tech-team-management` |
-| Consensus, escalation and governance | `pt-management`, `bss-coaching-mediation`, `mgmt-strategy-governance`, `mgmt-team-management`, `bss-team-management`, `tech-team-management` |
+| Hiring, development, conflict and well-being | `mgmt-human-resources`, `bss-people-enablement`, `bss-coaching-advice`, `pt-management`, `tech-talent-development`, `mgmt-team-management`, `bss-team-management`, `tech-team-management` |
+| Consensus, escalation and governance | `pt-management`, `bss-coaching-advice`, `mgmt-strategy-governance`, `mgmt-team-management`, `bss-team-management`, `tech-team-management` |
 | Legal, risk, compliance and insurance | `mgmt-risk-compliance`, `bss-legal`, `mgmt-strategy-governance`, `bss-data-management-security`, `pt-go-to-market` |
 | Security, privacy and data | `bss-data-management-security`, `pt-product-development`, `tech-delivery-practices-tooling`, `tech-ai-agent-engineering`, `mgmt-risk-compliance` |
 | Standards, architecture and delivery practice | `mgmt-shared-operations`, `tech-architecture-standards`, `tech-delivery-practices-tooling`, `pt-product-development` |

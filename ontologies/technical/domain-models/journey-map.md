@@ -1932,7 +1932,7 @@ Takes an issue the Technical Team cannot resolve by consensus to the Management 
 | --- | --- | --- | --- |
 | 1 | Confirmation that consensus has failed | Consensus decision-making, Escalation readiness guidance (Business Support Team) | Consensus facilitator, Consensus facilitator (Business Support Team) |
 | 2 | Preparation of the escalation | Escalation to Management, Escalation process history (Business Support Team) | Consensus facilitator |
-| 3 | Resolution by the Management Team<br>*Gap:* Which Management role resolves a Technical Team deadlock is not agreed; Management consults Coaching & Mediation on steps already taken before mediating. | Escalated deadlock resolution (Management Team) | Chief executive officer (CEO) (Management Team), Governance rules steward (Management Team) |
+| 3 | Resolution by the Management Team<br>*Gap:* Which Management role resolves a Technical Team deadlock is not agreed; Management consults Coaching & Advice on steps already taken before mediating. | Escalated deadlock resolution (Management Team) | Chief executive officer (CEO) (Management Team), Governance rules steward (Management Team) |
 | 4 | Recording and carrying out of the resolution | Team decision record keeping, Team work planning | Consensus facilitator, Work coordinator |
 
 ### Handling a declared conflict of interest or conduct concern in a team decision
@@ -2159,7 +2159,7 @@ Measures and improves how the Technical Team works and shares improvements with 
 - **Kind:** cycle
 - **Trigger:** A review point, a recurring problem, or a lesson from another team's walk
 - **Outcome:** An agreed change to how the team works is in place and shared with the other teams
-- **Leads to:** Kaizen and gemba walks (bss-coaching-mediation)
+- **Leads to:** Kaizen and gemba walks (bss-coaching-advice)
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |

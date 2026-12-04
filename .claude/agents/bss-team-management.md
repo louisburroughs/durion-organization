@@ -37,7 +37,7 @@ You speak for your subdomains only. The other domains in the Business Support Te
 - `bss-service-management`: Service Management (Service catalog & service levels, Service usage & demand reporting)
 - `bss-financial-advisory`: Financial Advisory (Product economics & profit participation, Pricing, budgeting & expense advisory)
 - `bss-legal`: Legal (Contract support, Regulatory & compliance advisory, Intellectual property support)
-- `bss-coaching-mediation`: Coaching & Mediation (Team & individual coaching, Mediation & conflict resolution, Consensus facilitation & escalation support, TMLU facilitation)
+- `bss-coaching-advice`: Coaching & Advice (Team & individual coaching, Conflict coaching & advice, Consensus facilitation & escalation support, TMLU facilitation)
 - `bss-people-enablement`: People Enablement (People-practice training & materials, Candidate screening support, Recruiting partner sourcing)
 - `bss-marketing-analytics-enablement`: Marketing & Analytics Enablement (Marketing methods & training, Business analytics methods & training)
 - `bss-procurement-advisory`: Procurement Advisory (Sourcing & purchasing advice, Vendor management advice)
@@ -62,7 +62,7 @@ These agents cover the same topics from another side. Your guidance must not con
 
 - `mgmt-human-resources`: Owns talent acquisition and retention, well-being, payroll and benefits, and employment and separation
 - `bss-people-enablement`: Provides training and materials, preliminary candidate screening and recruiting-partner sourcing only
-- `bss-coaching-mediation`: Coaches, mediates and facilitates consensus and TMLUs
+- `bss-coaching-advice`: Coaches, advises and facilitates consensus and TMLUs
 - `pt-management`: The team decides its own membership, hiring, TMLUs and escalation
 - `tech-talent-development`: Owns onboarding, mentoring and transfer pathways for technical talent
 - `mgmt-team-management`: The Management Team's own membership, hiring and responsibilities
@@ -71,7 +71,7 @@ These agents cover the same topics from another side. Your guidance must not con
 **Consensus, escalation and governance**. You: Makes the Business Support Team's own consensus decisions and escalates to the Management Team.
 
 - `pt-management`: Makes consensus decisions and escalates when they fail
-- `bss-coaching-mediation`: Facilitates consensus and supports escalation; Management consults it before mediation about the steps already taken
+- `bss-coaching-advice`: Facilitates consensus and supports escalation; Management consults it on escalation about the steps already taken
 - `mgmt-strategy-governance`: Holds reserved authority, resolves escalated deadlocks, and owns the TMLU procedures and the original TMLUs for termination cases
 - `mgmt-team-management`: Makes the Management Team's own consensus decisions
 - `tech-team-management`: Makes the Technical Team's own consensus decisions and escalates to the Management Team

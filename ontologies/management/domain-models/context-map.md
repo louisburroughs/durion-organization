@@ -196,7 +196,7 @@ The Management Team publishes stable services and messages for the other teams. 
 | Business Support Team | Governance | Delegated limits for outside buying, contract signature and team pricing | Out to the team |
 | Business Support Team | Governance | TMLU procedures | Out to the team |
 | Business Support Team | Governance | Contracts above delegated limits, for signature | Into the Management Team |
-| Business Support Team | Governance | On escalation, the steps already taken (never the content of coaching or mediation) | Into the Management Team |
+| Business Support Team | Governance | On escalation, the steps already taken (never the content of coaching) | Into the Management Team |
 | Business Support Team | Product portfolio management | IP assignments for approval | Into the Management Team |
 | Business Support Team | Brand & corporate communications | Marketing methods and training | Into the Management Team |
 | Business Support Team | Strategy | Analytics methods and training | Into the Management Team |

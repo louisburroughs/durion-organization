@@ -13,7 +13,7 @@ How the Business Support Team's subdomains depend on each other, which domains a
 
 1. **Product Teams are customers.** Product Teams approximate autonomous enterprises, so Business Support offers published services (an open host service) and adapts to each team. Teams never have to adopt Business Support's internal model to use a service. Business Support is funded by an agreed share of total profits, so services are not charged, and teams may buy a service from outside within limits.
 2. **Enable, don't gate.** Interfaces carry advice, options and services. The only things a team must accept as they are (conformist) are non-negotiable legal, security, privacy and financial constraints, and even those come with an explanation and help to meet them.
-3. **Protect what is confidential.** Coaching and mediation content stays behind a confidentiality wall. Only anonymised patterns, agreed outcomes, and on escalation the list of steps already taken, cross it. Teams keep their own TMLU records.
+3. **Protect what is confidential.** Coaching content stays behind a confidentiality wall. Only anonymised patterns, agreed outcomes, and on escalation the list of steps already taken, cross it. Teams keep their own TMLU records.
 4. **Tight inside, loose between.** Subdomains inside one domain may share a model. Between domains, only agreed messages cross.
 
 ## 1. Subdomain connections
@@ -28,14 +28,14 @@ Click the diagram to open it full size.
 | --- | --- | --- | --- |
 | Service catalog & service levels | Service usage & demand reporting | service usage | Requests are recorded as usage |
 | Service usage & demand reporting | Service catalog & service levels | demand for capacity planning | Usage shows where capacity is needed |
-| Service catalog & service levels | Team & individual coaching | coaching and mediation services | Coaching and mediation are requested like any other service |
+| Service catalog & service levels | Team & individual coaching | coaching and conflict coaching services | Coaching is requested like any other service |
 | Product economics & profit participation | Pricing, budgeting & expense advisory | product results | Advice is grounded in real product results |
 | Regulatory & compliance advisory | Contract support | regulatory terms | Contracts carry the legal constraints |
 | Contract support | Intellectual property support | IP clauses | Contracts decide who owns what |
 | Regulatory & compliance advisory | Privacy & data protection | legal requirements | Privacy rules come from law |
-| TMLU facilitation | Mediation & conflict resolution | unfulfilled commitments | An unmet commitment goes to mediation after direct discussion and renegotiation |
-| Mediation & conflict resolution | Consensus facilitation & escalation support | unresolved collective issues | Collective issues that mediation can't settle need consensus facilitation, then escalation |
-| Team & individual coaching | Mediation & conflict resolution (both ways) | anonymised patterns | Coaching and mediation learn from each other without naming people |
+| TMLU facilitation | Conflict coaching & advice | unfulfilled commitments | An unmet commitment goes to conflict coaching after direct discussion and renegotiation |
+| Conflict coaching & advice | Consensus facilitation & escalation support | unresolved collective issues | Collective issues that conflict coaching can't settle need consensus facilitation, then escalation |
+| Team & individual coaching | Conflict coaching & advice (both ways) | anonymised patterns | The two kinds of coaching learn from each other without naming people |
 | People-practice training & materials | Team & individual coaching (both ways) | people-practice coaching | People-practice training and coaching reinforce each other |
 | People-practice training & materials | Candidate screening support | screening guides | Screening follows the same practices teams are trained in |
 | Business analytics methods & training | Product economics & profit participation | reporting standards | Teams report the same way, so product economics compares like with like |
@@ -68,7 +68,7 @@ Click the diagram to open it full size.
 | Service Management | Shared kernel | Service, service level, request, usage |
 | Financial Advisory | Partnership | Product P&L, cost allocation, budget, pricing option |
 | Legal | Shared kernel | Obligation, contract, clause, IP asset |
-| Coaching & Mediation | Partnership, behind a confidentiality wall | Engagement and case notes stay inside each subdomain; only anonymised patterns are shared |
+| Coaching & Advice | Partnership, behind a confidentiality wall | Engagement and case notes stay inside each subdomain; only anonymised patterns are shared |
 | People Enablement | Partnership | Hiring practice, screening criteria |
 | Marketing & Analytics Enablement | Partnership | Method, template, reporting standard, training |
 | Procurement Advisory | Shared kernel | Vendor, sourcing option |
@@ -85,8 +85,8 @@ Click the diagram to open it full size.
 | Financial Advisory → Procurement Advisory | Customer–supplier | Sourcing advice works within the team's budget. The team buys, and the Management Team's Payables pays. |
 | Legal ↔ Procurement Advisory | Partnership | Vendor contracts are drafted together. |
 | People Enablement → Procurement Advisory | Customer–supplier | Recruiting partners are sourced like any other vendor. |
-| People Enablement ↔ Coaching & Mediation | Partnership | Training and coaching reinforce each other. |
-| Coaching & Mediation → Product Teams and Management Team | **ACL: confidentiality wall** | Business Support supports the process only. Teams keep their own TMLU records, and on escalation the Management Team learns which steps have been taken, never what was said. |
+| People Enablement ↔ Coaching & Advice | Partnership | Training and coaching reinforce each other. |
+| Coaching & Advice → Product Teams and Management Team | **ACL: confidentiality wall** | Business Support supports the process only. Teams keep their own TMLU records, and on escalation the Management Team learns which steps have been taken, never what was said. |
 | Legal ↔ Data Management & Security | Partnership | Privacy is law turned into practice. |
 | Data Management & Security → other domains | **Open host service, published language** | Security and data policies are published once and used by every domain. |
 | Data Management & Security → Product Teams | **Conformist** | Security and privacy policies are non-negotiable. Business Support explains them and helps teams meet them. |
@@ -110,7 +110,7 @@ Click the diagram to open it full size.
 | Candidates | Candidate screening support | applications | Into Business Support |
 | Training & coaching providers | People-practice training & materials | programmes, materials | Two-way |
 | Training & coaching providers | Team & individual coaching | external coaching | Two-way |
-| Professional mediators | Mediation & conflict resolution | external mediation | Two-way |
+| Professional mediators | Conflict coaching & advice | external mediation | Two-way |
 | Data protection authorities | Privacy & data protection | notifications, inquiries | Two-way |
 | Security vendors & incident responders | Security operations & incident response | monitoring, incident response | Two-way |
 
@@ -138,7 +138,7 @@ Product Teams are Business Support's customers. Every interface is a service the
 | People-practice training & materials | people-practice training | Out to the team |
 | Candidate screening support | screened candidates | Two-way |
 | Team & individual coaching | coaching | Two-way |
-| Mediation & conflict resolution | mediation | Two-way |
+| Conflict coaching & advice | conflict coaching | Two-way |
 | TMLU facilitation | TMLU negotiation & reviews | Two-way |
 | Sourcing & purchasing advice | sourcing and vendor advice | Out to the team |
 | Security policy & risk | security policies | Out to the team |

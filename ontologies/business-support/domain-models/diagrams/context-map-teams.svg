@@ -34,7 +34,7 @@
 <g id="clust5" class="cluster">
 <title>cluster_CM</title>
 <path fill="#f4f8fe" stroke="#2b4c78" stroke-width="2" d="M173,-2069C173,-2069 454,-2069 454,-2069 460,-2069 466,-2075 466,-2081 466,-2081 466,-2454 466,-2454 466,-2460 460,-2466 454,-2466 454,-2466 173,-2466 173,-2466 167,-2466 161,-2460 161,-2454 161,-2454 161,-2081 161,-2081 161,-2075 167,-2069 173,-2069"/>
-<text text-anchor="middle" x="313.5" y="-2444.4" font-family="Helvetica,sans-Serif" font-size="22.00" fill="#1c2e48">Coaching &amp; Mediation</text>
+<text text-anchor="middle" x="313.5" y="-2444.4" font-family="Helvetica,sans-Serif" font-size="22.00" fill="#1c2e48">Coaching &amp; Advice</text>
 </g>
 <g id="clust6" class="cluster">
 <title>cluster_PN</title>
@@ -344,17 +344,17 @@
 <!-- MD -->
 <g id="node9" class="node">
 <title>MD</title>
-<path fill="#ffffff" stroke="#158f83" stroke-width="2" d="M408,-2317C408,-2317 219,-2317 219,-2317 213,-2317 207,-2311 207,-2305 207,-2305 207,-2267 207,-2267 207,-2261 213,-2255 219,-2255 219,-2255 408,-2255 408,-2255 414,-2255 420,-2261 420,-2267 420,-2267 420,-2305 420,-2305 420,-2311 414,-2317 408,-2317"/>
-<text text-anchor="middle" x="313.5" y="-2292" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Mediation &amp;</text>
-<text text-anchor="middle" x="313.5" y="-2270" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">conflict resolution</text>
+<path fill="#ffffff" stroke="#158f83" stroke-width="2" d="M405.5,-2317C405.5,-2317 221.5,-2317 221.5,-2317 215.5,-2317 209.5,-2311 209.5,-2305 209.5,-2305 209.5,-2267 209.5,-2267 209.5,-2261 215.5,-2255 221.5,-2255 221.5,-2255 405.5,-2255 405.5,-2255 411.5,-2255 417.5,-2261 417.5,-2267 417.5,-2267 417.5,-2305 417.5,-2305 417.5,-2311 411.5,-2317 405.5,-2317"/>
+<text text-anchor="middle" x="313.5" y="-2292" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Conflict coaching</text>
+<text text-anchor="middle" x="313.5" y="-2270" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">&amp; advice</text>
 </g>
 <!-- MD&#45;&gt;PTM -->
 <g id="edge13" class="edge">
 <title>MD&#45;&gt;PTM</title>
-<path fill="none" stroke="#158f83" stroke-width="2.2" d="M429.13,-2294.5C491.03,-2293.26 565.49,-2281.7 619,-2241 714.18,-2168.61 628.15,-2060.81 728,-1995 773.55,-1964.98 1076.89,-1969.93 1286.68,-1977.23"/>
-<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="429.06,-2291.35 420.1,-2294.61 429.13,-2297.65 429.06,-2291.35"/>
+<path fill="none" stroke="#158f83" stroke-width="2.2" d="M426.68,-2294.54C489.05,-2293.57 564.78,-2282.24 619,-2241 714.18,-2168.61 628.15,-2060.81 728,-1995 773.55,-1964.98 1076.89,-1969.93 1286.68,-1977.23"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="426.55,-2291.39 417.58,-2294.62 426.6,-2297.69 426.55,-2291.39"/>
 <polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1286.87,-1980.39 1295.97,-1977.56 1287.09,-1974.09 1286.87,-1980.39"/>
-<text text-anchor="middle" x="950.5" y="-2000" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#158f83">mediation</text>
+<text text-anchor="middle" x="950.5" y="-2000" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#158f83">conflict coaching</text>
 </g>
 <!-- CF -->
 <g id="node10" class="node">

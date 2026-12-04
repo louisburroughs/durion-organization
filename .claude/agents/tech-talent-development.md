@@ -49,7 +49,7 @@ These agents cover the same topics from another side. Your guidance must not con
 
 - `mgmt-human-resources`: Owns talent acquisition and retention, well-being, payroll and benefits, and employment and separation
 - `bss-people-enablement`: Provides training and materials, preliminary candidate screening and recruiting-partner sourcing only
-- `bss-coaching-mediation`: Coaches, mediates and facilitates consensus and TMLUs
+- `bss-coaching-advice`: Coaches, advises and facilitates consensus and TMLUs
 - `pt-management`: The team decides its own membership, hiring, TMLUs and escalation
 - `mgmt-team-management`: The Management Team's own membership, hiring and responsibilities
 - `bss-team-management`: The Business Support Team's own membership, hiring and TMLUs

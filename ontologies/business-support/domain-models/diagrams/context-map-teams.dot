@@ -22,11 +22,11 @@ compliance advisory", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"]
     IP [label="Intellectual
 property support", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
-  subgraph cluster_CM { label="Coaching & Mediation"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+  subgraph cluster_CM { label="Coaching & Advice"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
     TC [label="Team & individual
 coaching", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
-    MD [label="Mediation &
-conflict resolution", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+    MD [label="Conflict coaching
+& advice", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     CF [label="Consensus facilitation
 & escalation support", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     TF [label="TMLU facilitation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
@@ -90,7 +90,7 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   PT -> PTM [label="people-practice training", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
   SS -> PTM [label="screened candidates", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
   TC -> PTM [label="coaching", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
-  MD -> PTM [label="mediation", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
+  MD -> PTM [label="conflict coaching", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
   TF -> PTM [label="TMLU negotiation & reviews", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
   SP -> PTM [label="sourcing & vendor advice", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
   SR -> PTM [label="security policies", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];

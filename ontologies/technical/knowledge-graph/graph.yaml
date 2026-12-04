@@ -4115,7 +4115,7 @@ nodes:
           roles: ["tech:role/consensus-facilitator"]
         - name: "Resolution by the Management Team"
           roles: ["mgmt:role/chief-executive-officer", "mgmt:role/governance-rules-steward"]
-          gap: "Which Management role resolves a Technical Team deadlock is not agreed; Management consults Coaching & Mediation on steps already taken before mediating."
+          gap: "Which Management role resolves a Technical Team deadlock is not agreed; Management consults Coaching & Advice on steps already taken before mediating."
         - name: "Recording and carrying out of the resolution"
           roles: ["tech:role/consensus-facilitator", "tech:role/work-coordinator"]
   - id: tech:journey/conflict-of-interest-declaration
@@ -4410,7 +4410,7 @@ nodes:
       kind: cycle
       trigger: "A review point, a recurring problem, or a lesson from another team's walk"
       outcome: "An agreed change to how the team works is in place and shared with the other teams"
-      hands_to: ["Kaizen and gemba walks (bss-coaching-mediation)"]
+      hands_to: ["Kaizen and gemba walks (bss-coaching-advice)"]
       stages:
         - name: "Measurement of how the team works"
           roles: ["tech:role/work-coordinator"]

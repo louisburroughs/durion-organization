@@ -49,16 +49,16 @@ nodes:
     type: Subdomain
     label: "Intellectual property support"
 
-  # Coaching & Mediation
+  # Coaching & Advice
   - id: bss:domain/coaching-mediation
     type: Domain
-    label: "Coaching & Mediation"
+    label: "Coaching & Advice"
   - id: bss:subdomain/team-individual-coaching
     type: Subdomain
     label: "Team & individual coaching"
   - id: bss:subdomain/mediation-conflict-resolution
     type: Subdomain
-    label: "Mediation & conflict resolution"
+    label: "Conflict coaching & advice"
   - id: bss:subdomain/consensus-facilitation-escalation-support
     type: Subdomain
     label: "Consensus facilitation & escalation support"
@@ -476,7 +476,7 @@ nodes:
       status: candidate
       basis: map
 
-  # Capabilities of Mediation & conflict resolution
+  # Capabilities of Conflict coaching & advice
   - id: bss:capability/disagreement-mediation
     type: Capability
     label: "Disagreement mediation"
@@ -1549,7 +1549,7 @@ nodes:
           roles: ["bss:role/self-management-coach", "bss:role/consensus-facilitator", "bss:role/tmlu-facilitator"]
         - name: "Team's own adoption of practices"
           roles: ["pt:role/work-coordinator", "pt:role/consensus-facilitator"]
-          gap: "The team decides what it adopts; Coaching & Mediation does not approve it."
+          gap: "The team decides what it adopts; Coaching & Advice does not approve it."
         - name: "Closure of the engagement"
           roles: ["bss:role/self-management-coach"]
   - id: bss:journey/new-team-self-management-start
@@ -1567,7 +1567,7 @@ nodes:
       stages:
         - name: "Introduction of self-management to the team"
           roles: ["bss:role/self-management-coach"]
-          gap: "How Coaching & Mediation learns that a team has been formed is not defined."
+          gap: "How Coaching & Advice learns that a team has been formed is not defined."
         - name: "Explanation of the TMLU procedures"
           roles: ["bss:role/tmlu-facilitator", "mgmt:role/governance-rules-steward"]
         - name: "Identification of the team's needs"
@@ -1676,7 +1676,7 @@ nodes:
       stages:
         - name: "Direct discussion within the team"
           roles: ["pt:role/tmlu-steward"]
-          gap: "Coaching & Mediation is not involved unless asked."
+          gap: "Coaching & Advice is not involved unless asked."
         - name: "Renegotiation of the commitment"
           roles: ["pt:role/tmlu-steward", "bss:role/tmlu-facilitator"]
         - name: "Hand-over to mediation"
@@ -2508,7 +2508,7 @@ nodes:
       kind: event
       trigger: "A team questions or disputes its product P&L or profit participation figure"
       outcome: "The team has an answer it can check; any error is corrected at its source and the figures are reissued"
-      hands_to: ["Profit rule review (mgmt-finance-investor-relations)", "Mediation if the disagreement is between people (bss-coaching-mediation)"]
+      hands_to: ["Profit rule review (mgmt-finance-investor-relations)", "Mediation if the disagreement is between people (bss-coaching-advice)"]
       stages:
         - name: "Intake of the team's question"
           roles: ["bss:role/service-request-coordinator", "pt:role/team-finance-steward", "pt:role/profit-participation-steward"]
@@ -3420,7 +3420,7 @@ nodes:
       kind: event
       trigger: "A team shares a marketing or analytics practice that worked for it, for example at a kaizen or gemba walk"
       outcome: "The practice is published as a shared method, credited to and agreed with the team that developed it"
-      hands_from: ["Kaizen and gemba walks (bss-coaching-mediation)"]
+      hands_from: ["Kaizen and gemba walks (bss-coaching-advice)"]
       stages:
         - name: "Sharing of the practice by the team"
           roles: ["bss:role/improvement-walk-host", "pt:role/product-marketer", "pt:role/business-analyst"]
@@ -3509,8 +3509,8 @@ nodes:
       kind: request
       trigger: "A team asks for onboarding or feedback training, for example ahead of a new member joining or after a TMLU review shows a need"
       outcome: "The team is trained and holds onboarding and feedback materials it uses itself"
-      hands_from: ["Coaching & Mediation: TMLU review facilitation, where a feedback need surfaces (bss-coaching-mediation)"]
-      hands_to: ["Product Team Management: new member onboarding", "Coaching & Mediation: team coaching"]
+      hands_from: ["Coaching & Advice: TMLU review facilitation, where a feedback need surfaces (bss-coaching-advice)"]
+      hands_to: ["Product Team Management: new member onboarding", "Coaching & Advice: team coaching"]
       stages:
         - name: "Intake of the training request"
           roles: ["bss:role/service-request-coordinator", "pt:role/membership-coordinator"]

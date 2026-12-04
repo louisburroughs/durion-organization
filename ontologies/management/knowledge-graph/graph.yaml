@@ -2946,7 +2946,7 @@ nodes:
       kind: event
       trigger: "An employee raises a conduct complaint"
       outcome: "The complaint is investigated, an outcome is decided and applied, and the complainant is protected throughout"
-      hands_to: ["termination if the outcome would be termination (this domain)", "Peer mediation where the issue is a disagreement (bss-coaching-mediation)", "Disputes & claims if it becomes a legal claim (mgmt-risk-compliance)"]
+      hands_to: ["termination if the outcome would be termination (this domain)", "Peer mediation where the issue is a disagreement (bss-coaching-advice)", "Disputes & claims if it becomes a legal claim (mgmt-risk-compliance)"]
       stages:
         - name: "Signposting to the right route"
           roles: ["bss:role/self-management-coach", "bss:role/mediator"]
@@ -5321,7 +5321,7 @@ nodes:
       kind: cycle
       trigger: "The team sees a problem in how it works, or a kaizen or gemba walk surfaces an improvement"
       outcome: "An agreed improvement is in use in the Management Team and shared with the other teams"
-      hands_from: ["Kaizen and gemba walks (bss-coaching-mediation, Team & individual coaching)"]
+      hands_from: ["Kaizen and gemba walks (bss-coaching-advice, Team & individual coaching)"]
       stages:
         - name: "Measurement of the team's processes"
           roles: ["mgmt:role/management-work-coordinator"]

@@ -17,7 +17,7 @@ Every interface with another Durion team here mirrors a link in that team's own 
 2. **The team adopts, it isn't handed down to.** Services from Business Support and practices and tooling from the Technical Team arrive as offers (open host service). The team translates them into its own way of working (an anti-corruption layer on the team's side) and adopts them on demonstrated value.
 3. **A short list of conformist constraints.** The team accepts as given only Management-approved standards, Business Support's security and privacy policies, and legal and financial obligations.
 4. **Reserved decisions are explicit.** The Management Team decides on ventures, succession, failure, terminations, IP and contracts above delegated limits. Everything else is the team's to decide by consensus.
-5. **What is personal stays in the team.** TMLU records stay with the team, and coaching and mediation stay confidential.
+5. **What is personal stays in the team.** TMLU records stay with the team, and coaching stays confidential.
 
 ## 1. Subdomain connections
 
@@ -99,7 +99,7 @@ Click the diagram to open it full size.
 | Product Evolution ↔ Product Development | Partnership | The roadmap sets priorities; building surfaces discoveries. |
 | Product Evolution → Product Ontology | Customer–supplier | Scope changes and new proposals start with the model. |
 | Management → Product Evolution | Consensus | The roadmap and proposals are collective decisions. |
-| Business Support → Management | **ACL in the team** | Coaching and mediation support the team's own process; the team keeps its own TMLUs. |
+| Business Support → Management | **ACL in the team** | Coaching and advice support the team's own process; the team keeps its own TMLUs. |
 | Business Support → Finance | **Open host service** | Advice on pricing, expenses and budgets; the team decides. |
 | Technical Team → Product Development and Product Ontology | **Open host service** | Methods, tooling and reusable assets, adopted by demonstrated value. The team stays accountable for its ontology and its product. |
 | Management Team → Product Evolution | Reserved decisions | Ventures, succession and failure are decided by the Management Team. |
@@ -179,7 +179,7 @@ The team is Business Support's customer. Everything here is a service the team r
 | Membership & hiring | people-practice training | Into the Product Team |
 | Membership & hiring | screened candidates | Two-way |
 | Responsibilities & TMLUs | coaching | Two-way |
-| Consensus decisions & escalation | mediation | Two-way |
+| Consensus decisions & escalation | conflict coaching | Two-way |
 | Responsibilities & TMLUs | TMLU negotiation & reviews | Two-way |
 | Purchasing & outside services | sourcing and vendor advice | Into the Product Team |
 | Product engineering | security policies | Into the Product Team |

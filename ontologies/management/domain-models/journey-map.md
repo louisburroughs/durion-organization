@@ -371,7 +371,7 @@ Takes an employee's conduct complaint about someone below the Management Team fr
 - **Kind:** event
 - **Trigger:** An employee raises a conduct complaint
 - **Outcome:** The complaint is investigated, an outcome is decided and applied, and the complainant is protected throughout
-- **Leads to:** termination if the outcome would be termination (this domain); Peer mediation where the issue is a disagreement (bss-coaching-mediation); Disputes & claims if it becomes a legal claim (mgmt-risk-compliance)
+- **Leads to:** termination if the outcome would be termination (this domain); Peer mediation where the issue is a disagreement (bss-coaching-advice); Disputes & claims if it becomes a legal claim (mgmt-risk-compliance)
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
@@ -2547,7 +2547,7 @@ Finds, adopts and shares improvements to how the Management Team works, and take
 - **Kind:** cycle
 - **Trigger:** The team sees a problem in how it works, or a kaizen or gemba walk surfaces an improvement
 - **Outcome:** An agreed improvement is in use in the Management Team and shared with the other teams
-- **Comes from:** Kaizen and gemba walks (bss-coaching-mediation, Team & individual coaching)
+- **Comes from:** Kaizen and gemba walks (bss-coaching-advice, Team & individual coaching)
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |

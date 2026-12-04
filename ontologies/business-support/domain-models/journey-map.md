@@ -305,7 +305,7 @@ Handles a team's challenge to its product P&L or profit participation figure, tr
 - **Kind:** event
 - **Trigger:** A team questions or disputes its product P&L or profit participation figure
 - **Outcome:** The team has an answer it can check; any error is corrected at its source and the figures are reissued
-- **Leads to:** Profit rule review (mgmt-finance-investor-relations); Mediation if the disagreement is between people (bss-coaching-mediation)
+- **Leads to:** Profit rule review (mgmt-finance-investor-relations); Mediation if the disagreement is between people (bss-coaching-advice)
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
@@ -781,7 +781,7 @@ Advises a team on the licence terms of a component it wants to use and records t
 | 3 | Recording of the clearance<br>*Gap:* Two capabilities record licence clearance (bss and tech); which record is authoritative is not decided. | Licence clearance recording, Licence clearance record keeping (Technical Team) | IP recorder |
 | 4 | Adoption and register update | Recommendation and adoption register (Technical Team), Shipped component inventory (Product Team) | Component maintainer (Technical Team), Product engineer (Product Team) |
 
-## Coaching & Mediation
+## Coaching & Advice
 
 ### Coaching a colleague on self-management
 
@@ -816,7 +816,7 @@ Supports a whole team, in any of the four teams, until it has its own sustainabl
 | 1 | Intake of the team's request | Service request intake, Facilitation and mediation requests (Product Team) | Service request coordinator, Consensus facilitator (Product Team) |
 | 2 | Exploration of how the team works today | Team coaching | Self-management coach |
 | 3 | Coaching of the team | Team coaching | Self-management coach, Consensus facilitator, TMLU facilitator |
-| 4 | Team's own adoption of practices<br>*Gap:* The team decides what it adopts; Coaching & Mediation does not approve it. | Team process improvement (Product Team), Consensus decision-making (Product Team) | Work coordinator (Product Team), Consensus facilitator (Product Team) |
+| 4 | Team's own adoption of practices<br>*Gap:* The team decides what it adopts; Coaching & Advice does not approve it. | Team process improvement (Product Team), Consensus decision-making (Product Team) | Work coordinator (Product Team), Consensus facilitator (Product Team) |
 | 5 | Closure of the engagement | Team coaching, Service usage recording | Self-management coach |
 
 ### Starting a new team in self-management
@@ -831,7 +831,7 @@ Helps a newly formed team set up how it decides, commits and coaches itself befo
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Introduction of self-management to the team<br>*Gap:* How Coaching & Mediation learns that a team has been formed is not defined. | Team coaching | Self-management coach |
+| 1 | Introduction of self-management to the team<br>*Gap:* How Coaching & Advice learns that a team has been formed is not defined. | Team coaching | Self-management coach |
 | 2 | Explanation of the TMLU procedures | TMLU procedure guidance, TMLU procedure stewardship (Management Team) | TMLU facilitator, Governance rules steward (Management Team) |
 | 3 | Identification of the team's needs | TMLU needs identification | TMLU facilitator, TMLU steward (Product Team) |
 | 4 | Negotiation of the first TMLUs | TMLU commitment negotiation support, TMLU negotiation (Product Team), TMLU record keeping (Product Team) | TMLU facilitator, TMLU steward (Product Team) |
@@ -905,7 +905,7 @@ Takes a TMLU commitment a member has not fulfilled through direct discussion, re
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Direct discussion within the team<br>*Gap:* Coaching & Mediation is not involved unless asked. | TMLU review (Product Team) | TMLU steward (Product Team) |
+| 1 | Direct discussion within the team<br>*Gap:* Coaching & Advice is not involved unless asked. | TMLU review (Product Team) | TMLU steward (Product Team) |
 | 2 | Renegotiation of the commitment | TMLU negotiation (Product Team), TMLU commitment negotiation support | TMLU steward (Product Team), TMLU facilitator |
 | 3 | Hand-over to mediation | TMLU commitment mediation, Facilitation and mediation requests (Product Team) | TMLU facilitator, Mediator |
 | 4 | Suitability screening<br>*Gap:* Proposal. | Mediation suitability screening | Mediator |
@@ -1083,8 +1083,8 @@ A team that asks is trained in onboarding new members and in peer feedback, with
 - **Kind:** request
 - **Trigger:** A team asks for onboarding or feedback training, for example ahead of a new member joining or after a TMLU review shows a need
 - **Outcome:** The team is trained and holds onboarding and feedback materials it uses itself
-- **Comes from:** Coaching & Mediation: TMLU review facilitation, where a feedback need surfaces (bss-coaching-mediation)
-- **Leads to:** Product Team Management: new member onboarding; Coaching & Mediation: team coaching
+- **Comes from:** Coaching & Advice: TMLU review facilitation, where a feedback need surfaces (bss-coaching-advice)
+- **Leads to:** Product Team Management: new member onboarding; Coaching & Advice: team coaching
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
@@ -1483,7 +1483,7 @@ Turns a marketing or analytics practice a team developed for itself into a share
 - **Kind:** event
 - **Trigger:** A team shares a marketing or analytics practice that worked for it, for example at a kaizen or gemba walk
 - **Outcome:** The practice is published as a shared method, credited to and agreed with the team that developed it
-- **Comes from:** Kaizen and gemba walks (bss-coaching-mediation)
+- **Comes from:** Kaizen and gemba walks (bss-coaching-advice)
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |

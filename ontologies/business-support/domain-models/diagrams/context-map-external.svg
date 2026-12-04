@@ -39,7 +39,7 @@
 <g id="clust6" class="cluster">
 <title>cluster_CM</title>
 <path fill="#f4f8fe" stroke="#2b4c78" stroke-width="2" d="M1067.5,-1713C1067.5,-1713 1348.5,-1713 1348.5,-1713 1354.5,-1713 1360.5,-1719 1360.5,-1725 1360.5,-1725 1360.5,-2098 1360.5,-2098 1360.5,-2104 1354.5,-2110 1348.5,-2110 1348.5,-2110 1067.5,-2110 1067.5,-2110 1061.5,-2110 1055.5,-2104 1055.5,-2098 1055.5,-2098 1055.5,-1725 1055.5,-1725 1055.5,-1719 1061.5,-1713 1067.5,-1713"/>
-<text text-anchor="middle" x="1208" y="-2088.4" font-family="Helvetica,sans-Serif" font-size="22.00" fill="#1c2e48">Coaching &amp; Mediation</text>
+<text text-anchor="middle" x="1208" y="-2088.4" font-family="Helvetica,sans-Serif" font-size="22.00" fill="#1c2e48">Coaching &amp; Advice</text>
 </g>
 <g id="clust7" class="cluster">
 <title>cluster_PN</title>
@@ -239,16 +239,16 @@
 <!-- MD -->
 <g id="node17" class="node">
 <title>MD</title>
-<path fill="#ffffff" stroke="#158f83" stroke-width="2" d="M1302.5,-1961C1302.5,-1961 1113.5,-1961 1113.5,-1961 1107.5,-1961 1101.5,-1955 1101.5,-1949 1101.5,-1949 1101.5,-1911 1101.5,-1911 1101.5,-1905 1107.5,-1899 1113.5,-1899 1113.5,-1899 1302.5,-1899 1302.5,-1899 1308.5,-1899 1314.5,-1905 1314.5,-1911 1314.5,-1911 1314.5,-1949 1314.5,-1949 1314.5,-1955 1308.5,-1961 1302.5,-1961"/>
-<text text-anchor="middle" x="1208" y="-1936" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Mediation &amp;</text>
-<text text-anchor="middle" x="1208" y="-1914" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">conflict resolution</text>
+<path fill="#ffffff" stroke="#158f83" stroke-width="2" d="M1300,-1961C1300,-1961 1116,-1961 1116,-1961 1110,-1961 1104,-1955 1104,-1949 1104,-1949 1104,-1911 1104,-1911 1104,-1905 1110,-1899 1116,-1899 1116,-1899 1300,-1899 1300,-1899 1306,-1899 1312,-1905 1312,-1911 1312,-1911 1312,-1949 1312,-1949 1312,-1955 1306,-1961 1300,-1961"/>
+<text text-anchor="middle" x="1208" y="-1936" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Conflict coaching</text>
+<text text-anchor="middle" x="1208" y="-1914" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">&amp; advice</text>
 </g>
 <!-- MED&#45;&gt;MD -->
 <g id="edge10" class="edge">
 <title>MED&#45;&gt;MD</title>
-<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M453.76,-2053.36C506.9,-2049.06 567.36,-2040.08 620,-2022 669.82,-2004.89 670.78,-1975.87 721,-1960 843.52,-1921.28 991.89,-1917.96 1092.21,-1921.66"/>
+<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M453.76,-2053.36C506.9,-2049.06 567.36,-2040.08 620,-2022 669.82,-2004.89 670.78,-1975.87 721,-1960 844.5,-1920.97 994.26,-1917.91 1094.61,-1921.75"/>
 <polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="453.35,-2050.24 444.62,-2054.07 453.83,-2056.52 453.35,-2050.24"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1092.35,-1924.82 1101.47,-1922.03 1092.6,-1918.52 1092.35,-1924.82"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1094.74,-1924.91 1103.86,-1922.13 1094.99,-1918.61 1094.74,-1924.91"/>
 <text text-anchor="middle" x="834" y="-1965" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">external mediation</text>
 </g>
 <!-- DPA -->

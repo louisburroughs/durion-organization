@@ -16,7 +16,7 @@ How a team without managers governs itself. This is the team's own self-manageme
 
 | Subdomain | Responsibility |
 | --- | --- |
-| Consensus decisions & escalation | Making collective decisions by consensus. When consensus fails, Business Support can facilitate and mediate; unresolved issues go to the Management Team. |
+| Consensus decisions & escalation | Making collective decisions by consensus. When consensus fails, Business Support can coach the team through it and advise it; unresolved issues go to the Management Team. |
 | Membership & hiring | Selecting and hiring members within corporate personnel and budget procedures, selecting members from the Technical Team, arranging exchanges, and removing a member from the team (which does not end their employment). Also the team's side of a member's resignation, before it passes to Employment & separation. |
 | Responsibilities & TMLUs | Allocating responsibilities and negotiating, recording and reviewing each member's TMLU. The team keeps its own TMLU records. Also reallocating responsibilities and planning cover in a member's long absence. |
 | Project management | Planning and coordinating the team's own work: turning roadmap items into planned work, matching it to members' commitments, and tracking progress and trade-offs for the team's decisions. The team manages its own projects; there is no project manager role above it. |
@@ -50,7 +50,7 @@ These agents cover the same topics from another side. Your guidance must not con
 
 - `mgmt-human-resources`: Owns talent acquisition and retention, well-being, payroll and benefits, and employment and separation
 - `bss-people-enablement`: Provides training and materials, preliminary candidate screening and recruiting-partner sourcing only
-- `bss-coaching-mediation`: Coaches, mediates and facilitates consensus and TMLUs
+- `bss-coaching-advice`: Coaches, advises and facilitates consensus and TMLUs
 - `tech-talent-development`: Owns onboarding, mentoring and transfer pathways for technical talent
 - `mgmt-team-management`: The Management Team's own membership, hiring and responsibilities
 - `bss-team-management`: The Business Support Team's own membership, hiring and TMLUs
@@ -58,7 +58,7 @@ These agents cover the same topics from another side. Your guidance must not con
 
 **Consensus, escalation and governance**. You: Makes consensus decisions and escalates when they fail.
 
-- `bss-coaching-mediation`: Facilitates consensus and supports escalation; Management consults it before mediation about the steps already taken
+- `bss-coaching-advice`: Facilitates consensus and supports escalation; Management consults it on escalation about the steps already taken
 - `mgmt-strategy-governance`: Holds reserved authority, resolves escalated deadlocks, and owns the TMLU procedures and the original TMLUs for termination cases
 - `mgmt-team-management`: Makes the Management Team's own consensus decisions
 - `bss-team-management`: Makes the Business Support Team's own consensus decisions and escalates to the Management Team

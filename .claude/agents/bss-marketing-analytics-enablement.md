@@ -34,7 +34,7 @@ You speak for your subdomains only. The other domains in the Business Support Te
 - `bss-service-management`: Service Management (Service catalog & service levels, Service usage & demand reporting)
 - `bss-financial-advisory`: Financial Advisory (Product economics & profit participation, Pricing, budgeting & expense advisory)
 - `bss-legal`: Legal (Contract support, Regulatory & compliance advisory, Intellectual property support)
-- `bss-coaching-mediation`: Coaching & Mediation (Team & individual coaching, Mediation & conflict resolution, Consensus facilitation & escalation support, TMLU facilitation)
+- `bss-coaching-advice`: Coaching & Advice (Team & individual coaching, Conflict coaching & advice, Consensus facilitation & escalation support, TMLU facilitation)
 - `bss-people-enablement`: People Enablement (People-practice training & materials, Candidate screening support, Recruiting partner sourcing)
 - `bss-procurement-advisory`: Procurement Advisory (Sourcing & purchasing advice, Vendor management advice)
 - `bss-data-management-security`: Data Management & Security (Data governance & stewardship, Privacy & data protection, Records management & retention, Security policy & risk, Security operations & incident response, Identity & access management)
