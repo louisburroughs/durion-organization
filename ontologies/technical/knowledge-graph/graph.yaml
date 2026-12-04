@@ -13507,11 +13507,6 @@ edges:
     props:
       stage: 5
   - from: tech:journey/member-hiring
-    to: bss:capability/screened-shortlist-handover
-    type: uses
-    props:
-      stage: 5
-  - from: tech:journey/member-hiring
     to: tech:capability/member-selection
     type: uses
     props:

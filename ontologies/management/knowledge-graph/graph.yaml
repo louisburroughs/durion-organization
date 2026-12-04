@@ -19693,11 +19693,6 @@ edges:
     props:
       stage: 4
   - from: mgmt:journey/mgmt-member-hiring
-    to: bss:capability/screened-shortlist-handover
-    type: uses
-    props:
-      stage: 4
-  - from: mgmt:journey/mgmt-member-hiring
     to: mgmt:capability/member-selection
     type: uses
     props:

@@ -800,7 +800,7 @@ nodes:
   - id: bss:capability/preliminary-candidate-screening
     type: Capability
     label: "Preliminary candidate screening"
-    description: "Filters candidates at a team's request and hands the result back for the team to decide."
+    description: "Filters candidates at a team's request and hands the screened shortlist, with the reasons each candidate passed the filter, to the team to decide."
     props:
       status: candidate
       basis: map
@@ -830,18 +830,6 @@ nodes:
       provider: in-house
       mode_reason: "Receiving, acknowledging and filing applications and partner shortlists against an open role follows fixed rules with no judgement."
     sources: ["bss:catalog/capability/application-intake", "bss:catalog/contract/application-intake"]
-  - id: bss:capability/screened-shortlist-handover
-    type: Capability
-    label: "Screened shortlist handover"
-    description: "Passes screened candidates to the requesting team with the reasons each one passed the filter."
-    props:
-      status: candidate
-      basis: proposal
-      mode: ai-led-human-approved
-      mode_secondary: [deterministic]
-      provider: in-house
-      mode_reason: "AI writes the reasons each candidate passed; a role approves them before the team sees them, and delivery itself is rule-based."
-    sources: ["bss:catalog/capability/screened-shortlist-handover", "bss:catalog/contract/screened-shortlist-handover"]
   - id: bss:capability/applicant-record-keeping
     type: Capability
     label: "Applicant record keeping"
@@ -5700,13 +5688,6 @@ nodes:
       status: draft
       kind: specification
     sources: ["bss:catalog/specification/operating-budget-management"]
-  - id: bss:specification/screened-shortlist-handover
-    type: Document
-    label: "Screened shortlist handover (specification)"
-    props:
-      status: draft
-      kind: specification
-    sources: ["bss:catalog/specification/screened-shortlist-handover"]
   - id: bss:specification/screening-criteria-definition
     type: Document
     label: "Screening criteria definition (specification)"
@@ -5790,14 +5771,6 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["bss:catalog/contract/operating-budget-management"]
-  - id: bss:contract/screened-shortlist-handover
-    type: Document
-    label: "Screened shortlist handover: capability contract"
-    props:
-      status: draft
-      kind: contract
-      contract_kind: capability
-    sources: ["bss:catalog/contract/screened-shortlist-handover"]
   - id: bss:contract/screening-criteria-definition
     type: Document
     label: "Screening criteria definition: capability contract"
@@ -6721,14 +6694,6 @@ edges:
     type: relates_to
     props:
       role: "privacy requirements for candidate data"
-  - from: bss:capability/screened-shortlist-handover
-    to: bss:subdomain/candidate-screening-support
-    type: part_of
-  - from: bss:capability/screened-shortlist-handover
-    to: pt:subdomain/membership-hiring
-    type: relates_to
-    props:
-      role: "destination of the shortlist; the decision"
   - from: bss:capability/recruiting-partner-search
     to: bss:subdomain/recruiting-partner-sourcing
     type: part_of
@@ -9241,9 +9206,6 @@ edges:
     type: relates_to
     props:
       role: "Shortlists received from engaged recruiting partners"
-  - from: bss:capability/screened-shortlist-handover
-    to: bss:role/candidate-screener
-    type: owned_by
   - from: bss:capability/applicant-record-keeping
     to: bss:role/candidate-screener
     type: owned_by
@@ -14146,7 +14108,7 @@ edges:
     props:
       stage: 4
   - from: bss:journey/candidate-screening-request
-    to: bss:capability/screened-shortlist-handover
+    to: bss:capability/preliminary-candidate-screening
     type: uses
     props:
       stage: 5
@@ -14487,11 +14449,6 @@ edges:
       stage: 3
   - from: bss:journey/new-team-hiring-readiness
     to: bss:capability/preliminary-candidate-screening
-    type: uses
-    props:
-      stage: 3
-  - from: bss:journey/new-team-hiring-readiness
-    to: bss:capability/screened-shortlist-handover
     type: uses
     props:
       stage: 3
@@ -15662,11 +15619,6 @@ edges:
       stage: 5
   - from: bss:journey/member-hiring
     to: bss:capability/preliminary-candidate-screening
-    type: uses
-    props:
-      stage: 5
-  - from: bss:journey/member-hiring
-    to: bss:capability/screened-shortlist-handover
     type: uses
     props:
       stage: 5
@@ -17326,18 +17278,6 @@ edges:
   - from: bss:capability/operating-budget-management
     to: bss:specification/operating-budget-management
     type: documented_by
-  - from: bss:capability/screened-shortlist-handover
-    to: bss:policy/screening-is-advisory
-    type: governed_by
-  - from: bss:capability/screened-shortlist-handover
-    to: pt:policy/team-selects-its-own-members
-    type: governed_by
-  - from: bss:capability/screened-shortlist-handover
-    to: pt:invariant/consensus-not-voting
-    type: governed_by
-  - from: bss:capability/screened-shortlist-handover
-    to: bss:specification/screened-shortlist-handover
-    type: documented_by
   - from: bss:capability/screening-criteria-definition
     to: bss:policy/screening-is-advisory
     type: governed_by
@@ -17404,9 +17344,6 @@ edges:
   - from: bss:capability/operating-budget-management
     to: bss:contract/operating-budget-management
     type: documented_by
-  - from: bss:capability/screened-shortlist-handover
-    to: bss:contract/screened-shortlist-handover
-    type: documented_by
   - from: bss:capability/screening-criteria-definition
     to: bss:contract/screening-criteria-definition
     type: documented_by
@@ -17464,24 +17401,6 @@ edges:
     props:
       basis: "contracts/screening-criteria-definition.md"
       note: "Neither needs the other's output."
-  - from: bss:capability/screened-shortlist-handover
-    to: bss:capability/preliminary-candidate-screening
-    type: requires
-    props:
-      basis: "contracts/screened-shortlist-handover.md precondition 2"
-      note: "There is a shortlist only because screening filtered the candidates."
-  - from: bss:capability/screened-shortlist-handover
-    to: bss:capability/member-selection
-    type: precedes
-    props:
-      basis: "bss:journey/member-hiring; bss:catalog/policy/screening-is-advisory point 3"
-      note: "Stage 5 before stage 6; the team needs no shortlist to select."
-  - from: bss:capability/screened-shortlist-handover
-    to: bss:capability/applicant-record-keeping
-    type: triggers
-    props:
-      basis: "graph description of applicant-record-keeping"
-      note: "The handover is a screening outcome the applicant record keeps."
   - from: bss:capability/non-hire-record-disposal
     to: bss:capability/applicant-record-keeping
     type: requires

@@ -4,16 +4,18 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/preliminary-candidate-screening]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, mgmt:rag/organizational-operating-model, bss:rag/research-note-selection-and-applicant-records, mgmt:rag/research-note-background-checks]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, mgmt:rag/organizational-operating-model, bss:rag/research-note-selection-and-applicant-records, mgmt:rag/research-note-background-checks]
 ---
 
 # Preliminary candidate screening
 
-Filters candidates at a team's request and hands the result back for the team to decide. The hiring decision is the team's.
+Filters candidates at a team's request and hands the screened shortlist back, with the reasons each candidate passed, for the team to decide. The hiring decision is the team's.
+
+The hand-over of the screened shortlist is part of this capability: it was a separate candidate capability and was folded in by the steward's decision of 4 December 2026.
 
 ## Where it sits
 
-Candidate screening support, in the People Enablement domain of the Business Support Team. (A subdomain says where the responsibility lives; it does not act.)
+Candidate screening support, in the People Enablement domain of the Business Support Team. The shortlist goes to the requesting team's Membership & hiring, where the decision is made. (A subdomain says where the responsibility lives; it does not act.)
 
 ## Roles
 
@@ -22,10 +24,13 @@ Candidates from the graph; none is agreed.
 - Accountable: `bss:role/candidate-screener`.
 - Contributing: `bss:role/recruiting-partner-liaison` ("Hand-off of partner-sourced candidates into screening").
 - On the team's side, in `pt:journey/member-hiring` stage 4: `pt:role/membership-coordinator`.
+- On the requesting team's side, in `bss:journey/member-hiring` stage 5: `bss:role/bss-membership-coordinator`.
 
 ## How it is done
 
 Candidate, from the graph: **AI-led and human-approved**, **in-house**. "AI filters against agreed criteria; a role reviews each result for fairness, and human review may be required by law (jurisdiction to check)." The last clause is a question, not a recorded rule (see Open questions).
+
+For the hand-over, also from the graph: "AI writes the reasons each candidate passed; a role approves them before the team sees them".
 
 ## Starts when
 
@@ -33,13 +38,14 @@ A team with an open role asks Business Support to screen candidates for it. Appl
 
 ## Ends when
 
-The result of the filtering has been handed back to the requesting team. What the team then decides is outside this capability.
+The result of the filtering has been handed back to the requesting team: the team holds the screened candidates, each with the reasons it passed the filter. What the team then decides is outside this capability.
 
 ## Exceptions
 
 - No request from the team: no screening. Screening is a service a team asks for, not a step every hire passes through.
 - The result does not bind the team. Business Support does not select a candidate or reject one on the team's behalf.
-- Not decided, so not specified: a challenge to a screening result; a change of framework or law while a screening is under way; whether any reference check is part of preliminary screening (all recorded as gaps in the Business Support journeys).
+- Nothing from a background check is in the shortlist or its reasons: preliminary screening never includes one (decision of 4 December 2026).
+- Not decided, so not specified: a challenge to a screening result or its reasons; a change of framework or law while a screening is under way; whether any reference check is part of preliminary screening, and whether its result would be handed over (all recorded as gaps in the Business Support journeys); what the team is told about candidates who did not pass the filter, and whether it may consider them; a screening in which no candidate passed.
 
 ## Rules it depends on
 
@@ -51,10 +57,10 @@ The result of the filtering has been handed back to the requesting team. What th
 ## Used by
 
 - `pt:journey/member-hiring`, stage 4, "Sourcing and preliminary screening of candidates"
-- `bss:journey/candidate-screening-request`, stage 4
+- `bss:journey/candidate-screening-request`, stages 4 and 5 (stage 5 is the hand-over)
 - `bss:journey/framework-or-law-change-realignment`, stage 4
 - `bss:journey/new-team-hiring-readiness`, stage 3
-- `bss:journey/member-hiring`, stage 5
+- `bss:journey/member-hiring`, stage 5, "Preliminary screening of candidates (on request)"
 - `mgmt:journey/mgmt-member-hiring`, stage 4
 - `tech:journey/graduate-intake`, stage 1
 - `tech:journey/member-hiring`, stage 5
@@ -71,17 +77,21 @@ The result of the filtering has been handed back to the requesting team. What th
 
 Outside evidence gathered on 4 December 2026 (how-to step 17), at US federal and Canadian federal level only. Evidence is not policy: nothing below is a rule for Durion until a catalog entry states it.
 
-- [`bss:rag/research-note-selection-and-applicant-records`](../../../business-support/rag/sources/research-notes/selection-and-applicant-records.md): research note on selection of candidates and applicant records, with its sources listed in the Business Support RAG manifest.
+- [`bss:rag/research-note-selection-and-applicant-records`](../../../business-support/rag/sources/research-notes/selection-and-applicant-records.md): research note on selection of candidates and applicant records, with its sources listed in the Business Support RAG manifest. For the reasons handed over with the shortlist: finding 9 (US federal: a selection practice with disparate impact must be job-related and consistent with business necessity), which bears on what "reasons" would need to show; finding 15 (US federal: hiring records an employer makes or keeps are preserved for a minimum period), which bears on the reasons once written.
 - [`mgmt:rag/research-note-background-checks`](../../../management/rag/sources/research-notes/background-checks.md): research note on background checks on a person to be hired, with its sources listed in the Management RAG manifest.
 
-Still missing: the US states and Canadian provinces involved, so no state, provincial or local rule is covered.
+Still missing: the US states and Canadian provinces involved, so no state, provincial or local rule is covered; any rule on human review of an automated screening result (research note, Gaps).
 
 ## Open questions
 
-1. Is human review of each screening result required by law, and where? The graph raises it; no source is in the RAG. It depends on US federal law and on the states where candidates and the role are located, which are not listed; Canada to be checked after.
+1. Is human review of each screening result required by law, and where? The graph raises it, and its mode has a role approve the result and the reasons before the team sees them; no source in the RAG states a legal requirement. It depends on US federal law and on the states where candidates and the role are located, which are not listed; Canada to be checked after.
 2. What criteria candidates are filtered against, and whether criteria are checked against equal-employment rules before screening starts, is not decided (gap in `bss:journey/candidate-screening-request`; the criteria sit in the candidate capability `bss:capability/screening-criteria-definition`).
 3. *Decided (4 December 2026):* a background check is never part of preliminary screening; it sits in the Management Team's Human Resources domain, after the team has selected ([pre-employment background check](../../../management/knowledge-catalog/capabilities/pre-employment-background-check.md)). Whether a reference check is part of screening is not decided.
 4. Privacy & data protection supplies "privacy requirements for candidate data" (graph). Those requirements are not written; they belong to the Data Management & Security domain (`bss-data-management-security`).
-5. `pt:journey/member-hiring` stage 4 uses this capability but not the candidate capabilities it relies on (`screening-criteria-definition`, `application-intake`, `screened-shortlist-handover`, `applicant-record-keeping`). Either the stage should use them or this capability's description should be read as covering them.
+5. `pt:journey/member-hiring` stage 4 uses this capability but not the candidate capabilities it relies on (`screening-criteria-definition`, `application-intake`, `applicant-record-keeping`). Either the stage should use them or this capability's description should be read as covering them.
 6. Where job adverts are published, and where that sits, is not placed in any domain map.
-7. May the team consider a candidate the filter did not pass? See the policy's open questions.
+7. May the team consider a candidate the filter did not pass, and what is it told about such candidates? See the policy's open questions.
+8. What the "reasons" must contain, and whether they are kept in the applicant record. They are personal data about each candidate.
+9. A screening in which no candidate passed the filter: no source says what is handed over.
+10. A challenge to the shortlist or its reasons (`bss:journey/screening-challenge-review`, stage 1 gap: no capability receives one).
+11. For the Business Support Team's own hiring, no context-map row carries "screened candidates" to its own Membership & hiring; the row and the cross-domain contract are with Product Teams only.

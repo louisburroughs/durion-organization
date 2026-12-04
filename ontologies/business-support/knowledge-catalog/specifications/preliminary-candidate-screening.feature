@@ -4,8 +4,9 @@
 # capability: bss:capability/preliminary-candidate-screening
 # Roles named here are candidate roles from the graph; none is agreed.
 Feature: Preliminary candidate screening
-  Candidates are filtered at a team's request and the result is handed back
-  for the team to decide. The hiring decision is the team's.
+  Candidates are filtered at a team's request and the screened shortlist is
+  handed back, with the reasons each candidate passed, for the team to decide.
+  The hiring decision is the team's.
 
   Scenario: A team asks for screening and gets the result back
     Given a Product Team has an open role
@@ -13,6 +14,13 @@ Feature: Preliminary candidate screening
     When the candidates for the role have been filtered
     Then the result is handed back to the requesting team
     And the hiring decision is made by the team
+
+  Scenario: The requesting team receives the screened candidates with reasons
+    Given a team has asked Business Support to screen candidates for its open role
+    And the candidates for the role have been filtered
+    When the screened candidates are handed over
+    Then the requesting team holds the screened candidates
+    And for each of them the reasons it passed the filter
 
   Scenario: Candidates put forward by a recruiting partner are screened with the rest
     Given a Product Team has asked Business Support to screen candidates for its open role
@@ -38,3 +46,9 @@ Feature: Preliminary candidate screening
     Given a team has asked for preliminary screening of its candidates
     When the candidates are screened
     Then no background check is carried out as part of the screening
+
+  Scenario: The handover carries nothing from a background check
+    Given a team has asked for preliminary screening of its candidates
+    When the screened candidates are handed over with reasons
+    Then no reason rests on a background check
+    And no result of a background check is handed over
