@@ -84,6 +84,6 @@ Intake `triggers` this capability; that edge is in the intake contract.
 ## Open questions
 
 1. Runs into parked points (Management domain map, open question 8): the screening provider as an external party and its purchase (third item); a provider holding results outside Human Resources, and the retention and privacy rules for results (second item); whether the check sits in Employment & separation or Talent acquisition (fourth item). The "From", "To" and holding subdomain above follow the graph's candidate placement.
-2. Whether the check comes before or after the offer (entry, open question 6).
+2. Whether the check comes before or after the offer (entry, open question 6). *Decided (4 December 2026):* the Management Team, in Talent acquisition, makes the offer on the team's selection; the order was left open. *Proposed:* the check starts after the offer is accepted ([offer-of-employment](offer-of-employment.md), which lists the `precedes` edge). If that order is adopted, this contract gains the precondition "the selected person has accepted the offer" and the error `mgmt.not-ready.offer-not-accepted`; neither is stated above while the order is open.
 3. What the team is told when a hire is declined on this condition, given that the outcome is personal data (entry, open question 9).
 4. What the law allows and requires is evidenced at US federal and Canadian federal level only (`mgmt:rag/research-note-background-checks`); the US states where people work are not listed. Evidence, not legal advice.

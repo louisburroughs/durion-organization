@@ -81,12 +81,12 @@ Promises that an approved hire, and only an approved hire, receives an employmen
 - Capability entry: [`../capabilities/employment-agreements.md`](../capabilities/employment-agreements.md)
 - Specification: [`../specifications/employment-agreements.feature`](../specifications/employment-agreements.feature)
 - Rules: [`../policies/hire-approval-on-published-conditions.md`](../policies/hire-approval-on-published-conditions.md), [`../policies/published-roles-and-base-pay.md`](../policies/published-roles-and-base-pay.md), [`../invariants/only-management-ends-employment.md`](../invariants/only-management-ends-employment.md)
-- Decisions: Management domain map, Decisions from review (4 December 2026), "Do the checks and the approval of a hire come before or after the employment agreement?" and "When is employment eligibility verified ...?"
+- Decisions: Management domain map, Decisions from review (4 December 2026), "Do the checks and the approval of a hire come before or after the employment agreement?", "When is employment eligibility verified ...?" and "Who makes the offer to the person a team has selected: the team or the Management Team?"
 - Cross-domain contracts it relies on: none (Talent acquisition and Employment & separation are in one domain).
 
 ## Open questions
 
 1. The decision on order says the agreement is signed only for an approved hire "so no agreement exists that might have to be undone"; the later decision lets eligibility be verified after the agreement. What happens to a signed agreement when eligibility is then not verified is a recorded gap, and this contract cannot state a guarantee for it.
-2. Who makes the offer, and how the offer relates to the agreement (entry, open question 2).
+2. *Decided (4 December 2026):* the Management Team, in Talent acquisition, makes the offer on the team's selection (Management domain map, Decisions from review, "Who makes the offer to the person a team has selected: the team or the Management Team?"). *Proposed:* the offer is a separate capability that `precedes` this one ([offer-of-employment](offer-of-employment.md), where the edge is listed); this contract's preconditions do not change, because the agreement still requires the approval. Still open: where the offer falls in the order, and whether an accepted conditional offer is in law an agreement that might have to be undone (entry, open question 2).
 3. Which terms the agreement carries beyond role and base pay, and its legal form outside the US (entry, open questions 4 and 8). US federal and state requirements, and where Canada differs, are not in the RAG.
 4. Who signs for the corporation is a role question (Management domain map, open question 7; Governance keeps the list of who may bind the corporation).

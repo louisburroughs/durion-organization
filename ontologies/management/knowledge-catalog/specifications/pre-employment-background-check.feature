@@ -9,8 +9,9 @@
 # Not covered, because undecided or without evidence: what the law allows and requires (US federal and
 # state first, then Canada); what a check covers and for which roles; the person's agreement and any
 # dispute of a result; the screening provider; the order of the check and the offer (the check comes before the employment
-# agreement, by decision); the record and its retention. A background check is an example in the decision, not yet
-# a published condition.
+# agreement, by decision; the Management Team makes the offer, by decision of 4 December 2026, and a
+# check after the accepted offer is proposed in capabilities/offer-of-employment.md); the record and its
+# retention. A background check is an example in the decision, not yet a published condition.
 # See Open questions in capabilities/pre-employment-background-check.md.
 Feature: Pre-employment background check
 

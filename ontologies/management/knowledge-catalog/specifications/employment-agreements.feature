@@ -6,8 +6,11 @@
 #          Decisions from review: employment termination, roles and base pay),
 #          mgmt:rag/organizational-operating-model (section 08 and TMLU section; evidence, working draft)
 # rules: mgmt:catalog/policy/published-roles-and-base-pay, mgmt:catalog/invariant/only-management-ends-employment
-# Not covered, because undecided: who signs for the corporation, who makes the offer, a selected person
-# who does not accept, the terms beyond role and base pay, and the agreement's form outside the US.
+# Not covered, because undecided: who signs for the corporation, a selected person who does not accept,
+# the terms beyond role and base pay, and the agreement's form outside the US.
+# Decided (4 December 2026): the Management Team, in Talent acquisition, makes the offer on the team's
+# selection; its scenarios are in offer-of-employment.feature (proposed capability). Where the offer
+# falls in the order of checks, approval and agreement is not decided.
 # See Open questions in capabilities/employment-agreements.md.
 Feature: Employment agreements
 

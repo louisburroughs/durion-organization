@@ -25,7 +25,7 @@ Promises new-hire intake one answer about a selected person, whether the publish
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The hire approved on condition | The selected person's identity, and that the hire is approved on condition that eligibility is verified | New-hire intake (Talent acquisition); held in Employment & separation (candidate placement) | yes | always |
-| That the offer is accepted | A fact about the hire. Open: who makes the offer (intake entry, open question 2) | Open | yes | always |
+| That the offer is accepted | A fact about the hire. The Management Team makes the offer, in Talent acquisition, on the team's selection (decision of 4 December 2026) | Offer of employment (Talent acquisition; proposed capability), through new-hire intake | yes | always |
 | The published condition on the right to work | What the verification tests | Conditions of employment publication (Talent acquisition) | no | always |
 | The jurisdiction where the person will work | The place the right to work is tested for. Open: the US states are not listed | Open: the work-location record sits in Employment & separation | yes | always |
 | Evidence of the right to work | Evidence of the right to work in that jurisdiction. Open: what the law requires, and whether a person must examine it (entry, open questions 1 and 5) | The selected person | yes | always |
@@ -40,7 +40,7 @@ Promises new-hire intake one answer about a selected person, whether the publish
 
 1. The right to work in the jurisdiction is a published condition of employment (`mgmt:capability/conditions-of-employment-publication`; specification, first two scenarios). It is an example in the decision, not yet a published condition (entry, open question 2).
 2. The hire has been approved on condition that eligibility is verified (`mgmt:capability/new-hire-intake`; "Eligibility is verified after the offer is accepted").
-3. The selected person has accepted the offer (same scenario; decision "When is employment eligibility verified ...?").
+3. The selected person has accepted the offer (same scenario; decision "When is employment eligibility verified ...?"). The offer is the Management Team's, made in Talent acquisition on the team's selection (decision "Who makes the offer to the person a team has selected: the team or the Management Team?"; `mgmt:capability/offer-of-employment`, proposed capability).
 
 ## Guarantees
 
@@ -71,6 +71,7 @@ Promises new-hire intake one answer about a selected person, whether the publish
 | --- | --- | --- | --- |
 | Employment eligibility verification | requires | New-hire intake (`mgmt:capability/new-hire-intake`) | It tests the condition attached to an approval given at intake |
 | Employment eligibility verification | requires | Conditions of employment publication (`mgmt:capability/conditions-of-employment-publication`) | It starts only where a published condition calls for it |
+| Employment eligibility verification | requires | Offer of employment (`mgmt:capability/offer-of-employment`; proposed capability) | It starts only after the offer is accepted (precondition 3; decisions of 4 December 2026) |
 | Employment eligibility verification | parallel_with | Pre-employment background check (`mgmt:capability/pre-employment-background-check`) | Neither uses the other's outcome; each reports only to intake |
 
 Employment agreements `precedes` this capability; that edge is in the agreements contract.
@@ -80,7 +81,7 @@ Employment agreements `precedes` this capability; that edge is in the agreements
 - Capability entry: [`../capabilities/employment-eligibility-verification.md`](../capabilities/employment-eligibility-verification.md)
 - Specification: [`../specifications/employment-eligibility-verification.feature`](../specifications/employment-eligibility-verification.feature)
 - Rules: [`../policies/hire-approval-on-published-conditions.md`](../policies/hire-approval-on-published-conditions.md)
-- Decisions: Management domain map, Decisions from review (4 December 2026), "When is employment eligibility verified, given that the other checks come before the employment agreement?"
+- Decisions: Management domain map, Decisions from review (4 December 2026), "When is employment eligibility verified, given that the other checks come before the employment agreement?" and "Who makes the offer to the person a team has selected: the team or the Management Team?"
 - Cross-domain contracts it relies on: none (Talent acquisition and Employment & separation are in one domain).
 
 ## Open questions
