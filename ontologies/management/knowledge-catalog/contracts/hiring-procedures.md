@@ -69,7 +69,7 @@ Promises every team that the corporate hiring procedures it must hire within are
 | --- | --- | --- | --- |
 | Member selection and hiring (`pt:capability/member-selection-and-hiring`) | requires | Hiring procedures | Selection starts from a vacancy opened within the published procedures (Product Team entry, "Starts when"; journey stages 3 and 5) |
 | Hiring and interviewing training and materials (`bss:capability/hiring-and-interviewing-training`) | requires | Hiring procedures | Training matches the published procedures (scenario "Business Support equips teams from the current procedures") |
-| Preliminary candidate screening (`bss:capability/preliminary-candidate-screening`) | requires | Hiring procedures | Screening criteria match the published procedures (same scenario) |
+| Preliminary candidate screening (`bss:capability/preliminary-candidate-screening`) | requires | Hiring procedures | Screening criteria match the published procedures (same scenario). Not held in the graph: Business Support's contract reports only that hiring procedures `precedes` screening, and the graph holds that |
 | Hiring procedures | parallel_with | Role and pay frameworks (`mgmt:capability/role-and-pay-frameworks`) | Both are published for stage 3; neither is produced from the other |
 
 ## Links

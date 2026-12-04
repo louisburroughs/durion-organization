@@ -18057,3 +18057,13 @@ edges:
     type: uses
     props:
       stage: 6
+  - from: pt:capability/member-selection-and-hiring
+    to: mgmt:policy/hire-approval-on-published-conditions
+    type: governed_by
+    props:
+      basis: "Rules enforced in pt:catalog/contract/member-selection-and-hiring"
+  - from: pt:capability/operating-budget-planning
+    to: bss:policy/financial-advice-is-advisory
+    type: governed_by
+    props:
+      basis: "Rules enforced in pt:catalog/contract/operating-budget-planning"

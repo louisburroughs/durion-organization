@@ -16,7 +16,7 @@ sources:
 
 # Offer of employment
 
-**Proposal.** This capability is proposed by the Human Resources domain agent to carry a recorded decision; it is not in the graph yet (`basis: proposal`) and is not agreed. The decision itself is recorded: the Management Team, in Talent acquisition, makes the offer on the team's selection. That the offer is a capability of its own, and where it falls in the order of checks, approval and agreement, are proposals.
+**Proposal.** This capability is proposed by the Human Resources domain agent to carry a recorded decision; it is a candidate in the graph (`basis: proposal`) and is not agreed. The decision itself is recorded: the Management Team, in Talent acquisition, makes the offer on the team's selection. That the offer is a capability of its own, and where it falls in the order of checks, approval and agreement, are proposals.
 
 Makes the corporation's offer of employment to the person a team has selected, carrying the published role, its base pay and the published conditions of employment, and records whether the person accepts. It does not choose, weigh or replace the person (that is the team's selection), does not approve or decline the hire (that sits in [new-hire intake](new-hire-intake.md)) and is not the employment agreement (that sits in [employment agreements](employment-agreements.md)).
 

@@ -5,7 +5,8 @@ Errors: front matter that does not parse or lacks id, status or steward; an id t
 match the file's path; an unknown status or rule kind; an accepted entry with no steward; a
 graph node, catalog id or RAG id that does not exist; a relative link that does not resolve;
 a capability entry without its specification; a contract for a capability with no entry; an
-external constraint or invariant with no source; an error code used but not defined; a graph
+external constraint or invariant with no source; an error code used but not defined; a rule a
+capability contract enforces with no governed_by edge in the graph; a graph
 node whose `sources` name a catalog entry that does not exist.
 Prints a coverage summary. Usage: python3 scripts/validate_catalog.py   (needs PyYAML)
 """
@@ -40,9 +41,11 @@ def front_matter(path, text):
 
 
 graph_ids, graph_sources, prefixes, caps = set(), [], {}, 0
+graph_edges = set()
 for g in sorted(glob.glob(str(ONT / "*/knowledge-graph/graph.yaml"))):
     data = yaml.safe_load(open(g))
     prefixes[pathlib.Path(g).parts[-3]] = data["prefix"]
+    graph_edges |= {(e["from"], e["type"], e["to"]) for e in data["edges"]}
     for n in data["nodes"]:
         graph_ids.add(n["id"])
         caps += n["type"] == "Capability"
@@ -140,6 +143,11 @@ for path, (kind, meta, text, p, slug) in files.items():
                 err(path, f"capability {c} is not a graph node")
             elif f"{c.split(':')[0]}:catalog/capability/{c.split('/')[-1]}" not in entries:
                 err(path, f"contract for {c}, which has no capability entry")
+            sec = re.search(r"## Rules enforced\n(.*?)(?=\n## )", text, re.S)
+            for rp, rkind, rslug in re.findall(r"`([a-z]+):catalog/(policy|invariant)/([a-z0-9-]+)`", sec.group(1) if sec else ""):
+                rule = f"{rp}:{rkind}/{rslug}"
+                if rule in graph_ids and (c, "governed_by", rule) not in graph_edges:
+                    err(path, f"enforces {rule}, but the graph has no governed_by edge from {c}")
 
 defined = {}
 for path, (kind, meta, text, p, slug) in files.items():

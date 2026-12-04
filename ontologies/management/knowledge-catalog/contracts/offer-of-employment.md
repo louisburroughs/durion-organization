@@ -21,7 +21,7 @@ sources:
 
 # Offer of employment: capability contract
 
-Promises the person a team has selected one offer from the corporation as employer, carrying the published role, its base pay and the published conditions of employment, and promises intake the fact that the offer is accepted. The capability is a proposal (`basis: proposal`), not agreed and not yet in the graph; that the Management Team makes the offer is a recorded decision. It never weighs or reopens the team's choice.
+Promises the person a team has selected one offer from the corporation as employer, carrying the published role, its base pay and the published conditions of employment, and promises intake the fact that the offer is accepted. The capability is a proposal (`basis: proposal`), a candidate in the graph and not agreed; that the Management Team makes the offer is a recorded decision. It never weighs or reopens the team's choice.
 
 ## Inputs
 
@@ -59,17 +59,17 @@ Promises the person a team has selected one offer from the corporation as employ
 
 ## Error behaviour
 
-Codes marked *new* are proposed and not yet in [`errors.md`](errors.md).
+All codes are in [`errors.md`](errors.md); those first proposed for this contract are drafts like the rest.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| No team has handed over a selection for the person | `mgmt.not-ready.no-team-selection` (*new*) | No offer is made (guarantee 4) | Waits for a team's hand-over at intake |
+| No team has handed over a selection for the person | `mgmt.not-ready.no-team-selection` | No offer is made (guarantee 4) | Waits for a team's hand-over at intake |
 | The role the person was selected for is not published | `mgmt.not-found.role-not-published` | No offer is made: there is no rate to carry | See the role and pay frameworks contract |
 | No condition of employment is published | `mgmt.undecided.conditions-not-defined` | Open: whether an offer can be made | Stops and raises the open question |
-| Nobody is named to make the offer for the corporation | `mgmt.undecided.offer-authority-not-named` (*new*) | No offer is made | Stops and raises the open question with Governance |
+| Nobody is named to make the offer for the corporation | `mgmt.undecided.offer-authority-not-named` | No offer is made | Stops and raises the open question with Governance |
 | The selected person declines the offer | `mgmt.withdrawn.selected-person-withdrew` | No check is started on the offer and no agreement is prepared. Open: what happens to the vacancy and the selection | Open (intake entry, Exceptions) |
-| The selected person asks for terms other than the published ones | `mgmt.undecided.offer-terms-outside-published` (*new*) | The offer still carries the published role, rate and conditions (guarantee 2). Open: what happens to the hire | Stops and raises the open question |
-| The selected person does not answer, or the team withdraws its selection after the offer is made | `mgmt.undecided.offer-unanswered-or-selection-withdrawn` (*new*) | Open | Stops and raises the open question |
+| The selected person asks for terms other than the published ones | `mgmt.undecided.offer-terms-outside-published` | The offer still carries the published role, rate and conditions (guarantee 2). Open: what happens to the hire | Stops and raises the open question |
+| The selected person does not answer, or the team withdraws its selection after the offer is made | `mgmt.undecided.offer-unanswered-or-selection-withdrawn` | Open | Stops and raises the open question |
 | A published condition is not met after the offer is accepted | `mgmt.declined.published-condition-not-met` (raised by intake) | The hire is declined on that condition; no employment agreement is prepared. Open: what the law requires before and after the decline (US federal evidence in `mgmt:rag/research-note-background-checks`, findings 4 and 5; the states are not listed) | See the intake contract |
 
 ## Rules enforced
