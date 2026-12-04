@@ -147,7 +147,7 @@ The Management Team sets direction, limits and standards, keeps the books, and h
 | New product & ontology proposals | proposals ⇄ venture, succession & failure decisions | Two-way |
 | Consensus decisions & escalation | limits, contract signature, escalations | Two-way |
 | Profit participation allocation | bonus allocations | Out to the Management Team |
-| Membership & hiring | hiring procedures ⇄ hires | Two-way |
+| Membership & hiring | hiring procedures & conditions ⇄ hires | Two-way |
 | Purchasing & outside services | purchases for payment | Out to the Management Team |
 | Consensus decisions & escalation | Emergency referrals to the Management Team; its emergency declaration and coordination back | Two-way |
 | SRE | Report of actions taken after customer data is lost or corrupted without a security breach | Out to the Management Team |

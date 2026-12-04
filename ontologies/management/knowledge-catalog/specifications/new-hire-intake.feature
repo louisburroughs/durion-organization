@@ -5,7 +5,7 @@
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources; Talent acquisition),
 #          ontologies/management/domain-models/context-map.md (Product Teams and Talent acquisition;
 #          Talent acquisition and Talent retention, new-hire handover)
-# rules: mgmt:catalog/policy/hiring-within-corporate-procedures, mgmt:catalog/policy/published-roles-and-base-pay
+# rules: mgmt:catalog/policy/hire-approval-on-published-conditions, mgmt:catalog/policy/hiring-within-corporate-procedures, mgmt:catalog/policy/published-roles-and-base-pay
 # Not covered, because undecided: a selection that does not fit the procedures, the budget or the
 # published rate; a selected person who withdraws; eligibility and identity checks; who makes the offer.
 # See Open questions in capabilities/new-hire-intake.md.
@@ -34,3 +34,22 @@ Feature: New-hire intake
     Given a selected person has been taken on as an employee
     When intake is complete
     Then the new-hire handover has passed to Talent retention
+
+  Scenario: A hire that meets the published conditions of employment is approved
+    Given a Product Team hands over the person it has selected
+    And the person meets every published condition of employment
+    When the hire is put forward for approval at intake
+    Then the hire is approved
+    And the approval rests only on the published conditions
+
+  Scenario: A hire is declined only where a published condition is not met
+    Given a Product Team hands over the person it has selected
+    And a published condition of employment is not met
+    When the hire is put forward for approval at intake
+    Then the hire is declined on that condition
+
+  Scenario: Intake does not weigh the team's choice of person
+    Given a Product Team hands over the person it has selected
+    And the person meets every published condition of employment
+    When the hire is put forward for approval at intake
+    Then the hire is not declined on any ground other than a published condition

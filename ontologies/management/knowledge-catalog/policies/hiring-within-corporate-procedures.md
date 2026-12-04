@@ -21,7 +21,7 @@ Every team selects and hires its own members **within corporate personnel and bu
 
 1. **The team decides.** Selecting and hiring a member is delegated to the team. For a Product Team this is stated in the operating model and in the Product Team domain map; the Management Team's own Membership & hiring subdomain has the same wording.[^1]
 2. **The procedures are corporate.** The hiring procedures, and the role and pay frameworks, that teams hire within sit in Talent acquisition (Human Resources).[^2]
-3. **The procedures are a published constraint, not an approval gate.** The interface to Product Teams is "hiring procedures out; hires the team has selected back".[^3] This entry records no approval step by the Management Team over a team's choice of person; none is stated in the sources.
+3. **The procedures are a published constraint, and the only approval is on published conditions.** The interface to Product Teams carries the hiring procedures and the published conditions of employment out, and the hires the team has selected back.[^3] The Management Team approves each hire at intake against those conditions only and does not otherwise substitute its judgment for the team's: see [hire approval on published conditions only](hire-approval-on-published-conditions.md).
 4. **Hiring must be lawful.** Compliance supplies the employment rules to Talent acquisition.[^4]
 5. **Taking on.** Talent acquisition takes on the people a team has selected.[^2]
 

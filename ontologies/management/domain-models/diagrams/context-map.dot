@@ -137,7 +137,7 @@ decisions ⇄ proposals", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, di
   GV -> PT [label="limits, contract signature,
 escalations", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   PB -> PT [label="bonus allocations", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
-  TA -> PT [label="hiring procedures ⇄ hires", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
+  TA -> PT [label="hiring procedures & conditions ⇄ hires", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   RV -> TT [label="billing requirements ⇄
 standard billing service", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   GV -> BST [label="delegated limits, TMLU procedures ⇄\ncontracts above limits, escalation steps", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];

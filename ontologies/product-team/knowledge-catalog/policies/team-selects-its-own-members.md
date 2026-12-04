@@ -22,7 +22,8 @@ Selecting and hiring a Product Team's members is delegated to that team, within 
 1. A Product Team selects and hires its own members, within corporate personnel and budget procedures.
 2. Preliminary screening by Business Support is done at the team's request and the team makes the hiring decision.
 3. The selection is a collective decision of the team, so it is made by consensus ([`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)).
-4. The delegation covers selection and hiring. Employment itself (the employment agreement, pay and benefits, and ending employment) is not delegated to the team.
+4. The Management Team approves each hire at intake against specific published conditions of employment only, and does not otherwise substitute its judgment for the team's (Product Team domain map, Decisions from review).
+5. The delegation covers selection and hiring. Employment itself (the employment agreement, pay and benefits, and ending employment) is not delegated to the team.
 
 ## Where it comes from
 
@@ -40,6 +41,7 @@ Draft. A policy, not an invariant: it is a choice of the operating model that a 
 
 ## Depends on rules held elsewhere
 
+- Hire approval on published conditions only: [`../../../management/knowledge-catalog/policies/hire-approval-on-published-conditions.md`](../../../management/knowledge-catalog/policies/hire-approval-on-published-conditions.md).
 - Corporate hiring procedures: [`../../../management/knowledge-catalog/policies/hiring-within-corporate-procedures.md`](../../../management/knowledge-catalog/policies/hiring-within-corporate-procedures.md). The procedures themselves are not yet defined (Product Team domain map, open question 3).
 - Published roles and base pay: [`../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md`](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md).
 - Screening is advisory: [`../../../business-support/knowledge-catalog/policies/screening-is-advisory.md`](../../../business-support/knowledge-catalog/policies/screening-is-advisory.md).

@@ -174,7 +174,7 @@ The Management Team publishes stable services and messages for the other teams. 
 | Product Teams | Product portfolio management | Proposals for new products or ontologies; decisions on new ventures, succession and failure | Two-way |
 | Product Teams | Governance | Pricing, spending, outside-buying and signature limits out; contracts above delegated limits and escalated deadlocks in | Two-way |
 | Product Teams | Payroll & benefits | Bonus allocations from the team's profit participation | Into the Management Team |
-| Product Teams | Talent acquisition | Hiring procedures out; hires the team has selected back | Two-way |
+| Product Teams | Talent acquisition | Hiring procedures and published conditions of employment out; hires the team has selected back, approved at intake against those conditions only | Two-way |
 | Product Teams | Payables | Purchases the team has made within its limits, for payment | Into the Management Team |
 | Product Teams | Enterprise risk | Emergency referrals in; emergency declaration and coordination out | Two-way |
 | Product Teams | Enterprise risk | Report of actions taken after customer data is lost or corrupted without a security breach | Into the Management Team |

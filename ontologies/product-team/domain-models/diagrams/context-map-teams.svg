@@ -528,7 +528,7 @@
 <path fill="none" stroke="#a06a1a" stroke-width="2.2" d="M444.96,-1175.39C504.78,-1176.08 572.54,-1165.46 619,-1123.86 783.27,-976.78 555.81,-777.59 728,-639.86 772.08,-604.6 1190.47,-606.49 1236,-639.86 1388.63,-751.72 1500.81,-1351.01 1534.79,-1553.2"/>
 <polygon fill="#a06a1a" stroke="#a06a1a" stroke-width="2.2" points="444.88,-1172.23 435.82,-1175.19 444.75,-1178.53 444.88,-1172.23"/>
 <polygon fill="#a06a1a" stroke="#a06a1a" stroke-width="2.2" points="1531.71,-1553.88 1536.3,-1562.23 1537.92,-1552.84 1531.71,-1553.88"/>
-<text text-anchor="middle" x="982" y="-644.86" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#a06a1a">hiring procedures ⇄ hires</text>
+<text text-anchor="middle" x="982" y="-644.86" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#a06a1a">hiring procedures &amp; conditions ⇄ hires</text>
 </g>
 <!-- MB&#45;&gt;MT -->
 <g id="edge22" class="edge">

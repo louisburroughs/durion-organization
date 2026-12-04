@@ -822,7 +822,7 @@
 <path fill="none" stroke="#158f83" stroke-width="2.2" d="M1585.36,-1485.59C1614.9,-1480.47 1644.38,-1469.57 1665.5,-1448.2 1774.95,-1337.51 1606.79,-1203.32 1726,-1103.2 1752.97,-1080.55 2016.76,-1079.71 2043,-1103.2 2155.77,-1204.17 2016.28,-1668.11 2118,-1780.2 2127.2,-1790.34 2137.91,-1798.67 2149.6,-1805.5"/>
 <polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1584.61,-1482.52 1576.2,-1487 1585.57,-1488.74 1584.61,-1482.52"/>
 <polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="2148.43,-1808.45 2157.84,-1809.99 2151.44,-1802.92 2148.43,-1808.45"/>
-<text text-anchor="middle" x="1884.5" y="-1107" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">hiring procedures ⇄ hires</text>
+<text text-anchor="middle" x="1884.5" y="-1107" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">hiring procedures &amp; conditions ⇄ hires</text>
 </g>
 <!-- TA&#45;&gt;BST -->
 <g id="edge44" class="edge">

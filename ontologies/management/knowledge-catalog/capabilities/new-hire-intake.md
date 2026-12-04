@@ -5,7 +5,7 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [mgmt:capability/new-hire-intake]
 sources:
-  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/domain-map.md (including Decisions from review, hire approval)
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/journey-map.md
@@ -14,7 +14,7 @@ sources:
 
 # New-hire intake
 
-Takes on the people a team has selected and hands them over as employees. The team has already made the hiring decision; intake turns the team's selection into employment by the corporation and returns the person to the team as an employee.
+Takes on the people a team has selected and hands them over as employees. The team has already made the hiring decision; intake approves the hire against the published conditions of employment only, turns the team's selection into employment by the corporation and returns the person to the team as an employee.
 
 ## Where it sits
 
@@ -46,10 +46,15 @@ None of these is settled by a recorded decision; each is an open question.
 
 - The selected person withdraws or declines before employment starts.
 - The selection does not fit the hiring procedures, the team budget, or a published role and base pay rate.
+
+Settled by a recorded decision:
+
+- A published condition of employment is not met: the hire is declined on that condition. Intake never declines a hire on any other ground ([hire approval on published conditions only](../policies/hire-approval-on-published-conditions.md)). What then happens to the vacancy is open.
 - A check that the law may require (identity, employment eligibility) cannot be completed. No capability covers it yet (gap in `mgmt:journey/new-hire-employment`, stage 3).
 
 ## Rules it depends on
 
+- [Hire approval on published conditions only](../policies/hire-approval-on-published-conditions.md) (Management Team, draft).
 - [Hiring within corporate procedures](../policies/hiring-within-corporate-procedures.md) (Management Team, draft).
 - [Published roles and base pay](../policies/published-roles-and-base-pay.md) (Management Team, draft).
 - [Only the Management Team ends employment](../invariants/only-management-ends-employment.md) (Management Team, draft): intake creates an employment that the team cannot end.
@@ -69,7 +74,7 @@ None of these is settled by a recorded decision; each is an open question.
 
 ## Open questions
 
-1. **What Human Resources may do when a team's selected hire does not fit the procedures, the budget or the published rate.** The sources say the hiring decision stays with the team and that teams hire within the procedures, and do not say what intake does when the two pull apart. The graph's mode reason ("a person approves each hire") reads like an approval step; the context-map rule says interfaces to Product Teams are never routine approval gates. This needs a decision.
+1. *Partly decided (4 December 2026):* intake approves each hire against specific published conditions of employment and does not otherwise substitute its judgment for the team's. Still open: the list of conditions, and what intake does when a selected hire does not fit the hiring procedures, the team budget or the published rate (whether those count as conditions).
 2. Who makes the offer to the selected person: the team or Talent acquisition (the Technical Team journey map records the same gap).
 3. No capability covers employment eligibility verification or background checks (gap in `mgmt:journey/new-hire-employment`, stage 3); whether it belongs here or in Employment agreements is not decided.
 4. What the team hands over at intake (which facts about the selected person, in what form), and how Business Support's applicant record reaches Human Resources. This crosses three teams and no agreed message exists.
