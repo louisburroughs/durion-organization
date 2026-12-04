@@ -30,6 +30,7 @@ Promises a team that the person it has selected is approved against the publishe
 | The selected hire | The selected person's identity. Open: which further facts are handed over (entry, open question 4) | Membership & hiring (Product Team); held in Talent acquisition | yes | always |
 | The published role the person was selected for | Which published role | Membership & hiring (Product Team) | no | always |
 | The outcome of the background check | Whether the published condition is met (met / not met), never the findings | Employment & separation (candidate placement); held there | yes | when a published condition calls for a check |
+| That the offer is accepted | A fact about the hire | Offer of employment (Talent acquisition; proposed capability) | yes | before eligibility is verified. *Proposed order:* also before the background check starts |
 | The outcome of the eligibility verification | Whether the published condition is met (met / not met) | Employment & separation (candidate placement); held there | yes | when a published condition calls for it; after the offer is accepted |
 | That the employment agreement is in force | A fact about the hire's agreement | Employment & separation | yes | before the person is handed back as an employee |
 
@@ -82,7 +83,8 @@ Promises a team that the person it has selected is approved against the publishe
 | New-hire intake | requires | Member selection and hiring (`pt:capability/member-selection-and-hiring`) | Intake starts only when a team passes on the person it has selected |
 | New-hire intake | requires | Conditions of employment publication (`mgmt:capability/conditions-of-employment-publication`) | The approval tests published conditions only |
 | New-hire intake | requires | Role and pay frameworks (`mgmt:capability/role-and-pay-frameworks`) | The employee holds a published role at its published rate |
-| New-hire intake | triggers | Pre-employment background check (`mgmt:capability/pre-employment-background-check`) | Receipt of the selected hire starts the check where a published condition calls for one; the approval inside intake then waits for its outcome (Management journey, stages 1 and 2) |
+| New-hire intake | triggers | Offer of employment (`mgmt:capability/offer-of-employment`; proposed capability) | Receipt of the selected hire starts the offer, which the Management Team makes on the team's selection (decision of 4 December 2026, who makes the offer) |
+| New-hire intake | triggers | Pre-employment background check (`mgmt:capability/pre-employment-background-check`) | Receipt of the selected hire starts the check where a published condition calls for one; the approval inside intake then waits for its outcome (Management journey, stages 1 and 2). *Proposed order:* the check starts once the offer is accepted |
 | New-hire intake | precedes | Non-hire record disposal (`bss:capability/non-hire-record-disposal`) | Disposal follows the hand-over of the selected hire (hiring journey, stages 6 and 7) |
 
 Edges from Employment agreements and Employment eligibility verification to intake are in their own contracts.
@@ -92,13 +94,13 @@ Edges from Employment agreements and Employment eligibility verification to inta
 - Capability entry: [`../capabilities/new-hire-intake.md`](../capabilities/new-hire-intake.md)
 - Specification: [`../specifications/new-hire-intake.feature`](../specifications/new-hire-intake.feature)
 - Rules: [`../policies/hire-approval-on-published-conditions.md`](../policies/hire-approval-on-published-conditions.md), [`../policies/hiring-within-corporate-procedures.md`](../policies/hiring-within-corporate-procedures.md), [`../policies/published-roles-and-base-pay.md`](../policies/published-roles-and-base-pay.md), [`../invariants/only-management-ends-employment.md`](../invariants/only-management-ends-employment.md)
-- Decisions: Management domain map, Decisions from review (4 December 2026): hire approval; order of checks and agreement; eligibility timing
+- Decisions: Management domain map, Decisions from review (4 December 2026): hire approval; order of checks and agreement; eligibility timing; who makes the offer
 - Cross-domain contracts it relies on: [`talent-acquisition-to-membership-hiring-procedures-and-hires`](talent-acquisition-to-membership-hiring-procedures-and-hires.md)
 
 ## Open questions
 
 1. Intake both starts the background check and waits for its outcome, so the pair is reported as `triggers`, not as a two-way `requires`. Whether the receipt and the approval are one capability or two is not stated in the sources.
-2. Who makes the offer to the selected person (entry, open question 2). Eligibility is verified "after the offer is accepted", so the contract cannot say which input marks that moment.
+2. *Decided (4 December 2026):* the Management Team, in Talent acquisition, makes the offer on the team's selection (Management domain map, Decisions from review, "Who makes the offer to the person a team has selected: the team or the Management Team?"). The input "That the offer is accepted" now marks the moment eligibility may be verified; it comes from the proposed capability [offer of employment](offer-of-employment.md). Still open: where the offer falls in the order of checks, approval and agreement (entry, open question 2).
 3. When a person counts as employed and as a team member (entry, open question 7): guarantee 6 does not say at which moment.
 4. How Business Support's applicant record of the selected person reaches Human Resources: no context-map row carries it (see the cross-domain contract). Runs into parked point (Management domain map, open question 8, second item) on "personal data stays inside this domain".
 5. Runs into parked point (open question 8, fifth item): whether the other journeys that use intake use the checks, and whether the conditions apply to a transfer or member exchange.

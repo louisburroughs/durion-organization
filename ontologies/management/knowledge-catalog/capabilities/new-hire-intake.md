@@ -5,7 +5,7 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [mgmt:capability/new-hire-intake]
 sources:
-  - ontologies/management/domain-models/domain-map.md (including Decisions from review, hire approval)
+  - ontologies/management/domain-models/domain-map.md (including Decisions from review, hire approval and who makes the offer)
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/journey-map.md
@@ -16,7 +16,7 @@ sources:
 
 # New-hire intake
 
-Takes on the people a team has selected and hands them over as employees. The team has already made the hiring decision; intake approves the hire against the published conditions of employment only, turns the team's selection into employment by the corporation and returns the person to the team as an employee.
+Takes on the people a team has selected and hands them over as employees. The team has already made the hiring decision; intake approves the hire against the published conditions of employment only, turns the team's selection into employment by the corporation and returns the person to the team as an employee. The offer to the selected person is made by the Management Team in Talent acquisition, by decision; see [Offer of employment](offer-of-employment.md) (proposed capability).
 
 ## Where it sits
 
@@ -46,7 +46,7 @@ The selected person is employed by Durion and handed to the team as an employee,
 
 None of these is settled by a recorded decision; each is an open question.
 
-- The selected person withdraws or declines before employment starts.
+- The selected person withdraws or declines before employment starts, including declining the [offer of employment](offer-of-employment.md).
 - The selection does not fit the hiring procedures, the team budget, or a published role and base pay rate.
 
 Settled by a recorded decision:
@@ -90,7 +90,7 @@ Still missing: the US states and Canadian provinces involved, so no state, provi
 ## Open questions
 
 1. *Partly decided (4 December 2026):* intake approves each hire against specific published conditions of employment and does not otherwise substitute its judgment for the team's. Still open: the list of conditions, and what intake does when a selected hire does not fit the hiring procedures, the team budget or the published rate (whether those count as conditions).
-2. Who makes the offer to the selected person: the team or Talent acquisition (the Technical Team journey map records the same gap).
+2. Who makes the offer to the selected person. *Decided (4 December 2026):* the Management Team, in Talent acquisition, on the team's selection; the offer carries the published role, its base pay and the published conditions of employment and does not reopen the team's choice (Management domain map, Decisions from review, "Who makes the offer to the person a team has selected: the team or the Management Team?"). *Proposed:* the offer is a candidate capability of its own, [Offer of employment](offer-of-employment.md), started by the receipt of the selected hire. Still open: where the offer falls in the order of checks, approval and agreement (that entry proposes it after receipt and before the checks). The Technical Team journey map still records the gap.
 3. *Proposed:* the checks are candidate capabilities of their own, [Employment eligibility verification](employment-eligibility-verification.md) and [Pre-employment background check](pre-employment-background-check.md), and the conditions are kept in [Conditions of employment publication](conditions-of-employment-publication.md). Whether the checks sit in Employment & separation or beside intake in Talent acquisition is open. *Decided (4 December 2026):* the background check and the approval come before the employment agreement; employment eligibility is verified after the offer is accepted and before or at the start of work, and the hire is approved on condition that it is verified.
 4. What the team hands over at intake (which facts about the selected person, in what form), and how Business Support's applicant record reaches Human Resources. This crosses three teams and no agreed message exists.
 5. How far "Personal data stays inside this domain" reaches: Business Support's screening holds applicant records before intake, so the statement cannot cover all personal data about candidates as written.
