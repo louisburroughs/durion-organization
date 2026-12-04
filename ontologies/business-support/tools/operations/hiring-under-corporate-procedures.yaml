@@ -1,0 +1,216 @@
+# Tool design for the capability "Hiring under corporate procedures". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from bss:catalog/contract/hiring-under-corporate-procedures, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the choice of person is the team's own, by consensus. No operation here
+# selects, ranks or rejects a candidate, makes an offer, employs a person or tests a
+# condition of employment. Those sit in Member selection and in the Management Team.
+
+id: "bss:tools/operations/hiring-under-corporate-procedures"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/hiring-under-corporate-procedures"
+contract: "bss:catalog/contract/hiring-under-corporate-procedures"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/hiring-under-corporate-procedures/check-hire-readiness"
+    purpose: "Check that the team's hire can be handed over: the selection, the vacancy and its published role, and the budget confirmation."
+    kind: query
+    when_to_use: >-
+      Use it before the hand-over, to see what is still missing for the team's selected hire.
+    when_not_to_use: >-
+      It does not check the person and tests no condition of employment; those checks sit in the Management Team after the hand-over.
+    inputs:
+      - fact: "The selected person's identity, as the team's consensus decision"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: "From Member selection; the decision is made in Consensus decisions & escalation."
+      - fact: "A vacancy opened within corporate hiring procedures, for a published role"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: false
+        required: always
+        note: "From Vacancy definition; the role is published in Talent acquisition."
+      - fact: "That the team budget for the hire is confirmed"
+        from: "bss:subdomain/team-budget-profit-share-allocation"
+        personal_data: false
+        required: always
+        note: "Open: what confirmed means."
+      - fact: "The corporate procedures a team hires within"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: open
+        note: "Content not defined; open while none is published."
+    outputs:
+      - fact: "Whether the selection, the vacancy and the budget confirmation are in place"
+        to: "bss:role/bss-membership-coordinator"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [2]
+    errors:
+      - "bss.not-ready.own-member-not-selected"
+      - "bss.not-ready.own-vacancy-not-opened"
+      - "mgmt.not-found.role-not-published"
+      - "bss.not-ready.team-budget-not-confirmed"
+      - "bss.undecided.own-hire-outside-corporate-procedures"
+      - "mgmt.undecided.hiring-procedures-not-defined"
+    permission: "bss:permission/hiring-under-corporate-procedures/check-hire-readiness"
+    callers:
+      roles:
+        - "bss:role/bss-membership-coordinator"
+        - "bss:role/bss-budget-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 4: corporate personnel and budget procedures are not defined, so fit with them cannot be checked. Open question 3: whether the budget confirmation is a condition."
+
+  - id: "bss:operation/hiring-under-corporate-procedures/record-budget-confirmation"
+    purpose: "Record that the team budget for the hire is confirmed."
+    kind: command
+    when_to_use: >-
+      Use it when the Business Support budget steward has confirmed the team budget for the hire of the vacancy.
+    when_not_to_use: >-
+      It does not set or change the team's operating budget, and it says nothing about the person or the person's pay.
+    inputs:
+      - fact: "A vacancy opened within corporate hiring procedures, for a published role"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the team budget for the hire is confirmed"
+        from: "bss:role/bss-budget-steward"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the team budget for the hire is confirmed"
+        to: "bss:subdomain/membership-hiring"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1]
+    errors:
+      - "bss.not-ready.own-vacancy-not-opened"
+      - "bss.undecided.own-hire-outside-corporate-procedures"
+    permission: "bss:permission/hiring-under-corporate-procedures/record-budget-confirmation"
+    callers:
+      roles:
+        - "bss:role/bss-budget-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2 and 3: what confirmed means, when it is given, and whether it is a condition of the hand-over rest on candidates only."
+
+  - id: "bss:operation/hiring-under-corporate-procedures/hand-over-selected-hire"
+    purpose: "Hand the team's selected hire over to the Management Team for employment."
+    kind: command
+    when_to_use: >-
+      Use it when the team has selected a candidate by consensus, for an open vacancy with a published role, and the budget for the hire is confirmed.
+    when_not_to_use: >-
+      Never use it without the team's selection by consensus.
+      It makes no offer, employs nobody and carries no finding of any check.
+    inputs:
+      - fact: "The selected person's identity, as the team's consensus decision"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "A vacancy opened within corporate hiring procedures, for a published role"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the team budget for the hire is confirmed"
+        from: "bss:subdomain/team-budget-profit-share-allocation"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "What else is handed over"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: true
+        required: open
+        note: "Open in the contract's Outputs: no agreed message exists beyond the identity and the published role."
+    outputs:
+      - fact: "The selected person's identity and the published role the person was selected for"
+        to: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3]
+    errors:
+      - "bss.not-ready.own-member-not-selected"
+      - "bss.not-ready.own-vacancy-not-opened"
+      - "mgmt.not-found.role-not-published"
+      - "bss.not-ready.team-budget-not-confirmed"
+      - "bss.undecided.own-hire-outside-corporate-procedures"
+      - "mgmt.undecided.hiring-procedures-not-defined"
+      - "bss.undecided.own-hire-handover-message"
+    permission: "bss:permission/hiring-under-corporate-procedures/hand-over-selected-hire"
+    callers:
+      roles:
+        - "bss:role/bss-membership-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: no context-map row and no cross-domain contract carries the Business Support Team's own hire to Talent acquisition, so no event is defined."
+
+  - id: "bss:operation/hiring-under-corporate-procedures/record-hire-outcome"
+    purpose: "Record how the hire ended: the person handed back as an employee and placed in the team, or the hire ended without a new member."
+    kind: command
+    when_to_use: >-
+      Use it when the Management Team hands the person back as an employee, declines the hire on a published condition, or reports that the person withdrew.
+    when_not_to_use: >-
+      It never records the findings of a check, only the hire approval or the decline and the condition it rests on.
+      It does not onboard the member; that is New member onboarding.
+    inputs:
+      - fact: "The hire approval, or the decline with the condition it rests on"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        required: conditional
+        note: "After the hand-over. Never the findings of a check."
+      - fact: "That the person is employed by Durion"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        required: conditional
+        note: "When intake is complete."
+      - fact: "That the person withdrew"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        required: conditional
+        note: "Open: how a withdrawal reaches the team."
+    outputs:
+      - fact: "That the person is employed by Durion and placed in the Business Support Team"
+        to: "bss:subdomain/membership-hiring"
+        personal_data: true
+      - fact: "That the hire was declined on a published condition, or that the person withdrew"
+        to: "bss:subdomain/membership-hiring"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [4, 5]
+    errors:
+      - "mgmt.declined.published-condition-not-met"
+      - "mgmt.withdrawn.selected-person-withdrew"
+      - "bss.undecided.own-hire-handover-message"
+    permission: "bss:permission/hiring-under-corporate-procedures/record-hire-outcome"
+    callers:
+      roles:
+        - "bss:role/bss-membership-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 5, 6 and 7: what the team does after a decline or a withdrawal, what it is told with a decline, and when a person counts as placed in the team."
+
+events: []
+
+open_questions:
+  - "No event is written: no cross-domain contract carries the Business Support Team's own hire (contract open question 1). The Management Team's cross-domain contract for hiring procedures and hires covers Product Teams only."
+  - "The hire approval, the decline and the employee handed back are emitted by the Management Team's New-hire intake; they are named here as input facts."
+  - "The budget confirmation stays inside Team Management, where subdomains may share a model; no event is defined."
+  - "No operation tells the candidates not selected, or the selected person, what happens next: who does so is not recorded (entry, open question 7)."
