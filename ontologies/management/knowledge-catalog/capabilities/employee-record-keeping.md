@@ -57,6 +57,8 @@ None is settled by a recorded decision; each is an open question.
 - "Personal data stays inside this domain" (Management domain map, Human Resources). Recorded; no catalog entry exists because its reach is unclear (Management domain map, open question 8).
 - The retention schedule and legal holds reach everything Durion holds; Records management & retention (Business Support) sets the rules and whoever holds the record carries them out (Management domain map, Decisions from review). No catalog entry exists in Business Support's catalog yet.
 - The privacy requirements the record follows come from Privacy & data protection (Business Support); the graph names the link, no catalog entry exists.
+- [Employment and payroll records an employer must keep](../policies/employment-and-payroll-records-kept.md) (`mgmt:catalog/policy/employment-and-payroll-records-kept`; external constraint, draft): what is recorded for each employee, minimum retention and inspection. US federal and Canada federal only; no state or provincial law.
+- [Every new hire is reported to the State Directory of New Hires](../policies/new-hire-reporting-to-the-state-directory.md) (`mgmt:catalog/policy/new-hire-reporting-to-the-state-directory`; external constraint, draft): the report draws on facts in the record. US federal only; where the report sits is open.
 
 ## Used by
 

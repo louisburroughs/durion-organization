@@ -65,6 +65,7 @@ No catalog policy or invariant covers benefits yet. Recorded statements that sho
 
 - The programmes are designed in Organizational well-being and administered in Payroll & benefits (Management domain map): precondition 2 and guarantee 2.
 - External parties connect through an anti-corruption layer (Management context map): the provider rows in Inputs and Outputs.
+- `mgmt:catalog/policy/benefits-notices-to-a-new-employee`: external constraint (US federal and Canada federal only); no output carries a notice to the new employee yet.
 
 ## Related capabilities
 

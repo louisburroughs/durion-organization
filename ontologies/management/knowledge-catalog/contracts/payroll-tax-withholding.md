@@ -62,6 +62,7 @@ Promises that a new employee's tax withholding is set up under the payroll tax a
 
 - `mgmt:catalog/policy/published-roles-and-base-pay` (point 3): guarantee 2.
 - "Pay must be lawful": payroll tax and employment rules from Compliance (Management context map; no catalog rule): precondition 2, guarantees 1 and 3.
+- `mgmt:catalog/policy/payroll-tax-withholding-for-a-new-employee`: external constraint (US federal and Canada federal only); bears on the input "The facts the employee must supply for withholding" and on guarantee 1.
 
 ## Related capabilities
 

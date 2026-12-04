@@ -61,6 +61,8 @@ Promises Payroll & benefits, and the rest of Human Resources, that a new employe
 
 - `mgmt:catalog/policy/published-roles-and-base-pay` (point 3): guarantee 2.
 - The placement of the work-location record in Employment & separation (Management domain map, Decisions from review): guarantee 1. A recorded decision, not a catalog rule.
+- `mgmt:catalog/policy/employment-and-payroll-records-kept`: external constraint (US federal and Canada federal only) on what the record holds and how long it is kept; no precondition or guarantee states it yet.
+- `mgmt:catalog/policy/new-hire-reporting-to-the-state-directory`: external constraint (US federal only); the report uses facts in the record, and no output carries it yet.
 
 ## Related capabilities
 

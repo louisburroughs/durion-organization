@@ -59,6 +59,7 @@ None is settled by a recorded decision; each is an open question.
 - "Pay must be lawful": Compliance sends payroll tax and employment rules to Payroll & benefits (Management context map). No catalog entry; the obligations register that would hold the rules is a candidate capability (`mgmt:capability/obligations-register-publication`) and the rules are not in the RAG.
 - "Who owns time worked, leave and the record of where people work?" (Management domain map, Decisions from review): the work-location record sits in Employment & separation.
 - "Personal data stays inside this domain" (Management domain map, Human Resources). Recorded; no catalog entry (Management domain map, open question 8).
+- [Payroll tax withholding for a new employee](../policies/payroll-tax-withholding-for-a-new-employee.md) (`mgmt:catalog/policy/payroll-tax-withholding-for-a-new-employee`; external constraint, draft): the certificate a new employee gives, the default without one, and the taxes withheld. US federal and Canada federal only; no state or provincial law.
 
 ## Used by
 

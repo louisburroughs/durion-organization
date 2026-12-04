@@ -56,6 +56,9 @@ None is settled by a recorded decision; each is an open question.
 - "Pay must be lawful" (Management context map, Compliance to Payroll & benefits: payroll tax and employment rules). No catalog entry; the rules themselves are not in the RAG.
 - "Payroll is recorded in each team's books" (Management context map, Payroll & benefits to Accounting & financial reporting). No catalog entry.
 - "Personal data stays inside this domain" (Management domain map, Human Resources). Recorded; no catalog entry (Management domain map, open question 8).
+- [Payroll tax withholding for a new employee](../policies/payroll-tax-withholding-for-a-new-employee.md) (`mgmt:catalog/policy/payroll-tax-withholding-for-a-new-employee`; external constraint, draft): withholding starts with the first wage payment. US federal and Canada federal only; no state or provincial law.
+- [Every new hire is reported to the State Directory of New Hires](../policies/new-hire-reporting-to-the-state-directory.md) (`mgmt:catalog/policy/new-hire-reporting-to-the-state-directory`; external constraint, draft). US federal only; where the report sits is open.
+- [Employment and payroll records an employer must keep](../policies/employment-and-payroll-records-kept.md) (`mgmt:catalog/policy/employment-and-payroll-records-kept`; external constraint, draft): the pay and payment records kept. US federal and Canada federal only.
 
 ## Used by
 

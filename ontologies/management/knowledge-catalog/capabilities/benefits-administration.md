@@ -58,6 +58,7 @@ No catalog policy or invariant covers benefits yet. Recorded statements this cap
 - Benefits and well-being programmes sit in Organizational well-being; benefits administration sits in Payroll & benefits (Management domain map, Human Resources).
 - Every external interface goes through an anti-corruption layer: a provider's own terms are translated at the edge and never become Management Team terms (Management context map, External parties).
 - "Personal data stays inside this domain" (Management domain map, Human Resources). Recorded; no catalog entry. Enrolment passes personal data to an outside provider, so the statement cannot hold as written; see Open questions.
+- [Benefits notices and enrolment limits for a new employee](../policies/benefits-notices-to-a-new-employee.md) (`mgmt:catalog/policy/benefits-notices-to-a-new-employee`; external constraint, draft, added after the sentence above was written): the notice every new employee gets, and the notices and limits that apply once a plan is offered. US federal and Canada federal only; no state or provincial law.
 
 ## Used by
 

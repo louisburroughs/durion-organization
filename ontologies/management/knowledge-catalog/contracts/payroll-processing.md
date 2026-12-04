@@ -66,6 +66,9 @@ Promises that a new employee whose employment record is open is set up on payrol
 - `mgmt:catalog/policy/published-roles-and-base-pay` (points 2, 5 and 6): precondition 2, guarantees 1 and 2.
 - "Payroll pays what retention decides" (Management context map; no catalog rule): guarantee 2.
 - "Payroll is recorded in each team's books" (Management context map; no catalog rule): guarantee 3.
+- `mgmt:catalog/policy/payroll-tax-withholding-for-a-new-employee`: external constraint (US federal and Canada federal only); bears on the input "That tax withholding is set up".
+- `mgmt:catalog/policy/new-hire-reporting-to-the-state-directory`: external constraint (US federal only); no output carries the report yet.
+- `mgmt:catalog/policy/employment-and-payroll-records-kept`: external constraint (US federal and Canada federal only) on the pay records kept; no guarantee states it yet.
 
 ## Related capabilities
 
