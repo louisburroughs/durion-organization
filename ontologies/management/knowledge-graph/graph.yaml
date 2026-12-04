@@ -1821,6 +1821,27 @@ nodes:
     props:
       status: candidate
       basis: proposal
+  - id: mgmt:role/board-member
+    type: Actor
+    label: "Board member"
+    description: "Responsibility for taking part, as one member of the board, in the board's oversight of the corporation and in the decisions the domain map reserves to the board as a group: the C-level roles, the outcome of complaints about C-level executives, the Management Team's profit-share allocation and the corporation's larger capital items."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:role/outside-auditor
+    type: Actor
+    label: "Outside auditor"
+    description: "Responsibility for the independent audit of Durion's books and controls and for reporting the audit's findings to the board."
+    props:
+      status: candidate
+      basis: map
+  - id: mgmt:role/registered-agent
+    type: Actor
+    label: "Registered agent"
+    description: "Responsibility for receiving lawsuits, official notices and statutory mail served on the corporation and passing them on to the corporation for recording and routing."
+    props:
+      status: candidate
+      basis: map
 
   # Candidate journeys of the Management Team
   - id: mgmt:journey/portfolio-capital-allocation
@@ -2133,9 +2154,10 @@ nodes:
         - name: "Preparation of the financial statements"
           roles: ["mgmt:role/financial-controller"]
         - name: "Audit by the outside auditor"
-          roles: ["mgmt:role/governance-rules-steward", "mgmt:role/financial-controller", "mgmt:role/compliance-officer"]
+          roles: ["mgmt:role/governance-rules-steward", "mgmt:role/financial-controller", "mgmt:role/compliance-officer", "mgmt:role/outside-auditor"]
         - name: "Board approval of the statements"
-          roles: ["mgmt:role/corporate-secretary", "mgmt:role/chief-executive-officer"]
+          roles: ["mgmt:role/corporate-secretary", "mgmt:role/chief-executive-officer", "mgmt:role/board-member"]
+          gap: "Whether the board approves the financial statements, or receives them with the auditor's report, is not recorded in the domain map."
         - name: "Release to investors and filings"
           roles: ["mgmt:role/investor-relations-officer", "mgmt:role/financial-controller"]
   - id: mgmt:journey/profit-participation-determination
@@ -2158,7 +2180,7 @@ nodes:
           roles: ["mgmt:role/financial-controller"]
           gap: "Who confirms a calculated share before it is final, and how a team questions it, is not stated."
         - name: "Board approval of the Management Team's corporate share"
-          roles: ["mgmt:role/corporate-secretary", "mgmt:role/management-budget-steward"]
+          roles: ["mgmt:role/corporate-secretary", "mgmt:role/management-budget-steward", "mgmt:role/board-member"]
           gap: "How the Management Team's share of corporate profits is set is tabled (domain map open question 5)."
         - name: "Funding of the shares in the cash plan"
           roles: ["mgmt:role/treasurer"]
@@ -2179,8 +2201,8 @@ nodes:
         - name: "Drafting of the rule change and its effect"
           roles: ["mgmt:role/financial-controller"]
         - name: "Approval of the change"
-          roles: ["mgmt:role/management-consensus-facilitator", "mgmt:role/corporate-secretary"]
-          gap: "The board approves the profit rules the Management Team is paid under; who approves rules for Product, Business Support and Technical Team shares is not stated."
+          roles: ["mgmt:role/management-consensus-facilitator", "mgmt:role/corporate-secretary", "mgmt:role/board-member"]
+          gap: "Who approves the profit participation rules for the Product, Business Support and Technical Team shares is not stated."
         - name: "Publication and configuration of the rules"
           roles: ["mgmt:role/financial-controller"]
         - name: "Application by Business Support"
@@ -2726,8 +2748,8 @@ nodes:
         - name: "Calculation of the team's profit share"
           roles: ["bss:role/profit-participation-calculator", "mgmt:role/financial-controller"]
         - name: "Allocation of bonuses by the team"
-          roles: ["pt:role/profit-participation-steward", "bss:role/bss-budget-steward", "tech:role/team-budget-steward", "mgmt:role/management-budget-steward"]
-          gap: "For the Management Team the board approves the allocation; how that approval reaches payroll is not modelled."
+          roles: ["pt:role/profit-participation-steward", "bss:role/bss-budget-steward", "tech:role/team-budget-steward", "mgmt:role/management-budget-steward", "mgmt:role/board-member"]
+          gap: "How the board's approval of the Management Team's allocation reaches payroll is not modelled."
         - name: "Receipt and check of the allocation"
           roles: ["mgmt:role/payroll-and-benefits-administrator"]
           gap: "What payroll checks before paying (for example that the people are current employees) is not decided."
@@ -2995,7 +3017,7 @@ nodes:
         - name: "Receipt of the report"
           roles: ["mgmt:role/employee-relations-investigator"]
         - name: "Routing of a report about a C-level executive to the board"
-          roles: ["mgmt:role/employee-relations-investigator", "mgmt:role/corporate-secretary"]
+          roles: ["mgmt:role/employee-relations-investigator", "mgmt:role/corporate-secretary", "mgmt:role/board-member"]
           gap: "How Human Resources reaches the board without passing through Governance, which keeps the board link, is not decided."
         - name: "Protection of the person reporting"
           roles: ["mgmt:role/well-being-and-safety-coordinator"]
@@ -3400,14 +3422,14 @@ nodes:
         - name: "Testing by Compliance"
           roles: ["mgmt:role/compliance-officer", "mgmt:role/financial-controller", "mgmt:role/treasurer"]
         - name: "Testing by the outside auditor"
-          roles: ["mgmt:role/corporate-secretary", "mgmt:role/compliance-officer", "mgmt:role/standards-steward"]
+          roles: ["mgmt:role/corporate-secretary", "mgmt:role/compliance-officer", "mgmt:role/standards-steward", "mgmt:role/outside-auditor"]
           gap: "The split between the outside financial audit (Governance), certification audits (Standards) and control testing (Compliance) is not spelled out."
         - name: "Recording of shortfalls and agreement of fixes"
           roles: ["mgmt:role/compliance-officer", "mgmt:role/standards-steward"]
         - name: "Reporting of control status to Enterprise risk"
           roles: ["mgmt:role/compliance-officer", "mgmt:role/enterprise-risk-officer"]
         - name: "Reporting of findings to the board"
-          roles: ["mgmt:role/corporate-secretary", "mgmt:role/compliance-officer"]
+          roles: ["mgmt:role/corporate-secretary", "mgmt:role/compliance-officer", "mgmt:role/board-member"]
         - name: "Retesting of fixed controls"
           roles: ["mgmt:role/compliance-officer"]
   - id: mgmt:journey/regulatory-filing
@@ -3630,7 +3652,7 @@ nodes:
       hands_to: ["insurance-claim", "legal-hold", "Employment & separation where the claim is by an employee or former employee"]
       stages:
         - name: "Receipt through the registered agent or official mail"
-          roles: ["mgmt:role/corporate-secretary"]
+          roles: ["mgmt:role/corporate-secretary", "mgmt:role/registered-agent"]
         - name: "Intake and recording of the claim"
           roles: ["mgmt:role/disputes-and-claims-coordinator", "bss:role/regulatory-advisor"]
         - name: "Legal hold"
@@ -4114,8 +4136,8 @@ nodes:
         - name: "Costing and funding in the Management Team budget"
           roles: ["mgmt:role/management-budget-steward", "mgmt:role/workplace-technology-planner"]
         - name: "Agreement of the plan"
-          roles: ["mgmt:role/management-consensus-facilitator"]
-          gap: "Larger items go to the board; the size boundary is not defined."
+          roles: ["mgmt:role/management-consensus-facilitator", "mgmt:role/board-member"]
+          gap: "The size boundary above which an item goes to the board is not defined."
   - id: mgmt:journey/internal-system-lifecycle
     type: Journey
     label: "Introducing, running and retiring an internal system"
@@ -4386,8 +4408,8 @@ nodes:
           roles: ["mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer", "mgmt:role/portfolio-steward", "mgmt:role/management-consensus-facilitator"]
           gap: "How the Management Team resolves its own deadlock is open question 1 in the Management domain map."
         - name: "Submission to the board for oversight and approval"
-          roles: ["mgmt:role/corporate-secretary", "mgmt:role/chief-executive-officer"]
-          gap: "The board has no role node; whether strategy needs board approval or only board oversight is not decided."
+          roles: ["mgmt:role/corporate-secretary", "mgmt:role/chief-executive-officer", "mgmt:role/board-member"]
+          gap: "Whether strategy needs board approval or only board oversight is not decided."
         - name: "Setting of corporate performance measures"
           roles: ["mgmt:role/chief-executive-officer", "mgmt:role/portfolio-steward", "bss:role/analytics-methods-steward"]
         - name: "Publication of the strategy to teams and capital"
@@ -4458,8 +4480,8 @@ nodes:
           roles: ["mgmt:role/corporate-secretary", "mgmt:role/investor-relations-officer", "bss:role/contract-counsel"]
           gap: "No capability covers diligence Durion performs on a target (as acquirer), only support for diligence on Durion."
         - name: "Board approval"
-          roles: ["mgmt:role/corporate-secretary", "mgmt:role/chief-executive-officer"]
-          gap: "The board has no role node."
+          roles: ["mgmt:role/corporate-secretary", "mgmt:role/chief-executive-officer", "mgmt:role/board-member"]
+          gap: "Which company-level transactions need board approval depends on Delaware law and the corporate documents, which are not yet in the RAG."
         - name: "Shareholder vote where required"
           roles: ["mgmt:role/investor-relations-officer"]
           gap: "Which transactions need a shareholder vote depends on Delaware law and the corporate documents, which are not yet in the RAG."
@@ -4490,8 +4512,7 @@ nodes:
         - name: "Preparation and passing of the board pack"
           roles: ["mgmt:role/corporate-secretary", "mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer"]
         - name: "Board meeting and decisions"
-          roles: ["mgmt:role/chief-executive-officer", "mgmt:role/corporate-secretary"]
-          gap: "The board has no role node."
+          roles: ["mgmt:role/chief-executive-officer", "mgmt:role/corporate-secretary", "mgmt:role/board-member"]
         - name: "Minuting and recording of resolutions"
           roles: ["mgmt:role/corporate-secretary"]
         - name: "Passing of decisions to the teams concerned"
@@ -4631,8 +4652,8 @@ nodes:
       hands_to: ["Human Resources: employment agreements for the officer"]
       stages:
         - name: "Board decision on the role"
-          roles: ["mgmt:role/corporate-secretary"]
-          gap: "The board has no role node; hiring into a C-level role and its employment terms sit with Human Resources and are not modelled here."
+          roles: ["mgmt:role/corporate-secretary", "mgmt:role/board-member"]
+          gap: "Hiring into a C-level role and its employment terms sit with Human Resources and are not modelled here."
         - name: "Recording of the resolution and officer register"
           roles: ["mgmt:role/corporate-secretary"]
         - name: "Update of signing authority and bank mandate"
@@ -4674,14 +4695,14 @@ nodes:
       hands_to: ["Disputes & claims: lawsuit intake", "Compliance: government inquiry response", "Tax & statutory filings"]
       stages:
         - name: "Receipt and recording of the item"
-          roles: ["mgmt:role/corporate-secretary"]
+          roles: ["mgmt:role/corporate-secretary", "mgmt:role/registered-agent"]
         - name: "Routing to the owner"
           roles: ["mgmt:role/corporate-secretary", "mgmt:role/disputes-and-claims-coordinator", "mgmt:role/compliance-officer"]
         - name: "Legal hold where needed"
           roles: ["bss:role/records-manager"]
         - name: "Acknowledgement by the owner and closure of the routing record"
           roles: ["mgmt:role/corporate-secretary"]
-          gap: "No capability tracks acknowledgement; the registered agent is an external party with no anti-corruption layer named yet."
+          gap: "No capability tracks acknowledgement; where the registered agent role is held by an outside provider, no anti-corruption layer is named for it."
   - id: mgmt:journey/outside-audit-cycle
     type: Journey
     label: "Arranging the outside audit"
@@ -4695,13 +4716,12 @@ nodes:
       hands_to: ["Compliance: control remediation follow-up", "Existing investor relations: audited statements to investors"]
       stages:
         - name: "Selection and engagement of the auditor"
-          roles: ["mgmt:role/corporate-secretary", "mgmt:role/corporate-buyer", "mgmt:role/chief-executive-officer"]
+          roles: ["mgmt:role/corporate-secretary", "mgmt:role/corporate-buyer", "mgmt:role/chief-executive-officer", "mgmt:role/outside-auditor"]
           gap: "Whether the board itself appoints the auditor is not decided."
         - name: "Supply of books, statements and control results"
-          roles: ["mgmt:role/financial-controller", "mgmt:role/compliance-officer"]
+          roles: ["mgmt:role/financial-controller", "mgmt:role/compliance-officer", "mgmt:role/outside-auditor"]
         - name: "Report of the auditor to the board"
-          roles: ["mgmt:role/corporate-secretary"]
-          gap: "The auditor and the board are external parties with no role node."
+          roles: ["mgmt:role/corporate-secretary", "mgmt:role/outside-auditor", "mgmt:role/board-member"]
         - name: "Follow-up of findings"
           roles: ["mgmt:role/compliance-officer"]
   - id: mgmt:journey/management-member-complaint
@@ -4722,14 +4742,13 @@ nodes:
         - name: "Protection and support of the complainant"
           roles: ["mgmt:role/well-being-and-safety-coordinator"]
         - name: "Routing to the investigator"
-          roles: ["mgmt:role/corporate-secretary"]
-          gap: "For a C-level executive the board manages an external investigator; the board has no role node."
+          roles: ["mgmt:role/corporate-secretary", "mgmt:role/board-member"]
         - name: "Investigation"
           roles: ["mgmt:role/employee-relations-investigator"]
           gap: "Nobody investigates a complaint about themselves; further special cases are not modelled."
         - name: "Decision on the outcome"
-          roles: ["mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer"]
-          gap: "When the complaint is about the CEO or CTO, the board decides; how a C-level executive steps out of a decision about a peer is not modelled."
+          roles: ["mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer", "mgmt:role/board-member"]
+          gap: "How a C-level executive steps out of a decision about a peer is not modelled."
         - name: "Recording of the outcome"
           roles: ["mgmt:role/corporate-secretary", "mgmt:role/employment-and-separation-officer"]
           gap: "Personal data stays in Human Resources; only that a decision was made belongs in corporate records, if at all."
@@ -4948,8 +4967,8 @@ nodes:
         - name: "Negotiation and transaction contracts"
           roles: ["bss:role/contract-counsel", "mgmt:role/chief-executive-officer"]
         - name: "Board approval and signature"
-          roles: ["mgmt:role/corporate-secretary", "mgmt:role/chief-executive-officer"]
-          gap: "The board has no role node."
+          roles: ["mgmt:role/corporate-secretary", "mgmt:role/chief-executive-officer", "mgmt:role/board-member"]
+          gap: "Whether the sale or spin-off of a product needs board approval is not recorded in the domain map."
         - name: "Transfer of the product and its people"
           roles: ["pt:role/continuity-steward", "mgmt:role/employment-and-separation-officer"]
           gap: "Whether team members may transfer to the buyer and on what terms is not modelled."
@@ -5365,8 +5384,8 @@ nodes:
           roles: ["mgmt:role/management-budget-steward", "mgmt:role/management-consensus-facilitator"]
           gap: "Members decide an allocation that may benefit themselves; the conflict-of-interest rule applies, but how it applies here is not modelled."
         - name: "Approval by the board"
-          roles: ["mgmt:role/corporate-secretary", "mgmt:role/management-budget-steward"]
-          gap: "The board has no role id in the graph; how the allocation goes to the board is not modelled."
+          roles: ["mgmt:role/corporate-secretary", "mgmt:role/management-budget-steward", "mgmt:role/board-member"]
+          gap: "How the allocation is put to the board is not modelled."
         - name: "Payout or application of the allocation"
           roles: ["mgmt:role/payroll-and-benefits-administrator", "mgmt:role/management-budget-steward"]
           gap: "Allocations to uses other than payments to members have no named path beyond team spending."
@@ -5390,8 +5409,7 @@ nodes:
           roles: ["mgmt:role/management-budget-steward", "mgmt:role/management-consensus-facilitator"]
           gap: "The line between routine items and larger ones is not set."
         - name: "Approval by the board for larger items"
-          roles: ["mgmt:role/corporate-secretary", "mgmt:role/management-budget-steward"]
-          gap: "The board has no role id in the graph."
+          roles: ["mgmt:role/corporate-secretary", "mgmt:role/management-budget-steward", "mgmt:role/board-member"]
         - name: "Purchase of the item"
           roles: ["mgmt:role/corporate-buyer"]
         - name: "Recording of the asset in the books"
@@ -19306,3 +19324,128 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: mgmt:role/board-member
+    to: mgmt:domain/strategy-governance
+    type: relates_to
+    props:
+      home: true
+      role: "Participation in the board's decisions as a group on the C-level roles and on complaints about C-level executives, including management of the external investigator; receipt of board reporting and the outside auditor's report; board oversight of the strategy and of company-level and product transactions"
+      subdomains: [mgmt:subdomain/governance, mgmt:subdomain/strategy, mgmt:subdomain/product-portfolio-management]
+  - from: mgmt:role/board-member
+    to: mgmt:domain/team-management
+    type: relates_to
+    props:
+      role: "Participation in the board's approval of the Management Team's profit-share allocation and of the corporation's larger capital items"
+      subdomains: [mgmt:subdomain/team-budget]
+  - from: mgmt:role/board-member
+    to: mgmt:domain/finance-investor-relations
+    type: relates_to
+    props:
+      role: "Participation in the board's approval of the profit participation rules the Management Team is paid under; receipt of the audited financial statements"
+      subdomains: [mgmt:subdomain/accounting-financial-reporting]
+  - from: mgmt:role/outside-auditor
+    to: mgmt:domain/strategy-governance
+    type: relates_to
+    props:
+      home: true
+      role: "Independent audit under the engagement Governance arranges, and report of the findings to the board"
+      subdomains: [mgmt:subdomain/governance]
+  - from: mgmt:role/outside-auditor
+    to: mgmt:domain/finance-investor-relations
+    type: relates_to
+    props:
+      role: "Audit of the books and the financial statements"
+      subdomains: [mgmt:subdomain/accounting-financial-reporting]
+  - from: mgmt:role/outside-auditor
+    to: mgmt:domain/risk-compliance
+    type: relates_to
+    props:
+      role: "Testing of the controls that meet the corporation's obligations, as part of the audit"
+      subdomains: [mgmt:subdomain/compliance]
+  - from: mgmt:role/registered-agent
+    to: mgmt:domain/strategy-governance
+    type: relates_to
+    props:
+      home: true
+      role: "Receipt of service of process and official mail for the corporation, and hand-over to the corporate records for routing"
+      subdomains: [mgmt:subdomain/governance]
+  - from: mgmt:role/board-member
+    to: mgmt:capability/board-reporting
+    type: relates_to
+    props:
+      role: "Receipt of the board reporting, and oversight and approvals by the board as a group"
+  - from: mgmt:role/board-member
+    to: mgmt:capability/corporate-records-keeping
+    type: relates_to
+    props:
+      role: "Board resolutions, including those setting the C-level roles, as the source of the minutes and resolutions kept"
+  - from: mgmt:role/board-member
+    to: mgmt:capability/outside-auditor-arrangement
+    type: relates_to
+    props:
+      role: "Receipt of the outside auditor's report"
+  - from: mgmt:role/board-member
+    to: mgmt:capability/management-member-complaint-intake
+    type: relates_to
+    props:
+      role: "Decision by the board as a group on complaints about C-level executives, and management of the external investigator"
+  - from: mgmt:role/board-member
+    to: mgmt:capability/strategic-theme-setting
+    type: relates_to
+    props:
+      role: "Board oversight of the corporate themes and goals"
+  - from: mgmt:role/board-member
+    to: mgmt:capability/corporate-restructuring-and-transactions
+    type: relates_to
+    props:
+      role: "Board consideration of company-level restructuring, mergers, acquisitions and exit"
+  - from: mgmt:role/board-member
+    to: mgmt:capability/product-sale-and-spin-off
+    type: relates_to
+    props:
+      role: "Board consideration of the sale or spin-off of a product"
+  - from: mgmt:role/board-member
+    to: mgmt:capability/profit-share-allocation
+    type: relates_to
+    props:
+      role: "Approval by the board as a group of the Management Team's profit-share allocation"
+  - from: mgmt:role/board-member
+    to: mgmt:capability/corporate-capital-spending-planning
+    type: relates_to
+    props:
+      role: "Approval by the board as a group of the corporation's larger capital items"
+  - from: mgmt:role/board-member
+    to: mgmt:capability/profit-participation-rule-setting
+    type: relates_to
+    props:
+      role: "Approval by the board as a group of the profit rules the Management Team is paid under"
+  - from: mgmt:role/board-member
+    to: mgmt:capability/financial-statement-preparation
+    type: relates_to
+    props:
+      role: "Receipt of the audited financial statements"
+  - from: mgmt:role/outside-auditor
+    to: mgmt:capability/outside-auditor-arrangement
+    type: relates_to
+    props:
+      role: "Independent audit of the books and controls under the engagement"
+  - from: mgmt:role/outside-auditor
+    to: mgmt:capability/board-reporting
+    type: relates_to
+    props:
+      role: "Audit findings for the board"
+  - from: mgmt:role/outside-auditor
+    to: mgmt:capability/financial-statement-preparation
+    type: relates_to
+    props:
+      role: "Audit of the financial statements"
+  - from: mgmt:role/outside-auditor
+    to: mgmt:capability/control-testing
+    type: relates_to
+    props:
+      role: "Testing of controls as part of the outside audit"
+  - from: mgmt:role/registered-agent
+    to: mgmt:capability/corporate-records-keeping
+    type: relates_to
+    props:
+      role: "Receipt and hand-over of service of process and official mail"

@@ -173,6 +173,7 @@ How the Management Team runs itself. The same TMLU framework applies to every te
 | Is the standard billing service part of the finance system? | **No, it is separate.** Its configuration and data sit in **Revenue collection & billing operations** and the vendor relationship stays with Procurement. **Workplace technology & support** handles staff accounts and access to the provider's console. |
 | Where does Business Support's advice on service credits and refunds sit? | **In two places, by question.** **Contract support** advises on what the contract obliges; **Pricing, budgeting & expense advisory** advises on the financial effect. |
 | Can a Management Team member's complaint be investigated from inside? | **Nobody investigates a complaint about themselves.** A complaint about a C-level executive is investigated by an external investigator managed by the **board**. Further special cases are not modelled. |
+| Are the board member, the outside auditor and the registered agent roles? | **Yes, all three are roles.** Their home domain is Strategy & Governance, where Governance keeps board reporting, arranges the outside auditor and holds the registered agent and official mail. |
 
 ## Responsibilities confirmed in review
 

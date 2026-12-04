@@ -231,7 +231,7 @@ Pays the bonuses each team allocates from its profit participation.
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Calculation of the team's profit share | Profit participation calculation (Business Support Team), Profit participation rule-setting | Profit participation calculator (Business Support Team), Financial controller |
-| 2 | Allocation of bonuses by the team<br>*Gap:* For the Management Team the board approves the allocation; how that approval reaches payroll is not modelled. | Profit share allocation (Product Team), Bonus structure design (Product Team), Profit-share allocation (Business Support Team), Profit-share allocation (Technical Team), Profit-share allocation | Profit participation steward (Product Team), Business Support budget steward (Business Support Team), Team budget steward (Technical Team), Management Team budget steward |
+| 2 | Allocation of bonuses by the team<br>*Gap:* How the board's approval of the Management Team's allocation reaches payroll is not modelled. | Profit share allocation (Product Team), Bonus structure design (Product Team), Profit-share allocation (Business Support Team), Profit-share allocation (Technical Team), Profit-share allocation | Profit participation steward (Product Team), Business Support budget steward (Business Support Team), Team budget steward (Technical Team), Management Team budget steward, Board member |
 | 3 | Receipt and check of the allocation<br>*Gap:* What payroll checks before paying (for example that the people are current employees) is not decided. | Bonus payout | Payroll and benefits administrator |
 | 4 | Payment with withholding | Bonus payout, Payroll processing, Payroll tax withholding | Payroll and benefits administrator |
 | 5 | Charging of the cost to the team | Team and consolidated bookkeeping, Team spend reporting | Financial controller, Payables specialist |
@@ -429,7 +429,7 @@ Receives and investigates a report about Governance so that Governance is not ju
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Receipt of the report | Governance report handling | Employee relations investigator |
-| 2 | Routing of a report about a C-level executive to the board<br>*Gap:* How Human Resources reaches the board without passing through Governance, which keeps the board link, is not decided. | Governance report handling, Board reporting | Employee relations investigator, Corporate secretary |
+| 2 | Routing of a report about a C-level executive to the board<br>*Gap:* How Human Resources reaches the board without passing through Governance, which keeps the board link, is not decided. | Governance report handling, Board reporting | Employee relations investigator, Corporate secretary, Board member |
 | 3 | Protection of the person reporting | Complainant protection and support | Well-being and safety coordinator |
 | 4 | Investigation | Governance report handling, Complaint investigation | Employee relations investigator |
 | 5 | Passing of findings to the decision-maker | Governance report handling | Employee relations investigator, Chief executive officer (CEO), Chief technology officer (CTO) |
@@ -557,7 +557,7 @@ Turns market, investor, partner and internal evidence into the corporate themes 
 | 3 | Assessment of the corporation's own capability and position | Internal capability assessment, Company benchmarking, Enterprise risk register | Chief executive officer (CEO), Chief technology officer (CTO), Portfolio steward, Enterprise risk officer, Financial controller |
 | 4 | Review of vision and mission | Vision and mission stewardship | Chief executive officer (CEO), Chief technology officer (CTO) |
 | 5 | Drafting of themes and goals by consensus<br>*Gap:* How the Management Team resolves its own deadlock is open question 1 in the Management domain map. | Strategic theme setting, Consensus decision-making | Chief executive officer (CEO), Chief technology officer (CTO), Portfolio steward, Management Team consensus facilitator |
-| 6 | Submission to the board for oversight and approval<br>*Gap:* The board has no role node; whether strategy needs board approval or only board oversight is not decided. | Board reporting, Corporate records keeping | Corporate secretary, Chief executive officer (CEO) |
+| 6 | Submission to the board for oversight and approval<br>*Gap:* Whether strategy needs board approval or only board oversight is not decided. | Board reporting, Corporate records keeping | Corporate secretary, Chief executive officer (CEO), Board member |
 | 7 | Setting of corporate performance measures | Corporate performance measurement, Goal and measure-setting methods (Business Support Team) | Chief executive officer (CEO), Portfolio steward, Analytics methods steward (Business Support Team) |
 | 8 | Publication of the strategy to teams and capital | Internal corporate announcements, Capital allocation | Brand and communications steward, Chief executive officer (CEO), Treasurer |
 
@@ -609,7 +609,7 @@ Takes a company-level restructuring, merger, acquisition or exit from proposal t
 | 1 | Assessment of the opportunity against strategy | Corporate restructuring and transactions, Internal capability assessment | Chief executive officer (CEO), Chief technology officer (CTO), Portfolio steward |
 | 2 | Review of capital position and funding | Cash flow and treasury management, Capital allocation | Treasurer |
 | 3 | Due diligence<br>*Gap:* No capability covers diligence Durion performs on a target (as acquirer), only support for diligence on Durion. | Due diligence support, Contract drafting (Business Support Team) | Corporate secretary, Investor relations officer, Contract counsel (Business Support Team) |
-| 4 | Board approval<br>*Gap:* The board has no role node. | Board reporting, Corporate records keeping | Corporate secretary, Chief executive officer (CEO) |
+| 4 | Board approval<br>*Gap:* Which company-level transactions need board approval depends on Delaware law and the corporate documents, which are not yet in the RAG. | Board reporting, Corporate records keeping | Corporate secretary, Chief executive officer (CEO), Board member |
 | 5 | Shareholder vote where required<br>*Gap:* Which transactions need a shareholder vote depends on Delaware law and the corporate documents, which are not yet in the RAG. | Shareholder vote administration, Investor reporting | Investor relations officer |
 | 6 | Workforce consequences | Workforce planning, Collective separation measures, Outplacement support | People and pay framework steward, Employment and separation officer |
 | 7 | Signature and closing | Above-limit contract signature, Signing authority register | Chief executive officer (CEO), Corporate secretary |
@@ -630,7 +630,7 @@ Brings the corporate measures, risk and control findings and matters for approva
 | 1 | Collection of measures, risk and control findings | Corporate performance measurement, Risk appetite reporting, Control testing, Financial statement preparation | Corporate secretary, Enterprise risk officer, Compliance officer, Financial controller |
 | 2 | Collection of matters for board approval<br>*Gap:* Which matters need board approval is only partly decided (larger capital spending, the Management Team's profit share, C-level roles); there is no consolidated list. | Board reporting, Corporate capital spending planning, Profit-share allocation | Corporate secretary, Management Team budget steward |
 | 3 | Preparation and passing of the board pack | Board reporting, Disclosure policy | Corporate secretary, Chief executive officer (CEO), Chief technology officer (CTO) |
-| 4 | Board meeting and decisions<br>*Gap:* The board has no role node. | Board reporting | Chief executive officer (CEO), Corporate secretary |
+| 4 | Board meeting and decisions | Board reporting | Chief executive officer (CEO), Corporate secretary, Board member |
 | 5 | Minuting and recording of resolutions | Corporate records keeping | Corporate secretary |
 | 6 | Passing of decisions to the teams concerned | Internal corporate announcements, Operating procedure documentation | Corporate secretary, Brand and communications steward |
 
@@ -731,7 +731,7 @@ Records the board's decision to create, change or fill a C-level role and update
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Board decision on the role<br>*Gap:* The board has no role node; hiring into a C-level role and its employment terms sit with Human Resources and are not modelled here. | Board reporting | Corporate secretary |
+| 1 | Board decision on the role<br>*Gap:* Hiring into a C-level role and its employment terms sit with Human Resources and are not modelled here. | Board reporting | Corporate secretary, Board member |
 | 2 | Recording of the resolution and officer register | Corporate records keeping | Corporate secretary |
 | 3 | Update of signing authority and bank mandate | Signing authority register, Treasury controls administration | Corporate secretary, Treasurer |
 | 4 | Update of the executive decision list | Executive decision list | Corporate secretary |
@@ -763,10 +763,10 @@ Receives what arrives through the registered agent or official mail and routes i
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Receipt and recording of the item | Corporate records keeping | Corporate secretary |
+| 1 | Receipt and recording of the item | Corporate records keeping | Corporate secretary, Registered agent |
 | 2 | Routing to the owner | Lawsuit and claim intake, Government inquiry response, Regulatory filings and inspections | Corporate secretary, Disputes and claims coordinator, Compliance officer |
 | 3 | Legal hold where needed | Legal hold handling (Business Support Team) | Records manager (Business Support Team) |
-| 4 | Acknowledgement by the owner and closure of the routing record<br>*Gap:* No capability tracks acknowledgement; the registered agent is an external party with no anti-corruption layer named yet. | Corporate records keeping | Corporate secretary |
+| 4 | Acknowledgement by the owner and closure of the routing record<br>*Gap:* No capability tracks acknowledgement; where the registered agent role is held by an outside provider, no anti-corruption layer is named for it. | Corporate records keeping | Corporate secretary |
 
 ### Arranging the outside audit
 
@@ -779,9 +779,9 @@ Engages an outside auditor who audits Durion's books and controls and reports to
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Selection and engagement of the auditor<br>*Gap:* Whether the board itself appoints the auditor is not decided. | Outside auditor arrangement, Vendor sourcing and selection, Corporate purchasing | Corporate secretary, Corporate buyer, Chief executive officer (CEO) |
-| 2 | Supply of books, statements and control results | Period close, Financial statement preparation, Control testing | Financial controller, Compliance officer |
-| 3 | Report of the auditor to the board<br>*Gap:* The auditor and the board are external parties with no role node. | Board reporting, Corporate records keeping | Corporate secretary |
+| 1 | Selection and engagement of the auditor<br>*Gap:* Whether the board itself appoints the auditor is not decided. | Outside auditor arrangement, Vendor sourcing and selection, Corporate purchasing | Corporate secretary, Corporate buyer, Chief executive officer (CEO), Outside auditor |
+| 2 | Supply of books, statements and control results | Period close, Financial statement preparation, Control testing | Financial controller, Compliance officer, Outside auditor |
+| 3 | Report of the auditor to the board | Board reporting, Corporate records keeping | Corporate secretary, Outside auditor, Board member |
 | 4 | Follow-up of findings | Control remediation follow-up | Compliance officer |
 
 ### Handling a complaint about a Management Team member
@@ -797,9 +797,9 @@ Takes a complaint about a Management Team member from intake to a decided outcom
 | --- | --- | --- | --- |
 | 1 | Intake of the complaint<br>*Gap:* Reports about Governance itself go to Human Resources (governance-report-handling) instead; the intake role is open question 7. | Management member complaint intake, Complaint route signposting (Business Support Team) | Corporate secretary |
 | 2 | Protection and support of the complainant | Complainant protection and support | Well-being and safety coordinator |
-| 3 | Routing to the investigator<br>*Gap:* For a C-level executive the board manages an external investigator; the board has no role node. | Management member complaint intake, Executive decision list | Corporate secretary |
+| 3 | Routing to the investigator | Management member complaint intake, Executive decision list | Corporate secretary, Board member |
 | 4 | Investigation<br>*Gap:* Nobody investigates a complaint about themselves; further special cases are not modelled. | Complaint investigation, Code of conduct stewardship | Employee relations investigator |
-| 5 | Decision on the outcome<br>*Gap:* When the complaint is about the CEO or CTO, the board decides; how a C-level executive steps out of a decision about a peer is not modelled. | Executive decision list, Corrective outcome decisions, Termination decision | Chief executive officer (CEO), Chief technology officer (CTO) |
+| 5 | Decision on the outcome<br>*Gap:* How a C-level executive steps out of a decision about a peer is not modelled. | Executive decision list, Corrective outcome decisions, Termination decision | Chief executive officer (CEO), Chief technology officer (CTO), Board member |
 | 6 | Recording of the outcome<br>*Gap:* Personal data stays in Human Resources; only that a decision was made belongs in corporate records, if at all. | Corporate records keeping, Employee record keeping | Corporate secretary, Employment and separation officer |
 
 ### Holding the original TMLU in a termination case
@@ -956,7 +956,7 @@ Decides and leads the sale or spin-off of a product, from strategic case to clos
 | 1 | Strategic case for the move | Product sale and spin-off, Strategic theme setting | Portfolio steward, Chief executive officer (CEO) |
 | 2 | Preparation of the IP assignments | IP assignment preparation (Business Support Team), IP ownership and assignment approval | IP recorder (Business Support Team), Portfolio steward |
 | 3 | Negotiation and transaction contracts | Contract drafting (Business Support Team), Contract negotiation support (Business Support Team), Contract ending and transfer support (Business Support Team) | Contract counsel (Business Support Team), Chief executive officer (CEO) |
-| 4 | Board approval and signature<br>*Gap:* The board has no role node. | Board reporting, Above-limit contract signature | Corporate secretary, Chief executive officer (CEO) |
+| 4 | Board approval and signature<br>*Gap:* Whether the sale or spin-off of a product needs board approval is not recorded in the domain map. | Board reporting, Above-limit contract signature | Corporate secretary, Chief executive officer (CEO), Board member |
 | 5 | Transfer of the product and its people<br>*Gap:* Whether team members may transfer to the buyer and on what terms is not modelled. | Product handover (Product Team), Collective separation measures | Continuity steward (Product Team), Employment and separation officer |
 | 6 | Receipt of proceeds and adjustment of envelopes | Capital allocation, Cash flow and treasury management | Treasurer |
 | 7 | Announcement | Corporate communications, Disclosure policy | Brand and communications steward |
@@ -1220,10 +1220,10 @@ Tests whether the controls meeting each obligation work, including external audi
 | --- | --- | --- | --- |
 | 1 | Planning of the controls to test | Control testing | Compliance officer |
 | 2 | Testing by Compliance | Control testing, Financial fraud controls, Treasury controls administration | Compliance officer, Financial controller, Treasurer |
-| 3 | Testing by the outside auditor<br>*Gap:* The split between the outside financial audit (Governance), certification audits (Standards) and control testing (Compliance) is not spelled out. | Outside auditor arrangement, Control testing, Certification and external audits | Corporate secretary, Compliance officer, Standards steward |
+| 3 | Testing by the outside auditor<br>*Gap:* The split between the outside financial audit (Governance), certification audits (Standards) and control testing (Compliance) is not spelled out. | Outside auditor arrangement, Control testing, Certification and external audits | Corporate secretary, Compliance officer, Standards steward, Outside auditor |
 | 4 | Recording of shortfalls and agreement of fixes | Control remediation follow-up | Compliance officer, Standards steward |
 | 5 | Reporting of control status to Enterprise risk | Control testing, Enterprise risk register | Compliance officer, Enterprise risk officer |
-| 6 | Reporting of findings to the board | Board reporting | Corporate secretary, Compliance officer |
+| 6 | Reporting of findings to the board | Board reporting | Corporate secretary, Compliance officer, Board member |
 | 7 | Retesting of fixed controls | Control remediation follow-up, Control testing | Compliance officer |
 
 ### Making a routine compliance filing
@@ -1387,7 +1387,7 @@ Takes a lawsuit, claim or legal demand against the corporation, by any party, fr
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Receipt through the registered agent or official mail | Corporate records keeping | Corporate secretary |
+| 1 | Receipt through the registered agent or official mail | Corporate records keeping | Corporate secretary, Registered agent |
 | 2 | Intake and recording of the claim | Lawsuit and claim intake, Dispute case support (Business Support Team) | Disputes and claims coordinator, Regulatory advisor (Business Support Team) |
 | 3 | Legal hold | Lawsuit and claim intake, Legal hold handling (Business Support Team) | Disputes and claims coordinator, Records manager (Business Support Team) |
 | 4 | Notification of insurers and recording of the exposure | Insurance programme management, Enterprise risk register, Provision and liability accounting | Enterprise risk officer, Financial controller |
@@ -1679,8 +1679,8 @@ Turns the closed year into audited consolidated financial statements for the boa
 | --- | --- | --- | --- |
 | 1 | Year-end close | Period close | Financial controller |
 | 2 | Preparation of the financial statements | Financial statement preparation, Accounting policy maintenance | Financial controller |
-| 3 | Audit by the outside auditor | Outside auditor arrangement, Financial statement preparation, Control testing | Governance rules steward, Financial controller, Compliance officer |
-| 4 | Board approval of the statements | Board reporting | Corporate secretary, Chief executive officer (CEO) |
+| 3 | Audit by the outside auditor | Outside auditor arrangement, Financial statement preparation, Control testing | Governance rules steward, Financial controller, Compliance officer, Outside auditor |
+| 4 | Board approval of the statements<br>*Gap:* Whether the board approves the financial statements, or receives them with the auditor's report, is not recorded in the domain map. | Board reporting | Corporate secretary, Chief executive officer (CEO), Board member |
 | 5 | Release to investors and filings | Investor reporting, Statutory financial filing, Tax return preparation | Investor relations officer, Financial controller |
 
 ### Determining and funding each team's profit share
@@ -1697,7 +1697,7 @@ Takes closed results through the profit participation rules to each team's confi
 | 1 | Release of closed per-team and corporate results | Period close, Product P&L reporting (Business Support Team) | Financial controller, Product economics analyst (Business Support Team) |
 | 2 | Calculation of each team's share under the rules | Profit participation calculation (Business Support Team), Profit participation rule-setting | Profit participation calculator (Business Support Team) |
 | 3 | Confirmation of the shares and recording of the liability<br>*Gap:* Who confirms a calculated share before it is final, and how a team questions it, is not stated. | Team and consolidated bookkeeping, Provision and liability accounting | Financial controller |
-| 4 | Board approval of the Management Team's corporate share<br>*Gap:* How the Management Team's share of corporate profits is set is tabled (domain map open question 5). | Board reporting, Profit-share allocation | Corporate secretary, Management Team budget steward |
+| 4 | Board approval of the Management Team's corporate share<br>*Gap:* How the Management Team's share of corporate profits is set is tabled (domain map open question 5). | Board reporting, Profit-share allocation | Corporate secretary, Management Team budget steward, Board member |
 | 5 | Funding of the shares in the cash plan | Cash flow and treasury management, Payment run planning | Treasurer |
 
 ### Changing the profit participation rules
@@ -1712,7 +1712,7 @@ Takes a proposed change to the profit participation rules from proposal to rules
 | --- | --- | --- | --- |
 | 1 | Intake of the change need<br>*Gap:* No capability covers receiving a request to change the rules. | Product results explanation (Business Support Team), Product P&L review (Product Team) | Profit participation calculator (Business Support Team), Profit participation steward (Product Team) |
 | 2 | Drafting of the rule change and its effect | Profit participation rule-setting | Financial controller |
-| 3 | Approval of the change<br>*Gap:* The board approves the profit rules the Management Team is paid under; who approves rules for Product, Business Support and Technical Team shares is not stated. | Consensus decision-making, Board reporting | Management Team consensus facilitator, Corporate secretary |
+| 3 | Approval of the change<br>*Gap:* Who approves the profit participation rules for the Product, Business Support and Technical Team shares is not stated. | Consensus decision-making, Board reporting | Management Team consensus facilitator, Corporate secretary, Board member |
 | 4 | Publication and configuration of the rules | Profit participation rule-setting, Finance system configuration | Financial controller |
 | 5 | Application by Business Support | Profit participation calculation (Business Support Team) | Profit participation calculator (Business Support Team) |
 
@@ -2180,7 +2180,7 @@ Turns what people and functions need into a plan for devices and internal system
 | 2 | Review of current systems and service performance | Workplace technology planning, Workplace service management, Workplace asset register | Workplace technology planner, Workplace technology administrator |
 | 3 | Security and data check of the plan | Security risk assessment (Business Support Team), Data protection impact checks (Business Support Team) | Security risk architect (Business Support Team), Privacy officer (Business Support Team) |
 | 4 | Costing and funding in the Management Team budget | Corporate capital spending planning, Operating budget planning | Management Team budget steward, Workplace technology planner |
-| 5 | Agreement of the plan<br>*Gap:* Larger items go to the board; the size boundary is not defined. | Consensus decision-making | Management Team consensus facilitator |
+| 5 | Agreement of the plan<br>*Gap:* The size boundary above which an item goes to the board is not defined. | Consensus decision-making | Management Team consensus facilitator, Board member |
 
 ### Introducing, running and retiring an internal system
 
@@ -2587,7 +2587,7 @@ Takes the Management Team's share of corporate profits from calculation to an al
 | --- | --- | --- | --- |
 | 1 | Calculation of the team's profit participation | Profit participation calculation (Business Support Team), Profit participation rule-setting | Profit participation calculator (Business Support Team), Financial controller |
 | 2 | Decision on the allocation<br>*Gap:* Members decide an allocation that may benefit themselves; the conflict-of-interest rule applies, but how it applies here is not modelled. | Profit-share allocation, Consensus decision-making, Decision conflict handling | Management Team budget steward, Management Team consensus facilitator |
-| 3 | Approval by the board<br>*Gap:* The board has no role id in the graph; how the allocation goes to the board is not modelled. | Board reporting | Corporate secretary, Management Team budget steward |
+| 3 | Approval by the board<br>*Gap:* How the allocation is put to the board is not modelled. | Board reporting | Corporate secretary, Management Team budget steward, Board member |
 | 4 | Payout or application of the allocation<br>*Gap:* Allocations to uses other than payments to members have no named path beyond team spending. | Bonus payout, Payroll processing, Team spending decisions | Payroll and benefits administrator, Management Team budget steward |
 
 ### Planning and approving the corporation's own capital spending
@@ -2604,7 +2604,7 @@ Takes a capital need of the corporation from plan to approval, purchase and reco
 | 1 | Planning of the capital spending | Corporate capital spending planning, Workplace technology planning | Management Team budget steward, Workplace technology planner |
 | 2 | Check against funding and cash | Cash flow and treasury management, Capital allocation | Treasurer |
 | 3 | Decision inside the team for routine items<br>*Gap:* The line between routine items and larger ones is not set. | Corporate capital spending planning, Consensus decision-making | Management Team budget steward, Management Team consensus facilitator |
-| 4 | Approval by the board for larger items<br>*Gap:* The board has no role id in the graph. | Board reporting | Corporate secretary, Management Team budget steward |
+| 4 | Approval by the board for larger items | Board reporting | Corporate secretary, Management Team budget steward, Board member |
 | 5 | Purchase of the item | Corporate purchasing | Corporate buyer |
 | 6 | Recording of the asset in the books | Fixed-asset accounting, Workplace asset register | Financial controller, Workplace technology administrator |
 | 7 | Tracking of spend against the plan | Budget spend tracking | Management Team budget steward |

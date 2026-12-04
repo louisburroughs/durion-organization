@@ -157,6 +157,7 @@ Every external interface goes through an anti-corruption layer. Outside models (
 | External legal counsel | Disputes & claims | Instructions on disputes and litigation; advice and representation back | Two-way |
 | External auditors | Governance | The audit engagement Governance arranges; findings reported to the board | Two-way |
 | Board of directors & advisors | Team budget & profit-share allocation | Larger items of the corporation's own capital spending, for approval | Two-way |
+| Registered agent | Governance | Official mail and legal notices served on the corporation; the agent's appointment and contact details | Two-way |
 
 ### Other Durion teams
 
