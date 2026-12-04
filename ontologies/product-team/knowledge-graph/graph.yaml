@@ -1337,7 +1337,7 @@ nodes:
       mode: human-only
       provider: in-house
       mode_reason: "Consensus is the members' own agreement and accountability; AI may prepare material but cannot consent for anyone."
-    sources: ["pt:catalog/capability/consensus-decision-making"]
+    sources: ["pt:catalog/capability/consensus-decision-making", "pt:catalog/contract/consensus-decision-making"]
   - id: pt:capability/facilitation-and-mediation-requests
     type: Capability
     label: "Facilitation, coaching and advice requests"
@@ -1402,7 +1402,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "The team chooses who it will work with; AI helps prepare and compare, and automated hiring decisions may be restricted by law (jurisdiction to check)."
-    sources: ["pt:catalog/capability/member-selection-and-hiring"]
+    sources: ["pt:catalog/capability/member-selection-and-hiring", "pt:catalog/contract/member-selection-and-hiring"]
   - id: pt:capability/technical-team-member-selection
     type: Capability
     label: "Technical Team member selection"
@@ -1478,7 +1478,7 @@ nodes:
       mode_secondary: [ai-autonomous]
       provider: in-house
       mode_reason: "AI can find gaps, overlaps and single-holder responsibilities unprompted, but members must agree who takes each responsibility."
-    sources: ["pt:catalog/capability/responsibility-allocation"]
+    sources: ["pt:catalog/capability/responsibility-allocation", "pt:catalog/contract/responsibility-allocation"]
   - id: pt:capability/tmlu-negotiation
     type: Capability
     label: "TMLU negotiation"
@@ -1606,7 +1606,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "AI can draft the budget from history and plans, but the team must agree it by consensus and answer for it."
-    sources: ["pt:catalog/capability/operating-budget-planning"]
+    sources: ["pt:catalog/capability/operating-budget-planning", "pt:catalog/contract/operating-budget-planning"]
   - id: pt:capability/product-p-l-review
     type: Capability
     label: "Product P&L review"
@@ -5497,6 +5497,38 @@ nodes:
       status: draft
       glossary: pt:catalog/glossary
     sources: ["pt:catalog/glossary"]
+  - id: pt:contract/consensus-decision-making
+    type: Document
+    label: "Consensus decision-making: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/consensus-decision-making"]
+  - id: pt:contract/member-selection-and-hiring
+    type: Document
+    label: "Member selection and hiring: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/member-selection-and-hiring"]
+  - id: pt:contract/operating-budget-planning
+    type: Document
+    label: "Operating budget planning: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/operating-budget-planning"]
+  - id: pt:contract/responsibility-allocation
+    type: Document
+    label: "Responsibility allocation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/responsibility-allocation"]
 
 edges:
   - from: pt:domain/product-development
@@ -17925,3 +17957,93 @@ edges:
     type: relates_to
     props:
       role: "named in the glossary entry"
+  - from: pt:capability/consensus-decision-making
+    to: pt:contract/consensus-decision-making
+    type: documented_by
+  - from: pt:capability/member-selection-and-hiring
+    to: pt:contract/member-selection-and-hiring
+    type: documented_by
+  - from: pt:capability/operating-budget-planning
+    to: pt:contract/operating-budget-planning
+    type: documented_by
+  - from: pt:capability/responsibility-allocation
+    to: pt:contract/responsibility-allocation
+    type: documented_by
+  - from: pt:capability/responsibility-allocation
+    to: bss:capability/budget-planning-advice
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (member-hiring, stages 1-2)"
+      note: "Stage 1 before stage 2; no output of it is a named precondition."
+  - from: pt:capability/member-selection-and-hiring
+    to: bss:capability/non-hire-record-disposal
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (stages 5, 7)"
+      note: "Stage 5 before stage 7; who was not hired is known once the team has selected."
+  - from: pt:capability/member-selection-and-hiring
+    to: mgmt:capability/hiring-procedures
+    type: requires
+    props:
+      basis: "pt:catalog/capability/member-selection-and-hiring (\"Starts when\"); pt:journey/member-hiring stages 3 and 5"
+      note: "Selection starts from a vacancy opened within the published hiring procedures."
+  - from: pt:capability/operating-budget-planning
+    to: pt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/specifications/operating-budget-planning.feature (scenario 2); journey map, pt:journey/member-hiring trigger and stage 1"
+      note: "The check starts from a membership need the team has identified by consensus (stage 1)."
+  - from: pt:capability/responsibility-allocation
+    to: pt:capability/operating-budget-planning
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 1 comes before stage 2; no source shows the check uses its output."
+  - from: pt:capability/operating-budget-planning
+    to: mgmt:capability/hiring-procedures
+    type: precedes
+    props:
+      basis: "journey map; specification scenario 2 (last Then)"
+      note: "Stage 2 before stage 3; the result is held before the vacancy is opened. Whether stage 3 needs the result is open (procedures undefined), so not reported as requires."
+  - from: pt:capability/operating-budget-planning
+    to: mgmt:capability/role-and-pay-frameworks
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 2 before stage 3."
+  - from: pt:capability/operating-budget-planning
+    to: bss:capability/role-and-pay-framework-alignment
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 2 before stage 3."
+  - from: pt:capability/operating-budget-planning
+    to: mgmt:capability/conditions-of-employment-publication
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 2 before stage 3."
+  - from: pt:capability/responsibility-allocation
+    to: pt:capability/consensus-decision-making
+    type: triggers
+    props:
+      basis: "specifications/responsibility-allocation.feature (scenario \"A gap in membership is brought to the team's decision\"); journey map stage 1"
+      note: "A surfaced gap is brought to the team for a collective decision with no separate request."
+  - from: pt:capability/member-selection-and-hiring
+    to: pt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "specifications/member-selection-and-hiring.feature (Background; scenario 1)"
+      note: "Selection starts only once the need is agreed by consensus, and the selection itself is a consensus decision."
+  - from: pt:subdomain/membership-hiring
+    to: mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
+    type: documented_by
+  - from: pt:subdomain/membership-hiring
+    to: bss:contract/candidate-screening-support-to-membership-hiring-screened-candidates
+    type: documented_by
+  - from: pt:subdomain/membership-hiring
+    to: bss:contract/people-practice-training-materials-to-membership-hiring-training
+    type: documented_by
+  - from: pt:subdomain/team-budget-pl
+    to: bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
+    type: documented_by

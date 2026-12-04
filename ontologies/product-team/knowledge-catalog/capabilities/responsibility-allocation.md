@@ -68,6 +68,10 @@ In the hiring journey it ends when a gap that present members cannot cover has b
 
 [`../specifications/responsibility-allocation.feature`](../specifications/responsibility-allocation.feature)
 
+## Contract
+
+[`../contracts/responsibility-allocation.md`](../contracts/responsibility-allocation.md) (draft)
+
 ## Personal data
 
 Who holds which responsibility in a real team, and the content of any member's TMLU, are the team's own records. Neither is stored in this repository.

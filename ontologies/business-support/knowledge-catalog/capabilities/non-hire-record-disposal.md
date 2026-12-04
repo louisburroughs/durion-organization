@@ -65,6 +65,10 @@ No rule entry of People Enablement's own. The rules belong to the Data Managemen
 
 [`../specifications/non-hire-record-disposal.feature`](../specifications/non-hire-record-disposal.feature)
 
+## Contract
+
+[`../contracts/non-hire-record-disposal.md`](../contracts/non-hire-record-disposal.md) (draft)
+
 ## Evidence
 
 Outside evidence gathered on 4 December 2026 (how-to step 17), at US federal and Canadian federal level only. Evidence is not policy: nothing below is a rule for Durion until a catalog entry states it.

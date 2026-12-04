@@ -66,6 +66,10 @@ Current hiring procedures are published and available to every team, and reflect
 
 [`../specifications/hiring-procedures.feature`](../specifications/hiring-procedures.feature)
 
+## Contract
+
+[`../contracts/hiring-procedures.md`](../contracts/hiring-procedures.md) (draft)
+
 ## Evidence
 
 Outside evidence gathered on 4 December 2026 (how-to step 17), at US federal and Canadian federal level only. Evidence is not policy: nothing below is a rule for Durion until a catalog entry states it.

@@ -109,6 +109,10 @@ Other teams' journeys (from their graphs):
 
 [`../specifications/operating-budget-planning.feature`](../specifications/operating-budget-planning.feature)
 
+## Contract
+
+[`../contracts/operating-budget-planning.md`](../contracts/operating-budget-planning.md) (draft)
+
 ## Open questions
 
 1. **The corporate personnel and budget procedures a hire must fit are not defined** (domain map open question 3; the gap on stage 2 of "Hiring a team member"). Until they are, what "the hire fits the budget" must mean to the Management Team is unknown, and no scenario is written for it.

@@ -61,6 +61,10 @@ No rule entry of People Enablement's own. This capability depends on rules that 
 
 [`../specifications/recruiting-partner-engagement-support.feature`](../specifications/recruiting-partner-engagement-support.feature)
 
+## Contract
+
+[`../contracts/recruiting-partner-engagement-support.md`](../contracts/recruiting-partner-engagement-support.md) (draft)
+
 ## Open questions
 
 1. The values of the outside-buying and delegated-signature limits are not defined (known gap in `CLAUDE.md`), so nothing here says which partner contracts fall above or below them.

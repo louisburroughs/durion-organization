@@ -65,6 +65,10 @@ For a new hire: an employment agreement between the corporation and the person i
 
 [`../specifications/employment-agreements.feature`](../specifications/employment-agreements.feature)
 
+## Contract
+
+[`../contracts/employment-agreements.md`](../contracts/employment-agreements.md) (draft)
+
 ## Open questions
 
 1. **Who signs the employment agreement for the corporation.** Not decided; the list of who may sign for or bind the company sits with Governance (gap in `mgmt:journey/new-hire-employment`, stage 3).

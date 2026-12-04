@@ -217,6 +217,7 @@ How the Management Team runs itself. The same TMLU framework applies to every te
    - Whether a screening provider is added to the context map as an external party, bought through Procurement and subject to Business Support's vendor security requirements.
    - Whether the employment-eligibility and background checks sit in Employment & separation (as the capability graph has them) or beside intake in Talent acquisition.
    - Whether the other journeys that use new-hire intake (the other teams' hiring, a new venture's first members, a team rebuild) use the three check capabilities, and whether the conditions apply to a transfer or member exchange.
+9. From the first phase 6 slice (contracts for *Hiring a team member*): the questions the agents put to the steward (who makes the offer; where the journey goes after a decline or a withdrawal; how the selected person's applicant record reaches Human Resources; what happens to a signed agreement when eligibility is not verified; whether a hire can be approved while no condition is published; which Enterprise risk capability is the source of the conditions insurers require), the hand-overs that have no context-map row, the disagreements between the teams' context maps on the Talent acquisition rows, and the parked points, including the Technical Team's proposals for the contract template, the error scheme and the graph types to put to Standards. All are listed in the [phase 6 review notes](../../product-team/domain-models/reviews/member-hiring-phase-6.md); none is decided.
 
 ## Connections and coupling
 

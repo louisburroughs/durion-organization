@@ -72,6 +72,10 @@ Proposed:
 
 [`../specifications/conditions-of-employment-publication.feature`](../specifications/conditions-of-employment-publication.feature)
 
+## Contract
+
+[`../contracts/conditions-of-employment-publication.md`](../contracts/conditions-of-employment-publication.md) (draft)
+
 ## Evidence
 
 Outside evidence gathered on 4 December 2026 (how-to step 17), at US federal and Canadian federal level only. Evidence is not policy: nothing below is a rule for Durion until a catalog entry states it.

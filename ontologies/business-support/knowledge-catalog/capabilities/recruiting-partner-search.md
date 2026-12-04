@@ -63,6 +63,10 @@ No rule entry of People Enablement's own. This capability depends on rules that 
 
 [`../specifications/recruiting-partner-search.feature`](../specifications/recruiting-partner-search.feature)
 
+## Contract
+
+[`../contracts/recruiting-partner-search.md`](../contracts/recruiting-partner-search.md) (draft)
+
 ## Evidence
 
 Outside evidence gathered on 4 December 2026 (how-to step 17), at US federal and Canadian federal level only. Evidence is not policy: nothing below is a rule for Durion until a catalog entry states it.

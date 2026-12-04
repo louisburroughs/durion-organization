@@ -72,6 +72,10 @@ Recording the decision is a separate candidate capability (`pt:capability/team-d
 
 [`../specifications/consensus-decision-making.feature`](../specifications/consensus-decision-making.feature)
 
+## Contract
+
+[`../contracts/consensus-decision-making.md`](../contracts/consensus-decision-making.md) (draft)
+
 ## Open questions
 
 1. **What counts as consensus?** No source defines it: every member's stated agreement, or no member's reasoned objection (consent)? The specification avoids depending on the answer.

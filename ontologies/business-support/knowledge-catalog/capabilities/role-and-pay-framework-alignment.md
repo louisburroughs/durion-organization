@@ -62,6 +62,10 @@ The training and materials say the same as the current frameworks, and each corr
 
 [`../specifications/role-and-pay-framework-alignment.feature`](../specifications/role-and-pay-framework-alignment.feature)
 
+## Contract
+
+[`../contracts/role-and-pay-framework-alignment.md`](../contracts/role-and-pay-framework-alignment.md) (draft)
+
 ## Open questions
 
 1. How does People Enablement learn that a framework has changed? No agreed message exists (gap in `bss:journey/framework-or-law-change-realignment`).

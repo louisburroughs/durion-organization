@@ -68,6 +68,10 @@ The team's members have been trained and hold the current materials. The intervi
 
 [`../specifications/hiring-and-interviewing-training.feature`](../specifications/hiring-and-interviewing-training.feature)
 
+## Contract
+
+[`../contracts/hiring-and-interviewing-training.md`](../contracts/hiring-and-interviewing-training.md) (draft)
+
 ## Evidence
 
 Outside evidence gathered on 4 December 2026 (how-to step 17), at US federal and Canadian federal level only. Evidence is not policy: nothing below is a rule for Durion until a catalog entry states it.

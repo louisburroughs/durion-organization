@@ -79,6 +79,10 @@ Only the first was examined for this draft.
 
 [`../specifications/budget-planning-advice.feature`](../specifications/budget-planning-advice.feature)
 
+## Contract
+
+[`../contracts/budget-planning-advice.md`](../contracts/budget-planning-advice.md) (draft)
+
 ## Open questions
 
 1. **The corporate personnel and budget procedures a hire must fit are not defined** (Product Team domain map, open question 3; gap on stage 2 of the journey). Until they are, it is not known whether a hire needs anything beyond the team's own budget decision, and so what this advice must check. No scenario is written for it.

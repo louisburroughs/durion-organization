@@ -71,6 +71,10 @@ Proposed:
 
 [`../specifications/employment-eligibility-verification.feature`](../specifications/employment-eligibility-verification.feature)
 
+## Contract
+
+[`../contracts/employment-eligibility-verification.md`](../contracts/employment-eligibility-verification.md) (draft)
+
 ## Evidence
 
 Outside evidence gathered on 4 December 2026 (how-to step 17), at US federal and Canadian federal level only. Evidence is not policy: nothing below is a rule for Durion until a catalog entry states it.
