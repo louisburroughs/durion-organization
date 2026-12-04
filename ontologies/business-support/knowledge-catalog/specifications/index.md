@@ -18,11 +18,10 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [New member onboarding](new-member-onboarding.feature) | 3 scenarios. | draft |
 | [Non-hire record disposal](non-hire-record-disposal.feature) | 4 scenarios. | draft |
 | [Operating budget management](operating-budget-management.feature) | 4 scenarios. | draft |
-| [Preliminary candidate screening](preliminary-candidate-screening.feature) | 5 scenarios. | draft |
+| [Preliminary candidate screening](preliminary-candidate-screening.feature) | 7 scenarios. | draft |
 | [Recruiting partner engagement support](recruiting-partner-engagement-support.feature) | 4 scenarios. | draft |
 | [Recruiting partner search](recruiting-partner-search.feature) | 3 scenarios. | draft |
 | [Role and pay framework alignment](role-and-pay-framework-alignment.feature) | 3 scenarios. | draft |
-| [Screened shortlist handover](screened-shortlist-handover.feature) | 3 scenarios. | draft |
 | [Screening criteria definition](screening-criteria-definition.feature) | 4 scenarios. | draft |
 | [Staffing needs identification](staffing-needs-identification.feature) | 4 scenarios. | draft |
 | [Team capacity planning](team-capacity-planning.feature) | 4 scenarios. | draft |

@@ -9,7 +9,7 @@ sources: [bss:model/domain-map]
 
 # Business Support Team capability map
 
-A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 146 capabilities, of which 51 are proposals, with 319 links to other subdomains and domains (190 of them in other teams).
+A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 145 capabilities, of which 50 are proposals, with 318 links to other subdomains and domains (189 of them in other teams).
 
 The domain agents proposed these in December 2026 for breadth, not depth. **None is agreed.** A capability belongs to one subdomain and may span others, in this team or another.
 
@@ -23,7 +23,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | --- | --- | --- |
 | Deterministic | 21 | 0 |
 | AI-autonomous | 22 | 1 |
-| AI-led, human-approved | 58 | 12 |
+| AI-led, human-approved | 57 | 12 |
 | AI-assisted | 34 | 5 |
 | Human-only | 11 | 0 |
 
@@ -161,10 +161,9 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 
 | Capability | What it does | Basis | Mode | Spans | Roles |
 | --- | --- | --- | --- | --- | --- |
-| **Preliminary candidate screening** | Filters candidates at a team's request and hands the result back for the team to decide. | map | **AI-led, human-approved**<br>*AI filters against agreed criteria; a role reviews each result for fairness, and human review may be required by law (jurisdiction to check).* | **Membership & hiring, Product Team**: source of the screening request; the hiring decision | **Candidate screener**, Recruiting partner liaison |
+| **Preliminary candidate screening** | Filters candidates at a team's request and hands the screened shortlist, with the reasons each candidate passed the filter, to the team to decide. | map | **AI-led, human-approved**<br>*AI filters against agreed criteria; a role reviews each result for fairness, and human review may be required by law (jurisdiction to check).* | **Membership & hiring, Product Team**: source of the screening request; the hiring decision | **Candidate screener**, Recruiting partner liaison |
 | **Screening criteria definition** | Agrees with the requesting team the criteria candidates are filtered against before screening starts. | proposal | **AI-assisted**<br>*Criteria are agreed in conversation with the requesting team and need judgement on job-relatedness and fairness; AI drafts and checks them.* | **People-practice training & materials**: source of screening guides<br>**Membership & hiring, Product Team**: the role's requirements | **Candidate screener**, People-practice trainer |
 | **Application intake** | Receives applications from candidates and shortlists from recruiting partners for a team's open role. | proposal | **Deterministic**<br>*Receiving, acknowledging and filing applications and partner shortlists against an open role follows fixed rules with no judgement.* | **Recruiting partner sourcing**: source of shortlists from engaged partners<br>**Privacy & data protection**: privacy requirements for candidate data | **Candidate screener**, Recruiting partner liaison |
-| **Screened shortlist handover** | Passes screened candidates to the requesting team with the reasons each one passed the filter. | proposal | **AI-led, human-approved** (also deterministic)<br>*AI writes the reasons each candidate passed; a role approves them before the team sees them, and delivery itself is rule-based.* | **Membership & hiring, Product Team**: destination of the shortlist; the decision | **Candidate screener** |
 | **Applicant record keeping** | Keeps, for each role a team asks to have screened, the record of the applications received, the screening steps taken and their outcomes, outside this repository. | proposal | **Deterministic**<br>*Applications, screening steps and outcomes are logged by the system as they happen, under rules a role owns.* | **Privacy & data protection**: the privacy requirements the applicant record must meet<br>**Identity & access management**: control of who can see applicant records<br>**Membership & hiring, Product Team**: the requesting team; sight of the record for its own role, and the hiring decision<br>**Talent acquisition, Management Team**: destination of the selected candidate's details for new-hire intake | **Candidate screener**, Recruiting partner liaison |
 | **Non-hire record disposal** | Retains the records of candidates who were not hired for the period the retention schedule sets and then disposes of them in an evidenced way. | proposal | **Deterministic** (also AI-led, human-approved)<br>*The retention schedule drives retention, disposal and the evidence by rule; a role approves exceptions such as records held for a dispute.* | **Records management & retention**: the retention schedule and the disposal method; application of legal holds<br>**Privacy & data protection**: source of the retention rules for candidates' personal data | **Candidate screener** |
 

@@ -566,36 +566,6 @@ permissions:
   ai_agent: with_person
   description: Refer to the Management Team a difference that looks like a fault in a framework, without changing the framework or the materials.
   described: true
-- id: bss:permission/screened-shortlist-handover/propose-shortlist-with-reasons
-  capability: bss:capability/screened-shortlist-handover
-  kind: command
-  operations:
-  - bss:operation/screened-shortlist-handover/propose-shortlist-with-reasons
-  personal_data: true
-  approval: true
-  ai_agent: unattended
-  description: Prepare the shortlist of screened candidates with the reasons each passed, for a person to review before the team sees it. Holds candidates' personal data.
-  described: true
-- id: bss:permission/screened-shortlist-handover/approve-shortlist-handover
-  capability: bss:capability/screened-shortlist-handover
-  kind: command
-  operations:
-  - bss:operation/screened-shortlist-handover/approve-shortlist-handover
-  personal_data: true
-  approval: true
-  ai_agent: none
-  description: Approve a shortlist and its reasons so the requesting team receives them. A person only; it is not a hiring decision. Holds candidates' personal data.
-  described: true
-- id: bss:permission/screened-shortlist-handover/read-screened-shortlist
-  capability: bss:capability/screened-shortlist-handover
-  kind: query
-  operations:
-  - bss:operation/screened-shortlist-handover/read-screened-shortlist
-  personal_data: true
-  approval: false
-  ai_agent: with_person
-  description: Read the approved shortlist and reasons for the team's own role, including the candidates' personal data.
-  described: true
 - id: bss:permission/screening-criteria-definition/propose-screening-criteria
   capability: bss:capability/screening-criteria-definition
   kind: command

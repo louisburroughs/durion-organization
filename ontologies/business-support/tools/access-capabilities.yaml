@@ -333,7 +333,6 @@ access_capabilities:
   described: true
   permissions:
   - bss:permission/screening-criteria-definition/read-screening-criteria
-  - bss:permission/screened-shortlist-handover/read-screened-shortlist
   - bss:permission/applicant-record-keeping/read-applicant-record
   basis: cross-team-caller
   roles:
@@ -347,9 +346,6 @@ access_capabilities:
   - bss:permission/screening-criteria-definition/propose-screening-criteria
   - bss:permission/screening-criteria-definition/record-agreed-criteria
   - bss:permission/screening-criteria-definition/read-screening-criteria
-  - bss:permission/screened-shortlist-handover/propose-shortlist-with-reasons
-  - bss:permission/screened-shortlist-handover/approve-shortlist-handover
-  - bss:permission/screened-shortlist-handover/read-screened-shortlist
   basis: owned_by
   roles:
   - bss:role/candidate-screener

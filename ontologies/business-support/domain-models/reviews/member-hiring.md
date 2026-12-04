@@ -9,6 +9,10 @@ version: 0.1.0
 
 Written by `scripts/journey.py apply` from the notes of the agents that took the journey `bss:journey/member-hiring` through phases 5 to 8 of the [how-to](../../../../guidelines/product-ontology/08-how-to-build.md). Everything here is an agent's report or Proposal, not a decision. Runs: `bss-people-enablement-1`, `bss-service-management-1`, `bss-team-management-1`, `bss-team-management-2`, `bss-team-management-pass2`, `sourcing`.
 
+## Decided since the run
+
+- 4 December 2026: preliminary candidate screening and the hand-over of the screened shortlist are **one capability**. *Screened shortlist handover* (`bss:capability/screened-shortlist-handover`) was folded into `bss:capability/preliminary-candidate-screening` and removed from the graph, the catalog and the tool designs; one error code went with it. The questions below that ask this are answered, and where these notes name the removed capability, read preliminary candidate screening. Recorded in the Business Support domain map.
+
 ## For the steward
 
 Only points whose answer would change a journey's stages, a capability's owner or a specification's outcome.

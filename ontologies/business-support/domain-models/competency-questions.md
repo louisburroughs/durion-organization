@@ -149,7 +149,7 @@ Result on 4 December 2026: **1 answered, 4 partly, 1 not** (of 6).
 
 The questions below are for the journey *Hiring a Business Support Team member* (`bss:journey/member-hiring`), for the twelve Business Support capabilities written for it (stages 1 to 8: `bss:capability/demand-and-capacity-planning`, `staffing-needs-identification`, `team-capacity-planning`, `consensus-decision-making`, `team-decision-log`, `operating-budget-management`, `vacancy-definition`, `application-intake`, `screening-criteria-definition`, `screened-shortlist-handover`, `member-selection`, `applicant-record-keeping`). They were proposed by the `bss-team-management` domain agent on 4 December 2026 and tested by it against the graphs, the catalog and the tool designs as they stood that day. They are **Proposals**: none is agreed. Each answer was read from the graph, the catalog or the tools files, not from outside knowledge. Nothing was fixed during the test; the entries record what it found.
 
-Result on 4 December 2026: **1 answered, 5 partly, 0 not** (of 6).
+Result on 4 December 2026: **1 answered, 5 partly, 0 not** (of 6). After the test, *Screened shortlist handover* was folded into preliminary candidate screening by a decision of the same day; where an answer below names `screened-shortlist-handover`, read `preliminary-candidate-screening`. The questions have not been tested again.
 
 ## `bss-own-hiring-01` What must be true before the Business Support Team's own vacancy is asked to be opened, and which capability makes each condition true?
 
