@@ -23,6 +23,9 @@ The team ontologies in this repository are worked examples of step 2. See the [M
 - Put an anti-corruption layer at every external boundary, and wherever one model must not leak into another.
 - Prefer a published language or open host service when many consumers need the same thing.
 - Use conformist only for constraints that genuinely can't be negotiated, such as regulations or approved standards.
+- Keep each context-map table and its diagram in step, change both together, and keep the counts in the text correct. A link between two teams or products appears in **both** maps.
+- Edit the Graphviz source, regenerate the image, and look at a rendering before accepting it: overlapping labels and tangled layouts are common.
+- When a decision is recorded, add the links it implies in the same change ([guide 3](03-knowledge-authority.md#decisions-while-modelling-proposed)).
 
 ## Reuse across products (Established)
 

@@ -36,7 +36,7 @@ ontologies/
     knowledge-catalog/      glossary.md, policies/, invariants/, state-models/, specifications/
     tools/                  MCP tools: to be decided
 guidelines/
-  product-ontology/         rules for every product ontology (README + guides 01–07), how-to guide 08 and appendix
+  product-ontology/         rules for every product ontology (README + guides 01–07 and 09), how-to guide 08 and appendix
 poster/                     v1 (original raster) and v2 (vector, current)
 scripts/validate_graphs.py  checks every graph.yaml
 scripts/generate_agents.py  writes the domain agents and .claude/README.md from the domain maps
@@ -97,7 +97,7 @@ There is one **domain agent** per domain (for example `mgmt-finance-investor-rel
 ## Product ontology guidelines
 
 - Each rule is tagged **Established** (current practice) or **Proposed** (needs ratification). Keep that distinction when editing: never upgrade a proposed rule to established without a recorded decision.
-- The guidelines are approved by the Management Team's Standards subdomain and proposed by the Technical Team. Their wording comes from the operating model (sections 03–08) or from a recorded decision; cite the source when adding a rule. Rules 16–18 (agents, cross-referencing, jurisdiction) come from this repository's agent decisions, and guide 7 covers them.
+- The guidelines are approved by the Management Team's Standards subdomain and proposed by the Technical Team. Their wording comes from the operating model (sections 03–08) or from a recorded decision; cite the source when adding a rule. Rules 16–18 (agents, cross-referencing, jurisdiction) come from this repository's agent decisions, and guide 7 covers them. Rules 19–22 (where versus who, capabilities and roles, carrying decisions through, generated views) come from how this repository's ontology was built, and guides 3, 7 and 9 cover them.
 - When working on a product's ontology elsewhere, follow these guidelines and the [one-page summary](guidelines/product-ontology/README.md#the-rules-on-one-page).
 
 ## Editing diagrams and tables

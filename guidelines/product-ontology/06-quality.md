@@ -24,7 +24,7 @@ Track, per product ontology:
 
 - **Coverage:** do capabilities have specifications, contracts, catalog rules and tests? Do API operations have documentation and permission entries?
 - **Freshness:** when was each RAG source last reviewed? Does the tool catalog match the deployed API version?
-- **Consistency:** do the graph, the catalog and the contracts agree? Are there conflicting rules or orphaned ids? Do agents on a shared topic, and the product and organization maps, say the same thing about who holds what?
+- **Consistency:** do the graph, the catalog and the contracts agree? Are there conflicting rules or orphaned ids? Do agents on a shared topic, and the product and organization maps, say the same thing about who holds what? Does every capability belong to one subdomain and have one accountable role (or a recorded reason why not), and does every role carry at least one capability ([guide 9](09-capabilities-and-roles.md))? Do any descriptions make a domain or subdomain act?
 
 The Technical Team provides tooling for these measures (ontology quality and validation tooling); the Product Team runs it.
 
@@ -49,3 +49,4 @@ A competency question the ontology can't answer is a gap to fill. Where useful, 
 | Coverage, freshness and consistency report | Regularly, and before a release |
 | Competency questions | Before a release |
 | Generated domain agents match the domain map, as in [`scripts/generate_agents.py`](../../scripts/generate_agents.py) `--check` | Every change to the domain map |
+| Generated capability and role maps match the graph, as in [`scripts/generate_capability_maps.py`](../../scripts/generate_capability_maps.py) `--check` | Every change to the graph |

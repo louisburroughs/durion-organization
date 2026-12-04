@@ -37,6 +37,17 @@ Don't treat plausible AI-generated rules as established industry facts. An exter
 - **ADRs** (Established): keep technical architecture decisions in ADRs, with links to the business decisions they implement.
 - **DDRs** (Proposed: favored, not yet mandated): record material behavioral choices as Domain Decision Records in `knowledge-catalog/decisions/`. Record the context, the options, the choice, the reasons and the steward who approved it.
 
+## Decisions while modelling (Proposed)
+
+Before the catalog holds much, most decisions are about structure: where a capability sits, which domain holds a link, what a domain covers. Record them where they are owned, and carry each one through at once.
+
+1. **Record it** in the owning domain map's "Decisions from review" table: the question as asked and the steward's answer. The answer is the decision; a proposal only becomes one here (or in a DDR).
+2. **Carry it through in the same change:** the domain map's text, the context-map links it implies (tables and diagrams, on both sides of a link that crosses teams or products), the graph, and the generated views ([guide 9](09-capabilities-and-roles.md)). Don't wait to be asked.
+3. **Don't stretch it.** Add only what the decision supports. If it names a team or domain but not a subdomain, use the subdomain the graph already uses and flag it for confirmation. If it names something the ontology doesn't model (an outside body, say), don't turn that into a link to a subdomain.
+4. **List the knock-on effects** in the change description: other maps, READMEs, diagrams and documents the decision affects, fixed or left for later.
+
+Decisions that change product behaviour later become DDRs (above).
+
 ## Change control (Established)
 
 When behavior is inconsistent, or business meaning needs to change, work knowledge-first:

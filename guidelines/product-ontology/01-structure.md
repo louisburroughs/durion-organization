@@ -32,6 +32,8 @@ A product ontology should use the same layers as the team ontologies in this rep
   domain-models/
     domain-map.md           core, supporting and generic domains; subdomains
     context-map.md          bounded contexts, relationships, contracts
+    capability-map.md       candidate capabilities per subdomain (generated from the graph, guide 9)
+    role-map.md             roles per domain (generated from the graph, guide 9)
     diagrams/               Graphviz sources and rendered SVGs
   rag/
     manifest.yaml           every source, with provenance and licence
@@ -54,4 +56,5 @@ The knowledge graph should use the format in [`ontologies/_schemas/`](../../onto
 
 - Give each product a short prefix (for example `wks` for Workshop, Positivity's ontology) and use `<prefix>:<kind>/<slug>` ids, as in this repository.
 - Ids are **stable**. Rename labels, never ids, so links from specifications, contracts, tests and tool metadata don't break.
+- Roles use the kind `role` (`<prefix>:role/<slug>`) and are `Actor` nodes in the graph ([guide 9](09-capabilities-and-roles.md)).
 - Every catalog entry, graph node, specification and contract carries an id, so any one of them can be traced to the others.
