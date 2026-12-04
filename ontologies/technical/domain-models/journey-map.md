@@ -9,7 +9,7 @@ sources: [tech:model/domain-map]
 
 # Technical Team journey map
 
-A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 0 journeys with 0 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
+A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 128 journeys with 643 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
 
 The domain agents proposed these in December 2026. **None is agreed.**
 
@@ -17,163 +17,2222 @@ The domain agents proposed these in December 2026. **None is agreed.**
 - **Stages:** in order, with the [capabilities](capability-map.md) each uses and the [roles](role-map.md) involved, from any team. A *gap* marks a stage with no fitting capability or an open question.
 - To change a journey, edit the graph and run `python3 scripts/generate_capability_maps.py`.
 
+## Experimentation & Innovation
+
+### Investigating an innovation a Product Team discovered
+
+Takes an innovation a Product Team found locally and investigates it in a Technical Team experiment, so that its promise is known beyond the origin team.
+
+- **Kind:** request
+- **Trigger:** A Product Team shares an innovation it discovered and trialled locally
+- **Outcome:** The experiment's findings are recorded and the innovation is either put forward for generalization or closed with what was learned
+- **Comes from:** pt-product-evolution: local innovation capture and trial in a Product Team
+- **Leads to:** innovation-generalization-and-validation (this domain); tech-talent-development: members' learning through experiments
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Sharing of the local innovation | Innovation capture (Product Team), Innovation sharing (Product Team), Local innovation trials (Product Team) | Innovation liaison (Product Team) |
+| 2 | Intake of the innovation | Product Team innovation intake | Technology researcher, Innovation generalizer, Innovation liaison (Product Team) |
+| 3 | Placing of the innovation on the research agenda<br>*Gap:* How the agenda ranks a Product Team innovation against scouting results and stated needs is not decided. | Research agenda setting, Team work planning | Technology researcher, Work coordinator |
+| 4 | Preparation of the experiment sandbox | Sandbox provisioning, Non-production isolation | Sandbox steward |
+| 5 | Running of the experiment | Practical experimentation, Experiment-based learning | Technology researcher, Mentor, Innovation liaison (Product Team) |
+| 6 | Recording of findings and reply to the origin team<br>*Gap:* No capability covers reporting the findings back to the origin team; where experiment records are kept and how long (retention rules from Records management & retention) is not stated. | Practical experimentation | Technology researcher, Innovation liaison (Product Team) |
+
+### Scouting a new technology into an experiment
+
+Finds a new technology, tool or method outside Durion and investigates it through a practical experiment.
+
+- **Kind:** lifecycle
+- **Trigger:** A new technology, tool or method is spotted by scouting, a vendor, an open-source community or a model provider change
+- **Outcome:** The technology has been tried in a sandbox and its findings recorded, or it has been set aside with the reason
+- **Leads to:** innovation-generalization-and-validation (this domain); tech-architecture-standards: build-or-buy evaluation when a finding points to a component
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Scouting of the technology | Technology scouting, Model provider watch, MCP specification tracking | Technology researcher, Model provider watcher, Agent tooling engineer |
+| 2 | Selection for the research agenda | Research agenda setting | Technology researcher, Innovation generalizer, Innovation disseminator |
+| 3 | Licence and vendor check for the trial<br>*Gap:* Whether a trial-only licence or evaluation agreement needs the Management Team's Procurement, and within what limit, is not defined (outside-buying limits are a known gap). | Vendor and licence assessment, Licence clearance record keeping, Vendor security requirements guidance (Business Support Team) | Sourcing analyst, Vendor security liaison (Business Support Team) |
+| 4 | Preparation of the experiment sandbox | Sandbox provisioning, Non-production isolation | Sandbox steward |
+| 5 | Running of the experiment | Practical experimentation, Agent framework evaluation | Technology researcher, Agent tooling engineer, Mentor |
+| 6 | Recording of findings | Practical experimentation | Technology researcher |
+
+### Setting the research agenda
+
+Decides, by the Technical Team's consensus, what it investigates next from scouting, Product Team innovations, stated needs and strategic themes.
+
+- **Kind:** cycle
+- **Trigger:** The Technical Team's planning cycle comes round, or a new strategic theme or urgent need appears
+- **Outcome:** An agreed research agenda is planned into the team's work
+- **Comes from:** mgmt-strategy-governance: strategic theme setting
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Collection of candidate topics | Technology scouting, Product Team innovation intake, Tooling needs gathering | Technology researcher, Innovation disseminator |
+| 2 | Reading of strategic themes | Strategic theme setting (Management Team) | Chief executive officer (CEO) (Management Team), Chief technology officer (CTO) (Management Team) |
+| 3 | Drafting of the agenda | Research agenda setting | Technology researcher, Innovation generalizer, Innovation disseminator |
+| 4 | Agreement of the agenda by consensus | Consensus decision-making, Team decision record keeping | Consensus facilitator |
+| 5 | Budgeting and planning of the agenda's work | Operating budget planning, Team work planning, Commitment matching | Team budget steward, Work coordinator |
+
+### Generalizing and validating an innovation
+
+Turns a promising team-specific result into a general form and proves it works beyond its origin team and product.
+
+- **Kind:** lifecycle
+- **Trigger:** An experiment yields a promising result
+- **Outcome:** The innovation is judged ready, or not ready, to be packaged for other teams, on validation evidence
+- **Leads to:** innovation-packaging-and-release (this domain)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Generalization out of the origin team's terms | Innovation generalization, Model reuse compatibility assessment | Innovation generalizer, Technology researcher, Semantic registry curator |
+| 2 | Preparation of validation environments | Sandbox provisioning, Non-production isolation | Sandbox steward |
+| 3 | Cross-context validation<br>*Gap:* Whether validation may use a willing Product Team's own product-development sandbox, besides the Technical Team's, is not decided. | Cross-context validation, Ontology consistency checking | Innovation generalizer, Sandbox steward, Ontology quality toolsmith |
+| 4 | Reuse readiness assessment<br>*Gap:* The evidence that counts as 'ready' is not defined. | Reuse readiness assessment | Innovation generalizer, Innovation disseminator |
+| 5 | Report to the origin team<br>*Gap:* No capability covers telling the origin team the outcome and crediting its discovery. | – | Innovation generalizer, Innovation liaison (Product Team) |
+
+### Packaging and releasing a validated innovation
+
+Packages a validated innovation as a documented reusable asset and puts it in the one register and the maintained component set.
+
+- **Kind:** lifecycle
+- **Trigger:** An innovation is judged ready for reuse
+- **Outcome:** The innovation is packaged, documented, recorded in the register and available to every team
+- **Leads to:** tech-architecture-standards: component maintenance; standards proposal path; innovation-adoption-by-a-team (this domain)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Packaging of the innovation | Innovation packaging | Innovation disseminator, Innovation generalizer |
+| 2 | Licence and component check | Vendor and licence assessment, Licence clearance record keeping | Sourcing analyst |
+| 3 | Writing of adoption documentation | Adoption documentation | Innovation disseminator, Innovation generalizer |
+| 4 | Take-on into the maintained component set | Component intake, Component maintenance and release | Component maintainer |
+| 5 | Recording in the recommendation and adoption register | Innovation adoption reporting, Recommendation and adoption register | Innovation disseminator, Component maintainer |
+| 6 | Announcement to the teams<br>*Gap:* No capability names how a release is announced to the teams. | Adoption support | Innovation disseminator |
+| 7 | Offering as a candidate pattern or standard<br>*Gap:* When a packaged innovation should go forward as a standard proposal is not decided; only Standards-approved standards bind. | Pattern catalog curation, Standards proposal drafting | Reference architect, Standards proposer |
+
+### Adopting a packaged innovation
+
+Helps a team that chooses to adopt a packaged innovation do so, driven by demonstrated value and never as an approval gate.
+
+- **Kind:** request
+- **Trigger:** A team asks to adopt a packaged innovation, or sees it demonstrated and wants it
+- **Outcome:** The team has adopted the innovation in its product and the adoption is recorded in the one register
+- **Comes from:** innovation-packaging-and-release (this domain)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Demonstration of the innovation | Adoption support, Architecture demonstration | Innovation disseminator, Technology researcher |
+| 2 | Team's decision to adopt | Consensus decision-making (Product Team), Roadmap prioritization (Product Team) | Roadmap steward (Product Team), Consensus facilitator (Product Team) |
+| 3 | Adoption support during implementation | Adoption support, Component adoption support | Innovation disseminator, Mentor, Product engineer (Product Team) |
+| 4 | Implementation in the product | Feature implementation (Product Team), Shipped component inventory (Product Team) | Product engineer (Product Team) |
+| 5 | Confirmation and recording of the adoption | Innovation adoption reporting, Recommendation and adoption register, Shared asset dependency tracking (Product Team) | Innovation disseminator, Component maintainer, Product engineer (Product Team) |
+
+### Warning adopters of a faulty packaged innovation
+
+When a packaged innovation is found faulty after adoption, confirms the fault and tells every adopting team what to do.
+
+- **Kind:** event
+- **Trigger:** A fault in a packaged innovation is reported by an adopter or found by the Technical Team
+- **Outcome:** Every adopting team has been warned with guidance, and a corrected or withdrawn component is released
+- **Leads to:** pt-product-development: incident handling in the product if customers are affected
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Report of the fault<br>*Gap:* No intake point for faults in Technical Team assets is named. | Incident intake and reporting (Product Team) | Product engineer (Product Team), Incident coordinator (Product Team) |
+| 2 | Re-testing and confirmation of the fault | Cross-context validation | Innovation generalizer, Sandbox steward |
+| 3 | Identification of adopting teams | Recommendation and adoption register | Component maintainer |
+| 4 | Warning to adopters<br>*Gap:* Whether a security-relevant fault also goes to Business Support's Data Management & Security, and by what path, is not stated. | Adopter fault notification | Innovation disseminator, Innovation generalizer |
+| 5 | Correction or withdrawal of the component | Component maintenance and release, Component advisory and withdrawal | Component maintainer |
+| 6 | Action in each product | Live product maintenance (Product Team), Release deployment (Product Team) | Product engineer (Product Team), Delivery engineer (Product Team) |
+
+### Running a research partnership
+
+Works with a university or the research community on a shared research question, from first contact to shared results.
+
+- **Kind:** lifecycle
+- **Trigger:** A research question would benefit from an outside research partner, or a partner approaches Durion
+- **Outcome:** The joint research is completed, its results recorded and the partnership closed or renewed
+- **Leads to:** innovation-generalization-and-validation (this domain)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Identification of the partner and question | Research partnership coordination, Research agenda setting | Technology researcher |
+| 2 | Alignment with strategic partnerships<br>*Gap:* Whether a research partnership counts as a strategic partnership needing Management Team agreement is not decided. | Strategic partnership planning (Management Team) | Chief technology officer (CTO) (Management Team) |
+| 3 | Research agreement<br>*Gap:* Ownership of results and intellectual property, data sharing and signature authority are not defined (delegated signature limits are a known gap). | Contract drafting (Business Support Team), Contract negotiation support (Business Support Team) | Contract counsel (Business Support Team), Delegated contract signatory (Business Support Team) |
+| 4 | Joint experiments | Practical experimentation, Sandbox provisioning, Non-production isolation | Technology researcher, Sandbox steward |
+| 5 | Recording of shared results<br>*Gap:* Publication of results and their review are not covered. | Research partnership coordination | Technology researcher |
+
+### Developing a technology migration method
+
+Develops and proves a way to move an application between technologies without losing its ontology, and captures it as a portability pattern.
+
+- **Kind:** lifecycle
+- **Trigger:** A technology a product depends on is likely to change, end or be outgrown, or a gap in portability methods is found
+- **Outcome:** A tried migration method is documented and offered as a portability pattern
+- **Leads to:** tech-architecture-standards: reference architectures and pattern catalog
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Identification of the portability need | Model provider watch, Recommended component watch, Tooling needs gathering | Model provider watcher, Portability method steward |
+| 2 | Drafting of the method | Migration method development | Portability method steward, Technology researcher, Ontology quality toolsmith |
+| 3 | Transfer experiments in a sandbox | Technology transfer experiments, Sandbox provisioning | Portability method steward, Technology researcher, Sandbox steward |
+| 4 | Check that the ontology survived the transfer<br>*Gap:* What 'without losing its ontology' is measured against is not defined. | Ontology consistency checking, Ontology coverage measurement | Ontology quality toolsmith |
+| 5 | Capture as a portability pattern | Portability pattern capture, Pattern catalog curation | Portability method steward, Innovation disseminator, Reference architect |
+| 6 | Documentation for adopters | Adoption documentation | Innovation disseminator |
+
+### Supporting a Product Team's technology transfer
+
+Supports a Product Team that chooses to move its own application to another technology, with the team carrying out the work.
+
+- **Kind:** request
+- **Trigger:** A Product Team decides to move its application to another technology and asks for help
+- **Outcome:** The Product Team has completed its transfer with its ontology intact, and the lessons are captured
+- **Comes from:** pt-product-development: architecture and framework selection
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Team's decision to transfer | Architecture and framework selection (Product Team), Consensus decision-making (Product Team) | Product engineer (Product Team), Consensus facilitator (Product Team) |
+| 2 | Matching of a migration method | Technology transfer support, Migration method development | Portability method steward, Model provider watcher |
+| 3 | Carrying out of the transfer | Feature implementation (Product Team), Customer environment and data migration (Product Team), Release planning and rollback (Product Team) | Product engineer (Product Team), Delivery engineer (Product Team) |
+| 4 | Support during the transfer | Technology transfer support | Portability method steward |
+| 5 | Check of the product ontology after the transfer | Ontology consistency checking, Change impact tracing (Product Team) | Ontology quality toolsmith, Catalog steward (Product Team) |
+| 6 | Capture of lessons | Portability pattern capture | Portability method steward, Innovation disseminator |
+
+### Supplying the method for a mandatory cross-team change
+
+Supplies the method every team uses for a change it must make by a fixed date, while the Management Team declares and tracks the change and teams carry it out.
+
+- **Kind:** event
+- **Trigger:** The Management Team declares a change every team must make by a fixed date, such as leaving a shared technology or provider
+- **Outcome:** Every affected team has a tried method, with tooling, and support to apply it; lessons are captured once the change closes
+- **Comes from:** mgmt Shared services management: declaration of the mandatory change; tech-ai-agent-engineering: model provider end-of-support notice
+- **Leads to:** tech-delivery-practices-tooling: mandatory change tooling
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Declaration of the mandatory change | Mandatory cross-team change coordination (Management Team) | Shared services agreement owner (Management Team), Chief technology officer (CTO) (Management Team) |
+| 2 | Selection of the replacement vendor or component | Shared vendor selection, Build-or-buy evaluation, Shared vendor contract ownership (Management Team) | Sourcing analyst |
+| 3 | Development and trial of the method | Cross-team migration method, Technology transfer experiments | Portability method steward, Model provider watcher, Sandbox steward |
+| 4 | Provision of tooling for the change | Mandatory change tooling | Pipeline tooling engineer |
+| 5 | Publication of the method to every team | Cross-team migration method, Adoption documentation | Portability method steward, Innovation disseminator |
+| 6 | Planning and carrying out of the change in each product | Mandatory change planning (Product Team), Feature implementation (Product Team) | Work coordinator (Product Team), Product engineer (Product Team) |
+| 7 | Support to teams applying the method | Technology transfer support, Adoption support | Portability method steward, Innovation disseminator |
+| 8 | Tracking to the date<br>*Gap:* What happens to a team that cannot finish by the date is a Management Team question (cover arrangement), not this domain's. | Mandatory cross-team change coordination (Management Team) | Shared services agreement owner (Management Team) |
+| 9 | Capture of lessons | Portability pattern capture | Portability method steward |
+
+### Providing a tools-development sandbox
+
+Sets up, keeps and retires a non-production sandbox in which the Technical Team develops and tests its tools.
+
+- **Kind:** lifecycle
+- **Trigger:** An experiment, validation or tool development needs a sandbox
+- **Outcome:** The sandbox has served its purpose, isolated from production, and is retired with its contents disposed of
+- **Leads to:** bss Records management & retention: retention rules for sandbox records
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Request for a sandbox<br>*Gap:* No capability covers requesting a sandbox. | Team work planning | Technology researcher, Agent tooling engineer |
+| 2 | Sourcing of the sandbox infrastructure<br>*Gap:* Whether sandbox infrastructure is bought through the Technical Team's own budget or through the Management Team's workplace technology and procurement is not decided. | Workplace technology planning (Management Team), Corporate vendor management (Management Team), Budget tracking | Workplace technology planner (Management Team), Team budget steward |
+| 3 | Provisioning of the sandbox | Sandbox provisioning | Sandbox steward, Agent tooling engineer, Ontology quality toolsmith |
+| 4 | Isolation and security set-up<br>*Gap:* Rules for which data may enter a sandbox (for example no customer data) belong to Business Support's security and privacy policies and are not yet stated. | Non-production isolation, Security policy and standards (Business Support Team) | Sandbox steward, Security risk architect (Business Support Team) |
+| 5 | Upkeep of the sandbox | Sandbox upkeep | Sandbox steward, Technology researcher |
+| 6 | Retirement of the sandbox<br>*Gap:* Disposal of sandbox contents against the retention schedule (Records management & retention) has no capability here. | Sandbox upkeep | Sandbox steward |
+
+### Restoring a breached sandbox isolation
+
+Responds when a tools-development sandbox is found connected to production or holding data it must not hold.
+
+- **Kind:** event
+- **Trigger:** A sandbox is found to reach a production system, a Product Team's sandbox, or data it may not hold
+- **Outcome:** Isolation is restored, the issue is reported where policy requires, and the cause is fixed
+- **Leads to:** bss Data Management & Security: security incident handling
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Detection of the breach | Non-production isolation | Sandbox steward |
+| 2 | Containment and restoration of isolation | Non-production isolation, Sandbox upkeep | Sandbox steward |
+| 3 | Report to security and risk<br>*Gap:* The reporting path and any privacy-incident duty depend on Business Support's policies and on which US states (and possibly Canadian provinces) the data concerns; both are open. | Security risk assessment (Business Support Team), Team risk reporting | Security risk architect (Business Support Team), Privacy officer (Business Support Team) |
+| 4 | Review of the cause and improvement | Team process improvement | Sandbox steward, Work coordinator |
+
+### Keeping the Technical Team's service offering current
+
+Describes the research, tools and methods the Technical Team offers, for Business Support's service catalog and the Management Team's service agreements.
+
+- **Kind:** cycle
+- **Trigger:** The service catalog or service agreements come up for review, or the Technical Team's offering changes
+- **Outcome:** The catalog entries and service agreements describe what the Technical Team actually offers
+- **Leads to:** research-agenda-cycle (this domain); bss service catalog; mgmt Shared services management
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Gathering of teams' tooling needs | Tooling needs gathering, Roadmap prioritization (Product Team) | Innovation disseminator, Technology researcher, Roadmap steward (Product Team) |
+| 2 | Description of the offering | Technical service offering | Innovation disseminator, Technology researcher, Portability method steward, Sandbox steward |
+| 3 | Publication in the service catalog | Service catalog publication (Business Support Team), Service level definition (Business Support Team) | Service catalog owner (Business Support Team) |
+| 4 | Agreement of service agreements | Service agreement management (Management Team), Service performance review (Management Team) | Shared services agreement owner (Management Team) |
+| 5 | Feeding of needs into the research agenda | Research agenda setting | Technology researcher |
+
+## Knowledge Engineering
+
+### Developing an ontology engineering method
+
+Takes a need or a promising practice from discovery to a tested, documented ontology engineering method that Product Teams can adopt by choice.
+
+- **Kind:** lifecycle
+- **Trigger:** A gap in the ontology methods is found (from practice assessment, a Product Team's stated need or a Product Team's local innovation)
+- **Outcome:** A new or revised method for domain modeling, context mapping, or moving meaning into the graph and catalog is documented and offered to Product Teams
+- **Comes from:** Product Team local innovation capture and sharing (pt-product-evolution)
+- **Leads to:** Revision of the product-ontology guidelines (this domain), when the method should become a rule; Domain agent method updates (tech-ai-agent-engineering)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Identification of the method gap | Ontology practice assessment, Tooling needs gathering, Product Team innovation intake | Ontology methodologist, Innovation disseminator, Innovation liaison (Product Team) |
+| 2 | Experimentation with candidate practices | Practical experimentation, Sandbox provisioning | Ontology methodologist, Technology researcher, Sandbox steward |
+| 3 | Drafting of the method and templates | Domain modeling and context mapping method, Knowledge graph and catalog method | Ontology methodologist, Ontology quality toolsmith |
+| 4 | Alignment with domain agent methods<br>*Gap:* Needs agreement from tech-ai-agent-engineering on how a method change reaches the agent methods; the partnership exists in the context map but no hand-off step is defined. | Agent-led domain research, Rule proposal for stewards | Agent methods engineer, Ontology methodologist |
+| 5 | Validation of the method beyond its origin<br>*Gap:* No capability names piloting an ontology method with a Product Team; research-method-piloting covers practitioner research methods only. | Cross-context validation | Innovation generalizer, Ontology methodologist, Domain modeler (Product Team) |
+| 6 | Packaging and documentation of the method | Innovation packaging, Adoption documentation | Innovation disseminator, Ontology methodologist |
+| 7 | Offer of the method with coaching | Ontology method coaching, Adoption support | Ontology methodologist, Innovation disseminator |
+| 8 | Retirement of a superseded method<br>*Gap:* No capability covers retiring a superseded ontology method or telling teams that still use it. | – | Ontology methodologist |
+
+### Revising the product-ontology guidelines
+
+Takes a proposed change to the rules every product ontology follows from draft to an approved standard that Product Teams are helped to meet.
+
+- **Kind:** lifecycle
+- **Trigger:** A method change, a recorded decision, practice assessment findings or a team's request calls for a new or changed product-ontology rule
+- **Outcome:** The revised guideline is approved by Standards, published with its Established or Proposed tag, and Product Teams have help to meet it
+- **Comes from:** Ontology method development (this domain)
+- **Leads to:** Standards approval and publication (mgmt-shared-operations); Standards exception handling (mgmt-shared-operations, with advice from tech-architecture-standards)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Collection of the case for change | Ontology practice assessment, Tooling needs gathering | Ontology methodologist, Innovation disseminator |
+| 2 | Drafting of the guideline change | Product-ontology guideline drafting | Ontology methodologist, Specification practice coach, Practitioner research methodologist, Agent methods engineer |
+| 3 | Incorporation of security and privacy policies | Security policy incorporation, Privacy requirements publication (Business Support Team) | Standards proposer, Privacy officer (Business Support Team) |
+| 4 | Submission for approval as a standard<br>*Gap:* How a KE draft reaches Standards (directly or through Technical standards) is not stated in the domain map. | Product-ontology guideline approval (Management Team) | Standards steward (Management Team), Ontology methodologist |
+| 5 | Publication and versioning of the approved guideline | Standards publication and versioning (Management Team), Standards publication and guidance | Standards steward (Management Team), Standards proposer |
+| 6 | Help for Product Teams to meet the guideline | Ontology method coaching, Pipeline ontology checks | Ontology methodologist, Ontology quality toolsmith, Catalog steward (Product Team), Domain modeler (Product Team) |
+
+### Equipping a new product ontology
+
+Gives a newly authorized venture or Product Team the methods, templates, registry access and baseline checks it needs to start its own ontology.
+
+- **Kind:** request
+- **Trigger:** A new venture is authorized, or a Product Team asks for help starting its product ontology
+- **Outcome:** The Product Team has started its ontology with Durion's methods and templates, knows which registered models may fit, and has a first quality baseline; the team remains accountable for the ontology
+- **Comes from:** New venture authorization and establishment (mgmt-product-portfolio)
+- **Leads to:** Building and stewarding the product's own ontology (pt-product-ontology)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Intake of the proposed ontology | Proposed ontology drafting (Product Team), New venture authorization (Management Team) | Venture proposer (Product Team), Portfolio steward (Management Team) |
+| 2 | Introduction to the ontology methods | Ontology method coaching | Ontology methodologist, Specification practice coach |
+| 3 | Strategic domain modeling and context mapping | Strategic domain modeling (Product Team), Bounded context mapping (Product Team), Domain modeling and context mapping method | Domain modeler (Product Team), Ontology methodologist |
+| 4 | Search of the registry for reusable models | Shared model adoption support, Model reuse compatibility assessment | Semantic registry curator, Domain modeler (Product Team) |
+| 5 | Set-up of practitioner research | AI-assisted interview method, Practitioner research safeguards, Practitioner interviews and observation (Product Team) | Practitioner research methodologist, Practitioner researcher (Product Team) |
+| 6 | Introduction to specification and contract templates | Story-to-capability decomposition method, Capability and cross-domain contract method | Specification practice coach, Contract and tool curator (Product Team) |
+| 7 | First quality baseline | Ontology coverage measurement, Ontology consistency checking | Ontology quality toolsmith, Catalog steward (Product Team) |
+
+### Coaching a Product Team on its ontology
+
+Answers a Product Team's request for help with an existing ontology, as a service, without taking over accountability.
+
+- **Kind:** request
+- **Trigger:** A Product Team asks for help with modeling, catalog, research, specification or quality questions on its ontology
+- **Outcome:** The Product Team has applied the methods to its problem and the lessons are recorded for method improvement
+- **Leads to:** Ontology method development (this domain)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Intake of the coaching request<br>*Gap:* No intake or service-level step is defined for KE requests; the service catalog entry is a candidate only. | Ontology method coaching | Ontology methodologist, Domain modeler (Product Team) |
+| 2 | Diagnosis with the quality measurements | Ontology coverage measurement, Ontology freshness measurement, Ontology consistency checking | Ontology quality toolsmith, Catalog steward (Product Team) |
+| 3 | Coaching sessions on the relevant method | Ontology method coaching, Story-to-capability decomposition method, Gherkin acceptance criteria method | Ontology methodologist, Specification practice coach, Semantic registry curator |
+| 4 | Application by the Product Team | Strategic domain modeling (Product Team), Catalog change control (Product Team), Contract definition (Product Team) | Domain modeler (Product Team), Catalog steward (Product Team), Contract and tool curator (Product Team) |
+| 5 | Capture of lessons for the methods | Ontology practice assessment | Ontology methodologist |
+
+### Registering a shared semantic model
+
+Takes a model a Product Team has built into the shared registry, with the building team recorded as its governor.
+
+- **Kind:** lifecycle
+- **Trigger:** A Product Team offers a model it built for reuse, or the Technical Team spots a model other teams could reuse
+- **Outcome:** The model is in the registry with its governing team, version, scope of meaning and adoption documentation
+- **Leads to:** Reusing a shared semantic model (this domain)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Offer of the model by the building team | Shared model registration (Product Team) | Domain modeler (Product Team) |
+| 2 | Generalization of the model's terms<br>*Gap:* Whether generalization changes the model, given that the building team governs it, is not decided; changes would need the governing team's agreement. | Innovation generalization | Innovation generalizer, Semantic registry curator |
+| 3 | Registration with governing team and scope<br>*Gap:* Registration criteria (what makes a model registrable) are not defined. | Semantic model registration | Semantic registry curator, Ontology methodologist |
+| 4 | Alignment with the data catalog | Registry and data catalog alignment, Data catalog maintenance (Business Support Team) | Semantic registry curator, Data steward (Business Support Team) |
+| 5 | Packaging and adoption documentation | Innovation packaging, Adoption documentation | Innovation disseminator, Semantic registry curator |
+
+### Reusing a shared semantic model
+
+Helps a Product Team find a registered model, judge whether its meanings fit, and adopt it, with the adoption recorded.
+
+- **Kind:** request
+- **Trigger:** A Product Team looks for an existing model for part of its domain
+- **Outcome:** The Product Team has adopted a compatible registered model (or decided not to), and the registry records the adoption and version
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Discovery of candidate models | Shared model adoption support | Semantic registry curator, Domain modeler (Product Team) |
+| 2 | Compatibility assessment of domain and meaning | Model reuse compatibility assessment | Domain modeler (Product Team), Semantic registry curator, Ontology methodologist |
+| 3 | Adoption into the product ontology | Shared model registration (Product Team), Bounded context mapping (Product Team), Meaning approval (Product Team) | Domain modeler (Product Team), Catalog steward (Product Team) |
+| 4 | Recording of the dependency in the product | Shared asset dependency tracking (Product Team) | Domain modeler (Product Team) |
+| 5 | Recording of the adoption in the registry | Model adoption record | Semantic registry curator |
+
+### Handling a faulty or withdrawn shared model
+
+Carries a fault or withdrawal raised by a model's governing team to every adopting team so they can correct their own catalogs.
+
+- **Kind:** event
+- **Trigger:** The governing team finds a registered model faulty or withdraws it
+- **Outcome:** Every recorded adopter has been warned, has the method to correct its catalog, and the registry shows the model's new status
+- **Leads to:** Catalog error correction in each Product Team (pt-product-ontology)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Raising of the fault by the governing team | Catalog error correction (Product Team) | Domain modeler (Product Team), Catalog steward (Product Team) |
+| 2 | Identification of adopting teams | Model adoption record | Semantic registry curator |
+| 3 | Warning of adopting teams | Shared model fault notification | Semantic registry curator |
+| 4 | Correction in each adopting product | Ontology rule correction method, Catalog error correction (Product Team), Change impact tracing (Product Team), Shared asset dependency tracking (Product Team) | Catalog steward (Product Team), Ontology methodologist |
+| 5 | Update of the registry entry<br>*Gap:* Registry statuses for faulty, superseded or withdrawn models are not defined. | Semantic model registration | Semantic registry curator |
+
+### Releasing a new version of a shared model
+
+Lets adopting teams learn of and move to a new version that the governing team has released, at their own choice.
+
+- **Kind:** event
+- **Trigger:** The governing team releases a new version of a registered model
+- **Outcome:** The registry holds the new version, adopters know of it, and each adopter's move (or decision to stay) is recorded
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Release of the new version by the governing team | Shared model registration (Product Team), Model decision record (Product Team) | Domain modeler (Product Team) |
+| 2 | Registration of the new version<br>*Gap:* Versioning convention for registered models is not defined. | Semantic model registration | Semantic registry curator |
+| 3 | Notice to adopting teams<br>*Gap:* Only fault notification is a capability; no capability covers notice of an ordinary new version. | Model adoption record | Semantic registry curator |
+| 4 | Compatibility re-assessment by each adopter | Model reuse compatibility assessment, Shared asset dependency tracking (Product Team) | Domain modeler (Product Team), Semantic registry curator |
+| 5 | Recording of each adopter's version | Model adoption record | Semantic registry curator |
+
+### Re-homing a shared model whose governing team changes
+
+Keeps every registered model with a governing team when the team that built it hands over, retires or sells its product.
+
+- **Kind:** event
+- **Trigger:** The governing team's product is handed over, retired, sold or spun off, or the team is rebuilt
+- **Outcome:** Each affected registered model has a recorded governing team, or is marked withdrawn and its adopters are warned
+- **Comes from:** Product succession, retirement, sale and spin-off (mgmt-product-portfolio); Product handover and retirement execution (pt-product-evolution or the owning Product Team agent)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Notice of the change in the governing team<br>*Gap:* No step tells the registry when a governing team changes. | Product succession and retirement (Management Team), Product handover (Product Team), Product retirement execution (Product Team) | Portfolio steward (Management Team), Continuity steward (Product Team), Retirement coordinator (Product Team) |
+| 2 | Identification of affected models and adopters | Model adoption record | Semantic registry curator |
+| 3 | Agreement of a new governing team<br>*Gap:* Open question: who governs a model when its building team no longer exists; the decision 'the team that built it governs it' does not cover this. Not for this domain to decide. | – | Semantic registry curator |
+| 4 | Update of the registry or withdrawal | Semantic model registration, Shared model fault notification | Semantic registry curator |
+
+### Aligning the registry with the data catalog
+
+Keeps the shared semantic model registry and Business Support's data catalog consistent in entries and knowledge formats.
+
+- **Kind:** cycle
+- **Trigger:** A review point is reached, or either the registry or the data catalog changes
+- **Outcome:** Registry entries and data catalog entries agree, and differences are resolved or listed
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Comparison of registry and data catalog entries | Registry and data catalog alignment, Data catalog maintenance (Business Support Team) | Semantic registry curator, Data steward (Business Support Team) |
+| 2 | Check of data classification and ownership | Data classification (Business Support Team), Business data ownership assignment (Business Support Team) | Data steward (Business Support Team) |
+| 3 | Resolution of differences<br>*Gap:* Which side changes when they disagree is not decided; the context map has no agreed message for this. | Registry and data catalog alignment | Semantic registry curator, Data steward (Business Support Team), Ontology methodologist |
+
+### Releasing a practitioner research method
+
+Takes an AI-assisted interview or observation method from design through privacy safeguards and piloting to an offered method.
+
+- **Kind:** lifecycle
+- **Trigger:** A need for a new or improved interview or observation method is found
+- **Outcome:** The method and its safeguards are piloted, documented and offered for Product Teams and agents to run
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Design of the interview or observation method | AI-assisted interview method, Practitioner observation method | Practitioner research methodologist, Ontology methodologist |
+| 2 | Definition of safeguards<br>*Gap:* Which US states' privacy and recording-consent rules apply depends on where practitioners are; the states are not listed. Canada would differ if practitioners there are interviewed. | Practitioner research safeguards, Privacy requirements publication (Business Support Team), Data protection impact checks (Business Support Team), Retention schedule management (Business Support Team) | Practitioner research methodologist, Privacy officer (Business Support Team), Records manager (Business Support Team) |
+| 3 | Adaptation for agent-run sessions | Agent-conducted practitioner interviews | Agent methods engineer, Practitioner research methodologist |
+| 4 | Pilot with domain practitioners | Research method piloting | Practitioner research methodologist, Agent methods engineer |
+| 5 | Documentation and offer to Product Teams | Adoption documentation, Ontology method coaching | Practitioner research methodologist, Innovation disseminator |
+| 6 | Use by Product Teams | Practitioner interviews and observation (Product Team), Research privacy safeguards (Product Team), Evidence handoff (Product Team) | Practitioner researcher (Product Team) |
+
+### Updating practitioner research safeguards after an outside change
+
+Brings the research safeguards into line when privacy policy, retention rules or applicable law change.
+
+- **Kind:** event
+- **Trigger:** Business Support changes a privacy or retention rule, or a change in applicable law is reported
+- **Outcome:** The safeguards are revised and Product Teams running practitioner research know what changed
+- **Comes from:** Privacy requirements and retention schedule changes (bss data management and security agent)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Notice of the changed rule | Privacy requirements publication (Business Support Team), Retention schedule management (Business Support Team) | Privacy officer (Business Support Team), Records manager (Business Support Team) |
+| 2 | Assessment of effect on the safeguards | Practitioner research safeguards | Practitioner research methodologist |
+| 3 | Revision of the safeguards and methods | Practitioner research safeguards, AI-assisted interview method, Practitioner observation method, Agent-conducted practitioner interviews | Practitioner research methodologist, Agent methods engineer |
+| 4 | Notice to Product Teams running research<br>*Gap:* No capability covers notifying teams of a safeguard change, and there is no record of which teams use which research method. | Research privacy safeguards (Product Team) | Practitioner research methodologist, Practitioner researcher (Product Team) |
+
+### Releasing specification and contract methods
+
+Produces or revises the templates for stories into capabilities, Gherkin criteria, contracts and DDRs, aligned with the ADR practice and contract tooling.
+
+- **Kind:** lifecycle
+- **Trigger:** A need to add or change a specification, contract or decision-record template is found
+- **Outcome:** Revised templates and guidance are offered, consistent with ADR practice and checkable by contract tooling
+- **Leads to:** API documentation and contract tooling updates (tech-delivery-practices-tooling)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Identification of the template need | Ontology practice assessment, Tooling needs gathering | Specification practice coach |
+| 2 | Drafting of templates and guidance | Story-to-capability decomposition method, Gherkin acceptance criteria method, Capability and cross-domain contract method | Specification practice coach, Ontology methodologist |
+| 3 | Alignment of DDR practice with ADR practice<br>*Gap:* The capability map flags an overlap to settle between ADR and DDR practice here and in Architecture decision practice (ADRs); needs agreement from tech-architecture-standards. | ADR and DDR practice, ADR method and templates | Specification practice coach, Reference architect |
+| 4 | Alignment with contract tooling | Contract compatibility checking, OpenAPI specification generation | API contract steward, Specification practice coach |
+| 5 | Offer and coaching to Product Teams | Ontology method coaching, Contract definition (Product Team) | Specification practice coach, Contract and tool curator (Product Team) |
+
+### Releasing ontology quality and validation tooling
+
+Takes a coverage, freshness or consistency measurement from quality criteria to tooling that Product Teams run in their own pipelines.
+
+- **Kind:** lifecycle
+- **Trigger:** A new quality criterion is set by the methods, or teams ask for a measurement they lack
+- **Outcome:** Validated quality tooling is packaged as pipeline checks that Product Teams can adopt and run on their own ontologies
+- **Leads to:** Pipeline tooling provision (tech-delivery-practices-tooling)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Definition of the quality criteria | Knowledge graph and catalog method, Ontology consistency checking | Ontology methodologist, Ontology quality toolsmith |
+| 2 | Development in the tools sandbox | Sandbox provisioning, Ontology coverage measurement, Ontology freshness measurement | Ontology quality toolsmith, Sandbox steward |
+| 3 | Validation on more than one ontology | Cross-context validation | Innovation generalizer, Ontology quality toolsmith |
+| 4 | Packaging as pipeline checks | Pipeline ontology checks, Ontology check integration | Ontology quality toolsmith, Pipeline tooling engineer |
+| 5 | Adoption and running by Product Teams | Catalog change control (Product Team), Delivery pipeline operation (Product Team), Shared asset dependency tracking (Product Team) | Catalog steward (Product Team), Delivery engineer (Product Team) |
+| 6 | Recording of the recommendation and adopters<br>*Gap:* Whether validation tooling is listed in the one register in Reusable frameworks & components is not stated; needs agreement from tech-architecture-standards. | Recommendation and adoption register, Innovation adoption reporting | Component maintainer, Innovation disseminator |
+
+### Correcting faulty ontology validation tooling
+
+Warns teams that run a validation tool found to give wrong results and gives them a corrected version.
+
+- **Kind:** event
+- **Trigger:** A validation tool is found to miss problems or report false ones
+- **Outcome:** A corrected tool is released and every team running it has been told what was wrong and what to recheck
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Report and confirmation of the fault | Cross-context validation | Ontology quality toolsmith, Innovation generalizer |
+| 2 | Correction in the tools sandbox | Ontology consistency checking, Pipeline ontology checks | Ontology quality toolsmith |
+| 3 | Warning of teams running the tool<br>*Gap:* No validation-tooling fault notification capability exists; adopter-fault-notification covers packaged innovations and may not fit. | Adopter fault notification | Innovation disseminator, Ontology quality toolsmith |
+| 4 | Re-check of affected ontologies by each team | Catalog change control (Product Team), Shared asset dependency tracking (Product Team) | Catalog steward (Product Team) |
+
+### Assessing the ontology practice across products
+
+Reviews how well the methods and tooling are working across product ontologies and turns findings into method changes.
+
+- **Kind:** cycle
+- **Trigger:** A review point in the Technical Team's work plan is reached
+- **Outcome:** An assessment of the practice, with method, tooling or guideline changes put on the team's plan
+- **Leads to:** Ontology method development (this domain); Product-ontology guideline revision (this domain)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Gathering of quality measurements<br>*Gap:* Product Teams run the tooling themselves; how results are shared back is not defined, and sharing would be by consent, not a gate. | Ontology coverage measurement, Ontology freshness measurement, Ontology consistency checking | Ontology quality toolsmith |
+| 2 | Gathering of teams' experience with the methods | Tooling needs gathering, Model decision record (Product Team) | Innovation disseminator, Domain modeler (Product Team) |
+| 3 | Assessment of the practice | Ontology practice assessment | Ontology methodologist, Ontology quality toolsmith |
+| 4 | Planning of method and tooling changes | Team work planning, Research agenda setting | Work coordinator, Technology researcher |
+
+### Learning from a rule found wrong
+
+Turns a Product Team's discovery that an accepted rule was wrong into improvements to the correctness-review and correction methods.
+
+- **Kind:** event
+- **Trigger:** A Product Team's catalog steward finds an accepted rule wrong, and the method did not catch it
+- **Outcome:** The rule-correctness and correction methods are revised so similar errors are caught or traced next time
+- **Comes from:** Catalog error correction (pt-product-ontology)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Review and correction in the product | Rule correctness review (Product Team), Catalog error correction (Product Team), Rule correctness review method, Ontology rule correction method | Catalog steward (Product Team), Ontology quality toolsmith |
+| 2 | Analysis of why the methods missed it<br>*Gap:* No capability names this root-cause step; whether the team shares the case is the Product Team's choice. | Ontology practice assessment | Ontology methodologist, Ontology quality toolsmith, Agent methods engineer |
+| 3 | Revision of the review and correction methods | Rule correctness review method, Ontology rule correction method | Ontology quality toolsmith, Ontology methodologist |
+| 4 | Alignment of agents' rule proposal and pick-up<br>*Gap:* Needs agreement from tech-ai-agent-engineering. | Rule proposal for stewards, Ambiguity detection | Agent methods engineer |
+
+### Describing Knowledge Engineering services
+
+Keeps the methods, registry, coaching and tooling KE offers described in the service catalog and matched to what teams need.
+
+- **Kind:** cycle
+- **Trigger:** Service agreements or the service catalog come up for review, or teams' needs change
+- **Outcome:** KE's offer is described in the service catalog and reflected in the agreed Technical Team services
+- **Leads to:** Shared services management (mgmt-shared-operations)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Gathering of teams' needs | Tooling needs gathering | Innovation disseminator, Ontology methodologist |
+| 2 | Description of the KE offer | Technical service offering | Innovation disseminator, Ontology methodologist, Semantic registry curator |
+| 3 | Publication in the service catalog | Service catalog publication (Business Support Team) | Service catalog owner (Business Support Team) |
+| 4 | Agreement of the service<br>*Gap:* Whether KE services have their own service agreement or sit in a Technical Team-wide agreement is not decided. | Service standards alignment (Management Team) | Shared services agreement owner (Management Team) |
+
+## AI & Agent Engineering
+
+### Releasing a domain agent method
+
+Takes a need for a better way for domain agents to research, find ambiguities or propose rules through to a demonstrated method that Product Teams can apply to their own ontologies, with human stewards still deciding meaning.
+
+- **Kind:** lifecycle
+- **Trigger:** A Product Team, the Knowledge Engineering domain or the Technical Team's own experiments show that domain agents need a new or revised method
+- **Outcome:** A demonstrated domain agent method is published to Product Teams, aligned with the knowledge-engineering lifecycle
+- **Comes from:** Knowledge Engineering: revision of the ontology engineering methods (tech-knowledge-engineering)
+- **Leads to:** Knowledge Engineering: product-ontology guideline drafting, if the method should become a guideline (tech-knowledge-engineering); Agent tooling from methods (this domain: domain-agent-tooling-release)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Gathering of the need for the method | Tooling needs gathering | Innovation disseminator, Agent methods engineer, Domain modeler (Product Team) |
+| 2 | Alignment with the knowledge-engineering lifecycle | Domain modeling and context mapping method, Knowledge graph and catalog method | Ontology methodologist, Agent methods engineer |
+| 3 | Design of the research, ambiguity-detection and rule-proposal steps | Agent-led domain research, Ambiguity detection, Rule proposal for stewards | Agent methods engineer, Ontology methodologist |
+| 4 | Trial of the method in a tools-development sandbox | Practical experimentation, Sandbox provisioning | Agent methods engineer, Sandbox steward, Technology researcher |
+| 5 | Check that stewards, not agents, decide meaning<br>*Gap:* No capability defines how a domain agent method is tested for keeping proposals labelled and leaving decisions to human stewards; the method is checked only through use. | Rule proposal for stewards, Meaning approval (Product Team) | Agent methods engineer, Catalog steward (Product Team) |
+| 6 | Documentation and publication of the method to Product Teams | Adoption documentation, Adoption support | Innovation disseminator, Agent methods engineer |
+| 7 | Application of the method by the Product Team to its own ontology | RAG source curation (Product Team), Strategic domain modeling (Product Team), Meaning approval (Product Team) | Domain modeler (Product Team), Catalog steward (Product Team) |
+
+### Adapting practitioner interviews for agents
+
+Turns the AI-assisted interview and observation methods and their safeguards into a form an agent can use to run structured sessions with domain practitioners, for Product Teams' knowledge acquisition.
+
+- **Kind:** request
+- **Trigger:** A Product Team or Practitioner research methods asks for agents to conduct structured practitioner sessions
+- **Outcome:** An agent-conducted interview and observation method, carrying the practitioner research safeguards, is available to Product Teams
+- **Comes from:** Knowledge Engineering: practitioner research method revision (tech-knowledge-engineering)
+- **Leads to:** Product Team: knowledge acquisition and practitioner research (pt-product-ontology)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Intake of the interview and observation methods and safeguards | AI-assisted interview method, Practitioner observation method, Practitioner research safeguards | Practitioner research methodologist, Agent methods engineer |
+| 2 | Check against privacy and retention rules<br>*Gap:* Where consent and notice to practitioners must be given, and which US state's rules apply to a practitioner, is not recorded; Business Support's Privacy & data protection decides. | Privacy requirements publication (Business Support Team), Retention schedule management (Business Support Team) | Privacy officer (Business Support Team), Records manager (Business Support Team), Practitioner research methodologist |
+| 3 | Adaptation of the method for agent-run sessions | Agent-conducted practitioner interviews | Agent methods engineer, Ontology methodologist |
+| 4 | Pilot with domain practitioners | Research method piloting | Practitioner research methodologist, Agent methods engineer |
+| 5 | Handover to Product Teams' practitioner research | Adoption support, Practitioner interviews and observation (Product Team), Research privacy safeguards (Product Team) | Innovation disseminator, Practitioner researcher (Product Team) |
+
+### Turning agent methods into reusable tooling
+
+Packages a published domain agent method as agent tooling that a Product Team can run itself, without the Technical Team running it in production.
+
+- **Kind:** lifecycle
+- **Trigger:** A published domain agent method is in enough use that teams ask for tooling to run it
+- **Outcome:** Reusable agent tooling implementing the method is released, recorded in the recommendation register and adopted by choice
+- **Leads to:** Architecture & Standards: component intake and recommendation register (tech-architecture-standards)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Selection of the method to implement | Agent tooling from methods, Tooling needs gathering | Agent methods engineer, Innovation disseminator |
+| 2 | Choice of the agent framework and model integration | Agent framework evaluation, Model integration | Agent tooling engineer, Model provider watcher |
+| 3 | Building and testing of the tooling in a sandbox | Agent tooling from methods, Sandbox provisioning, Non-production isolation | Agent tooling engineer, Agent methods engineer, Sandbox steward |
+| 4 | Validation beyond the originating team | Cross-context validation | Innovation generalizer, Agent tooling engineer |
+| 5 | Packaging, documentation and registration of the recommendation | Innovation packaging, Adoption documentation, Recommendation and adoption register | Innovation disseminator, Component maintainer |
+| 6 | Adoption by a Product Team | Adoption support, RAG source curation (Product Team) | Innovation disseminator, Domain modeler (Product Team) |
+
+### Releasing an MCP tool catalog generator
+
+Takes a new or revised portable generator from design to a release Product Teams use to turn their OpenAPI and permissions.yaml into their MCP tool catalog.
+
+- **Kind:** lifecycle
+- **Trigger:** A need for a new generator, a new generator feature or a revision of the input formats
+- **Outcome:** A validated generator version is released, and Product Teams can generate their own MCP tool catalogs with it
+- **Comes from:** Delivery Practices & Tooling: OpenAPI and permissions file tooling (tech-delivery-practices-tooling)
+- **Leads to:** Product Team: contracts and MCP tool catalog upkeep (pt-product-ontology); This domain: mcp-catalog-pipeline-adoption
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Intake of the input contracts | OpenAPI specification generation, Permissions file tooling | API contract steward, MCP generator maintainer |
+| 2 | Building of the generator | MCP tool catalog generation | MCP generator maintainer |
+| 3 | Check of the permission mapping against security policy<br>*Gap:* No capability checks a generated catalog's permission mapping against Business Support's security policy before release; only pipeline documentation and permissions checks exist. | Security policy incorporation, Security policy and standards (Business Support Team) | Standards proposer, MCP generator maintainer, Security risk architect (Business Support Team) |
+| 4 | Testing of the generator in a sandbox | Sandbox provisioning, Cross-context validation | MCP generator maintainer, Sandbox steward, Innovation generalizer |
+| 5 | Release and registration of the generator version<br>*Gap:* Whether generators are released as components in Reusable frameworks & components or by MCP tool generation itself is not decided. | Component maintenance and release, Recommendation and adoption register | Component maintainer, MCP generator maintainer |
+| 6 | Generation of the product's MCP tool catalog | MCP catalog generation (Product Team), Agent tool exposure (Product Team) | Contract and tool curator (Product Team), Product engineer (Product Team) |
+
+### Putting the MCP catalog refresh into a product's pipeline
+
+Packages the generators as a pipeline step so a Product Team's MCP tool catalog is regenerated on every delivery of its product.
+
+- **Kind:** request
+- **Trigger:** A Product Team asks for its MCP tool catalog to be refreshed automatically on delivery
+- **Outcome:** The Product Team's own pipeline regenerates its MCP tool catalog on every delivery
+- **Leads to:** Delivery Practices & Tooling: pipeline tooling provision (tech-delivery-practices-tooling)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Intake of the Product Team's request | Tooling needs gathering | Innovation disseminator, Delivery engineer (Product Team) |
+| 2 | Packaging of the generator as a pipeline step | Tool-catalog refresh in pipelines, MCP catalog refresh | MCP generator maintainer, Pipeline tooling engineer |
+| 3 | Pairing with the documentation and permissions checks | Documentation and permissions checks | Pipeline tooling engineer, API contract steward |
+| 4 | Adoption in the Product Team's pipeline | Delivery pipeline operation (Product Team), MCP catalog generation (Product Team) | Delivery engineer (Product Team), Contract and tool curator (Product Team) |
+
+### Validating a generator written in another language
+
+Checks that a generator written for another programming language produces an MCP tool catalog equivalent to the reference generators, so a team can use it.
+
+- **Kind:** request
+- **Trigger:** A Product Team or the Technical Team offers a generator in another language
+- **Outcome:** The generator is recorded as equivalent and recommended, or the differences are reported to its authors
+- **Comes from:** Product Team: innovation sharing (pt-product-evolution or equivalent)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Intake of the generator and its origin | Product Team innovation intake | Technology researcher, MCP generator maintainer, Innovation liaison (Product Team) |
+| 2 | Comparison of catalogs from the same inputs<br>*Gap:* No agreed reference set of OpenAPI and permissions.yaml inputs to compare generators on is recorded. | Generator validation for other languages | MCP generator maintainer |
+| 3 | Report of differences or recommendation | Generator validation for other languages, Recommendation and adoption register | MCP generator maintainer, Component maintainer |
+| 4 | Licence check of the contributed generator | Vendor and licence assessment, Open-source licence advice (Business Support Team) | Sourcing analyst |
+
+### Taking up a change to the MCP specification
+
+Carries a change published by the MCP specification body through the anti-corruption layer into updated generators that Product Teams can regenerate their catalogs with.
+
+- **Kind:** event
+- **Trigger:** The MCP specification body publishes a new or changed version of the specification
+- **Outcome:** Generators support the changed specification and adopting teams know whether and when to regenerate
+- **Leads to:** If the change must be made by every team by a fixed date: mandatory cross-team change (mgmt-shared-operations, tech-experimentation-innovation)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Detection of the specification change | MCP specification tracking, Technology scouting | MCP generator maintainer, Agent tooling engineer |
+| 2 | Assessment of the effect on generators and catalogs | MCP specification tracking | MCP generator maintainer |
+| 3 | Update and validation of the generators | MCP tool catalog generation, Generator validation for other languages | MCP generator maintainer |
+| 4 | Notice to adopting teams with upgrade help | Component adoption support, Recommendation and adoption register | Component maintainer, MCP generator maintainer |
+| 5 | Regeneration of the product's catalog | MCP catalog generation (Product Team) | Contract and tool curator (Product Team) |
+
+### Correcting a faulty MCP generator
+
+Handles a generator found to produce a wrong tool catalog or permission mapping, from report to corrected release and regenerated catalogs in the adopting teams.
+
+- **Kind:** event
+- **Trigger:** A team or a pipeline check finds that a generator produced a wrong MCP tool catalog or permission mapping
+- **Outcome:** A corrected generator is released, every adopting team is warned and has regenerated its catalog
+- **Leads to:** Business Support: security incident response, if the fault exposed a tool beyond its permissions (bss-data-management-security)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Report and confirmation of the fault | Generator fault notification | MCP generator maintainer, Contract and tool curator (Product Team) |
+| 2 | Referral of a security effect to security operations<br>*Gap:* When a wrong permission mapping counts as a security incident is for Business Support's security policy to say; not recorded. | Security incident response (Business Support Team), Vulnerability tracking (Business Support Team) | Security incident responder (Business Support Team) |
+| 3 | Identification of adopting teams | Recommendation and adoption register | Component maintainer |
+| 4 | Warning to adopting teams | Generator fault notification | MCP generator maintainer |
+| 5 | Release of the corrected generator into the refresh step | MCP tool catalog generation, MCP catalog refresh | MCP generator maintainer, Pipeline tooling engineer |
+| 6 | Regeneration and check of the product's catalog | MCP catalog generation (Product Team), Agent tool exposure (Product Team) | Contract and tool curator (Product Team), Product engineer (Product Team) |
+
+### Recommending an agent framework or automation tool
+
+Takes a candidate agent framework or automation tool from scouting through sandbox trials to a recommendation, or a decision not to recommend, that Product Teams can rely on.
+
+- **Kind:** lifecycle
+- **Trigger:** Scouting, a vendor or a Product Team brings forward a candidate agent framework or automation tool
+- **Outcome:** The framework is recommended and registered with adoption help, or the reasons for not recommending it are published
+- **Leads to:** Management Team: procurement, if the framework needs a shared vendor contract (mgmt-shared-operations)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Scouting and intake of the candidate | Technology scouting, Product Team innovation intake | Technology researcher, Agent tooling engineer |
+| 2 | Vendor and licence assessment | Vendor and licence assessment, Open-source licence advice (Business Support Team), Vendor security requirements (Business Support Team) | Sourcing analyst, Vendor security liaison (Business Support Team) |
+| 3 | Sandbox trial and evaluation | Agent framework evaluation, Practical experimentation | Agent tooling engineer, Agent methods engineer, Sandbox steward |
+| 4 | Build-or-buy judgement | Build-or-buy evaluation | Sourcing analyst, Agent tooling engineer |
+| 5 | Recommendation, licence record and register entry | Recommendation and adoption register, Licence clearance record keeping | Component maintainer, Sourcing analyst |
+| 6 | Demonstration and adoption help | Adoption documentation, Adoption support | Innovation disseminator, Agent tooling engineer |
+
+### Providing a model integration
+
+Builds an integration between agent frameworks and an AI model provider's models through an anti-corruption layer, so Product Teams can embed it rather than couple to the provider's own model.
+
+- **Kind:** lifecycle
+- **Trigger:** A recommended framework or a Product Team needs to use a model from an AI model provider
+- **Outcome:** A model integration behind an anti-corruption layer is available, recorded as a recommendation, and its users are known to the provider watch
+- **Leads to:** Management Team: shared vendor contract with the model provider, if one is needed (mgmt-shared-operations)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Selection of provider and model | Model integration, Vendor and licence assessment | Agent tooling engineer, Sourcing analyst, Model provider watcher |
+| 2 | Security and privacy requirements for sending data to the provider<br>*Gap:* Which data classes may be sent to an AI model provider is not recorded; Business Support's policies decide. | Vendor security requirements (Business Support Team), Data protection impact checks (Business Support Team) | Vendor security liaison (Business Support Team), Privacy officer (Business Support Team) |
+| 3 | Request of sandbox access to the provider<br>*Gap:* Who holds the provider account and its contract (Management Team Procurement for a shared vendor, or each team) is not decided for AI model providers. | Access provisioning (Business Support Team) | Access administrator (Business Support Team), Agent tooling engineer |
+| 4 | Building of the anti-corruption layer and integration | Model integration | Agent tooling engineer |
+| 5 | Release and registration of the integration | Component maintenance and release, Recommendation and adoption register | Component maintainer, Agent tooling engineer |
+| 6 | Recording of dependent teams for the provider watch<br>*Gap:* No capability keeps a record of which products depend on which model; the recommendation register shows adopters of the integration but not models used outside it. | Model provider watch | Model provider watcher |
+
+### Notice of a model change or end of support
+
+Carries an AI model provider's change or end-of-support notice to every Product Team that depends on the model, with migration guidance in time for it to act.
+
+- **Kind:** event
+- **Trigger:** An AI model provider announces a change to a model, its deprecation or its end of support
+- **Outcome:** Every dependent Product Team has been told, with migration guidance, and the integration is updated or a replacement recommended
+- **Leads to:** If every team must move by a fixed date: mandatory cross-team change (mgmt-shared-operations; method from tech-experimentation-innovation); Product Team: its own agent risk reported to Enterprise risk (pt-product-development, mgmt-risk-compliance)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Detection of the provider's notice | Model provider watch | Model provider watcher |
+| 2 | Identification of dependent teams<br>*Gap:* No record of which products use which model exists beyond the register of adopted integrations. | Model provider watch, Recommendation and adoption register | Model provider watcher, Component maintainer |
+| 3 | Assessment of the effect and of replacement models | Model integration, Agent framework evaluation | Agent tooling engineer, Model provider watcher |
+| 4 | Notice to dependent teams with migration guidance | Model provider watch, Technology transfer support | Model provider watcher, Portability method steward |
+| 5 | Update of the integration or recommendation | Model integration, Recommendation and adoption register | Agent tooling engineer, Component maintainer |
+| 6 | Action on the notice in the product | Live product maintenance (Product Team), Production AI agent oversight (Product Team) | Product engineer (Product Team) |
+| 7 | Report of the product's agent risk | Enterprise risk register (Management Team) | Enterprise risk officer (Management Team) |
+
+### Correcting faulty agent tooling
+
+Handles an agent framework, automation tool or model integration found faulty after adoption, from confirmation to a corrected version taken up by the adopting teams.
+
+- **Kind:** event
+- **Trigger:** A Product Team, a test or a provider notice shows that recommended agent tooling is faulty
+- **Outcome:** Adopting teams are warned and have taken up the corrected version, or the recommendation is withdrawn
+- **Leads to:** Business Support: security incident response, where the fault is a vulnerability (bss-data-management-security)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Report and confirmation of the fault | Agent tooling fault notification, Cross-context validation | Agent tooling engineer, Innovation generalizer |
+| 2 | Referral of a security effect | Vulnerability tracking (Business Support Team), Security incident response (Business Support Team) | Security incident responder (Business Support Team) |
+| 3 | Identification of adopting teams | Recommendation and adoption register | Component maintainer |
+| 4 | Warning and supply of the corrected version | Agent tooling fault notification, Component advisory and withdrawal | Agent tooling engineer, Component maintainer, Model provider watcher |
+| 5 | Help to take up the correction | Adoption support | Innovation disseminator |
+| 6 | Application of the correction in the product | Live product maintenance (Product Team) | Product engineer (Product Team) |
+
+### Drafting the requirements for product AI agents
+
+Drafts, and later revises, the requirements for product AI agents' behaviour, autonomy and checks and hands them to Technical standards for the standards path.
+
+- **Kind:** cycle
+- **Trigger:** No approved requirements exist yet, or experience, an agent incident, a model change or a policy change shows the requirements need revising
+- **Outcome:** Drafted or revised AI agent requirements are put forward through Technical standards to the Management Team's Standards subdomain
+- **Leads to:** Architecture & Standards: standards proposal (tech-architecture-standards); Management Team: standards approval (mgmt-shared-operations); This domain: agent-evaluation-tooling-release, agent-control-tooling-release, agent-action-trail-tooling-release
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Collection of evidence from tooling, methods and incidents | Agent framework evaluation, Agent-led domain research, Post-incident review (Product Team) | Agent tooling engineer, Agent methods engineer, Incident coordinator (Product Team) |
+| 2 | Intake of security and privacy policy | Security policy incorporation, Security policy and standards (Business Support Team), Privacy requirements publication (Business Support Team) | Standards proposer, Security risk architect (Business Support Team), Privacy officer (Business Support Team) |
+| 3 | Drafting of the requirements | Agent requirements drafting | Agent tooling engineer, Agent methods engineer, MCP generator maintainer |
+| 4 | Definition of testable checks | Standards check definition | Standards proposer, Agent tooling engineer |
+| 5 | Proposal through Technical standards | AI agent standards proposal | Standards proposer, Agent tooling engineer |
+| 6 | Approval decision | AI agent standards approval (Management Team) | Standards steward (Management Team) |
+| 7 | Publication with help to meet the requirements | Standards publication and guidance, Standards publication and versioning (Management Team) | Standards proposer, Standards steward (Management Team) |
+
+### Providing agent evaluation tooling
+
+Builds tooling a Product Team runs to check that its agent's actions are correct, before release and in use, and helps the team put it into its pipeline and operations.
+
+- **Kind:** lifecycle
+- **Trigger:** Approved or proposed AI agent requirements, or a Product Team's request, call for a way to evaluate an agent's actions
+- **Outcome:** A Product Team runs the evaluation tooling on its own agent in its pipeline and in production
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Intake of the requirements to evaluate against | Agent requirements drafting, Standards check definition | Agent tooling engineer, Standards proposer |
+| 2 | Building of the evaluation on ontology checks | Agent evaluation tooling, Ontology consistency checking | Agent tooling engineer, Agent methods engineer, Ontology quality toolsmith |
+| 3 | Sandbox demonstration | Practical experimentation, Sandbox provisioning | Agent tooling engineer, Sandbox steward |
+| 4 | Packaging as a pipeline step | Pipeline automation, Ontology check integration | Agent tooling engineer, Pipeline tooling engineer |
+| 5 | Running of the evaluation by the Product Team | Automated testing (Product Team), Production AI agent oversight (Product Team) | Product engineer (Product Team), Site reliability engineer (Product Team) |
+
+### Providing agent confirmation and halt controls
+
+Builds reusable controls that let a Product Team set its agent's autonomy level, require human confirmation before an action and halt the agent, and helps the team apply them to its tools.
+
+- **Kind:** lifecycle
+- **Trigger:** AI agent requirements or a Product Team's need call for controls on an agent's autonomy
+- **Outcome:** A Product Team has applied confirmation and halt controls to the tools its agent may call and operates them itself
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Intake of the autonomy requirements | Agent requirements drafting | Agent tooling engineer |
+| 2 | Building of the controls | Agent confirmation and halt controls | Agent tooling engineer, MCP generator maintainer |
+| 3 | Linking of the controls to the MCP tool catalog<br>*Gap:* How a tool's confirmation requirement is declared (in permissions.yaml or elsewhere) is not decided. | MCP tool catalog generation, Agent confirmation and halt controls | MCP generator maintainer |
+| 4 | Sandbox demonstration and release | Sandbox provisioning, Component maintenance and release | Agent tooling engineer, Sandbox steward, Component maintainer |
+| 5 | Application and operation in the product | Agent tool exposure (Product Team), Production AI agent oversight (Product Team) | Product engineer (Product Team), Contract and tool curator (Product Team), Site reliability engineer (Product Team) |
+
+### Providing agent action trail tooling
+
+Builds tooling that records what a product's agent did, with which tool and on which ontology rule, fitted to the monitoring tooling and to the retention and legal-hold rules, for the Product Team to keep and review.
+
+- **Kind:** lifecycle
+- **Trigger:** AI agent requirements or a Product Team's need call for a trail of an agent's actions
+- **Outcome:** A Product Team keeps and reviews a trail of its agent's actions that meets the retention and legal-hold rules
+- **Leads to:** Delivery Practices & Tooling: agent action observability (tech-delivery-practices-tooling)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Intake of the retention and legal-hold rules for agent logs | Retention schedule management (Business Support Team), Legal hold handling (Business Support Team) | Records manager (Business Support Team), Agent tooling engineer |
+| 2 | Building of the trail tooling | Agent action trail tooling | Agent tooling engineer |
+| 3 | Fitting to the monitoring tooling | Agent action observability, Monitoring tooling provision | Observability tooling engineer, Agent tooling engineer |
+| 4 | Sandbox demonstration and release | Sandbox provisioning, Component maintenance and release | Sandbox steward, Component maintainer |
+| 5 | Keeping and review of the trail by the Product Team | Production AI agent oversight (Product Team), Reliability monitoring (Product Team) | Site reliability engineer (Product Team), Product engineer (Product Team) |
+
+### Building customer off-boarding automation
+
+Builds the tools that automate the end of a customer subscription, to the process Business Support develops, for each Product Team to run on its own product.
+
+- **Kind:** lifecycle
+- **Trigger:** Business Support's Contract support publishes the customer off-boarding process
+- **Outcome:** Each Product Team can run tools that automate the off-boarding steps on its own product
+- **Comes from:** Business Support: off-boarding process development (bss-legal-contracts or its owner)
+- **Leads to:** Product Team: customer off-boarding (pt-customer-success or its owner)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Intake of the off-boarding process and data rules | Off-boarding process development (Business Support Team), Subscription-end data handling (Business Support Team) | Contract counsel (Business Support Team), Records manager (Business Support Team), Off-boarding automation engineer |
+| 2 | Mapping of the steps to automate<br>*Gap:* Which steps are automated and which stay with a person (for example a customer's agreement to data return) is not decided. | Customer off-boarding automation tooling | Off-boarding automation engineer, Agent tooling engineer |
+| 3 | Building and sandbox testing of the tools | Customer off-boarding automation tooling, Sandbox provisioning, Non-production isolation | Off-boarding automation engineer, Sandbox steward |
+| 4 | Check against privacy requirements for data return and deletion<br>*Gap:* Which US state privacy laws apply to a customer's data depends on where the customer is; not recorded. | Privacy requirements publication (Business Support Team) | Privacy officer (Business Support Team) |
+| 5 | Release and documentation for Product Teams | Component maintenance and release, Adoption documentation | Component maintainer, Innovation disseminator |
+| 6 | Fitting into the product's off-boarding steps | Customer off-boarding (Product Team), Customer environment closure (Product Team) | Customer success partner (Product Team), Delivery engineer (Product Team) |
+
+### Revising off-boarding automation after a process change
+
+Updates the off-boarding tools when Business Support changes the process or the data rules, or a Product Team reports the tools misbehaving.
+
+- **Kind:** event
+- **Trigger:** Business Support revises the off-boarding process or data rules, or a Product Team reports a fault in the tools
+- **Outcome:** A revised version of the off-boarding tools is released and the Product Teams using them have taken it up
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Intake of the change or fault | Off-boarding process development (Business Support Team), Agent tooling fault notification | Contract counsel (Business Support Team), Off-boarding automation engineer, Customer success partner (Product Team) |
+| 2 | Update and testing of the tools | Customer off-boarding automation tooling | Off-boarding automation engineer |
+| 3 | Identification of teams using the tools | Recommendation and adoption register | Component maintainer |
+| 4 | Notice and release to those teams | Agent tooling fault notification, Component maintenance and release | Off-boarding automation engineer, Component maintainer |
+| 5 | Take-up in the product | Customer off-boarding (Product Team) | Customer success partner (Product Team) |
+
+### Providing automation for a Product Team's pipeline
+
+Answers a Product Team's request for automation or an agent step in the delivery pipeline it operates, with tooling the team then runs itself.
+
+- **Kind:** request
+- **Trigger:** A Product Team asks for automation in its delivery pipeline
+- **Outcome:** The Product Team runs the automation in its own pipeline
+- **Leads to:** Delivery Practices & Tooling: pipeline tooling provision (tech-delivery-practices-tooling)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Intake of the request | Tooling needs gathering | Innovation disseminator, Delivery engineer (Product Team) |
+| 2 | Building of the automation | Pipeline automation | Agent tooling engineer, MCP generator maintainer |
+| 3 | Hosting in pipeline tooling | Pipeline tooling provision, Ontology check integration | Pipeline tooling engineer |
+| 4 | Adoption in the Product Team's pipeline | Delivery pipeline operation (Product Team) | Delivery engineer (Product Team) |
+
+### Learning from a product agent incident
+
+Takes what a Product Team's review of an incident involving its AI agent shows into improved agent tooling, methods or proposed requirements.
+
+- **Kind:** event
+- **Trigger:** A Product Team's post-incident review finds that its AI agent, its tools or its model contributed to an incident
+- **Outcome:** The lessons are reflected in revised agent tooling, methods or a proposal to revise the AI agent requirements, and adopting teams are told
+- **Comes from:** Product Team: incident response and post-incident review (pt-product-development); Business Support: security incident response, when the incident is a security one (bss-data-management-security)
+- **Leads to:** This domain: agent-requirements-proposal; agent-tooling-fault-correction; Management Team: enterprise risk, through the Product Team's own report (mgmt-risk-compliance)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Handling and review of the incident by the Product Team | Incident response (Product Team), Post-incident review (Product Team), Production AI agent oversight (Product Team) | Incident coordinator (Product Team), Site reliability engineer (Product Team) |
+| 2 | Sharing of the findings with the Technical Team<br>*Gap:* No capability carries post-incident findings about agents from a Product Team to the Technical Team; the innovation intake is the nearest route. | Innovation sharing (Product Team), Product Team innovation intake | Innovation liaison (Product Team), Technology researcher |
+| 3 | Analysis against tooling, methods and integrations | Agent evaluation tooling, Agent-led domain research, Model integration | Agent tooling engineer, Agent methods engineer |
+| 4 | Correction of tooling and notice to adopters | Agent tooling fault notification | Agent tooling engineer |
+| 5 | Input to revised AI agent requirements | Agent requirements drafting | Agent tooling engineer, Standards proposer |
+
+### Retiring agent tooling or a generator
+
+Withdraws an agent framework recommendation, a model integration, a generator or other agent tooling that is no longer worth keeping, with adopters warned and helped to move.
+
+- **Kind:** lifecycle
+- **Trigger:** Agent tooling is superseded, its provider ends support or the Technical Team decides it is no longer worth maintaining
+- **Outcome:** The tooling is withdrawn from the register, adopters have moved to a replacement and its sandboxes are retired
+- **Leads to:** If an approved standard names the tooling: standard retirement through Technical standards (tech-architecture-standards, mgmt-shared-operations)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Proposal to retire the tooling<br>*Gap:* How the Technical Team decides to retire a recommendation (by its own consensus or otherwise) is not recorded. | Component advisory and withdrawal, Recommended component watch | Component maintainer, Agent tooling engineer, MCP generator maintainer |
+| 2 | Agreement within the Technical Team | Consensus decision-making | Consensus facilitator |
+| 3 | Identification and warning of adopters | Recommendation and adoption register, Agent tooling fault notification | Component maintainer, Agent tooling engineer |
+| 4 | Migration help to the replacement | Technology transfer support, Adoption support | Portability method steward, Innovation disseminator |
+| 5 | Retirement of sandboxes and records | Sandbox upkeep, Retention schedule management (Business Support Team) | Sandbox steward, Records manager (Business Support Team) |
+
+## Architecture & Standards
+
+### Proposing a new technical standard
+
+Takes a need for an architectural or coding standard from a request or a proven pattern to a proposal decided in Standards and, once approved, published with help to meet it and checks teams can run.
+
+- **Kind:** lifecycle
+- **Trigger:** A team asks for a standard, or a pattern or recurring architecture decision shows one is needed
+- **Outcome:** The proposal is decided in Standards; if approved, teams have the standard, guidance to meet it and testable checks
+- **Comes from:** Reference architecture lifecycle (this domain); Architecture decision recording (this domain)
+- **Leads to:** Standards approval and publication (mgmt Shared Operations / Standards); Pipeline check provision (tech-delivery-practices-tooling)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Intake of the request or candidate pattern<br>*Gap:* No capability for receiving and triaging standards requests from any team; the domain map says any team may ask but not how a request arrives. | Pattern catalog curation, Decision input to standards | Standards proposer, Reference architect |
+| 2 | Drafting of the proposed standard | Standards proposal drafting | Standards proposer, Reference architect |
+| 3 | Incorporation of security and privacy policy | Security policy incorporation, Security policy and standards (Business Support Team), Privacy requirements publication (Business Support Team) | Standards proposer, Security risk architect (Business Support Team), Privacy officer (Business Support Team) |
+| 4 | Consultation with the teams the standard would bind<br>*Gap:* No capability covers consulting Product Teams on a draft before submission; whether consultation is required is not decided. | – | Standards proposer, Product engineer (Product Team) |
+| 5 | Submission and decision in Standards | Technical standards approval (Management Team) | Standards steward (Management Team), Chief technology officer (CTO) (Management Team), Standards proposer |
+| 6 | Publication and versioning of the approved standard<br>*Gap:* Two publication capabilities (Management's publication and versioning, Technical's publication with guidance); the boundary between them is not stated. | Standards publication and versioning (Management Team), Standards publication and guidance | Standards steward (Management Team), Standards proposer |
+| 7 | Definition of testable checks for the standard | Standards check definition, Documentation and permissions checks | Standards proposer, Pipeline tooling engineer, API contract steward |
+| 8 | Help for teams working within the standard | Standards publication and guidance, Architecture and framework selection (Product Team) | Standards proposer, Reference architect, Product engineer (Product Team) |
+
+### Revising an approved technical standard
+
+Keeps an approved standard current when practice, technology, security policy or experience with it changes.
+
+- **Kind:** cycle
+- **Trigger:** A review of approved standards falls due, a team asks for a change, or security policy, a pattern or repeated exceptions show the standard no longer fits
+- **Outcome:** A revision is decided in Standards and, if approved, the new version, its checks and guidance are published
+- **Comes from:** Standards exception advice (this domain), where repeated exceptions point to a revision; Security policy change (bss Data Management & Security)
+- **Leads to:** Standards publication and versioning (mgmt Standards)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Review of the standard against current practice<br>*Gap:* When an approved standard is reviewed is not decided; no review-cycle capability exists. | Pattern catalog curation, Decision input to standards | Standards proposer, Reference architect |
+| 2 | Drafting of the revision | Standards proposal drafting, Security policy incorporation | Standards proposer |
+| 3 | Decision on the revision in Standards | Technical standards approval (Management Team) | Standards steward (Management Team), Standards proposer |
+| 4 | Release of the new version with updated checks<br>*Gap:* How teams are given time to move to a revised standard is not decided. | Standards publication and versioning (Management Team), Standards check definition, Standards publication and guidance | Standards steward (Management Team), Standards proposer, Pipeline tooling engineer |
+
+### Retiring an approved technical standard
+
+Takes a standard that no longer serves from a request to retire it to a decided retirement that teams are told about.
+
+- **Kind:** request
+- **Trigger:** Any team asks for a standard to be retired, or the Technical Team finds it obsolete
+- **Outcome:** Standards decides the retirement; if approved, the standard and its checks stop binding and teams are told
+- **Leads to:** Pipeline tooling update (tech-delivery-practices-tooling)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Receipt of the retirement request<br>*Gap:* No intake capability for retirement requests from other teams. | – | Standards proposer |
+| 2 | Assessment of what depends on the standard | Recommendation and adoption register, Standards check definition | Standards proposer, Component maintainer |
+| 3 | Drafting of the retirement proposal | Standards proposal drafting | Standards proposer, Reference architect |
+| 4 | Decision on the retirement in Standards | Technical standards approval (Management Team), Standards publication and versioning (Management Team) | Standards steward (Management Team) |
+| 5 | Removal of the related checks and guidance | Standards check definition, Standards publication and guidance | Standards proposer, Pipeline tooling engineer |
+
+### Advising on a request for an exception to a standard
+
+Gives the Standards subdomain the technical effect of a team's requested exception so it can decide.
+
+- **Kind:** request
+- **Trigger:** A team asks Standards for an exception to an approved standard for its product
+- **Outcome:** Standards has the Technical Team's advice and decides the exception; the advice is kept for later revision of the standard
+- **Comes from:** Exception handling (mgmt Standards)
+- **Leads to:** Technical standard revision (this domain)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Request for an exception to Standards | Standards exception and non-conformance handling (Management Team) | Product engineer (Product Team), Standards steward (Management Team) |
+| 2 | Technical assessment of the exception's effect | Standards exception advice | Standards proposer, Reference architect |
+| 3 | Decision on the exception in Standards | Standards exception and non-conformance handling (Management Team) | Standards steward (Management Team) |
+| 4 | Feedback of exception patterns into standards review<br>*Gap:* No capability records exceptions granted so their pattern can inform a revision. | Decision input to standards | Standards proposer |
+
+### Proposing requirements for product AI agents
+
+Takes the requirements for product AI agents' behaviour, autonomy and checks through the standards path so each Product Team can own and oversee its agent against them.
+
+- **Kind:** lifecycle
+- **Trigger:** Product AI agents need requirements, or agent tooling, model changes or experience show the current ones need revising
+- **Outcome:** Approved AI agent requirements are published with tooling and checks teams can use
+- **Leads to:** Agent tooling provision (tech-ai-agent-engineering); Agent oversight (pt-product-development)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Drafting of agent behaviour, autonomy and check requirements<br>*Gap:* Two capabilities (Automation & agent tooling's drafting, Technical standards' proposal) cover overlapping work; the hand-off between them is not stated. | Agent requirements drafting, AI agent standards proposal | Agent tooling engineer, Standards proposer, Agent methods engineer |
+| 2 | Incorporation of security and privacy policy | Security policy incorporation, Security policy and standards (Business Support Team) | Standards proposer, Security risk architect (Business Support Team) |
+| 3 | Decision in Standards | AI agent standards approval (Management Team) | Standards steward (Management Team), Chief technology officer (CTO) (Management Team) |
+| 4 | Definition of testable agent checks | Standards check definition, Agent evaluation tooling, Agent confirmation and halt controls | Standards proposer, Agent tooling engineer |
+| 5 | Oversight of the product agent within the requirements | Production AI agent oversight (Product Team) | Site reliability engineer (Product Team), Product engineer (Product Team) |
+
+### Proposing backup and recovery requirements for products
+
+Takes the backup and recovery requirements every product must meet through the standards path, in a form each Product Team can test against.
+
+- **Kind:** lifecycle
+- **Trigger:** Products need backup and recovery requirements, or the corporate continuity plan or an incident shows they need revising
+- **Outcome:** Approved backup and recovery requirements are published with testable checks and practices to meet them
+- **Leads to:** Backup and recovery practice (tech-delivery-practices-tooling)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Drafting of the requirements beside the corporate continuity plan | Backup and recovery requirements proposal, Corporate continuity planning (Management Team) | Standards proposer, Reference architect, Continuity and emergency coordinator (Management Team) |
+| 2 | Decision in Standards | Backup and recovery requirements approval (Management Team) | Standards steward (Management Team) |
+| 3 | Definition of testable checks and supporting practice | Standards check definition, Backup and recovery practice | Standards proposer, Reliability practice engineer |
+| 4 | Meeting of the requirements in each product | Backup and restore operation (Product Team) | Site reliability engineer (Product Team), Delivery engineer (Product Team) |
+
+### Reference architecture from proven pattern to retirement
+
+Turns a pattern proven in use into a demonstrated, observable reference architecture that Product Teams can choose to adopt, and retires it when superseded.
+
+- **Kind:** lifecycle
+- **Trigger:** A pattern is proven in a product, an experiment or a technology transfer
+- **Outcome:** A published, demonstrated reference architecture with its observability pattern is available for adoption, or a superseded one is retired
+- **Comes from:** Packaging & dissemination of innovations (tech-experimentation-innovation); Technology transfer (tech-experimentation-innovation)
+- **Leads to:** Technical standard proposal (this domain); Observability practice (tech-delivery-practices-tooling)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Capture of the proven pattern | Pattern catalog curation, Portability pattern capture | Reference architect, Portability method steward |
+| 2 | Working demonstration of the architecture | Architecture demonstration, Sandbox provisioning | Reference architect, Component maintainer, Sandbox steward |
+| 3 | Design of how to observe the architecture | Observability pattern design, Observability pattern adoption | Reference architect, Observability tooling engineer |
+| 4 | Publication of the reference architecture | Reference architecture publication | Reference architect, Design system steward |
+| 5 | Adoption by choice in a product | Architecture and framework selection (Product Team), Recommendation and adoption register | Product engineer (Product Team), Component maintainer |
+| 6 | Retirement of a superseded architecture<br>*Gap:* No capability covers withdrawing a reference architecture and telling the teams that adopted it. | – | Reference architect |
+
+### Recording an architecture decision
+
+Lets a team record an architecture decision with the ADR method, linked to the business decision it implements, and passes on what matters for standards.
+
+- **Kind:** request
+- **Trigger:** A team makes an architecture decision for its product or tooling
+- **Outcome:** The decision is recorded, traced to its business decision, and passed on as input to standards where it recurs or matters
+- **Leads to:** Technical standard proposal (this domain); Technical risk reporting (this domain)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Supply of the ADR method and templates<br>*Gap:* ADR practice appears in both Architecture decision practice and Specification & contract methods; the capability map marks it as an overlap to settle. | ADR method and templates, ADR and DDR practice | Reference architect, Specification practice coach |
+| 2 | Recording of the decision by the team<br>*Gap:* pt:capability/model-decision-record may concern model (DDR) decisions rather than architecture decisions; no Product Team capability explicitly records ADRs. | Model decision record (Product Team) | Product engineer (Product Team) |
+| 3 | Linking to the business decision implemented | Business decision traceability | Reference architect, Specification practice coach |
+| 4 | Passing of recurring decisions to standards | Decision input to standards | Reference architect, Standards proposer |
+
+### Reporting technical risk found in architecture decisions
+
+Surfaces technical risk visible in recorded architecture decisions to the Management Team's enterprise risk register.
+
+- **Kind:** event
+- **Trigger:** A recorded architecture decision, or a pattern across several, shows a technical risk
+- **Outcome:** The risk is in the enterprise risk register and its treatment is decided by the Management Team
+- **Leads to:** Enterprise risk management (mgmt Risk & Compliance)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Identification of the risk in recorded decisions | Technical risk reporting | Reference architect, Standards proposer |
+| 2 | Report to Enterprise risk<br>*Gap:* Product risk is reported by each Product Team; how a risk the Technical Team sees in a product's decisions is reported without taking over that team's report is not decided. | Technical risk reporting, Enterprise risk register (Management Team) | Reference architect, Enterprise risk officer (Management Team) |
+| 3 | Assessment and treatment of the risk | Risk assessment and treatment (Management Team) | Enterprise risk officer (Management Team) |
+| 4 | Follow-through in standards or architectures | Decision input to standards, Reference architecture publication | Standards proposer, Reference architect |
+
+### Deciding to build or buy a technical component
+
+Takes a need for a shared technical component to a sourced or built component taken into the reusable set.
+
+- **Kind:** request
+- **Trigger:** A team or the Technical Team needs a technical component that several products could embed
+- **Outcome:** The component is sourced or built, its licence basis recorded, and it is available in the reusable set
+- **Leads to:** Shared component lifecycle (this domain); Corporate procurement (mgmt Shared Operations)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Statement of the component need | Purchase requirements definition (Business Support Team) | Sourcing analyst, Product engineer (Product Team), Sourcing advisor (Business Support Team) |
+| 2 | Assessment of vendors, open-source options and licences | Vendor and licence assessment, Sourcing options advice (Business Support Team), Open-source licence advice (Business Support Team), Vendor security requirements (Business Support Team) | Sourcing analyst, Sourcing advisor (Business Support Team), IP recorder (Business Support Team), Vendor security liaison (Business Support Team) |
+| 3 | Build-or-buy recommendation<br>*Gap:* Whether the recommendation is a decision or needs agreement elsewhere when money is spent is not stated; the outside-buying limits are not yet defined. | Build-or-buy evaluation | Sourcing analyst, Component maintainer, Reference architect |
+| 4 | Purchase or contract for a bought component<br>*Gap:* Whether a component bought for shared use is bought by Management Procurement or by a team within its limits is not decided. | Vendor sourcing and selection (Management Team), Contract drafting (Business Support Team) | Corporate buyer (Management Team), Contract counsel (Business Support Team) |
+| 5 | Recording of the licence basis<br>*Gap:* Both teams have a licence-clearance record capability; whether they are one record or two is not stated. | Licence clearance record keeping, Licence clearance recording (Business Support Team) | Sourcing analyst, IP recorder (Business Support Team) |
+| 6 | Intake into the reusable set | Component intake, Recommendation and adoption register | Component maintainer, Sourcing analyst |
+
+### Sourcing and integrating the standard billing service
+
+Takes the one standard billing service from Management's billing requirements to a contracted third-party service and an integration every product embeds.
+
+- **Kind:** lifecycle
+- **Trigger:** Products need a billing service, or the current one must be replaced
+- **Outcome:** One contracted billing provider and a maintained integration that each product embeds, with revenue collected centrally
+- **Leads to:** Revenue collection (mgmt Finance & Investor Relations); Plan and subscription design (pt Finance / Pricing & subscriptions)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Setting of the billing requirements | Billing operations (Management Team), Central revenue collection (Management Team) | Billing operations specialist (Management Team), Financial controller (Management Team) |
+| 2 | Assessment of billing providers<br>*Gap:* Which US states' (and later Canadian provinces') sales-tax handling the provider must support depends on where customers are, which is not yet listed. | Billing service sourcing, Vendor and licence assessment, Vendor security requirements (Business Support Team) | Sourcing analyst, Vendor security liaison (Business Support Team) |
+| 3 | Selection of the provider | Shared vendor selection, Billing service sourcing | Sourcing analyst, Component maintainer |
+| 4 | Contracting with the provider | Shared vendor contract ownership (Management Team), Contract drafting (Business Support Team), Billing provider management (Management Team) | Corporate buyer (Management Team), Contract counsel (Business Support Team), Billing operations specialist (Management Team) |
+| 5 | Build and release of the standard billing integration | Standard billing integration, Component maintenance and release | Component maintainer, Sourcing analyst |
+| 6 | Configuration of the billing service for products<br>*Gap:* Billing service configuration exists in both Management and Product Team graphs; the split is not stated. | Billing service configuration (Management Team), Billing service configuration (Product Team) | Billing operations specialist (Management Team), Pricing steward (Product Team) |
+| 7 | Embedding and running of the integration in each product | Billing integration operation (Product Team), Recommendation and adoption register | Product engineer (Product Team), Delivery engineer (Product Team), Component maintainer |
+
+### Reselecting the vendor for a shared component
+
+Replaces the vendor of a component every product depends on when it fails, ends or no longer fits, without the Technical Team holding the contract or running the change.
+
+- **Kind:** event
+- **Trigger:** A shared component's vendor fails, ends the service, changes terms, or no longer meets requirements
+- **Outcome:** A new vendor is selected and contracted, the integration is ready, and the mandatory change is tracked to its date by Management
+- **Leads to:** Mandatory cross-team change (mgmt Shared Operations); Cross-team migration method (tech-experimentation-innovation)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Recognition that the vendor must be replaced | Recommended component watch, Supplier risk and exit planning (Management Team) | Sourcing analyst, Corporate buyer (Management Team) |
+| 2 | Selection of the replacement vendor | Shared vendor selection, Vendor and licence assessment | Sourcing analyst, Component maintainer |
+| 3 | Contracting with the replacement vendor | Shared vendor contract ownership (Management Team), Contract drafting (Business Support Team) | Corporate buyer (Management Team), Contract counsel (Business Support Team) |
+| 4 | Integration to the new vendor's service | Component maintenance and release, Standard billing integration | Component maintainer |
+| 5 | Declaration and tracking of the mandatory change | Mandatory cross-team change coordination (Management Team), Cross-team migration method, Mandatory change tooling | Shared services agreement owner (Management Team), Portability method steward, Pipeline tooling engineer |
+| 6 | Switch-over in each product | Release deployment (Product Team) | Product engineer (Product Team), Delivery engineer (Product Team) |
+
+### Shared component from intake to retirement
+
+Carries a shared framework or component from intake through releases, adoption and upgrades to its retirement.
+
+- **Kind:** lifecycle
+- **Trigger:** A packaged innovation or a sourced or built component is ready for the reusable set
+- **Outcome:** Teams embed a maintained, versioned component with help, and it is retired with notice when no longer recommended
+- **Comes from:** Packaging & dissemination (tech-experimentation-innovation); Build-or-buy decision (this domain)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Intake into the reusable set | Component intake, Innovation packaging | Component maintainer, Innovation disseminator |
+| 2 | Versioned release | Component maintenance and release | Component maintainer |
+| 3 | Documentation and adoption help | Component adoption support, Adoption support | Component maintainer, Innovation disseminator |
+| 4 | Embedding in a product and recording of the adoption | Shipped component inventory (Product Team), Shared asset dependency tracking (Product Team), Recommendation and adoption register | Product engineer (Product Team), Component maintainer |
+| 5 | Upgrades across adopting products | Component adoption support, Dependency watch tooling | Component maintainer, Product engineer (Product Team) |
+| 6 | Retirement of the component<br>*Gap:* Withdrawal is defined for faulty components; planned retirement of a healthy but superseded component, and its notice to adopters, has no capability. | Component advisory and withdrawal | Component maintainer, Sourcing analyst |
+
+### Advisory for a faulty shared component
+
+Warns every team that adopted a shared component found faulty or vulnerable and gives them a corrected release or a withdrawal.
+
+- **Kind:** event
+- **Trigger:** A shared component is found faulty or a vulnerability in it is reported
+- **Outcome:** Every adopting team has been warned and has a corrected release or withdrawal; each team fixes its own product
+- **Leads to:** Security incident response (bss Data Management & Security)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Confirmation of the fault or vulnerability | Vulnerability tracking (Business Support Team), Component advisory and withdrawal | Component maintainer, Security incident responder (Business Support Team) |
+| 2 | Identification of adopting teams | Recommendation and adoption register, Component inventory tooling | Component maintainer |
+| 3 | Issue of the advisory | Component advisory and withdrawal | Component maintainer, Sourcing analyst |
+| 4 | Corrected release or withdrawal | Component maintenance and release, Component advisory and withdrawal | Component maintainer |
+| 5 | Fix in each adopting product | Release deployment (Product Team) | Product engineer (Product Team), Delivery engineer (Product Team) |
+| 6 | Security incident response where the fault is exploited | Security incident response (Business Support Team) | Security incident responder (Business Support Team), Incident coordinator (Product Team) |
+
+### Reviewing a recommendation after an outside change
+
+Reviews a recommended component when an outside change (licence terms, end of support, vulnerability advisory) affects it, and tells adopters what to do.
+
+- **Kind:** event
+- **Trigger:** A vendor or open-source project changes a licence, ends support, or an advisory affects a recommended component
+- **Outcome:** The recommendation is confirmed, changed or withdrawn, the record shows why, and adopters know what to do
+- **Leads to:** Component fault advisory (this domain); Shared vendor reselection (this domain)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Detection of the outside change | Recommended component watch, Dependency watch tooling | Sourcing analyst, Pipeline tooling engineer |
+| 2 | Advice on changed licence terms | Open-source licence advice (Business Support Team) | IP recorder (Business Support Team) |
+| 3 | Review of the recommendation | Recommended component watch, Build-or-buy evaluation | Sourcing analyst, Component maintainer |
+| 4 | Update of the register and licence record | Recommendation and adoption register, Licence clearance record keeping | Component maintainer, Sourcing analyst |
+| 5 | Notice to adopting teams | Component advisory and withdrawal | Component maintainer |
+
+### Keeping the recommendation and adoption register true
+
+Keeps the one register of what the Technical Team recommended and who adopted it in step with what products actually ship and with the retention rules.
+
+- **Kind:** cycle
+- **Trigger:** A recommendation or adoption is reported, or a reconciliation of the register falls due
+- **Outcome:** The register matches the recommendations and the adoptions teams have confirmed, and follows the retention and legal-hold rules
+- **Comes from:** Innovation adoption reporting (tech-experimentation-innovation)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Receipt of recommendations and adoption reports | Recommendation and adoption register, Innovation adoption reporting | Component maintainer, Innovation disseminator |
+| 2 | Reconciliation with products' shipped-component records<br>*Gap:* When reconciliation happens is not decided. | Shipped component inventory (Product Team), Component inventory tooling | Component maintainer, Product engineer (Product Team) |
+| 3 | Application of retention and legal-hold rules | Retention schedule management (Business Support Team), Recommendation and adoption register | Records manager (Business Support Team), Component maintainer |
+
+### Design system release and adoption
+
+Maintains and releases a reusable design system that Product Teams can adopt while each designs its own product.
+
+- **Kind:** lifecycle
+- **Trigger:** Design patterns proven in products, or a need shared by several products, call for a new or revised design system release
+- **Outcome:** A released design system version is available, and the teams that chose it have adopted it in their own product designs
+- **Leads to:** Product design & UX (pt-product-development)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Collection of proven design patterns | Design system maintenance, Product design system upkeep (Product Team) | Design system steward, Product designer (Product Team) |
+| 2 | Build and release of the design system version | Design system maintenance, Component maintenance and release | Design system steward, Component maintainer |
+| 3 | Adoption in a product's own design | Product design system upkeep (Product Team), User experience design (Product Team), Recommendation and adoption register | Product designer (Product Team), Component maintainer |
+
+### Updating design and accessibility practice
+
+Keeps the design methods and accessibility practice teams can adopt current with new methods and with changes to accessibility law and standards.
+
+- **Kind:** event
+- **Trigger:** An accessibility rule or standard changes, or a better design method is proven
+- **Outcome:** Updated design and accessibility practice is published, and a proposal for a standard is raised if one is needed
+- **Leads to:** Technical standard proposal (this domain)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Identification of the change<br>*Gap:* No capability watches accessibility law; which jurisdiction's rules apply (US federal, the states involved, then Canada) needs Legal advice and the customer states are not yet listed. | Accessibility practice guidance, Design method guidance | Design system steward |
+| 2 | Revision of the practice and design system | Accessibility practice guidance, Design system maintenance | Design system steward, Component maintainer |
+| 3 | Proposal of an accessibility standard where needed | Standards proposal drafting | Standards proposer, Design system steward |
+| 4 | Application in each product's design | Accessibility design (Product Team) | Product designer (Product Team) |
+
+## Delivery Practices & Tooling
+
+### Developing and releasing pipeline tooling
+
+Takes a need for new or improved pipeline tooling from Product Teams to a released, documented version that teams can adopt in their own pipelines.
+
+- **Kind:** lifecycle
+- **Trigger:** Product Teams report a delivery need, or a Technical Team experiment shows a better pipeline practice
+- **Outcome:** A version of the pipeline tooling and its practice is released and offered to Product Teams
+- **Comes from:** Product Team innovation sharing (Product Strategy & Innovation) when a team's own pipeline improvement is offered for reuse
+- **Leads to:** pipeline-tooling-adoption
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Gathering of tooling needs | Tooling needs gathering | Pipeline tooling engineer, Delivery engineer (Product Team) |
+| 2 | Experimentation in the tools-development sandbox | Practical experimentation, Sandbox provisioning, Non-production isolation | Pipeline tooling engineer, Sandbox steward, Technology researcher |
+| 3 | Building of the tooling and its practice | Pipeline tooling provision | Pipeline tooling engineer |
+| 4 | Validation beyond the originating team | Cross-context validation | Innovation generalizer, Pipeline tooling engineer |
+| 5 | Packaging and documentation of the release<br>*Gap:* No versioning or release practice is named for the Technical Team's own pipeline tooling; component-maintenance-and-release covers embedded components, not pipeline tooling. | Innovation packaging, Adoption documentation | Innovation disseminator, Pipeline tooling engineer |
+| 6 | Recording of the recommendation<br>*Gap:* Whether pipeline tooling belongs in the one recommendation register is not stated in the domain map. | Recommendation and adoption register | Component maintainer |
+
+### Adopting pipeline tooling in a Product Team
+
+Helps a Product Team take up the Technical Team's pipeline tooling and practices in the pipelines it operates itself.
+
+- **Kind:** request
+- **Trigger:** A Product Team asks for help adopting pipeline tooling, or chooses to adopt a released version
+- **Outcome:** The Product Team runs the tooling in its own pipeline and the adoption is recorded
+- **Comes from:** pipeline-tooling-development
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Request for adoption help | Technical service offering | Delivery engineer (Product Team), Pipeline tooling engineer |
+| 2 | Demonstration of the tooling on the team's case | Pipeline tooling provision, Adoption support | Pipeline tooling engineer, Innovation disseminator |
+| 3 | Installation and running in the team's pipeline | Delivery pipeline operation (Product Team) | Delivery engineer (Product Team) |
+| 4 | Recording of the adoption<br>*Gap:* Two adoption registers exist as candidates (innovation-adoption-register and recommendation-and-adoption-register); the domain map decided there is one register, in Reusable frameworks & components. | Recommendation and adoption register, Innovation adoption reporting | Component maintainer, Delivery engineer (Product Team) |
+
+### Turning an approved standard into a documentation and permissions check
+
+Converts an approved documentation or permissions standard into a pipeline check that rejects missing or stale documentation and permissions, for teams to run.
+
+- **Kind:** lifecycle
+- **Trigger:** The Management Team's Standards subdomain approves or revises a standard that a pipeline can test
+- **Outcome:** A check that tests the approved standard is available, with help, for every Product Team's pipeline
+- **Comes from:** Approval of a technical standard (Management Team, Standards)
+- **Leads to:** Standards exception handling (Management Team, Standards) when a team cannot yet meet the check
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Definition of what the standard requires in testable form | Standards check definition, Standards publication and versioning (Management Team) | Standards proposer, Standards steward (Management Team) |
+| 2 | Implementation of the check | Documentation and permissions checks | Pipeline tooling engineer, API contract steward |
+| 3 | Trial on real product repositories in a sandbox | Practical experimentation, Sandbox upkeep | Pipeline tooling engineer, Sandbox steward |
+| 4 | Publication of the check with help to meet it<br>*Gap:* Whether a check for an approved standard may be made mandatory in Product Team pipelines, or is offered only, is not decided. | Standards publication and guidance, Adoption documentation | Standards proposer, Pipeline tooling engineer |
+| 5 | Running of the check in team pipelines | Delivery pipeline operation (Product Team) | Delivery engineer (Product Team) |
+
+### Setting up the MCP catalog refresh in a team's pipeline
+
+Puts the pipeline step that regenerates a product's MCP tool catalog on every delivery into a Product Team's pipeline.
+
+- **Kind:** request
+- **Trigger:** A Product Team exposes its product's API to agents, or a new generator version is released
+- **Outcome:** The team's pipeline refreshes its MCP tool catalog on every delivery from current OpenAPI.yaml and permissions.yaml
+- **Comes from:** MCP generator release (AI & Agent Engineering, MCP tool generation)
+- **Leads to:** Product Team agent tool exposure (Contracts & MCP tool catalog)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Check of generator inputs | OpenAPI specification generation, Permissions file tooling | API contract steward, Contract and tool curator (Product Team) |
+| 2 | Packaging of the generator as a pipeline step | Tool-catalog refresh in pipelines, MCP catalog refresh | MCP generator maintainer, Pipeline tooling engineer |
+| 3 | Installation of the step in the team's pipeline | Delivery pipeline operation (Product Team), MCP catalog generation (Product Team) | Delivery engineer (Product Team), Contract and tool curator (Product Team) |
+| 4 | First refresh and review of the resulting catalog | Agent tool exposure (Product Team) | Contract and tool curator (Product Team) |
+
+### Supplying tooling for a mandatory cross-team change
+
+Gives every Product Team the pipeline tooling to make a declared mandatory change in its own product by the fixed date and to show that it is done.
+
+- **Kind:** event
+- **Trigger:** The Management Team's Shared services management declares a change mandatory for every team by a fixed date
+- **Outcome:** Every affected team has the tooling and can show completion; the Management Team can track the change from that evidence
+- **Comes from:** Mandatory cross-team change declaration (Management Team, Shared services management)
+- **Leads to:** Tracking of the mandatory change to its date (Management Team, Shared services management)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Declaration of the mandatory change | Mandatory cross-team change coordination (Management Team) | Shared services agreement owner (Management Team) |
+| 2 | Supply of the change method | Cross-team migration method | Portability method steward |
+| 3 | Building of the change tooling and its completion evidence<br>*Gap:* What counts as evidence that a team is done, and how it reaches Shared services management, is not defined. | Mandatory change tooling | Pipeline tooling engineer |
+| 4 | Planning of the change in each Product Team | Mandatory change planning (Product Team) | Work coordinator (Product Team) |
+| 5 | Making of the change in each product | Delivery pipeline operation (Product Team), Feature implementation (Product Team) | Delivery engineer (Product Team), Product engineer (Product Team) |
+| 6 | Help for teams that are stuck<br>*Gap:* The domain map says the Management Team arranges cover when a team cannot do the work; the Technical Team still runs nothing in production. | Technology transfer support, Adoption support | Pipeline tooling engineer, Portability method steward |
+| 7 | Tracking to the fixed date | Mandatory cross-team change coordination (Management Team) | Shared services agreement owner (Management Team) |
+
+### Revising the API documentation standards
+
+Keeps the Swagger/OpenAPI documentation standards current by proposing revisions through the standards path and updating the tooling to match.
+
+- **Kind:** cycle
+- **Trigger:** Teams report gaps in the documentation standards, the OpenAPI specification changes, or generators need more from the documents
+- **Outcome:** An approved revision of the API documentation standards, with generation and check tooling updated to it
+- **Leads to:** documentation-and-permissions-check-rollout
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Collection of the gaps | Tooling needs gathering, MCP specification tracking | API contract steward, MCP generator maintainer |
+| 2 | Drafting of the revised standard | API documentation standards, Standards proposal drafting | API contract steward, Standards proposer |
+| 3 | Approval in Standards | Technical standards approval (Management Team), Standards publication and versioning (Management Team) | Standards steward (Management Team) |
+| 4 | Update of generation and checks | OpenAPI specification generation, Documentation and permissions checks | API contract steward, Pipeline tooling engineer |
+| 5 | Help for teams to document to the revision | Standards publication and guidance, API documentation (Product Team) | API contract steward, Contract and tool curator (Product Team) |
+
+### Setting up OpenAPI generation for a product
+
+Helps a Product Team generate OpenAPI.yaml and keep permissions.yaml from its API source, so the contract and MCP generation have reliable inputs.
+
+- **Kind:** request
+- **Trigger:** A new product or service starts exposing an API, or a team moves to the shared generation tooling
+- **Outcome:** The product's OpenAPI.yaml and permissions.yaml are generated from source in its own pipeline
+- **Comes from:** New product start-up (Product Team)
+- **Leads to:** mcp-catalog-refresh-setup
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Review of the team's API source and documentation | API documentation standards, API documentation (Product Team) | API contract steward, Product engineer (Product Team) |
+| 2 | Configuration of generation tooling | OpenAPI specification generation, Permissions file tooling | API contract steward |
+| 3 | Running of generation in the team's pipeline | Delivery pipeline operation (Product Team), Permissions catalog maintenance (Product Team) | Delivery engineer (Product Team), Contract and tool curator (Product Team) |
+
+### Providing and evolving contract compatibility checks
+
+Builds and keeps current the checks that detect incompatible changes between versions of an API contract, run in each team's pipeline.
+
+- **Kind:** lifecycle
+- **Trigger:** A team or the contract method asks for detection of breaking API changes, or a missed break is found
+- **Outcome:** Teams run a current compatibility check that reports incompatible contract changes before release
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Intake of the contract rules | Capability and cross-domain contract method | Specification practice coach, API contract steward |
+| 2 | Building or revision of the check<br>*Gap:* How a deliberate breaking change is versioned and announced is not defined. | Contract compatibility checking | API contract steward, Pipeline tooling engineer |
+| 3 | Integration of the check into pipeline tooling | Pipeline tooling provision | Pipeline tooling engineer |
+| 4 | Running of the check by the team | Delivery pipeline operation (Product Team), Contract definition (Product Team) | Delivery engineer (Product Team), Contract and tool curator (Product Team) |
+| 5 | Learning from missed or false findings | Tooling needs gathering | API contract steward |
+
+### Adopting release and roll-back practice
+
+Defines and demonstrates practice and tooling for planning a release, judging its deployment risk and rolling it back, for teams to use on their own releases.
+
+- **Kind:** lifecycle
+- **Trigger:** A failed or risky release in a Product Team, or a Technical Team experiment, shows a need
+- **Outcome:** Product Teams plan, deploy and roll back their own releases with the shared practice and tooling
+- **Comes from:** Post-incident review in a Product Team (SRE)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Definition of the practice | Release and roll-back practice | Pipeline tooling engineer, Reliability practice engineer |
+| 2 | Demonstration in a sandbox | Architecture demonstration, Sandbox provisioning | Pipeline tooling engineer, Sandbox steward |
+| 3 | Linking of release health to monitoring | Monitoring tooling provision | Observability tooling engineer |
+| 4 | Use on the team's own releases | Release planning and rollback (Product Team), Release deployment (Product Team) | Delivery engineer (Product Team) |
+
+### Adopting reliability practice
+
+Gives a Product Team reliability practice, including service-level targets and runbooks, that it applies to the product it operates.
+
+- **Kind:** request
+- **Trigger:** A Product Team prepares a product for production or asks for help with its reliability
+- **Outcome:** The team has service-level targets and runbooks for its product and operates them itself
+- **Leads to:** monitoring-tooling-lifecycle
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Request for reliability help | Technical service offering | Site reliability engineer (Product Team), Reliability practice engineer |
+| 2 | Guidance on targets and runbooks<br>*Gap:* Who sets a product's service-level targets in relation to customer commitments is not stated; each Product Team owns its product. | Reliability practice guidance | Reliability practice engineer |
+| 3 | Setting of the team's targets and procedures | On-call and operating procedures (Product Team), Reliability monitoring (Product Team) | Site reliability engineer (Product Team) |
+
+### Providing monitoring and observability tooling
+
+Turns observability patterns into monitoring tooling that Product Teams install and operate themselves, and keeps it current.
+
+- **Kind:** lifecycle
+- **Trigger:** A reference architecture gains an observability pattern, or teams report a monitoring need
+- **Outcome:** Teams install and operate current monitoring tooling for their own products
+- **Comes from:** Reference architecture publication (Architecture & Standards)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Intake of observability patterns | Observability pattern design, Observability pattern adoption | Reference architect, Observability tooling engineer |
+| 2 | Building of the monitoring tooling | Monitoring tooling provision | Observability tooling engineer |
+| 3 | Installation and operation by the team | Reliability monitoring (Product Team) | Site reliability engineer (Product Team) |
+| 4 | Retirement or replacement of tooling<br>*Gap:* No capability covers retiring delivery or monitoring tooling and moving adopters off it. | – | Observability tooling engineer |
+
+### Improving practice from reliability incidents
+
+Feeds what Product Teams learn from their own reliability incidents back into the shared incident, reliability and pipeline practices.
+
+- **Kind:** event
+- **Trigger:** A Product Team completes a post-incident review that points to a gap in shared practice or tooling
+- **Outcome:** The shared practice or tooling is improved and offered back to every team
+- **Comes from:** Product incident from report to review (Product Team, SRE)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Incident handling in the Product Team | Incident response (Product Team), Post-incident review (Product Team) | Incident coordinator (Product Team), Site reliability engineer (Product Team) |
+| 2 | Hand-off of security aspects | Security incident response (Business Support Team) | Security incident responder (Business Support Team) |
+| 3 | Intake of the lesson<br>*Gap:* No agreed message carries post-incident findings from a Product Team to the Technical Team; sharing is voluntary. | Incident practice guidance, Product Team innovation intake | Reliability practice engineer |
+| 4 | Revision of practice or tooling | Incident practice guidance, Reliability practice guidance, Monitoring tooling provision | Reliability practice engineer, Observability tooling engineer |
+| 5 | Offering of the revision to teams | Adoption documentation, Adoption support | Innovation disseminator |
+
+### Providing backup and recovery practice
+
+Supplies the practice and tooling with which each Product Team backs up, restores and exercises recovery of its product to meet the approved requirements.
+
+- **Kind:** lifecycle
+- **Trigger:** Standards approves or revises the backup and recovery requirements
+- **Outcome:** Every Product Team can back up, restore and exercise recovery of its product to the approved requirements
+- **Comes from:** Approval of backup and recovery requirements (Management Team, Standards)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Proposal and approval of requirements | Backup and recovery requirements proposal, Backup and recovery requirements approval (Management Team) | Standards proposer, Standards steward (Management Team) |
+| 2 | Definition of practice and tooling | Backup and recovery practice | Reliability practice engineer, Pipeline tooling engineer |
+| 3 | Backup and restore operation by the team | Backup and restore operation (Product Team) | Delivery engineer (Product Team) |
+| 4 | Recovery exercises by the team | Recovery exercising (Product Team) | Site reliability engineer (Product Team) |
+
+### Adopting capacity planning practice
+
+Offers practice and tooling for forecasting a product's load, planning its capacity and cost and comparing actual use with the forecast.
+
+- **Kind:** request
+- **Trigger:** A Product Team plans growth, a launch or a cost review
+- **Outcome:** The team forecasts load and capacity cost with shared practice and feeds the forecast to its budget
+- **Leads to:** Product Team operating budget planning
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Guidance on forecasting | Capacity planning practice | Reliability practice engineer, Observability tooling engineer |
+| 2 | Forecasting and capacity planning by the team | Capacity and cost planning (Product Team), Reliability monitoring (Product Team) | Site reliability engineer (Product Team), Delivery engineer (Product Team) |
+| 3 | Use of the forecast in the team budget | Operating budget planning (Product Team) | Team finance steward (Product Team) |
+
+### Providing observability for product AI agents
+
+Gives Product Teams practice and tooling to keep a trail of their AI agent's actions and observe them in production within the approved agent requirements.
+
+- **Kind:** lifecycle
+- **Trigger:** Standards approves AI agent requirements, or a Product Team puts an agent into production
+- **Outcome:** Product Teams keep and review a trail of their agents' actions with shared tooling
+- **Comes from:** Approval of AI agent standards (Management Team, Standards)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Intake of agent requirements and frameworks | AI agent standards proposal, AI agent standards approval (Management Team) | Standards proposer, Standards steward (Management Team) |
+| 2 | Building of the trail and observability tooling<br>*Gap:* The split between agent-action-observability (Reliability & observability) and agent-action-trail-tooling (Automation & agent tooling) is not settled. | Agent action observability, Agent action trail tooling | Observability tooling engineer, Agent tooling engineer |
+| 3 | Allowance for retention and legal holds<br>*Gap:* No Business Support records-retention capability id was confirmed for this stage; Records management & retention sets the rules. | – | Data steward (Business Support Team) |
+| 4 | Operation and oversight by the team | Production AI agent oversight (Product Team), Reliability monitoring (Product Team) | Site reliability engineer (Product Team) |
+
+### Tracking shipped components and their risks
+
+Gives each Product Team pipeline tooling to record the components each release ships and to be told of vulnerabilities, licence changes and end of support.
+
+- **Kind:** lifecycle
+- **Trigger:** A Product Team adopts the tooling, or a new release is built
+- **Outcome:** Each release's component record exists and the team is told when a shipped component needs action
+- **Leads to:** Security incident response (Business Support, Security operations & incident response) when a vulnerability is exploited
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Provision of inventory tooling | Component inventory tooling | Pipeline tooling engineer |
+| 2 | Recording of components per release | Shipped component inventory (Product Team) | Delivery engineer (Product Team) |
+| 3 | Watching for vulnerabilities, licence changes and end of support | Dependency watch tooling, Vulnerability tracking (Business Support Team), Open-source licence advice (Business Support Team) | Pipeline tooling engineer, Security incident responder (Business Support Team) |
+| 4 | Upgrade or patching by the team | Live product maintenance (Product Team) | Product engineer (Product Team) |
+
+### Integrating ontology checks into pipelines
+
+Packages ontology quality checks and agent automation as pipeline steps that Product Teams run on every delivery.
+
+- **Kind:** request
+- **Trigger:** Ontology quality tooling or agent automation releases a check meant to run on delivery
+- **Outcome:** Teams can run the ontology checks and automation as steps in their own pipelines
+- **Comes from:** Ontology quality measurement (Knowledge Engineering)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Intake of the checks and automation | Pipeline ontology checks, Pipeline automation | Ontology quality toolsmith, Agent tooling engineer |
+| 2 | Packaging as pipeline steps | Ontology check integration | Pipeline tooling engineer |
+| 3 | Running by the team | Delivery pipeline operation (Product Team) | Delivery engineer (Product Team), Catalog steward (Product Team) |
+
+### Responding to a fault in delivery tooling
+
+Warns the teams that adopted a pipeline, monitoring or contract tool when it is found faulty and supplies a corrected version.
+
+- **Kind:** event
+- **Trigger:** A fault is found in pipeline, monitoring or contract tooling the Technical Team provides
+- **Outcome:** Adopting teams are warned and have a corrected version
+- **Comes from:** Generator fault notification (AI & Agent Engineering) when the fault sits in the catalog refresh step
+- **Leads to:** Security incident response (Business Support) if the fault has a security effect
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Confirmation of the fault<br>*Gap:* No fault-notification capability exists for delivery tooling, unlike components, generators and agent tooling. | – | Pipeline tooling engineer, Observability tooling engineer, API contract steward |
+| 2 | Identification of adopters | Recommendation and adoption register | Component maintainer |
+| 3 | Warning of adopters | Adopter fault notification | Innovation disseminator, Pipeline tooling engineer |
+| 4 | Release of the corrected tooling | Pipeline tooling provision, Monitoring tooling provision | Pipeline tooling engineer, Observability tooling engineer |
+| 5 | Uptake by teams | Delivery pipeline operation (Product Team) | Delivery engineer (Product Team) |
+
+## Talent Development
+
+### Onboarding and assessing a new hire placed in the Technical Team
+
+Takes a new hire placed in the Technical Team from arrival to a working member with an assessed starting point, a development plan and a mentor.
+
+- **Kind:** lifecycle
+- **Trigger:** The Management Team places a new hire in the Technical Team
+- **Outcome:** The new hire works in the lab environment with an assessed capability profile, a development plan and a matched mentor
+- **Comes from:** Management Team: hiring and placement of new hires (Talent acquisition)
+- **Leads to:** Technical Team Team Management: responsibilities and TMLU journey; Mentoring cycle (this domain)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Placement of the new hire with the team<br>*Gap:* The domain map does not say whether a new hire placed by the Management Team also needs the Technical Team's own selection (Membership & hiring) or arrives by placement alone. | New-hire intake (Management Team), Technical Team placement (Management Team) | People and pay framework steward (Management Team) |
+| 2 | Set-up of workplace equipment and access | Joiner and leaver setup (Management Team), Device provisioning and lifecycle (Management Team), Access provisioning (Business Support Team) | Workplace technology administrator (Management Team), Access administrator (Business Support Team) |
+| 3 | Welcome and introduction to the lab environment | New-hire onboarding, Sandbox provisioning, Onboarding and feedback training and materials (Business Support Team) | Onboarding guide, Sandbox steward, People-practice trainer (Business Support Team) |
+| 4 | Initial capability assessment | Capability assessment, Technical skills framework | Capability assessor, Mentor |
+| 5 | Drafting of the development plan with the new hire | Development planning | Capability assessor, Mentor |
+| 6 | Matching of a mentor | Mentor matching | Talent pathway steward, Mentor |
+| 7 | First responsibilities and TMLU<br>*Gap:* Owned by Team Management; how the development plan and the first TMLU relate is not decided. | Responsibility allocation, TMLU negotiation, TMLU commitment negotiation support (Business Support Team) | TMLU steward, TMLU facilitator (Business Support Team) |
+
+### Bringing graduate hires into the Technical Team
+
+Takes graduates hired from universities and the research community into the Technical Team's onboarding path.
+
+- **Kind:** lifecycle
+- **Trigger:** Graduates from universities or the research community are hired for the Technical Team
+- **Outcome:** Each graduate has entered onboarding with an assessment scheduled and an onboarding guide assigned
+- **Comes from:** Management Team: talent acquisition from universities
+- **Leads to:** Onboarding and assessing a new hire placed in the Technical Team (this domain)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Hiring of the graduates within corporate procedures<br>*Gap:* Whether graduate hiring is driven by the Technical Team's own selection or by Management placement is not stated. | Hiring procedures (Management Team), Hiring within corporate procedures, Preliminary candidate screening (Business Support Team) | People and pay framework steward (Management Team), Membership coordinator, Candidate screener (Business Support Team) |
+| 2 | Placement of the graduates in the Technical Team | Technical Team placement (Management Team), New-hire intake (Management Team) | People and pay framework steward (Management Team) |
+| 3 | Graduate intake into onboarding | Graduate intake, New-hire onboarding | Onboarding guide, Capability assessor |
+| 4 | Feedback to the university or research partner<br>*Gap:* No capability covers telling graduate sources how their graduates fared; whether to do so, and what may be shared without personal data, is undecided. | Research partnership coordination | Technology researcher |
+
+### Taking in a developing employee from elsewhere in Durion
+
+Assesses and plans the development of an existing employee whom the Management Team places in the Technical Team to develop, for example after a team ends their membership without ending their employment.
+
+- **Kind:** event
+- **Trigger:** The Management Team places an existing, developing employee in the Technical Team
+- **Outcome:** The employee has a fresh capability assessment, a development plan and a mentor, and a route back to selection by another team
+- **Comes from:** Product Team: member removal from team; Management Team: Technical Team placement
+- **Leads to:** Mentoring cycle (this domain); Transfer journeys (this domain)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Placement of the developing employee<br>*Gap:* The domain map does not say whether a member removed from a Product Team (pt:capability/member-removal-from-team), or a returning transferred member, comes to the Technical Team. Open question for the Management Team. | Technical Team placement (Management Team) | People and pay framework steward (Management Team) |
+| 2 | Handover of what the previous team knows<br>*Gap:* No capability covers receiving a handover from the employee's previous team; what may pass without breaching the rule against keeping personnel records here is undecided. | – | Talent pathway steward |
+| 3 | Reassessment of capabilities | Capability assessment, Technical skills framework | Capability assessor, Mentor |
+| 4 | Development plan and mentor | Development planning, Mentor matching | Capability assessor, Talent pathway steward, Mentor |
+| 5 | Coaching support where the move follows a difficulty | Individual management coaching (Business Support Team) | Self-management coach (Business Support Team) |
+
+### Growing a member's skills through mentoring and experiments
+
+Carries a member's development plan through mentoring and real experiments until the planned growth is shown.
+
+- **Kind:** cycle
+- **Trigger:** A member has an agreed development plan and a matched mentor
+- **Outcome:** The member has shown the growth set out in the plan, with evidence that can feed a readiness review, or the plan has been revised
+- **Comes from:** Experimentation & Innovation: experiments that members join
+- **Leads to:** Readiness review in the advancement and transfer journeys (this domain)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Choice of experiments that fit the plan | Experiment-based learning, Practical experimentation, Research agenda setting | Mentor, Technology researcher |
+| 2 | Hands-on work on experiments alongside the mentor | Experiment-based learning, Sandbox provisioning | Mentor, Sandbox steward |
+| 3 | Supplementary coaching from Business Support | Individual management coaching (Business Support Team), Team coaching (Business Support Team) | Self-management coach (Business Support Team) |
+| 4 | Check of progress against the plan | Capability assessment, Learning effectiveness review | Capability assessor, Mentor |
+| 5 | Revision of the development plan | Development planning | Capability assessor, Mentor |
+
+### Arranging external training or certification for a member
+
+Fills a skill gap that mentoring and experiments do not cover with a course or certification from a training provider.
+
+- **Kind:** request
+- **Trigger:** A member or mentor finds a skill in the development plan that mentoring and experiments do not cover
+- **Outcome:** The member has completed the training or certification and applies it in experiments
+- **Leads to:** Mentoring cycle (this domain)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Identification of the uncovered skill | Development planning, Learning effectiveness review | Mentor, Capability assessor |
+| 2 | Check of programmes Business Support already offers | External training programme sourcing (Business Support Team) | People-practice trainer (Business Support Team) |
+| 3 | Choice of training provider and course<br>*Gap:* Whether a training purchase needs the Management Team's procurement, and under what limit, is not defined (outside-buying limits are a known gap). | External training and certification, Vendor selection guidance (Business Support Team) | Mentor, Sourcing advisor (Business Support Team) |
+| 4 | Confirmation of budget and payment | Budget tracking, Team purchase payment (Management Team) | Team budget steward, Payables specialist (Management Team) |
+| 5 | Completion and recording of the certification<br>*Gap:* Where a certification is recorded (team record or Management's employee record) is undecided; it is personal data and does not belong in this repository. | External training and certification | Mentor |
+| 6 | Application of the new skill in experiments | Experiment-based learning | Mentor |
+
+### Keeping enough experienced mentors
+
+Watches whether the Technical Team has enough experienced mentors for the people it develops, and gets shortfalls acted on.
+
+- **Kind:** cycle
+- **Trigger:** A review of mentor load, or new placements that raise the number of people in development
+- **Outcome:** Every developing member has a suitable mentor, or a shortfall has been raised to Membership & hiring and acted on
+- **Leads to:** Technical Team Team Management: member hiring journey
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Comparison of mentor capacity with people in development | Mentor capacity monitoring, Mentor matching | Talent pathway steward, Mentor |
+| 2 | Statement of mentor and capability needs | Staffing needs planning | Talent pathway steward, Membership coordinator |
+| 3 | Team decision on how to close the shortfall | Consensus decision-making, Responsibility allocation | Consensus facilitator, TMLU steward |
+| 4 | Hiring of experienced mentors | Member selection, Hiring within corporate procedures, Workforce planning (Management Team) | Membership coordinator, People and pay framework steward (Management Team) |
+| 5 | Report of a persistent shortfall to the Management Team | Advancement and transfer reporting, Escalation to Management | Talent pathway steward, Consensus facilitator |
+
+### Preparing an experienced member to mentor
+
+Takes an experienced member from willingness to mentor to being matched with developing members.
+
+- **Kind:** lifecycle
+- **Trigger:** An experienced member, or a member who has advanced, offers or is asked to mentor
+- **Outcome:** The member mentors with the team's agreed practices and is available for matching
+- **Leads to:** Keeping enough experienced mentors (this domain)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Agreement to take on mentoring | Responsibility allocation, TMLU review | TMLU steward, Mentor |
+| 2 | Preparation in mentoring and feedback practice<br>*Gap:* No Technical Team capability covers preparing mentors; whether to add one is open. | Onboarding and feedback training and materials (Business Support Team), Team coaching (Business Support Team) | People-practice trainer (Business Support Team), Self-management coach (Business Support Team) |
+| 3 | Entry into mentor matching | Mentor matching, Mentor capacity monitoring | Talent pathway steward |
+
+### Keeping the technical skills framework current
+
+Maintains the technical skills and levels that assessments, development plans and advancement criteria are measured against.
+
+- **Kind:** cycle
+- **Trigger:** A change in the Management Team's role frameworks or competencies, or new technical practices from the lab
+- **Outcome:** A current technical skills framework, consistent with the published role frameworks, is in use
+- **Leads to:** Setting the advancement and transfer criteria (this domain)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Intake of role frameworks and competencies | Role and pay frameworks (Management Team), Role competency definition (Management Team) | People and pay framework steward (Management Team) |
+| 2 | Intake of new practices from experiments and standards | Innovation packaging, Standards publication and guidance | Innovation disseminator, Standards proposer |
+| 3 | Revision of skills and levels | Technical skills framework | Capability assessor, Talent pathway steward, Mentor |
+| 4 | Team agreement on the revised framework | Consensus decision-making, Team decision record keeping | Consensus facilitator |
+| 5 | Alignment check with the Management Team<br>*Gap:* Whether the Management Team must agree the framework, or only be informed, is not decided. | Role competency definition (Management Team) | People and pay framework steward (Management Team) |
+
+### Setting and revising the advancement and transfer criteria
+
+Defines, agrees and publishes clear criteria and paths by which a member advances or becomes available for transfer.
+
+- **Kind:** lifecycle
+- **Trigger:** Criteria are needed for the first time, or the skills framework, role frameworks or reporting show they need to change
+- **Outcome:** Published advancement and transfer criteria that members, Product Teams and Business Support can see
+- **Leads to:** Advancement and transfer journeys (this domain)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Drafting of criteria from the skills framework | Advancement criteria definition, Technical skills framework | Talent pathway steward, Capability assessor |
+| 2 | Consultation with selecting teams<br>*Gap:* No capability covers asking Product Teams and Business Support what they look for; consultation is a proposal. | Technical Team member selection (Product Team), Member selection (Business Support Team) | Membership coordinator (Product Team), Business Support membership coordinator (Business Support Team) |
+| 3 | Check against pay and reward frameworks | Role and pay frameworks (Management Team), Advancement outcome intake (Management Team) | People and pay framework steward (Management Team), Reward and retention specialist (Management Team) |
+| 4 | Team agreement on the criteria<br>*Gap:* Whether the criteria need Management Team approval is not decided. | Consensus decision-making, Team decision record keeping | Consensus facilitator |
+| 5 | Publication of the criteria and paths<br>*Gap:* Where the criteria are published (knowledge catalog entry proposed in context-map.md next steps) is not yet decided. | Advancement criteria definition | Talent pathway steward |
+
+### Advancing a member within the Technical Team
+
+Recognises a member who meets the published criteria for a higher level and passes the outcome to the Management Team for pay and reward.
+
+- **Kind:** lifecycle
+- **Trigger:** Mentoring evidence suggests a member meets the criteria for the next level
+- **Outcome:** The member's advancement is recognised, reported to the Management Team and reflected in their responsibilities
+- **Leads to:** Management Team: pay and reward decisions (Talent retention)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Readiness review against the criteria | Readiness review | Capability assessor, Mentor |
+| 2 | Advancement decision<br>*Gap:* Who decides an advancement (the team by consensus, or the Management Team) is not recorded. | Consensus decision-making | Consensus facilitator, Talent pathway steward |
+| 3 | Report of the outcome to the Management Team | Advancement and transfer reporting, Advancement outcome intake (Management Team) | Talent pathway steward, Reward and retention specialist (Management Team) |
+| 4 | Pay and reward decision | Pay and reward decisions (Management Team), Payroll processing (Management Team) | Reward and retention specialist (Management Team), Payroll and benefits administrator (Management Team) |
+| 5 | Update of responsibilities and TMLU | Responsibility allocation, TMLU review | TMLU steward |
+| 6 | New development plan for the next level | Development planning | Capability assessor, Mentor |
+
+### Transferring a member to a Product Team
+
+Takes a member who is ready from the Technical Team into a Product Team that selects them.
+
+- **Kind:** lifecycle
+- **Trigger:** A readiness review finds a member ready to transfer
+- **Outcome:** A Product Team has selected the member, and the member has moved with a handover
+- **Leads to:** Product Team: new member onboarding; Management Team: advancement outcome intake
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Readiness review for transfer | Readiness review | Capability assessor, Mentor |
+| 2 | Making the member available for selection | Transfer candidate availability | Talent pathway steward |
+| 3 | Selection by the Product Team | Technical Team member selection (Product Team) | Membership coordinator (Product Team) |
+| 4 | Handover to the receiving team | Member transfer handover | Talent pathway steward, Mentor |
+| 5 | Adjustment of Technical Team membership and responsibilities | Membership change handling, Responsibility cover planning, TMLU record keeping | Membership coordinator, TMLU steward |
+| 6 | Onboarding into the Product Team | New member onboarding (Product Team), TMLU negotiation (Product Team) | Membership coordinator (Product Team), TMLU steward (Product Team) |
+| 7 | Report of the transfer outcome<br>*Gap:* Whether a transfer changes the member's role and pay, and how the Management Team records the change of team, is not stated. | Advancement and transfer reporting, Advancement outcome intake (Management Team) | Talent pathway steward, Reward and retention specialist (Management Team) |
+
+### Transferring a member to the Business Support Team
+
+Takes a member who is ready from the Technical Team into the Business Support Team when it selects them.
+
+- **Kind:** lifecycle
+- **Trigger:** A readiness review finds a member ready to transfer, with skills suited to Business Support
+- **Outcome:** The Business Support Team has selected the member, and the member has moved with a handover
+- **Leads to:** Business Support Team: new member onboarding; Management Team: advancement outcome intake
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Readiness review for transfer | Readiness review | Capability assessor, Mentor |
+| 2 | Making the member available for selection | Transfer candidate availability | Talent pathway steward |
+| 3 | Selection by the Business Support Team<br>*Gap:* bss:capability/member-selection does not mention members made available by the Technical Team; the Business Support side needs confirming with bss-team-management. | Member selection (Business Support Team) | Business Support membership coordinator (Business Support Team) |
+| 4 | Handover to the receiving team | Member transfer handover | Talent pathway steward, Mentor |
+| 5 | Adjustment of Technical Team membership and responsibilities | Membership change handling, Responsibility cover planning | Membership coordinator, TMLU steward |
+| 6 | Onboarding into the Business Support Team | New member onboarding (Business Support Team), TMLU negotiation (Business Support Team) | Business Support membership coordinator (Business Support Team), Business Support TMLU record keeper (Business Support Team) |
+| 7 | Report of the transfer outcome | Advancement and transfer reporting, Advancement outcome intake (Management Team) | Talent pathway steward, Reward and retention specialist (Management Team) |
+
+### Answering a team's request for Technical Team candidates
+
+Responds when a Product Team or the Business Support Team looks for members by showing which ready members fit, leaving the selection to that team.
+
+- **Kind:** request
+- **Trigger:** A Product Team or the Business Support Team asks which Technical Team members are available for a need it has
+- **Outcome:** The requesting team has the list of ready, matching members and can select, or knows that none is ready
+- **Leads to:** Transfer journeys (this domain); Product Team or Business Support member selection
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Receipt of the team's need | Technical Team member selection (Product Team), Staffing needs identification (Business Support Team) | Membership coordinator (Product Team), Business Support membership coordinator (Business Support Team) |
+| 2 | Matching of ready members against the need | Transfer candidate availability, Technical skills framework | Talent pathway steward, Capability assessor |
+| 3 | Consent of the members concerned<br>*Gap:* No capability covers asking a member whether they want to be put forward; whether a member can decline is undecided. | – | Talent pathway steward |
+| 4 | Sharing of candidates with the requesting team | Transfer candidate availability | Talent pathway steward |
+| 5 | Plans for members who were close but not ready | Development planning | Capability assessor, Mentor |
+
+### Responding to a ready member who stays unselected
+
+Keeps a member who is ready but not selected by any team from becoming stuck, so the Technical Team does not turn into a holding area.
+
+- **Kind:** event
+- **Trigger:** A member found ready has remained unselected for a long time
+- **Outcome:** The member's path has been reviewed and the situation reported, with a renewed plan or a decision by the group that holds it
+- **Leads to:** Management Team: retention risk review
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Detection of the unselected member<br>*Gap:* What counts as a long time is not defined, and should not be set here. | Advancement and transfer reporting, Transfer candidate availability | Talent pathway steward |
+| 2 | Review with the member and mentor | Readiness review, Development planning | Capability assessor, Mentor |
+| 3 | Advancement within the Technical Team as an alternative<br>*Gap:* Whether a valued specialist career inside the Technical Team (operating model, risk table) is an agreed path is undecided. | Readiness review, Advancement criteria definition | Talent pathway steward |
+| 4 | Coaching support for the member | Individual management coaching (Business Support Team) | Self-management coach (Business Support Team) |
+| 5 | Report to the Management Team<br>*Gap:* What the Management Team may then do is not decided; no team can be required to select a member. | Advancement and transfer reporting, Retention risk review (Management Team) | Talent pathway steward, Reward and retention specialist (Management Team) |
+
+### Reporting advancement and transfer outcomes
+
+Shows the Management Team that the Technical Team is neither second-class nor a holding area, through its advancement and transfer outcomes.
+
+- **Kind:** cycle
+- **Trigger:** A reporting point agreed with the Management Team
+- **Outcome:** The Management Team has the aggregate advancement and transfer outcomes and uses them in reward and people-risk work
+- **Leads to:** Management Team: advancement outcome intake and people risk reporting
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Gathering of outcomes<br>*Gap:* When reporting happens is not decided. | Advancement and transfer reporting, Mentor capacity monitoring | Talent pathway steward |
+| 2 | Preparation of the aggregate report<br>*Gap:* The level of aggregation that keeps individual personnel data out of shared records is not defined. | Advancement and transfer reporting | Talent pathway steward |
+| 3 | Intake by the Management Team | Advancement outcome intake (Management Team), Aggregate people-risk reporting (Management Team) | Reward and retention specialist (Management Team), Well-being and safety coordinator (Management Team) |
+| 4 | Feedback into the team's talent practices | Learning effectiveness review, Team process improvement | Talent pathway steward, Capability assessor |
+
+### Reviewing and improving the talent development approach
+
+Checks whether onboarding, assessment, mentoring and training produce the growth they aim for, and improves the approach.
+
+- **Kind:** cycle
+- **Trigger:** Evidence from development plans, reporting or member feedback that the approach needs review
+- **Outcome:** An adjusted onboarding, assessment and mentoring approach, shared with other teams where useful
+- **Leads to:** Business Support: kaizen and gemba walks
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Review of learning effectiveness | Learning effectiveness review | Capability assessor, Mentor, Talent pathway steward |
+| 2 | Collection of member feedback<br>*Gap:* No Technical Team capability covers collecting members' feedback on their development. | Onboarding and feedback training and materials (Business Support Team), Engagement measurement (Management Team) | People-practice trainer (Business Support Team), Reward and retention specialist (Management Team) |
+| 3 | Agreement on changes to the approach | Team process improvement, Consensus decision-making | Consensus facilitator, Work coordinator |
+| 4 | Sharing of improvements with other teams | Cross-team improvement sharing | Improvement walk host (Business Support Team), Work coordinator |
+
+### Closing a member's development path when they leave
+
+Closes the development side when a member in development resigns or leaves Durion, so mentors are freed and lessons are kept.
+
+- **Kind:** event
+- **Trigger:** A member in development resigns or their employment ends
+- **Outcome:** The member's development path is closed, the mentor is released for matching and any lessons feed the talent practice review
+- **Comes from:** Technical Team Team Management: member resignation; Management Team: employment and separation
+- **Leads to:** Reviewing and improving the talent development approach (this domain)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Notice of the departure | Membership change handling, Offboarding (Management Team) | Membership coordinator, Employment and separation officer (Management Team) |
+| 2 | Closure of the development plan and mentor release<br>*Gap:* How long development records are kept follows Business Support's retention rules; the team's handling is not defined. | Development planning, Mentor matching | Mentor, Talent pathway steward |
+| 3 | Learning from the departure | Exit feedback collection (Management Team), Learning effectiveness review | Reward and retention specialist (Management Team), Talent pathway steward |
+
+## Team Management
+
+### Hiring a Technical Team member
+
+Takes the Technical Team from a recognised staffing need to a selected person employed and placed in the team, within corporate personnel and budget procedures.
+
+- **Kind:** lifecycle
+- **Trigger:** The team identifies a need for a new member, for example a skill gap, a mentor shortfall or a cover gap
+- **Outcome:** The selected person is employed by Durion and placed in the Technical Team as a member
+- **Comes from:** Staffing plan review (this domain); Responsibility cover planning (this domain) where a gap needs a new member
+- **Leads to:** New-hire onboarding and capability assessment (tech-talent-development); First TMLU agreement (this domain); Payroll set-up (mgmt-human-resources)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Identification of the staffing need | Staffing needs planning, Mentor capacity monitoring, Responsibility cover planning | Membership coordinator, Talent pathway steward, Work coordinator |
+| 2 | Confirmation of budget for the hire | Hiring within corporate procedures, Operating budget planning, Budget planning advice (Business Support Team) | Team budget steward, Membership coordinator, Pricing and budget advisor (Business Support Team) |
+| 3 | Consensus agreement to open the position | Consensus decision-making | Consensus facilitator |
+| 4 | Sourcing of candidates<br>*Gap:* Whether the Technical Team posts and sources candidates itself or relies on Talent acquisition for the corporate posting is not stated in the domain maps. | Hiring procedures (Management Team), Recruiting partner search (Business Support Team), Recruiting partner engagement support (Business Support Team) | Membership coordinator, Recruiting partner liaison (Business Support Team), People and pay framework steward (Management Team) |
+| 5 | Preliminary screening of candidates | Preliminary candidate screening (Business Support Team), Screening criteria definition (Business Support Team), Screened shortlist handover (Business Support Team) | Candidate screener (Business Support Team), Membership coordinator |
+| 6 | Selection of the new member | Member selection, Consensus decision-making, Conduct and conflict-of-interest application | Membership coordinator, Talent pathway steward, Consensus facilitator |
+| 7 | Offer and employment within corporate procedures<br>*Gap:* Who makes the offer and who signs the employment agreement is not decided in the domain maps; roles are candidates only. | Hiring within corporate procedures, Employment agreements (Management Team), New-hire intake (Management Team) | Membership coordinator, Employment and separation officer (Management Team), People and pay framework steward (Management Team) |
+| 8 | Placement in the team and workplace set-up | Technical Team placement (Management Team), Joiner and leaver setup (Management Team) | Membership coordinator, Workplace technology administrator (Management Team) |
+
+### Taking in a placed graduate or developing employee
+
+Admits a graduate or developing employee whom Talent acquisition places with the Technical Team as a member of the team.
+
+- **Kind:** request
+- **Trigger:** The Management Team's Talent acquisition places a new hire or developing employee with the Technical Team
+- **Outcome:** The placed person is accepted as a Technical Team member with a mentor-ready place in the team's work
+- **Comes from:** Graduate and new-hire hiring (mgmt-human-resources, Talent acquisition)
+- **Leads to:** Graduate intake and onboarding (tech-talent-development); First TMLU agreement (this domain)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Notice of the placement | Technical Team placement (Management Team), New-hire intake (Management Team) | People and pay framework steward (Management Team), Membership coordinator |
+| 2 | Check of mentor capacity and staffing fit<br>*Gap:* Whether the Technical Team selects people Talent acquisition places with it, or accepts every placement, is not decided. The domain map says the team selects its own members; the Management capability 'Technical Team placement' suggests placement by Management. | Staffing needs planning, Mentor capacity monitoring | Membership coordinator, Talent pathway steward |
+| 3 | Admission to membership | Member selection, Consensus decision-making | Membership coordinator, Consensus facilitator |
+| 4 | Allocation of initial responsibilities | Responsibility allocation, Commitment matching | TMLU steward, Work coordinator |
+
+### Agreeing a new member's first TMLU
+
+Gives a new Technical Team member an agreed and recorded Team Member Letter of Understanding.
+
+- **Kind:** lifecycle
+- **Trigger:** A person joins the Technical Team as a member
+- **Outcome:** The member's first TMLU is agreed by the team and held in the team's own TMLU records
+- **Comes from:** Hiring a Technical Team member (this domain); Taking in a placed graduate or developing employee (this domain)
+- **Leads to:** TMLU review cycle (this domain)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Identification of the responsibilities to offer | Responsibility allocation, TMLU needs identification (Business Support Team) | TMLU steward, Work coordinator, TMLU facilitator (Business Support Team) |
+| 2 | Negotiation of the TMLU | TMLU negotiation, TMLU commitment negotiation support (Business Support Team), TMLU procedure guidance (Business Support Team) | TMLU steward, Consensus facilitator, TMLU facilitator (Business Support Team) |
+| 3 | Team agreement of the TMLU | Consensus decision-making | Consensus facilitator |
+| 4 | Recording of the TMLU | TMLU record keeping, TMLU procedure stewardship (Management Team) | TMLU steward |
+| 5 | Matching of the member's commitments to planned work | Commitment matching, Team work planning | Work coordinator, TMLU steward |
+
+### Reviewing and revising TMLUs
+
+Keeps every Technical Team member's TMLU matched to what was agreed and to the responsibilities the member now holds.
+
+- **Kind:** cycle
+- **Trigger:** A scheduled TMLU review falls due, or a member's responsibilities change
+- **Outcome:** Each reviewed TMLU is confirmed or revised, agreed and recorded
+- **Comes from:** First TMLU agreement (this domain)
+- **Leads to:** Resolving a TMLU commitment shortfall (this domain), when a review shows commitments not met
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Preparation of the review<br>*Gap:* The review interval is set by Management's TMLU procedures and is not stated here. | TMLU review, Progress tracking, Quarterly TMLU review facilitation (Business Support Team) | TMLU steward, Work coordinator, TMLU facilitator (Business Support Team) |
+| 2 | Review conversation against agreed commitments | TMLU review, Quarterly TMLU review facilitation (Business Support Team) | TMLU steward, TMLU facilitator (Business Support Team) |
+| 3 | Reallocation of responsibilities where needed | Responsibility allocation, TMLU negotiation | TMLU steward, Work coordinator, Consensus facilitator |
+| 4 | Team agreement and recording of the revised TMLU | Consensus decision-making, TMLU record keeping | Consensus facilitator, TMLU steward |
+| 5 | Update of work plans to the revised commitments | Commitment matching | Work coordinator |
+
+### Resolving a TMLU commitment shortfall
+
+Settles a disagreement or shortfall over a member's TMLU commitments within the team, with mediation if needed and escalation as a last step.
+
+- **Kind:** event
+- **Trigger:** A member or the team finds that TMLU commitments are not being met or are disputed
+- **Outcome:** The commitments are met, the TMLU is revised by agreement, or the matter has been escalated to the Management Team
+- **Comes from:** Reviewing and revising TMLUs (this domain)
+- **Leads to:** Escalation of an unresolved team issue (this domain); Termination decision (mgmt-strategy-governance and mgmt-human-resources), using TMLU originals held by Management, where Management decides on termination
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Raising of the shortfall in the team | TMLU review, Progress tracking | TMLU steward, Work coordinator |
+| 2 | Team attempt to resolve by consensus | Consensus decision-making, Consensus facilitation (Business Support Team) | Consensus facilitator, Consensus facilitator (Business Support Team) |
+| 3 | Mediation on request<br>*Gap:* Mediation content is never recorded in the repository or the team's records. | Mediation suitability screening (Business Support Team), TMLU commitment mediation (Business Support Team) | Mediator (Business Support Team) |
+| 4 | Revision and recording of the TMLU | TMLU negotiation, TMLU record keeping | TMLU steward |
+| 5 | Escalation if unresolved | Escalation to Management, Escalation readiness guidance (Business Support Team) | Consensus facilitator, Consensus facilitator (Business Support Team) |
+
+### Making a team decision by consensus
+
+Takes a question the Technical Team must decide collectively from being raised to a recorded decision.
+
+- **Kind:** request
+- **Trigger:** A member or a domain of the team raises a matter that needs a collective team decision
+- **Outcome:** The decision is made by consensus and recorded where members can find and revisit it, or the matter is escalated
+- **Leads to:** Escalation of an unresolved team issue (this domain) when consensus fails
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Framing of the question | Consensus decision-making | Consensus facilitator |
+| 2 | Declaration of interests | Conduct and conflict-of-interest application, Conflict-of-interest rule setting (Management Team) | Consensus facilitator |
+| 3 | Deliberation and consent<br>*Gap:* The consensus method itself (for example consent-based) is not decided for the Technical Team. | Consensus decision-making, Consensus facilitation (Business Support Team) | Consensus facilitator, Consensus facilitator (Business Support Team) |
+| 4 | Recording of the decision | Team decision record keeping | Consensus facilitator, TMLU steward |
+| 5 | Carrying out of the decision in team plans | Team work planning, Work coordination | Work coordinator |
+
+### Escalation of an unresolved team issue
+
+Takes an issue the Technical Team cannot resolve by consensus to the Management Team and carries out the resolution.
+
+- **Kind:** event
+- **Trigger:** The team cannot reach consensus on an issue after the steps available to it
+- **Outcome:** The Management Team has resolved the issue and the team has recorded and carried out the resolution
+- **Comes from:** Making a team decision by consensus (this domain); Resolving a TMLU commitment shortfall (this domain)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Confirmation that consensus has failed | Consensus decision-making, Escalation readiness guidance (Business Support Team) | Consensus facilitator, Consensus facilitator (Business Support Team) |
+| 2 | Preparation of the escalation | Escalation to Management, Escalation process history (Business Support Team) | Consensus facilitator |
+| 3 | Resolution by the Management Team<br>*Gap:* Which Management role resolves a Technical Team deadlock is not agreed; Management consults Coaching & Mediation on steps already taken before mediating. | Escalated deadlock resolution (Management Team) | Chief executive officer (CEO) (Management Team), Governance rules steward (Management Team) |
+| 4 | Recording and carrying out of the resolution | Team decision record keeping, Team work planning | Consensus facilitator, Work coordinator |
+
+### Handling a declared conflict of interest or conduct concern in a team decision
+
+Applies the code of conduct and the conflict-of-interest rule to a Technical Team decision so the decision stands on a clean basis.
+
+- **Kind:** event
+- **Trigger:** A member declares an interest, or a conduct concern arises, in a matter the team is deciding
+- **Outcome:** The affected member has stood aside where required, the decision is made without them, and any conduct complaint has gone to Employment & separation
+- **Leads to:** Complaint investigation (mgmt-human-resources, Employment & separation)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Declaration or identification of the interest | Conduct and conflict-of-interest application, Conflict-of-interest rule setting (Management Team) | Consensus facilitator |
+| 2 | Standing aside and recording | Conduct and conflict-of-interest application, Team decision record keeping | Consensus facilitator |
+| 3 | Referral of a conduct complaint | Complaint intake (Management Team), Code of conduct stewardship (Management Team) | Employee relations investigator (Management Team) |
+| 4 | Completion of the decision without the conflicted member | Consensus decision-making | Consensus facilitator |
+
+### Referral and response in an emergency
+
+Refers to the Management Team a matter that cannot wait for consensus or crosses teams, and carries out Management's binding decisions in a declared emergency.
+
+- **Kind:** event
+- **Trigger:** A matter arises in the Technical Team that crosses teams or cannot wait for consensus, or the Management Team declares an emergency
+- **Outcome:** The team has carried out Management's binding decisions and returned to normal consensus decision-making with the episode recorded
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Referral of the matter to the Management Team | Emergency referral and response | Consensus facilitator, Work coordinator |
+| 2 | Declaration and coordination of the emergency | Emergency declaration and coordination (Management Team), Emergency communications coordination (Management Team) | Continuity and emergency coordinator (Management Team) |
+| 3 | Carrying out of binding decisions in the team | Emergency referral and response, Work coordination | Work coordinator, Consensus facilitator |
+| 4 | Recording and team review after the emergency | Team decision record keeping, Team process improvement | Consensus facilitator, Work coordinator |
+
+### Handling a member's resignation
+
+Takes a Technical Team member's resignation from receipt in the team to an adjusted team with the employment side passed to Management.
+
+- **Kind:** event
+- **Trigger:** A Technical Team member resigns
+- **Outcome:** The resignation has passed to Employment & separation, the member's responsibilities are reallocated or covered, and the team's membership and TMLU records are updated
+- **Leads to:** Separation and offboarding (mgmt-human-resources); Hiring a Technical Team member (this domain), if a replacement is needed
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Receipt of the resignation in the team | Membership change handling | Membership coordinator |
+| 2 | Passing of the resignation to Employment & separation | Membership change handling, Offboarding (Management Team), Exit feedback collection (Management Team) | Membership coordinator, Employment and separation officer (Management Team) |
+| 3 | Reallocation of the departing member's responsibilities | Responsibility cover planning, Responsibility allocation | TMLU steward, Work coordinator |
+| 4 | Handover of knowledge and tool or sandbox access<br>*Gap:* No Technical Team capability names the knowledge handover itself; Management has 'Member departure handover' for its own team only. | Responsibility cover planning, Joiner and leaver setup (Management Team), Break-glass access custody (Management Team) | TMLU steward, Workplace technology administrator (Management Team) |
+| 5 | Closure of the member's TMLU record | TMLU record keeping, Retention schedule management (Business Support Team) | TMLU steward |
+| 6 | Replanning of work and staffing | Team work planning, Staffing needs planning | Work coordinator, Membership coordinator |
+
+### Adjusting membership after a member is selected by another team
+
+Adjusts the Technical Team's membership, responsibilities and plans once a Product Team or the Business Support Team selects one of its members.
+
+- **Kind:** event
+- **Trigger:** A Product Team or the Business Support Team selects a Technical Team member who was made available for transfer
+- **Outcome:** The member has left the Technical Team's membership with responsibilities reallocated and records updated
+- **Comes from:** Readiness and transfer availability (tech-talent-development); Technical Team member selection (pt-management)
+- **Leads to:** Advancement and transfer reporting (tech-talent-development); Intake into the receiving team (pt-management or bss-team-management)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Notice of the selection<br>*Gap:* No Business Support capability for selecting a Technical Team member was found in its graph; only the Product Team has one. | Transfer candidate availability, Technical Team member selection (Product Team) | Talent pathway steward, Membership coordinator (Product Team), Business Support membership coordinator (Business Support Team) |
+| 2 | Agreement of the move date and handover | Membership change handling, Member transfer handover | Membership coordinator, Mentor |
+| 3 | Reallocation of the member's responsibilities | Responsibility cover planning, Responsibility allocation | TMLU steward, Work coordinator |
+| 4 | Closure of the member's Technical Team TMLU record<br>*Gap:* Whether the TMLU record moves with the member or stays closed in the Technical Team is not decided. | TMLU record keeping | TMLU steward |
+| 5 | Replanning of work, mentor capacity and staffing | Team work planning, Staffing needs planning | Work coordinator, Membership coordinator, Talent pathway steward |
+
+### Covering a member's long absence
+
+Keeps the Technical Team's work going while a member is on long absence and reintegrates the member on return.
+
+- **Kind:** event
+- **Trigger:** A member starts, or is expected to start, a long absence
+- **Outcome:** The absent member's responsibilities are covered for the absence and handed back, with TMLUs updated, on return
+- **Comes from:** Leave administration (mgmt-human-resources, Payroll & benefits)
+- **Leads to:** Hiring a Technical Team member (this domain), when cover needs a new member
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Notice of the absence<br>*Gap:* How notice of a leave reaches the team without passing personal or medical detail is not decided. | Leave administration (Management Team) | Payroll and benefits administrator (Management Team), TMLU steward |
+| 2 | Reallocation of responsibilities and cover planning | Responsibility cover planning, Responsibility allocation | TMLU steward, Work coordinator, Membership coordinator |
+| 3 | Access to critical accounts during the absence | Break-glass access custody (Management Team) | Workplace technology administrator (Management Team) |
+| 4 | Temporary revision of affected TMLUs | TMLU review, TMLU record keeping | TMLU steward |
+| 5 | Replanning of the team's work | Team work planning, Commitment matching | Work coordinator |
+| 6 | Handback of responsibilities on return | Responsibility allocation, TMLU review | TMLU steward, Work coordinator |
+
+### Reviewing single-holder dependencies
+
+Finds responsibilities, knowledge and tool or sandbox access held by only one Technical Team member and arranges a second member able to cover each.
+
+- **Kind:** cycle
+- **Trigger:** A scheduled cover review, or a change in responsibilities or membership
+- **Outcome:** Each single-holder dependency has a named cover arrangement or a recorded gap passed to staffing
+- **Leads to:** Staffing plan review (this domain)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Inventory of single-holder responsibilities and access | Responsibility cover planning | TMLU steward, Work coordinator |
+| 2 | Arrangement of second-member cover | Responsibility cover planning, Responsibility allocation, TMLU review | TMLU steward, Work coordinator |
+| 3 | Lodging of break-glass access for critical accounts | Break-glass access custody (Management Team) | Workplace technology administrator (Management Team), TMLU steward |
+| 4 | Passing of uncoverable gaps to staffing | Staffing needs planning | Membership coordinator |
+
+### Reviewing the team's staffing plan
+
+Works out which skills and how many members the Technical Team needs, including enough experienced mentors, and decides what to hire for.
+
+- **Kind:** cycle
+- **Trigger:** Team planning, a mentor shortfall, a cover gap or a change in the team's work
+- **Outcome:** An agreed staffing plan that feeds hiring and Management's workforce planning
+- **Leads to:** Hiring a Technical Team member (this domain); Workforce planning (mgmt-human-resources)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Gathering of mentor, capability and cover needs | Staffing needs planning, Mentor capacity monitoring, Responsibility cover planning | Membership coordinator, Talent pathway steward, TMLU steward |
+| 2 | Matching of needs to planned work and budget | Team work planning, Operating budget planning | Work coordinator, Team budget steward |
+| 3 | Team agreement of the staffing plan | Consensus decision-making | Consensus facilitator |
+| 4 | Input to corporate workforce planning | Workforce planning (Management Team) | Membership coordinator, People and pay framework steward (Management Team) |
+
+### Planning and tracking the team's work
+
+Plans the Technical Team's own work across experiments, methods and tooling, matches it to members' commitments and tracks it to completion.
+
+- **Kind:** cycle
+- **Trigger:** A planning period starts, or priorities change
+- **Outcome:** An agreed team work plan matched to TMLU commitments, with progress visible to members and dependencies met
+- **Leads to:** Team risk reporting (this domain); Reviewing and revising TMLUs (this domain), when commitments change
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Gathering of priorities from the team's domains | Team work planning, Research agenda setting, Tooling needs gathering | Work coordinator, Technology researcher, Innovation disseminator |
+| 2 | Drafting of the work plan | Team work planning | Work coordinator |
+| 3 | Matching of work to members' commitments | Commitment matching, Responsibility allocation | Work coordinator, TMLU steward |
+| 4 | Team agreement of the plan | Consensus decision-making | Consensus facilitator |
+| 5 | Coordination of dependencies and hand-offs | Work coordination | Work coordinator |
+| 6 | Progress tracking and replanning | Progress tracking, Team work planning | Work coordinator |
+
+### Planning the team's work for a mandatory cross-team change
+
+Plans the method and tooling work the Technical Team supplies for a change every team must make by a fixed date, so it is ready in time.
+
+- **Kind:** request
+- **Trigger:** The Management Team's Shared services management declares a mandatory cross-team change with a fixed date
+- **Outcome:** The Technical Team's method and tooling work for the change is planned, resourced and tracked to the fixed date
+- **Leads to:** Mandatory change method and tooling supply (tech-experimentation-innovation, tech-delivery-practices-tooling); Mandatory change tracking (mgmt Shared services management)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Receipt of the declared change and its date | Mandatory cross-team change coordination (Management Team), Team work planning | Shared services agreement owner (Management Team), Work coordinator |
+| 2 | Scoping of method and tooling work | Cross-team migration method, Mandatory change tooling | Portability method steward, Pipeline tooling engineer, Work coordinator |
+| 3 | Reprioritisation and commitment matching | Team work planning, Commitment matching, Consensus decision-making | Work coordinator, TMLU steward, Consensus facilitator |
+| 4 | Tracking to the fixed date and risk reporting | Progress tracking, Team risk reporting | Work coordinator |
+
+### Reporting the team's own risks
+
+Identifies risks to the Technical Team's own work, commitments and budget and reports them to the Management Team.
+
+- **Kind:** cycle
+- **Trigger:** A risk reporting point falls due, or a new risk to the team's work or budget appears
+- **Outcome:** The team's delivery and financial risks are reported to Enterprise risk and treatments are reflected in the team's plans
+- **Leads to:** Enterprise risk register (mgmt-risk-compliance)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Identification of delivery and budget risks | Team risk reporting, Progress tracking, Budget tracking | Work coordinator, Team budget steward |
+| 2 | Report to Enterprise risk | Team risk reporting, Enterprise risk register (Management Team) | Work coordinator, Enterprise risk officer (Management Team) |
+| 3 | Agreement of treatments | Risk assessment and treatment (Management Team), Consensus decision-making | Enterprise risk officer (Management Team), Consensus facilitator |
+| 4 | Reflection of treatments in team plans | Team work planning | Work coordinator |
+
+### Setting the team's operating budget
+
+Prepares and agrees the Technical Team's operating budget for a budget period.
+
+- **Kind:** cycle
+- **Trigger:** A budget period approaches
+- **Outcome:** An agreed Technical Team operating budget matched to its work and staffing plans
+- **Leads to:** Tracking spend against the budget (this domain)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Gathering of cost needs from work and staffing plans | Operating budget planning, Team work planning, Staffing needs planning | Team budget steward, Work coordinator, Membership coordinator |
+| 2 | Budget advice | Budget planning advice (Business Support Team), Budget and limit guidance (Business Support Team) | Pricing and budget advisor (Business Support Team) |
+| 3 | Drafting of the budget<br>*Gap:* How the Technical Team's budget is funded and whether Management approves it is not stated in the domain maps; the Technical Team earns no product revenue of its own. | Operating budget planning | Team budget steward |
+| 4 | Team agreement of the budget | Consensus decision-making | Consensus facilitator |
+
+### Tracking spend against the budget
+
+Follows the Technical Team's spending against its operating budget and adjusts plans when needed.
+
+- **Kind:** cycle
+- **Trigger:** Spend reports arrive from Payables, or a spending need arises
+- **Outcome:** Spend is known against the budget and plans are adjusted by agreement where they diverge
+- **Comes from:** Team spend reporting (mgmt-finance-investor-relations, Payables)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Receipt of spend reports | Team spend reporting (Management Team), Budget tracking | Payables specialist (Management Team), Team budget steward |
+| 2 | Comparison of spend with the budget | Budget tracking | Team budget steward, Work coordinator |
+| 3 | Agreement of adjustments | Consensus decision-making, Team work planning, Budget planning advice (Business Support Team) | Consensus facilitator, Work coordinator, Pricing and budget advisor (Business Support Team) |
+| 4 | Reporting of budget risk | Team risk reporting | Team budget steward, Work coordinator |
+
+### Allocating the team's profit share
+
+Allocates the Technical Team's agreed percentage of total company profits among its members and passes it for payout.
+
+- **Kind:** cycle
+- **Trigger:** The company's profit participation for a period is calculated
+- **Outcome:** The team's share is allocated among its members by consensus and paid out through payroll
+- **Comes from:** Profit participation calculation (bss-financial-advisory)
+- **Leads to:** Bonus payout (mgmt-human-resources, Payroll & benefits)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Receipt of the team's calculated share | Profit participation rule-setting (Management Team), Profit participation calculation (Business Support Team) | Profit participation calculator (Business Support Team), Team budget steward |
+| 2 | Preparation of the allocation proposal<br>*Gap:* The basis for allocating among members is not decided. | Profit-share allocation | Team budget steward |
+| 3 | Team agreement of the allocation | Consensus decision-making, Conduct and conflict-of-interest application | Consensus facilitator |
+| 4 | Payout through payroll | Bonus payout (Management Team), Payroll processing (Management Team) | Payroll and benefits administrator (Management Team) |
+
+### Improving the team's own processes
+
+Measures and improves how the Technical Team works and shares improvements with other teams through kaizen and gemba walks.
+
+- **Kind:** cycle
+- **Trigger:** A review point, a recurring problem, or a lesson from another team's walk
+- **Outcome:** An agreed change to how the team works is in place and shared with the other teams
+- **Leads to:** Kaizen and gemba walks (bss-coaching-mediation)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Measurement of how the team works<br>*Gap:* No measures for the team's own processes are defined. | Team process improvement, Progress tracking | Work coordinator |
+| 2 | Agreement of the change | Consensus decision-making, Team process improvement | Consensus facilitator, Work coordinator |
+| 3 | Putting the change into practice | Team work planning, Team decision record keeping | Work coordinator, Consensus facilitator |
+| 4 | Sharing through kaizen and gemba walks | Cross-team improvement sharing, Kaizen and gemba walk organization (Business Support Team) | Work coordinator, Improvement walk host (Business Support Team) |
+
+### Retaining and holding the team's own records
+
+Carries out the retention schedule and any legal hold on the decision and TMLU records the Technical Team keeps itself.
+
+- **Kind:** event
+- **Trigger:** A record reaches the end of its retention period, or a legal hold is issued
+- **Outcome:** The team's decision and TMLU records are kept, held or disposed of as Records management & retention requires
+- **Comes from:** Legal hold handling (bss-data-management-security, Records management & retention)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Receipt of the retention rule or hold | Retention schedule management (Business Support Team), Legal hold handling (Business Support Team) | Records manager (Business Support Team), TMLU steward |
+| 2 | Identification of affected team records | Team decision record keeping, TMLU record keeping | TMLU steward, Consensus facilitator |
+| 3 | Application of the hold or disposal | Team decision record keeping, TMLU record keeping | TMLU steward, Consensus facilitator |
+| 4 | Confirmation back to Records management<br>*Gap:* No capability names the confirmation that a holder has carried out a hold or disposal. | Legal hold handling (Business Support Team) | TMLU steward, Records manager (Business Support Team) |
+
 ## Capabilities in no journey
 
-156 of this team's 156 capabilities are used by no journey of any team:
-
-- **Technology scouting** (Technology research & experiments)
-- **Practical experimentation** (Technology research & experiments)
-- **Product Team innovation intake** (Technology research & experiments)
-- **Research partnership coordination** (Technology research & experiments)
-- **Research agenda setting** (Technology research & experiments)
-- **Innovation generalization** (Generalization & validation)
-- **Cross-context validation** (Generalization & validation)
-- **Reuse readiness assessment** (Generalization & validation)
-- **Innovation packaging** (Packaging & dissemination)
-- **Adoption documentation** (Packaging & dissemination)
-- **Adoption support** (Packaging & dissemination)
-- **Technical service offering** (Packaging & dissemination)
-- **Innovation adoption reporting** (Packaging & dissemination)
-- **Adopter fault notification** (Packaging & dissemination)
-- **Tooling needs gathering** (Packaging & dissemination)
-- **Migration method development** (Technology portability & migration methods)
-- **Technology transfer experiments** (Technology portability & migration methods)
-- **Technology transfer support** (Technology portability & migration methods)
-- **Portability pattern capture** (Technology portability & migration methods)
-- **Cross-team migration method** (Technology portability & migration methods)
-- **Sandbox provisioning** (Tools-development sandboxes)
-- **Sandbox upkeep** (Tools-development sandboxes)
-- **Non-production isolation** (Tools-development sandboxes)
-- **Domain modeling and context mapping method** (Ontology engineering methods)
-- **Knowledge graph and catalog method** (Ontology engineering methods)
-- **Ontology method coaching** (Ontology engineering methods)
-- **Product-ontology guideline drafting** (Ontology engineering methods)
-- **Ontology practice assessment** (Ontology engineering methods)
-- **Ontology rule correction method** (Ontology engineering methods)
-- **Semantic model registration** (Shared semantic model registry)
-- **Model reuse compatibility assessment** (Shared semantic model registry)
-- **Shared model adoption support** (Shared semantic model registry)
-- **Registry and data catalog alignment** (Shared semantic model registry)
-- **Model adoption record** (Shared semantic model registry)
-- **Shared model fault notification** (Shared semantic model registry)
-- **AI-assisted interview method** (Practitioner research methods)
-- **Practitioner observation method** (Practitioner research methods)
-- **Practitioner research safeguards** (Practitioner research methods)
-- **Research method piloting** (Practitioner research methods)
-- **Story-to-capability decomposition method** (Specification & contract methods)
-- **Gherkin acceptance criteria method** (Specification & contract methods)
-- **Capability and cross-domain contract method** (Specification & contract methods)
-- **ADR and DDR practice** (Specification & contract methods)
-- **Ontology coverage measurement** (Ontology quality & validation tooling)
-- **Ontology freshness measurement** (Ontology quality & validation tooling)
-- **Ontology consistency checking** (Ontology quality & validation tooling)
-- **Pipeline ontology checks** (Ontology quality & validation tooling)
-- **Rule correctness review method** (Ontology quality & validation tooling)
-- **Agent-led domain research** (Domain agent methods)
-- **Ambiguity detection** (Domain agent methods)
-- **Rule proposal for stewards** (Domain agent methods)
-- **Agent-conducted practitioner interviews** (Domain agent methods)
-- **MCP tool catalog generation** (MCP tool generation)
-- **Generator validation for other languages** (MCP tool generation)
-- **Tool-catalog refresh in pipelines** (MCP tool generation)
-- **MCP specification tracking** (MCP tool generation)
-- **Generator fault notification** (MCP tool generation)
-- **Agent framework evaluation** (Automation & agent tooling)
-- **Model integration** (Automation & agent tooling)
-- **Agent tooling from methods** (Automation & agent tooling)
-- **Pipeline automation** (Automation & agent tooling)
-- **Agent requirements drafting** (Automation & agent tooling)
-- **Agent evaluation tooling** (Automation & agent tooling)
-- **Agent confirmation and halt controls** (Automation & agent tooling)
-- **Agent action trail tooling** (Automation & agent tooling)
-- **Agent tooling fault notification** (Automation & agent tooling)
-- **Customer off-boarding automation tooling** (Automation & agent tooling)
-- **Model provider watch** (Automation & agent tooling)
-- **Reference architecture publication** (Reference architectures & patterns)
-- **Pattern catalog curation** (Reference architectures & patterns)
-- **Observability pattern design** (Reference architectures & patterns)
-- **Architecture demonstration** (Reference architectures & patterns)
-- **ADR method and templates** (Architecture decision practice (ADRs))
-- **Business decision traceability** (Architecture decision practice (ADRs))
-- **Technical risk reporting** (Architecture decision practice (ADRs))
-- **Decision input to standards** (Architecture decision practice (ADRs))
-- **Standards proposal drafting** (Technical standards)
-- **Security policy incorporation** (Technical standards)
-- **Standards check definition** (Technical standards)
-- **Standards publication and guidance** (Technical standards)
-- **AI agent standards proposal** (Technical standards)
-- **Backup and recovery requirements proposal** (Technical standards)
-- **Standards exception advice** (Technical standards)
-- **Component maintenance and release** (Reusable frameworks & components)
-- **Standard billing integration** (Reusable frameworks & components)
-- **Component intake** (Reusable frameworks & components)
-- **Component adoption support** (Reusable frameworks & components)
-- **Recommendation and adoption register** (Reusable frameworks & components)
-- **Component advisory and withdrawal** (Reusable frameworks & components)
-- **Build-or-buy evaluation** (Component sourcing (build or buy))
-- **Billing service sourcing** (Component sourcing (build or buy))
-- **Vendor and licence assessment** (Component sourcing (build or buy))
-- **Shared vendor selection** (Component sourcing (build or buy))
-- **Recommended component watch** (Component sourcing (build or buy))
-- **Licence clearance record keeping** (Component sourcing (build or buy))
-- **Design system maintenance** (Design systems & UX practices)
-- **Design method guidance** (Design systems & UX practices)
-- **Accessibility practice guidance** (Design systems & UX practices)
-- **Pipeline tooling provision** (CI/CD practices & pipeline tooling)
-- **Documentation and permissions checks** (CI/CD practices & pipeline tooling)
-- **MCP catalog refresh** (CI/CD practices & pipeline tooling)
-- **Ontology check integration** (CI/CD practices & pipeline tooling)
-- **Component inventory tooling** (CI/CD practices & pipeline tooling)
-- **Dependency watch tooling** (CI/CD practices & pipeline tooling)
-- **Release and roll-back practice** (CI/CD practices & pipeline tooling)
-- **Mandatory change tooling** (CI/CD practices & pipeline tooling)
-- **Reliability practice guidance** (Reliability & observability practices)
-- **Monitoring tooling provision** (Reliability & observability practices)
-- **Observability pattern adoption** (Reliability & observability practices)
-- **Incident practice guidance** (Reliability & observability practices)
-- **Backup and recovery practice** (Reliability & observability practices)
-- **Capacity planning practice** (Reliability & observability practices)
-- **Agent action observability** (Reliability & observability practices)
-- **API documentation standards** (API documentation & contract tooling)
-- **OpenAPI specification generation** (API documentation & contract tooling)
-- **Contract compatibility checking** (API documentation & contract tooling)
-- **Permissions file tooling** (API documentation & contract tooling)
-- **New-hire onboarding** (Onboarding & capability assessment)
-- **Capability assessment** (Onboarding & capability assessment)
-- **Development planning** (Onboarding & capability assessment)
-- **Graduate intake** (Onboarding & capability assessment)
-- **Technical skills framework** (Onboarding & capability assessment)
-- **Mentor matching** (Mentoring & skill growth)
-- **Experiment-based learning** (Mentoring & skill growth)
-- **External training and certification** (Mentoring & skill growth)
-- **Mentor capacity monitoring** (Mentoring & skill growth)
-- **Learning effectiveness review** (Mentoring & skill growth)
-- **Advancement criteria definition** (Advancement & transfer pathways)
-- **Readiness review** (Advancement & transfer pathways)
-- **Transfer candidate availability** (Advancement & transfer pathways)
-- **Advancement and transfer reporting** (Advancement & transfer pathways)
-- **Member transfer handover** (Advancement & transfer pathways)
-- **Consensus decision-making** (Consensus decisions & escalation)
-- **Escalation to Management** (Consensus decisions & escalation)
-- **Team decision record keeping** (Consensus decisions & escalation)
-- **Emergency referral and response** (Consensus decisions & escalation)
-- **Conduct and conflict-of-interest application** (Consensus decisions & escalation)
-- **Member selection** (Membership & hiring)
-- **Hiring within corporate procedures** (Membership & hiring)
-- **Staffing needs planning** (Membership & hiring)
-- **Membership change handling** (Membership & hiring)
-- **Responsibility allocation** (Responsibilities & TMLUs)
-- **TMLU negotiation** (Responsibilities & TMLUs)
-- **TMLU record keeping** (Responsibilities & TMLUs)
-- **TMLU review** (Responsibilities & TMLUs)
-- **Responsibility cover planning** (Responsibilities & TMLUs)
-- **Team work planning** (Project management)
-- **Commitment matching** (Project management)
-- **Progress tracking** (Project management)
-- **Work coordination** (Project management)
-- **Team risk reporting** (Project management)
-- **Team process improvement** (Project management)
-- **Cross-team improvement sharing** (Project management)
-- **Operating budget planning** (Team budget & profit-share allocation)
-- **Budget tracking** (Team budget & profit-share allocation)
-- **Profit-share allocation** (Team budget & profit-share allocation)
+Every one of this team's 156 capabilities is used by at least one journey.
