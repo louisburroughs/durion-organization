@@ -30,6 +30,7 @@ For most domains, the domain agent is the foremost expert. A human steward still
 
 - **One question at a time.** Each question names the item it is about, offers a few options and recommends one, so the steward can answer it on its own.
 - **Ask about placement, not policy.** While modelling, ask where something sits, which domain holds it and which capabilities it touches. Leave policy detail (thresholds, procedures, special cases) for the catalog's policies. If a question turns out to be policy-level, drop it and note it as "not asked, policy-level detail".
+- **Ask only what changes the model.** *Proposed.* Put a conflict or an open point to the steward only when its answer would change a journey's stages, a capability's owner or a specification's outcome. Park the rest as open questions in the owning domain map, with the entries they touch, until a later step needs them ([guide 8, step 16](08-how-to-build.md#step-16-classify-rules-record-decisions-and-model-states)). Agents say which kind each conflict is when they report it.
 - **Record each answer as it comes** ([guide 3](03-knowledge-authority.md#decisions-while-modelling-proposed)).
 
 Documents go through several rounds of review, so a first version doesn't need to be perfect. Approve what is good enough and improve it in the next round ([guide 8, step 9](08-how-to-build.md#step-9-scope-the-domain-agents)).
@@ -50,7 +51,7 @@ The same topic often has several owners. For money, Management books it, Busines
 
 - Keep a **topic registry** (here: [`.claude/topics.yaml`](../../.claude/topics.yaml)) that lists, for each shared topic, the agents involved and the side each one holds, restated from the domain maps.
 - Before answering on a shared topic, an agent reads the other agents' scope and the links between them. It stays on its own side and points to the other agent's file rather than restating its rules.
-- When answers would contradict each other, or two maps disagree, the agent reports a **cross-team conflict** for a human to resolve. It doesn't pick a winner.
+- When answers would contradict each other, or two maps disagree, the agent reports a **cross-team conflict** for a human to resolve. It doesn't pick a winner. *Proposed:* it says what the answer would change (a journey's stages, a capability's owner, a specification's outcome, or none of these) and, if none, where to park it.
 - A product's agents should also cross-reference the organization agents for topics the organization owns, such as billing, security policy, standards and profit participation. That way a product never gets guidance that contradicts what the Management, Business Support or Technical Team holds.
 - A question on a shared topic goes to every agent in the topic, and the answers are compared before anyone acts on them.
 

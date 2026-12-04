@@ -413,7 +413,7 @@ Before writing specifications, find out what the business has to be able to do. 
 
 A candidate is not yet a catalog concept; step 15 turns agreed candidates into capability concepts.
 
-> **Reference: this repository.** The 29 domain agents proposed the first candidates in one batch; later rounds brought the total to 676. None is agreed yet.
+> **Reference: this repository.** The 29 domain agents proposed the first candidates in one batch; later rounds brought the total to 679. None is agreed yet.
 
 ### Step 12. Review the gaps
 
@@ -467,7 +467,7 @@ Knowing how each capability would be done shows how much of people's time the pr
 
 Bought software is not a provider value. Build or buy is a separate question for when applications are chosen.
 
-> **Reference: this repository.** The attributes and the primary-mode rule are decisions in the Management Team's domain map. Of 676 capabilities, 39 were proposed as human-only and 32 as third-party.
+> **Reference: this repository.** The attributes and the primary-mode rule are decisions in the Management Team's domain map. Of 679 capabilities, 39 were proposed as human-only and 33 as third-party.
 
 ---
 
@@ -518,7 +518,11 @@ For every rule you found:
 4. **Model each important lifecycle** (`type: State Model`): states, allowed transitions, guards, and who or what triggers each transition. Describe meaning, not the enum that implements it.
 5. **Optional: attested computations.** When the product defines a figure that must always be computed one sanctioned way (a tax total, a margin, a ledger balance), OKF's `type: Attested Computation` records the computation, its parameters and how a consumer can check a run. Copy the computation from its sanctioned source; never write one.
 
+6. **Sort the conflicts before asking the steward.** *Proposed.* Writing entries brings up conflicts between capabilities, teams and sources; the domain agents report them and do not resolve them ([guide 7](07-domain-agents.md)). Put a conflict to the steward, one at a time (step 6), only when its answer would change a journey's stages, a capability's owner or a specification's outcome. Park every other conflict as an open question in the owning domain map, with the entries it touches, until a later step needs the answer (usually the contracts in step 19 or the tools in step 22).
+
 Everything you bring in starts as `status: draft`. It becomes `stable` when its steward approves it (step 9).
+
+> **Reference: this repository.** The first slice, the journey *Hiring a team member*, raised three conflicts that changed the journey (whether intake approves a hire, whether the checks come before the employment agreement, where a background check sits); each went to the steward and is in a decisions table. Three that changed nothing in the journey were parked in the Management Team's open questions.
 
 > **Reference: durion.** Most of the knowledge is here. Each domain's agent guide indexes decisions (`AD-`, `DECISION-<DOMAIN>-`, `SEC-`, `AUD-SEC-` series) and a companion notes file gives each one's alternatives and reasoning: DDRs in all but name. But they mix kinds (inventory's index puts an approval-threshold policy next to "no XSS" and correlation-id rules), and none records approval. State models exist as prose about the enum that implements them. Nine domains keep a separate questions file.
 

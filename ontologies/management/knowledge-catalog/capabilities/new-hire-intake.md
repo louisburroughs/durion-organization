@@ -1,0 +1,96 @@
+---
+id: mgmt:catalog/capability/new-hire-intake
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/new-hire-intake]
+sources:
+  - ontologies/management/domain-models/domain-map.md (including Decisions from review, hire approval)
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - mgmt:rag/organizational-operating-model
+  - mgmt:rag/research-note-employment-eligibility
+  - mgmt:rag/research-note-background-checks
+---
+
+# New-hire intake
+
+Takes on the people a team has selected and hands them over as employees. The team has already made the hiring decision; intake approves the hire against the published conditions of employment only, turns the team's selection into employment by the corporation and returns the person to the team as an employee.
+
+## Where it sits
+
+Talent acquisition subdomain, Human Resources domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The employment agreement itself sits in Employment & separation; see [Employment agreements](employment-agreements.md).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: People and pay framework steward (`mgmt:role/people-and-pay-framework-steward`).
+- Contributing: Employment and separation officer (issue of the employment agreement and opening of the employee record); Payroll and benefits administrator (enrolment in payroll and benefits); Workplace technology administrator (device and account setup for the new hire).
+- In the hiring journey, the team's Membership coordinator (Product Team) hands over the selected hire and receives the employee back.
+
+## How it is done
+
+Candidate. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: intake steps are mostly programmable; a person approves each hire, and identity or eligibility checks may be required by law (jurisdiction to check).
+
+## Starts when
+
+A team passes on the person it has selected (in `pt:journey/member-hiring`, after the team's selection by consensus in stage 5).
+
+## Ends when
+
+The selected person is employed by Durion and handed to the team as an employee, and the new-hire handover has passed to Talent retention ("a hire becomes an employee to keep", Management context map). In the hiring journey the outcome is: the selected person is employed by Durion and is a member of the team.
+
+## Exceptions
+
+None of these is settled by a recorded decision; each is an open question.
+
+- The selected person withdraws or declines before employment starts.
+- The selection does not fit the hiring procedures, the team budget, or a published role and base pay rate.
+
+Settled by a recorded decision:
+
+- A published condition of employment is not met: the hire is declined on that condition. Intake never declines a hire on any other ground ([hire approval on published conditions only](../policies/hire-approval-on-published-conditions.md)). What then happens to the vacancy is open.
+- A check that the law may require (identity, employment eligibility) cannot be completed. What then happens is open (`mgmt:journey/new-hire-employment`, stage 4).
+
+## Rules it depends on
+
+- [Hire approval on published conditions only](../policies/hire-approval-on-published-conditions.md) (Management Team, draft).
+- [Hiring within corporate procedures](../policies/hiring-within-corporate-procedures.md) (Management Team, draft).
+- [Published roles and base pay](../policies/published-roles-and-base-pay.md) (Management Team, draft).
+- [Only the Management Team ends employment](../invariants/only-management-ends-employment.md) (Management Team, draft): intake creates an employment that the team cannot end.
+- [The team selects its own members](../../../product-team/knowledge-catalog/policies/team-selects-its-own-members.md) (Product Team).
+- [Screening is advisory](../../../business-support/knowledge-catalog/policies/screening-is-advisory.md) (Business Support Team).
+- "Personal data stays inside this domain" (Management domain map, Human Resources). Recorded, but no catalog entry was written: its reach over applicant data is unclear. See Open questions.
+
+## Used by
+
+- `pt:journey/member-hiring`, stage 6, "Hand-over of the selected hire for employment".
+- `mgmt:journey/new-hire-employment`, stages 1, 2 and 8.
+- Also, per the journey maps: forming the first members of a new venture and rebuilding a team (Management); the joiner signal for workplace technology (Management) and for identity creation (Business Support); the Management Team's own member hiring; Business Support's applicant-record transfer and its own hiring; the Technical Team's placement, graduate hiring and own hiring.
+
+## Specification
+
+[`../specifications/new-hire-intake.feature`](../specifications/new-hire-intake.feature)
+
+## Evidence
+
+Outside evidence gathered on 4 December 2026 (how-to step 17), at US federal and Canadian federal level only. Evidence is not policy: nothing below is a rule for Durion until a catalog entry states it.
+
+- [`mgmt:rag/research-note-employment-eligibility`](../../../management/rag/sources/research-notes/employment-eligibility.md): research note on employment eligibility verification, with its sources listed in the Management RAG manifest.
+- [`mgmt:rag/research-note-background-checks`](../../../management/rag/sources/research-notes/background-checks.md): research note on background checks on a person to be hired, with its sources listed in the Management RAG manifest.
+
+Still missing: the US states and Canadian provinces involved, so no state, provincial or local rule is covered.
+
+## Open questions
+
+1. *Partly decided (4 December 2026):* intake approves each hire against specific published conditions of employment and does not otherwise substitute its judgment for the team's. Still open: the list of conditions, and what intake does when a selected hire does not fit the hiring procedures, the team budget or the published rate (whether those count as conditions).
+2. Who makes the offer to the selected person: the team or Talent acquisition (the Technical Team journey map records the same gap).
+3. *Proposed:* the checks are candidate capabilities of their own, [Employment eligibility verification](employment-eligibility-verification.md) and [Pre-employment background check](pre-employment-background-check.md), and the conditions are kept in [Conditions of employment publication](conditions-of-employment-publication.md). Whether the checks sit in Employment & separation or beside intake in Talent acquisition is open. *Decided (4 December 2026):* the background check and the approval come before the employment agreement; employment eligibility is verified after the offer is accepted and before or at the start of work, and the hire is approved on condition that it is verified.
+4. What the team hands over at intake (which facts about the selected person, in what form), and how Business Support's applicant record reaches Human Resources. This crosses three teams and no agreed message exists.
+5. How far "Personal data stays inside this domain" reaches: Business Support's screening holds applicant records before intake, so the statement cannot cover all personal data about candidates as written.
+6. The order of intake and the employment agreement: the graph has Employment & separation as "source of the employment agreement" for intake, and Talent acquisition as "source of the selected hire" for the agreement. *Decided (4 December 2026):* in the Management journey, receipt comes first, the background check and approval second, the agreement third and eligibility verification fourth; the hiring journey lists them in one stage.
+7. When a person counts as employed and when as a team member (signature, start date, first day) is not recorded, so no state model was written.
+8. A transfer or member exchange is not received by any Human Resources capability explicitly (gap in the Management journey map); whether intake covers it is open.
+9. Outside evidence was missing; part is now gathered (see Evidence). Original note: outside evidence is missing for the checks and records intake may need (US federal and state first, then Canada): see the phase 5 notes.

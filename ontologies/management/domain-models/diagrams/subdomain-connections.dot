@@ -76,6 +76,7 @@ control status", color="#2b4c78", fontcolor="#1c2e48", dir=both];
   GV -> SD [label="approves standards", color="#2b4c78", fontcolor="#1c2e48"];
   SD -> SSM [label="service standards", color="#2b4c78", fontcolor="#1c2e48"];
   CO -> TA [label="employment rules", color="#2b4c78", fontcolor="#1c2e48"];
+  ER -> TA [label="conditions insurers\n& risk require", color="#2b4c78", fontcolor="#1c2e48"];
   TR -> PB [label="pay & reward decisions", color="#2b4c78", fontcolor="#1c2e48"];
   CO -> PB [label="payroll tax & employment rules", color="#2b4c78", fontcolor="#1c2e48"];
   CO -> NIR [label="offering rules", color="#2b4c78", fontcolor="#1c2e48"];

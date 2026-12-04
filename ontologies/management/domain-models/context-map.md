@@ -14,7 +14,7 @@ How the Management Team's subdomains depend on each other, how each pair of doma
 
 Arrows point from the subdomain that provides something (upstream) to the one that relies on it (downstream). A two-headed arrow is a two-way partnership.
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Management Team subdomain connections: 52 links between the 28 subdomains across six domains" width="100%"></a>
+<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Management Team subdomain connections: 53 links between the 28 subdomains across six domains" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -44,6 +44,7 @@ Click the diagram to open it full size.
 | Governance | Standards | Approval of standards | Standards carry governance authority |
 | Standards | Shared services management | Service standards | Shared services are run to the standards |
 | Compliance | Talent acquisition | Employment rules | Hiring must be lawful |
+| Enterprise risk | Talent acquisition | Conditions insurers and the risk position require | Published conditions of employment draw on what insurers and risk require |
 | Talent retention | Payroll & benefits | Pay and reward decisions | Payroll pays what retention decides |
 | Compliance | Payroll & benefits | Payroll tax and employment rules | Pay must be lawful |
 | Compliance | New investor relations | Securities and offering rules | Raising capital is regulated |
@@ -174,7 +175,7 @@ The Management Team publishes stable services and messages for the other teams. 
 | Product Teams | Product portfolio management | Proposals for new products or ontologies; decisions on new ventures, succession and failure | Two-way |
 | Product Teams | Governance | Pricing, spending, outside-buying and signature limits out; contracts above delegated limits and escalated deadlocks in | Two-way |
 | Product Teams | Payroll & benefits | Bonus allocations from the team's profit participation | Into the Management Team |
-| Product Teams | Talent acquisition | Hiring procedures out; hires the team has selected back | Two-way |
+| Product Teams | Talent acquisition | Hiring procedures and published conditions of employment out; hires the team has selected back, approved at intake against those conditions only | Two-way |
 | Product Teams | Payables | Purchases the team has made within its limits, for payment | Into the Management Team |
 | Product Teams | Enterprise risk | Emergency referrals in; emergency declaration and coordination out | Two-way |
 | Product Teams | Enterprise risk | Report of actions taken after customer data is lost or corrupted without a security breach | Into the Management Team |

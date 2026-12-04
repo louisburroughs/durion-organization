@@ -1,0 +1,40 @@
+# id: bss:catalog/specification/preliminary-candidate-screening
+# status: draft
+# steward: TBD
+# capability: bss:capability/preliminary-candidate-screening
+# Roles named here are candidate roles from the graph; none is agreed.
+Feature: Preliminary candidate screening
+  Candidates are filtered at a team's request and the result is handed back
+  for the team to decide. The hiring decision is the team's.
+
+  Scenario: A team asks for screening and gets the result back
+    Given a Product Team has an open role
+    And the team has asked Business Support to screen candidates for it
+    When the candidates for the role have been filtered
+    Then the result is handed back to the requesting team
+    And the hiring decision is made by the team
+
+  Scenario: Candidates put forward by a recruiting partner are screened with the rest
+    Given a Product Team has asked Business Support to screen candidates for its open role
+    And a recruiting partner the team has engaged sends a candidate shortlist
+    When the shortlist is received in Candidate screening support
+    Then the partner's candidates are filtered for the same role
+    And the result handed back to the team covers them
+
+  Scenario: Screening does not decide who is hired
+    Given the result of a screening has been handed back to the requesting team
+    When the team selects the person it will hire
+    Then the selection is the team's own decision
+    And Business Support has neither selected a candidate nor rejected one on the team's behalf
+
+  Scenario: No request, no screening
+    Given a Product Team has an open role
+    And the team has not asked Business Support to screen candidates
+    When the team runs its own hiring
+    Then no screening is carried out for that role
+    And the team does not need a screening result to make its hiring decision
+
+  Scenario: Screening does not include a background check
+    Given a team has asked for preliminary screening of its candidates
+    When the candidates are screened
+    Then no background check is carried out as part of the screening

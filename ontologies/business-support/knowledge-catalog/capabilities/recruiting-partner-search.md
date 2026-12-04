@@ -1,0 +1,80 @@
+---
+id: bss:catalog/capability/recruiting-partner-search
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [bss:capability/recruiting-partner-search]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, mgmt:rag/organizational-operating-model, bss:rag/research-note-selection-and-applicant-records]
+---
+
+# Recruiting partner search
+
+Finds outside recruiting partners and agencies that fit a team's hiring need, so the team can choose one.
+
+## Where it sits
+
+Recruiting partner sourcing, in the People Enablement domain of the Business Support Team. (A subdomain says where the responsibility lives; it does not act.)
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: `bss:role/recruiting-partner-liaison`.
+- Contributing: none recorded on the capability. In `bss:journey/recruiting-partner-engagement` the search stage also lists `bss:role/sourcing-advisor`.
+- On the team's side, in `pt:journey/member-hiring` stage 4: `pt:role/membership-coordinator`.
+
+## How it is done
+
+Candidate, from the graph: **AI-led and human-approved**, **in-house**. "AI researches and ranks partners against the team's need; a role approves each recommendation because Durion's name stands behind it."
+
+## Starts when
+
+A team asks for help finding an outside recruiting partner for a hiring need.
+
+## Ends when
+
+The team has been shown the partners that fit its need. Choosing one is the team's; engaging the chosen partner is `bss:capability/recruiting-partner-engagement-support`.
+
+## Exceptions
+
+- No partner fits the need. Business Support says so and helps the team look for another way to fill the need; it does not simply say no (domain map, Purpose).
+- The partner requirements go to Sourcing & purchasing advice: "Recruiting partners are sourced with the same advice as any other service" (context map, section 1).
+- Recruiting partners & agencies are an external party; they connect through an anti-corruption layer (context map, section 3 and the design rules).
+
+## Rules it depends on
+
+No rule entry of People Enablement's own. This capability depends on rules that belong elsewhere and are not yet written as catalog entries (see Open questions):
+
+- "Recruiting partners are sourced like any other vendor" (context map, People Enablement → Procurement Advisory, customer–supplier): Procurement Advisory domain.
+- The team chooses and buys within its limits; the limits are set by the Management Team and published in the service catalog (domain map, Decisions from review).
+
+## Used by
+
+- `pt:journey/member-hiring`, stage 4, "Sourcing and preliminary screening of candidates"
+- `bss:journey/recruiting-partner-engagement`, stage 2
+- `bss:journey/recruiting-partner-performance-cycle`, stage 4
+- `bss:journey/new-team-hiring-readiness`, stage 4
+- `bss:journey/recruiting-partner-sourcing-advice`, stage 1
+- `bss:journey/member-hiring`, stage 4
+- `mgmt:journey/mgmt-member-hiring`, stage 3
+- `tech:journey/member-hiring`, stage 4
+
+## Specification
+
+[`../specifications/recruiting-partner-search.feature`](../specifications/recruiting-partner-search.feature)
+
+## Evidence
+
+Outside evidence gathered on 4 December 2026 (how-to step 17), at US federal and Canadian federal level only. Evidence is not policy: nothing below is a rule for Durion until a catalog entry states it.
+
+- [`bss:rag/research-note-selection-and-applicant-records`](../../../business-support/rag/sources/research-notes/selection-and-applicant-records.md): research note on selection of candidates and applicant records, with its sources listed in the Business Support RAG manifest.
+
+Still missing: the US states and Canadian provinces involved, so no state, provincial or local rule is covered.
+
+## Open questions
+
+1. What makes a partner "fit" a need is not defined in any source (specialism, geography, fee model, candidate-data handling).
+2. The value of the outside-buying limit a partner's fee must fit is not defined (known gap in `CLAUDE.md`).
+3. The vendor security and privacy check of a partner's candidate-data handling appears in `bss:journey/recruiting-partner-engagement` but belongs to Procurement Advisory and Data Management & Security; whether it comes before the team's choice is not decided.
+4. Whether a partner must hold a licence or registration to place candidates depends on outside law not in the RAG; see the missing-evidence list.
+5. Need a catalog entry in the Procurement Advisory domain for "recruiting partners are sourced like any other vendor"; needs agreement from `bss-procurement-advisory`.

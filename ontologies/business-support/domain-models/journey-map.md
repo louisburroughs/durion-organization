@@ -1144,7 +1144,7 @@ At a team's request, candidates for its open role are filtered against criteria 
 | 1 | Intake of the screening request | Service request intake | Service request coordinator, Membership coordinator (Product Team) |
 | 2 | Agreement of screening criteria with the team<br>*Gap:* Whether criteria need any check against equal-employment rules before screening starts is not decided. | Screening criteria definition, Member selection and hiring (Product Team), Role competency definition (Management Team) | Candidate screener, People-practice trainer, Membership coordinator (Product Team) |
 | 3 | Intake of applications and partner shortlists<br>*Gap:* Where job adverts are published and who runs them is not placed in any domain map. | Application intake, Applicant record keeping | Candidate screener, Recruiting partner liaison |
-| 4 | Preliminary filtering of candidates<br>*Gap:* Whether any background or reference check is part of preliminary screening is not decided; if it is, US FCRA and state rules apply. | Preliminary candidate screening | Candidate screener, Recruiting partner liaison |
+| 4 | Preliminary filtering of candidates<br>*Gap:* Whether any reference check is part of preliminary screening is not decided. A background check is not: it sits in the Management Team's Human Resources domain, after selection. | Preliminary candidate screening | Candidate screener, Recruiting partner liaison |
 | 5 | Handover of the screened shortlist with reasons | Screened shortlist handover | Candidate screener, Membership coordinator (Product Team) |
 | 6 | Hiring decision by the team | Member selection and hiring (Product Team) | Membership coordinator (Product Team) |
 

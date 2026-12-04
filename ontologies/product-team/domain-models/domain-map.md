@@ -133,6 +133,7 @@ From the operating model:
 | Which Product Team subdomain keeps the record of service levels promised to customers? | **Sales & customer contracts**, as part of the contract register. SRE and Pricing & subscriptions read from it. |
 | Which Business Support subdomain helps a Product Team when customer data is lost or corrupted without a security breach? | **Data governance & stewardship** leads. **Privacy & data protection** joins when personal data is involved. |
 | Where does Business Support's advice on service credits and refunds sit? | **In two places, by question.** **Contract support** advises on what the contract obliges; **Pricing, budgeting & expense advisory** advises on the financial effect. |
+| Can the Management Team decline to employ a person the team has selected? | **Only against specific published conditions of employment** (for example a background check or the right to work in the jurisdiction, where insurance, risk or the law require them). The Management Team approves each hire at intake on those conditions and **does not otherwise substitute its judgment for the team's**; the choice of person stays with the team. The conditions are still to be defined (see the Management Team's domain map). |
 
 ## Open questions
 

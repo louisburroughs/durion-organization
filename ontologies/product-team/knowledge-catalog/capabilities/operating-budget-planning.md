@@ -1,0 +1,123 @@
+---
+id: pt:catalog/capability/operating-budget-planning
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [pt:capability/operating-budget-planning]
+sources:
+  - mgmt:rag/organizational-operating-model
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+---
+
+# Operating budget planning
+
+Drafting and agreeing the team's operating budget for the product, by consensus, with Business Support's budget advice. In the journey "Hiring a team member" it is the capability through which the cost of a planned hire is set against the team's operating budget before a vacancy is opened.
+
+This is a candidate capability (`props.status: candidate` in the graph). Nothing in this entry is agreed until its steward approves it.
+
+## Where it sits
+
+Subdomain **Team budget & P&L**, in the Product Team's **Finance** domain (`pt:subdomain/team-budget-pl`). The domain map gives the subdomain "the team's operating budget and its product P&L, with Business Support's advice. The Management Team keeps the books."
+
+The graph relates the capability to three other subdomains:
+
+- **Pricing, budgeting & expense advisory** (Business Support Team): pricing, expense, budget and funding advice.
+- **Pricing & subscriptions** (Product Team, Go-to-Market): source of revenue expectations from prices and plans.
+- **Consensus decisions & escalation** (Product Team, Management): the team's agreement of the budget by consensus.
+
+## Roles
+
+All roles are candidates from the graph. None is agreed.
+
+- **Accountable:** Team finance steward (`pt:role/team-finance-steward`). The role keeps the budget current and understood so the team can decide on it by consensus. It has no authority over members' decisions.
+- **Contributing:**
+  - Pricing steward (`pt:role/pricing-steward`): expected subscription revenue from prices and plans.
+  - Membership coordinator (`pt:role/membership-coordinator`): cost of planned hires for the budget.
+  - Team purchasing coordinator (`pt:role/team-purchasing-coordinator`): planned outside spend for the budget.
+- **In the hiring journey, stage 2:** Team finance steward, with the Pricing and budget advisor (Business Support Team, `bss:role/pricing-and-budget-advisor`) through the capability Budget planning advice.
+
+## How it is done
+
+Candidate, from the graph:
+
+- **Mode:** AI-led and human-approved, with AI-assisted as the secondary mode.
+- **Provider:** in-house.
+- **Reason given in the graph:** "AI can draft the budget from history and plans, but the team must agree it by consensus and answer for it."
+
+## Starts when
+
+Drawn from the triggers of the journeys that use the capability (candidates):
+
+- A new budget period approaches, or the current budget no longer fits the product's plans.
+- The Management Team authorizes a new venture and hands it to a Product Team, which needs a first operating budget.
+- A member or domain identifies a need the agreed budget does not cover. In "Hiring a team member", this is the membership need the team has identified by consensus (stage 1), whose cost is then checked against the team budget (stage 2).
+
+## Ends when
+
+- The team has agreed the operating budget, or a revised budget, by consensus, and the decision is recorded by the team.
+- In "Hiring a team member": the team knows whether the planned hire fits its operating budget, and the journey moves to opening the vacancy within corporate hiring procedures (stage 3).
+
+## Exceptions
+
+- **The plan does not fit the budget.** Business Support explores funding, phasing, pricing or cost alternatives with the team; it does not simply say no. It advises and the Product Team decides. (Operating model, section 09; evidence only, see "Rules it depends on".)
+- **The team cannot reach consensus on the budget.** The budget is not settled by a vote or a tie-breaker. Business Support can coach and advise the team; an unresolved issue goes to the Management Team. (Domain map, Consensus decisions & escalation.)
+- **The need is not covered after reprioritization.** The journey "Revising the budget for an unplanned need" ends with the need covered by a revised agreed budget, deferred or refused. How a team asks for funding beyond its budget is a recorded gap (see Open questions).
+
+## Rules it depends on
+
+- [Consensus, never voting](../invariants/consensus-not-voting.md) (`pt`, invariant): the budget is agreed by consensus.
+- [Hiring within corporate procedures](../../../management/knowledge-catalog/policies/hiring-within-corporate-procedures.md) (`mgmt`, policy): a team selects and hires "within corporate personnel and budget procedures". The procedures themselves are not yet defined.
+- [Published roles and base pay](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md) (`mgmt`, policy): roles have published pay rates. Whether the published base pay is the figure used to cost a planned hire in the budget is not recorded (see Open questions).
+
+Recorded statements this capability rests on, for which no catalog rule entry exists yet and which this entry does not turn into rules:
+
+- "The Management Team keeps the books" (Product Team domain map, Finance, Team budget & P&L). The rule would belong to the Management Team.
+- "Purchases stay within the team budget" (Product Team context map, link Team budget & P&L to Purchasing & outside services).
+- Business Support "advises and the Product Team decides", and instead of "the budget will not allow it" it explores "funding, phasing, pricing or cost alternatives" (operating model, section 09). The operating model is a working draft and evidence, not policy; the rule would belong to the Business Support Team.
+
+## Used by
+
+Product Team journeys:
+
+| Journey | Stage |
+| --- | --- |
+| `pt:journey/member-hiring`, Hiring a team member | 2, Check of the hire against the team budget |
+| `pt:journey/operating-budget-setting`, Setting the team's operating budget | 4, Drafting of the operating budget |
+| `pt:journey/new-product-initial-budget`, Funding and first budget for a newly authorized product | 3, Drafting and agreement of the first budget |
+| `pt:journey/budget-revision`, Revising the budget for an unplanned need | 3, Decision on reprioritization within the budget |
+| `pt:journey/revenue-expectation`, Forecasting revenue expectations | 3, Handover to the budget and forecast |
+| `pt:journey/capacity-and-cost-cycle`, Planning production capacity and its cost | 3, Input to the budget and forecast |
+| `pt:journey/roadmap-cycle`, Agreeing the product roadmap | 5, Check of funding and capacity |
+| `pt:journey/product-results-and-portfolio-exchange`, Reporting product results and receiving portfolio decisions | 6, Receipt of portfolio decisions, funding and capacity |
+| `pt:journey/product-transfer`, Transferring a product to successors or another team | 6, Transfer of budget and profit participation |
+
+Other teams' journeys (from their graphs):
+
+| Journey | Stage |
+| --- | --- |
+| `bss:journey/budget-planning-advice`, Advising a team on its budget | 5 |
+| `bss:journey/plan-does-not-fit`, Finding a viable path when a plan does not fit the budget | 5 |
+| `bss:journey/profit-rule-or-limit-change-impact`, Advising teams on a change in profit rules or limits | 4 |
+| `bss:journey/over-limit-purchase-advice`, Advising on a purchase that does not fit the team's budget or limits | 4 |
+| `mgmt:journey/portfolio-capital-allocation`, Allocating capital and funding envelopes across the product portfolio | 3 |
+| `tech:journey/capacity-planning-practice-adoption`, Adopting capacity planning practice | 3 |
+
+## Specification
+
+[`../specifications/operating-budget-planning.feature`](../specifications/operating-budget-planning.feature)
+
+## Open questions
+
+1. **The corporate personnel and budget procedures a hire must fit are not defined** (domain map open question 3; the gap on stage 2 of "Hiring a team member"). Until they are, what "the hire fits the budget" must mean to the Management Team is unknown, and no scenario is written for it.
+2. **What happens to a hire that does not fit the budget and for which no alternative is found.** The sources give the outcomes of a budget revision (covered, deferred or refused) but not a rule for hires. No scenario is written.
+3. **How a team asks for funding beyond its budget**, and which Management Team capability decides it, is not stated (gap on stage 4 of "Revising the budget for an unplanned need").
+4. **How a planned hire is costed.** Whether the cost is the published base pay for the role, and whether it includes benefits, employer payroll taxes and equipment, is not recorded. The figures sit with the Management Team (Human Resources; Finance & Investor Relations).
+5. **Whether the budget check in the hiring journey needs its own consensus decision.** The graph description says the budget is agreed by consensus, but stage 2 of "Hiring a team member" lists no Consensus decision-making capability. If the hire is already in the agreed budget, a check may be enough; if it changes the budget, the team agrees the change. Not decided.
+6. **No agreed message carries the team's agreed budget to the Management Team's books** (gap on stage 6 of "Setting the team's operating budget").
+7. **The budget period** (how long a budget runs and when it is set) is not recorded.
+8. **Whether Business Support services are charged to a team's budget**, and on what basis, is not recorded (gap on stage 2 of "Setting the team's operating budget").
+9. **Funding for products that are not yet profitable**, and how the operating budget relates to profit participation (which "supplements" it, operating model section on profit participation), wait on the profit definitions (domain map open question 4).
+10. **The role "Team finance steward" is a candidate.** Who holds it is a role question, parked in the Management domain map's open questions.

@@ -74,7 +74,7 @@ ontology proposals", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   NP -> MT [label="proposals ⇄ venture, succession & failure decisions", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   CD -> MT [label="limits, contract signature, escalations", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   PP -> MT [label="bonus allocations", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
-  MB -> MT [label="hiring procedures ⇄ hires", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
+  MB -> MT [label="hiring procedures & conditions ⇄ hires", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   CD -> MT [label="emergency referrals ⇄ emergency declaration & coordination", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   RI -> MT [label="report of actions after non-breach data loss or corruption", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   SC -> MT [label="cover for a product whose team cannot run it", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];

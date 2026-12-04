@@ -5,9 +5,12 @@ The authoritative, versioned statement of business meaning for this team, in Mar
 | Path | Contents |
 | --- | --- |
 | [`glossary.md`](glossary.md) | Terms and their agreed definitions |
+| `capabilities/` | Capability entries, one file each: what the business can do, where it sits, the roles, how it is done, the rules it depends on and its specification |
 | `policies/` | Policies, one file each |
 | `invariants/` | Rules that must always hold |
 | `state-models/` | Lifecycles of key entities (states, transitions, guards) |
-| `specifications/` | Gherkin `.feature` files describing expected behaviour |
+| `specifications/` | Gherkin `.feature` files describing expected behaviour, one per capability |
 
 Each document starts with the front matter in [`../../_templates/catalog-entry.md`](../../_templates/catalog-entry.md) so its status, steward and version are clear.
+
+Everything here is `status: draft` until the steward approves it. The first slice taken through phase 5 of the [how-to](../../../guidelines/product-ontology/08-how-to-build.md) is the journey *Hiring a team member* (`pt:journey/member-hiring`); the entries for the capabilities it uses are drafts written by the domain agents.
