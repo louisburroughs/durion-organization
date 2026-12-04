@@ -1,0 +1,83 @@
+---
+id: mgmt:catalog/capability/device-provisioning-and-lifecycle
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/device-provisioning-and-lifecycle]
+sources:
+  - ontologies/management/domain-models/domain-map.md (Shared Operations; Decisions from review, who runs workplace technology and buys for the corporation)
+  - ontologies/management/domain-models/context-map.md (section 1, Procurement to Workplace technology & support)
+  - ontologies/management/domain-models/journey-map.md (Employing a person a team has selected, stage 8; Equipping a new joiner, stage 2)
+  - ontologies/management/knowledge-graph/graph.yaml
+  - mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
+---
+
+# Device provisioning and lifecycle
+
+Issuing, maintaining, replacing and recovering the workplace devices of a remote workforce.
+
+**Scope of this draft.** Written for the journey *Employing a person a team has selected* (`mgmt:journey/new-hire-employment`), so it covers only the **issue of a device to a new employee**. Maintaining, replacing and recovering devices belong to other journeys (a leaver, a lost or stolen device, a long absence, a health and safety report, a device from purchase to disposal) and are not described here.
+
+## Where it sits
+
+Workplace technology & support subdomain, Shared Operations domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The purchase of devices sits in Procurement, in the same domain.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Workplace technology administrator (`mgmt:role/workplace-technology-administrator`).
+- Contributing: Corporate buyer (`mgmt:role/corporate-buyer`; purchase of the devices); Workplace support agent (`mgmt:role/workplace-support-agent`; day-to-day repair and replacement requests from users, outside this journey).
+
+## How it is done
+
+Candidate. Mode: deterministic, with an AI-autonomous secondary mode. Provider: in-house. Reason given in the graph: device enrolment, configuration, refresh and recovery follow set rules in device-management tooling; AI can handle the routine exceptions.
+
+## Starts when
+
+In this journey: the joiner setup asks for a device for a new employee (stage 8, "Provision of devices and accounts"; in *Equipping a new joiner*, stage 2, "Purchase or allocation of a device", after Talent acquisition signals that a selected person has been taken on).
+
+## Ends when
+
+In this journey: the new employee has a working workplace device, set up within Business Support's security and access policies. The journey's outcome is that the person is "equipped, and handed to the team on the first day".
+
+## Exceptions
+
+None of these is settled by a recorded decision; each is an open question.
+
+- No device is available to allocate, and the purchase has not arrived.
+- The device has to reach a remote worker: delivery uses work-location data held in Employment & separation, and that data flow is not modelled (gap in *Equipping a new joiner*, stage 2).
+- The device is not with the new employee by the first day.
+- The hire does not go ahead after a device has been issued.
+
+Settled by the maps:
+
+- A device that has to be bought is bought through Procurement (Management context map).
+
+## Rules it depends on
+
+- [Workplace technology stays within Business Support's security and access policies](../policies/workplace-technology-within-security-and-access-policies.md) (Management Team, draft).
+
+## Used by
+
+- `mgmt:journey/new-hire-employment`, stage 8, "Provision of devices and accounts".
+- Also, per the graph, and not covered by this draft: `mgmt:journey/workplace-joiner-equipping` (stage 2), `mgmt:journey/workplace-leaver-recovery` (stage 5), `mgmt:journey/lost-or-stolen-device` (stages 2 and 4), `mgmt:journey/device-lifecycle-and-disposal` (stages 2 and 3), `mgmt:journey/long-absence` (stage 6), `mgmt:journey/health-and-safety-report` (stage 3), and Business Support's onboarding of its own new member (stage 1).
+
+## Specification
+
+[`../specifications/device-provisioning-and-lifecycle.feature`](../specifications/device-provisioning-and-lifecycle.feature)
+
+## Contract
+
+[`../contracts/device-provisioning-and-lifecycle.md`](../contracts/device-provisioning-and-lifecycle.md) (draft)
+
+## Open questions
+
+1. How a device reaches a remote worker: which work-location fact crosses from Employment & separation (Human Resources) to Workplace technology & support, and under which agreed message. No context-map row carries it, and "personal data stays inside this domain" (Human Resources) applies.
+2. What happens when the device is not with the new employee by the first day, and whether the hand-over to the team waits for it.
+3. What happens to an issued device when the hire does not go ahead (the selected person withdraws, or employment eligibility is not verified). Recovery is the leaver side of this capability and is not covered here.
+4. Whether what is issued depends on the published role, and whether a person may work on a device the corporation does not own. No source says.
+5. The content of Business Support's security and access policies for workplace devices is not in the repository.
+6. Recording the device and its holder in the asset register (`mgmt:capability/workplace-asset-register`) is a stage of *Equipping a new joiner* but is not listed in stage 8 of this journey.
+7. Outside evidence is missing: no RAG source covers what an employer must provide or reimburse for remote work equipment (US federal and the states involved, which are not listed; then Canada), so no rule on it is stated.
+8. The maintaining, replacing and recovering parts of this capability have no specification or contract yet.

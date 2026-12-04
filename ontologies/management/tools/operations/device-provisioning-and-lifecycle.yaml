@@ -1,0 +1,172 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/device-provisioning-and-lifecycle.
+# Scope: the issue of a device to a new employee only (journey mgmt:journey/new-hire-employment, stage 8).
+id: "mgmt:tools/operations/device-provisioning-and-lifecycle"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/device-provisioning-and-lifecycle"
+contract: "mgmt:catalog/contract/device-provisioning-and-lifecycle"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/device-provisioning-and-lifecycle/issue-device"
+    purpose: "Issue a workplace device to a new employee, set up within the security and access policies."
+    kind: command
+    when_to_use: >-
+      Use it when the joiner setup has asked for a workplace device for a new employee and a
+      device is available.
+    when_not_to_use: >-
+      Do not use it for a person with no joiner signal. It places no order, and it does not
+      repair, replace or recover a device.
+    inputs:
+      - fact: "The request for a device for a new employee"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+        required: always
+        note: "From the joiner setup. Open: which facts about the person it carries."
+      - fact: "A workplace device"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: false
+        required: always
+        note: "One the corporation holds, or one bought through Procurement."
+      - fact: "Where the device is to be delivered"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: open
+        note: "Open: the work-location data flow is not modelled (contract open question 1)."
+      - fact: "The security and access policies for workplace devices"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+        note: "Open: no context-map row carries them to the Management Team."
+    outputs:
+      - fact: "That the device is on its way to the new employee, set up within the policies"
+        to: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [2]
+    errors:
+      - "mgmt.not-ready.no-joiner-signal"
+      - "mgmt.not-ready.no-device-available"
+      - "mgmt.undecided.security-and-access-policies-not-defined"
+      - "mgmt.undecided.device-delivery-location"
+    permission: "mgmt:permission/device-provisioning-and-lifecycle/issue-device"
+    callers:
+      roles:
+        - "mgmt:role/workplace-technology-administrator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "How a device reaches a remote worker is open: no agreed message carries the work location from Employment & separation (contract open question 1)."
+
+  - id: "mgmt:operation/device-provisioning-and-lifecycle/request-device-purchase"
+    purpose: "Ask Procurement to buy a workplace device when none is available to allocate."
+    kind: command
+    when_to_use: >-
+      Use it when a device is needed for a new employee and none the corporation holds can be
+      allocated.
+    when_not_to_use: >-
+      It places no order and commits no money; the purchase itself sits in Procurement.
+    inputs:
+      - fact: "The request for a device for a new employee"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+        required: always
+        note: "Only the need for a device passes to Procurement, not the person."
+    outputs:
+      - fact: "The need for a purchase"
+        to: "mgmt:subdomain/procurement"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3]
+    errors:
+      - "mgmt.not-ready.no-joiner-signal"
+    permission: "mgmt:permission/device-provisioning-and-lifecycle/request-device-purchase"
+    callers:
+      roles:
+        - "mgmt:role/workplace-technology-administrator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/device-provisioning-and-lifecycle/record-device-issued"
+    purpose: "Record that the new employee has a working workplace device, and tell the joiner setup."
+    kind: command
+    when_to_use: >-
+      Use it when the issued device is with the new employee and works.
+    when_not_to_use: >-
+      Do not use it while the device is still on its way. It does not record the device in the
+      asset register; that is another capability.
+    inputs:
+      - fact: "That the device is on its way to the new employee, set up within the policies"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "That the device is issued"
+        to: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 4]
+    errors:
+      - "mgmt.undecided.not-equipped-by-first-day"
+      - "mgmt.withdrawn.selected-person-withdrew"
+      - "mgmt.undecided.eligibility-unverified-after-agreement"
+    permission: "mgmt:permission/device-provisioning-and-lifecycle/record-device-issued"
+    callers:
+      roles:
+        - "mgmt:role/workplace-technology-administrator"
+        - "mgmt:role/workplace-support-agent"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "What happens when the device is not there by the first day, or the hire does not go ahead after the issue, is open (contract open question 2; entry open question 3)."
+
+  - id: "mgmt:operation/device-provisioning-and-lifecycle/check-device-issue"
+    purpose: "Tell whether a new employee has a working workplace device yet, or what the issue is waiting for."
+    kind: query
+    when_to_use: >-
+      Use it to find out whether the device for a new employee is issued, on its way, or waiting
+      for a purchase.
+    when_not_to_use: >-
+      It changes nothing, and it is not the asset register.
+    inputs:
+      - fact: "The request for a device for a new employee"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "Whether the device is issued, on its way, or waiting for a purchase"
+        to: "mgmt:role/workplace-technology-administrator"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [4]
+    errors:
+      - "mgmt.not-ready.no-joiner-signal"
+      - "mgmt.not-ready.no-device-available"
+    permission: "mgmt:permission/device-provisioning-and-lifecycle/check-device-issue"
+    callers:
+      roles:
+        - "mgmt:role/workplace-technology-administrator"
+        - "mgmt:role/workplace-support-agent"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "Only the issue of a device to a new employee is designed. Maintaining, replacing and recovering devices have no contract yet, so no operation is defined for them."
+  - "No cross-domain contract exists for the work location (Employment & separation) or for the security and access policies (Business Support), because no context-map row carries either; no event is defined."
+  - "The request to Procurement stays inside Shared Operations, which may share a model; no cross-domain contract is needed or referenced."
+  - "The capability is rule-driven, but the template can name only roles and AI agents as callers: whether the issue runs from the joiner checklist with nobody calling it is not expressible here."
+  - "The graph's secondary mode (AI handling routine exceptions) is not designed: no exception in this journey is settled by a decision."

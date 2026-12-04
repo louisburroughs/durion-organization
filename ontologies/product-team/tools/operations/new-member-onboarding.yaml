@@ -1,0 +1,188 @@
+# Tool design for the capability "New member onboarding". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/new-member-onboarding, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Rule kept visible (pt:catalog/policy/team-keeps-its-own-tmlu-records): no
+# operation here takes, sets, holds or returns a commitment of the member or
+# the content of a TMLU. Onboarding passes on only the fact that a new member
+# has joined and that their first TMLU negotiation is due.
+
+id: "pt:tools/operations/new-member-onboarding"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/new-member-onboarding"
+contract: "pt:catalog/contract/new-member-onboarding"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/new-member-onboarding/record-member-arrival"
+    purpose: "Record that the person the team selected has been handed back as an employee and has joined the team."
+    kind: command
+    when_to_use: >-
+      Use it when New-hire intake has handed the employee back to the team, so that the team's
+      onboarding of the new member can start.
+    when_not_to_use: >-
+      Do not use it before the hand-back: it never employs the person and never tests them against a
+      condition of employment. It is not an approval of the hand-back; the team receives its own selected member.
+    inputs:
+      - fact: "The employee, handed back to the team"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        required: conditional
+        note: "When the member was hired. Received from intake's hand-back (mgmt:event/new-hire-intake/employee-handed-back); which further facts come with it is open."
+    outputs:
+      - fact: "That the new member has joined the team"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [5]
+    errors:
+      - "pt.not-ready.employee-not-handed-back"
+    permission: "pt:permission/new-member-onboarding/record-member-arrival"
+    callers:
+      roles:
+        - "pt:role/membership-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1, 2 and 7: what the team receives at the hand-back, when a person counts as a member, and what stands in place of the hand-back for a transfer, an exchange or a team rebuild."
+
+  - id: "pt:operation/new-member-onboarding/read-onboarding-progress"
+    purpose: "Read whether a new member has been received, introduced and passed on to negotiate first commitments."
+    kind: query
+    when_to_use: >-
+      Use it to see where a new member's onboarding stands before introducing them or passing them on.
+    when_not_to_use: >-
+      It never returns a commitment of the member or the content of a TMLU, and it does not say
+      that the member knows enough: no rule defines the end of onboarding.
+    inputs:
+      - fact: "That the new member has joined the team"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the member has been introduced to the team, its product and its ways of working"
+        to: "pt:role/membership-coordinator"
+        personal_data: true
+      - fact: "That a new member has joined and their first TMLU negotiation is due"
+        to: "pt:role/tmlu-steward"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [3]
+    errors:
+      - "pt.not-ready.member-arrival-not-recorded"
+    permission: "pt:permission/new-member-onboarding/read-onboarding-progress"
+    callers:
+      roles:
+        - "pt:role/membership-coordinator"
+        - "pt:role/tmlu-steward"
+        - "pt:role/continuity-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 8: what AI may read and keep when it delivers learning (the candidate secondary mode, ai-autonomous) is undecided, so the call is not unattended here."
+
+  - id: "pt:operation/new-member-onboarding/record-member-introduction"
+    purpose: "Record that the new member has been introduced to the team, its product and its ways of working."
+    kind: command
+    when_to_use: >-
+      Use it when the members have introduced the new member to the team, its product and its ways
+      of working, including, for a successor, the responsibility held by one member only.
+    when_not_to_use: >-
+      Do not use it to set a commitment of the member or to hold any part of a TMLU. It does not state
+      that onboarding has ended or that the member knows enough.
+    inputs:
+      - fact: "That the new member has joined the team"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "Onboarding training and materials"
+        from: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+        required: conditional
+        note: "When the team asks for training or picks up the materials; open for onboarding (contract Inputs)."
+      - fact: "That the member's devices and accounts are set up"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "No context-map row carries it to the team (contract open question 4)."
+      - fact: "The single-holder responsibility a successor is to take up"
+        from: "open"
+        personal_data: true
+        required: conditional
+        note: "When the member joins as a successor; no context-map row carries it (contract open question 4)."
+    outputs:
+      - fact: "That the member has been introduced to the team, its product and its ways of working"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 3, 4]
+    errors:
+      - "pt.not-ready.member-arrival-not-recorded"
+      - "pt.not-permitted.tmlu-content-not-held-here"
+      - "pt.undecided.member-joined-without-working-access"
+      - "pt.undecided.onboarding-end-not-defined"
+    permission: "pt:permission/new-member-onboarding/record-member-introduction"
+    callers:
+      roles:
+        - "pt:role/membership-coordinator"
+        - "pt:role/continuity-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 3 and 4: when onboarding has ended, and what onboarding does when devices and accounts are not ready, are not recorded."
+
+  - id: "pt:operation/new-member-onboarding/hand-over-new-member"
+    purpose: "Pass the new member on to Responsibilities & TMLUs to negotiate their first commitments."
+    kind: command
+    when_to_use: >-
+      Use it when a new member has been received by the team, so that their first TMLU negotiation
+      is scheduled and they are among the members available to hold the team's responsibilities.
+    when_not_to_use: >-
+      It carries only the fact that a new member has joined: never a commitment, a proposed
+      responsibility or the content of a TMLU. It allocates nothing and negotiates nothing.
+    inputs:
+      - fact: "That the new member has joined the team"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "That a new member has joined and their first TMLU negotiation is due"
+        to: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "pt.not-ready.member-arrival-not-recorded"
+      - "pt.not-permitted.tmlu-content-not-held-here"
+    permission: "pt:permission/new-member-onboarding/hand-over-new-member"
+    callers:
+      roles:
+        - "pt:role/membership-coordinator"
+        - "pt:role/tmlu-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "The hand-back is consumed, not emitted: it is named as an input fact of record-member-arrival (mgmt:event/new-hire-intake/employee-handed-back, under mgmt:catalog/contract/talent-acquisition-to-membership-hiring-procedures-and-hires). No event is emitted by this capability."
+  - "The passing-on to Responsibilities & TMLUs stays inside the Product Team's Management domain, where subdomains may share a model; no cross-domain contract is needed or referenced."
+  - "No operation asks Business Support for onboarding training: the cross-domain contract for people-practice training covers hiring and interviewing only so far."
+  - "No context-map row carries the state of the member's devices and accounts to Membership & hiring, or a single-holder responsibility from Product succession & continuity (contract open question 4); both inputs have from: open."
+  - "No operation records that onboarding has ended: nothing defines the end (contract open question 3)."
+  - "No operation handles a person who leaves, or whose employment does not hold, after onboarding has started: no source says what onboarding does."
+  - "The graph has no role id for a team member as such; the new member and the members who introduce them are not callers."
