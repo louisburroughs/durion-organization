@@ -137,6 +137,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Design choices rest on judgement about users and product intent; AI drafts flows and mock-ups but a designer role leads."
   - id: pt:capability/product-design-system-upkeep
     type: Capability
     label: "Product design system upkeep"
@@ -144,6 +147,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "AI can update components and find inconsistencies; a role approves each change because it alters the whole product's look."
   - id: pt:capability/usability-testing
     type: Capability
     label: "Usability testing"
@@ -151,6 +158,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Sessions with real users need a person to observe and build trust; AI helps plan, transcribe and summarise findings."
   - id: pt:capability/accessibility-design
     type: Capability
     label: "Accessibility design"
@@ -158,6 +168,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Automated checks catch only part of accessibility; a person must judge real usability, and conformance may be required by law (jurisdiction to check)."
 
   # Capabilities of Product engineering
   - id: pt:capability/feature-implementation
@@ -167,6 +181,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI agents can write code to the catalog and contracts; a role reviews and approves each change before it merges."
   - id: pt:capability/automated-testing
     type: Capability
     label: "Automated testing"
@@ -174,6 +191,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: deterministic
+      mode_secondary: [ai-led-human-approved]
+      provider: in-house
+      mode_reason: "Tests run as code in the pipeline with no judgement; AI writes new tests, which a role approves."
   - id: pt:capability/architecture-and-framework-selection
     type: Capability
     label: "Architecture and framework selection"
@@ -181,6 +202,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Long-lived trade-offs decided by team consensus need people's judgement and accountability; AI researches options and drafts the record."
   - id: pt:capability/secure-coding
     type: Capability
     label: "Secure coding"
@@ -188,6 +212,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Scanners enforce the rules as code and AI fixes findings; a role approves because security failures carry accountability."
   - id: pt:capability/live-product-maintenance
     type: Capability
     label: "Live product maintenance"
@@ -195,6 +223,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Dependency updates are raised automatically and AI drafts defect fixes; a role approves each change to the live product."
   - id: pt:capability/shipped-component-inventory
     type: Capability
     label: "Shipped component inventory"
@@ -202,6 +234,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: deterministic
+      provider: in-house
+      mode_reason: "The build tooling generates the component list from the code with no judgement; a role owns the tooling configuration."
   - id: pt:capability/product-trade-classification
     type: Capability
     label: "Product trade classification"
@@ -209,6 +244,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can match technical characteristics to classification criteria; a role approves each result because a wrong classification has legal consequences."
   - id: pt:capability/customer-integration-building
     type: Capability
     label: "Customer integration building"
@@ -216,6 +254,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      mode_secondary: [ai-assisted]
+      provider: in-house
+      mode_reason: "AI builds the integration to the contract; a role approves it and deals with the customer's technical people where needed."
 
   # Capabilities of DevOps
   - id: pt:capability/release-deployment
@@ -225,6 +267,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: deterministic
+      provider: in-house
+      mode_reason: "An approved release is deployed by the pipeline as code; no judgement is needed at the deployment step itself."
   - id: pt:capability/delivery-pipeline-operation
     type: Capability
     label: "Delivery pipeline operation"
@@ -232,6 +277,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: deterministic
+      mode_secondary: [ai-led-human-approved]
+      provider: in-house
+      mode_reason: "Pipelines run as code; changes to them are drafted by AI and approved by a role."
   - id: pt:capability/production-infrastructure-operation
     type: Capability
     label: "Production infrastructure operation"
@@ -239,6 +288,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Infrastructure is defined as code and runs itself; changes to production and to access need a role's approval."
   - id: pt:capability/billing-integration-operation
     type: Capability
     label: "Billing integration operation"
@@ -246,6 +299,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: deterministic
+      mode_secondary: [ai-led-human-approved]
+      provider: in-house
+      mode_reason: "The integration runs as code once embedded; changes touch customers' money, so a role approves each one."
   - id: pt:capability/release-planning-and-rollback
     type: Capability
     label: "Release planning and rollback"
@@ -253,6 +310,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can draft the plan, risk assessment, rollback steps and notices; a role accepts the deployment risk for each release."
   - id: pt:capability/capacity-and-cost-planning
     type: Capability
     label: "Capacity and cost planning"
@@ -260,6 +320,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Autoscaling and cost tracking are rule-based and AI forecasts load; a role approves plans that commit the team's budget."
   - id: pt:capability/backup-and-restore-operation
     type: Capability
     label: "Backup and restore operation"
@@ -267,6 +331,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: deterministic
+      mode_secondary: [ai-led-human-approved]
+      provider: in-house
+      mode_reason: "Backups run on schedule as code; a restore overwrites production data, so a role approves each one."
   - id: pt:capability/customer-environment-closure
     type: Capability
     label: "Customer environment closure"
@@ -274,6 +342,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Scripted steps close access and export data; deletion is irreversible and contract-bound, so a role approves each closure."
   - id: pt:capability/customer-environment-and-data-migration
     type: Capability
     label: "Customer environment and data migration"
@@ -281,6 +353,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Environment setup is scripted and AI maps and migrates the data; a role approves the result because each customer's data differs."
 
   # Capabilities of SRE
   - id: pt:capability/reliability-monitoring
@@ -290,6 +366,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-autonomous
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Telemetry and alert rules run continuously with AI triaging signals; a role reviews reliability against targets afterwards."
   - id: pt:capability/incident-response
     type: Capability
     label: "Incident response"
@@ -297,6 +377,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      mode_secondary: [ai-autonomous]
+      provider: in-house
+      mode_reason: "AI detects, diagnoses and applies runbook fixes, but a person must command serious incidents, decide trade-offs and refer them onward."
   - id: pt:capability/post-incident-review
     type: Capability
     label: "Post-incident review"
@@ -304,6 +388,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "AI assembles the timeline and drafts findings; people must agree honestly on causes and which fixes to commit to."
   - id: pt:capability/sandbox-environment-provisioning
     type: Capability
     label: "Sandbox environment provisioning"
@@ -311,6 +398,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: deterministic
+      provider: in-house
+      mode_reason: "Sandboxes are created and removed on request from templates as code; a role owns the templates and limits."
   - id: pt:capability/recovery-exercising
     type: Capability
     label: "Recovery exercising"
@@ -318,6 +408,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Rehearsals can be scripted and run by AI; a role confirms the recorded result against the approved requirements."
   - id: pt:capability/production-ai-agent-oversight
     type: Capability
     label: "Production AI agent oversight"
@@ -325,6 +419,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Action trails and automatic halts are rule-based; a person must stay accountable for restricting or restoring the agent."
   - id: pt:capability/on-call-and-operating-procedures
     type: Capability
     label: "On-call and operating procedures"
@@ -332,6 +430,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      mode_secondary: [ai-led-human-approved]
+      provider: in-house
+      mode_reason: "Team members agree among themselves who is on call; AI drafts and updates runbooks for a role to approve."
   - id: pt:capability/customer-data-loss-handling
     type: Capability
     label: "Customer data loss handling"
@@ -339,6 +441,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "AI helps establish what was affected and recover it; a person is accountable for the findings and the report to Enterprise risk."
 
   # Capabilities of Marketing
   - id: pt:capability/product-positioning
@@ -348,6 +453,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Choosing who the product is for is a strategic judgement the team agrees by consensus; AI drafts options from the ontology."
   - id: pt:capability/marketing-materials-production
     type: Capability
     label: "Marketing materials production"
@@ -355,6 +463,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can draft content from approved ontology language; a role approves each piece because published claims carry brand and legal accountability."
   - id: pt:capability/campaign-management
     type: Capability
     label: "Campaign management"
@@ -362,6 +473,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      mode_secondary: [ai-autonomous]
+      provider: in-house
+      mode_reason: "AI plans and reviews campaigns and runs them within an agreed budget; a role approves each campaign plan and spend."
   - id: pt:capability/lead-generation
     type: Capability
     label: "Lead generation"
@@ -369,6 +484,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-autonomous
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Capturing, scoring and handing over leads is high-volume and low-risk per case; a role reviews lead quality afterwards."
   - id: pt:capability/marketing-goal-setting
     type: Capability
     label: "Marketing goal setting"
@@ -376,6 +495,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Goals are commitments the team agrees by consensus; AI supplies the data and candidate measures."
   - id: pt:capability/product-launch-coordination
     type: Capability
     label: "Product launch coordination"
@@ -383,6 +505,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Launch readiness is a cross-domain go or no-go judgement needing coordination between people; AI tracks checklists and drafts the review."
   - id: pt:capability/product-brand-management
     type: Capability
     label: "Product brand management"
@@ -390,6 +515,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Brand identity is a creative and reputational judgement beside the corporate brand; AI helps produce options and check consistency."
   - id: pt:capability/market-and-competitor-analysis
     type: Capability
     label: "Market and competitor analysis"
@@ -397,6 +525,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can gather and synthesize market evidence; a role checks each study before it informs positioning and pricing."
 
   # Capabilities of Sales & customer contracts
   - id: pt:capability/opportunity-management
@@ -406,6 +537,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      mode_secondary: [ai-autonomous]
+      provider: in-house
+      mode_reason: "Negotiated sales rest on trust between people; AI qualifies leads and handles self-service opportunities within set rules."
   - id: pt:capability/customer-terms-negotiation
     type: Capability
     label: "Customer terms negotiation"
@@ -413,6 +548,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Agreeing terms binds Durion and depends on trust and accountability; AI prepares positions and checks them against set plans and prices."
   - id: pt:capability/contract-signature-routing
     type: Capability
     label: "Contract signature routing"
@@ -420,6 +558,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: deterministic
+      mode_secondary: [human-only]
+      provider: in-house
+      mode_reason: "Routing follows the delegated limits as rules; the signature itself is a person's act and may be required by law (jurisdiction to check)."
   - id: pt:capability/new-account-handover
     type: Capability
     label: "New account handover"
@@ -427,6 +569,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-autonomous
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "AI can assemble the won customer's terms into a handover on a fixed trigger; customer success reviews outcomes afterwards."
   - id: pt:capability/sales-channel-selection
     type: Capability
     label: "Sales channel selection"
@@ -434,6 +580,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Choosing channels is an infrequent strategic decision for the team; AI supplies channel performance evidence and options."
   - id: pt:capability/sales-target-setting
     type: Capability
     label: "Sales target setting"
@@ -441,6 +590,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Targets are commitments the team agrees by consensus and affect its budget; AI models scenarios and proposes measures."
   - id: pt:capability/customer-contract-register
     type: Capability
     label: "Customer contract register"
@@ -448,6 +600,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "AI extracts obligations and service levels from signed contracts; a role confirms each entry because the team is held to it."
   - id: pt:capability/customer-screening-referral
     type: Capability
     label: "Customer screening referral"
@@ -455,6 +611,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: deterministic
+      mode_secondary: [ai-assisted]
+      provider: in-house
+      mode_reason: "Sending prospect details to Compliance and blocking terms until cleared is rule-driven; acting on an adverse result needs a person."
   - id: pt:capability/customer-dispute-referral
     type: Capability
     label: "Customer dispute referral"
@@ -462,6 +622,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Recognizing that a disagreement has become a dispute is a judgement with legal consequences; AI flags signals and assembles the contract and facts."
 
   # Capabilities of Pricing & subscriptions
   - id: pt:capability/price-setting
@@ -471,6 +634,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Prices drive the team's profit and are agreed by consensus; AI analyses options and checks them against the pricing limits."
   - id: pt:capability/plan-and-subscription-design
     type: Capability
     label: "Plan and subscription design"
@@ -478,6 +644,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Plans commit the team to service levels and guarantees it must be able to keep; AI models tiers and drafts definitions."
   - id: pt:capability/billing-service-configuration
     type: Capability
     label: "Billing service configuration"
@@ -485,6 +654,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "AI can translate agreed plans and prices into billing setup; a role approves each change because errors misbill customers."
   - id: pt:capability/revenue-expectation-forecasting
     type: Capability
     label: "Revenue expectation forecasting"
@@ -492,6 +665,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "The forecast is calculated from prices and subscription counts, with AI choosing assumptions; a role approves it before it enters the budget."
   - id: pt:capability/subscription-order-handling
     type: Capability
     label: "Subscription order handling"
@@ -499,6 +676,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: deterministic
+      provider: in-house
+      mode_reason: "Orders, upgrades, downgrades and cancellations follow fixed plan rules in the embedded billing service, with no judgement per case."
   - id: pt:capability/payment-terms-and-service-suspension
     type: Capability
     label: "Subscription payment terms"
@@ -506,6 +686,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: deterministic
+      provider: in-house
+      mode_reason: "Card on file or prepayment is a fixed setting applied to each subscription by the billing service."
 
   # Capabilities of Business analytics
   - id: pt:capability/usage-analysis
@@ -515,6 +698,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-autonomous
+      provider: in-house
+      mode_reason: "AI can analyse usage data continuously and report insights; the team judges them when it uses them for the roadmap."
   - id: pt:capability/customer-analysis
     type: Capability
     label: "Customer analysis"
@@ -522,6 +708,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-autonomous
+      provider: in-house
+      mode_reason: "Segment, acquisition and retention analysis is recurring pattern-finding on prepared data; a role reviews the findings afterwards."
   - id: pt:capability/commercial-results-reporting
     type: Capability
     label: "Commercial results reporting"
@@ -529,6 +718,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: deterministic
+      mode_secondary: [ai-autonomous]
+      provider: in-house
+      mode_reason: "The figures must be computed the same way every time for collective decisions; AI adds commentary that the team reads critically."
   - id: pt:capability/marketing-effectiveness-analysis
     type: Capability
     label: "Marketing effectiveness analysis"
@@ -536,6 +729,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-autonomous
+      provider: in-house
+      mode_reason: "Measuring what works against agreed measures is recurring analysis; marketing reviews the insights when it acts on them."
   - id: pt:capability/channel-performance-analysis
     type: Capability
     label: "Channel performance analysis"
@@ -543,6 +739,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-autonomous
+      provider: in-house
+      mode_reason: "Channel measurement against agreed measures is recurring analysis; the team reviews the findings when it receives them."
   - id: pt:capability/analytics-data-preparation
     type: Capability
     label: "Analytics data preparation"
@@ -550,6 +749,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Framing the question an analysis must answer needs a person who knows the decision; collecting and preparing the data is programmable."
 
   # Capabilities of Customer support
   - id: pt:capability/support-request-handling
@@ -559,6 +762,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-autonomous
+      mode_secondary: [ai-assisted]
+      provider: in-house
+      mode_reason: "AI can triage and answer most requests within set limits; a person takes escalated, disputed or sensitive cases."
   - id: pt:capability/ontology-grounded-answering
     type: Capability
     label: "Ontology-grounded answering"
@@ -566,6 +773,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-autonomous
+      provider: in-house
+      mode_reason: "Composing answers from the approved catalog is retrieval and wording that AI does well; a role samples answers afterwards."
   - id: pt:capability/incident-intake-and-reporting
     type: Capability
     label: "Incident intake and reporting"
@@ -573,6 +783,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "AI can spot incident patterns and draft customer notices, but a person should confirm the incident and approve what affected customers are told."
   - id: pt:capability/support-issue-pattern-capture
     type: Capability
     label: "Support issue pattern capture"
@@ -580,6 +794,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-autonomous
+      provider: in-house
+      mode_reason: "Tagging and clustering recurring questions and complaints is classification AI can do unattended, with outcomes reviewed in feedback and discovery."
   - id: pt:capability/support-service-design
     type: Capability
     label: "Support service design"
@@ -587,6 +804,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Choosing channels, hours, priorities and escalation is a team judgement and commitment; AI can supply analysis and drafts."
   - id: pt:capability/support-performance-measurement
     type: Capability
     label: "Support performance measurement"
@@ -594,6 +814,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: deterministic
+      mode_secondary: [ai-assisted]
+      provider: in-house
+      mode_reason: "Measures and satisfaction scores are computed by rules from support records; deciding what to improve takes a person with AI help."
   - id: pt:capability/support-demand-planning
     type: Capability
     label: "Support demand planning"
@@ -601,6 +825,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-autonomous
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Forecasting volume and comparing it with actuals is routine modelling; the team reviews the resulting effort estimate rather than each forecast."
   - id: pt:capability/stopped-service-customer-handling
     type: Capability
     label: "Stopped-service customer handling"
@@ -608,6 +836,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-autonomous
+      provider: in-house
+      mode_reason: "Answers come from the billing status the team can see and a fixed path to restoration; disputes escalate to a person."
 
   # Capabilities of Customer success & accounts
   - id: pt:capability/account-health-monitoring
@@ -617,6 +848,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-autonomous
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Scoring accounts from usage and support signals and flagging those at risk needs no person per case; a role reviews the flags."
   - id: pt:capability/renewal-management
     type: Capability
     label: "Renewal management"
@@ -624,6 +859,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "The renewal conversation rests on trust between people and on commitments a person must stand behind; AI prepares the material."
   - id: pt:capability/account-expansion
     type: Capability
     label: "Account expansion"
@@ -631,6 +869,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "AI can identify opportunities from usage, but pursuing them with a customer is a relationship and judgement held by a person."
   - id: pt:capability/customer-account-reviews
     type: Capability
     label: "Customer account reviews"
@@ -638,6 +879,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Reviews are conversations between people about value and needs; AI prepares the evidence and records the outcome."
   - id: pt:capability/customer-experience-design
     type: Capability
     label: "Customer experience design"
@@ -645,6 +889,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Designing the intended experience and its improvement plan is a judgement the team agrees by consensus, with AI drafting and analysing."
   - id: pt:capability/customer-off-boarding
     type: Capability
     label: "Customer off-boarding"
@@ -652,6 +899,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "The process is defined and tooled for automation, but ending service and handling customer data is irreversible, so a person approves each case."
   - id: pt:capability/service-credit-and-refund-decisions
     type: Capability
     label: "Service credit and refund decisions"
@@ -659,6 +910,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can assess the case and recommend within the pricing limit, but giving up revenue needs an accountable person's approval."
 
   # Capabilities of Customer feedback & discovery
   - id: pt:capability/feedback-collection-and-consolidation
@@ -668,6 +922,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-autonomous
+      provider: in-house
+      mode_reason: "Gathering, deduplicating and merging feedback from several sources is collection and classification that AI can run unattended."
   - id: pt:capability/customer-need-synthesis
     type: Capability
     label: "Customer need synthesis"
@@ -675,6 +932,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can draft stated needs from the feedback, but a person should confirm each before the roadmap acts on it."
   - id: pt:capability/customer-discovery-research
     type: Capability
     label: "Customer discovery research"
@@ -682,6 +942,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Interviews and observation depend on rapport and on probing what customers leave unsaid; AI helps plan, run surveys and analyse."
   - id: pt:capability/feedback-loop-closure
     type: Capability
     label: "Feedback loop closure"
@@ -689,6 +952,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can draft each reply from roadmap decisions, but telling a customer what was not taken up deserves a person's approval."
 
   # Capabilities of Customer onboarding & education
   - id: pt:capability/customer-onboarding
@@ -698,6 +964,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Customer-specific setup, migration and acceptance need a person coordinating with the customer and other subdomains; AI handles routine steps."
   - id: pt:capability/user-guide-and-help-content-authoring
     type: Capability
     label: "User guide and help content authoring"
@@ -705,6 +974,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can write guides from the approved catalog; a person approves each before publication because customers rely on it."
   - id: pt:capability/customer-training-delivery
     type: Capability
     label: "Customer training delivery"
@@ -712,6 +984,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      mode_secondary: [ai-led-human-approved]
+      provider: in-house
+      mode_reason: "Live training is led by a person who adapts to the customer; AI can draft the course material for approval."
   - id: pt:capability/help-content-currency
     type: Capability
     label: "Help content currency"
@@ -719,6 +995,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Detecting content that lags a catalog change can be programmed and AI can redraft it; a person approves the update."
 
   # Capabilities of Domain modeling & context mapping
   - id: pt:capability/strategic-domain-modeling
@@ -728,6 +1008,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Dividing the domain is a strategic judgement the team makes by consensus; AI can draft and challenge options but not own the choice."
   - id: pt:capability/bounded-context-mapping
     type: Capability
     label: "Bounded context mapping"
@@ -735,6 +1018,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Context boundaries and integration patterns are design trade-offs people must weigh; AI proposes maps and checks them against the design rules."
   - id: pt:capability/shared-model-registration
     type: Capability
     label: "Shared model registration"
@@ -742,6 +1028,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can prepare registry entries and find reusable models; a role holder approves what the team publishes or adopts as shared."
   - id: pt:capability/scope-change-modeling
     type: Capability
     label: "Scope change modeling"
@@ -749,6 +1038,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Reworking the model for a scope change needs the same human judgement as the original modeling, with AI drafting the revised model."
   - id: pt:capability/shared-asset-dependency-tracking
     type: Capability
     label: "Shared asset dependency tracking"
@@ -756,6 +1048,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: deterministic
+      mode_secondary: [ai-led-human-approved]
+      provider: in-house
+      mode_reason: "Recording versions and detecting changes is programmable; deciding how to respond to a withdrawn or faulty asset needs a role holder's approval."
   - id: pt:capability/model-decision-record
     type: Capability
     label: "Model decision record"
@@ -763,6 +1059,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can write the record from modeling discussions; the people who decided must confirm it states their reasons correctly."
   - id: pt:capability/glossary-drafting
     type: Capability
     label: "Glossary drafting"
@@ -770,6 +1069,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI drafts terms, definitions and synonyms from evidence well; each draft entry needs a person's review before it goes forward for approval."
   - id: pt:capability/actor-role-and-journey-modeling
     type: Capability
     label: "Actor, role and journey modeling"
@@ -777,6 +1079,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can draft actors, roles and journeys and spot missing capabilities; a role holder confirms they match the real domain."
   - id: pt:capability/domain-agent-scoping
     type: Capability
     label: "Domain agent scoping"
@@ -784,6 +1089,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "Agent scopes follow from the domain map and can be drafted or generated; a role holder approves each agent's contract and escalation limits."
 
   # Capabilities of Knowledge acquisition & practitioner research
   - id: pt:capability/rag-source-curation
@@ -793,6 +1101,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can find, summarise and record sources; a person must confirm the licence and accept each source as evidence."
   - id: pt:capability/practitioner-interviews-and-observation
     type: Capability
     label: "Practitioner interviews and observation"
@@ -800,6 +1111,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Practitioners give access and candour to people they trust; AI helps run, transcribe and analyse sessions but a person leads the relationship."
   - id: pt:capability/research-privacy-safeguards
     type: Capability
     label: "Research privacy safeguards"
@@ -807,6 +1121,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Retention and redaction can be coded, but consent and what to collect need an accountable person; may be required by law (jurisdiction to check)."
   - id: pt:capability/evidence-handoff
     type: Capability
     label: "Evidence handoff"
@@ -814,6 +1132,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-autonomous
+      provider: in-house
+      mode_reason: "Packaging evidence with its provenance is routine preparation within set rules; the catalog's approval step is the human check on it."
   - id: pt:capability/existing-knowledge-inventory
     type: Capability
     label: "Existing knowledge inventory"
@@ -821,6 +1142,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can list and classify every artifact; a role holder must confirm each artifact's authority and currency, which the files alone do not show."
 
   # Capabilities of Catalog stewardship & change control
   - id: pt:capability/meaning-approval
@@ -830,6 +1154,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Approval of authoritative meaning is the accountable human decision; AI supports it with consistency checks and evidence summaries but cannot give it."
   - id: pt:capability/catalog-change-control
     type: Capability
     label: "Catalog change control"
@@ -837,6 +1164,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "AI prepares the catalog update and validation tooling checks it by rule; a role holder approves each change before behavior changes."
   - id: pt:capability/change-impact-tracing
     type: Capability
     label: "Change impact tracing"
@@ -844,6 +1175,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-autonomous
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Tracing follows graph edges and text references without a decision per case; a role reviews the impact reports and missed links afterwards."
   - id: pt:capability/approved-knowledge-publishing
     type: Capability
     label: "Approved knowledge publishing"
@@ -851,6 +1186,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: deterministic
+      provider: in-house
+      mode_reason: "Publishing already approved entries is a build step from the catalog; no judgement is added after approval."
   - id: pt:capability/rule-correctness-review
     type: Capability
     label: "Rule correctness review"
@@ -858,6 +1196,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Judging whether a rule is right in practice needs a person weighing real cases and practitioners' views; AI gathers and compares the evidence."
   - id: pt:capability/catalog-error-correction
     type: Capability
     label: "Catalog error correction"
@@ -865,6 +1206,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can draft the correction and notify everything that relies on the entry; a role holder approves the corrected meaning and the notice."
   - id: pt:capability/catalog-version-history
     type: Capability
     label: "Catalog version history"
@@ -872,6 +1216,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: deterministic
+      provider: in-house
+      mode_reason: "Version control records what was in force, when and who approved it, without any judgement."
   - id: pt:capability/ontology-bundle-setup
     type: Capability
     label: "Ontology bundle setup"
@@ -879,6 +1226,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Name, permanent prefix, licence, stewards and decision rights are one-time team decisions; AI and templates produce the bundle files around them."
   - id: pt:capability/rule-classification-and-state-modeling
     type: Capability
     label: "Rule classification and state modeling"
@@ -886,6 +1237,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can classify rules and draft policies, invariants and state models; separating business meaning from technical choice needs a person's review of each draft."
   - id: pt:capability/knowledge-graph-authoring
     type: Capability
     label: "Knowledge graph authoring"
@@ -893,6 +1247,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Concept nodes derive from the catalog by rule and AI drafts the typed edges; a role holder reviews graph changes before they are merged."
   - id: pt:capability/bundle-indexing-and-competency-testing
     type: Capability
     label: "Bundle indexing and competency testing"
@@ -900,6 +1258,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: deterministic
+      mode_secondary: [ai-led-human-approved]
+      provider: in-house
+      mode_reason: "Index generation and checks run as code on every change; competency questions are AI-drafted and approved by a role holder."
 
   # Capabilities of Contracts & MCP tool catalog
   - id: pt:capability/contract-definition
@@ -909,6 +1271,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can write contracts from catalog rules; a role holder approves each because contracts bind other domains and enforce meaning."
   - id: pt:capability/api-documentation
     type: Capability
     label: "API documentation"
@@ -916,6 +1281,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: deterministic
+      mode_secondary: [ai-autonomous]
+      provider: in-house
+      mode_reason: "Reference documentation is generated from the contracts; AI writes the explanatory text within set limits, reviewed afterwards."
   - id: pt:capability/permissions-catalog-maintenance
     type: Capability
     label: "Permissions catalog maintenance"
@@ -923,6 +1292,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can derive required permissions from the contracts; permissions control access, so a role holder approves every change."
   - id: pt:capability/mcp-catalog-generation
     type: Capability
     label: "MCP catalog generation"
@@ -930,6 +1302,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: deterministic
+      provider: in-house
+      mode_reason: "The catalog is generator output from contracts and permissions; the judgement sits in those inputs, not in generation."
   - id: pt:capability/agent-tool-exposure
     type: Capability
     label: "Agent tool exposure"
@@ -937,6 +1312,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "What the product's AI agent may do is a risk and accountability decision for people; AI lists candidates and checks them against the standards."
   - id: pt:capability/capability-and-specification-writing
     type: Capability
     label: "Capability and specification writing"
@@ -944,6 +1322,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI groups stories and writes traceability records and Gherkin specifications well; a role holder approves each specification's acceptance criteria."
 
   # Capabilities of Consensus decisions & escalation
   - id: pt:capability/consensus-decision-making
@@ -953,6 +1334,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: human-only
+      provider: in-house
+      mode_reason: "Consensus is the members' own agreement and accountability; AI may prepare material but cannot consent for anyone."
   - id: pt:capability/facilitation-and-mediation-requests
     type: Capability
     label: "Facilitation, coaching and advice requests"
@@ -960,6 +1344,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: human-only
+      provider: in-house
+      mode_reason: "Deciding to ask for outside help in a disagreement rests on trust between members and is rare, sensitive and confidential."
   - id: pt:capability/deadlock-escalation
     type: Capability
     label: "Deadlock escalation"
@@ -967,6 +1354,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Members decide to escalate and own the case; AI can assemble the record of steps already taken."
   - id: pt:capability/team-decision-record
     type: Capability
     label: "Team decision record"
@@ -974,6 +1364,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "AI can draft and index each decision record, but members must confirm it states what they actually agreed."
   - id: pt:capability/emergency-referral-and-response
     type: Capability
     label: "Emergency referral and response"
@@ -981,6 +1375,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "AI can flag signals and draft the referral, but judging that a situation cannot wait and acting on it needs accountable people."
   - id: pt:capability/conflict-of-interest-handling
     type: Capability
     label: "Conflict of interest handling"
@@ -988,6 +1385,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "The rule can be checked mechanically against known stakes, but members must declare interests and judge whether a decision stands."
 
   # Capabilities of Membership & hiring
   - id: pt:capability/member-selection-and-hiring
@@ -997,6 +1398,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "The team chooses who it will work with; AI helps prepare and compare, and automated hiring decisions may be restricted by law (jurisdiction to check)."
   - id: pt:capability/technical-team-member-selection
     type: Capability
     label: "Technical Team member selection"
@@ -1004,6 +1408,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Choosing a colleague from available transfers is a judgement of fit by members; AI can summarize skills and needs."
   - id: pt:capability/member-exchange
     type: Capability
     label: "Member exchange"
@@ -1011,6 +1418,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: human-only
+      provider: in-house
+      mode_reason: "Exchanges are infrequent agreements between teams and the members concerned, resting on personal consent and trust."
   - id: pt:capability/member-removal-from-team
     type: Capability
     label: "Member removal from team"
@@ -1018,6 +1428,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: human-only
+      provider: in-house
+      mode_reason: "Removing a colleague needs the members' own judgement, accountability and confidentiality; AI should have no part in the decision."
   - id: pt:capability/new-member-onboarding
     type: Capability
     label: "New member onboarding"
@@ -1025,6 +1438,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      mode_secondary: [ai-autonomous]
+      provider: in-house
+      mode_reason: "AI can deliver product and process learning on demand, but joining a team and earning its trust takes members' time."
   - id: pt:capability/member-departure-handling
     type: Capability
     label: "Member departure handling"
@@ -1032,6 +1449,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Passing the resignation on is a fixed step; the conversation, handover and reallocation need members, with AI helping capture knowledge."
   - id: pt:capability/team-rebuild-cooperation
     type: Capability
     label: "Team rebuild cooperation"
@@ -1039,6 +1460,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: human-only
+      provider: in-house
+      mode_reason: "A rare, high-trust negotiation with the Management Team about who forms the team; too few cases and too sensitive for AI."
 
   # Capabilities of Responsibilities & TMLUs
   - id: pt:capability/responsibility-allocation
@@ -1048,6 +1472,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      mode_secondary: [ai-autonomous]
+      provider: in-house
+      mode_reason: "AI can find gaps, overlaps and single-holder responsibilities unprompted, but members must agree who takes each responsibility."
   - id: pt:capability/tmlu-negotiation
     type: Capability
     label: "TMLU negotiation"
@@ -1055,6 +1483,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: human-only
+      mode_secondary: [ai-assisted]
+      provider: in-house
+      mode_reason: "A TMLU is a personal commitment negotiated between members; AI may draft wording but the agreement and its content stay human and confidential."
   - id: pt:capability/tmlu-review
     type: Capability
     label: "TMLU review"
@@ -1062,6 +1494,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "AI can compare commitments with delivered work, but reviewing a colleague's commitments is a confidential peer judgement."
   - id: pt:capability/tmlu-record-keeping
     type: Capability
     label: "TMLU record keeping"
@@ -1069,6 +1504,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: deterministic
+      provider: in-house
+      mode_reason: "Storage, access, retention periods and legal holds follow set rules; a role owns the rules and the records stay within the team."
   - id: pt:capability/long-absence-cover
     type: Capability
     label: "Long-absence cover"
@@ -1076,6 +1514,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "AI can propose a cover plan from the absent member's responsibilities, but colleagues must agree to take them on and the absence is sensitive."
 
   # Capabilities of Project management
   - id: pt:capability/work-planning
@@ -1085,6 +1526,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can break roadmap items into planned work; members approve each plan because they commit to delivering it."
   - id: pt:capability/commitment-and-capacity-matching
     type: Capability
     label: "Commitment and capacity matching"
@@ -1092,6 +1536,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can match work to recorded commitments and capacity; each member must accept what is assigned to them."
   - id: pt:capability/progress-tracking
     type: Capability
     label: "Progress tracking"
@@ -1099,6 +1546,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-autonomous
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Status can be gathered from work systems and summarized without anyone acting on each item; members review the picture afterwards."
   - id: pt:capability/trade-off-reporting
     type: Capability
     label: "Trade-off reporting"
@@ -1106,6 +1557,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can set out options and consequences; a member checks each report is fair and complete before the team decides on it."
   - id: pt:capability/mandatory-change-planning
     type: Capability
     label: "Mandatory change planning"
@@ -1113,6 +1567,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can fit the change against other commitments and report progress; members approve the plan since the date is binding."
   - id: pt:capability/team-process-improvement
     type: Capability
     label: "Team process improvement"
@@ -1120,6 +1577,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "AI can surface patterns in how work went, but members must reflect honestly together and agree to change their own habits."
   - id: pt:capability/cross-team-improvement-sharing
     type: Capability
     label: "Cross-team improvement sharing"
@@ -1127,6 +1587,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Kaizen and gemba walks are people showing and observing real work; AI can prepare material and capture what was learned."
 
   # Capabilities of Team budget & P&L
   - id: pt:capability/operating-budget-planning
@@ -1136,6 +1599,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      mode_secondary: [ai-assisted]
+      provider: in-house
+      mode_reason: "AI can draft the budget from history and plans, but the team must agree it by consensus and answer for it."
   - id: pt:capability/product-p-l-review
     type: Capability
     label: "Product P&L review"
@@ -1143,6 +1610,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-autonomous
+      mode_secondary: [ai-assisted]
+      provider: in-house
+      mode_reason: "AI can read and explain the P&L each period unprompted; members only step in to decide what to do about it."
   - id: pt:capability/budget-tracking-and-variance
     type: Capability
     label: "Budget tracking and variance"
@@ -1150,6 +1621,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: deterministic
+      mode_secondary: [ai-autonomous]
+      provider: in-house
+      mode_reason: "Comparing actuals with budget is arithmetic against thresholds; AI adds the explanation of flagged variances for the team."
   - id: pt:capability/revenue-and-cost-forecasting
     type: Capability
     label: "Revenue and cost forecasting"
@@ -1157,6 +1632,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Projections compute from prices, subscriptions and planned spend, but the assumptions behind them need a role holder's judgement and approval."
   - id: pt:capability/financial-risk-reporting
     type: Capability
     label: "Financial risk reporting"
@@ -1164,6 +1643,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can find and draft the risks, but a report to Enterprise risk carries the team's accountability and needs approval."
 
   # Capabilities of Profit participation allocation
   - id: pt:capability/profit-share-allocation
@@ -1173,6 +1655,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Members decide by consensus how to split money that affects their own pay; AI only models the options."
   - id: pt:capability/bonus-structure-design
     type: Capability
     label: "Bonus structure design"
@@ -1180,6 +1665,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Fairness and trust between members need people to set the structure; calculating and sending allocations is then rule-based."
   - id: pt:capability/marketing-fund-allocation
     type: Capability
     label: "Marketing fund allocation"
@@ -1187,6 +1676,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Committing profit share is a consensus trade-off against bonuses and R&D; AI supplies the evidence and scenarios."
   - id: pt:capability/r-d-fund-allocation
     type: Capability
     label: "R&D fund allocation"
@@ -1194,6 +1686,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Committing profit share is a consensus trade-off against bonuses and marketing; AI supplies the evidence and scenarios."
 
   # Capabilities of Purchasing & outside services
   - id: pt:capability/product-purchasing
@@ -1203,6 +1698,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      mode_secondary: [ai-autonomous]
+      provider: in-house
+      mode_reason: "AI can compare options and prepare orders, but spending commits the team; small routine buys within limits could run unattended."
   - id: pt:capability/team-vendor-management
     type: Capability
     label: "Team vendor management"
@@ -1210,6 +1709,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      mode_secondary: [ai-assisted]
+      provider: in-house
+      mode_reason: "AI can track performance and renewal dates and recommend action; renewals and vendor relationships need a person's decision."
   - id: pt:capability/purchase-submission-for-payment
     type: Capability
     label: "Purchase submission for payment"
@@ -1217,6 +1720,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: deterministic
+      mode_secondary: [ai-led-human-approved]
+      provider: in-house
+      mode_reason: "Matching order, receipt and invoice and passing them to Payables is rule-based; receipt of services may need a person's confirmation."
   - id: pt:capability/outside-service-contracting
     type: Capability
     label: "Outside service contracting"
@@ -1224,6 +1731,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      mode_secondary: [ai-led-human-approved]
+      provider: in-house
+      mode_reason: "Negotiating and binding the team to terms needs an accountable person; AI drafts, compares terms and checks the delegated limits."
   - id: pt:capability/team-vendor-exit-planning
     type: Capability
     label: "Team vendor exit planning"
@@ -1231,6 +1742,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can assess dependency and draft exit plans from contracts and usage; the team approves which risks to accept."
 
   # Capabilities of Product roadmap & improvement
   - id: pt:capability/roadmap-prioritization
@@ -1240,6 +1754,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Ordering improvements is a consensus decision of the team's members; AI can gather feedback and analysis but cannot hold the decision."
   - id: pt:capability/roadmap-item-handoff
     type: Capability
     label: "Roadmap item handoff"
@@ -1247,6 +1764,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can draft defined items from agreed roadmap entries; a role holder confirms each item says what the team meant."
   - id: pt:capability/scope-change-initiation
     type: Capability
     label: "Scope change initiation"
@@ -1254,6 +1774,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can compare an improvement with the domain model and flag a scope change; a role holder confirms before the change starts."
   - id: pt:capability/product-results-reporting
     type: Capability
     label: "Product results reporting"
@@ -1261,6 +1784,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Figures can be compiled by rule and the report drafted by AI; a role holder answers for what goes to the Management Team."
   - id: pt:capability/improvement-outcome-review
     type: Capability
     label: "Improvement outcome review"
@@ -1268,6 +1795,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can compare results with what the roadmap intended; a role holder accepts the conclusion before it changes the roadmap."
 
   # Capabilities of Local innovation
   - id: pt:capability/innovation-capture
@@ -1277,6 +1807,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-autonomous
+      mode_secondary: [ai-assisted]
+      provider: in-house
+      mode_reason: "AI can log candidate innovations from the team's work as it happens at low risk; members add what only they notice."
   - id: pt:capability/innovation-sharing
     type: Capability
     label: "Innovation sharing"
@@ -1284,6 +1818,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can write up an innovation for the Technical Team; a role holder approves what is shared and that it is worth sharing."
   - id: pt:capability/local-innovation-trials
     type: Capability
     label: "Local innovation trials"
@@ -1291,6 +1828,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Choosing what to try, running it on the live product and judging its value needs a person, with AI doing much of the build."
   - id: pt:capability/new-product-idea-referral
     type: Capability
     label: "New product idea referral"
@@ -1298,6 +1838,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can spot ideas beyond the product's scope and draft the referral; a role holder decides whether to pass each one on."
 
   # Capabilities of New product & ontology proposals
   - id: pt:capability/new-venture-proposal
@@ -1307,6 +1850,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "The team puts its own judgement and credibility behind a proposal to the Management Team; AI helps assemble and write it."
   - id: pt:capability/proposed-ontology-drafting
     type: Capability
     label: "Proposed ontology drafting"
@@ -1314,6 +1860,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can outline a starting ontology from the idea and the guidelines; a role holder reviews it before it supports a proposal."
   - id: pt:capability/opportunity-assessment
     type: Capability
     label: "Opportunity assessment"
@@ -1321,6 +1870,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      mode_secondary: [ai-assisted]
+      provider: in-house
+      mode_reason: "AI can research and assemble the case; a person supplies customer insight and approves the claims about who it serves."
   - id: pt:capability/product-business-model-outline
     type: Capability
     label: "Product business model outline"
@@ -1328,6 +1881,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can model earnings and funding needs from stated assumptions; a role holder must own the assumptions and approve the outline."
   - id: pt:capability/authorized-venture-handover
     type: Capability
     label: "Authorized venture handover"
@@ -1335,6 +1891,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "AI can package the documents, but passing on what was learned and forming first members depends on trust between people."
 
   # Capabilities of Product succession & continuity
   - id: pt:capability/product-continuity-planning
@@ -1344,6 +1903,9 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Plans rest on members' own intentions and circumstances, which they must discuss and agree; AI helps draft and check coverage."
   - id: pt:capability/product-health-assessment
     type: Capability
     label: "Product health assessment"
@@ -1351,6 +1913,10 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Result indicators can be computed by rule, but judging whether a team remains sustainable is a judgement about people."
   - id: pt:capability/succession-case-preparation
     type: Capability
     label: "Succession case preparation"
@@ -1358,6 +1924,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "The case concerns members' futures and may admit the team cannot continue; members must write it honestly themselves, with AI help."
   - id: pt:capability/product-handover
     type: Capability
     label: "Product handover"
@@ -1365,6 +1934,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "AI can prepare knowledge and access transfers; people must pass on tacit knowledge and customer relationships and confirm the receivers are ready."
   - id: pt:capability/key-dependency-tracking
     type: Capability
     label: "Key dependency tracking"
@@ -1372,6 +1944,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Single-holder access can be listed by rule and knowledge gaps found by AI; a role holder agrees the findings and the remedies."
   - id: pt:capability/product-retirement-execution
     type: Capability
     label: "Product retirement execution"
@@ -1379,6 +1955,10 @@ nodes:
     props:
       status: candidate
       basis: map
+      mode: ai-assisted
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "Customer notice and ending contracts need an accountable person; data return, deletion and switch-off can run as scripted steps."
 
   # Candidate roles of the Product Team
   - id: pt:role/support-specialist
