@@ -22378,12 +22378,6 @@ edges:
   - from: mgmt:capability/common-vacancy-definition
     to: mgmt:contract/common-vacancy-definition
     type: documented_by
-  - from: mgmt:capability/common-need-identification
-    to: mgmt:capability/common-consensus-decision-making
-    type: triggers
-    props:
-      basis: "bss:catalog/contract/staffing-needs-identification; bss:catalog/contract/consensus-decision-making"
-      note: "The stated need is put to the team for its consensus decision"
   - from: mgmt:capability/common-consensus-decision-making
     to: mgmt:capability/common-vacancy-definition
     type: precedes
@@ -22498,3 +22492,15 @@ edges:
     props:
       basis: "bss:catalog/contract/vacancy-definition"
       note: "Destination of the role's requirements when screening is requested; on request, so not required."
+  - from: mgmt:capability/common-need-identification
+    to: mgmt:capability/common-operating-budget-planning
+    type: precedes
+    props:
+      basis: "Management domain map, decision of 5 December 2026; contracts/common-need-identification.md"
+      note: ""
+  - from: mgmt:capability/common-operating-budget-planning
+    to: mgmt:capability/common-consensus-decision-making
+    type: precedes
+    props:
+      basis: "Management domain map, decision of 5 December 2026; contracts/common-operating-budget-planning.md"
+      note: ""

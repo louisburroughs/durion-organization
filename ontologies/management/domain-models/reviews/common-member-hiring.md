@@ -7,7 +7,7 @@ version: 0.1.0
 
 # Review notes: Hiring a team member (common shape)
 
-Written by `scripts/journey.py apply` from the notes of the agents that took the journey `mgmt:journey/common-member-hiring` through phases 5 to 8 of the [how-to](../../../../guidelines/product-ontology/08-how-to-build.md). Everything here is an agent's report or Proposal, not a decision. Runs: `pt-management-1`, `pt-management-2`, `pt-management-pass2`.
+Written by `scripts/journey.py apply` from the notes of the agents that took the journey `mgmt:journey/common-member-hiring` through phases 5 to 8 of the [how-to](../../../../guidelines/product-ontology/08-how-to-build.md). Everything here is an agent's report or Proposal, not a decision. Runs: `decisions`, `pt-management-1`, `pt-management-2`, `pt-management-pass2`.
 
 ## For the steward
 
@@ -25,6 +25,12 @@ Only points whose answer would change a journey's stages, a capability's owner o
 | `pt-management-2` | Three teams (Product, Technical, Management) have no vacancy-definition capability. Does each get a filler, and does opening a vacancy need a Management Team step? | Stage 3 of the shape and a capability's owner in three teams |
 | `pt-management-pass2` | Does a slot get one tool design (operations, permissions) that every team's filler binds, or does each filler keep its own? No operations file exists for any of the six slots. | No stage or owner; the outcome of phase 8 for the shape, and whether the teams' equivalent error codes and operations are merged. |
 | `pt-management-pass2` | The graph holds 'Hiring within corporate procedures (common) requires Vacancy definition (common)' and 'Member selection (common) requires Vacancy definition (common)', but three teams have no filler for that slot. Is the requirement meant for every team (so each needs a filler), or only where a filler exists? | Stage 3 of the shape and a capability's existence and owner in the Product, Technical and Management Teams; linked to the question on fillers already in the review notes. |
+
+### Decided since the run
+
+| From | Question | Decision |
+| --- | --- | --- |
+| `decisions` | Is the need for a new member agreed by consensus before the budget check? | No (5 December 2026, Management domain map). The only consensus before selection is the one to open the vacancy, after the budget check. The slot files were reworded: the budget check starts from a stated need, and the need goes to the budget check and then to the consensus to open. The questions below that ask this are answered. Still contradicting, left for the consolidation: the Product Team's operating-budget-planning and member-selection-and-hiring (contract, specification, tool design) and its code pt.not-ready.membership-need-not-agreed; Business Support's staffing-needs-identification and operating-budget-management contracts; and the graph edges 'bss staffing-needs-identification triggers consensus-decision-making', 'bss operating-budget-management requires consensus-decision-making' and 'pt operating-budget-planning requires consensus-decision-making'. |
 
 ## Hand-overs with no context-map row
 
@@ -88,7 +94,6 @@ Nothing.
 | `pt-management-2` | The approval of the role description rests on the Business Support filler's candidate mode; a slot has no mode. Whether approval is one role's or the team's is open. | ontologies/business-support/domain-models/domain-map.md |
 | `pt-management-2` | Role questions: who holds the team's budget role and membership role in each team. | ontologies/management/domain-models/domain-map.md |
 | `pt-management-2` | Guarantee 6 of the budget slot's contract (nothing promised about corporate procedures) has no scenario. | ontologies/management/domain-models/domain-map.md |
-| `pt-management-2` | Edge not added to the graph, waiting on the steward's answer about the budget check and consensus: mgmt:capability/common-operating-budget-planning requires mgmt:capability/common-consensus-decision-making | Management domain map |
 | `pt-management-2` | Edge not added to the graph, waiting on the steward's answer about the budget check and consensus: mgmt:capability/common-hiring-within-corporate-procedures requires mgmt:capability/common-operating-budget-planning | Management domain map |
 | `pt-management-pass2` | The graph edge 'common-hiring-within-corporate-procedures requires common-vacancy-definition' is not in the 'Related capabilities' table of the slot's contract. | ontologies/management/domain-models/domain-map.md |
 | `pt-management-pass2` | Every proposed difference carries the same placeholder reason; a 'slot-unfilled' item has no 'decision' field, so an intended gap cannot be told apart from a missing filler. | ontologies/technical/domain-models/domain-map.md |
