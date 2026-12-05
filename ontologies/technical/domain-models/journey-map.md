@@ -9,7 +9,7 @@ sources: [tech:model/domain-map]
 
 # Technical Team journey map
 
-A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 125 journeys with 631 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
+A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 125 journeys with 630 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
 
 The domain agents proposed these in December 2026. **None is agreed.**
 
@@ -1812,13 +1812,13 @@ Closes the development side when a member in development resigns or leaves Durio
 
 ### Hiring a Technical Team member
 
-Takes the Technical Team from a recognised staffing need to a selected person employed and placed in the team, within corporate personnel and budget procedures.
+Takes the Technical Team from a recognised staffing need to a selected person employed by Durion, within corporate personnel and budget procedures. Placement in the team and workplace set-up follow in their own journeys.
 
 - **Kind:** lifecycle
 - **Trigger:** The team identifies a need for a new member, for example a skill gap, a mentor shortfall or a cover gap
-- **Outcome:** The selected person is employed by Durion and placed in the Technical Team as a member
+- **Outcome:** The selected person is employed by Durion; the applicant record is closed
 - **Comes from:** Staffing plan review (this domain); Responsibility cover planning (this domain) where a gap needs a new member
-- **Leads to:** New-hire onboarding and capability assessment (tech-talent-development); First TMLU agreement (this domain); Payroll set-up (mgmt-human-resources)
+- **Leads to:** Placing a person in the Technical Team (Management Team, mgmt:journey/technical-team-placement); New-hire onboarding and capability assessment (tech-talent-development); First TMLU agreement (this domain); Payroll set-up (mgmt-human-resources)
 - **Shape:** Hiring a team member (common shape) (`mgmt:journey/common-member-hiring`). Differences from the shape are listed per stage: *decided* or *proposed* (no decision yet).
 
 | # | Stage | Capabilities | Roles | Differences from the shape |
@@ -1831,7 +1831,6 @@ Takes the Technical Team from a recognised staffing need to a selected person em
 | 6 | Selection of the new member | Member selection, Consensus decision-making, Conduct and conflict-of-interest application | Membership coordinator, Talent pathway steward, Consensus facilitator | adds Conduct and conflict-of-interest application (*proposed*): In the journey as first proposed; not yet confirmed as a deliberate difference. |
 | 7 | Offer and employment within corporate procedures<br>*Gap:* Who signs the employment agreement is not decided in the domain maps; roles are candidates only. (The Management Team makes the offer, in Talent acquisition: decided 4 December 2026.) | Hiring within corporate procedures, Offer of employment (Management Team), Pre-employment background check (Management Team), Employment eligibility verification (Management Team), Employment agreements (Management Team), New-hire intake (Management Team) | Membership coordinator, Employment and separation officer (Management Team), People and pay framework steward (Management Team) | – |
 | 8 | Closing of the applicant record and disposal of records of candidates not hired | Applicant record keeping (Business Support Team), Non-hire record disposal (Business Support Team) | Candidate screener (Business Support Team), Membership coordinator | – |
-| 9 | Placement in the team and workplace set-up | Technical Team placement (Management Team), Joiner and leaver setup (Management Team) | Membership coordinator, Workplace technology administrator (Management Team) | added stage (*proposed*): In the journey as first proposed; not yet confirmed as a deliberate difference. |
 
 ### Taking in a placed graduate or developing employee
 

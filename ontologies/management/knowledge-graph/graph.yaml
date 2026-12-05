@@ -5841,15 +5841,15 @@ nodes:
   - id: mgmt:journey/mgmt-member-hiring
     type: Journey
     label: "Hiring a Management Team member"
-    description: "Takes the Management Team from a gap in its own membership to a new member who is employed, onboarded and carrying responsibilities."
+    description: "Takes the Management Team from a gap in its own membership to a selected person who is employed. Onboarding and the allocation of responsibilities follow in their own journey."
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
       trigger: "The Management Team finds a responsibility uncovered or a role and skills it lacks"
-      outcome: "The selected person is employed, onboarded and holds allocated responsibilities in the Management Team"
+      outcome: "The selected person is employed by Durion; the applicant record is closed"
       hands_from: ["Responsibility coverage cycle (this domain)", "Departure handover (this domain)", "Workforce planning (mgmt-human-resources, Talent acquisition)"]
-      hands_to: ["New-hire intake and employment (mgmt-human-resources, Talent acquisition and Employment & separation)", "Joiner set-up (mgmt-shared-operations, Workplace technology & support)"]
+      hands_to: ["New-hire intake and employment (mgmt-human-resources, Talent acquisition and Employment & separation)", "Onboarding a new Management Team member (this domain)"]
       deviations:
         - kind: add-capability
           stage: need
@@ -5859,16 +5859,6 @@ nodes:
         - kind: add-capability
           stage: selection
           capability: mgmt:capability/decision-conflict-handling
-          reason: "In the journey as first proposed; not yet confirmed as a deliberate difference."
-          decision: ""
-        - kind: add-stage
-          stage: close
-          name: "Onboarding into the team's work and ways of working"
-          reason: "In the journey as first proposed; not yet confirmed as a deliberate difference."
-          decision: ""
-        - kind: add-stage
-          stage: close
-          name: "Allocation of responsibilities to the new member"
           reason: "In the journey as first proposed; not yet confirmed as a deliberate difference."
           decision: ""
       stages:
@@ -5897,6 +5887,18 @@ nodes:
         - name: "Closing of the applicant record and disposal of records of candidates not hired"
           of: close
           roles: ["bss:role/candidate-screener", "mgmt:role/management-membership-steward"]
+  - id: mgmt:journey/mgmt-new-member-onboarding
+    type: Journey
+    label: "Onboarding a new Management Team member"
+    description: "Takes a person the Management Team has hired from employment to working in the team and carrying allocated responsibilities. Moved out of Hiring a Management Team member by the decision of 5 December 2026 that hiring ends where the common shape ends."
+    props:
+      status: candidate
+      basis: proposal
+      kind: lifecycle
+      trigger: "A person the Management Team selected has been employed"
+      outcome: "The new member is onboarded and holds allocated responsibilities in the Management Team"
+      hands_from: ["Hiring a Management Team member (this domain)"]
+      stages:
         - name: "Onboarding into the team's work and ways of working"
           roles: ["mgmt:role/management-membership-steward", "mgmt:role/management-work-coordinator", "mgmt:role/workplace-technology-administrator", "bss:role/people-practice-trainer"]
         - name: "Allocation of responsibilities to the new member"
@@ -20031,40 +20033,45 @@ edges:
     type: uses
     props:
       stage: 8
-  - from: mgmt:journey/mgmt-member-hiring
+  - from: mgmt:journey/mgmt-new-member-onboarding
     to: mgmt:capability/new-member-onboarding
     type: uses
     props:
-      stage: 9
-  - from: mgmt:journey/mgmt-member-hiring
+      stage: 1
+  - from: mgmt:journey/mgmt-new-member-onboarding
     to: mgmt:capability/joiner-and-leaver-setup
     type: uses
     props:
-      stage: 9
-  - from: mgmt:journey/mgmt-member-hiring
+      stage: 1
+  - from: mgmt:journey/mgmt-new-member-onboarding
     to: bss:capability/onboarding-and-feedback-materials
     type: uses
     props:
-      stage: 9
-  - from: mgmt:journey/mgmt-member-hiring
+      stage: 1
+  - from: mgmt:journey/mgmt-new-member-onboarding
     to: mgmt:capability/responsibility-allocation
     type: uses
     props:
-      stage: 10
-  - from: mgmt:journey/mgmt-member-hiring
+      stage: 2
+  - from: mgmt:journey/mgmt-new-member-onboarding
     to: mgmt:capability/member-tmlu-agreement
     type: uses
     props:
-      stage: 10
-  - from: mgmt:journey/mgmt-member-hiring
+      stage: 2
+  - from: mgmt:journey/mgmt-new-member-onboarding
     to: mgmt:capability/commitment-matching
     type: uses
     props:
-      stage: 10
+      stage: 2
   - from: mgmt:journey/mgmt-member-hiring
     to: mgmt:journey/common-member-hiring
     type: is_a
   - from: mgmt:journey/mgmt-member-hiring
+    to: mgmt:domain/team-management
+    type: relates_to
+    props:
+      home: true
+  - from: mgmt:journey/mgmt-new-member-onboarding
     to: mgmt:domain/team-management
     type: relates_to
     props:

@@ -4484,15 +4484,15 @@ nodes:
   - id: tech:journey/member-hiring
     type: Journey
     label: "Hiring a Technical Team member"
-    description: "Takes the Technical Team from a recognised staffing need to a selected person employed and placed in the team, within corporate personnel and budget procedures."
+    description: "Takes the Technical Team from a recognised staffing need to a selected person employed by Durion, within corporate personnel and budget procedures. Placement in the team and workplace set-up follow in their own journeys."
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
       trigger: "The team identifies a need for a new member, for example a skill gap, a mentor shortfall or a cover gap"
-      outcome: "The selected person is employed by Durion and placed in the Technical Team as a member"
+      outcome: "The selected person is employed by Durion; the applicant record is closed"
       hands_from: ["Staffing plan review (this domain)", "Responsibility cover planning (this domain) where a gap needs a new member"]
-      hands_to: ["New-hire onboarding and capability assessment (tech-talent-development)", "First TMLU agreement (this domain)", "Payroll set-up (mgmt-human-resources)"]
+      hands_to: ["Placing a person in the Technical Team (Management Team, mgmt:journey/technical-team-placement)", "New-hire onboarding and capability assessment (tech-talent-development)", "First TMLU agreement (this domain)", "Payroll set-up (mgmt-human-resources)"]
       deviations:
         - kind: add-capability
           stage: need
@@ -4507,11 +4507,6 @@ nodes:
         - kind: add-capability
           stage: selection
           capability: tech:capability/conduct-and-conflict-of-interest-application
-          reason: "In the journey as first proposed; not yet confirmed as a deliberate difference."
-          decision: ""
-        - kind: add-stage
-          stage: close
-          name: "Placement in the team and workplace set-up"
           reason: "In the journey as first proposed; not yet confirmed as a deliberate difference."
           decision: ""
       stages:
@@ -4541,8 +4536,6 @@ nodes:
         - name: "Closing of the applicant record and disposal of records of candidates not hired"
           of: close
           roles: ["bss:role/candidate-screener", "tech:role/membership-coordinator"]
-        - name: "Placement in the team and workplace set-up"
-          roles: ["tech:role/membership-coordinator", "mgmt:role/workplace-technology-administrator"]
   - id: tech:journey/graduate-and-developing-employee-placement
     type: Journey
     label: "Taking in a placed graduate or developing employee"
@@ -13618,16 +13611,6 @@ edges:
     type: uses
     props:
       stage: 8
-  - from: tech:journey/member-hiring
-    to: mgmt:capability/technical-team-placement
-    type: uses
-    props:
-      stage: 9
-  - from: tech:journey/member-hiring
-    to: mgmt:capability/joiner-and-leaver-setup
-    type: uses
-    props:
-      stage: 9
   - from: tech:journey/member-hiring
     to: mgmt:journey/common-member-hiring
     type: is_a

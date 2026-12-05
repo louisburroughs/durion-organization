@@ -9,7 +9,7 @@ sources: [mgmt:model/domain-map]
 
 # Management Team journey map
 
-A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 152 journeys with 810 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
+A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 153 journeys with 810 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
 
 The domain agents proposed these in December 2026. **None is agreed.**
 
@@ -2382,13 +2382,13 @@ Builds a company-wide view of what Durion spends with which vendors and sets the
 
 ### Hiring a Management Team member
 
-Takes the Management Team from a gap in its own membership to a new member who is employed, onboarded and carrying responsibilities.
+Takes the Management Team from a gap in its own membership to a selected person who is employed. Onboarding and the allocation of responsibilities follow in their own journey.
 
 - **Kind:** lifecycle
 - **Trigger:** The Management Team finds a responsibility uncovered or a role and skills it lacks
-- **Outcome:** The selected person is employed, onboarded and holds allocated responsibilities in the Management Team
+- **Outcome:** The selected person is employed by Durion; the applicant record is closed
 - **Comes from:** Responsibility coverage cycle (this domain); Departure handover (this domain); Workforce planning (mgmt-human-resources, Talent acquisition)
-- **Leads to:** New-hire intake and employment (mgmt-human-resources, Talent acquisition and Employment & separation); Joiner set-up (mgmt-shared-operations, Workplace technology & support)
+- **Leads to:** New-hire intake and employment (mgmt-human-resources, Talent acquisition and Employment & separation); Onboarding a new Management Team member (this domain)
 - **Shape:** Hiring a team member (common shape) (`mgmt:journey/common-member-hiring`). Differences from the shape are listed per stage: *decided* or *proposed* (no decision yet).
 
 | # | Stage | Capabilities | Roles | Differences from the shape |
@@ -2401,8 +2401,20 @@ Takes the Management Team from a gap in its own membership to a new member who i
 | 6 | Selection of the new member by consensus | Member selection, Consensus decision-making, Decision conflict handling | Management Team membership steward, Management Team consensus facilitator | adds Decision conflict handling (*proposed*): In the journey as first proposed; not yet confirmed as a deliberate difference. |
 | 7 | Hiring and employment of the selected person | Team hiring within procedures, Offer of employment, Pre-employment background check, Employment eligibility verification, Employment agreements, New-hire intake | Management Team membership steward, Employment and separation officer | – |
 | 8 | Closing of the applicant record and disposal of records of candidates not hired | Applicant record keeping (Business Support Team), Non-hire record disposal (Business Support Team) | Candidate screener (Business Support Team), Management Team membership steward | – |
-| 9 | Onboarding into the team's work and ways of working | New member onboarding, Joiner and leaver setup, Onboarding and feedback training and materials (Business Support Team) | Management Team membership steward, Management Team work coordinator, Workplace technology administrator, People-practice trainer (Business Support Team) | added stage (*proposed*): In the journey as first proposed; not yet confirmed as a deliberate difference. |
-| 10 | Allocation of responsibilities to the new member<br>*Gap:* TMLUs for Management Team members are proposed in the operating model but not ratified. | Responsibility allocation, Member TMLU agreement, Commitment matching | Management Team responsibilities steward, Management Team work coordinator | added stage (*proposed*): In the journey as first proposed; not yet confirmed as a deliberate difference. |
+
+### Onboarding a new Management Team member
+
+Takes a person the Management Team has hired from employment to working in the team and carrying allocated responsibilities. Moved out of Hiring a Management Team member by the decision of 5 December 2026 that hiring ends where the common shape ends.
+
+- **Kind:** lifecycle
+- **Trigger:** A person the Management Team selected has been employed
+- **Outcome:** The new member is onboarded and holds allocated responsibilities in the Management Team
+- **Comes from:** Hiring a Management Team member (this domain)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Onboarding into the team's work and ways of working | New member onboarding, Joiner and leaver setup, Onboarding and feedback training and materials (Business Support Team) | Management Team membership steward, Management Team work coordinator, Workplace technology administrator, People-practice trainer (Business Support Team) |
+| 2 | Allocation of responsibilities to the new member<br>*Gap:* TMLUs for Management Team members are proposed in the operating model but not ratified. | Responsibility allocation, Member TMLU agreement, Commitment matching | Management Team responsibilities steward, Management Team work coordinator |
 
 ### Handing over a departing Management Team member's responsibilities
 
@@ -2697,8 +2709,8 @@ The one shape of hiring a team member for every team: from a need for a new memb
 | 6 `selection` | Member selection<br>Consensus decision-making | Member selection<br>Consensus decision-making<br>adds Decision conflict handling *(proposed)* | Member selection and hiring<br>Consensus decision-making | Member selection<br>Consensus decision-making<br>adds Conduct and conflict-of-interest application *(proposed)* |
 | 7 `employment` | Hiring under corporate procedures | Team hiring within procedures | Member selection and hiring | Hiring within corporate procedures |
 | 8 `close` | as the shape | as the shape | as the shape | as the shape |
-| Added stages | – | Onboarding into the team's work and ways of working *(proposed)*<br>Allocation of responsibilities to the new member *(proposed)* | – | Placement in the team and workplace set-up *(proposed)* |
-| Differences | 0 decided, 3 proposed, 0 gaps | 0 decided, 4 proposed, 0 gaps | 0 decided, 1 proposed, 0 gaps | 0 decided, 4 proposed, 0 gaps |
+| Added stages | – | – | – | – |
+| Differences | 0 decided, 3 proposed, 0 gaps | 0 decided, 2 proposed, 0 gaps | 0 decided, 1 proposed, 0 gaps | 0 decided, 3 proposed, 0 gaps |
 
 ## Capabilities in no journey
 
