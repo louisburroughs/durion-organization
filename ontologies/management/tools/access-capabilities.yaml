@@ -24,6 +24,17 @@ access_capabilities:
   roles:
   - mgmt:role/enterprise-risk-officer
   - mgmt:role/compliance-officer
+- id: mgmt:access/decision-conflict-handling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/decision-conflict-handling/record-personal-stake
+  - mgmt:permission/decision-conflict-handling/list-personal-stakes
+  - mgmt:permission/decision-conflict-handling/record-stake-handling
+  basis: owned_by
+  roles:
+  - mgmt:role/management-consensus-facilitator
 - id: mgmt:access/employee-record-opening
   label: Opening and keeping a new employee's record
   description: Opening the employment record of an approved hire with where the person works, reading it, and confirming the person is on payroll before the hand-over.
@@ -228,6 +239,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/employment-and-separation-officer
+- id: mgmt:access/responsibility-coverage-review
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/responsibility-coverage-review/propose-coverage-findings
+  - mgmt:permission/responsibility-coverage-review/approve-coverage-findings
+  - mgmt:permission/responsibility-coverage-review/read-coverage-findings
+  basis: owned_by
+  roles:
+  - mgmt:role/management-responsibilities-steward
 - id: mgmt:access/selected-hire-hand-over
   label: Handing over the person a team has selected
   description: Passing the person a team has selected by consensus, and the published role, to the Management Team to be taken on as an employee.

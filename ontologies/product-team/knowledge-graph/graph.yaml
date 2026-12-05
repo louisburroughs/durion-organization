@@ -5615,6 +5615,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can derive skill gaps from work and commitment data; the team states the need. Mirrors Business Support's filler of the same slot (decision of 5 December 2026 that every team fills every slot); not yet reviewed by the team's domain agent."
+    sources: ["pt:catalog/capability/membership-need-identification"]
   - id: pt:capability/vacancy-definition
     type: Capability
     label: "Vacancy definition"
@@ -5625,6 +5626,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI drafts the role description from the identified need; the team approves it before asking for the vacancy to be opened. Mirrors Business Support's filler of the same slot (decision of 5 December 2026 that every team fills every slot); not yet reviewed by the team's domain agent."
+    sources: ["pt:catalog/capability/vacancy-definition"]
 
 edges:
   - from: pt:domain/product-development

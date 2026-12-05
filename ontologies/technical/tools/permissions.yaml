@@ -6,6 +6,46 @@ status: draft
 generated_from:
 - operations/*.yaml
 permissions:
+- id: tech:permission/conduct-and-conflict-of-interest-application/read-conduct-code-and-rule
+  capability: tech:capability/conduct-and-conflict-of-interest-application
+  kind: query
+  operations:
+  - tech:operation/conduct-and-conflict-of-interest-application/read-conduct-code-and-rule
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/conduct-and-conflict-of-interest-application/record-interest-declaration
+  capability: tech:capability/conduct-and-conflict-of-interest-application
+  kind: command
+  operations:
+  - tech:operation/conduct-and-conflict-of-interest-application/record-interest-declaration
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/conduct-and-conflict-of-interest-application/record-standing-aside
+  capability: tech:capability/conduct-and-conflict-of-interest-application
+  kind: command
+  operations:
+  - tech:operation/conduct-and-conflict-of-interest-application/record-standing-aside
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/conduct-and-conflict-of-interest-application/list-declared-interests
+  capability: tech:capability/conduct-and-conflict-of-interest-application
+  kind: query
+  operations:
+  - tech:operation/conduct-and-conflict-of-interest-application/list-declared-interests
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: tech:permission/hiring-within-corporate-procedures/check-hire-readiness
   capability: tech:capability/hiring-within-corporate-procedures
   kind: query
@@ -46,6 +86,36 @@ permissions:
   ai_agent: with_person
   description: Pass the selected person's identity and published role to the Management Team's new-hire intake for employment. Sends personal data to Human Resources.
   described: true
+- id: tech:permission/mentor-capacity-monitoring/record-mentor-availability
+  capability: tech:capability/mentor-capacity-monitoring
+  kind: command
+  operations:
+  - tech:operation/mentor-capacity-monitoring/record-mentor-availability
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/mentor-capacity-monitoring/check-mentor-capacity
+  capability: tech:capability/mentor-capacity-monitoring
+  kind: query
+  operations:
+  - tech:operation/mentor-capacity-monitoring/check-mentor-capacity
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/mentor-capacity-monitoring/record-mentor-shortfall
+  capability: tech:capability/mentor-capacity-monitoring
+  kind: command
+  operations:
+  - tech:operation/mentor-capacity-monitoring/record-mentor-shortfall
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: tech:permission/new-hire-onboarding/record-handover-received
   capability: tech:capability/new-hire-onboarding
   kind: command
@@ -86,3 +156,43 @@ permissions:
   ai_agent: with_person
   description: Lets the holder pass an onboarded person on to capability assessment and tell the Talent pathway steward that onboarding has ended.
   described: true
+- id: tech:permission/responsibility-cover-planning/list-single-holder-dependencies
+  capability: tech:capability/responsibility-cover-planning
+  kind: query
+  operations:
+  - tech:operation/responsibility-cover-planning/list-single-holder-dependencies
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/responsibility-cover-planning/propose-cover-arrangement
+  capability: tech:capability/responsibility-cover-planning
+  kind: command
+  operations:
+  - tech:operation/responsibility-cover-planning/propose-cover-arrangement
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/responsibility-cover-planning/approve-cover-arrangement
+  capability: tech:capability/responsibility-cover-planning
+  kind: command
+  operations:
+  - tech:operation/responsibility-cover-planning/approve-cover-arrangement
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/responsibility-cover-planning/record-cover-gap
+  capability: tech:capability/responsibility-cover-planning
+  kind: command
+  operations:
+  - tech:operation/responsibility-cover-planning/record-cover-gap
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false

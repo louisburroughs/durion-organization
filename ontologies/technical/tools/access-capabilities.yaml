@@ -4,6 +4,18 @@
 id: tech:tools/access-capabilities
 status: draft
 access_capabilities:
+- id: tech:access/conduct-and-conflict-of-interest-application
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/conduct-and-conflict-of-interest-application/read-conduct-code-and-rule
+  - tech:permission/conduct-and-conflict-of-interest-application/record-interest-declaration
+  - tech:permission/conduct-and-conflict-of-interest-application/record-standing-aside
+  - tech:permission/conduct-and-conflict-of-interest-application/list-declared-interests
+  basis: owned_by
+  roles:
+  - tech:role/consensus-facilitator
 - id: tech:access/hire-coordination
   label: Coordinating a Technical Team hire
   description: 'Carry a hire the Technical Team has selected through the team''s side of the corporate procedures: check what it lacks, prepare and approve the hand-over, and hand the selected hire to the Management Team.'
@@ -16,6 +28,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/membership-coordinator
+- id: tech:access/mentor-capacity-monitoring
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/mentor-capacity-monitoring/record-mentor-availability
+  - tech:permission/mentor-capacity-monitoring/check-mentor-capacity
+  - tech:permission/mentor-capacity-monitoring/record-mentor-shortfall
+  basis: owned_by
+  roles:
+  - tech:role/talent-pathway-steward
 - id: tech:access/new-hire-onboarding-guide
   label: Onboard a person placed in the Technical Team
   description: Receive a person handed to the team, check that the lab environment is ready, record the welcome and pass the person on to capability assessment.
@@ -28,3 +51,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/onboarding-guide
+- id: tech:access/responsibility-cover-planning
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/responsibility-cover-planning/list-single-holder-dependencies
+  - tech:permission/responsibility-cover-planning/propose-cover-arrangement
+  - tech:permission/responsibility-cover-planning/approve-cover-arrangement
+  - tech:permission/responsibility-cover-planning/record-cover-gap
+  basis: owned_by
+  roles:
+  - tech:role/tmlu-steward

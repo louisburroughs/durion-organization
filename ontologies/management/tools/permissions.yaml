@@ -66,6 +66,36 @@ permissions:
   ai_agent: none
   description: Lets a person approve a condition of employment, after which a hire can be tested and declined on it.
   described: true
+- id: mgmt:permission/decision-conflict-handling/record-personal-stake
+  capability: mgmt:capability/decision-conflict-handling
+  kind: command
+  operations:
+  - mgmt:operation/decision-conflict-handling/record-personal-stake
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/decision-conflict-handling/list-personal-stakes
+  capability: mgmt:capability/decision-conflict-handling
+  kind: query
+  operations:
+  - mgmt:operation/decision-conflict-handling/list-personal-stakes
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/decision-conflict-handling/record-stake-handling
+  capability: mgmt:capability/decision-conflict-handling
+  kind: command
+  operations:
+  - mgmt:operation/decision-conflict-handling/record-stake-handling
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/device-provisioning-and-lifecycle/issue-device
   capability: mgmt:capability/device-provisioning-and-lifecycle
   kind: command
@@ -456,6 +486,36 @@ permissions:
   ai_agent: none
   description: Lets a person confirm whether the published condition is met and report that answer, without the findings, to intake.
   described: true
+- id: mgmt:permission/responsibility-coverage-review/propose-coverage-findings
+  capability: mgmt:capability/responsibility-coverage-review
+  kind: command
+  operations:
+  - mgmt:operation/responsibility-coverage-review/propose-coverage-findings
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/responsibility-coverage-review/approve-coverage-findings
+  capability: mgmt:capability/responsibility-coverage-review
+  kind: command
+  operations:
+  - mgmt:operation/responsibility-coverage-review/approve-coverage-findings
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/responsibility-coverage-review/read-coverage-findings
+  capability: mgmt:capability/responsibility-coverage-review
+  kind: query
+  operations:
+  - mgmt:operation/responsibility-coverage-review/read-coverage-findings
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/role-and-pay-frameworks/list-published-roles
   capability: mgmt:capability/role-and-pay-frameworks
   kind: query

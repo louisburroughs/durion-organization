@@ -1502,6 +1502,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Comparing mentor numbers with people in development is a count against a set threshold, with shortfalls raised automatically."
+    sources: ["tech:catalog/capability/mentor-capacity-monitoring", "tech:catalog/contract/mentor-capacity-monitoring"]
   - id: tech:capability/learning-effectiveness-review
     type: Capability
     label: "Learning effectiveness review"
@@ -1579,6 +1580,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Members must reach consensus themselves; AI can prepare options, evidence and summaries but cannot consent on a member's behalf."
+    sources: ["tech:catalog/capability/consensus-decision-making"]
   - id: tech:capability/escalation-to-management
     type: Capability
     label: "Escalation to Management"
@@ -1622,6 +1624,7 @@ nodes:
       mode_reason: "Declaring an interest and standing aside is a personal act of integrity and trust between members that AI cannot perform."
 
   # Capabilities of Membership & hiring
+    sources: ["tech:catalog/capability/conduct-and-conflict-of-interest-application", "tech:catalog/contract/conduct-and-conflict-of-interest-application"]
   - id: tech:capability/member-selection
     type: Capability
     label: "Member selection"
@@ -1632,6 +1635,7 @@ nodes:
       mode: human-only
       provider: in-house
       mode_reason: "The team chooses whom it will work with by consensus; trust, fit and accountability for a selection decision rest with people."
+    sources: ["tech:catalog/capability/member-selection"]
   - id: tech:capability/hiring-within-corporate-procedures
     type: Capability
     label: "Hiring within corporate procedures"
@@ -1654,6 +1658,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "AI can analyse workload and skill gaps, but judging needed skills and mentor capacity depends on members' knowledge of the team."
+    sources: ["tech:catalog/capability/staffing-needs-planning"]
   - id: tech:capability/membership-change-handling
     type: Capability
     label: "Membership change handling"
@@ -1720,6 +1725,7 @@ nodes:
       mode_reason: "AI can find single-holder responsibilities and access and propose cover; members must agree to take on each cover arrangement."
 
   # Capabilities of Project management
+    sources: ["tech:catalog/capability/responsibility-cover-planning", "tech:catalog/contract/responsibility-cover-planning"]
   - id: tech:capability/team-work-planning
     type: Capability
     label: "Team work planning"
@@ -1805,6 +1811,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft the budget from plans and past spending; the team agrees it by consensus and is accountable for it."
+    sources: ["tech:catalog/capability/operating-budget-planning"]
   - id: tech:capability/budget-tracking
     type: Capability
     label: "Budget tracking"
@@ -5080,6 +5087,52 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI drafts the role description from the identified need; the team approves it before asking for the vacancy to be opened. Mirrors Business Support's filler of the same slot (decision of 5 December 2026 that every team fills every slot); not yet reviewed by the team's domain agent."
+    sources: ["tech:catalog/capability/vacancy-definition"]
+  - id: tech:specification/conduct-and-conflict-of-interest-application
+    type: Document
+    label: "Conduct and conflict-of-interest application (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/conduct-and-conflict-of-interest-application"]
+  - id: tech:specification/mentor-capacity-monitoring
+    type: Document
+    label: "Mentor capacity monitoring (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/mentor-capacity-monitoring"]
+  - id: tech:specification/responsibility-cover-planning
+    type: Document
+    label: "Responsibility cover planning (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/responsibility-cover-planning"]
+  - id: tech:contract/conduct-and-conflict-of-interest-application
+    type: Document
+    label: "Conduct and conflict-of-interest application: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/conduct-and-conflict-of-interest-application"]
+  - id: tech:contract/mentor-capacity-monitoring
+    type: Document
+    label: "Mentor capacity monitoring: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/mentor-capacity-monitoring"]
+  - id: tech:contract/responsibility-cover-planning
+    type: Document
+    label: "Responsibility cover planning: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/responsibility-cover-planning"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -14740,3 +14793,30 @@ edges:
     type: uses
     props:
       stage: 3
+  - from: tech:capability/conduct-and-conflict-of-interest-application
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: tech:capability/conduct-and-conflict-of-interest-application
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: tech:capability/conduct-and-conflict-of-interest-application
+    to: tech:specification/conduct-and-conflict-of-interest-application
+    type: documented_by
+  - from: tech:capability/mentor-capacity-monitoring
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: tech:capability/mentor-capacity-monitoring
+    to: tech:specification/mentor-capacity-monitoring
+    type: documented_by
+  - from: tech:capability/responsibility-cover-planning
+    to: tech:specification/responsibility-cover-planning
+    type: documented_by
+  - from: tech:capability/conduct-and-conflict-of-interest-application
+    to: tech:contract/conduct-and-conflict-of-interest-application
+    type: documented_by
+  - from: tech:capability/mentor-capacity-monitoring
+    to: tech:contract/mentor-capacity-monitoring
+    type: documented_by
+  - from: tech:capability/responsibility-cover-planning
+    to: tech:contract/responsibility-cover-planning
+    type: documented_by

@@ -2004,6 +2004,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "Consensus is members giving their own consent and carrying accountability; AI can only prepare options and background."
+    sources: ["mgmt:catalog/capability/consensus-decision-making"]
   - id: mgmt:capability/team-decision-recording
     type: Capability
     label: "Team decision recording"
@@ -2035,6 +2036,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "Judging a colleague's personal stake is confidential and accountable; AI can flag declared interests against agenda items."
+    sources: ["mgmt:catalog/capability/decision-conflict-handling", "mgmt:catalog/contract/decision-conflict-handling"]
   - id: mgmt:capability/code-of-conduct-application
     type: Capability
     label: "Code of conduct application"
@@ -2057,6 +2059,7 @@ nodes:
       mode: human-only
       provider: in-house
       mode_reason: "Choosing a peer who will share consensus authority is a trust judgement; automated selection may also be restricted by law (jurisdiction to check)."
+    sources: ["mgmt:catalog/capability/member-selection"]
   - id: mgmt:capability/team-hiring-within-procedures
     type: Capability
     label: "Team hiring within procedures"
@@ -2079,6 +2082,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "AI can map responsibilities against skills held, but members judge what the team actually lacks and can afford."
+    sources: ["mgmt:catalog/capability/membership-needs-assessment"]
   - id: mgmt:capability/new-member-onboarding
     type: Capability
     label: "New member onboarding"
@@ -2134,6 +2138,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Coverage gaps are checkable from the allocation record and overcommitment can be estimated; members confirm the findings."
+    sources: ["mgmt:catalog/capability/responsibility-coverage-review", "mgmt:catalog/contract/responsibility-coverage-review"]
   - id: mgmt:capability/responsibility-deputy-cover
     type: Capability
     label: "Responsibility deputy cover"
@@ -2232,6 +2237,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can build the budget from the plan and past spending; the team approves it because it is accountable."
+    sources: ["mgmt:catalog/capability/operating-budget-planning"]
   - id: mgmt:capability/budget-spend-tracking
     type: Capability
     label: "Budget spend tracking"
@@ -7113,6 +7119,37 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI drafts the role description from the identified need; the team approves it before asking for the vacancy to be opened. Mirrors Business Support's filler of the same slot (decision of 5 December 2026 that every team fills every slot); not yet reviewed by the team's domain agent."
+    sources: ["mgmt:catalog/capability/vacancy-definition"]
+  - id: mgmt:specification/decision-conflict-handling
+    type: Document
+    label: "Decision conflict handling (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/decision-conflict-handling"]
+  - id: mgmt:specification/responsibility-coverage-review
+    type: Document
+    label: "Responsibility coverage review (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/responsibility-coverage-review"]
+  - id: mgmt:contract/decision-conflict-handling
+    type: Document
+    label: "Decision conflict handling: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/decision-conflict-handling"]
+  - id: mgmt:contract/responsibility-coverage-review
+    type: Document
+    label: "Responsibility coverage review: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/responsibility-coverage-review"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -22528,3 +22565,24 @@ edges:
     type: uses
     props:
       stage: 3
+  - from: mgmt:capability/decision-conflict-handling
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/decision-conflict-handling
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: mgmt:capability/decision-conflict-handling
+    to: mgmt:specification/decision-conflict-handling
+    type: documented_by
+  - from: mgmt:capability/responsibility-coverage-review
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/responsibility-coverage-review
+    to: mgmt:specification/responsibility-coverage-review
+    type: documented_by
+  - from: mgmt:capability/decision-conflict-handling
+    to: mgmt:contract/decision-conflict-handling
+    type: documented_by
+  - from: mgmt:capability/responsibility-coverage-review
+    to: mgmt:contract/responsibility-coverage-review
+    type: documented_by
