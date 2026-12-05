@@ -34,6 +34,7 @@ Feature: Hiring within corporate procedures (common)
 
   Scenario: The hand-over does not offer or employ
     Given the team has handed over the person it selected
+    When the hire is carried through
     Then the offer of employment is made by the Management Team
     And the employment agreement is handled in the Management Team
     And the person is a member of the team once employed by Durion
