@@ -41,6 +41,8 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Privacy requirements publication](privacy-requirements-publication.md) | Turns privacy law into published requirements that every team must meet, with explanation and help to meet them. | draft |
 | [Privileged access register](privileged-access-register.md) | Keeps a record of who holds administrative access to Durion's critical systems, accounts and shared secrets, and flags any held by a single person or team. | draft |
 | [Product P&L reporting](product-p-l-reporting.md) | Builds each team's product-level profit-and-loss view from the books and actuals the Management Team keeps. | draft |
+| [Profit participation calculation](profit-participation-calculation.md) | Calculates each team's profit participation under the Management Team's profit rules and issues the result to the team. | draft |
+| [Profit-share allocation](profit-share-allocation.md) | Allocating among members the Business Support Team's agreed percentage of total company profits. | draft |
 | [Purchase requirements definition](purchase-requirements-definition.md) | Helps a team turn a need into clear requirements and a request it can send to vendors. | draft |
 | [Recruiting partner engagement support](recruiting-partner-engagement-support.md) | Helps a team engage a chosen recruiting partner, including getting terms and a contract in place. | draft |
 | [Recruiting partner performance review](recruiting-partner-performance-review.md) | Tracks how engaged recruiting partners perform, so that later recommendations to teams are grounded in results. | draft |
@@ -53,6 +55,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Screening criteria definition](screening-criteria-definition.md) | Agrees with the requesting team the criteria candidates are filtered against before screening starts. | draft |
 | [Security awareness guidance](security-awareness-guidance.md) | Explains the security policies to teams through guidance and awareness material so they can meet them. | draft |
 | [Service catalog publication](service-catalog-publication.md) | Publishing and maintaining the single list of Business Support services that every team can find and use in its own terms. | draft |
+| [Service level performance reporting](service-level-performance-reporting.md) | Measuring how each service performs against its published service level and reporting the result. | draft |
 | [Service request intake](service-request-intake.md) | Receiving a team's request for a service, recording it and routing it to the Business Support domain that provides it. | draft |
 | [Service satisfaction measurement](service-satisfaction-measurement.md) | Asking the teams that used a Business Support service how well their request was handled, and reporting the result alongside usage and service level performance. | draft |
 | [Service usage recording](service-usage-recording.md) | Recording what each team requests and uses from Business Support, as a record of use and never as a basis for charging. | draft |

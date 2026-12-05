@@ -1,0 +1,86 @@
+---
+id: pt:catalog/capability/customer-terms-negotiation
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [pt:capability/customer-terms-negotiation]
+sources:
+  - ontologies/product-team/domain-models/domain-map.md (Go-to-Market; Decisions from review, customer credit and non-payment)
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - bss:catalog/contract/contract-negotiation-support
+  - bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
+---
+
+# Customer terms negotiation
+
+Agrees commercial terms with a customer on the plans and prices the team has set. (Graph description; candidate capability, `props.basis: map`.)
+
+## Where it sits
+
+Sales & customer contracts subdomain, Go-to-Market domain, Product Team: "Winning customers and agreeing terms" (domain map). (A subdomain says where the responsibility lives; it does not act.) The plans and prices come from Pricing & subscriptions, in the same domain.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Account executive (`pt:role/account-executive`).
+- Contributing: Pricing steward (`pt:role/pricing-steward`): "Plans and prices the terms rest on".
+- In the journeys, the Contract counsel (`bss:role/contract-counsel`, Business Support Team) supports the negotiation at the team's request.
+
+## How it is done
+
+Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: agreeing terms binds Durion and depends on trust and accountability; AI prepares positions and checks them against set plans and prices.
+
+## Starts when
+
+A customer or prospect and the team have terms to agree: a sales opportunity has reached negotiation (*Winning a customer*, stage 3), or a renewal, expansion or change of terms is brought to be agreed (*Amending a customer contract for renewal or expansion*, stage 2). In `bss:journey/contract-request-to-signature` it is stage 5, "Negotiation of terms with the counterparty".
+
+## Ends when
+
+The commercial terms are agreed with the customer and recorded as agreed, or the negotiation ends without agreement. Agreed terms then go to signature ([Contract signature routing](contract-signature-routing.md)).
+
+## Exceptions
+
+Settled by a recorded rule or decision:
+
+- Agreed terms bind nobody until the contract is signed, under delegated authority within the limits or by the Management Team above them ([contract signature rule](../../../business-support/knowledge-catalog/policies/contract-signature-by-delegated-authority-or-the-management-team.md)).
+- The decision on every term stays with the team; Business Support's position on a term is support, never a decision ([Contract negotiation support contract](../../../business-support/knowledge-catalog/contracts/contract-negotiation-support.md), guarantee 3).
+- No customer credit is agreed: customers pay subscription fees by card on file or prepayment, and neither customer credit nor what happens on non-payment is a case-by-case decision (Product Team domain map, Decisions from review, "Who decides customer credit and what happens on non-payment?").
+
+Not settled; each is an open question:
+
+- A discount or non-standard term: whether it counts against the team pricing limit is not defined, and the limits have no values (journey gap, *Winning a customer*, stage 3).
+- Whether terms may be agreed before trade screening has cleared the prospect.
+- The customer withdraws, or the two sides do not agree.
+
+## Rules it depends on
+
+- [Contract support prepares; a contract is signed under delegated authority within the limits, and by the Management Team above them](../../../business-support/knowledge-catalog/policies/contract-signature-by-delegated-authority-or-the-management-team.md) (Business Support Team, draft).
+- Domain map, Pricing & subscriptions: "Setting prices and plans within the Management Team's pricing limits"; context map: "Pricing & subscriptions | Sales & customer contracts | plans & prices | Sales sells the plans and prices the team set". Recorded, but no catalog entry states the pricing limit as a rule yet.
+- Product Team domain map, Decisions from review: card on file or prepayment, no customer credit. Recorded; the catalog entry for it belongs with Pricing & subscriptions (Subscription payment terms) and is not written.
+
+## Used by
+
+- `bss:journey/contract-request-to-signature`, stage 5, "Negotiation of terms with the counterparty".
+- Product Team journey map: *Winning a customer* (stage 3); *Amending a customer contract for renewal or expansion* (stage 2); the renewal and account-expansion journeys of Customer Experience ("Agreement of renewal terms and contract"; "Agreement of expanded terms").
+
+## Specification
+
+[`../specifications/customer-terms-negotiation.feature`](../specifications/customer-terms-negotiation.feature)
+
+## Contract
+
+[`../contracts/customer-terms-negotiation.md`](../contracts/customer-terms-negotiation.md) (draft)
+
+## Open questions
+
+1. Whether a negotiated discount or a non-standard term counts against the team pricing limit, and what the Account executive may agree without the team's consensus. The limits have no values (domain map, open question 1).
+2. The order of negotiation and drafting: the Product Team journey negotiates (stage 3) before the draft (stage 4); the Business Support journey drafts (stage 4) before negotiation (stage 5).
+3. Whether a trade-screening result is a condition of agreeing terms. The graph says the referral happens "before terms are agreed"; no rule says terms cannot be agreed without it.
+4. Which terms are "commercial" (the team's to agree) and which are legal terms on which Business Support's position is needed; whether the team may agree a term against a position it was given.
+5. No context-map row carries a negotiation-support request to Contract support or a position back (the row names "contract drafts for deals" only), and none carries a renewal or expansion from Customer success & accounts to Sales & customer contracts.
+6. What law governs the making of a contract with a customer and the terms a subscription contract must or may not carry (US federal and the customers' states, which are not listed; then Canada) is not in the RAG. No rule is stated here.
+7. Whether a service level may be promised to one customer beyond what its plan offers (Plan and subscription design defines the service levels each plan offers).

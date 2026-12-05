@@ -418,6 +418,20 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - mgmt:role/portfolio-steward
+- id: pt:access/product-results-reporting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/product-results-reporting/propose-product-results-report
+  - pt:permission/product-results-reporting/approve-product-results-report
+  - pt:permission/product-results-reporting/decline-product-results-report
+  - pt:permission/product-results-reporting/hand-over-product-results-report
+  - pt:permission/product-results-reporting/record-portfolio-decisions-received
+  - pt:permission/product-results-reporting/read-product-results-exchange
+  basis: owned_by
+  roles:
+  - pt:role/roadmap-steward
 - id: pt:access/proposed-ontology-approval
   label: Draft and approve a proposed ontology
   description: Put an outline of a new product's starting ontology forward, review it, approve it as the proposed ontology or return it for change, and read the approved one.

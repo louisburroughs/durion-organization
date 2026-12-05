@@ -436,6 +436,56 @@ permissions:
   ai_agent: with_person
   description: Read the positions given to a team in a negotiation.
   described: true
+- id: bss:permission/contract-template-maintenance/read-standard-template
+  capability: bss:capability/contract-template-maintenance
+  kind: query
+  operations:
+  - bss:operation/contract-template-maintenance/read-standard-template
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/contract-template-maintenance/hand-over-template-drafting-instruction
+  capability: bss:capability/contract-template-maintenance
+  kind: command
+  operations:
+  - bss:operation/contract-template-maintenance/hand-over-template-drafting-instruction
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/contract-template-maintenance/record-service-template-wording
+  capability: bss:capability/contract-template-maintenance
+  kind: command
+  operations:
+  - bss:operation/contract-template-maintenance/record-service-template-wording
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/contract-template-maintenance/propose-template-change
+  capability: bss:capability/contract-template-maintenance
+  kind: command
+  operations:
+  - bss:operation/contract-template-maintenance/propose-template-change
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/contract-template-maintenance/approve-template-change
+  capability: bss:capability/contract-template-maintenance
+  kind: command
+  operations:
+  - bss:operation/contract-template-maintenance/approve-template-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/cost-allocation/record-cost-allocation
   capability: bss:capability/cost-allocation
   kind: command

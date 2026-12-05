@@ -17,6 +17,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Market and competitor analysis](market-and-competitor-analysis.feature) | 4 scenarios. | draft |
 | [Member departure handling](member-departure-handling.feature) | 4 scenarios. | draft |
 | [Member exchange](member-exchange.feature) | 5 scenarios. | draft |
+| [Member removal from team](member-removal-from-team.feature) | 4 scenarios. | draft |
 | [Member selection and hiring](member-selection-and-hiring.feature) | 6 scenarios. | draft |
 | [New member onboarding](new-member-onboarding.feature) | 4 scenarios. | draft |
 | [New product idea referral](new-product-idea-referral.feature) | 4 scenarios. | draft |

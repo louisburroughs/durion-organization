@@ -41,6 +41,8 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Privacy requirements publication](privacy-requirements-publication.feature) | 5 scenarios. | draft |
 | [Privileged access register](privileged-access-register.feature) | 5 scenarios. | draft |
 | [Product P&L reporting](product-p-l-reporting.feature) | 4 scenarios. | draft |
+| [Profit participation calculation](profit-participation-calculation.feature) | 4 scenarios. | draft |
+| [Profit-share allocation](profit-share-allocation.feature) | 5 scenarios. | draft |
 | [Purchase requirements definition](purchase-requirements-definition.feature) | 4 scenarios. | draft |
 | [Recruiting partner engagement support](recruiting-partner-engagement-support.feature) | 4 scenarios. | draft |
 | [Recruiting partner performance review](recruiting-partner-performance-review.feature) | 5 scenarios. | draft |
@@ -53,6 +55,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Screening criteria definition](screening-criteria-definition.feature) | 4 scenarios. | draft |
 | [Security awareness guidance](security-awareness-guidance.feature) | 4 scenarios. | draft |
 | [Service catalog publication](service-catalog-publication.feature) | 4 scenarios. | draft |
+| [Service level performance reporting](service-level-performance-reporting.feature) | 4 scenarios. | draft |
 | [Service request intake](service-request-intake.feature) | 5 scenarios. | draft |
 | [Service satisfaction measurement](service-satisfaction-measurement.feature) | 5 scenarios. | draft |
 | [Service usage recording](service-usage-recording.feature) | 5 scenarios. | draft |

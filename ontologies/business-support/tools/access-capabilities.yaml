@@ -292,6 +292,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/contract-counsel
+- id: bss:access/contract-template-maintenance
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/contract-template-maintenance/read-standard-template
+  - bss:permission/contract-template-maintenance/hand-over-template-drafting-instruction
+  - bss:permission/contract-template-maintenance/record-service-template-wording
+  - bss:permission/contract-template-maintenance/propose-template-change
+  - bss:permission/contract-template-maintenance/approve-template-change
+  basis: owned_by
+  roles:
+  - bss:role/contract-counsel
 - id: bss:access/cost-allocation-running
   label: Running the cost allocation
   description: Applying the agreed cost allocation method to costs from the books and reading the result, as the work of explaining each team's numbers.

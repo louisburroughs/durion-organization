@@ -12,11 +12,13 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Commitment and capacity matching](commitment-and-capacity-matching.md) | Matching planned work to the responsibilities and commitments members have taken on. | draft |
 | [Consensus decision-making](consensus-decision-making.md) | Reaching the team's collective decisions by consensus, never by voting. | draft |
 | [Customer discovery research](customer-discovery-research.md) | Actively explores customer problems through interviews, surveys and observation, beyond what arrives as feedback. | draft |
+| [Customer terms negotiation](customer-terms-negotiation.md) | Agrees commercial terms with a customer on the plans and prices the team has set. | draft |
 | [Key dependency tracking](key-dependency-tracking.md) | Managing the team's own key-person dependency: identifying where the product's operation, knowledge or critical access rests with a single holder, and reducing those dependencies before they threaten support of the product. | draft |
 | [Long-absence cover](long-absence-cover.md) | Reallocating an absent member's responsibilities and planning cover when a member is away for a long period. | draft |
 | [Market and competitor analysis](market-and-competitor-analysis.md) | Studies the product's market, its size and competing or substitute products to inform positioning and pricing. | draft |
 | [Member departure handling](member-departure-handling.md) | Receiving a member's resignation and passing it to Employment & separation, and handling the team's side of the departure. | draft |
 | [Member exchange](member-exchange.md) | Arranging exchanges of members with other teams. | draft |
+| [Member removal from team](member-removal-from-team.md) | Removing a member from the team by the team's decision, which does not end their employment. | draft |
 | [Member selection and hiring](member-selection-and-hiring.md) | Selecting and hiring new members within corporate personnel and budget procedures. | draft |
 | [Membership need identification](membership-need-identification.md) | Working out which skills and roles the team lacks, from its work and its members' commitments, and stating the need for a new member. | draft |
 | [New member onboarding](new-member-onboarding.md) | Bringing a new or successor member into the team and preparing them to build, operate and support its product. | draft |
