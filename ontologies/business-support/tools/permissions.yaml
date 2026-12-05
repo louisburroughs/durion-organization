@@ -56,6 +56,36 @@ permissions:
   ai_agent: none
   description: Decline a request outside the access policy's rules, naming the policy and offering a path within it; a person only.
   described: true
+- id: bss:permission/access-revocation/check-access-to-remove
+  capability: bss:capability/access-revocation
+  kind: query
+  operations:
+  - bss:operation/access-revocation/check-access-to-remove
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/access-revocation/withdraw-access
+  capability: bss:capability/access-revocation
+  kind: command
+  operations:
+  - bss:operation/access-revocation/withdraw-access
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/access-revocation/read-access-removal
+  capability: bss:capability/access-revocation
+  kind: query
+  operations:
+  - bss:operation/access-revocation/read-access-removal
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/applicant-record-keeping/record-screening-step
   capability: bss:capability/applicant-record-keeping
   kind: command
@@ -196,6 +226,26 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read the approved view of where demand for Business Support's services needs capacity.
   described: true
+- id: bss:permission/funding-and-phasing-options/propose-alternatives
+  capability: bss:capability/funding-and-phasing-options
+  kind: command
+  operations:
+  - bss:operation/funding-and-phasing-options/propose-alternatives
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/funding-and-phasing-options/issue-alternatives
+  capability: bss:capability/funding-and-phasing-options
+  kind: command
+  operations:
+  - bss:operation/funding-and-phasing-options/issue-alternatives
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/hiring-and-interviewing-training/propose-materials-release
   capability: bss:capability/hiring-and-interviewing-training
   kind: command
@@ -866,6 +916,26 @@ permissions:
   ai_agent: with_person
   description: Read the reported satisfaction result for a service; it is a summary, never a basis for charging a team.
   described: true
+- id: bss:permission/service-usage-recording/record-service-usage
+  capability: bss:capability/service-usage-recording
+  kind: command
+  operations:
+  - bss:operation/service-usage-recording/record-service-usage
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/service-usage-recording/read-service-usage
+  capability: bss:capability/service-usage-recording
+  kind: query
+  operations:
+  - bss:operation/service-usage-recording/read-service-usage
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/staffing-needs-identification/check-staffing-need-inputs
   capability: bss:capability/staffing-needs-identification
   kind: query
@@ -996,6 +1066,46 @@ permissions:
   ai_agent: with_person
   description: 'Allows reading an issued usage report: a team reads its own, and the Service demand analyst reads the reports it has issued.'
   described: true
+- id: bss:permission/tmlu-commitment-negotiation-support/request-facilitation
+  capability: bss:capability/tmlu-commitment-negotiation-support
+  kind: command
+  operations:
+  - bss:operation/tmlu-commitment-negotiation-support/request-facilitation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/tmlu-commitment-negotiation-support/propose-wording-options
+  capability: bss:capability/tmlu-commitment-negotiation-support
+  kind: command
+  operations:
+  - bss:operation/tmlu-commitment-negotiation-support/propose-wording-options
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/tmlu-commitment-negotiation-support/record-facilitation-ended
+  capability: bss:capability/tmlu-commitment-negotiation-support
+  kind: command
+  operations:
+  - bss:operation/tmlu-commitment-negotiation-support/record-facilitation-ended
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/tmlu-commitment-negotiation-support/read-facilitation-status
+  capability: bss:capability/tmlu-commitment-negotiation-support
+  kind: query
+  operations:
+  - bss:operation/tmlu-commitment-negotiation-support/read-facilitation-status
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/vacancy-definition/propose-role-description
   capability: bss:capability/vacancy-definition
   kind: command

@@ -1,0 +1,155 @@
+# Tool design for the capability "New product idea referral". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/new-product-idea-referral, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a referral passes an idea on; it proposes and authorizes nothing.
+# No operation here makes a venture proposal, starts a venture or commits funding or people.
+
+id: "pt:tools/operations/new-product-idea-referral"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/new-product-idea-referral"
+contract: "pt:catalog/contract/new-product-idea-referral"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/new-product-idea-referral/propose-new-product-idea-referral"
+    purpose: "Draft the referral of an innovation that points beyond the existing product's scope as a new product idea."
+    kind: command
+    when_to_use: >-
+      Use it when an innovation held in Local innovation appears to point beyond the existing product's scope and a referral is to be drafted or revised.
+      The draft passes nothing on until the Innovation liaison approves it.
+    when_not_to_use: >-
+      Do not use it for an improvement within the existing product's scope: that sits in Product roadmap & improvement.
+      Do not use it to hand an innovation to the Technical Team: that is Innovation sharing.
+      It names no person, makes no venture proposal and authorizes nothing.
+    inputs:
+      - fact: "The innovation"
+        from: "pt:subdomain/local-innovation"
+        personal_data: false
+        required: always
+        note: "Open: how an idea from a customer need or a scope review arrives (contract open question 1)."
+      - fact: "The scope of the existing product"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: always
+        note: "Open: how the scope is stated and where its line falls (contract open question 3)."
+    outputs:
+      - fact: "The drafted referral, awaiting the Innovation liaison's decision"
+        to: "pt:role/innovation-liaison"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3, 4]
+    errors:
+      - "pt.not-found.innovation-not-found"
+      - "pt.declined.idea-within-existing-product-scope"
+      - "pt.undecided.new-product-scope-boundary"
+      - "pt.undecided.new-product-idea-origin-undefined"
+    permission: "pt:permission/new-product-idea-referral/propose-new-product-idea-referral"
+    callers:
+      roles:
+        - "pt:role/innovation-liaison"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/innovation-liaison"
+      moment: before_effect
+      what_is_approved: "That the innovation is passed on as a new product idea, before anything reaches New product & ontology proposals."
+    open: true
+    open_note: "Contract open questions 1, 3 and 4: other origins of an idea, where the scope line falls, and what a referral must contain."
+
+  - id: "pt:operation/new-product-idea-referral/approve-new-product-idea-referral"
+    purpose: "Decide to pass the drafted referral on, so that the new product idea is with New product & ontology proposals."
+    kind: command
+    when_to_use: >-
+      Use it when the drafted referral has been read and the Innovation liaison decides whether to pass the idea on.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      It passes the idea on only: it does not agree a proposal for the team and authorizes no venture.
+    inputs:
+      - fact: "The drafted referral"
+        from: "pt:subdomain/local-innovation"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the accountable role approves or declines passing the drafted referral on"
+        from: "pt:role/innovation-liaison"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The new product idea: the innovation, referred as a candidate new product"
+        to: "pt:subdomain/new-product-ontology-proposals"
+        personal_data: false
+      - fact: "The new product idea, for intake as a candidate new product proposal"
+        to: "pt:role/venture-proposer"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "pt.declined.new-product-idea-referral-not-accepted"
+      - "pt.declined.idea-within-existing-product-scope"
+      - "pt.undecided.new-product-scope-boundary"
+    permission: "pt:permission/new-product-idea-referral/approve-new-product-idea-referral"
+    callers:
+      roles:
+        - "pt:role/innovation-liaison"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/innovation-liaison"
+      moment: before_effect
+      what_is_approved: "That the innovation is passed on as a new product idea, before anything reaches New product & ontology proposals."
+    open: true
+    open_note: "Contract open questions 2 and 7: whether the Venture proposer may decline to take the idea up, and whether the team agrees a referral by consensus."
+
+  - id: "pt:operation/new-product-idea-referral/read-new-product-idea-referral"
+    purpose: "Read the referral of an innovation as a new product idea and whether it has been approved."
+    kind: query
+    when_to_use: >-
+      Use it to find whether an innovation has been referred, for example before an opportunity assessment or a proposed ontology is started.
+    when_not_to_use: >-
+      It changes nothing.
+      A draft that is not approved is not returned as a referred new product idea.
+    inputs:
+      - fact: "The innovation asked about"
+        from: "pt:subdomain/local-innovation"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The referral, and whether it is approved"
+        to: "pt:subdomain/new-product-ontology-proposals"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-found.new-product-idea-referral-not-found"
+      - "pt.not-ready.new-product-idea-referral-not-approved"
+    permission: "pt:permission/new-product-idea-referral/read-new-product-idea-referral"
+    callers:
+      roles:
+        - "pt:role/innovation-liaison"
+        - "pt:role/venture-proposer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: the idea passes inside the Product Evolution domain (context map, 'new product ideas'), where the model is shared."
+  - "No operation records the Venture proposer taking a referred idea up or declining it: whether that step exists is open (contract open question 2)."
+  - "No operation passes an innovation found to be within the existing scope to Product roadmap & improvement: no row carries it (contract open question 5)."
+  - "The personal-data flags assume a referral names no person; this is a proposal and has not been reviewed by Data Management & Security."

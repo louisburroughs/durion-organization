@@ -4,6 +4,18 @@
 id: tech:tools/access-capabilities
 status: draft
 access_capabilities:
+- id: tech:access/capability-assessment
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/capability-assessment/check-assessment-readiness
+  - tech:permission/capability-assessment/record-prepared-evidence
+  - tech:permission/capability-assessment/record-assessment
+  - tech:permission/capability-assessment/read-assessment
+  basis: owned_by
+  roles:
+  - tech:role/capability-assessor
 - id: tech:access/conduct-and-conflict-of-interest-recording
   label: Record declared interests in a team decision
   description: Read the code and the rule Governance sets, record that a member has declared an interest or stood aside in a matter the Technical Team is deciding, and see the declarations for that matter. Touches personal data about members and, in hiring, may bear on a candidate. No AI agent may hold it.
@@ -38,6 +50,17 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/work-coordinator
+- id: tech:access/development-planning
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/development-planning/propose-development-plan
+  - tech:permission/development-planning/approve-development-plan
+  - tech:permission/development-planning/read-development-plan
+  basis: owned_by
+  roles:
+  - tech:role/capability-assessor
 - id: tech:access/hire-coordination
   label: Coordinating a Technical Team hire
   description: 'Carry a hire the Technical Team has selected through the team''s side of the corporate procedures: check what it lacks, prepare and approve the hand-over, and hand the selected hire to the Management Team.'
@@ -47,6 +70,29 @@ access_capabilities:
   - tech:permission/hiring-within-corporate-procedures/propose-hire-hand-over
   - tech:permission/hiring-within-corporate-procedures/approve-hire-hand-over
   - tech:permission/hiring-within-corporate-procedures/hand-over-selected-hire
+  basis: owned_by
+  roles:
+  - tech:role/membership-coordinator
+- id: tech:access/member-transfer-handover
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/member-transfer-handover/propose-hand-over-summary
+  - tech:permission/member-transfer-handover/hand-over-skills-and-development-needs
+  - tech:permission/member-transfer-handover/read-hand-over
+  basis: owned_by
+  roles:
+  - tech:role/mentor
+- id: tech:access/membership-change-handling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/membership-change-handling/record-resignation
+  - tech:permission/membership-change-handling/hand-over-resignation
+  - tech:permission/membership-change-handling/record-membership-change
+  - tech:permission/membership-change-handling/read-membership-change
   basis: owned_by
   roles:
   - tech:role/membership-coordinator
@@ -70,6 +116,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/talent-pathway-steward
+- id: tech:access/mentor-matching
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/mentor-matching/list-suited-mentors
+  - tech:permission/mentor-matching/propose-pairing
+  - tech:permission/mentor-matching/approve-pairing
+  - tech:permission/mentor-matching/read-pairing
+  basis: owned_by
+  roles:
+  - tech:role/talent-pathway-steward
 - id: tech:access/new-hire-onboarding-guide
   label: Onboard a person placed in the Technical Team
   description: Receive a person handed to the team, check that the lab environment is ready, record the welcome and pass the person on to capability assessment.
@@ -82,6 +140,28 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/onboarding-guide
+- id: tech:access/responsibility-allocation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/responsibility-allocation/read-allocation
+  - tech:permission/responsibility-allocation/check-allocation-load-and-gaps
+  - tech:permission/responsibility-allocation/record-allocation
+  basis: owned_by
+  roles:
+  - tech:role/tmlu-steward
+- id: tech:access/sandbox-provisioning
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/sandbox-provisioning/issue-sandbox
+  - tech:permission/sandbox-provisioning/record-lab-environment-ready
+  - tech:permission/sandbox-provisioning/check-sandbox-ready
+  basis: owned_by
+  roles:
+  - tech:role/sandbox-steward
 - id: tech:access/technical-skills-framework-contribution
   label: Contributing to the technical skills framework
   description: Read the framework and draft changes to its skills and levels from mentoring practice or from the advancement and transfer criteria, for the accountable role to approve.
@@ -113,6 +193,17 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - mgmt:role/people-and-pay-framework-steward
+- id: tech:access/tmlu-negotiation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/tmlu-negotiation/read-negotiation-status
+  - tech:permission/tmlu-negotiation/record-negotiation-opened
+  - tech:permission/tmlu-negotiation/record-negotiation-concluded
+  basis: owned_by
+  roles:
+  - tech:role/tmlu-steward
 - id: tech:access/transfer-availability-stewardship
   label: Making ready members available for selection
   description: Prepare and approve the listing of members found ready to transfer, see who is still available, and end a listing. Never selects or moves a member.

@@ -1,0 +1,196 @@
+# Tool design for the capability "TMLU negotiation". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/tmlu-negotiation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a member's commitments are negotiated by the member and the
+# team. No operation here proposes, drafts, sets or agrees a commitment. The
+# mode is human-only: no AI agent may call any operation, and no operation has
+# an approval block. The content of a TMLU stays in the team's own TMLU
+# records; the operations carry facts about a negotiation, and the negotiated
+# commitments only into Responsibilities & TMLUs.
+
+id: "pt:tools/operations/tmlu-negotiation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/tmlu-negotiation"
+contract: "pt:catalog/contract/tmlu-negotiation"
+
+mode: "human-only"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/tmlu-negotiation/check-negotiation-due"
+    purpose: "Check whether a TMLU negotiation is due or open for a member of the team."
+    kind: query
+    when_to_use: >-
+      Use it to see whether a new or formed member has been passed on to negotiate first commitments, or whether a member's negotiation is already open, before opening one.
+    when_not_to_use: >-
+      It shows no content of a TMLU or of a negotiation.
+      It does not say whether a TMLU has been agreed or recorded: that is the team's agreement and TMLU record keeping.
+    inputs:
+      - fact: "That a new member has joined and their first TMLU negotiation is due; never the content of a TMLU"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: true
+        required: conditional
+        note: "When the negotiation is a first TMLU. Held in the team's own records."
+      - fact: "That a member's responsibilities have changed enough to need a new TMLU"
+        from: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: conditional
+        note: "When the negotiation is not a first TMLU. The line with TMLU review is open (contract open question 5)."
+    outputs:
+      - fact: "That a TMLU negotiation is due or open for a member"
+        to: "pt:role/tmlu-steward"
+        personal_data: true
+    preconditions: []
+    guarantees: [4]
+    errors:
+      - "pt.not-ready.member-arrival-not-recorded"
+      - "pt.not-permitted.tmlu-content-stays-in-team"
+    permission: "pt:permission/tmlu-negotiation/check-negotiation-due"
+    callers:
+      roles:
+        - "pt:role/tmlu-steward"
+        - "pt:role/membership-coordinator"
+        - "pt:role/consensus-facilitator"
+      ai_agent: none
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/tmlu-negotiation/record-negotiation-opened"
+    purpose: "Record that a member's TMLU negotiation with the team is open."
+    kind: command
+    when_to_use: >-
+      Use it when a new or formed member has joined and been passed on to negotiate first commitments, or when a member's responsibilities have changed enough to need a new TMLU.
+    when_not_to_use: >-
+      Do not use it for a person whose joining the team is not recorded.
+      Do not use it to revise a TMLU at a review: that is TMLU review.
+      It records no commitment.
+    inputs:
+      - fact: "That a new member has joined and their first TMLU negotiation is due; never the content of a TMLU"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: true
+        required: conditional
+        note: "When the negotiation is a first TMLU."
+      - fact: "That a member's responsibilities have changed enough to need a new TMLU"
+        from: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: conditional
+        note: "When the negotiation is not a first TMLU."
+      - fact: "Which responsibilities the team must cover and which are held, uncovered or held by one member only"
+        from: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: open
+        note: "Whether Responsibility allocation must come first is open (contract open question 6)."
+    outputs:
+      - fact: "That a TMLU negotiation is due or open for a member"
+        to: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-ready.member-arrival-not-recorded"
+      - "pt.undecided.team-side-without-members"
+    permission: "pt:permission/tmlu-negotiation/record-negotiation-opened"
+    callers:
+      roles:
+        - "pt:role/tmlu-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2 (who holds the team's side in a rebuilt team), 5 (the line with TMLU review) and 6 (whether Responsibility allocation comes first)."
+
+  - id: "pt:operation/tmlu-negotiation/request-facilitation"
+    purpose: "Ask the Business Support Team to facilitate a member's open TMLU negotiation."
+    kind: command
+    when_to_use: >-
+      Use it when the team wants the TMLU facilitator to support a negotiation that is open.
+      The team chooses whether to ask; facilitation is a service, not a step the negotiation must pass.
+    when_not_to_use: >-
+      Never use it to hand over the content of a TMLU or to have the facilitator set a commitment: the member and the team negotiate, and the team keeps the record.
+      Do not use it for a commitment that is not being fulfilled: that is Business Support's conflict coaching.
+    inputs:
+      - fact: "That the team asks Business Support to facilitate a negotiation"
+        from: "pt:role/tmlu-steward"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That the team asks for facilitation of a TMLU negotiation"
+        to: "bss:subdomain/tmlu-facilitation"
+        personal_data: true
+    preconditions: [2]
+    guarantees: [3, 4]
+    errors:
+      - "pt.not-ready.tmlu-negotiation-not-opened"
+      - "pt.not-permitted.tmlu-content-stays-in-team"
+    permission: "pt:permission/tmlu-negotiation/request-facilitation"
+    callers:
+      roles:
+        - "pt:role/tmlu-steward"
+        - "pt:role/consensus-facilitator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 7: what the TMLU facilitator is told about the member and the negotiation is not recorded; the output is marked personal data until it is."
+
+  - id: "pt:operation/tmlu-negotiation/record-negotiated-commitments"
+    purpose: "Record that the member and the team have negotiated the member's commitments, and pass them on to be agreed and kept."
+    kind: command
+    when_to_use: >-
+      Use it once the member and the team have themselves negotiated the member's commitments.
+    when_not_to_use: >-
+      Never use it for commitments set from outside the negotiation, or drafted and not negotiated.
+      It does not make the negotiated commitments the member's agreed TMLU: who agrees it, and how, is not decided, so stop and raise the open question.
+      It never changes the team's bonus structure.
+    inputs:
+      - fact: "The commitments the member proposes and the expectations of the team"
+        from: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "From the member and the team; no graph role stands for the member (contract open question 9). Held in the team's own TMLU records."
+      - fact: "The structure the team agreed by consensus, within corporate rules"
+        from: "pt:subdomain/profit-participation-allocation"
+        personal_data: false
+        required: conditional
+        note: "When the negotiation draws on it. Whether a structure names members is open in the cross-domain contract."
+    outputs:
+      - fact: "What the member and the team have negotiated as the member's TMLU"
+        to: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+      - fact: "That a member's negotiated TMLU is ready for the team's agreement"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+      - fact: "That the member's commitments have changed what the member holds"
+        to: "pt:subdomain/project-management"
+        personal_data: true
+    preconditions: [2, 3, 4]
+    guarantees: [1, 4, 5, 6, 7]
+    errors:
+      - "pt.not-ready.tmlu-negotiation-not-opened"
+      - "pt.not-permitted.commitments-not-negotiated-with-team"
+      - "pt.not-permitted.tmlu-content-stays-in-team"
+      - "pt.not-ready.bonus-structure-not-agreed"
+      - "pt.undecided.tmlu-negotiation-without-agreement"
+      - "pt.undecided.tmlu-acceptance-procedure"
+      - "pt.undecided.tmlu-procedures-undefined"
+    permission: "pt:permission/tmlu-negotiation/record-negotiated-commitments"
+    callers:
+      roles:
+        - "pt:role/tmlu-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 (how a negotiated TMLU becomes the member's TMLU), 3 (the TMLU procedures), 4 (no agreement) and 10 (what is done with the bonus structure)."
+
+open_questions:
+  - "No event is written: the row 'TMLU negotiation & reviews' is in both context maps, but no cross-domain contract for it exists yet, and it is the Business Support Team's to write (it owns the service exposed)."
+  - "The team's bonus structure is a consumed fact under pt:catalog/contract/profit-participation-allocation-to-responsibilities-tmlus-bonus-structure; the emitting side is Profit participation allocation."
+  - "Contract open question 1: no operation records the team's agreement to a TMLU; that is Consensus decision-making and TMLU record keeping in pt:journey/tmlu-agreement, and neither is a stage of the rebuild journeys."
+  - "The graph's secondary mode (ai-assisted: AI may draft wording) is not designed here: every operation has ai_agent none until it is decided what an agent may see of a member's commitments (capability entry, open question 8)."

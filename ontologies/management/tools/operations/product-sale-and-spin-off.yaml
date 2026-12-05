@@ -1,0 +1,208 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/product-sale-and-spin-off"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/product-sale-and-spin-off"
+contract: "mgmt:catalog/contract/product-sale-and-spin-off"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/product-sale-and-spin-off/read-product-sale"
+    purpose: "Read what is recorded about the sale or spin-off of a product: whether it is decided and whether it is closed."
+    kind: query
+    when_to_use: >-
+      Use it when work depends on a recorded sale or spin-off: planning a collective separation
+      measure, closing the money side of the product, or preparing the transfer of the product.
+    when_not_to_use: >-
+      Do not use it to read a case, a valuation or a draft contract: none is returned as a decision.
+      It changes nothing.
+    inputs: []
+    outputs:
+      - fact: "The decision to sell or spin off a product"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+      - fact: "That the transaction is closed"
+        to: "mgmt:subdomain/capital-planning"
+        personal_data: false
+    preconditions: []
+    guarantees: [3]
+    errors:
+      - "mgmt.not-found.product-sale-not-found"
+      - "mgmt.not-ready.product-sale-not-decided"
+    permission: "mgmt:permission/product-sale-and-spin-off/read-product-sale"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/corporate-secretary"
+        - "mgmt:role/board-member"
+        - "mgmt:role/treasurer"
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who may know of a sale in negotiation is not recorded (entry open question 8), so no unattended read is designed. No context-map row carries the facts to Capital planning or Employment & separation (contract open question 2)."
+
+  - id: "mgmt:operation/product-sale-and-spin-off/propose-product-sale-case"
+    purpose: "Put the case for selling or spinning off a product, with valuation and documents, before those who decide."
+    kind: command
+    when_to_use: >-
+      Use it when a buyer approaches or strategy or the portfolio review proposes the move,
+      to bring the case and its consequences to the people who decide.
+    when_not_to_use: >-
+      Do not use it to decide or to bind the corporation: a case changes nothing.
+      Do not use it for a move that concerns the company as a whole, which sits in Strategy.
+    inputs:
+      - fact: "The ground for the move"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "A buyer's approach (an external party no context map names), or a proposal from Strategy or the portfolio review."
+      - fact: "The themes and goals the move must serve"
+        from: "mgmt:subdomain/strategy"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The case for the move"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3]
+    errors:
+      - "mgmt.not-permitted.company-level-move-in-portfolio"
+      - "mgmt.not-found.themes-and-goals-not-set"
+      - "mgmt.undecided.product-sale-decision-authority"
+    permission: "mgmt:permission/product-sale-and-spin-off/propose-product-sale-case"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+        - "mgmt:role/chief-executive-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who receives the case depends on who decides, which is open (contract open question 1)."
+
+  - id: "mgmt:operation/product-sale-and-spin-off/record-product-sale-decision"
+    purpose: "Record the decision to sell or spin off a product."
+    kind: command
+    when_to_use: >-
+      Use it once the decision has been taken by whoever holds the authority.
+    when_not_to_use: >-
+      Do not use it on a case, a valuation or a buyer's offer. It does not sign anything,
+      pass any intellectual property or end anyone's employment.
+    inputs:
+      - fact: "The decision to sell or spin off"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Open: the Management Team's consensus, the CEO or the CTO, the board or shareholders."
+    outputs:
+      - fact: "The decision to sell or spin off a product"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 3, 5]
+    errors:
+      - "mgmt.not-permitted.company-level-move-in-portfolio"
+      - "mgmt.not-permitted.termination-outside-termination-decision"
+      - "mgmt.undecided.product-sale-decision-authority"
+    permission: "mgmt:permission/product-sale-and-spin-off/record-product-sale-decision"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+        - "mgmt:role/corporate-secretary"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who decides, and whether the board or shareholders take part, is open (contract open question 1)."
+
+  - id: "mgmt:operation/product-sale-and-spin-off/issue-departure-signal"
+    purpose: "Signal to Employment & separation that a decided sale or spin-off means people will leave."
+    kind: command
+    when_to_use: >-
+      Use it when a recorded decision to sell or spin off a product means that members of its
+      team will leave Durion, so that a collective separation measure can be planned from a recorded cause.
+    when_not_to_use: >-
+      Never name a person in it, and never use it to end anyone's employment, to say who is
+      affected or to transfer anyone to a buyer.
+    inputs:
+      - fact: "The decision to sell or spin off a product"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The signal of the change that causes departures"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [5, 6]
+    errors:
+      - "mgmt.not-ready.product-sale-not-decided"
+      - "mgmt.not-permitted.termination-outside-termination-decision"
+      - "mgmt.undecided.departure-signal-not-agreed"
+      - "mgmt.undecided.redeployment-before-separation"
+    permission: "mgmt:permission/product-sale-and-spin-off/issue-departure-signal"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries the signal from Product portfolio management to Employment & separation (contract open question 2)."
+
+  - id: "mgmt:operation/product-sale-and-spin-off/record-product-sale-closing"
+    purpose: "Record that the transaction is closed, or that the sale was abandoned."
+    kind: command
+    when_to_use: >-
+      Use it when the transaction contracts are signed for the corporation and the IP assignment
+      is approved, or when the buyer has withdrawn or the negotiation has failed.
+    when_not_to_use: >-
+      Do not use it while the IP assignment is not approved or nobody who may bind the company
+      has signed. It does not approve the assignment and does not transfer the product's customers.
+    inputs:
+      - fact: "That the IP assignment is approved"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: conditional
+        note: "For a closing; not for an abandoned sale."
+      - fact: "The signed transaction contracts"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: conditional
+        note: "For a closing. Open: who may sign."
+    outputs:
+      - fact: "That the transaction is closed"
+        to: "mgmt:subdomain/capital-planning"
+        personal_data: false
+      - fact: "That the transaction is closed"
+        to: "pt:subdomain/product-succession-continuity"
+        personal_data: false
+    preconditions: [4, 5]
+    guarantees: [4]
+    errors:
+      - "mgmt.not-ready.product-sale-not-decided"
+      - "mgmt.not-ready.ip-assignment-not-approved"
+      - "mgmt.withdrawn.product-sale-abandoned"
+      - "mgmt.undecided.transaction-signatory-not-named"
+      - "mgmt.undecided.sale-proceeds-handover-not-agreed"
+    permission: "mgmt:permission/product-sale-and-spin-off/record-product-sale-closing"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+        - "mgmt:role/corporate-secretary"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What follows an abandoned sale, who signs, and how the proceeds and the product's transfer are handed over are open (contract open questions 1, 2 and 5)."
+
+open_questions:
+  - "No event is defined: no cross-domain contract carries the signal to Employment & separation, the closing to Capital planning or the transfer of the product to the Product Team."
+  - "The capability is AI-assisted, so no approval block is set; the decision and the signature are taken by people outside this tool design."
+  - "Negotiation is in confidence (graph mode reason); who may read a sale before it is decided is not recorded."

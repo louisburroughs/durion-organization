@@ -530,6 +530,7 @@ nodes:
       mode_reason: "AI can gather and synthesize market evidence; a role checks each study before it informs positioning and pricing."
 
   # Capabilities of Sales & customer contracts
+    sources: ["pt:catalog/capability/market-and-competitor-analysis", "pt:catalog/contract/market-and-competitor-analysis"]
   - id: pt:capability/opportunity-management
     type: Capability
     label: "Opportunity management"
@@ -945,6 +946,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Interviews and observation depend on rapport and on probing what customers leave unsaid; AI helps plan, run surveys and analyse."
+    sources: ["pt:catalog/capability/customer-discovery-research", "pt:catalog/contract/customer-discovery-research"]
   - id: pt:capability/feedback-loop-closure
     type: Capability
     label: "Feedback loop closure"
@@ -1011,6 +1013,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Dividing the domain is a strategic judgement the team makes by consensus; AI can draft and challenge options but not own the choice."
+    sources: ["pt:catalog/capability/strategic-domain-modeling", "pt:catalog/contract/strategic-domain-modeling"]
   - id: pt:capability/bounded-context-mapping
     type: Capability
     label: "Bounded context mapping"
@@ -1425,6 +1428,7 @@ nodes:
       mode: human-only
       provider: in-house
       mode_reason: "Exchanges are infrequent agreements between teams and the members concerned, resting on personal consent and trust."
+    sources: ["pt:catalog/capability/member-exchange", "pt:catalog/contract/member-exchange"]
   - id: pt:capability/member-removal-from-team
     type: Capability
     label: "Member removal from team"
@@ -1494,6 +1498,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "A TMLU is a personal commitment negotiated between members; AI may draft wording but the agreement and its content stay human and confidential."
+    sources: ["pt:catalog/capability/tmlu-negotiation", "pt:catalog/contract/tmlu-negotiation"]
   - id: pt:capability/tmlu-review
     type: Capability
     label: "TMLU review"
@@ -1852,6 +1857,7 @@ nodes:
       mode_reason: "AI can spot ideas beyond the product's scope and draft the referral; a role holder decides whether to pass each one on."
 
   # Capabilities of New product & ontology proposals
+    sources: ["pt:catalog/capability/new-product-idea-referral", "pt:catalog/contract/new-product-idea-referral"]
   - id: pt:capability/new-venture-proposal
     type: Capability
     label: "New venture proposal"
@@ -1962,6 +1968,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Single-holder access can be listed by rule and knowledge gaps found by AI; a role holder agrees the findings and the remedies."
+    sources: ["pt:catalog/capability/key-dependency-tracking", "pt:catalog/contract/key-dependency-tracking"]
   - id: pt:capability/product-retirement-execution
     type: Capability
     label: "Product retirement execution"
@@ -5966,6 +5973,127 @@ nodes:
       status: draft
       glossary: pt:catalog/glossary
     sources: ["pt:catalog/glossary"]
+  - id: pt:policy/team-arranges-member-exchanges
+    type: Rule
+    label: "The team arranges exchanges of members"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["pt:catalog/policy/team-arranges-member-exchanges"]
+  - id: pt:specification/market-and-competitor-analysis
+    type: Document
+    label: "Market and competitor analysis (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/market-and-competitor-analysis"]
+  - id: pt:specification/new-product-idea-referral
+    type: Document
+    label: "New product idea referral (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/new-product-idea-referral"]
+  - id: pt:contract/new-product-idea-referral
+    type: Document
+    label: "New product idea referral: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/new-product-idea-referral"]
+  - id: pt:policy/team-manages-its-own-key-person-dependency
+    type: Rule
+    label: "The team manages its own key-person dependency"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["pt:catalog/policy/team-manages-its-own-key-person-dependency"]
+  - id: pt:specification/customer-discovery-research
+    type: Document
+    label: "Customer discovery research (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/customer-discovery-research"]
+  - id: pt:specification/member-exchange
+    type: Document
+    label: "Member exchange (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/member-exchange"]
+  - id: pt:specification/tmlu-negotiation
+    type: Document
+    label: "TMLU negotiation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/tmlu-negotiation"]
+  - id: pt:contract/customer-discovery-research
+    type: Document
+    label: "Customer discovery research: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/customer-discovery-research"]
+  - id: pt:contract/market-and-competitor-analysis
+    type: Document
+    label: "Market and competitor analysis: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/market-and-competitor-analysis"]
+  - id: pt:specification/key-dependency-tracking
+    type: Document
+    label: "Key dependency tracking (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/key-dependency-tracking"]
+  - id: pt:specification/strategic-domain-modeling
+    type: Document
+    label: "Strategic domain modeling (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/strategic-domain-modeling"]
+  - id: pt:contract/member-exchange
+    type: Document
+    label: "Member exchange: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/member-exchange"]
+  - id: pt:contract/tmlu-negotiation
+    type: Document
+    label: "TMLU negotiation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/tmlu-negotiation"]
+  - id: pt:contract/key-dependency-tracking
+    type: Document
+    label: "Key dependency tracking: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/key-dependency-tracking"]
+  - id: pt:contract/strategic-domain-modeling
+    type: Document
+    label: "Strategic domain modeling: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/strategic-domain-modeling"]
 
 edges:
   - from: pt:domain/product-development
@@ -18979,3 +19107,96 @@ edges:
     type: relates_to
     props:
       role: "shared-meaning"
+  - from: pt:capability/member-exchange
+    to: pt:policy/team-arranges-member-exchanges
+    type: governed_by
+  - from: pt:subdomain/membership-hiring
+    to: pt:policy/team-arranges-member-exchanges
+    type: governed_by
+  - from: pt:capability/customer-discovery-research
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: pt:capability/market-and-competitor-analysis
+    to: pt:specification/market-and-competitor-analysis
+    type: documented_by
+  - from: pt:capability/new-product-idea-referral
+    to: pt:specification/new-product-idea-referral
+    type: documented_by
+  - from: pt:capability/new-product-idea-referral
+    to: pt:contract/new-product-idea-referral
+    type: documented_by
+  - from: pt:subdomain/product-succession-continuity
+    to: mgmt:policy/product-succession-and-retirement-reserved-to-the-management-team
+    type: governed_by
+  - from: pt:capability/key-dependency-tracking
+    to: pt:policy/team-manages-its-own-key-person-dependency
+    type: governed_by
+  - from: pt:subdomain/product-succession-continuity
+    to: pt:policy/team-manages-its-own-key-person-dependency
+    type: governed_by
+  - from: pt:capability/customer-discovery-research
+    to: pt:specification/customer-discovery-research
+    type: documented_by
+  - from: pt:capability/member-exchange
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/member-exchange
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: pt:capability/member-exchange
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: pt:capability/member-exchange
+    to: pt:specification/member-exchange
+    type: documented_by
+  - from: pt:capability/tmlu-negotiation
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: pt:capability/tmlu-negotiation
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/tmlu-negotiation
+    to: pt:policy/bonus-structure-within-corporate-rules
+    type: governed_by
+  - from: pt:capability/tmlu-negotiation
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: pt:capability/tmlu-negotiation
+    to: pt:specification/tmlu-negotiation
+    type: documented_by
+  - from: pt:capability/customer-discovery-research
+    to: pt:contract/customer-discovery-research
+    type: documented_by
+  - from: pt:capability/market-and-competitor-analysis
+    to: pt:contract/market-and-competitor-analysis
+    type: documented_by
+  - from: pt:capability/key-dependency-tracking
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: pt:capability/key-dependency-tracking
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/key-dependency-tracking
+    to: pt:specification/key-dependency-tracking
+    type: documented_by
+  - from: pt:capability/strategic-domain-modeling
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/strategic-domain-modeling
+    to: pt:specification/strategic-domain-modeling
+    type: documented_by
+  - from: pt:capability/member-exchange
+    to: pt:contract/member-exchange
+    type: documented_by
+  - from: pt:capability/tmlu-negotiation
+    to: pt:contract/tmlu-negotiation
+    type: documented_by
+  - from: pt:subdomain/responsibilities-tmlus
+    to: bss:contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews
+    type: documented_by
+  - from: pt:capability/key-dependency-tracking
+    to: pt:contract/key-dependency-tracking
+    type: documented_by
+  - from: pt:capability/strategic-domain-modeling
+    to: pt:contract/strategic-domain-modeling
+    type: documented_by

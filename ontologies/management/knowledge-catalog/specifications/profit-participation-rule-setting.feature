@@ -1,0 +1,48 @@
+# id: mgmt:catalog/specification/profit-participation-rule-setting
+# status: draft
+# steward: TBD
+# capability: mgmt:capability/profit-participation-rule-setting
+# sources: ontologies/management/domain-models/domain-map.md (Accounting & financial reporting; Decisions
+#          from review: who owns the profit participation rules; profit sharing, team and corporate;
+#          Product Team members and corporate profits; the board's approval of the Management Team's rules),
+#          ontologies/management/domain-models/context-map.md (Business Support Team and Accounting &
+#          financial reporting), ontologies/management/domain-models/journey-map.md (Moving an employee
+#          between teams, stage 3)
+# rules: mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support, mgmt:catalog/policy/profit-sharing-follows-team-membership
+# Not covered, because undecided: how profit share is apportioned in the year of a move; who approves the
+# rules for the Product, Business Support and Technical Team shares; how the Management Team's share is
+# set; what the rules contain (distributable profit, losses, reserves); how a disagreement is settled;
+# whether calculated allocations are confirmed. See Open questions in
+# capabilities/profit-participation-rule-setting.md.
+Feature: Profit participation rule-setting
+
+  Scenario: The rules in force are made known to Business Support, which applies them
+    Given profit participation rules are in force
+    When the Financial controller makes the rules in force known
+    Then the Profit participation calculator of the Business Support Team has the rules to apply
+    And no team's share is calculated in rule-setting
+
+  Scenario: A rule the Management Team is paid under is in force only with the board's approval
+    Given the Financial controller has set a rule that the Management Team is paid under
+    And the board has not approved it
+    When the rules in force are made known
+    Then that rule is not among them
+
+  Scenario: A member of a Product Team shares in that product's profits only
+    Given profit participation rules are in force
+    When the rule that applies to a member of a Product Team is made known
+    Then the member shares in the profits of the team's own product
+    And the member has no share in corporate profits
+    And the member's base pay stays the published rate for the role
+
+  Scenario: After a move into a Product Team the employee's profit sharing is the product's
+    Given two teams have agreed that an employee moves from a team that shares in corporate profits into a Product Team
+    And a profit participation period begins after the employee has become a member of the Product Team
+    When the rule that applies to the employee for that period is made known
+    Then the employee shares in the profits of the Product Team's own product only
+
+  Scenario: A modelled effect is not a rule
+    Given the effects of a proposed rule have been modelled
+    When no person holding the accountable role has set the rule
+    Then the proposed rule is not in force
+    And Business Support is not given it to apply

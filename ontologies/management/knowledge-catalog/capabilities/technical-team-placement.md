@@ -1,0 +1,91 @@
+---
+id: mgmt:catalog/capability/technical-team-placement
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/technical-team-placement]
+sources:
+  - ontologies/management/domain-models/domain-map.md (Human Resources, Talent acquisition; Decisions from review, 5 December 2026, hiring ends where the shape ends)
+  - ontologies/management/domain-models/context-map.md (Other Durion teams, Technical Team and Talent acquisition)
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md (Management Team, Onboarding & capability assessment)
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+---
+
+# Technical Team placement
+
+Places new hires and developing employees in the Technical Team, so that it can develop them. The placement is the Management Team's act; welcoming, assessing and developing the placed person is the Technical Team's work.
+
+## Where it sits
+
+Talent acquisition subdomain, Human Resources domain, Management Team (Management domain map: "placing new hires and developing employees in the Technical Team"). A subdomain says where the responsibility lives; it does not act. The employment record and the employment agreement sit in Employment & separation; pay and reward decisions sit in Talent retention. Receipt and development of placed people sit in the Technical Team's Talent Development domain (graph edge), in Onboarding & capability assessment (Technical context map).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: People and pay framework steward (`mgmt:role/people-and-pay-framework-steward`).
+- Contributing: Employment and separation officer (`mgmt:role/employment-and-separation-officer`): update of the employment record and work location on placement.
+- In the journeys that use it: the Technical Team's Talent pathway steward (identification of the person to place) and Membership coordinator (agreement of the placement with the Technical Team), both in `mgmt:journey/technical-team-placement`; the Onboarding guide receives the placed person (`tech:journey/new-hire-onboarding-and-assessment`).
+
+## How it is done
+
+Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: placing a person depends on judgement about their development and on agreement with the Technical Team; AI can prepare the options. A role holder decides the placement; prepared options place nobody.
+
+## Starts when
+
+A new hire or an existing employee is to be developed through the Technical Team (trigger of `mgmt:journey/technical-team-placement`). In `tech:journey/new-hire-onboarding-and-assessment` it is stage 1, beside new-hire intake.
+
+## Ends when
+
+The person is placed in the Technical Team, the placed person has been passed to the Technical Team for onboarding, and the placement has been passed on for the employment record to be updated. The Management journey words the outcome as "the person is placed in the Technical Team, with their employment record and pay updated"; what is updated is open (open questions 4 and 5).
+
+## Exceptions
+
+None of these is settled by a recorded decision; each is an open question.
+
+- The Technical Team does not agree to a placement, or has not selected the person itself (gaps in `mgmt:journey/technical-team-placement` stage 2, `tech:journey/new-hire-onboarding-and-assessment` stage 1 and `tech:journey/graduate-and-developing-employee-placement` stage 2).
+- A developing employee is proposed for placement, and it is not decided who may propose it or with whose consent (gap in `mgmt:journey/technical-team-placement` stage 1).
+- The person leaves, or the placement is withdrawn, before the person is handed to the Technical Team.
+- A member removed from a Product Team, or a returning transferred member, is put forward for placement; no source says whether such a person comes to the Technical Team (gap in `tech:journey/developing-employee-placement` stage 1).
+
+## Rules it depends on
+
+- [Only the Management Team ends employment](../invariants/only-management-ends-employment.md) (Management Team, draft): a placement makes and ends no employment; a developing employee stays an employee.
+- [Published roles and base pay](../policies/published-roles-and-base-pay.md) (Management Team, draft): a placed person's base pay stays the published rate for the published role held; the work location is a fact of its own in the employment record.
+- [Hiring within corporate procedures](../policies/hiring-within-corporate-procedures.md) (Management Team, draft): a new hire arrives as a person taken on under it.
+- "Hiring ends where the shape ends, for every team": placement is a journey of its own, not a stage of hiring (Management domain map, Decisions from review, 5 December 2026). A recorded decision; no catalog entry.
+- "Selecting and hiring the team's own members" sits in the Technical Team's Membership & hiring (Technical domain map). Recorded, with no catalog entry; how it fits a placement by the Management Team is open (open question 1). See also the Technical Team's [transfer needs selection by the receiving team](../../../technical/knowledge-catalog/policies/transfer-needs-selection-by-the-receiving-team.md), which covers a transfer out of the Technical Team, not a placement into it.
+- "Personal data stays inside this domain" (Management domain map, Human Resources). Recorded, with no catalog entry: a placement tells the Technical Team about a person, and which facts may cross is open (open question 3).
+
+No rule was written for this capability: no domain map, decision or operating-model line states one beyond where the placement sits.
+
+## Used by
+
+- `tech:journey/new-hire-onboarding-and-assessment`, stage 1, "Placement of the new hire with the team".
+- `mgmt:journey/technical-team-placement`, stages 1 and 2.
+- `tech:journey/graduate-intake`, stage 2; `tech:journey/developing-employee-placement`, stage 1; `tech:journey/graduate-and-developing-employee-placement`, stage 1.
+- `pt:journey/technical-team-member-selection`, stage 3.
+- `mgmt:journey/new-hire-employment` hands on to it.
+
+## Specification
+
+[`../specifications/technical-team-placement.feature`](../specifications/technical-team-placement.feature)
+
+## Contract
+
+[`../contracts/technical-team-placement.md`](../contracts/technical-team-placement.md) (draft). Cross-domain contract for the hand-over to the Technical Team: [`../contracts/talent-acquisition-to-onboarding-capability-assessment-placed-people.md`](../contracts/talent-acquisition-to-onboarding-capability-assessment-placed-people.md) (draft).
+
+## Open questions
+
+1. Whether a person the Management Team places also needs the Technical Team's own selection or agreement (by consensus, as for its own hires), or arrives by placement alone. The Management domain map places people in the Technical Team; the Technical domain map has the team selecting its own members. Recorded as a gap in three journeys; not decided. Needs agreement from `tech-team-management` and `tech-talent-development`.
+2. Who proposes a developing employee for placement, and with whose consent (the employee's, the present team's, the Technical Team's). Not decided. What makes an employee a "developing employee" is not defined in any source.
+3. Which facts about the placed person are handed to the Technical Team, given that personal data stays inside Human Resources. Only that the person is placed, and whether as a new hire or a developing employee, is stated here.
+4. What a placement changes in the employment record and the employment agreement (the team the person is a member of; the work location for a remote workforce; a term of the agreement). The graph names the update; no source says what it holds.
+5. Whether a placement changes pay. The Management journey's outcome says "pay updated" and hands on to a pay change after advancement; base pay is the published rate for the published role held, and pay and reward decisions sit in Talent retention. Whether a placed person's published role changes on placement is not recorded.
+6. The order of new-hire intake and placement for a new hire: whether a placement may be decided before the person is employed (a person hired for the Technical Team), or only afterwards. The Technical journey lists both in one stage; the Management journey *Employing a person a team has selected* hands on to placement.
+7. Whether a member removed from a Product Team, or a returning transferred member, is placed in the Technical Team.
+8. How a placement ends (advancement, transfer to a Product Team, or otherwise), and whether its end returns here. No source says.
+9. Legal points (US federal and state, then Canada) that may bear on moving an existing employee to another team, and on what may be told to the receiving team, have no source in the RAG; none is stated here.

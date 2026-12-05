@@ -666,7 +666,11 @@ entries:
   capabilities:
   - mgmt:capability/technical-team-placement
   rules: []
-  operations: []
+  operations:
+  - mgmt:operation/technical-team-placement/propose-placement-options
+  - mgmt:operation/technical-team-placement/record-placement
+  - mgmt:operation/technical-team-placement/hand-over-placed-person
+  - mgmt:operation/technical-team-placement/read-placement
   documents: []
   related: []
 - key: mgmt:term/planned-hire-cost-of

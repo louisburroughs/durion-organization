@@ -6,6 +6,36 @@ status: draft
 generated_from:
 - operations/*.yaml
 permissions:
+- id: mgmt:permission/advancement-outcome-intake/record-outcome
+  capability: mgmt:capability/advancement-outcome-intake
+  kind: command
+  operations:
+  - mgmt:operation/advancement-outcome-intake/record-outcome
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/advancement-outcome-intake/hand-over-outcome
+  capability: mgmt:capability/advancement-outcome-intake
+  kind: command
+  operations:
+  - mgmt:operation/advancement-outcome-intake/hand-over-outcome
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/advancement-outcome-intake/read-outcome
+  capability: mgmt:capability/advancement-outcome-intake
+  kind: query
+  operations:
+  - mgmt:operation/advancement-outcome-intake/read-outcome
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/benefits-administration/list-plans-on-offer
   capability: mgmt:capability/benefits-administration
   kind: query
@@ -236,6 +266,56 @@ permissions:
   ai_agent: none
   description: Lets a person approve a condition of employment, after which a hire can be tested and declined on it.
   described: true
+- id: mgmt:permission/corporate-purchasing/propose-purchase-order
+  capability: mgmt:capability/corporate-purchasing
+  kind: command
+  operations:
+  - mgmt:operation/corporate-purchasing/propose-purchase-order
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/corporate-purchasing/approve-purchase-order
+  capability: mgmt:capability/corporate-purchasing
+  kind: command
+  operations:
+  - mgmt:operation/corporate-purchasing/approve-purchase-order
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/corporate-purchasing/decline-purchase-order
+  capability: mgmt:capability/corporate-purchasing
+  kind: command
+  operations:
+  - mgmt:operation/corporate-purchasing/decline-purchase-order
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/corporate-purchasing/issue-purchase-order
+  capability: mgmt:capability/corporate-purchasing
+  kind: command
+  operations:
+  - mgmt:operation/corporate-purchasing/issue-purchase-order
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/corporate-purchasing/check-purchase-order
+  capability: mgmt:capability/corporate-purchasing
+  kind: query
+  operations:
+  - mgmt:operation/corporate-purchasing/check-purchase-order
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/decision-conflict-handling/record-personal-stake
   capability: mgmt:capability/decision-conflict-handling
   kind: command
@@ -1036,6 +1116,106 @@ permissions:
   ai_agent: none
   description: Lets a person confirm whether the published condition is met and report that answer, without the findings, to intake.
   described: true
+- id: mgmt:permission/product-sale-and-spin-off/read-product-sale
+  capability: mgmt:capability/product-sale-and-spin-off
+  kind: query
+  operations:
+  - mgmt:operation/product-sale-and-spin-off/read-product-sale
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/product-sale-and-spin-off/propose-product-sale-case
+  capability: mgmt:capability/product-sale-and-spin-off
+  kind: command
+  operations:
+  - mgmt:operation/product-sale-and-spin-off/propose-product-sale-case
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/product-sale-and-spin-off/record-product-sale-decision
+  capability: mgmt:capability/product-sale-and-spin-off
+  kind: command
+  operations:
+  - mgmt:operation/product-sale-and-spin-off/record-product-sale-decision
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/product-sale-and-spin-off/issue-departure-signal
+  capability: mgmt:capability/product-sale-and-spin-off
+  kind: command
+  operations:
+  - mgmt:operation/product-sale-and-spin-off/issue-departure-signal
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/product-sale-and-spin-off/record-product-sale-closing
+  capability: mgmt:capability/product-sale-and-spin-off
+  kind: command
+  operations:
+  - mgmt:operation/product-sale-and-spin-off/record-product-sale-closing
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/product-succession-and-retirement/read-succession-decision
+  capability: mgmt:capability/product-succession-and-retirement
+  kind: query
+  operations:
+  - mgmt:operation/product-succession-and-retirement/read-succession-decision
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/product-succession-and-retirement/propose-succession-options
+  capability: mgmt:capability/product-succession-and-retirement
+  kind: command
+  operations:
+  - mgmt:operation/product-succession-and-retirement/propose-succession-options
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/product-succession-and-retirement/record-succession-decision
+  capability: mgmt:capability/product-succession-and-retirement
+  kind: command
+  operations:
+  - mgmt:operation/product-succession-and-retirement/record-succession-decision
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/product-succession-and-retirement/publish-succession-decision
+  capability: mgmt:capability/product-succession-and-retirement
+  kind: command
+  operations:
+  - mgmt:operation/product-succession-and-retirement/publish-succession-decision
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/product-succession-and-retirement/issue-departure-signal
+  capability: mgmt:capability/product-succession-and-retirement
+  kind: command
+  operations:
+  - mgmt:operation/product-succession-and-retirement/issue-departure-signal
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/product-team-rebuilding/read-rebuilding-status
   capability: mgmt:capability/product-team-rebuilding
   kind: query
@@ -1086,6 +1266,56 @@ permissions:
   ai_agent: none
   description: Record that a rebuilt team has resumed its own selection and hiring, after which no member is chosen for it.
   described: true
+- id: mgmt:permission/profit-participation-rule-setting/read-rules-in-force
+  capability: mgmt:capability/profit-participation-rule-setting
+  kind: query
+  operations:
+  - mgmt:operation/profit-participation-rule-setting/read-rules-in-force
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/profit-participation-rule-setting/check-rule-for-move
+  capability: mgmt:capability/profit-participation-rule-setting
+  kind: query
+  operations:
+  - mgmt:operation/profit-participation-rule-setting/check-rule-for-move
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/profit-participation-rule-setting/propose-rule
+  capability: mgmt:capability/profit-participation-rule-setting
+  kind: command
+  operations:
+  - mgmt:operation/profit-participation-rule-setting/propose-rule
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/profit-participation-rule-setting/record-rule-in-force
+  capability: mgmt:capability/profit-participation-rule-setting
+  kind: command
+  operations:
+  - mgmt:operation/profit-participation-rule-setting/record-rule-in-force
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/profit-participation-rule-setting/publish-rules-in-force
+  capability: mgmt:capability/profit-participation-rule-setting
+  kind: command
+  operations:
+  - mgmt:operation/profit-participation-rule-setting/publish-rules-in-force
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/responsibility-coverage-review/propose-coverage-findings
   capability: mgmt:capability/responsibility-coverage-review
   kind: command
@@ -1296,6 +1526,126 @@ permissions:
   ai_agent: with_person
   description: Pass the person the Management Team has selected, and the published role, to Talent acquisition to be employed. Passes on the selected person's identity.
   described: true
+- id: mgmt:permission/technical-team-placement/propose-placement-options
+  capability: mgmt:capability/technical-team-placement
+  kind: command
+  operations:
+  - mgmt:operation/technical-team-placement/propose-placement-options
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/technical-team-placement/record-placement
+  capability: mgmt:capability/technical-team-placement
+  kind: command
+  operations:
+  - mgmt:operation/technical-team-placement/record-placement
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/technical-team-placement/hand-over-placed-person
+  capability: mgmt:capability/technical-team-placement
+  kind: command
+  operations:
+  - mgmt:operation/technical-team-placement/hand-over-placed-person
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/technical-team-placement/read-placement
+  capability: mgmt:capability/technical-team-placement
+  kind: query
+  operations:
+  - mgmt:operation/technical-team-placement/read-placement
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/termination-decision/record-termination-case
+  capability: mgmt:capability/termination-decision
+  kind: command
+  operations:
+  - mgmt:operation/termination-decision/record-termination-case
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/termination-decision/request-original-tmlu
+  capability: mgmt:capability/termination-decision
+  kind: command
+  operations:
+  - mgmt:operation/termination-decision/request-original-tmlu
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/termination-decision/record-termination-decision
+  capability: mgmt:capability/termination-decision
+  kind: command
+  operations:
+  - mgmt:operation/termination-decision/record-termination-decision
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/termination-decision/read-termination-decision
+  capability: mgmt:capability/termination-decision
+  kind: query
+  operations:
+  - mgmt:operation/termination-decision/read-termination-decision
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/termination-execution/propose-termination-documents
+  capability: mgmt:capability/termination-execution
+  kind: command
+  operations:
+  - mgmt:operation/termination-execution/propose-termination-documents
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/termination-execution/record-employee-told
+  capability: mgmt:capability/termination-execution
+  kind: command
+  operations:
+  - mgmt:operation/termination-execution/record-employee-told
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/termination-execution/hand-over-final-pay-and-benefits
+  capability: mgmt:capability/termination-execution
+  kind: command
+  operations:
+  - mgmt:operation/termination-execution/hand-over-final-pay-and-benefits
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/termination-execution/hand-over-to-offboarding
+  capability: mgmt:capability/termination-execution
+  kind: command
+  operations:
+  - mgmt:operation/termination-execution/hand-over-to-offboarding
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/venture-establishment/read-establishment-status
   capability: mgmt:capability/venture-establishment
   kind: query
@@ -1366,6 +1716,46 @@ permissions:
   ai_agent: with_person
   description: Record that a new team's first members are formed, or that the team runs itself and its venture's establishment has ended.
   described: true
+- id: mgmt:permission/well-being-programmes/record-programme
+  capability: mgmt:capability/well-being-programmes
+  kind: command
+  operations:
+  - mgmt:operation/well-being-programmes/record-programme
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/well-being-programmes/read-programme
+  capability: mgmt:capability/well-being-programmes
+  kind: query
+  operations:
+  - mgmt:operation/well-being-programmes/read-programme
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/well-being-programmes/record-support-made-available
+  capability: mgmt:capability/well-being-programmes
+  kind: command
+  operations:
+  - mgmt:operation/well-being-programmes/record-support-made-available
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/well-being-programmes/read-take-up-in-aggregate
+  capability: mgmt:capability/well-being-programmes
+  kind: query
+  operations:
+  - mgmt:operation/well-being-programmes/read-take-up-in-aggregate
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/workforce-planning/read-workforce-plan
   capability: mgmt:capability/workforce-planning
   kind: query

@@ -1,0 +1,204 @@
+# Tool design for the capability "Technical Team placement". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/technical-team-placement, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a role holder decides a placement. No operation here places a
+# person on prepared options alone, decides pay, or makes or ends an employment.
+
+id: "mgmt:tools/operations/technical-team-placement"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/technical-team-placement"
+contract: "mgmt:catalog/contract/technical-team-placement"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/technical-team-placement/propose-placement-options"
+    purpose: "Prepare options for placing a new hire or a developing employee in the Technical Team, for a role holder to decide."
+    kind: command
+    when_to_use: >-
+      Use it when a new hire or an existing employee is to be developed through the Technical
+      Team and the People and pay framework steward wants options prepared.
+    when_not_to_use: >-
+      It places nobody: options are not a placement, and nothing is passed to the Technical Team
+      on them. Do not use it for a person who is not an employee of Durion.
+    inputs:
+      - fact: "The person to place"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        required: always
+        note: "Open: who puts a developing employee forward, and with whose consent."
+      - fact: "The kind of placement"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        required: always
+        note: "Whether the person is a new hire or a developing employee."
+      - fact: "That the person is employed by Durion"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+        note: "For a new hire the fact comes from new-hire intake, in Talent acquisition."
+    outputs:
+      - fact: "Placement options"
+        to: "mgmt:role/people-and-pay-framework-steward"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [3]
+    errors:
+      - "mgmt.not-ready.person-to-place-not-employed"
+      - "mgmt.undecided.developing-employee-proposal-and-consent"
+    permission: "mgmt:permission/technical-team-placement/propose-placement-options"
+    callers:
+      roles:
+        - "mgmt:role/people-and-pay-framework-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who proposes a developing employee and with whose consent is not decided (contract Inputs; entry, open question 2). What the options weigh is not recorded."
+
+  - id: "mgmt:operation/technical-team-placement/record-placement"
+    purpose: "Record a role holder's decision that a person is placed in the Technical Team, as a new hire or as a developing employee."
+    kind: command
+    when_to_use: >-
+      Use it when the People and pay framework steward has decided the placement of a person
+      who is an employee of Durion.
+    when_not_to_use: >-
+      Never use it on prepared options alone. It makes and ends no employment and decides no pay;
+      a pay and reward decision is made in Talent retention. It does not record the Technical
+      Team's selection or agreement: whether one is needed is open.
+    inputs:
+      - fact: "The person to place"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        required: always
+      - fact: "The kind of placement"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        required: always
+      - fact: "That the person is employed by Durion"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+      - fact: "The Technical Team's selection of, or agreement to, the person"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "No rule says whether it is needed, and no context-map row carries it."
+    outputs:
+      - fact: "The placement"
+        to: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+      - fact: "The placement, for the record update"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 5, 6]
+    errors:
+      - "mgmt.not-ready.person-to-place-not-employed"
+      - "tech.undecided.placement-or-own-selection"
+      - "mgmt.undecided.developing-employee-proposal-and-consent"
+      - "mgmt.undecided.placement-effect-on-record-and-pay"
+    permission: "mgmt:permission/technical-team-placement/record-placement"
+    callers:
+      roles:
+        - "mgmt:role/people-and-pay-framework-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether the Technical Team's own selection or agreement is needed (contract open question 1), and what the placement changes in the employment record, the agreement and pay (entry, open questions 4 and 5), are open."
+
+  - id: "mgmt:operation/technical-team-placement/hand-over-placed-person"
+    purpose: "Pass a placed person to the Technical Team for onboarding, with whether the person is a new hire or a developing employee."
+    kind: command
+    when_to_use: >-
+      Use it when a placement has been decided and recorded.
+    when_not_to_use: >-
+      Do not use it before a role holder has decided the placement. It does not pass the
+      employment record across, and it does not onboard the person: that is the Technical Team's work.
+    inputs:
+      - fact: "The placement"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        required: always
+      - fact: "The kind of placement"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The placement"
+        to: "tech:subdomain/onboarding-capability-assessment"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [3, 4]
+    errors:
+      - "mgmt.not-ready.placement-not-decided"
+      - "mgmt.withdrawn.placement-withdrawn"
+      - "tech.undecided.placement-or-own-selection"
+    permission: "mgmt:permission/technical-team-placement/hand-over-placed-person"
+    callers:
+      roles:
+        - "mgmt:role/people-and-pay-framework-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Which further facts about the placed person cross is open (entry, open question 3), as is the handling when a placement is withdrawn."
+
+  - id: "mgmt:operation/technical-team-placement/read-placement"
+    purpose: "Read whether a person is placed in the Technical Team, and whether as a new hire or as a developing employee."
+    kind: query
+    when_to_use: >-
+      Use it to learn whether a placement has been decided for a person, for the record update in
+      Employment & separation or before onboarding starts in the Technical Team.
+    when_not_to_use: >-
+      It returns nothing from the employment record and no prepared options. It is not a list of
+      the people placed.
+    inputs:
+      - fact: "The person to place"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The placement"
+        to: "mgmt:role/employment-and-separation-officer"
+        personal_data: true
+      - fact: "The placement"
+        to: "tech:role/onboarding-guide"
+        personal_data: true
+    preconditions: []
+    guarantees: [3]
+    errors:
+      - "mgmt.not-found.no-placement-recorded"
+    permission: "mgmt:permission/technical-team-placement/read-placement"
+    callers:
+      roles:
+        - "mgmt:role/people-and-pay-framework-steward"
+        - "mgmt:role/employment-and-separation-officer"
+        - "tech:role/onboarding-guide"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "mgmt:event/technical-team-placement/person-placed"
+    direction: emits
+    fact: "That the person is placed in the Technical Team, and whether as a new hire or a developing employee"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-onboarding-capability-assessment-placed-people"
+    counterpart: "tech:subdomain/onboarding-capability-assessment"
+    operation: "mgmt:operation/technical-team-placement/hand-over-placed-person"
+
+open_questions:
+  - "Whether the Technical Team's own selection or agreement is needed for a placed person is not decided; no operation asks for it or records it, and tech.undecided.placement-or-own-selection is listed where it can surface."
+  - "The hand-over of the placement to Employment & separation, and any pay change to Talent retention, stay inside Human Resources; no event is defined for them."
+  - "No operation records a withdrawal of a placement or its end; the handling is open (mgmt.withdrawn.placement-withdrawn)."
+  - "The Technical Team's Membership coordinator and Talent pathway steward appear in the candidate journeys but no context-map row links Talent acquisition to their subdomains for a placement, so neither is a caller."
+  - "The new hire's person and employment facts are read as input facts from new-hire intake and the employment record; no operation here opens or changes the record."

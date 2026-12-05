@@ -69,6 +69,17 @@ access_capabilities:
   - pt:role/team-finance-steward
   - pt:role/tmlu-steward
   - pt:role/membership-coordinator
+- id: pt:access/customer-discovery-research
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/customer-discovery-research/record-research-question
+  - pt:permission/customer-discovery-research/record-discovery-findings
+  - pt:permission/customer-discovery-research/read-discovery-findings
+  basis: owned_by
+  roles:
+  - pt:role/customer-insight-steward
 - id: pt:access/hire-budget-check
   label: Checking a planned hire against the team budget
   description: Asking whether the cost of a planned position fits the team's operating budget, before the vacancy is opened.
@@ -76,6 +87,40 @@ access_capabilities:
   permissions:
   - pt:permission/operating-budget-planning/check-hire-budget-fit
   basis: contributes
+  roles:
+  - pt:role/membership-coordinator
+- id: pt:access/key-dependency-tracking
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/key-dependency-tracking/propose-key-dependency-findings
+  - pt:permission/key-dependency-tracking/approve-key-dependency-findings
+  - pt:permission/key-dependency-tracking/record-dependency-reduced
+  - pt:permission/key-dependency-tracking/read-key-dependencies
+  basis: owned_by
+  roles:
+  - pt:role/continuity-steward
+- id: pt:access/market-and-competitor-analysis
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/market-and-competitor-analysis/propose-market-study
+  - pt:permission/market-and-competitor-analysis/approve-market-study
+  - pt:permission/market-and-competitor-analysis/read-market-study
+  basis: owned_by
+  roles:
+  - pt:role/business-analyst
+- id: pt:access/member-exchange
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/member-exchange/record-exchange-proposal
+  - pt:permission/member-exchange/record-exchange-outcome
+  - pt:permission/member-exchange/read-agreed-exchange
+  basis: owned_by
   roles:
   - pt:role/membership-coordinator
 - id: pt:access/member-selection-coordination
@@ -121,6 +166,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/membership-coordinator
+- id: pt:access/new-product-idea-referral
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/new-product-idea-referral/propose-new-product-idea-referral
+  - pt:permission/new-product-idea-referral/approve-new-product-idea-referral
+  - pt:permission/new-product-idea-referral/read-new-product-idea-referral
+  basis: owned_by
+  roles:
+  - pt:role/innovation-liaison
 - id: pt:access/proposed-ontology-approval
   label: Draft and approve a proposed ontology
   description: Put an outline of a new product's starting ontology forward, review it, approve it as the proposed ontology or return it for change, and read the approved one.
@@ -175,6 +231,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/tmlu-steward
+- id: pt:access/strategic-domain-modeling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/strategic-domain-modeling/propose-domain-model-draft
+  - pt:permission/strategic-domain-modeling/record-domain-model-agreed
+  - pt:permission/strategic-domain-modeling/read-domain-model
+  basis: owned_by
+  roles:
+  - pt:role/domain-modeler
 - id: pt:access/successor-member-introduction
   label: Bring a successor member up to speed
   description: See a successor's onboarding progress and record their introduction to a responsibility held by one member only.
@@ -290,6 +357,18 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/consensus-facilitator
+- id: pt:access/tmlu-negotiation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/tmlu-negotiation/check-negotiation-due
+  - pt:permission/tmlu-negotiation/record-negotiation-opened
+  - pt:permission/tmlu-negotiation/request-facilitation
+  - pt:permission/tmlu-negotiation/record-negotiated-commitments
+  basis: owned_by
+  roles:
+  - pt:role/tmlu-steward
 - id: pt:access/venture-handover
   label: Handing over an authorized venture
   description: Gather what passes with an authorized venture, hand it to those who take the venture up and see where the hand-over stands.

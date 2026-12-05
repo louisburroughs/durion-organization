@@ -6,4 +6,5 @@ Rules Durion has chosen. Back to the [catalog index](../index.md).
 
 | Entry | Description | Status |
 | --- | --- | --- |
+| [Tools-development sandboxes are non-production and are for the Technical Team's tools development](tools-development-sandboxes-are-non-production.md) | The Technical Team's sandboxes are non-production environments for developing and testing its tools. | draft |
 | [A transfer needs selection by the receiving team](transfer-needs-selection-by-the-receiving-team.md) | A Technical Team member moves to another team only when that team selects the member. | draft |

@@ -202,6 +202,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Usage is captured automatically from request records under fixed rules, with no judgement on any single case."
+    sources: ["bss:catalog/capability/service-usage-recording", "bss:catalog/contract/service-usage-recording"]
   - id: bss:capability/team-usage-reporting
     type: Capability
     label: "Team usage reporting"
@@ -348,6 +349,7 @@ nodes:
       mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "Finding a viable path when a plan does not fit needs judgement and discussion with the team and Management; AI models the alternatives."
+    sources: ["bss:catalog/capability/funding-and-phasing-options", "bss:catalog/contract/funding-and-phasing-options"]
   - id: bss:capability/credit-and-refund-advice
     type: Capability
     label: "Credit and refund advice"
@@ -732,6 +734,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Negotiation between a member and the team needs a trusted facilitator; AI helps with wording options, and the team keeps the record."
+    sources: ["bss:catalog/capability/tmlu-commitment-negotiation-support", "bss:catalog/contract/tmlu-commitment-negotiation-support"]
   - id: bss:capability/quarterly-tmlu-review-facilitation
     type: Capability
     label: "Quarterly TMLU review facilitation"
@@ -1441,6 +1444,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Revocation triggers on role change, departure or a risk flag and runs by rule; speed matters more than judgement."
+    sources: ["bss:catalog/capability/access-revocation", "bss:catalog/contract/access-revocation"]
   - id: bss:capability/identity-lifecycle-management
     type: Capability
     label: "Identity lifecycle management"
@@ -6360,6 +6364,90 @@ nodes:
       status: draft
       glossary: bss:catalog/glossary
     sources: ["bss:catalog/glossary"]
+  - id: bss:policy/alternatives-when-a-plan-does-not-fit
+    type: Rule
+    label: "When a plan does not fit, alternatives are set out, not a refusal"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["bss:catalog/policy/alternatives-when-a-plan-does-not-fit"]
+  - id: bss:specification/service-usage-recording
+    type: Document
+    label: "Service usage recording (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/service-usage-recording"]
+  - id: bss:policy/tmlu-facilitation-holds-no-tmlu-record
+    type: Rule
+    label: "TMLU facilitation supports the process and holds no TMLU record"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record"]
+  - id: bss:specification/access-revocation
+    type: Document
+    label: "Access revocation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/access-revocation"]
+  - id: bss:specification/funding-and-phasing-options
+    type: Document
+    label: "Funding and phasing options (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/funding-and-phasing-options"]
+  - id: bss:contract/access-revocation
+    type: Document
+    label: "Access revocation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/access-revocation"]
+  - id: bss:contract/service-usage-recording
+    type: Document
+    label: "Service usage recording: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/service-usage-recording"]
+  - id: bss:specification/tmlu-commitment-negotiation-support
+    type: Document
+    label: "TMLU commitment negotiation support (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/tmlu-commitment-negotiation-support"]
+  - id: bss:contract/funding-and-phasing-options
+    type: Document
+    label: "Funding and phasing options: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/funding-and-phasing-options"]
+  - id: bss:contract/tmlu-commitment-negotiation-support
+    type: Document
+    label: "TMLU commitment negotiation support: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/tmlu-commitment-negotiation-support"]
+  - id: bss:contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews
+    type: Document
+    label: "TMLU facilitation to Responsibilities & TMLUs, TMLU negotiation & reviews: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews"]
 
 edges:
   - from: bss:domain/service-management
@@ -18242,3 +18330,69 @@ edges:
     type: relates_to
     props:
       role: "shared-meaning"
+  - from: bss:subdomain/pricing-budgeting-expense-advisory
+    to: bss:policy/alternatives-when-a-plan-does-not-fit
+    type: governed_by
+  - from: bss:capability/funding-and-phasing-options
+    to: bss:policy/alternatives-when-a-plan-does-not-fit
+    type: governed_by
+  - from: bss:capability/access-revocation
+    to: bss:policy/access-follows-access-policy
+    type: governed_by
+  - from: bss:capability/access-revocation
+    to: bss:policy/emergency-access-not-held-in-identity-access-management
+    type: governed_by
+  - from: bss:capability/access-revocation
+    to: mgmt:policy/workplace-technology-within-security-and-access-policies
+    type: governed_by
+  - from: bss:capability/service-usage-recording
+    to: bss:policy/usage-is-not-a-basis-for-charging
+    type: governed_by
+  - from: bss:capability/service-usage-recording
+    to: bss:specification/service-usage-recording
+    type: documented_by
+  - from: bss:subdomain/tmlu-facilitation
+    to: bss:policy/tmlu-facilitation-holds-no-tmlu-record
+    type: governed_by
+  - from: bss:capability/tmlu-commitment-negotiation-support
+    to: bss:policy/tmlu-facilitation-holds-no-tmlu-record
+    type: governed_by
+  - from: bss:capability/access-revocation
+    to: bss:specification/access-revocation
+    type: documented_by
+  - from: bss:capability/funding-and-phasing-options
+    to: bss:policy/financial-advice-is-advisory
+    type: governed_by
+  - from: bss:capability/funding-and-phasing-options
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: bss:capability/funding-and-phasing-options
+    to: mgmt:policy/portfolio-capital-apart-from-corporate-own-spending
+    type: governed_by
+  - from: bss:capability/funding-and-phasing-options
+    to: bss:specification/funding-and-phasing-options
+    type: documented_by
+  - from: bss:capability/tmlu-commitment-negotiation-support
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: bss:capability/access-revocation
+    to: bss:contract/access-revocation
+    type: documented_by
+  - from: bss:capability/service-usage-recording
+    to: bss:contract/service-usage-recording
+    type: documented_by
+  - from: bss:capability/tmlu-commitment-negotiation-support
+    to: bss:specification/tmlu-commitment-negotiation-support
+    type: documented_by
+  - from: bss:capability/funding-and-phasing-options
+    to: bss:contract/funding-and-phasing-options
+    type: documented_by
+  - from: bss:capability/tmlu-commitment-negotiation-support
+    to: bss:contract/tmlu-commitment-negotiation-support
+    type: documented_by
+  - from: bss:subdomain/product-economics-profit-participation
+    to: mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules
+    type: documented_by
+  - from: bss:subdomain/tmlu-facilitation
+    to: bss:contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews
+    type: documented_by

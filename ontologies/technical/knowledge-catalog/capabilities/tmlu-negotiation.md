@@ -1,0 +1,110 @@
+---
+id: tech:catalog/capability/tmlu-negotiation
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/tmlu-negotiation]
+sources:
+  - mgmt:rag/organizational-operating-model
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/management/domain-models/domain-map.md
+  - pt:catalog/policy/team-keeps-its-own-tmlu-records
+  - mgmt:catalog/capability/common-consensus-decision-making
+---
+
+# TMLU negotiation
+
+Negotiating each member's Team Member Letter of Understanding (TMLU) with the team. In *Onboarding and assessing a new hire placed in the Technical Team* it is where the new member's first TMLU is negotiated, once the member's first responsibilities are allocated.
+
+## Where it sits
+
+Subdomain **Responsibilities & TMLUs**, in the Technical Team's **Team Management** domain ("negotiating, recording and reviewing each member's TMLU. The team keeps its own TMLU records", Technical domain map). The subdomain says where the responsibility sits; it does not act.
+
+The graph relates the capability to Business Support's TMLU facilitation: "facilitation of TMLU conversations on request". The Technical Team context map has no row for it, and the Business Support context map lists "TMLU negotiation & reviews" with Product Teams only (Open questions 3).
+
+## Roles
+
+All candidates from the graph; none is agreed.
+
+- **Accountable:** TMLU steward (`tech:role/tmlu-steward`).
+- **Contributing:** Consensus facilitator (`tech:role/consensus-facilitator`): "Facilitation of the team's side of each negotiation".
+- **In `tech:journey/new-hire-onboarding-and-assessment`, stage 7:** TMLU steward and Business Support's TMLU facilitator (`bss:role/tmlu-facilitator`), who supports teams "without holding any TMLU record" (Business Support graph).
+
+The member whose TMLU is negotiated, and the colleagues the commitments affect, are Technical Team members; no role in the graph stands for "a member", so none is named.
+
+## How it is done
+
+Candidate, from the graph: mode **human-only**; provider **in-house**. Reason given there: "A TMLU is a personal commitment negotiated between a member and the team; it needs trust and confidentiality between people."
+
+## Starts when
+
+One of, from the journeys that use it:
+
+- A person joins the Technical Team as a member (`tech:journey/first-tmlu-agreement`, trigger). In `tech:journey/new-hire-onboarding-and-assessment` (stage 7, "First responsibilities and TMLU") it starts when the new member's first responsibilities have been allocated.
+- A review shows that a member's responsibilities have changed (`tech:journey/tmlu-review-cycle`, stage 3).
+- A commitment is to be renegotiated after a shortfall (`tech:journey/tmlu-commitment-shortfall`, stage 4).
+
+## Ends when
+
+The member and the team have negotiated the commitments of the member's TMLU, and the negotiated commitments are ready for the team's agreement. The team's agreement and the recording of the TMLU are separate capabilities, used after it in `tech:journey/first-tmlu-agreement`: [Consensus decision-making](consensus-decision-making.md) (stage 3, "Team agreement of the TMLU") and TMLU record keeping (`tech:capability/tmlu-record-keeping`, stage 4). Neither is a stage of the onboarding journey, which hands on to "Technical Team Team Management: responsibilities and TMLU journey".
+
+*Proposed:* "ready for the team's agreement" as the end point; it is the shape the two journeys give, and no source states it in one sentence.
+
+## Exceptions
+
+Settled by a source:
+
+- **No AI agent takes part.** The mode is human-only (graph, candidate). The operating model, as evidence only, says "AI must not make consequential personnel decisions".
+- **Facilitation is on request, and the record stays with the team.** Business Support's TMLU facilitation supports the conversation when the team asks (graph relation) and holds no TMLU record ("Teams keep their own TMLU records; Business Support does not hold them", Business Support domain map).
+- **The content of a TMLU stays in the team's own records** ([The team keeps its own TMLU records](../../../product-team/knowledge-catalog/policies/team-keeps-its-own-tmlu-records.md); Technical domain map). Other capabilities learn only a fact about the negotiation, never its content.
+- **The procedures are not the team's.** The TMLU procedures sit in Governance, Management Team (Management domain map, Decisions from review, "Who owns the TMLU procedures?"). No catalog entry holds them yet; the operating model's template says "review cadence and acceptance procedures to be ratified".
+
+Not settled; each is an open question:
+
+- Whether a new hire placed by the Management Team is a member whose TMLU is negotiated on placement alone (journey stage 1, gap).
+- How the development plan and the first TMLU relate (journey stage 7, gap).
+- The member and the team do not reach negotiated commitments.
+
+## Rules it depends on
+
+No rule in the Technical Team's catalog governs this capability, and none was written.
+
+- [The team keeps its own TMLU records](../../../product-team/knowledge-catalog/policies/team-keeps-its-own-tmlu-records.md) (Product Team catalog). The Technical domain map states the same for this team; whether the Technical Team needs its own entry is parked (Open questions 8).
+- The TMLU procedures, in Governance (Management domain map); no catalog entry yet.
+- Consensus, for the team's agreement that follows: the slot's files govern, [Consensus decision-making (common)](../../../management/knowledge-catalog/capabilities/common-consensus-decision-making.md).
+
+The operating model's section "Accountability through the TMLU" ("Members propose what they will contribute and agree expectations with affected colleagues") is evidence, not policy.
+
+## Used by
+
+- `tech:journey/new-hire-onboarding-and-assessment`, "Onboarding and assessing a new hire placed in the Technical Team", stage 7, First responsibilities and TMLU.
+- Other journeys in the graph, not taken through phase 5 yet: `tech:journey/first-tmlu-agreement` (stage 2), `tech:journey/tmlu-review-cycle` (3), `tech:journey/tmlu-commitment-shortfall` (4); Business Support's `bss:journey/tmlu-establishment-for-new-member` (3). The full list is in [`../../domain-models/journey-map.md`](../../domain-models/journey-map.md).
+
+## Specification
+
+[`../specifications/tmlu-negotiation.feature`](../specifications/tmlu-negotiation.feature)
+
+## Contract
+
+[`../contracts/tmlu-negotiation.md`](../contracts/tmlu-negotiation.md) (draft)
+
+## Personal data
+
+A member's TMLU, the commitments proposed and negotiated, and what is said in the negotiation are personal to the member and confidential to the team. They are held in the team's own TMLU records, in Responsibilities & TMLUs; none is stored in this repository, and no individual TMLU is ever recorded here.
+
+## Open questions
+
+1. **Is a placed new hire a member on placement alone?** The journey's stage 1 gap. `tech:journey/first-tmlu-agreement` starts when "a person joins the Technical Team as a member"; `tech:journey/graduate-and-developing-employee-placement` has an "Admission to membership" stage. Until it is decided, whether the first TMLU can be negotiated at stage 7 cannot be checked.
+2. **How do the development plan and the first TMLU relate?** The journey's stage 7 gap: "Owned by Team Management; how the development plan and the first TMLU relate is not decided." Nothing says whether the plan's goals become TMLU commitments, whether a person in development has a full TMLU from the start, or whether the mentor takes part.
+3. **No context-map row carries Business Support's facilitation to the Technical Team.** The graph relates the two; the Business Support map has the row for Product Teams only. No cross-domain contract was written.
+4. **With whom the member negotiates.** The graph says "with the team"; the operating model says "with affected colleagues"; `tech:journey/first-tmlu-agreement` has a separate "Team agreement of the TMLU" stage. Whether the whole team must agree every TMLU by consensus is for the TMLU procedures (Governance), which are not in a catalog.
+5. **What happens when the member and the team do not reach negotiated commitments** on a first TMLU. The operating model's "proposed progression" covers a commitment that is not fulfilled, not a first negotiation.
+6. **Where the journey's stage 7 ends.** The onboarding journey uses allocation and negotiation only; agreement and recording are in `tech:journey/first-tmlu-agreement`. The two journeys overlap at this stage.
+7. **Which law applies to a TMLU as an employment record**, and whether negotiated commitments bear on the employment agreement: none is stated. US federal law first, then the states involved, which are not listed; Canada differs by province. The RAG holds no source.
+8. **Whether "the team keeps its own TMLU records" gets a Technical Team catalog entry**, or one entry for every team in the Management catalog.
+9. **Role question, parked:** who holds the TMLU steward role is a role question for the Management domain map's open questions.

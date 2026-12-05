@@ -1,0 +1,47 @@
+# id: tech:catalog/specification/capability-assessment
+# status: draft
+# steward: TBD
+# capability: tech:capability/capability-assessment
+# sources: ontologies/technical/domain-models/domain-map.md (Talent Development),
+#          ontologies/technical/domain-models/journey-map.md (Onboarding and assessing a new hire placed in
+#          the Technical Team, stages 4 and 5), tech:catalog/contract/new-hire-onboarding (guarantee 5),
+#          tech:catalog/contract/technical-skills-framework (guarantees 1 and 2),
+#          graph mode and mode reason of tech:capability/capability-assessment (candidate)
+# rules: mgmt:catalog/invariant/only-management-ends-employment, mgmt:catalog/policy/published-roles-and-base-pay
+# Not covered, because undecided: what an assessment consists of; a person who disagrees with the
+# assessment; an assessment that finds the person does not fit the team; a framework revised while an
+# assessment rests on it; a person who leaves before the assessment; when a periodic assessment is due;
+# what the Technical Team may hold about the person and who may read it.
+# See Open questions in capabilities/capability-assessment.md.
+Feature: Capability assessment
+
+  Scenario: An onboarded person is assessed against the approved technical skills framework
+    Given a person placed in the Technical Team has been onboarded and passed on to capability assessment
+    And a technical skills framework has been approved
+    When the Capability assessor assesses the person
+    Then the assessment states what the person can already do and where the person needs to grow
+    And the assessment is measured against the approved technical skills framework
+
+  Scenario: No assessment is measured against a framework that is not approved
+    Given a person placed in the Technical Team has been onboarded
+    And no technical skills framework has been approved
+    When an assessment of the person is asked for
+    Then no assessment is recorded for the person
+    And no draft of the framework is used in the framework's place
+
+  Scenario: Prepared evidence is not an assessment until the Capability assessor has judged it
+    Given an AI agent has prepared exercises and summarised evidence about the person's work
+    And the Capability assessor has not yet made a judgement
+    When the person's assessment is asked for
+    Then the prepared evidence is not given as the person's assessment
+
+  Scenario: An assessment passes on to development planning
+    Given the Capability assessor has assessed an onboarded person
+    When the assessment is recorded
+    Then the assessment passes on to development planning
+
+  Scenario: An assessment leaves employment, role and base pay as the Management Team set them
+    Given the Capability assessor has assessed a person placed in the Technical Team
+    When the assessment is recorded
+    Then the person's employment and placement remain as the Management Team set them
+    And the person's published role and base pay are unchanged

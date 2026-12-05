@@ -1,0 +1,216 @@
+# Tool design for the capability "Profit participation rule-setting" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/profit-participation-rule-setting, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: people set the rules and a modelled effect is never a rule; no team's share
+# is calculated here; no fact about a person is an input or an output; where no rule covers
+# a case, none is supplied in its place.
+
+id: "mgmt:tools/operations/profit-participation-rule-setting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/profit-participation-rule-setting"
+contract: "mgmt:catalog/contract/profit-participation-rule-setting"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/profit-participation-rule-setting/read-rules-in-force"
+    purpose: "Read the profit participation rules in force, with the period from which each applies."
+    kind: query
+    when_to_use: >-
+      Use it to see the rules as they stand before a team's share is calculated, a share is
+      explained, or the effect of a change is worked out.
+    when_not_to_use: >-
+      It never shows a proposed rule or a modelled effect, and it calculates no team's share;
+      calculation is Business Support's. It holds nothing about any person.
+    inputs: []
+    outputs:
+      - fact: "The profit participation rules in force"
+        to: "bss:subdomain/product-economics-profit-participation"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 3, 7]
+    errors:
+      - "mgmt.not-ready.profit-participation-rules-not-in-force"
+    permission: "mgmt:permission/profit-participation-rule-setting/read-rules-in-force"
+    callers:
+      roles:
+        - "bss:role/profit-participation-calculator"
+        - "mgmt:role/financial-controller"
+        - "mgmt:role/management-budget-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What the rules contain is open (entry, open question 4). No context-map row lets a team or Payroll & benefits read the rules from here, so their roles are not callers (contract open question 2)."
+
+  - id: "mgmt:operation/profit-participation-rule-setting/check-rule-for-move"
+    purpose: "Check which profits a member shares in after a kind of move between teams, under the rules in force."
+    kind: query
+    when_to_use: >-
+      Use it in the journey Moving an employee between teams, when the change of profit-share
+      eligibility needs the rule that applies to a move from a team that shares in corporate
+      profits into a Product Team, or the reverse.
+    when_not_to_use: >-
+      Never hand it who the employee is: it is asked about a kind of move only. It sets nobody's
+      eligibility, which is done in Payroll & benefits. It gives no apportionment for the period
+      in which the move falls, because no rule exists.
+    inputs:
+      - fact: "The kind of move"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Open: it comes from Human Resources, and no context-map row carries it (contract open question 2)."
+    outputs:
+      - fact: "The rule that applies to a kind of move"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 4]
+    guarantees: [4, 5, 6, 8]
+    errors:
+      - "mgmt.undecided.profit-share-apportionment-in-year-of-move"
+      - "mgmt.not-ready.profit-participation-rules-not-in-force"
+    permission: "mgmt:permission/profit-participation-rule-setting/check-rule-for-move"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How the rule reaches Payroll & benefits is open: no context-map row links the two subdomains on profit participation (contract open question 2). Whether the journey means a rule decision per move is open (open question 5). The reverse move carries no guarantee (open question 6)."
+
+  - id: "mgmt:operation/profit-participation-rule-setting/propose-rule"
+    purpose: "Prepare a proposed rule or change, with its modelled effect on the teams' shares."
+    kind: command
+    when_to_use: >-
+      Use it when a need for a rule or a change has been raised, to give the person who sets
+      the rules a proposal and what it would do.
+    when_not_to_use: >-
+      It puts nothing in force and gives Business Support nothing to apply. Do not use it to
+      fill in a definition that is not set, or to calculate a team's actual share.
+    inputs:
+      - fact: "A need for a rule or a change to one"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Open: no capability receives the request (entry, open question 7)."
+      - fact: "The books and actuals"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: conditional
+        note: "When the effect is modelled."
+    outputs:
+      - fact: "A proposed rule with its modelled effect"
+        to: "mgmt:role/financial-controller"
+        personal_data: false
+    preconditions: []
+    guarantees: [7]
+    errors:
+      - "mgmt.not-permitted.profit-rule-outside-recorded-decisions"
+      - "mgmt.undecided.profit-definitions-not-set"
+      - "mgmt.undecided.management-profit-share-not-set"
+    permission: "mgmt:permission/profit-participation-rule-setting/propose-rule"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+        - "mgmt:role/management-budget-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who may raise a need, and through what, is open (entry, open question 7)."
+
+  - id: "mgmt:operation/profit-participation-rule-setting/record-rule-in-force"
+    purpose: "Record a rule that a person holding the accountable role has set, with the period from which it applies."
+    kind: command
+    when_to_use: >-
+      Use it when the rule has been set by the person accountable for it and, where the
+      Management Team is paid under it, the board has approved it.
+    when_not_to_use: >-
+      Never called by an AI agent. Do not use it for a rule the Management Team is paid under
+      that the board has not approved, or for a rule for another team's share while nothing
+      says who approves it.
+    inputs:
+      - fact: "A proposed rule with its modelled effect"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: conditional
+        note: "When a proposal was prepared; the rule is the role holder's either way."
+      - fact: "The board's approval"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: conditional
+        note: "When the rule is one the Management Team is paid under. Open: no context-map row names this approval (contract open question 3)."
+    outputs:
+      - fact: "The profit participation rules in force"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [3, 4, 5, 7]
+    errors:
+      - "mgmt.not-ready.profit-rule-not-approved-by-board"
+      - "mgmt.undecided.profit-rule-approval-not-defined"
+      - "mgmt.not-permitted.profit-rule-outside-recorded-decisions"
+      - "mgmt.undecided.profit-definitions-not-set"
+      - "mgmt.undecided.management-profit-share-not-set"
+    permission: "mgmt:permission/profit-participation-rule-setting/record-rule-in-force"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Who approves the rules for the Product, Business Support and Technical Team shares is not stated (contract error behaviour). No approval block is written until it is; the board's approval of the Management Team's rules is taken as an input fact."
+
+  - id: "mgmt:operation/profit-participation-rule-setting/publish-rules-in-force"
+    purpose: "Make the rules in force, or a change to them, known to Business Support to apply."
+    kind: command
+    when_to_use: >-
+      Use it once a rule or a change has been recorded as in force, so that Business Support
+      calculates each team's share under the rules as they stand from the stated period.
+    when_not_to_use: >-
+      Do not use it for a proposal or a modelled effect, or to send the rules to a subdomain
+      or team that no context-map row names as receiving them.
+    inputs:
+      - fact: "The profit participation rules in force"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The profit participation rules in force"
+        to: "bss:subdomain/product-economics-profit-participation"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 3, 7]
+    errors:
+      - "mgmt.not-ready.profit-participation-rules-not-in-force"
+    permission: "mgmt:permission/profit-participation-rule-setting/publish-rules-in-force"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How the rules are made known to the teams themselves is open (cross-domain contract, open question 5)."
+
+events:
+  - id: "mgmt:event/profit-participation-rule-setting/profit-participation-rules-in-force"
+    direction: emits
+    fact: "The profit participation rules in force, or a change to them"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules"
+    counterpart: "bss:subdomain/product-economics-profit-participation"
+    operation: "mgmt:operation/profit-participation-rule-setting/publish-rules-in-force"
+
+open_questions:
+  - "No rule says how profit share is apportioned in the year of a move between teams; check-rule-for-move returns mgmt.undecided.profit-share-apportionment-in-year-of-move for that period."
+  - "The calculated allocations that come back from Business Support are named as an input fact of the contract; no operation receives or confirms them, because whether they are confirmed here is not stated."
+  - "No context-map row carries the kind of move in, or the rule out to Payroll & benefits; check-rule-for-move has open ends on both sides and no event."
+  - "The board's approval is an input fact with no context-map row; no approve operation is designed for the board, and none for the other teams' rules while the approver is not stated."
+  - "The configuration of the finance system to apply the rules is another capability of the same subdomain (Finance system configuration); no operation or event is defined for it."

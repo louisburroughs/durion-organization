@@ -9,14 +9,21 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Authorized venture handover](authorized-venture-handover.feature) | 4 scenarios. | draft |
 | [Bonus structure design](bonus-structure-design.feature) | 5 scenarios. | draft |
 | [Consensus decision-making](consensus-decision-making.feature) | 8 scenarios. | draft |
+| [Customer discovery research](customer-discovery-research.feature) | 4 scenarios. | draft |
+| [Key dependency tracking](key-dependency-tracking.feature) | 5 scenarios. | draft |
+| [Market and competitor analysis](market-and-competitor-analysis.feature) | 4 scenarios. | draft |
+| [Member exchange](member-exchange.feature) | 5 scenarios. | draft |
 | [Member selection and hiring](member-selection-and-hiring.feature) | 6 scenarios. | draft |
 | [New member onboarding](new-member-onboarding.feature) | 4 scenarios. | draft |
+| [New product idea referral](new-product-idea-referral.feature) | 4 scenarios. | draft |
 | [New venture proposal](new-venture-proposal.feature) | 4 scenarios. | draft |
 | [Operating budget planning](operating-budget-planning.feature) | 7 scenarios. | draft |
 | [Opportunity assessment](opportunity-assessment.feature) | 4 scenarios. | draft |
 | [Product business model outline](product-business-model-outline.feature) | 4 scenarios. | draft |
 | [Proposed ontology drafting](proposed-ontology-drafting.feature) | 4 scenarios. | draft |
 | [Responsibility allocation](responsibility-allocation.feature) | 4 scenarios. | draft |
+| [Strategic domain modeling](strategic-domain-modeling.feature) | 5 scenarios. | draft |
 | [Team decision record](team-decision-record.feature) | 4 scenarios. | draft |
 | [Team rebuild cooperation](team-rebuild-cooperation.feature) | 4 scenarios. | draft |
 | [Technical Team member selection](technical-team-member-selection.feature) | 5 scenarios. | draft |
+| [TMLU negotiation](tmlu-negotiation.feature) | 5 scenarios. | draft |

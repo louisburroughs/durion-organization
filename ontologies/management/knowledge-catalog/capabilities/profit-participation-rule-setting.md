@@ -1,0 +1,93 @@
+---
+id: mgmt:catalog/capability/profit-participation-rule-setting
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/profit-participation-rule-setting]
+sources:
+  - ontologies/management/domain-models/domain-map.md (Accounting & financial reporting row; Decisions from review, the profit participation and profit sharing rows; open question 5)
+  - ontologies/management/domain-models/context-map.md (Business Support Team and Accounting & financial reporting)
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/domain-map.md (open question 4)
+  - mgmt:rag/organizational-operating-model
+---
+
+# Profit participation rule-setting
+
+Defines and maintains the profit participation rules that Business Support applies when it calculates each team's share.
+
+This entry is written for the journey *Moving an employee between teams* (`mgmt:journey/employee-transfer-between-teams`, stage 3), where the rules are what says which profits the moved employee shares in. The other uses of the capability (the rule-change lifecycle, the yearly determination, a new venture's set-up) are listed under Used by and are covered only as far as the same rules and decisions reach.
+
+## Where it sits
+
+Accounting & financial reporting subdomain, Finance & Investor Relations domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The calculation of each team's share under the rules sits in Business Support's Product economics & profit participation subdomain; allocating a team's resulting share sits in each team's own Profit participation allocation or Team budget & profit-share allocation subdomain; an individual employee's eligibility set-up sits in Payroll & benefits (see [HR/payroll system configuration](hr-payroll-system-configuration.md)).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Financial controller (`mgmt:role/financial-controller`).
+- Contributing: Management Team budget steward (`mgmt:role/management-budget-steward`), as liaison on profit participation figures for the Management Team's own share; Board member (`mgmt:role/board-member`), in the approval by the board as a group of the profit rules the Management Team is paid under.
+- In the journeys that use it: the Profit participation calculator (Business Support Team) receives the rules in force; in *Moving an employee between teams*, the Payroll and benefits administrator works beside the Financial controller in stage 3.
+
+## How it is done
+
+Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: the rules decide what members earn, so people must set and stand behind them; AI models their effects.
+
+## Starts when
+
+- A team, Business Support or the Management Team raises a need to change the profit participation rules (trigger of `mgmt:journey/profit-participation-rule-change`). No capability covers receiving that request (gap, stage 1).
+- In *Moving an employee between teams*: two teams have agreed that an employee moves, the role, pay and agreement are updated (stage 2), and the rule on which profits the employee now shares in is needed (stage 3).
+
+## Ends when
+
+- For a rule or a change: the rules are approved, published and applied from a stated period (outcome of `mgmt:journey/profit-participation-rule-change`), and are made known to Business Support.
+- In *Moving an employee between teams*: the rule in force that applies to the move is made known, so that the employee's profit-share eligibility can match the new team (journey outcome). Where no rule covers the case, it ends with the open question raised, not with an answer.
+
+## Exceptions
+
+Settled by a recorded decision:
+
+- A rule that the Management Team is paid under has not been approved by the board: it is not in force ([policy](../policies/profit-participation-rules-set-by-management-applied-by-business-support.md), point 3).
+- A proposed rule would give Product Team members a share in corporate profits, or would change base pay: it is outside the recorded decisions ([policy](../policies/profit-sharing-follows-team-membership.md), points 1 and 2).
+
+Not settled; each is an open question:
+
+- The year of a move: how profit share is apportioned when an employee moves between a team that shares in corporate profits and a Product Team (journey gap, stage 3).
+- A rule for the Product, Business Support or Technical Team shares awaits approval and nothing says who approves it.
+- No rules are in force yet (the rules are in no knowledge catalog).
+- A team disagrees with a rule or with how it was applied.
+
+## Rules it depends on
+
+- [Profit participation rules are set by the Management Team and applied by Business Support](../policies/profit-participation-rules-set-by-management-applied-by-business-support.md) (Management Team, draft).
+- [Which profits a member shares in follows the team the member belongs to](../policies/profit-sharing-follows-team-membership.md) (Management Team, draft).
+- [Published roles and base pay](../policies/published-roles-and-base-pay.md) (Management Team, draft): base pay stays the published rate.
+- [Bonus structure within corporate rules](../../../product-team/knowledge-catalog/policies/bonus-structure-within-corporate-rules.md) (Product Team, draft): a team's own bonus structure is the team's; whether the "corporate rules" it must fit are part of the profit participation rules is open.
+
+## Used by
+
+- `mgmt:journey/employee-transfer-between-teams`, stage 3, "Change of profit-share eligibility (corporate to product, or the reverse)".
+- Also, per the graphs and not covered by this entry beyond the shared rules: `mgmt:journey/profit-participation-rule-change` (stages 2 and 4), `mgmt:journey/profit-participation-determination` (stage 2), `mgmt:journey/venture-financial-setup` (stage 3), `mgmt:journey/business-model-revision` (stage 3), `mgmt:journey/profit-share-bonus-payout` (stage 1), `mgmt:journey/mgmt-profit-share-allocation` (stage 1); `bss:journey/profit-participation-calculation` (stages 1 and 4), `bss:journey/profit-participation-query` (stage 5), `bss:journey/profit-rule-or-limit-change-impact` (stage 1), `bss:journey/profit-share-allocation` (stage 1); `pt:journey/profit-share-allocation` (stage 1); `tech:journey/profit-share-allocation-cycle` (stage 1).
+
+## Specification
+
+[`../specifications/profit-participation-rule-setting.feature`](../specifications/profit-participation-rule-setting.feature)
+
+## Contract
+
+[`../contracts/profit-participation-rule-setting.md`](../contracts/profit-participation-rule-setting.md) (draft). Cross-domain: [`../contracts/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules.md`](../contracts/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules.md) (draft).
+
+## Open questions
+
+1. **The year of a move.** How profit share is apportioned in the year an employee moves between a team that shares in corporate profits and a Product Team is not decided in the profit participation rules (journey gap, stage 3). The recorded decisions say which profits a member of each team shares in, not what holds for a period spent in two teams. No scenario is written for it.
+2. **Approval of the other teams' rules.** Who approves the profit participation rules for the Product, Business Support and Technical Team shares is not stated (gap in `mgmt:journey/profit-participation-rule-change`, stage 3). Only the board's approval of the rules the Management Team is paid under is decided.
+3. **The Management Team's share.** How it is set and who agrees it is tabled (Management domain map, open question 5).
+4. **The rules themselves.** They are in no knowledge catalog. Distributable profit, cost allocation, losses, reserves, payout timing and funding for products that are not yet profitable are open (Product Team domain map, open question 4).
+5. **What this capability does in a single move.** The graph description is about defining and maintaining rules; the journey uses the capability at the moment one employee's eligibility changes. This entry reads that use as "the rule in force that applies to the move is made known", with no fact about the employee crossing into Finance & Investor Relations. Whether the journey instead means a rule decision per move is not stated.
+6. **How the rule reaches Payroll & benefits.** No context-map row carries profit participation rules or eligibility between Accounting & financial reporting and Payroll & benefits (the only row is "Payroll costs", the other way). Both are in the Management Team but in different domains, so only an agreed message may cross.
+7. **Receiving a change need and settling a disagreement.** No capability receives a request to change the rules, and where a team's disagreement with a rule or its application goes is open (gaps in `mgmt:journey/profit-participation-rule-change`, stage 1, and `bss:journey/profit-participation-query`, stage 5).
+8. **Confirmation of calculated allocations.** Whether the calculated allocations that come back are confirmed here before they are final is not stated.
+9. **Legal and tax treatment.** How a profit share paid to an employee is treated for wages, tax and benefit plans (US federal and the states involved, which are not listed; then Canada) is not stated here: no source for it was gathered for this capability (see [Bonus payout](bonus-payout.md) for what is held on paying a bonus).

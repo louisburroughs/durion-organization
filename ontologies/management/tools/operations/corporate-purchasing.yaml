@@ -1,0 +1,246 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/corporate-purchasing.
+# Scope: placing an order for the corporation and passing the purchase on for payment
+# (journey mgmt:journey/collective-separation, stage 7; mgmt:journey/corporate-purchase, stage 4).
+id: "mgmt:tools/operations/corporate-purchasing"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/corporate-purchasing"
+contract: "mgmt:catalog/contract/corporate-purchasing"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/corporate-purchasing/propose-purchase-order"
+    purpose: "Prepare an order for the corporation from a stated need and a chosen supplier, for the Corporate buyer to approve."
+    kind: command
+    when_to_use: >-
+      Use it when a Management Team subdomain or the workplace technology plan has stated a need
+      for something to be bought for the corporation and a supplier has been chosen.
+    when_not_to_use: >-
+      Do not use it for a Product Team's own purchase; the team places its own order. It chooses
+      no supplier, places no order and commits no money.
+    inputs:
+      - fact: "The need for a purchase"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "From the subdomain that has the need. Workplace technology & support has a context-map row; Employment & separation (outplacement) and other domains have none (contract open question 1). Never a fact about a person."
+      - fact: "The chosen supplier"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: always
+      - fact: "That the need and budget are confirmed"
+        from: "mgmt:subdomain/team-budget"
+        personal_data: false
+        required: open
+        note: "Open: whether it is required before every order (contract open question 2)."
+      - fact: "That a contract with the supplier is in force"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: when a purchase needs a contract and a signature is not recorded."
+      - fact: "The limit for outside buying"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: open
+        note: "Open: not yet defined."
+    outputs:
+      - fact: "The proposed order"
+        to: "mgmt:role/corporate-buyer"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [2, 5, 6]
+    errors:
+      - "mgmt.not-ready.purchase-need-not-stated"
+      - "mgmt.not-ready.supplier-not-chosen"
+      - "mgmt.not-permitted.product-team-own-purchase"
+      - "mgmt.undecided.purchase-need-handover-not-agreed"
+      - "mgmt.undecided.purchase-without-confirmed-budget"
+      - "mgmt.undecided.purchase-contract-and-signature"
+      - "mgmt.undecided.outside-buying-limit-not-defined"
+    permission: "mgmt:permission/corporate-purchasing/propose-purchase-order"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/corporate-buyer"
+      moment: before_effect
+      what_is_approved: "The order: what is bought for the corporation, and from which supplier."
+    open: true
+    open_note: "Whether a confirmed budget, a contract in force and a limit for outside buying are conditions of an order is open (contract open questions 1, 2 and 5)."
+
+  - id: "mgmt:operation/corporate-purchasing/approve-purchase-order"
+    purpose: "Approve a proposed order, so that it may be placed and the corporation's money committed."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role accepts the proposed order.
+    when_not_to_use: >-
+      Never called by an AI agent. It is not the confirmation of need and budget, and it does not
+      approve an outplacement arrangement or any other use of what is bought.
+    inputs:
+      - fact: "The proposed order"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved order"
+        to: "mgmt:subdomain/procurement"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [2]
+    errors:
+      - "mgmt.undecided.outside-buying-limit-not-defined"
+      - "mgmt.withdrawn.purchase-need-withdrawn"
+    permission: "mgmt:permission/corporate-purchasing/approve-purchase-order"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/corporate-buyer"
+      moment: before_effect
+      what_is_approved: "That this order is placed for the corporation."
+    open: true
+    open_note: "Who approves an order, and whether this approval and the confirmation of need and budget are one or two, is open (contract open question 2); the approver here is the capability's candidate owner."
+
+  - id: "mgmt:operation/corporate-purchasing/decline-purchase-order"
+    purpose: "Decline a proposed order, so that it is not placed."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role does not accept the proposed order.
+    when_not_to_use: >-
+      Never called by an AI agent. Do not use it for an order already placed.
+    inputs:
+      - fact: "The proposed order"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The declined order"
+        to: "open"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "mgmt.declined.purchase-order-not-accepted"
+    permission: "mgmt:permission/corporate-purchasing/decline-purchase-order"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/corporate-buyer"
+      moment: before_effect
+      what_is_approved: "That the order is declined and no money is committed."
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/corporate-purchasing/issue-purchase-order"
+    purpose: "Place an approved order with the supplier, pass the purchase to Payables for payment and tell the subdomain that has the need."
+    kind: command
+    when_to_use: >-
+      Use it when the Corporate buyer has approved the order.
+    when_not_to_use: >-
+      Do not use it for an order that is not approved or was declined. It pays nothing, and it
+      does not record receipt of what was ordered.
+    inputs:
+      - fact: "The approved order"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The order"
+        to: "external party: suppliers"
+        personal_data: false
+      - fact: "The purchase for payment"
+        to: "mgmt:subdomain/payables"
+        personal_data: false
+      - fact: "That the order is placed"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 6]
+    errors:
+      - "mgmt.not-ready.purchase-order-not-approved"
+      - "mgmt.provider-unavailable.supplier-order-not-confirmed"
+      - "mgmt.withdrawn.purchase-need-withdrawn"
+    permission: "mgmt:permission/corporate-purchasing/issue-purchase-order"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/corporate-buyer"
+      moment: before_effect
+      what_is_approved: "The order approved in approve-purchase-order; nothing is placed without it."
+    open: true
+    open_note: "What follows when the supplier does not confirm or deliver, or the need is withdrawn after the order is placed, is open (entry open question 7). The subdomain told is the one that has the need; only Workplace technology & support has a context-map row."
+
+  - id: "mgmt:operation/corporate-purchasing/check-purchase-order"
+    purpose: "Tell where a purchase for the corporation stands: proposed, approved, declined, or placed and passed on for payment."
+    kind: query
+    when_to_use: >-
+      Use it to find out whether an order for a stated need has been placed, or what it is
+      waiting for.
+    when_not_to_use: >-
+      It changes nothing. It does not say whether the supplier has been paid or whether what was
+      ordered has arrived.
+    inputs:
+      - fact: "The need for a purchase"
+        from: "open"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Whether the order is proposed, approved, declined, or placed and passed on for payment"
+        to: "open"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "mgmt.not-ready.purchase-need-not-stated"
+      - "mgmt.not-ready.purchase-order-not-approved"
+    permission: "mgmt:permission/corporate-purchasing/check-purchase-order"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+        - "mgmt:role/workplace-technology-planner"
+        - "mgmt:role/workplace-technology-administrator"
+        - "mgmt:role/employment-and-separation-officer"
+        - "mgmt:role/payables-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "mgmt:event/corporate-purchasing/purchase-passed-for-payment"
+    direction: emits
+    fact: "The purchase for payment"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/procurement-to-payables-purchases-for-payment"
+    counterpart: "mgmt:subdomain/payables"
+    operation: "mgmt:operation/corporate-purchasing/issue-purchase-order"
+
+open_questions:
+  - "The need for a purchase is an input fact, not a command: a subdomain that asks Procurement to buy is not approved or declined as a requester. From another domain (Employment & separation for outplacement) no context-map row or cross-domain contract carries it, so no event is defined for it."
+  - "The mode's rule puts an approval block on issue-purchase-order; it repeats the approval given in approve-purchase-order and is not a second approval."
+  - "Telling Workplace technology & support that an order is placed stays inside Shared Operations, which may share a model; no cross-domain contract is needed or referenced."
+  - "The order to the supplier crosses to an external party through an anti-corruption layer (context map, Suppliers and Procurement); no contract for that link exists, so no event is defined."
+  - "The graph's secondary mode (deterministic) is not designed: no source says which orders could be placed by rule."
+  - "No operation records a supplier's confirmation, a delivery or a withdrawal of the need: their handling is open, and receipt and registration are other capabilities."

@@ -1,0 +1,163 @@
+# Tool design for the capability "Responsibility allocation" (Technical Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/responsibility-allocation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here decides who takes a responsibility, settles a
+# disagreement or changes a TMLU. Members agree; a disagreement goes to the team's
+# consensus decision. What an AI agent shows is not an allocation.
+
+id: "tech:tools/operations/responsibility-allocation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/responsibility-allocation"
+contract: "tech:catalog/contract/responsibility-allocation"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/responsibility-allocation/read-allocation"
+    purpose: "Read which Technical Team member holds which responsibility."
+    kind: query
+    when_to_use: >-
+      Use it when the team's work is being planned, when a member's TMLU is about to be negotiated,
+      or when cover is being planned, and who holds what is needed.
+    when_not_to_use: >-
+      It never reads a member's TMLU. Do not use it to see load, skills and gaps: use check-allocation-load-and-gaps.
+    inputs:
+      - fact: "The responsibilities the team has to cover"
+        from: "tech:subdomain/responsibilities-tmlus"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Which member holds which responsibility"
+        to: "tech:role/tmlu-steward"
+        personal_data: true
+      - fact: "Which member has taken which responsibility, to plan work against"
+        to: "tech:subdomain/project-management"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "tech.not-ready.responsibilities-not-set-out"
+    permission: "tech:permission/responsibility-allocation/read-allocation"
+    callers:
+      roles:
+        - "tech:role/tmlu-steward"
+        - "tech:role/work-coordinator"
+        - "tech:role/consensus-facilitator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 5: where the allocation is recorded, and for how long, is not stated."
+
+  - id: "tech:operation/responsibility-allocation/check-allocation-load-and-gaps"
+    purpose: "Show the members' load and skills and the gaps in the allocation, to help the members agree."
+    kind: query
+    when_to_use: >-
+      Use it before members agree who takes a responsibility, for example when a new member's first
+      responsibilities are being considered.
+    when_not_to_use: >-
+      It changes nothing and allocates nothing: what it shows is not an allocation and not a proposal that binds anyone.
+    inputs:
+      - fact: "The responsibilities the team has to cover"
+        from: "tech:subdomain/responsibilities-tmlus"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Who is a member of the team and what each already holds"
+        from: "tech:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "Held in the team's own records."
+      - fact: "The members' load and skills"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "What may be read is not decided (contract open question 6)."
+    outputs:
+      - fact: "The members' load and skills, and the gaps in the allocation"
+        to: "tech:role/tmlu-steward"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [5]
+    errors:
+      - "tech.not-ready.responsibilities-not-set-out"
+    permission: "tech:permission/responsibility-allocation/check-allocation-load-and-gaps"
+    callers:
+      roles:
+        - "tech:role/tmlu-steward"
+        - "tech:role/consensus-facilitator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 6: what an AI agent may read is undecided; TMLUs are confidential to the team."
+
+  - id: "tech:operation/responsibility-allocation/record-allocation"
+    purpose: "Record that a member holds a responsibility the member agreed to take."
+    kind: command
+    when_to_use: >-
+      Use it when a member has agreed to take a responsibility, for example a new member's first responsibilities,
+      so that the allocated commitments are available for planning the team's work.
+    when_not_to_use: >-
+      Never without the member's own agreement, and never to settle who takes a responsibility when members disagree:
+      that goes to the team's consensus decision. It never changes a member's TMLU.
+      Not for a person who is not a member of the Technical Team.
+    inputs:
+      - fact: "The responsibilities the team has to cover"
+        from: "tech:subdomain/responsibilities-tmlus"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Who is a member of the team and what each already holds"
+        from: "tech:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "In the onboarding journey the new member arrives from Onboarding & capability assessment; no context-map row carries it."
+      - fact: "Agreement given or not given"
+        from: "tech:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "Given by the member concerned, in person; the graph has no role for a team member as such."
+      - fact: "The development plan"
+        from: "tech:subdomain/onboarding-capability-assessment"
+        personal_data: true
+        required: open
+        note: "Whether and how it bears on the first responsibilities is not decided (contract open question 2)."
+    outputs:
+      - fact: "Which member holds which responsibility"
+        to: "tech:subdomain/responsibilities-tmlus"
+        personal_data: true
+      - fact: "Which member has taken which responsibility, to plan work against"
+        to: "tech:role/work-coordinator"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 6]
+    errors:
+      - "tech.not-ready.responsibilities-not-set-out"
+      - "tech.not-ready.person-not-a-team-member"
+      - "tech.undecided.placement-or-own-selection"
+      - "tech.not-ready.allocation-not-agreed"
+      - "tech.declined.tmlu-not-changed-by-allocation"
+      - "tech.undecided.development-plan-and-first-tmlu-relation"
+    permission: "tech:permission/responsibility-allocation/record-allocation"
+    callers:
+      roles:
+        - "tech:role/tmlu-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 to 3: whether a placed new hire is a member, how the development plan bears on it, and whether every allocation needs the team's consensus. No approval block is written until the third is decided."
+
+open_questions:
+  - "No event is written: the hand-off to Project management and a disagreement passed to Consensus decisions & escalation stay inside the Team Management domain, and no context-map row or cross-domain contract carries the new member in from Onboarding & capability assessment."
+  - "No operation hands a disagreement to the team's consensus decision: the caller takes it there (code tech.not-ready.allocation-not-agreed). Whether a hand-over operation is wanted waits on contract open question 3."
+  - "A member's agreement must come from the member concerned, but the graph has no role id for a team member as such; callers are the candidate roles only."
+  - "Contract open question 4: which capability sets the team's responsibilities out is not named, so the source of that input is the subdomain only."

@@ -116,6 +116,136 @@ permissions:
   ai_agent: none
   description: See whether a matter is a decision of the team or still undecided, without seeing any member's position.
   described: true
+- id: pt:permission/customer-discovery-research/record-research-question
+  capability: pt:capability/customer-discovery-research
+  kind: command
+  operations:
+  - pt:operation/customer-discovery-research/record-research-question
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/customer-discovery-research/record-discovery-findings
+  capability: pt:capability/customer-discovery-research
+  kind: command
+  operations:
+  - pt:operation/customer-discovery-research/record-discovery-findings
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/customer-discovery-research/read-discovery-findings
+  capability: pt:capability/customer-discovery-research
+  kind: query
+  operations:
+  - pt:operation/customer-discovery-research/read-discovery-findings
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/key-dependency-tracking/propose-key-dependency-findings
+  capability: pt:capability/key-dependency-tracking
+  kind: command
+  operations:
+  - pt:operation/key-dependency-tracking/propose-key-dependency-findings
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/key-dependency-tracking/approve-key-dependency-findings
+  capability: pt:capability/key-dependency-tracking
+  kind: command
+  operations:
+  - pt:operation/key-dependency-tracking/approve-key-dependency-findings
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/key-dependency-tracking/record-dependency-reduced
+  capability: pt:capability/key-dependency-tracking
+  kind: command
+  operations:
+  - pt:operation/key-dependency-tracking/record-dependency-reduced
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/key-dependency-tracking/read-key-dependencies
+  capability: pt:capability/key-dependency-tracking
+  kind: query
+  operations:
+  - pt:operation/key-dependency-tracking/read-key-dependencies
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/market-and-competitor-analysis/propose-market-study
+  capability: pt:capability/market-and-competitor-analysis
+  kind: command
+  operations:
+  - pt:operation/market-and-competitor-analysis/propose-market-study
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/market-and-competitor-analysis/approve-market-study
+  capability: pt:capability/market-and-competitor-analysis
+  kind: command
+  operations:
+  - pt:operation/market-and-competitor-analysis/approve-market-study
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/market-and-competitor-analysis/read-market-study
+  capability: pt:capability/market-and-competitor-analysis
+  kind: query
+  operations:
+  - pt:operation/market-and-competitor-analysis/read-market-study
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/member-exchange/record-exchange-proposal
+  capability: pt:capability/member-exchange
+  kind: command
+  operations:
+  - pt:operation/member-exchange/record-exchange-proposal
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/member-exchange/record-exchange-outcome
+  capability: pt:capability/member-exchange
+  kind: command
+  operations:
+  - pt:operation/member-exchange/record-exchange-outcome
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/member-exchange/read-agreed-exchange
+  capability: pt:capability/member-exchange
+  kind: query
+  operations:
+  - pt:operation/member-exchange/read-agreed-exchange
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: pt:permission/member-selection-and-hiring/check-selection-readiness
   capability: pt:capability/member-selection-and-hiring
   kind: query
@@ -196,6 +326,36 @@ permissions:
   ai_agent: with_person
   description: Lets the holder pass a new member on to Responsibilities & TMLUs so that their first TMLU negotiation is scheduled. Carries only the fact that the member has joined; touches personal data.
   described: true
+- id: pt:permission/new-product-idea-referral/propose-new-product-idea-referral
+  capability: pt:capability/new-product-idea-referral
+  kind: command
+  operations:
+  - pt:operation/new-product-idea-referral/propose-new-product-idea-referral
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/new-product-idea-referral/approve-new-product-idea-referral
+  capability: pt:capability/new-product-idea-referral
+  kind: command
+  operations:
+  - pt:operation/new-product-idea-referral/approve-new-product-idea-referral
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/new-product-idea-referral/read-new-product-idea-referral
+  capability: pt:capability/new-product-idea-referral
+  kind: query
+  operations:
+  - pt:operation/new-product-idea-referral/read-new-product-idea-referral
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/new-venture-proposal/propose-venture-proposal
   capability: pt:capability/new-venture-proposal
   kind: command
@@ -416,6 +576,36 @@ permissions:
   ai_agent: with_person
   description: Bring a gap or an overlap to the team's collective decision, or pass a responsibility held by one member only to key dependency tracking; it decides nothing.
   described: true
+- id: pt:permission/strategic-domain-modeling/propose-domain-model-draft
+  capability: pt:capability/strategic-domain-modeling
+  kind: command
+  operations:
+  - pt:operation/strategic-domain-modeling/propose-domain-model-draft
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/strategic-domain-modeling/record-domain-model-agreed
+  capability: pt:capability/strategic-domain-modeling
+  kind: command
+  operations:
+  - pt:operation/strategic-domain-modeling/record-domain-model-agreed
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/strategic-domain-modeling/read-domain-model
+  capability: pt:capability/strategic-domain-modeling
+  kind: query
+  operations:
+  - pt:operation/strategic-domain-modeling/read-domain-model
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/team-decision-record/propose-decision-entry
   capability: pt:capability/team-decision-record
   kind: command
@@ -526,3 +716,43 @@ permissions:
   ai_agent: with_person
   description: Tell the Technical Team which person the team has selected so the transfer hand-over can start. Touches personal data; sends the selection outside the team.
   described: true
+- id: pt:permission/tmlu-negotiation/check-negotiation-due
+  capability: pt:capability/tmlu-negotiation
+  kind: query
+  operations:
+  - pt:operation/tmlu-negotiation/check-negotiation-due
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/tmlu-negotiation/record-negotiation-opened
+  capability: pt:capability/tmlu-negotiation
+  kind: command
+  operations:
+  - pt:operation/tmlu-negotiation/record-negotiation-opened
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/tmlu-negotiation/request-facilitation
+  capability: pt:capability/tmlu-negotiation
+  kind: command
+  operations:
+  - pt:operation/tmlu-negotiation/request-facilitation
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/tmlu-negotiation/record-negotiated-commitments
+  capability: pt:capability/tmlu-negotiation
+  kind: command
+  operations:
+  - pt:operation/tmlu-negotiation/record-negotiated-commitments
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false

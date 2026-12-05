@@ -1,0 +1,51 @@
+# id: pt:catalog/specification/tmlu-negotiation
+# status: draft
+# steward: TBD
+# capability: pt:capability/tmlu-negotiation
+# rules: pt:catalog/policy/team-keeps-its-own-tmlu-records, pt:catalog/policy/bonus-structure-within-corporate-rules
+# sources: ontologies/product-team/knowledge-graph/graph.yaml (pt:capability/tmlu-negotiation);
+#          ontologies/product-team/domain-models/context-map.md (link "new members"; Business Support row
+#          "TMLU negotiation & reviews"; link "bonus structure");
+#          ontologies/management/domain-models/journey-map.md ("Rebuilding a Product Team", stage 5);
+#          ontologies/product-team/domain-models/journey-map.md ("Forming or rebuilding a team's membership", stage 3);
+#          pt:catalog/contract/team-rebuild-cooperation (guarantee 3); pt:catalog/contract/new-member-onboarding (guarantee 2)
+# Not specified because undecided: how a negotiated TMLU becomes the member's TMLU (consensus of the whole team, or
+#          agreement with the colleagues affected); who "the team" is when most or all members of a rebuilt team are
+#          new; what happens when the member and the team cannot agree; what the TMLU procedures require; the line
+#          between TMLU negotiation and TMLU review; whether Responsibility allocation must come first; what AI may
+#          draft. See Open questions in capabilities/tmlu-negotiation.md.
+Feature: TMLU negotiation
+  Negotiating each member's TMLU with the team, including new members' first commitments.
+
+  Scenario: A new member negotiates their first commitments with the team
+    Given a new member has joined the team
+    And the new member has been passed on to negotiate their first commitments
+    When the TMLU steward opens the new member's TMLU negotiation
+    Then the new member's first commitments are negotiated between the new member and the team
+    And no commitment of the new member is set by anyone outside that negotiation
+
+  Scenario: The members of a rebuilt team negotiate their commitments in the team
+    Given Product portfolio management has rebuilt the team's membership
+    And a formed member has joined the team
+    When the formed member's TMLU negotiation is opened
+    Then the formed member's commitments are negotiated in Responsibilities & TMLUs
+    And Team rebuild cooperation sets no commitment of the formed member
+
+  Scenario: The team asks Business Support to facilitate a negotiation
+    Given a member's TMLU negotiation is open
+    When the team asks the TMLU facilitator to facilitate the negotiation
+    Then the TMLU facilitator supports the negotiation between the member and the team
+    And the member's commitments are still negotiated by the member and the team
+    And the TMLU facilitator holds no TMLU record
+
+  Scenario: The content of a negotiated TMLU stays in the team
+    Given a member and the team have negotiated the member's commitments
+    When the negotiated commitments are passed on to be kept
+    Then they are kept only in the team's own TMLU records
+    And no other team and no other capability's records hold their content
+
+  Scenario: The negotiation draws on the team's bonus structure without changing it
+    Given the team has a bonus structure agreed by consensus
+    When a member's TMLU is negotiated
+    Then the negotiation may draw on the agreed bonus structure
+    And the bonus structure is not changed by the negotiation

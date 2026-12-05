@@ -1,0 +1,205 @@
+# Tool design for the capability "Membership change handling". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/membership-change-handling, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here ends or settles an employment, decides a transfer,
+# or changes a member's role, pay, employment record, profit-share eligibility or access.
+
+id: "tech:tools/operations/membership-change-handling"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/membership-change-handling"
+contract: "tech:catalog/contract/membership-change-handling"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/membership-change-handling/record-resignation"
+    purpose: "Record that a Technical Team member's resignation has been received in the team."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Membership coordinator role has received a member's resignation
+      from the member, so that it can be passed on for the employment side.
+    when_not_to_use: >-
+      It passes nothing to the Management Team and changes no membership. Do not use it for a person who is
+      not a member of the Technical Team, or for a departure that is not the member's own resignation.
+      Never used with no person present.
+    inputs:
+      - fact: "That a Technical Team member has told the team the member is resigning"
+        from: "tech:role/membership-coordinator"
+        personal_data: true
+        required: always
+        note: "Received from the member; no role in the graph stands for a member. What else it holds is open (contract open question 4)."
+      - fact: "Who the members of the Technical Team are"
+        from: "tech:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: "Where it is recorded is open (contract open question 6)."
+    outputs:
+      - fact: "That the member's resignation has been received in the team"
+        to: "tech:subdomain/membership-hiring"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [7]
+    errors:
+      - "tech.not-found.person-not-a-team-member"
+      - "tech.undecided.membership-change-route-not-defined"
+    permission: "tech:permission/membership-change-handling/record-resignation"
+    callers:
+      roles:
+        - "tech:role/membership-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What a resignation holds, and whether the member's reason is ever taken in, are open (contract open question 4)."
+
+  - id: "tech:operation/membership-change-handling/hand-over-resignation"
+    purpose: "Pass a resignation received in the team to Employment & separation for the employment side."
+    kind: command
+    when_to_use: >-
+      Use it once a member's resignation has been received in the team, to pass it to Employment & separation
+      and to tell the TMLU steward that the member is leaving.
+    when_not_to_use: >-
+      It ends no employment and settles no pay or benefits: those are handled in the Management Team.
+      Do not use it for a member selected by another team, which is not a resignation.
+      Never used with no person present.
+    inputs:
+      - fact: "That the member's resignation has been received in the team"
+        from: "tech:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "That a Technical Team member has resigned"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
+      - fact: "That the member's responsibilities need reallocating"
+        to: "tech:role/tmlu-steward"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 5, 7]
+    errors:
+      - "tech.not-ready.resignation-not-received"
+      - "tech.not-permitted.employment-side-outside-the-team"
+      - "tech.withdrawn.resignation-withdrawn-by-member"
+    permission: "tech:permission/membership-change-handling/hand-over-resignation"
+    callers:
+      roles:
+        - "tech:role/membership-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Any time within which a resignation is passed on, and the handling of a withdrawn resignation, are open (contract open questions 4 and 5)."
+
+  - id: "tech:operation/membership-change-handling/record-membership-change"
+    purpose: "Record that a member is no longer, or will no longer be, a member of the Technical Team."
+    kind: command
+    when_to_use: >-
+      Use it when a Product Team or the Business Support Team has selected a member, or when a member who
+      resigned leaves, to adjust the team's own membership and tell the TMLU steward that the member is leaving.
+    when_not_to_use: >-
+      Never for a member who is only available for selection: the Technical Team decides no transfer.
+      It changes nothing of the member's role, pay, employment record or access, reallocates no responsibility
+      and closes no TMLU record. Not for a person joining the team. Never used with no person present.
+    inputs:
+      - fact: "That a Product Team or the Business Support Team has selected the member, and which team"
+        from: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: true
+        required: conditional
+        note: "When a selection starts it. From the Talent pathway steward; no context-map row inside the team carries it (contract open question 1)."
+      - fact: "That the member's resignation has been received in the team"
+        from: "tech:subdomain/membership-hiring"
+        personal_data: true
+        required: conditional
+        note: "When a resignation starts it."
+      - fact: "From when the member is no longer a member of the Technical Team"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "How and with whom the move date is agreed is open (contract open question 2)."
+    outputs:
+      - fact: "That the member is no longer, or will no longer be, a member of the Technical Team"
+        to: "tech:subdomain/membership-hiring"
+        personal_data: true
+      - fact: "That the member's responsibilities need reallocating"
+        to: "tech:role/tmlu-steward"
+        personal_data: true
+      - fact: "That the member has left the team's membership after a selection"
+        to: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: true
+    preconditions: [1, 3]
+    guarantees: [3, 4, 5, 6, 7]
+    errors:
+      - "tech.not-found.person-not-a-team-member"
+      - "tech.not-ready.transfer-selection-not-received"
+      - "tech.not-permitted.employment-side-outside-the-team"
+      - "tech.undecided.transfer-move-date"
+      - "tech.undecided.membership-change-route-not-defined"
+    permission: "tech:permission/membership-change-handling/record-membership-change"
+    callers:
+      roles:
+        - "tech:role/membership-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The move date, whether the team can delay a move, departures other than by resignation or selection, and arrivals are open (contract open questions 2, 5 and 7). Precondition 3 applies to a transfer only."
+
+  - id: "tech:operation/membership-change-handling/read-membership-change"
+    purpose: "Read where a member's resignation or move stands in the team: received, passed on, membership adjusted."
+    kind: query
+    when_to_use: >-
+      Use it to see whether a resignation has been passed to Employment & separation, or whether the team's
+      membership has been adjusted for a member selected by another team, before reallocating responsibilities
+      or reporting a transfer outcome.
+    when_not_to_use: >-
+      It changes nothing. It does not show the employment side: whether the employment has ended, or the
+      member's role, pay or access in the new team.
+    inputs:
+      - fact: "Who the members of the Technical Team are"
+        from: "tech:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "Where the member's resignation or move stands in the team"
+        to: "tech:role/membership-coordinator"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2, 6]
+    errors:
+      - "tech.not-found.person-not-a-team-member"
+    permission: "tech:permission/membership-change-handling/read-membership-change"
+    callers:
+      roles:
+        - "tech:role/membership-coordinator"
+        - "tech:role/tmlu-steward"
+        - "tech:role/talent-pathway-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "tech:event/membership-change-handling/team-members-resignation"
+    direction: emits
+    fact: "A team member's resignation, passed on for the employment side"
+    personal_data: true
+    cross_domain_contract: "tech:catalog/contract/membership-hiring-to-employment-separation-team-members-resignation"
+    counterpart: "mgmt:subdomain/employment-separation"
+    operation: "tech:operation/membership-change-handling/hand-over-resignation"
+
+open_questions:
+  - "No event is written for a receiving team's selection in, or for the adjusted membership back to Advancement & transfer pathways: no context-map row and no cross-domain contract carries either (contract open question 1). Both are named as facts only."
+  - "No operation tells the Management Team of a move between teams: the transfer outcome goes from Advancement & transfer pathways to Talent retention, and whether this capability gives Human Resources anything in stage 1 of mgmt:journey/employee-transfer-between-teams is open (contract open question 3)."
+  - "No operation agrees a move date, and none records that the team delays or declines a move: neither is in the contract (open question 2)."
+  - "No operation withdraws a resignation or records an arrival in the team: the handling is open (contract open questions 5 and 7)."
+  - "The graph's secondary mode is deterministic ('the hand-off to Employment & separation and membership updates can follow rules'); no such rule is recorded, so no command is designed to run without a person."
+  - "Where the team's membership is recorded is open (contract open question 6); record-membership-change supposes such a record."
+  - "Resignations and membership are personal data held in the team; no review of the personal-data flags by Data Management & Security has been done."

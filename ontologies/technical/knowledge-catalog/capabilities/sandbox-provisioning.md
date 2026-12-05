@@ -1,0 +1,93 @@
+---
+id: tech:catalog/capability/sandbox-provisioning
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/sandbox-provisioning]
+sources:
+  - ontologies/technical/domain-models/domain-map.md (Experimentation & Innovation; scope decision "Production operations"; Decisions from review, "Lab environments")
+  - ontologies/technical/domain-models/context-map.md (Tools-development sandboxes to Technology research & experiments, "sandboxes for experiments")
+  - ontologies/technical/domain-models/journey-map.md
+  - tech:catalog/contract/new-hire-onboarding
+  - tech:catalog/policy/tools-development-sandboxes-are-non-production
+  - bss:catalog/policy/access-follows-access-policy
+---
+
+# Sandbox provisioning
+
+Sets up the non-production environments in which the Technical Team develops and tests its tools.
+
+## Where it sits
+
+Tools-development sandboxes subdomain, Experimentation & Innovation domain, Technical Team. (A subdomain says where the responsibility lives; it does not act.) Product Teams keep their own sandboxes for product development, in their own SRE subdomain (Technical domain map, Decisions from review, "Lab environments"; Product Team domain map, SRE); those are not set up here.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Sandbox steward (`tech:role/sandbox-steward`).
+- Contributing: Agent tooling engineer (`tech:role/agent-tooling-engineer`; sandbox requirements for agent framework trials); Ontology quality toolsmith (`tech:role/ontology-quality-toolsmith`; sandbox requirements for validation tool development).
+- In the journey *Onboarding and assessing a new hire placed in the Technical Team* (`tech:journey/new-hire-onboarding-and-assessment`, stage 3), the Onboarding guide (`tech:role/onboarding-guide`) relies on a lab environment being ready for the person; the Sandbox steward is named in the stage.
+
+## How it is done
+
+Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: environments can be created from scripted definitions with no judgement; a role owns the definitions.
+
+## Starts when
+
+An experiment, a validation or the development of a tool needs a sandbox (trigger of `tech:journey/sandbox-lifecycle`). In the journey *Onboarding and assessing a new hire placed in the Technical Team*, it starts when a person placed in the Technical Team is to be introduced to the lab environment (stage 3; `tech:catalog/contract/new-hire-onboarding`, precondition 3: "A lab environment is ready for the person").
+
+How the need reaches this capability is open: the journey map records "No capability covers requesting a sandbox" (`tech:journey/sandbox-lifecycle`, stage 1, gap). See Open questions, 1.
+
+## Ends when
+
+The sandbox is set up from its definition and is ready for use (graph description and mode reason; `tech:journey/sandbox-lifecycle`, stage 3). *Proposed:* this entry calls that fact "the ready sandbox". In the onboarding journey, it ends when a lab environment is ready for the person, which is what New-hire onboarding waits for.
+
+Keeping the sandbox separate from production (Non-production isolation), keeping it usable and current, and retiring it (Sandbox upkeep) are other candidate capabilities of the same subdomain and come afterwards (`tech:journey/sandbox-lifecycle`, stages 4 to 6).
+
+## Exceptions
+
+Settled by the domain map:
+
+- Nothing is set up in production, and nothing set up here is a production system: the Technical Team runs only its own tools-development sandboxes (scope decision "Production operations").
+- No environment is set up here for a Product Team's product development: Product Teams keep their own sandboxes (Decisions from review, "Lab environments").
+
+Not settled by any recorded decision; each is an open question:
+
+- No sandbox infrastructure is available. Whether it is bought through the Technical Team's own budget or through the Management Team's workplace technology and procurement is not decided (`tech:journey/sandbox-lifecycle`, stage 2, gap).
+- Data is to be placed in the sandbox when it is set up. The rules for which data may enter a sandbox belong to Business Support's security and privacy policies and are not yet stated (`tech:journey/sandbox-lifecycle`, stage 4, gap).
+- A person needs access to the lab environment. Whether giving a person access to a sandbox is part of this capability or of Business Support's Access provisioning is not recorded (Open questions, 2).
+- No definition exists for the kind of sandbox that is needed.
+
+## Rules it depends on
+
+- [Tools-development sandboxes are non-production and are for the Technical Team's tools development](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft).
+- [Access follows access policy](../../../business-support/knowledge-catalog/policies/access-follows-access-policy.md) (Business Support Team, draft): access to Durion systems is granted in Identity & access management, in line with the access policy. How it bears on access to a sandbox is open (Open questions, 2).
+- Business Support's security and privacy policies bind the Technical Team (Technical context map, design principle 2; `CLAUDE.md`, context-map design rules). Recorded, but the policies that would say which data may enter a sandbox are not stated, so there is no entry to link (Open questions, 3).
+
+## Used by
+
+- `tech:journey/new-hire-onboarding-and-assessment`, stage 3, "Welcome and introduction to the lab environment".
+- `tech:journey/sandbox-lifecycle`, stage 3, "Provisioning of the sandbox".
+- `tech:journey/mentoring-and-skill-growth`, stage 2, "Hands-on work on experiments alongside the mentor".
+- Also, per the graph, 17 other Technical Team journeys in which a tool, a method or an experiment is built, tried or demonstrated in a sandbox (among them `tech:journey/innovation-intake-and-experiment`, `tech:journey/technology-scouting-to-experiment`, `tech:journey/innovation-generalization-and-validation`, `tech:journey/research-partnership`, `tech:journey/migration-method-development` and `tech:journey/ontology-quality-tool-release`).
+
+## Specification
+
+[`../specifications/sandbox-provisioning.feature`](../specifications/sandbox-provisioning.feature)
+
+## Contract
+
+[`../contracts/sandbox-provisioning.md`](../contracts/sandbox-provisioning.md) (draft)
+
+## Open questions
+
+1. How a need for a sandbox reaches this capability. The journey map records that no capability covers requesting a sandbox; stage 1 of *Providing a tools-development sandbox* uses Team work planning. Whether stating the need is part of this capability, of work planning, or of each using capability is not decided.
+2. Where giving a person access to a sandbox sits. The graph description covers setting up environments, not granting access. Business Support's Identity & access management holds "granting, reviewing and revoking access across Durion", and the onboarding journey has Access provisioning at stage 2, before the lab environment at stage 3; the only access row between the teams in the context maps is "access requests" at Automation & agent tooling. Nothing says whether a new person's access to the lab environment is granted there, here, or by the Sandbox steward under the access policy. Linked: whether "a lab environment is ready for the person" means a sandbox set up for that person, or an existing sandbox the person is let into.
+3. Which data may enter a sandbox, and in particular whether customer or personal data ever may. Business Support's security and privacy policies decide; they are not stated. Until they are, this capability can promise nothing about the data a sandbox holds beyond its being non-production.
+4. Where sandbox infrastructure comes from and who pays for it (the Technical Team's own budget, or the Management Team's workplace technology and procurement). Recorded as a gap; not decided.
+5. What a sandbox definition holds, and whether keeping the definitions is part of this capability. The graph's mode reason says "a role owns the definitions"; no source describes them, so the contract takes a definition as an input and promises nothing about its content.
+6. Three hand-overs have no context-map row: the ready lab environment from Tools-development sandboxes to Onboarding & capability assessment (Talent Development); the same to Mentoring & skill growth (`tech:journey/mentoring-and-skill-growth`, stage 2); and sandboxes for the tool development of other domains (Knowledge Engineering, AI & Agent Engineering, Architecture & Standards, Delivery Practices & Tooling), which the journey map shows in many journeys. The only recorded row runs to Technology research & experiments, inside the same domain.
+7. Whether a sandbox used for a joint experiment with a Product Team or a research partner is set up on the same terms as one for the team's own work, and whether an outside party is ever given access. Nothing is recorded.
+8. No time limit, size, cost limit or number of sandboxes is recorded anywhere.
+9. No outside evidence has been gathered. Whether any US federal or state rule, or a Canadian federal or provincial one, bears on what a non-production environment may hold (personal data in test environments, for example) is not in the RAG (see the run notes, `evidence_needed`).

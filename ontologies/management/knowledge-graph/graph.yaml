@@ -218,6 +218,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Placing a person depends on judgement about their development and on agreement with the Technical Team; AI can prepare the options."
+    sources: ["mgmt:catalog/capability/technical-team-placement", "mgmt:catalog/contract/technical-team-placement"]
   - id: mgmt:capability/role-competency-definition
     type: Capability
     label: "Role competency definition"
@@ -285,6 +286,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Receiving agreed advancement and transfer outcomes and passing them into pay decisions is a rule-based hand-over."
+    sources: ["mgmt:catalog/capability/advancement-outcome-intake", "mgmt:catalog/contract/advancement-outcome-intake"]
   - id: mgmt:capability/exit-feedback-collection
     type: Capability
     label: "Exit feedback collection"
@@ -319,6 +321,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Programmes for a remote workforce depend on trust and human contact; AI helps with scheduling, content and follow-up."
+    sources: ["mgmt:catalog/capability/well-being-programmes", "mgmt:catalog/contract/well-being-programmes"]
   - id: mgmt:capability/engagement-measurement
     type: Capability
     label: "Engagement measurement"
@@ -474,6 +477,7 @@ nodes:
       mode: human-only
       provider: in-house
       mode_reason: "The decision is reserved to the Management Team and carries accountability that cannot be delegated to AI."
+    sources: ["mgmt:catalog/capability/termination-decision", "mgmt:catalog/contract/termination-decision"]
   - id: mgmt:capability/termination-execution
     type: Capability
     label: "Termination execution"
@@ -484,6 +488,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "A person must tell the employee and answer for the process; AI prepares the documents and checklist."
+    sources: ["mgmt:catalog/capability/termination-execution"]
   - id: mgmt:capability/offboarding
     type: Capability
     label: "Offboarding"
@@ -898,6 +903,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "These decisions affect customers and team members' livelihoods, so people decide; AI supplies the analysis and transition plans."
+    sources: ["mgmt:catalog/capability/product-succession-and-retirement", "mgmt:catalog/contract/product-succession-and-retirement"]
   - id: mgmt:capability/team-failure-determination
     type: Capability
     label: "Team failure determination"
@@ -967,6 +973,7 @@ nodes:
       mode_reason: "Selling or spinning off a product needs accountable people negotiating in confidence with outside advisers; AI supports valuation and documents."
 
   # Capabilities of Brand & corporate communications
+    sources: ["mgmt:catalog/capability/product-sale-and-spin-off", "mgmt:catalog/contract/product-sale-and-spin-off"]
   - id: mgmt:capability/corporate-brand-stewardship
     type: Capability
     label: "Corporate brand stewardship"
@@ -1513,6 +1520,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "The rules decide what members earn, so people must set and stand behind them; AI models their effects."
+    sources: ["mgmt:catalog/capability/profit-participation-rule-setting", "mgmt:catalog/contract/profit-participation-rule-setting"]
   - id: mgmt:capability/accounting-policy-maintenance
     type: Capability
     label: "Accounting policy maintenance"
@@ -1947,6 +1955,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI can prepare and place orders, but committing the corporation's money needs a role holder's approval until buying limits are defined."
+    sources: ["mgmt:catalog/capability/corporate-purchasing", "mgmt:catalog/contract/corporate-purchasing"]
   - id: mgmt:capability/corporate-vendor-management
     type: Capability
     label: "Corporate vendor management"
@@ -8037,6 +8046,197 @@ nodes:
       status: draft
       glossary: mgmt:catalog/glossary
     sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:policy/corporate-buying-sits-in-procurement
+    type: Rule
+    label: "Buying for the corporation sits in Procurement and is paid through Payables"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/corporate-buying-sits-in-procurement"]
+  - id: mgmt:policy/product-level-and-company-level-moves
+    type: Rule
+    label: "Product-level moves sit in Product portfolio management, company-level ones in Strategy"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/product-level-and-company-level-moves"]
+  - id: mgmt:policy/product-succession-and-retirement-reserved-to-the-management-team
+    type: Rule
+    label: "The succession, transfer and retirement of a product are reserved to the Management Team"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team"]
+  - id: mgmt:policy/profit-participation-rules-set-by-management-applied-by-business-support
+    type: Rule
+    label: "Profit participation rules are set by the Management Team and applied by Business Support"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support"]
+  - id: mgmt:policy/profit-sharing-follows-team-membership
+    type: Rule
+    label: "Which profits a member shares in follows the team the member belongs to"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/profit-sharing-follows-team-membership"]
+  - id: mgmt:specification/advancement-outcome-intake
+    type: Document
+    label: "Advancement outcome intake (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/advancement-outcome-intake"]
+  - id: mgmt:specification/technical-team-placement
+    type: Document
+    label: "Technical Team placement (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/technical-team-placement"]
+  - id: mgmt:specification/well-being-programmes
+    type: Document
+    label: "Well-being programmes (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/well-being-programmes"]
+  - id: mgmt:contract/advancement-outcome-intake
+    type: Document
+    label: "Advancement outcome intake: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/advancement-outcome-intake"]
+  - id: mgmt:contract/well-being-programmes
+    type: Document
+    label: "Well-being programmes: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/well-being-programmes"]
+  - id: mgmt:specification/corporate-purchasing
+    type: Document
+    label: "Corporate purchasing (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/corporate-purchasing"]
+  - id: mgmt:specification/product-succession-and-retirement
+    type: Document
+    label: "Product succession and retirement (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/product-succession-and-retirement"]
+  - id: mgmt:specification/profit-participation-rule-setting
+    type: Document
+    label: "Profit participation rule-setting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/profit-participation-rule-setting"]
+  - id: mgmt:specification/termination-decision
+    type: Document
+    label: "Termination decision (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/termination-decision"]
+  - id: mgmt:contract/corporate-purchasing
+    type: Document
+    label: "Corporate purchasing: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/corporate-purchasing"]
+  - id: mgmt:contract/talent-acquisition-to-onboarding-capability-assessment-placed-people
+    type: Document
+    label: "Talent acquisition to Onboarding & capability assessment, placed people: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/talent-acquisition-to-onboarding-capability-assessment-placed-people"]
+  - id: mgmt:contract/technical-team-placement
+    type: Document
+    label: "Technical Team placement: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/technical-team-placement"]
+  - id: mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules
+    type: Document
+    label: "Profit participation rules: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules"]
+  - id: mgmt:contract/procurement-to-payables-purchases-for-payment
+    type: Document
+    label: "Purchases for payment: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/procurement-to-payables-purchases-for-payment"]
+  - id: mgmt:contract/product-succession-and-retirement
+    type: Document
+    label: "Product succession and retirement: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/product-succession-and-retirement"]
+  - id: mgmt:contract/profit-participation-rule-setting
+    type: Document
+    label: "Profit participation rule-setting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/profit-participation-rule-setting"]
+  - id: mgmt:contract/termination-decision
+    type: Document
+    label: "Termination decision: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/termination-decision"]
+  - id: mgmt:specification/product-sale-and-spin-off
+    type: Document
+    label: "Product sale and spin-off (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/product-sale-and-spin-off"]
+  - id: mgmt:specification/termination-execution
+    type: Document
+    label: "Termination execution (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/termination-execution"]
+  - id: mgmt:contract/product-sale-and-spin-off
+    type: Document
+    label: "Product sale and spin-off: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/product-sale-and-spin-off"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -24269,3 +24469,168 @@ edges:
     type: relates_to
     props:
       role: "shared-meaning"
+  - from: mgmt:capability/well-being-programmes
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:subdomain/procurement
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: mgmt:capability/corporate-purchasing
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: mgmt:capability/product-sale-and-spin-off
+    to: mgmt:policy/product-level-and-company-level-moves
+    type: governed_by
+  - from: mgmt:capability/corporate-restructuring-and-transactions
+    to: mgmt:policy/product-level-and-company-level-moves
+    type: governed_by
+  - from: mgmt:subdomain/product-portfolio-management
+    to: mgmt:policy/product-level-and-company-level-moves
+    type: governed_by
+  - from: mgmt:subdomain/strategy
+    to: mgmt:policy/product-level-and-company-level-moves
+    type: governed_by
+  - from: mgmt:capability/product-succession-and-retirement
+    to: mgmt:policy/product-succession-and-retirement-reserved-to-the-management-team
+    type: governed_by
+  - from: mgmt:subdomain/product-portfolio-management
+    to: mgmt:policy/product-succession-and-retirement-reserved-to-the-management-team
+    type: governed_by
+  - from: mgmt:capability/profit-participation-rule-setting
+    to: mgmt:policy/profit-participation-rules-set-by-management-applied-by-business-support
+    type: governed_by
+  - from: mgmt:subdomain/accounting-financial-reporting
+    to: mgmt:policy/profit-participation-rules-set-by-management-applied-by-business-support
+    type: governed_by
+  - from: mgmt:capability/profit-participation-rule-setting
+    to: mgmt:policy/profit-sharing-follows-team-membership
+    type: governed_by
+  - from: mgmt:subdomain/accounting-financial-reporting
+    to: mgmt:policy/profit-sharing-follows-team-membership
+    type: governed_by
+  - from: mgmt:capability/advancement-outcome-intake
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/advancement-outcome-intake
+    to: tech:policy/transfer-needs-selection-by-the-receiving-team
+    type: governed_by
+  - from: mgmt:capability/advancement-outcome-intake
+    to: mgmt:specification/advancement-outcome-intake
+    type: documented_by
+  - from: mgmt:capability/profit-participation-rule-setting
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/profit-participation-rule-setting
+    to: pt:policy/bonus-structure-within-corporate-rules
+    type: governed_by
+  - from: mgmt:capability/technical-team-placement
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/technical-team-placement
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/technical-team-placement
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: mgmt:capability/technical-team-placement
+    to: tech:policy/transfer-needs-selection-by-the-receiving-team
+    type: governed_by
+  - from: mgmt:capability/technical-team-placement
+    to: mgmt:specification/technical-team-placement
+    type: documented_by
+  - from: mgmt:capability/well-being-programmes
+    to: mgmt:specification/well-being-programmes
+    type: documented_by
+  - from: mgmt:capability/advancement-outcome-intake
+    to: mgmt:contract/advancement-outcome-intake
+    type: documented_by
+  - from: mgmt:capability/well-being-programmes
+    to: mgmt:contract/well-being-programmes
+    type: documented_by
+  - from: mgmt:capability/corporate-purchasing
+    to: mgmt:policy/workplace-technology-within-security-and-access-policies
+    type: governed_by
+  - from: mgmt:capability/corporate-purchasing
+    to: mgmt:policy/portfolio-capital-apart-from-corporate-own-spending
+    type: governed_by
+  - from: mgmt:capability/corporate-purchasing
+    to: mgmt:specification/corporate-purchasing
+    type: documented_by
+  - from: mgmt:capability/product-succession-and-retirement
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/product-succession-and-retirement
+    to: mgmt:policy/product-level-and-company-level-moves
+    type: governed_by
+  - from: mgmt:capability/product-succession-and-retirement
+    to: mgmt:specification/product-succession-and-retirement
+    type: documented_by
+  - from: mgmt:capability/profit-participation-rule-setting
+    to: mgmt:specification/profit-participation-rule-setting
+    type: documented_by
+  - from: mgmt:capability/termination-decision
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/termination-decision
+    to: mgmt:policy/advance-notice-of-a-collective-separation
+    type: governed_by
+  - from: mgmt:capability/termination-decision
+    to: mgmt:specification/termination-decision
+    type: documented_by
+  - from: mgmt:capability/corporate-purchasing
+    to: mgmt:contract/corporate-purchasing
+    type: documented_by
+  - from: mgmt:subdomain/talent-acquisition
+    to: mgmt:contract/talent-acquisition-to-onboarding-capability-assessment-placed-people
+    type: documented_by
+  - from: mgmt:capability/technical-team-placement
+    to: mgmt:contract/technical-team-placement
+    type: documented_by
+  - from: mgmt:subdomain/employment-separation
+    to: tech:contract/membership-hiring-to-employment-separation-team-members-resignation
+    type: documented_by
+  - from: mgmt:subdomain/accounting-financial-reporting
+    to: mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules
+    type: documented_by
+  - from: mgmt:subdomain/procurement
+    to: mgmt:contract/procurement-to-payables-purchases-for-payment
+    type: documented_by
+  - from: mgmt:subdomain/payables
+    to: mgmt:contract/procurement-to-payables-purchases-for-payment
+    type: documented_by
+  - from: mgmt:capability/product-succession-and-retirement
+    to: mgmt:contract/product-succession-and-retirement
+    type: documented_by
+  - from: mgmt:capability/profit-participation-rule-setting
+    to: mgmt:contract/profit-participation-rule-setting
+    type: documented_by
+  - from: mgmt:capability/termination-decision
+    to: mgmt:contract/termination-decision
+    type: documented_by
+  - from: mgmt:capability/product-sale-and-spin-off
+    to: mgmt:policy/ip-assignment-reserved-to-the-management-team
+    type: governed_by
+  - from: mgmt:capability/product-sale-and-spin-off
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/product-sale-and-spin-off
+    to: mgmt:policy/advance-notice-of-a-collective-separation
+    type: governed_by
+  - from: mgmt:capability/product-sale-and-spin-off
+    to: mgmt:specification/product-sale-and-spin-off
+    type: documented_by
+  - from: mgmt:capability/termination-execution
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/termination-execution
+    to: mgmt:policy/employment-and-payroll-records-kept
+    type: governed_by
+  - from: mgmt:capability/termination-execution
+    to: mgmt:policy/advance-notice-of-a-collective-separation
+    type: governed_by
+  - from: mgmt:capability/termination-execution
+    to: mgmt:specification/termination-execution
+    type: documented_by
+  - from: mgmt:capability/product-sale-and-spin-off
+    to: mgmt:contract/product-sale-and-spin-off
+    type: documented_by

@@ -76,7 +76,10 @@ entries:
   capabilities:
   - tech:capability/sandbox-provisioning
   rules: []
-  operations: []
+  operations:
+  - tech:operation/sandbox-provisioning/issue-sandbox
+  - tech:operation/sandbox-provisioning/record-lab-environment-ready
+  - tech:operation/sandbox-provisioning/check-sandbox-ready
   documents: []
   related: []
 - key: tech:term/listing-for-selection

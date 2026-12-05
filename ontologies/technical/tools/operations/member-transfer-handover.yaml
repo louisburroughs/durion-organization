@@ -1,0 +1,185 @@
+# Tool design for the capability "Member transfer handover". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/member-transfer-handover, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here decides a transfer, adjusts membership, or changes a member's role,
+# pay, employment record or access. A receiving team's selection is an input fact, never approved here.
+
+id: "tech:tools/operations/member-transfer-handover"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/member-transfer-handover"
+contract: "tech:catalog/contract/member-transfer-handover"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/member-transfer-handover/propose-hand-over-summary"
+    purpose: "Draft, for the Mentor, the summary of a selected member's assessed skills and remaining development needs that the receiving team would be handed."
+    kind: command
+    when_to_use: >-
+      Use it when a receiving team has selected a member, to prepare a draft from the Capability assessor's
+      summary for the Mentor to go through with the member.
+    when_not_to_use: >-
+      It hands nothing over: the draft stays in the Technical Team until the Mentor makes the hand-over
+      with the member taking part. Never use it for a member no receiving team has selected.
+    inputs:
+      - fact: "The receiving team's selection"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: "An input fact, not a request to approve. For the Business Support Team the source is open; no context-map row carries the selection (contract open question 2)."
+      - fact: "Summary of assessed skills and remaining development needs"
+        from: "tech:role/capability-assessor"
+        personal_data: true
+        required: always
+        note: "Open: what the receiving team needs to know (contract open question 4)."
+    outputs:
+      - fact: "The drafted hand-over summary"
+        to: "tech:role/mentor"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [2, 3]
+    errors:
+      - "tech.not-ready.member-not-selected-by-receiving-team"
+      - "tech.not-ready.skills-and-needs-summary-not-available"
+      - "tech.undecided.hand-over-outside-receiving-teams"
+      - "tech.undecided.hand-over-content-not-defined"
+    permission: "tech:permission/member-transfer-handover/propose-hand-over-summary"
+    callers:
+      roles:
+        - "tech:role/mentor"
+        - "tech:role/capability-assessor"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What the summary holds is open (contract open question 4); how a selection reaches the capability is open (contract open question 2)."
+
+  - id: "tech:operation/member-transfer-handover/hand-over-skills-and-development-needs"
+    purpose: "Hand the receiving team, with the member taking part, what it needs to know about the selected member's skills and remaining development needs."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Mentor role makes the hand-over to the team that selected the
+      member, the member has taken part and the hand-over has been arranged with that team.
+    when_not_to_use: >-
+      Never called by an AI agent, never without the member taking part and never for a member no
+      receiving team has selected. It decides no transfer and changes no membership, role, pay,
+      employment record or access. It does not tell the Management Team of the move.
+    inputs:
+      - fact: "The receiving team's selection"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: "An input fact, not a request to approve. For the Business Support Team the source is open (contract open question 2)."
+      - fact: "Summary of assessed skills and remaining development needs"
+        from: "tech:role/capability-assessor"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "The member's part in the hand-over"
+        from: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: true
+        required: always
+        note: "The member's own part; no role in the graph stands for a member. Open: whether the member may object or decline (contract open question 3)."
+      - fact: "Coordination with the selecting team"
+        from: "tech:role/talent-pathway-steward"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That a selection is withdrawn or the member has left"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "Open (contract open question 6)."
+    outputs:
+      - fact: "The hand-over to the receiving team"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: true
+      - fact: "The hand-over to the receiving team"
+        to: "bss:subdomain/membership-hiring"
+        personal_data: true
+      - fact: "That the hand-over has been made"
+        to: "tech:subdomain/membership-hiring"
+        personal_data: true
+      - fact: "That the hand-over has been made"
+        to: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "tech.not-ready.member-not-selected-by-receiving-team"
+      - "tech.not-ready.skills-and-needs-summary-not-available"
+      - "tech.not-ready.member-not-taking-part-in-hand-over"
+      - "tech.declined.outside-member-transfer-handover"
+      - "tech.undecided.member-does-not-agree-to-hand-over"
+      - "tech.undecided.move-notice-to-management-not-defined"
+      - "tech.undecided.hand-over-outside-receiving-teams"
+      - "tech.withdrawn.selection-withdrawn-before-hand-over"
+    permission: "tech:permission/member-transfer-handover/hand-over-skills-and-development-needs"
+    callers:
+      roles:
+        - "tech:role/mentor"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries the hand-over to either receiving team (contract open question 2); the member's say (3), the notice to the Management Team (1), moves that are not a selection (5) and a withdrawn selection (6) are open."
+
+  - id: "tech:operation/member-transfer-handover/read-hand-over"
+    purpose: "Read what was handed over about a selected member, or that the hand-over has been made."
+    kind: query
+    when_to_use: >-
+      Use it when the receiving team's Membership coordinator reads what the team was handed, or when the
+      Mentor, the Capability assessor or the Talent pathway steward checks that the hand-over has been made.
+    when_not_to_use: >-
+      It changes nothing. It shows a receiving team nothing before the hand-over is made and nothing about
+      a member it has not selected. Do not use it to see who is available for selection; that sits in
+      Transfer candidate availability.
+    inputs:
+      - fact: "The receiving team's selection"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: "Which member, and which team selected the member."
+    outputs:
+      - fact: "The hand-over to the receiving team"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: true
+      - fact: "The hand-over to the receiving team"
+        to: "bss:subdomain/membership-hiring"
+        personal_data: true
+      - fact: "That the hand-over has been made"
+        to: "tech:role/talent-pathway-steward"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "tech.not-ready.member-not-selected-by-receiving-team"
+      - "tech.not-ready.member-not-taking-part-in-hand-over"
+      - "tech.undecided.hand-over-content-not-defined"
+    permission: "tech:permission/member-transfer-handover/read-hand-over"
+    callers:
+      roles:
+        - "tech:role/mentor"
+        - "tech:role/capability-assessor"
+        - "tech:role/talent-pathway-steward"
+        - "pt:role/membership-coordinator"
+        - "bss:role/bss-membership-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who in the receiving team may see what was handed over, and for how long, is open (contract open question 4); the Business Support caller has no context-map row behind it (contract open questions 2 and 9)."
+
+open_questions:
+  - "No event is written: no cross-domain contract exists for the hand-over, because no context-map row carries it to a receiving team, to the Technical Team's own Membership & hiring or to the Management Team (contract open question 2)."
+  - "No operation tells the Management Team of the agreed move (mgmt:journey/employee-transfer-between-teams, stage 1, gap); hand-over-skills-and-development-needs stops on tech.undecided.move-notice-to-management-not-defined (contract open question 1)."
+  - "No operation records the member's own part or agreement: no role in the graph stands for a member, and whether a member may object or decline is open (contract open question 3). It is named as an input fact of the hand-over."
+  - "No operation gives Identity & access management a signal for the change of access (bss:journey/person-access-lifecycle, stage 3, gap)."
+  - "The Talent pathway steward's coordination with the selecting team is an input fact only; whether the steward rather than the Mentor makes the hand-over is open (contract open question 8)."
+  - "No review of the personal-data flags by Data Management & Security has been done."

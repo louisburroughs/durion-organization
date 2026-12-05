@@ -1,0 +1,48 @@
+# id: mgmt:catalog/specification/technical-team-placement
+# status: draft
+# steward: TBD
+# capability: mgmt:capability/technical-team-placement
+# sources: ontologies/management/domain-models/domain-map.md (Human Resources; Talent acquisition, Talent retention),
+#          ontologies/management/domain-models/context-map.md (Technical Team and Talent acquisition),
+#          ontologies/management/domain-models/journey-map.md (Placing a person in the Technical Team),
+#          ontologies/management/knowledge-graph/graph.yaml (candidate mode and roles)
+# rules: mgmt:catalog/invariant/only-management-ends-employment, mgmt:catalog/policy/published-roles-and-base-pay
+# Not covered, because undecided: whether the Technical Team's own selection or agreement is needed;
+# who proposes a developing employee and with whose consent; what the placement changes in the
+# employment record, the agreement and pay; a placement that is withdrawn; whether a placement may be
+# decided before the person is employed. See Open questions in capabilities/technical-team-placement.md.
+# The third scenario rests on the capability's candidate mode (AI-assisted), which is not agreed.
+Feature: Technical Team placement
+
+  Scenario: A new hire is placed in the Technical Team
+    Given a person has been taken on as an employee of Durion
+    And the person is to be developed through the Technical Team
+    When the People and pay framework steward decides the placement
+    Then the person is placed in the Technical Team as a new hire
+    And the placed person is passed to the Technical Team for onboarding
+
+  Scenario: A developing employee is placed in the Technical Team and stays an employee
+    Given an existing employee of Durion is to be developed through the Technical Team
+    When the People and pay framework steward decides the placement
+    Then the person is placed in the Technical Team as a developing employee
+    And the person remains an employee of Durion
+    And the placed person is passed to the Technical Team for onboarding
+
+  Scenario: Prepared options place nobody
+    Given options for a placement have been prepared
+    And no role holder has decided the placement
+    When the placement is asked about
+    Then nobody is placed in the Technical Team
+    And nothing is passed to the Technical Team
+
+  Scenario: A placement is passed on for the employment record to be updated
+    Given a person has been placed in the Technical Team
+    When the placement is recorded
+    Then the placement is passed to Employment & separation
+    And the employment record stays inside the Human Resources domain
+
+  Scenario: A placement decides no pay
+    Given a person has been placed in the Technical Team
+    When the placement is recorded
+    Then the person's base pay is the published rate for the published role the person holds
+    And no pay and reward decision is made by the placement

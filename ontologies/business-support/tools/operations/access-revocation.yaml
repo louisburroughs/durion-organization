@@ -1,0 +1,169 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/access-revocation, for one journey only:
+# an employee who moves from one team to another
+# (mgmt:journey/employee-transfer-between-teams, stage 5).
+
+id: "bss:tools/operations/access-revocation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/access-revocation"
+contract: "bss:catalog/contract/access-revocation"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/access-revocation/check-access-to-remove"
+    purpose: "Tell which of the access an employee holds the access policy does not set for their role in the new team, and which it does."
+    kind: query
+    when_to_use: >-
+      Use it when two teams have agreed that an employee moves, to see what access revocation
+      would remove and what it would leave in place.
+    when_not_to_use: >-
+      It removes nothing. It never assumes a rule the access policy does not state, and it
+      says nothing about emergency (break-glass) access, which is not held here.
+    inputs:
+      - fact: "The agreed move"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "Open: which fact confirms the move and by what hand-over it arrives (contract open questions 1 and 2)."
+      - fact: "The employee's role in the new team"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "The published role is recorded in Human Resources (Management Team); no context-map row carries it here. Open: published role, allocated responsibilities, or both."
+      - fact: "The access policy"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+        note: "Not yet written (contract precondition 2)."
+      - fact: "The access the employee holds"
+        from: "bss:subdomain/identity-access-management"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The access that would be removed and the access that would be left in place"
+        to: "bss:subdomain/identity-access-management"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2]
+    errors:
+      - "bss.not-ready.team-move-not-confirmed"
+      - "bss.undecided.access-policy-not-defined"
+      - "bss.not-found.no-access-held-for-person"
+    permission: "bss:permission/access-revocation/check-access-to-remove"
+    callers:
+      roles:
+        - "bss:role/access-administrator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "No access policy is written, so there is nothing to check against yet (contract open question 4)."
+
+  - id: "bss:operation/access-revocation/withdraw-access"
+    purpose: "Remove from an employee who has moved the access the access policy does not set for their role in the new team."
+    kind: command
+    when_to_use: >-
+      Use it at the journey's stage "Change of access for the new team", when the move is
+      confirmed and the access policy sets the access for the employee's role in the new team.
+      It follows the rule and waits for no approval.
+    when_not_to_use: >-
+      Never use it to remove access the policy sets for the new team, to close an account
+      (accounts sit in Workplace technology & support) or to change emergency (break-glass)
+      access, which is held there too. Not for a person who leaves or for a risk that is found:
+      this design does not cover them.
+    inputs:
+      - fact: "The agreed move"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "An input fact, not a request to be approved. Open: where it comes from; no context-map row carries a move to Identity & access management (contract open question 1)."
+      - fact: "The employee's role in the new team"
+        from: "open"
+        personal_data: true
+        required: always
+      - fact: "The access policy"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+      - fact: "The access the employee holds"
+        from: "bss:subdomain/identity-access-management"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The access removed"
+        to: "bss:subdomain/identity-access-management"
+        personal_data: true
+      - fact: "The access left in place"
+        to: "bss:subdomain/identity-access-management"
+        personal_data: true
+      - fact: "The pointer to Workplace technology & support"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "bss.not-ready.team-move-not-confirmed"
+      - "bss.undecided.team-move-signal-not-defined"
+      - "bss.undecided.access-policy-not-defined"
+      - "bss.undecided.access-change-order-on-move"
+      - "bss.undecided.access-on-member-exchange"
+      - "bss.not-found.no-access-held-for-person"
+      - "bss.declined.emergency-access-not-held-here"
+    permission: "bss:permission/access-revocation/withdraw-access"
+    callers:
+      roles:
+        - "bss:role/access-administrator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Proposed, not decided: an AI agent may remove access by rule with no person present, because the graph's mode is deterministic and gives speed as the reason (entry open question 10). What starts the removal, which fact confirms the move, the order with access provisioning and who is told are open (contract open questions 1, 2, 3 and 5)."
+
+  - id: "bss:operation/access-revocation/read-access-removal"
+    purpose: "Read what access revocation removed for an employee's move and what it left in place."
+    kind: query
+    when_to_use: >-
+      Use it to confirm that the employee's access matches the new team, which is the outcome
+      of the journey, or to see what was removed when a question comes up afterwards.
+    when_not_to_use: >-
+      It changes nothing and restores nothing. Access that is needed again is asked for
+      through access provisioning.
+    inputs:
+      - fact: "The agreed move"
+        from: "open"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The access removed"
+        to: "open"
+        personal_data: true
+      - fact: "The access left in place"
+        to: "open"
+        personal_data: true
+    preconditions: [3]
+    guarantees: [6]
+    errors:
+      - "bss.not-found.no-access-held-for-person"
+    permission: "bss:permission/access-revocation/read-access-removal"
+    callers:
+      roles:
+        - "bss:role/access-administrator"
+        - "mgmt:role/workplace-technology-administrator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who may read what was removed, beyond the two roles the journey names at stage 5, is not decided; nor is who is told (contract open question 5)."
+
+open_questions:
+  - "No event is defined: no context-map row carries a move between teams to Identity & access management, so no cross-domain contract exists for what starts the removal or for telling anyone it is done (contract open question 1)."
+  - "The access policy is not written, so check-access-to-remove and withdraw-access have nothing to apply yet (contract open question 4)."
+  - "The capability is rule-driven, but the template names only roles and AI agents as callers: whether removal runs by rule with nobody calling it is not expressible here."
+  - "The order with access provisioning at the same stage is not recorded (contract open question 3)."
+  - "No operation restores access when a move does not go ahead or is reversed (contract open question 6)."
+  - "The cases 'a person leaves' and 'a risk is found' need operations of their own when their journeys are written."

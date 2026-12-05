@@ -1,0 +1,159 @@
+# Tool design for the capability "Customer discovery research". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/customer-discovery-research, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a person does the research and AI assists; findings are not a
+# stated need for the roadmap and decide nothing. Research material is personal
+# data and stays in Customer feedback & discovery.
+
+id: "pt:tools/operations/customer-discovery-research"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/customer-discovery-research"
+contract: "pt:catalog/contract/customer-discovery-research"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/customer-discovery-research/record-research-question"
+    purpose: "Record the customer problem to understand and the research question framed for it."
+    kind: command
+    when_to_use: >-
+      Use it when the team needs to understand a customer problem that feedback alone does not explain,
+      or when the problems of the customers a new product idea would serve are to be explored.
+      It comes before any customer is recruited.
+    when_not_to_use: >-
+      Do not use it for a question about domain meaning: that sits in Knowledge acquisition & practitioner research.
+      It recruits nobody and records nothing a customer said.
+    inputs:
+      - fact: "The customer problem to understand"
+        from: "pt:role/customer-insight-steward"
+        personal_data: false
+        required: always
+        note: "Open: how a new product idea's question arrives from New product & ontology proposals; no context-map row carries it (contract open question 2)."
+      - fact: "The research question"
+        from: "pt:role/customer-insight-steward"
+        personal_data: false
+        required: always
+        note: "Framed with the Product designer (journey stage 1)."
+    outputs:
+      - fact: "The research question, recorded"
+        to: "pt:subdomain/customer-feedback-discovery"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "pt.undecided.research-with-non-customers"
+    permission: "pt:permission/customer-discovery-research/record-research-question"
+    callers:
+      roles:
+        - "pt:role/customer-insight-steward"
+        - "pt:role/product-designer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2 and 5: how a research request reaches this subdomain, and whether research the team starts itself sits here."
+
+  - id: "pt:operation/customer-discovery-research/record-discovery-findings"
+    purpose: "Record the findings on a customer problem, against its research question, from interviews, surveys or observation a person has carried out."
+    kind: command
+    when_to_use: >-
+      Use it when the Customer insight steward has explored the problem with customers and has findings to record.
+      An AI agent may help analyse the research material in a session the person is driving.
+    when_not_to_use: >-
+      Do not use it to state a need for the roadmap: that is Customer need synthesis.
+      Never use it with no person present, and never to record findings no customer research stands behind.
+      It decides nothing about a design, a roadmap item or a venture.
+    inputs:
+      - fact: "The research question"
+        from: "pt:subdomain/customer-feedback-discovery"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "What participants said and were observed doing"
+        from: "external party: customers"
+        personal_data: true
+        required: always
+        note: "Held in Customer feedback & discovery. Open: no external-party row connects Customers to this subdomain (contract open question 3)."
+      - fact: "The published privacy requirements"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: always
+        note: "Open: the context-map row lands them in Knowledge acquisition & practitioner research only (contract open question 1)."
+    outputs:
+      - fact: "The discovery findings"
+        to: "pt:subdomain/customer-feedback-discovery"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "pt.not-ready.research-question-not-framed"
+      - "pt.undecided.customer-research-privacy-safeguards"
+      - "bss.not-found.no-privacy-requirement-published"
+      - "pt.undecided.research-participation-shortfall-or-withdrawal"
+    permission: "pt:permission/customer-discovery-research/record-discovery-findings"
+    callers:
+      roles:
+        - "pt:role/customer-insight-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1, 4 and 6: the safeguards for customer research, whether findings may identify a customer or a person (the false flag on the output is Proposed), and whether anyone confirms the findings."
+
+  - id: "pt:operation/customer-discovery-research/read-discovery-findings"
+    purpose: "Read the findings recorded on a customer problem or research question."
+    kind: query
+    when_to_use: >-
+      Use it to find what customer research found: as design input, as evidence of customer needs for an
+      opportunity assessment, or to turn findings into ontology evidence.
+    when_not_to_use: >-
+      It changes nothing and returns no research material and nothing about who took part.
+      What it returns is not a stated need for the roadmap and decides nothing about a venture.
+    inputs:
+      - fact: "The customer problem or research question asked about"
+        from: "pt:subdomain/customer-feedback-discovery"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The discovery findings"
+        to: "pt:role/customer-insight-steward"
+        personal_data: false
+      - fact: "The discovery findings"
+        to: "pt:role/product-designer"
+        personal_data: false
+      - fact: "The discovery findings"
+        to: "pt:role/practitioner-researcher"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 3, 5]
+    errors:
+      - "pt.not-found.discovery-findings-not-found"
+      - "pt.declined.findings-are-not-a-stated-need"
+      - "pt.undecided.discovery-findings-handover"
+    permission: "pt:permission/customer-discovery-research/read-discovery-findings"
+    callers:
+      roles:
+        - "pt:role/customer-insight-steward"
+        - "pt:role/product-designer"
+        - "pt:role/practitioner-researcher"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 2: no context-map row carries the findings to Product design & UX, New product & ontology proposals or Knowledge acquisition & practitioner research; the callers follow the graph's role edges only."
+
+events: []
+
+open_questions:
+  - "No event is written: no cross-domain contract exists for any hand-over of the findings, because no context-map row starts in Customer feedback & discovery and carries them (contract open question 2)."
+  - "The Venture proposer is given no permission: the graph gives that role no edge to this capability; in a new product proposal the Customer insight steward supplies the findings to the opportunity assessment."
+  - "No operation recruits customers or records what a participant agreed to: the safeguards for customer research are not recorded (journey-map gap; contract open question 1)."
+  - "The personal-data flags assume findings state problems by kind and name no person; this is a proposal and has not been reviewed by Data Management & Security."
+  - "No operation disposes of research material: no retention period for it is recorded."

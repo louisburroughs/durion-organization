@@ -1,0 +1,113 @@
+---
+id: pt:catalog/capability/product-handover
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [pt:capability/product-handover]
+sources:
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/domain-map.md (Product Evolution, Product succession & continuity; "What the team decides, and what is reserved"; Decisions from review, cover and rebuilding)
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/management/domain-models/domain-map.md (Product portfolio management; Decisions from review, cover and rebuilding)
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - mgmt:catalog/policy/first-members-and-rebuilding-in-portfolio
+  - mgmt:rag/organizational-operating-model
+---
+
+# Product handover
+
+Passing the product and its knowledge to successors or a receiving team once the Management Team has decided on a transfer, or to whoever the Management Team arranges as cover when the team cannot run its product.
+
+In the journey *Rebuilding a Product Team* (stage 4, Transfer of product knowledge) it is where the product's knowledge passes to the members chosen for the rebuilt team. The graph's description names a transfer and cover only; the rebuild use comes from the journey (candidate). See Open questions, 1.
+
+## Where it sits
+
+Subdomain **Product succession & continuity**, in the Product Team's **Product Evolution** domain. The subdomain says where the responsibility sits; it does not act.
+
+The graph relates the capability to: the Product Ontology domain (Product Team; "home of the product knowledge handed over"), Membership & hiring (Product Team; "bringing in of successor members") and Product portfolio management (Management Team; "decision on the transfer, or arrangement of the cover that receives the product").
+
+One context-map row touches it: Management Team to Product succession & continuity, "Cover for a product whose team cannot run it", into the Product Team. It carries the cover, not what the team hands to it. See Open questions, 2.
+
+## Roles
+
+All candidates from the graph; none is agreed.
+
+- **Accountable:** Continuity steward (`pt:role/continuity-steward`).
+- **Contributing:** Site reliability engineer (`pt:role/site-reliability-engineer`; operational knowledge and running procedures for the receiving team); Team purchasing coordinator (`pt:role/team-purchasing-coordinator`; transfer of the team's vendor arrangements); Domain modeler (`pt:role/domain-modeler`; handover of the domain model and context map).
+- **In the journeys, from other roles:** Portfolio steward (`mgmt:role/portfolio-steward`; the decision, the cover, the rebuild and the confirmation of the handover); Membership coordinator (`pt:role/membership-coordinator`; onboarding of the new members in a rebuild); Catalog steward (`pt:role/catalog-steward`) and Work coordinator (`pt:role/work-coordinator`) in a transfer.
+
+Who in the team does the handover when most members have left is not recorded (gap on stage 3 of `pt:journey/product-cover-handover`; Open questions, 3).
+
+## How it is done
+
+Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "AI can prepare knowledge and access transfers; people must pass on tacit knowledge and customer relationships and confirm the receivers are ready."
+
+## Starts when
+
+One of three, each from a source:
+
+- The Management Team decides to transfer the product or split the team (trigger of `pt:journey/product-transfer`).
+- The Management Team has arranged cover for a product whose team cannot run it (`pt:journey/product-cover-handover`, stage 3; `mgmt:journey/product-cover-arrangement`, stage 5).
+- A Product Team is being rebuilt and the people chosen have been taken in (`mgmt:journey/product-team-rebuild`, stage 4, after stage 3).
+
+It is also used when a product under cover is handed back (`pt:journey/product-cover-handover`, stage 6) and when a product is sold or spun off (`mgmt:journey/product-sale-or-spin-off`, stage 5); neither is described further by any source.
+
+## Ends when
+
+For a transfer: "the receiving team runs the product with its knowledge, contracts and access, and customers see no break in service" (outcome of `pt:journey/product-transfer`), with the handover confirmed (stage 7). For cover: the product keeps running under cover. For a rebuild no source states the end; the journey's outcome is that the team "has enough members to run the product". What shows that receivers are ready is not defined (Open questions, 4).
+
+## Exceptions
+
+Settled by a recorded decision or by the sources:
+
+- **No decision of the Management Team, no cover arranged and no rebuild under way.** Nothing is handed over. Transferring the product, splitting the team and recruiting successors are decided by the Management Team (Product Team domain map, Product succession & continuity; operating model, "Product evolution and succession"); the team brings a succession case, it does not decide one.
+- **The capability is asked to choose who receives the product.** It does not: the receiving team or successors follow from the Management Team's decision, cover is arranged in Product portfolio management, and the members of a rebuilt team are chosen there ([policy](../../../management/knowledge-catalog/policies/first-members-and-rebuilding-in-portfolio.md); Management domain map, Decisions from review).
+- **A member is to move, a commitment to be set, or employment to change with the handover.** None is done here: members move by Member exchange or selection in Membership & hiring, commitments are negotiated in Responsibilities & TMLUs, and only the Management Team ends employment.
+- **Intellectual property is to be assigned or a contract signed above delegated limits.** Reserved outside the team (Product Team domain map, "What the team decides, and what is reserved").
+- **Readiness of the receivers is to be confirmed.** A person confirms it, never an AI agent (the graph's reason for the mode; candidate).
+
+Not settled; each is an open question:
+
+- Most members have left and nobody in the team can do the handover.
+- The receivers are not ready, or do not accept that they are.
+- Customer contracts on a transfer between Durion teams (gap on stage 4 of `pt:journey/product-transfer`), and how budget and profit participation move (gap on stage 6).
+- The roles that cover from outside the team holds (gap on stage 4 of `pt:journey/product-cover-handover`).
+- The shared model registry is not told when the governing team changes (gap on stage 1 of `tech:journey/shared-model-governance-handover`).
+
+## Rules it depends on
+
+- The Management Team decides on splitting the team, recruiting successors and transferring the product: Product Team domain map, Product succession & continuity row and reserved column; context map, design principle 4. No catalog entry states it yet; it is the Management Team's to write.
+- Arranging cover for a product whose team cannot run it sits in Product portfolio management: Management domain map and Product Team domain map, Decisions from review. No catalog entry states it yet.
+- [First members and rebuilding sit in Product portfolio management](../../../management/knowledge-catalog/policies/first-members-and-rebuilding-in-portfolio.md) (Management Team, draft).
+- [Only the Management Team ends employment](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md) (Management Team, draft): a handover ends nobody's employment.
+- [IP assignment is reserved to the Management Team](../../../management/knowledge-catalog/policies/ip-assignment-reserved-to-the-management-team.md) (Management Team, draft): a handover assigns no intellectual property.
+- [The team keeps its own TMLU records](../policies/team-keeps-its-own-tmlu-records.md) (Product Team, draft): no TMLU passes with a handover.
+- [The team manages its own key-person dependency](../policies/team-manages-its-own-key-person-dependency.md) (Product Team, draft): what rests with a single holder is known from the team's own tracking.
+
+## Used by
+
+- `mgmt:journey/product-team-rebuild`, "Rebuilding a Product Team", stage 4, Transfer of product knowledge.
+- Other journeys in the graphs, not taken through phase 5 yet: `pt:journey/product-transfer` (stages 1, 2 and 7), `pt:journey/product-cover-handover` (3 and 6), `pt:journey/ontology-handover-readiness` (4), `mgmt:journey/product-cover-arrangement` (5), `mgmt:journey/product-succession-or-retirement` (4), `mgmt:journey/product-sale-or-spin-off` (5), `bss:journey/contract-ending-on-product-retirement-or-sale` (6), `tech:journey/shared-model-governance-handover` (1).
+
+## Specification
+
+[`../specifications/product-handover.feature`](../specifications/product-handover.feature)
+
+## Contract
+
+[`../contracts/product-handover.md`](../contracts/product-handover.md) (draft)
+
+## Open questions
+
+1. **Whether a rebuild is a case of this capability.** The graph's description names two cases: a transfer the Management Team has decided, and cover. `mgmt:journey/product-team-rebuild` uses the capability at stage 4 for the members chosen for the rebuilt team, and the glossary's "Successor member" (candidate) covers a member who joins "to keep a product supported". Whether the remaining members hand over to the new ones here, or all of it is New member onboarding, is not recorded; the two capabilities share the stage.
+2. **No agreed message carries the handover.** The only context-map row is "Cover for a product whose team cannot run it", into the Product Team. Nothing carries the succession decision to Product succession & continuity (the row "proposals ⇄ venture, succession & failure decisions" ends in New product & ontology proposals), the handed-over product to a receiving team or to cover, the confirmation back to Product portfolio management, or the arrival of formed members from Membership & hiring.
+3. **Who hands over when most members have left.** Not recorded. In a rebuild and in cover this is the usual case, and the knowledge that was never written down has no holder to pass it on.
+4. **What "ready" means and who confirms it.** The graph says people "confirm the receivers are ready"; `pt:journey/product-transfer`, stage 7, names the Continuity steward and the Portfolio steward. Which of them confirms, whether the receivers must agree, and on what showing, are not recorded.
+5. **What passes with the product.** The ontology, product knowledge and running procedures are named by the roles and journeys. Whether customer contracts, vendor arrangements, production access, budget and profit participation pass by this capability or by the others the transfer journey uses is not recorded; two of them are journey gaps.
+6. **Handing back and selling.** What is handed back from cover, by whom, and what a handover to a buyer outside Durion may contain are not recorded.
+7. **Personal data.** Product knowledge may hold practitioner research material, and customer relationships concern named people at customers. What may pass, and to cover from outside the team, is not recorded. No legal point is stated here; no source in the RAG covers what US federal or state law (states not listed) or Canadian law would require, or what customer contracts allow.
+8. **Role question, parked:** who holds the Continuity steward role is a role question for the Management domain map's open questions.

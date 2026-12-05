@@ -365,6 +365,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Environments can be created from scripted definitions with no judgement; a role owns the definitions."
+    sources: ["tech:catalog/capability/sandbox-provisioning", "tech:catalog/contract/sandbox-provisioning"]
   - id: tech:capability/sandbox-upkeep
     type: Capability
     label: "Sandbox upkeep"
@@ -1429,6 +1430,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Judging what a person can do needs an experienced person's judgement and the member's trust; AI can prepare exercises and summarise evidence."
+    sources: ["tech:catalog/capability/capability-assessment", "tech:catalog/contract/capability-assessment"]
   - id: tech:capability/development-planning
     type: Capability
     label: "Development planning"
@@ -1439,6 +1441,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft a plan from the assessment and skills framework; the mentor role and the member must agree each plan."
+    sources: ["tech:catalog/capability/development-planning", "tech:catalog/contract/development-planning"]
   - id: tech:capability/graduate-intake
     type: Capability
     label: "Graduate intake"
@@ -1473,6 +1476,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can propose pairings from plans, skills and capacity; mentor and member must accept each pairing for it to work."
+    sources: ["tech:catalog/capability/mentor-matching"]
   - id: tech:capability/experiment-based-learning
     type: Capability
     label: "Experiment-based learning"
@@ -1572,6 +1576,7 @@ nodes:
       mode_reason: "Handover is done with the member and the receiving team and involves confidential development needs; AI can draft the summary."
 
   # Capabilities of Consensus decisions & escalation
+    sources: ["tech:catalog/capability/member-transfer-handover", "tech:catalog/contract/member-transfer-handover"]
   - id: tech:capability/consensus-decision-making
     type: Capability
     label: "Consensus decision-making"
@@ -1674,6 +1679,7 @@ nodes:
       mode_reason: "Receiving a resignation is a conversation between people; the hand-off to Employment & separation and membership updates can follow rules."
 
   # Capabilities of Responsibilities & TMLUs
+    sources: ["tech:catalog/capability/membership-change-handling", "tech:catalog/contract/membership-change-handling"]
   - id: tech:capability/responsibility-allocation
     type: Capability
     label: "Responsibility allocation"
@@ -1684,6 +1690,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Members agree who takes what; AI can show load, skills and gaps but the allocation is a negotiated team decision."
+    sources: ["tech:catalog/capability/responsibility-allocation", "tech:catalog/contract/responsibility-allocation"]
   - id: tech:capability/tmlu-negotiation
     type: Capability
     label: "TMLU negotiation"
@@ -1694,6 +1701,7 @@ nodes:
       mode: human-only
       provider: in-house
       mode_reason: "A TMLU is a personal commitment negotiated between a member and the team; it needs trust and confidentiality between people."
+    sources: ["tech:catalog/capability/tmlu-negotiation", "tech:catalog/contract/tmlu-negotiation"]
   - id: tech:capability/tmlu-record-keeping
     type: Capability
     label: "TMLU record keeping"
@@ -5314,6 +5322,134 @@ nodes:
       status: draft
       glossary: tech:catalog/glossary
     sources: ["tech:catalog/glossary"]
+  - id: tech:policy/tools-development-sandboxes-are-non-production
+    type: Rule
+    label: "Tools-development sandboxes are non-production and are for the Technical Team's tools development"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["tech:catalog/policy/tools-development-sandboxes-are-non-production"]
+  - id: tech:specification/capability-assessment
+    type: Document
+    label: "Capability assessment (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/capability-assessment"]
+  - id: tech:specification/member-transfer-handover
+    type: Document
+    label: "Member transfer handover (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/member-transfer-handover"]
+  - id: tech:specification/membership-change-handling
+    type: Document
+    label: "Membership change handling (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/membership-change-handling"]
+  - id: tech:specification/sandbox-provisioning
+    type: Document
+    label: "Sandbox provisioning (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/sandbox-provisioning"]
+  - id: tech:contract/capability-assessment
+    type: Document
+    label: "Capability assessment: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/capability-assessment"]
+  - id: tech:specification/development-planning
+    type: Document
+    label: "Development planning (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/development-planning"]
+  - id: tech:specification/responsibility-allocation
+    type: Document
+    label: "Responsibility allocation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/responsibility-allocation"]
+  - id: tech:contract/member-transfer-handover
+    type: Document
+    label: "Member transfer handover: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/member-transfer-handover"]
+  - id: tech:contract/membership-change-handling
+    type: Document
+    label: "Membership change handling: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/membership-change-handling"]
+  - id: tech:contract/membership-hiring-to-employment-separation-team-members-resignation
+    type: Document
+    label: "Membership & hiring to Employment & separation, a team member's resignation: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/membership-hiring-to-employment-separation-team-members-resignation"]
+  - id: tech:contract/responsibility-allocation
+    type: Document
+    label: "Responsibility allocation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/responsibility-allocation"]
+  - id: tech:contract/sandbox-provisioning
+    type: Document
+    label: "Sandbox provisioning: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/sandbox-provisioning"]
+  - id: tech:contract/development-planning
+    type: Document
+    label: "Development planning: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/development-planning"]
+  - id: tech:specification/mentor-matching
+    type: Document
+    label: "Mentor matching (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/mentor-matching"]
+  - id: tech:specification/tmlu-negotiation
+    type: Document
+    label: "TMLU negotiation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/tmlu-negotiation"]
+  - id: tech:contract/tmlu-negotiation
+    type: Document
+    label: "TMLU negotiation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/tmlu-negotiation"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -15084,3 +15220,99 @@ edges:
     type: relates_to
     props:
       role: "shared-meaning"
+  - from: tech:subdomain/tools-development-sandboxes
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/sandbox-provisioning
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/capability-assessment
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: tech:capability/capability-assessment
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: tech:capability/capability-assessment
+    to: tech:specification/capability-assessment
+    type: documented_by
+  - from: tech:capability/member-transfer-handover
+    to: tech:policy/transfer-needs-selection-by-the-receiving-team
+    type: governed_by
+  - from: tech:capability/member-transfer-handover
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: tech:capability/member-transfer-handover
+    to: pt:policy/team-selects-members-from-the-technical-team
+    type: governed_by
+  - from: tech:capability/member-transfer-handover
+    to: tech:specification/member-transfer-handover
+    type: documented_by
+  - from: tech:capability/membership-change-handling
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: tech:capability/membership-change-handling
+    to: tech:policy/transfer-needs-selection-by-the-receiving-team
+    type: governed_by
+  - from: tech:capability/membership-change-handling
+    to: tech:specification/membership-change-handling
+    type: documented_by
+  - from: tech:capability/sandbox-provisioning
+    to: bss:policy/access-follows-access-policy
+    type: governed_by
+  - from: tech:capability/sandbox-provisioning
+    to: tech:specification/sandbox-provisioning
+    type: documented_by
+  - from: tech:capability/capability-assessment
+    to: tech:contract/capability-assessment
+    type: documented_by
+  - from: tech:subdomain/onboarding-capability-assessment
+    to: mgmt:contract/talent-acquisition-to-onboarding-capability-assessment-placed-people
+    type: documented_by
+  - from: tech:capability/development-planning
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: tech:capability/development-planning
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: tech:capability/development-planning
+    to: tech:specification/development-planning
+    type: documented_by
+  - from: tech:capability/responsibility-allocation
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: tech:capability/responsibility-allocation
+    to: tech:specification/responsibility-allocation
+    type: documented_by
+  - from: tech:capability/member-transfer-handover
+    to: tech:contract/member-transfer-handover
+    type: documented_by
+  - from: tech:capability/membership-change-handling
+    to: tech:contract/membership-change-handling
+    type: documented_by
+  - from: tech:subdomain/membership-hiring
+    to: tech:contract/membership-hiring-to-employment-separation-team-members-resignation
+    type: documented_by
+  - from: tech:capability/responsibility-allocation
+    to: tech:contract/responsibility-allocation
+    type: documented_by
+  - from: tech:capability/sandbox-provisioning
+    to: tech:contract/sandbox-provisioning
+    type: documented_by
+  - from: tech:capability/tmlu-negotiation
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: tech:capability/development-planning
+    to: tech:contract/development-planning
+    type: documented_by
+  - from: tech:capability/mentor-matching
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: tech:capability/mentor-matching
+    to: tech:specification/mentor-matching
+    type: documented_by
+  - from: tech:capability/tmlu-negotiation
+    to: tech:specification/tmlu-negotiation
+    type: documented_by
+  - from: tech:capability/tmlu-negotiation
+    to: tech:contract/tmlu-negotiation
+    type: documented_by

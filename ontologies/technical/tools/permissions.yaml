@@ -6,6 +6,46 @@ status: draft
 generated_from:
 - operations/*.yaml
 permissions:
+- id: tech:permission/capability-assessment/check-assessment-readiness
+  capability: tech:capability/capability-assessment
+  kind: query
+  operations:
+  - tech:operation/capability-assessment/check-assessment-readiness
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/capability-assessment/record-prepared-evidence
+  capability: tech:capability/capability-assessment
+  kind: command
+  operations:
+  - tech:operation/capability-assessment/record-prepared-evidence
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/capability-assessment/record-assessment
+  capability: tech:capability/capability-assessment
+  kind: command
+  operations:
+  - tech:operation/capability-assessment/record-assessment
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/capability-assessment/read-assessment
+  capability: tech:capability/capability-assessment
+  kind: query
+  operations:
+  - tech:operation/capability-assessment/read-assessment
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/conduct-and-conflict-of-interest-application/read-conduct-code-and-rule
   capability: tech:capability/conduct-and-conflict-of-interest-application
   kind: query
@@ -46,6 +86,36 @@ permissions:
   ai_agent: none
   description: See, for one matter the team is deciding, which members have declared an interest and which have stood aside. Personal data. Closed to AI agents.
   described: true
+- id: tech:permission/development-planning/propose-development-plan
+  capability: tech:capability/development-planning
+  kind: command
+  operations:
+  - tech:operation/development-planning/propose-development-plan
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/development-planning/approve-development-plan
+  capability: tech:capability/development-planning
+  kind: command
+  operations:
+  - tech:operation/development-planning/approve-development-plan
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/development-planning/read-development-plan
+  capability: tech:capability/development-planning
+  kind: query
+  operations:
+  - tech:operation/development-planning/read-development-plan
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/hiring-within-corporate-procedures/check-hire-readiness
   capability: tech:capability/hiring-within-corporate-procedures
   kind: query
@@ -86,6 +156,76 @@ permissions:
   ai_agent: with_person
   description: Pass the selected person's identity and published role to the Management Team's new-hire intake for employment. Sends personal data to Human Resources.
   described: true
+- id: tech:permission/member-transfer-handover/propose-hand-over-summary
+  capability: tech:capability/member-transfer-handover
+  kind: command
+  operations:
+  - tech:operation/member-transfer-handover/propose-hand-over-summary
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/member-transfer-handover/hand-over-skills-and-development-needs
+  capability: tech:capability/member-transfer-handover
+  kind: command
+  operations:
+  - tech:operation/member-transfer-handover/hand-over-skills-and-development-needs
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/member-transfer-handover/read-hand-over
+  capability: tech:capability/member-transfer-handover
+  kind: query
+  operations:
+  - tech:operation/member-transfer-handover/read-hand-over
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/membership-change-handling/record-resignation
+  capability: tech:capability/membership-change-handling
+  kind: command
+  operations:
+  - tech:operation/membership-change-handling/record-resignation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/membership-change-handling/hand-over-resignation
+  capability: tech:capability/membership-change-handling
+  kind: command
+  operations:
+  - tech:operation/membership-change-handling/hand-over-resignation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/membership-change-handling/record-membership-change
+  capability: tech:capability/membership-change-handling
+  kind: command
+  operations:
+  - tech:operation/membership-change-handling/record-membership-change
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/membership-change-handling/read-membership-change
+  capability: tech:capability/membership-change-handling
+  kind: query
+  operations:
+  - tech:operation/membership-change-handling/read-membership-change
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/mentor-capacity-monitoring/record-mentor-availability
   capability: tech:capability/mentor-capacity-monitoring
   kind: command
@@ -116,6 +256,46 @@ permissions:
   ai_agent: unattended
   description: Lets the holder record a mentor shortfall the comparison shows and raise it to the Membership coordinator as input to the staffing need; it opens no vacancy and names no member.
   described: true
+- id: tech:permission/mentor-matching/list-suited-mentors
+  capability: tech:capability/mentor-matching
+  kind: query
+  operations:
+  - tech:operation/mentor-matching/list-suited-mentors
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/mentor-matching/propose-pairing
+  capability: tech:capability/mentor-matching
+  kind: command
+  operations:
+  - tech:operation/mentor-matching/propose-pairing
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/mentor-matching/approve-pairing
+  capability: tech:capability/mentor-matching
+  kind: command
+  operations:
+  - tech:operation/mentor-matching/approve-pairing
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/mentor-matching/read-pairing
+  capability: tech:capability/mentor-matching
+  kind: query
+  operations:
+  - tech:operation/mentor-matching/read-pairing
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: tech:permission/new-hire-onboarding/record-handover-received
   capability: tech:capability/new-hire-onboarding
   kind: command
@@ -156,6 +336,36 @@ permissions:
   ai_agent: with_person
   description: Lets the holder pass an onboarded person on to capability assessment and tell the Talent pathway steward that onboarding has ended.
   described: true
+- id: tech:permission/responsibility-allocation/read-allocation
+  capability: tech:capability/responsibility-allocation
+  kind: query
+  operations:
+  - tech:operation/responsibility-allocation/read-allocation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/responsibility-allocation/check-allocation-load-and-gaps
+  capability: tech:capability/responsibility-allocation
+  kind: query
+  operations:
+  - tech:operation/responsibility-allocation/check-allocation-load-and-gaps
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/responsibility-allocation/record-allocation
+  capability: tech:capability/responsibility-allocation
+  kind: command
+  operations:
+  - tech:operation/responsibility-allocation/record-allocation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/responsibility-cover-planning/list-single-holder-dependencies
   capability: tech:capability/responsibility-cover-planning
   kind: query
@@ -196,6 +406,36 @@ permissions:
   ai_agent: with_person
   description: Record that no present member can cover a responsibility and pass it to Membership & hiring as a cover gap that needs a new member; this opens no vacancy.
   described: true
+- id: tech:permission/sandbox-provisioning/issue-sandbox
+  capability: tech:capability/sandbox-provisioning
+  kind: command
+  operations:
+  - tech:operation/sandbox-provisioning/issue-sandbox
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/sandbox-provisioning/record-lab-environment-ready
+  capability: tech:capability/sandbox-provisioning
+  kind: command
+  operations:
+  - tech:operation/sandbox-provisioning/record-lab-environment-ready
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/sandbox-provisioning/check-sandbox-ready
+  capability: tech:capability/sandbox-provisioning
+  kind: query
+  operations:
+  - tech:operation/sandbox-provisioning/check-sandbox-ready
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: tech:permission/technical-skills-framework/read-skills-framework
   capability: tech:capability/technical-skills-framework
   kind: query
@@ -226,6 +466,36 @@ permissions:
   ai_agent: none
   description: Approve or decline a drafted change so that it becomes, or does not become, the technical skills framework; a person only, never an AI agent.
   described: true
+- id: tech:permission/tmlu-negotiation/read-negotiation-status
+  capability: tech:capability/tmlu-negotiation
+  kind: query
+  operations:
+  - tech:operation/tmlu-negotiation/read-negotiation-status
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/tmlu-negotiation/record-negotiation-opened
+  capability: tech:capability/tmlu-negotiation
+  kind: command
+  operations:
+  - tech:operation/tmlu-negotiation/record-negotiation-opened
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/tmlu-negotiation/record-negotiation-concluded
+  capability: tech:capability/tmlu-negotiation
+  kind: command
+  operations:
+  - tech:operation/tmlu-negotiation/record-negotiation-concluded
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: tech:permission/transfer-candidate-availability/propose-availability-profile
   capability: tech:capability/transfer-candidate-availability
   kind: command

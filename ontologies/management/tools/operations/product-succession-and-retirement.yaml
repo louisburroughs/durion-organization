@@ -1,0 +1,202 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/product-succession-and-retirement"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/product-succession-and-retirement"
+contract: "mgmt:catalog/contract/product-succession-and-retirement"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/product-succession-and-retirement/read-succession-decision"
+    purpose: "Read the recorded decision on the succession, transfer or retirement of a product."
+    kind: query
+    when_to_use: >-
+      Use it when work depends on what was decided for a product: carrying the decision out,
+      planning a collective separation measure, or closing the money side of the product.
+    when_not_to_use: >-
+      Do not use it to read analysis or a transition plan: neither is ever returned as the decision.
+      It changes nothing.
+    inputs: []
+    outputs:
+      - fact: "The succession decision"
+        to: "pt:subdomain/product-succession-continuity"
+        personal_data: false
+      - fact: "The succession decision"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 3]
+    errors:
+      - "mgmt.not-found.succession-decision-not-found"
+      - "mgmt.not-ready.succession-decision-not-made"
+    permission: "mgmt:permission/product-succession-and-retirement/read-succession-decision"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+        - "mgmt:role/employment-and-separation-officer"
+        - "mgmt:role/treasurer"
+        - "pt:role/continuity-steward"
+        - "pt:role/retirement-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries the decision to Employment & separation or to the money side, so those reads have no agreed message behind them (contract open question 2)."
+
+  - id: "mgmt:operation/product-succession-and-retirement/propose-succession-options"
+    purpose: "Put analysis of a product and a transition plan for each option before the Management Team."
+    kind: command
+    when_to_use: >-
+      Use it when a succession case, the portfolio review or a failure determination calls for a
+      decision on a product, to bring the options and their consequences to the people who decide.
+    when_not_to_use: >-
+      Do not use it to decide: a proposal changes nothing for the product or its team.
+      Do not use it for a sale or spin-off, which has its own capability.
+    inputs:
+      - fact: "The ground for a decision"
+        from: "pt:subdomain/product-succession-continuity"
+        personal_data: false
+        required: conditional
+        note: "A succession case; or the outcome of the portfolio review or a failure determination, from Product portfolio management."
+      - fact: "Analysis and a transition plan"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: open
+        note: "Open: what it must hold."
+    outputs:
+      - fact: "The options for the product, with analysis and a transition plan"
+        to: "open"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3]
+    errors:
+      - "mgmt.not-ready.succession-ground-missing"
+      - "mgmt.not-permitted.sale-not-a-succession-decision"
+      - "mgmt.undecided.succession-decision-criteria"
+      - "mgmt.undecided.succession-decision-authority"
+    permission: "mgmt:permission/product-succession-and-retirement/propose-succession-options"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+        - "mgmt:role/chief-technology-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who receives the options depends on how the decision is reached, which is open (contract open question 1)."
+
+  - id: "mgmt:operation/product-succession-and-retirement/record-succession-decision"
+    purpose: "Record the succession, transfer or retirement the Management Team has decided for a product."
+    kind: command
+    when_to_use: >-
+      Use it once the Management Team has decided, and again at the close of the product in the
+      portfolio when the product's team has completed what was decided.
+    when_not_to_use: >-
+      Do not use it on a proposal, on one member's view or on a Product Team's own agreement.
+      It ends nobody's employment and carries out nothing in the product.
+    inputs:
+      - fact: "The Management Team's decision"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Open: Consensus decisions & escalation, the CEO or the CTO, or the board."
+      - fact: "That the Product Team has completed the succession, transfer or retirement"
+        from: "pt:subdomain/product-succession-continuity"
+        personal_data: false
+        required: conditional
+        note: "At the close of the product in the portfolio."
+    outputs:
+      - fact: "The succession decision"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 5]
+    errors:
+      - "mgmt.not-ready.succession-decision-not-made"
+      - "mgmt.not-permitted.succession-decision-outside-management-team"
+      - "mgmt.not-permitted.termination-outside-termination-decision"
+      - "mgmt.undecided.succession-decision-authority"
+    permission: "mgmt:permission/product-succession-and-retirement/record-succession-decision"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How the decision is reached is open (contract open question 1)."
+
+  - id: "mgmt:operation/product-succession-and-retirement/publish-succession-decision"
+    purpose: "Return the recorded decision to the product's team, which carries it out."
+    kind: command
+    when_to_use: >-
+      Use it when a decision on a product has been recorded.
+    when_not_to_use: >-
+      Do not use it before the decision is recorded. It does not carry out the retirement or
+      transfer: customer notice, data, contracts and switching off are the Product Team's work.
+    inputs:
+      - fact: "The succession decision"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The succession decision"
+        to: "pt:subdomain/product-succession-continuity"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [4]
+    errors:
+      - "mgmt.not-ready.succession-decision-not-made"
+    permission: "mgmt:permission/product-succession-and-retirement/publish-succession-decision"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The context-map row names New product & ontology proposals as the Product Team end, the graph Product succession & continuity; no cross-domain contract covers succession decisions (contract open question 3)."
+
+  - id: "mgmt:operation/product-succession-and-retirement/issue-departure-signal"
+    purpose: "Signal to Employment & separation that a decided retirement or transfer means people will leave."
+    kind: command
+    when_to_use: >-
+      Use it when a recorded decision on a product means that members of its team will leave,
+      so that a collective separation measure can be planned from a recorded cause.
+    when_not_to_use: >-
+      Never name a person in it, and never use it to end anyone's employment or to say who is
+      affected: that is determined inside Human Resources.
+    inputs:
+      - fact: "The succession decision"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The signal of the change that causes departures"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [5, 6]
+    errors:
+      - "mgmt.not-ready.succession-decision-not-made"
+      - "mgmt.not-permitted.termination-outside-termination-decision"
+      - "mgmt.undecided.departure-signal-not-agreed"
+      - "mgmt.undecided.redeployment-before-separation"
+    permission: "mgmt:permission/product-succession-and-retirement/issue-departure-signal"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries the signal from Product portfolio management to Employment & separation (contract open question 2)."
+
+open_questions:
+  - "No event is defined: no cross-domain contract carries the succession decision to the Product Team, the signal to Employment & separation or the decision to the money side."
+  - "The capability is AI-assisted, so no approval block is set; the human decision is the Management Team's, taken outside this tool design by a route that is not recorded."
+  - "Whether the signal may say which roles are affected is open; it never names a person."

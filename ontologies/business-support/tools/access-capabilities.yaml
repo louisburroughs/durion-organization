@@ -23,6 +23,17 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/security-risk-architect
+- id: bss:access/access-revocation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/access-revocation/check-access-to-remove
+  - bss:permission/access-revocation/withdraw-access
+  - bss:permission/access-revocation/read-access-removal
+  basis: owned_by
+  roles:
+  - bss:role/access-administrator
 - id: bss:access/applicant-records-for-retention-and-privacy
   label: Find applicant records for retention, holds and privacy requests
   description: Finds which applicant records Candidate screening support holds so that the retention schedule, a legal hold or a candidate's privacy request can be carried out; the records manager can also see a record produced under a hold.
@@ -113,6 +124,16 @@ access_capabilities:
   - bss:role/service-catalog-owner
   - bss:role/bss-work-coordinator
   - bss:role/bss-membership-coordinator
+- id: bss:access/funding-and-phasing-options
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/funding-and-phasing-options/propose-alternatives
+  - bss:permission/funding-and-phasing-options/issue-alternatives
+  basis: owned_by
+  roles:
+  - bss:role/pricing-and-budget-advisor
 - id: bss:access/legal-constraint-explaining
   label: Explaining legal constraints to a team
   description: Putting a team's question to the outside legal expert service, recording what comes back, preparing the explanation and approving it before the team is told.
@@ -577,6 +598,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/service-demand-analyst
+- id: bss:access/service-usage-recording
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/service-usage-recording/record-service-usage
+  - bss:permission/service-usage-recording/read-service-usage
+  basis: owned_by
+  roles:
+  - bss:role/service-request-coordinator
 - id: bss:access/take-up-new-member-first-tmlu
   label: Take up a new member's first TMLU
   description: Pass a new member on, or pick the member up, for the negotiation and recording of the first TMLU in the team's own records.
@@ -654,6 +685,18 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/membership-coordinator
+- id: bss:access/tmlu-commitment-negotiation-support
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/tmlu-commitment-negotiation-support/request-facilitation
+  - bss:permission/tmlu-commitment-negotiation-support/propose-wording-options
+  - bss:permission/tmlu-commitment-negotiation-support/record-facilitation-ended
+  - bss:permission/tmlu-commitment-negotiation-support/read-facilitation-status
+  basis: owned_by
+  roles:
+  - bss:role/tmlu-facilitator
 - id: bss:access/usage-report-issuing
   label: Issue and review teams' usage reports
   description: Issue each team's usage report from recorded service usage and have the issued reports to hand when Business Support compares demand with its capacity.

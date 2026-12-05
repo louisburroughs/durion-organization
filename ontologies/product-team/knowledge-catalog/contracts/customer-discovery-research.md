@@ -1,0 +1,101 @@
+---
+id: pt:catalog/contract/customer-discovery-research
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/customer-discovery-research
+graph_nodes: [pt:capability/customer-discovery-research]
+sources:
+  - pt:catalog/capability/customer-discovery-research
+  - pt:catalog/specification/customer-discovery-research
+  - pt:catalog/capability/opportunity-assessment
+  - bss:catalog/policy/privacy-requirements-published-once-for-every-team
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+---
+
+# Customer discovery research: capability contract
+
+Promises whoever relies on customer research that findings on a customer problem are recorded against a framed research question, come from work with customers a person has done, are found within the published privacy requirements, and are neither a stated need for the roadmap nor a decision about anything. It sits in **Customer feedback & discovery** (Product Team, Customer Experience). `pt:journey/new-product-proposal` uses it at stage 2. The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The customer problem to understand | A problem that feedback alone does not explain, or the problems of the customers a new product idea would serve | Customer insight steward (candidate role); Customer feedback & discovery. In a new product proposal the idea comes from New product & ontology proposals. Open: no context-map row carries it (open question 2) | no | always |
+| The research question | What the research is to find out | Customer insight steward, with the Product designer (journey stage 1; candidate roles) | no | always, before customers are recruited |
+| The published privacy requirements | The requirements every team must meet | Privacy & data protection (Business Support Team). Open: the row lands them in Knowledge acquisition & practitioner research only (open question 1) | no | always |
+| What participants said and were observed doing | Research material from interviews, surveys and observation, including who took part | Customers (external party). Open: no external-party row connects Customers to this subdomain (open question 3). Held in Customer feedback & discovery | yes | always |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The discovery findings | What was found about the customer problem, against the research question | Customer feedback & discovery (Customer need synthesis, same subdomain); Product designer and Product design & UX (graph edge; Open: no context-map row) | no, as *Proposed* (problems by kind, no named person); Open (open question 4) |
+| Evidence of customer needs for an opportunity assessment | The findings, as evidence beyond the existing product's scope | Customer insight steward, who contributes it to the opportunity assessment (`pt:capability/opportunity-assessment`). Open: no context-map row to New product & ontology proposals | no, as *Proposed*; Open |
+| Findings for ontology evidence | The findings, to be turned into ontology evidence | Practitioner researcher (graph edge; candidate role). Open: no context-map row to Knowledge acquisition & practitioner research | no, as *Proposed*; Open |
+
+## Preconditions
+
+1. The team needs to understand a customer problem that feedback alone does not explain, or a new product idea is being assessed (scenario "Findings on a customer problem are available to product design", first Given; scenario "Findings are evidence for an opportunity assessment and decide nothing", first Given; journey triggers).
+2. Before customers are recruited: a research question has been framed (scenario "Findings on a customer problem are available to product design", second Given; `pt:journey/customer-discovery-research`, stage 1).
+
+## Guarantees
+
+1. Findings on the customer problem are recorded against the research question and are available to product design ("Findings on a customer problem are available to product design").
+2. The findings rest on interviews, surveys or observation with customers that a person holding the accountable role has carried out; AI assists and does not carry out the research alone (same scenario, When; rests on the candidate mode).
+3. Findings are never given as a stated need for the roadmap; a need reaches the roadmap only once it is stated in Customer need synthesis ("Findings are not a need for the roadmap").
+4. The research is done within the published privacy requirements, and no draft or unpublished requirement is treated as one ("Customer research is done within the published privacy requirements").
+5. Findings supplied for an opportunity assessment are evidence only: they decide nothing about a venture and authorize nothing ("Findings are evidence for an opportunity assessment and decide nothing").
+
+It promises nothing about which privacy safeguards were applied beyond the published requirements, because none is recorded for customer research (entry, open question 2), and nothing about how many customers took part.
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| Research is to start or findings are to be recorded and no research question has been framed | `pt.not-ready.research-question-not-framed` | No findings are recorded | Frame the research question |
+| Findings are looked for and none are recorded for the problem or question | `pt.not-found.discovery-findings-not-found` | Nothing is returned as findings | Have the research done, or use what arrived as feedback |
+| The findings are asked for as a stated need for the roadmap | `pt.declined.findings-are-not-a-stated-need` | Findings stay findings (guarantee 3) | Take the findings to Customer need synthesis |
+| A safeguard for customer research is needed (what participants are told and agree to, recording, keeping of research material) and none is recorded | `pt.undecided.customer-research-privacy-safeguards` | Open; the published privacy requirements still apply (guarantee 4) | Stops and raises the open question (journey-map gap; entry, open question 2) |
+| No published privacy requirement covers the matter | `bss.not-found.no-privacy-requirement-published` (Business Support) | See the Business Support cross-domain contract | Raises the need with the Privacy officer |
+| The findings are to be handed to another subdomain and no context-map row carries them | `pt.undecided.discovery-findings-handover` | The findings remain available through the contributing roles the graph names; Open: the agreed message | Stops and raises the open question (entry, open question 3) |
+| The research would reach people who are not customers of the existing product | `pt.undecided.research-with-non-customers` | Open | Stops and raises the open question (entry, open question 6) |
+| Too few customers take part, or a participant withdraws | `pt.undecided.research-participation-shortfall-or-withdrawal` | Open | Stops and raises the open question (entry, open question 8) |
+
+## Rules enforced
+
+- `bss:catalog/policy/privacy-requirements-published-once-for-every-team`: guarantee 4 (points 2 and 4 of the policy: every team, accepted as given). The policy states no requirement and no law.
+- No Product Team policy or invariant exists for this capability. Guarantee 3 upholds the split the journey map and context map show (needs for the roadmap come from Customer need synthesis as "feedback & needs"); guarantee 5 upholds the domain map's "The Management Team decides whether to authorize a new venture". Neither has a catalog entry.
+
+## Related capabilities
+
+Edges to capabilities of `pt:journey/new-product-proposal` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Customer discovery research | parallel_with | Opportunity assessment (`pt:capability/opportunity-assessment`) | Same stage 2, "Assessment of the opportunity". The assessment takes "evidence of customer needs" from the Customer insight steward, but no source says that evidence must come from discovery research and not from feedback already held, so it is not reported as `requires` |
+| Customer discovery research | parallel_with | Market and competitor analysis (`pt:capability/market-and-competitor-analysis`) | Same stage 2; no source orders the two |
+| Customer discovery research | precedes | Proposed ontology drafting (`pt:capability/proposed-ontology-drafting`) | Stage 2 before stage 3. Mere order |
+
+## Links
+
+- Capability entry: [`../capabilities/customer-discovery-research.md`](../capabilities/customer-discovery-research.md)
+- Specification: [`../specifications/customer-discovery-research.feature`](../specifications/customer-discovery-research.feature)
+- Rules: [`privacy-requirements-published-once-for-every-team`](../../../business-support/knowledge-catalog/policies/privacy-requirements-published-once-for-every-team.md) (Business Support Team)
+- Decisions: none recorded for this capability.
+- Cross-domain contracts it relies on: none that names this subdomain. The published privacy requirements are exposed by [`privacy-data-protection-to-knowledge-acquisition-practitioner-research-privacy-requirements`](../../../business-support/knowledge-catalog/contracts/privacy-data-protection-to-knowledge-acquisition-practitioner-research-privacy-requirements.md) (Business Support Team), whose destination is another Product Team subdomain; its open question 1 asks whether it serves every Product Team subdomain. No cross-domain contract was written from this side: no context-map row starts in Customer feedback & discovery and carries the findings.
+
+## Open questions
+
+1. Privacy safeguards for customer research: no capability covers them, the privacy requirements' row lands in Knowledge acquisition & practitioner research only, and no law is stated because the RAG holds no source (US federal and the states involved, which are not listed; then Canada).
+2. No context-map row carries the findings to Product design & UX, New product & ontology proposals or Knowledge acquisition & practitioner research, and none carries a research request into this subdomain. The outputs above follow the graph's edges and the journey stages only.
+3. No external-party row connects Customers to Customer feedback & discovery, so the route by which participants are approached is not recorded.
+4. Whether the findings may identify a customer or a person. The "no" in the Outputs table is *Proposed*, not decided.
+5. Whether research the team starts itself sits in this subdomain at all (entry, open question 1).
+6. Whether anyone confirms the findings before they are used (entry, open question 7). Guarantee 2 rests on the candidate mode only.
+7. Who may be researched for a new product idea; what happens on a shortfall of participants or a withdrawal; how long research material is kept.

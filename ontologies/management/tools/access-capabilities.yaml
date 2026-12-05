@@ -4,6 +4,17 @@
 id: mgmt:tools/access-capabilities
 status: draft
 access_capabilities:
+- id: mgmt:access/advancement-outcome-intake
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/advancement-outcome-intake/record-outcome
+  - mgmt:permission/advancement-outcome-intake/hand-over-outcome
+  - mgmt:permission/advancement-outcome-intake/read-outcome
+  basis: owned_by
+  roles:
+  - mgmt:role/reward-and-retention-specialist
 - id: mgmt:access/benefit-plans-on-offer-reading
   label: Seeing the benefit plans on offer
   description: Reading the list of benefit plans being administered, for the role that designs the programmes.
@@ -151,6 +162,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/brand-communications-steward
+- id: mgmt:access/corporate-purchasing
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/corporate-purchasing/propose-purchase-order
+  - mgmt:permission/corporate-purchasing/approve-purchase-order
+  - mgmt:permission/corporate-purchasing/decline-purchase-order
+  - mgmt:permission/corporate-purchasing/issue-purchase-order
+  - mgmt:permission/corporate-purchasing/check-purchase-order
+  basis: owned_by
+  roles:
+  - mgmt:role/corporate-buyer
 - id: mgmt:access/corporate-strategy-contribution
   label: Contributing to the corporate themes and goals
   description: Read the themes and goals that are set and put drafts and input before the Management Team, without recording or publishing them.
@@ -622,6 +646,32 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/employment-and-separation-officer
+- id: mgmt:access/product-sale-and-spin-off
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/product-sale-and-spin-off/read-product-sale
+  - mgmt:permission/product-sale-and-spin-off/propose-product-sale-case
+  - mgmt:permission/product-sale-and-spin-off/record-product-sale-decision
+  - mgmt:permission/product-sale-and-spin-off/issue-departure-signal
+  - mgmt:permission/product-sale-and-spin-off/record-product-sale-closing
+  basis: owned_by
+  roles:
+  - mgmt:role/portfolio-steward
+- id: mgmt:access/product-succession-and-retirement
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/product-succession-and-retirement/read-succession-decision
+  - mgmt:permission/product-succession-and-retirement/propose-succession-options
+  - mgmt:permission/product-succession-and-retirement/record-succession-decision
+  - mgmt:permission/product-succession-and-retirement/publish-succession-decision
+  - mgmt:permission/product-succession-and-retirement/issue-departure-signal
+  basis: owned_by
+  roles:
+  - mgmt:role/portfolio-steward
 - id: mgmt:access/product-team-rebuilding-stewardship
   label: Rebuilding a Product Team
   description: Take up the rebuilding of a Product Team that has lost most of its people, record the members chosen, hand them over and record the return of hiring to the team.
@@ -635,6 +685,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/portfolio-steward
+- id: mgmt:access/profit-participation-rule-setting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/profit-participation-rule-setting/read-rules-in-force
+  - mgmt:permission/profit-participation-rule-setting/check-rule-for-move
+  - mgmt:permission/profit-participation-rule-setting/propose-rule
+  - mgmt:permission/profit-participation-rule-setting/record-rule-in-force
+  - mgmt:permission/profit-participation-rule-setting/publish-rules-in-force
+  basis: owned_by
+  roles:
+  - mgmt:role/financial-controller
 - id: mgmt:access/published-obligations-reading
   label: Reading the published obligations
   description: Reading the obligations and required controls that apply to one's own work, as published, in the Management Team's domains.
@@ -749,6 +812,41 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/chief-technology-officer
+- id: mgmt:access/technical-team-placement
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/technical-team-placement/propose-placement-options
+  - mgmt:permission/technical-team-placement/record-placement
+  - mgmt:permission/technical-team-placement/hand-over-placed-person
+  - mgmt:permission/technical-team-placement/read-placement
+  basis: owned_by
+  roles:
+  - mgmt:role/people-and-pay-framework-steward
+- id: mgmt:access/termination-decision
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/termination-decision/record-termination-case
+  - mgmt:permission/termination-decision/request-original-tmlu
+  - mgmt:permission/termination-decision/record-termination-decision
+  - mgmt:permission/termination-decision/read-termination-decision
+  basis: owned_by
+  roles: []
+- id: mgmt:access/termination-execution
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/termination-execution/propose-termination-documents
+  - mgmt:permission/termination-execution/record-employee-told
+  - mgmt:permission/termination-execution/hand-over-final-pay-and-benefits
+  - mgmt:permission/termination-execution/hand-over-to-offboarding
+  basis: owned_by
+  roles:
+  - mgmt:role/employment-and-separation-officer
 - id: mgmt:access/use-of-capital-reading
   label: Read the use of capital
   description: See the use of capital and returns against each funding envelope, to track the capital plan against actuals or to assemble investor reporting.
@@ -805,6 +903,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/portfolio-steward
+- id: mgmt:access/well-being-programmes
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/well-being-programmes/record-programme
+  - mgmt:permission/well-being-programmes/read-programme
+  - mgmt:permission/well-being-programmes/record-support-made-available
+  - mgmt:permission/well-being-programmes/read-take-up-in-aggregate
+  basis: owned_by
+  roles:
+  - mgmt:role/well-being-and-safety-coordinator
 - id: mgmt:access/workforce-plan-contribution
   label: Workforce plan contribution
   description: Contributing to the draft workforce plan (the Management Team's own hiring needs; the separation side) and reading the agreed plan.

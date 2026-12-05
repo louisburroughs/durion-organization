@@ -1,0 +1,176 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "tech:tools/operations/capability-assessment"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/capability-assessment"
+contract: "tech:catalog/contract/capability-assessment"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/capability-assessment/check-assessment-readiness"
+    purpose: "Check whether a person can be assessed: onboarded and passed on, and a technical skills framework approved."
+    kind: query
+    when_to_use: >-
+      Use it before an initial assessment, to see whether the person has passed on from onboarding
+      and an approved framework exists to measure against.
+    when_not_to_use: >-
+      Do not use it to onboard the person or to draft or approve the framework; those are other
+      capabilities. It changes nothing.
+    inputs:
+      - fact: "The onboarded person"
+        from: "tech:subdomain/onboarding-capability-assessment"
+        personal_data: true
+        required: always
+      - fact: "The technical skills framework"
+        from: "tech:subdomain/onboarding-capability-assessment"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Whether the person can be assessed"
+        to: "tech:role/capability-assessor"
+        personal_data: true
+    preconditions: []
+    guarantees: []
+    errors:
+      - "tech.not-ready.person-not-onboarded"
+      - "tech.not-found.technical-skills-framework-not-approved-yet"
+      - "tech.withdrawn.person-left-during-development"
+    permission: "tech:permission/capability-assessment/check-assessment-readiness"
+    callers:
+      roles:
+        - "tech:role/capability-assessor"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Written for the initial assessment; what must hold before a reassessment or a periodic assessment is not recorded (contract open question 4)."
+
+  - id: "tech:operation/capability-assessment/record-prepared-evidence"
+    purpose: "Record exercises prepared and evidence summarised for the Capability assessor's judgement."
+    kind: command
+    when_to_use: >-
+      Use it to put prepared exercises, a summary of the person's work or a Mentor's observations
+      before the Capability assessor. What it records is not an assessment.
+    when_not_to_use: >-
+      Do not use it to state what the person can do or where the person needs to grow; that is
+      the assessor's judgement.
+    inputs:
+      - fact: "Evidence of the person's work"
+        from: "tech:role/capability-assessor"
+        personal_data: true
+        required: always
+        note: "Open: what counts as evidence (contract open question 1)."
+      - fact: "Observations of the person's work"
+        from: "tech:role/mentor"
+        personal_data: true
+        required: conditional
+        note: "When the assessment is a periodic one; when one is due is open."
+      - fact: "The technical skills framework"
+        from: "tech:subdomain/onboarding-capability-assessment"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Prepared evidence, awaiting the assessor's judgement"
+        to: "tech:role/capability-assessor"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [3, 5]
+    errors:
+      - "tech.not-ready.person-not-onboarded"
+      - "tech.not-found.technical-skills-framework-not-approved-yet"
+      - "tech.withdrawn.person-left-during-development"
+    permission: "tech:permission/capability-assessment/record-prepared-evidence"
+    callers:
+      roles:
+        - "tech:role/capability-assessor"
+        - "tech:role/mentor"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What an assessment consists of and what the Technical Team may hold about the person are open (contract open questions 1 and 2)."
+
+  - id: "tech:operation/capability-assessment/record-assessment"
+    purpose: "Record the Capability assessor's assessment of the person against the approved technical skills framework."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Capability assessor role has judged what the person can
+      already do and where the person needs to grow. The recorded assessment passes on to
+      development planning.
+    when_not_to_use: >-
+      Do not use it to record prepared evidence as if it were the judgement, to draft a
+      development plan, or to change anything about employment, placement, role or base pay.
+    inputs:
+      - fact: "Prepared evidence, awaiting the assessor's judgement"
+        from: "tech:subdomain/onboarding-capability-assessment"
+        personal_data: true
+        required: conditional
+        note: "When evidence was prepared beforehand."
+      - fact: "The technical skills framework"
+        from: "tech:subdomain/onboarding-capability-assessment"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The assessment"
+        to: "tech:subdomain/onboarding-capability-assessment"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "tech.not-ready.person-not-onboarded"
+      - "tech.not-found.technical-skills-framework-not-approved-yet"
+      - "tech.not-ready.assessment-not-judged-by-assessor"
+      - "tech.undecided.assessment-disputed-by-person"
+      - "tech.withdrawn.person-left-during-development"
+    permission: "tech:permission/capability-assessment/record-assessment"
+    callers:
+      roles:
+        - "tech:role/capability-assessor"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "A disputed assessment and what may be held about the person are open (contract open questions 2 and 3)."
+
+  - id: "tech:operation/capability-assessment/read-assessment"
+    purpose: "Read a person's recorded assessment."
+    kind: query
+    when_to_use: >-
+      Use it when a development plan is drafted from the assessment, or progress is checked
+      against it.
+    when_not_to_use: >-
+      Do not use it to read prepared evidence as the assessment. It gives nothing about
+      employment, role or pay.
+    inputs:
+      - fact: "The onboarded person"
+        from: "tech:subdomain/onboarding-capability-assessment"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The assessment"
+        to: "tech:role/capability-assessor"
+        personal_data: true
+    preconditions: []
+    guarantees: [2, 3]
+    errors:
+      - "tech.not-ready.assessment-not-judged-by-assessor"
+    permission: "tech:permission/capability-assessment/read-assessment"
+    callers:
+      roles:
+        - "tech:role/capability-assessor"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who else may read an assessment (the person, the Mentor, a receiving team, the Management Team) is not recorded (contract open question 2)."
+
+events: []
+
+open_questions:
+  - "No event is defined: every pass stays inside Talent Development (onboarding to assessment to development planning in one subdomain; the Mentor's observations from Mentoring & skill growth), whose subdomains may share a model."
+  - "Nothing is reported to the Management Team or read by Team Management: no context-map row carries either (contract open question 5)."
+  - "No role exists in a graph for the person assessed, so the person is no caller of any operation; whether the person reads or confirms the assessment is open."
+  - "No review of the personal-data flags by Data Management & Security has been done."
