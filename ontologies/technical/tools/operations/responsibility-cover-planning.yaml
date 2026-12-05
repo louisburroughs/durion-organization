@@ -1,0 +1,195 @@
+# Tool design for the capability "Responsibility cover planning". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/responsibility-cover-planning, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here states a staffing need, opens a vacancy, administers
+# a leave, holds the reason for an absence or grants access to an account.
+
+id: "tech:tools/operations/responsibility-cover-planning"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/responsibility-cover-planning"
+contract: "tech:catalog/contract/responsibility-cover-planning"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/responsibility-cover-planning/list-single-holder-dependencies"
+    purpose: "List the responsibilities, knowledge and tool or sandbox access that only one Technical Team member holds."
+    kind: query
+    when_to_use: >-
+      Use it at a cover review, when responsibilities or membership change, or when a member is or is expected
+      to be on long absence, to see what has no second member able to cover it.
+    when_not_to_use: >-
+      It changes nothing and proposes no cover. It does not show why a member is absent, and it is not a view
+      of any other team's dependencies: each team manages its own.
+    inputs:
+      - fact: "Which responsibilities and knowledge the team has, and which member holds each"
+        from: "tech:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "From the team's own allocation and TMLU records."
+      - fact: "Which tool or sandbox access only one member has"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "No source names where this view comes from (contract open question 2)."
+    outputs:
+      - fact: "The single-holder dependencies found"
+        to: "tech:role/tmlu-steward"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [6]
+    errors:
+      - "tech.not-ready.responsibilities-not-recorded"
+    permission: "tech:permission/responsibility-cover-planning/list-single-holder-dependencies"
+    callers:
+      roles:
+        - "tech:role/tmlu-steward"
+        - "tech:role/work-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "The source of the view of tool and sandbox access is open (contract open question 2)."
+
+  - id: "tech:operation/responsibility-cover-planning/propose-cover-arrangement"
+    purpose: "Propose which member could cover a single-holder dependency, or an absent member's responsibilities."
+    kind: command
+    when_to_use: >-
+      Use it to prepare a cover arrangement for the TMLU steward, for a single-holder dependency or for the
+      responsibilities of a member on long absence.
+    when_not_to_use: >-
+      It records nothing as agreed: the member who would cover must agree and the TMLU steward must approve.
+      Never use it to take in the reason for an absence, and not for an absence no source calls a long one.
+    inputs:
+      - fact: "The single-holder dependencies found"
+        from: "tech:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "That a member is, or is expected to be, on long absence; never the reason"
+        from: "mgmt:subdomain/payroll-benefits"
+        personal_data: true
+        required: conditional
+        note: "When a long absence starts the work. No context-map row carries it; how the notice arrives is open (contract open question 1)."
+    outputs:
+      - fact: "The proposed cover arrangement"
+        to: "tech:role/tmlu-steward"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [2, 3, 5]
+    errors:
+      - "tech.not-ready.responsibilities-not-recorded"
+      - "tech.undecided.long-absence-not-defined"
+      - "tech.undecided.absence-notice-route"
+    permission: "tech:permission/responsibility-cover-planning/propose-cover-arrangement"
+    callers:
+      roles:
+        - "tech:role/tmlu-steward"
+        - "tech:role/work-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/tmlu-steward"
+      moment: before_effect
+      what_is_approved: "The proposed cover arrangement, once the member who would cover has agreed."
+    open: true
+    open_note: "What counts as a long absence and how its notice reaches the team are open (contract open questions 1 and 4)."
+
+  - id: "tech:operation/responsibility-cover-planning/approve-cover-arrangement"
+    purpose: "Approve a proposed cover arrangement that the covering member has agreed to, so that it is recorded."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the TMLU steward role confirms a proposed cover arrangement the covering
+      member has agreed to take on.
+    when_not_to_use: >-
+      Never called by an AI agent, and never without the covering member's agreement. It does not revise a
+      TMLU, grant access to a tool, sandbox or account, or change the team's planned work.
+    inputs:
+      - fact: "The proposed cover arrangement"
+        from: "tech:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "That the member who would cover agrees to take the cover on"
+        from: "tech:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "The member's own agreement; no role in the graph stands for a member."
+    outputs:
+      - fact: "Which member is able to cover which responsibility, knowledge or access"
+        to: "tech:subdomain/responsibilities-tmlus"
+        personal_data: true
+      - fact: "Which member is able to cover which responsibility, knowledge or access"
+        to: "tech:role/work-coordinator"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 2, 3]
+    errors:
+      - "tech.not-ready.cover-not-agreed"
+    permission: "tech:permission/responsibility-cover-planning/approve-cover-arrangement"
+    callers:
+      roles:
+        - "tech:role/tmlu-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/tmlu-steward"
+      moment: before_effect
+      what_is_approved: "That the cover arrangement is recorded as the covering member agreed to it."
+    open: true
+    open_note: "What the approval covers beyond the member's agreement, and whether it is wanted at all, are open (contract open question 3)."
+
+  - id: "tech:operation/responsibility-cover-planning/record-cover-gap"
+    purpose: "Record a dependency no present member can cover and pass it on as a cover gap that needs a new member."
+    kind: command
+    when_to_use: >-
+      Use it when no present member is able to cover a single-holder dependency or an absent member's
+      responsibility, so that Membership & hiring can take the gap into the team's staffing need.
+    when_not_to_use: >-
+      It states no staffing need, checks no budget and opens no vacancy: those follow, in that order.
+      Do not use it while a member who could cover has only not yet been asked.
+    inputs:
+      - fact: "Which responsibility, knowledge or access no present member can cover"
+        from: "tech:subdomain/responsibilities-tmlus"
+        personal_data: false
+        required: always
+        note: "Names the responsibility, knowledge or access, not the holder (proposed)."
+    outputs:
+      - fact: "Which responsibility, knowledge or access no present member can cover"
+        to: "tech:role/membership-coordinator"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 3, 4]
+    errors:
+      - "tech.not-ready.responsibilities-not-recorded"
+      - "tech.not-ready.cover-not-approved"
+    permission: "tech:permission/responsibility-cover-planning/record-cover-gap"
+    callers:
+      roles:
+        - "tech:role/tmlu-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/tmlu-steward"
+      moment: before_effect
+      what_is_approved: "That the dependency is recorded as a cover gap that needs a new member and passed to Membership & hiring."
+    open: true
+    open_note: "What makes a cover gap one that needs a new member, and what happens when the member asked does not agree, are open (contract open questions 5 and 6)."
+
+open_questions:
+  - "No event is written: the hand-over of a cover gap stays inside the Team Management domain, and no cross-domain contract or context-map row carries the notice of a long absence or the break-glass hand-over (contract open question 1)."
+  - "No operation passes critical accounts with a single holder to Workplace technology & support: what is passed is open and no context-map row carries it (contract outputs; open question 1)."
+  - "The mode's rule asks that approving be its own approve- operation; record-cover-gap carries its approval in its own block only, because no source describes a separate proposal of a gap. Whether a propose and approve pair is wanted for the gap is for the method and the steward."
+  - "No operation records the hand-back of responsibilities on return from a long absence, or a revision of a TMLU: not in the contract (open question 7)."
+  - "No operation records that the member asked did not agree, or that the TMLU steward withheld approval: the grounds and the consequence are open (contract open questions 3 and 5)."

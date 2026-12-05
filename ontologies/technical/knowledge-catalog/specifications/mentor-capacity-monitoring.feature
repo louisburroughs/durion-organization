@@ -1,0 +1,43 @@
+# id: tech:catalog/specification/mentor-capacity-monitoring
+# status: draft
+# steward: TBD
+# capability: tech:capability/mentor-capacity-monitoring
+# sources: ontologies/technical/domain-models/domain-map.md (Talent Development),
+#          ontologies/technical/domain-models/journey-map.md (Keeping enough experienced mentors;
+#          Hiring a Technical Team member, stage 1),
+#          ontologies/management/domain-models/domain-map.md (Decisions from review, 5 December 2026)
+# rules: none in a catalog (see the entry, Rules it depends on)
+# Not covered, because undecided: what counts as enough experienced mentors, and who sets it (every
+# scenario assumes a measure has been set and says nothing about its value); mentor load and
+# availability that are missing or out of date; when the comparison is made; whether a person looks
+# at a shortfall before it is raised; what closes or withdraws a raised shortfall; a persistent
+# shortfall; what a shortfall means for a placement by the Management Team.
+# See Open questions in capabilities/mentor-capacity-monitoring.md.
+Feature: Mentor capacity monitoring
+
+  Scenario: A mentor shortfall is raised to where the staffing need is worked out
+    Given what counts as enough experienced mentors has been set for the Technical Team
+    And the Mentors' load and availability are noted
+    And the people the team is developing are known
+    When mentor capacity is compared with the people in development
+    And the comparison shows fewer experienced mentors than enough
+    Then a mentor shortfall is raised to the Membership coordinator
+    And the Talent pathway steward is told of the shortfall
+    And the shortfall names no member
+
+  Scenario: Nothing is raised when the team has enough experienced mentors
+    Given what counts as enough experienced mentors has been set for the Technical Team
+    And the Mentors' load and availability are noted
+    And the people the team is developing are known
+    When mentor capacity is compared with the people in development
+    And the comparison shows enough experienced mentors
+    Then no mentor shortfall is raised
+    And the Talent pathway steward can see that the team has enough experienced mentors
+
+  Scenario: A raised shortfall feeds the staffing need and decides nothing
+    Given a mentor shortfall has been raised to the Membership coordinator
+    When the Technical Team works out its staffing need
+    Then the shortfall is one of the things the staffing need is worked out from
+    And no staffing need is stated by the shortfall alone
+    And no vacancy is opened on the shortfall alone
+    And the team's own budget check and its consensus to open a vacancy still come before any vacancy

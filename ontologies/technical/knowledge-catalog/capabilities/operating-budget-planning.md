@@ -1,0 +1,82 @@
+---
+id: tech:catalog/capability/operating-budget-planning
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/operating-budget-planning]
+sources:
+  - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/management/domain-models/domain-map.md
+  - mgmt:catalog/capability/common-operating-budget-planning
+  - mgmt:catalog/specification/common-operating-budget-planning
+  - mgmt:catalog/contract/common-operating-budget-planning
+---
+
+# Operating budget planning
+
+Preparing and agreeing the Technical Team's operating budget. In hiring it is where the team checks the cost of a planned hire against that budget before a vacancy is opened.
+
+This is a **binding entry**: the capability fills a slot of the common shape *Hiring a team member*, and the slot's files govern. Only what is particular to the Technical Team is written here.
+
+## Where it sits
+
+Subdomain **Team budget & profit-share allocation**, in the Technical Team's **Team Management** domain ("The team's operating budget, and allocating its agreed percentage of total company profits", Technical domain map). The subdomain says where the responsibility sits; it does not act.
+
+The graph relates the capability to Business Support's Pricing, budgeting & expense advisory ("advice on budgets and expenses").
+
+## Roles
+
+All candidates from the graph; none is agreed.
+
+- **Accountable:** Team budget steward (`tech:role/team-budget-steward`).
+- **Contributing:** Work coordinator (`tech:role/work-coordinator`), "Cost view of the team's planned work"; Consensus facilitator (`tech:role/consensus-facilitator`), "Facilitation of the team's agreement on the budget".
+- **Deciding:** the Technical Team's members, by consensus, for the budget and any change to it.
+
+## How it is done
+
+Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI can draft the budget from plans and past spending; the team agrees it by consensus and is accountable for it." The approval the mode speaks of is the team's agreement of its budget. It is not an approval of a hire's budget: the check of a planned hire is the team's own check, and nobody confirms or approves it (decision of 5 December 2026, Management domain map, Decisions from review).
+
+## Fills the slot
+
+`tech:capability/operating-budget-planning` `is_a` `mgmt:capability/common-operating-budget-planning` (graph). The slot's entry, specification and contract are written once, in the Management catalog, and **they govern**; this entry adds no rule and has no specification, contract or tool design of its own:
+
+- Entry: [Operating budget planning (common)](../../../management/knowledge-catalog/capabilities/common-operating-budget-planning.md)
+- Specification: [`common-operating-budget-planning.feature`](../../../management/knowledge-catalog/specifications/common-operating-budget-planning.feature)
+- Contract: [`common-operating-budget-planning`](../../../management/knowledge-catalog/contracts/common-operating-budget-planning.md)
+
+## This team's bindings
+
+- **"The team"** is the Technical Team; "the team's operating budget" is its own.
+- **The team's budget role** (accountable) is the Team budget steward (`tech:role/team-budget-steward`). The steward keeps the budget; the steward does not confirm or approve the budget for a hire.
+- **The team's membership role** (contributing: the cost of a planned hire) is the Membership coordinator (`tech:role/membership-coordinator`), named in stage 2 of `tech:journey/member-hiring`. The graph has no contributing-role edge from it to this capability.
+- **Contributing roles the slot does not name:** the Work coordinator and the Consensus facilitator (graph role edges, above).
+- **From Business Support, on the team's request:** the budget advice of `bss:capability/budget-planning-advice`, which the shape lists at stage 2; in the journey the role is the Pricing and budget advisor (`bss:role/pricing-and-budget-advisor`).
+- **Capabilities it meets in `tech:journey/member-hiring`** (graph, `uses` edges):
+  - stage 1 (`need`), before it: Staffing needs planning (`tech:capability/staffing-needs-planning`), which fills Need identification (common), with the team's own additions Mentor capacity monitoring and Responsibility cover planning;
+  - stage 2 (`budget`), with it: `bss:capability/budget-planning-advice`;
+  - stage 3 (`open`), after it: [Consensus decision-making](consensus-decision-making.md) and Vacancy definition (`tech:capability/vacancy-definition`), which fills Vacancy definition (common). The slot's rule that the vacancy can be opened only on a result of "fits" binds these fillers as it is written there.
+
+## Recorded differences
+
+None. The three differences in the `props.deviations` of `tech:journey/member-hiring` are capabilities the team adds to the `need` and `selection` stages; none touches this capability or the `budget` stage.
+
+## Used by
+
+- `tech:journey/member-hiring`, "Hiring a Technical Team member", stage 2, Check of the hire against the team budget.
+- `tech:journey/operating-budget-cycle` (stages 1 and 3), `tech:journey/staffing-plan-review` (stage 2) and `tech:journey/research-agenda-cycle` (stage 5); none taken through phase 5 yet.
+
+## Personal data
+
+None, as in the slot: what is costed is a planned position, never a person.
+
+## Open questions
+
+1. The slot's open questions hold for this team as written there (how a planned hire is costed, the budget period, what the team does after a result of "does not fit", what "the existing budget" covers, how the binding result is held to).
+2. **How the Technical Team's funding becomes a budget is not recorded** (the slot's difference 7). The domain map speaks of "its agreed percentage of total company profits" for the profit share; what the operating budget is drawn from, and who agrees its size with the team, is not stated.
+3. **No context-map row carries Business Support's budget advice to this subdomain.** The graph relation and stage 2 of the journey show it; the Technical Team's context map has no row between Team budget & profit-share allocation and Pricing, budgeting & expense advisory, and Business Support's policy that financial advice is advisory is worded for Product Teams.
+4. **Graph wording still to be brought into line** (the graph is not edited here): Hiring within corporate procedures is related to this subdomain as "confirmation of budget for the hire", which the decision of 5 December 2026 removed (see that capability's entry, open question 4).
+5. **The mode binds nothing in the slot.** The slot has no mode. Whether drafting the check of a planned hire by AI needs a team-level tool design is not decided, and none is written; whatever is designed may not put an approval on the check.
+6. **Role question, parked:** who holds the Team budget steward role is for the Management domain map's open questions.

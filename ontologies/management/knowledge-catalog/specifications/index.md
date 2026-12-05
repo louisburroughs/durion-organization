@@ -14,6 +14,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Operating budget planning (common)](common-operating-budget-planning.feature) | 8 scenarios. | draft |
 | [Vacancy definition (common)](common-vacancy-definition.feature) | 6 scenarios. | draft |
 | [Conditions of employment publication](conditions-of-employment-publication.feature) | 3 scenarios. | draft |
+| [Decision conflict handling](decision-conflict-handling.feature) | 5 scenarios. | draft |
 | [Device provisioning and lifecycle](device-provisioning-and-lifecycle.feature) | 3 scenarios. | draft |
 | [Employee record keeping](employee-record-keeping.feature) | 3 scenarios. | draft |
 | [Employment agreements](employment-agreements.feature) | 6 scenarios. | draft |
@@ -26,5 +27,6 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Payroll processing](payroll-processing.feature) | 3 scenarios. | draft |
 | [Payroll tax withholding](payroll-tax-withholding.feature) | 3 scenarios. | draft |
 | [Pre-employment background check](pre-employment-background-check.feature) | 3 scenarios. | draft |
+| [Responsibility coverage review](responsibility-coverage-review.feature) | 4 scenarios. | draft |
 | [Role and pay frameworks](role-and-pay-frameworks.feature) | 5 scenarios. | draft |
 | [Team hiring within procedures](team-hiring-within-procedures.feature) | 5 scenarios. | draft |

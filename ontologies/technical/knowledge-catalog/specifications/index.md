@@ -6,5 +6,8 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 
 | Entry | Description | Status |
 | --- | --- | --- |
+| [Conduct and conflict-of-interest application](conduct-and-conflict-of-interest-application.feature) | 5 scenarios. | draft |
 | [Hiring within corporate procedures](hiring-within-corporate-procedures.feature) | 5 scenarios. | draft |
+| [Mentor capacity monitoring](mentor-capacity-monitoring.feature) | 3 scenarios. | draft |
 | [New-hire onboarding](new-hire-onboarding.feature) | 5 scenarios. | draft |
+| [Responsibility cover planning](responsibility-cover-planning.feature) | 4 scenarios. | draft |

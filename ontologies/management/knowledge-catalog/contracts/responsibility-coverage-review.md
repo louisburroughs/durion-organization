@@ -1,0 +1,99 @@
+---
+id: mgmt:catalog/contract/responsibility-coverage-review
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/responsibility-coverage-review
+graph_nodes: [mgmt:capability/responsibility-coverage-review]
+sources:
+  - mgmt:catalog/capability/responsibility-coverage-review
+  - mgmt:catalog/specification/responsibility-coverage-review
+  - mgmt:catalog/contract/common-need-identification
+  - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/journey-map.md
+---
+
+# Responsibility coverage review: capability contract
+
+Promises the Management Team that a confirmed coverage finding says which of its subdomains has no member responsible for it, and promises that the review decides nothing: it reallocates no responsibility, states no membership need and opens no vacancy. It is the Management Team's own addition to stage 1 of `mgmt:journey/mgmt-member-hiring` (a deliberate difference, Management domain map, Decisions from review, 5 December 2026). The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The allocation of responsibilities | Which member is responsible for which of the team's subdomains | Responsibilities & TMLUs (Responsibility allocation); Management Team responsibilities steward | yes (ties a responsibility to a member); held in Responsibilities & TMLUs | always |
+| The Management Team's subdomains | The subdomains the team is responsible for, as the Management domain map lists them | Responsibilities & TMLUs, which reads the list from the Management domain map. Open: no source says where a change of the domain map is made known to the team | no | always |
+| Evidence of member overcommitment | What the work plan shows of a member's planned work against their commitments | Project management; Management Team work coordinator | yes; held in Project management | when overcommitment is reviewed. Open: no measure is defined (Open questions, 2) |
+| Members' commitments | What each member has committed to | Open: a TMLU for Management Team members is not ratified | yes | Open |
+| The confirmation of a finding | That a drafted coverage finding is confirmed | Open: the graph says "members confirm the findings"; the candidate owner is the Management Team responsibilities steward | yes, where the finding is about a member | always, before a finding stands (rests on the candidate mode) |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| A confirmed coverage finding: an uncovered subdomain | That a subdomain has no member responsible for it | Responsibilities & TMLUs (Responsibility allocation) | no |
+| A confirmed coverage finding: an overcommitted member | That a member is overcommitted. Open: by what measure | Responsibilities & TMLUs (Responsibility allocation) | yes; held in Responsibilities & TMLUs |
+| A gap that may need a new member | Which responsibility is not covered; it names no person | Membership & hiring (Membership needs assessment); Management Team membership steward | no |
+| No finding | That the review found every subdomain covered | Responsibilities & TMLUs | no |
+
+## Preconditions
+
+1. An allocation of responsibilities among the Management Team's members exists to be checked (specification, Background; made true by `mgmt:capability/responsibility-allocation`).
+2. The subdomains checked are those the Management domain map lists for the Management Team (entry, "Starts when": a change in the domain map starts a review).
+
+## Guarantees
+
+1. Every subdomain that has no member responsible for it is named in a coverage finding, and that finding names no person ("A subdomain with no responsible member is found").
+2. A coverage finding stands, and is passed on, only when it is confirmed ("A finding stands only when it is confirmed"). Rests on the candidate mode.
+3. A confirmed gap that may need a new member is passed to Membership & hiring. The review states no membership need and opens no vacancy: the need is stated in Membership needs assessment and is not a consensus decision of its own, and the only consensus before selection is the one to open the vacancy, after the budget check ("A confirmed gap goes to Membership & hiring and decides nothing"; Management domain map, Decisions from review, 5 December 2026).
+4. The review reallocates no responsibility: a finding goes to Responsibility allocation, where the team reallocates by consensus ("The review changes no allocation").
+
+## Error behaviour
+
+New codes are proposed in the run's notes for `contracts/errors.md`.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| No allocation of responsibilities exists to check | `mgmt.not-ready.allocation-of-responsibilities-missing` | No coverage finding is drafted | Have the responsibilities allocated (Responsibility allocation), then start again |
+| A finding is to be passed on and has not been confirmed | `mgmt.not-ready.coverage-finding-not-confirmed` | The finding is not passed on (guarantee 2) | Take the finding to confirmation |
+| A drafted finding is declined at confirmation | `mgmt.declined.coverage-finding-not-accepted` | The finding does not stand | Correct the allocation record or the draft and propose again. Open: a member who disagrees with a finding about them |
+| Findings are asked for and no review has been made | `mgmt.not-found.coverage-review-not-made` | Nothing is returned as a finding | Have the coverage reviewed |
+| A finding of overcommitment is asked for and no measure of overcommitment is defined | `mgmt.undecided.overcommitment-measure` | Open | Stop and raise the open question (entry, open question 2) |
+| Members' commitments are to be read from their TMLUs | `mgmt.undecided.management-tmlu-not-ratified` (existing; its meaning is worded for onboarding and would need widening) | No TMLU is read | Stop and raise the open question (Management domain map, open question 2) |
+
+## Rules enforced
+
+- No policy or invariant about coverage review exists. Guarantees 1, 2 and 4 rest on the graph's description, mode reason and relations and on the journey map, which are candidates.
+- Management domain map, Decisions from review, 5 December 2026 (no catalog policy states them yet): guarantee 3.
+- `pt:catalog/invariant/consensus-not-voting`: nothing is enforced here; the reallocation that may follow is decided by consensus outside this capability.
+
+## Related capabilities
+
+Edges to capabilities of `mgmt:journey/mgmt-member-hiring` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Responsibility coverage review | precedes | Membership needs assessment (`mgmt:capability/membership-needs-assessment`) | Guarantee 3: a confirmed gap is passed to Membership & hiring, where the need is worked out (graph relation "destination of gaps that need a new member"; the coverage cycle has the review at stage 1 and the referral at stage 5). Mere order, not `requires`: no source says the need can be worked out only from this review, and both sit in stage 1 of the hiring journey |
+
+Responsibility allocation (precondition 1) is not a capability of this journey, so no edge is reported for it.
+
+## Links
+
+- Capability entry: [`../capabilities/responsibility-coverage-review.md`](../capabilities/responsibility-coverage-review.md)
+- Specification: [`../specifications/responsibility-coverage-review.feature`](../specifications/responsibility-coverage-review.feature)
+- Rules: none of its own; [`consensus-not-voting`](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md) for what follows.
+- Decisions: Management domain map, Decisions from review, 5 December 2026: "Nine differences from the hiring shape were left ..."; "In hiring a team member, is the need for a new member agreed by consensus before the budget check?"
+- Slot contract it feeds: [`common-need-identification`](common-need-identification.md) (input "The team's views of its work, responsibilities and members' commitments").
+- Cross-domain contracts it relies on: none. Everything it takes in and hands on stays inside the Team Management domain, where subdomains may share a model.
+
+## Open questions
+
+1. Who confirms a finding: the responsibilities steward, the member concerned or the team (entry, open question 3).
+2. What overcommitted means; no measure is defined, so the overcommitment output is open (entry, open question 2).
+3. Where members' commitments come from while a TMLU for Management Team members is not ratified (entry, open question 4).
+4. Whether coverage is checked per subdomain, per role or per responsibility, and whether a missing deputy is a finding (entry, open questions 5 and 6).
+5. Which confirmed gaps go to Membership & hiring: every one, or only one that reallocation has not closed (entry, open question 7).
+6. How often the review is made (entry, open question 1).

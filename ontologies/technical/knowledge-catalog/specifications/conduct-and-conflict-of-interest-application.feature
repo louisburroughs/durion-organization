@@ -1,0 +1,51 @@
+# id: tech:catalog/specification/conduct-and-conflict-of-interest-application
+# status: draft
+# steward: TBD
+# capability: tech:capability/conduct-and-conflict-of-interest-application
+# rules: pt:catalog/invariant/consensus-not-voting (worded for a Product Team; extended to this team by its domain map)
+# sources: ontologies/technical/knowledge-graph/graph.yaml (the capability's description, mode and mode reason;
+#          tech:journey/conflict-of-interest-declaration; tech:journey/team-consensus-decision, stage 2;
+#          tech:journey/member-hiring, stage 6 and props.deviations);
+#          ontologies/technical/domain-models/context-map.md (Management Team table, "Code of conduct and conflict-of-interest rule");
+#          ontologies/management/domain-models/domain-map.md (Decisions from review: "Who sets the code of conduct and the
+#          conflict-of-interest rule for consensus decisions?"; "Who owns employee relations ...?")
+# Not specified because undecided: what counts as an interest and when the rule requires a member to stand aside (the
+#          rule's content is not recorded); an interest identified by someone other than the member; a candidate's side
+#          of a tie to a member; too few members remaining; a decision taken before an interest came to light; how a
+#          conduct complaint reaches Employment & separation (no context-map row). See Open questions in the entry.
+Feature: Conduct and conflict-of-interest application
+  Applying the code of conduct and the conflict-of-interest rule in the Technical Team's own consensus decisions,
+  including a member declaring an interest and standing aside.
+
+  Scenario: The team applies the code and the rule that Governance sets
+    Given a matter is before the Technical Team for a consensus decision
+    When the team applies the code of conduct and the conflict-of-interest rule to the decision
+    Then the code and the rule applied are the ones Governance sets
+    And the team sets no code and no rule of its own
+
+  Scenario: A member declares an interest in a matter the team is deciding
+    Given a matter is before the Technical Team for a consensus decision
+    And a member has an interest in the matter
+    When the member declares the interest to the team
+    Then the team knows of the interest before it deliberates
+    And the declaration is the member's own act
+
+  Scenario: A member stands aside where the rule requires it
+    Given a member has declared an interest in a matter the team is deciding
+    And the conflict-of-interest rule requires the member to stand aside
+    When the member stands aside
+    Then the decision is completed without that member
+    And the decision is still reached by consensus, never by a vote
+
+  Scenario: An interest in a candidate is declared when the team selects a new member
+    Given the Technical Team is selecting a new member from the candidates for its vacancy
+    And a member has an interest in one of the candidates
+    When the member declares the interest to the team
+    Then the team knows of the interest before it selects
+    And the selection remains the team's own decision by consensus
+
+  Scenario: No AI agent declares an interest or stands aside for a member
+    Given a matter is before the Technical Team for a consensus decision
+    When an AI agent is asked to declare an interest or to stand aside on a member's behalf
+    Then nothing is declared and nobody has stood aside
+    And declaring and standing aside remain the member's own acts

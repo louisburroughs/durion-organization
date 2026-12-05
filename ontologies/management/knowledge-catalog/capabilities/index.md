@@ -14,17 +14,24 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Operating budget planning (common)](common-operating-budget-planning.md) | The team plans and keeps its operating budget and checks a planned cost against it. | draft |
 | [Vacancy definition (common)](common-vacancy-definition.md) | The team describes the vacancy it opens: the role and what it needs, within the corporate hiring procedures. | draft |
 | [Conditions of employment publication](conditions-of-employment-publication.md) | **Proposal.** This capability is proposed by the Human Resources domain agent to close a gap; it is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
+| [Consensus decision-making](consensus-decision-making.md) | Making the Management Team's own collective decisions by consensus among its members, apart from the decisions listed in Governance as belonging to the CEO or the CTO. | draft |
+| [Decision conflict handling](decision-conflict-handling.md) | Recognizing when a Management Team member has a personal stake in one of the team's own decisions and handling that member's part in the decision under the conflict-of-interest rule set in Governance. | draft |
 | [Device provisioning and lifecycle](device-provisioning-and-lifecycle.md) | Issuing, maintaining, replacing and recovering the workplace devices of a remote workforce. | draft |
 | [Employee record keeping](employee-record-keeping.md) | **Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
 | [Employment agreements](employment-agreements.md) | Prepares, issues and maintains the employment agreements between the corporation and its employees. | draft |
 | [Employment eligibility verification](employment-eligibility-verification.md) | **Proposal.** This capability is proposed by the Human Resources domain agent to close a gap; it is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
 | [Hiring procedures](hiring-procedures.md) | Defines and publishes the hiring procedures every team follows when it selects and hires its own members. | draft |
 | [Joiner and leaver setup](joiner-and-leaver-setup.md) | Equipping new people with devices and software when they join, and recovering devices and closing accounts when they leave. | draft |
+| [Member selection](member-selection.md) | Selecting who joins the Management Team as one of its own members. | draft |
+| [Membership needs assessment](membership-needs-assessment.md) | Working out which roles and skills the Management Team lacks before it opens a search for a new member. | draft |
 | [New-hire intake](new-hire-intake.md) | Takes on the people a team has selected and hands them over as employees. | draft |
 | [New member onboarding](new-member-onboarding.md) | Bringing a newly hired Management Team member into the team's own work, decisions and ways of working until they can carry their responsibilities. | draft |
 | [Offer of employment](offer-of-employment.md) | **Proposal.** This capability is proposed by the Human Resources domain agent to carry a recorded decision; it is a candidate in the graph (`basis: proposal`) and is not agreed. | draft |
+| [Operating budget planning](operating-budget-planning.md) | Setting the Management Team's own operating budget. | draft |
 | [Payroll processing](payroll-processing.md) | Calculates and pays employees' pay each cycle and passes the payroll costs to the books. | draft |
 | [Payroll tax withholding](payroll-tax-withholding.md) | **Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
 | [Pre-employment background check](pre-employment-background-check.md) | **Proposal.** This capability is proposed by the Human Resources domain agent to close a gap; it is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
+| [Responsibility coverage review](responsibility-coverage-review.md) | Checking periodically that every Management Team subdomain has a member responsible for it and that no member is overcommitted. | draft |
 | [Role and pay frameworks](role-and-pay-frameworks.md) | Determines the roles and their base pay rates, based on the South Carolina market in the US and the corporate headquarters' market in each other country or region, and publishes them on the company intranet for teams to hire within. | draft |
 | [Team hiring within procedures](team-hiring-within-procedures.md) | Hiring the Management Team's selected members within corporate personnel and budget procedures. | draft |
+| [Vacancy definition](vacancy-definition.md) | Describing the role the Management Team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. | draft |

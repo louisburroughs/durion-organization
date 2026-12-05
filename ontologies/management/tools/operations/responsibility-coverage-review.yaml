@@ -1,0 +1,176 @@
+# Tool design for the capability "Responsibility coverage review" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/responsibility-coverage-review, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here reallocates a responsibility, states a
+# membership need, checks a budget or opens a vacancy. A finding is an input to
+# the team's own work in Responsibility allocation and Membership needs
+# assessment; it decides nothing.
+
+id: "mgmt:tools/operations/responsibility-coverage-review"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/responsibility-coverage-review"
+contract: "mgmt:catalog/contract/responsibility-coverage-review"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/responsibility-coverage-review/propose-coverage-findings"
+    purpose: "Draft the findings of a coverage review: which Management Team subdomains have no member responsible for them."
+    kind: command
+    when_to_use: >-
+      Use it when a review falls due, when the Management Team's domain map or membership changes,
+      or when the team is identifying a membership need.
+      The drafted findings do not stand and are not passed on until they are confirmed.
+    when_not_to_use: >-
+      Do not use it to reallocate a responsibility or to state that the team needs a new member;
+      those sit in Responsibility allocation and Membership needs assessment.
+      It gives no finding of overcommitment while no measure of it is defined.
+    inputs:
+      - fact: "Which member is responsible for which of the team's subdomains"
+        from: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "From Responsibility allocation."
+      - fact: "The subdomains the team is responsible for, as the Management domain map lists them"
+        from: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: false
+        required: always
+        note: "Open: no source says where a change of the domain map is made known to the team."
+      - fact: "What the work plan shows of a member's planned work against their commitments"
+        from: "mgmt:subdomain/project-management"
+        personal_data: true
+        required: open
+        note: "Only for overcommitment, whose measure is not defined (contract open question 2)."
+      - fact: "What each member has committed to"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "A TMLU for Management Team members is not ratified (contract open question 3)."
+    outputs:
+      - fact: "The drafted coverage findings, awaiting confirmation"
+        to: "mgmt:role/management-responsibilities-steward"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "mgmt.not-ready.allocation-of-responsibilities-missing"
+      - "mgmt.undecided.overcommitment-measure"
+      - "mgmt.undecided.management-tmlu-not-ratified"
+    permission: "mgmt:permission/responsibility-coverage-review/propose-coverage-findings"
+    callers:
+      roles:
+        - "mgmt:role/management-responsibilities-steward"
+        - "mgmt:role/management-work-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/management-responsibilities-steward"
+      moment: before_effect
+      what_is_approved: "The coverage findings, before they stand and are passed on."
+    open: true
+    open_note: "Contract open question 1: who confirms a finding is not recorded; the approver named is the capability's candidate owner. Open questions 2 and 3: overcommitment and members' commitments."
+
+  - id: "mgmt:operation/responsibility-coverage-review/approve-coverage-findings"
+    purpose: "Confirm drafted coverage findings so that they stand and are passed on to Responsibility allocation and to Membership & hiring."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the confirming role has read the drafted findings and agrees
+      that they show the team's coverage as it is.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      It confirms a finding only: it reallocates nothing, states no membership need and opens no vacancy.
+    inputs:
+      - fact: "The drafted coverage findings"
+        from: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "That a drafted coverage finding is confirmed"
+        from: "mgmt:role/management-responsibilities-steward"
+        personal_data: true
+        required: always
+        note: "Open: whether the steward's, the member's concerned or the team's (contract open question 1)."
+    outputs:
+      - fact: "That a subdomain has no member responsible for it"
+        to: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: false
+      - fact: "Which responsibility is not covered; it names no person"
+        to: "mgmt:subdomain/membership-hiring"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3, 4]
+    errors:
+      - "mgmt.declined.coverage-finding-not-accepted"
+    permission: "mgmt:permission/responsibility-coverage-review/approve-coverage-findings"
+    callers:
+      roles:
+        - "mgmt:role/management-responsibilities-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/management-responsibilities-steward"
+      moment: before_effect
+      what_is_approved: "The coverage findings, before they stand and are passed on."
+    open: true
+    open_note: "Contract open question 1: who confirms. Open question 5: whether every confirmed gap goes to Membership & hiring, or only one that reallocation has not closed."
+
+  - id: "mgmt:operation/responsibility-coverage-review/read-coverage-findings"
+    purpose: "Read the confirmed findings of the latest coverage review."
+    kind: query
+    when_to_use: >-
+      Use it when responsibilities are to be reallocated, or when the team works out whether it
+      needs a new member, to see which subdomains are uncovered.
+    when_not_to_use: >-
+      It changes nothing. A drafted finding that is not confirmed is not returned as a finding.
+      It does not say that the team needs a new member; that is worked out in Membership needs assessment.
+    inputs:
+      - fact: "The review asked about"
+        from: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "That a subdomain has no member responsible for it"
+        to: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: false
+      - fact: "Which responsibility is not covered; it names no person"
+        to: "mgmt:subdomain/membership-hiring"
+        personal_data: false
+      - fact: "That the review found every subdomain covered"
+        to: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.not-found.coverage-review-not-made"
+      - "mgmt.not-ready.coverage-finding-not-confirmed"
+    permission: "mgmt:permission/responsibility-coverage-review/read-coverage-findings"
+    callers:
+      roles:
+        - "mgmt:role/management-responsibilities-steward"
+        - "mgmt:role/management-membership-steward"
+        - "mgmt:role/management-work-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: everything the capability takes in and hands on stays inside the Team Management domain, where subdomains may share a model, and no cross-domain contract applies."
+  - "A finding that a member is overcommitted is not an output of any operation: no measure of overcommitment is defined (contract open question 2). When one is, that output is personal data and the read operation would need to be reviewed for who may see it."
+  - "The graph's mode reason says members confirm the findings; the graph has no role id for the team's members as such, so the approver named is the capability's candidate owner (contract open question 1)."
+  - "No operation schedules a review: no period is recorded (contract open question 6)."
+  - "mgmt.undecided.management-tmlu-not-ratified is reused; its meaning in errors.md is worded for onboarding and would need widening."

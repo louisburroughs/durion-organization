@@ -1,0 +1,92 @@
+---
+id: tech:catalog/contract/mentor-capacity-monitoring
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: tech:capability/mentor-capacity-monitoring
+graph_nodes: [tech:capability/mentor-capacity-monitoring]
+sources:
+  - tech:catalog/capability/mentor-capacity-monitoring
+  - tech:catalog/specification/mentor-capacity-monitoring
+  - mgmt:catalog/capability/common-need-identification
+  - mgmt:catalog/contract/common-need-identification
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/management/domain-models/domain-map.md
+---
+
+# Mentor capacity monitoring: capability contract
+
+Promises the Technical Team that it can tell whether it has enough experienced mentors for the people it is developing, that a shortfall found is raised to where the staffing need is worked out, and that a shortfall by itself states no need, opens no vacancy and decides no hire.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| Mentor load and availability | Which members mentor, how much mentoring each carries and whether each is available for more ("notice of mentor load and availability", graph) | Mentor (`tech:role/mentor`); held in Mentoring & skill growth | yes | always |
+| The people in development | Who the team is developing, and whether each has a mentor. Open: who counts as a person in development (entry, open question 1) | Mentoring & skill growth (Mentor matching), from the development plans that Onboarding & capability assessment sets (context map, "development plans"); held in Talent Development | yes | always |
+| What counts as enough experienced mentors | The measure the comparison is made against. Open: no source sets it or says who does (entry, open question 1) | Open | no | always |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The result of the comparison | Whether the team has enough experienced mentors for the people it is developing (enough / shortfall) | Talent pathway steward (`tech:role/talent-pathway-steward`); Mentoring & skill growth | no |
+| A mentor shortfall | That mentor capacity falls short of enough, and by how much against the measure; it names no member | Membership & hiring (Team Management), to the Membership coordinator (`tech:role/membership-coordinator`), for Staffing needs planning. Open: no context-map row carries it (open question 1) | no |
+
+## Preconditions
+
+1. The Mentors' load and availability are noted (graph: the Mentor role contributes "notice of mentor load and availability"; specification, first and second scenarios).
+2. The people the team is developing are known, and whether each has a mentor (Mentor matching, `tech:capability/mentor-matching`, in the same subdomain; context map, "development plans"; specification, first and second scenarios).
+3. What counts as enough experienced mentors has been set. Open: no capability, rule or decision sets it (entry, open question 1); until one does, the capability stops on `tech.undecided.mentor-sufficiency-not-defined`.
+
+## Guarantees
+
+1. The comparison says whether the team has enough experienced mentors for the people it is developing, against the set measure and nothing else ("A mentor shortfall is raised to where the staffing need is worked out"; "Nothing is raised when the team has enough experienced mentors").
+2. A shortfall the comparison shows is raised to the Membership coordinator, in Membership & hiring, and the Talent pathway steward is told ("A mentor shortfall is raised to where the staffing need is worked out").
+3. Where the comparison shows enough, no shortfall is raised ("Nothing is raised when the team has enough experienced mentors").
+4. A raised shortfall is one of the things the staffing need is worked out from and nothing more: it states no staffing need, opens no vacancy and decides no hire, and it leaves the team's own budget check and its consensus to open a vacancy in place ("A raised shortfall feeds the staffing need and decides nothing"; Management domain map, Decisions from review, 5 December 2026).
+5. A shortfall and the result of the comparison name no member ("A mentor shortfall is raised to where the staffing need is worked out"; entry, Personal data).
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| No measure of enough experienced mentors has been set | `tech.undecided.mentor-sufficiency-not-defined` | No result is given and no shortfall is raised | Stops and raises the open question (entry, open question 1) |
+| Mentor load and availability, or the people in development, are not noted | `tech.not-ready.mentor-capacity-facts-not-noted` | No result is given and no shortfall is raised. Open: when a noted fact counts as out of date | Has the Mentors note their load and availability, or has the people in development recorded, and compares again |
+| A shortfall is to be raised and the comparison shows enough experienced mentors | `tech.declined.no-mentor-shortfall-found` | Nothing is raised (guarantee 3) | Nothing; a need for a member on other grounds is stated in Staffing needs planning |
+
+## Rules enforced
+
+No policy or invariant in any catalog governs this capability (entry, Rules it depends on). The contract adds none.
+
+- The decisions of 5 December 2026 (Management domain map, Decisions from review; carried in `mgmt:catalog/contract/common-need-identification`): guarantee 4.
+- "The team keeps its own TMLU records" (Technical domain map, Responsibilities & TMLUs) and the common need's wording that a stated need never names a person (`mgmt:catalog/capability/common-need-identification`, Personal data): guarantee 5 and the Personal data column.
+
+## Related capabilities
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Mentor capacity monitoring | triggers | Staffing needs planning (`tech:capability/staffing-needs-planning`) | A raised mentor shortfall is one of the triggers of the staffing need ("a skill gap, a mentor shortfall or a cover gap", `tech:journey/member-hiring`, trigger; `tech:journey/mentor-capacity`, stages 1 and 2; graph relation to Membership & hiring, "action on mentor shortfalls"). Not `requires`: a staffing need can be stated with no shortfall |
+
+No edge to Responsibility cover planning is reported: the two are used in the same stage, and no source shows one depending on or starting the other.
+
+## Links
+
+- Capability entry: [`../capabilities/mentor-capacity-monitoring.md`](../capabilities/mentor-capacity-monitoring.md)
+- Specification: [`../specifications/mentor-capacity-monitoring.feature`](../specifications/mentor-capacity-monitoring.feature)
+- Rules: none in a catalog
+- Decisions: Management domain map, Decisions from review, 5 December 2026 (order of need, budget check and consensus; the Technical Team's additions to the need stage are deliberate differences); Technical domain map, Decisions from review, 5 December 2026
+- Cross-domain contracts it relies on: none. The slot's contract, [`common-need-identification`](../../../management/knowledge-catalog/contracts/common-need-identification.md), governs the staffing need the shortfall feeds.
+
+## Open questions
+
+1. No context-map row carries a raised shortfall from Mentoring & skill growth to Membership & hiring, so no cross-domain contract was written and the output is named as a fact only (entry, open question 4).
+2. Precondition 3 cannot be met today: no measure of enough experienced mentors exists, nor a definition of an experienced mentor or of a person in development (entry, open question 1). Every guarantee holds only once it does.
+3. Whether the Talent pathway steward confirms a shortfall before it is raised (entry, open question 5). The contract follows the graph's candidate mode: raised without a confirmation.
+4. What withdraws or closes a raised shortfall (entry, open question 6); no error or output covers it.
+5. When the comparison is made, and when a noted fact is out of date (entry, open question 3).
+6. The other journeys that use the capability (a placement, reporting, a persistent shortfall reported to the Management Team) are not covered by this contract.
