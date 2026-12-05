@@ -20,6 +20,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Operating budget planning](operating-budget-planning.feature) | 7 scenarios. | draft |
 | [Opportunity assessment](opportunity-assessment.feature) | 4 scenarios. | draft |
 | [Product business model outline](product-business-model-outline.feature) | 4 scenarios. | draft |
+| [Product handover](product-handover.feature) | 4 scenarios. | draft |
 | [Proposed ontology drafting](proposed-ontology-drafting.feature) | 4 scenarios. | draft |
 | [Responsibility allocation](responsibility-allocation.feature) | 4 scenarios. | draft |
 | [Strategic domain modeling](strategic-domain-modeling.feature) | 5 scenarios. | draft |

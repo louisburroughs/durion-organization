@@ -20,6 +20,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Vacancy definition (common)](common-vacancy-definition.feature) | 6 scenarios. | draft |
 | [Conditions of employment publication](conditions-of-employment-publication.feature) | 3 scenarios. | draft |
 | [Corporate purchasing](corporate-purchasing.feature) | 5 scenarios. | draft |
+| [Corporate restructuring and transactions](corporate-restructuring-and-transactions.feature) | 5 scenarios. | draft |
 | [Decision conflict handling](decision-conflict-handling.feature) | 5 scenarios. | draft |
 | [Device provisioning and lifecycle](device-provisioning-and-lifecycle.feature) | 3 scenarios. | draft |
 | [Employee record keeping](employee-record-keeping.feature) | 3 scenarios. | draft |
@@ -37,6 +38,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [New venture authorization](new-venture-authorization.feature) | 5 scenarios. | draft |
 | [Obligations register publication](obligations-register-publication.feature) | 5 scenarios. | draft |
 | [Offer of employment](offer-of-employment.feature) | 7 scenarios. | draft |
+| [Outplacement support](outplacement-support.feature) | 4 scenarios. | draft |
 | [Pay and reward decisions](pay-and-reward-decisions.feature) | 5 scenarios. | draft |
 | [Payroll processing](payroll-processing.feature) | 3 scenarios. | draft |
 | [Payroll tax withholding](payroll-tax-withholding.feature) | 3 scenarios. | draft |
