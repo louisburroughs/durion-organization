@@ -1,0 +1,119 @@
+---
+id: mgmt:catalog/capability/common-operating-budget-planning
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/common-operating-budget-planning]
+sources:
+  - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/_schemas/README.md
+  - pt:catalog/capability/operating-budget-planning
+  - pt:catalog/specification/operating-budget-planning
+  - pt:catalog/contract/operating-budget-planning
+  - bss:catalog/capability/operating-budget-management
+  - bss:catalog/specification/operating-budget-management
+  - bss:catalog/contract/operating-budget-management
+  - mgmt:rag/organizational-operating-model
+---
+
+# Operating budget planning (common)
+
+The team plans and keeps its operating budget and checks a planned cost against it. In the common shape "Hiring a team member" it is the capability through which the cost of a planned hire is set against the team's operating budget before a vacancy is opened.
+
+This is a **slot**: an abstract capability of the common journey shape (`props.abstract: true`, `props.status: candidate`), which each team fills with its own capability through `is_a`. This entry, its specification and its contract are written once, for "the team" (any of the four); a team adds only its bindings and its recorded differences (decision of 5 December 2026, Management domain map). Nothing here is invented for the slot: it is drawn from the two fillers that have catalog entries (Product Team, Business Support Team). Where they differ, the Product Team's wording is kept as the pattern and the point is listed under "Differences between the teams' versions", not decided. Nothing in this entry is agreed until its steward approves it.
+
+## Where it sits
+
+In each team's **Team Management** domain (in the Product Team, the **Finance** domain), in the subdomain its filler is `part_of`. A subdomain says where the responsibility sits; it does not act.
+
+## Filled by
+
+| Team | Filler | Subdomain | Catalog entry |
+| --- | --- | --- | --- |
+| Product Team | `pt:capability/operating-budget-planning` | Team budget & P&L (`pt:subdomain/team-budget-pl`), Finance | [entry](../../../product-team/knowledge-catalog/capabilities/operating-budget-planning.md) |
+| Business Support Team | `bss:capability/operating-budget-management` | Team budget & profit-share allocation, Team Management | [entry](../../../business-support/knowledge-catalog/capabilities/operating-budget-management.md) |
+| Technical Team | `tech:capability/operating-budget-planning` | `tech:subdomain/team-budget-profit-share-allocation` | none yet |
+| Management Team | `mgmt:capability/operating-budget-planning` | `mgmt:subdomain/team-budget` | none yet |
+
+## Roles
+
+A slot names no team's role. The roles are bound per team, from each filler's graph edges (all candidates, none agreed):
+
+- **Accountable:** the team's budget role. It keeps the budget current and understood so that the team can decide on it by consensus; it has no authority over members' decisions (Product Team entry).
+- **Contributing:** the team's membership role, for the cost of a planned hire (Product Team entry; Business Support contract, input "The cost of the planned vacancy"). Other contributors differ per team (see Differences).
+- **Deciding:** the team's members, by consensus, for the budget and any change to it.
+- **From Business Support, on the team's request:** the budget advice of `bss:capability/budget-planning-advice`, which the common shape lists at stage 2 as optional.
+
+## How it is done
+
+A slot has no mode and no provider. Each filler carries its own (candidates); they differ (see Differences).
+
+## Starts when
+
+- A new budget period approaches, or the current budget no longer fits the team's plans (Product Team entry; Business Support entry, "a budget period begins, or the team's funding changes").
+- A need arises that the agreed budget does not cover. In "Hiring a team member (common shape)": the team has identified a need for a new member (stage 1), and the cost of the planned hire is then checked against the team budget (stage 2).
+
+## Ends when
+
+- The team has agreed the operating budget, or a revised budget, by consensus, and the team records the decision.
+- In the hiring journey: the team knows whether the planned hire fits its operating budget, and the journey moves to the consensus to open, and the opening of, the vacancy within corporate hiring procedures (stage 3).
+
+## Exceptions
+
+- **The plan does not fit the budget.** Kept from the Product Team's version: Business Support explores funding, phasing, pricing or cost alternatives with the team; it advises and the team decides (operating model, section 09; evidence only). The Business Support filler leaves this case open for its own team (see Differences, 4).
+- **The team cannot reach consensus on the budget or on a change to it.** The budget is not settled by a vote or a tie-breaker and stays as it was. Business Support can coach and advise; an unresolved issue goes to the Management Team (both fillers; what "escalation" means for the Management Team's own budget is not recorded).
+- **Fit with the corporate personnel and budget procedures.** They are not defined; this capability speaks for the team's own budget only (both fillers).
+- **The team has no operating budget yet.** No check can be made (both fillers).
+
+## Rules it depends on
+
+No new rule is written for the slot.
+
+- [Hiring within corporate procedures](../policies/hiring-within-corporate-procedures.md) (`mgmt`, policy, draft): a team selects and hires "within corporate personnel and budget procedures"; the reason the check exists in the hiring journey. The procedures are not defined.
+- [Published roles and base pay](../policies/published-roles-and-base-pay.md) (`mgmt`, policy, draft): roles have published pay rates. Whether the published base pay is the figure a planned hire is costed at is not recorded.
+- [Consensus, never voting](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md) (`pt`, invariant, draft): the budget is agreed by consensus. That entry is worded for a Product Team; for the other teams the same rule rests on their domain maps and the operating model.
+- [Financial advice is advisory](../../../business-support/knowledge-catalog/policies/financial-advice-is-advisory.md) (`bss`, policy, draft): Business Support's advice neither approves nor refuses. It is worded for advice to Product Teams (see Differences, 4).
+
+## Used by
+
+- `mgmt:journey/common-member-hiring`, "Hiring a team member (common shape)", stage 2, Check of the hire against the team budget.
+- Through its fillers, each team's own hiring journey and its other budget journeys; these are listed in the fillers' entries and are not repeated here.
+
+## Specification
+
+[`../specifications/common-operating-budget-planning.feature`](../specifications/common-operating-budget-planning.feature)
+
+## Contract
+
+[`../contracts/common-operating-budget-planning.md`](../contracts/common-operating-budget-planning.md) (draft)
+
+## Personal data
+
+None. The cost set against the budget is the cost of a planned position, never of a person: when the check is made nobody has been selected (both fillers' contracts). A member's pay is held in Human Resources (Management Team) and is not an input.
+
+## Differences between the teams' versions
+
+Listed, not decided. Unless stated, the common files keep the Product Team's wording. The Technical and Management fillers have no entry, so nothing is known of their versions beyond the graph descriptions ("Preparing and agreeing the Technical Team's operating budget"; "Setting the Management Team's own operating budget").
+
+1. **Where the check falls in the hiring journey, and so its first precondition.** Product Team: stage 2, after the membership need is identified by consensus and before the vacancy is opened. Business Support: stage 3, after the team has agreed by consensus to open a vacancy, alongside the definition of the vacancy. The common shape puts the check at stage 2.
+2. **What the check hands on.** Product Team: a result (fits / does not fit) known to the team. Business Support: the result and also a **budget confirmation** given by the team's budget role to Membership & hiring, for a vacancy that fits, which Vacancy definition and Hiring under corporate procedures then take as a precondition. The Management Team's own hand-over contract also expects a confirmation (`mgmt.not-ready.team-budget-fit-not-confirmed`). The common files state the result only.
+3. **What is costed.** Product Team: "the cost of the planned hire" (a planned position). Business Support: "the cost of the planned vacancy" for a published role, supplied from Vacancy definition, which in the common shape comes a stage later.
+4. **A hire that does not fit.** Product Team: an outcome, not a failure; Business Support sets out alternatives and the team decides. Business Support: open; whether the Business Support Team takes budget advice from its own Financial Advisory domain for its own budget is not recorded, and no rule says whether the vacancy stops, waits or goes to a change of budget.
+5. **Mode (candidates).** Product Team: AI-led and human-approved, AI-assisted second. Business Support: AI-assisted. The slot has none.
+6. **Contributing roles and related subdomains.** Product Team: pricing, membership and purchasing roles contribute, and the capability relates to Pricing & subscriptions and to Business Support's advisory subdomain. Business Support: the graph lists no contributing role and no related subdomain.
+7. **How the team is funded.** A Product Team budgets against its product's revenue and P&L. Business Support is funded by an agreed percentage of total company profits and does not charge teams. How the Technical and Management Teams' funding becomes a budget is not recorded here.
+8. **Scope examined.** The Product Team's specification also covers agreeing the budget itself; Business Support's covers the hiring journey only.
+9. **Order against the role and pay frameworks.** The Product Team's contract puts the check before Role and pay frameworks (stage 2 before stage 3); Business Support's puts Role and pay frameworks before the check (the published rate the cost rests on).
+
+## Open questions
+
+1. The corporate personnel and budget procedures a hire must fit are not defined (Product Team domain map, open question 3), so what "the hire fits the budget" must mean to the Management Team is unknown.
+2. What happens to a hire that does not fit and for which no alternative is taken.
+3. How a planned hire is costed (published base pay only, or with benefits, employer payroll taxes and equipment) and where the figures come from. Needs agreement from `mgmt-human-resources` and `mgmt-finance-investor-relations`. The answer depends on US federal law and the state the hire works in (not known), and differs in Canada; no source is in the RAG.
+4. Whether the check needs its own consensus decision when the hire changes the agreed budget; stage 2 of the shape lists no consensus capability.
+5. Whether the membership need is agreed by consensus at stage 1; the shape lists no consensus capability there, yet both fillers make a consensus decision their first precondition (Differences, 1).
+6. Whether the check produces a budget confirmation, what "confirmed" means, and whether it is the same fact the hand-over at stage 7 needs (Differences, 2).
+7. The budget period, and whether the budget must be the agreed one for the current period.
+8. Who holds the team's budget role in each team is a role question, parked in the Management domain map's open questions.

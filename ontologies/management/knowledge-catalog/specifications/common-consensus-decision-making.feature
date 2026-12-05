@@ -1,0 +1,50 @@
+# id: mgmt:catalog/specification/common-consensus-decision-making
+# status: draft
+# steward: TBD
+# capability: mgmt:capability/common-consensus-decision-making
+# rules: pt:catalog/invariant/consensus-not-voting
+# sources: pt:catalog/specification/consensus-decision-making; bss:catalog/specification/consensus-decision-making;
+#          ontologies/management/domain-models/journey-map.md ("Common journey shapes", stages 3 and 6);
+#          ontologies/management/domain-models/domain-map.md (Decisions from review, 4 and 5 December 2026);
+#          mgmt:rag/organizational-operating-model, section "Consensus, not voting" (evidence, working draft)
+# A slot: written once for "the team"; each team's filler adds only bindings and recorded differences.
+# Not specified because undecided: what counts as consensus, who must take part, criteria for persistent deadlock,
+#          a member's personal stake, whether the need is a consensus decision of its own before the budget check.
+#          See the entry's Differences and Open questions.
+Feature: Consensus decision-making (common)
+  The team reaches a decision by consensus, never by voting.
+
+  Background:
+    Given a team
+    And a matter the team must decide collectively
+
+  Scenario: The team decides a matter by consensus
+    Given the matter has been brought to the team
+    When the team reaches consensus on it
+    Then the matter is a decision of the team
+
+  Scenario: A majority does not decide for the team
+    Given most members favour one option
+    And the team has not reached consensus
+    When a member proposes to settle the matter by a vote or a tie-breaker
+    Then the matter is not decided
+    And no option becomes a decision of the team
+
+  Scenario: An unresolved matter leaves the team undecided, not outvoted
+    Given the team has not reached consensus
+    When the team cannot settle the matter on its own
+    Then the team can ask Business Support to coach and advise it
+    And a matter that stays unresolved goes to the Management Team
+    And the matter is still not a decision of the team
+
+  Scenario: The team agrees by consensus to open a vacancy
+    Given a membership need has been put to the team
+    When the team reaches consensus on opening a vacancy for it
+    Then opening the vacancy is a decision of the team
+    And no vacancy is defined or opened while consensus is not reached
+
+  Scenario: The team selects a candidate by consensus
+    Given the team has interviewed the candidates for a vacancy
+    When the team reaches consensus on one candidate
+    Then that candidate is the team's selection
+    And no candidate is selected while consensus is not reached
