@@ -1,0 +1,116 @@
+---
+id: tech:catalog/contract/recommendation-and-adoption-register
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: tech:capability/recommendation-and-adoption-register
+graph_nodes: [tech:capability/recommendation-and-adoption-register]
+sources:
+  - tech:catalog/capability/recommendation-and-adoption-register
+  - tech:catalog/specification/recommendation-and-adoption-register
+  - tech:catalog/policy/one-register-of-recommendations-and-adoptions
+  - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+---
+
+# Recommendation and adoption register: capability contract
+
+Promises the Technical Team, and whoever must reach the teams that adopted something it recommended, that one register shows what the Technical Team has recommended and which teams adopted each item; and promises that the register is not a product's record of what it ships, holds no shared semantic model, and asks nothing of any team. Written for `tech:journey/billing-service-sourcing-and-integration`, stage 7. The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| A recommendation | That the Technical Team recommends a component, a framework or a packaged innovation, and which one | Component sourcing (build or buy), Sourcing analyst (graph: "Sourcing recommendations for entry in the register"); Packaging & dissemination, for packaged innovations; Reusable frameworks & components itself | no | always, to enter an item |
+| A change to a recommendation | That a recommendation is confirmed, changed or withdrawn, and why (`tech:journey/recommended-component-watch`, outcome) | Component sourcing (build or buy); Reusable frameworks & components | no | when a recommendation changes |
+| An adoption | That a team has adopted a recommended item, and which team | Open: the graph names Product engineering's "confirmation of what it adopted" and, for packaged innovations, Packaging & dissemination; no context-map row carries either (entry, open questions 2 and 5) | no | always, to record an adoption |
+| The retention and legal-hold rules | How long an entry is kept; that a legal hold covers entries, or no longer does | Records management & retention, Business Support (no context-map row; entry, open question 5) | no | Open: no period is set |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The register entry | What is recommended, the standing of the recommendation, and the teams recorded as having adopted it | Reusable frameworks & components; Component sourcing (build or buy) | no |
+| The adopting teams of an item | Which teams the register shows as having adopted a recommended item | Reusable frameworks & components (Component advisory and withdrawal, to reach them; `tech:journey/component-fault-advisory`, stage 2). Open: readers in other teams (entry, open question 4) | no |
+| That an entry has been disposed of | That the retention rules were carried out | Reusable frameworks & components. Open: whether Records management & retention is told | no |
+
+The register names teams, never a person.
+
+## Preconditions
+
+1. To enter a recommendation: the Technical Team recommends the item, and it is a component, a framework or a packaged innovation (specification, first scenario, Given; `tech:catalog/policy/one-register-of-recommendations-and-adoptions`, point 1).
+2. To record an adoption: the register shows the recommended item (second scenario, Given).
+3. To record an adoption: a team has adopted the item (second scenario, Given). Open: what shows it (entry, open question 2).
+4. To dispose of an entry: the retention schedule allows it and no legal hold covers the entry (fifth scenario; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`, point 2). Open: no period is set.
+
+## Guarantees
+
+1. What the Technical Team recommends is shown in the one register, and no other register of its recommendations or their adoptions is kept ("What the Technical Team recommends is entered in the one register").
+2. An adoption is recorded against the recommendation it belongs to, and the register shows the team among the teams that adopted the item ("A team's adoption is recorded against the recommendation").
+3. For a recommended item, the teams the register shows as having adopted it can be given to whoever must reach them (same scenario; `tech:journey/component-fault-advisory`, stage 2).
+4. A shared semantic model is never entered; it stays in the Shared semantic model registry, governed by the team that built it ("A shared semantic model is not entered in the register").
+5. The register never stands in for a product's own record of the components it ships; that record stays with the Product Team ("The register does not stand in for a product's own record of what it ships").
+6. An entry under a legal hold is not disposed of ("An entry under a legal hold is not disposed of").
+7. Recording a recommendation or an adoption requires nothing of any team and approves nothing in any product (entry, Exceptions, "A recommendation is not a requirement"; Technical domain map, "Demonstrate, don't police"). No scenario states it.
+8. The register names no person (entry, Personal data; graph description, "which teams adopted each one"). No scenario states it.
+
+It promises nothing about whether the register is complete: what makes an adoption count, and when the register is reconciled with what products ship, are open (open questions 2 and 3).
+
+## Error behaviour
+
+All codes are new and are proposed in this run's notes. No scenario covers the `undecided`, `not-ready` and `not-found` rows.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A recommendation is to be entered and the item, or that the Technical Team recommends it, is not stated | `tech.not-ready.recommendation-not-stated` | Nothing is entered (precondition 1) | States the item and the recommendation |
+| An adoption is to be recorded and the team, or the item, is not stated | `tech.not-ready.adoption-report-incomplete` | Nothing is recorded (preconditions 2 and 3) | States the team and the item |
+| An adoption, a change or a reading is asked for an item the register does not show | `tech.not-found.recommendation-not-in-register` | Nothing is recorded or returned (precondition 2) | Has the recommendation entered first, if the Technical Team recommends the item |
+| A shared semantic model is put forward for the register | `tech.declined.shared-semantic-models-are-registered-separately` | It is not entered (guarantee 4) | The Shared semantic model registry |
+| The register is asked to hold, or to answer for, what a product ships | `tech.declined.register-is-not-the-shipped-component-record` | It holds no such record (guarantee 5) | The Product Team's own record of what its product ships |
+| A second register of recommendations or adoptions is asked for, or an entry is to be kept apart from the register | `tech.declined.one-register-only` | No second register is kept (guarantee 1) | Has the recommendation or adoption entered in the one register |
+| The register is asked to require a team to adopt something, or to treat a recommendation as binding | `tech.declined.recommendation-is-not-a-requirement` | Nothing is required of any team (guarantee 7) | A requirement on every team comes only from a standard approved in Standards |
+| An entry is to be disposed of and a legal hold covers it | `tech.declined.register-entry-under-legal-hold` | The entry is kept (guarantee 6) | Waits until the hold is lifted |
+| An entry is to be disposed of and it is needed how long the register's entries are kept | `tech.undecided.register-retention-period` | Nothing is disposed of on an assumption | Stops and raises the open question (entry, open question 6) |
+| It is needed whether something is a recommendation the register holds (a release of a component, a reference architecture, a design system, the Technical Team's own tooling) | `tech.undecided.what-counts-as-a-recommendation` | Nothing is entered on an assumption | Stops and raises the open question (entry, open question 1) |
+| It is needed what makes an adoption count, or whether a team must report one | `tech.undecided.adoption-confirmation-source` | No adoption is recorded on an assumption | Stops and raises the open question (entry, open question 2) |
+| It is needed when, or against what, the register is reconciled with what products ship | `tech.undecided.register-reconciliation` | The register is not treated as complete | Stops and raises the open question (entry, open question 3) |
+| A reading is asked from outside the Technical Team and it is needed whether that team may read the register | `tech.undecided.register-access-from-other-teams` | Nothing is given on an assumption | Stops and raises the open question (entry, open question 4) |
+
+## Rules enforced
+
+- [tech:catalog/policy/one-register-of-recommendations-and-adoptions](../policies/one-register-of-recommendations-and-adoptions.md): guarantee 1 (point 1), guarantee 4 (point 2), guarantee 5 (point 3), and the three matching declined errors.
+- [bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md) (point 2): precondition 4, guarantee 6.
+- The Technical domain map's purpose rule "Demonstrate, don't police": guarantee 7. A domain-map statement, not yet a catalog rule.
+
+## Related capabilities
+
+Edges to other capabilities of `tech:journey/billing-service-sourcing-and-integration`. Report only; proposed.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Recommendation and adoption register | parallel_with | Billing integration operation (`pt:capability/billing-integration-operation`) | Same stage (7); no source says the embedding is reported to the register or that either waits for the other (entry, open question 2) |
+| Standard billing integration (`tech:capability/standard-billing-integration`) | precedes | Recommendation and adoption register | Order only: stage 5 before stage 7 |
+
+The order-only edge from Component maintenance and release is reported in that contract. No `requires` edge is reported: no precondition here is shown by a source to hold only because another capability of this journey produced it.
+
+## Links
+
+- Capability entry: [`../capabilities/recommendation-and-adoption-register.md`](../capabilities/recommendation-and-adoption-register.md)
+- Specification: [`../specifications/recommendation-and-adoption-register.feature`](../specifications/recommendation-and-adoption-register.feature)
+- Rules: [`../policies/one-register-of-recommendations-and-adoptions.md`](../policies/one-register-of-recommendations-and-adoptions.md); [retention schedule and legal holds](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md) (Business Support)
+- Decisions: Technical domain map, Decisions from review, "How many registers does the Technical Team keep of what it has recommended and who adopted it?", "Who records the third-party and open-source components products ship?", "How far do legal holds and the retention schedule reach?"
+- Cross-domain contracts it relies on: none. No context-map row carries an adoption into the register, the register out to another team, or the retention rules to it.
+
+## Open questions
+
+1. What counts as a recommendation (entry, open question 1).
+2. What makes an adoption count, and whether a team is asked to report (entry, open question 2). Until it is answered, precondition 3 cannot be checked by rule, although the candidate mode is deterministic.
+3. When and against what the register is reconciled (entry, open question 3).
+4. Who outside the Technical Team may read the register (entry, open question 4).
+5. The hand-overs with no context-map row (entry, open question 5).
+6. No retention period is set, and how a legal hold reaches the team is not recorded (entry, open question 6).
+7. No law is stated. Whether any law or customer contract requires a record of the software components a product ships or depends on (US: federal and the states involved, not listed; Canada differs federally and by province) has no source in the RAG.

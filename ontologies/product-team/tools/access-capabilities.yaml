@@ -432,6 +432,18 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/product-designer
+- id: pt:access/customer-environment-and-data-migration
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/customer-environment-and-data-migration/propose-migration-result
+  - pt:permission/customer-environment-and-data-migration/approve-migration-result
+  - pt:permission/customer-environment-and-data-migration/decline-migration-result
+  - pt:permission/customer-environment-and-data-migration/read-customer-environment-setup
+  basis: owned_by
+  roles:
+  - pt:role/delivery-engineer
 - id: pt:access/customer-findings-reading
   label: Use customer findings
   description: See findings on the customer base as evidence for pricing, marketing, feedback and account work.
