@@ -46,6 +46,8 @@ def missing(cap):
     """The artifacts a capability lacks. A capability that fills a slot needs only its own (binding) entry: the slot carries the rest."""
     s = cap.split("/")[-1]
     lack = [k for k, p in ARTIFACTS.items() if not (team_dir(cap) / p.format(s=s)).exists()]
+    if cap.split("/")[-1].startswith("common-"):
+        return [k for k in lack if k != "tool design"]  # a slot has no mode or provider; its tool design waits
     return [k for k in lack if k == "entry"] if cap in FILLERS else lack
 
 
