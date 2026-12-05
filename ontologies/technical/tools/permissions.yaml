@@ -14,8 +14,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: See the code of conduct and the conflict-of-interest rule that Governance sets, as they have reached the Technical Team. No personal data. Closed to AI agents.
+  described: true
 - id: tech:permission/conduct-and-conflict-of-interest-application/record-interest-declaration
   capability: tech:capability/conduct-and-conflict-of-interest-application
   kind: command
@@ -24,8 +24,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record that a named member has personally declared an interest in a matter the team is deciding, a candidate for membership included. Personal data. Closed to AI agents; never used to declare for a member.
+  described: true
 - id: tech:permission/conduct-and-conflict-of-interest-application/record-standing-aside
   capability: tech:capability/conduct-and-conflict-of-interest-application
   kind: command
@@ -34,8 +34,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record that a named member who declared an interest has personally stood aside from the team's decision. Personal data. Closed to AI agents; never used to stand a member aside.
+  described: true
 - id: tech:permission/conduct-and-conflict-of-interest-application/list-declared-interests
   capability: tech:capability/conduct-and-conflict-of-interest-application
   kind: query
@@ -44,8 +44,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: See, for one matter the team is deciding, which members have declared an interest and which have stood aside. Personal data. Closed to AI agents.
+  described: true
 - id: tech:permission/hiring-within-corporate-procedures/check-hire-readiness
   capability: tech:capability/hiring-within-corporate-procedures
   kind: query
@@ -94,8 +94,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record how much mentoring a member carries and whether that member is available to mentor more; this is information about a named member.
+  described: true
 - id: tech:permission/mentor-capacity-monitoring/check-mentor-capacity
   capability: tech:capability/mentor-capacity-monitoring
   kind: query
@@ -104,8 +104,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder see whether the Technical Team has enough experienced mentors for the people it is developing; the result names no member, but the check reads members' mentoring load and who is in development.
+  described: true
 - id: tech:permission/mentor-capacity-monitoring/record-mentor-shortfall
   capability: tech:capability/mentor-capacity-monitoring
   kind: command
@@ -114,8 +114,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder record a mentor shortfall the comparison shows and raise it to the Membership coordinator as input to the staffing need; it opens no vacancy and names no member.
+  described: true
 - id: tech:permission/new-hire-onboarding/record-handover-received
   capability: tech:capability/new-hire-onboarding
   kind: command
@@ -164,8 +164,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See which responsibilities, knowledge and tool or sandbox access of the Technical Team are held by only one member, including which member holds each.
+  described: true
 - id: tech:permission/responsibility-cover-planning/propose-cover-arrangement
   capability: tech:capability/responsibility-cover-planning
   kind: command
@@ -174,8 +174,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Prepare a proposal for which member could cover a single-holder dependency or an absent member's responsibilities; nothing takes effect until the member agrees and the TMLU steward approves.
+  described: true
 - id: tech:permission/responsibility-cover-planning/approve-cover-arrangement
   capability: tech:capability/responsibility-cover-planning
   kind: command
@@ -184,8 +184,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve, as a person holding the TMLU steward role, a cover arrangement the covering member has agreed to, so that it is recorded.
+  described: true
 - id: tech:permission/responsibility-cover-planning/record-cover-gap
   capability: tech:capability/responsibility-cover-planning
   kind: command
@@ -194,5 +194,5 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that no present member can cover a responsibility and pass it to Membership & hiring as a cover gap that needs a new member; this opens no vacancy.
+  described: true

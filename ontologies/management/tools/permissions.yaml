@@ -74,8 +74,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder record that a Management Team member has, or may have, a personal stake in a matter the team is about to decide. The record is confidential personal data about a member.
+  described: true
 - id: mgmt:permission/decision-conflict-handling/list-personal-stakes
   capability: mgmt:capability/decision-conflict-handling
   kind: query
@@ -84,8 +84,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder see which personal stakes are recorded against a matter before the Management Team. It shows confidential personal data about members.
+  described: true
 - id: mgmt:permission/decision-conflict-handling/record-stake-handling
   capability: mgmt:capability/decision-conflict-handling
   kind: command
@@ -94,8 +94,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder record that a member's part in a team decision was handled under Governance's conflict-of-interest rule, or that no stake was found. It never records the team's decision.
+  described: true
 - id: mgmt:permission/device-provisioning-and-lifecycle/issue-device
   capability: mgmt:capability/device-provisioning-and-lifecycle
   kind: command
@@ -494,8 +494,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder have a draft made of which Management Team subdomains have no member responsible for them, from the record of who holds which responsibility; the draft changes nothing until a person confirms it.
+  described: true
 - id: mgmt:permission/responsibility-coverage-review/approve-coverage-findings
   capability: mgmt:capability/responsibility-coverage-review
   kind: command
@@ -504,8 +504,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder confirm drafted coverage findings so that they stand and are passed on for reallocation and to Membership & hiring; it reallocates nothing and opens no vacancy.
+  described: true
 - id: mgmt:permission/responsibility-coverage-review/read-coverage-findings
   capability: mgmt:capability/responsibility-coverage-review
   kind: query
@@ -514,8 +514,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: 'Lets the holder see the confirmed findings of the latest coverage review: which of the team''s subdomains are uncovered.'
+  described: true
 - id: mgmt:permission/role-and-pay-frameworks/list-published-roles
   capability: mgmt:capability/role-and-pay-frameworks
   kind: query

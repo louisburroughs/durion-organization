@@ -5,6 +5,15 @@ id: mgmt:tools/lexicon
 status: draft
 language_default: en
 entries:
+- key: mgmt:term/allocation-of-responsibilities
+  terms:
+    en:
+    - Allocation of responsibilities
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/background-check
   terms:
     en:
@@ -57,10 +66,28 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/code-of-conduct
+  terms:
+    en:
+    - Code of conduct
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/company-software
   terms:
     en:
     - Company software
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/conflict-of-interest-rule
+  terms:
+    en:
+    - Conflict-of-interest rule
   capabilities: []
   rules: []
   operations: []
@@ -79,6 +106,15 @@ entries:
   terms:
     en:
     - Corporate personnel and budget procedures
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/coverage-finding
+  terms:
+    en:
+    - Coverage finding
   capabilities: []
   rules: []
   operations: []
@@ -262,6 +298,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/overcommitted-member
+  terms:
+    en:
+    - Overcommitted (member)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/pay-and-reward-decision
   terms:
     en:
@@ -285,6 +330,15 @@ entries:
   terms:
     en:
     - Payroll tax and employment rules
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/personal-stake
+  terms:
+    en:
+    - Personal stake
   capabilities: []
   rules: []
   operations: []
@@ -430,6 +484,15 @@ entries:
   terms:
     en:
     - Team's selection
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/uncovered-subdomain
+  terms:
+    en:
+    - Uncovered subdomain
   capabilities: []
   rules: []
   operations: []

@@ -7150,6 +7150,55 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["mgmt:catalog/contract/responsibility-coverage-review"]
+  - id: mgmt:term/personal-stake
+    type: Concept
+    label: "Personal stake"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/conflict-of-interest-rule
+    type: Concept
+    label: "Conflict-of-interest rule"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/coverage-finding
+    type: Concept
+    label: "Coverage finding"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/allocation-of-responsibilities
+    type: Concept
+    label: "Allocation of responsibilities"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/uncovered-subdomain
+    type: Concept
+    label: "Uncovered subdomain"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/overcommitted-member
+    type: Concept
+    label: "Overcommitted (member)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/code-of-conduct
+    type: Concept
+    label: "Code of conduct"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -22586,3 +22635,21 @@ edges:
   - from: mgmt:capability/responsibility-coverage-review
     to: mgmt:contract/responsibility-coverage-review
     type: documented_by
+  - from: mgmt:capability/decision-conflict-handling
+    to: mgmt:capability/consensus-decision-making
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, mgmt:journey/mgmt-consensus-decision stages 2 and 3; mgmt:catalog/contract/decision-conflict-handling"
+      note: "Declaration and handling of conflicts comes before the facilitated discussion and consensus. Mere order: how a stake changes the decision is open, so no precondition rests on it. In the hiring journey both are in stage 6 and no order is recorded there."
+  - from: mgmt:capability/decision-conflict-handling
+    to: mgmt:capability/member-selection
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, mgmt:journey/mgmt-member-hiring stage 6; mgmt:catalog/contract/decision-conflict-handling"
+      note: "Same stage 6 of mgmt:journey/mgmt-member-hiring; a stake in a candidate is recognized once the candidates are known to the team, and no order is recorded."
+  - from: mgmt:capability/responsibility-coverage-review
+    to: mgmt:capability/membership-needs-assessment
+    type: precedes
+    props:
+      basis: "ontologies/management/knowledge-catalog/contracts/responsibility-coverage-review.md guarantee 3; graph relation 'destination of gaps that need a new member'; mgmt:journey/mgmt-responsibility-coverage-cycle stages 1 and 5"
+      note: "A confirmed gap is passed to Membership & hiring, where the membership need is worked out. Mere order: no source says the need can be worked out only from this review, and both sit in stage 1 of the hiring journey."

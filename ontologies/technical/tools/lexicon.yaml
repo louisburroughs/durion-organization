@@ -14,6 +14,42 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/cover-arrangement
+  terms:
+    en:
+    - Cover arrangement
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/cover-gap
+  terms:
+    en:
+    - Cover gap
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/declaration-of-interest
+  terms:
+    en:
+    - Declaration of interest
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/experienced-mentor
+  terms:
+    en:
+    - Experienced mentor
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/hand-over-of-the-selected-hire
   terms:
     en:
@@ -29,6 +65,42 @@ entries:
     - Lab environment
   capabilities:
   - tech:capability/sandbox-provisioning
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/long-absence
+  terms:
+    en:
+    - Long absence
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/matter-under-decision
+  terms:
+    en:
+    - Matter under decision
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/mentor-capacity
+  terms:
+    en:
+    - Mentor capacity
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/mentor-shortfall
+  terms:
+    en:
+    - Mentor shortfall
+  capabilities: []
   rules: []
   operations: []
   documents: []
@@ -57,10 +129,37 @@ entries:
   documents: []
   related:
   - tech:journey/new-hire-onboarding-and-assessment
+- key: tech:term/person-in-development
+  terms:
+    en:
+    - Person in development
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/single-holder-dependency
+  terms:
+    en:
+    - Single-holder dependency
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/staffing-need
   terms:
     en:
     - Staffing need
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/standing-aside
+  terms:
+    en:
+    - Standing aside
   capabilities: []
   rules: []
   operations: []

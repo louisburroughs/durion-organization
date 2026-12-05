@@ -4,10 +4,10 @@
 id: tech:tools/access-capabilities
 status: draft
 access_capabilities:
-- id: tech:access/conduct-and-conflict-of-interest-application
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/conduct-and-conflict-of-interest-recording
+  label: Record declared interests in a team decision
+  description: Read the code and the rule Governance sets, record that a member has declared an interest or stood aside in a matter the Technical Team is deciding, and see the declarations for that matter. Touches personal data about members and, in hiring, may bear on a candidate. No AI agent may hold it.
+  described: true
   permissions:
   - tech:permission/conduct-and-conflict-of-interest-application/read-conduct-code-and-rule
   - tech:permission/conduct-and-conflict-of-interest-application/record-interest-declaration
@@ -16,6 +16,28 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/consensus-facilitator
+- id: tech:access/cover-planning
+  label: Plan cover for the team's responsibilities
+  description: Find what only one member holds, propose and approve who covers it, and pass on the gaps nobody can cover.
+  described: true
+  permissions:
+  - tech:permission/responsibility-cover-planning/list-single-holder-dependencies
+  - tech:permission/responsibility-cover-planning/propose-cover-arrangement
+  - tech:permission/responsibility-cover-planning/approve-cover-arrangement
+  - tech:permission/responsibility-cover-planning/record-cover-gap
+  basis: owned_by
+  roles:
+  - tech:role/tmlu-steward
+- id: tech:access/cover-planning-work-view
+  label: See and propose cover when planning work
+  description: See single-holder dependencies and propose cover so that planned work can be adjusted, for example in a long absence; approves nothing.
+  described: true
+  permissions:
+  - tech:permission/responsibility-cover-planning/list-single-holder-dependencies
+  - tech:permission/responsibility-cover-planning/propose-cover-arrangement
+  basis: contributes
+  roles:
+  - tech:role/work-coordinator
 - id: tech:access/hire-coordination
   label: Coordinating a Technical Team hire
   description: 'Carry a hire the Technical Team has selected through the team''s side of the corporate procedures: check what it lacks, prepare and approve the hand-over, and hand the selected hire to the Management Team.'
@@ -28,10 +50,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/membership-coordinator
-- id: tech:access/mentor-capacity-monitoring
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/mentor-availability-notice
+  label: Giving notice of mentoring load and availability
+  description: A mentor telling the team how much mentoring they carry and whether they can take on more.
+  described: true
+  permissions:
+  - tech:permission/mentor-capacity-monitoring/record-mentor-availability
+  basis: contributes
+  roles:
+  - tech:role/mentor
+- id: tech:access/mentor-capacity-watch
+  label: Watching mentor capacity
+  description: Keeping the picture of mentor load and availability current, checking whether the team has enough experienced mentors for the people it is developing, and raising a shortfall to where the staffing need is worked out.
+  described: true
   permissions:
   - tech:permission/mentor-capacity-monitoring/record-mentor-availability
   - tech:permission/mentor-capacity-monitoring/check-mentor-capacity
@@ -51,15 +82,3 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/onboarding-guide
-- id: tech:access/responsibility-cover-planning
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - tech:permission/responsibility-cover-planning/list-single-holder-dependencies
-  - tech:permission/responsibility-cover-planning/propose-cover-arrangement
-  - tech:permission/responsibility-cover-planning/approve-cover-arrangement
-  - tech:permission/responsibility-cover-planning/record-cover-gap
-  basis: owned_by
-  roles:
-  - tech:role/tmlu-steward

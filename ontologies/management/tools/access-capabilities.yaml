@@ -24,17 +24,6 @@ access_capabilities:
   roles:
   - mgmt:role/enterprise-risk-officer
   - mgmt:role/compliance-officer
-- id: mgmt:access/decision-conflict-handling
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - mgmt:permission/decision-conflict-handling/record-personal-stake
-  - mgmt:permission/decision-conflict-handling/list-personal-stakes
-  - mgmt:permission/decision-conflict-handling/record-stake-handling
-  basis: owned_by
-  roles:
-  - mgmt:role/management-consensus-facilitator
 - id: mgmt:access/employee-record-opening
   label: Opening and keeping a new employee's record
   description: Opening the employment record of an approved hire with where the person works, reading it, and confirming the person is on payroll before the hand-over.
@@ -76,6 +65,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/workplace-technology-administrator
+- id: mgmt:access/handle-personal-stakes-in-team-decisions
+  label: Handle personal stakes in the Management Team's decisions
+  description: Record a member's personal stake in a matter before the team, see the stakes recorded against it, and record that the member's part in the decision was handled under Governance's conflict-of-interest rule. Confidential; no AI agent.
+  described: true
+  permissions:
+  - mgmt:permission/decision-conflict-handling/record-personal-stake
+  - mgmt:permission/decision-conflict-handling/list-personal-stakes
+  - mgmt:permission/decision-conflict-handling/record-stake-handling
+  basis: owned_by
+  roles:
+  - mgmt:role/management-consensus-facilitator
 - id: mgmt:access/help-a-new-employee-with-first-setup
   label: Help a new employee with first setup
   description: Follow a new employee's setup, and record that the device has arrived and works and that the person is equipped.
@@ -154,6 +154,36 @@ access_capabilities:
   - mgmt:role/management-membership-steward
   - bss:role/people-practice-trainer
   - bss:role/candidate-screener
+- id: mgmt:access/management-responsibility-coverage-drafting
+  label: Supplying load evidence to a coverage review
+  description: Having a draft of the coverage findings made with the work plan's evidence of members' load; confirming stays with the responsibilities steward.
+  described: true
+  permissions:
+  - mgmt:permission/responsibility-coverage-review/propose-coverage-findings
+  basis: contributes
+  roles:
+  - mgmt:role/management-work-coordinator
+- id: mgmt:access/management-responsibility-coverage-reading
+  label: Reading the Management Team's coverage findings
+  description: Seeing which of the team's subdomains are uncovered, to work out a membership need or to replan the team's work.
+  described: true
+  permissions:
+  - mgmt:permission/responsibility-coverage-review/read-coverage-findings
+  basis: contributes
+  roles:
+  - mgmt:role/management-membership-steward
+  - mgmt:role/management-work-coordinator
+- id: mgmt:access/management-responsibility-coverage-reviewing
+  label: Reviewing the Management Team's responsibility coverage
+  description: Having the team's coverage of its subdomains checked, confirming the findings and passing them on.
+  described: true
+  permissions:
+  - mgmt:permission/responsibility-coverage-review/propose-coverage-findings
+  - mgmt:permission/responsibility-coverage-review/approve-coverage-findings
+  - mgmt:permission/responsibility-coverage-review/read-coverage-findings
+  basis: owned_by
+  roles:
+  - mgmt:role/management-responsibilities-steward
 - id: mgmt:access/new-employee-pay-tax-and-benefits-set-up
   label: Setting a new employee up on payroll, tax withholding and benefits
   description: Reading the employment record and the work location, setting the person up on payroll at the published rate, setting up tax withholding under Compliance's published rules, and enrolling the person with the benefits provider in the plans the person chose.
@@ -239,17 +269,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/employment-and-separation-officer
-- id: mgmt:access/responsibility-coverage-review
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/raise-personal-stake-in-member-selection
+  label: Raise a personal stake during the selection of a new member
+  description: Record that a member has, or may have, a personal stake in a candidate while the team's selection is being carried through. Does not show or judge recorded stakes.
+  described: true
   permissions:
-  - mgmt:permission/responsibility-coverage-review/propose-coverage-findings
-  - mgmt:permission/responsibility-coverage-review/approve-coverage-findings
-  - mgmt:permission/responsibility-coverage-review/read-coverage-findings
-  basis: owned_by
+  - mgmt:permission/decision-conflict-handling/record-personal-stake
+  basis: contributes
   roles:
-  - mgmt:role/management-responsibilities-steward
+  - mgmt:role/management-membership-steward
 - id: mgmt:access/selected-hire-hand-over
   label: Handing over the person a team has selected
   description: Passing the person a team has selected by consensus, and the published role, to the Management Team to be taken on as an employee.

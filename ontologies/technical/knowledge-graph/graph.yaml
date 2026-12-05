@@ -5133,6 +5133,83 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["tech:catalog/contract/responsibility-cover-planning"]
+  - id: tech:term/mentor-shortfall
+    type: Concept
+    label: "Mentor shortfall"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/mentor-capacity
+    type: Concept
+    label: "Mentor capacity"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/person-in-development
+    type: Concept
+    label: "Person in development"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/experienced-mentor
+    type: Concept
+    label: "Experienced mentor"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/declaration-of-interest
+    type: Concept
+    label: "Declaration of interest"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/standing-aside
+    type: Concept
+    label: "Standing aside"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/matter-under-decision
+    type: Concept
+    label: "Matter under decision"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/single-holder-dependency
+    type: Concept
+    label: "Single-holder dependency"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/cover-arrangement
+    type: Concept
+    label: "Cover arrangement"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/cover-gap
+    type: Concept
+    label: "Cover gap"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/long-absence
+    type: Concept
+    label: "Long absence"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -14820,3 +14897,21 @@ edges:
   - from: tech:capability/responsibility-cover-planning
     to: tech:contract/responsibility-cover-planning
     type: documented_by
+  - from: tech:capability/mentor-capacity-monitoring
+    to: tech:capability/staffing-needs-planning
+    type: triggers
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Hiring a Technical Team member, trigger; Keeping enough experienced mentors, stages 1 and 2); graph relates_to edge to tech:subdomain/membership-hiring ('action on mentor shortfalls')"
+      note: "A raised mentor shortfall is one of the triggers of the staffing need; not requires, because a staffing need can be stated with no shortfall."
+  - from: tech:capability/conduct-and-conflict-of-interest-application
+    to: tech:capability/member-selection
+    type: parallel_with
+    props:
+      basis: "tech:catalog/contract/conduct-and-conflict-of-interest-application (Related capabilities); tech:journey/member-hiring stage 6 and props.deviations"
+      note: "Both at stage 6 (selection): interests are declared while the team selects; the journey's deviation says the capability is used in this stage alongside the shape's."
+  - from: tech:capability/responsibility-cover-planning
+    to: tech:capability/staffing-needs-planning
+    type: triggers
+    props:
+      basis: "ontologies/technical/knowledge-graph/graph.yaml (relates_to 'destination of cover gaps that need a new member'; tech:role/membership-coordinator 'Intake of cover gaps that need a new member'); tech:journey/member-hiring trigger and hands_from; tech:journey/single-holder-cover-review stage 4"
+      note: "A cover gap that needs a new member is passed to Membership & hiring, where the staffing need is worked out (contract guarantee 4). Only where a gap needs a new member; Staffing needs planning also starts without one."
