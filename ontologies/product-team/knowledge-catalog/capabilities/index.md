@@ -44,6 +44,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Product business model outline](product-business-model-outline.md) | Sets out, as part of a new product proposal, how the proposed product would earn and what it would need before it pays for itself. | draft |
 | [Product continuity planning](product-continuity-planning.md) | Planning how a successful product stays supported as the team and its members change. | draft |
 | [Product handover](product-handover.md) | Passing the product and its knowledge to successors or a receiving team once the Management Team has decided on a transfer, or to whoever the Management Team arranges as cover when the team cannot run its product. | draft |
+| [Product health assessment](product-health-assessment.md) | Judging from roadmap and product results whether the product and its team remain sustainable. | draft |
 | [Product purchasing](product-purchasing.md) | Selecting and ordering goods and outside services for the product within the team's buying limits and budget. | draft |
 | [Product results reporting](product-results-reporting.md) | Reporting product results to the Management Team and taking in its portfolio decisions, funding and capacity. | draft |
 | [Product retirement execution](product-retirement-execution.md) | Carrying out a retirement the Management Team has decided: giving customers notice, returning or deleting their data, ending contracts and switching the product off. | draft |

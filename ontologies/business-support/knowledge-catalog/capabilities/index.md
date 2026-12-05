@@ -52,6 +52,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Profit participation calculation](profit-participation-calculation.md) | Calculates each team's profit participation under the Management Team's profit rules and issues the result to the team. | draft |
 | [Profit-share allocation](profit-share-allocation.md) | Allocating among members the Business Support Team's agreed percentage of total company profits. | draft |
 | [Purchase requirements definition](purchase-requirements-definition.md) | Helps a team turn a need into clear requirements and a request it can send to vendors. | draft |
+| [Records disposal](records-disposal.md) | Sets how records are disposed of at the end of their retention period in a controlled, evidenced way, and disposes of the records it holds itself, while whoever holds any other record carries out its disposal. | draft |
 | [Recruiting partner engagement support](recruiting-partner-engagement-support.md) | Helps a team engage a chosen recruiting partner, including getting terms and a contract in place. | draft |
 | [Recruiting partner performance review](recruiting-partner-performance-review.md) | Tracks how engaged recruiting partners perform, so that later recommendations to teams are grounded in results. | draft |
 | [Recruiting partner search](recruiting-partner-search.md) | Finds outside recruiting partners and agencies that fit a team's hiring need, so the team can choose one. | draft |

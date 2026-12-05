@@ -1,0 +1,124 @@
+---
+id: bss:catalog/capability/vendor-security-requirements-guidance
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [bss:capability/vendor-security-requirements-guidance]
+sources:
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/knowledge-graph/graph.yaml
+  - bss:catalog/policy/procurement-advice-is-advisory
+  - bss:catalog/policy/privacy-requirements-published-once-for-every-team
+  - bss:catalog/contract/security-policy-risk-to-vendor-management-vendor-security-requirements
+  - bss:catalog/capability/vendor-security-requirements
+---
+
+# Vendor security requirements guidance
+
+Explains the security requirements vendors must meet and helps a team check a vendor against them. The explanation and the result of a check are handed to the team; the team decides what to do about the vendor.
+
+This entry is a draft of a **candidate** capability (`props.status: candidate`, `basis: map` in the graph). It is written for the journey *Finding and engaging a recruiting partner for a team* (`bss:journey/recruiting-partner-engagement`, stage 3). What the capability does in the other journeys that use it is covered only as far as the graph's description reaches. Nothing here is agreed until the steward approves it.
+
+## Where it sits
+
+Subdomain **Vendor management advice**, in the **Procurement Advisory** domain of the Business Support Team (`bss:subdomain/vendor-management`). The domain map gives the subdomain "Guidance on choosing vendors, on their performance and renewals, and on the security requirements vendors must meet". (A subdomain says where the responsibility sits; it does not act.)
+
+The graph relates the capability to two other places:
+
+- **Security policy & risk** (Business Support, Data Management & Security), "setting of the vendor security requirements". The context map carries the row "Security policy & risk | Vendor management advice | vendor security requirements | Vendors must meet security requirements"; its cross-domain contract exists. The requirements are set there and only explained here.
+- **Purchasing & outside services** (Product Team, Finance), "application of the requirements to its vendors". No context-map row runs from Vendor management advice to a Product Team; the row "sourcing and vendor advice" names Sourcing & purchasing advice (Open questions, 3).
+
+A second capability is described as assessing vendors: Vendor security requirements (`bss:capability/vendor-security-requirements`, Security policy & risk) "helps assess vendors against them", with the Security risk architect approving each result. Which of the two holds the check is not recorded (Open questions, 1; Cross-team conflict in the run's notes).
+
+## Roles
+
+All roles are candidates from the graph; none is agreed.
+
+- **Accountable:** Vendor security liaison (`bss:role/vendor-security-liaison`), "Responsibility for helping Product Teams understand and check the security requirements their vendors must meet, using Business Support's published security and privacy policies".
+- **Contributing:** Vendor relationship advisor (`bss:role/vendor-relationship-advisor`), "Placement of the security check in vendor selection and renewal"; Procurement guidance curator (`bss:role/procurement-guidance-curator`), "Vendor security checklist for self-service use".
+- **In this journey** (stage 3, "Vendor security and privacy check of candidate-data handling"): the Vendor security liaison and the Privacy officer (`bss:role/privacy-officer`), who is accountable for Data protection impact checks at the same stage. The stage names no Product Team role.
+
+## How it is done
+
+Candidate, from the graph: mode **AI-led and human-approved**, with **AI-autonomous** as a secondary mode; provider **in-house**. Reason given there: "Explaining requirements can be autonomous, but a vendor check that wrongly passes creates security risk, so a role approves each assessment." So an explanation of the published requirements may reach a team without a prior review, and the result of a check reaches the team only once a role has approved it. Which role approves is not named in the graph beyond the accountable role (Open questions, 1). That is a proposal in the graph, not a decision.
+
+## Starts when
+
+- A team asks which security requirements a vendor must meet, or asks for help checking a vendor against them (`bss:journey/vendor-security-check`, trigger: "A team asks whether a vendor meets the security requirements, at selection, renewal or after a change at the vendor").
+- In `bss:journey/recruiting-partner-engagement`, stage 3: suitable recruiting partners have been found (stage 2) and their handling of candidate data is to be checked before the team's choice (stage 4). Whether the stage runs because the team asked or for every partner found is not recorded (Open questions, 2).
+
+## Ends when
+
+- For an explanation: the team knows which published vendor security requirements apply to the vendor and what they ask.
+- For a check: the team holds an approved result saying which published requirements the vendor's evidence meets and what is missing, and decides what to do (`bss:journey/vendor-security-check`, outcome: "The team knows whether the vendor meets the requirements and what is missing, and decides what to do").
+
+The capability never ends with a vendor chosen, refused, contracted or paid, and never with a requirement set, changed or waived.
+
+## Exceptions
+
+Settled by a recorded source:
+
+- **Only published requirements are explained or checked against.** Vendor management advice may "Read the published requirements; explain them to a team in its guidance" and may not "Treat a draft as a requirement; set, change or waive a requirement" (cross-domain contract `security-policy-risk-to-vendor-management-vendor-security-requirements`, Permitted interactions).
+- **No result of a check reaches the team until a role has approved it** (graph, mode reason; candidate).
+- **A result is not a purchase decision.** It says what is met and what is missing; the team places its own orders and manages its own vendors within its limits ([policy](../policies/procurement-advice-is-advisory.md)). The security requirements themselves are a constraint the team accepts as it is, "with an explanation and help to meet them" (context map, design principle 2).
+- **Privacy requirements are not set or checked here.** They are published in Privacy & data protection ([policy](../policies/privacy-requirements-published-once-for-every-team.md)); at stage 3 of this journey the privacy side of a recruiting partner's handling of candidate data is Data protection impact checks (`bss:capability/data-protection-impact-checks`, Privacy & data protection).
+- **The vendor's evidence has not been provided.** Nothing is checked on a guess; the team provides it and asks again.
+
+Not settled; each is an open question:
+
+- The content of the requirements: none is in the repository (`bss:catalog/capability/vendor-security-requirements`, open question 10), so nothing can be explained or checked today.
+- Which evidence from a vendor is acceptable (`bss:journey/vendor-security-check`, stage 2, gap).
+- What follows when a vendor does not meet a requirement (`bss:journey/vendor-security-check`, stage 4, gap).
+- Whether the check must come before the team's choice or the contract (Open questions, 2).
+- A request from a team that is not a Product Team (Open questions, 5).
+
+## Rules it depends on
+
+- [Procurement advice is advisory: the team buys](../policies/procurement-advice-is-advisory.md) (`bss:catalog/policy/procurement-advice-is-advisory`, draft): a result chooses no vendor and approves no purchase. Its "What it does not change" section records that the non-negotiable security constraints still apply, with an explanation and help to meet them.
+- [Privacy requirements are published once, for every team, with help to meet them](../policies/privacy-requirements-published-once-for-every-team.md) (draft): the privacy side of a vendor's handling of personal data is not this capability's.
+
+Not rule entries, but recorded: the coupling "Data Management & Security → other domains: Open host service, published language" (context map, section 2); teams are not charged (domain map, Scope decisions, "Funding"). No rule in any catalog states that vendors must meet security requirements; the only text is the context-map row's reason (`bss:catalog/capability/vendor-security-requirements`, open question 7).
+
+No new rule is written with this entry.
+
+## Used by
+
+- `bss:journey/recruiting-partner-engagement`, stage 3, "Vendor security and privacy check of candidate-data handling"
+- `bss:journey/recruiting-partner-sourcing-advice`, stage 3
+- `bss:journey/vendor-security-check`, stages 1 and 2
+- `bss:journey/vendor-security-assessment`, stage 1
+- `bss:journey/vendor-selection-advice`, stage 3
+- `bss:journey/vendor-renewal-or-exit-advice`, stage 1
+- `bss:journey/buying-rule-change-propagation`, stages 2 and 4
+- `bss:journey/external-programme-adoption`, stage 2
+- `bss:journey/external-training-programme-adoption`, stage 3
+- `pt:journey/product-purchase-to-payment`, stage 3
+- `tech:journey/technology-scouting-to-experiment`, stage 3
+
+Only the first was examined for this draft; `bss:journey/vendor-security-check` was read for where the capability starts and ends.
+
+## Specification
+
+[`../specifications/vendor-security-requirements-guidance.feature`](../specifications/vendor-security-requirements-guidance.feature)
+
+## Contract
+
+[`../contracts/vendor-security-requirements-guidance.md`](../contracts/vendor-security-requirements-guidance.md) (draft). The published requirements arrive under [`../contracts/security-policy-risk-to-vendor-management-vendor-security-requirements.md`](../contracts/security-policy-risk-to-vendor-management-vendor-security-requirements.md) (draft). The only row towards a Product Team is realized by [`../contracts/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md`](../contracts/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md) (draft; its "Vendor advice" line is marked Open).
+
+## Evidence
+
+Nothing in the Business Support or Management RAG covers security requirements for vendors, or what Durion owes when a vendor such as a recruiting partner handles candidates' personal data, in any jurisdiction. This entry states no law, standard or contractual duty. The points are listed as evidence needed in the run's notes (United States: federal and the states involved, which are not listed; then Canada, federal and provincial).
+
+## Open questions
+
+1. **Two capabilities check vendors.** This one is "helping a team check a vendor against them", where "a role approves each assessment"; Vendor security requirements (Security policy & risk) "helps assess vendors against them", with the Security risk architect approving each result. This journey's stage 3 uses only this one; `pt:journey/outside-service-contracting` stage 2 uses only the other. Which holds the check, and which role approves its result, is not recorded. This entry describes the check as the graph describes it here, with the accountable role approving. Needs agreement from `bss-data-management-security`.
+2. **Whether the check is required, and when.** In this journey the check (stage 3) comes before the team's choice (stage 4). Whether a team may choose or contract a partner that has not been checked, and whether the stage runs for every partner found or only on the team's request, is not recorded (`bss:catalog/capability/vendor-security-requirements`, open question 5, asks the same of a contract's signature).
+3. **No context-map row carries a request, the vendor's evidence or a result between Vendor management advice and a Product Team**, the Technical Team or the Management Team. The row "sourcing and vendor advice" names Sourcing & purchasing advice and is one-way. Needs agreement from `pt-finance`.
+4. **What follows a result of "not met"**, and which evidence is acceptable: both are recorded gaps in `bss:journey/vendor-security-check`. No context-map row carries a result on to Security policy & risk for a risk assessment or a non-conformance. Needs agreement from `bss-data-management-security`.
+5. **Which teams may ask.** Business Support's own buying, the Technical Team (`tech:journey/technology-scouting-to-experiment`) and the Management Team's corporate buyer (`bss:journey/vendor-security-assessment`, stage 1) appear as users of guidance the domain map scopes to Product Teams.
+6. **How the security check and the privacy impact check at stage 3 relate.** They sit in two domains and are approved by two roles; whether the team receives one result or two, and whether either waits for the other, is not recorded. Needs agreement from `bss-data-management-security`.
+7. **Whether a vendor's evidence holds personal data** (for example details of the vendor's people), and whether a vendor can be one person. This entry assumes the evidence holds none; to be reviewed. In this journey the vendor handles candidates' personal data, but no candidate's data is an input here.
+8. **How Vendor management advice learns that a requirement changed**, and what happens to checks already made (`bss:journey/buying-rule-change-propagation`).
+9. **Whether a check is recorded, where and for how long** (Records management & retention); the service level; where the vendor security checklist is published; and the candidate role names.

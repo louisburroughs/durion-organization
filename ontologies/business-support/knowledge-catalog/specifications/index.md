@@ -52,6 +52,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Profit participation calculation](profit-participation-calculation.feature) | 4 scenarios. | draft |
 | [Profit-share allocation](profit-share-allocation.feature) | 5 scenarios. | draft |
 | [Purchase requirements definition](purchase-requirements-definition.feature) | 4 scenarios. | draft |
+| [Records disposal](records-disposal.feature) | 5 scenarios. | draft |
 | [Recruiting partner engagement support](recruiting-partner-engagement-support.feature) | 4 scenarios. | draft |
 | [Recruiting partner performance review](recruiting-partner-performance-review.feature) | 5 scenarios. | draft |
 | [Recruiting partner search](recruiting-partner-search.feature) | 3 scenarios. | draft |
