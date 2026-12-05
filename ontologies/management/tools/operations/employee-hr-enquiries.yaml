@@ -1,0 +1,248 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/employee-hr-enquiries"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/employee-hr-enquiries"
+contract: "mgmt:catalog/contract/employee-hr-enquiries"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a hiring and employment application."
+
+operations:
+  - id: "mgmt:operation/employee-hr-enquiries/record-enquiry"
+    purpose: "Record that an employee has asked a question about their pay, benefits, leave or employment."
+    kind: command
+    when_to_use: >-
+      Use it when an employee asks Human Resources a question, including one that carries a
+      notice of an absence or of a move.
+    when_not_to_use: >-
+      Do not use it to receive a complaint as a complaint; that is complaint intake. It
+      answers nothing and changes no record about the employee's pay, leave, benefits or
+      agreement.
+    inputs:
+      - fact: "The employee's question"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "From the employee, who holds no role here."
+      - fact: "That the employment record is open, and where the person works"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The record of the enquiry"
+        to: "mgmt:subdomain/payroll-benefits"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [5]
+    errors:
+      - "mgmt.not-found.employee-record-not-opened"
+      - "mgmt.undecided.enquiry-not-from-the-employee-concerned"
+    permission: "mgmt:permission/employee-hr-enquiries/record-enquiry"
+    callers:
+      roles:
+        - "mgmt:role/payroll-and-benefits-administrator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/payroll-and-benefits-administrator"
+      moment: after_effect
+      what_is_approved: "Afterwards, that the enquiries recorded came from the employees they concern."
+    open: true
+    open_note: "Who may ask and about whom, and whether enquiries are kept, are open (contract open question 3; entry open question 8)."
+
+  - id: "mgmt:operation/employee-hr-enquiries/issue-answer"
+    purpose: "Answer an employee's question from the employee's records and the published rules."
+    kind: command
+    when_to_use: >-
+      Use it when the employee's own records and the published rules hold the answer and the
+      question is neither sensitive nor disputed.
+    when_not_to_use: >-
+      Never use it to state what neither a record nor a published rule holds, to answer a
+      complaint, or to settle a sensitive or disputed question. It changes no pay, leave,
+      benefit or agreement and is not legal advice.
+    inputs:
+      - fact: "The employee's question"
+        from: "mgmt:subdomain/payroll-benefits"
+        personal_data: true
+        required: always
+      - fact: "The employee's pay, benefits, time and leave records"
+        from: "mgmt:subdomain/payroll-benefits"
+        personal_data: true
+        required: conditional
+        note: "When the answer rests on them."
+      - fact: "The employee's employment agreement"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: conditional
+        note: "When the question is about the agreement."
+      - fact: "The published rules"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "From Talent acquisition, Compliance or Organizational well-being, by subject."
+      - fact: "The limits the AI agent answers within"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: none is recorded."
+    outputs:
+      - fact: "The answer"
+        to: "open"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 4, 5]
+    errors:
+      - "mgmt.not-found.employee-record-not-opened"
+      - "mgmt.not-ready.work-location-not-recorded"
+      - "mgmt.not-found.no-record-or-published-rule-for-enquiry"
+      - "mgmt.not-permitted.complaint-handled-as-enquiry"
+      - "mgmt.undecided.sensitive-or-disputed-enquiry-not-defined"
+      - "mgmt.undecided.enquiry-answer-limits-not-set"
+      - "mgmt.undecided.enquiry-not-from-the-employee-concerned"
+    permission: "mgmt:permission/employee-hr-enquiries/issue-answer"
+    callers:
+      roles:
+        - "mgmt:role/payroll-and-benefits-administrator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/payroll-and-benefits-administrator"
+      moment: after_effect
+      what_is_approved: "Afterwards, that answers rested on the employee's records and the published rules, with nothing added."
+    open: true
+    open_note: "What makes a question sensitive or disputed and the limits the AI agent answers within are open (contract open questions 1 and 2). The destination is the employee, who holds no role."
+
+  - id: "mgmt:operation/employee-hr-enquiries/hand-over-enquiry"
+    purpose: "Pass an enquiry to a person in Human Resources, or a notice to the capability that records it."
+    kind: command
+    when_to_use: >-
+      Use it when a question is sensitive or disputed, when records and published rules do
+      not answer it, or when the enquiry carries a notice of a long absence or of a move.
+    when_not_to_use: >-
+      Do not use it to pass an enquiry to the employee's team or outside Human Resources.
+      It administers no leave, plans no cover and changes no record itself. Use
+      hand-over-complaint for a complaint.
+    inputs:
+      - fact: "The employee's question"
+        from: "mgmt:subdomain/payroll-benefits"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The enquiry, passed to a person"
+        to: "mgmt:role/payroll-and-benefits-administrator"
+        personal_data: true
+      - fact: "The enquiry, passed to a person"
+        to: "mgmt:role/employment-and-separation-officer"
+        personal_data: true
+      - fact: "The enquiry, passed to a person"
+        to: "mgmt:role/well-being-and-safety-coordinator"
+        personal_data: true
+      - fact: "The notice, passed on"
+        to: "mgmt:subdomain/payroll-benefits"
+        personal_data: true
+      - fact: "The notice, passed on"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2, 4, 5]
+    errors:
+      - "mgmt.not-found.enquiry-not-recorded"
+      - "mgmt.undecided.sensitive-or-disputed-enquiry-not-defined"
+      - "mgmt.undecided.long-absence-not-defined"
+      - "mgmt.undecided.privacy-request-in-enquiry"
+    permission: "mgmt:permission/employee-hr-enquiries/hand-over-enquiry"
+    callers:
+      roles:
+        - "mgmt:role/payroll-and-benefits-administrator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/payroll-and-benefits-administrator"
+      moment: after_effect
+      what_is_approved: "Afterwards, that every sensitive, disputed or unanswerable question reached a person, and every notice the capability that records it."
+    open: true
+    open_note: "Which role a question goes to, and what a notice must hold, are open (contract open questions 4 and 5). A privacy request has no route (entry open question 6)."
+
+  - id: "mgmt:operation/employee-hr-enquiries/hand-over-complaint"
+    purpose: "Pass an enquiry that is really a complaint about conduct or pay to complaint intake."
+    kind: command
+    when_to_use: >-
+      Use it as soon as an enquiry turns out to be a complaint about conduct or pay.
+    when_not_to_use: >-
+      Never use it to investigate, answer or decide the complaint. Do not use it for a peer
+      disagreement that is not a complaint; nothing here decides that route.
+    inputs:
+      - fact: "The employee's question"
+        from: "mgmt:subdomain/payroll-benefits"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The complaint, passed on"
+        to: "mgmt:role/employee-relations-investigator"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [3, 5]
+    errors:
+      - "mgmt.not-found.enquiry-not-recorded"
+      - "mgmt.not-permitted.complaint-handled-as-enquiry"
+    permission: "mgmt:permission/employee-hr-enquiries/hand-over-complaint"
+    callers:
+      roles:
+        - "mgmt:role/payroll-and-benefits-administrator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/payroll-and-benefits-administrator"
+      moment: after_effect
+      what_is_approved: "Afterwards, that every enquiry that was a complaint reached complaint intake and none was answered as an enquiry."
+    open: true
+    open_note: "Complaint intake has no contract yet (contract open question 6). A complaint about a Management Team member is received in Governance; whether an enquiry holding one goes there directly is not stated."
+
+  - id: "mgmt:operation/employee-hr-enquiries/read-enquiry"
+    purpose: "Read an enquiry and how it ended."
+    kind: query
+    when_to_use: >-
+      Use it inside Human Resources to take up an enquiry passed to a person, or to review
+      afterwards what the AI agent answered.
+    when_not_to_use: >-
+      It is not a way for a team or another domain to learn what an employee asked.
+    inputs:
+      - fact: "Which enquiry"
+        from: "mgmt:subdomain/payroll-benefits"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The record of the enquiry"
+        to: "mgmt:subdomain/payroll-benefits"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [5]
+    errors:
+      - "mgmt.not-found.enquiry-not-recorded"
+    permission: "mgmt:permission/employee-hr-enquiries/read-enquiry"
+    callers:
+      roles:
+        - "mgmt:role/payroll-and-benefits-administrator"
+        - "mgmt:role/employment-and-separation-officer"
+        - "mgmt:role/well-being-and-safety-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "Every hand-over here stays inside Human Resources (one domain, shared model); no event is defined and no cross-domain contract exists."
+  - "The mode's rule makes every command unattended with review afterwards; the limits the AI agent answers within are not recorded, so the review has nothing yet to test against (contract open question 2)."
+  - "A privacy request raised in an enquiry has no operation: no context-map row links Human Resources and Business Support's Privacy & data protection."
+  - "The employee asks and is answered but holds no role in a graph; the accountable role is the only caller of the commands, on whose behalf the AI agent acts."
+  - "The AI-agent and personal-data flags are drafts, not reviewed by Data Management & Security."

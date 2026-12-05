@@ -1,0 +1,207 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/workplace-health-and-safety"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/workplace-health-and-safety"
+contract: "mgmt:catalog/contract/workplace-health-and-safety"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a hiring and employment application."
+
+operations:
+  - id: "mgmt:operation/workplace-health-and-safety/record-health-and-safety-report"
+    purpose: "Record a report of a hazard, an injury or an illness."
+    kind: command
+    when_to_use: >-
+      Use it when an employee reports a hazard, an injury or an illness connected with their
+      work. An AI agent may help take the report in a session with a person.
+    when_not_to_use: >-
+      Do not use it to receive a conduct or wage complaint, a request for leave or a request
+      for a workplace accommodation. It reports nothing to a regulator and makes no
+      workers' compensation claim.
+    inputs:
+      - fact: "A report of a hazard, an injury or an illness"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "From the employee, who holds no role here. It may hold facts about a person's health."
+    outputs:
+      - fact: "The health and safety record"
+        to: "mgmt:subdomain/organizational-well-being"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1]
+    errors:
+      - "mgmt.undecided.workplace-accommodation-request"
+      - "mgmt.undecided.workers-compensation-claim"
+    permission: "mgmt:permission/workplace-health-and-safety/record-health-and-safety-report"
+    callers:
+      roles:
+        - "mgmt:role/well-being-and-safety-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Where reports are kept and apart from which records, and what happens to a report that holds an accommodation request or a compensation claim, are open (entry open questions 2, 3 and 9)."
+
+  - id: "mgmt:operation/workplace-health-and-safety/record-follow-up"
+    purpose: "Record the follow-up a person has made of a report, or of a return from a long absence."
+    kind: command
+    when_to_use: >-
+      Use it when the person holding the accountable role has followed up a report, or an
+      employee's return to work after a long absence, including a need for a device or
+      equipment found in the follow-up.
+    when_not_to_use: >-
+      Do not use it to administer leave, plan cover, issue a device or decide a workplace
+      accommodation. An AI agent never decides the follow-up.
+    inputs:
+      - fact: "The health and safety record"
+        from: "mgmt:subdomain/organizational-well-being"
+        personal_data: true
+        required: conditional
+        note: "When the follow-up is of a report."
+      - fact: "That an employee returns to work after a long absence"
+        from: "mgmt:subdomain/payroll-benefits"
+        personal_data: true
+        required: conditional
+        note: "At a return. Open: who passes it."
+      - fact: "The health and safety obligations"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: conditional
+        note: "When an obligation is applied."
+      - fact: "Where the person works"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: conditional
+        note: "When an obligation depends on the place."
+    outputs:
+      - fact: "The health and safety record"
+        to: "mgmt:subdomain/organizational-well-being"
+        personal_data: true
+      - fact: "The request for a device or equipment"
+        to: "open"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [2, 4, 6, 7]
+    errors:
+      - "mgmt.not-found.health-and-safety-report-not-recorded"
+      - "mgmt.not-ready.work-location-not-recorded"
+      - "mgmt.not-ready.health-and-safety-obligations-not-published-for-work-location"
+      - "mgmt.undecided.equipment-request-route"
+      - "mgmt.undecided.return-to-work-follow-up-content"
+      - "mgmt.undecided.workplace-accommodation-request"
+    permission: "mgmt:permission/workplace-health-and-safety/record-follow-up"
+    callers:
+      roles:
+        - "mgmt:role/well-being-and-safety-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What a return-to-work follow-up holds, and how a request for equipment reaches Workplace technology & support (no context-map row), are open (contract open questions 2 and 3)."
+
+  - id: "mgmt:operation/workplace-health-and-safety/hand-over-incident-facts"
+    purpose: "Pass the facts of an incident to Compliance, which tracks the obligations and the reporting."
+    kind: command
+    when_to_use: >-
+      Use it when a report of a hazard, an injury or an illness has been recorded and
+      Compliance needs the incident facts.
+    when_not_to_use: >-
+      Never use it to report to a regulator; Compliance does that. Do not pass a fact that
+      identifies a person until it is decided whether incident facts may.
+    inputs:
+      - fact: "The health and safety record"
+        from: "mgmt:subdomain/organizational-well-being"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The incident facts"
+        to: "mgmt:subdomain/compliance"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3]
+    errors:
+      - "mgmt.not-found.health-and-safety-report-not-recorded"
+      - "mgmt.undecided.incident-facts-identifying-a-person"
+    permission: "mgmt:permission/workplace-health-and-safety/hand-over-incident-facts"
+    callers:
+      roles:
+        - "mgmt:role/well-being-and-safety-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether incident facts may identify a person is open (contract open question 1); the output is flagged as not personal data until it is decided. No cross-domain contract exists for the context-map row, so no event is defined."
+
+  - id: "mgmt:operation/workplace-health-and-safety/read-health-and-safety-record"
+    purpose: "Read a recorded report and its follow-up."
+    kind: query
+    when_to_use: >-
+      Use it inside Organizational well-being to follow a report up or to prepare the facts
+      Compliance asks for.
+    when_not_to_use: >-
+      It is not a way for a team or another domain to learn of a person's injury or illness.
+    inputs:
+      - fact: "Which report"
+        from: "mgmt:subdomain/organizational-well-being"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The health and safety record"
+        to: "mgmt:subdomain/organizational-well-being"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1]
+    errors:
+      - "mgmt.not-found.health-and-safety-report-not-recorded"
+      - "mgmt.not-permitted.individual-health-and-safety-data-requested"
+    permission: "mgmt:permission/workplace-health-and-safety/read-health-and-safety-record"
+    callers:
+      roles:
+        - "mgmt:role/well-being-and-safety-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/workplace-health-and-safety/read-trends-in-aggregate"
+    purpose: "Read health and safety trends in aggregate, as people risk."
+    kind: query
+    when_to_use: >-
+      Use it when health and safety trends are compiled into aggregate people-risk signals.
+    when_not_to_use: >-
+      Never use it to learn about one person. It returns nothing for a group too small to
+      keep a person unidentifiable.
+    inputs:
+      - fact: "Which period"
+        from: "mgmt:subdomain/organizational-well-being"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Health and safety trends"
+        to: "mgmt:subdomain/organizational-well-being"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [5]
+    errors:
+      - "mgmt.not-found.health-and-safety-report-not-recorded"
+      - "mgmt.not-permitted.individual-health-and-safety-data-requested"
+      - "mgmt.undecided.health-and-safety-aggregation-level"
+    permission: "mgmt:permission/workplace-health-and-safety/read-trends-in-aggregate"
+    callers:
+      roles:
+        - "mgmt:role/well-being-and-safety-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The level of aggregation that keeps a person unidentifiable is not decided (entry open question 7). Passing the trends to Enterprise risk is aggregate people-risk reporting's, which has no contract yet."
+
+open_questions:
+  - "No event is defined: the context-map rows to Compliance and to Enterprise risk have no cross-domain contract (contract Links)."
+  - "No operation requests a device: no context-map row links Organizational well-being and Workplace technology & support; the need is recorded in the follow-up (contract open question 2)."
+  - "No operation decides a workplace accommodation or handles a workers' compensation claim: no capability covers either (journey gaps)."
+  - "The law on workplace health and safety, injury and illness records and their confidentiality has no source in the RAG; no operation carries a time limit, a form or a retention period."
+  - "The AI-agent and personal-data flags are drafts, not reviewed by Data Management & Security."

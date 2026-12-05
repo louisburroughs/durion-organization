@@ -1,0 +1,239 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/regulatory-filings-and-inspections"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/regulatory-filings-and-inspections"
+contract: "mgmt:catalog/contract/regulatory-filings-and-inspections"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/regulatory-filings-and-inspections/propose-filing"
+    purpose: "Prepare a routine compliance filing from the published obligation and the content its owning subdomains supplied, for a role holder to approve."
+    kind: command
+    when_to_use: >-
+      Use it when a routine compliance filing or notice falls due and the subdomains that hold
+      its content have supplied it.
+    when_not_to_use: >-
+      Do not use it for a tax return, a statutory financial filing or an offering filing; those
+      are kept in Tax & statutory filings and New investor relations. It submits nothing, and it
+      never states a fact no subdomain supplied.
+    inputs:
+      - fact: "The filing that falls due"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+      - fact: "The content of the filing"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "From the subdomain that holds it; whether it may hold personal data is open (contract Inputs)."
+      - fact: "The request for Compliance's part in an offering filing"
+        from: "mgmt:subdomain/new-investor-relations"
+        personal_data: false
+        required: open
+        note: "Open: what is asked of this capability in a capital raise (contract open question 1)."
+    outputs:
+      - fact: "The prepared filing, for approval"
+        to: "mgmt:role/compliance-officer"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [2, 4, 7]
+    errors:
+      - "mgmt.not-ready.filing-content-not-supplied"
+      - "mgmt.declined.filing-kept-in-another-subdomain"
+      - "mgmt.not-found.obligation-not-in-register"
+      - "mgmt.undecided.jurisdictions-not-listed"
+      - "mgmt.undecided.compliance-part-in-offering-filing"
+    permission: "mgmt:permission/regulatory-filings-and-inspections/propose-filing"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/compliance-officer"
+      moment: before_effect
+      what_is_approved: "The prepared filing, before it is treated as ready for the disclosure gate or for submission."
+    open: true
+    open_note: "Which filings fall due is not published, by which link owning subdomains supply content is not recorded, and what the capability does beside Offering filings is open (contract open questions 1 and 6)."
+
+  - id: "mgmt:operation/regulatory-filings-and-inspections/approve-filing"
+    purpose: "Approve a prepared routine compliance filing, which submits it to the regulator or government agency and records it."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has read the prepared filing against the
+      content supplied and the filing has passed the disclosure gate.
+    when_not_to_use: >-
+      Never called by an AI agent. It is not the signature of an authorized signatory, and it
+      never submits an offering filing, a tax return or a statutory financial filing.
+    inputs:
+      - fact: "The prepared filing, for approval"
+        from: "mgmt:subdomain/compliance"
+        personal_data: true
+        required: always
+      - fact: "That the filing has passed the disclosure gate"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+        note: "Both halves of the gate; Governance's half comes from the disclosure policy. Open: how the halves combine."
+      - fact: "The signature"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "Open: who signs a filing for the corporation is not recorded (contract open question 4)."
+    outputs:
+      - fact: "The filing as submitted"
+        to: "external party: regulators and government agencies"
+        personal_data: true
+      - fact: "The record of the filing"
+        to: "mgmt:subdomain/compliance"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 4, 6]
+    errors:
+      - "mgmt.not-ready.disclosure-gate-not-passed"
+      - "mgmt.declined.prepared-filing-not-accepted"
+      - "mgmt.undecided.filing-signatory-not-named"
+      - "mgmt.undecided.filing-late-or-rejected"
+      - "mgmt.undecided.compliance-part-in-offering-filing"
+    permission: "mgmt:permission/regulatory-filings-and-inspections/approve-filing"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/compliance-officer"
+      moment: before_effect
+      what_is_approved: "That this filing, with this content, goes to the regulator or government agency."
+    open: true
+    open_note: "Who signs, whether the approver and the signatory are the same role, and what follows a late or rejected filing are open (contract open questions 3 and 4)."
+
+  - id: "mgmt:operation/regulatory-filings-and-inspections/record-notice-triage"
+    purpose: "Record a notice or the announcement of an inspection from a regulator, and whether it is routine or opens an inquiry or audit."
+    kind: command
+    when_to_use: >-
+      Use it when a notice or the announcement of an inspection reaches Compliance. A notice
+      that opens an inquiry or audit is passed to the government inquiry response.
+    when_not_to_use: >-
+      Do not use it to answer the notice. Where it cannot be told whether the notice is routine,
+      it stops; it never treats a notice as routine on an assumption.
+    inputs:
+      - fact: "A notice or the announcement of an inspection"
+        from: "external party: regulators and government agencies"
+        personal_data: true
+        required: always
+        note: "Whether it holds personal data depends on the notice. Open: how official mail received in Governance reaches Compliance."
+    outputs:
+      - fact: "The record of the notice"
+        to: "mgmt:subdomain/compliance"
+        personal_data: false
+      - fact: "A notice that opens an inquiry or audit"
+        to: "mgmt:subdomain/compliance"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [3, 6]
+    errors:
+      - "mgmt.undecided.routine-notice-or-inquiry"
+    permission: "mgmt:permission/regulatory-filings-and-inspections/record-notice-triage"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/compliance-officer"
+      moment: before_effect
+      what_is_approved: "That the notice is routine, or that it opens an inquiry or audit and is passed on."
+    open: true
+    open_note: "The line between a routine inspection or notice and an inquiry or audit is not defined (contract open question 2)."
+
+  - id: "mgmt:operation/regulatory-filings-and-inspections/record-inspection-outcome"
+    purpose: "Record a routine inspection and its findings, and pass the findings on for control remediation follow-up."
+    kind: command
+    when_to_use: >-
+      Use it when a regulator or government agency has carried out a routine inspection.
+    when_not_to_use: >-
+      Do not use it for an inquiry or audit; the government inquiry response keeps those.
+      It agrees no fix and closes no finding; follow-up does that.
+    inputs:
+      - fact: "The findings of an inspection"
+        from: "external party: regulators and government agencies"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The findings of an inspection"
+        to: "mgmt:subdomain/compliance"
+        personal_data: false
+      - fact: "The record of the inspection"
+        to: "mgmt:subdomain/compliance"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [5, 6]
+    errors:
+      - "mgmt.undecided.routine-notice-or-inquiry"
+    permission: "mgmt:permission/regulatory-filings-and-inspections/record-inspection-outcome"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/compliance-officer"
+      moment: before_effect
+      what_is_approved: "That the record states what the regulator found, before the findings are passed on."
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/regulatory-filings-and-inspections/read-filing-status"
+    purpose: "Read whether a routine compliance filing, notice or inspection is prepared, approved, submitted or closed."
+    kind: query
+    when_to_use: >-
+      Use it to learn where a routine compliance filing, notice or inspection stands.
+    when_not_to_use: >-
+      Do not use it for a tax return, a statutory financial filing, an offering filing or an
+      inquiry; ask the subdomain or capability that keeps it. It returns no content of a filing.
+    inputs:
+      - fact: "Which filing, notice or inspection is asked about"
+        from: "open"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The record of the filing, the notice or the inspection"
+        to: "open"
+        personal_data: false
+    preconditions: []
+    guarantees: [2, 6]
+    errors:
+      - "mgmt.not-found.filing-or-inspection-not-found"
+      - "mgmt.not-ready.filing-not-approved"
+    permission: "mgmt:permission/regulatory-filings-and-inspections/read-filing-status"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+        - "mgmt:role/corporate-secretary"
+        - "mgmt:role/investor-relations-officer"
+        - "mgmt:role/enterprise-risk-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "The callers are roles the journeys name beside this capability; which roles may read the status is not recorded."
+
+open_questions:
+  - "What this capability does in stage 6 of the capital raise is open; no operation prepares, reviews or submits an offering filing (contract open question 1)."
+  - "No operation records a signature: who signs a filing for the corporation is not recorded, and the list of signatories is kept in Governance (contract open question 4)."
+  - "No operation records a decline: a prepared filing that is not accepted stays unsubmitted and is proposed again (mgmt.declined.prepared-filing-not-accepted)."
+  - "Regulators and government agencies are an external party on the Management context map; no contract covers the link, so no event is defined for a submission or a notice."
+  - "The hand-overs to Government inquiry response, Control remediation follow-up and Regulator relationship management stay inside Compliance, which may share a model; no cross-domain contract is needed or referenced."
+  - "A filing's content from an owning subdomain is an input fact, not a command; only Organizational well-being has a context-map row for it (contract open question 6)."

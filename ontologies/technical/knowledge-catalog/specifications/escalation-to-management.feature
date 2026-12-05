@@ -1,0 +1,45 @@
+# id: tech:catalog/specification/escalation-to-management
+# status: draft
+# steward: TBD
+# capability: tech:capability/escalation-to-management
+# rules: pt:catalog/invariant/consensus-not-voting; mgmt:catalog/contract/common-consensus-decision-making (guarantee 8)
+# sources: ontologies/technical/domain-models/domain-map.md (Team Management, Consensus decisions & escalation;
+#          Decisions from review, 5 December 2026), ontologies/management/domain-models/domain-map.md
+#          (Decisions from review, 5 December 2026), ontologies/technical/knowledge-graph/graph.yaml
+#          (description, mode and mode reason of the capability), ontologies/technical/domain-models/journey-map.md
+#          (unresolved-issue-escalation; mentor-capacity stage 5)
+# Not specified because undecided: whether a persistent mentor shortfall is escalated here without a failed
+# consensus; when a failed consensus counts as a persistent deadlock; which steps must come first for a matter
+# that is not a hiring decision; what the Management Team's resolution is for the team when the matter is not
+# a hiring decision; what happens if the team still cannot reach consensus after a hiring decision is returned.
+# See Open questions in capabilities/escalation-to-management.md.
+Feature: Escalation to Management
+  Taking issues the Technical Team cannot resolve by consensus to the Management Team for resolution.
+
+  Scenario: An issue the team cannot resolve by consensus is taken to the Management Team
+    Given the Technical Team has sought consensus on an issue and has not reached it
+    And the team's members judge that consensus has failed
+    When the Consensus facilitator takes the issue to the Management Team
+    Then the issue is with Governance for resolution
+    And the issue stays undecided in the team
+    And no vote or tie-breaker settles it
+
+  Scenario: A hiring decision is escalated only after consensus facilitation
+    Given the Technical Team has not reached consensus on a hiring decision
+    And Business Support's consensus facilitation has not been tried on it
+    When the hiring decision is to be taken to the Management Team
+    Then it is not escalated
+    And it goes to Business Support's consensus facilitation first
+
+  Scenario: The outcome of an escalated hiring decision returns the matter to the team
+    Given a hiring decision of the Technical Team has been escalated to the Management Team
+    When the Management Team gives its outcome
+    Then the outcome is direction to the team
+    And the hiring decision is the team's only when the team itself has reached consensus on it
+    And no vacancy is opened and nobody is handed over for employment on the outcome alone
+
+  Scenario: A drafted referral is not an escalation
+    Given an AI agent has assembled the steps already taken and drafted a referral
+    And the team's members have not judged that consensus has failed
+    When the draft is ready
+    Then nothing is taken to the Management Team

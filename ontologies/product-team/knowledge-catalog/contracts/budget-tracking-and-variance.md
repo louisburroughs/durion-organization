@@ -1,0 +1,122 @@
+---
+id: pt:catalog/contract/budget-tracking-and-variance
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/budget-tracking-and-variance
+graph_nodes: [pt:capability/budget-tracking-and-variance]
+sources:
+  - pt:catalog/capability/budget-tracking-and-variance
+  - pt:catalog/specification/budget-tracking-and-variance
+  - pt:catalog/invariant/consensus-not-voting
+  - pt:catalog/contract/operating-budget-planning
+  - mgmt:catalog/policy/spend-reported-back-to-each-team
+  - mgmt:catalog/contract/payables-to-team-budget-pl-spend-against-budget
+  - bss:catalog/contract/service-usage-demand-reporting-to-team-budget-pl-usage-reports
+  - bss:catalog/policy/usage-is-not-a-basis-for-charging
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+---
+
+# Budget tracking and variance: capability contract
+
+Promises a Product Team that it can see its actuals against its agreed budget, and whether the budget covers a need that has arisen, and that seeing it decides nothing. Written for `pt:journey/budget-revision`, stage 1 ("Statement of the unplanned need and its cost"); the capability's other journeys were read for inputs and triggers only. The capability sits in **Team budget & P&L** (`pt:subdomain/team-budget-pl`). It is a draft of a candidate capability; all roles named are candidates, and the grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The agreed operating budget | The budget the actuals and the need are set against | Team budget & P&L (`pt:capability/operating-budget-planning`) | no | always |
+| The spend report | The team's expense and company-card spend for the period, as issued | Payables (Management Team), over `mgmt:catalog/contract/payables-to-team-budget-pl-spend-against-budget` | Open; flagged yes until decided: whether the report shows which person claimed or spent is open in that contract. Held in Payables | for a comparison |
+| The usage report | The team's use of Business Support's services for the period | Service usage & demand reporting (Business Support Team), over `bss:catalog/contract/service-usage-demand-reporting-to-team-budget-pl-usage-reports` | no | Open: what it adds to the comparison (question 5) |
+| Reports of purchase spend | What the team has bought and committed | Purchasing & outside services; Team purchasing coordinator (same domain) | no | for a comparison |
+| Revenue actuals | What the product earned in the period | Open: no context-map row carries them (question 3) | no | Open |
+| The cost of service credits and refunds | What the credits and refunds decided in Customer success & accounts and issued through central billing cost | Open: no context-map row carries it (question 3) | Open: no, if only totals are carried | Open |
+| The unplanned need and its cost | A need the budget may not cover, with what it would cost | Team finance steward; Team purchasing coordinator. Open: whether any member may state it (question 7) | no | to set a need against the budget |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The comparison | Actuals against the agreed budget for the period, with the variances | Team budget & P&L; Team finance steward; the Product Team | Open, following the spend report |
+| The stated need set against the budget | The need, its cost, and whether what remains of the agreed budget covers it (covers / does not cover) | The Product Team, for the stages of the journey that follow; Team finance steward | no |
+
+Nothing leaves the team from this capability. The journeys show the comparison informing Business Support's advice and financial risk reporting; no context-map row carries it out (question 4).
+
+## Preconditions
+
+1. The team has an agreed operating budget (scenarios "Actuals are compared with the agreed budget and the variances are known to the team" and "An unplanned need and its cost are set against what remains of the budget"; made true by `pt:capability/operating-budget-planning`).
+2. For a comparison: the spend report for the period has been issued to the team (first scenario; made true by `mgmt:capability/team-spend-reporting`).
+3. To set a need against the budget: the need and its cost have been stated (second scenario; journey stage 1).
+
+## Guarantees
+
+1. The comparison shows the actuals for the period against the agreed budget, includes the expense and company-card spend that was reported, and makes the variances known to the team (scenario "Actuals are compared with the agreed budget and the variances are known to the team").
+2. For a stated need, the team knows whether what remains of the agreed budget covers it (scenario "An unplanned need and its cost are set against what remains of the budget").
+3. It decides nothing: the budget is unchanged until the team agrees a change by consensus, and no purchase, hire or spending is approved or stopped by a comparison (scenario "A variance or an uncovered need changes nothing by itself"; `pt:catalog/invariant/consensus-not-voting`).
+4. The comparison shows no actual that the reports do not hold, is not a record in the books, and the spend report it reads approves nothing (scenario "The spend report informs the comparison and approves nothing"; `mgmt:catalog/policy/spend-reported-back-to-each-team`, point 4).
+
+It promises nothing about which variances are flagged for the team's decision, about the periods compared, or about revenue and the cost of credits and refunds being complete (questions 1 to 3).
+
+## Error behaviour
+
+Codes marked *new* are proposed in the notes for the team's `contracts/errors.md`. No scenario covers the `undecided` rows.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| The team has no operating budget to compare with (precondition 1) | `pt.not-ready.operating-budget-missing` | No comparison and no result is given | Set the team's operating budget first |
+| The spend report for the period has not been issued (precondition 2) | `mgmt.not-found.spend-report-not-issued` | No comparison is given for that period; earlier comparisons are unchanged | Ask again once Payables has issued the report |
+| A need is to be set against the budget and its cost has not been stated (precondition 3) | `pt.not-ready.unplanned-need-cost-not-stated` (*new*) | No result is given; the budget is unchanged | State the need and its cost, then ask again |
+| A comparison is looked for and none exists for the period | `pt.not-found.budget-comparison-not-found` (*new*) | Nothing is returned | Have the comparison made |
+| The caller asks which variances call for the team's decision, or whether one is a matter for the Management Team | `pt.undecided.variance-thresholds-undefined` (*new*) | Every variance is shown; none is ranked on an assumed threshold | Stop and raise the open question (question 1) |
+| The comparison is asked for a period no rule defines | `pt.undecided.budget-tracking-period-undefined` (*new*) | Open | Stop and raise the open question (question 2) |
+| Revenue actuals, or the cost of service credits and refunds, are to be included and no context-map row carries them | `pt.undecided.revenue-and-credit-actuals-source-undefined` (*new*) | The comparison says that they are not included; nothing is assumed | Stop and raise the open question (question 3) |
+| The comparison, or a stated need, is to pass outside the team | `pt.undecided.budget-comparison-handover-not-agreed` (*new*) | Nothing is passed on an unrecorded link | Stop and raise the open question (question 4) |
+
+Failures of the spend report and the usage report themselves are defined by the Management and Business Support contracts, not here.
+
+## Rules enforced
+
+- `pt:catalog/invariant/consensus-not-voting`: guarantee 3.
+- `mgmt:catalog/policy/spend-reported-back-to-each-team` (the Management Team's rule; honoured from the team's side): guarantee 4.
+- `bss:catalog/policy/usage-is-not-a-basis-for-charging`: the usage report enters as use, never as a charge (Inputs).
+- The absence of an approval rests on the candidate mode in the graph (deterministic), not on a catalog rule.
+
+## Related capabilities
+
+Edges within `pt:journey/budget-revision` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `pt:capability/budget-tracking-and-variance` | parallel_with | `pt:capability/revenue-and-cost-forecasting` | Both in stage 1, "Statement of the unplanned need and its cost"; no source shows either using the other's output |
+| `pt:capability/budget-tracking-and-variance` | precedes | `bss:capability/funding-and-phasing-options` | Stage 1 before stage 2. Mere order: nothing requires the team to ask for advice |
+| `pt:capability/budget-tracking-and-variance` | precedes | `bss:capability/budget-and-limit-guidance` | Stage 1 before stage 2 |
+
+Not reported: `requires` on `pt:capability/operating-budget-planning` (it makes precondition 1 true, but in this journey it is used at stage 3, after this capability; the edge would contradict the stage order).
+
+## Links
+
+- Capability entry: [`../capabilities/budget-tracking-and-variance.md`](../capabilities/budget-tracking-and-variance.md)
+- Specification: [`../specifications/budget-tracking-and-variance.feature`](../specifications/budget-tracking-and-variance.feature)
+- Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md); [`spend-reported-back-to-each-team`](../../../management/knowledge-catalog/policies/spend-reported-back-to-each-team.md); [`usage-is-not-a-basis-for-charging`](../../../business-support/knowledge-catalog/policies/usage-is-not-a-basis-for-charging.md)
+- Decisions (domain map "Decisions from review" row, ADR or DDR): Management domain map, "Who owns employee expenses, company cards and financial fraud?"; Product Team domain map, "Which Product Team subdomain decides a service credit or refund for a customer?".
+- Cross-domain contracts it relies on: [`payables-to-team-budget-pl-spend-against-budget`](../../../management/knowledge-catalog/contracts/payables-to-team-budget-pl-spend-against-budget.md) (Management Team's); [`service-usage-demand-reporting-to-team-budget-pl-usage-reports`](../../../business-support/knowledge-catalog/contracts/service-usage-demand-reporting-to-team-budget-pl-usage-reports.md) (Business Support's). None is written here: the row "Team budget & P&L | Purchasing & outside services | spend within budget" is inside one domain.
+
+## Open questions
+
+For the steward: none that would change this journey's stages, the capability's owner or a scenario above.
+
+Parked:
+
+1. **Variance thresholds**, and when a variance becomes a matter for the Management Team.
+2. **The budget period and the reporting period.**
+3. **The source of revenue actuals and of the cost of service credits and refunds**: no context-map row. Needs agreement from `pt-go-to-market`, `pt-customer-experience` and `mgmt-finance-investor-relations`.
+4. **Whether the comparison may leave the team** (to Business Support's advisors, to Enterprise risk): no row carries it. Needs agreement from `bss-financial-advisory`.
+5. **What the usage report adds to the comparison.**
+6. **How the team's agreed budget reaches Payables**, and so whether the comparison is made in Payables, in the team or both (the spend report's contract, question 1). Needs agreement from `mgmt-finance-investor-relations`.
+7. **Who may state an unplanned need.**
+8. **Personal data** if the spend report shows spend by person; **people costs and supplier spend** in the comparison; **carry-over of unspent profit-share funds**.

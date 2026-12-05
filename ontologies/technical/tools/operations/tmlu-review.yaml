@@ -1,0 +1,173 @@
+# Tool design for the capability "TMLU review" (Technical Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/tmlu-review, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the review is a conversation between people. No operation here holds
+# a review, reaches its result, revises a TMLU, decides an advancement or sets pay.
+# An AI agent may only help gather evidence, in a session a person is driving; it may
+# not record a result. No operation carries the content of a TMLU or of a review out
+# of the team's own TMLU records.
+
+id: "tech:tools/operations/tmlu-review"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/tmlu-review"
+contract: "tech:catalog/contract/tmlu-review"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: manual
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+
+operations:
+  - id: "tech:operation/tmlu-review/check-commitment-evidence"
+    purpose: "Gather the evidence of what was agreed and of delivered work against a member's commitments, to prepare a review."
+    kind: query
+    when_to_use: >-
+      Use it before a review conversation, for example when a member's responsibilities have changed
+      after an advancement, so that the people who hold the review have the evidence in front of them.
+    when_not_to_use: >-
+      It changes nothing and reviews nothing: what it gathers is not a review and gives no result.
+      It never gives evidence to anyone outside the team's own TMLU records.
+    inputs:
+      - fact: "What the member and the team last agreed as the member's commitments"
+        from: "tech:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "Held in the team's own TMLU records. What an AI agent may read is not decided (contract open question 8)."
+      - fact: "Which responsibilities the member has agreed to take"
+        from: "tech:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: conditional
+        note: "When the member's responsibilities have changed."
+      - fact: "What the member has delivered, set against the commitments"
+        from: "tech:role/work-coordinator"
+        personal_data: true
+        required: open
+        note: "No source says a review cannot be held without it."
+    outputs:
+      - fact: "Evidence of what was agreed and of delivered work, gathered for the review"
+        to: "tech:role/tmlu-steward"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2, 4]
+    errors:
+      - "tech.not-ready.person-not-a-team-member"
+      - "tech.not-found.tmlu-record-not-found"
+      - "tech.not-permitted.tmlu-content-stays-in-the-team"
+      - "tech.undecided.tmlu-record-access-within-the-team"
+    permission: "tech:permission/tmlu-review/check-commitment-evidence"
+    callers:
+      roles:
+        - "tech:role/tmlu-steward"
+        - "tech:role/work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 8: what an AI agent may read, and who in the team may see the content of a member's TMLU, is undecided."
+
+  - id: "tech:operation/tmlu-review/record-review-result"
+    purpose: "Record that people have reviewed a member's TMLU and which result they reached: confirmed, or a revision needed."
+    kind: command
+    when_to_use: >-
+      Use it once the review conversation has been held between people, so that the team's own TMLU
+      records show that the member's TMLU was reviewed and with which result.
+    when_not_to_use: >-
+      Never on gathered evidence alone, and never by an AI agent. It revises no TMLU: the current TMLU
+      stands until an agreed TMLU is recorded in TMLU record keeping. It decides no advancement, sets no
+      role or pay and changes no allocation of responsibilities.
+    inputs:
+      - fact: "That a scheduled review falls due, or that the member's responsibilities change"
+        from: "tech:subdomain/responsibilities-tmlus"
+        personal_data: false
+        required: always
+        note: "The interval of a scheduled review is set by the TMLU procedures and is not stated (contract open question 7)."
+      - fact: "That the member's advancement has been recognised"
+        from: "open"
+        personal_data: true
+        required: conditional
+        note: "When the review follows an advancement. Who decides an advancement is not recorded, and no context-map row carries the fact (contract open questions 2 and 9)."
+      - fact: "That people have held the review, and what they found"
+        from: "tech:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "Given by the member concerned and the members who took part, in person; the graph has no role for a team member as such. Who takes part is open (contract open question 5)."
+      - fact: "The pay and reward decision"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "Whether the review depends on it is not decided (contract open question 4)."
+    outputs:
+      - fact: "That the member's TMLU is confirmed, or that a revision is needed, with what the people in the review found"
+        to: "tech:subdomain/responsibilities-tmlus"
+        personal_data: true
+      - fact: "That a revision is needed, for the negotiation of the revised commitments"
+        to: "open"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 5]
+    errors:
+      - "tech.not-ready.person-not-a-team-member"
+      - "tech.not-found.tmlu-record-not-found"
+      - "tech.not-ready.advancement-not-recognised"
+      - "tech.undecided.advancement-decision-not-defined"
+      - "tech.undecided.tmlu-review-interval-not-set"
+      - "tech.not-ready.tmlu-review-not-held"
+      - "tech.undecided.tmlu-revision-route-not-defined"
+      - "tech.undecided.tmlu-review-conduct-not-defined"
+      - "tech.declined.outside-tmlu-review"
+    permission: "tech:permission/tmlu-review/record-review-result"
+    callers:
+      roles:
+        - "tech:role/tmlu-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1, 2, 3 and 5: where a revision goes after an advancement, who decides an advancement, whether the review may itself revise a TMLU, and who takes part. Where the result is recorded and for how long is open question 11."
+
+  - id: "tech:operation/tmlu-review/read-review-status"
+    purpose: "Read a fact about a review: that a member's TMLU has been reviewed and which result it had."
+    kind: query
+    when_to_use: >-
+      Use it when another capability of the team needs to know whether a member's TMLU has been reviewed,
+      for example before work is planned against revised commitments.
+    when_not_to_use: >-
+      It never gives the content of the TMLU or what was said in the review. Do not use it to gather
+      evidence for a review: use check-commitment-evidence.
+    inputs:
+      - fact: "That the person is a member of the Technical Team with a current TMLU"
+        from: "tech:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the member's TMLU has been reviewed and which result it had; never the content"
+        to: "tech:role/work-coordinator"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [4]
+    errors:
+      - "tech.not-ready.person-not-a-team-member"
+      - "tech.not-found.tmlu-record-not-found"
+      - "tech.not-permitted.tmlu-content-stays-in-the-team"
+    permission: "tech:permission/tmlu-review/read-review-status"
+    callers:
+      roles:
+        - "tech:role/tmlu-steward"
+        - "tech:role/work-coordinator"
+        - "tech:role/consensus-facilitator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No event is written: no context-map row or cross-domain contract carries a recognised advancement in, Business Support's review facilitation in, or the TMLU procedures (the review interval) in from Governance."
+  - "No operation passes a needed revision to TMLU negotiation: the advancement journey has no negotiation, agreement or recording stage (contract open question 1), so the receiver of that output is open."
+  - "No operation raises a shortfall: when a review that shows commitments not met becomes a shortfall is not recorded (contract open question 6)."
+  - "The people who hold the review are the member concerned and other members, but the graph has no role id for a team member as such; callers are the candidate roles only."
+  - "No operation asks Business Support for facilitation: no context-map row carries it to the Technical Team, and it is not a stage of the advancement journey."

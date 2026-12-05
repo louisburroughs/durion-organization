@@ -86,6 +86,156 @@ permissions:
   ai_agent: with_person
   description: Lets the holder send the bonus allocations the team agreed to Payroll & benefits to be paid; this passes on every covered member's bonus.
   described: true
+- id: pt:permission/budget-tracking-and-variance/record-budget-comparison
+  capability: pt:capability/budget-tracking-and-variance
+  kind: command
+  operations:
+  - pt:operation/budget-tracking-and-variance/record-budget-comparison
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: Lets the holder have the team's actuals for a period compared with its agreed budget and the result recorded; it changes no budget.
+  described: true
+- id: pt:permission/budget-tracking-and-variance/read-budget-comparison
+  capability: pt:capability/budget-tracking-and-variance
+  kind: query
+  operations:
+  - pt:operation/budget-tracking-and-variance/read-budget-comparison
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: Lets the holder see where the team stands against its budget, which may show spend by person if the spend report does.
+  described: true
+- id: pt:permission/budget-tracking-and-variance/record-unplanned-need
+  capability: pt:capability/budget-tracking-and-variance
+  kind: command
+  operations:
+  - pt:operation/budget-tracking-and-variance/record-unplanned-need
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder state a need the agreed budget may not cover, with its cost, for the team to consider.
+  described: true
+- id: pt:permission/budget-tracking-and-variance/check-need-against-budget
+  capability: pt:capability/budget-tracking-and-variance
+  kind: query
+  operations:
+  - pt:operation/budget-tracking-and-variance/check-need-against-budget
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Lets the holder see whether what remains of the agreed budget covers a stated need.
+  described: true
+- id: pt:permission/capacity-and-cost-planning/propose-capacity-plan
+  capability: pt:capability/capacity-and-cost-planning
+  kind: command
+  operations:
+  - pt:operation/capacity-and-cost-planning/propose-capacity-plan
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder draft a forecast of production load, a capacity plan to meet it and a forecast of its cost; the draft changes nothing until the Delivery engineer approves it.
+  described: true
+- id: pt:permission/capacity-and-cost-planning/approve-capacity-plan
+  capability: pt:capability/capacity-and-cost-planning
+  kind: command
+  operations:
+  - pt:operation/capacity-and-cost-planning/approve-capacity-plan
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Lets the holder approve a drafted capacity plan and its cost forecast so that they stand; it agrees no budget, buys nothing and changes no production capacity.
+  described: true
+- id: pt:permission/capacity-and-cost-planning/decline-capacity-plan
+  capability: pt:capability/capacity-and-cost-planning
+  kind: command
+  operations:
+  - pt:operation/capacity-and-cost-planning/decline-capacity-plan
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Lets the holder decline a drafted capacity plan so that it does not stand; an earlier approved plan stays as it is.
+  described: true
+- id: pt:permission/capacity-and-cost-planning/read-capacity-plan
+  capability: pt:capability/capacity-and-cost-planning
+  kind: query
+  operations:
+  - pt:operation/capacity-and-cost-planning/read-capacity-plan
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Lets the holder read the product's capacity plan, load forecast and production cost forecast and whether they are approved; no personal data.
+  described: true
+- id: pt:permission/commitment-and-capacity-matching/read-commitment-matches
+  capability: pt:capability/commitment-and-capacity-matching
+  kind: query
+  operations:
+  - pt:operation/commitment-and-capacity-matching/read-commitment-matches
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: See which of the team's planned work is matched to which member's commitment and which planned work nobody's commitment covers; shows no TMLU content.
+  described: true
+- id: pt:permission/commitment-and-capacity-matching/propose-commitment-match
+  capability: pt:capability/commitment-and-capacity-matching
+  kind: command
+  operations:
+  - pt:operation/commitment-and-capacity-matching/propose-commitment-match
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Compare the team's planned work with members' recorded commitments and propose matches for the members and the Work coordinator; a proposal matches nothing by itself.
+  described: true
+- id: pt:permission/commitment-and-capacity-matching/approve-commitment-match
+  capability: pt:capability/commitment-and-capacity-matching
+  kind: command
+  operations:
+  - pt:operation/commitment-and-capacity-matching/approve-commitment-match
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Confirm, as a person, a proposed match that the member concerned has accepted, so that the planned work is matched to that member's commitment.
+  described: true
+- id: pt:permission/conflict-of-interest-handling/check-known-stakes
+  capability: pt:capability/conflict-of-interest-handling
+  kind: query
+  operations:
+  - pt:operation/conflict-of-interest-handling/check-known-stakes
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder check a matter the team is to decide against known stakes and see which members may have a personal stake in it.
+  described: true
+- id: pt:permission/conflict-of-interest-handling/record-declared-interest
+  capability: pt:capability/conflict-of-interest-handling
+  kind: command
+  operations:
+  - pt:operation/conflict-of-interest-handling/record-declared-interest
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Lets the holder record that a member has declared a personal stake in a matter the team is to decide.
+  described: true
+- id: pt:permission/conflict-of-interest-handling/record-rule-applied
+  capability: pt:capability/conflict-of-interest-handling
+  kind: command
+  operations:
+  - pt:operation/conflict-of-interest-handling/record-rule-applied
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Lets the holder record how Governance's conflict-of-interest rule was applied to the interests declared in a matter.
+  described: true
+- id: pt:permission/conflict-of-interest-handling/read-declared-interests
+  capability: pt:capability/conflict-of-interest-handling
+  kind: query
+  operations:
+  - pt:operation/conflict-of-interest-handling/read-declared-interests
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder see which members have declared a personal stake in a matter the team is to decide.
+  described: true
 - id: pt:permission/consensus-decision-making/request-team-decision
   capability: pt:capability/consensus-decision-making
   kind: command
@@ -116,6 +266,106 @@ permissions:
   ai_agent: none
   description: See whether a matter is a decision of the team or still undecided, without seeing any member's position.
   described: true
+- id: pt:permission/contract-signature-routing/check-contract-against-signature-limit
+  capability: pt:capability/contract-signature-routing
+  kind: query
+  operations:
+  - pt:operation/contract-signature-routing/check-contract-against-signature-limit
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: See whether a customer contract is within or above the published delegated signature limit; changes and signs nothing.
+  described: true
+- id: pt:permission/contract-signature-routing/request-delegated-signature
+  capability: pt:capability/contract-signature-routing
+  kind: command
+  operations:
+  - pt:operation/contract-signature-routing/request-delegated-signature
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Send a customer contract that is within the limit on for signature under the delegated authority; the holder does not sign by this.
+  described: true
+- id: pt:permission/contract-signature-routing/request-above-limit-signature
+  capability: pt:capability/contract-signature-routing
+  kind: command
+  operations:
+  - pt:operation/contract-signature-routing/request-above-limit-signature
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Send a customer contract that exceeds the team's delegated signature limit to the Management Team for signature.
+  described: true
+- id: pt:permission/contract-signature-routing/record-signature-result
+  capability: pt:capability/contract-signature-routing
+  kind: command
+  operations:
+  - pt:operation/contract-signature-routing/record-signature-result
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Record that a routed customer contract was signed, and by whom, or was returned unsigned with reasons.
+  described: true
+- id: pt:permission/customer-contract-register/propose-register-entry
+  capability: pt:capability/customer-contract-register
+  kind: command
+  operations:
+  - pt:operation/customer-contract-register/propose-register-entry
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Prepare a register entry from a signed customer contract, an amendment, a renewal or an ending; the entry does not stand until the Account executive approves it.
+  described: true
+- id: pt:permission/customer-contract-register/approve-register-entry
+  capability: pt:capability/customer-contract-register
+  kind: command
+  operations:
+  - pt:operation/customer-contract-register/approve-register-entry
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Confirm that a proposed entry states what a signed customer contract obliges the team to do and the service levels it promises, so that the team is held to it.
+  described: true
+- id: pt:permission/customer-contract-register/decline-register-entry
+  capability: pt:capability/customer-contract-register
+  kind: command
+  operations:
+  - pt:operation/customer-contract-register/decline-register-entry
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Reject a proposed register entry that does not state what the signed contract says.
+  described: true
+- id: pt:permission/customer-contract-register/read-promised-service-levels
+  capability: pt:capability/customer-contract-register
+  kind: query
+  operations:
+  - pt:operation/customer-contract-register/read-promised-service-levels
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: See the service levels promised to each customer in confirmed entries; shows no contract text and not who signed.
+  described: true
+- id: pt:permission/customer-contract-register/read-register-entry
+  capability: pt:capability/customer-contract-register
+  kind: query
+  operations:
+  - pt:operation/customer-contract-register/read-register-entry
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: See a signed customer contract in the register and what it obliges the team to do, including the customer's identity and who signed.
+  described: true
+- id: pt:permission/customer-contract-register/check-contract-record-disposal
+  capability: pt:capability/customer-contract-register
+  kind: query
+  operations:
+  - pt:operation/customer-contract-register/check-contract-record-disposal
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: See whether a contract record may be disposed of, that is, whether its retention period has passed and no legal hold covers it; disposes of nothing.
+  described: true
 - id: pt:permission/customer-discovery-research/record-research-question
   capability: pt:capability/customer-discovery-research
   kind: command
@@ -145,6 +395,46 @@ permissions:
   approval: false
   ai_agent: with_person
   description: Lets the holder read what customer research found about a problem, without the research material or who took part.
+  described: true
+- id: pt:permission/customer-terms-negotiation/check-terms-against-plans-and-prices
+  capability: pt:capability/customer-terms-negotiation
+  kind: query
+  operations:
+  - pt:operation/customer-terms-negotiation/check-terms-against-plans-and-prices
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: See whether the terms a customer asks for are on the plans and prices the team has set; changes nothing.
+  described: true
+- id: pt:permission/customer-terms-negotiation/record-agreed-terms
+  capability: pt:capability/customer-terms-negotiation
+  kind: command
+  operations:
+  - pt:operation/customer-terms-negotiation/record-agreed-terms
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Record the commercial terms agreed with a customer for the team; the record is not a signed contract and binds nobody.
+  described: true
+- id: pt:permission/customer-terms-negotiation/record-negotiation-ended-without-agreement
+  capability: pt:capability/customer-terms-negotiation
+  kind: command
+  operations:
+  - pt:operation/customer-terms-negotiation/record-negotiation-ended-without-agreement
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Record that a negotiation with a customer ended with no agreed terms.
+  described: true
+- id: pt:permission/customer-terms-negotiation/read-agreed-terms
+  capability: pt:capability/customer-terms-negotiation
+  kind: query
+  operations:
+  - pt:operation/customer-terms-negotiation/read-agreed-terms
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: See the commercial terms agreed with a customer, before or after signature.
   described: true
 - id: pt:permission/key-dependency-tracking/propose-key-dependency-findings
   capability: pt:capability/key-dependency-tracking
@@ -186,6 +476,56 @@ permissions:
   ai_agent: with_person
   description: Lets the holder see the team's agreed key dependencies, including which member is the single holder of a responsibility, knowledge or access. The team's own view only.
   described: true
+- id: pt:permission/long-absence-cover/read-cover-plan
+  capability: pt:capability/long-absence-cover
+  kind: query
+  operations:
+  - pt:operation/long-absence-cover/read-cover-plan
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: See which colleague is proposed for, or covers, each responsibility of a member who is on long absence; shows nothing about the leave or its reason.
+  described: true
+- id: pt:permission/long-absence-cover/propose-cover-plan
+  capability: pt:capability/long-absence-cover
+  kind: command
+  operations:
+  - pt:operation/long-absence-cover/propose-cover-plan
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Prepare a proposal of which colleague could take on each responsibility of a member who is on long absence; a proposal covers nothing until the colleague agrees.
+  described: true
+- id: pt:permission/long-absence-cover/record-cover-arrangement
+  capability: pt:capability/long-absence-cover
+  kind: command
+  operations:
+  - pt:operation/long-absence-cover/record-cover-arrangement
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Record that a colleague covers a responsibility of an absent member, once that colleague has agreed to take it on.
+  described: true
+- id: pt:permission/long-absence-cover/hand-over-uncovered-responsibility
+  capability: pt:capability/long-absence-cover
+  kind: command
+  operations:
+  - pt:operation/long-absence-cover/hand-over-uncovered-responsibility
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Bring a responsibility of an absent member that nobody present has agreed to cover to the team's consensus decision.
+  described: true
+- id: pt:permission/long-absence-cover/record-hand-back
+  capability: pt:capability/long-absence-cover
+  kind: command
+  operations:
+  - pt:operation/long-absence-cover/record-hand-back
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Record that a member who has returned from a long absence has the responsibilities back and that the cover has ended.
+  described: true
 - id: pt:permission/market-and-competitor-analysis/propose-market-study
   capability: pt:capability/market-and-competitor-analysis
   kind: command
@@ -216,6 +556,36 @@ permissions:
   ai_agent: unattended
   description: Lets the holder read a market study and see whether it has been approved.
   described: true
+- id: pt:permission/member-departure-handling/record-resignation
+  capability: pt:capability/member-departure-handling
+  kind: command
+  operations:
+  - pt:operation/member-departure-handling/record-resignation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder record that a member of the Product Team has resigned, as the member told the team; it passes nothing outside the team.
+  described: true
+- id: pt:permission/member-departure-handling/hand-over-resignation
+  capability: pt:capability/member-departure-handling
+  kind: command
+  operations:
+  - pt:operation/member-departure-handling/hand-over-resignation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder pass a member's resignation to the Management Team's Employment & separation and tell the team's TMLU steward and Continuity steward that the member is leaving.
+  described: true
+- id: pt:permission/member-departure-handling/read-departure
+  capability: pt:capability/member-departure-handling
+  kind: query
+  operations:
+  - pt:operation/member-departure-handling/read-departure
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder see whether a member's resignation has been received in the team, passed on, and the team's stewards told; it shows nothing of the employment side.
+  described: true
 - id: pt:permission/member-exchange/record-exchange-proposal
   capability: pt:capability/member-exchange
   kind: command
@@ -245,6 +615,36 @@ permissions:
   approval: false
   ai_agent: none
   description: Lets a person see whether an exchange of members has been agreed and which member leaves and which joins.
+  described: true
+- id: pt:permission/member-removal-from-team/record-removal-raised
+  capability: pt:capability/member-removal-from-team
+  kind: command
+  operations:
+  - pt:operation/member-removal-from-team/record-removal-raised
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Lets the holder record that members have raised that a member should leave the team, so the team can decide; it records no reasons.
+  described: true
+- id: pt:permission/member-removal-from-team/record-member-removed
+  capability: pt:capability/member-removal-from-team
+  kind: command
+  operations:
+  - pt:operation/member-removal-from-team/record-member-removed
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Lets the holder record that the team has decided by consensus that a member leaves the team; it ends no employment.
+  described: true
+- id: pt:permission/member-removal-from-team/check-removal
+  capability: pt:capability/member-removal-from-team
+  kind: query
+  operations:
+  - pt:operation/member-removal-from-team/check-removal
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Lets the holder see whether a removal has been raised or decided for a member, without reasons.
   described: true
 - id: pt:permission/member-selection-and-hiring/check-selection-readiness
   capability: pt:capability/member-selection-and-hiring
@@ -466,6 +866,96 @@ permissions:
   ai_agent: unattended
   description: Read the opportunity assessment for a new product idea and see whether it is approved.
   described: true
+- id: pt:permission/opportunity-management/record-lead-qualification
+  capability: pt:capability/opportunity-management
+  kind: command
+  operations:
+  - pt:operation/opportunity-management/record-lead-qualification
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Record the decision that a lead from Marketing is, or is not, a sales opportunity the team will pursue; this shows the prospect's details, which can name a contact person.
+  described: true
+- id: pt:permission/opportunity-management/record-opportunity-outcome
+  capability: pt:capability/opportunity-management
+  kind: command
+  operations:
+  - pt:operation/opportunity-management/record-opportunity-outcome
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Record that a sales opportunity has ended as won or as lost.
+  described: true
+- id: pt:permission/opportunity-management/request-contract-for-deal
+  capability: pt:capability/opportunity-management
+  kind: command
+  operations:
+  - pt:operation/opportunity-management/request-contract-for-deal
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Ask Business Support for a draft contract for a deal and hand over the deal facts, which can name the customer and a signatory.
+  described: true
+- id: pt:permission/opportunity-management/read-opportunity
+  capability: pt:capability/opportunity-management
+  kind: query
+  operations:
+  - pt:operation/opportunity-management/read-opportunity
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: See a sales opportunity, the prospect it concerns and how it ended.
+  described: true
+- id: pt:permission/outside-service-contracting/request-contract
+  capability: pt:capability/outside-service-contracting
+  kind: command
+  operations:
+  - pt:operation/outside-service-contracting/request-contract
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder ask the Business Support Team for a contract with an outside service provider on the team's behalf, giving the deal the team wants.
+  described: true
+- id: pt:permission/outside-service-contracting/record-agreed-terms
+  capability: pt:capability/outside-service-contracting
+  kind: command
+  operations:
+  - pt:operation/outside-service-contracting/record-agreed-terms
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder record that terms are agreed with a provider; it signs nothing and binds nobody.
+  described: true
+- id: pt:permission/outside-service-contracting/check-signature-limit
+  capability: pt:capability/outside-service-contracting
+  kind: query
+  operations:
+  - pt:operation/outside-service-contracting/check-signature-limit
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder see whether an agreed vendor contract is within or above the published delegated signature limit.
+  described: true
+- id: pt:permission/outside-service-contracting/hand-over-contract-for-signature
+  capability: pt:capability/outside-service-contracting
+  kind: command
+  operations:
+  - pt:operation/outside-service-contracting/hand-over-contract-for-signature
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder pass an agreed vendor contract on for signature, to the delegated authority within the limit or to the Management Team above it.
+  described: true
+- id: pt:permission/outside-service-contracting/withdraw-contract
+  capability: pt:capability/outside-service-contracting
+  kind: command
+  operations:
+  - pt:operation/outside-service-contracting/withdraw-contract
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder record that the team or the provider withdrew before a vendor contract was signed.
+  described: true
 - id: pt:permission/product-business-model-outline/propose-business-model-outline
   capability: pt:capability/product-business-model-outline
   kind: command
@@ -535,6 +1025,96 @@ permissions:
   approval: false
   ai_agent: unattended
   description: Lets the holder see whether a product has been handed over and whether the handover is confirmed. It does not show who the receivers are.
+  described: true
+- id: pt:permission/product-results-reporting/propose-product-results-report
+  capability: pt:capability/product-results-reporting
+  kind: command
+  operations:
+  - pt:operation/product-results-reporting/propose-product-results-report
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Draft the report of a product's results from its figures and usage analysis; the draft goes nowhere until the Roadmap steward approves it.
+  described: true
+- id: pt:permission/product-results-reporting/approve-product-results-report
+  capability: pt:capability/product-results-reporting
+  kind: command
+  operations:
+  - pt:operation/product-results-reporting/approve-product-results-report
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Approve a drafted product results report so that it may be handed to the Management Team; held by a person, never an AI agent.
+  described: true
+- id: pt:permission/product-results-reporting/decline-product-results-report
+  capability: pt:capability/product-results-reporting
+  kind: command
+  operations:
+  - pt:operation/product-results-reporting/decline-product-results-report
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Decline a drafted product results report so that it does not stand; held by a person, never an AI agent.
+  described: true
+- id: pt:permission/product-results-reporting/hand-over-product-results-report
+  capability: pt:capability/product-results-reporting
+  kind: command
+  operations:
+  - pt:operation/product-results-reporting/hand-over-product-results-report
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Hand the approved product results report to the Management Team's Product portfolio management.
+  described: true
+- id: pt:permission/product-results-reporting/record-portfolio-decisions-received
+  capability: pt:capability/product-results-reporting
+  kind: command
+  operations:
+  - pt:operation/product-results-reporting/record-portfolio-decisions-received
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Record the portfolio decisions, funding and capacity the Management Team has passed to the team, exactly as received.
+  described: true
+- id: pt:permission/product-results-reporting/read-product-results-exchange
+  capability: pt:capability/product-results-reporting
+  kind: query
+  operations:
+  - pt:operation/product-results-reporting/read-product-results-exchange
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: See the product results report and its status, and the portfolio decisions, funding and capacity the team has received.
+  described: true
+- id: pt:permission/profit-share-allocation/propose-split
+  capability: pt:capability/profit-share-allocation
+  kind: command
+  operations:
+  - pt:operation/profit-share-allocation/propose-split
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder draft a proposed split of the team's profit share between marketing, bonuses and R&D for the team to decide; it decides nothing.
+  described: true
+- id: pt:permission/profit-share-allocation/record-agreed-split
+  capability: pt:capability/profit-share-allocation
+  kind: command
+  operations:
+  - pt:operation/profit-share-allocation/record-agreed-split
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder record the split of the profit share the team has agreed by consensus; it pays nobody and commits no fund.
+  described: true
+- id: pt:permission/profit-share-allocation/read-split
+  capability: pt:capability/profit-share-allocation
+  kind: query
+  operations:
+  - pt:operation/profit-share-allocation/read-split
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Lets the holder see the team's split of its profit share for a period and whether it is agreed; it shows no member's bonus.
   described: true
 - id: pt:permission/proposed-ontology-drafting/propose-ontology-outline
   capability: pt:capability/proposed-ontology-drafting
@@ -615,6 +1195,116 @@ permissions:
   approval: false
   ai_agent: with_person
   description: Bring a gap or an overlap to the team's collective decision, or pass a responsibility held by one member only to key dependency tracking; it decides nothing.
+  described: true
+- id: pt:permission/revenue-and-cost-forecasting/propose-forecast
+  capability: pt:capability/revenue-and-cost-forecasting
+  kind: command
+  operations:
+  - pt:operation/revenue-and-cost-forecasting/propose-forecast
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder, or an AI agent acting for the holder, draft the product's forecast of revenue and costs with its assumptions; the draft is not the forecast until the Team finance steward approves it.
+  described: true
+- id: pt:permission/revenue-and-cost-forecasting/approve-forecast
+  capability: pt:capability/revenue-and-cost-forecasting
+  kind: command
+  operations:
+  - pt:operation/revenue-and-cost-forecasting/approve-forecast
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Lets a person approve a drafted forecast and the assumptions behind it, so that it becomes the product's forecast. It agrees no budget and sets no price.
+  described: true
+- id: pt:permission/revenue-and-cost-forecasting/decline-forecast
+  capability: pt:capability/revenue-and-cost-forecasting
+  kind: command
+  operations:
+  - pt:operation/revenue-and-cost-forecasting/decline-forecast
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Lets a person decline a drafted forecast so that it does not stand; an earlier approved forecast is left as it is.
+  described: true
+- id: pt:permission/revenue-and-cost-forecasting/read-forecast
+  capability: pt:capability/revenue-and-cost-forecasting
+  kind: query
+  operations:
+  - pt:operation/revenue-and-cost-forecasting/read-forecast
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Lets the holder read the product's forecast of revenue and costs, its assumptions and whether it is approved. It changes nothing.
+  described: true
+- id: pt:permission/revenue-expectation-forecasting/propose-revenue-expectations
+  capability: pt:capability/revenue-expectation-forecasting
+  kind: command
+  operations:
+  - pt:operation/revenue-expectation-forecasting/propose-revenue-expectations
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder draft what the product is expected to earn from the team's prices, plans and subscription numbers; the draft counts for nothing until the Pricing steward approves it.
+  described: true
+- id: pt:permission/revenue-expectation-forecasting/approve-revenue-expectations
+  capability: pt:capability/revenue-expectation-forecasting
+  kind: command
+  operations:
+  - pt:operation/revenue-expectation-forecasting/approve-revenue-expectations
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Lets the holder approve drafted revenue expectations and their assumptions, so that they are passed to the team's budget and forecast. It sets no price and agrees no budget.
+  described: true
+- id: pt:permission/revenue-expectation-forecasting/decline-revenue-expectations
+  capability: pt:capability/revenue-expectation-forecasting
+  kind: command
+  operations:
+  - pt:operation/revenue-expectation-forecasting/decline-revenue-expectations
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Lets the holder decline drafted revenue expectations so that they do not stand; earlier approved ones are untouched.
+  described: true
+- id: pt:permission/revenue-expectation-forecasting/read-revenue-expectations
+  capability: pt:capability/revenue-expectation-forecasting
+  kind: query
+  operations:
+  - pt:operation/revenue-expectation-forecasting/read-revenue-expectations
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Lets the holder read the product's revenue expectations, the assumptions behind them and whether they are approved. It changes nothing and shows no customer's or person's data.
+  described: true
+- id: pt:permission/roadmap-prioritization/record-prioritization-proposal
+  capability: pt:capability/roadmap-prioritization
+  kind: command
+  operations:
+  - pt:operation/roadmap-prioritization/record-prioritization-proposal
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder record a proposed order of improvements to the product for the team to decide on; it does not make the order the roadmap.
+  described: true
+- id: pt:permission/roadmap-prioritization/record-agreed-roadmap
+  capability: pt:capability/roadmap-prioritization
+  kind: command
+  operations:
+  - pt:operation/roadmap-prioritization/record-agreed-roadmap
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder record as the product's roadmap the order of improvements the team has already agreed by consensus; it gives no say over the order itself.
+  described: true
+- id: pt:permission/roadmap-prioritization/read-roadmap
+  capability: pt:capability/roadmap-prioritization
+  kind: query
+  operations:
+  - pt:operation/roadmap-prioritization/read-roadmap
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder see the product's agreed roadmap and any prioritization proposal, with whether the team has agreed it; it changes nothing.
   described: true
 - id: pt:permission/strategic-domain-modeling/propose-domain-model-draft
   capability: pt:capability/strategic-domain-modeling
@@ -726,6 +1416,56 @@ permissions:
   ai_agent: none
   description: Record that membership decisions have passed back from Product portfolio management to the team, so the team selects its own members again.
   described: true
+- id: pt:permission/team-vendor-management/propose-vendor-record-entry
+  capability: pt:capability/team-vendor-management
+  kind: command
+  operations:
+  - pt:operation/team-vendor-management/propose-vendor-record-entry
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder draft the entry for a provider and its signed contract in the team's vendor record; the draft does not stand until approved.
+  described: true
+- id: pt:permission/team-vendor-management/approve-vendor-record-entry
+  capability: pt:capability/team-vendor-management
+  kind: command
+  operations:
+  - pt:operation/team-vendor-management/approve-vendor-record-entry
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Lets the holder approve a drafted entry so the signed contract is filed and the provider is a team vendor.
+  described: true
+- id: pt:permission/team-vendor-management/decline-vendor-record-entry
+  capability: pt:capability/team-vendor-management
+  kind: command
+  operations:
+  - pt:operation/team-vendor-management/decline-vendor-record-entry
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Lets the holder decline a drafted entry for the team's vendor record so that it does not stand.
+  described: true
+- id: pt:permission/team-vendor-management/list-team-vendors
+  capability: pt:capability/team-vendor-management
+  kind: query
+  operations:
+  - pt:operation/team-vendor-management/list-team-vendors
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: Lets the holder see the team's vendors and the signed contracts with them, which may name a vendor's contact or signatory.
+  described: true
+- id: pt:permission/team-vendor-management/dispose-vendor-records
+  capability: pt:capability/team-vendor-management
+  kind: command
+  operations:
+  - pt:operation/team-vendor-management/dispose-vendor-records
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Lets the holder dispose of the team's vendor and purchase records once the retention period has passed and no legal hold covers them.
+  described: true
 - id: pt:permission/technical-team-member-selection/list-members-available
   capability: pt:capability/technical-team-member-selection
   kind: query
@@ -795,4 +1535,84 @@ permissions:
   approval: false
   ai_agent: none
   description: Record the commitments a member and the team have negotiated, in the team's own TMLU records, and pass on that they await the team's agreement. Touches the content of a member's TMLU.
+  described: true
+- id: pt:permission/tmlu-record-keeping/record-negotiated-tmlu
+  capability: pt:capability/tmlu-record-keeping
+  kind: command
+  operations:
+  - pt:operation/tmlu-record-keeping/record-negotiated-tmlu
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Lets the holder record a member's negotiated commitments as that member's current TMLU in the team's own TMLU records.
+  described: true
+- id: pt:permission/tmlu-record-keeping/read-tmlu-record
+  capability: pt:capability/tmlu-record-keeping
+  kind: query
+  operations:
+  - pt:operation/tmlu-record-keeping/read-tmlu-record
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Lets the holder read what a member's TMLU says, inside the team only.
+  described: true
+- id: pt:permission/tmlu-record-keeping/check-tmlu-record
+  capability: pt:capability/tmlu-record-keeping
+  kind: query
+  operations:
+  - pt:operation/tmlu-record-keeping/check-tmlu-record
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder see whether a member has a recorded TMLU and when it was last recorded, without seeing what it says.
+  described: true
+- id: pt:permission/tmlu-record-keeping/record-legal-hold
+  capability: pt:capability/tmlu-record-keeping
+  kind: command
+  operations:
+  - pt:operation/tmlu-record-keeping/record-legal-hold
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder mark the team's TMLU records as under a legal hold, or released from one, when Records management & retention says so.
+  described: true
+- id: pt:permission/tmlu-record-keeping/dispose-tmlu-record
+  capability: pt:capability/tmlu-record-keeping
+  kind: command
+  operations:
+  - pt:operation/tmlu-record-keeping/dispose-tmlu-record
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Lets the holder dispose of a TMLU record once the retention schedule allows it and no legal hold covers it.
+  described: true
+- id: pt:permission/trade-off-reporting/propose-trade-off-report
+  capability: pt:capability/trade-off-reporting
+  kind: command
+  operations:
+  - pt:operation/trade-off-reporting/propose-trade-off-report
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder draft a report setting out the options in a trade-off and their consequences; the draft goes to the Work coordinator and is not yet the report.
+  described: true
+- id: pt:permission/trade-off-reporting/approve-trade-off-report
+  capability: pt:capability/trade-off-reporting
+  kind: command
+  operations:
+  - pt:operation/trade-off-reporting/approve-trade-off-report
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Lets the holder approve a drafted trade-off report as fair and complete, so that it is put to the team for its decision.
+  described: true
+- id: pt:permission/trade-off-reporting/read-trade-off-report
+  capability: pt:capability/trade-off-reporting
+  kind: query
+  operations:
+  - pt:operation/trade-off-reporting/read-trade-off-report
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Lets the holder read the approved trade-off report the team is asked to decide on.
   described: true

@@ -1,0 +1,101 @@
+---
+id: mgmt:catalog/capability/team-purchase-payment
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/team-purchase-payment]
+sources:
+  - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Payables; Governance, the limits; Decisions from review, "Who runs workplace technology and buys for the corporation?"; Responsibilities confirmed in review)
+  - ontologies/management/domain-models/context-map.md (section 1, Capital planning to Payables, Payables to Accounting & financial reporting; section 3, Suppliers, Banks & lenders, Product Teams and Payables)
+  - ontologies/product-team/domain-models/context-map.md (Purchasing & outside services, "purchases for payment")
+  - ontologies/business-support/domain-models/domain-map.md (Procurement Advisory; Decisions from review, "Who buys, and who advises?")
+  - ontologies/business-support/domain-models/journey-map.md (Setting and managing the team's operating budget, stage 3)
+  - ontologies/management/knowledge-catalog/glossary.md (Payment run, Delegated limits, Supplier, Purchase for payment)
+  - mgmt:catalog/contract/payment-run-planning
+  - mgmt:catalog/policy/books-kept-per-team-and-consolidated
+  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+---
+
+# Team purchase payment
+
+Pays suppliers for the purchases Product Teams have made within their limits.
+
+## Where it sits
+
+Payables subdomain, Finance & Investor Relations domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The team places its own order and manages its own vendor (a Product Team in Purchasing & outside services); the limits are set in Governance; payment runs are scheduled and approved in Capital planning ([Payment run planning](payment-run-planning.md)); every payment is recorded in Accounting & financial reporting. The corporation's own purchases are paid through other capabilities of Payables (`mgmt:capability/supplier-invoice-processing`, `mgmt:capability/supplier-payment`).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Payables specialist (`mgmt:role/payables-specialist`).
+- Contributing: Treasurer (scheduling and release of the payment runs).
+- In `bss:journey/operating-budget-cycle`, stage 3 names the Business Support budget steward and the Payables specialist.
+
+## How it is done
+
+Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: the team has already decided within its limit; checking the limit and paying in the approved run is a rule.
+
+## Starts when
+
+A team passes on a purchase it has made within its limits, for payment (context map: "Purchases the team has made within its limits, for payment", into the Management Team).
+
+In `bss:journey/operating-budget-cycle`, stage 3 ("Spending within the budget"), it is used when the Business Support Team has made a purchase from its operating budget. The graph and the context-map row name Product Teams only; whether this capability pays the Business Support Team's own purchases is open (Open questions 1).
+
+## Ends when
+
+The supplier has been paid in an approved payment run and the payment is recorded in the books of the team the purchase belongs to (context map: "Every payment is recorded").
+
+## Exceptions
+
+Settled by a map, a decision or a catalog entry:
+
+- The purchase is the team's decision: paying it does not weigh, approve or refuse the purchase (domain map, Decisions from review: "Product Teams place their own orders and manage their own vendors within their limits, and Payables pays"; an interface to a Product Team is never a routine approval gate).
+- Nothing is paid outside a payment run a role holder has approved ([Payment run planning](payment-run-planning.md), guarantee 2).
+
+Not settled; each is an open question:
+
+- The purchase is above the team's limit, or the limit is not defined (the values of the delegated limits are not yet defined).
+- The supplier's invoice differs from the purchase the team passed on, or no purchase was passed on for an invoice.
+- Whether anyone confirms that what was bought was received before payment (gap in *Paying a supplier invoice*, stage 3).
+- The payments due do not fit within the cash plan, so the purchase waits.
+- The purchase comes from a team other than a Product Team.
+
+## Rules it depends on
+
+- "Product Teams place their own orders and manage their own vendors within their limits, and Payables pays" (Management domain map, Decisions from review; Business Support domain map, "Who buys, and who advises?"). Recorded as decisions; no catalog entry in the Management catalog.
+- [Buying for the corporation sits in Procurement](../policies/corporate-buying-sits-in-procurement.md) (Management Team, draft): a team's own purchase does not travel through Procurement.
+- "Payments are made within the cash plan" (Management context map, Capital planning to Payables). Recorded on the map; no catalog entry.
+- [The Management Team keeps the books, per team and consolidated](../policies/books-kept-per-team-and-consolidated.md) (Management Team, draft): point 3, every payment is recorded; point 5, a service, not a gate.
+- Delegated limits (Management glossary): set in Governance, published by Business Support in the service catalog; their values are not yet defined.
+
+## Used by
+
+- `bss:journey/operating-budget-cycle`, stage 3, "Spending within the budget".
+- Also, per the graphs, journeys of the Management, Business Support, Product and Technical Teams; not examined for this entry.
+
+## Specification
+
+[`../specifications/team-purchase-payment.feature`](../specifications/team-purchase-payment.feature)
+
+## Contract
+
+[`../contracts/team-purchase-payment.md`](../contracts/team-purchase-payment.md) (draft). No cross-domain contract was written: on the row "Product Teams, Payables: Purchases the team has made within its limits, for payment" the Product Team owns what is exposed, so the contract is the Product Team's to write; no row carries a purchase from the Business Support Team, the Technical Team or the Management Team's own budget to Payables.
+
+## Personal data
+
+A purchase and its payment are not personal data by kind. A supplier may be an individual; the supplier's identity and payment details are then personal data, held in Payables and flagged in the contract.
+
+## Evidence
+
+No outside evidence is in the RAG for this capability. Nothing in this entry states a legal or tax rule. See the run notes, evidence needed.
+
+## Open questions
+
+1. **Whether this capability pays the purchases of teams other than Product Teams.** The Business Support journey uses it for the Business Support Team's own spending, and the Technical Team's graph uses it too; the description, the graph edge and the only context-map row name Product Teams. Nothing says whether the Business Support Team buys for itself within limits, or whether its buying is "for the corporation" and goes through Procurement. The contract stops on `mgmt.undecided.team-purchase-from-a-team-other-than-a-product-team`.
+2. What happens to a purchase above the limit, and what the check uses while the limits have no values.
+3. What a team hands over with a purchase (the supplier, the amount, the budget it is charged to), and how the supplier's invoice reaches Payables and is matched to it.
+4. Whether receipt of what was bought is confirmed before payment, and by whom.
+5. Who may release the payment under the bank mandate (payment run planning entry, open question 1).
+6. What the team is told about a payment, and when; whether supplier spend is in the spend report (spend policy, open questions).
+7. Outside rules on paying suppliers (for example information returns for payments to individuals; US federal, then Canada) have no source in the RAG.

@@ -1,0 +1,94 @@
+---
+id: mgmt:catalog/contract/governance-to-employment-separation-original-tmlus
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: cross-domain
+context_map_link:
+  from: mgmt:subdomain/governance
+  to: mgmt:subdomain/employment-separation
+  carries: "Original TMLUs for termination cases"
+  maps:
+    - ontologies/management/domain-models/context-map.md
+graph_nodes:
+  - mgmt:subdomain/governance
+  - mgmt:subdomain/employment-separation
+  - mgmt:capability/tmlu-procedure-stewardship
+sources:
+  - ontologies/management/domain-models/context-map.md (section 1, Governance to Employment & separation; section 2, Strategy & Governance to Human Resources)
+  - ontologies/management/domain-models/domain-map.md (Governance; Employment & separation; Decisions from review, "Who owns the TMLU procedures?")
+  - ontologies/management/domain-models/journey-map.md (mgmt:journey/termination-tmlu-custody)
+  - mgmt:catalog/capability/tmlu-procedure-stewardship
+  - mgmt:catalog/specification/tmlu-procedure-stewardship
+  - mgmt:catalog/contract/tmlu-procedure-stewardship
+  - mgmt:catalog/policy/tmlu-procedures-and-originals-sit-in-governance
+---
+
+# Original TMLUs for termination cases: cross-domain contract
+
+Governance supplies the original TMLU of the member concerned to Employment & separation when a case may lead to termination, and to nobody else. The original is personal data: this contract names it by kind only, and the record is held outside this repository.
+
+## Context-map link realized
+
+| From | To | What flows | Why |
+| --- | --- | --- | --- |
+| Governance | Employment & separation | Original TMLUs for termination cases | A termination case draws on the original TMLU |
+
+Shown in one map only, [`ontologies/management/domain-models/context-map.md`](../../domain-models/context-map.md) (section 1): both ends are in the Management Team. Section 2 gives the pattern from Strategy & Governance to Human Resources as published language with an anti-corruption layer in Human Resources, and says no personal data flows back.
+
+## Owner
+
+Governance subdomain, Strategy & Governance domain, Management Team. It holds the originals and owns what is exposed. Employment & separation (Human Resources domain) is its customer. A subdomain says where the responsibility lives; the accountable role is a separate question.
+
+Source capability: `mgmt:capability/tmlu-procedure-stewardship` (graph edge to Employment & separation, "use of original TMLUs in termination cases"). Receiving capability: `mgmt:capability/termination-decision`.
+
+## Exposed
+
+| What | Kind of fact | Personal data | When it is available |
+| --- | --- | --- | --- |
+| The original TMLU of the member concerned | The member's original Team Member Letter of Understanding | yes; held in Governance | When a case that may lead to termination is open and the original is held in Governance (stewardship contract, guarantees 4 and 5) |
+
+## Required
+
+| What | Kind of fact | Personal data | When it is needed |
+| --- | --- | --- | --- |
+| That a case that may lead to termination is open, and which member it concerns | A fact about the case; never its grounds | yes; held in Employment & separation | Before an original is supplied |
+
+## Permitted interactions
+
+Kind of interface: an agreed message between two domains of one team.
+
+| Who (subdomain or role) | May | May not |
+| --- | --- | --- |
+| Employment & separation | Ask for the original TMLU of the member a case concerns, and use it in the termination decision | Ask for an original where no case that may lead to termination is open |
+| Governance | Supply the original for the case | Supply an original or its content to anyone else; decide anything about the case; ask for the grounds of the case |
+
+## Shared meaning
+
+| Term | Glossary | Note |
+| --- | --- | --- |
+| Original TMLU | Management | The original held in Governance for a case that leads to termination |
+| TMLU (Team Member Letter of Understanding) | Product Team | The member agreement |
+
+## Error behaviour
+
+| When | Code | What the other side does next |
+| --- | --- | --- |
+| An original is asked for and Governance holds none for the member | `mgmt.not-found.original-tmlu-not-held` | Employment & separation's own `mgmt.not-ready.original-tmlu-not-obtained` applies; how the original reaches Governance from the team is open |
+| An original is asked for and no case that may lead to termination is open | `mgmt.declined.original-tmlu-for-termination-cases-only` | Nothing is supplied |
+| Custody has to pass from the team to Governance and no rule says when or how | `mgmt.undecided.original-tmlu-custody-transfer` | Stop and raise the open question |
+
+## Links
+
+- Capability contracts on each side: Governance: [`tmlu-procedure-stewardship`](tmlu-procedure-stewardship.md). Employment & separation: [`termination-decision`](termination-decision.md).
+- Specifications: [`../specifications/tmlu-procedure-stewardship.feature`](../specifications/tmlu-procedure-stewardship.feature)
+- Rules: [`../policies/tmlu-procedures-and-originals-sit-in-governance.md`](../policies/tmlu-procedures-and-originals-sit-in-governance.md), [`../invariants/only-management-ends-employment.md`](../invariants/only-management-ends-employment.md)
+- Decisions: Management domain map, Decisions from review, "Who owns the TMLU procedures?"; "Who owns employment termination?".
+
+## Open questions
+
+1. How the original reaches Governance from the member's team: no context-map row carries it from any team, and when custody passes is not decided (journey gap).
+2. What happens to the original when the case does not lead to termination, and after a termination: whether it returns to the team, stays in Governance or passes into the employee record, and for how long it is kept.
+3. "No personal data flows back" (context map, section 2) is written for capacity requests from the portfolio; here personal data flows forward, from Governance into Human Resources. Whether the sentence is meant to cover this link is not recorded.
+4. Whether a Management Team member has a TMLU at all is not ratified, so the link may carry nothing for that team.

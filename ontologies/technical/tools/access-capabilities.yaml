@@ -4,6 +4,28 @@
 id: tech:tools/access-capabilities
 status: draft
 access_capabilities:
+- id: tech:access/advancement-and-transfer-outcome-reading
+  label: Reading reported advancement and transfer outcomes
+  description: The work of taking an approved report in for pay and reward decisions on the Management side, or feeding it back into the Technical Team's talent practices.
+  described: true
+  permissions:
+  - tech:permission/advancement-and-transfer-reporting/read-outcome-report
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/reward-and-retention-specialist
+  - tech:role/capability-assessor
+- id: tech:access/advancement-and-transfer-outcome-reporting
+  label: Reporting advancement and transfer outcomes
+  description: The work of gathering the team's advancement and transfer outcomes and its long-unselected ready members, compiling the report, approving it and giving it to the Management Team.
+  described: true
+  permissions:
+  - tech:permission/advancement-and-transfer-reporting/list-outcomes-to-report
+  - tech:permission/advancement-and-transfer-reporting/propose-outcome-report
+  - tech:permission/advancement-and-transfer-reporting/approve-outcome-report
+  - tech:permission/advancement-and-transfer-reporting/read-outcome-report
+  basis: owned_by
+  roles:
+  - tech:role/talent-pathway-steward
 - id: tech:access/allocate-team-responsibilities
   label: Allocate the team's responsibilities
   description: 'Keep the Technical Team''s allocation of responsibilities: see who holds what, see load, skills and gaps, and record a responsibility a member has agreed to take.'
@@ -27,6 +49,37 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/capability-assessor
+- id: tech:access/checking-a-members-tmlu-status
+  label: Checking a member's TMLU status
+  description: Learning that a member has a current TMLU, or no longer has one, for planning work, preparing the team's agreement or adjusting membership; never the content.
+  described: true
+  permissions:
+  - tech:permission/tmlu-record-keeping/check-tmlu-record
+  basis: contributes
+  roles:
+  - tech:role/work-coordinator
+  - tech:role/consensus-facilitator
+  - tech:role/membership-coordinator
+- id: tech:access/commitment-match-reading
+  label: See how planned work matches members' commitments
+  description: Read which planned work is matched to which member's commitment and which is unmatched, as the source of members' current TMLU commitments.
+  described: true
+  permissions:
+  - tech:permission/commitment-matching/read-commitment-matches
+  basis: contributes
+  roles:
+  - tech:role/tmlu-steward
+- id: tech:access/commitment-matching-coordination
+  label: Match the team's planned work to members' commitments
+  description: Prepare, approve and read the matches between the Technical Team's planned work and its members' TMLU commitments. It reads recorded commitments, so it touches personal data that is confidential to the team.
+  described: true
+  permissions:
+  - tech:permission/commitment-matching/read-commitment-matches
+  - tech:permission/commitment-matching/propose-commitment-match
+  - tech:permission/commitment-matching/approve-commitment-match
+  basis: owned_by
+  roles:
+  - tech:role/work-coordinator
 - id: tech:access/conduct-and-conflict-of-interest-recording
   label: Record declared interests in a team decision
   description: Read the code and the rule Governance sets, record that a member has declared an interest or stood aside in a matter the Technical Team is deciding, and see the declarations for that matter. Touches personal data about members and, in hiring, may bear on a candidate. No AI agent may hold it.
@@ -81,6 +134,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/capability-assessor
+- id: tech:access/escalating-unresolved-issues
+  label: Escalating unresolved issues
+  description: Preparing an issue the Technical Team cannot resolve by consensus, taking it to the Management Team on the members' judgement, and recording what comes back for the team to take up.
+  described: true
+  permissions:
+  - tech:permission/escalation-to-management/propose-escalation
+  - tech:permission/escalation-to-management/hand-over-escalation
+  - tech:permission/escalation-to-management/record-escalation-outcome
+  - tech:permission/escalation-to-management/read-escalation
+  basis: owned_by
+  roles:
+  - tech:role/consensus-facilitator
 - id: tech:access/facilitate-the-teams-side-of-allocation-and-tmlus
   label: Facilitate the team's side of allocations and TMLU negotiations
   description: See the allocation, its load and gaps, and whether a member's TMLU negotiation is open or concluded, to facilitate the team's consensus on an allocation and the team's side of a negotiation. No change to either.
@@ -92,6 +157,38 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/consensus-facilitator
+- id: tech:access/following-an-escalated-issue
+  label: Following an escalated issue
+  description: Seeing where an escalated issue stands, for the roles whose work waits on it (a hiring decision, a mentor shortfall).
+  described: true
+  permissions:
+  - tech:permission/escalation-to-management/read-escalation
+  basis: contributes
+  roles:
+  - tech:role/membership-coordinator
+  - tech:role/talent-pathway-steward
+- id: tech:access/graduate-initial-assessment-scheduling
+  label: Scheduling a graduate hire's initial assessment
+  description: The work of agreeing when a received graduate hire's initial assessment takes place and seeing who is waiting for one.
+  described: true
+  permissions:
+  - tech:permission/graduate-intake/record-intake-arrangements
+  - tech:permission/graduate-intake/list-graduates-in-intake
+  basis: contributes
+  roles:
+  - tech:role/capability-assessor
+- id: tech:access/graduate-intake-reception
+  label: Receiving graduate hires into onboarding
+  description: The work of receiving a placed graduate hire, assigning a guide, scheduling the initial assessment and passing the person on to onboarding.
+  described: true
+  permissions:
+  - tech:permission/graduate-intake/record-graduate-received
+  - tech:permission/graduate-intake/record-intake-arrangements
+  - tech:permission/graduate-intake/hand-over-to-onboarding
+  - tech:permission/graduate-intake/list-graduates-in-intake
+  basis: owned_by
+  roles:
+  - tech:role/onboarding-guide
 - id: tech:access/hire-coordination
   label: Coordinating a Technical Team hire
   description: 'Carry a hire the Technical Team has selected through the team''s side of the corporate procedures: check what it lacks, prepare and approve the hand-over, and hand the selected hire to the Management Team.'
@@ -104,6 +201,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/membership-coordinator
+- id: tech:access/keeping-tmlu-records
+  label: Keeping the team's TMLU records
+  description: Recording agreed TMLUs, reading them inside the team, and closing the record of a member who leaves the team's membership.
+  described: true
+  permissions:
+  - tech:permission/tmlu-record-keeping/record-agreed-tmlu
+  - tech:permission/tmlu-record-keeping/read-tmlu-record
+  - tech:permission/tmlu-record-keeping/check-tmlu-record
+  - tech:permission/tmlu-record-keeping/record-tmlu-record-closed
+  basis: owned_by
+  roles:
+  - tech:role/tmlu-steward
 - id: tech:access/match-mentors
   label: Match mentors to people in development
   description: See suited mentors, propose and approve pairings, read who has a mentor, and read the development plan a match is made from.
@@ -220,6 +329,82 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/work-coordinator
+- id: tech:access/profit-share-allocation-consensus-facilitation
+  label: Facilitating the team's consensus on the allocation
+  description: 'The work of the role that facilitates the team''s consensus on the allocation: seeing where the allocation stands and recording that the members have agreed it.'
+  described: true
+  permissions:
+  - tech:permission/profit-share-allocation/read-allocation-status
+  - tech:permission/profit-share-allocation/record-agreed-allocation
+  basis: contributes
+  roles:
+  - tech:role/consensus-facilitator
+- id: tech:access/profit-share-allocation-preparation
+  label: Preparing and passing on the team's profit-share allocation
+  description: The work of the role that prepares the allocation proposal for the team's members, records the allocation they agree and passes it on for payout. It sees every member's proposed and agreed share.
+  described: true
+  permissions:
+  - tech:permission/profit-share-allocation/read-allocation-status
+  - tech:permission/profit-share-allocation/record-allocation-proposal
+  - tech:permission/profit-share-allocation/record-agreed-allocation
+  - tech:permission/profit-share-allocation/hand-over-agreed-allocation
+  basis: owned_by
+  roles:
+  - tech:role/team-budget-steward
+- id: tech:access/readiness-evidence-giving
+  label: Giving evidence of a member's growth
+  description: A Mentor's work of giving the evidence of growth a readiness review rests on, seeing it against the criteria and reading the finding.
+  described: true
+  permissions:
+  - tech:permission/readiness-review/record-mentoring-evidence
+  - tech:permission/readiness-review/check-evidence-against-criteria
+  - tech:permission/readiness-review/read-readiness-finding
+  basis: contributes
+  roles:
+  - tech:role/mentor
+- id: tech:access/readiness-finding-reading
+  label: Reading a readiness finding to make a member available
+  description: The Talent pathway steward's work of checking that a member has been found ready before the member is listed for selection.
+  described: true
+  permissions:
+  - tech:permission/readiness-review/read-readiness-finding
+  basis: contributes
+  roles:
+  - tech:role/talent-pathway-steward
+- id: tech:access/readiness-judgement
+  label: Judging a member's readiness
+  description: The work of setting a member's mentoring evidence against the published criteria, judging whether the member is ready to advance or to transfer, and recording the finding.
+  described: true
+  permissions:
+  - tech:permission/readiness-review/check-evidence-against-criteria
+  - tech:permission/readiness-review/record-readiness-finding
+  - tech:permission/readiness-review/read-readiness-finding
+  basis: owned_by
+  roles:
+  - tech:role/capability-assessor
+- id: tech:access/research-partnership-coordination
+  label: Coordinate research partnerships
+  description: 'Keep the Technical Team''s working relationships with universities and the research community: record a partnership and its shared research question, what has passed between the partner and the team, and the shared results. Work for people only; it makes no contract and tells a partner nothing about a person.'
+  described: true
+  permissions:
+  - tech:permission/research-partnership-coordination/record-research-partnership
+  - tech:permission/research-partnership-coordination/record-partner-exchange
+  - tech:permission/research-partnership-coordination/record-shared-results
+  - tech:permission/research-partnership-coordination/list-research-partnerships
+  basis: owned_by
+  roles:
+  - tech:role/technology-researcher
+- id: tech:access/retaining-and-holding-tmlu-records
+  label: Retaining and holding TMLU records
+  description: 'Carrying out the retention schedule and any legal hold on the team''s TMLU records: recording a hold and disposing of a record when the schedule allows.'
+  described: true
+  permissions:
+  - tech:permission/tmlu-record-keeping/record-legal-hold
+  - tech:permission/tmlu-record-keeping/dispose-tmlu-record
+  - tech:permission/tmlu-record-keeping/check-tmlu-record
+  basis: owned_by
+  roles:
+  - tech:role/tmlu-steward
 - id: tech:access/review-and-work-from-development-plans
   label: Review and work from development plans
   description: Help draft a plan by reviewing its fit with available experiments and mentoring, and read the agreed plan to mentor from it.
@@ -282,6 +467,30 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/tmlu-steward
+- id: tech:access/team-work-plan-reading
+  label: See what the Technical Team has planned
+  description: Read the team's work plan and the workload view from it, for staffing needs planning, TMLU work and the team's consensus decisions. It changes nothing.
+  described: true
+  permissions:
+  - tech:permission/team-work-planning/read-work-plan
+  basis: contributes
+  roles:
+  - tech:role/membership-coordinator
+  - tech:role/talent-pathway-steward
+  - tech:role/tmlu-steward
+  - tech:role/consensus-facilitator
+- id: tech:access/team-work-planning-coordination
+  label: Plan the Technical Team's own work
+  description: Draft, record and read the team's work plan and check its method and tooling work against the fixed date of a mandatory cross-team change. Replanning after a membership change reads which member has taken which responsibility, which is personal data.
+  described: true
+  permissions:
+  - tech:permission/team-work-planning/read-work-plan
+  - tech:permission/team-work-planning/check-fixed-dates
+  - tech:permission/team-work-planning/propose-work-plan-draft
+  - tech:permission/team-work-planning/record-work-plan
+  basis: owned_by
+  roles:
+  - tech:role/work-coordinator
 - id: tech:access/technical-skills-framework-contribution
   label: Contributing to the technical skills framework
   description: Read the framework and draft changes to its skills and levels from mentoring practice or from the advancement and transfer criteria, for the accountable role to approve.
@@ -313,6 +522,36 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - mgmt:role/people-and-pay-framework-steward
+- id: tech:access/tmlu-review-evidence-of-delivered-work
+  label: Giving evidence of delivered work to a TMLU review
+  description: Setting a member's delivered work against the member's commitments for a review, and seeing whether the review has been held and with which result, to plan work against it.
+  described: true
+  permissions:
+  - tech:permission/tmlu-review/check-commitment-evidence
+  - tech:permission/tmlu-review/read-review-status
+  basis: contributes
+  roles:
+  - tech:role/work-coordinator
+- id: tech:access/tmlu-review-holding
+  label: Holding TMLU reviews
+  description: Preparing a member's TMLU review from the evidence, recording that people held it and which result they reached, and seeing which members' TMLUs have been reviewed.
+  described: true
+  permissions:
+  - tech:permission/tmlu-review/check-commitment-evidence
+  - tech:permission/tmlu-review/record-review-result
+  - tech:permission/tmlu-review/read-review-status
+  basis: owned_by
+  roles:
+  - tech:role/tmlu-steward
+- id: tech:access/tmlu-review-status-for-team-agreement
+  label: Seeing whether a TMLU has been reviewed
+  description: Seeing that a member's TMLU has been reviewed and which result it had, without its content, when the team's agreement of a revised TMLU is being facilitated.
+  described: true
+  permissions:
+  - tech:permission/tmlu-review/read-review-status
+  basis: contributes
+  roles:
+  - tech:role/consensus-facilitator
 - id: tech:access/transfer-availability-stewardship
   label: Making ready members available for selection
   description: Prepare and approve the listing of members found ready to transfer, see who is still available, and end a listing. Never selects or moves a member.

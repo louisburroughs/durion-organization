@@ -1,0 +1,106 @@
+---
+id: tech:catalog/contract/graduate-intake
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: tech:capability/graduate-intake
+graph_nodes: [tech:capability/graduate-intake]
+sources:
+  - tech:catalog/capability/graduate-intake
+  - tech:catalog/specification/graduate-intake
+  - tech:catalog/contract/new-hire-onboarding
+  - tech:catalog/contract/capability-assessment
+  - mgmt:catalog/contract/technical-team-placement
+  - mgmt:catalog/contract/talent-acquisition-to-onboarding-capability-assessment-placed-people
+  - mgmt:catalog/policy/hiring-within-corporate-procedures
+  - mgmt:catalog/invariant/only-management-ends-employment
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/management/domain-models/journey-map.md
+---
+
+# Graduate intake: capability contract
+
+Promises a graduate hire placed in the Technical Team, and the Management Team that placed the person, that the graduate hire enters onboarding with an Onboarding guide assigned and an initial assessment scheduled; and that intake hires nobody, places nobody, assesses nobody and changes nothing about the person's employment. The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The placed graduate hire | That the person is an employee of Durion, placed in the Technical Team as a new hire. Open: which further facts cross (placed-people contract, open question 3) | Talent acquisition (Management Team), by the context-map row "new hires placed"; held there | yes | always |
+| That the new hire is a graduate hire | That the person comes from a university or the research community. Open: what makes a hire a graduate hire, and where the fact comes from (entry, open question 4) | Open | yes | always |
+| The Technical Team's own selection of the graduate | Open: no rule says whether it is needed (entry, open question 3) | Open: Membership & hiring (Technical Team) | yes | Open |
+| Facts from a university or research partner | Open: the external-party row carries "graduate hires"; what it carries about a person, if anything, is not recorded (entry, open question 2) | External party: universities & research community, through an anti-corruption layer | Open | Open |
+| That a Capability assessor can take the initial assessment | That an assessment can be scheduled | Capability assessor (`tech:role/capability-assessor`; graph: "Entry assessment of graduate hires") | no | always |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The graduate hire, received into onboarding | That the graduate hire has entered onboarding, and which Onboarding guide is assigned | New-hire onboarding (`tech:capability/new-hire-onboarding`), same subdomain; Onboarding guide (`tech:role/onboarding-guide`). Held in Onboarding & capability assessment | yes |
+| The scheduled initial assessment | That an initial assessment is scheduled for the graduate hire; not an assessment | Capability assessment (`tech:capability/capability-assessment`), same subdomain; Capability assessor | yes |
+| Feedback to the university or research partner | Open: whether anything is told, and what may be shared without personal data (entry, open question 5) | Open | Open |
+
+## Preconditions
+
+1. The person is an employee of Durion and has been handed to the Technical Team (`mgmt:catalog/policy/hiring-within-corporate-procedures`; `mgmt:catalog/contract/technical-team-placement`, precondition 1; specification, "Nobody is received who has not been handed to the team as an employee").
+2. The person is placed in the Technical Team as a new hire (`mgmt:capability/technical-team-placement`, guarantees 1 and 4; `tech:journey/graduate-intake`, stage 2; specification, first scenario). Open: whether the team's own selection is also needed (entry, open question 3), and what the capability does before a placement, in stage 1 of `mgmt:journey/technical-team-placement` (entry, open question 1).
+3. The new hire is a graduate hire. Open: what makes one (entry, open question 4); until it is defined, a new hire whose kind is in doubt stops on `tech.undecided.graduate-hire-not-defined`.
+
+## Guarantees
+
+1. A graduate hire who is received has entered onboarding, with an Onboarding guide assigned ("A graduate hire placed in the Technical Team is received into onboarding").
+2. An initial assessment is scheduled for a received graduate hire with the Capability assessor (same scenario). The schedule is no assessment: intake judges nobody's capabilities ("Scheduling an assessment assesses nobody").
+3. Nobody is received who has not been handed to the Technical Team as an employee ("Nobody is received who has not been handed to the team as an employee").
+4. Intake hires nobody, selects nobody and places nobody, and never makes, changes or ends an employment or a placement ("Intake leaves hiring, placement and employment where they are").
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A graduate is put to intake who has not been handed to the Technical Team as an employee | `tech.not-ready.person-not-handed-over` (existing code) | The graduate is not received (guarantee 3) | Waits for the hand-over from Talent acquisition; hiring stays within corporate procedures |
+| The graduate arrives by placement without the team's own selection, or by the team's selection without a placement, and no rule says which is needed | `tech.undecided.placement-or-own-selection` (existing code) | Open | Stops and raises the open question (entry, open question 3) |
+| A new hire is put to intake and it is in doubt whether the person is a graduate hire | `tech.undecided.graduate-hire-not-defined` | Nothing is recorded under graduate intake; New-hire onboarding is not affected | Stops and raises the open question (entry, open question 4) |
+| Intake is to be recorded as ended and no Onboarding guide is assigned or no initial assessment is scheduled | `tech.not-ready.guide-or-initial-assessment-not-arranged` | The graduate hire is not passed on as received (guarantees 1 and 2) | Assigns a guide, or schedules the assessment with the Capability assessor |
+| Intake is asked to hire, select or place a graduate, to assess the graduate, or to change anything of the employment | `tech.declined.outside-graduate-intake` | Nothing changes (guarantee 4) | Goes to hiring within corporate procedures, to Talent acquisition for a placement, or to Capability assessment |
+| A university or research partner offers or asks for facts about a named graduate, or intake is asked to identify whom to place | `tech.undecided.graduate-source-exchange-not-defined` | Nothing about a person is taken in from, or told to, an external party | Stops and raises the open question (entry, open questions 1, 2 and 5) |
+| The graduate leaves, or the placement is withdrawn, before intake ends | `tech.withdrawn.person-left-during-onboarding` (existing code) | Open; guarantee 4 still holds: intake ends no employment | Open (entry, Exceptions) |
+
+## Rules enforced
+
+- `mgmt:catalog/policy/hiring-within-corporate-procedures`: precondition 1 and guarantee 3.
+- `mgmt:catalog/invariant/only-management-ends-employment`: guarantee 4.
+- "Hiring ends where the common shape ends" (Technical and Management domain maps, Decisions from review, 5 December 2026; no catalog entry): guarantee 4 and the error `tech.declined.outside-graduate-intake`.
+
+## Related capabilities
+
+Edges to other capabilities of `mgmt:journey/technical-team-placement` only. Report only; proposed.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Graduate intake | requires | Technical Team placement (`mgmt:capability/technical-team-placement`) | Precondition 2 holds only because the placement's guarantees 1 and 4 place the new hire and pass the person to the Technical Team. The journey puts both in stage 1; `tech:journey/graduate-intake` puts the placement in stage 2 and intake in stage 3 (open question 1) |
+| Graduate intake | precedes | New-hire onboarding (`tech:capability/new-hire-onboarding`) | Order only: stage 1 before stage 4; the graph description receives graduate hires "into onboarding". Not `requires`: onboarding also starts for placed people who are not graduates |
+| Graduate intake | precedes | Capability assessment (`tech:capability/capability-assessment`) | Order only: intake schedules the initial assessment (guarantee 2) that stage 4 makes. Not `requires`: that contract's precondition is an onboarded person, not a schedule |
+
+No edge to Member selection (Technical Team), Employee record keeping, Employment agreements, Development planning or Mentor matching is reported: no source shows intake giving them anything.
+
+## Links
+
+- Capability entry: [`../capabilities/graduate-intake.md`](../capabilities/graduate-intake.md)
+- Specification: [`../specifications/graduate-intake.feature`](../specifications/graduate-intake.feature)
+- Rules: [`hiring-within-corporate-procedures`](../../../management/knowledge-catalog/policies/hiring-within-corporate-procedures.md), [`only-management-ends-employment`](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md)
+- Decisions: Technical domain map, Decisions from review, 5 December 2026, "Is placement in the team part of hiring a Technical Team member?"
+- Cross-domain contracts it relies on: [`talent-acquisition-to-onboarding-capability-assessment-placed-people`](../../../management/knowledge-catalog/contracts/talent-acquisition-to-onboarding-capability-assessment-placed-people.md) (Management Team, draft). None exists for the external-party row "Universities & research community, graduate hires": the Technical Team does not own what an external party exposes, and what the row carries is open.
+
+## Open questions
+
+1. Where the capability belongs in `mgmt:journey/technical-team-placement`: stage 1 (identification) as the graph has it, or after the placement as its description and `tech:journey/graduate-intake` have it (entry, open question 1). The contract follows the description.
+2. Placement or own selection (entry, open question 3): precondition 2 cannot be checked fully until it is decided.
+3. What a graduate hire is, and where the fact comes from (entry, open question 4): precondition 3 and the second input are open.
+4. The external-party row (entry, open questions 2 and 5): the fourth input and the third output are open; nothing is taken in or told until decided. No law is stated; evidence is needed for the US (federal and the states involved, not listed) and Canada.
+5. Outputs to New-hire onboarding and Capability assessment stay inside one subdomain, which may share a model; no cross-domain contract is needed. Where intake ends and onboarding starts is open (entry, open question 7).
+6. `tech.not-ready.person-not-handed-over` and `tech.withdrawn.person-left-during-onboarding` are worded for New-hire onboarding in the error vocabulary; they are reused because the condition is the same. Whether graduate intake should have its own is for the vocabulary's steward.
+7. Preconditions and guarantees 1 and 2 rest on a candidate journey's outcome, not on a recorded decision.

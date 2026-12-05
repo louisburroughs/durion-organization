@@ -1,0 +1,49 @@
+# id: pt:catalog/specification/revenue-expectation-forecasting
+# status: draft
+# steward: TBD
+# capability: pt:capability/revenue-expectation-forecasting
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/business-support/domain-models/journey-map.md; pt:catalog/invariant/consensus-not-voting; bss:catalog/policy/financial-advice-is-advisory
+# Roles are candidates from the Product Team graph. No amounts, periods or thresholds are stated because none is recorded.
+# The approval by the Pricing steward rests on the graph's candidate mode (AI-led and human-approved) and its reason.
+# Not specified because undecided: whether revenue expectations need the team's consensus as well as the role's approval;
+#          which periods they cover; what they must contain; what happens to earlier revenue expectations when new
+#          ones are approved; whether a calculation on prices the team has not agreed is revenue expectations.
+Feature: Revenue expectation forecasting
+  Turning prices, plans and subscription numbers into revenue expectations for the
+  team budget.
+
+  # Journeys: pt:journey/operating-budget-setting, stage 1; pt:journey/revenue-expectation, stage 2
+  Scenario: Revenue expectations are calculated from prices, plans and subscription numbers and approved
+    Given the Product Team has set the product's prices and plans
+    And the Business analyst has supplied the subscription numbers and trends
+    And revenue expectations have been drafted from them with the assumptions they rest on
+    When the Pricing steward approves the draft and its assumptions
+    Then the revenue expectations are available to Team budget & P&L for the budget and the forecast
+    And the revenue expectations state the assumptions they rest on
+
+  Scenario: Drafted revenue expectations do not enter the budget until the Pricing steward has approved them
+    Given revenue expectations have been drafted
+    And the Pricing steward has not approved them
+    When revenue expectations are asked for to prepare the forecast or to draft the operating budget
+    Then the draft is not given as the revenue expectations
+
+  Scenario: A draft the Pricing steward declines does not stand
+    Given revenue expectations have been drafted with the assumptions they rest on
+    When the Pricing steward declines the draft
+    Then the draft does not stand as the revenue expectations
+    And earlier approved revenue expectations, if there are any, are unchanged
+
+  # Rules: pt invariants/consensus-not-voting. Domain map: prices and plans are set in Pricing & subscriptions
+  # by other capabilities; the Management Team collects revenue and keeps the books.
+  Scenario: Approved revenue expectations change neither the prices nor the budget
+    Given the Pricing steward has approved revenue expectations
+    Then no price or plan is changed by them
+    And the team's operating budget is unchanged until the Product Team agrees a budget by consensus
+    And the revenue expectations are not a record of revenue in the books the Management Team keeps
+
+  # Rules: bss policies/financial-advice-is-advisory. Journey: pt:journey/revenue-expectation, stage 2
+  Scenario: Pricing advice leaves the revenue expectations with the team
+    Given revenue expectations have been drafted
+    When the Pricing and budget advisor of the Business Support Team gives pricing advice on them
+    Then the Business Support Team neither approves nor refuses the revenue expectations
+    And the draft becomes the revenue expectations only if the Pricing steward approves it

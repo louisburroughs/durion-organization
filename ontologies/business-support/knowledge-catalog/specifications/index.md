@@ -10,32 +10,70 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Access revocation](access-revocation.feature) | 5 scenarios. | draft |
 | [Applicant record keeping](applicant-record-keeping.feature) | 5 scenarios. | draft |
 | [Application intake](application-intake.feature) | 3 scenarios. | draft |
+| [Budget and limit guidance](budget-and-limit-guidance.feature) | 4 scenarios. | draft |
 | [Budget planning advice](budget-planning-advice.feature) | 4 scenarios. | draft |
+| [Budget-to-actuals tracking](budget-to-actuals-tracking.feature) | 4 scenarios. | draft |
 | [Consensus decision-making](consensus-decision-making.feature) | 8 scenarios. | draft |
+| [Consensus facilitation](consensus-facilitation.feature) | 5 scenarios. | draft |
+| [Contract drafting](contract-drafting.feature) | 5 scenarios. | draft |
+| [Contract ending and transfer support](contract-ending-and-transfer-support.feature) | 5 scenarios. | draft |
+| [Contract negotiation support](contract-negotiation-support.feature) | 4 scenarios. | draft |
+| [Contract template maintenance](contract-template-maintenance.feature) | 4 scenarios. | draft |
+| [Cost allocation](cost-allocation.feature) | 4 scenarios. | draft |
+| [Delegated limits publication](delegated-limits-publication.feature) | 4 scenarios. | draft |
 | [Demand and capacity planning](demand-and-capacity-planning.feature) | 5 scenarios. | draft |
+| [Expense advice](expense-advice.feature) | 4 scenarios. | draft |
+| [External coach engagement](external-coach-engagement.feature) | 4 scenarios. | draft |
 | [Funding and phasing options](funding-and-phasing-options.feature) | 4 scenarios. | draft |
 | [Hiring and interviewing training and materials](hiring-and-interviewing-training.feature) | 4 scenarios. | draft |
 | [Hiring under corporate procedures](hiring-under-corporate-procedures.feature) | 6 scenarios. | draft |
+| [Identity lifecycle management](identity-lifecycle-management.feature) | 5 scenarios. | draft |
+| [IP assignment preparation](ip-assignment-preparation.feature) | 5 scenarios. | draft |
 | [Legal constraint explanation](legal-constraint-explanation.feature) | 5 scenarios. | draft |
+| [Legal hold handling](legal-hold-handling.feature) | 5 scenarios. | draft |
+| [Member departure handover](member-departure-handover.feature) | 4 scenarios. | draft |
 | [Member selection](member-selection.feature) | 6 scenarios. | draft |
 | [New member onboarding](new-member-onboarding.feature) | 3 scenarios. | draft |
 | [Non-hire record disposal](non-hire-record-disposal.feature) | 4 scenarios. | draft |
 | [Onboarding and feedback training and materials](onboarding-and-feedback-materials.feature) | 5 scenarios. | draft |
 | [Operating budget management](operating-budget-management.feature) | 6 scenarios. | draft |
+| [Outside counsel engagement](outside-counsel-engagement.feature) | 4 scenarios. | draft |
 | [Preliminary candidate screening](preliminary-candidate-screening.feature) | 7 scenarios. | draft |
+| [Pricing advice](pricing-advice.feature) | 4 scenarios. | draft |
 | [Privacy requirements publication](privacy-requirements-publication.feature) | 5 scenarios. | draft |
+| [Privileged access register](privileged-access-register.feature) | 5 scenarios. | draft |
+| [Product P&L reporting](product-p-l-reporting.feature) | 4 scenarios. | draft |
+| [Profit participation calculation](profit-participation-calculation.feature) | 4 scenarios. | draft |
+| [Profit-share allocation](profit-share-allocation.feature) | 5 scenarios. | draft |
+| [Purchase requirements definition](purchase-requirements-definition.feature) | 4 scenarios. | draft |
 | [Recruiting partner engagement support](recruiting-partner-engagement-support.feature) | 4 scenarios. | draft |
 | [Recruiting partner performance review](recruiting-partner-performance-review.feature) | 5 scenarios. | draft |
 | [Recruiting partner search](recruiting-partner-search.feature) | 3 scenarios. | draft |
+| [Resignation receipt](resignation-receipt.feature) | 5 scenarios. | draft |
+| [Responsibility allocation](responsibility-allocation.feature) | 4 scenarios. | draft |
+| [Responsibility cover planning](responsibility-cover-planning.feature) | 4 scenarios. | draft |
+| [Retention schedule management](retention-schedule-management.feature) | 5 scenarios. | draft |
 | [Role and pay framework alignment](role-and-pay-framework-alignment.feature) | 3 scenarios. | draft |
 | [Screening criteria definition](screening-criteria-definition.feature) | 4 scenarios. | draft |
+| [Security awareness guidance](security-awareness-guidance.feature) | 4 scenarios. | draft |
 | [Service catalog publication](service-catalog-publication.feature) | 4 scenarios. | draft |
+| [Service level performance reporting](service-level-performance-reporting.feature) | 4 scenarios. | draft |
 | [Service request intake](service-request-intake.feature) | 5 scenarios. | draft |
 | [Service satisfaction measurement](service-satisfaction-measurement.feature) | 5 scenarios. | draft |
 | [Service usage recording](service-usage-recording.feature) | 5 scenarios. | draft |
+| [Signature routing](signature-routing.feature) | 4 scenarios. | draft |
 | [Staffing needs identification](staffing-needs-identification.feature) | 4 scenarios. | draft |
 | [Team capacity planning](team-capacity-planning.feature) | 4 scenarios. | draft |
+| [Team coaching](team-coaching.feature) | 4 scenarios. | draft |
 | [Team decision log](team-decision-log.feature) | 4 scenarios. | draft |
 | [Team usage reporting](team-usage-reporting.feature) | 5 scenarios. | draft |
+| [Team work planning](team-work-planning.feature) | 4 scenarios. | draft |
 | [TMLU commitment negotiation support](tmlu-commitment-negotiation-support.feature) | 4 scenarios. | draft |
+| [TMLU needs identification](tmlu-needs-identification.feature) | 4 scenarios. | draft |
+| [TMLU negotiation](tmlu-negotiation.feature) | 5 scenarios. | draft |
+| [TMLU procedure guidance](tmlu-procedure-guidance.feature) | 5 scenarios. | draft |
+| [TMLU record keeping](tmlu-record-keeping.feature) | 4 scenarios. | draft |
+| [Trade compliance advice](trade-compliance-advice.feature) | 5 scenarios. | draft |
 | [Vacancy definition](vacancy-definition.feature) | 6 scenarios. | draft |
+| [Vendor security requirements](vendor-security-requirements.feature) | 4 scenarios. | draft |
+| [Work-to-commitment matching](work-to-commitment-matching.feature) | 3 scenarios. | draft |

@@ -1,0 +1,193 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/workplace-user-support.
+# Scope: first-day support for a new employee
+# (journey mgmt:journey/workplace-joiner-equipping, stage 6).
+id: "mgmt:tools/operations/workplace-user-support"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/workplace-user-support"
+contract: "mgmt:catalog/contract/workplace-user-support"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: workplace access and devices."
+
+operations:
+  - id: "mgmt:operation/workplace-user-support/record-support-request"
+    purpose: "Take up a person's report of a fault, or request for help or a change, with workplace technology."
+    kind: command
+    when_to_use: >-
+      Use it when a person who uses the corporation's devices, software or services, for example
+      a new employee on the first day, reports a fault or asks for help.
+    when_not_to_use: >-
+      Do not use it for a request to grant access; that goes to Identity & access management.
+      It resolves nothing by itself.
+    inputs:
+      - fact: "The support request"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "From the person who uses the workplace technology, who holds no role here. Open: what is kept and for how long."
+    outputs:
+      - fact: "The support request"
+        to: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1]
+    errors:
+      - "mgmt.not-permitted.access-granted-in-identity-access-management"
+    permission: "mgmt:permission/workplace-user-support/record-support-request"
+    callers:
+      roles:
+        - "mgmt:role/workplace-support-agent"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/workplace-support-agent"
+      moment: after_effect
+      what_is_approved: "Afterwards, that requests were taken up for people who use the corporation's workplace technology and for nothing support does not hold."
+    open: true
+    open_note: "What is kept about a support request, and whether support reaches out to a new employee unasked, are open (contract open questions 2 and 4)."
+
+  - id: "mgmt:operation/workplace-user-support/record-support-resolution"
+    purpose: "Record that a problem is resolved or a request fulfilled, and the person's confirmation."
+    kind: command
+    when_to_use: >-
+      Use it when the request has been resolved within the limits set for AI and within the
+      security and access policies, or when a person has resolved it.
+    when_not_to_use: >-
+      Do not use it for a request that needs administrative access or lies outside the limits;
+      hand it over. It never records access as granted or a security incident as dealt with.
+    inputs:
+      - fact: "The support request"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+        required: always
+      - fact: "The security and access policies"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+        note: "Open: no context-map row carries them to the Management Team."
+      - fact: "The limits set for AI"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Open: not set."
+      - fact: "The person's confirmation"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "Open: whether a request closes without it."
+    outputs:
+      - fact: "The resolution"
+        to: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+      - fact: "The outcomes for review"
+        to: "mgmt:role/workplace-support-agent"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 5, 6, 7]
+    errors:
+      - "mgmt.not-found.support-request-not-found"
+      - "mgmt.undecided.support-limits-not-set"
+      - "mgmt.undecided.security-and-access-policies-not-defined"
+      - "mgmt.undecided.support-request-not-confirmed"
+      - "mgmt.withdrawn.support-request-withdrawn"
+    permission: "mgmt:permission/workplace-user-support/record-support-resolution"
+    callers:
+      roles:
+        - "mgmt:role/workplace-support-agent"
+        - "mgmt:role/workplace-technology-administrator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/workplace-support-agent"
+      moment: after_effect
+      what_is_approved: "Afterwards, that what was resolved without a person stayed within the limits set for AI and the security and access policies."
+    open: true
+    open_note: "The limits set for AI are not set, and whether a request closes without the person's confirmation is open (contract open questions 1 and 5)."
+
+  - id: "mgmt:operation/workplace-user-support/hand-over-support-request"
+    purpose: "Pass a request on: to the Workplace technology administrator when it needs administrative access, or to a person holding the Workplace support agent role when it lies outside the limits set for AI."
+    kind: command
+    when_to_use: >-
+      Use it when a request cannot be resolved without administrative access, or cannot be
+      resolved within the limits set for AI. The request stays open until it is resolved.
+    when_not_to_use: >-
+      It grants no access. For a suspected security incident, bring the matter to Business
+      Support's Security incident responder; no agreed hand-over exists yet for this operation
+      to carry.
+    inputs:
+      - fact: "The support request"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The request passed on for administrative access"
+        to: "mgmt:role/workplace-technology-administrator"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [3, 4, 6, 7]
+    errors:
+      - "mgmt.not-found.support-request-not-found"
+      - "mgmt.not-ready.administrative-access-needed"
+      - "mgmt.undecided.support-limits-not-set"
+      - "mgmt.undecided.suspected-security-incident-handover"
+      - "mgmt.not-permitted.access-granted-in-identity-access-management"
+    permission: "mgmt:permission/workplace-user-support/hand-over-support-request"
+    callers:
+      roles:
+        - "mgmt:role/workplace-support-agent"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/workplace-support-agent"
+      moment: after_effect
+      what_is_approved: "Afterwards, that requests were passed on to the right role and none was resolved outside the limits."
+    open: true
+    open_note: "The hand-overs to Business Support (a request for access, a suspected security incident) have no context-map row, so this operation carries neither (contract open question 3)."
+
+  - id: "mgmt:operation/workplace-user-support/check-support-request"
+    purpose: "Tell where a support request stands: taken up, passed on, resolved, confirmed or withdrawn."
+    kind: query
+    when_to_use: >-
+      Use it to find out whether a person's request has been resolved, or whom it is waiting for.
+    when_not_to_use: >-
+      It changes nothing. It shows nothing about the person beyond the request and its state.
+    inputs:
+      - fact: "The support request"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The resolution"
+        to: "open"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1]
+    errors:
+      - "mgmt.not-found.support-request-not-found"
+    permission: "mgmt:permission/workplace-user-support/check-support-request"
+    callers:
+      roles:
+        - "mgmt:role/workplace-support-agent"
+        - "mgmt:role/workplace-technology-administrator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "The person who asks for help holds no role in a graph, so no operation names them as a caller: the support request is an input fact, and how a person makes it is for Workplace service management, which has no contract yet."
+  - "No event is defined: the request for access to Identity & access management and the hand-over of a suspected security incident to Security operations & incident response cross a team boundary with no context-map row and no cross-domain contract."
+  - "The mode's rule makes every command unattended with review afterwards; the limits within which AI may resolve a request are not set (contract open question 1), so the design cannot say which requests a person must take."
+  - "Escalation to a vendor, lost or stolen devices and the measurement of support are not designed."

@@ -1,0 +1,118 @@
+---
+id: pt:catalog/contract/team-vendor-management
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/team-vendor-management
+graph_nodes: [pt:capability/team-vendor-management]
+sources:
+  - pt:catalog/capability/team-vendor-management
+  - pt:catalog/specification/team-vendor-management
+  - mgmt:catalog/policy/corporate-buying-sits-in-procurement
+  - bss:catalog/policy/procurement-advice-is-advisory
+  - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+---
+
+# Team vendor management: capability contract
+
+Promises a Product Team, and those who ask it about its vendors, that the team vendor record holds only signed contracts with the team's own vendors, entered on the accountable role's approval, and that the record follows the retention and legal-hold rules. Written for `bss:journey/contract-request-to-signature`, stage 8 ("Filing of the signed contract"); performance review and renewal were read from the other journeys and are left open. The capability sits in **Purchasing & outside services** (`pt:subdomain/purchasing-outside-services`). It is a draft of a candidate capability; all roles named are candidates, and "team vendor record" and the grouping of inputs and outputs are *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The signed contract | That a contract with an outside service provider has been signed, and the contract | Open: no context-map row carries it to this subdomain from where it was signed (question 2) | Open: yes where the provider, its signatory or its contact is a person; held in Purchasing & outside services | always, to file a vendor |
+| The drafted entry | The provider, its contract and the dates that matter for it, as drafted for the record | Purchasing & outside services; Team purchasing coordinator | Open, as above | always |
+| The approval of the entry | That the accountable role approves or declines the drafted entry | Team purchasing coordinator | no | always, before an entry stands |
+| Vendor-management advice | Business Support's advice on a vendor | Vendor management (Business Support Team), over the row "sourcing and vendor advice" | no | when the team asks for it |
+| Retention and legal-hold rules | How long vendor and purchase records are kept, and any hold that suspends disposal | Records management & retention (Business Support Team). Open: no context-map row carries them | no | when disposal is asked for |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The team vendor record entry | That the provider is a team vendor, with its signed contract | Purchasing & outside services; Team purchasing coordinator | Open, as above |
+| The team's vendors, on request | Which vendors the team has and the contracts with them | Purchasing & outside services. The journeys also show it read by Contract support, Procurement and Product succession & continuity; no context-map row carries it there (question 3) | Open, as above |
+
+## Preconditions
+
+1. To file a vendor: the contract with the provider has been signed, under the delegated authority within the limits or by the Management Team above them (scenario "A signed contract is filed and the provider becomes a team vendor"; made true at stage 7 by `bss:capability/signature-routing` or `mgmt:capability/above-limit-contract-signature`).
+2. Before an entry stands: the Team purchasing coordinator has approved it (same scenario; rests on the candidate mode in the graph).
+3. Before vendor records are disposed of: no legal hold covers them (scenario "Vendor records under a legal hold are kept"). The retention period is Open (question 5).
+
+## Guarantees
+
+1. Once approved, the signed contract is recorded in the team vendor record and the provider is a team vendor (scenario "A signed contract is filed and the provider becomes a team vendor").
+2. A contract that is not signed is never recorded as a vendor contract, and a drafted entry that is not approved does not stand (scenario "A contract that is not signed is not filed as a vendor contract"; precondition 2).
+3. A vendor every product depends on is never recorded as a team vendor; its contract and the relationship stay with Procurement (scenario "A vendor every product depends on is not a team vendor").
+4. Advice about a vendor never approves or refuses anything; the record changes only on the Team purchasing coordinator's approval (scenario "Vendor advice leaves the decision with the team").
+5. Vendor and purchase records under a legal hold are kept (scenario "Vendor records under a legal hold are kept").
+6. It signs nothing and pays nothing: signature is under the delegated authority or the Management Team's, and the Management Team's Payables pays (domain map, Finance; entry, Exceptions). No scenario of its own.
+
+It promises nothing about a vendor's performance, about when a review is due, or about who decides a renewal (questions 1 and 4).
+
+## Error behaviour
+
+Codes marked *new* are proposed in the notes for the team's `contracts/errors.md`. No scenario covers the `undecided` rows.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A contract is offered for the record and it has not been signed (precondition 1) | `pt.not-ready.vendor-contract-not-signed` (*new*) | Nothing is recorded as a vendor contract (guarantee 2) | Have the contract signed first |
+| A team vendor is asked about and only a drafted entry exists that has not been approved (precondition 2) | `pt.not-ready.vendor-record-entry-not-approved` (*new*) | The draft is not given as the record | Take the draft to the Team purchasing coordinator |
+| The Team purchasing coordinator declines the drafted entry | `pt.declined.vendor-record-entry-not-accepted` (*new*) | The draft does not stand; the record is unchanged | Correct the draft and propose it again |
+| The contract offered is with a vendor every product depends on | `pt.not-permitted.shared-vendor-stays-with-procurement` (*new*) | The vendor is not a team vendor (guarantee 3) | Procurement (Management Team) holds the contract and the relationship |
+| A vendor or a vendor contract is looked for and the record holds none | `pt.not-found.team-vendor-not-found` (*new*) | Nothing is returned | Check whether a contract was signed and filed |
+| Disposal is asked for and a legal hold covers the records (precondition 3) | `pt.declined.vendor-records-under-legal-hold` (*new*) | The records are kept (guarantee 5) | Wait for Records management & retention to lift the hold |
+| Disposal is asked for and the retention schedule sets no period for vendor and purchase records | `pt.undecided.vendor-record-retention-period` (*new*) | The records are kept | Stop and raise the open question (question 5) |
+| The signed contract, or the team's vendor record, is to cross to or from a subdomain no context-map row links for it | `pt.undecided.signed-vendor-contract-handover-not-agreed` (*new*) | Nothing crosses on an unrecorded link | Stop and raise the open question (questions 2 and 3) |
+| A renewal, a renegotiation or an exit is to be recorded as decided | `pt.undecided.vendor-renewal-decision-route` (*new*) | Open: no rule says whether the accountable role or the team's consensus decides | Stop and raise the open question (question 1) |
+
+## Rules enforced
+
+- `bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team`: precondition 1, guarantees 2 and 6.
+- `mgmt:catalog/policy/corporate-buying-sits-in-procurement`: guarantee 3 (point 1) and the team's own vendors (point 2).
+- `bss:catalog/policy/procurement-advice-is-advisory`: guarantee 4.
+- `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`: precondition 3, guarantee 5.
+- Precondition 2 rests on the candidate mode in the graph, not on a catalog rule.
+
+## Related capabilities
+
+Edges within `bss:journey/contract-request-to-signature` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `pt:capability/team-vendor-management` | requires | `bss:capability/signature-routing` | Precondition 1 (a signed contract) holds, within the limits, only because of the signature at stage 7 |
+| `mgmt:capability/above-limit-contract-signature` | precedes | `pt:capability/team-vendor-management` | Stage 7 before stage 8; applies only to a contract above the limits, so not `requires` |
+| `pt:capability/team-vendor-management` | parallel_with | `mgmt:capability/corporate-records-keeping` | Both in stage 8, and both in stage 5 of `pt:journey/outside-service-contracting`; no source shows either using the other's output |
+
+Not reported: edges to `pt:capability/customer-contract-register` and `mgmt:capability/shared-vendor-contract-ownership` (same stage, but each files a different kind of contract; they are alternatives, not parallel work); an edge from `pt:capability/outside-service-contracting` (stage 1; not adjacent).
+
+## Links
+
+- Capability entry: [`../capabilities/team-vendor-management.md`](../capabilities/team-vendor-management.md)
+- Specification: [`../specifications/team-vendor-management.feature`](../specifications/team-vendor-management.feature)
+- Rules: [`corporate-buying-sits-in-procurement`](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md); [`procurement-advice-is-advisory`](../../../business-support/knowledge-catalog/policies/procurement-advice-is-advisory.md); [`retention-schedule-and-legal-holds-reach-everything`](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md); [`contract-signature-by-delegated-authority-or-the-management-team`](../../../business-support/knowledge-catalog/policies/contract-signature-by-delegated-authority-or-the-management-team.md)
+- Decisions (domain map "Decisions from review" row, ADR or DDR): Product Team domain map, "Who places a team's orders and manages its vendors?"; "How far do legal holds and the retention schedule reach?".
+- Cross-domain contracts it relies on: [`sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice`](../../../business-support/knowledge-catalog/contracts/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md) (Business Support's; carries the advice). None is written here: this capability exposes nothing over a context-map row.
+
+## Open questions
+
+For the steward:
+
+1. **Who decides a renewal, a renegotiation or an exit**: the accountable role or the team by consensus. The answer would add scenarios and an approval or a consensus precondition.
+
+Parked:
+
+2. **How the signed contract reaches this subdomain**: no context-map row. Needs agreement from `bss-legal` and `mgmt-strategy-governance`.
+3. **Who else may read the team's vendor record** (Contract support, Procurement, Product succession & continuity, Payables): no context-map row carries it.
+4. **What a performance review tests and how often.**
+5. **The retention period for vendor and purchase records**, and the jurisdictions it depends on (US federal and the states involved, which are not listed; Canada).
+6. **Where the signed copy is kept** (the team, Corporate records keeping, or both). Needs agreement from `mgmt-strategy-governance`.
+7. **Personal data** where a vendor, its contact or its signatory is a person.

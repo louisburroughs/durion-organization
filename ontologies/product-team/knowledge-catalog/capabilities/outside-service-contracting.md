@@ -1,0 +1,127 @@
+---
+id: pt:catalog/capability/outside-service-contracting
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [pt:capability/outside-service-contracting]
+sources:
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
+  - bss:catalog/policy/procurement-advice-is-advisory
+  - mgmt:catalog/policy/corporate-buying-sits-in-procurement
+  - mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance
+  - bss:catalog/contract/contract-drafting
+---
+
+# Outside service contracting
+
+Agreeing terms with outside service providers, with contract support, and routing anything above the delegated limits for signature. In the journey "Contract from request to signature" it is where a Product Team's need for a vendor contract starts: the team asks for the contract and gives the deal facts.
+
+This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
+
+## Where it sits
+
+Subdomain **Purchasing & outside services**, in the Product Team's **Finance** domain (`pt:subdomain/purchasing-outside-services`). The domain map gives the subdomain "Buying for the product and managing the team's own vendors within its limits, with Business Support's sourcing and vendor advice. The Management Team's Payables pays."
+
+The graph relates the capability to three subdomains of other teams:
+
+- **Contract support** (Business Support Team): support for the vendor contracts. No row of the Product Team context map carries a vendor contract between Contract support and Purchasing & outside services (open question 2).
+- **Governance** (Management Team): the delegated signature limits, and the handling of contracts above them. The context maps carry the limits and the contracts above them through Consensus decisions & escalation ("limits, contract signature, escalations"), not through this subdomain (open question 3).
+- **Component sourcing: build or buy** (Technical Team): the build-or-buy position for technical components. No context-map row carries it to this subdomain (open question 2).
+
+The outside service provider itself is an external party: the context map connects "Outside service providers" to Purchasing & outside services ("services within limits", two-way), through an anti-corruption layer.
+
+## Roles
+
+All roles are candidates from the graph. None is agreed.
+
+- **Accountable:** Team purchasing coordinator (`pt:role/team-purchasing-coordinator`).
+- **Contributing:** Team finance steward (`pt:role/team-finance-steward`): budget effect of contract commitments and renewals.
+- **In "Contract from request to signature":** stage 1, Team purchasing coordinator, beside the Service request coordinator (Business Support Team) and, for a customer contract, the Account executive. The journey also names the Team purchasing coordinator at stage 5 (negotiation of terms with the counterparty).
+
+## How it is done
+
+Candidate, from the graph:
+
+- **Mode:** AI-assisted, with AI-led and human-approved as the secondary mode.
+- **Provider:** in-house.
+- **Reason given in the graph:** "Negotiating and binding the team to terms needs an accountable person; AI drafts, compares terms and checks the delegated limits."
+
+## Starts when
+
+From the triggers of the journeys that use it (candidates):
+
+- The team decides to engage an outside service provider that needs a contract (`pt:journey/outside-service-contracting`).
+- A Product Team asks for a contract for a purchase (`bss:journey/contract-request-to-signature`, trigger and stage 1).
+- A vendor contract is renegotiated at renewal, a replacement vendor is contracted, or terms are renegotiated in a dispute (Product Team journey map, "Reviewing and renewing a team vendor", "Exiting or replacing a team vendor", "Resolving a dispute with a team vendor").
+
+## Ends when
+
+- Terms are agreed with the provider and the contract has been passed on for signature: under the delegated authority within the delegated limits, to the Management Team above them (graph description; [`contract-signature-by-delegated-authority-or-the-management-team`](../../../business-support/knowledge-catalog/policies/contract-signature-by-delegated-authority-or-the-management-team.md), points 2 and 3).
+- Or the team or the provider withdraws before signature, and nothing is signed.
+
+Agreeing terms is not signing. The signed contract is recorded, and the provider becomes a team vendor, in [`team-vendor-management`](team-vendor-management.md).
+
+## Exceptions
+
+- **The provider is a vendor every product depends on.** Contracts with such vendors come into the team from Procurement (context-map row "Contracts with vendors every product depends on", Into the Product Team); buying for the corporation sits in Procurement ([`corporate-buying-sits-in-procurement`](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md)). Whether a team may still contract separately with such a vendor is not recorded (open question 5).
+- **The delegated limits have no values.** A contract cannot yet be tested against them (`CLAUDE.md`, Known gaps; open question 1).
+- **Contract support's view differs from the team's.** Drafting and negotiation support decide nothing about the deal: whether to enter it, with whom and on what commercial terms stays with the team (`bss:catalog/contract/contract-drafting`, guarantee 6; [`procurement-advice-is-advisory`](../../../business-support/knowledge-catalog/policies/procurement-advice-is-advisory.md)).
+- **The contract's commitments do not fit the budget.** "Purchases stay within the team budget" (context-map row Team budget & P&L to Purchasing & outside services, "spend within budget"). What follows when a commitment does not fit is not recorded for a contract (open question 6).
+
+## Rules it depends on
+
+- [Contract support prepares; a contract is signed under delegated authority within the limits, and by the Management Team above them](../../../business-support/knowledge-catalog/policies/contract-signature-by-delegated-authority-or-the-management-team.md) (`bss`, policy).
+- [Contracts above delegated limits are signed in Governance](../../../management/knowledge-catalog/policies/contracts-above-delegated-limits-signed-in-governance.md) (`mgmt`, policy).
+- [Buying for the corporation sits in Procurement](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md) (`mgmt`, policy), point 2: Product Teams place their own orders and manage their own vendors within their limits, with Business Support's advice.
+- [Procurement advice is advisory: the team buys](../../../business-support/knowledge-catalog/policies/procurement-advice-is-advisory.md) (`bss`, policy).
+
+Recorded statements with no catalog rule entry, not turned into rules here:
+
+- "Sign external contracts above delegated limits" is reserved outside the Product Team (domain map, "What the team decides, and what is reserved").
+- "Who places a team's orders and manages its vendors? The Product Team itself, within its limits, with Business Support's advice. The Management Team's Payables pays." (domain map, Decisions from review).
+
+No legal point is stated here. What makes a signature bind the corporation (Delaware, US, and the corporate documents), and any contract-law requirement of the state or province of the provider, are not in the RAG.
+
+## Used by
+
+Product Team journeys (journey map):
+
+| Journey | Stage |
+| --- | --- |
+| `pt:journey/outside-service-contracting`, Contracting an outside service provider | 3, Negotiation of terms with contract support |
+| Reviewing and renewing a team vendor | 4, Renegotiation and signature of the renewal |
+| Exiting or replacing a team vendor | 3, Contracting of the replacement |
+| Resolving a dispute with a team vendor | 4, Negotiation with the vendor |
+| Buying for the product (hosting and providers; marketing agencies) | stages that pair it with Product purchasing |
+
+Other teams' journeys:
+
+| Journey | Stage |
+| --- | --- |
+| `bss:journey/contract-request-to-signature`, Contract from request to signature | 1, Intake of the contract request |
+| Business Support and Management journeys on purchase advice, recruiting partners, coaching providers, security testing and above-limit signature | the stage at which the team contracts or prepares the contract |
+
+## Specification
+
+[`../specifications/outside-service-contracting.feature`](../specifications/outside-service-contracting.feature)
+
+## Contract
+
+[`../contracts/outside-service-contracting.md`](../contracts/outside-service-contracting.md) (draft)
+
+## Open questions
+
+1. **The delegated signature limit has no value**, and neither has the outside-buying limit. Until they are set, no contract can be tested against them.
+2. **No context-map row carries a vendor contract between Contract support and Purchasing & outside services.** The Product Team map has "contract drafts for deals" to Sales & customer contracts only, and "service catalog, service levels" (two-way) to this subdomain, which may carry the request but names no draft. Nor does a row carry the build-or-buy position from the Technical Team to this subdomain. Needs agreement from `bss-legal` and `tech-architecture-standards`.
+3. **Which subdomain routes a vendor contract for signature.** The context map puts "limits, contract signature, escalations" in Consensus decisions & escalation; the graph gives the routing of a vendor contract to this capability; the Business Support journey uses its own Signature routing and, for customer contracts, the Product Team's Contract signature routing in Sales & customer contracts. Needs agreement from `pt-management`, `pt-go-to-market` and `bss-legal`.
+4. **Who signs within the delegated limits** (Contract support or the Product Team) is not stated (gap at stage 7 of `bss:journey/contract-request-to-signature`; a role question parked in the Management domain map).
+5. **Whether a team may contract separately with a vendor every product depends on.**
+6. **Whether the decision to engage a provider, or to accept the agreed terms, is a collective decision** made by consensus or one the Team purchasing coordinator makes within delegated authority, and what follows when the commitment does not fit the budget.
+7. **Personal data.** Where the provider, its signatory or its contact is a person, the deal facts and the contract identify that person. Which facts are held, and where, is not recorded.
+8. **Whether renewals, terminations and notices follow the same limits** as new contracts (open in Business Support's policy, question 4).

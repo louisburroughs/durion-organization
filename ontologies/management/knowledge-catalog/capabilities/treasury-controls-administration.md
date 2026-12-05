@@ -1,0 +1,101 @@
+---
+id: mgmt:catalog/capability/treasury-controls-administration
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/treasury-controls-administration]
+sources:
+  - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Capital planning; Governance; Decisions from review, "Who keeps the corporation's own records and the list of who may bind it", "Who owns employee expenses, company cards and financial fraud?")
+  - ontologies/management/domain-models/context-map.md (section 1, Governance to Capital planning, Capital planning to Payables, Compliance to Accounting & financial reporting; section 3, Banks & lenders)
+  - ontologies/management/domain-models/journey-map.md (Raising capital from new investors, stage 7)
+  - ontologies/management/knowledge-catalog/glossary.md (Bank controls, Bank mandate, Signing authority, Payment run)
+  - mgmt:catalog/policy/signing-authority-kept-in-governance
+  - mgmt:catalog/contract/governance-to-capital-planning-signing-authority-and-the-bank-mandate
+  - mgmt:catalog/contract/payment-run-planning
+  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+---
+
+# Treasury controls administration
+
+Maintains the corporation's treasury procedures, bank accounts and payment-release controls, operating them under the list of signatories and the bank mandate kept in Governance.
+
+## Where it sits
+
+Capital planning subdomain, Finance & Investor Relations domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The list of who may sign for or bind the company, including the bank mandate, is kept in Governance ([Signing authority register](signing-authority-register.md)); here the bank controls are operated under that authority. Scheduling and approving a payment run is a capability of its own ([Payment run planning](payment-run-planning.md)); executing supplier payments sits in Payables and payroll payments in Payroll & benefits.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Treasurer (`mgmt:role/treasurer`).
+- Contributing: Financial controller (alignment of payment-release controls with the fraud controls); Payables specialist (operation of supplier payment release under the controls).
+- In `mgmt:journey/capital-raise`, stage 7 names the Treasurer and the Financial controller.
+
+## How it is done
+
+Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: bank accounts and release controls must be changed by authorised people so that control stays separate; AI helps with procedures and checks.
+
+## Starts when
+
+Not recorded as a single trigger: the capability is standing work. From the sources it is called on when the signing authority or the bank mandate changes in Governance (cross-domain contract, "That the authority has changed"), and when a bank account or a release control is to be opened, changed or closed.
+
+In `mgmt:journey/capital-raise`, stage 7 ("Receipt and recording of the capital"), it is used when capital from new investors is to be received into the corporation's bank accounts.
+
+## Ends when
+
+For a change: the bank account or release control is as an authorised person changed it, under the authority Governance records. In the journey: the capital has been received into a bank account operated under the bank mandate, and can be recorded in the books (same stage, [Team and consolidated bookkeeping](team-and-consolidated-bookkeeping.md)).
+
+## Exceptions
+
+Settled by a map, a decision or a catalog entry:
+
+- Capital planning keeps no list of its own of who may bind the company and does not change the authority ([signing authority policy](../policies/signing-authority-kept-in-governance.md), points 1 and 2).
+- A change of authority that is not yet in Governance's list is not acted on (cross-domain contract, error behaviour).
+- AI help with procedures and checks changes no bank account and no release control (candidate mode).
+
+Not settled; each is an open question:
+
+- Who may release a payment run under the bank mandate, and whether two authorizations are needed (payment run planning entry, open question 1).
+- A removal of authority that should take effect at the bank before the change is approved.
+- The bank does not put a change into effect.
+- Capital expected from an investor does not arrive, arrives in part, or cannot be matched to an investor.
+- A control fails or is found to have been bypassed.
+
+## Rules it depends on
+
+- [The list of who may bind the company is kept in Governance; the bank controls are operated in Capital planning](../policies/signing-authority-kept-in-governance.md) (Management Team, draft). The graph records that this capability is governed by it.
+- "Payments are made within the cash plan" (Management context map, Capital planning to Payables). Recorded on the map; no catalog entry.
+- "Finance operates the fraud controls under Compliance's strategy" (context map, Compliance to Accounting & financial reporting). It bears on the payment-release controls through the Financial controller's contribution; the fraud controls themselves sit in Accounting & financial reporting.
+- What the treasury procedures say is not recorded anywhere (Open questions 1). No rule is stated here.
+
+## Used by
+
+- `mgmt:journey/capital-raise`, stage 7, "Receipt and recording of the capital".
+- Also, per the graph, other journeys of the Management Team; not examined for this entry.
+
+## Specification
+
+[`../specifications/treasury-controls-administration.feature`](../specifications/treasury-controls-administration.feature)
+
+## Contract
+
+[`../contracts/treasury-controls-administration.md`](../contracts/treasury-controls-administration.md) (draft). It relies on the cross-domain contract [`governance-to-capital-planning-signing-authority-and-the-bank-mandate`](../contracts/governance-to-capital-planning-signing-authority-and-the-bank-mandate.md), which Governance owns. No cross-domain contract was written here: the link to Payables is inside the domain, banks are an external party, and no context-map row links Capital planning to Payroll & benefits or to Compliance for these controls (Open questions 4 and 5).
+
+## Personal data
+
+The signing authority and the bank mandate name people; they are held in Governance and flagged in the contract. A bank's own record of who may operate an account also names people; it is held by the bank and in Capital planning. Capital received identifies an investor, who may be a person; the investor record is held in New investor relations.
+
+## Evidence
+
+No outside evidence is in the RAG for this capability. Nothing in this entry states a legal rule or a bank's requirement. See the run notes, evidence needed.
+
+## Open questions
+
+1. What the treasury procedures and the payment-release controls are (for example how many people must authorize a release, and up to what amount). Nothing is recorded; the delegated limits are not yet defined.
+2. Who may release a payment run under the bank mandate, and how this capability and payment run planning divide the release (payment run planning contract, open questions 1 and 7).
+3. Who tells the bank of a change of authority, and whether Governance is told when the bank has put it into effect (cross-domain contract, open questions 2 and 3).
+4. Payroll payments are released under the controls (graph edge), and Payroll & benefits has its own link to banks; no context-map row links Capital planning and Payroll & benefits.
+5. Compliance tests the controls (graph edge); no context-map row carries the controls or the test results between Capital planning and Compliance.
+6. How receipt of capital from a raise is confirmed, matched to an investor and made known to Accounting & financial reporting, New investor relations and Governance. The journey places receipt here; the bookkeeping contract's inputs name revenue, payments and payroll costs, not capital received.
+7. Whether a removal of authority takes effect for the bank controls before it is approved (cross-domain contract, open question 5).
+8. What a bank requires before it accepts a change to an account or a mandate (US; the banks are not named). No source in the RAG.

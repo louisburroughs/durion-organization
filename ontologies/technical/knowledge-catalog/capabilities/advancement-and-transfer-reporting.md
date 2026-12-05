@@ -1,0 +1,118 @@
+---
+id: tech:catalog/capability/advancement-and-transfer-reporting
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/advancement-and-transfer-reporting]
+sources:
+  - ontologies/technical/domain-models/domain-map.md (Talent Development; Advancement & transfer pathways; Decisions from review, "Who decides a transfer?")
+  - ontologies/technical/domain-models/context-map.md (Management Team, "advancement & transfer outcomes")
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/technical/domain-models/role-map.md
+  - ontologies/management/domain-models/domain-map.md (Human Resources, Talent retention)
+  - ontologies/management/domain-models/context-map.md (Technical Team and Talent retention)
+  - ontologies/management/domain-models/journey-map.md (Changing an employee's pay after advancement)
+  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, role and journeys; none agreed)
+  - tech:catalog/policy/transfer-needs-selection-by-the-receiving-team
+  - mgmt:catalog/policy/published-roles-and-base-pay
+  - mgmt:catalog/contract/advancement-outcome-intake
+  - tech:catalog/contract/transfer-candidate-availability
+  - tech:catalog/contract/member-transfer-handover
+  - tech:catalog/contract/mentor-capacity-monitoring
+  - mgmt:rag/organizational-operating-model
+---
+
+# Advancement and transfer reporting
+
+Reports advancement and transfer outcomes to the Management Team, including members who are ready but have remained unselected for a long time, so the team is seen to be neither second-class nor a holding area. It reports; it decides no advancement, no transfer and no pay, and it requires no team to select anybody.
+
+## Where it sits
+
+Subdomain **Advancement & transfer pathways**, in the Technical Team's **Talent Development** domain. The subdomain says where the responsibility sits; it does not act.
+
+The graph relates the capability to the Management Team's **Human Resources** domain ("destination of advancement and transfer outcomes") and to its **Talent retention** subdomain ("use of the outcomes in pay and reward decisions"). The context maps carry it: Technical context map, Management Team, "Advancement & transfer pathways | advancement & transfer outcomes | Out to the team"; Management context map, "Technical Team | Talent retention | Advancement and transfer outcomes | Into the Management Team". The report is received in [Advancement outcome intake](../../../management/knowledge-catalog/capabilities/advancement-outcome-intake.md) (Management Team, draft).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** Talent pathway steward (`tech:role/talent-pathway-steward`), who approves each report (graph mode reason).
+- **Contributing:** none in the graph.
+- **On the receiving side:** Reward and retention specialist (`mgmt:role/reward-and-retention-specialist`); in `tech:journey/advancement-and-transfer-reporting`, stage 3, also the Well-being and safety coordinator (`mgmt:role/well-being-and-safety-coordinator`).
+- **In `tech:journey/mentor-capacity`, stage 5,** "Report of a persistent shortfall to the Management Team": the Talent pathway steward and the Consensus facilitator (`tech:role/consensus-facilitator`). The stage also uses Escalation to management (`tech:capability/escalation-to-management`, Team Management).
+
+## How it is done
+
+Candidate, from the graph: mode **AI-led and human-approved**, secondary mode deterministic; provider **in-house**. Reason given there: "Outcome figures and long-unselected members can be compiled automatically; a role approves the report because it concerns individuals."
+
+## Starts when
+
+- A member's advancement has been recognised (`tech:journey/member-advancement`, stage 3).
+- A receiving team has selected a member and the member has moved with a handover (`tech:journey/transfer-to-product-team` and `tech:journey/transfer-to-business-support`, stage 7, "Report of the transfer outcome").
+- A member found ready has remained unselected for a long time (`tech:journey/unselected-ready-member`, stages 1 and 5).
+- A reporting point agreed with the Management Team is reached (`tech:journey/advancement-and-transfer-reporting`, trigger). When that is, is not decided (gap, stage 1).
+- In `tech:journey/mentor-capacity`, stage 5: a mentor shortfall persists. Whether a mentor shortfall is something this capability reports is not recorded (Open questions 4).
+
+## Ends when
+
+The Talent pathway steward has approved the report and the Management Team has it (graph description and mode reason; `tech:journey/advancement-and-transfer-reporting`, outcome). What the Management Team does with it is its own work: intake, pay and reward decisions, people-risk reporting.
+
+## Exceptions
+
+Settled by a recorded decision or a catalog rule:
+
+- **A compiled report reports nothing until the Talent pathway steward approves it** (graph mode; candidate).
+- **Reporting decides no transfer and requires no selection.** A member moves only when a Product Team or the Business Support Team selects the member ([policy](../policies/transfer-needs-selection-by-the-receiving-team.md)); reporting a member as ready and unselected changes nothing about that.
+- **Reporting decides no pay.** Pay and reward decisions sit in Talent retention, at the published rate for the published role ([Published roles and base pay](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md), Management Team, draft).
+
+Not settled; each is an open question:
+
+- Whether an outcome is reported about a named member or only in aggregate (Open questions 1).
+- What counts as "a long time" unselected (Open questions 2).
+- Who decides an advancement, so that there is an outcome to report (Open questions 3).
+- A persistent mentor shortfall (Open questions 4).
+- A member objects to being reported as ready and unselected (Open questions 7).
+
+## Rules it depends on
+
+- [A transfer needs selection by the receiving team](../policies/transfer-needs-selection-by-the-receiving-team.md) (Technical Team, draft): a transfer outcome exists only because a team selected the member.
+- [Published roles and base pay](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md) (Management Team, draft): whatever pay follows a reported outcome is decided elsewhere.
+- The safeguard the capability serves, "sufficient experienced mentors in the Technical Team, with clear advancement and transfer criteria, to prevent it becoming a second-class team or a permanent holding area", is a *proposed* safeguard in the operating model (evidence, not policy), repeated in the Technical domain map (Talent Development). It has no catalog entry and does not itself require a report.
+- "Personal data stays inside this domain" (Management domain map, Human Resources). Recorded; no catalog entry. It governs the outcome once received; how an outcome about a member crosses is open (Open questions 1).
+
+No rule was written for this capability: no domain map, decision or operating-model line states that outcomes must be reported, when, or in what form.
+
+## Used by
+
+- `tech:journey/mentor-capacity`, "Keeping enough experienced mentors", stage 5, Report of a persistent shortfall to the Management Team.
+- `tech:journey/transfer-to-product-team`, "Transferring a member to a Product Team", stage 7, Report of the transfer outcome.
+- The specification and contract are written for these two journeys.
+- Also, in the graphs, not taken through phase 5: `tech:journey/transfer-to-business-support` (stage 7), `tech:journey/member-advancement` (stage 3), `tech:journey/unselected-ready-member` (stages 1 and 5), `tech:journey/advancement-and-transfer-reporting` (stages 1 and 2) and `mgmt:journey/pay-change-after-advancement` (stage 1).
+
+## Specification
+
+[`../specifications/advancement-and-transfer-reporting.feature`](../specifications/advancement-and-transfer-reporting.feature)
+
+## Contract
+
+[`../contracts/advancement-and-transfer-reporting.md`](../contracts/advancement-and-transfer-reporting.md) (draft). Cross-domain: [`../contracts/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes.md`](../contracts/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes.md) (draft).
+
+## Personal data
+
+That a member has advanced, has transferred, or is ready and unselected is a fact about an identifiable member. It is held where the work sits, in Advancement & transfer pathways, and, once reported, in Talent retention; never in this repository. The graph's mode reason says the report "concerns individuals"; the reporting journey prepares an "aggregate report" so that individual personnel data stays out of shared records. The two are not reconciled (Open questions 1).
+
+No law is stated here. Which rules bear on passing an employee's development and readiness information between teams of one employer (US federal law first, then the states involved, which are not listed; Canada differs federally and by province) has no source in the RAG.
+
+## Open questions
+
+1. **Individual or aggregate.** The mode reason has a role approve the report "because it concerns individuals"; `tech:journey/advancement-and-transfer-reporting`, stage 2, prepares an aggregate report and records that the level of aggregation is not defined; a pay decision about an employee needs an outcome about that employee (`mgmt:catalog/capability/advancement-outcome-intake`, open question 3). Which crosses, and for which use, is not recorded. No scenario depends on it.
+2. **What "a long time" unselected is,** and who sets it. Not defined, "and should not be set here" (gap, `tech:journey/unselected-ready-member`, stage 1).
+3. **Who decides an advancement:** the team by consensus, or the Management Team (gap, `tech:journey/member-advancement`, stage 2). Until it is recorded, nothing says when an advancement outcome exists.
+4. **Whether a persistent mentor shortfall is reported here.** `tech:journey/mentor-capacity`, stage 5, uses this capability; its description covers advancement and transfer outcomes and long-unselected members only; the context-map row carries "advancement & transfer outcomes"; no row carries a mentor shortfall to the Management Team; what makes a shortfall persistent is not defined. The same stage uses Escalation to management. Needs agreement from `tech-team-management`.
+5. **When reporting happens:** on each outcome, at a reporting point, or both (gap, `tech:journey/advancement-and-transfer-reporting`, stage 1).
+6. **What a transfer outcome holds:** whether it says the member's role and pay change, and how the Management Team records the change of team (gap, `tech:journey/transfer-to-product-team`, stage 7; `mgmt:catalog/capability/advancement-outcome-intake`, open questions 2 and 4).
+7. **The member's say** in being reported as ready and unselected, and whether the member sees the report.
+8. **What the Management Team may then do** about a ready member who stays unselected is not decided; no team can be required to select a member (gap, `tech:journey/unselected-ready-member`, stage 5).
+9. **Other destinations.** The reporting journey's stage 3 names the Well-being and safety coordinator and people-risk reporting; the context-map row names Talent retention only.
+10. **What `mgmt:journey/pay-change-after-advancement`, stage 1, asks of this capability** beyond the report that intake receives is not recorded.
+11. **Role question, parked:** who holds the Talent pathway steward role is a role question for the Management domain map's open questions.

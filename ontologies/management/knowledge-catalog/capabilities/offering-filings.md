@@ -1,0 +1,99 @@
+---
+id: mgmt:catalog/capability/offering-filings
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/offering-filings]
+sources:
+  - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, New investor relations; Compliance; Decisions from review, "Does the Management Team get its legal advice in-house or from an outside expert service?", "How is a capability's degree of automation recorded?")
+  - ontologies/management/domain-models/context-map.md (section 1, Compliance to New investor relations, New investor relations to Existing investor relations; section 2, the disclosure gate; section 3, Securities regulators, External legal counsel)
+  - ontologies/management/domain-models/journey-map.md (Raising capital from new investors, stages 6 to 8)
+  - ontologies/management/knowledge-catalog/glossary.md (Investor record, Prospective investor)
+  - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
+  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+---
+
+# Offering filings
+
+Prepares and submits offering filings to securities regulators and hands committed investors over to existing investor relations.
+
+## Where it sits
+
+New investor relations subdomain, Finance & Investor Relations domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The securities and offering rules come from Compliance (context map: "Raising capital is regulated"). Once committed, an investor passes to Existing investor relations in the same domain, with one investor record from first contact to reporting. Compliance has a capability of its own for filings and inspections with regulators (`mgmt:capability/regulatory-filings-and-inspections`), used in the same journey stage; how the two divide an offering filing is open (Open questions 1).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Investor relations officer (`mgmt:role/investor-relations-officer`).
+- Contributing: Financial controller (financial information required in the filings).
+- In `mgmt:journey/capital-raise`, stage 6 also names the Compliance officer.
+- The outside legal expertise is a third-party expert service, not a Durion role; no role for it is in a graph.
+
+## How it is done
+
+Candidate. Mode: AI-led and human-approved. Provider: third-party. Reason given in the graph: securities filings need outside legal expertise Durion does not hold; a role holder reviews and approves each filing. For a third-party capability the mode describes Durion's part in it (domain map, Decisions from review).
+
+## Starts when
+
+An offering is to be made to investors. In `mgmt:journey/capital-raise` that is stage 6, after the term sheet is negotiated (stage 5). Which event makes a filing due is not recorded, and no source in the RAG says which filings an offering needs (Open questions 2).
+
+## Ends when
+
+The offering filing has been submitted to the securities regulators, and the investors who have committed have been handed over to Existing investor relations. In the journey, capital is then received and recorded (stage 7) and the new shareholders recorded (stage 8).
+
+## Exceptions
+
+Settled by a map, a decision or a catalog entry:
+
+- A filing that the accountable role holder has not approved is not submitted (candidate mode: "a role holder reviews and approves each filing").
+- Only an investor who has committed is handed over to Existing investor relations (context map: "Investor handover once committed").
+- A filing leaves the company for a regulator, so it passes the disclosure gate ([policy](../policies/disclosure-gate-for-what-leaves-the-company.md), points 2 and 3).
+
+Not settled; each is an open question:
+
+- The outside legal service does not deliver the prepared filing.
+- The regulator questions, rejects or does not accept the filing.
+- No filing is needed for the offering, or it is not known whether one is.
+- An investor withdraws after committing.
+- When an investor counts as committed.
+
+## Rules it depends on
+
+- [What leaves the company passes the disclosure gate](../policies/disclosure-gate-for-what-leaves-the-company.md) (Management Team, draft).
+- "Securities and offering rules" (context map, Compliance to New investor relations). The rules themselves are not in the catalog or the RAG; no rule is stated here.
+- [Obligations and required controls are published once for every domain](../policies/obligations-published-once-for-every-domain.md) (Management Team, draft): the form in which Compliance's rules reach this capability.
+- "Where the substance of a Management capability is legal advice or legal judgement, outside legal counsel provides it and a Management role instructs them and approves or works with the result" (domain map, Decisions from review). Recorded as a decision; no catalog entry.
+- "One investor record from first contact to reporting" (context map, New investor relations to Existing investor relations).
+
+## Used by
+
+- `mgmt:journey/capital-raise`, stage 6, "Offering filing with securities regulators".
+- No other journey uses it in the graph.
+
+## Specification
+
+[`../specifications/offering-filings.feature`](../specifications/offering-filings.feature)
+
+## Contract
+
+[`../contracts/offering-filings.md`](../contracts/offering-filings.md) (draft). No cross-domain contract was written: the filing goes to an external party; the investor handover is inside the domain; the row "Compliance to New investor relations, Securities and offering rules" is for Compliance to write, as the owner of what is exposed; and no context-map row links External legal counsel to New investor relations (Open questions 3).
+
+## Personal data
+
+An investor may be a person, and the people who act for one are persons. An offering filing may have to name investors, directors or officers; whether it does is not in any source (Open questions 6). The investor record is held in New investor relations until the handover and in Existing investor relations after it; both are flagged in the contract.
+
+## Evidence
+
+No outside evidence is in the RAG for this capability. Nothing in this entry states a legal rule: which filings an offering needs, with which regulators and by when (US federal securities law, the states where investors are, Delaware for the entity; then Canada) is listed in the run notes, evidence needed.
+
+## Open questions
+
+1. **How an offering filing is divided between this capability and Compliance's Regulatory filings and inspections.** The context map connects securities regulators to New investor relations for offering filings and to Compliance for regulators and government agencies in general; the journey uses both capabilities in stage 6. Which one submits, and which one answers the regulator afterwards, is not recorded. See the run notes, conflicts.
+2. Which filings an offering needs, with which regulators, and by when. No source in the RAG; the states where investors are located are not listed.
+3. How the outside legal service is engaged and instructed: the context map links External legal counsel to Governance, Compliance and Disputes & claims only.
+4. When an investor counts as committed (an agreed term sheet, signed financing documents, capital received). The handover rests on it; the journey places the handover at stage 8, after the capital is received.
+5. What is handed over, and what the investor record holds.
+6. Whether a filing names persons, and which safeguards then apply.
+7. Whether anyone beyond the accountable role holder approves a filing (the board, the CEO, a person on the signing list), and who signs it for the company.
+8. Where the shareholder register is kept (journey gap, stage 8): the handover does not say where committed investors are recorded as shareholders.

@@ -1,0 +1,172 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/team-coaching, for bss:journey/new-member-onboarding, stage 2.
+# Kept visible: coaching is a service a team asks for and never a gate. No operation stores
+# anything that was said in coaching.
+
+id: "bss:tools/operations/team-coaching"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/team-coaching"
+contract: "bss:catalog/contract/team-coaching"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: manual
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+
+operations:
+  - id: "bss:operation/team-coaching/request-team-coaching"
+    purpose: "Ask Business Support to coach a whole team on working without managers."
+    kind: command
+    when_to_use: >-
+      Use it when a team wants coaching on how it works without managers, for example while
+      a new member is introduced to the team's ways of working.
+    when_not_to_use: >-
+      A team that does not want coaching does not need it: nothing waits for coaching. Do not
+      use it for a disagreement between people; that is conflict coaching. Do not use it to
+      ask the coach to decide a way of working.
+    inputs:
+      - fact: "Request for team coaching"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: false
+        required: always
+        note: "An input fact, not something approved. No context-map row carries it from the team's own Team Management (contract open question 1); what intake may record is open (contract open question 4)."
+      - fact: "That a new member is being introduced"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: true
+        required: conditional
+        note: "When the coaching is part of an onboarding. Held in Membership & hiring."
+    outputs:
+      - fact: "That the request for team coaching was received"
+        to: "bss:role/self-management-coach"
+        personal_data: true
+    preconditions: [2]
+    guarantees: [4]
+    errors:
+      - "bss.undecided.confidential-request-record"
+      - "bss.undecided.service-request-withdrawn-or-changed"
+    permission: "bss:permission/team-coaching/request-team-coaching"
+    callers:
+      roles:
+        - "bss:role/bss-membership-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What may be recorded of a request for a confidential service is open (contract open question 4); callers in other teams are not defined because this contract was written for the Business Support Team's own onboarding (contract open question 7)."
+
+  - id: "bss:operation/team-coaching/propose-session-plan"
+    purpose: "Prepare a plan and materials for a coaching session, for the coach to use or leave."
+    kind: command
+    when_to_use: >-
+      Use it when the Self-management coach prepares a session for a team that has asked for
+      coaching and wants help with structure and materials.
+    when_not_to_use: >-
+      It does not coach: a person gives the coaching. It decides nothing for the team or the
+      coach. Do not give it anything a team said in coaching; whether AI may read that is open.
+    inputs:
+      - fact: "Request for team coaching"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "What the team says in coaching"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "Stays in the engagement; what AI may be given of it is open (contract open question 5)."
+    outputs:
+      - fact: "Session plan and materials"
+        to: "bss:role/self-management-coach"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 5]
+    errors:
+      - "bss.not-ready.team-coaching-not-requested"
+      - "bss.declined.ways-of-working-stay-with-team"
+      - "bss.undecided.coaching-content-given-to-ai"
+    permission: "bss:permission/team-coaching/propose-session-plan"
+    callers:
+      roles:
+        - "bss:role/self-management-coach"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What AI may be given of what a team says is open (contract open question 5)."
+
+  - id: "bss:operation/team-coaching/record-coaching-given"
+    purpose: "Record that coaching was given to a team, as a fact about the engagement and nothing of its content."
+    kind: command
+    when_to_use: >-
+      Use it when the Self-management coach has coached the team that asked.
+    when_not_to_use: >-
+      Do not use it to record anything that was said, a way of working, or an outcome. Do not
+      use it to say that an engagement has ended: when it ends is open.
+    inputs:
+      - fact: "Request for team coaching"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the coaching was given"
+        to: "bss:subdomain/team-individual-coaching"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 3, 5]
+    errors:
+      - "bss.not-ready.team-coaching-not-requested"
+      - "bss.undecided.team-coaching-engagement-end"
+    permission: "bss:permission/team-coaching/record-coaching-given"
+    callers:
+      roles:
+        - "bss:role/self-management-coach"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "When an engagement ends and what may be kept of it are open (contract open question 3)."
+
+  - id: "bss:operation/team-coaching/read-coaching-status"
+    purpose: "See whether coaching a team asked for has been received or given."
+    kind: query
+    when_to_use: >-
+      Use it to find out where a requested coaching stands.
+    when_not_to_use: >-
+      It returns nothing that was said, to anyone. Somebody outside the coaching does not use
+      it: on escalation the Management Team asks for the steps already taken, which is
+      another capability.
+    inputs:
+      - fact: "Request for team coaching"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the coaching was given"
+        to: "bss:subdomain/membership-hiring"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [3]
+    errors:
+      - "bss.not-ready.team-coaching-not-requested"
+      - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
+    permission: "bss:permission/team-coaching/read-coaching-status"
+    callers:
+      roles:
+        - "bss:role/self-management-coach"
+        - "bss:role/bss-membership-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No context-map row carries coaching to the Business Support Team's own Team Management, so no cross-domain contract and no event exist (contract open question 1)."
+  - "What intake, service usage and usage reports may record of a confidential service is not decided (contract open question 4)."
+  - "When a coaching engagement ends and what may be kept of it is not decided; no operation stores anything said (contract open question 3)."
+  - "What AI may be given of what a team says is not decided (contract open question 5)."
+  - "Callers in Product Teams and the Technical Team are not defined; their journeys are not covered (contract open question 7)."

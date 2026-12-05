@@ -1,0 +1,235 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/trade-compliance-advice.
+
+id: "bss:tools/operations/trade-compliance-advice"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/trade-compliance-advice"
+contract: "bss:catalog/contract/trade-compliance-advice"
+
+mode: "ai-led-human-approved"
+provider: "third-party"
+
+realization: provider_handover
+realization_note: "The sanctions and export-control analysis is handed to the third-party expert service; the operations describe the hand-over, the hand-back and the Regulatory advisor's approval."
+
+operations:
+  - id: "bss:operation/trade-compliance-advice/hand-over-trade-question"
+    purpose: "Put a trade question a Product Team or Compliance asked to the third-party expert service."
+    kind: command
+    when_to_use: >-
+      Use it when a Product Team or the Management Team's Compliance has asked which
+      sanctions and export-control constraints apply to a product, a customer or a deal,
+      and has said what the question is about.
+    when_not_to_use: >-
+      Do not use it to classify a product or to screen a customer: classification is the
+      Product Team's and screening is Compliance's. The question is an input fact, never
+      something this operation approves. Do not put a person's identity into the question
+      while the open point on personal data stands.
+    inputs:
+      - fact: "The trade question"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "From Product Development or Sales & customer contracts (Product Team) or Compliance (Management Team); no context-map row carries it. Personal data where a customer or counterparty is a person."
+      - fact: "The jurisdictions involved"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "When known; otherwise the advice names it as an open point."
+      - fact: "The product's technical characteristics"
+        from: "pt:domain/product-development"
+        personal_data: false
+        required: conditional
+        note: "For a classification question."
+    outputs:
+      - fact: "The question as put to the outside service"
+        to: "external party: third-party legal expert service"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [3, 4, 5]
+    errors:
+      - "bss.not-ready.trade-question-not-stated"
+      - "bss.declined.trade-advice-decides-nothing"
+      - "bss.undecided.personal-data-to-legal-expert-service"
+      - "bss.provider-unavailable.legal-expert-service-not-delivered"
+    permission: "bss:permission/trade-compliance-advice/hand-over-trade-question"
+    callers:
+      roles:
+        - "bss:role/regulatory-advisor"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/regulatory-advisor"
+      moment: before_effect
+      what_is_approved: "That the question, as worded, goes to the third-party expert service."
+    open: true
+    open_note: "No context-map row carries the question in, and what may go to the service when the question names a person is open (contract open questions 1 and 4)."
+
+  - id: "bss:operation/trade-compliance-advice/record-service-trade-advice"
+    purpose: "Record the advice the third-party expert service returns on a trade question that was handed over."
+    kind: command
+    when_to_use: >-
+      Use it when the service returns its advice.
+    when_not_to_use: >-
+      Do not use it to pass anything on: recorded advice reaches nobody until the
+      Regulatory advisor has approved it.
+    inputs:
+      - fact: "The outside service's advice"
+        from: "external party: third-party legal expert service"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The outside service's advice, held where the capability sits"
+        to: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [3]
+    errors:
+      - "bss.provider-unavailable.legal-expert-service-not-delivered"
+    permission: "bss:permission/trade-compliance-advice/record-service-trade-advice"
+    callers:
+      roles:
+        - "bss:role/regulatory-advisor"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/regulatory-advisor"
+      moment: before_effect
+      what_is_approved: "That what is recorded is the service's advice on this question."
+    open: true
+    open_note: "Whether advice is kept, where and for how long is open (entry open question 6)."
+
+  - id: "bss:operation/trade-compliance-advice/propose-trade-advice"
+    purpose: "Put the advice, in Durion's own terms with the jurisdiction of each constraint and the points left open, before the Regulatory advisor."
+    kind: command
+    when_to_use: >-
+      Use it when the service's advice is recorded and is to be prepared for the one who
+      asked. Nothing is passed on until a person approves it.
+    when_not_to_use: >-
+      Do not use it to add a constraint the service did not give, to choose a jurisdiction
+      that is not known, or to state a classification or a screening result.
+    inputs:
+      - fact: "The outside service's advice"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: true
+        required: always
+      - fact: "The trade question"
+        from: "open"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The proposed advice, awaiting the Regulatory advisor's approval"
+        to: "bss:role/regulatory-advisor"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 3, 4, 5, 6]
+    errors:
+      - "bss.provider-unavailable.legal-expert-service-not-delivered"
+      - "bss.declined.trade-advice-decides-nothing"
+    permission: "bss:permission/trade-compliance-advice/propose-trade-advice"
+    callers:
+      roles:
+        - "bss:role/regulatory-advisor"
+        - "bss:role/contract-counsel"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/regulatory-advisor"
+      moment: before_effect
+      what_is_approved: "The advice, before it is passed to the one who asked."
+    open: false
+    open_note: ""
+
+  - id: "bss:operation/trade-compliance-advice/approve-trade-advice"
+    purpose: "Approve proposed advice so that it is passed to the one who asked, and the trade-compliance terms a contract must carry are made known to Contract support."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Regulatory advisor role has reviewed the proposed
+      advice against the service's advice and the question asked.
+    when_not_to_use: >-
+      An AI agent never calls it. It approves the advice, never a deal, a customer, a
+      classification or a screening result.
+    inputs:
+      - fact: "The proposed advice, awaiting the Regulatory advisor's approval"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved trade-compliance advice"
+        to: "open"
+        personal_data: false
+      - fact: "The trade-compliance terms for a contract"
+        to: "bss:subdomain/contract-support"
+        personal_data: false
+      - fact: "The record of the approval"
+        to: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [1, 2, 3, 4, 5, 6, 7]
+    errors:
+      - "bss.declined.trade-advice-not-accepted"
+      - "bss.declined.trade-advice-decides-nothing"
+      - "bss.undecided.trade-advice-handover-message"
+      - "bss.undecided.trade-advice-against-a-deal"
+    permission: "bss:permission/trade-compliance-advice/approve-trade-advice"
+    callers:
+      roles:
+        - "bss:role/regulatory-advisor"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/regulatory-advisor"
+      moment: before_effect
+      what_is_approved: "The advice, before it is passed to the one who asked."
+    open: true
+    open_note: "What the approval covers, the hand-over to Compliance and Product Teams, and what follows advice against a deal are open (contract open questions 1 to 3)."
+
+  - id: "bss:operation/trade-compliance-advice/read-trade-advice"
+    purpose: "Read the approved trade-compliance advice for a question that was asked."
+    kind: query
+    when_to_use: >-
+      Use it when the one who asked, the Regulatory advisor or the Contract counsel needs
+      the approved advice, for example to carry trade-compliance terms into a contract.
+    when_not_to_use: >-
+      It never returns advice the Regulatory advisor has not approved. What it returns is
+      not a classification, a screening result or an approval of a deal.
+    inputs:
+      - fact: "The trade question"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "Which question is meant."
+    outputs:
+      - fact: "The approved trade-compliance advice"
+        to: "open"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1, 2, 3]
+    errors:
+      - "bss.not-ready.trade-advice-not-approved"
+    permission: "bss:permission/trade-compliance-advice/read-trade-advice"
+    callers:
+      roles:
+        - "bss:role/regulatory-advisor"
+        - "bss:role/contract-counsel"
+        - "mgmt:role/compliance-officer"
+        - "pt:role/account-executive"
+        - "pt:role/product-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The reading roles outside Business Support are those the journeys name; no context-map row carries the advice to them (contract open question 1). The Business Support journey names a Trade compliance officer in the Management Team, which was not confirmed as a graph role here."
+
+open_questions:
+  - "No context-map row and no cross-domain contract carries trade-compliance advice, so no event is defined (contract open question 1)."
+  - "The third-party expert service is not named on the context map and no contract covers the link, so no event is defined for the hand-over or the hand-back."
+  - "What happens when the service cannot deliver, the advice is not accepted, or the advice is against a deal is open; no decline or withdraw operation is designed."
+  - "Facts are marked personal data because a trade question may name a person; to be reviewed by Data Management & Security."
+  - "No law on sanctions or export controls is in the RAG; nothing here encodes a list, a regulation or a classification scheme."

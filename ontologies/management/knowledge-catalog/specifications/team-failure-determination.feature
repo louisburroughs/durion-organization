@@ -1,0 +1,40 @@
+# id: mgmt:catalog/specification/team-failure-determination
+# status: draft
+# steward: TBD
+# capability: mgmt:capability/team-failure-determination
+# sources: ontologies/management/domain-models/domain-map.md (Product portfolio management),
+#          mgmt:rag/organizational-operating-model (Product Teams; Product evolution and succession),
+#          ontologies/management/domain-models/context-map.md (Product portfolio management to Enterprise risk),
+#          ontologies/management/domain-models/journey-map.md (Determining and responding to a failing Product
+#          Team; Terminating employment)
+# rules: mgmt:catalog/policy/team-failure-determination-reserved-to-the-management-team,
+#        mgmt:catalog/invariant/only-management-ends-employment
+# Not covered, because undecided: the criteria for "failing"; how the determination is reached; whether the
+# team is heard first or may contest it; whether a determination of failing refers members to a termination
+# case. See Open questions in capabilities/team-failure-determination.md.
+Feature: Team failure determination
+
+  Scenario: A determination is made from product results and risk signals and recorded
+    Given product results and risk signals suggest a Product Team is failing
+    And the product's results have come back from its team
+    When the Portfolio steward records the determination the Management Team has made
+    Then a determination is recorded that the team is failing or that it is not
+    And the determination rests on the product results and the risk signals
+
+  Scenario: A Product Team does not declare a team failing
+    Given a Product Team holds that a team is failing
+    When the team sets out to declare the team failing
+    Then no determination is recorded
+    And the matter is the Management Team's to determine
+
+  Scenario: Monitoring of signals does not determine that a team is failing
+    Given product results and risk signals are monitored by rule
+    When the signals suggest a Product Team is failing
+    Then the signals are put before the people who make the determination
+    And no determination is recorded from the signals alone
+
+  Scenario: A determination that a team is failing ends nobody's employment
+    Given a determination is recorded that a Product Team is failing
+    When the determination is made known
+    Then every member of the team remains an employee
+    And the product and delivery risk is passed to Enterprise risk

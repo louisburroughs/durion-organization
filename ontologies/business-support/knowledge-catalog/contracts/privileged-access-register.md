@@ -1,0 +1,106 @@
+---
+id: bss:catalog/contract/privileged-access-register
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: bss:capability/privileged-access-register
+graph_nodes: [bss:capability/privileged-access-register]
+sources:
+  - bss:catalog/capability/privileged-access-register
+  - bss:catalog/specification/privileged-access-register
+  - bss:catalog/policy/access-follows-access-policy
+  - bss:catalog/policy/emergency-access-not-held-in-identity-access-management
+  - bss:catalog/contract/access-provisioning
+  - bss:catalog/contract/access-revocation
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+---
+
+# Privileged access register: capability contract
+
+Promises whoever relies on knowing who can reach Durion's critical systems that the register shows who holds administrative access to them, that access held by a single person or a single team is flagged, that a person who has left is no longer shown as a holder, and that the register itself changes no access. Written for one journey: a person who gains privileged access and later leaves (`bss:journey/person-access-lifecycle`, stages 4 and 6).
+
+The capability is a proposal in the graph. The access policy for privileged accounts is set in Security policy & risk and is not written; emergency (break-glass) access is held in the Management Team's Workplace technology & support (Business Support domain map, Decisions from review).
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The administrative access held | Which person or team holds administrative access to which critical system, account or shared secret. Open: what counts as each (open question 1) | Identity & access management (the access granted in Access provisioning and removed in Access revocation; the graph: "generated from access systems") | yes | always |
+| The declaration of accounts a team holds | The production and vendor admin accounts a Product Team holds (graph relation, candidate). Open: no context-map row carries it, and nothing is recorded for the other teams (open question 2) | DevOps (Product Team), per the graph | yes | Open |
+| The access policy for privileged accounts | The rules for privileged accounts. Not written | Security policy & risk | no | Open |
+| That a holder has left and their access is removed | That a person shown as a holder has left Durion and no longer holds the access | Identity & access management (Access revocation) | yes | at stage 6 |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The register | Who holds administrative access to each critical system, account or shared secret | Held in Identity & access management. Open: who may read it (entry, open question 8) | yes |
+| The single-holder flags | Which critical systems, accounts or shared secrets are held by a single person or a single team | Held in Identity & access management. The graph names Enterprise risk (Management Team) as destination, "as a risk"; no context-map row carries it (open question 3) | yes |
+| The pointer to Workplace technology & support | That emergency access is held there, not here | Open: who receives it | no |
+
+## Preconditions
+
+1. Identity & access management holds which administrative access each person or team has (Inputs; scenario "Administrative access a person holds is shown in the register", Given). Made true by `bss:capability/access-provisioning` for access it grants. Open for access it cannot see (open question 2).
+2. It is defined what counts as administrative access, a critical system and a shared secret (entry, open question 1). Not yet true.
+3. For stage 6: the access of the person who left has been removed (scenario "A person who has left is no longer shown as a holder", Given). Made true by `bss:capability/access-revocation`.
+
+## Guarantees
+
+1. The register shows each person who holds administrative access to a critical system, account or shared secret ("Administrative access a person holds is shown in the register").
+2. Access held by a single person or a single team is flagged ("Access held by a single person or a single team is flagged").
+3. A person who has left and whose access has been removed is no longer shown as a holder, and access that is now held by a single person or team is flagged ("A person who has left is no longer shown as a holder").
+4. The register grants and removes no access ("The register grants and removes no access").
+5. Emergency (break-glass) access is never arranged here; the matter is pointed to Workplace technology & support ("Emergency access for a flagged account is not arranged in the register").
+6. The register is brought up to date by rule and waits for no role's approval (graph mode and reason, candidate; no scenario of its own).
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| It is not defined what counts as administrative access, a critical system or a shared secret | `bss.undecided.privileged-access-not-defined` | Nothing is recorded on an assumed definition | Stops and raises the open question with Security policy & risk (entry, open question 1) |
+| A team's accounts that the register cannot see have not been declared | `bss.not-ready.privileged-accounts-not-declared` | The register shows only what Identity & access management holds; it is not reported as complete for that team | Open: how a declaration is made (entry, open question 2) |
+| A flag is to be passed outside Identity & access management | `bss.undecided.single-holder-flag-handover-message` | The flag stays in the register | Stops and raises the open question (entry, open questions 3 and 4) |
+| The register is asked what happens to a shared secret a person who left still knows | `bss.undecided.shared-secret-handover-on-departure` | Open | Stops and raises the open question (entry, open question 5) |
+| A critical system, account or shared secret is left with no holder | `bss.undecided.privileged-access-left-without-holder` | Open | Stops and raises the open question (entry, open question 6) |
+| The register holds nothing for the person, team or system named | `bss.not-found.no-privileged-access-recorded` | Nothing is returned | Checks what was named; if nothing is recorded, nothing is to be done |
+| Emergency (break-glass) access is asked for | `bss.declined.emergency-access-not-held-here` (existing) | Nothing is changed (guarantee 5) | Takes it to Workplace technology & support (Management Team) |
+
+## Rules enforced
+
+- `bss:catalog/policy/emergency-access-not-held-in-identity-access-management`: guarantee 5 and its error.
+- `bss:catalog/policy/access-follows-access-policy`: guarantee 4 (access is granted and removed under the access policy, in other capabilities); precondition 2 waits on the policy.
+
+## Related capabilities
+
+Edges to capabilities of this journey only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Privileged access register | requires | Access provisioning (`bss:capability/access-provisioning`) | Precondition 1: the register shows access that access provisioning granted (stages 2 and 3 before stage 4) |
+| Privileged access register | requires | Access revocation (`bss:capability/access-revocation`) | Precondition 3: at stage 6 the leaver's access has been removed (stage 5) |
+| Privileged access register | parallel_with | Member departure handover (`bss:capability/member-departure-handover`) | Both are used at stage 6, "Retirement of the identity and handover of shared secrets"; no source orders them |
+| Privileged access register | parallel_with | Member departure handover (`mgmt:capability/member-departure-handover`) | As above |
+
+The `parallel_with` edge to Identity lifecycle management at stage 6 is reported in that capability's contract.
+
+## Links
+
+- Capability entry: [`../capabilities/privileged-access-register.md`](../capabilities/privileged-access-register.md)
+- Specification: [`../specifications/privileged-access-register.feature`](../specifications/privileged-access-register.feature)
+- Rules: [`../policies/access-follows-access-policy.md`](../policies/access-follows-access-policy.md), [`../policies/emergency-access-not-held-in-identity-access-management.md`](../policies/emergency-access-not-held-in-identity-access-management.md)
+- Decisions: Business Support domain map, Decisions from review, "Does Identity & access management hold emergency (break-glass) access?" and "Who holds the company-wide view of key-person dependency?"
+- Cross-domain contracts it relies on: none. No context-map row carries a declaration of accounts into Identity & access management, or a flag out of it to Enterprise risk or Workplace technology & support, so none was written (open questions 2 and 3).
+
+## Open questions
+
+1. What the register covers: precondition 2 is not yet true (entry, open question 1).
+2. How access the register cannot see is declared, for every team (entry, open question 2).
+3. Where a flag goes: the graph's relations to Enterprise risk and Workplace technology & support have no context-map row (entry, open question 3).
+4. Whether a company-wide register of single-holder access fits the decision that each team manages its own key-person dependency (entry, open question 4). Guarantee 2 keeps the flag inside the register until this is decided.
+5. Shared secrets a leaver knew, and access left with no holder (entry, open questions 5 and 6). Guarantee 3 covers only what the register shows.
+6. Who may read the register (entry, open question 8).
+7. The existing code `bss.declined.emergency-access-not-held-here` is worded for a request to be granted emergency access; it is reused here for a request made of the register.

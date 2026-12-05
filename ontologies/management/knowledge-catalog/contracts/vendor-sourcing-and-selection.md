@@ -1,0 +1,112 @@
+---
+id: mgmt:catalog/contract/vendor-sourcing-and-selection
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/vendor-sourcing-and-selection
+graph_nodes: [mgmt:capability/vendor-sourcing-and-selection]
+sources:
+  - mgmt:catalog/capability/vendor-sourcing-and-selection
+  - mgmt:catalog/specification/vendor-sourcing-and-selection
+  - mgmt:catalog/policy/corporate-buying-sits-in-procurement
+  - mgmt:catalog/contract/corporate-purchasing
+  - mgmt:catalog/contract/benefits-programme-design
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+---
+
+# Vendor sourcing and selection: capability contract
+
+Promises a Management Team subdomain with a need of the corporation that a supplier stands as chosen for it only when the Corporate buyer has approved a choice made from compared quotes and proposals, and that choosing a supplier places no order, signs no contract and commits no money.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The need for a purchase | What the corporation needs a supplier for, and for which subdomain (Management glossary, "Need for a purchase"). Never a fact about a person | The subdomain that has the need: Workplace technology & support (same domain); in the benefits journey, Organizational well-being (no context-map row carries it, open question 1) | no | always |
+| The requirements | What the supplier must offer | For workplace technology, the Workplace technology planner (graph, contributing role); otherwise the subdomain that has the need | no | Open: what a need must state before sourcing starts |
+| Quotes and proposals | What each supplier offers, on what terms | Suppliers (external party; context map, "Quotes, orders, renewals") | Open: a supplier's contact may be a person (entry, open question 8) | always |
+| The technical judgement on candidate suppliers | A judgement on suppliers of technology | Chief technology officer (graph, contributing role) | no | when technology is sourced. Open: whether it binds the choice |
+| The screening result | Whether a candidate supplier is cleared under the trade-compliance programme | Compliance (graph edge). Open: no context-map row carries it | no | Open (open question 2) |
+| That the need and budget are confirmed | A fact about the need | Team budget & profit-share allocation (*Buying for the corporation*, stage 1; candidate) | no | Open (entry, open question 6) |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The request for quotes or proposals | What the corporation asks suppliers to offer for | Suppliers (external party) | no |
+| The chosen supplier | Which supplier is chosen for the need | Procurement (corporate purchasing, its precondition 3; corporate vendor management); the subdomain that has the need | no |
+| The proposed supplier, for screening | Which supplier Procurement proposes | Compliance (trigger of *Screening a party against sanctions and export restrictions*: "Procurement proposes a vendor"). Open: no context-map row carries it | no |
+| The declined choice | That the proposed choice was declined at approval | The subdomain that has the need | no |
+
+## Preconditions
+
+1. A need for a purchase for the corporation has been stated ("A supplier is chosen for a need of the corporation from quotes and proposals"; trigger of *Managing a corporate vendor from selection to exit*).
+2. The need is the corporation's: not a Product Team's own purchase, and not a vendor every product depends on (`mgmt:catalog/policy/corporate-buying-sits-in-procurement`, points 1 and 2; Management domain map, Decisions from review).
+3. For a supplier to stand as chosen: suppliers have given quotes or proposals for the need ("A supplier is chosen for a need of the corporation from quotes and proposals"; graph description).
+
+## Guarantees
+
+1. The chosen supplier for a need is one the Corporate buyer approved, from quotes and proposals that were compared ("A supplier is chosen for a need of the corporation from quotes and proposals"). Rests on the capability's candidate mode.
+2. No supplier stands as chosen before the Corporate buyer has approved the choice, and a declined choice does not stand ("No supplier stands as chosen before the Corporate buyer has approved the choice").
+3. Choosing a supplier places no order, signs no contract and commits no money (same two scenarios; the order is corporate purchasing).
+4. A need that comes from Human Resources is sourced without any fact about a person passing through Procurement or to a supplier ("Providers for a benefits programme are sourced without facts about any employee").
+5. A vendor every product depends on is never selected here ("A vendor every product depends on is not selected in Procurement").
+6. A Product Team's own supplier is never chosen here ("A Product Team's own supplier is not chosen in Procurement").
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A supplier is to be sourced and no need has been stated | `mgmt.not-ready.purchase-need-not-stated` | Nothing is asked of any supplier | State the need |
+| A choice is to be proposed and no supplier has given a quote or proposal | `mgmt.not-ready.no-quote-or-proposal-received` | No choice is proposed | Asks suppliers for quotes or proposals, or waits for them |
+| The chosen supplier is asked for and the Corporate buyer has approved no choice | `mgmt.not-ready.supplier-choice-not-approved` | No supplier is the chosen supplier (guarantee 2) | Takes the proposed choice to approval |
+| The Corporate buyer declines the proposed choice | `mgmt.declined.supplier-choice-not-accepted` | The choice does not stand; no supplier is chosen | Changes the proposal, or asks for further quotes, and proposes again |
+| The purchase is a Product Team's own | `mgmt.not-permitted.product-team-own-purchase` | No supplier is chosen in Procurement (guarantee 6) | The Product Team chooses its own supplier within its limits |
+| The vendor is one every product depends on | `mgmt.not-permitted.shared-vendor-selected-in-technical-team` | No supplier is chosen in Procurement (guarantee 5) | Takes the need to the Technical Team's Component sourcing |
+| A choice is asked about and none has been proposed for the need | `mgmt.not-found.supplier-choice-not-found` | Nothing is returned | Checks the need asked about |
+| A need arrives from another domain and no agreed message carries it | `mgmt.undecided.purchase-need-handover-not-agreed` | Open | Stops and raises the open question (open question 1) |
+| It is needed whether the supplier must be screened, or must meet the vendor security requirements, before it can be chosen | `mgmt.undecided.supplier-checks-before-choice` | The choice still needs the Corporate buyer's approval (guarantee 2) | Stops and raises the open question (open question 2) |
+| The need is another domain's outside expert provider and it is not settled where the provider is chosen | `mgmt.undecided.outside-provider-choice-owner` | No supplier is chosen in Procurement meanwhile | Stops and raises the open question (entry, open questions 1 and 2) |
+| It is needed what a choice is measured against, or how many quotes are required | `mgmt.undecided.supplier-selection-criteria` | Open | Stops and raises the open question (entry, open question 5) |
+| Nobody has confirmed the need and the budget, and no rule says whether that is required before sourcing | `mgmt.undecided.purchase-without-confirmed-budget` | Open | Stops and raises the open question |
+| No supplier answers, or none can meet the need | `mgmt.provider-unavailable.no-supplier-offer` | No supplier is chosen | Open |
+| The need is withdrawn | `mgmt.withdrawn.purchase-need-withdrawn` | No supplier is chosen for it; a choice already approved: Open | Open |
+
+## Rules enforced
+
+- `mgmt:catalog/policy/corporate-buying-sits-in-procurement` (points 1 and 2): precondition 2, guarantee 6 and the first not-permitted error.
+- Management domain map, Decisions from review, "Who holds the contract and owns the relationship with a vendor every product depends on, such as the billing provider?" (no catalog entry): guarantee 5.
+- "Personal data stays inside this domain" (Management context map, Human Resources; no catalog entry): guarantee 4.
+- External parties connect through an anti-corruption layer (Management context map; no catalog rule): the supplier rows in Inputs and Outputs.
+
+## Related capabilities
+
+Edges to other capabilities of `mgmt:journey/benefits-programme-renewal` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Corporate purchasing (`mgmt:capability/corporate-purchasing`) | requires | Vendor sourcing and selection | Its precondition 3 ("A supplier to order from has been chosen") holds only because this capability produced the chosen supplier (corporate purchasing contract; stage 3 before stage 4). The edge starts at corporate purchasing; reported in this run's notes |
+| Obligations register publication (`mgmt:capability/obligations-register-publication`) | precedes | Vendor sourcing and selection | Order of the journey only (stage 2, then stage 3). No source makes the published obligations a condition of a choice |
+| Vendor sourcing and selection | precedes | Corporate vendor management (`mgmt:capability/corporate-vendor-management`) | Order of the journey (stage 3, then stage 4); when the vendor relationship starts is open, so no `requires` is reported |
+
+Benefits programme design (`mgmt:capability/benefits-programme-design`) is in the same stage. No source shows whether the two run side by side or one follows the other, and which of them chooses the provider is open (entry, open question 1), so no edge is reported.
+
+## Links
+
+- Capability entry: [`../capabilities/vendor-sourcing-and-selection.md`](../capabilities/vendor-sourcing-and-selection.md)
+- Specification: [`../specifications/vendor-sourcing-and-selection.feature`](../specifications/vendor-sourcing-and-selection.feature)
+- Rules: [`../policies/corporate-buying-sits-in-procurement.md`](../policies/corporate-buying-sits-in-procurement.md)
+- Decisions: Management domain map, Decisions from review: "Who runs workplace technology and buys for the corporation?"; "Who holds the contract and owns the relationship with a vendor every product depends on, such as the billing provider?"
+- Cross-domain contracts it relies on: none. Suppliers connect to Procurement as an external party ("Quotes, orders, renewals"); no contract for that link exists. The Technical Team's row "Selection of vendors every product depends on" is the Technical Team's to write.
+
+## Open questions
+
+1. A need from Organizational well-being (benefits providers), and from any other Management domain, reaches Procurement with no context-map row.
+2. Whether screening under the trade-compliance programme and Business Support's vendor security requirements are conditions of a choice, and how a proposed supplier reaches Compliance: no context-map row links Procurement and Compliance.
+3. Who chooses a benefits provider, and how the Corporate buyer's approval here relates to the approval of the benefits programme in Organizational well-being (entry, open question 1). Needs agreement from `mgmt-human-resources`.
+4. Guarantees 1 and 2 rest on a candidate mode, not on a recorded decision; whether the approval of the choice and of the order are one approval or two is open (entry, open question 6).
+5. What follows when no supplier answers, or the need is withdrawn after a choice was approved: no rule is recorded.

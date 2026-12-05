@@ -1,0 +1,160 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/security-awareness-guidance, for one journey only:
+# equipping a new joiner (mgmt:journey/workplace-joiner-equipping, stage 6).
+#
+# Kept visible: guidance is help to meet a published constraint and never a gate.
+# The joiner's question is an input fact. The approval block below is the Security
+# risk architect's review AFTER the effect, of the guidance given, never a step the
+# joiner or the joiner's access waits on.
+
+id: "bss:tools/operations/security-awareness-guidance"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/security-awareness-guidance"
+contract: "bss:catalog/contract/security-awareness-guidance"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+
+operations:
+  - id: "bss:operation/security-awareness-guidance/issue-security-guidance"
+    purpose: "Give a person an explanation of the published security policy that covers the question, naming the policy."
+    kind: command
+    when_to_use: >-
+      Use it when a person has to meet a security policy and asks how; in this journey,
+      when a new joiner in first-day support asks about a policy that bears on the device,
+      accounts or company software just received. The explanation comes from published
+      policy and approved awareness material only.
+    when_not_to_use: >-
+      Do not use it to state a rule no published policy holds, to set aside or change a
+      policy, or to grant access: a policy change goes to Security policy and standards
+      and an access request to Identity & access management. It records nothing about the
+      person guided.
+    inputs:
+      - fact: "The question or need for guidance"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "An input fact, not a request to be approved. The stage names the Workplace support agent; no context-map row carries it (contract open question 1)."
+      - fact: "The published security policies"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+        note: "No policy content is written yet (contract precondition 2)."
+      - fact: "Approved awareness material"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: conditional
+        note: "When approved material exists for the policy."
+    outputs:
+      - fact: "The guidance given"
+        to: "open"
+        personal_data: false
+      - fact: "That no published policy covers the question"
+        to: "open"
+        personal_data: false
+      - fact: "The guidance given, for review"
+        to: "bss:role/security-risk-architect"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5, 7]
+    errors:
+      - "bss.not-found.no-security-policy-covers-question"
+      - "bss.not-ready.awareness-material-not-approved"
+      - "bss.declined.guidance-changes-no-policy-and-grants-no-access"
+      - "bss.undecided.joiner-security-guidance-content"
+      - "bss.undecided.security-guidance-handover-message"
+      - "bss.undecided.security-guidance-record-of-person"
+    permission: "bss:permission/security-awareness-guidance/issue-security-guidance"
+    callers:
+      roles:
+        - "bss:role/security-risk-architect"
+        - "mgmt:role/workplace-support-agent"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/security-risk-architect"
+      moment: after_effect
+      what_is_approved: "That the guidance given matched the published policy and used only approved material; never whether the person may be guided."
+    open: true
+    open_note: "Who the guidance goes to and by which route is open (contract open questions 1 and 2), so the question's source and the guidance's destination are marked open. Whether a set first-day explanation exists is open (6). The Workplace support agent is listed as a caller because the stage names that role only."
+
+  - id: "bss:operation/security-awareness-guidance/read-awareness-material"
+    purpose: "Read the approved awareness material and the published policy it explains."
+    kind: query
+    when_to_use: >-
+      Use it when a person or the role supporting a joiner wants the approved material for a
+      security policy without asking a question of their own.
+    when_not_to_use: >-
+      It never returns unapproved material and it is not the policy itself: where the two
+      differ, the published policy holds. It changes nothing.
+    inputs:
+      - fact: "The published security policies"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+        note: "Which policy the material is asked for."
+    outputs:
+      - fact: "Approved awareness material"
+        to: "mgmt:role/workplace-support-agent"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [2, 3]
+    errors:
+      - "bss.not-found.no-security-policy-covers-question"
+      - "bss.not-ready.awareness-material-not-approved"
+    permission: "bss:permission/security-awareness-guidance/read-awareness-material"
+    callers:
+      roles:
+        - "bss:role/security-risk-architect"
+        - "bss:role/security-incident-responder"
+        - "mgmt:role/workplace-support-agent"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The policies are published for every team, so every role would read the material; only this journey's roles and the contributing role are listed (contract open question 1)."
+
+  - id: "bss:operation/security-awareness-guidance/list-guidance-given"
+    purpose: "List what guidance was given and from which policy and material, for the review of outcomes."
+    kind: query
+    when_to_use: >-
+      Use it when the Security risk architect reviews, after the effect, whether guidance
+      matched the published policies, and which questions no policy covered.
+    when_not_to_use: >-
+      It changes nothing and is not a record of who has been guided: it names no person. Do
+      not use it to judge a person or a team.
+    inputs:
+      - fact: "The guidance given, for review"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The guidance given, for review"
+        to: "bss:role/security-risk-architect"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [6]
+    errors:
+      - "bss.undecided.security-guidance-record-of-person"
+    permission: "bss:permission/security-awareness-guidance/list-guidance-given"
+    callers:
+      roles:
+        - "bss:role/security-risk-architect"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What the review covers and how often is not recorded (contract open question 7). Whether anything about a named person is recorded is open (3); the design assumes nothing is."
+
+events: []
+
+open_questions:
+  - "No event is defined: no context-map row and no cross-domain contract carries guidance to the Management Team or to a joiner (contract open question 1)."
+  - "The secondary mode (AI-led and human-approved) covers the approval of new awareness material. No propose or approve operation is designed for it: this journey only uses material already approved, and the rule for an AI-autonomous capability makes every command unattended, which an approval can never be."
+  - "The review after the effect must not be built as a step a joiner, a device or an access grant waits on."
+  - "Every fact is marked as holding no personal data because explaining a policy needs nothing about the person; if a record of who was guided is decided on, the design changes (contract open question 3)."

@@ -12,8 +12,8 @@ contract: "bss:catalog/contract/tmlu-commitment-negotiation-support"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: manual
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
 
 operations:
   - id: "bss:operation/tmlu-commitment-negotiation-support/request-facilitation"

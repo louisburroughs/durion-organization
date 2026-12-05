@@ -1,0 +1,246 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/ip-assignment-preparation.
+
+id: "bss:tools/operations/ip-assignment-preparation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/ip-assignment-preparation"
+contract: "bss:catalog/contract/ip-assignment-preparation"
+
+mode: "ai-led-human-approved"
+provider: "third-party"
+
+realization: provider_handover
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+
+operations:
+  - id: "bss:operation/ip-assignment-preparation/hand-over-ip-assignment-instruction"
+    purpose: "Instruct the third-party expert service to draft an assignment of intellectual property into or out of Durion."
+    kind: command
+    when_to_use: >-
+      Use it when a need for an assignment has been stated: which intellectual property is to
+      move, between whom and why. In the sale or spin-off of a product, use it for the
+      assignments the move needs.
+    when_not_to_use: >-
+      Do not use it for a licence of Durion's intellectual property to others, which is out of
+      scope. The stated need is an input fact, never something this operation approves. It
+      assigns nothing.
+    inputs:
+      - fact: "The need for an assignment"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: always
+        note: "Product portfolio management in the sale journey; other grounds come from elsewhere. Open: no context-map row carries it (contract open question 2)."
+      - fact: "The other party to the assignment"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "Personal data where the other party is a person. Who supplies it is open."
+      - fact: "The IP clauses that decide ownership"
+        from: "bss:subdomain/contract-support"
+        personal_data: false
+        required: conditional
+        note: "When a contract decides who owns what."
+      - fact: "The record of the assets concerned"
+        from: "bss:subdomain/intellectual-property-support"
+        personal_data: false
+        required: always
+        note: "Open: where Durion's IP record is kept."
+    outputs:
+      - fact: "The instruction to the outside service"
+        to: "external party: third-party legal expert service"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [2, 5]
+    errors:
+      - "bss.not-ready.ip-to-assign-not-stated"
+      - "mgmt.not-permitted.ip-licensing-out-of-scope"
+      - "mgmt.undecided.ip-record-holder"
+      - "bss.undecided.ip-assignment-need-message"
+      - "bss.undecided.personal-data-to-legal-expert-service"
+      - "bss.provider-unavailable.legal-expert-service-not-delivered"
+    permission: "bss:permission/ip-assignment-preparation/hand-over-ip-assignment-instruction"
+    callers:
+      roles:
+        - "bss:role/ip-recorder"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/ip-recorder"
+      moment: before_effect
+      what_is_approved: "That the instruction, as worded, goes to the third-party expert service."
+    open: true
+    open_note: "Whether the service is the context map's External law firms party, how the need arrives, and what may go to the service when the other party is a person are open (contract open questions 1, 2 and 5)."
+
+  - id: "bss:operation/ip-assignment-preparation/record-drafted-ip-assignment"
+    purpose: "Record the assignment the third-party expert service drafted for an instruction that was handed over."
+    kind: command
+    when_to_use: >-
+      Use it when the service returns its drafted assignment.
+    when_not_to_use: >-
+      Do not use it to hand anything to the Management Team: a recorded draft is not a
+      prepared assignment until the IP recorder has approved it.
+    inputs:
+      - fact: "The outside service's drafted assignment"
+        from: "external party: third-party legal expert service"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The drafted assignment, held where the capability sits"
+        to: "bss:subdomain/intellectual-property-support"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [2]
+    errors:
+      - "bss.provider-unavailable.legal-expert-service-not-delivered"
+    permission: "bss:permission/ip-assignment-preparation/record-drafted-ip-assignment"
+    callers:
+      roles:
+        - "bss:role/ip-recorder"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/ip-recorder"
+      moment: before_effect
+      what_is_approved: "That what is recorded is the service's draft for this instruction."
+    open: true
+    open_note: "Whether a draft is kept, where and for how long is open (entry open question 10)."
+
+  - id: "bss:operation/ip-assignment-preparation/propose-prepared-ip-assignment"
+    purpose: "Put the drafted assignment, checked against the need, the IP clauses and the recorded assets, before the IP recorder."
+    kind: command
+    when_to_use: >-
+      Use it when the service's draft is recorded and is to be checked before the hand-over
+      for approval. Nothing reaches the Management Team until a person approves it.
+    when_not_to_use: >-
+      Do not use it to change the legal wording the service drafted, or to prepare again an
+      assignment the Management Team has not declined.
+    inputs:
+      - fact: "The outside service's drafted assignment"
+        from: "bss:subdomain/intellectual-property-support"
+        personal_data: true
+        required: always
+      - fact: "The need for an assignment"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: always
+      - fact: "That a handed-over assignment was declined"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: conditional
+        note: "When an assignment is prepared again. Open: no row carries the decision back."
+    outputs:
+      - fact: "The proposed prepared IP assignment, awaiting the IP recorder's approval"
+        to: "bss:role/ip-recorder"
+        personal_data: true
+    preconditions: [1, 4]
+    guarantees: [2, 4]
+    errors:
+      - "bss.provider-unavailable.legal-expert-service-not-delivered"
+      - "bss.undecided.ip-assignment-decision-return-message"
+    permission: "bss:permission/ip-assignment-preparation/propose-prepared-ip-assignment"
+    callers:
+      roles:
+        - "bss:role/ip-recorder"
+        - "bss:role/contract-counsel"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/ip-recorder"
+      moment: before_effect
+      what_is_approved: "The prepared assignment, before it is handed over for the Management Team's approval."
+    open: false
+    open_note: ""
+
+  - id: "bss:operation/ip-assignment-preparation/approve-prepared-ip-assignment"
+    purpose: "The IP recorder approves the prepared assignment for hand-over, so that it passes to Product portfolio management for the Management Team's approval."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the IP recorder role has checked the proposed assignment.
+      It is the check before the hand-over, not the approval of the assignment.
+    when_not_to_use: >-
+      An AI agent never calls it. It does not approve the assignment for the corporation,
+      sign it or move any intellectual property: that is the Management Team's.
+    inputs:
+      - fact: "The proposed prepared IP assignment, awaiting the IP recorder's approval"
+        from: "bss:subdomain/intellectual-property-support"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The prepared IP assignment"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: true
+      - fact: "The record of the IP recorder's approval"
+        to: "bss:subdomain/intellectual-property-support"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [1, 2, 3]
+    errors:
+      - "bss.declined.ip-assignment-draft-not-accepted"
+      - "mgmt.not-permitted.ip-assignment-outside-management-team"
+    permission: "bss:permission/ip-assignment-preparation/approve-prepared-ip-assignment"
+    callers:
+      roles:
+        - "bss:role/ip-recorder"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/ip-recorder"
+      moment: before_effect
+      what_is_approved: "The prepared assignment, before it is handed over for the Management Team's approval."
+    open: true
+    open_note: "What the IP recorder's approval covers is open (contract open question 6)."
+
+  - id: "bss:operation/ip-assignment-preparation/read-prepared-ip-assignment"
+    purpose: "Read the prepared assignment that was handed over for approval."
+    kind: query
+    when_to_use: >-
+      Use it when the IP recorder, the Contract counsel or the Portfolio steward needs the
+      prepared assignment as it was handed over.
+    when_not_to_use: >-
+      It never returns a draft the IP recorder has not approved, and it does not say whether
+      the Management Team approved the assignment.
+    inputs:
+      - fact: "The need for an assignment"
+        from: "bss:subdomain/intellectual-property-support"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The prepared IP assignment"
+        to: "mgmt:role/portfolio-steward"
+        personal_data: true
+    preconditions: [3]
+    guarantees: [1, 2]
+    errors:
+      - "bss.not-ready.ip-assignment-draft-not-approved"
+    permission: "bss:permission/ip-assignment-preparation/read-prepared-ip-assignment"
+    callers:
+      roles:
+        - "bss:role/ip-recorder"
+        - "bss:role/contract-counsel"
+        - "mgmt:role/portfolio-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "bss:event/ip-assignment-preparation/prepared-ip-assignment-for-approval"
+    direction: emits
+    fact: "The prepared IP assignment"
+    personal_data: true
+    cross_domain_contract: "bss:catalog/contract/intellectual-property-support-to-product-portfolio-management-ip-assignments-for-approval"
+    counterpart: "mgmt:subdomain/product-portfolio-management"
+    operation: "bss:operation/ip-assignment-preparation/approve-prepared-ip-assignment"
+
+open_questions:
+  - "The third-party expert service is not named on the context map and no contract covers the link, so no event is defined for the hand-over or the hand-back."
+  - "No context-map row carries the need for an assignment in or the Management Team's decision back (contract open questions 2 and 3); both are input facts here with no agreed message."
+  - "What happens when the service cannot deliver, the draft is not accepted or the need falls away is open; no decline or withdraw operation is designed."
+  - "Facts are marked personal data because the other party may be a person; to be reviewed by Data Management & Security."

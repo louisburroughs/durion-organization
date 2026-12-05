@@ -1,0 +1,55 @@
+---
+id: bss:catalog/policy/business-support-team-keeps-its-own-tmlu-records
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+graph_nodes: [bss:subdomain/responsibilities-tmlus, bss:capability/tmlu-record-keeping]
+rule_kind: application-policy
+sources:
+  - mgmt:rag/organizational-operating-model
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/management/domain-models/domain-map.md
+---
+
+# The Business Support Team keeps its own TMLU records
+
+Draft. Not agreed until a steward approves it.
+
+Each Business Support Team member's Team Member Letter of Understanding (TMLU) is a record of the Business Support Team itself. It is kept in the team's own records, in Responsibilities & TMLUs, and not in this repository.
+
+## Statement
+
+1. The Business Support Team keeps its own TMLU records.
+2. The Management Team holds the original copy for cases that lead to termination.
+3. The team's own TMLU records are not held in TMLU facilitation: Business Support, as a service to teams, does not hold TMLU records, and that includes its own team's.
+4. A capability that is not TMLU negotiation, TMLU review or TMLU record keeping handles a TMLU only as a fact about it, never its content. *Proposed:* this is the shape point 1 takes in a contract, as point 4 of the Product Team's entry is there; no source states it in one sentence.
+
+## Where it comes from
+
+- Business Support domain map, Team Management, Responsibilities & TMLUs: "The team keeps its own TMLU records." and "The same TMLU framework applies to every team." (`ontologies/business-support/domain-models/domain-map.md`).
+- Business Support domain map, Decisions from review, "Who keeps TMLU records?": "**Each team keeps its own.** The Management Team holds the original copy for cases that lead to termination."
+- Business Support domain map, TMLU facilitation: "Teams keep their own TMLU records; Business Support does not hold them." Business Support context map, design principle 3: "Teams keep their own TMLU records."
+- Management domain map, Decisions from review, "Who owns the TMLU procedures?" (`ontologies/management/domain-models/domain-map.md`).
+- Operating model, "Accountability through the TMLU" (a working draft, evidence only).
+
+## Standing of this entry
+
+Draft. A policy, not an invariant: a choice a recorded decision could change. It states the Business Support Team's side of a decision recorded for every team; the Product Team's entry is [The team keeps its own TMLU records](../../../product-team/knowledge-catalog/policies/team-keeps-its-own-tmlu-records.md). Point 2 states the Management Team's side as the domain map records it; it needs agreement from `mgmt-strategy-governance`, which owns the TMLU procedures.
+
+## Related rules
+
+- [TMLU facilitation holds no TMLU record](tmlu-facilitation-holds-no-tmlu-record.md): the service side of point 3.
+- [The retention schedule and legal holds reach everything Durion holds](retention-schedule-and-legal-holds-reach-everything.md): the team carries the retention rules and legal holds out on the TMLU records it keeps.
+
+## Governs
+
+- [`../capabilities/tmlu-record-keeping.md`](../capabilities/tmlu-record-keeping.md)
+
+## Open questions
+
+1. When an original passes to the Management Team, what "a case that leads to termination" covers, and what stays with the team, are not recorded.
+2. Who in the team may see the content of another member's TMLU is not recorded.
+3. Which law applies to a TMLU as an employment record (US federal and the states involved, which are not listed; Canada by province) is not in the RAG.
+4. Whether one entry for all four teams, held in the Management catalog, should replace the per-team entries.

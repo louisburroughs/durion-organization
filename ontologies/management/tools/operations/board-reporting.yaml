@@ -1,0 +1,247 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/board-reporting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/board-reporting"
+contract: "mgmt:catalog/contract/board-reporting"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a board reporting application."
+
+operations:
+  - id: "mgmt:operation/board-reporting/read-board-decision"
+    purpose: "Read what the board decided on a matter that was put to it."
+    kind: query
+    when_to_use: >-
+      Use it when work depends on the board's oversight or approval of a matter, for example
+      before a larger item of the corporation's own capital spending goes ahead.
+    when_not_to_use: >-
+      Do not use it to learn whether a matter needs the board: no consolidated list exists.
+      It never returns an approval the board has not given, and it changes nothing.
+    inputs:
+      - fact: "A matter for the board's approval"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Open: which subdomains put matters, and by which link (contract open question 3). A matter about a person is personal data, held in Governance."
+    outputs:
+      - fact: "The board's oversight and approvals, brought back"
+        to: "open"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [3, 4]
+    errors:
+      - "mgmt.not-found.board-decision-not-found"
+      - "mgmt.not-ready.board-decision-not-given"
+      - "mgmt.declined.board-approval-not-given"
+    permission: "mgmt:permission/board-reporting/read-board-decision"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+        - "mgmt:role/management-budget-steward"
+        - "mgmt:role/financial-controller"
+        - "mgmt:role/treasurer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who may read a board decision on a matter about a person is not recorded; the callers are the candidate roles of the subdomains that put the matters named in the entry. The Treasurer's read rests on the undecided question whether the capital allocation goes to the board (contract open question 1)."
+
+  - id: "mgmt:operation/board-reporting/propose-board-pack"
+    purpose: "Assemble a board pack from the measures and findings supplied and the matters put for the board's approval, and put it to the accountable role holder."
+    kind: command
+    when_to_use: >-
+      Use it when a board meeting is due or a matter needs the board's approval between meetings.
+      A matter put by another subdomain is taken in as an input fact; putting it is not a call
+      that anyone here approves or declines.
+    when_not_to_use: >-
+      Do not use it to pass anything to the board: an assembled pack reports and decides nothing.
+      It does not judge whether a matter should be approved.
+    inputs:
+      - fact: "The corporate performance measures"
+        from: "mgmt:subdomain/strategy"
+        personal_data: false
+        required: conditional
+        note: "For the board's reporting."
+      - fact: "The risk appetite reporting"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: conditional
+        note: "For the board's reporting."
+      - fact: "The audit and control findings"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: conditional
+        note: "For the board's reporting. Open: no context-map row carries them."
+      - fact: "The outside auditor's findings"
+        from: "external party: external auditors"
+        personal_data: false
+        required: conditional
+        note: "When the auditor has reported; through an anti-corruption layer."
+      - fact: "Technology reporting"
+        from: "mgmt:role/chief-technology-officer"
+        personal_data: false
+        required: open
+        note: "Open: what it covers."
+      - fact: "A matter for the board's approval"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "When a matter is put. Open: which matters and by which link. A matter about a person is personal data, held in Governance."
+    outputs:
+      - fact: "The assembled board pack, for approval"
+        to: "mgmt:role/corporate-secretary"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [2, 6]
+    errors:
+      - "mgmt.undecided.board-pack-with-reporting-missing"
+      - "mgmt.undecided.matter-for-board-not-defined"
+      - "mgmt.undecided.capital-allocation-approval-not-defined"
+    permission: "mgmt:permission/board-reporting/propose-board-pack"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/corporate-secretary"
+      moment: before_effect
+      what_is_approved: "The assembled pack, before it stands as the board pack; given through approve-board-pack."
+    open: true
+    open_note: "Which matters go to the board is only partly decided, and whether a pack may be assembled without the cycle's measures or findings is open (contract error behaviour). In the capital allocation journey the allocation is not taken in as a matter until where its approval sits is decided."
+
+  - id: "mgmt:operation/board-reporting/approve-board-pack"
+    purpose: "Approve the assembled board pack as what the board will receive."
+    kind: command
+    when_to_use: >-
+      Use it when the person holding the accountable role has read the assembled pack and
+      confirms it is what is to be reported and put to the board.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves the pack, not any matter in it: the matters
+      are the board's to decide. Declining the pack ends it with the declined code.
+    inputs:
+      - fact: "The assembled board pack, for approval"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approval of the board pack"
+        to: "mgmt:subdomain/governance"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 6]
+    errors:
+      - "mgmt.declined.board-pack-not-approved"
+    permission: "mgmt:permission/board-reporting/approve-board-pack"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/corporate-secretary"
+      moment: before_effect
+      what_is_approved: "That the pack is what the board will receive as its reporting and the matters put to it."
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/board-reporting/issue-board-pack"
+    purpose: "Pass the approved board pack to the board."
+    kind: command
+    when_to_use: >-
+      Use it once the board pack is approved and the board meeting is due, or the matter
+      needs the board between meetings.
+    when_not_to_use: >-
+      Never called by an AI agent: dealing with the board is done by a person. Do not use it
+      for a pack that is not approved, and do not use it to tell the teams what the board decided.
+    inputs:
+      - fact: "The approval of the board pack"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The board pack"
+        to: "external party: board of directors & advisors"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 5]
+    errors:
+      - "mgmt.not-ready.board-pack-not-approved"
+      - "mgmt.undecided.board-pack-disclosure-gate"
+    permission: "mgmt:permission/board-reporting/issue-board-pack"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+        - "mgmt:role/chief-executive-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/corporate-secretary"
+      moment: before_effect
+      what_is_approved: "That the approved pack, and nothing else, goes to the board."
+    open: true
+    open_note: "Whether the pack passes the disclosure gate, whether advisors receive what directors receive, and whether the outside auditor reports to the board through the pack or directly are open (entry open questions 6, 7 and 11). A pack that holds a matter about a person carries personal data."
+
+  - id: "mgmt:operation/board-reporting/record-board-decision"
+    purpose: "Record the board's oversight or approval of a matter as the board gave it, and bring it back to where the matter sits."
+    kind: command
+    when_to_use: >-
+      Use it after the board has dealt with a matter, to bring back what it decided: approved,
+      not approved, or its oversight comments.
+    when_not_to_use: >-
+      Do not use it before the board has decided, and never to record an approval the board
+      has not given. It is not the minutes or the resolution, which sit in Corporate records keeping.
+    inputs:
+      - fact: "What the board decided on the matter"
+        from: "external party: board of directors & advisors"
+        personal_data: false
+        required: always
+        note: "Through an anti-corruption layer. A decision on a matter about a person is personal data, held in Governance."
+    outputs:
+      - fact: "The board's oversight and approvals, brought back"
+        to: "mgmt:subdomain/team-budget"
+        personal_data: false
+      - fact: "The board's oversight and approvals, brought back"
+        to: "open"
+        personal_data: false
+      - fact: "The board's decisions, for the corporate record"
+        to: "mgmt:subdomain/governance"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [3, 4, 6]
+    errors:
+      - "mgmt.not-ready.board-decision-not-given"
+      - "mgmt.declined.board-approval-not-given"
+      - "mgmt.undecided.capital-allocation-approval-not-defined"
+    permission: "mgmt:permission/board-reporting/record-board-decision"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/corporate-secretary"
+      moment: before_effect
+      what_is_approved: "That the record says what the board decided, and nothing more."
+    open: true
+    open_note: "No context-map row carries the board's decision back to Capital planning or Accounting & financial reporting, so those destinations are open; what a subdomain may do after the board does not approve is open (contract open questions 3; entry open question 4)."
+
+open_questions:
+  - "No events are defined: no cross-domain contract exists for any hand-over of this capability. The row Enterprise risk to Governance (risk appetite reporting) is Enterprise risk's to write; the board is an external party."
+  - "Whether the capital allocation is a matter for the board is not decided, so nothing here builds in the board's approval of it; the operations stop on mgmt.undecided.capital-allocation-approval-not-defined."
+  - "The mode's rule puts an approval block on issue-board-pack and record-board-decision; both are acts of the accountable role holder in person (secondary mode human-only), so the block restates who acts and is not a second approval."
+  - "Which matters need the board's approval has no consolidated list; propose-board-pack cannot check a matter against one."
+  - "Minuting and recording resolutions sit in Corporate records keeping (same subdomain), not written yet; record-board-decision hands the decision to it without an event."

@@ -18,8 +18,8 @@ contract: "pt:catalog/contract/strategic-domain-modeling"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product ontology repository Durion builds."
 
 operations:
   - id: "pt:operation/strategic-domain-modeling/propose-domain-model-draft"

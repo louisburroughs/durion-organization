@@ -1,0 +1,57 @@
+# id: bss:catalog/specification/legal-hold-handling
+# status: draft
+# steward: TBD
+# capability: bss:capability/legal-hold-handling
+# sources: ontologies/business-support/domain-models/domain-map.md (Records management & retention;
+#          Decisions from review, who may request a legal hold, and how far legal holds and the
+#          retention schedule reach),
+#          ontologies/business-support/domain-models/context-map.md (Legal hold requests),
+#          ontologies/management/domain-models/journey-map.md (Recovering technology from a leaver,
+#          stage 4),
+#          graph node bss:capability/legal-hold-handling (description, mode reason and relates_to
+#          edges, candidate)
+# rules: bss:catalog/policy/who-may-request-a-legal-hold,
+#        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+# Scope: the workplace mail and chat of a departing person, run in Workplace technology & support
+# (mgmt:journey/workplace-leaver-recovery, stage 4) only.
+# Not covered, because undecided: whether the stage only checks for a hold or can lead to a new one;
+# how the holder is told and how it confirms that disposal is suspended; how the check is ordered
+# against the closing of accounts and release of licences; who may ask for a hold to be lifted; what
+# a hold's scope records about a person; what the law requires to be preserved. See Open questions in
+# capabilities/legal-hold-handling.md.
+Feature: Legal hold handling
+
+  Scenario: A legal hold is placed only once the Records manager has approved what it covers
+    Given Legal, Disputes & claims or Compliance has requested a legal hold
+    And what the hold covers has been proposed
+    When the Records manager approves what the hold covers
+    Then the legal hold is placed
+    And no holder is told to suspend disposal before that approval
+
+  Scenario: A need for a hold in Tax & statutory filings comes through Compliance
+    Given Tax & statutory filings needs records preserved
+    When the need reaches Records management & retention as a request from Compliance
+    Then it is received as a legal hold request
+    And a request made by Tax & statutory filings directly is not received as a legal hold request
+
+  Scenario: A hold that covers a leaver's mailbox and chat is carried out where they are held
+    Given a legal hold covers the workplace mail and chat of a departing person
+    And the mail and chat are run in Workplace technology & support
+    When the person's technology is recovered
+    Then disposal of that mail and chat is suspended in Workplace technology & support
+    And no mailbox or chat is preserved, kept or disposed of in Records management & retention
+    And the person's departure does not lift the hold
+
+  Scenario: Where no hold covers the leaver's mailbox and chat, the retention schedule alone applies
+    Given no legal hold covers the workplace mail and chat of a departing person
+    When Workplace technology & support asks whether a hold covers them
+    Then it learns that none does
+    And the mail and chat are kept and disposed of under the retention schedule
+
+  Scenario: A legal hold is lifted only when the matter has ended and the Records manager approves
+    Given a legal hold is in place
+    And the matter has ended and lifting the hold has been asked for
+    When the Records manager approves the release
+    Then the hold is lifted
+    And the holders are told that disposal is no longer suspended
+    And the records return to the retention schedule

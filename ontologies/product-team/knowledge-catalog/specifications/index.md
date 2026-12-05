@@ -8,23 +8,43 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | --- | --- | --- |
 | [Authorized venture handover](authorized-venture-handover.feature) | 4 scenarios. | draft |
 | [Bonus structure design](bonus-structure-design.feature) | 5 scenarios. | draft |
+| [Budget tracking and variance](budget-tracking-and-variance.feature) | 4 scenarios. | draft |
+| [Capacity and cost planning](capacity-and-cost-planning.feature) | 4 scenarios. | draft |
+| [Commitment and capacity matching](commitment-and-capacity-matching.feature) | 4 scenarios. | draft |
+| [Conflict of interest handling](conflict-of-interest-handling.feature) | 4 scenarios. | draft |
 | [Consensus decision-making](consensus-decision-making.feature) | 8 scenarios. | draft |
+| [Contract signature routing](contract-signature-routing.feature) | 4 scenarios. | draft |
+| [Customer contract register](customer-contract-register.feature) | 5 scenarios. | draft |
 | [Customer discovery research](customer-discovery-research.feature) | 4 scenarios. | draft |
+| [Customer terms negotiation](customer-terms-negotiation.feature) | 4 scenarios. | draft |
 | [Key dependency tracking](key-dependency-tracking.feature) | 5 scenarios. | draft |
+| [Long-absence cover](long-absence-cover.feature) | 5 scenarios. | draft |
 | [Market and competitor analysis](market-and-competitor-analysis.feature) | 4 scenarios. | draft |
+| [Member departure handling](member-departure-handling.feature) | 4 scenarios. | draft |
 | [Member exchange](member-exchange.feature) | 5 scenarios. | draft |
+| [Member removal from team](member-removal-from-team.feature) | 4 scenarios. | draft |
 | [Member selection and hiring](member-selection-and-hiring.feature) | 6 scenarios. | draft |
 | [New member onboarding](new-member-onboarding.feature) | 4 scenarios. | draft |
 | [New product idea referral](new-product-idea-referral.feature) | 4 scenarios. | draft |
 | [New venture proposal](new-venture-proposal.feature) | 4 scenarios. | draft |
 | [Operating budget planning](operating-budget-planning.feature) | 7 scenarios. | draft |
 | [Opportunity assessment](opportunity-assessment.feature) | 4 scenarios. | draft |
+| [Opportunity management](opportunity-management.feature) | 4 scenarios. | draft |
+| [Outside service contracting](outside-service-contracting.feature) | 5 scenarios. | draft |
 | [Product business model outline](product-business-model-outline.feature) | 4 scenarios. | draft |
 | [Product handover](product-handover.feature) | 4 scenarios. | draft |
+| [Product results reporting](product-results-reporting.feature) | 5 scenarios. | draft |
+| [Profit share allocation](profit-share-allocation.feature) | 5 scenarios. | draft |
 | [Proposed ontology drafting](proposed-ontology-drafting.feature) | 4 scenarios. | draft |
 | [Responsibility allocation](responsibility-allocation.feature) | 4 scenarios. | draft |
+| [Revenue and cost forecasting](revenue-and-cost-forecasting.feature) | 5 scenarios. | draft |
+| [Revenue expectation forecasting](revenue-expectation-forecasting.feature) | 5 scenarios. | draft |
+| [Roadmap prioritization](roadmap-prioritization.feature) | 5 scenarios. | draft |
 | [Strategic domain modeling](strategic-domain-modeling.feature) | 5 scenarios. | draft |
 | [Team decision record](team-decision-record.feature) | 4 scenarios. | draft |
 | [Team rebuild cooperation](team-rebuild-cooperation.feature) | 4 scenarios. | draft |
+| [Team vendor management](team-vendor-management.feature) | 5 scenarios. | draft |
 | [Technical Team member selection](technical-team-member-selection.feature) | 5 scenarios. | draft |
 | [TMLU negotiation](tmlu-negotiation.feature) | 5 scenarios. | draft |
+| [TMLU record keeping](tmlu-record-keeping.feature) | 4 scenarios. | draft |
+| [Trade-off reporting](trade-off-reporting.feature) | 4 scenarios. | draft |

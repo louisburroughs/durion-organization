@@ -1,0 +1,151 @@
+# Tool design for the capability "Team spend reporting" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/team-spend-reporting, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a spend report is information for the team it is about. No operation
+# here approves, refuses or changes a team's budget or spending, or changes the books.
+
+id: "mgmt:tools/operations/team-spend-reporting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/team-spend-reporting"
+contract: "mgmt:catalog/contract/team-spend-reporting"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+
+operations:
+  - id: "mgmt:operation/team-spend-reporting/issue-spend-report"
+    purpose: "Issue a team's spend report: its expense and company-card spend for the period covered, set against its budget, from the team's books."
+    kind: command
+    when_to_use: >-
+      Use it on the reporting schedule, for every team that has accounts in the books, to report
+      back the expense and company-card spend that belongs to the team.
+    when_not_to_use: >-
+      It never approves, refuses or changes a team's budget or spending, and it changes nothing
+      in the books. Do not use it to show spend the books do not hold, or a budget the team has
+      not set. It is not the product P&L; that is Business Support's Product P&L reporting.
+    inputs:
+      - fact: "The team's accounts in the books"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+      - fact: "The team's recorded spend"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: true
+        required: always
+        note: "Flagged until decided: whether it shows which person claimed or spent (contract open question 5). Open: whether supplier spend is included (open question 1)."
+      - fact: "The team's budget"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "No agreed message carries a team's agreed budget to the Management Team (contract open question 2)."
+      - fact: "The period the report covers"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "No schedule or period is defined (contract open question 3)."
+    outputs:
+      - fact: "The spend report"
+        to: "pt:subdomain/team-budget-pl"
+        personal_data: true
+      - fact: "The spend report"
+        to: "bss:subdomain/team-budget-profit-share-allocation"
+        personal_data: true
+      - fact: "The spend report"
+        to: "tech:subdomain/team-budget-profit-share-allocation"
+        personal_data: true
+      - fact: "The Management Team's own spend report"
+        to: "mgmt:subdomain/team-budget"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "mgmt.not-ready.team-accounts-not-opened"
+      - "mgmt.undecided.team-budget-not-available-for-spend-report"
+      - "mgmt.undecided.spend-reporting-period"
+    permission: "mgmt:permission/team-spend-reporting/issue-spend-report"
+    callers:
+      roles:
+        - "mgmt:role/payables-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 to 3, 5 and 6: supplier spend, where the team's budget comes from, the schedule and the period, whether the report names a person, and the Management Team's own report (no context-map row) are not decided."
+
+  - id: "mgmt:operation/team-spend-reporting/read-spend-report"
+    purpose: "Read a team's issued spend report."
+    kind: query
+    when_to_use: >-
+      Use it when a team wants its recorded spend against its budget to hand, for example when it
+      drafts or revises its operating budget and sets the spend beside its product results and
+      its forecast.
+    when_not_to_use: >-
+      Do not use it to read another team's report; who besides the team may read a report is not
+      decided. It is not an approval of anything and it is not the product P&L or the use of
+      capital against a funding envelope.
+    inputs:
+      - fact: "A team's wish to read its spend report"
+        from: "pt:role/team-finance-steward"
+        personal_data: false
+        required: always
+        note: "Or the budget steward of the Business Support, Technical or Management Team for its own team. An input fact, not a request the Management Team approves."
+      - fact: "The period the report covers"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "No period is defined (contract open question 3)."
+    outputs:
+      - fact: "The spend report"
+        to: "pt:subdomain/team-budget-pl"
+        personal_data: true
+      - fact: "The spend report"
+        to: "bss:subdomain/team-budget-profit-share-allocation"
+        personal_data: true
+      - fact: "The spend report"
+        to: "tech:subdomain/team-budget-profit-share-allocation"
+        personal_data: true
+      - fact: "The Management Team's own spend report"
+        to: "mgmt:subdomain/team-budget"
+        personal_data: true
+    preconditions: [4]
+    guarantees: [2, 4, 5, 6]
+    errors:
+      - "mgmt.not-found.spend-report-not-issued"
+      - "mgmt.undecided.spend-report-readers"
+      - "mgmt.undecided.spend-reporting-period"
+    permission: "mgmt:permission/team-spend-reporting/read-spend-report"
+    callers:
+      roles:
+        - "mgmt:role/payables-specialist"
+        - "pt:role/team-finance-steward"
+        - "bss:role/bss-budget-steward"
+        - "tech:role/team-budget-steward"
+        - "mgmt:role/management-budget-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 4: who besides the team a report is about may read it is not decided, so Business Support's Pricing and budget advisor and Product economics analyst are not listed as callers. Each steward reads its own team's report only."
+
+events:
+  - id: "mgmt:event/team-spend-reporting/spend-report"
+    direction: emits
+    fact: "A Product Team's expense and company-card spend for the period covered, set against its budget, as information"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/payables-to-team-budget-pl-spend-against-budget"
+    counterpart: "pt:subdomain/team-budget-pl"
+    operation: "mgmt:operation/team-spend-reporting/issue-spend-report"
+
+open_questions:
+  - "No event carries the spend report to the Business Support Team or the Technical Team: the context-map rows exist, but no cross-domain contract has been written for them."
+  - "No event or contract carries the Management Team's own spend report to its Team budget & profit-share allocation subdomain: no context-map row exists."
+  - "No operation gives the spend report to Business Support's Financial Advisory for budget advice: no context-map row carries it (contract open question 4)."
+  - "Whether issue-spend-report may run on its schedule with no person present is not decided; the mode is deterministic and the design keeps a person in the session."
+  - "The personal-data flags are set to true as a precaution until it is decided whether a report shows which person claimed or spent; Data Management & Security has not reviewed them."
+  - "No operation takes in a team's budget: how it reaches Payables is open, so the comparison cannot be designed beyond 'the budget the team has set'."

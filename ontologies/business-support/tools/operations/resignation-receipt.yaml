@@ -1,0 +1,151 @@
+# Tool design for the capability "Resignation receipt". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from bss:catalog/contract/resignation-receipt, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here ends or settles an employment, or changes a member's pay,
+# benefits, employment record, equipment or access. No AI agent may call any operation here
+# (mode human-only): a member receives a colleague's resignation in confidence.
+
+id: "bss:tools/operations/resignation-receipt"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/resignation-receipt"
+contract: "bss:catalog/contract/resignation-receipt"
+
+mode: "human-only"
+provider: "in-house"
+
+realization: manual
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+
+operations:
+  - id: "bss:operation/resignation-receipt/record-resignation"
+    purpose: "Record that a Business Support Team member's resignation has been received in the team."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Business Support membership coordinator role has received a
+      member's resignation from the member, so that it can be passed on for the employment side.
+    when_not_to_use: >-
+      It passes nothing to the Management Team. Do not use it for a person who is not a member of the
+      Business Support Team, or for a departure that is not the member's own resignation.
+      Never called by an AI agent.
+    inputs:
+      - fact: "That a Business Support Team member has told the team the member is resigning"
+        from: "bss:role/bss-membership-coordinator"
+        personal_data: true
+        required: always
+        note: "Received from the member; no role in the graph stands for a member. What else it holds is open (contract open question 1)."
+      - fact: "That the person is a member of the Business Support Team"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: "Where the membership is recorded is open (contract open question 6)."
+    outputs:
+      - fact: "That the member's resignation has been received in the team"
+        to: "bss:subdomain/membership-hiring"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [3, 4]
+    errors:
+      - "bss.not-found.person-not-a-team-member"
+      - "bss.undecided.departure-route-not-defined"
+      - "bss.undecided.resignation-receiver-not-defined"
+    permission: "bss:permission/resignation-receipt/record-resignation"
+    callers:
+      roles:
+        - "bss:role/bss-membership-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "What a resignation holds, whether the member's reason is ever taken in, and who receives it when the member holds the receiving role are open (contract open questions 1 and 2)."
+
+  - id: "bss:operation/resignation-receipt/hand-over-resignation"
+    purpose: "Pass a resignation received in the team to Employment & separation for the employment side."
+    kind: command
+    when_to_use: >-
+      Use it once a member's resignation has been received in the team, to pass it to Employment & separation
+      and to give Responsibilities & TMLUs notice that the member is leaving.
+    when_not_to_use: >-
+      It ends no employment and settles no pay or benefits: those are handled in the Management Team.
+      It reallocates no responsibility and closes no TMLU record. Do not use it for a termination, a transfer
+      or another separation. Never called by an AI agent.
+    inputs:
+      - fact: "That the member's resignation has been received in the team"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "That a Business Support Team member has resigned"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
+      - fact: "That the member's responsibilities need reallocating"
+        to: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 4, 5]
+    errors:
+      - "bss.not-ready.resignation-not-received"
+      - "bss.not-permitted.employment-side-outside-the-team"
+      - "bss.withdrawn.resignation-withdrawn-by-member"
+    permission: "bss:permission/resignation-receipt/hand-over-resignation"
+    callers:
+      roles:
+        - "bss:role/bss-membership-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Any time within which a resignation is passed on, when Responsibilities & TMLUs is told, and the handling of a withdrawn resignation are open (contract open questions 1, 3 and 4)."
+
+  - id: "bss:operation/resignation-receipt/read-resignation-status"
+    purpose: "Read where a member's resignation stands in the team: received, or passed on to Employment & separation."
+    kind: query
+    when_to_use: >-
+      Use it to see whether a resignation has been passed to Employment & separation, before the
+      reallocation of the member's responsibilities is tracked.
+    when_not_to_use: >-
+      It changes nothing. It does not show the employment side: whether the employment has ended, or the
+      member's pay, benefits or access. Never called by an AI agent.
+    inputs:
+      - fact: "That the person is a member of the Business Support Team"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "Where the member's resignation stands in the team"
+        to: "bss:role/bss-membership-coordinator"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "bss.not-found.person-not-a-team-member"
+    permission: "bss:permission/resignation-receipt/read-resignation-status"
+    callers:
+      roles:
+        - "bss:role/bss-membership-coordinator"
+        - "bss:role/bss-tmlu-record-keeper"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Whether and when the TMLU record keeper may read it depends on what 'in confidence' covers (contract open question 3)."
+
+events:
+  - id: "bss:event/resignation-receipt/team-members-resignation"
+    direction: emits
+    fact: "A team member's resignation, passed on for the employment side"
+    personal_data: true
+    cross_domain_contract: "bss:catalog/contract/membership-hiring-to-employment-separation-team-members-resignation"
+    counterpart: "mgmt:subdomain/employment-separation"
+    operation: "bss:operation/resignation-receipt/hand-over-resignation"
+
+open_questions:
+  - "The graph's secondary mode is deterministic ('passing it on to Employment & separation is a fixed step'); no rule for the step is recorded, so the hand-over is designed as a person's act and nothing runs without a person."
+  - "No operation withdraws a resignation or receives a retirement: the handling is open (contract open questions 4 and 5)."
+  - "No operation tells the rest of the team: what 'in confidence' covers is open (contract open question 3). The notice to Responsibilities & TMLUs stays inside the Team Management domain, so no event is written for it."
+  - "Nothing comes back from Employment & separation by any agreed message (contract open question 7); read-resignation-status shows the team's side only."
+  - "Where the team's membership is recorded is open (contract open question 6)."
+  - "A resignation is personal data held in the team; no review of the personal-data flags by Data Management & Security has been done."

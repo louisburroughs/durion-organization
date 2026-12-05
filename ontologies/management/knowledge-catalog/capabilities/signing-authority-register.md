@@ -1,0 +1,94 @@
+---
+id: mgmt:catalog/capability/signing-authority-register
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/signing-authority-register]
+sources:
+  - ontologies/management/domain-models/domain-map.md (Governance; Decisions from review, who keeps the corporation's own records and the list of who may bind it)
+  - ontologies/management/domain-models/context-map.md (section 1, Governance to Capital planning)
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/management/knowledge-graph/graph.yaml (candidate capability and roles; none agreed)
+  - mgmt:catalog/policy/signing-authority-kept-in-governance
+---
+
+# Signing authority register
+
+Maintains the list of who may sign for or bind the company, including the bank mandate, and keeps it current as people and roles change.
+
+## Where it sits
+
+Governance subdomain, Strategy & Governance domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The bank controls that work under the list are operated in Capital planning (`mgmt:capability/treasury-controls-administration`), not here. The corporation's other records (the register of directors and officers, board minutes and resolutions) are kept in Governance too, in `mgmt:capability/corporate-records-keeping`.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Corporate secretary (`mgmt:role/corporate-secretary`).
+- Contributing: Chief executive officer (approval of changes to the signatory list and bank mandate).
+- In the candidate journeys that use it: the Treasurer (bank controls, credit facilities, payment release), Business Support's Contract counsel and Delegated contract signatory (the check of who may sign when a contract is prepared), the Employment and separation officer (the signal when a person with authority leaves).
+
+## How it is done
+
+Candidate. Mode: deterministic, with AI-led and human-approved as a secondary mode. Provider: in-house. Reason given in the graph: the register updates by rule from role and membership changes; changes to the bank mandate need an authorized person's approval.
+
+## Starts when
+
+One of two things happens:
+
+- someone needs to know whether a person may sign for or bind the company before a signature is given (in `mgmt:journey/company-restructuring-or-transaction`, stage 7, "Signature and closing");
+- a person with signing authority joins, changes role or leaves, or a delegation changes (trigger of the candidate journey `mgmt:journey/signing-authority-change`).
+
+## Ends when
+
+The question of who may sign is answered from the list; or the list and the bank mandate are current, the change is known to Capital planning, and revoked authority can no longer be used (outcome of the candidate journey `mgmt:journey/signing-authority-change`).
+
+## Exceptions
+
+Settled by a recorded decision:
+
+- A bank control is to be operated (a bank account opened or closed, a payment released): that is not done here. Capital planning operates the bank controls under the authority Governance records ([policy](../policies/signing-authority-kept-in-governance.md)).
+
+Not settled; each is an open question:
+
+- Nobody is recorded as able to sign for the kind of matter in question. Nothing names who may sign an employment agreement, an IP assignment, a company-level transaction, a tax return, a regulatory filing or an insurance binding (gaps in the journeys that use the register).
+- A change to the list is proposed and it is not decided whether it needs a board resolution (`mgmt:journey/signing-authority-change`, stage 2 gap).
+- A person with authority leaves: whether the authority is removed on the signal alone or only once the change is approved.
+- A signature was given by someone whose authority had already been removed.
+
+## Rules it depends on
+
+- [The list of who may bind the company is kept in Governance; the bank controls are operated in Capital planning](../policies/signing-authority-kept-in-governance.md) (Management Team, draft).
+- [Product-level moves sit in Product portfolio management, company-level ones in Strategy](../policies/product-level-and-company-level-moves.md) (Management Team, draft), point 5: who binds the corporation in a move.
+- "Personal data stays inside this domain" (Management context map, section 2, Human Resources): the signal that a person with authority leaves comes out of Human Resources. Recorded there; how it applies to that signal is open.
+
+## Used by
+
+- `mgmt:journey/company-restructuring-or-transaction`, stage 7, "Signature and closing".
+- `mgmt:journey/signing-authority-change`, stage 2, "Update of the register".
+- `mgmt:journey/c-level-role-change`, stage 3, "Update of signing authority and bank mandate".
+- `mgmt:journey/above-limit-contract-signature`, stage 3, "Check of signing authority".
+- `mgmt:journey/strategic-partnership-planning`, stage 4; `mgmt:journey/ip-assignment-approval`, stage 3: "Signature for the corporation".
+- `mgmt:journey/cash-and-payment-run-cycle`, stage 4; `mgmt:journey/credit-facility-lifecycle`, stage 3; `mgmt:journey/tax-and-statutory-filing-cycle`, stage 4; `mgmt:journey/insurance-programme-renewal`, stage 4; `mgmt:journey/regulatory-filing`, stage 4.
+- `bss:journey/contract-request-to-signature`, stage 6, "Check against the delegated signature limits".
+
+## Specification
+
+[`../specifications/signing-authority-register.feature`](../specifications/signing-authority-register.feature)
+
+## Contract
+
+[`../contracts/signing-authority-register.md`](../contracts/signing-authority-register.md) (draft). Cross-domain: [`../contracts/governance-to-capital-planning-signing-authority-and-the-bank-mandate.md`](../contracts/governance-to-capital-planning-signing-authority-and-the-bank-mandate.md) (draft).
+
+## Open questions
+
+1. Who is on the list, for which kinds of matter and up to what amount. Nothing is recorded; the delegated signature limits are not yet defined; and whether Business Support's delegated contract signatories are on this list or on one of their own is not stated.
+2. The rule by which "the register updates by rule from role and membership changes" (graph): which roles carry authority, and from which facts the register follows them, is not recorded.
+3. Whether a change to the list or to the bank mandate needs a board resolution (journey gap). The graph proposes the CEO's approval; no decision records it, and nothing says who approves a change that concerns the CEO.
+4. Whether authority is removed at once on the signal that a person leaves, or only once the change is approved.
+5. No context-map row carries the signal that a person with authority joins, changes role or leaves from Employment & separation (or Workplace technology & support) to Governance. The rows between Governance and Employment & separation run the other way.
+6. No context-map row carries the check of who may sign to Business Support's Contract support. The graph relates the capability to it; the existing rows carry the delegated limits out and contracts above the limits in.
+7. Outside law and outside requirements have no source in the RAG: Delaware (US) law and the corporate documents on who may bind the corporation and by what act; what a bank requires for a mandate (US first, then Canada). No rule is stated; see the run notes, evidence needed.
+8. The list names people. It is personal data held in Governance; which retention rule covers a past entry is not recorded.
+9. What follows a signature given without authority is not modelled.

@@ -1,0 +1,153 @@
+# Tool design for the capability "Pricing advice".
+#
+# Written to the Technical Team's proposed template
+# (ontologies/_templates/tool-operations.yaml): a method, not an approved
+# standard. A specification-first design. NOTHING HERE IS IMPLEMENTED OR
+# DEPLOYED.
+#
+# Scope: bss:journey/new-product-economics, stage 1, and the capability
+# contract only. The capability's other journeys were not examined.
+
+id: "bss:tools/operations/pricing-advice"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/pricing-advice"
+contract: "bss:catalog/contract/pricing-advice"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/pricing-advice/propose-pricing-options"
+    purpose: "Prepares, for those who have asked, pricing options within the published team pricing limit and the effect of each, as a proposal that is not yet given to them."
+    kind: command
+    when_to_use: >-
+      Use it when pricing advice has been asked for and the pricing question has been stated.
+      It models options within the published team pricing limit, grounded in the product's
+      results. Nothing reaches those who asked until the proposal is approved.
+    when_not_to_use: >-
+      Do not use it when nobody has asked, or to give advice straight to a team: that is the
+      approve operation. It never sets a price, a plan or a subscription, never proposes an
+      option outside the limit, and never says whether a proposed product should be authorized.
+      While the limit has no value, or no product results exist, it stops with the undecided
+      error instead of assuming one.
+    inputs:
+      - fact: "Request for pricing advice: that those who will decide a price ask for pricing advice"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "An input fact, not a command with an approval: asking is the askers' choice and is not a gate. In this journey the asker is the Venture proposer; which subdomain the request comes from is open (contract open question 3)."
+      - fact: "The pricing question: what is to be priced and what is being considered for it"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Whether the business model outline is what is handed over is open (contract open question 5)."
+      - fact: "The published team pricing limit"
+        from: "bss:subdomain/service-catalog-service-levels"
+        personal_data: false
+        required: always
+        note: "Its value is not yet defined; no context-map row carries it to this subdomain (contract open questions 1 and 7)."
+      - fact: "Product results: the product's actual figures"
+        from: "bss:subdomain/product-economics-profit-participation"
+        personal_data: false
+        required: always
+        note: "For a proposed product none exist; the operation stops with the undecided error (contract open question 2)."
+    outputs:
+      - fact: "Proposed pricing options, each within the published team pricing limit, awaiting approval"
+        to: "bss:role/pricing-and-budget-advisor"
+        personal_data: false
+      - fact: "The proposed effect of each option, awaiting approval"
+        to: "bss:role/pricing-and-budget-advisor"
+        personal_data: false
+    preconditions: [1, 2, 3, 4]
+    guarantees: [2, 6, 7]
+    errors:
+      - "bss.not-ready.pricing-question-not-stated"
+      - "bss.undecided.delegated-limit-values"
+      - "bss.undecided.no-product-results-baseline"
+      - "bss.undecided.pricing-advice-for-proposed-product"
+      - "bss.undecided.price-outside-pricing-limit"
+      - "bss.undecided.advice-for-other-teams"
+    permission: "bss:permission/pricing-advice/propose-pricing-options"
+    callers:
+      roles:
+        - "bss:role/pricing-and-budget-advisor"
+        - "bss:role/product-economics-analyst"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/pricing-and-budget-advisor"
+      moment: before_effect
+      what_is_approved: "The proposed pricing options, their effect and the assumptions behind them, before any of it is given as advice; never a price."
+    open: true
+    open_note: "Where the request and the pricing question come from for a proposed product, the value of the limit and the baseline without product results are open (contract open questions 1 to 3 and 5)."
+
+  - id: "bss:operation/pricing-advice/approve-pricing-options"
+    purpose: "A person confirms the proposed pricing options, and with that they are given to those who asked, as advice."
+    kind: command
+    when_to_use: >-
+      Use it once proposed options exist and a person holding the approving role has reviewed
+      them and their assumptions. It gives those who asked the options and the effect of each.
+      Not accepting the proposal leaves nothing given, and the options are prepared again.
+    when_not_to_use: >-
+      It is never an approval or a refusal of a price, and never an authorization of a proposed
+      product: the price stays with those who asked and the venture decision with the
+      Management Team. An AI agent may not call it.
+    inputs:
+      - fact: "Proposed pricing options and the proposed effect of each"
+        from: "bss:subdomain/pricing-budgeting-expense-advisory"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Pricing options, each within the published team pricing limit, as advice"
+        to: "pt:subdomain/team-budget-pl"
+        personal_data: false
+      - fact: "The effect of each option"
+        to: "pt:subdomain/team-budget-pl"
+        personal_data: false
+      - fact: "Record of the advice (open: whether, where and for how long it is recorded is not decided; contract open question 8)"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5, 6, 7]
+    errors:
+      - "bss.declined.pricing-options-not-accepted"
+      - "bss.undecided.pricing-advice-for-proposed-product"
+    permission: "bss:permission/pricing-advice/approve-pricing-options"
+    callers:
+      roles:
+        - "bss:role/pricing-and-budget-advisor"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/pricing-and-budget-advisor"
+      moment: before_effect
+      what_is_approved: "That the proposed pricing options and their effect may be given as advice to those who asked."
+    open: true
+    open_note: "The recipient is the context-map row's (Team budget & P&L); for a Venture proposer, where the advice arrives is open, and so is the record of the advice (contract open questions 3 and 8)."
+
+events:
+  - id: "bss:event/pricing-advice/pricing-options-given"
+    direction: emits
+    fact: "Pricing options within the published team pricing limit, and the effect of each, as advice"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice"
+    counterpart: "pt:subdomain/team-budget-pl"
+    operation: "bss:operation/pricing-advice/approve-pricing-options"
+
+open_questions:
+  - "No operation for the request: it arrives as an input fact, so that it does not read as a gate. For a Venture proposer no context-map row carries it (contract open question 3)."
+  - "The team pricing limit has no value, and no check or read operation on it is designed here: publication sits in Service catalog & service levels, and no context-map row carries the limit to this subdomain (contract open questions 1 and 7)."
+  - "A proposed product has no product results (contract open question 2): the propose operation stops with the undecided error and no fallback is designed."
+  - "A preferred price outside the limit has no recorded route (contract open question 4): no hand-over operation or event is designed."
+  - "The decision on the price is not reported back by any recorded message: no record operation for it is designed."
+  - "Record of the advice (contract open question 8): no read or list operation is designed, because nothing says the advice is kept."
+  - "The secondary mode (ai-assisted) would let a person drive the modelling with an AI agent in the session; nothing decides when it applies."

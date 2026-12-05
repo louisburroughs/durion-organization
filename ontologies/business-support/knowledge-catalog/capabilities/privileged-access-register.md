@@ -1,0 +1,102 @@
+---
+id: bss:catalog/capability/privileged-access-register
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [bss:capability/privileged-access-register]
+sources:
+  - ontologies/business-support/domain-models/domain-map.md (Data Management & Security; Decisions from review, emergency access, and key-person dependency)
+  - ontologies/business-support/domain-models/context-map.md (Security policy & risk to Identity & access management, access policies)
+  - ontologies/business-support/domain-models/journey-map.md (Granting, changing and removing a person's access, stages 4 and 6)
+  - ontologies/management/domain-models/domain-map.md (Decisions from review, emergency access)
+  - ontologies/business-support/knowledge-graph/graph.yaml
+  - ontologies/management/knowledge-graph/graph.yaml
+  - bss:catalog/policy/access-follows-access-policy
+  - bss:catalog/policy/emergency-access-not-held-in-identity-access-management
+  - bss:catalog/capability/access-provisioning
+  - bss:catalog/capability/access-revocation
+---
+
+# Privileged access register
+
+Keeps a record of who holds administrative access to Durion's critical systems, accounts and shared secrets, and flags any held by a single person or team.
+
+This entry is written for one journey only: a person who gains privileged access, and later leaves (`bss:journey/person-access-lifecycle`, stage 4, "Recording of privileged access", and stage 6, "Retirement of the identity and handover of shared secrets"). The privileged access of services and AI agents, the access review and the security risk assessment that also use the register are not covered here.
+
+The capability is a proposal in the graph (`basis: proposal`); no domain map names it.
+
+## Where it sits
+
+Identity & access management subdomain, Data Management & Security domain, Business Support Team: "Granting, reviewing and revoking access across Durion" (Business Support domain map). (A subdomain says where the responsibility lives; it does not act.) The access policy for privileged accounts is set in Security policy & risk, in the same domain (graph: "source of the access policy for privileged accounts"; context map: "access policies").
+
+The register is a record. It holds no emergency (break-glass) access: that is held in the Management Team's Workplace technology & support ([emergency access is not held in Identity & access management](../policies/emergency-access-not-held-in-identity-access-management.md)). The graph relates the register to that subdomain for "break-glass access for the accounts the register flags".
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Access administrator (`bss:role/access-administrator`).
+- Contributing: Security risk architect (`bss:role/security-risk-architect`), for "access policy for privileged accounts and risk rating of single-holder dependencies".
+
+## How it is done
+
+Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: the register is generated from access systems, and single-holder flags follow a simple rule.
+
+## Starts when
+
+- **Stage 4.** A person holds administrative access to a critical system, account or shared secret: after access is granted (stage 2) or changed (stage 3). In access provisioning, privileged access is granted only once a role approves it ([Access provisioning](access-provisioning.md)).
+- **Stage 6.** A person who is recorded as a holder has left, and their access has been removed (stage 5).
+- Open: which fact brings the register up to date. The graph says it "is generated from access systems" and, for a Product Team, from DevOps's "declaration of the production and vendor admin accounts its team holds"; no context-map row carries a declaration (Open question 2).
+
+## Ends when
+
+The register shows who holds each piece of administrative access it covers, and every critical system, account or shared secret held by a single person or a single team is flagged.
+
+## Exceptions
+
+Settled by a recorded decision or the graph:
+
+- The register grants and removes no access; it keeps a record (graph description). Granting is [Access provisioning](access-provisioning.md); removing is [Access revocation](access-revocation.md).
+- The register runs by rule and waits for no role's approval (graph mode and reason, candidate).
+- Emergency (break-glass) access for an account the register flags is not arranged here; the matter is pointed to Workplace technology & support (Decisions from review; graph relation).
+
+Not settled; each is an open question:
+
+- What counts as administrative access, a critical system or a shared secret.
+- What happens to a shared secret that a person who left still knows.
+- A critical system, account or shared secret left with no holder when a person leaves.
+- Who is told of a flag, and what follows it.
+
+## Rules it depends on
+
+- [Access follows access policy](../policies/access-follows-access-policy.md) (Business Support Team, draft). The access policy for privileged accounts is not written.
+- [Emergency access is not held in Identity & access management](../policies/emergency-access-not-held-in-identity-access-management.md) (Business Support Team, draft).
+- Business Support domain map, Decisions from review: "Who holds the company-wide view of key-person dependency?" "Nobody centrally. Each team manages its own." Not a catalog entry. How it fits a register that flags single-holder access across Durion is Open question 4.
+
+No rule in a catalog says that privileged access must be recorded, or that a single holder is not allowed; the graph description is the only source, and it is a candidate.
+
+## Used by
+
+- `bss:journey/person-access-lifecycle`, stage 4, "Recording of privileged access"; and stage 6, "Retirement of the identity and handover of shared secrets", beside [Identity lifecycle management](identity-lifecycle-management.md) and Member departure handover (Business Support Team and Management Team).
+- Also, per the graph and not covered by this entry: `bss:journey/agent-and-service-identity-lifecycle` (stage 4), `bss:journey/access-review-cycle` (stage 1), `bss:journey/security-risk-assessment-cycle` (stage 2), and any other journey the graph lists.
+
+## Specification
+
+[`../specifications/privileged-access-register.feature`](../specifications/privileged-access-register.feature)
+
+## Contract
+
+[`../contracts/privileged-access-register.md`](../contracts/privileged-access-register.md) (draft)
+
+## Open questions
+
+1. **What the register covers.** "Administrative access", "critical systems" and "shared secrets" are not defined; the glossary says of Privileged access that "what counts as privileged is not defined". The access policy for privileged accounts is not written.
+2. **How the register learns of access it cannot see.** The graph has a Product Team's DevOps declare "the production and vendor admin accounts its team holds"; the context maps carry only "access requests" between Identity & access management and Product Teams and the Technical Team. No row carries a declaration, and nothing is recorded for accounts held in the Management Team or in Business Support itself.
+3. **Where a flag goes.** The graph names Enterprise risk (Management Team) as "destination of single-holder dependencies, as a risk" and Workplace technology & support for break-glass access to flagged accounts. No context-map row carries a flag to either, so no cross-domain contract can be written.
+4. **The register and the decision on key-person dependency.** It was decided that nobody holds the company-wide view of key-person dependency and each team manages its own. A register that flags single-holder access across Durion and passes it to Enterprise risk is a company-wide view of one kind of that dependency. Whether the decision allows it, or the flags go only to the team that holds the access, is not decided.
+5. **Shared secrets on departure.** Stage 6 is named "handover of shared secrets". Whether a shared secret a leaver knew is changed, by whom and when, and which capability hands it over (the register only records holders) is not recorded.
+6. **Access left with no holder.** The flag rule covers a single person or team; nothing says what the register does when the last holder leaves.
+7. **Whether the register holds the secrets themselves.** The graph says it records who holds them. Where shared secrets are kept is not recorded.
+8. **Who may read the register.** It shows who can reach Durion's critical systems; no rule says who may see it.
+9. **Order at stage 6.** No source orders the register's update against the retirement of the identity or the team's handover.
+10. No outside evidence has been gathered on recording privileged access (US first, then Canada), and no security standard's requirement is cited; see the run notes, `evidence_needed`.

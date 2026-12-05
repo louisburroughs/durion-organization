@@ -1,0 +1,102 @@
+---
+id: bss:catalog/capability/legal-hold-handling
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [bss:capability/legal-hold-handling]
+sources:
+  - ontologies/business-support/domain-models/domain-map.md (Data Management & Security, Records management & retention; Decisions from review, who may request a legal hold, and how far legal holds and the retention schedule reach)
+  - ontologies/business-support/domain-models/context-map.md (Regulatory & compliance advisory to Records management & retention, Legal hold requests; Management Team, Records management & retention, Legal hold requests)
+  - ontologies/management/domain-models/domain-map.md (Decisions from review, the same two rows)
+  - ontologies/management/domain-models/context-map.md (Tax & statutory filings to Compliance; Business Support Team, Legal hold requests)
+  - ontologies/management/domain-models/journey-map.md (Recovering technology from a leaver, stage 4)
+  - ontologies/business-support/knowledge-graph/graph.yaml
+  - bss:catalog/policy/who-may-request-a-legal-hold
+  - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - bss:catalog/capability/retention-schedule-management
+---
+
+# Legal hold handling
+
+Receives legal hold requests, sets what each hold covers across everything Durion holds, tells whoever holds the records to suspend their disposal, and lifts the hold when the matter ends.
+
+This entry is written for one journey only: recovering technology from a leaver (`mgmt:journey/workplace-leaver-recovery`, stage 4, "Preservation of mailbox and chat under retention rules or legal hold"). There the records are the workplace mail and chat of a departing person, run in the Management Team's Workplace technology & support. The other kinds of record and the other journeys that use the capability are not covered here.
+
+## Where it sits
+
+Records management & retention subdomain, Data Management & Security domain, Business Support Team: "The retention schedule and legal holds reach everything Durion holds (customer data inside a product, workplace mail and chat, AI agent logs, team-kept records); whoever holds the record carries out the rule. Legal, Disputes & claims and Compliance may each request a hold" (Business Support domain map). (A subdomain says where the responsibility lives; it does not act.)
+
+The mailbox and chat are not held here. The graph names Workplace technology & support (Management Team) for "carrying out of a hold on the workplace mail and chat run there". Under the decision "How far do legal holds and the retention schedule reach?", Records management & retention sets what the hold covers and Workplace technology & support, which holds the records, suspends their disposal.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Records manager (`bss:role/records-manager`).
+- Contributing: the graph records none on the capability. The journey *Placing and lifting a legal hold* (`bss:journey/legal-hold`) names, at its stages, the Legal hold requester (`bss:role/legal-hold-requester`), the Disputes and claims coordinator and the Compliance officer (Management Team) for the request and the lifting, and the Data steward and the Regulatory advisor for setting what the hold covers.
+- This journey's stage 4 names the Records manager and the Workplace technology administrator (`mgmt:role/workplace-technology-administrator`, Management Team), who is accountable for Company software administration at the same stage.
+
+## How it is done
+
+Candidate. Mode: AI-led and human-approved, with deterministic as a secondary mode. Provider: in-house. Reason given in the graph: AI can map a hold's scope and notify holders, but a role approves scope and release; suspending disposal is then rule-driven.
+
+## Starts when
+
+In general: Legal, Disputes & claims or Compliance requests a hold ([Who may request a legal hold](../policies/who-may-request-a-legal-hold.md)).
+
+Open for this journey. The journey's trigger is the offboarding of a person, which is not a hold request. Nothing says whether stage 4 only finds out whether a hold already placed covers the leaver's mailbox and chat, or whether a departure can itself lead to a hold being asked for (Open question 1).
+
+## Ends when
+
+A hold ends when the matter has ended and the Records manager has approved its release; the holders are told and the records return to the retention schedule. For this journey: Workplace technology & support knows whether a hold covers the leaver's mailbox and chat, and where one does, disposal of them is suspended there until the hold is lifted.
+
+## Exceptions
+
+Settled by a recorded decision, a context map or a catalog rule:
+
+- A hold is requested only by Business Support's Legal domain, Disputes & claims or Compliance; Tax & statutory filings goes through Compliance ([policy](../policies/who-may-request-a-legal-hold.md)).
+- No hold is placed, and none is lifted, until the Records manager has approved what it covers or its release (graph mode reason, candidate).
+- A hold is carried out by whoever holds the records. This capability preserves, keeps and disposes of no mailbox and no chat ([policy](../policies/retention-schedule-and-legal-holds-reach-everything.md)).
+- A hold reaches everything Durion holds, so workplace mail and chat are within reach of any hold (same policy).
+- A hold is a requested suspension of disposal (glossary, "Legal hold"). Where no hold covers the records, the retention schedule alone applies ([Retention schedule management](retention-schedule-management.md)). The schedule lifts no hold.
+- A hold is lifted "when the matter ends" (graph description). Nothing in the sources lets a person's departure, or the closing of an account, lift one.
+
+Not settled; each is an open question:
+
+- What stage 4 uses the capability for (above).
+- How a holder confirms that it has suspended disposal (gap recorded in `bss:journey/legal-hold`, stage 4).
+- Who may ask for a hold to be lifted, beyond the Legal domain.
+- How a hold already placed is extended to new holders or kinds of record (gap recorded in `bss:journey/legal-hold`, stage 5).
+- What the law requires to be preserved and from when: no source is in the RAG.
+
+## Rules it depends on
+
+- [Who may request a legal hold](../policies/who-may-request-a-legal-hold.md) (Business Support Team, draft; written with this entry from the domain maps' Decisions from review).
+- [The retention schedule and legal holds reach everything Durion holds](../policies/retention-schedule-and-legal-holds-reach-everything.md) (Business Support Team, draft).
+- [Privacy requirements are published once, for every team](../policies/privacy-requirements-published-once-for-every-team.md) (Business Support Team, draft): what a hold covers can name the people whose records are held, which is personal data.
+
+## Used by
+
+- `mgmt:journey/workplace-leaver-recovery`, stage 4, "Preservation of mailbox and chat under retention rules or legal hold", beside Company software administration (`mgmt:capability/company-software-administration`, Management Team) and Retention schedule management (`bss:capability/retention-schedule-management`).
+- Also, per the graphs and not covered by this entry: `bss:journey/legal-hold` (the capability's own lifecycle), and the other journeys in the four teams' graphs that use it.
+
+## Specification
+
+[`../specifications/legal-hold-handling.feature`](../specifications/legal-hold-handling.feature)
+
+## Contract
+
+[`../contracts/legal-hold-handling.md`](../contracts/legal-hold-handling.md) (draft)
+
+## Open questions
+
+1. **What stage 4 uses this capability for.** Finding out whether a hold already placed covers the leaver's mailbox and chat (a look-up), or also placing a new hold because of the departure (which needs a request from Legal, Disputes & claims or Compliance, and the Records manager's approval). The first never makes the stage wait on an approval; the second does. Not recorded.
+2. **No context-map row carries anything between Records management & retention and Workplace technology & support.** Neither the notice to suspend disposal, nor the question whether a hold covers a leaver's records, nor a confirmation back. The only rows on legal holds carry requests in. So no cross-domain contract can be written for this journey. Needs agreement from `mgmt-shared-operations`.
+3. **How a holder confirms it has suspended disposal** is not described (`bss:journey/legal-hold`, stage 4 gap), so Records management & retention cannot state that a hold is in effect, only that the holder was told.
+4. **How the closing of the leaver's accounts and the release of licences (stages 2 and 6) are kept from destroying a mailbox or chat a hold covers.** The journey orders preservation (stage 4) after revocation of access (stage 2); nothing says the check comes before anything is removed. Needs agreement from `mgmt-shared-operations`.
+5. **Who may ask for a hold to be lifted**, and whether only its requester may (policy, open question 1).
+6. **What a hold request and a hold's scope contain.** A scope can name the people whose records are covered. That is personal data held in Records management & retention; what is recorded, who may read it, and whether the person is told are not recorded. Privacy & data protection has published no requirement for it.
+7. **What the law requires.** When a duty to preserve records arises, what it covers and what follows a failure are not in the RAG, for the US (federal or any state) or for Canada. No legal rule is stated here.
+8. **Whether more than the Records manager's approval is needed** to place or lift a hold (for example the requester's confirmation of the scope) is not recorded.
+9. **What the leaver's mailbox and chat are kept under when no hold applies**: no retention period is written (Retention schedule management, open question 2).
+10. **Upkeep while a matter runs**: adding new holders or kinds of record has no described step (`bss:journey/legal-hold`, stage 5 gap).

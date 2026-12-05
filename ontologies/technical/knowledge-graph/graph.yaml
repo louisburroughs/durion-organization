@@ -181,6 +181,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "Relationships with universities and researchers rest on trust between people; AI only helps prepare material and follow-ups."
+    sources: ["tech:catalog/capability/research-partnership-coordination", "tech:catalog/contract/research-partnership-coordination"]
   - id: tech:capability/research-agenda-setting
     type: Capability
     label: "Research agenda setting"
@@ -1453,6 +1454,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Relationships with universities and incoming graduates need a person; intake records and scheduling can follow fixed rules."
+    sources: ["tech:catalog/capability/graduate-intake", "tech:catalog/contract/graduate-intake"]
   - id: tech:capability/technical-skills-framework
     type: Capability
     label: "Technical skills framework"
@@ -1541,6 +1543,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "A judgement about a person's readiness needs accountable people; AI can assemble the evidence against the published criteria."
+    sources: ["tech:catalog/capability/readiness-review", "tech:catalog/contract/readiness-review"]
   - id: tech:capability/transfer-candidate-availability
     type: Capability
     label: "Transfer candidate availability"
@@ -1564,6 +1567,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Outcome figures and long-unselected members can be compiled automatically; a role approves the report because it concerns individuals."
+    sources: ["tech:catalog/capability/advancement-and-transfer-reporting", "tech:catalog/contract/advancement-and-transfer-reporting"]
   - id: tech:capability/member-transfer-handover
     type: Capability
     label: "Member transfer handover"
@@ -1598,6 +1602,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Members judge that consensus has failed and own the case; AI can assemble the steps already taken and draft the referral."
+    sources: ["tech:catalog/capability/escalation-to-management", "tech:catalog/contract/escalation-to-management"]
   - id: tech:capability/team-decision-record-keeping
     type: Capability
     label: "Team decision record keeping"
@@ -1712,6 +1717,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Storing, versioning, access control, retention and legal hold on confidential records are rule-driven and need no case-by-case judgement."
+    sources: ["tech:catalog/capability/tmlu-record-keeping", "tech:catalog/contract/tmlu-record-keeping"]
   - id: tech:capability/tmlu-review
     type: Capability
     label: "TMLU review"
@@ -1722,6 +1728,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Reviewing a member against their commitments is a confidential conversation between people; AI can only gather evidence of what was agreed."
+    sources: ["tech:catalog/capability/tmlu-review", "tech:catalog/contract/tmlu-review"]
   - id: tech:capability/responsibility-cover-planning
     type: Capability
     label: "Responsibility cover planning"
@@ -1746,6 +1753,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Choosing and ordering experiments and tooling work is the team's judgement; AI can draft plans and check fixed dates."
+    sources: ["tech:catalog/capability/team-work-planning", "tech:catalog/contract/team-work-planning"]
   - id: tech:capability/commitment-matching
     type: Capability
     label: "Commitment matching"
@@ -1756,6 +1764,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "Comparing planned work with recorded commitments is analysis AI can do; members confirm each match since commitments are theirs."
+    sources: ["tech:catalog/capability/commitment-matching", "tech:catalog/contract/commitment-matching"]
   - id: tech:capability/progress-tracking
     type: Capability
     label: "Progress tracking"
@@ -1846,6 +1855,7 @@ nodes:
       mode_reason: "How members share profit among themselves is a matter of fairness and trust they must settle; only the arithmetic is rule-based."
 
   # Candidate roles of the Technical Team
+    sources: ["tech:catalog/capability/profit-share-allocation", "tech:catalog/contract/profit-share-allocation"]
   - id: tech:role/agent-methods-engineer
     type: Actor
     label: "Agent methods engineer"
@@ -5615,6 +5625,501 @@ nodes:
   - id: tech:term/negotiated-commitments
     type: Concept
     label: "Negotiated commitments"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:specification/commitment-matching
+    type: Document
+    label: "Commitment matching (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/commitment-matching"]
+  - id: tech:specification/escalation-to-management
+    type: Document
+    label: "Escalation to Management (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/escalation-to-management"]
+  - id: tech:specification/graduate-intake
+    type: Document
+    label: "Graduate intake (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/graduate-intake"]
+  - id: tech:contract/commitment-matching
+    type: Document
+    label: "Commitment matching: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/commitment-matching"]
+  - id: tech:specification/team-work-planning
+    type: Document
+    label: "Team work planning (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/team-work-planning"]
+  - id: tech:contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated
+    type: Document
+    label: "Consensus decisions & escalation to Governance, hiring decisions escalated: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated"]
+  - id: tech:contract/escalation-to-management
+    type: Document
+    label: "Escalation to Management: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/escalation-to-management"]
+  - id: tech:contract/graduate-intake
+    type: Document
+    label: "Graduate intake: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/graduate-intake"]
+  - id: tech:contract/team-work-planning
+    type: Document
+    label: "Team work planning: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/team-work-planning"]
+  - id: tech:specification/advancement-and-transfer-reporting
+    type: Document
+    label: "Advancement and transfer reporting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/advancement-and-transfer-reporting"]
+  - id: tech:specification/tmlu-record-keeping
+    type: Document
+    label: "TMLU record keeping (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/tmlu-record-keeping"]
+  - id: tech:contract/advancement-and-transfer-reporting
+    type: Document
+    label: "Advancement and transfer reporting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/advancement-and-transfer-reporting"]
+  - id: tech:contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes
+    type: Document
+    label: "Advancement & transfer pathways to Talent retention, advancement and transfer outcomes: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes"]
+  - id: tech:contract/tmlu-record-keeping
+    type: Document
+    label: "TMLU record keeping: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/tmlu-record-keeping"]
+  - id: tech:specification/readiness-review
+    type: Document
+    label: "Readiness review (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/readiness-review"]
+  - id: tech:contract/readiness-review
+    type: Document
+    label: "Readiness review: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/readiness-review"]
+  - id: tech:term/graduate-hire
+    type: Concept
+    label: "Graduate hire"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/graduate-intake
+    type: Concept
+    label: "Graduate intake"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/scheduled-initial-assessment
+    type: Concept
+    label: "Scheduled initial assessment"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/outcome-report
+    type: Concept
+    label: "Outcome report"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/compiled-report
+    type: Concept
+    label: "Compiled report"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/long-unselected-ready-member
+    type: Concept
+    label: "Long-unselected ready member"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/advancement-of-a-member
+    type: Concept
+    label: "Advancement (of a member)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/escalation-to-the-management-team
+    type: Concept
+    label: "Escalation (to the Management Team)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/unresolved-issue
+    type: Concept
+    label: "Unresolved issue"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/referral-of-an-unresolved-issue
+    type: Concept
+    label: "Referral (of an unresolved issue)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/steps-already-taken
+    type: Concept
+    label: "Steps already taken"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/readiness-review
+    type: Concept
+    label: "Readiness review"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/readiness-finding
+    type: Concept
+    label: "Readiness finding"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/evidence-of-growth-through-mentoring
+    type: Concept
+    label: "Evidence of growth (through mentoring)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/published-criteria-advancement-and-transfer
+    type: Concept
+    label: "Published criteria (advancement and transfer)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/tmlu-record
+    type: Concept
+    label: "TMLU record"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/current-tmlu
+    type: Concept
+    label: "Current TMLU"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/agreed-tmlu
+    type: Concept
+    label: "Agreed TMLU"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/closed-tmlu-record
+    type: Concept
+    label: "Closed TMLU record"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/fact-about-a-tmlu-record
+    type: Concept
+    label: "Fact about a TMLU record"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/planned-work
+    type: Concept
+    label: "Planned work"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/commitment-match
+    type: Concept
+    label: "Commitment match"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/proposed-match
+    type: Concept
+    label: "Proposed match"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/unmatched-work
+    type: Concept
+    label: "Unmatched work"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/recorded-commitments
+    type: Concept
+    label: "Recorded commitments"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/work-plan-technical-team
+    type: Concept
+    label: "Work plan (Technical Team)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/drafted-work-plan
+    type: Concept
+    label: "Drafted work plan"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/workload-view
+    type: Concept
+    label: "Workload view"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/mandatory-cross-team-change
+    type: Concept
+    label: "Mandatory cross-team change"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/fixed-date-of-a-mandatory-change
+    type: Concept
+    label: "Fixed date (of a mandatory change)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/replanning
+    type: Concept
+    label: "Replanning"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:specification/research-partnership-coordination
+    type: Document
+    label: "Research partnership coordination (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/research-partnership-coordination"]
+  - id: tech:specification/tmlu-review
+    type: Document
+    label: "TMLU review (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/tmlu-review"]
+  - id: tech:contract/research-partnership-coordination
+    type: Document
+    label: "Research partnership coordination: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/research-partnership-coordination"]
+  - id: tech:contract/tmlu-review
+    type: Document
+    label: "TMLU review: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/tmlu-review"]
+  - id: tech:term/tmlu-review
+    type: Concept
+    label: "TMLU review"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/result-of-a-review
+    type: Concept
+    label: "Result of a review"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/review-conversation
+    type: Concept
+    label: "Review conversation"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/fact-about-a-review
+    type: Concept
+    label: "Fact about a review"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/evidence-of-delivered-work
+    type: Concept
+    label: "Evidence of delivered work"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/recognised-advancement
+    type: Concept
+    label: "Recognised advancement"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/research-partner
+    type: Concept
+    label: "Research partner"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/research-partnership
+    type: Concept
+    label: "Research partnership"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/shared-research-question
+    type: Concept
+    label: "Shared research question"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/joint-experiment
+    type: Concept
+    label: "Joint experiment"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/shared-results
+    type: Concept
+    label: "Shared results"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/research-agreement
+    type: Concept
+    label: "Research agreement"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/partner-exchange
+    type: Concept
+    label: "Partner exchange"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:specification/profit-share-allocation
+    type: Document
+    label: "Profit-share allocation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/profit-share-allocation"]
+  - id: tech:contract/profit-share-allocation
+    type: Document
+    label: "Profit-share allocation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/profit-share-allocation"]
+  - id: tech:term/profit-share-technical-team
+    type: Concept
+    label: "Profit share (Technical Team)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/allocation-proposal
+    type: Concept
+    label: "Allocation proposal"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/agreed-allocation-of-the-profit-share
+    type: Concept
+    label: "Agreed allocation (of the profit share)"
     props:
       status: draft
       glossary: tech:catalog/glossary
@@ -15600,3 +16105,279 @@ edges:
     props:
       basis: "ontologies/technical/knowledge-graph/graph.yaml (relates_to edge and uses edges)"
       note: "Same stage (7), and same stage 2 of first-tmlu-agreement; the graph relates TMLU negotiation to TMLU facilitation, 'facilitation of TMLU conversations on request'. Only where the team asks."
+  - from: tech:capability/commitment-matching
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: tech:capability/commitment-matching
+    to: tech:specification/commitment-matching
+    type: documented_by
+  - from: tech:capability/escalation-to-management
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: tech:capability/escalation-to-management
+    to: tech:specification/escalation-to-management
+    type: documented_by
+  - from: tech:capability/graduate-intake
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: tech:capability/graduate-intake
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: tech:capability/graduate-intake
+    to: tech:specification/graduate-intake
+    type: documented_by
+  - from: tech:capability/commitment-matching
+    to: tech:contract/commitment-matching
+    type: documented_by
+  - from: tech:capability/team-work-planning
+    to: tech:specification/team-work-planning
+    type: documented_by
+  - from: tech:subdomain/consensus-decisions-escalation
+    to: tech:contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated
+    type: documented_by
+  - from: tech:capability/escalation-to-management
+    to: tech:contract/escalation-to-management
+    type: documented_by
+  - from: tech:capability/graduate-intake
+    to: tech:contract/graduate-intake
+    type: documented_by
+  - from: tech:capability/team-work-planning
+    to: tech:contract/team-work-planning
+    type: documented_by
+  - from: tech:capability/advancement-and-transfer-reporting
+    to: tech:policy/transfer-needs-selection-by-the-receiving-team
+    type: governed_by
+  - from: tech:capability/advancement-and-transfer-reporting
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: tech:capability/advancement-and-transfer-reporting
+    to: tech:specification/advancement-and-transfer-reporting
+    type: documented_by
+  - from: tech:capability/tmlu-record-keeping
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: tech:capability/tmlu-record-keeping
+    to: bss:policy/tmlu-facilitation-holds-no-tmlu-record
+    type: governed_by
+  - from: tech:capability/tmlu-record-keeping
+    to: tech:specification/tmlu-record-keeping
+    type: documented_by
+  - from: tech:capability/advancement-and-transfer-reporting
+    to: tech:contract/advancement-and-transfer-reporting
+    type: documented_by
+  - from: tech:subdomain/advancement-transfer-pathways
+    to: tech:contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes
+    type: documented_by
+  - from: tech:capability/tmlu-record-keeping
+    to: tech:contract/tmlu-record-keeping
+    type: documented_by
+  - from: tech:capability/readiness-review
+    to: tech:policy/transfer-needs-selection-by-the-receiving-team
+    type: governed_by
+  - from: tech:capability/readiness-review
+    to: tech:specification/readiness-review
+    type: documented_by
+  - from: tech:capability/readiness-review
+    to: tech:contract/readiness-review
+    type: documented_by
+  - from: tech:capability/graduate-intake
+    to: mgmt:capability/technical-team-placement
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/graduate-intake.md (precondition 2); mgmt:catalog/contract/technical-team-placement"
+      note: "Intake's precondition 2 (the person is placed in the Technical Team as a new hire) holds only because the placement's guarantees 1 and 4 place the new hire and pass the person to the Technical Team. The Management journey puts both in stage 1; tech:journey/graduate-intake puts placement in stage 2 and intake in stage 3."
+  - from: tech:capability/graduate-intake
+    to: tech:capability/new-hire-onboarding
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; ontologies/technical/knowledge-catalog/contracts/graduate-intake.md"
+      note: "Order only: stage 1 before stage 4 of mgmt:journey/technical-team-placement; the graph description receives graduate hires 'into onboarding'. Onboarding also starts for placed people who are not graduates."
+  - from: tech:capability/graduate-intake
+    to: tech:capability/capability-assessment
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/graduate-intake.md (guarantee 2); tech:journey/graduate-intake outcome"
+      note: "Order only: intake schedules the initial assessment that stage 4 makes; the assessment's precondition is an onboarded person, not a schedule."
+  - from: tech:capability/advancement-and-transfer-reporting
+    to: tech:capability/escalation-to-management
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md; ontologies/technical/knowledge-catalog/contracts/advancement-and-transfer-reporting.md"
+      note: "Both are used in stage 5 of tech:journey/mentor-capacity, 'Report of a persistent shortfall to the Management Team'; no source shows either producing a precondition of the other, and which carries a persistent shortfall is open."
+  - from: tech:capability/mentor-capacity-monitoring
+    to: tech:capability/advancement-and-transfer-reporting
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md"
+      note: "Order only: stage 1 before stage 5 of tech:journey/mentor-capacity. Not requires: whether a shortfall is an input to reporting is open."
+  - from: tech:capability/consensus-decision-making
+    to: tech:capability/escalation-to-management
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/escalation-to-management.md precondition 1; Technical domain map, Consensus decisions & escalation"
+      note: "An issue is escalated after the team has sought consensus and not reached it (journey stage 3 before stage 5). Not requires: in this journey stage 5 reports a persistent shortfall and whether a failed consensus is needed there is open."
+  - from: tech:contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes
+    to: mgmt:term/advancement-or-transfer-outcome
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes
+    to: tech:term/ready-member
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes
+    to: tech:term/member-available-for-selection
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes
+    to: tech:term/long-unselected-ready-member
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes
+    to: mgmt:term/published-role
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated
+    to: mgmt:term/hiring-decision
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated
+    to: tech:term/escalation-to-the-management-team
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated
+    to: bss:term/consensus-facilitation
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated
+    to: mgmt:term/direction-outcome-of-an-escalation
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:capability/transfer-candidate-availability
+    to: tech:capability/readiness-review
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/transfer-candidate-availability.md (precondition 1); ontologies/technical/knowledge-catalog/contracts/readiness-review.md"
+      note: "Availability's precondition 1 ('A readiness review has found the member ready to transfer') holds only because of the review's guarantees 1 and 3; stage 1 before stage 2 of tech:journey/transfer-to-product-team. An earlier review recorded this edge as missing."
+  - from: tech:capability/member-transfer-handover
+    to: tech:capability/advancement-and-transfer-reporting
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/member-transfer-handover.md (Outputs); ontologies/technical/domain-models/journey-map.md"
+      note: "Stage 4 before stage 7; the hand-over's output 'That the hand-over has been made' comes to reporting. Left as precedes: an advancement is reported with no hand-over."
+  - from: tech:capability/transfer-candidate-availability
+    to: tech:capability/advancement-and-transfer-reporting
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/transfer-candidate-availability.md (Outputs)"
+      note: "Stage 2 before stage 7; availability's output 'Ready members still available' comes to reporting for the long-unselected members."
+  - from: tech:capability/membership-change-handling
+    to: tech:capability/tmlu-record-keeping
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/tmlu-record-keeping.md precondition 2; tech:journey/membership-adjustment-after-transfer stages 2 and 4"
+      note: "The record of a member who transfers is dealt with once the member leaves the team's membership; not requires, because the precondition holds for closing a record only and the capability is used in tech:journey/first-tmlu-agreement without it."
+  - from: tech:capability/responsibility-allocation
+    to: tech:capability/commitment-matching
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/commitment-matching.md (Related capabilities); tech:journey/first-tmlu-agreement stages 1 and 5"
+      note: "Both in stage 4 of the placement journey; first-tmlu-agreement puts the allocation (stage 1) before the matching (stage 5). Order only; no output of the allocation is a settled precondition of the matching."
+  - from: tech:capability/responsibility-allocation
+    to: tech:capability/team-work-planning
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/team-work-planning.md (Related capabilities); tech:catalog/contract/responsibility-allocation guarantee 2"
+      note: "Stage 3 (reallocation of the member's responsibilities) comes before stage 5; the allocation's guarantee 2 makes the allocated commitments available to the Work coordinator for planning. Order only."
+  - from: tech:capability/team-work-planning
+    to: tech:capability/staffing-needs-planning
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/team-work-planning.md (Related capabilities); graph edge tech:role/work-coordinator relates_to tech:capability/staffing-needs-planning"
+      note: "Both in stage 5; the Work coordinator contributes the workload view from the planned work to Staffing needs planning. No fixed order: tech:journey/staffing-plan-review puts Staffing needs planning first."
+  - from: tech:capability/research-partnership-coordination
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/research-partnership-coordination
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: tech:capability/research-partnership-coordination
+    to: tech:specification/research-partnership-coordination
+    type: documented_by
+  - from: tech:capability/tmlu-review
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: tech:capability/tmlu-review
+    to: bss:policy/tmlu-facilitation-holds-no-tmlu-record
+    type: governed_by
+  - from: tech:capability/tmlu-review
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: tech:capability/tmlu-review
+    to: tech:specification/tmlu-review
+    type: documented_by
+  - from: tech:capability/research-partnership-coordination
+    to: tech:contract/research-partnership-coordination
+    type: documented_by
+  - from: tech:capability/tmlu-review
+    to: tech:contract/tmlu-review
+    type: documented_by
+  - from: tech:capability/responsibility-cover-planning
+    to: mgmt:capability/break-glass-access-custody
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Handling a member's resignation, stages 3 and 4); tech:catalog/contract/responsibility-cover-planning"
+      note: "Order of the journey only: cover is planned at stage 3 and the access hand-over is at stage 4; the cover-planning contract leaves what is passed about single-holder critical accounts open."
+  - from: tech:capability/responsibility-allocation
+    to: tech:capability/tmlu-review
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (member-advancement stage 5; tmlu-review-cycle); tech:catalog/contract/tmlu-review"
+      note: "Both in stage 5 'Update of responsibilities and TMLU'; the review is against the responsibilities the member now holds, and the graph says the TMLU is revised 'when responsibilities change'. Not requires: a scheduled review needs no new allocation."
+  - from: tech:capability/tmlu-review
+    to: tech:capability/development-planning
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (member-advancement stages 5 and 6)"
+      note: "Stage 5 before stage 6; order only, how the new development plan and the revised TMLU relate is not recorded."
+  - from: tech:capability/profit-share-allocation
+    to: mgmt:policy/profit-sharing-follows-team-membership
+    type: governed_by
+  - from: tech:capability/profit-share-allocation
+    to: mgmt:policy/profit-participation-rules-set-by-management-applied-by-business-support
+    type: governed_by
+  - from: tech:capability/profit-share-allocation
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: tech:capability/profit-share-allocation
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: tech:capability/profit-share-allocation
+    to: tech:specification/profit-share-allocation
+    type: documented_by
+  - from: tech:capability/profit-share-allocation
+    to: tech:contract/profit-share-allocation
+    type: documented_by
+  - from: tech:subdomain/consensus-decisions-escalation
+    to: mgmt:contract/governance-to-tech-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule
+    type: documented_by
+  - from: tech:capability/profit-share-allocation
+    to: bss:capability/profit-participation-calculation
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/profit-share-allocation.md; graph relates_to edge to bss:subdomain/product-economics-profit-participation; trigger of tech:journey/profit-share-allocation-cycle"
+      note: "The share the team allocates is the one calculated for it (contract precondition 1)."
+  - from: tech:capability/profit-share-allocation
+    to: mgmt:capability/bonus-payout
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; mgmt:catalog/contract/bonus-payout"
+      note: "Stage 2 before stages 3 and 4 of mgmt:journey/profit-share-bonus-payout; the bonus payout contract covers a Product Team's allocations only, so it is order and not yet a precondition."

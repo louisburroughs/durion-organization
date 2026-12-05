@@ -1,0 +1,188 @@
+# Tool design for the capability "Graduate intake". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/graduate-intake, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here hires, selects, places or assesses anybody.
+
+id: "tech:tools/operations/graduate-intake"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/graduate-intake"
+contract: "tech:catalog/contract/graduate-intake"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a talent development workspace Durion builds."
+
+operations:
+  - id: "tech:operation/graduate-intake/record-graduate-received"
+    purpose: "Record that a graduate hire placed in the Technical Team has been received for onboarding."
+    kind: command
+    when_to_use: >-
+      Use it when the Management Team has placed a graduate hire in the Technical Team as an employee.
+      The placement is an input fact, not a request to approve.
+    when_not_to_use: >-
+      Do not use it for a person who is not yet employed or not handed to the team, or to identify whom
+      to place. It hires nobody and places nobody, and takes in nothing about a person from a university.
+    inputs:
+      - fact: "The placed graduate hire"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        required: always
+        note: "Open: which further facts cross (contract Inputs)."
+      - fact: "That the new hire is a graduate hire"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "Open: what makes a hire a graduate hire, and where the fact comes from (contract open question 3)."
+      - fact: "The Technical Team's own selection of the graduate"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "Open: no rule says whether it is needed (contract open question 2)."
+    outputs:
+      - fact: "The graduate hire, received for intake"
+        to: "tech:subdomain/onboarding-capability-assessment"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [3, 4]
+    errors:
+      - "tech.not-ready.person-not-handed-over"
+      - "tech.undecided.placement-or-own-selection"
+      - "tech.undecided.graduate-hire-not-defined"
+      - "tech.undecided.graduate-source-exchange-not-defined"
+      - "tech.declined.outside-graduate-intake"
+    permission: "tech:permission/graduate-intake/record-graduate-received"
+    callers:
+      roles:
+        - "tech:role/onboarding-guide"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Placement or own selection, what a graduate hire is, and where the capability belongs in the placement journey are open (contract open questions 1 to 3)."
+
+  - id: "tech:operation/graduate-intake/record-intake-arrangements"
+    purpose: "Record which Onboarding guide is assigned to a received graduate hire and that an initial assessment is scheduled."
+    kind: command
+    when_to_use: >-
+      Use it once a graduate hire has been received, to assign the guide and to schedule the initial
+      assessment with a person holding the Capability assessor role.
+    when_not_to_use: >-
+      It assesses nobody: a scheduled assessment is not an assessment. Do not use it to draft a
+      development plan or to match a mentor; those are other capabilities.
+    inputs:
+      - fact: "The graduate hire, received for intake"
+        from: "tech:subdomain/onboarding-capability-assessment"
+        personal_data: true
+        required: always
+      - fact: "That a Capability assessor can take the initial assessment"
+        from: "tech:role/capability-assessor"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The scheduled initial assessment"
+        to: "tech:role/capability-assessor"
+        personal_data: true
+      - fact: "The graduate hire, received into onboarding"
+        to: "tech:role/onboarding-guide"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2]
+    errors:
+      - "tech.not-ready.person-not-handed-over"
+      - "tech.withdrawn.person-left-during-onboarding"
+      - "tech.declined.outside-graduate-intake"
+    permission: "tech:permission/graduate-intake/record-intake-arrangements"
+    callers:
+      roles:
+        - "tech:role/onboarding-guide"
+        - "tech:role/capability-assessor"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What an intake record holds, and which steps follow fixed rules under the secondary mode, is not recorded (entry, open question 6)."
+
+  - id: "tech:operation/graduate-intake/hand-over-to-onboarding"
+    purpose: "Pass a received graduate hire, with the assigned guide and the scheduled initial assessment, on to onboarding."
+    kind: command
+    when_to_use: >-
+      Use it when a guide is assigned and an initial assessment is scheduled, so that intake ends and
+      the welcome can start.
+    when_not_to_use: >-
+      Do not use it in place of the welcome, which sits in New-hire onboarding, or before the
+      arrangements are recorded. It tells nothing to a university or research partner.
+    inputs:
+      - fact: "The graduate hire, received into onboarding"
+        from: "tech:subdomain/onboarding-capability-assessment"
+        personal_data: true
+        required: always
+      - fact: "The scheduled initial assessment"
+        from: "tech:subdomain/onboarding-capability-assessment"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The graduate hire, received into onboarding"
+        to: "tech:subdomain/onboarding-capability-assessment"
+        personal_data: true
+      - fact: "Feedback to the university or research partner"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 4]
+    errors:
+      - "tech.not-ready.guide-or-initial-assessment-not-arranged"
+      - "tech.withdrawn.person-left-during-onboarding"
+      - "tech.undecided.graduate-source-exchange-not-defined"
+    permission: "tech:permission/graduate-intake/hand-over-to-onboarding"
+    callers:
+      roles:
+        - "tech:role/onboarding-guide"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Where intake ends and New-hire onboarding starts is open (contract open question 5); feedback to a graduate source is undecided and nothing is sent (contract open question 4)."
+
+  - id: "tech:operation/graduate-intake/list-graduates-in-intake"
+    purpose: "List the graduate hires received and not yet passed on to onboarding, with what is still to be arranged for each."
+    kind: query
+    when_to_use: >-
+      Use it to see which received graduate hires still lack an assigned guide or a scheduled initial
+      assessment.
+    when_not_to_use: >-
+      It changes nothing. It shows no employment record and no assessment, and is not a list of
+      candidates or of people to place.
+    inputs:
+      - fact: "The graduate hire, received for intake"
+        from: "tech:subdomain/onboarding-capability-assessment"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The graduate hire, received into onboarding"
+        to: "tech:role/onboarding-guide"
+        personal_data: true
+    preconditions: []
+    guarantees: [3]
+    errors: []
+    permission: "tech:permission/graduate-intake/list-graduates-in-intake"
+    callers:
+      roles:
+        - "tech:role/onboarding-guide"
+        - "tech:role/capability-assessor"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is defined: the hand-over of a placed person crosses on the Management Team's cross-domain contract (mgmt:catalog/contract/talent-acquisition-to-onboarding-capability-assessment-placed-people), whose owner emits; it is named here as an input fact only."
+  - "No operation takes anything from, or tells anything to, a university or research partner: what the external-party row 'graduate hires' carries is open (contract open question 4)."
+  - "No operation covers stage 1 of mgmt:journey/technical-team-placement (identification of the person to place): what the capability does there is not recorded (contract open question 1)."
+  - "The passes to New-hire onboarding and Capability assessment stay inside one subdomain; no cross-domain contract is needed."
+  - "No review of the personal-data flags by Data Management & Security has been done."

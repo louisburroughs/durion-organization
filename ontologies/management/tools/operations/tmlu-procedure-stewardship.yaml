@@ -1,0 +1,227 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/tmlu-procedure-stewardship"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/tmlu-procedure-stewardship"
+contract: "mgmt:catalog/contract/tmlu-procedure-stewardship"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+
+operations:
+  - id: "mgmt:operation/tmlu-procedure-stewardship/read-procedures"
+    purpose: "Read the TMLU procedures in force."
+    kind: query
+    when_to_use: >-
+      Use it when a team records, negotiates or reviews a TMLU, or when TMLU facilitation
+      explains the procedures, and the procedures in force are needed.
+    when_not_to_use: >-
+      Do not use it to read a member's TMLU: that stays in the team's own TMLU records.
+      A drafted change is never returned as the procedures.
+    inputs: []
+    outputs:
+      - fact: "The TMLU procedures in force"
+        to: "bss:subdomain/tmlu-facilitation"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.not-found.tmlu-procedures-not-in-force"
+    permission: "mgmt:permission/tmlu-procedure-stewardship/read-procedures"
+    callers:
+      roles:
+        - "bss:role/tmlu-facilitator"
+        - "tech:role/tmlu-steward"
+        - "pt:role/tmlu-steward"
+        - "mgmt:role/management-responsibilities-steward"
+        - "mgmt:role/governance-rules-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "The content of the procedures is not recorded, and only TMLU facilitation has a context-map row for them; the teams' TMLU stewards are listed as callers from the journeys (contract open question 2)."
+
+  - id: "mgmt:operation/tmlu-procedure-stewardship/propose-procedure-change"
+    purpose: "Draft a change to the TMLU procedures for a role holder to approve."
+    kind: command
+    when_to_use: >-
+      Use it when the TMLU procedures are to be set or changed. The draft is not in force.
+    when_not_to_use: >-
+      Do not use it to change, review or comment on any member's TMLU. It reads no TMLU record.
+    inputs:
+      - fact: "A proposed change to the TMLU procedures"
+        from: "mgmt:role/governance-rules-steward"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The drafted change, awaiting approval"
+        to: "mgmt:role/governance-rules-steward"
+        personal_data: false
+    preconditions: []
+    guarantees: [2, 6]
+    errors:
+      - "mgmt.undecided.tmlu-procedure-change-authority"
+    permission: "mgmt:permission/tmlu-procedure-stewardship/propose-procedure-change"
+    callers:
+      roles:
+        - "mgmt:role/governance-rules-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/governance-rules-steward"
+      moment: before_effect
+      what_is_approved: "That the draft goes forward for approval; never that it is in force."
+    open: true
+    open_note: "The content of the procedures and who decides a change are not recorded (contract open question 4)."
+
+  - id: "mgmt:operation/tmlu-procedure-stewardship/approve-procedure-change"
+    purpose: "Approve a drafted change so that it becomes part of the TMLU procedures in force and is made known."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role stands behind the drafted change.
+    when_not_to_use: >-
+      Never called by an AI agent. It changes no member's TMLU and agrees none.
+    inputs:
+      - fact: "The drafted change, awaiting approval"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+      - fact: "The approval of the change"
+        from: "mgmt:role/governance-rules-steward"
+        personal_data: false
+        required: always
+        note: "Open: who decides a change (contract Inputs)."
+    outputs:
+      - fact: "The TMLU procedures in force"
+        to: "bss:subdomain/tmlu-facilitation"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.not-ready.tmlu-procedure-change-not-approved"
+      - "mgmt.undecided.tmlu-procedure-change-authority"
+      - "mgmt.undecided.tmlu-procedures-changed-mid-negotiation"
+    permission: "mgmt:permission/tmlu-procedure-stewardship/approve-procedure-change"
+    callers:
+      roles:
+        - "mgmt:role/governance-rules-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/governance-rules-steward"
+      moment: before_effect
+      what_is_approved: "That the change is part of the TMLU procedures in force."
+    open: true
+    open_note: "Who decides a change, and what happens to a negotiation under way, are open (contract open question 4)."
+
+  - id: "mgmt:operation/tmlu-procedure-stewardship/record-original-custody"
+    purpose: "Record that Governance holds the original TMLU of the member a termination case concerns."
+    kind: command
+    when_to_use: >-
+      Use it when Employment & separation has opened a case that may lead to termination and
+      the original TMLU of the member concerned has come into Governance's custody.
+    when_not_to_use: >-
+      Never for a TMLU that is in no such case: a newly agreed TMLU stays in the team's own
+      records. It records that the original is held, never its content.
+    inputs:
+      - fact: "That a case that may lead to termination is open, and which member it concerns"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+      - fact: "The original TMLU of the member concerned"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "From the member's own team; no context-map row carries it and when custody passes is not decided."
+    outputs:
+      - fact: "That an original is held"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
+    preconditions: [3]
+    guarantees: [3, 4, 6]
+    errors:
+      - "mgmt.declined.original-tmlu-for-termination-cases-only"
+      - "mgmt.undecided.original-tmlu-custody-transfer"
+      - "mgmt.undecided.management-tmlu-not-ratified"
+    permission: "mgmt:permission/tmlu-procedure-stewardship/record-original-custody"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+        - "mgmt:role/governance-rules-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/governance-rules-steward"
+      moment: before_effect
+      what_is_approved: "That the original is taken into Governance's custody for this case and no other."
+    open: true
+    open_note: "When and how custody passes from the team is not decided (journey gap; contract open questions 2 and 4). The originals are held outside this repository."
+
+  - id: "mgmt:operation/tmlu-procedure-stewardship/hand-over-original"
+    purpose: "Supply the original TMLU held in Governance to Employment & separation for the termination case."
+    kind: command
+    when_to_use: >-
+      Use it when Employment & separation asks for the original TMLU of the member its open
+      case concerns and Governance holds it.
+    when_not_to_use: >-
+      Never for anyone but Employment & separation, and never where no case that may lead to
+      termination is open. It decides nothing about the case.
+    inputs:
+      - fact: "That a case that may lead to termination is open, and which member it concerns"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The original TMLU, supplied to the case"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
+    preconditions: [3, 4]
+    guarantees: [5, 6]
+    errors:
+      - "mgmt.not-found.original-tmlu-not-held"
+      - "mgmt.not-permitted.original-tmlu-outside-termination-case"
+      - "mgmt.declined.original-tmlu-for-termination-cases-only"
+      - "mgmt.undecided.original-tmlu-after-case"
+    permission: "mgmt:permission/tmlu-procedure-stewardship/hand-over-original"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+        - "mgmt:role/governance-rules-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/governance-rules-steward"
+      moment: before_effect
+      what_is_approved: "That the original is supplied to Employment & separation for this termination case."
+    open: true
+    open_note: "What happens to the original after the case, and how long it is kept, are open (entry open questions 4 and 7)."
+
+events:
+  - id: "mgmt:event/tmlu-procedure-stewardship/tmlu-procedures-in-force"
+    direction: emits
+    fact: "The TMLU procedures in force"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-tmlu-facilitation-tmlu-procedures"
+    counterpart: "bss:subdomain/tmlu-facilitation"
+    operation: "mgmt:operation/tmlu-procedure-stewardship/approve-procedure-change"
+  - id: "mgmt:event/tmlu-procedure-stewardship/original-tmlu-supplied"
+    direction: emits
+    fact: "The original TMLU, supplied to the case"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-employment-separation-original-tmlus"
+    counterpart: "mgmt:subdomain/employment-separation"
+    operation: "mgmt:operation/tmlu-procedure-stewardship/hand-over-original"
+
+open_questions:
+  - "In tech:journey/first-tmlu-agreement, stage 4, only read-procedures is used: recording a first TMLU passes nothing to Governance (contract guarantee 3). What else the stage asks of this capability is open (contract open question 1)."
+  - "No operation takes an original from a team: no context-map row carries it and custody transfer is not decided."
+  - "No operation returns or disposes of an original after a case: what happens then, and for how long it is kept, are open."
+  - "Employment & separation's request for an original is an input fact, not a command with an approval; the approval on hand-over-original is Governance's own check that a termination case is open."

@@ -1,0 +1,50 @@
+# id: pt:catalog/specification/long-absence-cover
+# status: draft
+# steward: TBD
+# capability: pt:capability/long-absence-cover
+# rules: pt:catalog/invariant/consensus-not-voting, pt:catalog/policy/team-keeps-its-own-tmlu-records
+# sources: ontologies/product-team/domain-models/domain-map.md (Decisions from review, "Where does a team member's
+#          long absence sit?"; Management domain, "Responsibilities & TMLUs");
+#          ontologies/product-team/domain-models/journey-map.md ("Covering a member's long absence");
+#          ontologies/management/domain-models/journey-map.md ("Supporting an employee through a long absence", stage 3);
+#          ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason of the capability; candidates)
+# Not specified because undecided: how the team learns of the absence and what it is told, what length makes an
+#          absence long, whether cover needs the team's consensus beyond the colleague's agreement, whether cover
+#          changes a TMLU, how the hand-back on return is agreed, what passes to Product succession & continuity.
+Feature: Long-absence cover
+  Reallocating an absent member's responsibilities and planning cover when a
+  member is away for a long period.
+
+  Background:
+    Given a Product Team that allocates its own responsibilities
+    And the team knows that a member is, or is expected to be, on long absence
+
+  Scenario: An absent member's responsibility is covered by a colleague who agrees to take it on
+    Given a responsibility held by the absent member
+    When a colleague agrees to take the responsibility on for the absence
+    Then the responsibility is covered by that colleague
+    And the changed commitments are available for replanning the team's work
+
+  Scenario: No cover is arranged without the colleague's agreement
+    Given a cover plan that proposes a colleague for one of the absent member's responsibilities
+    When the colleague has not agreed to take the responsibility on
+    Then the responsibility is not covered by that colleague
+    And the cover already agreed for other responsibilities stands
+
+  Scenario: A responsibility nobody present covers is brought to the team's decision
+    Given a responsibility of the absent member that no present member agrees to take on
+    When the TMLU steward surfaces it
+    Then the responsibility is brought to the team for a collective decision
+    And what the team does about it is decided by consensus, not by the cover plan
+
+  Scenario: The team covers the responsibilities and does not administer the leave
+    Given the absent member's leave is administered in Payroll & benefits
+    When the team plans cover for the absence
+    Then the absent member's responsibilities are reallocated in the team
+    And the team neither administers the leave nor holds the reason for the absence
+
+  Scenario: Responsibilities are handed back when the member returns
+    Given the absent member's responsibilities are covered by colleagues
+    When the member returns from the long absence
+    Then the responsibilities are handed back to the member
+    And the cover ends

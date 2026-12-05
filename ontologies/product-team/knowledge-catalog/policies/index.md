@@ -7,7 +7,9 @@ Rules Durion has chosen. Back to the [catalog index](../index.md).
 | Entry | Description | Status |
 | --- | --- | --- |
 | [The team sets its own bonus structure, within corporate rules](bonus-structure-within-corporate-rules.md) | Deciding a Product Team's bonus structure is delegated to that team, within corporate rules. | draft |
+| [The team allocates its own profit participation, to marketing, bonuses and R&D](team-allocates-its-own-profit-participation.md) | Allocating a Product Team's share of its product's net subscription profits is delegated to that team. | draft |
 | [The team arranges exchanges of members](team-arranges-member-exchanges.md) | A Product Team may arrange an exchange of members with another team. | draft |
+| [The team keeps its own customer contract register, with the service levels promised to each customer](team-keeps-its-customer-contract-register.md) | What a Product Team owes a customer after a contract is signed is the team's own, and the record of it is the team's contract register. | draft |
 | [The team keeps its own TMLU records](team-keeps-its-own-tmlu-records.md) | Each member's Team Member Letter of Understanding (TMLU) is a record of the member's own team. | draft |
 | [The team manages its own key-person dependency](team-manages-its-own-key-person-dependency.md) | A Product Team manages its own key-person dependency; nobody holds a company-wide view of it. | draft |
 | [The team selects its own members](team-selects-its-own-members.md) | Selecting and hiring a Product Team's members is delegated to that team, within corporate personnel and budget procedures. | draft |

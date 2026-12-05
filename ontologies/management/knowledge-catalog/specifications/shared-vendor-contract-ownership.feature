@@ -1,0 +1,55 @@
+# id: mgmt:catalog/specification/shared-vendor-contract-ownership
+# status: draft
+# steward: TBD
+# capability: mgmt:capability/shared-vendor-contract-ownership
+# sources: ontologies/management/domain-models/domain-map.md (Decisions from review, "Who holds the contract
+#          and owns the relationship with a vendor every product depends on, such as the billing provider?";
+#          "Is the standard billing service part of the finance system?"; "Who runs workplace technology and
+#          buys for the corporation?"),
+#          ontologies/management/domain-models/context-map.md (Product Teams and Procurement; Business Support
+#          Team and Procurement; Technical Team and Procurement),
+#          ontologies/business-support/domain-models/journey-map.md (Contract from request to signature,
+#          stage 8), ontologies/management/domain-models/journey-map.md (Contracting a vendor every product
+#          depends on, stage 5)
+# rules: mgmt:catalog/policy/corporate-buying-sits-in-procurement
+# Not covered, because undecided: what makes a vendor one every product depends on; which register holds the
+# signed copy when Corporate records keeping is also named; who signs and whether delegated limits apply; what
+# the Product Teams receive of the contract; a vendor's failure to perform and the point at which it becomes a
+# claim; who decides to exit a shared vendor; the return of Durion's data at exit.
+# See Open questions in capabilities/shared-vendor-contract-ownership.md.
+Feature: Shared vendor contract ownership
+
+  Scenario: A signed contract with a vendor every product depends on is held in Procurement
+    Given the Technical Team has selected a vendor that every product depends on
+    And the contract with that vendor has been signed by whoever holds the authority to sign it
+    When the signed contract is filed
+    Then the contract is held in Procurement
+    And the relationship with the vendor is owned in Procurement
+    And the Corporate buyer answers for the contract
+
+  Scenario: A contract that is not signed is not held as a signed contract
+    Given a draft contract with a vendor every product depends on
+    And nobody holding the authority to sign it has signed it
+    When the contract is filed as signed
+    Then it is not held as a signed contract
+    And the relationship is not recorded as resting on it
+
+  Scenario: Holding the contract selects no vendor and drafts no contract
+    Given a contract with a vendor every product depends on is held in Procurement
+    When the vendor is to be chosen again or the contract is to be drafted again
+    Then the vendor is selected in the Technical Team's Component sourcing
+    And the contract is drafted in Business Support's Contract support
+    And the contract and the relationship stay in Procurement
+
+  Scenario: The billing provider's contract is held apart from the running of the billing service
+    Given the contract with the billing provider is held in Procurement
+    When work on the standard billing service is needed
+    Then its configuration and data stay in Revenue collection & billing operations
+    And staff accounts and access to the provider's console stay in Workplace technology & support
+    And the vendor relationship stays in Procurement
+
+  Scenario: A Product Team's own vendor contract is not held in Procurement
+    Given a Product Team has contracted a vendor for its own product, within its limits
+    When the signed contract is put to Procurement to hold
+    Then it is not held in Procurement
+    And the Product Team manages its own vendor

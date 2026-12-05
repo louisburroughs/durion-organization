@@ -1,0 +1,231 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/signing-authority-register.
+id: "mgmt:tools/operations/signing-authority-register"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/signing-authority-register"
+contract: "mgmt:catalog/contract/signing-authority-register"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a corporate records and signing application."
+
+operations:
+  - id: "mgmt:operation/signing-authority-register/check-signing-authority"
+    purpose: "Answer whether a person may sign for or bind the company for a kind of matter."
+    kind: query
+    when_to_use: >-
+      Use it before a signature is given or relied on for the corporation: a contract above a
+      delegated limit, a company-level transaction, a credit facility, a payment release.
+    when_not_to_use: >-
+      Do not use it to read the list: it answers yes or no only. It changes nothing, and a "yes"
+      approves no contract, transaction or payment.
+    inputs:
+      - fact: "The question of authority"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "From whoever prepares the signature. Open: no context-map row carries the check from Business Support's Contract support."
+    outputs:
+      - fact: "The answer to a check"
+        to: "open"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 2, 7]
+    errors:
+      - "mgmt.undecided.signing-authority-not-defined"
+    permission: "mgmt:permission/signing-authority-register/check-signing-authority"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/treasurer"
+        - "bss:role/contract-counsel"
+        - "bss:role/delegated-contract-signatory"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Who is on the list and for which kinds of matter is not recorded (contract open question 1), so no check can be answered yes today. The Business Support callers rest on a graph edge and a candidate journey, with no context-map row (contract open question 4)."
+
+  - id: "mgmt:operation/signing-authority-register/read-signing-authority-register"
+    purpose: "Read the list of who may sign for or bind the company, including the bank mandate."
+    kind: query
+    when_to_use: >-
+      Use it in Governance to keep the list, and in Capital planning to operate the bank controls
+      under the authority recorded.
+    when_not_to_use: >-
+      Do not use it where a yes or no is enough: use the check. A proposed change is never
+      returned as the list. It changes nothing.
+    inputs: []
+    outputs:
+      - fact: "The list of who may sign for or bind the company, including the bank mandate"
+        to: "mgmt:subdomain/governance"
+        personal_data: true
+      - fact: "Signing authority and the bank mandate"
+        to: "mgmt:subdomain/capital-planning"
+        personal_data: true
+    preconditions: []
+    guarantees: [1, 6]
+    errors:
+      - "mgmt.undecided.signing-authority-not-defined"
+      - "mgmt.not-ready.signing-authority-change-not-approved"
+    permission: "mgmt:permission/signing-authority-register/read-signing-authority-register"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/treasurer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The content of the list and of the bank mandate is not recorded (contract open question 1)."
+
+  - id: "mgmt:operation/signing-authority-register/propose-signing-authority-change"
+    purpose: "Work out, from a change of people, roles or delegation, the change the list needs, and put it forward."
+    kind: command
+    when_to_use: >-
+      Use it when a person with signing authority joins, changes role or leaves, when the board's
+      decision on a C-level role is recorded, or when a delegation changes.
+    when_not_to_use: >-
+      Do not use it to change the list: a proposal is never the list. It operates no bank control
+      and tells no bank.
+    inputs:
+      - fact: "The signal that a person with authority joins, changes role or leaves"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: conditional
+        note: "When the change is one of people. Open: no context-map row carries it."
+      - fact: "A change of role or delegation"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: conditional
+        note: "When the change is one of roles or delegation."
+    outputs:
+      - fact: "A proposed change to the list"
+        to: "mgmt:role/corporate-secretary"
+        personal_data: true
+    preconditions: [2]
+    guarantees: [6, 7]
+    errors:
+      - "mgmt.undecided.signing-authority-not-defined"
+      - "mgmt.undecided.authority-holder-change-signal-not-agreed"
+      - "mgmt.undecided.authority-removal-timing"
+    permission: "mgmt:permission/signing-authority-register/propose-signing-authority-change"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/chief-executive-officer"
+      moment: before_effect
+      what_is_approved: "The change to the list of who may sign and to the bank mandate. Open: whether a board resolution is needed instead or as well."
+    open: true
+    open_note: "The rule by which the list follows roles is not recorded, and whether a leaver's authority is removed on the signal alone is open (contract open questions 1 and 3)."
+
+  - id: "mgmt:operation/signing-authority-register/approve-signing-authority-change"
+    purpose: "Approve a proposed change so that it takes effect in the list and is made known to Capital planning."
+    kind: command
+    when_to_use: >-
+      Use it when an authorized person has read the proposed change to the list or to the bank
+      mandate and accepts it.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not change anything at a bank: the bank controls are
+      operated in Capital planning.
+    inputs:
+      - fact: "A proposed change to the list"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: always
+      - fact: "The approval of a change"
+        from: "mgmt:role/chief-executive-officer"
+        personal_data: false
+        required: always
+        note: "Open: whose approval, and whether a board resolution is needed."
+    outputs:
+      - fact: "The list of who may sign for or bind the company, including the bank mandate"
+        to: "mgmt:subdomain/governance"
+        personal_data: true
+      - fact: "Signing authority and the bank mandate"
+        to: "mgmt:subdomain/capital-planning"
+        personal_data: true
+    preconditions: [2, 3, 4]
+    guarantees: [3, 4, 5]
+    errors:
+      - "mgmt.not-found.signing-authority-change-not-found"
+      - "mgmt.undecided.signing-authority-change-approval"
+      - "mgmt.not-permitted.bank-control-outside-capital-planning"
+    permission: "mgmt:permission/signing-authority-register/approve-signing-authority-change"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/chief-executive-officer"
+      moment: before_effect
+      what_is_approved: "That the list of who may sign, and the bank mandate, change as proposed."
+    open: true
+    open_note: "Who approves, who approves a change that concerns the approver, and whether a board resolution is needed are open (contract open question 2)."
+
+  - id: "mgmt:operation/signing-authority-register/decline-signing-authority-change"
+    purpose: "Decline a proposed change to the list, with the reasons."
+    kind: command
+    when_to_use: >-
+      Use it when the authorized person does not accept the proposed change.
+    when_not_to_use: >-
+      Never called by an AI agent. What follows when the declined change was the removal of a
+      person who has left is not decided.
+    inputs:
+      - fact: "A proposed change to the list"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: always
+      - fact: "The approval of a change"
+        from: "mgmt:role/chief-executive-officer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A proposed change to the list"
+        to: "mgmt:role/corporate-secretary"
+        personal_data: true
+    preconditions: [2]
+    guarantees: [6]
+    errors:
+      - "mgmt.not-found.signing-authority-change-not-found"
+      - "mgmt.declined.signing-authority-change-declined"
+    permission: "mgmt:permission/signing-authority-register/decline-signing-authority-change"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/chief-executive-officer"
+      moment: before_effect
+      what_is_approved: "That the proposed change is declined and the list stays as it is."
+    open: true
+    open_note: "What follows a declined removal is open (contract Error behaviour)."
+
+events:
+  - id: "mgmt:event/signing-authority-register/signing-authority-changed"
+    direction: emits
+    fact: "That the signing authority or the bank mandate has changed"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-capital-planning-signing-authority-and-the-bank-mandate"
+    counterpart: "mgmt:subdomain/capital-planning"
+    operation: "mgmt:operation/signing-authority-register/approve-signing-authority-change"
+
+open_questions:
+  - "The capability is deterministic with a human-approved secondary mode. The approval blocks follow the graph's mode reason and the CEO's candidate role edge; no decision records who approves, and whether a removal on leaving should take effect by rule without approval is put to the steward."
+  - "The signal that a person with authority leaves is an input fact from Employment & separation, not a command of that subdomain; no context-map row or cross-domain contract carries it, so no event is consumed."
+  - "The check by Business Support's Contract support has no context-map row; the two Business Support roles are listed as callers from a graph edge and a candidate journey only."
+  - "Other candidate journeys use the register for tax returns, regulatory filings and insurance binding; their roles are not listed as callers until those capabilities are written."
+  - "No operation tells a bank of a change: the banks connect to Capital planning."

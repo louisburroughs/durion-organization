@@ -1,0 +1,49 @@
+# id: tech:catalog/specification/research-partnership-coordination
+# status: draft
+# steward: TBD
+# capability: tech:capability/research-partnership-coordination
+# sources: ontologies/technical/domain-models/domain-map.md (Experimentation & Innovation; "Practices and
+#          tooling, not execution"; scope decision "Production operations"),
+#          ontologies/technical/domain-models/context-map.md (External parties, "research partnerships";
+#          section 3, anti-corruption layer; subdomain link "promising results"),
+#          ontologies/technical/domain-models/journey-map.md (Running a research partnership),
+#          ontologies/business-support/domain-models/domain-map.md (Contract support; scope decision
+#          "Contract signature"),
+#          ontologies/technical/knowledge-graph/graph.yaml (mode and mode reason; candidate)
+# rules: tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1)
+# Not covered, because undecided: feedback to a university or research partner about graduates
+# (tech:journey/graduate-intake, stage 4); whether a research partnership is a strategic partnership
+# needing Management Team agreement; the research agreement (ownership of results, intellectual property,
+# data sharing, signature authority) and whether it must exist before anything is shared; a partner's
+# people in the Technical Team's sandboxes; publication of shared results; closing, renewing and a
+# partner's withdrawal. See Open questions in capabilities/research-partnership-coordination.md.
+# The fourth scenario rests on the graph's candidate mode (human-only), not on a recorded decision.
+Feature: Research partnership coordination
+
+  Scenario: A shared research question is taken up with a research partner
+    Given a research question would benefit from an outside research partner, or a research partner has approached Durion
+    When the Technology researcher works with the research partner on the question
+    Then the research partnership and its shared research question are recorded
+    And what the research partner brought is recorded in Durion's own terms
+
+  Scenario: Coordinating a partnership makes no agreement
+    Given the Technology researcher is working with a research partner
+    When a contract with the research partner is wanted
+    Then research partnership coordination has drafted, negotiated and signed nothing
+    And the contract is left to Contract support and to the rules for contract signature
+
+  Scenario: Joint work with a research partner runs nothing in production
+    Given a research partnership has a shared research question
+    When a joint experiment is run
+    Then nothing of the joint experiment runs in production
+
+  Scenario: Prepared material reaches a research partner only through a person
+    Given material for a research partner has been prepared with the help of an AI agent
+    When the material has not been sent by a person holding the Technology researcher role
+    Then the research partner has received nothing
+
+  Scenario: Shared results are recorded when the joint research is completed
+    Given joint experiments with a research partner have produced results
+    When the joint research is completed
+    Then the shared results are recorded
+    And promising results are available for generalization and validation

@@ -1,0 +1,298 @@
+# Tool design for the capability "Product results reporting". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/product-results-reporting, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the team reports and the Management Team decides. No operation
+# here decides funding, sets a funding envelope, agrees or revises a budget, or
+# sends a request for funding beyond the team's budget (no rule covers one).
+
+id: "pt:tools/operations/product-results-reporting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/product-results-reporting"
+contract: "pt:catalog/contract/product-results-reporting"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/product-results-reporting/propose-product-results-report"
+    purpose: "Draft the product results report from the product's figures and the usage and results analysis."
+    kind: command
+    when_to_use: >-
+      Use it when a reporting period ends, when the Management Team reviews the
+      portfolio, or when the team needs its results in front of the Management
+      Team. Figures may be compiled by rule and the report drafted by an AI
+      agent. The draft is not the report until the Roadmap steward approves it.
+    when_not_to_use: >-
+      Do not use it to ask for funding beyond the team's budget: no rule says
+      how a team asks. It hands nothing to the Management Team and changes no
+      budget, roadmap or figure in the books.
+    inputs:
+      - fact: "The product's figures the report is compiled from"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Which results and which period are not recorded, and no context-map row carries the product P&L here (contract open questions 2 and 3)."
+      - fact: "Usage and results analysis for the report"
+        from: "pt:role/business-analyst"
+        personal_data: false
+        required: open
+        note: "Whether it is a condition, and whether it can identify a customer or a person, are not recorded (contract open questions 2 and 7)."
+    outputs:
+      - fact: "The drafted product results report, awaiting approval"
+        to: "pt:role/roadmap-steward"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "pt.undecided.product-results-content-undefined"
+      - "pt.undecided.funding-request-route-not-defined"
+    permission: "pt:permission/product-results-reporting/propose-product-results-report"
+    callers:
+      roles:
+        - "pt:role/roadmap-steward"
+        - "pt:role/business-analyst"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/roadmap-steward"
+      moment: before_effect
+      what_is_approved: "The drafted product results report, before it is the report and before anything goes to the Management Team."
+    open: true
+    open_note: "Contract open questions 2, 3 and 7: which results a report holds and for which period, where the figures come from, and whether the analysis can identify a customer or a person."
+
+  - id: "pt:operation/product-results-reporting/approve-product-results-report"
+    purpose: "Approve the drafted product results report so that it may be handed to the Management Team."
+    kind: command
+    when_to_use: >-
+      Use it when the accountable role has read the draft and answers for what
+      it says.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves the report only: it hands
+      nothing over, asks for no funding and agrees no budget.
+    inputs:
+      - fact: "The drafted product results report"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the Roadmap steward approves the drafted report"
+        from: "pt:role/roadmap-steward"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The product results report, as the Roadmap steward approved it"
+        to: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-found.product-results-report-not-found"
+    permission: "pt:permission/product-results-reporting/approve-product-results-report"
+    callers:
+      roles:
+        - "pt:role/roadmap-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/roadmap-steward"
+      moment: before_effect
+      what_is_approved: "The drafted product results report, before it is the report."
+    open: true
+    open_note: "Contract open question 4: whether the team must also agree the report by consensus before it is handed over."
+
+  - id: "pt:operation/product-results-reporting/decline-product-results-report"
+    purpose: "Decline the drafted product results report so that it does not stand."
+    kind: command
+    when_to_use: >-
+      Use it when the accountable role does not accept the draft.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not withdraw a report already handed
+      to the Management Team: that report stands as it was sent.
+    inputs:
+      - fact: "The drafted product results report"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the Roadmap steward declines the drafted report"
+        from: "pt:role/roadmap-steward"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the draft does not stand as the product results report"
+        to: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "pt.not-found.product-results-report-not-found"
+      - "pt.declined.product-results-report-not-accepted"
+    permission: "pt:permission/product-results-reporting/decline-product-results-report"
+    callers:
+      roles:
+        - "pt:role/roadmap-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/roadmap-steward"
+      moment: before_effect
+      what_is_approved: "That the drafted product results report is declined and does not stand."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/product-results-reporting/hand-over-product-results-report"
+    purpose: "Hand the approved product results report to Product portfolio management."
+    kind: command
+    when_to_use: >-
+      Use it once the Roadmap steward has approved the report, to put the
+      product's results in front of the Management Team.
+    when_not_to_use: >-
+      Never use it for a draft that is not approved. It sends the report to
+      Product portfolio management and nowhere else. It is not a request for
+      funding and it asks the Management Team to approve nothing.
+    inputs:
+      - fact: "The product results report, as the Roadmap steward approved it"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The product results report"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-ready.product-results-report-not-approved"
+      - "pt.not-found.product-results-report-not-found"
+      - "pt.undecided.funding-request-route-not-defined"
+    permission: "pt:permission/product-results-reporting/hand-over-product-results-report"
+    callers:
+      roles:
+        - "pt:role/roadmap-steward"
+        - "pt:role/team-governance-liaison"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/roadmap-steward"
+      moment: before_effect
+      what_is_approved: "That the approved product results report goes to Product portfolio management."
+    open: true
+    open_note: "Contract open questions 1 and 4: no rule covers a request for funding beyond the team's budget, and whether the team must agree the report by consensus is not recorded."
+
+  - id: "pt:operation/product-results-reporting/record-portfolio-decisions-received"
+    purpose: "Record the portfolio decisions, funding and capacity the Management Team has passed to the team, as they were received."
+    kind: command
+    when_to_use: >-
+      Use it when portfolio decisions, funding or capacity have come from
+      Product portfolio management, so the team holds them.
+    when_not_to_use: >-
+      It records what was received: it never makes, changes or interprets it.
+      Do not record anything that did not come from Product portfolio
+      management. Recording funding revises no budget; the team agrees a
+      revised budget by consensus.
+    inputs:
+      - fact: "Portfolio decisions, funding and capacity"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: always
+        note: "An input fact from the Management Team, not a command of this capability. What each contains, and whether capacity can name a person, are not recorded (contract open question 7)."
+    outputs:
+      - fact: "Portfolio decisions, funding and capacity, as received"
+        to: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [3, 4]
+    errors:
+      - "pt.not-permitted.portfolio-decision-not-from-portfolio-management"
+      - "pt.undecided.portfolio-decision-contested-by-team"
+      - "pt.undecided.funding-of-unprofitable-product"
+    permission: "pt:permission/product-results-reporting/record-portfolio-decisions-received"
+    callers:
+      roles:
+        - "pt:role/roadmap-steward"
+        - "pt:role/team-governance-liaison"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/roadmap-steward"
+      moment: before_effect
+      what_is_approved: "That the record states the portfolio decisions, funding and capacity as they were received; not the decisions themselves, which are the Management Team's."
+    open: true
+    open_note: "Contract open questions 5 and 7: what the team may do about a portfolio decision, and what the capacity received contains."
+
+  - id: "pt:operation/product-results-reporting/read-product-results-exchange"
+    purpose: "Read the product results report and whether it is approved and handed over, and the portfolio decisions, funding and capacity received."
+    kind: query
+    when_to_use: >-
+      Use it to see what the Management Team holds about the product and what
+      the team holds from it, for example before the team revises its budget
+      or its roadmap.
+    when_not_to_use: >-
+      It changes nothing. A draft that is not approved is never returned as the
+      report, and nothing is returned as received that the Management Team did
+      not pass.
+    inputs:
+      - fact: "The product asked about"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The product results report, whether it is approved and handed over"
+        to: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+      - fact: "Portfolio decisions, funding and capacity, as received"
+        to: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+      - fact: "Funding and capacity received, for the operating budget"
+        to: "open"
+        personal_data: false
+    preconditions: []
+    guarantees: [2, 3]
+    errors:
+      - "pt.not-found.product-results-report-not-found"
+      - "pt.not-found.portfolio-decisions-not-received"
+      - "pt.undecided.portfolio-decisions-handover-to-budget-not-agreed"
+    permission: "pt:permission/product-results-reporting/read-product-results-exchange"
+    callers:
+      roles:
+        - "pt:role/roadmap-steward"
+        - "pt:role/business-analyst"
+        - "pt:role/team-governance-liaison"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 3: no context-map row carries funding and capacity received to Team budget & P&L, so the Team finance steward is not yet a caller and the third output's destination is open."
+
+events:
+  - id: "pt:event/product-results-reporting/product-results-reported"
+    direction: emits
+    fact: "The product results report: a product's results, as the Roadmap steward approved them"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/product-roadmap-improvement-to-product-portfolio-management-product-results"
+    counterpart: "mgmt:subdomain/product-portfolio-management"
+    operation: "pt:operation/product-results-reporting/hand-over-product-results-report"
+
+open_questions:
+  - "No operation sends a request for funding beyond the team's budget: how a team asks, and which Management capability decides, is for the steward (contract open question 1). A builder cannot serve stage 4 of the budget revision journey until it is answered."
+  - "Portfolio decisions, funding and capacity are named as an input fact; their event belongs to the Management Team's side of the cross-domain contract, where no capability is yet recorded as passing them."
+  - "The Team governance liaison is a caller because journey stages name the role for submission; the graph gives it no edge to this capability."
+  - "The approval on record-portfolio-decisions-received follows the capability's mode; it covers the faithfulness of the record, never the Management Team's decision."
+  - "What a report must contain and the period it covers are not recorded (contract open question 2); a builder cannot fix the report's shape until they are."
+  - "The personal-data flags assume the analysis and the capacity received name no customer or person (contract open question 7); not reviewed by Data Management & Security."

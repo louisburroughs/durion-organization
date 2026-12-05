@@ -1,0 +1,120 @@
+---
+id: bss:catalog/contract/profit-share-allocation
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: bss:capability/profit-share-allocation
+graph_nodes: [bss:capability/profit-share-allocation]
+sources:
+  - bss:catalog/capability/profit-share-allocation
+  - bss:catalog/specification/profit-share-allocation
+  - bss:catalog/contract/consensus-decision-making
+  - bss:catalog/contract/team-decision-log
+  - mgmt:catalog/contract/bonus-payout
+  - mgmt:catalog/policy/profit-sharing-follows-team-membership
+  - mgmt:catalog/policy/published-roles-and-base-pay
+  - pt:catalog/invariant/consensus-not-voting
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+---
+
+# Profit-share allocation: capability contract
+
+Promises the Business Support Team that its calculated share of total company profits is allocated among its members only by the team's own consensus, that a proposal allocates nothing, and that the allocation changes no base pay. Written for `mgmt:journey/profit-share-bonus-payout`, stage 2 ("Allocation of bonuses by the team"), with the capability's own journey `bss:journey/profit-share-allocation` read beside it. It sits in **Team budget & profit-share allocation** (Business Support Team, Team Management). The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The team's calculated profit participation | The Business Support Team's share of total company profits for a period, as calculated under the Management Team's rules | Product economics & profit participation (`bss:capability/profit-participation-calculation`). Open: no context-map row carries it to this subdomain (open question 2) | no | always |
+| The team's members for the period | Who is a member of the team and so shares in the allocation | Membership & hiring (same domain). Open: what applies to a person who joined or left during the period (open question 4) | yes; held in Membership & hiring | always |
+| The allocation proposal | A proposed division of the share among the members | Business Support budget steward | yes; held in Team budget & profit-share allocation | always |
+| The team's consensus decision on the allocation | That the team has reached consensus on the allocation, or has not | Consensus decisions & escalation (`bss:capability/consensus-decision-making`); convened by the Business Support consensus steward | no | always, before an allocation stands |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The allocation proposal, put to the team | A proposed division of the share, for the team's consensus decision | Consensus decisions & escalation; the team's members | yes |
+| The agreed allocation | Which member is allocated which part of the team's share for the period | Team budget & profit-share allocation, the team's own records; the team's members | yes; held in Team budget & profit-share allocation |
+| The agreed allocation, for payout | The same, with the allocating team named | Open: Payroll & benefits (Management Team) by the graph and the journey; no context-map row carries it (open question 1) | yes |
+
+## Preconditions
+
+1. The team's profit participation for the period has been calculated (specification, Background; made true by `bss:capability/profit-participation-calculation`; journey stage 1).
+2. A proposal for allocating the share among the team's members has been prepared (specification, Background; graph, description of the Business Support budget steward).
+3. For an allocation to stand: the team has reached consensus on it ("The team allocates its profit share among its members by consensus"; made true by `bss:capability/consensus-decision-making`, guarantee 1).
+
+## Guarantees
+
+1. An allocation the team reached by consensus is the team's allocation of its profit share for the period, and it is kept in the team's own records ("The team allocates its profit share among its members by consensus").
+2. A proposal allocates nothing: until the team reaches consensus no member is allocated any part of the share and nothing is passed on for payout ("A proposal allocates nothing until the team agrees it").
+3. A majority never decides the allocation, and no vote or tie-breaker settles it ("A majority does not decide the allocation").
+4. The allocation is the team's own: the Business Support budget steward does not decide it for the team, and it stands without the approval of another team ("The allocation is the team's own and nobody outside the team approves it"; domain map, Team budget & profit-share allocation; graph, role description). Whether it is later tested against corporate bonus rules, which are not defined, is open (open question 7).
+5. An allocation changes no base pay: each member's base pay stays the published rate for the role ("An allocation leaves base pay unchanged").
+6. Nobody, and no AI, agrees for a member or decides the division (graph, mode human-only and its reason; a candidate; no scenario).
+7. It promises nothing about the payout: paying, withholding and the charge to the team's books sit in the Management Team (journey stages 3 to 5).
+
+## Error behaviour
+
+All codes are new with this contract, except where marked (exists). The `undecided` ones stop and raise the open question.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A proposal is to be prepared and the team's profit participation for the period has not been calculated | `bss.not-ready.own-profit-participation-not-calculated` | No proposal is put to the team | Wait for the calculation (`bss:capability/profit-participation-calculation`) |
+| An allocation is to be recorded or passed on and the team has not reached consensus on it | `bss.not-ready.own-profit-share-allocation-not-agreed` | Nothing is allocated and nothing is passed on (guarantee 2) | Bring the proposal to the team's consensus decision |
+| The team does not reach consensus on the allocation | `bss.declined.own-consensus-not-reached` (exists) | There is no allocation (guarantees 2 and 3). Open: what follows (open question 6) | See the Consensus decision-making contract |
+| A vote or tie-breaker is proposed to settle the allocation | `bss.declined.own-vote-or-tie-breaker` (exists) | The allocation is not decided | Return to seeking consensus |
+| An AI agent is asked to prepare the division, to agree for a member or to decide it | `bss.not-permitted.own-profit-share-allocation-by-ai-agent` | Nothing is proposed or allocated by it (guarantee 6) | A member or the Business Support budget steward does it in person |
+| An agreed allocation is asked for and none is recorded for the period | `bss.not-found.own-profit-share-allocation-not-found` | Nothing is returned as an allocation | Check whether the team has decided |
+| A member's personal stake in the allocation is raised | `bss.undecided.own-personal-stake-in-decision` (exists) | Open: no source says how this changes the decision | Stops and raises the open question (open question 5) |
+| The allocation is to cover a person who joined or left the team during the period | `bss.undecided.own-profit-share-on-membership-change` | Open | Stops and raises the open question (open question 4) |
+| Part of the share is to be used for something other than payments to members | `bss.undecided.own-profit-share-uses` | Open: only an allocation among members is described | Stops and raises the open question (open question 3) |
+| The allocation adds up to more, or less, than the team's calculated share | `bss.undecided.own-profit-share-allocation-not-equal-to-share` | Open | Stops and raises the open question (open question 8) |
+| The agreed allocation is to be passed to Payroll & benefits for payout | `bss.undecided.own-profit-share-allocation-handover-to-payroll` | The agreed allocation stands in the team's own records; nothing travels on an unrecorded link | Stops and raises the open question (open question 1) |
+
+## Rules enforced
+
+- `pt:catalog/invariant/consensus-not-voting` (as extended to this team): precondition 3, guarantees 1 to 3.
+- `mgmt:catalog/policy/profit-sharing-follows-team-membership`: point 4 (the share that is allocated; precondition 1) and point 1 (guarantee 5).
+- `mgmt:catalog/policy/published-roles-and-base-pay`: guarantee 5.
+- `mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support`: precondition 1 (the calculation is made under the Management Team's rules; this capability sets and changes none).
+
+## Related capabilities
+
+Edges to capabilities of `mgmt:journey/profit-share-bonus-payout`.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Profit-share allocation | requires | Profit participation calculation (`bss:capability/profit-participation-calculation`) | Precondition 1: the share allocated is the one that capability calculated (stage 1; graph `relates_to` Product economics & profit participation, "calculation of the team's profit participation") |
+| Profit-share allocation | precedes | Bonus payout (`mgmt:capability/bonus-payout`) | Stage 2 before stage 3; graph `relates_to` Payroll & benefits, "payout of what the team allocates". `precedes`, not a `requires` on the payout's side: the Bonus payout contract covers a Product Team's allocations only, and no context-map row carries this team's |
+
+Not reported: edges to the other teams' Profit-share allocation capabilities in the same stage (each team allocates its own share and no source relates them), and to Bonus structure design (`pt:capability/bonus-structure-design`), which is the Product Team's own. Consensus decision-making and Team decision log (`bss:journey/profit-share-allocation`, stages 3 and 4) are not capabilities of this journey; precondition 3 depends on the first.
+
+## Links
+
+- Capability entry: [`../capabilities/profit-share-allocation.md`](../capabilities/profit-share-allocation.md)
+- Specification: [`../specifications/profit-share-allocation.feature`](../specifications/profit-share-allocation.feature)
+- Rules: [`profit-sharing-follows-team-membership`](../../../management/knowledge-catalog/policies/profit-sharing-follows-team-membership.md), [`published-roles-and-base-pay`](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md), [`profit-participation-rules-set-by-management-applied-by-business-support`](../../../management/knowledge-catalog/policies/profit-participation-rules-set-by-management-applied-by-business-support.md), [`consensus-not-voting`](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md)
+- Decisions: Management domain map, Decisions from review, "How can team members earn more than base pay?", "How do the Management, Business Support and Technical Teams run themselves?"; Business Support domain map, Scope decisions, "Funding".
+- Cross-domain contracts it relies on: none, and none is written. No context-map row carries the calculated participation from Product economics & profit participation to this subdomain, or the agreed allocation from this subdomain to Payroll & benefits. The rows that exist are "profit rules ⇄ allocations" (Product economics & profit participation with the Management Team) and "Bonus allocations from the team's profit participation" (Product Teams to Payroll & benefits).
+- Related: [Bonus payout contract](../../../management/knowledge-catalog/contracts/bonus-payout.md) (Management Team).
+
+## Open questions
+
+1. How the agreed allocation reaches Payroll & benefits: no context-map row and no cross-domain contract carries it, and the Bonus payout contract covers Product Teams only.
+2. How the calculated participation reaches this subdomain from Product economics & profit participation (another domain of the same team), and whether the figures are explained to the team first.
+3. Whether the share may be used for anything other than payments to members (entry, open question 1).
+4. A person who joined or left the team during the period.
+5. A member's personal stake in an allocation that includes the member's own part.
+6. What follows a failed consensus on the allocation; the route decided on 5 December 2026 speaks of hiring decisions only.
+7. Whether the allocation is tested against corporate bonus rules; they are not defined.
+8. Whether the allocation must add up to the calculated share, and what happens to a part left unallocated.
+9. What the Team decision log holds of the allocation (the amounts, or only that the team decided), and how long the allocation record is kept.
+10. Guarantees 6 and 7 have no scenario. Guarantee 4's "without the approval of another team" rests on the domain map placing the allocation in the team's own subdomain; no "Decisions from review" row states it for this team.
+11. The percentage, and the profit it applies to, are not recorded.

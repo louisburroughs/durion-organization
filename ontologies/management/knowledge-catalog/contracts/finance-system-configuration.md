@@ -1,0 +1,100 @@
+---
+id: mgmt:catalog/contract/finance-system-configuration
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/finance-system-configuration
+graph_nodes: [mgmt:capability/finance-system-configuration]
+sources:
+  - mgmt:catalog/capability/finance-system-configuration
+  - mgmt:catalog/specification/finance-system-configuration
+  - mgmt:catalog/contract/funding-envelope-accounting
+  - mgmt:catalog/contract/capital-allocation
+  - mgmt:catalog/policy/portfolio-capital-apart-from-corporate-own-spending
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+---
+
+# Finance system configuration: capability contract
+
+Promises Accounting & financial reporting, and through it the rest of Finance & Investor Relations, that the finance system can hold a funding envelope against each product and team concerned, in a change a role holder approved, with the data already in the system intact, and that configuration never sets or alters an envelope. It covers only that change (`mgmt:journey/portfolio-capital-allocation`, stage 6); the capability's other configuration and data changes are not covered.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The change needed | That funding envelopes are to be recorded in the books for named products and teams, and what the finance system cannot yet hold. Open: what is configured for an envelope (entry, open question 3) | Accounting & financial reporting (funding envelope accounting; same subdomain) | no | always |
+| That the platform work a change needs is done | A fact about the platform: accounts, integrations or vendor contact | Workplace technology & support | no | when a change needs platform work. Open: how the need reaches it (entry, open question 5) |
+| The approval or the decline of a prepared change | A role holder's decision on the change | Financial controller (candidate role). Open: who may approve (entry, open question 2) | no | always, before a change takes effect |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The configuration the finance system holds | Which products and teams it can hold a funding envelope against | Accounting & financial reporting (held there, with the system's configuration and data) | no |
+| That the change is in effect | A fact funding envelope accounting can rely on | Accounting & financial reporting (funding envelope accounting; same subdomain) | no |
+
+No input or output is a fact about a person. The finance system's other data may include personal data; it is held in Accounting & financial reporting and is outside this contract.
+
+## Preconditions
+
+1. The change needed is stated: funding envelopes are to be recorded in the books for the products and teams concerned (`mgmt:journey/portfolio-capital-allocation`, stage 6; `mgmt:journey/finance-system-change`, stage 1, "Statement of the change"; specification, "An approved change lets the finance system hold funding envelopes").
+2. The change is a change to the system's configuration or data, not to its platform (Management domain map, Decisions from review, "Who runs the corporation's HR/payroll and finance systems?"; specification, "Platform work is not done as configuration").
+3. Where a change needs platform work, Workplace technology & support has done it (Management context map, Workplace technology & support to Accounting & financial reporting). Open: what a change does while it waits (entry, Exceptions).
+
+## Guarantees
+
+1. After an approved change the finance system can hold a funding envelope against each product and team the change was stated for ("An approved change lets the finance system hold funding envelopes").
+2. A prepared change does not take effect until a role holder has approved it; until then the finance system holds what it held before ("A prepared change does not take effect until a role holder approves it"; rests on the capability's candidate mode).
+3. A configuration change never sets or alters a funding envelope; an envelope comes only from the decided capital allocation ("Configuration does not set or alter a funding envelope").
+4. The data already in the finance system, the actuals in the books among it, is as it was after a change takes effect ("The data in the finance system is intact after a change"; rests on the candidate outcome of `mgmt:journey/finance-system-change`).
+5. Platform matters (accounts, integrations, vendor contact) are not changed here ("Platform work is not done as configuration").
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A change is to be prepared and the change needed is not stated | `mgmt.not-ready.finance-system-change-not-stated` | Nothing is prepared | States which products and teams need an envelope held, then starts again |
+| A change was to take effect, or is relied on, and no role holder has approved it | `mgmt.not-ready.finance-system-change-not-approved` | The finance system holds what it held before (guarantee 2) | Takes the change to approval |
+| The role holder declines a prepared change | `mgmt.declined.finance-system-change-not-accepted` | The change does not stand; the finance system holds what it held before | Changes the prepared change and proposes it again |
+| A prepared change would set or alter a funding envelope | `mgmt.not-permitted.funding-envelope-set-by-configuration` | The change is not made; each envelope stays as the capital allocation set it (guarantee 3) | Takes the envelope to Capital planning; prepares the change again without it |
+| What is asked for is platform work | `mgmt.not-permitted.finance-platform-work-not-configuration` | Nothing is changed here (guarantee 5) | Takes it to Workplace technology & support |
+| A change needs platform work that is not done | `mgmt.not-ready.finance-platform-work-not-done` | The change does not take effect. Open: how the need reaches Workplace technology & support | Waits for the platform work |
+| What is to be configured for an envelope is needed and what a funding envelope contains is not defined | `mgmt.undecided.funding-envelope-content-not-defined` (existing) | Nothing is assumed about an envelope's content | Stops and raises the open question (entry, open question 3) |
+| A change is to be tested before it is in use | `mgmt.undecided.finance-system-change-testing` | Open | Stops and raises the open question (entry, open question 1) |
+| The approver of a change is also the one who posts entries, and segregation is asked for | `mgmt.undecided.configuration-and-posting-segregation` | Open | Stops and raises the open question (entry, open question 2) |
+
+## Rules enforced
+
+- Management domain map, Decisions from review, "Who runs the corporation's HR/payroll and finance systems?" (no catalog entry): precondition 2 and guarantee 5.
+- `mgmt:catalog/policy/portfolio-capital-apart-from-corporate-own-spending` and the capital allocation contract (guarantee 5 there): guarantee 3 here. No envelope exists for the corporation's own capital spending, so none is configured.
+- The capability's candidate mode (graph: "a role holder approves each because configuration determines what the books record"): guarantee 2. A candidate, not a rule.
+
+## Related capabilities
+
+Edges to other capabilities of the journey *Allocating capital and funding envelopes across the product portfolio*.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Finance system configuration | parallel_with | Funding envelope accounting (`mgmt:capability/funding-envelope-accounting`) | Both are used in stage 6. Whether recording an envelope always needs a configuration change first is open (entry, open question 4), so no `requires` is claimed |
+| Capital allocation (`mgmt:capability/capital-allocation`) | precedes | Finance system configuration | Order only: stage 4 comes before stage 6 in the journey map. Configuration takes no envelope and sets none (guarantee 3) |
+
+## Links
+
+- Capability entry: [`../capabilities/finance-system-configuration.md`](../capabilities/finance-system-configuration.md)
+- Specification: [`../specifications/finance-system-configuration.feature`](../specifications/finance-system-configuration.feature)
+- Rules: [`../policies/portfolio-capital-apart-from-corporate-own-spending.md`](../policies/portfolio-capital-apart-from-corporate-own-spending.md)
+- Decisions: Management domain map, Decisions from review, "Who runs the corporation's HR/payroll and finance systems?" and "Is the standard billing service part of the finance system?"
+- Cross-domain contracts it relies on: none written. The context-map row Workplace technology & support to Accounting & financial reporting ("Platform administration of the finance system (accounts, integrations, vendor contact)") has no contract yet; it belongs to Workplace technology & support, which owns what is exposed.
+
+## Open questions
+
+1. Testing before a change is in use (entry, open question 1): guarantee 2 covers approval, not testing.
+2. Who may approve a change, and segregation from posting entries (entry, open question 2).
+3. What is configured for an envelope (entry, open question 3), and whether a change is needed in every planning round (entry, open question 4).
+4. How a need for platform work reaches Workplace technology & support: the context-map row runs one way (entry, open question 5).
+5. The change needed and the result pass inside Accounting & financial reporting, one subdomain; no cross-domain contract is needed for them.
+6. Whether the same contract holds for the capability's other uses (a new team's accounts, an accounting policy, a profit participation rule, billing set-up, a system brought into use): not written here. The funding envelope accounting contract (open question 6) expects this contract to take over the question of a product and team's accounts in the books; it does not yet.

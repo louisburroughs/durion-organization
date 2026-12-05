@@ -1,0 +1,109 @@
+---
+id: pt:catalog/contract/conflict-of-interest-handling
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/conflict-of-interest-handling
+graph_nodes: [pt:capability/conflict-of-interest-handling]
+sources:
+  - pt:catalog/capability/conflict-of-interest-handling
+  - pt:catalog/specification/conflict-of-interest-handling
+  - mgmt:catalog/policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
+  - pt:catalog/invariant/consensus-not-voting
+  - pt:catalog/contract/consensus-decision-making
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/domain-map.md
+---
+
+# Conflict of interest handling: capability contract
+
+Promises a Product Team that a member's personal stake in a matter is known to the team before it decides, that the rule applied to it is the one Governance sets and no other, and that nothing is recorded as a member's interest that the member has not declared. It promises nothing about what the rule requires: its content is not recorded. It sits in **Consensus decisions & escalation** (Product Team, Management domain). `pt:journey/tmlu-agreement` uses it at stage 3. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The matter before the team | Which collective matter is to be decided, and of what kind (a TMLU agreement or review, a removal, a bonus allocation, another matter) | Consensus decisions & escalation (`pt:capability/consensus-decision-making`); for the kinds named, Responsibilities & TMLUs, Membership & hiring, Profit participation allocation (graph relations) | depends on the matter | always |
+| The conflict-of-interest rule | The rule the team applies; content not recorded (open question 1) | Governance, Management Team (context map, "Code of conduct and conflict-of-interest rule", into the Product Team) | no | always |
+| A member's declaration | That a member has a personal stake in the matter, and of what kind | The member, for themselves | yes; held in the team's own records, Consensus decisions & escalation (*Proposed*) | when a member has a stake |
+| Known stakes | Stakes already known for members; Open: what they are and where they are held (open question 4) | Open | yes | Open |
+| A stake a role has identified | That a member may have a stake in a matter of the role's kind | Membership coordinator (removals), TMLU steward (TMLU reviews), Profit participation steward (bonus allocations) (graph, contributing roles) | yes | when one is identified |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The declared interests in the matter | That named members have declared a stake in the matter | Consensus decisions & escalation (Consensus facilitator; the team deciding) | yes |
+| A possible stake | That a check shows a member may have a stake the member has not declared | The member; Consensus facilitator | yes |
+| How the rule was applied | Open: what the rule required and what was done (open question 1) | Consensus decisions & escalation | yes |
+| That no stake is known | That no member has declared, and no check has shown, a stake in the matter | Consensus decisions & escalation | no |
+
+## Preconditions
+
+1. A matter is before the team for a consensus decision (specification, Background; `pt:capability/consensus-decision-making`, precondition 1 of its contract).
+2. For recording a declared interest: the member has declared the stake themselves ("A member's personal stake is known to the team before it decides"; "A possible stake found by a check is not a declared interest").
+
+## Guarantees
+
+1. A stake a member has declared in a matter is known to the team before it decides the matter ("A member's personal stake is known to the team before it decides").
+2. The rule applied is the conflict-of-interest rule set in Governance; the team sets and changes none of its own ("The team applies Governance's rule and sets none of its own"; `mgmt:catalog/policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance`, points 1 and 2).
+3. A possible stake found by a check is put to the member and to the Consensus facilitator, and is never recorded as the member's declared interest unless the member declares it ("A possible stake found by a check is not a declared interest"; graph mode reason, a candidate).
+4. Handling a stake decides nothing: the matter is a decision of the team only by consensus, never by a vote or tie-breaker ("Handling a stake does not replace consensus"; `pt:catalog/invariant/consensus-not-voting`).
+5. No AI agent declares an interest for a member or judges whether a decision stands (graph mode reason, a candidate). No scenario.
+
+## Error behaviour
+
+Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are new with this contract.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A stake is to be checked or recorded and no matter is before the team for a consensus decision | `pt.not-ready.no-matter-before-the-team` | Nothing is recorded | Bring the matter to the team first (Consensus decision-making) |
+| A possible stake is to be recorded as a declared interest and the member has not declared it | `pt.not-ready.interest-not-declared-by-member` | Nothing is recorded as the member's interest (guarantee 3) | Put the possible stake to the member |
+| Declared interests are looked for and none is recorded for the matter | `pt.not-found.declared-interest-not-found` | Nothing changes | Treat the matter as having no known stake, or run the check |
+| The team is asked to set or change the conflict-of-interest rule | `pt.not-permitted.conflict-of-interest-rule-set-in-governance` | No rule of the team's own stands (guarantee 2) | Take it to Governance (Management Team) |
+| It must be said what the rule requires of a member with a stake, or whether a matter can be decided or a decision stands | `pt.undecided.personal-stake-in-decision` (exists) | Open; the stake is known to the team and nothing else follows from this capability | Stop and raise the open question (open question 1) |
+| A member does not declare a stake another has identified, or a stake comes to light after the decision | `pt.undecided.undeclared-or-late-stake` | Open; nothing is recorded as the member's interest and the decision is unchanged | Stop and raise the open question (open question 6) |
+| Every member, or nearly every member, has a stake in the matter (a bonus allocation, for example) | `pt.undecided.stake-shared-by-the-deciders` | Open | Stop and raise the open question (open question 2) |
+| The check against known stakes is asked for and no source says what known stakes are or where they are held | `pt.undecided.known-stakes-not-defined` | Open; no check result is given | Stop and raise the open question (open question 4) |
+
+## Rules enforced
+
+- `mgmt:catalog/policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance`: guarantee 2 and the error `pt.not-permitted.conflict-of-interest-rule-set-in-governance`.
+- `pt:catalog/invariant/consensus-not-voting`: guarantee 4.
+- Guarantees 3 and 5 rest on the graph's mode reason, which is a candidate.
+
+## Related capabilities
+
+Edges to capabilities of `pt:journey/tmlu-agreement` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `pt:capability/conflict-of-interest-handling` | precedes | `pt:capability/consensus-decision-making` | Guarantee 1: declared stakes are known to the team before it decides (both in stage 3 of `pt:journey/tmlu-agreement`; `pt:journey/consensus-decision` puts the check at stage 2, the decision at stage 3). Not `requires`: the Consensus decision-making contract has no precondition on it, and what the rule makes of a stake is Open |
+
+No edge to `pt:capability/tmlu-negotiation`: the graph names a TMLU review as a source of matters, not a negotiation. No edge to `pt:capability/tmlu-record-keeping`.
+
+## Links
+
+- Capability entry: [`../capabilities/conflict-of-interest-handling.md`](../capabilities/conflict-of-interest-handling.md)
+- Specification: [`../specifications/conflict-of-interest-handling.feature`](../specifications/conflict-of-interest-handling.feature)
+- Rules: [`code-of-conduct-and-conflict-of-interest-rule-set-in-governance`](../../../management/knowledge-catalog/policies/code-of-conduct-and-conflict-of-interest-rule-set-in-governance.md); [`consensus-not-voting`](../invariants/consensus-not-voting.md)
+- Decisions: Management domain map, Decisions from review, "Who sets the code of conduct and the conflict-of-interest rule for consensus decisions?".
+- Capability contracts it meets: [`consensus-decision-making.md`](consensus-decision-making.md).
+- Cross-domain contracts it relies on: none exists for the row "Code of conduct and conflict-of-interest rule" (Governance to Consensus decisions & escalation, in both context maps). Governance owns what is exposed, so the contract is the Management Team's to write.
+
+## Open questions
+
+1. The content of the conflict-of-interest rule is not recorded, so no guarantee says what happens to a member with a stake or to the decision. Needs agreement from `mgmt-strategy-governance`.
+2. Decisions in which every decider has a stake (bonus allocations).
+3. The member whose own TMLU or removal is being decided: whether and how they take part.
+4. What "known stakes" are, where they are held and for how long.
+5. No context-map row brings bonus allocations to be decided from Profit participation allocation to Consensus decisions & escalation.
+6. An undeclared stake, a stake found after the decision, and too few members remaining.
+7. Whether the code of conduct is applied in this capability as well as the rule.
+8. Guarantee 5 has no scenario.
+9. Law on members' interests in a team's decisions: none is stated (US federal, Delaware and the states involved, not listed; Canada by province). The RAG holds no source.

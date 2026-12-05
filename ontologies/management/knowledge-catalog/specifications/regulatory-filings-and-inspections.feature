@@ -1,0 +1,49 @@
+# id: mgmt:catalog/specification/regulatory-filings-and-inspections
+# status: draft
+# steward: TBD
+# capability: mgmt:capability/regulatory-filings-and-inspections
+# sources: ontologies/management/domain-models/domain-map.md (Risk & Compliance, Compliance; Decisions from
+#          review, who leads a government inquiry or audit),
+#          ontologies/management/domain-models/context-map.md (section 3, External parties),
+#          ontologies/management/domain-models/journey-map.md (mgmt:journey/regulatory-filing;
+#          mgmt:journey/regulatory-inspection; mgmt:journey/capital-raise, stage 6),
+#          ontologies/management/knowledge-graph/graph.yaml (candidate)
+# rules: mgmt:catalog/policy/obligations-published-once-for-every-domain, mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
+# Not covered, because undecided: what this capability does beside Offering filings in a capital raise;
+# the line between a routine inspection or notice and an inquiry or audit; who signs a filing; a filing
+# that is late or rejected; content that is missing or disputed.
+# See Open questions in capabilities/regulatory-filings-and-inspections.md.
+Feature: Regulatory filings and inspections
+
+  Scenario: A routine compliance filing that falls due is submitted and recorded
+    Given a routine compliance filing falls due under a published obligation
+    And the subdomains that hold its content have supplied it
+    And the filing has passed the disclosure gate
+    When the Compliance officer approves the filing
+    Then the filing is submitted to the regulator or government agency
+    And the filing is recorded in the history of dealings with that regulator
+
+  Scenario: Nothing is submitted until a role holder has approved it
+    Given a routine compliance filing has been prepared
+    And the Compliance officer has not approved it
+    When the filing is asked to be submitted
+    Then the filing is not submitted
+
+  Scenario: A notice that opens an inquiry or audit is passed to the government inquiry response
+    Given a notice from a regulator or government agency has arrived
+    And the notice opens an inquiry or audit
+    When the notice is received in Compliance
+    Then the notice is passed to the government inquiry response
+    And the notice is not answered as a routine notice
+
+  Scenario: Tax, statutory financial and offering filings are not made here
+    Given a filing that falls due is a tax return, a statutory financial filing or an offering filing
+    When the filing is brought as a routine compliance filing
+    Then the filing is not prepared or submitted as a routine compliance filing
+    And the one who brought it is told which subdomain keeps that filing
+
+  Scenario: The findings of a routine inspection are passed on for follow-up
+    Given a regulator or government agency has carried out a routine inspection
+    When the Compliance officer approves the record of the inspection and its findings
+    Then the findings are passed on for control remediation follow-up
+    And the inspection is recorded in the history of dealings with that regulator

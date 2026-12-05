@@ -1,0 +1,101 @@
+---
+id: mgmt:catalog/contract/break-glass-access-custody
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/break-glass-access-custody
+graph_nodes: [mgmt:capability/break-glass-access-custody]
+sources:
+  - mgmt:catalog/capability/break-glass-access-custody
+  - mgmt:catalog/specification/break-glass-access-custody
+  - mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
+  - bss:catalog/policy/emergency-access-not-held-in-identity-access-management
+  - tech:catalog/contract/responsibility-cover-planning
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/technical/domain-models/journey-map.md
+---
+
+# Break-glass access custody: capability contract
+
+Promises a team whose member holds a critical account alone that emergency access to a registered critical account is held in Workplace technology & support, by people, within the access policy; and that an account recovered with it is handed to an authorised holder, with the use recorded and the access reset. Written for a departing Technical Team member's accounts (`tech:journey/member-resignation`, stage 4). It does not say who may ask for emergency access or who authorises its use: that is not set.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The registration of a critical account | Which critical account is held by one person or one team alone, and that emergency access to it is to be held. Open: what makes an account critical, and what is lodged (entry, open questions 3 and 4) | The team that depends on the account. For the Technical Team: Responsibilities & TMLUs (graph relation; TMLU steward in this journey's stage 4). Open: no context-map row carries it | yes (who holds the account); held in the team and, for administrative access, in Business Support's Privileged access register | always |
+| That the holder is unavailable | That the person or team holding the critical account cannot use it. Open: whether a member who has resigned and is still at work counts (entry, open question 2) | Open: the team; in this journey the resignation reaches the team in Membership & hiring | yes | before emergency access is used |
+| The request to use emergency access, and its authorisation | That the use of emergency access for an account is asked for and authorised | Open: who may ask and who authorises is not set (Management journey map, stage 3 gap) | Open | before emergency access is used |
+| The authorised holder | Who is to hold the recovered account from now on | Open: who names them (entry, open question 5) | yes | before the hand-over |
+| The access policy | Published policy | Security policy & risk and Identity & access management (Business Support Team). Open: no context-map row carries it to the Management Team | no | always |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| That emergency access is held | That a registered critical account has emergency access held in Workplace technology & support | The team that registered it. Open: whether the Privileged access register is told | no |
+| The recovered account | The critical account, handed to the authorised holder | The authorised holder. Open: how Business Support's Access provisioning takes part (entry, open question 7) | yes |
+| The record of the use | That emergency access was used for an account, and that it was reset afterwards | Kept in Workplace technology & support. Open: who else is told (entry, open question 9) | yes |
+
+## Preconditions
+
+1. The critical account is registered for emergency access ("Emergency access to a critical account held by one person is held in Workplace technology & support"; Management journey map, *Holding and using emergency access to critical accounts*, stage 1).
+2. The holder of the account is unavailable ("A recovered critical account is handed to an authorised holder"; graph description). Needed for guarantees 2 to 4 only.
+3. An authorised holder is named to receive the account (same scenario). Needed for guarantee 2 only. Open: who names them.
+4. Business Support's access policy is published ("Emergency access works within the access policy"; `mgmt:catalog/policy/workplace-technology-within-security-and-access-policies`). Open: its content is not in the repository.
+
+## Guarantees
+
+1. Emergency access to a registered critical account is held in Workplace technology & support; it is not held in Identity & access management or in the member's own team ("Emergency access to a critical account held by one person is held in Workplace technology & support"; both domain maps, Decisions from review).
+2. An account recovered with emergency access is handed to an authorised holder ("A recovered critical account is handed to an authorised holder").
+3. Every use of emergency access is recorded (same scenario).
+4. After a use the emergency access is reset (same scenario). Open: what a reset consists of.
+5. Emergency access is held and used within the access policy ("Emergency access works within the access policy").
+6. Emergency access is used by a person holding the accountable role, never by an AI agent ("Only a person uses emergency access"; graph mode, a candidate).
+7. The custody decides no reallocation of responsibilities and arranges no cover: both stay in the member's own team (Management domain map, Decisions from review, key-person dependency; `tech:catalog/contract/responsibility-cover-planning`, guarantee 6).
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| Emergency access is asked about, or to be used, for an account that is not registered | `mgmt.not-found.critical-account-not-registered` | Nothing is recovered; no emergency access is held for the account | Has the account registered by the team that depends on it. What happens when the holder is already gone is Open |
+| Whether an account counts as critical is needed and no rule states it | `mgmt.undecided.critical-account-not-defined` | Open | Stops and raises the open question (entry, open question 3) |
+| Emergency access is to be used and no rule says who may ask or who authorises | `mgmt.undecided.emergency-access-request-and-authorisation` | Nothing is recovered | Stops and raises the open question (entry, open question 1) |
+| Emergency access is asked for an account whose holder has resigned and is still available | `mgmt.undecided.emergency-access-for-a-departing-holder` | Open | Stops and raises the open question (entry, open question 2) |
+| An account is recovered and nobody is named to hold it | `mgmt.not-ready.authorised-holder-not-named` | The account is not handed over; the use is recorded (guarantee 3) | Has the authorised holder named. Open: by whom |
+| An AI agent, or a person who does not hold the accountable role, tries to use or record a use of emergency access | `mgmt.not-permitted.emergency-access-only-by-accountable-person` | Nothing is recovered (guarantee 6) | Brings the matter to a person holding the Workplace technology administrator role |
+| The access policy is not published | `mgmt.undecided.security-and-access-policies-not-defined` (existing) | Open | Stops and raises the open question |
+
+## Rules enforced
+
+- `bss:catalog/policy/emergency-access-not-held-in-identity-access-management` (Business Support Team; the same decision is in the Management domain map): guarantee 1.
+- `mgmt:catalog/policy/workplace-technology-within-security-and-access-policies`: precondition 4 and guarantee 5.
+
+## Related capabilities
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Responsibility cover planning (`tech:capability/responsibility-cover-planning`) | precedes | Break-glass access custody (`mgmt:capability/break-glass-access-custody`) | Order of the journey: cover is planned at stage 3 and the access hand-over is at stage 4, where both are listed. The cover-planning contract names "Critical accounts with a single holder" as a fact for Workplace technology & support with what is passed left Open, so no `requires` or `triggers` is reported |
+
+Joiner and leaver setup (`mgmt:capability/joiner-and-leaver-setup`) is in the same stage; no source relates closing the leaver's accounts to the custody of emergency access, and the two journeys order them differently (entry, open question 6), so no edge is reported. Responsibility allocation (stage 3) decides who takes the member's responsibilities; no source says that names the authorised holder, so no edge is reported.
+
+## Links
+
+- Capability entry: [`../capabilities/break-glass-access-custody.md`](../capabilities/break-glass-access-custody.md)
+- Specification: [`../specifications/break-glass-access-custody.feature`](../specifications/break-glass-access-custody.feature)
+- Rules: [`../../../business-support/knowledge-catalog/policies/emergency-access-not-held-in-identity-access-management.md`](../../../business-support/knowledge-catalog/policies/emergency-access-not-held-in-identity-access-management.md); [`../policies/workplace-technology-within-security-and-access-policies.md`](../policies/workplace-technology-within-security-and-access-policies.md)
+- Decisions: Management domain map, Decisions from review, "Who holds emergency (break-glass) access to critical accounts held by one person or one team?"; "Who holds the company-wide view of key-person dependency?". Business Support domain map, Decisions from review, "Does Identity & access management hold emergency (break-glass) access?".
+- Cross-domain contracts it relies on: none. The registration of a critical account (from a team), the hand-over with Identity & access management and the access policy each cross a team boundary, and no context-map row carries any of them, so no cross-domain contract was written.
+
+## Open questions
+
+1. Who may ask for emergency access and who authorises its use (entry, open question 1). Until it is set, no use can be carried out under this contract.
+2. What the custody does in a resignation, where the holder is still available (entry, open question 2).
+3. What makes an account critical, and who registers a Technical Team account with what (entry, open questions 3 and 4).
+4. Who the authorised holder is and who names them (entry, open question 5).
+5. The hand-overs across a team boundary have no context-map row (see Links).
+6. What a reset consists of, and who is told of a use (entry, open question 9).

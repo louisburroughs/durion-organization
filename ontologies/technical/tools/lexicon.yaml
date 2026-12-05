@@ -5,6 +5,33 @@ id: tech:tools/lexicon
 status: draft
 language_default: en
 entries:
+- key: tech:term/advancement-of-a-member
+  terms:
+    en:
+    - Advancement (of a member)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/agreed-allocation-of-the-profit-share
+  terms:
+    en:
+    - Agreed allocation (of the profit share)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/agreed-tmlu
+  terms:
+    en:
+    - Agreed TMLU
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/allocated-commitments
   terms:
     en:
@@ -18,6 +45,15 @@ entries:
   terms:
     en:
     - Allocation of responsibilities
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/allocation-proposal
+  terms:
+    en:
+    - Allocation proposal
   capabilities: []
   rules: []
   operations: []
@@ -42,6 +78,33 @@ entries:
   documents:
   - tech:contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection
   related: []
+- key: tech:term/closed-tmlu-record
+  terms:
+    en:
+    - Closed TMLU record
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/commitment-match
+  terms:
+    en:
+    - Commitment match
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/compiled-report
+  terms:
+    en:
+    - Compiled report
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/confirmation-of-budget-for-the-hire
   terms:
     en:
@@ -64,6 +127,15 @@ entries:
   terms:
     en:
     - Cover gap
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/current-tmlu
+  terms:
+    en:
+    - Current TMLU
   capabilities: []
   rules: []
   operations: []
@@ -96,6 +168,43 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/drafted-work-plan
+  terms:
+    en:
+    - Drafted work plan
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/escalation-to-the-management-team
+  terms:
+    en:
+    - Escalation (to the Management Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated
+  related: []
+- key: tech:term/evidence-of-delivered-work
+  terms:
+    en:
+    - Evidence of delivered work
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/evidence-of-growth-through-mentoring
+  terms:
+    en:
+    - Evidence of growth (through mentoring)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/experienced-mentor
   terms:
     en:
@@ -105,10 +214,55 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/fact-about-a-review
+  terms:
+    en:
+    - Fact about a review
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/fact-about-a-tmlu-record
+  terms:
+    en:
+    - Fact about a TMLU record
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/first-responsibilities
   terms:
     en:
     - First responsibilities
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/fixed-date-of-a-mandatory-change
+  terms:
+    en:
+    - Fixed date (of a mandatory change)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/graduate-hire
+  terms:
+    en:
+    - Graduate hire
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/graduate-intake
+  terms:
+    en:
+    - Graduate intake
   capabilities: []
   rules: []
   operations: []
@@ -136,6 +290,15 @@ entries:
   terms:
     en:
     - Initial assessment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/joint-experiment
+  terms:
+    en:
+    - Joint experiment
   capabilities: []
   rules: []
   operations: []
@@ -172,6 +335,25 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/long-unselected-ready-member
+  terms:
+    en:
+    - Long-unselected ready member
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes
+  related: []
+- key: tech:term/mandatory-cross-team-change
+  terms:
+    en:
+    - Mandatory cross-team change
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/matter-under-decision
   terms:
     en:
@@ -190,6 +372,7 @@ entries:
   operations: []
   documents:
   - tech:contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection
+  - tech:contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes
   related: []
 - key: tech:term/membership-change
   terms:
@@ -269,10 +452,28 @@ entries:
   documents: []
   related:
   - tech:journey/new-hire-onboarding-and-assessment
+- key: tech:term/outcome-report
+  terms:
+    en:
+    - Outcome report
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/pairing-mentor
   terms:
     en:
     - Pairing (mentor)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/partner-exchange
+  terms:
+    en:
+    - Partner exchange
   capabilities: []
   rules: []
   operations: []
@@ -287,10 +488,64 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/planned-work
+  terms:
+    en:
+    - Planned work
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/prepared-evidence
   terms:
     en:
     - Prepared evidence
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/profit-share-technical-team
+  terms:
+    en:
+    - Profit share (Technical Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/proposed-match
+  terms:
+    en:
+    - Proposed match
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/published-criteria-advancement-and-transfer
+  terms:
+    en:
+    - Published criteria (advancement and transfer)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/readiness-finding
+  terms:
+    en:
+    - Readiness finding
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/readiness-review
+  terms:
+    en:
+    - Readiness review
   capabilities: []
   rules: []
   operations: []
@@ -305,6 +560,7 @@ entries:
   operations: []
   documents:
   - tech:contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection
+  - tech:contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes
   related: []
 - key: tech:term/ready-sandbox
   terms:
@@ -324,10 +580,73 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/recognised-advancement
+  terms:
+    en:
+    - Recognised advancement
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/recorded-commitments
+  terms:
+    en:
+    - Recorded commitments
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/referral-of-an-unresolved-issue
+  terms:
+    en:
+    - Referral (of an unresolved issue)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/remaining-development-needs
   terms:
     en:
     - Remaining development needs
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/replanning
+  terms:
+    en:
+    - Replanning
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/research-agreement
+  terms:
+    en:
+    - Research agreement
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/research-partner
+  terms:
+    en:
+    - Research partner
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/research-partnership
+  terms:
+    en:
+    - Research partnership
   capabilities: []
   rules: []
   operations: []
@@ -341,7 +660,27 @@ entries:
   rules: []
   operations: []
   documents:
+  - bss:contract/membership-hiring-to-employment-separation-team-members-resignation
+  - mgmt:contract/membership-hiring-to-employment-separation-management-team-members-resignation
   - tech:contract/membership-hiring-to-employment-separation-team-members-resignation
+  related: []
+- key: tech:term/result-of-a-review
+  terms:
+    en:
+    - Result of a review
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/review-conversation
+  terms:
+    en:
+    - Review conversation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: tech:term/revision-of-the-skills-framework
   terms:
@@ -361,10 +700,37 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/scheduled-initial-assessment
+  terms:
+    en:
+    - Scheduled initial assessment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/selected-member
   terms:
     en:
     - Selected member
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/shared-research-question
+  terms:
+    en:
+    - Shared research question
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/shared-results
+  terms:
+    en:
+    - Shared results
   capabilities: []
   rules: []
   operations: []
@@ -406,6 +772,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/steps-already-taken
+  terms:
+    en:
+    - Steps already taken
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/team-membership-technical-team
   terms:
     en:
@@ -433,6 +808,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/tmlu-record
+  terms:
+    en:
+    - TMLU record
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/tmlu-review
+  terms:
+    en:
+    - TMLU review
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/tools-development-sandbox
   terms:
     en:
@@ -446,6 +839,42 @@ entries:
   terms:
     en:
     - Transfer hand-over
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/unmatched-work
+  terms:
+    en:
+    - Unmatched work
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/unresolved-issue
+  terms:
+    en:
+    - Unresolved issue
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/work-plan-technical-team
+  terms:
+    en:
+    - Work plan (Technical Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/workload-view
+  terms:
+    en:
+    - Workload view
   capabilities: []
   rules: []
   operations: []

@@ -1,0 +1,259 @@
+# Tool design for the capability "Offering filings" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/offering-filings, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the outside legal service prepares; a person reviews and approves each
+# filing before it is submitted; only a committed investor is handed over.
+
+id: "mgmt:tools/operations/offering-filings"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/offering-filings"
+contract: "mgmt:catalog/contract/offering-filings"
+
+mode: "ai-led-human-approved"
+provider: "third-party"
+
+realization: provider_handover
+realization_note: "The provider is third-party in the graph: an outside legal service prepares the filing; the operations describe the hand-over, the hand-back and Durion's approval."
+
+operations:
+  - id: "mgmt:operation/offering-filings/hand-over-filing-instruction"
+    purpose: "Hand the offering and the information for it to the outside legal service, with the instruction to prepare the filing."
+    kind: command
+    when_to_use: >-
+      Use it when there is an offering to be filed and the rules that apply are known from Compliance.
+    when_not_to_use: >-
+      It submits nothing to a regulator. Do not use it to decide which filings the law
+      requires: that judgement is the outside legal service's, on Compliance's rules.
+    inputs:
+      - fact: "The offering to be filed"
+        from: "mgmt:subdomain/new-investor-relations"
+        personal_data: true
+        required: always
+      - fact: "Securities and offering rules"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+        note: "Open: their content is recorded nowhere."
+      - fact: "Financial information required in the filing"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: conditional
+        note: "When a filing needs it."
+    outputs:
+      - fact: "The instruction to prepare a filing"
+        to: "external party: outside legal service"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [3, 6]
+    errors:
+      - "mgmt.undecided.offering-filing-requirements"
+      - "mgmt.undecided.offering-counsel-engagement"
+    permission: "mgmt:permission/offering-filings/hand-over-filing-instruction"
+    callers:
+      roles:
+        - "mgmt:role/investor-relations-officer"
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/investor-relations-officer"
+      moment: before_effect
+      what_is_approved: "That the outside legal service is instructed, and what is given to it."
+    open: true
+    open_note: "How the outside legal service is engaged, and which filings an offering needs, are open (contract open questions 2 and 3). The personal-data flag is a precaution (open question 6)."
+
+  - id: "mgmt:operation/offering-filings/record-prepared-filing"
+    purpose: "Record the prepared filing the outside legal service hands back, for review."
+    kind: command
+    when_to_use: >-
+      Use it when the outside legal service has handed back a prepared filing.
+    when_not_to_use: >-
+      It approves and submits nothing. It does not change what the service prepared.
+    inputs:
+      - fact: "The prepared filing"
+        from: "external party: outside legal service"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The prepared filing, for approval"
+        to: "mgmt:role/investor-relations-officer"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "mgmt.provider-unavailable.offering-filing-not-prepared"
+    permission: "mgmt:permission/offering-filings/record-prepared-filing"
+    callers:
+      roles:
+        - "mgmt:role/investor-relations-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/investor-relations-officer"
+      moment: before_effect
+      what_is_approved: "That what is recorded is the filing as the outside legal service handed it back; nothing is submitted on this step."
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/offering-filings/approve-offering-filing"
+    purpose: "Approve a prepared offering filing for submission."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the accountable role has reviewed the prepared filing.
+    when_not_to_use: >-
+      Never called by an AI agent. It is not the disclosure gate and it is not a signature
+      for the company; who signs is not recorded.
+    inputs:
+      - fact: "The prepared filing, for approval"
+        from: "mgmt:subdomain/new-investor-relations"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The approval of the filing"
+        to: "mgmt:subdomain/new-investor-relations"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "mgmt.not-found.offering-filing-not-found"
+    permission: "mgmt:permission/offering-filings/approve-offering-filing"
+    callers:
+      roles:
+        - "mgmt:role/investor-relations-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/investor-relations-officer"
+      moment: before_effect
+      what_is_approved: "That this prepared filing may be submitted to the securities regulators."
+    open: true
+    open_note: "Whether anyone beyond the accountable role holder approves, and who signs, are open (contract open question 5)."
+
+  - id: "mgmt:operation/offering-filings/decline-offering-filing"
+    purpose: "Decline a prepared offering filing."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the accountable role finds that the prepared filing must not be submitted as it stands.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not withdraw the offering.
+    inputs:
+      - fact: "The prepared filing, for approval"
+        from: "mgmt:subdomain/new-investor-relations"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "That the prepared filing does not stand"
+        to: "mgmt:subdomain/new-investor-relations"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "mgmt.declined.offering-filing-not-approved"
+      - "mgmt.not-found.offering-filing-not-found"
+    permission: "mgmt:permission/offering-filings/decline-offering-filing"
+    callers:
+      roles:
+        - "mgmt:role/investor-relations-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/investor-relations-officer"
+      moment: before_effect
+      what_is_approved: "That the prepared filing is not submitted."
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/offering-filings/issue-offering-filing"
+    purpose: "Submit an approved offering filing to the securities regulators."
+    kind: command
+    when_to_use: >-
+      Use it when the filing is approved and has passed the disclosure gate.
+    when_not_to_use: >-
+      Do not use it for a filing that is not approved. Where it is not settled whether this
+      capability or Compliance's regulatory filings submits, it stops.
+    inputs:
+      - fact: "The approval or the decline of the filing"
+        from: "mgmt:role/investor-relations-officer"
+        personal_data: false
+        required: always
+      - fact: "That the filing is cleared for release"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+        note: "And Compliance (the disclosure gate)."
+    outputs:
+      - fact: "The offering filing submitted"
+        to: "external party: securities regulators"
+        personal_data: true
+    preconditions: [3, 4]
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.not-ready.offering-filing-not-approved"
+      - "mgmt.not-ready.communication-not-cleared-at-disclosure-gate"
+      - "mgmt.undecided.offering-filing-submission-route"
+      - "mgmt.undecided.regulator-response-to-offering-filing"
+    permission: "mgmt:permission/offering-filings/issue-offering-filing"
+    callers:
+      roles:
+        - "mgmt:role/investor-relations-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/investor-relations-officer"
+      moment: before_effect
+      what_is_approved: "The submission approved in approve-offering-filing; nothing else is submitted."
+    open: true
+    open_note: "Whether New investor relations or Compliance submits and answers the regulator is open (contract open question 1); whether the outside legal service submits on Durion's behalf is not recorded either."
+
+  - id: "mgmt:operation/offering-filings/hand-over-committed-investor"
+    purpose: "Hand a committed investor, with the investor record, over to Existing investor relations."
+    kind: command
+    when_to_use: >-
+      Use it once an investor has committed, so that reporting to the investor can begin from one record.
+    when_not_to_use: >-
+      Do not use it for a prospective investor who has not committed. It does not record a
+      shareholder: where the shareholder register is kept is not stated.
+    inputs:
+      - fact: "That an investor has committed"
+        from: "mgmt:subdomain/new-investor-relations"
+        personal_data: true
+        required: always
+        note: "Open: what makes an investor committed."
+    outputs:
+      - fact: "The investor handover"
+        to: "mgmt:subdomain/existing-investor-relations"
+        personal_data: true
+    preconditions: [5]
+    guarantees: [4, 5]
+    errors:
+      - "mgmt.not-ready.investor-not-committed"
+      - "mgmt.undecided.investor-commitment-not-defined"
+    permission: "mgmt:permission/offering-filings/hand-over-committed-investor"
+    callers:
+      roles:
+        - "mgmt:role/investor-relations-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/investor-relations-officer"
+      moment: before_effect
+      what_is_approved: "That this investor has committed and passes to Existing investor relations."
+    open: true
+    open_note: "When an investor counts as committed, what the investor record holds and where shareholders are registered are open (contract open question 4; entry open questions 5 and 8)."
+
+open_questions:
+  - "No event is defined: the filing goes to an external party, the investor handover stays inside Finance & Investor Relations, and no cross-domain contract carries anything to or from this capability."
+  - "The outside legal service is written as an external party; no context-map row links External legal counsel to New investor relations."
+  - "No operation takes a regulator's response; mgmt.undecided.regulator-response-to-offering-filing is listed where it can surface."
+  - "The personal-data flags on the filing are set to true as a precaution until it is known whether a filing names persons; Data Management & Security has not reviewed them."

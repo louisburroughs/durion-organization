@@ -1,0 +1,104 @@
+---
+id: bss:catalog/contract/work-to-commitment-matching
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: bss:capability/work-to-commitment-matching
+graph_nodes: [bss:capability/work-to-commitment-matching]
+sources:
+  - bss:catalog/capability/work-to-commitment-matching
+  - bss:catalog/specification/work-to-commitment-matching
+  - bss:catalog/contract/team-work-planning
+  - bss:catalog/contract/tmlu-record-keeping
+  - bss:catalog/policy/business-support-team-keeps-its-own-tmlu-records
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/knowledge-graph/graph.yaml
+---
+
+# Work-to-commitment matching: capability contract
+
+Promises a Business Support Team member that no planned work is recorded as matched to the member unless the member has confirmed it against the member's own TMLU, and promises the team that work no commitment covers is shown, not hidden, and that matching changes no commitment. It sits in **Project management** (Business Support Team, Team Management). In `bss:journey/new-member-onboarding` it is used at stage 5. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The planned work | Which work the team plans, and which member is planned to do it | Project management (`bss:capability/team-work-planning`, the draft or the current plan; which of the two is Open, open question 5) | yes; held in Project management | always |
+| The members' recorded commitments | What members have committed to in their TMLUs. What of it matching may read is Open (open question 1) | Responsibilities & TMLUs (`bss:capability/tmlu-record-keeping`; graph, "source of members' commitments"; Business Support TMLU record keeper) | yes; held in the team's own TMLU records | always |
+| The member's confirmation | That the member confirms the work assigned against the member's TMLU | The member concerned, in person (no role in the graph stands for a member) | yes | always, before a match is recorded |
+| The approval | That the proposed match is approved | Business Support work coordinator (*Proposed*; open question 2) | no | always, before a match is recorded |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The matched work | Which planned work is matched to which member, who confirmed it | Project management (Team work planning; Progress tracking; Business Support work coordinator) | yes; held in Project management |
+| The unmatched work | Which planned work no member's commitments cover, or no member has confirmed; never a commitment's content | Business Support work coordinator; Business Support TMLU record keeper (for TMLU review); Membership & hiring (graph, the work coordinator's "View of where the team's work exceeds members' commitments", to Staffing needs identification) | no |
+
+## Preconditions
+
+1. The work to be matched is set out in the team's work plan ("Work planned for a new member is matched to the member's first TMLU", Given; made true by `bss:capability/team-work-planning`). Whether a draft is enough is Open (open question 5).
+2. The commitments of the member concerned are recorded in the team's own TMLU records (same scenario, Given; made true by `bss:capability/tmlu-record-keeping`, guarantee 1 of its contract).
+
+## Guarantees
+
+1. Work recorded as matched is matched to a member who confirmed it against the member's TMLU, and the Business Support work coordinator approved the match ("Work planned for a new member is matched to the member's first TMLU"; graph mode and mode reason, candidates).
+2. No match is recorded without the member's confirmation; the work is shown as unmatched ("No match is recorded without the member's confirmation").
+3. Planned work that no member's recorded commitments cover is shown as unmatched to the Business Support work coordinator ("Work that no member's commitments cover is shown as unmatched and changes no commitment").
+4. Matching changes no TMLU commitment and states no staffing need (same scenario; domain map, Responsibilities & TMLUs and Membership & hiring rows).
+5. Matching keeps no TMLU record and passes no content of a TMLU on: its outputs name work and members, never a commitment's content (`bss:catalog/policy/business-support-team-keeps-its-own-tmlu-records`, points 1 and 4, the latter *Proposed* there; no scenario).
+
+## Error behaviour
+
+All codes below are new with this contract, except where marked.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| Work is to be matched and it is not set out in the team's work plan | `bss.not-ready.own-planned-work-not-set-out` | Nothing is matched | Have the work planned (Team work planning), then start again |
+| Work is to be matched to a member whose commitments are not recorded in the team's own TMLU records | `bss.not-ready.own-member-commitments-not-recorded` | Nothing is matched to that member | Have the member's TMLU negotiated and recorded (TMLU negotiation, TMLU record keeping) |
+| A match is to be recorded and the member has not confirmed the work assigned | `bss.not-ready.own-matching-member-not-confirmed` | No match is recorded; the work is shown as unmatched (guarantee 2) | Ask the member. What happens when the member does not confirm is Open (open question 3) |
+| A match is to be recorded and the Business Support work coordinator has not approved it | `bss.not-ready.own-matching-not-approved` | No match is recorded | Put the proposed match to the Business Support work coordinator |
+| Matching is asked to change a commitment, or to state a staffing need | `bss.declined.own-matching-changes-no-commitment` | No commitment is changed and no need stated (guarantee 4) | Take it to TMLU review and TMLU negotiation, or to Staffing needs identification |
+| It must be known what of a member's commitments matching, or an AI agent doing it, may read | `bss.undecided.own-tmlu-commitments-for-matching` (new with `bss:catalog/contract/tmlu-record-keeping`) | Open; no content of a TMLU is passed on (guarantee 5) | Stop and raise the open question (open question 1) |
+| It matters to the caller what follows for unmatched work | `bss.undecided.own-unmatched-work-next-step` | Open; the work stays shown as unmatched | Stop and raise the open question (open question 4) |
+| It matters whether matching runs on a draft plan or an approved one | `bss.undecided.own-planning-and-matching-order` (new with `bss:catalog/contract/team-work-planning`) | Open | Stop and raise the open question (open question 5) |
+
+## Rules enforced
+
+- `bss:catalog/policy/business-support-team-keeps-its-own-tmlu-records`: guarantee 5 and the Personal data columns.
+
+Guarantees 1 and 2 rest on the graph's mode and mode reason, which are candidates. Guarantee 4 rests on the domain map's rows for Responsibilities & TMLUs and Membership & hiring.
+
+## Related capabilities
+
+Edges to capabilities of `bss:journey/new-member-onboarding` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `bss:capability/work-to-commitment-matching` | requires | `bss:capability/tmlu-record-keeping` | Precondition 2: the member's commitments are recorded in the team's own TMLU records only because record keeping recorded them (its contract, guarantee 1; graph, "source of members' commitments"; stage 4 before stage 5) |
+| `bss:capability/work-to-commitment-matching` | requires | `bss:capability/team-work-planning` | Precondition 1: the work to be matched is set out only because planning set it out (`bss:journey/team-work-planning-cycle`, stage 2 before stage 3). In the onboarding journey both are in stage 5; whether a draft plan is enough is open question 5 |
+
+No edge to `bss:capability/tmlu-negotiation` or `bss:capability/responsibility-allocation`: matching reads recorded commitments, not the negotiation or the allocation.
+
+## Links
+
+- Capability entry: [`../capabilities/work-to-commitment-matching.md`](../capabilities/work-to-commitment-matching.md)
+- Specification: [`../specifications/work-to-commitment-matching.feature`](../specifications/work-to-commitment-matching.feature)
+- Rules: [`business-support-team-keeps-its-own-tmlu-records`](../policies/business-support-team-keeps-its-own-tmlu-records.md)
+- Decisions: Business Support domain map, Decisions from review, "Who keeps TMLU records?" and "How does Business Support run itself?".
+- Capability contracts it follows or feeds: [`team-work-planning.md`](team-work-planning.md), [`tmlu-record-keeping.md`](tmlu-record-keeping.md).
+- Cross-domain contracts it relies on: none exists, and none was written. Every hand-over stays inside Team Management.
+
+## Open questions
+
+1. What of a member's commitments matching may read, and whether an AI agent may read them at all. The graph's mode reason assumes AI analyses "recorded commitments"; the record-keeping policy keeps a TMLU's content in the team's own TMLU records.
+2. What the work coordinator's approval adds to the member's confirmation, and whether it is wanted.
+3. What happens when a member does not confirm the work assigned.
+4. What follows for unmatched work: replanning, a TMLU review, a staffing need or outside help.
+5. Whether matching runs on a draft plan or an approved one.
+6. How notice of a leave reaches matching (`mgmt:journey/leave-request`, stage 3); no context-map row carries it.
+7. Guarantee 5 has no scenario.

@@ -1,0 +1,121 @@
+---
+id: bss:catalog/contract/pricing-advice
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: bss:capability/pricing-advice
+graph_nodes: [bss:capability/pricing-advice]
+sources:
+  - bss:catalog/capability/pricing-advice
+  - bss:catalog/specification/pricing-advice
+  - bss:catalog/policy/financial-advice-is-advisory
+  - bss:catalog/contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
+  - bss:catalog/contract/product-p-l-reporting
+  - mgmt:catalog/policy/venture-authorization-reserved-to-the-management-team
+  - pt:catalog/capability/product-business-model-outline
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+---
+
+# Pricing advice: capability contract
+
+Promises those who ask for it pricing options and their effect, set out as advice within the published pricing limits. It never promises, and never returns, a price, an approval, a refusal or an authorization of a product. Written for `bss:journey/new-product-economics`, stage 1; the capability's other journeys were not examined (capability entry, "Used by").
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| Request for pricing advice | That those who will decide a price ask for pricing advice (entry, "Starts when") | In this journey: candidate role Venture proposer (Product Team). The context-map row names Team budget & P&L; where a proposer's request comes from is Open (Open question 3) | no | always |
+| The pricing question | What is to be priced and what is being considered for it. In this journey, the proposed business model; whether the business model outline is what is handed over is Open (entry, open question 6) | Open (Open question 3) | no | always |
+| The published team pricing limit | The limit for team pricing, set by the Management Team and published in the service catalog (domain map, Decisions from review; Management glossary, "Delegated limits") | Service catalog & service levels (Business Support) | no | always; its value is not yet defined, see Error behaviour |
+| Product results | The product's actual figures (glossary, "Product results"); the graph names "product margin and cost figures" | Product economics & profit participation (Business Support; same domain) | no | always; when none exist (a proposed product), see Error behaviour |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| Pricing options | Options for the price, each within the published team pricing limit, as advice (specification, scenario 1). What an option contains is Open (entry, open question 9) | Those who asked. Over the context-map row "pricing, expense, budget and funding advice" that is Team budget & P&L (Product Team); for a proposer it is Open (Open question 3) | no |
+| The effect of each option | Open: what the effect is measured in is not defined (entry, open question 9) | As above | no |
+| Record of the advice | Open (entry, open question 10) | Open | Open |
+
+## Preconditions
+
+1. Pricing advice has been asked for. Nothing requires anyone to ask (policy `financial-advice-is-advisory`; entry, open question 7).
+2. The pricing question has been stated (specification, Background). In this journey it rests on the proposed business model; no source says which capability hands it over (entry, open question 6).
+3. The team pricing limit is published in the service catalog (specification, Background; domain map, Decisions from review, "Who sets the limits ...?"). Publication sits in Service catalog & service levels. The limit has no value yet.
+4. Product results for the product are available from Product economics & profit participation (context map, row "Product economics & profit participation → Pricing, budgeting & expense advisory: product results"; Product P&L reporting contract, guarantee 2). For a proposed product this does not hold; see Error behaviour.
+
+## Guarantees
+
+1. Pricing options and the effect of each are set out for those who asked, as advice. Scenario: "Pricing options are set out within the published pricing limits".
+2. Every option is within the published team pricing limit; the advice never goes beyond the Management Team's limits and never changes them. Same scenario; policy `financial-advice-is-advisory`, "What it does not change".
+3. The pricing decision stays with those who asked: a price they settle on within the limit stands, whether or not it was one of the options, and needs no approval from Business Support. Scenario: "The pricing decision stays with those who asked".
+4. The advice never authorizes a proposed product and is never presented as the Management Team's decision on it. Scenario: "Pricing advice does not authorize the proposed product".
+5. No charge is made for the advice. Scenario: "The advice is not charged"; domain map, scope decision "Funding".
+6. It never sets a price, a plan or a subscription anywhere, and records no finance transaction (entry, "Rules it depends on"; domain map, Decisions from review, "Who handles finance transactions?").
+7. Nothing is given as advice until the accountable role has approved the proposed options. This follows the capability's candidate mode in the graph, not a rule; no scenario covers it (entry, open question 11).
+
+It does not guarantee that an option within the limit exists, nor that any option rests on actual figures when there are no product results (Open questions 1 and 2).
+
+## Error behaviour
+
+Codes are defined in [`errors.md`](errors.md), or are new and listed in this run's notes for it. No scenario covers any of these; the handling is *Proposed:* shape only, and the `undecided` ones stop and raise the open question.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| No pricing question has been stated (precondition 2) | `bss.not-ready.pricing-question-not-stated` | No options are worked out; nothing is decided for those who asked | States what is to be priced, then asks again |
+| The team pricing limit has no value (precondition 3) | `bss.undecided.delegated-limit-values` (existing) | No option is presented as within the limit | Open: the limits have no values yet (Open question 1) |
+| No actual product results exist, for example a proposed product (precondition 4) | `bss.undecided.no-product-results-baseline` (existing) | No effect is given as if a baseline of actual figures existed | Open: waits on Open question 2 |
+| Advice is asked for a product that is only proposed, and no source says whether a team pricing limit applies to it or where the advice arrives | `bss.undecided.pricing-advice-for-proposed-product` | No option is presented as within a limit that may not apply; the Management Team's decision on the proposal is untouched (guarantee 4) | Open: waits on Open questions 1 and 3 |
+| The preferred price falls outside the published limit | `bss.undecided.price-outside-pricing-limit` | No option outside the limit is given (guarantee 2); nothing is escalated on the askers' behalf | Open: waits on Open question 4 |
+| The accountable role does not accept the proposed options | `bss.declined.pricing-options-not-accepted` | Nothing is given as advice (guarantee 7) | The options are prepared again |
+| The request comes from a team that is not a Product Team | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: entry open question 8 |
+
+## Rules enforced
+
+- `bss:catalog/policy/financial-advice-is-advisory`: precondition 1, guarantees 1 and 3, and the limits in guarantee 2.
+- `mgmt:catalog/policy/venture-authorization-reserved-to-the-management-team`: guarantee 4. Honoured from this side; the rule is the Management Team's.
+- `pt:catalog/invariant/consensus-not-voting`: guarantee 3, where those who decide are a team (its decision is by consensus).
+- Business Support domain map, Decisions from review, "Who sets the limits for outside buying, delegated signature and team pricing?" (a decision, not a rule entry): precondition 3 and guarantee 2.
+
+## Related capabilities
+
+Edges within `bss:journey/new-product-economics` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `bss:capability/pricing-advice` | parallel_with | `bss:capability/budget-planning-advice` | Same stage 1; neither is named as the other's input |
+| `bss:capability/pricing-advice` | parallel_with | `pt:capability/product-business-model-outline` | Same stage 1. Not `requires`: no source says the outline is handed over as the pricing question (precondition 2; Open question 5) |
+| `bss:capability/pricing-advice` | parallel_with | `pt:capability/new-venture-proposal` | Same stage 1; neither is named as the other's input |
+| `bss:capability/pricing-advice` | precedes | `mgmt:capability/investment-case-management` | Stage 1 comes before stage 2. Not `requires`: nothing says an investment case cannot be made without the advice (Open question 6) |
+
+No edge is reported to `bss:capability/product-p-l-reporting` (stage 4): precondition 4 would make this capability `require` it, but for a proposed product the view cannot exist at stage 1, so the edge is not claimed for this journey.
+
+## Links
+
+- Capability entry: [`../capabilities/pricing-advice.md`](../capabilities/pricing-advice.md)
+- Specification: [`../specifications/pricing-advice.feature`](../specifications/pricing-advice.feature)
+- Rules: [`../policies/financial-advice-is-advisory.md`](../policies/financial-advice-is-advisory.md); [`venture-authorization-reserved-to-the-management-team`](../../../management/knowledge-catalog/policies/venture-authorization-reserved-to-the-management-team.md); [`consensus-not-voting`](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md)
+- Decisions: Business Support domain map, scope decision "Funding" (no charges to teams) and "Decisions from review" (the Management Team sets the limits; Business Support publishes them; credits and refunds fall under the team pricing limit)
+- Cross-domain contracts it relies on: [`pricing-budgeting-expense-advisory-to-team-budget-pl-advice.md`](pricing-budgeting-expense-advisory-to-team-budget-pl-advice.md), over the row "pricing, expense, budget and funding advice". That contract already exists, so none was written; its "Pricing advice" rows are marked Open and can now be filled from this contract. Product results and the published limit come over links inside Business Support: the first inside the Financial Advisory domain (a shared model); the second from Service Management, for which no context-map row to this subdomain exists (Open question 7).
+
+## Open questions
+
+For the steward (the answer would change a stage or a specification outcome):
+
+1. The team pricing limit has no value, and whether it applies at all to a proposed product is not recorded (entry, open questions 1 and 2). Would change guarantee 2 and the first scenario for this journey.
+2. What the advice is grounded in when no product results exist (entry, open question 3; Product Team domain map, open question 4).
+3. Where the advice arrives, and where the request comes from, when the asker is a Venture proposer: the only row ends in Team budget & P&L (entry, open question 5).
+4. What happens when the preferred price falls outside the limit (entry, open question 4).
+
+Parked:
+
+5. Whether the business model outline is the pricing question handed over (entry, open question 6). If it is, the edge to Product business model outline becomes `requires`.
+6. Whether asking is required before the investment decision (entry, open question 7).
+7. No context-map row carries the published limits from Service catalog & service levels to Pricing, budgeting & expense advisory; the graph relates the capability to that subdomain ("publication of the pricing limits"). Needs agreement from `bss-service-management`.
+8. What a pricing option and its effect contain; the record of the advice; the service level; teams other than Product Teams; the candidate mode and role names (entry, open questions 8 to 11).
+9. The cross-domain contract's "Pricing advice" rows (Exposed, Required, Error behaviour) are still Open there; they were not edited in this run.
+10. Legal constraints on pricing (US federal and state; Canada) have no source in the RAG (entry, open question 12).

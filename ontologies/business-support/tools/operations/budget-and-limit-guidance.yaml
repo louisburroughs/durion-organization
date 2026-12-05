@@ -1,0 +1,197 @@
+# Tool design for the capability "Budget and limit guidance". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from bss:catalog/contract/budget-and-limit-guidance, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: pt:journey/operating-budget-setting, stage 3, and the capability contract only.
+# Kept visible: the guidance is a service to the team and never an approval gate. The team's
+# request is an input fact. The approval block below is the Sourcing advisor's review AFTER
+# the effect, of the guidance only, never of the team's purchase, order or budget.
+
+id: "bss:tools/operations/budget-and-limit-guidance"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/budget-and-limit-guidance"
+contract: "bss:catalog/contract/budget-and-limit-guidance"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+
+operations:
+  - id: "bss:operation/budget-and-limit-guidance/check-fit-within-budget-and-limits"
+    purpose: "Check whether a team's planned buying fits within its budget and the published outside-buying limits."
+    kind: query
+    when_to_use: >-
+      Use it to compare planned buying with the team's budget and with the outside-buying
+      limits as the service catalog publishes them. It is the rule-checked part of the
+      guidance and returns the fit only.
+    when_not_to_use: >-
+      It changes nothing, approves nothing and explains nothing; for the explanation use the
+      issue operation. It never sets, changes or waives a limit. While the limits have no
+      values, or the budget to check against is not settled, stop and raise the question.
+    inputs:
+      - fact: "Planned buying: what the team plans to buy from outside and what it expects it to cost"
+        from: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+        required: always
+        note: "Whether a planned purchase can name an outside provider who is one person is not recorded (contract open question 7); if it can, this flag changes."
+      - fact: "The team's budget: what of the team's budget the buying must fit"
+        from: "bss:subdomain/pricing-budgeting-expense-advisory"
+        personal_data: false
+        required: open
+        note: "Over the row 'team budgets', whose contract is open; meanwhile the team states it itself. Which budget while the budget is being set is contract open question 1."
+      - fact: "The published outside-buying limits"
+        from: "bss:subdomain/service-catalog-service-levels"
+        personal_data: false
+        required: always
+        note: "No context-map row carries them to this subdomain (contract open question 5). They have no values yet."
+    outputs:
+      - fact: "Fit within the budget: that the planned buying fits or does not fit"
+        to: "bss:role/sourcing-advisor"
+        personal_data: false
+      - fact: "Fit within the limits: that the planned buying is within the published outside-buying limits or above one"
+        to: "bss:role/sourcing-advisor"
+        personal_data: false
+    preconditions: [2, 3, 4]
+    guarantees: [4]
+    errors:
+      - "bss.not-ready.planned-buying-not-stated"
+      - "bss.undecided.delegated-limit-values"
+      - "bss.undecided.team-budget-handover-to-sourcing"
+      - "bss.undecided.budget-to-guide-within"
+    permission: "bss:permission/budget-and-limit-guidance/check-fit-within-budget-and-limits"
+    callers:
+      roles:
+        - "bss:role/sourcing-advisor"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 and 5: which budget is checked against while the budget is being set, and how the published limits reach this subdomain. The limits have no values. Whether a team's own role may run the check itself is not recorded."
+
+  - id: "bss:operation/budget-and-limit-guidance/issue-budget-and-limit-guidance"
+    purpose: "Give a team guidance on how its planned buying fits within its budget and the published outside-buying limits."
+    kind: command
+    when_to_use: >-
+      Use it when a team has asked how to buy within its budget and limits and has stated what
+      it plans to buy; in this journey, while it gathers what its next operating budget must
+      cover. It explains the fit, states each limit as published and, when the buying does not
+      fit the budget, says so and points to Financial Advisory's alternatives.
+    when_not_to_use: >-
+      Do not use it when the team has not asked. It never approves or refuses a purchase,
+      never places an order, pays or chooses a vendor, and never sets, changes or waives a
+      limit. It does not work out the alternatives; that is Funding and phasing options.
+      Where the buying is above a limit, state that and stop: no route is recorded.
+    inputs:
+      - fact: "Request for guidance: that a team asks for budget and limit guidance"
+        from: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+        required: always
+        note: "Asking is the team's choice. An input fact, not a command the team must have approved. In this journey the stage names the Team finance steward (contract open question 3)."
+      - fact: "Planned buying: what the team plans to buy from outside and what it expects it to cost"
+        from: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+        required: always
+        note: "Whether a planned purchase can name an outside provider who is one person is not recorded (contract open question 7)."
+      - fact: "The team's budget: what of the team's budget the buying must fit"
+        from: "bss:subdomain/pricing-budgeting-expense-advisory"
+        personal_data: false
+        required: open
+        note: "Over the row 'team budgets', whose contract is open; meanwhile the team states it itself."
+      - fact: "The published outside-buying limits"
+        from: "bss:subdomain/service-catalog-service-levels"
+        personal_data: false
+        required: always
+        note: "They have no values yet; the operation then stops with the undecided error."
+    outputs:
+      - fact: "Guidance on fit within the budget, including that the planned buying does not fit when it does not"
+        to: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+      - fact: "Guidance on fit within the limits, each limit stated as published"
+        to: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+      - fact: "Pointer to alternatives: that funding, phasing or cost alternatives are available from Financial Advisory, when the buying does not fit the budget"
+        to: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+      - fact: "Record of the guidance (open: whether, where and for how long it is recorded is not decided)"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "bss.not-ready.planned-buying-not-stated"
+      - "bss.undecided.delegated-limit-values"
+      - "bss.undecided.team-budget-handover-to-sourcing"
+      - "bss.undecided.budget-to-guide-within"
+      - "bss.undecided.purchase-above-outside-buying-limit"
+      - "bss.undecided.advice-for-other-teams"
+    permission: "bss:permission/budget-and-limit-guidance/issue-budget-and-limit-guidance"
+    callers:
+      roles:
+        - "bss:role/sourcing-advisor"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/sourcing-advisor"
+      moment: after_effect
+      what_is_approved: "That the guidance given on fit within the budget and the published limits was sound; never the team's purchase, order, budget or decision."
+    open: true
+    open_note: "Contract open questions 1 to 4: which budget is used while the budget is being set, what follows above a limit, who gives the guidance in this stage and where it arrives, and whether the review comes before or after the team receives it."
+
+  - id: "bss:operation/budget-and-limit-guidance/list-budget-and-limit-guidance"
+    purpose: "List the budget and limit guidance given, for the review afterwards."
+    kind: query
+    when_to_use: >-
+      Use it when the Sourcing advisor reviews, after the effect, the guidance that was given
+      to teams, or when the Procurement guidance curator looks for what the plain-language
+      guide should cover.
+    when_not_to_use: >-
+      It changes nothing and corrects nothing. It is never a record of what a team bought or
+      decided, and never a basis for charging a team.
+    inputs:
+      - fact: "Record of the guidance"
+        from: "bss:subdomain/sourcing-purchasing"
+        personal_data: false
+        required: open
+        note: "Whether and where the guidance is recorded is open (contract open question 8)."
+    outputs:
+      - fact: "Guidance given, for review"
+        to: "bss:role/sourcing-advisor"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "bss.not-found.no-budget-and-limit-guidance-given"
+      - "bss.undecided.guidance-found-wrong-at-review"
+    permission: "bss:permission/budget-and-limit-guidance/list-budget-and-limit-guidance"
+    callers:
+      roles:
+        - "bss:role/sourcing-advisor"
+        - "bss:role/procurement-guidance-curator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What the review afterwards covers, and what follows when it finds guidance wrong, is not recorded (contract open question 4); the record it reads is open (8)."
+
+events:
+  - id: "bss:event/budget-and-limit-guidance/budget-and-limit-guidance"
+    direction: emits
+    fact: "Guidance on how the team's planned buying fits within its budget and the published outside-buying limits and, when it does not fit the budget, a pointer to alternatives"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice"
+    counterpart: "pt:subdomain/purchasing-outside-services"
+    operation: "bss:operation/budget-and-limit-guidance/issue-budget-and-limit-guidance"
+
+open_questions:
+  - "No operation for the team to make the request: the request and the planned buying arrive as input facts. Both context maps show the row 'sourcing and vendor advice' as one-way, out to the team (cross-domain contract, open question 1)."
+  - "The mode's rule puts a review after the effect on the command. It must not be built as a step the team waits on. Whether the guidance should instead be reviewed before the team receives it is for the steward (contract open question 4)."
+  - "The outside-buying limits have no values, so the check and the guidance on limits cannot be carried out yet."
+  - "No operation covers planned buying above a limit beyond stating it: no source says what follows (contract open question 2)."
+  - "No hand-over operation or event to Funding and phasing options: no context-map row carries a referral from Sourcing & purchasing advice to Pricing, budgeting & expense advisory, and asking for alternatives is the team's choice."
+  - "No operation corrects guidance that the review finds wrong, and none keeps the plain-language guide: the first is not recorded and the second is the Procurement guidance curator's contribution, with no contract line behind it."
+  - "Other journeys use this capability (purchase advice, over-limit purchase advice, limit changes, price setting, the Technical Team's budget cycle); those uses are outside this design."

@@ -1,0 +1,107 @@
+---
+id: bss:catalog/capability/profit-participation-calculation
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [bss:capability/profit-participation-calculation]
+sources:
+  - mgmt:rag/organizational-operating-model
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/business-support/knowledge-graph/graph.yaml
+  - mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support
+  - mgmt:catalog/contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules
+---
+
+# Profit participation calculation
+
+Calculates each team's profit participation under the Management Team's profit rules and issues the result to the team.
+
+This entry is a draft of a **candidate** capability (`props.status: candidate`, `basis: map` in the graph). Nothing here is agreed until the steward approves it.
+
+## Where it sits
+
+Subdomain **Product economics & profit participation**, in the **Financial Advisory** domain of the Business Support Team (`bss:subdomain/product-economics-profit-participation`). The domain map gives the subdomain "calculating each team's profit participation under the Management Team's rules".
+
+The graph relates the capability to four other places:
+
+- **Finance & Investor Relations** (Management Team), for the exchange of profit rules and allocations. The rules sit in Accounting & financial reporting (Management domain map, Decisions from review, "Who owns the profit participation rules?"); the context maps carry "profit rules ⇄ allocations" (Business Support) and "Profit participation rules out; calculated allocations back" (Management).
+- **Profit participation allocation** (Product Team, Finance), **Team budget & profit-share allocation** (Technical Team) and **Team budget & profit-share allocation** (Business Support Team), each the destination of the amount that is allocated there.
+
+The graph does not relate it to the Management Team's own profit-share allocation, although `bss:journey/profit-participation-calculation` says every team receives its figure (Open questions, 8).
+
+## Roles
+
+All roles are candidates from the graph; none is agreed.
+
+- **Accountable:** Profit participation calculator (`bss:role/profit-participation-calculator`).
+- **Contributing:** Product economics analyst (`bss:role/product-economics-analyst`), for the product-level P&L the calculation starts from; Service credit financial advisor (`bss:role/service-credit-financial-advisor`), for the effect of service credits and refunds on the participation amount.
+- **On the other sides:** Financial controller (`mgmt:role/financial-controller`), named by the journey maps for the rules and the returned allocations; Profit participation steward (`pt:role/profit-participation-steward`) in a Product Team.
+
+## How it is done
+
+Candidate, from the graph: mode **AI-led and human-approved**, secondary mode **deterministic**, provider **in-house**. Reason given there: "The calculation follows Management's rules in code, but each result feeds people's pay, so an accountable role approves it before issue."
+
+## Starts when
+
+A product-level P&L view exists for the product and the profit participation rules in force apply to it. In `bss:journey/new-product-economics` (stage 5, "Inclusion in profit participation") that is once the new product has been opened in the books (stage 3) and cost allocation and the product P&L have been extended to it (stage 4).
+
+## Ends when
+
+The team has been issued its profit participation, and the calculated allocation has been returned to Accounting & financial reporting. The capability ends with a calculated figure issued: it allocates nothing inside the team and pays nothing.
+
+## Exceptions
+
+- **The product still runs on a funding envelope, before any profit.** How the profit rules treat it is not in the repository (gap on stage 5 of the journey). Not settled; this is the case the journey is about (Open questions, 1).
+- **No profit participation rule is in force.** Nothing is calculated (Management cross-domain contract for the rules, Error behaviour).
+- **A case no rule covers**, or a rule that turns on a definition that is not set (distributable profit, losses, reserves). Business Support supplies no rule of its own; the case goes back as undecided (same contract, Permitted interactions and Error behaviour).
+- **The period is not closed.** Whether a participation may be calculated from a period that is not closed is not settled; the Product P&L reporting contract raises the same point for the view.
+- **The Management Team does not agree with the calculated figures.** Whether it confirms them before issue, and where a disagreement goes, is not stated (gap on stage 4 of `bss:journey/profit-participation-calculation`).
+- **A team questions its figure.** That is `bss:journey/profit-participation-query`, not covered here.
+
+## Rules it depends on
+
+- [Profit participation rules are set by the Management Team and applied by Business Support](../../../management/knowledge-catalog/policies/profit-participation-rules-set-by-management-applied-by-business-support.md) (`mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support`, Management Team, draft): the rules sit in Accounting & financial reporting; Business Support applies them and returns the calculated allocations.
+- [Which profits a member shares in follows the team the member belongs to](../../../management/knowledge-catalog/policies/profit-sharing-follows-team-membership.md) (Management Team, draft). This capability calculates a team's share, not a member's; the rule is linked because it says which profits a team's members share in.
+- [The team sets its own bonus structure, within corporate rules](../../../product-team/knowledge-catalog/policies/bonus-structure-within-corporate-rules.md) (Product Team, draft): what a team does with its share is the team's, in Profit participation allocation; not this capability's.
+
+Not rule entries, but recorded in the domain maps: finance transactions (the books, payables, payroll) sit with the Management Team (Business Support domain map, Decisions from review, "Who handles finance transactions?"; scope decision "Payroll and benefits"), so this capability records nothing in the books and pays nothing; and a Product Team allocates its own share to marketing, bonuses or R&D (Product Team domain map, Profit participation allocation).
+
+The profit participation rules themselves are in no knowledge catalog (the Management policy's open questions; Product Team domain map, open question 4).
+
+## Used by
+
+- `bss:journey/new-product-economics`, "Setting up the economics of a new product", **stage 5**, "Inclusion in profit participation".
+- Other Business Support journeys: `bss:journey/profit-participation-calculation` (stages 3, 4 and 5), `bss:journey/profit-participation-query` (2 and 4), `bss:journey/credit-refund-financial-effect` (6), `bss:journey/product-end-economics` (5), `bss:journey/profit-rule-or-limit-change-impact` (2), `bss:journey/profit-share-allocation` (1).
+- Management Team journeys: `mgmt:journey/profit-participation-determination` (2), `mgmt:journey/profit-participation-rule-change` (5), `mgmt:journey/product-financial-wind-down` (5), `mgmt:journey/profit-share-bonus-payout` (1), `mgmt:journey/mgmt-profit-share-allocation` (1).
+- Product Team journey: `pt:journey/profit-share-allocation` (2). Technical Team journey: `tech:journey/profit-share-allocation-cycle` (1).
+
+Only the first was examined for this draft.
+
+## Specification
+
+[`../specifications/profit-participation-calculation.feature`](../specifications/profit-participation-calculation.feature)
+
+## Contract
+
+[`../contracts/profit-participation-calculation.md`](../contracts/profit-participation-calculation.md) (draft). The hand-over to a Product Team is in the cross-domain contract [`product-economics-profit-participation-to-profit-participation-allocation-profit-participation.md`](../contracts/product-economics-profit-participation-to-profit-participation-allocation-profit-participation.md) (draft).
+
+## Open questions
+
+1. **How the profit rules treat a product still running on a funding envelope, before profit** (gap on stage 5 of the journey). Until it is recorded, what "inclusion in profit participation" produces for a new product is not known: a figure of nothing, no figure, or a figure under a rule of its own. Funding for products that are not yet profitable is still to define (Product Team domain map, open question 4). Needs agreement from `mgmt-finance-investor-relations`.
+2. **The rules themselves are not recorded**, nor are the definitions they turn on: distributable profit, cost allocation, the treatment of losses and reserves, payout timing (Management policy, open questions). The calculation cannot be specified beyond "under the rules in force".
+3. **Does the Management Team confirm the calculated figures before they are issued to the team?** Not stated (gap on stage 4 of `bss:journey/profit-participation-calculation`; the Management cross-domain contract, open question 4). The order of "returned" and "issued" depends on it.
+4. **The profit participation statement is not defined.** The context map lists it as a message still to define as a catalog entry ("Next steps", 2). What is issued to a team is described here only as "its profit participation".
+5. **When and how often the calculation is made**, and whether it may rest on a period that is not closed. Not recorded.
+6. **When the new product enters the calculation**: from the period it is opened in the books, from its first revenue, or from another point. Not recorded.
+7. **Whether a calculated allocation ever names a member.** The maps say "each team's share" (Management cross-domain contract, open question 3). Treated here as per team and not personal data; if it can name a member, it is personal data and feeds a person's pay.
+8. **Teams without a product.** The domain map says "each team's profit participation"; the Technical and Business Support Teams are funded by a share of company profits, and the graph gives no destination in the Management Team. What the calculation starts from for those teams (there is no product-level P&L) is not recorded. No context-map row carries profit participation to Business Support's own Team budget & profit-share allocation or to the Management Team's.
+9. **How service credits and refunds enter the amount.** The graph has the Service credit financial advisor contribute it; no rule says how.
+10. **Is the result recorded, and for how long?** Not stated. A figure that feeds pay is likely a company record; retention would sit with Records management & retention (`bss-data-management-security`) and no source in the RAG covers it.
+11. **Tax or accounting treatment of profit participation** (US federal and state; Canada) is not this capability's and has no source in the RAG beyond the Management notes on bonus pay. Nothing is stated here.
+12. **The mode and the role names are candidates.**

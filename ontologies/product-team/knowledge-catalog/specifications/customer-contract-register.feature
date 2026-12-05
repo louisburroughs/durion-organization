@@ -1,0 +1,45 @@
+# id: pt:catalog/specification/customer-contract-register
+# status: draft
+# steward: TBD
+# capability: pt:capability/customer-contract-register
+# sources: ontologies/product-team/domain-models/domain-map.md (Sales & customer contracts; Decisions from review:
+#          what the team owes a customer after signature; the record of promised service levels; reach of legal
+#          holds and the retention schedule), ontologies/product-team/domain-models/context-map.md (service levels
+#          promised to each customer), ontologies/product-team/knowledge-graph/graph.yaml (mode reason)
+# rules: pt:catalog/policy/team-keeps-its-customer-contract-register,
+#        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything,
+#        bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
+# Not covered, because undecided: what an entry or a service level holds; a self-service customer's accepted
+# terms; signed partner contracts; the retention period of a contract record; whether a signed customer
+# contract is also kept in the corporation's records. See Open questions in capabilities/customer-contract-register.md.
+Feature: Customer contract register
+
+  Scenario: A signed customer contract is entered once the Account executive has confirmed the entry
+    Given a customer contract has been signed under the right authority
+    And its obligations and promised service levels have been extracted into a proposed entry
+    When the Account executive confirms the proposed entry
+    Then the contract is in the register
+    And the entry states what the contract obliges the team to do
+    And the entry states the service levels promised to the customer
+
+  Scenario: A proposed entry that is not confirmed is not the register's entry
+    Given a proposed entry has been extracted from a signed customer contract
+    When the Account executive has not confirmed it
+    Then the register does not show it as the contract's entry
+    And nobody reads promised service levels from it
+
+  Scenario: A contract that is not signed is not entered
+    Given a customer contract was returned unsigned with reasons
+    When an entry in the register is asked for
+    Then no entry is made
+    And the team is held to nothing by it
+
+  Scenario: SRE and Pricing & subscriptions read the promised service levels from the register
+    Given a confirmed entry states the service levels promised to a customer
+    When the Site reliability engineer or the Pricing steward needs the promised service levels
+    Then they are read from the register
+
+  Scenario: A legal hold suspends the disposal of a contract record
+    Given a legal hold covers contract records the team holds
+    When disposal of one of those records is asked for
+    Then the record is kept

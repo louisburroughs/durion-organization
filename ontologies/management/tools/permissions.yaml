@@ -6,6 +6,46 @@ status: draft
 generated_from:
 - operations/*.yaml
 permissions:
+- id: mgmt:permission/above-limit-contract-signature/propose-contract-review
+  capability: mgmt:capability/above-limit-contract-signature
+  kind: command
+  operations:
+  - mgmt:operation/above-limit-contract-signature/propose-contract-review
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: Prepare the review of a contract that exceeds a team's delegated signature limit, with its issues flagged, for the signatory to decide on. Signs nothing.
+  described: true
+- id: mgmt:permission/above-limit-contract-signature/approve-signature
+  capability: mgmt:capability/above-limit-contract-signature
+  kind: command
+  operations:
+  - mgmt:operation/above-limit-contract-signature/approve-signature
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Decide to sign a contract above a delegated limit and bind the corporation by it. Only a person on the list of who may sign for the company; never an AI agent.
+  described: true
+- id: mgmt:permission/above-limit-contract-signature/decline-signature
+  capability: mgmt:capability/above-limit-contract-signature
+  kind: command
+  operations:
+  - mgmt:operation/above-limit-contract-signature/decline-signature
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Return a contract above a delegated limit to the team unsigned, with reasons. Only a person; never an AI agent.
+  described: true
+- id: mgmt:permission/above-limit-contract-signature/read-signature-decision
+  capability: mgmt:capability/above-limit-contract-signature
+  kind: query
+  operations:
+  - mgmt:operation/above-limit-contract-signature/read-signature-decision
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: See whether a contract passed on for signature is signed, returned or still awaiting a decision, and who signed.
+  described: true
 - id: mgmt:permission/advancement-outcome-intake/record-outcome
   capability: mgmt:capability/advancement-outcome-intake
   kind: command
@@ -116,6 +156,96 @@ permissions:
   ai_agent: unattended
   description: Lets the holder read which benefit plans are on offer under the approved programme; it shows nothing about any employee.
   described: true
+- id: mgmt:permission/board-membership-changes/read-board-change
+  capability: mgmt:capability/board-membership-changes
+  kind: query
+  operations:
+  - mgmt:operation/board-membership-changes/read-board-change
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: See a proposed or recorded change to the board's membership, including who is nominated, and where it stands.
+  described: true
+- id: mgmt:permission/board-membership-changes/propose-board-change
+  capability: mgmt:capability/board-membership-changes
+  kind: command
+  operations:
+  - mgmt:operation/board-membership-changes/propose-board-change
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: Take up a board nomination or proposal and have the resolution and the register update prepared as drafts.
+  described: true
+- id: mgmt:permission/board-membership-changes/approve-board-change
+  capability: mgmt:capability/board-membership-changes
+  kind: command
+  operations:
+  - mgmt:operation/board-membership-changes/approve-board-change
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Approve the prepared papers of a decided board change so that it is recorded in the register of directors.
+  described: true
+- id: mgmt:permission/board-membership-changes/decline-board-change
+  capability: mgmt:capability/board-membership-changes
+  kind: command
+  operations:
+  - mgmt:operation/board-membership-changes/decline-board-change
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Decline prepared board-change papers that are wrong or not backed by a decision.
+  described: true
+- id: mgmt:permission/board-reporting/read-board-decision
+  capability: mgmt:capability/board-reporting
+  kind: query
+  operations:
+  - mgmt:operation/board-reporting/read-board-decision
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder see what the board decided on a matter that was put to it, including that it has not decided or did not approve.
+  described: true
+- id: mgmt:permission/board-reporting/propose-board-pack
+  capability: mgmt:capability/board-reporting
+  kind: command
+  operations:
+  - mgmt:operation/board-reporting/propose-board-pack
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder assemble a board pack from the measures, findings and matters supplied and put it to the Corporate secretary for approval; nothing reaches the board by this.
+  described: true
+- id: mgmt:permission/board-reporting/approve-board-pack
+  capability: mgmt:capability/board-reporting
+  kind: command
+  operations:
+  - mgmt:operation/board-reporting/approve-board-pack
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Lets the holder approve an assembled board pack as what the board will receive; a person only, never an AI agent.
+  described: true
+- id: mgmt:permission/board-reporting/issue-board-pack
+  capability: mgmt:capability/board-reporting
+  kind: command
+  operations:
+  - mgmt:operation/board-reporting/issue-board-pack
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Lets the holder pass the approved board pack to the board; a person only, never an AI agent.
+  described: true
+- id: mgmt:permission/board-reporting/record-board-decision
+  capability: mgmt:capability/board-reporting
+  kind: command
+  operations:
+  - mgmt:operation/board-reporting/record-board-decision
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Lets the holder record what the board decided on a matter, as the board gave it, and bring it back to where the matter sits.
+  described: true
 - id: mgmt:permission/bonus-payout/record-bonus-allocations
   capability: mgmt:capability/bonus-payout
   kind: command
@@ -145,6 +275,46 @@ permissions:
   approval: false
   ai_agent: with_person
   description: Lets the holder see whether a team's bonus allocations have been received and paid, for the team as a whole and without any person's pay.
+  described: true
+- id: mgmt:permission/break-glass-access-custody/record-critical-account-registration
+  capability: mgmt:capability/break-glass-access-custody
+  kind: command
+  operations:
+  - mgmt:operation/break-glass-access-custody/record-critical-account-registration
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Lets a person record that a critical account held by one person or one team is registered, so that emergency access to it is held in Workplace technology & support.
+  described: true
+- id: mgmt:permission/break-glass-access-custody/record-emergency-access-use
+  capability: mgmt:capability/break-glass-access-custody
+  kind: command
+  operations:
+  - mgmt:operation/break-glass-access-custody/record-emergency-access-use
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Lets a person record that they used emergency access to recover a critical account and handed it to an authorised holder. Touches personal data (who held and who now holds the account).
+  described: true
+- id: mgmt:permission/break-glass-access-custody/record-emergency-access-reset
+  capability: mgmt:capability/break-glass-access-custody
+  kind: command
+  operations:
+  - mgmt:operation/break-glass-access-custody/record-emergency-access-reset
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Lets a person record that emergency access to a critical account was reset after it was used.
+  described: true
+- id: mgmt:permission/break-glass-access-custody/check-emergency-access-custody
+  capability: mgmt:capability/break-glass-access-custody
+  kind: query
+  operations:
+  - mgmt:operation/break-glass-access-custody/check-emergency-access-custody
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Lets a person see whether a critical account is registered and emergency access to it is held; gives no access to the account.
   described: true
 - id: mgmt:permission/capital-allocation/read-funding-envelopes
   capability: mgmt:capability/capital-allocation
@@ -185,6 +355,86 @@ permissions:
   approval: false
   ai_agent: with_person
   description: Pass the funding envelopes of a decided allocation to Product portfolio management.
+  described: true
+- id: mgmt:permission/cash-flow-and-treasury-management/read-cash-forecast
+  capability: mgmt:capability/cash-flow-and-treasury-management
+  kind: query
+  operations:
+  - mgmt:operation/cash-flow-and-treasury-management/read-cash-forecast
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: See the corporation's approved cash forecast and how the cash plan stands against what was received and spent.
+  described: true
+- id: mgmt:permission/cash-flow-and-treasury-management/propose-cash-forecast
+  capability: mgmt:capability/cash-flow-and-treasury-management
+  kind: command
+  operations:
+  - mgmt:operation/cash-flow-and-treasury-management/propose-cash-forecast
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Build a cash forecast from the cash receipts and the actuals and put it forward for approval; nothing stands until it is approved.
+  described: true
+- id: mgmt:permission/cash-flow-and-treasury-management/approve-cash-forecast
+  capability: mgmt:capability/cash-flow-and-treasury-management
+  kind: command
+  operations:
+  - mgmt:operation/cash-flow-and-treasury-management/approve-cash-forecast
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Approve a prepared cash forecast so that it becomes the forecast capital allocation relies on.
+  described: true
+- id: mgmt:permission/cash-flow-and-treasury-management/decline-cash-forecast
+  capability: mgmt:capability/cash-flow-and-treasury-management
+  kind: command
+  operations:
+  - mgmt:operation/cash-flow-and-treasury-management/decline-cash-forecast
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Decline a prepared cash forecast so that it does not stand.
+  described: true
+- id: mgmt:permission/cash-flow-and-treasury-management/hand-over-financial-exposure
+  capability: mgmt:capability/cash-flow-and-treasury-management
+  kind: command
+  operations:
+  - mgmt:operation/cash-flow-and-treasury-management/hand-over-financial-exposure
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Report a funding gap or a commitment shown by the approved cash forecast to Enterprise risk.
+  described: true
+- id: mgmt:permission/code-of-conduct-stewardship/propose-code-change
+  capability: mgmt:capability/code-of-conduct-stewardship
+  kind: command
+  operations:
+  - mgmt:operation/code-of-conduct-stewardship/propose-code-change
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Draft the code of conduct or a change to it for people to decide; the draft applies to nobody.
+  described: true
+- id: mgmt:permission/code-of-conduct-stewardship/publish-code
+  capability: mgmt:capability/code-of-conduct-stewardship
+  kind: command
+  operations:
+  - mgmt:operation/code-of-conduct-stewardship/publish-code
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: Bring a decided code of conduct into force and make it known to every team and to investigations.
+  described: true
+- id: mgmt:permission/code-of-conduct-stewardship/read-code
+  capability: mgmt:capability/code-of-conduct-stewardship
+  kind: query
+  operations:
+  - mgmt:operation/code-of-conduct-stewardship/read-code
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Read the code of conduct in force.
   described: true
 - id: mgmt:permission/collective-separation-measures/record-measure-plan
   capability: mgmt:capability/collective-separation-measures
@@ -236,6 +486,106 @@ permissions:
   ai_agent: none
   description: Lets the holder, a person and never an AI agent, pass the people affected by a collective measure on for the termination decision and for final pay and benefits; it terminates nobody. Touches personal data.
   described: true
+- id: mgmt:permission/company-card-administration/propose-card-issue
+  capability: mgmt:capability/company-card-administration
+  kind: command
+  operations:
+  - mgmt:operation/company-card-administration/propose-card-issue
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: May prepare the issue of a company card to a named employee; issues nothing.
+  described: true
+- id: mgmt:permission/company-card-administration/approve-card-issue
+  capability: mgmt:capability/company-card-administration
+  kind: command
+  operations:
+  - mgmt:operation/company-card-administration/approve-card-issue
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: May approve the issue of a company card to a named employee. A person only.
+  described: true
+- id: mgmt:permission/company-card-administration/decline-card-issue
+  capability: mgmt:capability/company-card-administration
+  kind: command
+  operations:
+  - mgmt:operation/company-card-administration/decline-card-issue
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: May decline the issue of a company card. A person only.
+  described: true
+- id: mgmt:permission/company-card-administration/withdraw-company-card
+  capability: mgmt:capability/company-card-administration
+  kind: command
+  operations:
+  - mgmt:operation/company-card-administration/withdraw-company-card
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: May withdraw a named employee's company card so that it can no longer be used.
+  described: true
+- id: mgmt:permission/company-card-administration/record-card-spend-settlement
+  capability: mgmt:capability/company-card-administration
+  kind: command
+  operations:
+  - mgmt:operation/company-card-administration/record-card-spend-settlement
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: May record the settlement and reconciliation of what a card holder spent and pass it to the books of the team it belongs to.
+  described: true
+- id: mgmt:permission/company-software-administration/propose-software-setup
+  capability: mgmt:capability/company-software-administration
+  kind: command
+  operations:
+  - mgmt:operation/company-software-administration/propose-software-setup
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder prepare which company software is set up for a new employee, for approval; sets nothing up.
+  described: true
+- id: mgmt:permission/company-software-administration/approve-software-setup
+  capability: mgmt:capability/company-software-administration
+  kind: command
+  operations:
+  - mgmt:operation/company-software-administration/approve-software-setup
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Lets a person approve a proposed set-up of company software for a new employee, so that it may be carried out. People only.
+  described: true
+- id: mgmt:permission/company-software-administration/decline-software-setup
+  capability: mgmt:capability/company-software-administration
+  kind: command
+  operations:
+  - mgmt:operation/company-software-administration/decline-software-setup
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Lets a person decline a proposed set-up of company software, so that nothing is set up. People only.
+  described: true
+- id: mgmt:permission/company-software-administration/record-software-setup
+  capability: mgmt:capability/company-software-administration
+  kind: command
+  operations:
+  - mgmt:operation/company-software-administration/record-software-setup
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder carry out an approved set-up and record that a new employee has the company software; grants no access and buys nothing.
+  described: true
+- id: mgmt:permission/company-software-administration/check-software-setup
+  capability: mgmt:capability/company-software-administration
+  kind: query
+  operations:
+  - mgmt:operation/company-software-administration/check-software-setup
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: Lets the holder see where the set-up of a new employee's company software stands; shows no access the person holds.
+  described: true
 - id: mgmt:permission/conditions-of-employment-publication/list-published-conditions
   capability: mgmt:capability/conditions-of-employment-publication
   kind: query
@@ -265,6 +615,86 @@ permissions:
   approval: true
   ai_agent: none
   description: Lets a person approve a condition of employment, after which a hire can be tested and declined on it.
+  described: true
+- id: mgmt:permission/conflict-of-interest-rule-setting/propose-rule-change
+  capability: mgmt:capability/conflict-of-interest-rule-setting
+  kind: command
+  operations:
+  - mgmt:operation/conflict-of-interest-rule-setting/propose-rule-change
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Draft the conflict-of-interest rule or a change to it for people to decide; the draft applies to nobody.
+  described: true
+- id: mgmt:permission/conflict-of-interest-rule-setting/publish-rule
+  capability: mgmt:capability/conflict-of-interest-rule-setting
+  kind: command
+  operations:
+  - mgmt:operation/conflict-of-interest-rule-setting/publish-rule
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: Bring a decided conflict-of-interest rule into force and make it known to every team.
+  described: true
+- id: mgmt:permission/conflict-of-interest-rule-setting/read-rule
+  capability: mgmt:capability/conflict-of-interest-rule-setting
+  kind: query
+  operations:
+  - mgmt:operation/conflict-of-interest-rule-setting/read-rule
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Read the conflict-of-interest rule in force.
+  described: true
+- id: mgmt:permission/corporate-communications/propose-communication
+  capability: mgmt:capability/corporate-communications
+  kind: command
+  operations:
+  - mgmt:operation/corporate-communications/propose-communication
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: Draft a communication in the corporation's name for an outside audience. Nothing leaves the company on a draft.
+  described: true
+- id: mgmt:permission/corporate-communications/approve-communication
+  capability: mgmt:capability/corporate-communications
+  kind: command
+  operations:
+  - mgmt:operation/corporate-communications/approve-communication
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Approve a drafted communication as what the corporation says. Only a person; never an AI agent. Does not release it.
+  described: true
+- id: mgmt:permission/corporate-communications/decline-communication
+  capability: mgmt:capability/corporate-communications
+  kind: command
+  operations:
+  - mgmt:operation/corporate-communications/decline-communication
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Withhold a drafted communication, with reasons. Only a person; never an AI agent.
+  described: true
+- id: mgmt:permission/corporate-communications/publish-communication
+  capability: mgmt:capability/corporate-communications
+  kind: command
+  operations:
+  - mgmt:operation/corporate-communications/publish-communication
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: Release an approved communication that has passed the disclosure gate to its outside audience, and in a declared emergency pass the approved message to the Product Team that delivers it.
+  described: true
+- id: mgmt:permission/corporate-communications/list-communications
+  capability: mgmt:capability/corporate-communications
+  kind: query
+  operations:
+  - mgmt:operation/corporate-communications/list-communications
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: See what has been released in the corporation's name and which drafts await the gate, approval or release.
   described: true
 - id: mgmt:permission/corporate-purchasing/propose-purchase-order
   capability: mgmt:capability/corporate-purchasing
@@ -316,6 +746,56 @@ permissions:
   ai_agent: unattended
   description: 'See where a purchase for the corporation stands: proposed, approved, declined, or placed and passed on for payment. Changes nothing and shows no personal data.'
   described: true
+- id: mgmt:permission/corporate-records-keeping/propose-record-entry
+  capability: mgmt:capability/corporate-records-keeping
+  kind: command
+  operations:
+  - mgmt:operation/corporate-records-keeping/propose-record-entry
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder draft a board minute, a resolution or a change to the register of directors and officers from a decision already taken; the draft is not a corporate record.
+  described: true
+- id: mgmt:permission/corporate-records-keeping/approve-record-entry
+  capability: mgmt:capability/corporate-records-keeping
+  kind: command
+  operations:
+  - mgmt:operation/corporate-records-keeping/approve-record-entry
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Lets the holder make a drafted minute, resolution or register change part of the corporation's records.
+  described: true
+- id: mgmt:permission/corporate-records-keeping/decline-record-entry
+  capability: mgmt:capability/corporate-records-keeping
+  kind: command
+  operations:
+  - mgmt:operation/corporate-records-keeping/decline-record-entry
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Lets the holder set aside a drafted minute, resolution or register change so the corporation's records stay unchanged.
+  described: true
+- id: mgmt:permission/corporate-records-keeping/record-official-mail-item
+  capability: mgmt:capability/corporate-records-keeping
+  kind: command
+  operations:
+  - mgmt:operation/corporate-records-keeping/record-official-mail-item
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: Lets the holder record that a lawsuit, notice or other official mail was received for the corporation and pass it to the subdomain that must act; the item may hold personal data.
+  described: true
+- id: mgmt:permission/corporate-records-keeping/read-corporate-record
+  capability: mgmt:capability/corporate-records-keeping
+  kind: query
+  operations:
+  - mgmt:operation/corporate-records-keeping/read-corporate-record
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder read board minutes, resolutions and the register of directors and officers, which names the people who hold office.
+  described: true
 - id: mgmt:permission/corporate-restructuring-and-transactions/read-corporate-transaction
   capability: mgmt:capability/corporate-restructuring-and-transactions
   kind: query
@@ -365,6 +845,136 @@ permissions:
   approval: false
   ai_agent: with_person
   description: Record that a company-level restructuring or transaction is completed, or abandoned with the reasons.
+  described: true
+- id: mgmt:permission/corporate-vendor-management/record-vendor-relationship
+  capability: mgmt:capability/corporate-vendor-management
+  kind: command
+  operations:
+  - mgmt:operation/corporate-vendor-management/record-vendor-relationship
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: May record that a vendor of the corporation is managed in Procurement.
+  described: true
+- id: mgmt:permission/corporate-vendor-management/record-vendor-experience
+  capability: mgmt:capability/corporate-vendor-management
+  kind: command
+  operations:
+  - mgmt:operation/corporate-vendor-management/record-vendor-experience
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: May report how a managed vendor's service runs day to day, with no fact about an employee.
+  described: true
+- id: mgmt:permission/corporate-vendor-management/record-vendor-review
+  capability: mgmt:capability/corporate-vendor-management
+  kind: command
+  operations:
+  - mgmt:operation/corporate-vendor-management/record-vendor-review
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: May record a vendor's performance review after a person has discussed it with the vendor.
+  described: true
+- id: mgmt:permission/corporate-vendor-management/read-vendor-record
+  capability: mgmt:capability/corporate-vendor-management
+  kind: query
+  operations:
+  - mgmt:operation/corporate-vendor-management/read-vendor-record
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: May see whether a vendor is managed in Procurement and its relationship and performance record.
+  described: true
+- id: mgmt:permission/corrective-outcome-decisions/record-corrective-outcome
+  capability: mgmt:capability/corrective-outcome-decisions
+  kind: command
+  operations:
+  - mgmt:operation/corrective-outcome-decisions/record-corrective-outcome
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Record the outcome a person has decided on an investigated complaint about a named employee.
+  described: true
+- id: mgmt:permission/corrective-outcome-decisions/hand-over-pay-correction
+  capability: mgmt:capability/corrective-outcome-decisions
+  kind: command
+  operations:
+  - mgmt:operation/corrective-outcome-decisions/hand-over-pay-correction
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Pass the correction of an employee's pay after an upheld wage complaint to payroll.
+  described: true
+- id: mgmt:permission/corrective-outcome-decisions/hand-over-case-for-termination-decision
+  capability: mgmt:capability/corrective-outcome-decisions
+  kind: command
+  operations:
+  - mgmt:operation/corrective-outcome-decisions/hand-over-case-for-termination-decision
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Refer an investigated complaint about a named employee for a termination decision.
+  described: true
+- id: mgmt:permission/corrective-outcome-decisions/read-corrective-outcome
+  capability: mgmt:capability/corrective-outcome-decisions
+  kind: query
+  operations:
+  - mgmt:operation/corrective-outcome-decisions/read-corrective-outcome
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: See the outcome recorded for a complaint about a named employee.
+  described: true
+- id: mgmt:permission/credit-facility-management/read-facilities
+  capability: mgmt:capability/credit-facility-management
+  kind: query
+  operations:
+  - mgmt:operation/credit-facility-management/read-facilities
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: See the corporation's credit facilities in place and how much can still be borrowed under each.
+  described: true
+- id: mgmt:permission/credit-facility-management/record-facility
+  capability: mgmt:capability/credit-facility-management
+  kind: command
+  operations:
+  - mgmt:operation/credit-facility-management/record-facility
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: Record a credit facility as in place, renewed or closed once its agreement is signed under the corporation's signing authority.
+  described: true
+- id: mgmt:permission/credit-facility-management/propose-covenant-report
+  capability: mgmt:capability/credit-facility-management
+  kind: command
+  operations:
+  - mgmt:operation/credit-facility-management/propose-covenant-report
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Draft a covenant report for a lender from the financial figures of the books; the draft goes nowhere until approved.
+  described: true
+- id: mgmt:permission/credit-facility-management/approve-covenant-report
+  capability: mgmt:capability/credit-facility-management
+  kind: command
+  operations:
+  - mgmt:operation/credit-facility-management/approve-covenant-report
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Approve a drafted covenant report so that it may be issued to the lender.
+  described: true
+- id: mgmt:permission/credit-facility-management/issue-covenant-report
+  capability: mgmt:capability/credit-facility-management
+  kind: command
+  operations:
+  - mgmt:operation/credit-facility-management/issue-covenant-report
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Send an approved covenant report to the lender once it has passed the disclosure gate.
   described: true
 - id: mgmt:permission/decision-conflict-handling/record-personal-stake
   capability: mgmt:capability/decision-conflict-handling
@@ -435,6 +1045,176 @@ permissions:
   approval: false
   ai_agent: unattended
   description: May see whether a new employee's workplace device is issued, on its way or waiting for a purchase.
+  described: true
+- id: mgmt:permission/disclosure-policy/propose-policy-change
+  capability: mgmt:capability/disclosure-policy
+  kind: command
+  operations:
+  - mgmt:operation/disclosure-policy/propose-policy-change
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Draft the disclosure policy or a change to it for people to decide. Brings nothing into force.
+  described: true
+- id: mgmt:permission/disclosure-policy/publish-policy
+  capability: mgmt:capability/disclosure-policy
+  kind: command
+  operations:
+  - mgmt:operation/disclosure-policy/publish-policy
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: Bring a decided disclosure policy into force and make it known. Only a person; never an AI agent.
+  described: true
+- id: mgmt:permission/disclosure-policy/read-policy
+  capability: mgmt:capability/disclosure-policy
+  kind: query
+  operations:
+  - mgmt:operation/disclosure-policy/read-policy
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: 'Read the disclosure policy in force: what information may leave the company and to whom.'
+  described: true
+- id: mgmt:permission/disclosure-policy/check-material
+  capability: mgmt:capability/disclosure-policy
+  kind: query
+  operations:
+  - mgmt:operation/disclosure-policy/check-material
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Compare material meant for an outside audience with the disclosure policy and report what the policy allows. May see the material, which can hold personal data; clears nothing.
+  described: true
+- id: mgmt:permission/disclosure-policy/record-check-outcome
+  capability: mgmt:capability/disclosure-policy
+  kind: command
+  operations:
+  - mgmt:operation/disclosure-policy/record-check-outcome
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: 'Record Governance''s half of the disclosure gate for a piece of material: cleared under the policy, or held back with the reason.'
+  described: true
+- id: mgmt:permission/due-diligence-support/propose-due-diligence-answer
+  capability: mgmt:capability/due-diligence-support
+  kind: command
+  operations:
+  - mgmt:operation/due-diligence-support/propose-due-diligence-answer
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder, or an AI agent, find and draft the answer to a prospective investor's due diligence request from the financial and corporate information supplied; nothing leaves the company on this step.
+  described: true
+- id: mgmt:permission/due-diligence-support/approve-due-diligence-release
+  capability: mgmt:capability/due-diligence-support
+  kind: command
+  operations:
+  - mgmt:operation/due-diligence-support/approve-due-diligence-release
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Lets a person approve that a drafted answer, holding only information cleared for release, may be released to the prospective investor who asked.
+  described: true
+- id: mgmt:permission/due-diligence-support/decline-due-diligence-release
+  capability: mgmt:capability/due-diligence-support
+  kind: command
+  operations:
+  - mgmt:operation/due-diligence-support/decline-due-diligence-release
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Lets a person decline the release of a drafted due diligence answer, so that it does not leave the company.
+  described: true
+- id: mgmt:permission/due-diligence-support/issue-due-diligence-answer
+  capability: mgmt:capability/due-diligence-support
+  kind: command
+  operations:
+  - mgmt:operation/due-diligence-support/issue-due-diligence-answer
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: Lets the holder release an approved answer to the prospective investor who asked; this is the step at which confidential company information leaves the company.
+  described: true
+- id: mgmt:permission/employee-expense-reimbursement/record-expense-claim
+  capability: mgmt:capability/employee-expense-reimbursement
+  kind: command
+  operations:
+  - mgmt:operation/employee-expense-reimbursement/record-expense-claim
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: May record an employee's expense claim and the team it belongs to; the claim shows what a named employee spent.
+  described: true
+- id: mgmt:permission/employee-expense-reimbursement/check-expense-claim
+  capability: mgmt:capability/employee-expense-reimbursement
+  kind: query
+  operations:
+  - mgmt:operation/employee-expense-reimbursement/check-expense-claim
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: May check an employee's claim against the expense rules and hold it for a person where it is outside them.
+  described: true
+- id: mgmt:permission/employee-expense-reimbursement/issue-expense-reimbursement
+  capability: mgmt:capability/employee-expense-reimbursement
+  kind: command
+  operations:
+  - mgmt:operation/employee-expense-reimbursement/issue-expense-reimbursement
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: May pay an employee's claim that is within the expense rules without a person present, and charge it to the employee's team.
+  described: true
+- id: mgmt:permission/employee-hr-enquiries/record-enquiry
+  capability: mgmt:capability/employee-hr-enquiries
+  kind: command
+  operations:
+  - mgmt:operation/employee-hr-enquiries/record-enquiry
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Record that an employee has asked Human Resources a question about their own pay, benefits, leave or employment.
+  described: true
+- id: mgmt:permission/employee-hr-enquiries/issue-answer
+  capability: mgmt:capability/employee-hr-enquiries
+  kind: command
+  operations:
+  - mgmt:operation/employee-hr-enquiries/issue-answer
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Answer an employee's question from that employee's own records and the published rules.
+  described: true
+- id: mgmt:permission/employee-hr-enquiries/hand-over-enquiry
+  capability: mgmt:capability/employee-hr-enquiries
+  kind: command
+  operations:
+  - mgmt:operation/employee-hr-enquiries/hand-over-enquiry
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Pass an employee's question to a person in Human Resources, or a notice it carries to the capability that records it.
+  described: true
+- id: mgmt:permission/employee-hr-enquiries/hand-over-complaint
+  capability: mgmt:capability/employee-hr-enquiries
+  kind: command
+  operations:
+  - mgmt:operation/employee-hr-enquiries/hand-over-complaint
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Pass an employee's enquiry that is really a complaint about conduct or pay to complaint intake.
+  described: true
+- id: mgmt:permission/employee-hr-enquiries/read-enquiry
+  capability: mgmt:capability/employee-hr-enquiries
+  kind: query
+  operations:
+  - mgmt:operation/employee-hr-enquiries/read-enquiry
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: See what an employee asked Human Resources and how the enquiry ended.
   described: true
 - id: mgmt:permission/employee-record-keeping/record-new-employee
   capability: mgmt:capability/employee-record-keeping
@@ -525,6 +1305,186 @@ permissions:
   approval: false
   ai_agent: with_person
   description: Lets the holder examine a person's evidence of the right to work and record whether the published condition is met; intake is told the answer only.
+  described: true
+- id: mgmt:permission/engagement-measurement/request-engagement-signals
+  capability: mgmt:capability/engagement-measurement
+  kind: command
+  operations:
+  - mgmt:operation/engagement-measurement/request-engagement-signals
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Start a round of gathering engagement signals across the workforce, within the set privacy limits.
+  described: true
+- id: mgmt:permission/engagement-measurement/record-engagement-signals
+  capability: mgmt:capability/engagement-measurement
+  kind: command
+  operations:
+  - mgmt:operation/engagement-measurement/record-engagement-signals
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Record the engagement signals gathered in Organizational well-being; what is recorded may be tied to a person until it is decided otherwise.
+  described: true
+- id: mgmt:permission/engagement-measurement/hand-over-engagement-signals
+  capability: mgmt:capability/engagement-measurement
+  kind: command
+  operations:
+  - mgmt:operation/engagement-measurement/hand-over-engagement-signals
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Share gathered engagement signals with Talent retention, inside Human Resources and in aggregate.
+  described: true
+- id: mgmt:permission/engagement-measurement/read-engagement-signals
+  capability: mgmt:capability/engagement-measurement
+  kind: query
+  operations:
+  - mgmt:operation/engagement-measurement/read-engagement-signals
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Read engagement signals in aggregate, with nothing about one person, for benefits, well-being and retention work inside Human Resources.
+  described: true
+- id: mgmt:permission/exit-feedback-collection/request-exit-feedback
+  capability: mgmt:capability/exit-feedback-collection
+  kind: command
+  operations:
+  - mgmt:operation/exit-feedback-collection/request-exit-feedback
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder, or an AI agent acting for the holder, ask a person whose departure has been signalled why they are leaving.
+  described: true
+- id: mgmt:permission/exit-feedback-collection/record-exit-feedback
+  capability: mgmt:capability/exit-feedback-collection
+  kind: command
+  operations:
+  - mgmt:operation/exit-feedback-collection/record-exit-feedback
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder, or an AI agent acting for the holder, record the reasons a departing person gave for leaving; personal data that stays in Talent retention.
+  described: true
+- id: mgmt:permission/exit-feedback-collection/hand-over-conversation
+  capability: mgmt:capability/exit-feedback-collection
+  kind: command
+  operations:
+  - mgmt:operation/exit-feedback-collection/hand-over-conversation
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Lets an AI agent pass a departing person who prefers to talk to a person in Human Resources.
+  described: true
+- id: mgmt:permission/exit-feedback-collection/hand-over-aggregate-signal
+  capability: mgmt:capability/exit-feedback-collection
+  kind: command
+  operations:
+  - mgmt:operation/exit-feedback-collection/hand-over-aggregate-signal
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder pass exit feedback to Organizational well-being in aggregate, never what one person said.
+  described: true
+- id: mgmt:permission/exit-feedback-collection/read-exit-feedback
+  capability: mgmt:capability/exit-feedback-collection
+  kind: query
+  operations:
+  - mgmt:operation/exit-feedback-collection/read-exit-feedback
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder read what individual people gave as their reasons for leaving, inside Talent retention only.
+  described: true
+- id: mgmt:permission/finance-system-configuration/check-envelope-configuration
+  capability: mgmt:capability/finance-system-configuration
+  kind: query
+  operations:
+  - mgmt:operation/finance-system-configuration/check-envelope-configuration
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: See whether the finance system is set up to hold a funding envelope for a product and team.
+  described: true
+- id: mgmt:permission/finance-system-configuration/propose-configuration-change
+  capability: mgmt:capability/finance-system-configuration
+  kind: command
+  operations:
+  - mgmt:operation/finance-system-configuration/propose-configuration-change
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Prepare a change to the finance system's configuration and put it forward for approval; nothing takes effect until it is approved.
+  described: true
+- id: mgmt:permission/finance-system-configuration/approve-configuration-change
+  capability: mgmt:capability/finance-system-configuration
+  kind: command
+  operations:
+  - mgmt:operation/finance-system-configuration/approve-configuration-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Approve a prepared change to the finance system's configuration so that it takes effect.
+  described: true
+- id: mgmt:permission/finance-system-configuration/decline-configuration-change
+  capability: mgmt:capability/finance-system-configuration
+  kind: command
+  operations:
+  - mgmt:operation/finance-system-configuration/decline-configuration-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Decline a prepared change to the finance system's configuration so that the system keeps what it held.
+  described: true
+- id: mgmt:permission/financial-statement-preparation/propose-financial-statements
+  capability: mgmt:capability/financial-statement-preparation
+  kind: command
+  operations:
+  - mgmt:operation/financial-statement-preparation/propose-financial-statements
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: May have the financial statements of a closed period drafted from the books and put to the Financial controller; the draft stands for nothing.
+  described: true
+- id: mgmt:permission/financial-statement-preparation/approve-financial-statements
+  capability: mgmt:capability/financial-statement-preparation
+  kind: command
+  operations:
+  - mgmt:operation/financial-statement-preparation/approve-financial-statements
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: May approve drafted statements as the company's financial statements for a period. A person only.
+  described: true
+- id: mgmt:permission/financial-statement-preparation/decline-financial-statements
+  capability: mgmt:capability/financial-statement-preparation
+  kind: command
+  operations:
+  - mgmt:operation/financial-statement-preparation/decline-financial-statements
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: May decline drafted financial statements so that they do not stand. A person only.
+  described: true
+- id: mgmt:permission/financial-statement-preparation/read-financial-statements
+  capability: mgmt:capability/financial-statement-preparation
+  kind: query
+  operations:
+  - mgmt:operation/financial-statement-preparation/read-financial-statements
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: May read the company's approved financial statements inside Finance & Investor Relations; reading releases nothing outside the company.
+  described: true
+- id: mgmt:permission/financial-statement-preparation/record-audit-answer
+  capability: mgmt:capability/financial-statement-preparation
+  kind: command
+  operations:
+  - mgmt:operation/financial-statement-preparation/record-audit-answer
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: May record what was given to the outside auditor in answer to a request; may show accounting records that name persons.
   described: true
 - id: mgmt:permission/funding-envelope-accounting/record-funding-envelope
   capability: mgmt:capability/funding-envelope-accounting
@@ -626,6 +1586,46 @@ permissions:
   ai_agent: none
   description: Lets a person decline a prepared load, so that the HR/payroll system keeps the rates it held. Never given to an AI agent.
   described: true
+- id: mgmt:permission/internal-capability-assessment/read-capability-assessment
+  capability: mgmt:capability/internal-capability-assessment
+  kind: query
+  operations:
+  - mgmt:operation/internal-capability-assessment/read-capability-assessment
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder read the approved assessment of the corporation's own operations, finances, risks and competencies; it holds nothing about a person.
+  described: true
+- id: mgmt:permission/internal-capability-assessment/propose-capability-assessment
+  capability: mgmt:capability/internal-capability-assessment
+  kind: command
+  operations:
+  - mgmt:operation/internal-capability-assessment/propose-capability-assessment
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder compile the corporation's assessment from financial, risk and portfolio information and put it forward for approval; nothing may rely on it until it is approved.
+  described: true
+- id: mgmt:permission/internal-capability-assessment/approve-capability-assessment
+  capability: mgmt:capability/internal-capability-assessment
+  kind: command
+  operations:
+  - mgmt:operation/internal-capability-assessment/approve-capability-assessment
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Lets the holder approve the compiled assessment so that strategy work may rely on it; a person only, never an AI agent.
+  described: true
+- id: mgmt:permission/internal-capability-assessment/decline-capability-assessment
+  capability: mgmt:capability/internal-capability-assessment
+  kind: command
+  operations:
+  - mgmt:operation/internal-capability-assessment/decline-capability-assessment
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Lets the holder return a compiled assessment unapproved, with reasons; a person only, never an AI agent.
+  described: true
 - id: mgmt:permission/internal-corporate-announcements/propose-announcement
   capability: mgmt:capability/internal-corporate-announcements
   kind: command
@@ -716,6 +1716,86 @@ permissions:
   ai_agent: with_person
   description: May send an approved investment case to Capital planning as the portfolio's single message.
   described: true
+- id: mgmt:permission/investor-pitching/propose-pitch-material
+  capability: mgmt:capability/investor-pitching
+  kind: command
+  operations:
+  - mgmt:operation/investor-pitching/propose-pitch-material
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: May prepare or revise the case for investment, sized to the funding need; presents and clears nothing.
+  described: true
+- id: mgmt:permission/investor-pitching/check-pitch-material-clearance
+  capability: mgmt:capability/investor-pitching
+  kind: query
+  operations:
+  - mgmt:operation/investor-pitching/check-pitch-material-clearance
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: May see whether pitch material has passed the disclosure gate.
+  described: true
+- id: mgmt:permission/investor-pitching/record-pitch-presented
+  capability: mgmt:capability/investor-pitching
+  kind: command
+  operations:
+  - mgmt:operation/investor-pitching/record-pitch-presented
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: May record that a person presented the case to a prospective investor, which puts the investor's identity in the investor record. A person only.
+  described: true
+- id: mgmt:permission/investor-reporting/propose-investor-report
+  capability: mgmt:capability/investor-reporting
+  kind: command
+  operations:
+  - mgmt:operation/investor-reporting/propose-investor-report
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder, or an AI agent, draft a report to investors and shareholders from the use of capital, portfolio progress and financial statements; nothing is delivered on this step.
+  described: true
+- id: mgmt:permission/investor-reporting/approve-investor-report
+  capability: mgmt:capability/investor-reporting
+  kind: command
+  operations:
+  - mgmt:operation/investor-reporting/approve-investor-report
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Lets a person approve that a drafted report, which has passed the disclosure gate, may be delivered to investors and shareholders.
+  described: true
+- id: mgmt:permission/investor-reporting/decline-investor-report
+  capability: mgmt:capability/investor-reporting
+  kind: command
+  operations:
+  - mgmt:operation/investor-reporting/decline-investor-report
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Lets a person decline a drafted investor report, so that it is not delivered.
+  described: true
+- id: mgmt:permission/investor-reporting/issue-investor-report
+  capability: mgmt:capability/investor-reporting
+  kind: command
+  operations:
+  - mgmt:operation/investor-reporting/issue-investor-report
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: Lets the holder deliver an approved report to investors and shareholders, using the record of who they are and what they hold.
+  described: true
+- id: mgmt:permission/investor-reporting/read-investor-report
+  capability: mgmt:capability/investor-reporting
+  kind: query
+  operations:
+  - mgmt:operation/investor-reporting/read-investor-report
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder read a report that was approved for investors and shareholders, to see what they were told.
+  described: true
 - id: mgmt:permission/ip-ownership-and-assignment-approval/read-ip-assignment-decision
   capability: mgmt:capability/ip-ownership-and-assignment-approval
   kind: query
@@ -805,6 +1885,146 @@ permissions:
   approval: false
   ai_agent: unattended
   description: May see how far the setup of a new employee has got and what it is waiting for.
+  described: true
+- id: mgmt:permission/leave-administration/record-leave
+  capability: mgmt:capability/leave-administration
+  kind: command
+  operations:
+  - mgmt:operation/leave-administration/record-leave
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder record leave an employee has requested or taken and the balance that remains.
+  described: true
+- id: mgmt:permission/leave-administration/check-leave-entitlement
+  capability: mgmt:capability/leave-administration
+  kind: query
+  operations:
+  - mgmt:operation/leave-administration/check-leave-entitlement
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder work out an employee's leave entitlement from the rules published for where the person works.
+  described: true
+- id: mgmt:permission/leave-administration/read-leave-record
+  capability: mgmt:capability/leave-administration
+  kind: query
+  operations:
+  - mgmt:operation/leave-administration/read-leave-record
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder read an employee's leave requested, taken and remaining, inside Human Resources.
+  described: true
+- id: mgmt:permission/leave-administration/hand-over-leave-balance-at-separation
+  capability: mgmt:capability/leave-administration
+  kind: command
+  operations:
+  - mgmt:operation/leave-administration/hand-over-leave-balance-at-separation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder state a leaving person's remaining leave balance for the settlement of final pay; it pays nothing.
+  described: true
+- id: mgmt:permission/leave-administration/record-long-absence
+  capability: mgmt:capability/leave-administration
+  kind: command
+  operations:
+  - mgmt:operation/leave-administration/record-long-absence
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder record that an employee is on a long absence, and the return, so that the leave is administered.
+  described: true
+- id: mgmt:permission/member-departure-handover/propose-handover-inventory
+  capability: mgmt:capability/member-departure-handover
+  kind: command
+  operations:
+  - mgmt:operation/member-departure-handover/propose-handover-inventory
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder draft the list of a departing or long-absent Management Team member's responsibilities, open commitments and documented knowledge.
+  described: true
+- id: mgmt:permission/member-departure-handover/record-handover
+  capability: mgmt:capability/member-departure-handover
+  kind: command
+  operations:
+  - mgmt:operation/member-departure-handover/record-handover
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: 'Lets the holder record a member''s handover as done: who holds or covers each responsibility, which are gaps, and that open commitments and gaps were passed on.'
+  described: true
+- id: mgmt:permission/member-departure-handover/read-handover
+  capability: mgmt:capability/member-departure-handover
+  kind: query
+  operations:
+  - mgmt:operation/member-departure-handover/read-handover
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: 'Lets the holder see where a member''s handover stands: what is listed, who holds or covers each responsibility, and which are gaps.'
+  described: true
+- id: mgmt:permission/member-resignation-intake/record-resignation
+  capability: mgmt:capability/member-resignation-intake
+  kind: command
+  operations:
+  - mgmt:operation/member-resignation-intake/record-resignation
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Lets the holder record that a Management Team member has resigned to the team. People only; no AI agent.
+  described: true
+- id: mgmt:permission/member-resignation-intake/hand-over-resignation
+  capability: mgmt:capability/member-resignation-intake
+  kind: command
+  operations:
+  - mgmt:operation/member-resignation-intake/hand-over-resignation
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Lets the holder pass a member's resignation to Employment & separation and tell the responsibilities steward the member is leaving. People only; no AI agent.
+  described: true
+- id: mgmt:permission/member-resignation-intake/read-resignation
+  capability: mgmt:capability/member-resignation-intake
+  kind: query
+  operations:
+  - mgmt:operation/member-resignation-intake/read-resignation
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Lets the holder see whether a member's resignation has been received in the team and passed on. People only; no AI agent.
+  described: true
+- id: mgmt:permission/member-tmlu-agreement/read-tmlu-status
+  capability: mgmt:capability/member-tmlu-agreement
+  kind: query
+  operations:
+  - mgmt:operation/member-tmlu-agreement/read-tmlu-status
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: See whether a Management Team member's TMLU is not yet agreed, under negotiation or agreed, without seeing anything it says.
+  described: true
+- id: mgmt:permission/member-tmlu-agreement/propose-tmlu-draft
+  capability: mgmt:capability/member-tmlu-agreement
+  kind: command
+  operations:
+  - mgmt:operation/member-tmlu-agreement/propose-tmlu-draft
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Prepare a draft of a Management Team member's commitments, or flag a term as stale, for the member and the team to work from; the draft binds nobody.
+  described: true
+- id: mgmt:permission/member-tmlu-agreement/record-tmlu-agreed
+  capability: mgmt:capability/member-tmlu-agreement
+  kind: command
+  operations:
+  - mgmt:operation/member-tmlu-agreement/record-tmlu-agreed
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Record that a Management Team member and the rest of the team have agreed the member's TMLU and keep it in the team's own TMLU records.
   described: true
 - id: mgmt:permission/new-hire-intake/record-selected-hire
   capability: mgmt:capability/new-hire-intake
@@ -1066,6 +2286,156 @@ permissions:
   ai_agent: with_person
   description: Lets the holder record that the selected person accepted or declined the offer and tell intake.
   described: true
+- id: mgmt:permission/offering-filings/hand-over-filing-instruction
+  capability: mgmt:capability/offering-filings
+  kind: command
+  operations:
+  - mgmt:operation/offering-filings/hand-over-filing-instruction
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: May instruct the outside legal service to prepare an offering filing and give it the information for it, which may identify investors.
+  described: true
+- id: mgmt:permission/offering-filings/record-prepared-filing
+  capability: mgmt:capability/offering-filings
+  kind: command
+  operations:
+  - mgmt:operation/offering-filings/record-prepared-filing
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: May record the prepared filing the outside legal service hands back, for review.
+  described: true
+- id: mgmt:permission/offering-filings/approve-offering-filing
+  capability: mgmt:capability/offering-filings
+  kind: command
+  operations:
+  - mgmt:operation/offering-filings/approve-offering-filing
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: May approve a prepared offering filing for submission to securities regulators. A person only.
+  described: true
+- id: mgmt:permission/offering-filings/decline-offering-filing
+  capability: mgmt:capability/offering-filings
+  kind: command
+  operations:
+  - mgmt:operation/offering-filings/decline-offering-filing
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: May decline a prepared offering filing. A person only.
+  described: true
+- id: mgmt:permission/offering-filings/issue-offering-filing
+  capability: mgmt:capability/offering-filings
+  kind: command
+  operations:
+  - mgmt:operation/offering-filings/issue-offering-filing
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: May submit an approved offering filing to the securities regulators.
+  described: true
+- id: mgmt:permission/offering-filings/hand-over-committed-investor
+  capability: mgmt:capability/offering-filings
+  kind: command
+  operations:
+  - mgmt:operation/offering-filings/hand-over-committed-investor
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: May hand a committed investor and the investor record over to Existing investor relations.
+  described: true
+- id: mgmt:permission/operating-procedure-documentation/read-operating-rule
+  capability: mgmt:capability/operating-procedure-documentation
+  kind: query
+  operations:
+  - mgmt:operation/operating-procedure-documentation/read-operating-rule
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Read a published operating rule or procedure and see who owns it.
+  described: true
+- id: mgmt:permission/operating-procedure-documentation/propose-rule-text
+  capability: mgmt:capability/operating-procedure-documentation
+  kind: command
+  operations:
+  - mgmt:operation/operating-procedure-documentation/propose-rule-text
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Have the catalog text of a decided operating rule written from the recorded decision, as a text awaiting approval.
+  described: true
+- id: mgmt:permission/operating-procedure-documentation/approve-rule-text
+  capability: mgmt:capability/operating-procedure-documentation
+  kind: command
+  operations:
+  - mgmt:operation/operating-procedure-documentation/approve-rule-text
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Approve, as the rule's named owner, that a written text states the decided rule.
+  described: true
+- id: mgmt:permission/operating-procedure-documentation/decline-rule-text
+  capability: mgmt:capability/operating-procedure-documentation
+  kind: command
+  operations:
+  - mgmt:operation/operating-procedure-documentation/decline-rule-text
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Decline a written rule text that does not state the decided rule.
+  described: true
+- id: mgmt:permission/operating-procedure-documentation/publish-operating-rule
+  capability: mgmt:capability/operating-procedure-documentation
+  kind: command
+  operations:
+  - mgmt:operation/operating-procedure-documentation/publish-operating-rule
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Publish an approved operating rule or procedure in the knowledge catalog with its named owner.
+  described: true
+- id: mgmt:permission/outbound-disclosure-compliance-check/propose-check-result
+  capability: mgmt:capability/outbound-disclosure-compliance-check
+  kind: command
+  operations:
+  - mgmt:operation/outbound-disclosure-compliance-check/propose-check-result
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder, or an AI agent acting for the holder, check material bound for an outside audience against the published obligations and prepare a result; the result clears nothing until a person approves it.
+  described: true
+- id: mgmt:permission/outbound-disclosure-compliance-check/approve-clearance
+  capability: mgmt:capability/outbound-disclosure-compliance-check
+  kind: command
+  operations:
+  - mgmt:operation/outbound-disclosure-compliance-check/approve-clearance
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Lets a person confirm that material meets the published legal and regulatory obligations, which passes Compliance's half of the disclosure gate; never held by an AI agent.
+  described: true
+- id: mgmt:permission/outbound-disclosure-compliance-check/decline-clearance
+  capability: mgmt:capability/outbound-disclosure-compliance-check
+  kind: command
+  operations:
+  - mgmt:operation/outbound-disclosure-compliance-check/decline-clearance
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Lets a person return material for change or stop it because a published obligation is not met, naming that obligation; never held by an AI agent.
+  described: true
+- id: mgmt:permission/outbound-disclosure-compliance-check/read-check-outcome
+  capability: mgmt:capability/outbound-disclosure-compliance-check
+  kind: query
+  operations:
+  - mgmt:operation/outbound-disclosure-compliance-check/read-check-outcome
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Lets the holder see whether a piece of material has passed Compliance's half of the disclosure gate and, if not, which obligation the outcome rests on.
+  described: true
 - id: mgmt:permission/outplacement-support/propose-outplacement-arrangement
   capability: mgmt:capability/outplacement-support
   kind: command
@@ -1155,6 +2525,46 @@ permissions:
   approval: true
   ai_agent: none
   description: Lets the holder, a person and never an AI agent, decline a proposed pay and reward decision so that it is not paid. Touches personal data.
+  described: true
+- id: mgmt:permission/payment-run-planning/read-payment-run
+  capability: mgmt:capability/payment-run-planning
+  kind: query
+  operations:
+  - mgmt:operation/payment-run-planning/read-payment-run
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: See an approved payment run, that is, the payments Capital planning has scheduled within the cash plan for Payables to execute. May show payments to a named employee or an individual supplier.
+  described: true
+- id: mgmt:permission/payment-run-planning/propose-payment-run
+  capability: mgmt:capability/payment-run-planning
+  kind: command
+  operations:
+  - mgmt:operation/payment-run-planning/propose-payment-run
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Prepare a payment run from the payments due against the cash plan and put it forward for approval. Nothing is paid and nothing reaches Payables until a role holder approves.
+  described: true
+- id: mgmt:permission/payment-run-planning/approve-payment-run
+  capability: mgmt:capability/payment-run-planning
+  kind: command
+  operations:
+  - mgmt:operation/payment-run-planning/approve-payment-run
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Approve a prepared payment run that fits within the cash plan, so that it is passed to Payables to execute. A person only; it does not release money at the bank.
+  described: true
+- id: mgmt:permission/payment-run-planning/decline-payment-run
+  capability: mgmt:capability/payment-run-planning
+  kind: command
+  operations:
+  - mgmt:operation/payment-run-planning/decline-payment-run
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Decline a prepared payment run, so that it does not stand and nothing is executed from it. A person only.
   described: true
 - id: mgmt:permission/payroll-processing/record-employee-on-payroll
   capability: mgmt:capability/payroll-processing
@@ -1476,6 +2886,166 @@ permissions:
   ai_agent: with_person
   description: Send the profit participation rules in force, or a change to them, to Business Support to apply in its calculations.
   described: true
+- id: mgmt:permission/profit-share-allocation/read-allocation-status
+  capability: mgmt:capability/profit-share-allocation
+  kind: query
+  operations:
+  - mgmt:operation/profit-share-allocation/read-allocation-status
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: See whether the Management Team's profit-share allocation for a period is not decided, awaiting the board, approved or not approved, without seeing who is allocated what.
+  described: true
+- id: mgmt:permission/profit-share-allocation/record-allocation-decision
+  capability: mgmt:capability/profit-share-allocation
+  kind: command
+  operations:
+  - mgmt:operation/profit-share-allocation/record-allocation-decision
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Record how the Management Team's members decided to use their share of corporate profits and put that allocation forward for the board's approval.
+  described: true
+- id: mgmt:permission/profit-share-allocation/record-board-decision
+  capability: mgmt:capability/profit-share-allocation
+  kind: command
+  operations:
+  - mgmt:operation/profit-share-allocation/record-board-decision
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: Record whether the board approved the Management Team's profit-share allocation.
+  described: true
+- id: mgmt:permission/profit-share-allocation/hand-over-approved-allocation
+  capability: mgmt:capability/profit-share-allocation
+  kind: command
+  operations:
+  - mgmt:operation/profit-share-allocation/hand-over-approved-allocation
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Pass the bonuses of a board-approved Management Team allocation to Payroll & benefits to be paid, and the rest on to be applied.
+  described: true
+- id: mgmt:permission/regulatory-filings-and-inspections/propose-filing
+  capability: mgmt:capability/regulatory-filings-and-inspections
+  kind: command
+  operations:
+  - mgmt:operation/regulatory-filings-and-inspections/propose-filing
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder, or an AI agent acting for the holder, prepare a routine compliance filing from the content the owning subdomains supplied; it may see that content, which can include personal data, and submits nothing.
+  described: true
+- id: mgmt:permission/regulatory-filings-and-inspections/approve-filing
+  capability: mgmt:capability/regulatory-filings-and-inspections
+  kind: command
+  operations:
+  - mgmt:operation/regulatory-filings-and-inspections/approve-filing
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Lets a person approve a prepared routine compliance filing, which sends it to the regulator or government agency for the corporation; never held by an AI agent.
+  described: true
+- id: mgmt:permission/regulatory-filings-and-inspections/record-notice-triage
+  capability: mgmt:capability/regulatory-filings-and-inspections
+  kind: command
+  operations:
+  - mgmt:operation/regulatory-filings-and-inspections/record-notice-triage
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: Lets the holder record a regulator's notice or announced inspection and whether it is routine or opens an inquiry or audit, with a person approving that judgement.
+  described: true
+- id: mgmt:permission/regulatory-filings-and-inspections/record-inspection-outcome
+  capability: mgmt:capability/regulatory-filings-and-inspections
+  kind: command
+  operations:
+  - mgmt:operation/regulatory-filings-and-inspections/record-inspection-outcome
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Lets the holder record a routine inspection and its findings and pass the findings on for follow-up, with a person approving the record.
+  described: true
+- id: mgmt:permission/regulatory-filings-and-inspections/read-filing-status
+  capability: mgmt:capability/regulatory-filings-and-inspections
+  kind: query
+  operations:
+  - mgmt:operation/regulatory-filings-and-inspections/read-filing-status
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Lets the holder see where a routine compliance filing, notice or inspection stands, without seeing the filing's content.
+  described: true
+- id: mgmt:permission/renewal-and-licence-tracking/check-licence-availability
+  capability: mgmt:capability/renewal-and-licence-tracking
+  kind: query
+  operations:
+  - mgmt:operation/renewal-and-licence-tracking/check-licence-availability
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Lets the holder see whether the corporation holds a licence that is not in use for a piece of company software; changes nothing.
+  described: true
+- id: mgmt:permission/renewal-and-licence-tracking/record-licence-use
+  capability: mgmt:capability/renewal-and-licence-tracking
+  kind: command
+  operations:
+  - mgmt:operation/renewal-and-licence-tracking/record-licence-use
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: Lets the holder record that a licence has been taken into use, so that it is no longer shown as available.
+  described: true
+- id: mgmt:permission/renewal-and-licence-tracking/record-licence-need
+  capability: mgmt:capability/renewal-and-licence-tracking
+  kind: command
+  operations:
+  - mgmt:operation/renewal-and-licence-tracking/record-licence-need
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Lets the holder record a need for a licence the corporation does not hold and show it to the Corporate buyer; places no order.
+  described: true
+- id: mgmt:permission/reserved-authority-definition/propose-definition-change
+  capability: mgmt:capability/reserved-authority-definition
+  kind: command
+  operations:
+  - mgmt:operation/reserved-authority-definition/propose-definition-change
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Draft which decisions are reserved to the Management Team and which are delegated, for people to agree.
+  described: true
+- id: mgmt:permission/reserved-authority-definition/publish-definition
+  capability: mgmt:capability/reserved-authority-definition
+  kind: command
+  operations:
+  - mgmt:operation/reserved-authority-definition/publish-definition
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: Bring an agreed definition of reserved and delegated decision rights into force.
+  described: true
+- id: mgmt:permission/reserved-authority-definition/read-definition
+  capability: mgmt:capability/reserved-authority-definition
+  kind: query
+  operations:
+  - mgmt:operation/reserved-authority-definition/read-definition
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Read which decisions are reserved to the Management Team and which are delegated to teams.
+  described: true
+- id: mgmt:permission/reserved-authority-definition/check-matter
+  capability: mgmt:capability/reserved-authority-definition
+  kind: query
+  operations:
+  - mgmt:operation/reserved-authority-definition/check-matter
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Ask whether a kind of decision is reserved to the Management Team or is the team's own to decide.
+  described: true
 - id: mgmt:permission/responsibility-coverage-review/propose-coverage-findings
   capability: mgmt:capability/responsibility-coverage-review
   kind: command
@@ -1505,6 +3075,46 @@ permissions:
   approval: false
   ai_agent: unattended
   description: 'Lets the holder see the confirmed findings of the latest coverage review: which of the team''s subdomains are uncovered.'
+  described: true
+- id: mgmt:permission/responsibility-deputy-cover/check-deputy-cover
+  capability: mgmt:capability/responsibility-deputy-cover
+  kind: query
+  operations:
+  - mgmt:operation/responsibility-deputy-cover/check-deputy-cover
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: See which responsibilities held by Management Team members have no named deputy; it shows no person.
+  described: true
+- id: mgmt:permission/responsibility-deputy-cover/record-deputy
+  capability: mgmt:capability/responsibility-deputy-cover
+  kind: command
+  operations:
+  - mgmt:operation/responsibility-deputy-cover/record-deputy
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Record which Management Team member has agreed to step in for a responsibility another member holds.
+  described: true
+- id: mgmt:permission/responsibility-deputy-cover/read-deputy-cover
+  capability: mgmt:capability/responsibility-deputy-cover
+  kind: query
+  operations:
+  - mgmt:operation/responsibility-deputy-cover/read-deputy-cover
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: See who is the named deputy for each responsibility a Management Team member holds, for example when that member is absent.
+  described: true
+- id: mgmt:permission/responsibility-deputy-cover/record-deputy-activation
+  capability: mgmt:capability/responsibility-deputy-cover
+  kind: command
+  operations:
+  - mgmt:operation/responsibility-deputy-cover/record-deputy-activation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Record that the named deputies have stepped in for a Management Team member who is suddenly unavailable.
   described: true
 - id: mgmt:permission/role-and-pay-frameworks/list-published-roles
   capability: mgmt:capability/role-and-pay-frameworks
@@ -1586,6 +3196,156 @@ permissions:
   ai_agent: none
   description: May approve or decline drafted competencies, so that they stand as what the role requires. A person only; never an AI agent.
   described: true
+- id: mgmt:permission/shared-vendor-contract-ownership/record-shared-vendor-contract
+  capability: mgmt:capability/shared-vendor-contract-ownership
+  kind: command
+  operations:
+  - mgmt:operation/shared-vendor-contract-ownership/record-shared-vendor-contract
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: May record that the signed contract with a vendor every product depends on is held in Procurement; may see the signed contract, which can name a signatory.
+  described: true
+- id: mgmt:permission/shared-vendor-contract-ownership/publish-shared-vendor-contract
+  capability: mgmt:capability/shared-vendor-contract-ownership
+  kind: command
+  operations:
+  - mgmt:operation/shared-vendor-contract-ownership/publish-shared-vendor-contract
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: May make a held shared vendor contract known to the Product Teams that depend on the vendor.
+  described: true
+- id: mgmt:permission/shared-vendor-contract-ownership/read-shared-vendor-contract
+  capability: mgmt:capability/shared-vendor-contract-ownership
+  kind: query
+  operations:
+  - mgmt:operation/shared-vendor-contract-ownership/read-shared-vendor-contract
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: May see whether a signed contract with a shared vendor is held in Procurement and where the work around that vendor sits.
+  described: true
+- id: mgmt:permission/shareholder-vote-administration/propose-voting-materials
+  capability: mgmt:capability/shareholder-vote-administration
+  kind: command
+  operations:
+  - mgmt:operation/shareholder-vote-administration/propose-voting-materials
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder, or an AI agent, prepare the notice and voting materials for a matter that needs a shareholder or investor vote, using the list of those entitled to vote; nothing is sent on this step.
+  described: true
+- id: mgmt:permission/shareholder-vote-administration/approve-voting-materials
+  capability: mgmt:capability/shareholder-vote-administration
+  kind: command
+  operations:
+  - mgmt:operation/shareholder-vote-administration/approve-voting-materials
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Lets a person approve that the notice and voting materials may be sent to those entitled to vote.
+  described: true
+- id: mgmt:permission/shareholder-vote-administration/decline-voting-materials
+  capability: mgmt:capability/shareholder-vote-administration
+  kind: command
+  operations:
+  - mgmt:operation/shareholder-vote-administration/decline-voting-materials
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Lets a person decline the prepared notice and voting materials, so that nothing is sent.
+  described: true
+- id: mgmt:permission/shareholder-vote-administration/issue-vote-notice
+  capability: mgmt:capability/shareholder-vote-administration
+  kind: command
+  operations:
+  - mgmt:operation/shareholder-vote-administration/issue-vote-notice
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: Lets the holder send the approved notice and voting materials to the shareholders and investors entitled to vote.
+  described: true
+- id: mgmt:permission/shareholder-vote-administration/record-vote-count
+  capability: mgmt:capability/shareholder-vote-administration
+  kind: command
+  operations:
+  - mgmt:operation/shareholder-vote-administration/record-vote-count
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: Lets the holder record how each shareholder or investor voted and the resulting count, which shows individual investors' votes.
+  described: true
+- id: mgmt:permission/shareholder-vote-administration/approve-vote-outcome
+  capability: mgmt:capability/shareholder-vote-administration
+  kind: command
+  operations:
+  - mgmt:operation/shareholder-vote-administration/approve-vote-outcome
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Lets a person certify the outcome of a shareholder or investor vote and pass it on to be recorded in the corporate records and reported to investors.
+  described: true
+- id: mgmt:permission/shareholder-vote-administration/read-vote-outcome
+  capability: mgmt:capability/shareholder-vote-administration
+  kind: query
+  operations:
+  - mgmt:operation/shareholder-vote-administration/read-vote-outcome
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder read the certified outcome of a vote on a matter.
+  described: true
+- id: mgmt:permission/signing-authority-register/check-signing-authority
+  capability: mgmt:capability/signing-authority-register
+  kind: query
+  operations:
+  - mgmt:operation/signing-authority-register/check-signing-authority
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: Lets the holder ask whether a named person may sign for or bind the company for a kind of matter, and get a yes or no; it does not show the list.
+  described: true
+- id: mgmt:permission/signing-authority-register/read-signing-authority-register
+  capability: mgmt:capability/signing-authority-register
+  kind: query
+  operations:
+  - mgmt:operation/signing-authority-register/read-signing-authority-register
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder read the full list of who may sign for or bind the company and the bank mandate, which names people.
+  described: true
+- id: mgmt:permission/signing-authority-register/propose-signing-authority-change
+  capability: mgmt:capability/signing-authority-register
+  kind: command
+  operations:
+  - mgmt:operation/signing-authority-register/propose-signing-authority-change
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder put forward a change to the list of who may sign or to the bank mandate when people, roles or delegations change; the list does not change until the proposal is approved.
+  described: true
+- id: mgmt:permission/signing-authority-register/approve-signing-authority-change
+  capability: mgmt:capability/signing-authority-register
+  kind: command
+  operations:
+  - mgmt:operation/signing-authority-register/approve-signing-authority-change
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Lets the holder approve a change to who may sign for or bind the company and to the bank mandate, after which it is in force and Capital planning is told; a person only, never an AI agent.
+  described: true
+- id: mgmt:permission/signing-authority-register/decline-signing-authority-change
+  capability: mgmt:capability/signing-authority-register
+  kind: command
+  operations:
+  - mgmt:operation/signing-authority-register/decline-signing-authority-change
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Lets the holder decline a proposed change to the list of who may sign, leaving the list as it is; a person only, never an AI agent.
+  described: true
 - id: mgmt:permission/strategic-theme-setting/read-themes-and-goals
   capability: mgmt:capability/strategic-theme-setting
   kind: query
@@ -1625,6 +3385,36 @@ permissions:
   approval: false
   ai_agent: with_person
   description: May pass the corporate themes and goals that are set to Product portfolio management, Capital planning and the Product Teams.
+  described: true
+- id: mgmt:permission/team-and-consolidated-bookkeeping/record-book-entry
+  capability: mgmt:capability/team-and-consolidated-bookkeeping
+  kind: command
+  operations:
+  - mgmt:operation/team-and-consolidated-bookkeeping/record-book-entry
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder, or an AI agent working unattended, record revenue, a payment or payroll costs in the books of the team they belong to; entries no rule posts are reviewed afterwards at the close.
+  described: true
+- id: mgmt:permission/team-and-consolidated-bookkeeping/read-team-books
+  capability: mgmt:capability/team-and-consolidated-bookkeeping
+  kind: query
+  operations:
+  - mgmt:operation/team-and-consolidated-bookkeeping/read-team-books
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder read one team's books and actuals for a period, which may show payroll costs and expenses of a small team.
+  described: true
+- id: mgmt:permission/team-and-consolidated-bookkeeping/check-team-accounts
+  capability: mgmt:capability/team-and-consolidated-bookkeeping
+  kind: query
+  operations:
+  - mgmt:operation/team-and-consolidated-bookkeeping/check-team-accounts
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Lets the holder check whether a team has its accounts in the books, without seeing any figures.
   described: true
 - id: mgmt:permission/team-decision-recording/propose-decision-record
   capability: mgmt:capability/team-decision-recording
@@ -1666,6 +3456,46 @@ permissions:
   ai_agent: with_person
   description: Lets the holder dispose of the part of the Management Team's decision record the retention schedule no longer requires, never while a legal hold covers it.
   described: true
+- id: mgmt:permission/team-failure-determination/check-signals
+  capability: mgmt:capability/team-failure-determination
+  kind: query
+  operations:
+  - mgmt:operation/team-failure-determination/check-signals
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Watch a product's results and risk signals and see whether they suggest its team is failing; nothing is decided or recorded.
+  described: true
+- id: mgmt:permission/team-failure-determination/propose-determination
+  capability: mgmt:capability/team-failure-determination
+  kind: command
+  operations:
+  - mgmt:operation/team-failure-determination/propose-determination
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Have the results and signals for a team set out for the people who determine whether it is failing.
+  described: true
+- id: mgmt:permission/team-failure-determination/record-determination
+  capability: mgmt:capability/team-failure-determination
+  kind: command
+  operations:
+  - mgmt:operation/team-failure-determination/record-determination
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: Record the determination people of the Management Team have made that a Product Team is failing, or is not.
+  described: true
+- id: mgmt:permission/team-failure-determination/read-determination
+  capability: mgmt:capability/team-failure-determination
+  kind: query
+  operations:
+  - mgmt:operation/team-failure-determination/read-determination
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: See whether a determination is recorded for a Product Team and what it rests on.
+  described: true
 - id: mgmt:permission/team-hiring-within-procedures/check-hire-readiness
   capability: mgmt:capability/team-hiring-within-procedures
   kind: query
@@ -1685,6 +3515,86 @@ permissions:
   approval: false
   ai_agent: with_person
   description: Pass the person the Management Team has selected, and the published role, to Talent acquisition to be employed. Passes on the selected person's identity.
+  described: true
+- id: mgmt:permission/team-purchase-payment/record-team-purchase-for-payment
+  capability: mgmt:capability/team-purchase-payment
+  kind: command
+  operations:
+  - mgmt:operation/team-purchase-payment/record-team-purchase-for-payment
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: May record a purchase a team has made and passed on, so that the supplier can be paid; may show a supplier who is an individual.
+  described: true
+- id: mgmt:permission/team-purchase-payment/check-team-purchase-payment
+  capability: mgmt:capability/team-purchase-payment
+  kind: query
+  operations:
+  - mgmt:operation/team-purchase-payment/check-team-purchase-payment
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: May see whether a team's purchase is waiting, paid or stopped.
+  described: true
+- id: mgmt:permission/team-purchase-payment/issue-supplier-payment
+  capability: mgmt:capability/team-purchase-payment
+  kind: command
+  operations:
+  - mgmt:operation/team-purchase-payment/issue-supplier-payment
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: May pay a supplier for a team's purchase in an approved payment run and pass the payment on to the books.
+  described: true
+- id: mgmt:permission/team-spend-reporting/issue-spend-report
+  capability: mgmt:capability/team-spend-reporting
+  kind: command
+  operations:
+  - mgmt:operation/team-spend-reporting/issue-spend-report
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder issue each team's report of its expense and company-card spend against its budget, drawn from the team's books; it changes neither the books nor any budget.
+  described: true
+- id: mgmt:permission/team-spend-reporting/read-spend-report
+  capability: mgmt:capability/team-spend-reporting
+  kind: query
+  operations:
+  - mgmt:operation/team-spend-reporting/read-spend-report
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder read the spend report issued for their own team; the report may show spend tied to individual claims or cards until that is decided.
+  described: true
+- id: mgmt:permission/team-spending-decisions/read-spending-decision
+  capability: mgmt:capability/team-spending-decisions
+  kind: query
+  operations:
+  - mgmt:operation/team-spending-decisions/read-spending-decision
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: See whether the Management Team has decided to spend on a stated item from its own operating budget.
+  described: true
+- id: mgmt:permission/team-spending-decisions/propose-spending-case
+  capability: mgmt:capability/team-spending-decisions
+  kind: command
+  operations:
+  - mgmt:operation/team-spending-decisions/propose-spending-case
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Set out the case for a Management Team spending item (the need, its cost, the options and the room in the budget) for the team to decide on; the case commits no money.
+  described: true
+- id: mgmt:permission/team-spending-decisions/record-spending-decision
+  capability: mgmt:capability/team-spending-decisions
+  kind: command
+  operations:
+  - mgmt:operation/team-spending-decisions/record-spending-decision
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: Record what the Management Team has decided on a spending item and pass what it decided to buy on to Procurement.
   described: true
 - id: mgmt:permission/technical-team-placement/propose-placement-options
   capability: mgmt:capability/technical-team-placement
@@ -1725,6 +3635,46 @@ permissions:
   approval: false
   ai_agent: with_person
   description: Lets the holder see whether a named person is placed in the Technical Team and whether as a new hire or a developing employee; nothing from the employment record.
+  described: true
+- id: mgmt:permission/term-sheet-negotiation/propose-term-comparison
+  capability: mgmt:capability/term-sheet-negotiation
+  kind: command
+  operations:
+  - mgmt:operation/term-sheet-negotiation/propose-term-comparison
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: May model the terms a prospective investor offers and compare options; agrees nothing.
+  described: true
+- id: mgmt:permission/term-sheet-negotiation/record-term-assessment
+  capability: mgmt:capability/term-sheet-negotiation
+  kind: command
+  operations:
+  - mgmt:operation/term-sheet-negotiation/record-term-assessment
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: May record the assessment of offered terms against the capital plan.
+  described: true
+- id: mgmt:permission/term-sheet-negotiation/record-term-sheet-agreed
+  capability: mgmt:capability/term-sheet-negotiation
+  kind: command
+  operations:
+  - mgmt:operation/term-sheet-negotiation/record-term-sheet-agreed
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: May record that a person who may bind the company agreed a term sheet with a prospective investor. A person only.
+  described: true
+- id: mgmt:permission/term-sheet-negotiation/record-negotiation-ended
+  capability: mgmt:capability/term-sheet-negotiation
+  kind: command
+  operations:
+  - mgmt:operation/term-sheet-negotiation/record-negotiation-ended
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: May record that a negotiation with a prospective investor ended without a term sheet.
   described: true
 - id: mgmt:permission/termination-decision/record-termination-case
   capability: mgmt:capability/termination-decision
@@ -1805,6 +3755,186 @@ permissions:
   approval: false
   ai_agent: with_person
   description: Lets the holder record that a termination has been carried out and pass the person on to offboarding.
+  described: true
+- id: mgmt:permission/time-recording/record-time-worked
+  capability: mgmt:capability/time-recording
+  kind: command
+  operations:
+  - mgmt:operation/time-recording/record-time-worked
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Enter the time an employee worked in that employee's time record.
+  described: true
+- id: mgmt:permission/time-recording/check-time-record-against-rules
+  capability: mgmt:capability/time-recording
+  kind: query
+  operations:
+  - mgmt:operation/time-recording/check-time-record-against-rules
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Check whether an employee's time record meets the wage and hour rules published for where the person works.
+  described: true
+- id: mgmt:permission/time-recording/hand-over-time-worked-for-pay-period
+  capability: mgmt:capability/time-recording
+  kind: command
+  operations:
+  - mgmt:operation/time-recording/hand-over-time-worked-for-pay-period
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Supply every employee's time worked in a closed pay period to the pay run.
+  described: true
+- id: mgmt:permission/time-recording/read-time-record
+  capability: mgmt:capability/time-recording
+  kind: query
+  operations:
+  - mgmt:operation/time-recording/read-time-record
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: See an employee's recorded time worked, for the pay run or for the investigation of that employee's wage complaint.
+  described: true
+- id: mgmt:permission/tmlu-procedure-stewardship/read-procedures
+  capability: mgmt:capability/tmlu-procedure-stewardship
+  kind: query
+  operations:
+  - mgmt:operation/tmlu-procedure-stewardship/read-procedures
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Read the TMLU procedures in force. Shows no member's TMLU.
+  described: true
+- id: mgmt:permission/tmlu-procedure-stewardship/propose-procedure-change
+  capability: mgmt:capability/tmlu-procedure-stewardship
+  kind: command
+  operations:
+  - mgmt:operation/tmlu-procedure-stewardship/propose-procedure-change
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Draft a change to the TMLU procedures for approval. Brings nothing into force and reads no TMLU record.
+  described: true
+- id: mgmt:permission/tmlu-procedure-stewardship/approve-procedure-change
+  capability: mgmt:capability/tmlu-procedure-stewardship
+  kind: command
+  operations:
+  - mgmt:operation/tmlu-procedure-stewardship/approve-procedure-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Approve a drafted change so that it becomes part of the TMLU procedures every team follows. Only a person; never an AI agent.
+  described: true
+- id: mgmt:permission/tmlu-procedure-stewardship/record-original-custody
+  capability: mgmt:capability/tmlu-procedure-stewardship
+  kind: command
+  operations:
+  - mgmt:operation/tmlu-procedure-stewardship/record-original-custody
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Record that Governance holds the original TMLU of the member a termination case concerns. Touches a confidential personal record; only a person, never an AI agent.
+  described: true
+- id: mgmt:permission/tmlu-procedure-stewardship/hand-over-original
+  capability: mgmt:capability/tmlu-procedure-stewardship
+  kind: command
+  operations:
+  - mgmt:operation/tmlu-procedure-stewardship/hand-over-original
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Supply an original TMLU held in Governance to Employment & separation for a termination case. Touches a confidential personal record; only a person, never an AI agent.
+  described: true
+- id: mgmt:permission/treasury-controls-administration/check-bank-controls-against-authority
+  capability: mgmt:capability/treasury-controls-administration
+  kind: query
+  operations:
+  - mgmt:operation/treasury-controls-administration/check-bank-controls-against-authority
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: May compare the bank accounts and release controls with the signing authority and bank mandate Governance records; shows who may operate an account.
+  described: true
+- id: mgmt:permission/treasury-controls-administration/propose-control-change
+  capability: mgmt:capability/treasury-controls-administration
+  kind: command
+  operations:
+  - mgmt:operation/treasury-controls-administration/propose-control-change
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: May prepare a change to a treasury procedure, a bank account or a release control; changes nothing.
+  described: true
+- id: mgmt:permission/treasury-controls-administration/record-control-change
+  capability: mgmt:capability/treasury-controls-administration
+  kind: command
+  operations:
+  - mgmt:operation/treasury-controls-administration/record-control-change
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: May record that an authorised person opened, changed or closed a bank account or a release control, and instruct the bank. A person only.
+  described: true
+- id: mgmt:permission/treasury-controls-administration/record-capital-receipt
+  capability: mgmt:capability/treasury-controls-administration
+  kind: command
+  operations:
+  - mgmt:operation/treasury-controls-administration/record-capital-receipt
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: May record that capital from a named investor has arrived in the corporation's bank account.
+  described: true
+- id: mgmt:permission/vendor-sourcing-and-selection/request-supplier-offers
+  capability: mgmt:capability/vendor-sourcing-and-selection
+  kind: command
+  operations:
+  - mgmt:operation/vendor-sourcing-and-selection/request-supplier-offers
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: May ask suppliers for quotes or proposals for a stated need of the corporation, once the Corporate buyer has agreed what they are told.
+  described: true
+- id: mgmt:permission/vendor-sourcing-and-selection/propose-supplier-choice
+  capability: mgmt:capability/vendor-sourcing-and-selection
+  kind: command
+  operations:
+  - mgmt:operation/vendor-sourcing-and-selection/propose-supplier-choice
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: May compare the quotes and proposals received and propose a supplier; may see a supplier's contact, who can be a person.
+  described: true
+- id: mgmt:permission/vendor-sourcing-and-selection/approve-supplier-choice
+  capability: mgmt:capability/vendor-sourcing-and-selection
+  kind: command
+  operations:
+  - mgmt:operation/vendor-sourcing-and-selection/approve-supplier-choice
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: May approve a proposed supplier so that it stands as chosen for the corporation's need. A person only.
+  described: true
+- id: mgmt:permission/vendor-sourcing-and-selection/decline-supplier-choice
+  capability: mgmt:capability/vendor-sourcing-and-selection
+  kind: command
+  operations:
+  - mgmt:operation/vendor-sourcing-and-selection/decline-supplier-choice
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: May decline a proposed supplier so that none is chosen. A person only.
+  described: true
+- id: mgmt:permission/vendor-sourcing-and-selection/check-supplier-choice
+  capability: mgmt:capability/vendor-sourcing-and-selection
+  kind: query
+  operations:
+  - mgmt:operation/vendor-sourcing-and-selection/check-supplier-choice
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: May see whether a supplier has been chosen for a need of the corporation, or what the choice is waiting for.
   described: true
 - id: mgmt:permission/venture-establishment/read-establishment-status
   capability: mgmt:capability/venture-establishment
@@ -1955,4 +4085,124 @@ permissions:
   approval: true
   ai_agent: with_person
   description: 'Lets the holder pass on what the agreed workforce plan calls for: changes to the role frameworks and hiring procedures, and the part that leads to collective measures to Employment & separation. It changes no framework itself and passes on nothing about a named person.'
+  described: true
+- id: mgmt:permission/workplace-asset-register/read-leaver-holdings
+  capability: mgmt:capability/workplace-asset-register
+  kind: query
+  operations:
+  - mgmt:operation/workplace-asset-register/read-leaver-holdings
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: See which workplace devices and company software the register shows as held by a person who is leaving.
+  described: true
+- id: mgmt:permission/workplace-asset-register/record-device-recovered
+  capability: mgmt:capability/workplace-asset-register
+  kind: command
+  operations:
+  - mgmt:operation/workplace-asset-register/record-device-recovered
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: Record in the asset register that a device has come back from a person who is leaving, and the state it is in.
+  described: true
+- id: mgmt:permission/workplace-asset-register/record-software-released
+  capability: mgmt:capability/workplace-asset-register
+  kind: command
+  operations:
+  - mgmt:operation/workplace-asset-register/record-software-released
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: Record in the asset register that company software is no longer held by a person who is leaving.
+  described: true
+- id: mgmt:permission/workplace-health-and-safety/record-health-and-safety-report
+  capability: mgmt:capability/workplace-health-and-safety
+  kind: command
+  operations:
+  - mgmt:operation/workplace-health-and-safety/record-health-and-safety-report
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Record an employee's report of a hazard, an injury or an illness, which may hold facts about a person's health.
+  described: true
+- id: mgmt:permission/workplace-health-and-safety/record-follow-up
+  capability: mgmt:capability/workplace-health-and-safety
+  kind: command
+  operations:
+  - mgmt:operation/workplace-health-and-safety/record-follow-up
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Record the follow-up a person made of a health and safety report or of an employee's return from a long absence.
+  described: true
+- id: mgmt:permission/workplace-health-and-safety/hand-over-incident-facts
+  capability: mgmt:capability/workplace-health-and-safety
+  kind: command
+  operations:
+  - mgmt:operation/workplace-health-and-safety/hand-over-incident-facts
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Pass the facts of a health and safety incident to Compliance.
+  described: true
+- id: mgmt:permission/workplace-health-and-safety/read-health-and-safety-record
+  capability: mgmt:capability/workplace-health-and-safety
+  kind: query
+  operations:
+  - mgmt:operation/workplace-health-and-safety/read-health-and-safety-record
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: See a recorded health and safety report about a named employee and its follow-up.
+  described: true
+- id: mgmt:permission/workplace-health-and-safety/read-trends-in-aggregate
+  capability: mgmt:capability/workplace-health-and-safety
+  kind: query
+  operations:
+  - mgmt:operation/workplace-health-and-safety/read-trends-in-aggregate
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: See health and safety trends in aggregate, with nothing about any one person.
+  described: true
+- id: mgmt:permission/workplace-user-support/record-support-request
+  capability: mgmt:capability/workplace-user-support
+  kind: command
+  operations:
+  - mgmt:operation/workplace-user-support/record-support-request
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder take up a person's report of a fault or request for help with workplace technology. Touches personal data (who asked and about what).
+  described: true
+- id: mgmt:permission/workplace-user-support/record-support-resolution
+  capability: mgmt:capability/workplace-user-support
+  kind: command
+  operations:
+  - mgmt:operation/workplace-user-support/record-support-resolution
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder record that a support request is resolved and that the person confirmed. Touches personal data.
+  described: true
+- id: mgmt:permission/workplace-user-support/hand-over-support-request
+  capability: mgmt:capability/workplace-user-support
+  kind: command
+  operations:
+  - mgmt:operation/workplace-user-support/hand-over-support-request
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder pass a support request to the Workplace technology administrator, or to a person, when it needs administrative access or lies outside the limits set for AI.
+  described: true
+- id: mgmt:permission/workplace-user-support/check-support-request
+  capability: mgmt:capability/workplace-user-support
+  kind: query
+  operations:
+  - mgmt:operation/workplace-user-support/check-support-request
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: Lets the holder see where a support request stands; shows nothing about the person beyond the request.
   described: true
