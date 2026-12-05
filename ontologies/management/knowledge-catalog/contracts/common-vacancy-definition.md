@@ -65,7 +65,7 @@ New codes are proposed in the run's notes for `contracts/errors.md`. The Busines
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The team has not agreed by consensus to open a vacancy | `mgmt.not-ready.vacancy-opening-not-agreed` | No role description is put forward; no vacancy is opened (guarantee 2) | Take the matter to the team's consensus decision |
+| The team has not agreed by consensus to open a vacancy | `mgmt.not-ready.vacancy-opening-not-agreed` | No role description is put forward; no vacancy is opened (guarantee 2) | Take the matter to the team's consensus decision. Where a consensus to open that the team cannot reach then goes is in the Consensus decision-making (common) contract, guarantee 8 (decision of 5 December 2026) |
 | The vacancy is to be defined or opened and the result of the team's own budget check is "does not fit" | `mgmt.declined.hire-does-not-fit-budget` | No vacancy is opened (guarantee 5) | Do not open the vacancy. It can be opened only when the team's own check gives "fits" against the existing budget; what the team does to get there is not recorded (Operating budget planning (common), open questions 9 to 11) |
 | The vacancy is to be opened and no result of the budget check is known | Open: no code is defined (the same gap as in the Consensus decision-making (common) contract, open question 7) | No vacancy is opened (precondition 5) | Check the planned hire against the team budget (Operating budget planning (common)) |
 | No need has been identified to describe the role from | `mgmt.not-ready.membership-need-not-identified` | No role description is drafted | Identify the need, then ask again |

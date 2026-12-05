@@ -62,7 +62,7 @@ The team has selected a candidate by consensus and the selection passes to [Hiri
 
 ## Exceptions
 
-- **No consensus on a candidate.** Nobody is selected ([consensus, never voting](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md)). What the team does next (keep looking, ask for facilitation, escalate) is not recorded for hiring specifically.
+- **No consensus on a candidate.** Nobody is selected ([consensus, never voting](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md)). The matter then goes the same route for a Product Team, the Technical Team and the Business Support Team: Business Support's consensus facilitation first, then escalation to the Management Team (Governance). For the Management Team's own hires, Business Support coaches the team through it and, if that does not resolve it, the CEO or the CTO decides (decision of 5 December 2026, Management domain map, Decisions from review; [Consensus decision-making (common)](common-consensus-decision-making.md), Exceptions). How facilitation and escalation work, and whether the team may keep looking instead, are not recorded.
 - **Business Support's screening and the team's view differ.** Screening is preliminary and at the team's request; the team makes the hiring decision.
 - **The offer.** The Management Team makes it, in Talent acquisition, on the team's selection; this capability never makes an offer (Management domain map, Decisions from review, 4 December 2026).
 - **The member comes by transfer or exchange, or a team's membership is formed or rebuilt.** Not this capability; each team's own capabilities and Product portfolio management cover those.
@@ -98,7 +98,7 @@ Who the candidates are, what the team learned of them and who was selected are p
 
 ## Differences between the teams' versions
 
-Where the versions differ the Product Team's wording is kept. Nothing here is decided.
+Where the versions differ the Product Team's wording is kept. Nothing here is decided, except item 9.
 
 1. **One capability or two.** In the Product Team, Member selection and hiring covers both the selection and the hand-over for employment, and fills two slots. The other three teams have Member selection and a separate hiring capability. The shape has two slots (stages 6 and 7), so the common text stops at the selection; the hand-over is in the next slot.
 2. **"Interviewed" or "considered".** Product Team: the team has interviewed the candidates. Business Support: the team has considered them (whether it interviews is open there). The Product Team's wording is kept; it is also the shape's stage name.
@@ -108,14 +108,17 @@ Where the versions differ the Product Team's wording is kept. Nothing here is de
 6. **Selection not by consensus, and screening by a member of the team itself.** Business Support has error rows for both; the Product Team has neither. The first is kept (it follows from the invariant); the second is specific to Business Support.
 7. **How candidates reach the team.** Product Team: through a context-map row (Candidates, external party, anti-corruption layer). The other teams have no context-map row for their own hiring.
 8. **Training edge.** Product Team: Hiring and interviewing training `precedes` selection. Business Support: `parallel_with`. Reported as a conflict.
+9. **Where a failed consensus on a candidate goes.** Settled by the decision of 5 December 2026 (Management domain map, Decisions from review): a team other than a Product Team takes the same route as a Product Team, Business Support's consensus facilitation first and then escalation to the Management Team (Governance). It holds for the Technical Team and for Business Support's own hires; for the Management Team's own hires the earlier decision on its own deadlocks stands. Both fillers' versions, written earlier, leave the next step open "for hiring specifically" (Product Team: Member selection and hiring; Business Support: Member selection, and its Hiring under corporate procedures contract), as does the Management Team's own hand-over version (`team-hiring-within-procedures`); they are to be brought into line. Parked, not decided: that Business Support would be facilitating its own disagreement (open question 9).
 
 ## Open questions
 
 1. Who interviews, what record of interviews the team keeps and for how long.
-2. What the team does when it reaches no consensus on any candidate, and whether it selects again after a decline or a withdrawal.
+2. Settled; no longer open: where a failed consensus on a candidate goes (Exceptions; Differences, 9; decision of 5 December 2026). The number is kept so that references to the questions still hold. Still open here: whether the team may keep looking or give up the vacancy instead, and whether it selects again after a decline or a withdrawal.
 3. What AI may do in comparing candidates, and which selection criteria are lawful: no rule is in a catalog. US federal law first, then the states involved, which are not listed; Canada differs by province.
 4. Whether a member with a personal stake in a candidate takes part.
 5. Who tells the candidates not selected.
 6. Whether the team may delegate the selection to one member under agreed delegated authority.
 7. Whether the team has any say in a new member's pay beyond the published role and base pay is not recorded.
 8. **Role question, parked:** who holds each team's membership role is a role question for the Management domain map's open questions.
+9. **Parked, not decided (decision of 5 December 2026):** for the Business Support Team's own hires the decided route has Business Support facilitating its own disagreement on a candidate.
+10. Whether the outcome of an escalation to the Management Team, or the CEO's or the CTO's decision of a Management Team deadlock, stands as the team's selection is not recorded ([Consensus decision-making (common)](common-consensus-decision-making.md), open question 12).

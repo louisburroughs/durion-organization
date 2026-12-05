@@ -63,7 +63,7 @@ There is no budget condition on the hand-over: the budget check is the team's ow
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| A hand-over is asked for and the team has not selected a candidate by consensus | `mgmt.not-ready.member-not-selected` | Nobody is handed over | Take the selection to the team's consensus decision. Open: what the team does when it cannot reach consensus on a candidate |
+| A hand-over is asked for and the team has not selected a candidate by consensus | `mgmt.not-ready.member-not-selected` | Nobody is handed over | Take the selection to the team's consensus decision. Where a selection the team cannot reach by consensus then goes is in the Consensus decision-making (common) contract, guarantee 8 (decision of 5 December 2026: Business Support's consensus facilitation first, then escalation to the Management Team; for the Management Team's own hires, coaching by Business Support and then the CEO or the CTO). Open: whether an outcome reached that way can be handed over as the team's selection (that contract, open question 11) |
 | No vacancy has been opened within corporate hiring procedures | `mgmt.not-ready.vacancy-not-opened` | Nobody is handed over | Have the vacancy agreed, defined and opened (stage 3 of the shape) |
 | The role is not in the published role and pay frameworks | `mgmt.not-found.role-not-published` | Nobody is handed over | See the role and pay frameworks contract |
 | The hire does not fit the hiring procedures or a published role and rate | `mgmt.undecided.hire-outside-procedures-budget-or-rate` | Open: the procedures are not defined | Stop and raise the open question |
