@@ -13,8 +13,8 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Consensus decision-making](consensus-decision-making.feature) | 8 scenarios. | draft |
 | [Demand and capacity planning](demand-and-capacity-planning.feature) | 5 scenarios. | draft |
 | [Hiring and interviewing training and materials](hiring-and-interviewing-training.feature) | 4 scenarios. | draft |
-| [Hiring under corporate procedures](hiring-under-corporate-procedures.feature) | 5 scenarios. | draft |
-| [Member selection](member-selection.feature) | 4 scenarios. | draft |
+| [Hiring under corporate procedures](hiring-under-corporate-procedures.feature) | 6 scenarios. | draft |
+| [Member selection](member-selection.feature) | 6 scenarios. | draft |
 | [New member onboarding](new-member-onboarding.feature) | 3 scenarios. | draft |
 | [Non-hire record disposal](non-hire-record-disposal.feature) | 4 scenarios. | draft |
 | [Operating budget management](operating-budget-management.feature) | 6 scenarios. | draft |
@@ -26,4 +26,4 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Staffing needs identification](staffing-needs-identification.feature) | 4 scenarios. | draft |
 | [Team capacity planning](team-capacity-planning.feature) | 4 scenarios. | draft |
 | [Team decision log](team-decision-log.feature) | 4 scenarios. | draft |
-| [Vacancy definition](vacancy-definition.feature) | 4 scenarios. | draft |
+| [Vacancy definition](vacancy-definition.feature) | 6 scenarios. | draft |

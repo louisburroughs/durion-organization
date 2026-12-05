@@ -9,9 +9,14 @@
 #          People Enablement: "Candidate screening support"; Decisions from review: background check, 4 December 2026);
 #          ontologies/business-support/domain-models/journey-map.md ("Hiring a Business Support Team member", stages 5 to 7);
 #          ontologies/management/domain-models/domain-map.md (Decisions from review: hire approval; who makes the offer, 4 December 2026)
-# Not specified because undecided: what the team does when it reaches no consensus on a candidate; a member's personal
+# Not specified because undecided: a member's personal
 #          stake in a candidate; screening of the team's own candidates by a member of the team; whether the team interviews;
 #          lawful selection criteria and what AI may do. See Open questions in capabilities/member-selection.md.
+# Decided 5 December 2026 (Management domain map, Decisions from review): a selection the team cannot reach by consensus
+#          goes to Business Support's consensus facilitation first, then by escalation to the Management Team; the outcome
+#          only returns the matter to the team and is not its selection. Not specified because undecided: how facilitation
+#          and escalation work, what happens if the team still cannot reach consensus, and (parked) that Business Support
+#          would be facilitating its own disagreement.
 Feature: Member selection
   Choosing who joins the Business Support Team, with the team making the selection decision.
 
@@ -38,6 +43,25 @@ Feature: Member selection
     When the team does not reach consensus on any candidate
     Then no candidate is selected
     And no selection passes to Hiring under corporate procedures
+
+  # Decision of 5 December 2026 (Management domain map, Decisions from review).
+  Scenario: A selection the team cannot reach by consensus goes to consensus facilitation first, then to the Management Team
+    Given the team has considered the candidates
+    And the team has not reached consensus on any candidate
+    When the team cannot settle the selection on its own
+    Then the matter goes first to the Business Support Team's consensus facilitation
+    And a matter that stays unresolved after that is escalated to the Management Team
+    And no candidate is selected on it
+
+  # Decision of 5 December 2026 (Management domain map, Decisions from review): "When a hiring decision has gone through
+  # consensus facilitation and escalation, does the outcome count as the team's own decision?"
+  Scenario: The outcome of an escalation is not the team's selection
+    Given the team has not reached consensus on any candidate
+    And the matter has gone through consensus facilitation and escalation
+    When the escalation gives its direction
+    Then the matter returns to the team
+    And the direction is not the team's selection
+    And no selection passes to Hiring under corporate procedures until the team itself reaches consensus on a candidate
 
   Scenario: Selection by the team does not offer or employ
     Given the team has selected a candidate by consensus

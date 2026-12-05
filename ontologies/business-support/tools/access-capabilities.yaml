@@ -81,16 +81,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/bss-membership-coordinator
-- id: bss:access/confirm-own-team-hire-budget
-  label: Confirm the team budget for a hire
-  description: See what a planned hire of the Business Support Team still needs and record that the team budget for it is confirmed.
-  described: true
-  permissions:
-  - bss:permission/hiring-under-corporate-procedures/check-hire-readiness
-  - bss:permission/hiring-under-corporate-procedures/record-budget-confirmation
-  basis: contributes
-  roles:
-  - bss:role/bss-budget-steward
 - id: bss:access/demand-view-preparation-and-approval
   label: Prepare and approve the demand view
   description: Turning recorded service usage into a demand view and answering for it before Business Support plans its capacity from it.
@@ -233,8 +223,8 @@ access_capabilities:
   - bss:role/bss-work-coordinator
   - bss:role/bss-tmlu-record-keeper
 - id: bss:access/own-vacancy-budget-confirming
-  label: Confirming the team budget for a vacancy
-  description: Setting the cost of a planned vacancy against the Business Support Team's operating budget, confirming the budget for it, and proposing and recording a budget change the team agrees.
+  label: Checking a planned vacancy against the team budget
+  description: Setting the cost of a planned vacancy against the Business Support Team's operating budget (the team's own check, which nobody confirms or approves), and proposing and recording a budget change the team agrees.
   described: true
   permissions:
   - bss:permission/operating-budget-management/check-vacancy-budget-fit
@@ -266,7 +256,7 @@ access_capabilities:
   - bss:role/bss-membership-coordinator
 - id: bss:access/own-vacancy-reading
   label: See the team's vacancy
-  description: Read the team's vacancy and its published role, to confirm the budget for it, prepare the team's decisions or screen candidates against the role's requirements.
+  description: Read the team's vacancy and its published role, to prepare the team's decisions or screen candidates against the role's requirements.
   described: true
   permissions:
   - bss:permission/vacancy-definition/read-vacancy

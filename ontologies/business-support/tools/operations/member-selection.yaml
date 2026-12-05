@@ -106,6 +106,7 @@ operations:
       Use it once the team's consensus decision on the candidates has ended, in a selection or in no decision.
     when_not_to_use: >-
       Never use it to record a selection made by vote, by one member alone, by a screening result or by an AI agent: without consensus the only record is that nobody was selected.
+      Never use it to record the outcome of consensus facilitation or of an escalation as the team's selection: that outcome only returns the matter to the team, which must then reach consensus on a candidate itself.
       It makes no offer, employs nobody and hands nobody over; the hand-over is Hiring under corporate procedures.
     inputs:
       - fact: "A vacancy opened within corporate hiring procedures, for a published role"
@@ -140,7 +141,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 4: what the team does after no consensus on any candidate. Open question 6: who tells the candidates not selected, and what record is kept."
+    open_note: "Contract open question 4: whether the team may keep looking or give up the vacancy after no consensus on any candidate (the route, consensus facilitation then escalation, is decided). Open question 9: what happens if the team still cannot reach consensus after an escalation returns the matter. Open question 6: who tells the candidates not selected, and what record is kept."
 
 events: []
 

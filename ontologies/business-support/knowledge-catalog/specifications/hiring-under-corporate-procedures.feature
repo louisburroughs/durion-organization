@@ -9,8 +9,12 @@
 #          ontologies/management/domain-models/journey-map.md ("Employing a person a team has selected", stages 1 and 9);
 #          ontologies/management/domain-models/domain-map.md (Decisions from review: hire approval; who makes the offer, 4 December 2026)
 # Not specified because undecided: a hire that does not fit corporate personnel and budget procedures (not yet defined);
-#          a team budget that is not confirmed for the hire; a selected person who withdraws; what the team does with
+#          a selected person who withdraws; what the team does with
 #          its vacancy after a decline. See Open questions in capabilities/hiring-under-corporate-procedures.md.
+# Decided 5 December 2026 (Management domain map, Decisions from review): there is no budget confirmation and no budget
+#          condition on the hand-over; the budget check is the team's own, before the vacancy is opened.
+# Decided 5 December 2026: the outcome of consensus facilitation and escalation only returns the selection to the team;
+#          nobody is handed over on it alone.
 Feature: Hiring under corporate procedures
   Carrying a selected candidate through hiring within corporate personnel and budget procedures.
 
@@ -19,7 +23,6 @@ Feature: Hiring under corporate procedures
 
   Scenario: The team's selected candidate is handed over for employment
     Given the Business Support Team has selected a candidate by consensus
-    And the Business Support budget steward has confirmed the team budget for the hire
     When the Business Support membership coordinator hands the selected hire over to the Management Team
     Then the selected hire and the published role are passed to Talent acquisition for employment
     And the choice of person remains the team's
@@ -28,6 +31,16 @@ Feature: Hiring under corporate procedures
     Given the Business Support Team has not reached consensus on any candidate
     When the hire is to be carried through
     Then no selected hire is handed over to the Management Team
+
+  # Decision of 5 December 2026 (Management domain map, Decisions from review): "When a hiring decision has gone through
+  # consensus facilitation and escalation, does the outcome count as the team's own decision?"
+  Scenario: Nobody is handed over on the outcome of an escalation alone
+    Given the Business Support Team has not reached consensus on any candidate
+    And the matter has gone through consensus facilitation and escalation
+    And the escalation has given its direction
+    When the hire is to be carried through
+    Then no selected hire is handed over to the Management Team
+    And a hire can be handed over only when the team itself has selected a candidate by consensus
 
   Scenario: Carrying the hire through does not offer or employ
     Given the Business Support Team has handed over the person it selected

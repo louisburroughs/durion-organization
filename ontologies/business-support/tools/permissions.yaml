@@ -246,16 +246,6 @@ permissions:
   ai_agent: with_person
   description: 'See whether the Business Support Team''s own hire is ready to hand over: who the team selected, the open vacancy and its published role, and whether the budget for the hire is confirmed. Shows who the selected person is.'
   described: true
-- id: bss:permission/hiring-under-corporate-procedures/record-budget-confirmation
-  capability: bss:capability/hiring-under-corporate-procedures
-  kind: command
-  operations:
-  - bss:operation/hiring-under-corporate-procedures/record-budget-confirmation
-  personal_data: false
-  approval: false
-  ai_agent: with_person
-  description: Record that the Business Support Team's budget for a hire is confirmed. Touches no personal data.
-  described: true
 - id: bss:permission/hiring-under-corporate-procedures/hand-over-selected-hire
   capability: bss:capability/hiring-under-corporate-procedures
   kind: command

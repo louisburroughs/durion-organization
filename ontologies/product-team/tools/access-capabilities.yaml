@@ -38,15 +38,6 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/membership-coordinator
-- id: pt:access/member-selection-budget-check
-  label: Checking a planned hire is ready against the budget
-  description: Seeing whether the need is agreed and the vacancy is open, for the check of the planned hire against the team's operating budget.
-  described: true
-  permissions:
-  - pt:permission/member-selection-and-hiring/check-selection-readiness
-  basis: contributes
-  roles:
-  - pt:role/team-finance-steward
 - id: pt:access/member-selection-coordination
   label: Coordinating the team's selection of a new member
   description: Checking that selection may start, gathering the candidates for the team's deliberation, recording the team's selection by consensus and handing the selected hire over for employment.

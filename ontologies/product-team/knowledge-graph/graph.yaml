@@ -9200,11 +9200,6 @@ edges:
   - from: pt:capability/member-selection-and-hiring
     to: pt:role/membership-coordinator
     type: owned_by
-  - from: pt:role/team-finance-steward
-    to: pt:capability/member-selection-and-hiring
-    type: relates_to
-    props:
-      role: "Check of the planned hire against the team's operating budget"
   - from: pt:role/consensus-facilitator
     to: pt:capability/member-selection-and-hiring
     type: relates_to

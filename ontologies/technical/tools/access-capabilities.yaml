@@ -4,15 +4,6 @@
 id: tech:tools/access-capabilities
 status: draft
 access_capabilities:
-- id: tech:access/hire-budget-confirmation
-  label: Confirming the budget for a hire
-  description: See what a planned hire needs and confirm that the team's operating budget covers it. No access to facts about a person.
-  described: true
-  permissions:
-  - tech:permission/hiring-within-corporate-procedures/check-hire-readiness
-  basis: contributes
-  roles:
-  - tech:role/team-budget-steward
 - id: tech:access/hire-coordination
   label: Coordinating a Technical Team hire
   description: 'Carry a hire the Technical Team has selected through the team''s side of the corporate procedures: check what it lacks, prepare and approve the hand-over, and hand the selected hire to the Management Team.'

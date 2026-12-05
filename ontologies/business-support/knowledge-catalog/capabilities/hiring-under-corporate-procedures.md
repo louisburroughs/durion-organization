@@ -24,14 +24,14 @@ Carrying a selected candidate through hiring within corporate personnel and budg
 
 Subdomain **Membership & hiring**, in the Business Support Team's **Team Management** domain. (A subdomain says where the responsibility sits; it does not act.) Team Management is the team's own self-management and mirrors the Management and Finance domains of a Product Team (domain map).
 
-The graph relates the capability to Talent acquisition in the Management Team ("the corporate hiring procedures") and to the team's own Team budget & profit-share allocation ("confirmation of budget for the hire").
+The graph relates the capability to Talent acquisition in the Management Team ("the corporate hiring procedures") and to the team's own Team budget & profit-share allocation ("confirmation of budget for the hire"). That last edge is from before the decision of 5 December 2026 (Management domain map, Decisions from review): there is no budget confirmation, and the hand-over has no budget condition. The edge is to be brought into line in the graph.
 
 ## Roles
 
 Candidates from the graph; none is agreed.
 
 - **Accountable:** Business Support membership coordinator (`bss:role/bss-membership-coordinator`).
-- **Contributing:** Business Support budget steward (`bss:role/bss-budget-steward`): "Confirmation of the team budget for the hire".
+- **Contributing:** the graph lists the Business Support budget steward (`bss:role/bss-budget-steward`): "Confirmation of the team budget for the hire". By the decision of 5 December 2026 no role confirms or approves the budget for a hire, so that contribution no longer holds; the graph edge is to be brought into line.
 - **From the Management Team, in the journeys:** People and pay framework steward (receipt of the selected hire, hire approval, hand-back) and Employment and separation officer (employment agreement).
 
 The coordinator is accountable for the hire being carried through. The choice of person is the team's, made in Member selection (`bss:capability/member-selection`).
@@ -57,9 +57,12 @@ Settled by a recorded decision:
 - **A published condition of employment is not met.** The Management Team declines the hire on that condition, and on no other ground ([hire approval on published conditions only](../../../management/knowledge-catalog/policies/hire-approval-on-published-conditions.md)). The person is not placed in the team. What the team then does with its vacancy is open.
 - **The offer.** The Management Team makes it, in Talent acquisition, on the team's selection; this capability never makes an offer (Management domain map, Decisions from review, "Who makes the offer to the person a team has selected: the team or the Management Team?", 4 December 2026).
 
+- **No budget condition on the hand-over.** The budget check is the team's own check at stage 2, before the vacancy is opened, and nobody confirms or approves the budget for a hire; a budget confirmation is a condition of neither the vacancy nor the hand-over (decision of 5 December 2026, Management domain map, Decisions from review).
+- **No selection by consensus.** Nobody is handed over. A selection the team cannot reach by consensus goes to Business Support's consensus facilitation first, then by escalation to the Management Team; the outcome only returns the matter to the team, and nobody is handed over for employment on the outcome of an escalation alone (decisions of 5 December 2026; [Consensus decision-making](consensus-decision-making.md), Exceptions).
+
 Not settled; each is an open question:
 
-- The hire does not fit the corporate personnel and budget procedures, or the team budget for it is not confirmed. The procedures are not defined.
+- The hire does not fit the corporate personnel and budget procedures. The procedures are not defined.
 - The selected person withdraws, or the team changes its selection after the hand-over.
 - The member comes by transfer from the Technical Team (`tech:journey/transfer-to-business-support`): that journey does not use this capability, and whether a transfer passes through the corporate hiring procedures at all is not recorded.
 
@@ -95,7 +98,7 @@ Who the selected person is, and how the hire ended, are the team's own records, 
 
 1. **No context-map row carries the Business Support Team's own hire.** Both context maps carry Membership & hiring to the Management Team only for a resignation. The Management Team's cross-domain contract for hiring procedures and hires covers Product Teams only. So no agreed message exists for the hand-over, the hire approval or decline, or the hand-back, and no cross-domain contract was written.
 2. **Corporate personnel and budget procedures are not defined** (operating model, "To define"; Hiring within corporate procedures, open questions). No scenario covers a hire that does not fit them.
-3. **The budget confirmation.** The graph names it as the budget steward's contribution here; `bss:journey/member-hiring` places budget confirmation at stage 3, with the vacancy. Whether it is a condition of the hand-over, when it is given, and what "confirmed" means rest on candidates only, not on a recorded decision.
+3. Settled; no longer open: no budget confirmation is a condition of the hand-over, because there is none (decision of 5 December 2026, Management domain map, Decisions from review). The team's own budget check is at stage 2 of `bss:journey/member-hiring`, and its result binds the opening of the vacancy, not the hand-over. The number is kept so that references to the questions below still hold.
 4. **Independence of the checks on Business Support's own hires.** The Management Team's hire approval applies to "each hire a team has selected". Whether the three check capabilities are used for the other teams' own hires is parked in the Management domain map (open question 8, last item).
 5. **Preliminary screening of the team's own candidates.** `bss:journey/member-hiring` (stage 5) has Candidate screening support screen candidates for the Business Support Team itself. How the applicant record of the selected person then reaches Human Resources is open for every team (New-hire intake entry, open question 4).
 6. **After a decline or a withdrawal.** What the team does with its vacancy and its selection is not recorded (Management domain map, open question 9).
