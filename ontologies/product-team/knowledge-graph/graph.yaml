@@ -3396,7 +3396,7 @@ nodes:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "The team identifies, by consensus, a need for a new member"
+      trigger: "The team identifies a need for a new member"
       outcome: "The selected person is employed by Durion and is a member of the team"
       hands_to: ["new-member-integration (this file)", "Employment agreement and new-hire intake (Management Team, Human Resources)"]
       deviations:
