@@ -6,7 +6,9 @@ Rules Durion has chosen. Back to the [catalog index](../index.md).
 
 | Entry | Description | Status |
 | --- | --- | --- |
+| [Advance notice of a collective separation (US federal; Canada federal)](advance-notice-of-a-collective-separation.md) | US federal law (the WARN Act) requires a covered employer to give written notice, a set time ahead, before a plant closing or a mass layoff. | draft |
 | [Benefits notices and enrolment limits for a new employee (US federal; Canada federal)](benefits-notices-to-a-new-employee.md) | US federal law requires few benefits, but it requires one notice to every new employee and, once a plan is offered, sets notices and time limits that start at hire or enrolment. | draft |
+| [A bonus and the regular rate of pay for overtime (US federal)](bonus-and-the-regular-rate-of-pay.md) | Under the US Fair Labor Standards Act a bonus can change what is owed for overtime hours already worked, because overtime is a multiple of the "regular rate" and the regular rate includes most bonuses. | draft |
 | [Employment and payroll records an employer must keep (US federal; Canada federal)](employment-and-payroll-records-kept.md) | Federal law fixes what an employer records about each employee and each payment, for at least how long, and that the records can be produced for inspection. | draft |
 | [Hire approval on published conditions only](hire-approval-on-published-conditions.md) | The Management Team approves each hire a team has selected before the person is employed. | draft |
 | [Hiring within corporate procedures](hiring-within-corporate-procedures.md) | Every team selects and hires its own members **within corporate personnel and budget procedures**. | draft |
