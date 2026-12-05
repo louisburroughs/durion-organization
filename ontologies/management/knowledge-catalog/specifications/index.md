@@ -114,4 +114,5 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Workforce planning](workforce-planning.feature) | 5 scenarios. | draft |
 | [Workplace asset register](workplace-asset-register.feature) | 4 scenarios. | draft |
 | [Workplace health and safety](workplace-health-and-safety.feature) | 5 scenarios. | draft |
+| [Workplace technology planning](workplace-technology-planning.feature) | 4 scenarios. | draft |
 | [Workplace user support](workplace-user-support.feature) | 5 scenarios. | draft |
