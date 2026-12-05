@@ -3,19 +3,24 @@
 # steward: TBD
 # capability: mgmt:capability/team-hiring-within-procedures
 # sources: ontologies/management/domain-models/domain-map.md (Team Management, Membership & hiring; Consensus decisions &
-#          escalation; Decisions from review of 4 December 2026: hire approval, who makes the offer),
-#          ontologies/management/domain-models/journey-map.md (new-hire-employment stage 1; mgmt-member-hiring stages 2 and 6)
+#          escalation; Decisions from review of 4 December 2026: hire approval, who makes the offer; of 5 December 2026:
+#          no budget confirmation, the outcome of an escalation),
+#          ontologies/management/domain-models/journey-map.md (new-hire-employment stage 1; mgmt-member-hiring stage 7)
 # rules: mgmt:catalog/policy/hiring-within-corporate-procedures, mgmt:catalog/policy/published-roles-and-base-pay,
 #        mgmt:catalog/policy/hire-approval-on-published-conditions, pt:catalog/invariant/consensus-not-voting (points 1 and 2)
-# Not covered, because undecided: a hire that does not fit the team budget, the hiring procedures or a published role and
+# Not covered, because undecided: a hire that does not fit the hiring procedures or a published role and
 # rate; a C-level role; a selected person who withdraws; how the conflict-of-interest rule applies when the Management Team
 # approves its own hire. See Open questions in capabilities/team-hiring-within-procedures.md.
+# Decided 5 December 2026: no budget confirmation is a condition of the hand-over (the budget check is the team's own,
+#          at stage 2, in Operating budget planning).
+# Decided 5 December 2026: for the Management Team's own hires, what the CEO or the CTO decides on the team's deadlock is
+#          direction to the team, not its selection; nobody is handed over for employment on it alone. Not specified
+#          because undecided: what happens if the team still cannot reach consensus.
 Feature: Team hiring within procedures
   Hiring the Management Team's selected members within corporate personnel and budget procedures.
 
   Scenario: The Management Team's selected member is handed over for employment
     Given the Management Team has selected a person by consensus for a published role
-    And the Management Team budget steward has confirmed that the hire fits the team budget
     When the Management Team membership steward hands the selected hire over for employment
     Then the selected hire is received at new-hire intake in Talent acquisition
     And the choice of person remains the team's decision
@@ -24,6 +29,16 @@ Feature: Team hiring within procedures
     Given the Management Team has not reached consensus on a person
     When the hire is to be handed over for employment
     Then no selected hire is handed over
+
+  # Decision of 5 December 2026 (Management domain map, Decisions from review): "When a hiring decision has gone through
+  # consensus facilitation and escalation, does the outcome count as the team's own decision?"
+  Scenario: Nobody is handed over on the outcome of an escalation alone
+    Given the Management Team has not reached consensus on a person
+    And Business Support has coached the team through the disagreement
+    And the CEO or the CTO has decided on the team's deadlock
+    When the hire is to be handed over for employment
+    Then no selected hire is handed over
+    And a hire is handed over only when the Management Team itself has reached consensus on a person
 
   Scenario: The hand-over does not itself employ the person
     Given the Management Team has handed over the person it selected

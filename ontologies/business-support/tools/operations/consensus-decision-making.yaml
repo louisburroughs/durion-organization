@@ -10,6 +10,12 @@
 # - No AI agent may call any operation here (mode human-only), and nothing here lets
 #   an AI agent, a role or a tool decide or agree for the team or for a member.
 # - No operation has an approval block: nobody approves the team's decision.
+# Decisions of 5 December 2026 (Management domain map), kept visible:
+# - The consensus to open a vacancy (stage 3) comes after the team's own budget check and
+#   can only be taken on a result of "fits". Nobody confirms or approves that result.
+# - A hiring decision without consensus goes to Business Support's consensus facilitation,
+#   then by escalation to the Management Team. The outcome only returns the matter to the
+#   team; no operation here records an escalation's outcome as the team's decision.
 
 id: "bss:tools/operations/consensus-decision-making"
 status: draft
@@ -30,9 +36,10 @@ operations:
     purpose: "Bring a collective matter to the Business Support Team for a decision by consensus."
     kind: command
     when_to_use: >-
-      Use it when a matter must be decided by the team collectively: in the hiring journey, opening a vacancy for a staffing need (stage 2) or the choice among the candidates (stage 6).
+      Use it when a matter must be decided by the team collectively: in the hiring journey, opening a vacancy for a staffing need (stage 3, after the budget check) or the choice among the candidates (stage 6).
     when_not_to_use: >-
       Do not use it for a matter within one member's agreed delegated authority, or for a matter reserved to the Management Team.
+      Do not use it to open a vacancy when the result of the team's own budget check is does not fit, or is not yet known.
       It never proposes a vote or a tie-breaker as the way to settle the matter, and it decides nothing itself.
     inputs:
       - fact: "A question the team must decide collectively"
@@ -44,7 +51,12 @@ operations:
         from: "bss:subdomain/membership-hiring"
         personal_data: false
         required: conditional
-        note: "At stage 2 of the hiring journey."
+        note: "At stage 3 of the hiring journey."
+      - fact: "Whether the planned vacancy fits the team's operating budget (fits / does not fit)"
+        from: "bss:subdomain/team-budget-profit-share-allocation"
+        personal_data: false
+        required: conditional
+        note: "At stage 3 of the hiring journey. The result of the team's own check; not an approval and not a budget confirmation. The decision to open can only be taken on fits (precondition 5)."
       - fact: "Who the candidates are and what the team learned of them"
         from: "bss:subdomain/membership-hiring"
         personal_data: true
@@ -54,13 +66,14 @@ operations:
       - fact: "A question the team must decide collectively"
         to: "bss:role/bss-consensus-steward"
         personal_data: false
-    preconditions: [1, 2, 3, 4]
-    guarantees: [2, 6]
+    preconditions: [1, 2, 3, 4, 5]
+    guarantees: [2, 6, 7]
     errors:
       - "bss.declined.own-matter-within-delegated-authority"
       - "bss.not-permitted.own-matter-reserved-to-management"
       - "bss.declined.own-vote-or-tie-breaker"
       - "bss.not-ready.staffing-need-not-put-to-team"
+      - "bss.declined.own-hire-does-not-fit-budget"
       - "bss.not-ready.own-no-candidates-for-vacancy"
       - "bss.undecided.own-personal-stake-in-decision"
     permission: "bss:permission/consensus-decision-making/request-team-decision"
@@ -74,7 +87,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 3: whether a member with a personal stake takes part is not recorded. Open question 4: whether opening a vacancy or the selection may be delegated to one member."
+    open_note: "Contract open question 3: whether a member with a personal stake takes part is not recorded. Open question 4: whether opening a vacancy or the selection may be delegated to one member. Open question 11: no error code is defined for a decision on opening a vacancy asked for before the budget result is known."
 
   - id: "bss:operation/consensus-decision-making/record-consensus-outcome"
     purpose: "Record how a matter ended: the team reached consensus on it, or it stays undecided."
@@ -84,6 +97,8 @@ operations:
     when_not_to_use: >-
       Never use it to record a vote, a majority, a tally of positions or a tie-breaker as the outcome: without consensus the only outcome is no decision.
       Nobody gives a position for a member, and no caller or tool derives the outcome for the team.
+      Never use it to record the outcome of consensus facilitation or of an escalation as the team's decision: that outcome only returns the matter to the team, which must then reach consensus itself.
+      Never use it to record a decision to open a vacancy when the result of the team's own budget check is does not fit.
       It is not the team's lasting decision record, which is the Team decision log.
     inputs:
       - fact: "A question the team must decide collectively"
@@ -103,20 +118,18 @@ operations:
       - fact: "That the team has agreed to open a vacancy for the staffing need"
         to: "bss:subdomain/membership-hiring"
         personal_data: false
-      - fact: "That the team has agreed to open a vacancy for the staffing need"
-        to: "bss:subdomain/team-budget-profit-share-allocation"
-        personal_data: false
       - fact: "The selected person's identity"
         to: "bss:subdomain/membership-hiring"
         personal_data: true
       - fact: "That the matter is undecided"
         to: "bss:subdomain/consensus-decisions-escalation"
         personal_data: false
-    preconditions: [1, 2, 3, 4]
-    guarantees: [1, 2, 3, 4, 5, 6]
+    preconditions: [1, 2, 3, 4, 5]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
     errors:
       - "bss.declined.own-consensus-not-reached"
       - "bss.declined.own-vote-or-tie-breaker"
+      - "bss.declined.own-hire-does-not-fit-budget"
       - "bss.undecided.own-personal-stake-in-decision"
       - "bss.undecided.own-persistent-deadlock-criteria"
     permission: "bss:permission/consensus-decision-making/record-consensus-outcome"
@@ -126,13 +139,13 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 1: what counts as consensus, and who must take part for a decision to stand, are not defined. Open question 2: the criteria for persistent deadlock. Open question 5: no time limit is recorded."
+    open_note: "Contract open question 1: what counts as consensus, and who must take part for a decision to stand, are not defined. Open question 2: the criteria for persistent deadlock. Open question 5: no time limit is recorded. Open question 10: what happens if the team still cannot reach consensus after an escalation returns the matter to it."
 
   - id: "bss:operation/consensus-decision-making/check-team-decision"
     purpose: "Check whether a matter is a decision of the team or is still undecided."
     kind: query
     when_to_use: >-
-      Use it before work that depends on a team decision starts: in the hiring journey, before the vacancy is defined and its budget confirmed, and before a selection is recorded.
+      Use it before work that depends on a team decision starts: in the hiring journey, before the vacancy is defined, and before a selection is recorded.
     when_not_to_use: >-
       It changes nothing and does not show any member's position.
     inputs:
@@ -168,8 +181,8 @@ operations:
 events: []
 
 open_questions:
-  - "No event is written: every output stays inside Team Management, where subdomains may share a model, and the one context-map row for this subdomain (code of conduct and conflict-of-interest rule, into Business Support) is the Management Team's to realize."
+  - "No event is written: every output stays inside Team Management, where subdomains may share a model. The context-map row for the code of conduct and conflict-of-interest rule (into Business Support) is the Management Team's to realize. The two rows added on 5 December 2026 (the team's own failed hiring consensus to Consensus facilitation & escalation support; its own hiring decisions escalated to the Management Team) have no cross-domain contract yet, so no event is defined for them."
   - "A member's position must come from that member, but the graph has no role id for a Business Support Team member as such, so callers.roles cannot express that only the member gives it."
   - "The graph gives ai-assisted as a secondary mode (AI can prepare options and summaries beforehand). Mode human-only closes every operation here to AI agents, so that preparation has no operation; whether it should have one is a mode question for the graph."
   - "Whether record-consensus-outcome and bss:capability/team-decision-log are one recording or two is not settled by the contract; the log is written by another run."
-  - "No operation asks for facilitation of the team's own decision (contract open question 6) or takes an unresolved issue to the Management Team (bss:capability/escalation-to-management-team)."
+  - "No operation asks for facilitation of the team's own decision or takes an unresolved issue to the Management Team. For a hiring decision the route is decided (contract guarantee 8: bss:capability/consensus-facilitation first, then escalation, through bss:capability/escalation-to-management-team); those steps belong to those capabilities' own designs. Parked: Business Support facilitating its own disagreement (contract open question 6)."

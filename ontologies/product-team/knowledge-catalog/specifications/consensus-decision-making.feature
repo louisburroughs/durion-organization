@@ -5,7 +5,15 @@
 # rules: pt:catalog/invariant/consensus-not-voting
 # sources: ontologies/product-team/domain-models/domain-map.md (Purpose; Management domain, "Consensus decisions & escalation");
 #          mgmt:rag/organizational-operating-model, section "Consensus, not voting" (evidence, working draft)
-# Not specified because undecided: what counts as consensus, who must take part, criteria for persistent deadlock.
+#          ontologies/management/domain-models/domain-map.md (Decisions from review, 5 December 2026);
+#          mgmt:catalog/specification/common-consensus-decision-making (the common version this capability fills)
+# Not specified because undecided: what counts as consensus, who must take part, criteria for persistent deadlock,
+#          how facilitation and escalation work, what happens if the team still cannot reach consensus after an
+#          escalation has returned the matter to it, and what the team does after a budget result of "does not fit".
+# Decided 5 December 2026: the need is not a consensus decision of its own; the only consensus before selection
+#          is the consensus to open the vacancy, after the team's own budget check, and only on a result of "fits".
+# Decided 5 December 2026: a hiring decision the team cannot reach by consensus goes to Business Support's consensus
+#          facilitation first, then to the Management Team; the outcome only returns the matter to the team.
 Feature: Consensus decision-making
   Reaching the team's collective decisions by consensus, never by voting.
 
@@ -32,11 +40,43 @@ Feature: Consensus decision-making
     And a matter that stays unresolved goes to the Management Team
     And the matter is still not a decision of the team
 
-  Scenario: The team agrees by consensus that it needs a new member
-    Given Responsibility allocation has surfaced a gap in the team's membership
-    When the team reaches consensus that the gap needs a new member
-    Then the need for a new member is a decision of the team
-    And the journey "Hiring a team member" can go on to the budget check
+  # Decision of 5 December 2026 (Management domain map, Decisions from review).
+  Scenario: A hiring decision without consensus goes to consensus facilitation first, then to the Management Team
+    Given the matter is opening a vacancy or the selection of a candidate
+    And the team has not reached consensus on it
+    When the team cannot settle the matter on its own
+    Then the matter goes first to the Business Support Team's consensus facilitation
+    And a matter that stays unresolved after that is escalated to the Management Team
+    And the matter is still not a decision of the team
+    And no vacancy is opened and no candidate is selected on it
+
+  # Decision of 5 December 2026 (Management domain map, Decisions from review): "When a hiring decision has gone through
+  # consensus facilitation and escalation, does the outcome count as the team's own decision?"
+  Scenario: The outcome of an escalation returns a hiring decision to the team
+    Given the matter is opening a vacancy or the selection of a candidate
+    And the team has not reached consensus on it
+    And the matter has gone through consensus facilitation and escalation
+    When the escalation gives its direction
+    Then the matter returns to the team
+    And the direction is not a decision of the team
+    And no vacancy is opened and no candidate is selected on the outcome of the escalation alone
+    And the matter is a decision of the team only when the team itself reaches consensus on it
+
+  Scenario: The team agrees by consensus to open a vacancy
+    Given a membership need has been stated
+    And the team knows the result of the check of the planned hire against its budget
+    And that result is that the planned hire fits the team's existing operating budget
+    When the team reaches consensus on opening a vacancy for it
+    Then opening the vacancy is a decision of the team
+    And no vacancy is defined or opened while consensus is not reached
+
+  Scenario: The team cannot agree to open a vacancy for a hire that does not fit its budget
+    Given a membership need has been stated
+    And the result of the team's own check is that the planned hire does not fit the team's existing operating budget
+    When opening a vacancy for it is brought to the team
+    Then opening the vacancy is not a decision of the team
+    And the members' agreement to open it anyway does not make it one
+    And no vacancy is defined or opened
 
   Scenario: The team selects a candidate by consensus
     Given the team has interviewed the candidates for a vacancy

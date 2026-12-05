@@ -23,13 +23,15 @@ realization_note: "Proposed by the Technical Team (Component sourcing), not deci
 
 operations:
   - id: "mgmt:operation/team-hiring-within-procedures/check-hire-readiness"
-    purpose: "Check that a Management Team hire may be handed over: a selection by consensus, a published role and a confirmed fit with the team budget."
+    purpose: "Check that a Management Team hire may be handed over: a selection by consensus and a published role."
     kind: query
     when_to_use: >-
-      Use it before the hand-over, to see which of the three conditions of the hand-over hold.
+      Use it before the hand-over, to see which of the two conditions of the hand-over hold.
     when_not_to_use: >-
       It does not weigh the person, and it does not test the published conditions of employment;
-      those are tested at new-hire intake.
+      those are tested at new-hire intake. It does not check or confirm the budget: the check of a
+      planned hire against the team's operating budget is the team's own, before the vacancy is
+      opened, and there is no budget confirmation (decision of 5 December 2026).
     inputs:
       - fact: "The selected person's identity, as the team's consensus decision"
         from: "mgmt:subdomain/membership-hiring"
@@ -45,19 +47,14 @@ operations:
         personal_data: false
         required: open
         note: "Content not defined; none is published yet."
-      - fact: "That the hire fits the Management Team's own operating budget"
-        from: "mgmt:subdomain/team-budget"
-        personal_data: false
-        required: always
     outputs:
       - fact: "Which preconditions of the hand-over hold"
         to: "mgmt:role/management-membership-steward"
         personal_data: false
-    preconditions: [1, 2, 3]
+    preconditions: [1, 2]
     guarantees: [2, 4]
     errors:
       - "mgmt.not-ready.own-member-not-selected"
-      - "mgmt.not-ready.team-budget-fit-not-confirmed"
       - "mgmt.not-found.role-not-published"
       - "mgmt.undecided.hiring-procedures-not-defined"
       - "mgmt.undecided.hire-outside-procedures-budget-or-rate"
@@ -66,57 +63,24 @@ operations:
     callers:
       roles:
         - "mgmt:role/management-membership-steward"
-        - "mgmt:role/management-budget-steward"
       ai_agent: with_person
       on_behalf_of: required
     open: true
     open_note: "Corporate personnel and budget procedures are not defined, so fit with them cannot be checked (entry, open question 4). How a C-level role joins the team's hiring is not modelled (open question 3)."
 
-  - id: "mgmt:operation/team-hiring-within-procedures/record-budget-fit"
-    purpose: "Record the Management Team budget steward's confirmation that the planned hire fits the team's own operating budget."
-    kind: command
-    when_to_use: >-
-      Use it when the budget steward has compared the planned hire with the team's operating budget
-      and confirms the fit.
-    when_not_to_use: >-
-      Do not use it to change the budget, and do not use it for a hire that does not fit:
-      what then happens is not decided.
-    inputs:
-      - fact: "That the hire fits the Management Team's own operating budget"
-        from: "mgmt:role/management-budget-steward"
-        personal_data: false
-        required: always
-      - fact: "Which published role"
-        from: "mgmt:subdomain/talent-acquisition"
-        personal_data: false
-        required: always
-    outputs:
-      - fact: "That the hire fits the team budget"
-        to: "mgmt:subdomain/membership-hiring"
-        personal_data: false
-    preconditions: [2]
-    guarantees: [4]
-    errors:
-      - "mgmt.not-found.role-not-published"
-      - "mgmt.undecided.hire-outside-procedures-budget-or-rate"
-    permission: "mgmt:permission/team-hiring-within-procedures/record-budget-fit"
-    callers:
-      roles:
-        - "mgmt:role/management-budget-steward"
-      ai_agent: with_person
-      on_behalf_of: required
-    open: true
-    open_note: "What 'fits the team budget' means is not recorded, and the confirmation rests on a candidate journey stage only (contract open question 4)."
+  # The operation record-budget-fit was removed by the decision of 5 December 2026: there is no
+  # budget confirmation, and no role confirms or approves the budget for a hire.
 
   - id: "mgmt:operation/team-hiring-within-procedures/hand-over-selected-member"
     purpose: "Hand the person the Management Team selected over to Talent acquisition for employment."
     kind: command
     when_to_use: >-
-      Use it when the team has selected a person by consensus for a published role and the fit
-      with the team budget is confirmed.
+      Use it when the team has selected a person by consensus for a published role.
     when_not_to_use: >-
-      Never use it without the team's selection by consensus. It makes no offer, does not approve
-      or employ the person, and carries no pay other than the published rate.
+      Never use it without the team's selection by consensus. What the CEO or the CTO decides on
+      the team's deadlock is direction to the team, not its selection: never use it on that alone.
+      It makes no offer, does not approve or employ the person, and carries no pay other than the
+      published rate.
     inputs:
       - fact: "The selected person's identity, as the team's consensus decision"
         from: "mgmt:subdomain/membership-hiring"
@@ -124,10 +88,6 @@ operations:
         required: always
       - fact: "Which published role"
         from: "mgmt:subdomain/talent-acquisition"
-        personal_data: false
-        required: always
-      - fact: "That the hire fits the team budget"
-        from: "mgmt:subdomain/membership-hiring"
         personal_data: false
         required: always
       - fact: "What else is handed over"
@@ -139,11 +99,10 @@ operations:
       - fact: "The selected person's identity and the published role the person was selected for"
         to: "mgmt:subdomain/talent-acquisition"
         personal_data: true
-    preconditions: [1, 2, 3]
+    preconditions: [1, 2]
     guarantees: [1, 2, 3, 4]
     errors:
       - "mgmt.not-ready.own-member-not-selected"
-      - "mgmt.not-ready.team-budget-fit-not-confirmed"
       - "mgmt.not-found.role-not-published"
       - "mgmt.undecided.own-hire-c-level-role"
       - "mgmt.undecided.own-hire-conflict-of-interest"
@@ -161,6 +120,7 @@ operations:
 events: []
 
 open_questions:
+  - "Settled; no longer open: no budget confirmation is a condition of the hand-over (decision of 5 December 2026). The operation record-budget-fit, its permission and the budget inputs were removed. The access capability mgmt:access/own-team-hire-budget-confirmation is marked described and is kept by the generator while one of its permissions exists; it is to be removed from access-capabilities.yaml."
   - "No event is defined: the hand-over crosses from Team Management to Human Resources with no context-map row and no cross-domain contract; the existing contract covers Product Teams only."
   - "The selection itself is recorded in Member selection (mgmt:capability/member-selection, human-only), which has no tool design yet; this design reads it as an input fact."
   - "Whether the offer for a Management Team hire is made in Talent acquisition (decision of 4 December 2026) or by a member (graph mode reason) is to be confirmed; no offer operation is written here."

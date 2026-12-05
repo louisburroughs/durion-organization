@@ -14,17 +14,7 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: See what a Technical Team hire still lacks before it can be handed over (staffing need, confirmed budget, the team's selection, published role). Shows no facts about a person.
-  described: true
-- id: tech:permission/hiring-within-corporate-procedures/record-budget-confirmation
-  capability: tech:capability/hiring-within-corporate-procedures
-  kind: command
-  operations:
-  - tech:operation/hiring-within-corporate-procedures/record-budget-confirmation
-  personal_data: false
-  approval: true
-  ai_agent: with_person
-  description: Record that the budget for a planned Technical Team hire is confirmed against the team's operating budget.
+  description: See what a Technical Team hire still lacks before it can be handed over (the team's selection, published role). Shows no facts about a person.
   described: true
 - id: tech:permission/hiring-within-corporate-procedures/propose-hire-hand-over
   capability: tech:capability/hiring-within-corporate-procedures
@@ -44,7 +34,7 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: Approve, as a person, that a prepared hand-over reflects the team's selection, the published role and the confirmed budget. Never the choice of person. Touches the selected person's identity.
+  description: Approve, as a person, that a prepared hand-over reflects the team's selection and the published role. Never the choice of person. Touches the selected person's identity.
   described: true
 - id: tech:permission/hiring-within-corporate-procedures/hand-over-selected-hire
   capability: tech:capability/hiring-within-corporate-procedures

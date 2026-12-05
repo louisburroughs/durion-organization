@@ -170,16 +170,6 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/people-and-pay-framework-steward
-- id: mgmt:access/own-team-hire-budget-confirmation
-  label: Confirm a Management Team hire against the team budget
-  description: See what a planned hire needs and record that it fits the Management Team's own operating budget.
-  described: true
-  permissions:
-  - mgmt:permission/team-hiring-within-procedures/check-hire-readiness
-  - mgmt:permission/team-hiring-within-procedures/record-budget-fit
-  basis: contributes
-  roles:
-  - mgmt:role/management-budget-steward
 - id: mgmt:access/own-team-hire-hand-over
   label: Hand over the Management Team's own hire
   description: 'Carry the team''s side of hiring a member the Management Team has selected: check that the hire is ready and hand the selected person over to be employed.'

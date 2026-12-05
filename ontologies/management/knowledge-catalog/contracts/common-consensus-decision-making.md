@@ -84,7 +84,7 @@ Promises whoever brings a collective matter to the team that it ends in one of t
 
 ## Related capabilities
 
-Edges to capabilities of `mgmt:journey/common-member-hiring` only, and only where a filler's contract shows them. The last two rows are the exception: they rest on the decision of 5 December 2026 (guarantee 8), not on a filler's contract, and their targets are not stages of the shape. They are proposed here and are not in a graph.
+Edges to capabilities of `mgmt:journey/common-member-hiring` only, and only where a filler's contract shows them. The last two rows are the exception: they rest on the decision of 5 December 2026 (guarantee 8), not on a filler's contract, and their targets are not stages of the shape. Both edges are now in the graphs (the first in the Management graph, the second in the Business Support graph).
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |

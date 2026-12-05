@@ -9200,11 +9200,6 @@ edges:
   - from: pt:capability/member-selection-and-hiring
     to: pt:role/membership-coordinator
     type: owned_by
-  - from: pt:role/team-finance-steward
-    to: pt:capability/member-selection-and-hiring
-    type: relates_to
-    props:
-      role: "Check of the planned hire against the team's operating budget"
   - from: pt:role/consensus-facilitator
     to: pt:capability/member-selection-and-hiring
     type: relates_to
@@ -18111,12 +18106,6 @@ edges:
     props:
       basis: "pt:catalog/capability/member-selection-and-hiring (\"Starts when\"); pt:journey/member-hiring stages 3 and 5"
       note: "Selection starts from a vacancy opened within the published hiring procedures."
-  - from: pt:capability/operating-budget-planning
-    to: pt:capability/consensus-decision-making
-    type: requires
-    props:
-      basis: "ontologies/product-team/knowledge-catalog/specifications/operating-budget-planning.feature (scenario 2); journey map, pt:journey/member-hiring trigger and stage 1"
-      note: "The check starts from a membership need the team has identified by consensus (stage 1)."
   - from: pt:capability/responsibility-allocation
     to: pt:capability/operating-budget-planning
     type: precedes
@@ -18147,18 +18136,12 @@ edges:
     props:
       basis: "ontologies/product-team/domain-models/journey-map.md"
       note: "Stage 2 before stage 3."
-  - from: pt:capability/responsibility-allocation
-    to: pt:capability/consensus-decision-making
-    type: triggers
-    props:
-      basis: "specifications/responsibility-allocation.feature (scenario \"A gap in membership is brought to the team's decision\"); journey map stage 1"
-      note: "A surfaced gap is brought to the team for a collective decision with no separate request."
   - from: pt:capability/member-selection-and-hiring
     to: pt:capability/consensus-decision-making
     type: requires
     props:
       basis: "specifications/member-selection-and-hiring.feature (Background; scenario 1)"
-      note: "Selection starts only once the need is agreed by consensus, and the selection itself is a consensus decision."
+      note: "The selection itself is a consensus decision of the team; none exists without it."
   - from: pt:subdomain/membership-hiring
     to: mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
     type: documented_by
@@ -18271,3 +18254,33 @@ edges:
     type: uses
     props:
       stage: 3
+  - from: pt:capability/membership-need-identification
+    to: pt:capability/operating-budget-planning
+    type: precedes
+    props:
+      basis: "Management domain map, decisions of 5 December 2026"
+      note: "The budget check starts from a stated need."
+  - from: pt:capability/operating-budget-planning
+    to: pt:capability/consensus-decision-making
+    type: precedes
+    props:
+      basis: "Management domain map, decisions of 5 December 2026"
+      note: "The consensus to open the vacancy is taken after the budget check, and only on a result of fits."
+  - from: pt:capability/consensus-decision-making
+    to: pt:capability/vacancy-definition
+    type: precedes
+    props:
+      basis: "Management domain map, decisions of 5 December 2026"
+      note: "No vacancy is defined or opened while consensus to open is not reached."
+  - from: pt:capability/vacancy-definition
+    to: pt:capability/operating-budget-planning
+    type: requires
+    props:
+      basis: "Management domain map, decisions of 5 December 2026"
+      note: "The vacancy cannot be opened until the team's own check gives fits against the existing budget."
+  - from: pt:capability/member-selection-and-hiring
+    to: pt:capability/vacancy-definition
+    type: requires
+    props:
+      basis: "Management domain map, decisions of 5 December 2026"
+      note: "The candidates are for a vacancy opened within corporate hiring procedures."

@@ -506,16 +506,6 @@ permissions:
   ai_agent: with_person
   description: 'See whether a planned Management Team hire may be handed over for employment: that the team has selected the person by consensus, the role is published and the fit with the team budget is confirmed. Shows who the selected person is.'
   described: true
-- id: mgmt:permission/team-hiring-within-procedures/record-budget-fit
-  capability: mgmt:capability/team-hiring-within-procedures
-  kind: command
-  operations:
-  - mgmt:operation/team-hiring-within-procedures/record-budget-fit
-  personal_data: false
-  approval: false
-  ai_agent: with_person
-  description: Record that a planned Management Team hire fits the team's own operating budget. Involves no personal data.
-  described: true
 - id: mgmt:permission/team-hiring-within-procedures/hand-over-selected-member
   capability: mgmt:capability/team-hiring-within-procedures
   kind: command

@@ -80,7 +80,7 @@ Edges to capabilities of `mgmt:journey/common-member-hiring` only, and only wher
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Member selection (common) | requires | Consensus decision-making (common) (`mgmt:capability/common-consensus-decision-making`) | Guarantee 1: the selection is that capability's stage 6 decision (both fillers' contracts) |
-| Member selection (common) | requires | Vacancy definition (common) (`mgmt:capability/common-vacancy-definition`) | Precondition 1: the vacancy the candidates are for (`bss:catalog/contract/member-selection`). No other team has a filler for that slot yet |
+| Member selection (common) | requires | Vacancy definition (common) (`mgmt:capability/common-vacancy-definition`) | Precondition 1: the vacancy the candidates are for (`bss:catalog/contract/member-selection`). Every team now fills that slot (decision of 5 December 2026); the other three fillers have no contract of their own |
 | Member selection (common) | requires | Hiring procedures (`mgmt:capability/hiring-procedures`) | Precondition 1: the vacancy is opened within the procedures kept there (both fillers' contracts) |
 | Preliminary candidate screening (`bss:capability/preliminary-candidate-screening`) | precedes | Member selection (common) | Stage 5 before stage 6; not required (precondition 3; both fillers' contracts) |
 | Hiring and interviewing training (`bss:capability/hiring-and-interviewing-training`) | precedes | Member selection (common) | Offered when the team is about to interview; not a condition (`pt:catalog/contract/member-selection-and-hiring`). Business Support's contract says `parallel_with`; the Product Team's edge is kept (entry, difference 8) |

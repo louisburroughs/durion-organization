@@ -1512,7 +1512,7 @@ nodes:
       mode: ai-assisted
       mode_secondary: [deterministic]
       provider: in-house
-      mode_reason: "Procedure steps and budget checks can be rule-driven, but a member deals with the candidate and with Management's hiring side."
+      mode_reason: "Procedure steps can be rule-driven, but a member deals with the candidate and with Management's hiring side."
     sources: ["bss:catalog/capability/hiring-under-corporate-procedures", "bss:catalog/contract/hiring-under-corporate-procedures"]
   - id: bss:capability/staffing-needs-identification
     type: Capability
@@ -7292,11 +7292,6 @@ edges:
     type: relates_to
     props:
       role: "the corporate hiring procedures"
-  - from: bss:capability/hiring-under-corporate-procedures
-    to: bss:subdomain/team-budget-profit-share-allocation
-    type: relates_to
-    props:
-      role: "confirmation of budget for the hire"
   - from: bss:capability/staffing-needs-identification
     to: bss:subdomain/membership-hiring
     type: part_of
@@ -7837,11 +7832,6 @@ edges:
     type: relates_to
     props:
       role: "destination of the role's requirements when screening is requested"
-  - from: bss:capability/vacancy-definition
-    to: bss:subdomain/team-budget-profit-share-allocation
-    type: relates_to
-    props:
-      role: "confirmation of the budget for the vacancy"
   - from: bss:capability/member-departure-handover
     to: bss:subdomain/responsibilities-tmlus
     type: part_of
@@ -9454,11 +9444,6 @@ edges:
   - from: bss:capability/hiring-under-corporate-procedures
     to: bss:role/bss-membership-coordinator
     type: owned_by
-  - from: bss:role/bss-budget-steward
-    to: bss:capability/hiring-under-corporate-procedures
-    type: relates_to
-    props:
-      role: "Confirmation of the team budget for the hire"
   - from: bss:capability/staffing-needs-identification
     to: bss:role/bss-membership-coordinator
     type: owned_by
@@ -9478,11 +9463,6 @@ edges:
   - from: bss:capability/vacancy-definition
     to: bss:role/bss-membership-coordinator
     type: owned_by
-  - from: bss:role/bss-budget-steward
-    to: bss:capability/vacancy-definition
-    type: relates_to
-    props:
-      role: "Confirmation of the budget for the vacancy"
   - from: bss:capability/resignation-receipt
     to: bss:role/bss-membership-coordinator
     type: owned_by
@@ -17489,12 +17469,6 @@ edges:
     props:
       basis: "ontologies/business-support/domain-models/journey-map.md"
       note: "Same stage 1 here; in bss:journey/capacity-and-staffing-review (which this journey comes from) the comparison of demand with capacity is stage 1 and the staffing need stage 2. Mere order: no source names the capability that supplies the view of work against commitments. Written by run bss-team-management-2."
-  - from: bss:capability/staffing-needs-identification
-    to: bss:capability/consensus-decision-making
-    type: triggers
-    props:
-      basis: "bss:catalog/contract/staffing-needs-identification guarantee 1; bss:catalog/contract/consensus-decision-making precondition 3"
-      note: "The approved staffing need is put to the team for its consensus decision on opening a vacancy (stage 2). Not requires: consensus decision-making is used in many journeys without it."
   - from: bss:capability/consensus-decision-making
     to: bss:capability/team-decision-log
     type: triggers
@@ -17507,24 +17481,6 @@ edges:
     props:
       basis: "bss:catalog/contract/consensus-decision-making guarantee 4; journey map"
       note: "Stage 2 before stage 3; no vacancy is defined while consensus is not reached (guarantee 4). Whether vacancy definition's own precondition makes this requires is for run bss-team-management-2."
-  - from: bss:capability/operating-budget-management
-    to: bss:capability/consensus-decision-making
-    type: requires
-    props:
-      basis: "bss:catalog/contract/operating-budget-management precondition 1"
-      note: "Its precondition 1 (the team has agreed by consensus to open a vacancy) holds only because of the stage 2 decision. Holds in this journey only; in the capability's own budget cycle the budget is drafted before the consensus on it."
-  - from: bss:capability/operating-budget-management
-    to: bss:capability/vacancy-definition
-    type: parallel_with
-    props:
-      basis: "journey map stage 3; graph edge bss:role/bss-budget-steward relates_to bss:capability/vacancy-definition"
-      note: "Same stage 3, each feeding the other: the vacancy supplies the published role the cost rests on; the graph gives the budget steward's confirmation of the budget as a contribution to vacancy definition."
-  - from: bss:capability/hiring-under-corporate-procedures
-    to: bss:capability/operating-budget-management
-    type: requires
-    props:
-      basis: "bss:catalog/contract/hiring-under-corporate-procedures precondition 3; bss:catalog/contract/operating-budget-management guarantee 2"
-      note: "Its precondition 3 (the budget steward has confirmed the team budget for the hire) holds only through the confirmation given here. Whether the stage 3 and stage 7 confirmations are one fact is open."
   - from: bss:capability/member-selection
     to: bss:capability/consensus-decision-making
     type: requires
@@ -17627,3 +17583,21 @@ edges:
     props:
       basis: "Management domain map, decision of 5 December 2026; contracts/common-consensus-decision-making.md guarantee 8"
       note: "A hiring decision still unresolved after facilitation is escalated to the Management Team. Not for the Management Team's own hires."
+  - from: bss:capability/staffing-needs-identification
+    to: bss:capability/operating-budget-management
+    type: precedes
+    props:
+      basis: "Management domain map, decisions of 5 December 2026"
+      note: "The budget check starts from a stated need."
+  - from: bss:capability/operating-budget-management
+    to: bss:capability/consensus-decision-making
+    type: precedes
+    props:
+      basis: "Management domain map, decisions of 5 December 2026"
+      note: "The consensus to open the vacancy is taken after the budget check, and only on a result of fits."
+  - from: bss:capability/vacancy-definition
+    to: bss:capability/operating-budget-management
+    type: requires
+    props:
+      basis: "Management domain map, decisions of 5 December 2026"
+      note: "The vacancy cannot be opened until the team's own check gives fits against the existing budget."

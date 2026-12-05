@@ -21,13 +21,13 @@ sources:
 
 # Operating budget planning: capability contract
 
-Promises a Product Team that the cost of a planned hire is set against its operating budget, so the team knows whether the hire fits before the vacancy is opened. Written for `pt:journey/member-hiring`, stage 2 ("Check of the hire against the team budget"); the capability's other eight journeys were not examined. The capability sits in **Team budget & P&L** (`pt:subdomain/team-budget-pl`). It is a draft of a candidate capability; all roles named are candidates.
+Promises a Product Team that the cost of a planned hire is set against its operating budget, so the team knows whether the hire fits before the vacancy is opened, and that the vacancy can be opened only on a result of "fits". Written for `pt:journey/member-hiring`, stage 2 ("Check of the hire against the team budget"); the capability's other eight journeys were not examined. The capability sits in **Team budget & P&L** (`pt:subdomain/team-budget-pl`). It is a draft of a candidate capability; all roles named are candidates.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The membership need | The team's consensus decision that it needs a new member (stage 1) | Consensus decisions & escalation; Membership & hiring | no | always (spec scenario 2, first Given) |
+| The membership need | A stated need for a new member (stage 1); not a consensus decision (decision of 5 December 2026) | Membership & hiring (`pt:capability/membership-need-identification`) | no | always (spec scenario 2, first Given) |
 | The cost of the planned hire | A cost for a planned position, not for a person; how it is made up is Open (question 3) | Membership & hiring; Membership coordinator | no | always (spec scenario 2, second Given) |
 | The team's operating budget | The budget the cost is set against | Team budget & P&L; Team finance steward | no | always (spec scenario 2, When) |
 | Budget advice | Advice on the draft, or alternatives when the hire does not fit; defined by `bss:catalog/contract/budget-planning-advice` (expected id) | Pricing, budgeting & expense advisory (Business Support Team) | no | when the team asks for it; whether asking is required is Open there (Business Support entry, open question 2) |
@@ -36,23 +36,26 @@ Promises a Product Team that the cost of a planned hire is set against its opera
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The result of the check | Whether the planned hire fits the team's operating budget (fits / does not fit) | The Product Team; Membership & hiring, for stage 3 | no |
-| The team's decision on an alternative | Which funding, phasing, pricing or cost alternative the team takes, if any | The Product Team | no |
-| A revised agreed budget, recorded by the team | The team's consensus decision | Team budget & P&L | no (when the hire changes the budget; whether that is needed here is Open, question 2) |
+| The result of the check | Whether the planned hire fits the team's operating budget (fits / does not fit). The team's own check, not an approval; its result binds (guarantee 6) | The Product Team, for its consensus decision on opening the vacancy (stage 3), which can be taken only on a result of "fits"; Membership & hiring, where the vacancy is opened only on that result | no |
+| The team's decision on an alternative | Which funding, phasing, pricing or cost alternative the team takes, if any. It does not by itself open the vacancy (guarantee 6) | The Product Team | no |
+| A revised agreed budget, recorded by the team | The team's consensus decision | Team budget & P&L | no (when the team changes its budget. Not a way to open a vacancy for a hire that does not fit: changing the budget first so that the hire fits was not chosen, decision of 5 December 2026; guarantee 6; question 2) |
+
+The result is the only output of the check. No role, no other team and not the Management Team confirms or approves the budget for a hire; the team weighs the result in its consensus decision to open the vacancy (decision of 5 December 2026, Management domain map, Decisions from review). The result binds all the same: a result of "does not fit" stops the vacancy, and the consensus to open it can only be taken on a result of "fits" (later decision of 5 December 2026, same table). What is passed on is the result of the team's own check, never a confirmation.
 
 ## Preconditions
 
-1. The team has identified, by consensus, a need for a new member (journey trigger and stage 1; Consensus decision-making, [`consensus-not-voting`](../invariants/consensus-not-voting.md)).
+1. A membership need has been stated (spec scenario "The cost of a planned hire is set against the team's operating budget"; made true by `pt:capability/membership-need-identification`, stage 1). No consensus decision on the need is required: the only consensus before selection is the consensus to open the vacancy, at stage 3, after this check (decision of 5 December 2026, Management domain map, Decisions from review).
 2. The cost of the planned hire has been supplied (spec scenario "The cost of a planned hire is set against the team's operating budget"; capability entry, Roles).
 3. The team has an operating budget to set the cost against (same scenario; made true by this capability in `pt:journey/operating-budget-setting`). Whether it must be the agreed budget for the current period is Open (the budget period is not recorded; entry, open question 7).
 
 ## Guarantees
 
 1. The team knows whether the planned hire fits its operating budget, and has that result before the vacancy is opened (scenario "The cost of a planned hire is set against the team's operating budget").
-2. A result of "does not fit" is an outcome, not a failure: the team may ask Business Support for advice, is given alternatives, and decides which, if any, to take (scenario "A planned hire does not fit the budget and Business Support helps find a path").
+2. A result of "does not fit" is an outcome of the check, not a failure of it: the check has ended and its result stands. The team may ask Business Support for advice, is given alternatives, and decides which, if any, to take (scenario "A planned hire does not fit the budget and Business Support helps find a path"). What the result means for the vacancy is guarantee 6.
 3. The result never comes from Business Support as an approval or a refusal of the hire (same scenario; [`financial-advice-is-advisory`](../../../business-support/knowledge-catalog/policies/financial-advice-is-advisory.md)).
 4. A budget, or a change to it, is agreed only by consensus and recorded by the team; never by a majority vote or a tie-breaker (scenarios "The team agrees its operating budget by consensus" and "The team cannot reach consensus on the budget").
 5. It promises nothing about fit with the corporate personnel and budget procedures: they are not defined (journey gap on stage 2; domain map open question 3).
+6. The result binds. On a result of "does not fit" the vacancy cannot be opened until the hire fits the existing budget, and the team's consensus to open it can only be taken on a result of "fits". The check stays the team's own and nobody approves or confirms it. Opening the vacancy anyway by consensus, and changing the budget by consensus first so that the hire fits, do not open it (scenarios "A planned hire that does not fit the budget stops the vacancy", "A hire that does not fit is not opened by the team agreeing to open it anyway" and "A hire that does not fit is not opened by changing the budget first"; decision of 5 December 2026, Management domain map, Decisions from review). It promises nothing about what the team does next (Open questions, 8 to 10).
 
 ## Error behaviour
 
@@ -60,18 +63,19 @@ Codes are proposed in the notes for the team's `contracts/errors.md`.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| No consensus decision on the membership need exists | `pt.not-ready.membership-need-not-agreed` | No result is given; the budget is unchanged | Return to stage 1 |
+| No membership need has been stated | `pt.not-ready.membership-need-not-stated` (replaces the earlier "need not agreed" code here: no consensus decision on the need is required) | No result is given; the budget is unchanged | Return to stage 1 and state the need |
 | The cost of the planned hire has not been supplied | `pt.not-ready.hire-cost-not-supplied` | No result is given; the budget is unchanged | Supply the cost (Membership & hiring) and ask again |
 | The team has no operating budget to set the cost against | `pt.not-ready.operating-budget-missing` | No result is given | Set the budget first (`pt:journey/operating-budget-setting`) |
 | The caller asks whether the hire fits the corporate personnel and budget procedures | `pt.undecided.hire-budget-procedures-undefined` | Only the result against the team's own budget is given | Raise the open question (domain map open question 3) |
-| The hire does not fit and the team takes no alternative | `pt.undecided.hire-not-fitting-no-alternative` | The result "does not fit" stands; no rule says whether the hire stops, is deferred or goes to a funding request | Stop and raise the open question (question 1) |
-| The hire changes the budget and the team does not reach consensus on the change | Open: the code belongs to Consensus decision-making's contract | The budget is not agreed and stays as it was (scenario "The team cannot reach consensus on the budget") | Ask Business Support to coach and advise; an unresolved issue goes to the Management Team |
+| The result of the check is "does not fit" and the vacancy is to be agreed, defined or opened | `pt.declined.hire-does-not-fit-budget` (replaces the earlier `undecided` code for a hire that does not fit: the case is decided) | The result "does not fit" stands; the vacancy is not opened and no consensus to open it stands (guarantee 6) | Do not open the vacancy. It can be opened only when the team's own check gives "fits" against the existing budget; what the team does to get there is not recorded (Open questions, 8 to 10) |
+| The hire changes the budget and the team does not reach consensus on the change | Open: the code belongs to Consensus decision-making's contract | The budget is not agreed and stays as it was (scenario "The team cannot reach consensus on the budget") | Ask Business Support to coach and advise; an unresolved issue goes to the Management Team. Whether this row still applies to a hire is for the steward (question 2) |
 
 Failures of the advice itself are defined by `bss:catalog/contract/budget-planning-advice`, not here.
 
 ## Rules enforced
 
-- `pt:catalog/invariant/consensus-not-voting`: precondition 1 and guarantee 4.
+- `pt:catalog/invariant/consensus-not-voting`: guarantee 4. Precondition 1 no longer rests on it (the need is stated, not agreed by consensus).
+- Guarantee 6 rests on the decision of 5 December 2026 (Management domain map, Decisions from review, "When a team's own check says a planned hire does not fit its operating budget, what can the team do?"). No policy or invariant in a catalog states it yet.
 - `mgmt:catalog/policy/hiring-within-corporate-procedures`: the reason the check exists in this journey; its content is undefined, so it shows only as guarantee 5 and the `undecided` code.
 - `bss:catalog/policy/financial-advice-is-advisory` (Business Support's rule; honoured from the team's side): guarantee 3.
 
@@ -79,29 +83,36 @@ Failures of the advice itself are defined by `bss:catalog/contract/budget-planni
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `pt:capability/operating-budget-planning` | requires | `pt:capability/consensus-decision-making` | Precondition 1 is true only because the team reached consensus on the need (stage 1; spec scenario 2) |
+| `pt:capability/membership-need-identification` | precedes | `pt:capability/operating-budget-planning` | Stage 1 before stage 2; precondition 1: the check starts from a stated need (decision of 5 December 2026) |
+| `pt:capability/operating-budget-planning` | precedes | `pt:capability/consensus-decision-making` | Stage 2 before stage 3: the team decides by consensus whether to open the vacancy knowing the result of the check, and can take that decision only on a result of "fits" (decisions of 5 December 2026; guarantee 6). Kept as `precedes`, as in the common contract: Consensus decision-making is used in other journeys, where it does not depend on a budget check |
+| `pt:capability/vacancy-definition` | requires | `pt:capability/operating-budget-planning` | Guarantee 6: the vacancy cannot be opened until the team's own check gives "fits" against the existing budget (decision of 5 December 2026). It depends on the result of the check, not on a confirmation |
 | `pt:capability/responsibility-allocation` | precedes | `pt:capability/operating-budget-planning` | Stage 1 comes before stage 2; no source shows the check uses its output |
-| `pt:capability/operating-budget-planning` | precedes | `mgmt:capability/hiring-procedures` | Stage 2 before stage 3; the result is held "before the vacancy is opened". Whether stage 3 needs the result is Open (procedures undefined) |
+| `pt:capability/operating-budget-planning` | precedes | `mgmt:capability/hiring-procedures` | Stage 2 before stage 3; the result is held "before the vacancy is opened". The vacancy needs a result of "fits" (guarantee 6); what the corporate procedures themselves need is Open (procedures undefined) |
 | `pt:capability/operating-budget-planning` | precedes | `mgmt:capability/role-and-pay-frameworks` | Stage 2 before stage 3 |
 | `pt:capability/operating-budget-planning` | precedes | `bss:capability/role-and-pay-framework-alignment` | Stage 2 before stage 3 |
 | `pt:capability/operating-budget-planning` | precedes | `mgmt:capability/conditions-of-employment-publication` | Stage 2 before stage 3 |
 
-No typed edge is reported to `bss:capability/budget-planning-advice` (same stage). The advice starts on the team's separate request, so it is not triggered; it works on this capability's draft, so the two are not parallel; and no source says the check cannot end without it. Left to Business Support's contract.
+Removed by the decision of 5 December 2026 (the need is not agreed by a consensus of its own before the check): the row in which this capability `requires` `pt:capability/consensus-decision-making`. No typed edge is reported to `bss:capability/budget-planning-advice` (same stage). The advice starts on the team's separate request, so it is not triggered; it works on this capability's draft, so the two are not parallel; and no source says the check cannot end without it. Left to Business Support's contract.
 
 ## Links
 
 - Capability entry: [`../capabilities/operating-budget-planning.md`](../capabilities/operating-budget-planning.md)
 - Specification: [`../specifications/operating-budget-planning.feature`](../specifications/operating-budget-planning.feature)
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md); [`hiring-within-corporate-procedures`](../../../management/knowledge-catalog/policies/hiring-within-corporate-procedures.md); [`financial-advice-is-advisory`](../../../business-support/knowledge-catalog/policies/financial-advice-is-advisory.md)
-- Decisions (domain map "Decisions from review" row, ADR or DDR): none recorded for this capability.
+- Decisions (domain map "Decisions from review" row, ADR or DDR): Management domain map, Decisions from review, 5 December 2026 (the need is not a consensus decision of its own before the budget check; the budget check is self-managed by the hiring team, a check and not an approval; the vacancy cannot be opened until the hire fits the existing budget).
+- Common contract of the slot this capability fills: [`common-operating-budget-planning`](../../../management/knowledge-catalog/contracts/common-operating-budget-planning.md).
 - Cross-domain contracts it relies on: none written. The advice is covered by Business Support's capability contract `bss:catalog/contract/budget-planning-advice` (expected id; `../../../business-support/knowledge-catalog/contracts/budget-planning-advice.md`), over the context-map row "Team budget & P&L | pricing, expense, budget and funding advice | Two-way" (Product Team context map, Business Support Team).
 
 ## Open questions
 
-1. **A hire that does not fit and for which no alternative is taken.** No rule says what follows, and the journey has no branch to `pt:journey/budget-revision` or `bss:journey/plan-does-not-fit`. Would change the journey's stages (already noted in `../../domain-models/reviews/member-hiring-phase-5.md`).
-2. **Whether the check needs its own consensus decision** when the hire changes the agreed budget. Stage 2 lists no Consensus decision-making. Would change stage 2's capabilities (already noted in the phase 5 review).
+1. Settled; no longer open: a hire that does not fit stops the vacancy, whether or not an alternative is taken (guarantee 6; decision of 5 December 2026). The number is kept so that references to the questions below still hold. What is still open is in questions 8 to 10.
+2. **Whether the check needs its own consensus decision** when the hire changes the agreed budget. Stage 2 lists no Consensus decision-making. Since guarantee 6 the hire must fit the existing budget, and changing the budget by consensus first so that the hire fits was not chosen; whether anything of this question remains is for the steward, as is the last error row (a hire that "changes the budget").
 3. **How a planned hire is costed** (published base pay only, or with benefits, employer payroll taxes and equipment) and where the figures come from. Parked; needs agreement from `mgmt-human-resources` and `mgmt-finance-investor-relations`. The answer depends on US federal law and the state the hire works in (state unknown), and differs in Canada.
 4. **No context-map row carries the cost of a planned hire** from Membership & hiring to Team budget & P&L, and stage 2 does not list the Membership coordinator, though the graph and the specification name that role as the source. The input is stated from the specification; no link is invented here. Parked.
 5. **The corporate personnel and budget procedures are not defined** (domain map open question 3). Parked there; this contract runs into it at guarantee 5.
 6. **Whether the budget must be the agreed one for the current period**; the budget period is not recorded. Parked.
 7. None of the parked points in the Management domain map, open question 8, touches this contract.
+8. **What the team does after a result of "does not fit":** whether the need is dropped, kept or restated, whether and when the check may be made again, and which of the alternatives Business Support can set out may still lead to a result of "fits" against the existing budget. Not recorded (common contract, open question 9). The journey has no branch to `pt:journey/budget-revision` or `bss:journey/plan-does-not-fit`.
+9. **What "the existing budget" covers:** whether a budget the team later changes by consensus for another reason, or the agreed budget of a later period, counts for a new check. Not recorded (common contract, open question 10; see also question 6).
+10. **How the binding result is held to:** where the result is recorded, for how long a result of "fits" stands, and where it is noticed that a vacancy was opened without one. Not recorded; nobody approves or confirms the check (common contract, open question 11).
+11. Guarantee 6 rests on a recorded decision only; whether it is to be written as a policy or an invariant in a catalog is not decided.

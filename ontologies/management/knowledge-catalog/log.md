@@ -4,6 +4,7 @@ Structural changes to this catalog, newest first: entries added, moved, retired 
 
 ## 2026-12-05
 
+- The team's hiring capabilities brought into line with the decisions of 5 December 2026 (no budget confirmation; the budget check binds; one consensus, after it): no entry added or removed; error codes and tool operations for a budget confirmation removed. See [the consolidation note](../../management/domain-models/reviews/hiring-consolidation.md).
 - Common journey shape *Hiring a team member* (`mgmt:journey/common-member-hiring`): its six slots (`common-*`) added, each with one entry, specification and contract written for "the team" (25 scenarios); 28 error codes and 7 glossary terms added. No tool design: a slot has no mode. All draft.
 
 ## 2026-12-04

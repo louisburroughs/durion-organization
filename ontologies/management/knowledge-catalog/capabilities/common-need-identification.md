@@ -32,7 +32,7 @@ In each team's **Team Management** domain (in the Product Team, the **Management
 | Business Support Team | Staffing needs identification (`bss:capability/staffing-needs-identification`) |
 | Technical Team | Staffing needs planning (`tech:capability/staffing-needs-planning`); no catalog entry yet |
 | Management Team | Membership needs assessment (`mgmt:capability/membership-needs-assessment`); no catalog entry yet |
-| Product Team | none (a recorded gap in the shape; the Product Team's stage 1 uses Responsibility allocation and Consensus decision-making) |
+| Product Team | Membership need identification (`pt:capability/membership-need-identification`), added on 5 December 2026, mirroring Business Support's filler until the team's domain agent reviews it; no catalog entry yet |
 
 ## Roles
 
@@ -93,17 +93,17 @@ A stated membership need names skills, roles and responsibilities, never a perso
 
 Only the Business Support Team's filler has a catalog entry, so the common content is derived from it and from the shape. Nothing here is decided, except item 4.
 
-1. **The Product Team has no filler.** Its stage 1 has Responsibility allocation surface the gap and Consensus decision-making agree the need; no capability states the need. The wording "membership need" is the Product Team's (glossary); the Business Support and Technical Teams say "staffing need".
+1. **The Product Team's filler.** Settled by the decision of 5 December 2026 (Management domain map, Decisions from review) that every team fills every slot: the Product Team had no filler, and Membership need identification (`pt:capability/membership-need-identification`) was added, mirroring Business Support's filler until the team's domain agent reviews it. It has no catalog files of its own. Its stage 1 also uses Responsibility allocation, a deliberate difference. The wording "membership need" is the Product Team's (glossary); the Business Support and Technical Teams say "staffing need".
 2. **What the need is worked out from.** Business Support: service demand and members' commitments (it adds Team capacity planning and Demand and capacity planning). Product Team: a responsibility no present member takes. Management Team: adds Responsibility coverage review. Technical Team: adds Mentor capacity monitoring and Responsibility cover planning. The common text says only "the team's views of its work, responsibilities and members' commitments".
 3. **Approval of the drafted need by the accountable role before it reaches the team.** Business Support's specification has it, resting on its filler's candidate mode only. A slot has no mode, so the common specification leaves it out.
-4. **What the consensus decision that follows is about.** Settled by the decision of 5 December 2026 (Management domain map, Decisions from review): opening the vacancy, at stage 3, after the budget check at stage 2; the need is not agreed by a consensus decision of its own. The Product Team's version, written earlier, still has the team agree at its stage 1 that it needs a new member.
+4. **What the consensus decision that follows is about.** Settled by the decision of 5 December 2026 (Management domain map, Decisions from review): opening the vacancy, at stage 3, after the budget check at stage 2; the need is not agreed by a consensus decision of its own. The Product Team's version, written earlier, had the team agree at its stage 1 that it needed a new member; it was brought into line on 5 December 2026.
 
 ## Open questions
 
 1. What makes a gap a membership need is not defined: no source gives a measure, a threshold or a period.
 2. How the company's workforce planning bears on a team's own need (information only, or a constraint) is not recorded.
 3. Whether a person approves the drafted need before it goes to the budget check (difference 3).
-4. Whether the Product Team should have a filler, or the gap stays (shape, unfilled slot).
+4. Settled; no longer open: the Product Team has a filler, and no slot is unfilled (difference 1; decision of 5 December 2026). The number is kept so that references to the questions below still hold.
 5. No context-map row carries what a filler takes in from outside its own domain (Business Support entry, open question 1).
 6. What is recorded when no need is stated, and for how long.
 7. **Role question, parked:** who holds each team's membership role is a role question for the Management domain map's open questions.

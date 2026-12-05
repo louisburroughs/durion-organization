@@ -26,21 +26,23 @@ operations:
     kind: query
 
     when_to_use: >-
-      Use it at stage 2 of hiring, after the team has agreed by consensus that
-      it needs a new member and before the vacancy is opened. It may be asked
-      again whenever the cost or the budget changes.
+      Use it at stage 2 of hiring, after a need for a new member has been
+      stated and before the team's consensus to open the vacancy. The result
+      binds: the vacancy can be opened only on a result of fits. Whether and
+      when it may be asked again is Open (contract open question 8).
     when_not_to_use: >-
       Do not use it to ask whether the hire fits the corporate personnel and
       budget procedures: they are not defined, and only the result against the
-      team's own budget is given. It changes nothing and is never an approval
-      or a refusal of the hire.
+      team's own budget is given. It changes nothing. It is the team's own
+      check: never an approval, a confirmation or a refusal of the hire by any
+      role or any other team.
 
     inputs:
-      - fact: "The membership need: the team's consensus decision that it needs a new member"
-        from: "pt:subdomain/consensus-decisions-escalation"
+      - fact: "The membership need: a stated need for a new member"
+        from: "pt:subdomain/membership-hiring"
         personal_data: false
         required: always
-        note: ""
+        note: "Not a consensus decision: the need is not agreed by a consensus of its own before the check (decision of 5 December 2026)."
       - fact: "The cost of the planned hire: a cost for a planned position, not for a person"
         from: "pt:role/membership-coordinator"
         personal_data: false
@@ -57,13 +59,14 @@ operations:
         personal_data: false
 
     preconditions: [1, 2, 3]
-    guarantees: [1, 3, 5]
+    guarantees: [1, 3, 5, 6]
 
     errors:
-      - "pt.not-ready.membership-need-not-agreed"
+      - "pt.not-ready.membership-need-not-stated"
       - "pt.not-ready.hire-cost-not-supplied"
       - "pt.not-ready.operating-budget-missing"
       - "pt.undecided.hire-budget-procedures-undefined"
+      - "pt.declined.hire-does-not-fit-budget"
 
     permission: "pt:permission/operating-budget-planning/check-hire-budget-fit"
 
@@ -87,8 +90,10 @@ operations:
       Support's advice.
     when_not_to_use: >-
       Do not use it to record Business Support's advice as a decision: the
-      advice never approves or refuses the hire. Nothing is recorded until a
-      person approves it.
+      advice never approves or refuses the hire. Do not use it to open the
+      vacancy: taking an alternative does not by itself open it, and the
+      vacancy stays unopened until the team's own check gives fits against
+      the existing budget. Nothing is recorded until a person approves it.
 
     inputs:
       - fact: "Budget advice: advice on the draft, or alternatives when the hire does not fit"
@@ -102,10 +107,10 @@ operations:
         personal_data: false
 
     preconditions: [1, 2, 3]
-    guarantees: [2, 3]
+    guarantees: [2, 3, 6]
 
     errors:
-      - "pt.undecided.hire-not-fitting-no-alternative"
+      - "pt.declined.hire-does-not-fit-budget"
 
     permission: "pt:permission/operating-budget-planning/record-alternative-decision"
 
@@ -122,7 +127,7 @@ operations:
       what_is_approved: "That the record states the alternative the team itself decided to take, or that it took none."
 
     open: true
-    open_note: "Contract open question 1: no rule says what follows when the hire does not fit and no alternative is taken."
+    open_note: "Contract open question 8: which alternatives may still lead to a result of fits against the existing budget, and what the team does after a result of does not fit, are not recorded. Settled (contract open question 1): the vacancy is not opened, whether or not an alternative is taken."
 
   - id: "pt:operation/operating-budget-planning/propose-revised-budget"
     purpose: "Drafts the change to the team's operating budget that the planned hire, or the alternative taken, would make, for the team to agree."
@@ -133,8 +138,11 @@ operations:
       change the team's budget.
     when_not_to_use: >-
       Do not use it to set a budget from scratch; that belongs to the journey
-      for setting the operating budget. A proposal changes nothing: the budget
-      stays as it was until the team agrees the change by consensus.
+      for setting the operating budget. Do not use it to make a hire that
+      does not fit fit: changing the budget by consensus first so that the
+      hire fits does not open the vacancy (decision of 5 December 2026). A
+      proposal changes nothing: the budget stays as it was until the team
+      agrees the change by consensus.
 
     inputs:
       - fact: "The cost of the planned hire: a cost for a planned position, not for a person"
@@ -158,9 +166,10 @@ operations:
         personal_data: false
 
     preconditions: [1, 2, 3]
-    guarantees: [3, 4]
+    guarantees: [3, 4, 6]
 
-    errors: []
+    errors:
+      - "pt.declined.hire-does-not-fit-budget"
 
     permission: "pt:permission/operating-budget-planning/propose-revised-budget"
 
@@ -177,7 +186,7 @@ operations:
       what_is_approved: "That the proposed change is the one to put to the team; the budget itself changes only by the team's consensus."
 
     open: true
-    open_note: "Contract open question 2: whether the hire check needs a revised budget and its own consensus decision is not decided. The code for a failed consensus is Open in the contract."
+    open_note: "Contract open question 2: the hire must fit the existing budget, and changing the budget first so that the hire fits was not chosen (decision of 5 December 2026); whether this operation still has a use in the hiring journey is for the steward. The code for a failed consensus is Open in the contract."
 
   - id: "pt:operation/operating-budget-planning/approve-budget-decision"
     purpose: "A person confirms that a prepared record (the alternative taken, or a revised budget) is what the team agreed by consensus, so that it takes effect."
@@ -189,7 +198,9 @@ operations:
     when_not_to_use: >-
       Do not use it in place of the team's consensus, after a majority vote or
       a tie-breaker, or to approve the hire itself. The person confirms a
-      decision of the team; the person does not take it.
+      decision of the team; the person does not take it. It is not a
+      confirmation of the budget for a hire (there is none; decision of
+      5 December 2026) and it opens no vacancy.
 
     inputs:
       - fact: "The team's consensus decision on the alternative or on the revised budget"
@@ -243,9 +254,9 @@ events:
 
 open_questions:
   - "No cross-domain contract carries the cost of a planned hire from Membership & hiring to Team budget & P&L, so no event is defined for it (contract open question 4)."
-  - "No cross-domain contract carries the result of the check from Team budget & P&L to Membership & hiring for stage 3, so no event is defined for it; whether stage 3 needs the result is Open."
+  - "No cross-domain contract carries the result of the check from Team budget & P&L to Membership & hiring for stage 3, so no event is defined for it. Settled by the decision of 5 December 2026: stage 3 needs the result (the vacancy can be opened only on a result of fits); what is passed on is the result of the team's own check, never a confirmation. Where the result is recorded and how long a result of fits stands are Open (contract open question 10)."
   - "The approver named is the capability's owning role, but a budget or a change to it is agreed only by the team's consensus (guarantee 4). The approval here confirms the record, not the decision; whether a single role may do that is a role question, and no role is agreed yet."
   - "No error code exists for a budget change the team does not reach consensus on: the contract leaves it Open as belonging to Consensus decision-making's contract. propose-revised-budget and approve-budget-decision list no codes for it."
   - "The request for advice is expected to be made through an operation of Business Support's capability budget-planning-advice; none is defined here."
   - "How a planned hire is costed, and whether the budget must be the agreed one for the current period, are Open (contract open questions 3 and 6); a builder cannot fix the check's rule until they are answered."
-  - "What follows a result of does not fit with no alternative taken is Open (contract open question 1)."
+  - "Settled; no longer open: a result of does not fit stops the vacancy, whether or not an alternative is taken (contract open question 1; decision of 5 December 2026). Still Open: what the team does after that result, and what the existing budget covers (contract open questions 8 and 9)."

@@ -5,25 +5,26 @@
 # rules: mgmt:catalog/policy/hiring-within-corporate-procedures, mgmt:catalog/policy/hire-approval-on-published-conditions,
 #        mgmt:catalog/policy/published-roles-and-base-pay
 # sources: ontologies/technical/domain-models/domain-map.md (Team Management, "Membership & hiring");
-#          ontologies/technical/domain-models/journey-map.md ("Hiring a Technical Team member", stages 2 and 7);
+#          ontologies/technical/domain-models/journey-map.md ("Hiring a Technical Team member", stage 7);
 #          ontologies/management/domain-models/journey-map.md ("Employing a person a team has selected", stage 1);
-#          ontologies/management/domain-models/domain-map.md (Decisions from review, 4 December 2026: hire approval; who makes the offer);
-#          ontologies/technical/knowledge-graph/graph.yaml (the capability's mode reason and its relates_to edges)
-# Not specified because undecided: a budget that does not cover the hire; a hire that does not fit corporate
-#          personnel and budget procedures (not yet defined); what the team does when a hire is declined at intake
-#          or the selected person withdraws; sourcing of candidates. See Open questions in the capability entry.
+#          ontologies/management/domain-models/domain-map.md (Decisions from review, 4 December 2026: hire approval; who makes the offer;
+#          5 December 2026: no budget confirmation; the outcome of an escalation only returns the matter to the team);
+#          ontologies/technical/knowledge-graph/graph.yaml (the capability's mode reason and its relates_to edges);
+#          mgmt:catalog/specification/common-hiring-within-corporate-procedures (the common version of the slot this capability fills)
+# Not specified because undecided: a hire that does not fit corporate personnel and budget procedures (not yet defined);
+#          what the team does when a hire is declined at intake or the selected person withdraws; sourcing of candidates;
+#          what happens if the team still cannot reach consensus after an escalation has returned the selection to it.
+#          See Open questions in the capability entry.
+# Decided 5 December 2026: there is no budget confirmation. The budget check is the team's own check at stage 2 of the
+#          journey, a check and not an approval; it is not part of this capability and is no condition of the hand-over.
+#          The scenario "The budget for the hire is confirmed" was removed, and the budget step of the hand-over scenario.
+# Decided 5 December 2026: the outcome of consensus facilitation and escalation is not the team's selection; it only
+#          returns the matter to the team, and nobody is handed over for employment on it alone.
 Feature: Hiring within corporate procedures
   Hiring selected members in line with corporate personnel and budget procedures.
 
-  Scenario: The budget for the hire is confirmed
-    Given the Technical Team has identified a staffing need
-    And the team has an operating budget
-    When the Team budget steward confirms the budget for the hire
-    Then the confirmation of budget for the hire is recorded for the team
-
   Scenario: The selected hire is handed over for employment
     Given the Technical Team has selected a person by consensus for a published role
-    And the budget for the hire is confirmed
     When the Membership coordinator approves the hand-over
     Then the selected hire is handed over to the Management Team for employment
 
@@ -37,6 +38,16 @@ Feature: Hiring within corporate procedures
     When a hire is prepared for hand-over
     Then no hire is handed over to the Management Team
     And the choice of person remains the team's decision
+
+  # Decision of 5 December 2026 (Management domain map, Decisions from review): "When a hiring decision has gone through
+  # consensus facilitation and escalation, does the outcome count as the team's own decision?"
+  Scenario: Nobody is handed over on the outcome of an escalation alone
+    Given the Technical Team has not reached consensus on any candidate
+    And the selection has gone through consensus facilitation and escalation
+    And the escalation has given its direction
+    When a hire is prepared for hand-over
+    Then no hire is handed over to the Management Team
+    And a hire is handed over only when the team itself has reached consensus on a candidate
 
   Scenario: The team's side of hiring neither makes the offer nor employs the person
     Given the selected hire has been handed over

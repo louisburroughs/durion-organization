@@ -7,5 +7,5 @@ What each capability and each link between domains promises. Back to the [catalo
 | Entry | Description | Status |
 | --- | --- | --- |
 | [Technical Team error vocabulary](errors.md) | The error conditions this team's contracts raise, in the scheme proposed in the errors template. | draft |
-| [Hiring within corporate procedures: capability contract](hiring-within-corporate-procedures.md) | Promises the Technical Team that a hire it has selected goes forward only with a confirmed budget and the Membership coordinator's approval, and promises the Management Team that only a person the team has selected is handed over for... | draft |
+| [Hiring within corporate procedures: capability contract](hiring-within-corporate-procedures.md) | Promises the Technical Team that the person it has selected, and nobody else, is handed over for employment, and only with the Membership coordinator's approval of the hand-over; and promises the Management Team that only a person the... | draft |
 | [New-hire onboarding: capability contract](new-hire-onboarding.md) | Promises a new hire or developing employee placed in the Technical Team, and the Management Team that placed them, that the person is welcomed, works in the team's non-production lab environment and passes on to capability assessment,... | draft |

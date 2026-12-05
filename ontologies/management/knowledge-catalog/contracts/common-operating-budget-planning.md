@@ -45,7 +45,7 @@ The result is the only output of the check. There is no budget confirmation: no 
 
 ## Preconditions
 
-1. A membership need has been stated (scenario "The cost of a planned hire is set against the team's operating budget"; made true by the team's filler of `mgmt:capability/common-need-identification`). No consensus decision on the need is required: the only consensus before selection is the consensus to open the vacancy, at stage 3, after this check. Settled by the decision of 5 December 2026 (Management domain map, Decisions from review); the two fillers' contracts, written earlier, still require a consensus decision here (entry, Differences, 1).
+1. A membership need has been stated (scenario "The cost of a planned hire is set against the team's operating budget"; made true by the team's filler of `mgmt:capability/common-need-identification`). No consensus decision on the need is required: the only consensus before selection is the consensus to open the vacancy, at stage 3, after this check. Settled by the decision of 5 December 2026 (Management domain map, Decisions from review); the two fillers' contracts, written earlier, required a consensus decision here and were brought into line on 5 December 2026 (entry, Differences, 1).
 2. The cost of the planned hire has been supplied (same scenario).
 3. The team has an operating budget to set the cost against (same scenario; made true by this capability in the team's own budget journey). Open: whether it must be the agreed budget for the current period.
 

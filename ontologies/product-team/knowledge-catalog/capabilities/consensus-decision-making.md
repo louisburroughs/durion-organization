@@ -27,7 +27,7 @@ All candidates from the graph; none is agreed.
 
 - **Accountable:** Consensus facilitator (`pt:role/consensus-facilitator`).
 - **Contributing (graph-wide):** Work coordinator (progress and trade-offs brought for the team's decision), Roadmap steward (roadmap options presented for consensus), Team finance steward (budget, forecast and variance questions prepared for decision), and others the graph lists per topic.
-- **In the hiring journey:** TMLU steward and Membership coordinator at stage 1; Membership coordinator and People-practice trainer (Business Support Team) at stage 5.
+- **In the hiring journey:** Membership coordinator at stage 3; Membership coordinator and People-practice trainer (Business Support Team) at stage 6.
 
 The facilitator is accountable for the decision being reached properly, not for its content. The decision belongs to the members.
 
@@ -39,8 +39,10 @@ Candidate, from the graph: mode **human-only**, provider **in-house**. Reason gi
 
 A matter that the team must decide collectively is raised. In the hiring journey this happens twice:
 
-- Stage 1: a possible gap in the team's membership is brought to the team (from Responsibility allocation).
-- Stage 5: the team has interviewed candidates and must choose one.
+- Stage 3: a membership need has been stated (stage 1) and the planned hire checked against the team budget (stage 2), with a result of "fits", and the team must decide, knowing both, whether to open a vacancy. This is the only consensus before selection: the need is not agreed by a consensus decision of its own. On a result of "does not fit" the decision to open cannot be taken (decisions of 5 December 2026, Management domain map, Decisions from review; see Exceptions).
+- Stage 6: the team has interviewed candidates and must choose one.
+
+This follows the common version, [Consensus decision-making (common)](../../../management/knowledge-catalog/capabilities/common-consensus-decision-making.md), which this capability fills.
 
 ## Ends when
 
@@ -51,20 +53,22 @@ Recording the decision is a separate candidate capability (`pt:capability/team-d
 ## Exceptions
 
 - **No consensus.** The matter stays undecided inside the team. A majority does not decide it and nobody breaks the tie. Business Support can coach the team through it and advise it; an unresolved issue goes to the Management Team. Asking for that help and escalating are separate candidate capabilities (`pt:capability/facilitation-and-mediation-requests`, `pt:capability/deadlock-escalation`).
+- **No consensus on a hiring decision** (to open the vacancy, stage 3, or to select a candidate, stage 6). The order is set: Business Support's consensus facilitation first (subdomain Consensus facilitation & escalation support; `bss:capability/consensus-facilitation`), then escalation to the Management Team (Governance, which resolves escalated deadlocks; `mgmt:capability/escalated-deadlock-resolution`). The outcome is not the team's decision: it only returns the matter to the team. The escalation gives direction, and the team must then reach consensus itself before anything proceeds. No vacancy is opened and nobody is selected or handed over on the outcome of an escalation alone (decisions of 5 December 2026, Management domain map, Decisions from review: "When a team other than a Product Team cannot reach consensus on a hiring decision ..., where does it go?" and "When a hiring decision has gone through consensus facilitation and escalation, does the outcome count as the team's own decision?"). How facilitation and escalation work, and what happens if the team still cannot reach consensus, are not set here (open questions 3 and 10).
 - **Matter within one member's delegated authority.** Not a collective decision: individuals act independently within agreed delegated authority (operating model, "Consensus, not voting").
 - **Matter reserved outside the team.** The team cannot decide it by consensus; see the reserved column of "What the team decides, and what is reserved" in the domain map.
+- **Opening a vacancy for a planned hire that does not fit the budget.** The team's consensus to open a vacancy can only be taken on a result of "fits" from its own budget check; a result of "does not fit" stops the vacancy, and the members' agreement to open it anyway does not make it a decision of the team (decision of 5 December 2026, Management domain map, Decisions from review). The check is the team's own and nobody approves or confirms it. What the team does next is not recorded ([Operating budget planning (common)](../../../management/knowledge-catalog/capabilities/common-operating-budget-planning.md), open questions 9 to 11).
 - **A member has a personal stake.** The graph holds a separate candidate capability for conflict of interest handling; the rule it applies comes from the Management Team (context map: "Code of conduct and conflict-of-interest rule", into the Product Team). How it changes a consensus decision is not recorded; see Open questions.
 
 ## Rules it depends on
 
 - [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)
-- In the hiring journey, stage 5: [`../policies/team-selects-its-own-members.md`](../policies/team-selects-its-own-members.md)
+- In the hiring journey, stage 6: [`../policies/team-selects-its-own-members.md`](../policies/team-selects-its-own-members.md)
 
 ## Used by
 
 - `pt:journey/member-hiring`, "Hiring a team member":
-  - stage 1, Identification of the membership need
-  - stage 5, Interviewing and selection of the candidate by the team
+  - stage 3, Consensus to open, and opening of the vacancy within corporate hiring procedures
+  - stage 6, Interviewing and selection of the candidate by the team
 - `pt:journey/consensus-decision`, "Making a team decision by consensus" (stages 1 and 3), which is this capability's own journey.
 - Many other journeys in all seven Product Team domains (the graph holds about sixty `uses` edges to this capability); see [`../../domain-models/journey-map.md`](../../domain-models/journey-map.md). They are not taken through phase 5 yet.
 
@@ -80,8 +84,11 @@ Recording the decision is a separate candidate capability (`pt:capability/team-d
 
 1. **What counts as consensus?** No source defines it: every member's stated agreement, or no member's reasoned objection (consent)? The specification avoids depending on the answer.
 2. **Who must take part** for a decision to stand, and how is a member's absence (including a long absence) treated?
-3. **Escalation procedure and the criteria for persistent deadlock** are still to define (domain map, open question 2). No scenario states when a failed consensus becomes a deadlock.
+3. **Escalation procedure and the criteria for persistent deadlock** are still to define (domain map, open question 2). No scenario states when a failed consensus becomes a deadlock. The decision of 5 December 2026 on where a failed hiring consensus goes sets the route only and leaves both open.
 4. **Time limits.** None is recorded for reaching a decision or for a hiring decision in particular.
 5. **Does a candidate for membership, or a member with a personal stake, take part in the decision?** Depends on the Management Team's conflict-of-interest rule, which is not yet in a catalog.
-6. **Is every hiring-related decision collective?** The journey makes both the need (stage 1) and the selection (stage 5) consensus decisions. No source says whether a team may delegate either to one member under "agreed delegated authority".
+6. **Is every hiring-related decision collective?** Settled; no longer open, in part: the need is not a consensus decision of its own; the consensus decisions in hiring are the one to open the vacancy (stage 3) and the selection (stage 6) (decision of 5 December 2026, Management domain map, Decisions from review). Still open: no source says whether a team may delegate either to one member under "agreed delegated authority".
 7. **Role question, parked:** who holds the Consensus facilitator role, and whether it rotates, is a role question for the Management domain map's open questions.
+8. Settled; no longer open: the team may not agree to open a vacancy when the result of its budget check is "does not fit"; the consensus to open can only be taken on a result of "fits" (decision of 5 December 2026; Exceptions). What the team does after such a result is open in [Operating budget planning (common)](../../../management/knowledge-catalog/capabilities/common-operating-budget-planning.md), open questions 9 to 11.
+9. Settled; no longer open: where a failed consensus on a hiring decision goes, and what the outcome yields. Business Support's consensus facilitation first, then escalation to the Management Team; the outcome only returns the matter to the team, as direction, and the team must then reach consensus itself (decisions of 5 December 2026; Exceptions).
+10. **What if the team still cannot reach consensus** after the matter has returned to it with direction? Not recorded. The decision of 5 December 2026 says only that nothing proceeds until the team itself reaches consensus. It speaks of hiring decisions only; whether it holds for other matters the team decides is not recorded either.
