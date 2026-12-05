@@ -9,6 +9,10 @@ version: 0.1.0
 
 From `tech-knowledge-engineering`, subdomain *Ontology engineering methods*. **Everything designed below is a Proposal**, not a decision. Nothing in the repository was changed. No outside research was used.
 
+## Decided since
+
+- 5 December 2026 (Management domain map): the abstract shapes live in the Management Team's graph and catalog (question 1 below). The method is in use for hiring: the schema notes, the validator, the journey maps, `scripts/journey.py` and the four hiring journeys follow sections 1, 2, 4, 5 and 7. Questions 2 to 4 are open; section 3 beyond the slot nodes and `is_a` edges is not done.
+
 ## Answer
 
 Describe a common journey once as an **abstract journey**: an ordinary `Journey` node marked `props.abstract: true`, whose stages carry a stable `key` and use two kinds of capability: **shared capabilities** (one capability every team uses as it is, such as `mgmt:capability/hiring-procedures`) and **slots** (an abstract `Capability` node that each team fills with its own capability). A team's concrete journey says `is_a` the abstract journey, and a team's capability says `is_a` the slot it fills. Whatever a concrete journey does beyond filling slots is listed in one place, `props.deviations`, each with a reason and a decision reference. The validator compares concrete with abstract: a difference that is in the list is individuality, a difference that is not in the list is drift and fails the check.

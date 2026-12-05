@@ -4866,23 +4866,47 @@ nodes:
       outcome: "The selected candidate is employed by Durion and placed in the Business Support Team"
       hands_from: ["Team capacity and staffing review (this domain)"]
       hands_to: ["New member onboarding (this domain)", "Employment start and payroll set-up (Management Team, Human Resources)"]
+      deviations:
+        - kind: add-capability
+          stage: need
+          capability: bss:capability/team-capacity-planning
+          reason: "In the journey as first proposed; not yet confirmed as a deliberate difference."
+          decision: ""
+        - kind: add-capability
+          stage: need
+          capability: bss:capability/demand-and-capacity-planning
+          reason: "In the journey as first proposed; not yet confirmed as a deliberate difference."
+          decision: ""
+        - kind: add-capability
+          stage: open
+          capability: bss:capability/team-decision-log
+          reason: "In the journey as first proposed; not yet confirmed as a deliberate difference."
+          decision: ""
       stages:
         - name: "Identification of the staffing need"
+          of: need
           roles: ["bss:role/bss-membership-coordinator", "bss:role/bss-work-coordinator", "bss:role/service-demand-analyst"]
-        - name: "Consensus on opening a vacancy"
-          roles: ["bss:role/bss-consensus-steward"]
-        - name: "Definition of the vacancy and budget confirmation"
-          roles: ["bss:role/bss-membership-coordinator", "bss:role/bss-budget-steward", "mgmt:role/people-and-pay-framework-steward"]
+        - name: "Check of the hire against the team budget"
+          of: budget
+          roles: ["bss:role/bss-budget-steward", "bss:role/bss-membership-coordinator"]
+        - name: "Consensus on opening a vacancy, and definition of the vacancy"
+          of: open
+          roles: ["bss:role/bss-consensus-steward", "bss:role/bss-membership-coordinator", "mgmt:role/people-and-pay-framework-steward"]
           gap: "Whether opening a vacancy needs any Management Team step beyond following the corporate procedures is not recorded in the domain map."
-        - name: "Sourcing of candidates"
+        - name: "Sourcing of candidates and application intake"
+          of: sourcing
           roles: ["bss:role/recruiting-partner-liaison", "bss:role/candidate-screener"]
         - name: "Preliminary screening of candidates (on request)"
+          of: screening
           roles: ["bss:role/candidate-screener", "bss:role/bss-membership-coordinator"]
         - name: "Selection of the new member by the team"
+          of: selection
           roles: ["bss:role/bss-membership-coordinator", "bss:role/bss-consensus-steward", "bss:role/people-practice-trainer"]
         - name: "Hiring under corporate procedures"
+          of: employment
           roles: ["bss:role/bss-membership-coordinator", "mgmt:role/people-and-pay-framework-steward", "mgmt:role/employment-and-separation-officer"]
-        - name: "Disposal of records of candidates not hired"
+        - name: "Closing of the applicant record and disposal of records of candidates not hired"
+          of: close
           roles: ["bss:role/candidate-screener", "bss:role/records-manager"]
   - id: bss:journey/new-member-onboarding
     type: Journey
@@ -15568,22 +15592,22 @@ edges:
     props:
       stage: 1
   - from: bss:journey/member-hiring
-    to: bss:capability/consensus-decision-making
+    to: bss:capability/operating-budget-management
     type: uses
     props:
       stage: 2
   - from: bss:journey/member-hiring
-    to: bss:capability/team-decision-log
+    to: bss:capability/consensus-decision-making
     type: uses
     props:
-      stage: 2
+      stage: 3
   - from: bss:journey/member-hiring
     to: bss:capability/vacancy-definition
     type: uses
     props:
       stage: 3
   - from: bss:journey/member-hiring
-    to: bss:capability/operating-budget-management
+    to: bss:capability/team-decision-log
     type: uses
     props:
       stage: 3
@@ -15594,6 +15618,11 @@ edges:
       stage: 3
   - from: bss:journey/member-hiring
     to: mgmt:capability/role-and-pay-frameworks
+    type: uses
+    props:
+      stage: 3
+  - from: bss:journey/member-hiring
+    to: mgmt:capability/conditions-of-employment-publication
     type: uses
     props:
       stage: 3
@@ -15609,6 +15638,11 @@ edges:
       stage: 4
   - from: bss:journey/member-hiring
     to: bss:capability/application-intake
+    type: uses
+    props:
+      stage: 4
+  - from: bss:journey/member-hiring
+    to: bss:capability/applicant-record-keeping
     type: uses
     props:
       stage: 4
@@ -15643,6 +15677,21 @@ edges:
     props:
       stage: 7
   - from: bss:journey/member-hiring
+    to: mgmt:capability/offer-of-employment
+    type: uses
+    props:
+      stage: 7
+  - from: bss:journey/member-hiring
+    to: mgmt:capability/pre-employment-background-check
+    type: uses
+    props:
+      stage: 7
+  - from: bss:journey/member-hiring
+    to: mgmt:capability/employment-eligibility-verification
+    type: uses
+    props:
+      stage: 7
+  - from: bss:journey/member-hiring
     to: mgmt:capability/employment-agreements
     type: uses
     props:
@@ -15662,6 +15711,9 @@ edges:
     type: uses
     props:
       stage: 8
+  - from: bss:journey/member-hiring
+    to: mgmt:journey/common-member-hiring
+    type: is_a
   - from: bss:journey/member-hiring
     to: bss:domain/team-management
     type: relates_to
@@ -17539,3 +17591,21 @@ edges:
     props:
       basis: "ontologies/business-support/knowledge-catalog/contracts/hiring-under-corporate-procedures.md precondition 2"
       note: "That contract's precondition 2: the person was selected for a vacancy opened within corporate hiring procedures."
+  - from: bss:capability/staffing-needs-identification
+    to: mgmt:capability/common-need-identification
+    type: is_a
+  - from: bss:capability/operating-budget-management
+    to: mgmt:capability/common-operating-budget-planning
+    type: is_a
+  - from: bss:capability/consensus-decision-making
+    to: mgmt:capability/common-consensus-decision-making
+    type: is_a
+  - from: bss:capability/vacancy-definition
+    to: mgmt:capability/common-vacancy-definition
+    type: is_a
+  - from: bss:capability/member-selection
+    to: mgmt:capability/common-member-selection
+    type: is_a
+  - from: bss:capability/hiring-under-corporate-procedures
+    to: mgmt:capability/common-hiring-within-corporate-procedures
+    type: is_a

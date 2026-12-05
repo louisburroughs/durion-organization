@@ -70,6 +70,7 @@ Words like *must* and *should* are used in their ordinary sense: *must* for esta
 21. **Record each steward decision where it is owned, and carry it through in the same change:** the domain map's decisions table, the context-map links it implies on both sides, the graph and the generated views. List the knock-on effects you leave for later. *(Proposed)*
 22. Readable views (capability, role and journey maps, domain agents, indexes) are generated from the graph and the domain map, never edited by hand, and CI checks that they are current. *(Proposed)*
 23. **Journeys show how work flows** from a trigger to an outcome through stages that use capabilities and involve roles from any team. Each journey sits in the domain that answers for its outcome, there is one journey per flow, every capability is used by at least one journey, and a stage with no fitting capability or an open question is marked as a gap. *(Proposed)*
+24. **Describe a journey that several groups run once, as an abstract journey, and each group's own journey as a kind of it.** The abstract journey names shared capabilities and *slots*; each group fills a slot with its own capability. Any other difference is recorded on the group's journey with a reason and a decision, and a difference that is not recorded is treated as drift and fails the check. *(Proposed)*
 
 ## Status
 
@@ -78,3 +79,5 @@ Draft, drawn from the [Organizational and Operating Model (Rev 8)](../../ontolog
 Rules 16 to 18 don't come from the operating model. They come from decisions made in December 2026 for this repository's own domain agents ([`.claude/README.md`](../../.claude/README.md)), and are proposed here so that product ontologies work the same way.
 
 Rules 19 to 23 don't come from the operating model either. They come from how this repository's own ontology was built in December 2026: the candidate capabilities, roles and journeys in the team graphs, the decisions recorded in the team domain maps (including the Management Team's "Does a subdomain say who does the work?"), and the working agreements in [`CLAUDE.md`](../../CLAUDE.md). Guides [3](03-knowledge-authority.md), [7](07-domain-agents.md) and [9](09-capabilities-and-roles.md) describe them.
+
+Rule 24 comes from the Management Team's decisions of 4 and 5 December 2026 (one hiring journey shape for all four teams; abstract shapes held in the Management Team's graph) and the method the Technical Team's Knowledge Engineering domain proposed for them. [Guide 9](09-capabilities-and-roles.md) describes it.

@@ -24,6 +24,14 @@ While agents write, the stop hook asks for a commit each time files appear: wait
    - Meanwhile, file the librarian's research notes in the RAG (`add-rag-source`).
 5. **Apply again**, add one line per catalog to its `log.md`, update the counts in `CLAUDE.md` ("Known gaps"), commit, push, open the pull request with the review notes' steward questions at the top, subscribe to it.
 
+## Journeys with a common shape
+
+Some journeys are a kind of an **abstract journey** (`is_a`; see "Abstract and concrete journeys" in `ontologies/_schemas/README.md`). `journey.py next` offers the abstract journey first and holds its concrete journeys back until it is written.
+
+- **Run the abstract journey once.** Its plan lists the shared capabilities and the slots. A slot has no owner, so its plan names the pattern team's Team Management agent (`pt-management`) to draft it, written for "the team".
+- **Then each concrete journey.** Its plan lists only what the shape does not cover: the team's own entry for each slot it fills (bindings and recorded differences only), and the capabilities and stages it adds. Do not write a full specification or contract for a capability that fills a slot.
+- A new difference from the shape is a deviation with a reason and no decision; put it to the steward at the end, since it changes a journey's stages. Changing the abstract journey's stages is a decision, not part of a run.
+
 ## What does not belong in a run
 
 Decisions (they go through `record-decision`), context-map links (`add-context-link`), new graph types, and anything the review notes list as parked.

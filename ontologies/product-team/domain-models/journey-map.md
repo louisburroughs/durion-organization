@@ -9,7 +9,7 @@ sources: [pt:model/domain-map]
 
 # Product Team journey map
 
-A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 130 journeys with 722 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
+A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 130 journeys with 723 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
 
 The domain agents proposed these in December 2026. **None is agreed.**
 
@@ -1528,16 +1528,18 @@ Takes a Product Team from a gap in its membership to a newly hired member placed
 - **Trigger:** The team identifies, by consensus, a need for a new member
 - **Outcome:** The selected person is employed by Durion and is a member of the team
 - **Leads to:** new-member-integration (this file); Employment agreement and new-hire intake (Management Team, Human Resources)
+- **Shape:** Hiring a team member (common shape) (`mgmt:journey/common-member-hiring`). Differences from the shape are listed per stage: *decided* or *proposed* (no decision yet).
 
-| # | Stage | Capabilities | Roles |
-| --- | --- | --- | --- |
-| 1 | Identification of the membership need | Responsibility allocation, Consensus decision-making | TMLU steward, Consensus facilitator, Membership coordinator |
-| 2 | Check of the hire against the team budget<br>*Gap:* The corporate personnel and budget procedures a hire must fit are not yet defined (domain map open question 3). | Operating budget planning, Budget planning advice (Business Support Team) | Team finance steward, Pricing and budget advisor (Business Support Team) |
-| 3 | Opening of the vacancy within corporate hiring procedures | Hiring procedures (Management Team), Role and pay frameworks (Management Team), Role and pay framework alignment (Business Support Team), Conditions of employment publication (Management Team) | Membership coordinator, People and pay framework steward (Management Team) |
-| 4 | Sourcing and preliminary screening of candidates | Preliminary candidate screening (Business Support Team), Recruiting partner search (Business Support Team), Recruiting partner engagement support (Business Support Team) | Candidate screener (Business Support Team), Recruiting partner liaison (Business Support Team), Membership coordinator |
-| 5 | Interviewing and selection of the candidate by the team | Member selection and hiring, Consensus decision-making, Hiring and interviewing training and materials (Business Support Team) | Membership coordinator, Consensus facilitator, People-practice trainer (Business Support Team) |
-| 6 | Hand-over of the selected hire for employment | New-hire intake (Management Team), Employment agreements (Management Team), Employment eligibility verification (Management Team), Pre-employment background check (Management Team), Offer of employment (Management Team) | Membership coordinator, People and pay framework steward (Management Team), Employment and separation officer (Management Team) |
-| 7 | Disposal of unsuccessful candidates' records | Non-hire record disposal (Business Support Team) | Candidate screener (Business Support Team), Membership coordinator |
+| # | Stage | Capabilities | Roles | Differences from the shape |
+| --- | --- | --- | --- | --- |
+| 1 | Identification of the membership need | Responsibility allocation | TMLU steward, Membership coordinator | no capability for Need identification (common) (*gap*): The team has no capability for this in its graph.<br>adds Responsibility allocation (*proposed*): In the journey as first proposed; not yet confirmed as a deliberate difference. |
+| 2 | Check of the hire against the team budget<br>*Gap:* The corporate personnel and budget procedures a hire must fit are not yet defined (domain map open question 3). | Operating budget planning, Budget planning advice (Business Support Team) | Team finance steward, Pricing and budget advisor (Business Support Team) | – |
+| 3 | Consensus to open, and opening of the vacancy within corporate hiring procedures | Consensus decision-making, Hiring procedures (Management Team), Role and pay frameworks (Management Team), Conditions of employment publication (Management Team), Role and pay framework alignment (Business Support Team) | Consensus facilitator, Membership coordinator, People and pay framework steward (Management Team) | no capability for Vacancy definition (common) (*gap*): The team has no capability for this in its graph. |
+| 4 | Sourcing of candidates and application intake | Recruiting partner search (Business Support Team), Recruiting partner engagement support (Business Support Team), Application intake (Business Support Team), Applicant record keeping (Business Support Team) | Recruiting partner liaison (Business Support Team), Candidate screener (Business Support Team), Membership coordinator | – |
+| 5 | Preliminary screening of candidates (on request) | Preliminary candidate screening (Business Support Team) | Candidate screener (Business Support Team), Membership coordinator | – |
+| 6 | Interviewing and selection of the candidate by the team | Member selection and hiring, Consensus decision-making, Hiring and interviewing training and materials (Business Support Team) | Membership coordinator, Consensus facilitator, People-practice trainer (Business Support Team) | – |
+| 7 | Hand-over of the selected hire for employment | Member selection and hiring, Offer of employment (Management Team), Pre-employment background check (Management Team), Employment eligibility verification (Management Team), Employment agreements (Management Team), New-hire intake (Management Team) | Membership coordinator, People and pay framework steward (Management Team), Employment and separation officer (Management Team) | – |
+| 8 | Closing of the applicant record and disposal of unsuccessful candidates' records | Applicant record keeping (Business Support Team), Non-hire record disposal (Business Support Team) | Candidate screener (Business Support Team), Membership coordinator | – |
 
 ### Selecting a member from the Technical Team
 

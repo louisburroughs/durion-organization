@@ -63,6 +63,18 @@ A **journey** takes something from a **trigger** to an **outcome** through order
 - **Never answer an open question by filling a stage.** Adding a role or a capability to a stage must not settle who decides or whether something needs approval; keep that question as the gap.
 - Personas come later, when applications are discussed. A journey names roles, not personas.
 
+### Journeys that several groups run *(Proposed)*
+
+When several groups run the same journey (here, each of the four teams hiring a member), describe it **once** as an **abstract journey** and make each group's journey a kind of it. This gives one shape to compare against, and still leaves each group its own roles, names and deliberate differences.
+
+- The abstract journey is written for "the team". Each stage has a stable key and uses **shared capabilities** (one capability serves every group as it is) and **slots** (something every group does itself; each group fills the slot with its own capability).
+- A group's journey points at the abstract journey, and each of its stages says which abstract stage it realizes. Filling a slot needs no record.
+- Any other difference (a capability or stage added, left out or moved, or a slot the group cannot fill) is listed on the group's journey with a **reason** and a **decision**. Listed with a decision, it is deliberate; listed without one, it is proposed and waits for the steward; not listed, it is **drift** and the check fails.
+- A difference every group turns out to need is a change to the abstract journey, not one deviation per group.
+- A slot is written up once (entry, specification, contract); each group adds only its bindings and its recorded differences.
+
+> **Reference: this repository.** The format is in [`ontologies/_schemas/README.md`](../../ontologies/_schemas/README.md) ("Abstract and concrete journeys"); the first shape is `mgmt:journey/common-member-hiring`, shown with the four teams' conformance in the Management Team's journey map. The method is a Technical Team proposal (`ontologies/technical/domain-models/reviews/abstract-and-concrete-journeys.md`), adopted here by decisions of 4 and 5 December 2026 and not yet an approved standard.
+
 ### Steps taken to build them
 
 This repository's journeys were built in these steps, after the candidate capabilities and roles existed. *(Proposed for product ontologies)*

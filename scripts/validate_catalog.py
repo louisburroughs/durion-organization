@@ -48,7 +48,7 @@ for g in sorted(glob.glob(str(ONT / "*/knowledge-graph/graph.yaml"))):
     graph_edges |= {(e["from"], e["type"], e["to"]) for e in data["edges"]}
     for n in data["nodes"]:
         graph_ids.add(n["id"])
-        caps += n["type"] == "Capability"
+        caps += n["type"] == "Capability" and not (n.get("props") or {}).get("abstract")
         if n["type"] in ("Rule", "Document", "Concept") and not n.get("sources"):
             err(g, f"node {n['id']} ({n['type']}) has no sources")
         for s in n.get("sources") or []:
