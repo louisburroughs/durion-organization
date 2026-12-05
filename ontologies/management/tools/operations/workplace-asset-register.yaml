@@ -1,0 +1,140 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/workplace-asset-register.
+# Scope: the leaver side only (journey mgmt:journey/voluntary-separation, stage 5).
+id: "mgmt:tools/operations/workplace-asset-register"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/workplace-asset-register"
+contract: "mgmt:catalog/contract/workplace-asset-register"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/workplace-asset-register/read-leaver-holdings"
+    purpose: "Tell which workplace devices and company software the register shows as held by a departing employee."
+    kind: query
+    when_to_use: >-
+      Use it once Employment & separation has asked for a departing employee's devices to be
+      recovered and accounts closed, to find out what is to be recovered and released.
+    when_not_to_use: >-
+      It changes nothing. Do not use it for a person for whom no leaver signal has been given.
+      It does not tell what access the person's accounts have: that is Identity & access management.
+    inputs:
+      - fact: "The leaver signal"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+        note: "Open: which facts about the person it carries and when it is given; no context-map row carries it."
+    outputs:
+      - fact: "What the departing employee holds"
+        to: "mgmt:role/workplace-technology-administrator"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 5]
+    errors:
+      - "mgmt.not-ready.no-leaver-signal"
+      - "mgmt.undecided.leaver-signal-not-defined"
+    permission: "mgmt:permission/workplace-asset-register/read-leaver-holdings"
+    callers:
+      roles:
+        - "mgmt:role/workplace-technology-administrator"
+        - "mgmt:role/corporate-buyer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "When the leaver signal is given and what it carries are open, and no context-map row carries it (contract open question 4)."
+
+  - id: "mgmt:operation/workplace-asset-register/record-device-recovered"
+    purpose: "Record that a workplace device has been recovered from a departing employee and the state it is now in."
+    kind: command
+    when_to_use: >-
+      Use it when the recovery of a device the register shows as held by a departing employee
+      has been reported.
+    when_not_to_use: >-
+      Do not use it before the recovery is reported, or for a device that has not come back: what
+      the register shows for a device that is not returned is not decided. It recovers and wipes
+      nothing itself, and it does not record a loss or a disposal.
+    inputs:
+      - fact: "The leaver signal"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+      - fact: "That a device is recovered"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+        required: always
+        note: "Open: who reports it in this journey, and which states exist."
+    outputs:
+      - fact: "The register brought up to date"
+        to: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [2, 4, 5]
+    errors:
+      - "mgmt.not-ready.no-leaver-signal"
+      - "mgmt.not-found.asset-not-in-register"
+      - "mgmt.not-ready.asset-change-not-reported"
+      - "mgmt.undecided.device-not-returned"
+      - "mgmt.undecided.asset-states-not-defined"
+    permission: "mgmt:permission/workplace-asset-register/record-device-recovered"
+    callers:
+      roles:
+        - "mgmt:role/workplace-technology-administrator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Which states an asset may be in, who reports a recovery in this journey, and what is recorded for a device that is not returned are open (contract open questions 1, 2 and 3)."
+
+  - id: "mgmt:operation/workplace-asset-register/record-software-released"
+    purpose: "Record that company software is no longer held by a departing employee."
+    kind: command
+    when_to_use: >-
+      Use it when the release of company software the register shows as held by a departing
+      employee has been reported.
+    when_not_to_use: >-
+      Do not use it before the release is reported. It releases no licence, closes no account and
+      removes no access: those sit in Joiner and leaver setup, Procurement and Identity & access
+      management.
+    inputs:
+      - fact: "The leaver signal"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+      - fact: "That company software is released"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+        required: always
+        note: "Open: who reports it in this journey; a licence release may come from Procurement."
+    outputs:
+      - fact: "The register brought up to date"
+        to: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [3, 4, 5]
+    errors:
+      - "mgmt.not-ready.no-leaver-signal"
+      - "mgmt.not-found.asset-not-in-register"
+      - "mgmt.not-ready.asset-change-not-reported"
+    permission: "mgmt:permission/workplace-asset-register/record-software-released"
+    callers:
+      roles:
+        - "mgmt:role/workplace-technology-administrator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Who reports a release in this journey is open (contract open question 3)."
+
+events: []
+
+open_questions:
+  - "Only the leaver side is designed. Registration on purchase, issue to a joiner, loss, disposal, planning and the books have no contract yet, so no operation is defined for them."
+  - "No event is defined: the leaver signal crosses from Human Resources to Shared Operations with no context-map row and no cross-domain contract, and who is told that the register is up to date is open (contract open questions 4 and 5)."
+  - "The leaver signal is an input fact from Employment & separation, not a command with an approval: the register never gates a departure."
+  - "No operation is defined for a device that is not returned: nothing is decided (contract open question 1)."
+  - "The capability is rule-driven, but the template can name only roles and AI agents as callers: whether the register is brought up to date on a report with nobody calling it is not expressible here."

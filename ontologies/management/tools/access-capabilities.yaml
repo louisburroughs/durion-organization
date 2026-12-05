@@ -1164,3 +1164,14 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/people-and-pay-framework-steward
+- id: mgmt:access/workplace-asset-register
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/workplace-asset-register/read-leaver-holdings
+  - mgmt:permission/workplace-asset-register/record-device-recovered
+  - mgmt:permission/workplace-asset-register/record-software-released
+  basis: owned_by
+  roles:
+  - mgmt:role/workplace-technology-administrator

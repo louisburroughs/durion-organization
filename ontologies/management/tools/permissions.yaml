@@ -1956,3 +1956,33 @@ permissions:
   ai_agent: with_person
   description: 'Lets the holder pass on what the agreed workforce plan calls for: changes to the role frameworks and hiring procedures, and the part that leads to collective measures to Employment & separation. It changes no framework itself and passes on nothing about a named person.'
   described: true
+- id: mgmt:permission/workplace-asset-register/read-leaver-holdings
+  capability: mgmt:capability/workplace-asset-register
+  kind: query
+  operations:
+  - mgmt:operation/workplace-asset-register/read-leaver-holdings
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/workplace-asset-register/record-device-recovered
+  capability: mgmt:capability/workplace-asset-register
+  kind: command
+  operations:
+  - mgmt:operation/workplace-asset-register/record-device-recovered
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/workplace-asset-register/record-software-released
+  capability: mgmt:capability/workplace-asset-register
+  kind: command
+  operations:
+  - mgmt:operation/workplace-asset-register/record-software-released
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
