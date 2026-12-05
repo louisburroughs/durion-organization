@@ -66,6 +66,7 @@ Promises the Management Team that the sale or spin-off of one product is decided
 | --- | --- | --- | --- |
 | A sale is asked about and the portfolio's record holds none for the product | `mgmt.not-found.product-sale-not-found` | Nothing is returned | Checks whether a move was raised |
 | The move concerns the company as a whole | `mgmt.not-permitted.company-level-move-in-portfolio` | Nothing is decided here (guarantee 2) | Takes it to Strategy ([Corporate restructuring and transactions](corporate-restructuring-and-transactions.md)) |
+| A case is to be made and Strategy has set no themes and goals for the move to serve | `mgmt.not-found.themes-and-goals-not-set` | No draft is used in their place | Waits, or asks that themes and goals be set |
 | The signal or the closing is asked for and no decision is recorded | `mgmt.not-ready.product-sale-not-decided` | Nothing is shown as decided (guarantee 3) | Takes the case to the decision |
 | The closing is asked for and the IP assignment is not approved | `mgmt.not-ready.ip-assignment-not-approved` | The intellectual property does not pass (guarantee 4) | Takes the prepared assignment to approval |
 | A termination is asked of the sale itself | `mgmt.not-permitted.termination-outside-termination-decision` | Nobody's employment is ended (guarantee 5) | Takes each case to the termination decision in Employment & separation |
