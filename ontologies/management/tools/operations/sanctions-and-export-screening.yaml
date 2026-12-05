@@ -1,0 +1,181 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/sanctions-and-export-screening.
+id: "mgmt:tools/operations/sanctions-and-export-screening"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/sanctions-and-export-screening"
+contract: "mgmt:catalog/contract/sanctions-and-export-screening"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/sanctions-and-export-screening/record-party-screening"
+    purpose: "Screen a referred party against the restrictions the programme covers and record the result."
+    kind: command
+    when_to_use: >-
+      Use it when a Product Team has referred a prospective customer, or a vendor has been
+      proposed for the corporation, and the party is to be screened. The referral is an input
+      fact; nothing about it is approved here.
+    when_not_to_use: >-
+      Do not use it to decide what follows a match: a match is left awaiting a decision.
+      It never classifies a product and never clears a party on an assumed list.
+    inputs:
+      - fact: "The party to be screened"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: always
+        note: "Or from mgmt:subdomain/procurement for a vendor. Open: which facts are handed over (contract Inputs)."
+      - fact: "What the programme covers"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+        note: "Open: not recorded (contract precondition 2)."
+      - fact: "The product's classification"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: open
+        note: "Open: how the classification is used in screening."
+      - fact: "Customer billing records"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+        required: open
+        note: "Open: no context-map row carries them."
+    outputs:
+      - fact: "The screening result"
+        to: "pt:role/account-executive"
+        personal_data: true
+      - fact: "The screening result"
+        to: "mgmt:role/corporate-buyer"
+        personal_data: true
+      - fact: "The screening record"
+        to: "mgmt:subdomain/compliance"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 6]
+    errors:
+      - "mgmt.not-ready.party-to-screen-not-identified"
+      - "mgmt.undecided.screening-scope-not-defined"
+      - "mgmt.undecided.screening-handover-not-agreed"
+      - "mgmt.undecided.rescreening-on-list-change"
+      - "mgmt.undecided.supplier-checks-before-choice"
+    permission: "mgmt:permission/sanctions-and-export-screening/record-party-screening"
+    callers:
+      roles:
+        - "mgmt:role/trade-compliance-officer"
+        - "pt:role/account-executive"
+        - "mgmt:role/corporate-buyer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "What the programme covers is not recorded, so no party can be cleared today (contract open question 1). The routes for vendors, billing records and self-service sign-ups have no context-map row (open question 5). Rescreening on a list change is not decided."
+
+  - id: "mgmt:operation/sanctions-and-export-screening/record-match-decision"
+    purpose: "Record what the Trade compliance officer decides follows a match: the party is cleared or blocked."
+    kind: command
+    when_to_use: >-
+      Use it when a screening has found a match and the Trade compliance officer has decided
+      what follows. An agent may prepare the facts in a session the officer is driving.
+    when_not_to_use: >-
+      Never use it for a decision made by a Product Team, a buyer or an adviser. Advice on the
+      match informs the decision and is not one. It does not say what a blocked party obliges
+      the referrer to do.
+    inputs:
+      - fact: "The decision on a match"
+        from: "mgmt:role/trade-compliance-officer"
+        personal_data: true
+        required: always
+      - fact: "Advice on a match"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+        required: conditional
+        note: "When the Trade compliance officer asks for it. Open: no context-map row carries it."
+    outputs:
+      - fact: "The decision on a match"
+        to: "pt:role/account-executive"
+        personal_data: true
+      - fact: "The decision on a match"
+        to: "mgmt:role/corporate-buyer"
+        personal_data: true
+      - fact: "The screening record"
+        to: "mgmt:subdomain/compliance"
+        personal_data: true
+    preconditions: [3]
+    guarantees: [4, 5, 6]
+    errors:
+      - "mgmt.not-permitted.screening-decided-outside-compliance"
+      - "mgmt.declined.party-blocked-on-screening"
+      - "mgmt.undecided.action-after-screening-match"
+    permission: "mgmt:permission/sanctions-and-export-screening/record-match-decision"
+    callers:
+      roles:
+        - "mgmt:role/trade-compliance-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What must follow a true match (a report, a licence application), and what happens to a live subscription, are not modelled (contract open question 3). What blocked obliges is open (open question 2)."
+
+  - id: "mgmt:operation/sanctions-and-export-screening/read-screening-result"
+    purpose: "Read the result of a screening: cleared, a match awaiting a decision, or blocked."
+    kind: query
+    when_to_use: >-
+      Use it when the one who referred a party needs the result to act on, or Compliance
+      reads its own record.
+    when_not_to_use: >-
+      Do not use it to read another team's referrals. It changes nothing, and a match that
+      awaits a decision is never returned as cleared.
+    inputs:
+      - fact: "The party to be screened"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "Named by the one who referred it."
+    outputs:
+      - fact: "The screening result"
+        to: "open"
+        personal_data: true
+      - fact: "The decision on a match"
+        to: "open"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [3, 5]
+    errors:
+      - "mgmt.not-ready.screening-match-not-decided"
+      - "mgmt.declined.party-blocked-on-screening"
+    permission: "mgmt:permission/sanctions-and-export-screening/read-screening-result"
+    callers:
+      roles:
+        - "mgmt:role/trade-compliance-officer"
+        - "pt:role/account-executive"
+        - "mgmt:role/corporate-buyer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Where the screening record is held, for how long and who else may read it are not recorded (contract open question 6)."
+
+events:
+  - id: "mgmt:event/sanctions-and-export-screening/screening-result"
+    direction: emits
+    fact: "The screening result for a prospective customer a Product Team referred"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/compliance-to-product-engineering-trade-compliance-programme-and-screening"
+    counterpart: "pt:subdomain/product-engineering"
+    operation: "mgmt:operation/sanctions-and-export-screening/record-party-screening"
+  - id: "mgmt:event/sanctions-and-export-screening/match-decision"
+    direction: emits
+    fact: "The decision on a match for a prospective customer a Product Team referred"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/compliance-to-product-engineering-trade-compliance-programme-and-screening"
+    counterpart: "pt:subdomain/product-engineering"
+    operation: "mgmt:operation/sanctions-and-export-screening/record-match-decision"
+
+open_questions:
+  - "The events name Product engineering as counterpart because the Product Team context map places the row there; both graphs place the referral and the action on the result in Sales & customer contracts (cross-domain contract open question 1)."
+  - "No event carries a result to Procurement: no context-map row or cross-domain contract carries a vendor to Compliance or a result back."
+  - "Rescreening on a list change has no operation: how it is done is not decided."
+  - "The personal-data flags need review by Data Management & Security (Business Support)."

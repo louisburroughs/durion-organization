@@ -1,0 +1,48 @@
+# id: pt:catalog/specification/production-infrastructure-operation
+# status: draft
+# steward: TBD
+# capability: pt:capability/production-infrastructure-operation
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; bss:catalog/policy/access-follows-access-policy; bss:catalog/policy/emergency-access-not-held-in-identity-access-management
+# Roles are candidates from the Product Team and Business Support graphs. No times or thresholds are stated because none is recorded.
+# The approval by the Delivery engineer rests on the graph's candidate mode (AI-led and human-approved) and its reason.
+# Not specified because undecided: when the handing-over members' access is removed in a transfer and which team's
+#          Delivery engineer approves; which changes need approval when infrastructure runs itself; whether provider
+#          accounts and arrangements pass with the product; what happens when a provider is unavailable.
+Feature: Production infrastructure operation
+  Running the product's production hosting and services, including its cloud
+  and technology providers and access to them.
+
+  # Context map: DevOps to SRE, operational signals.
+  Scenario: Running production gives SRE its operational signals
+    Given the product's production hosting and services are running
+    Then operational signals from production are available to the Site reliability engineer
+
+  Scenario: A change to production takes effect only once the Delivery engineer has approved it
+    Given a change to the product's production hosting or services has been drafted
+    And the Delivery engineer has not approved it
+    Then production runs as it did before the draft
+    When the Delivery engineer approves the change
+    Then the change takes effect in production
+
+  # Journey: pt:journey/production-access, stages 1 and 2. Rule: bss policies/access-follows-access-policy.
+  Scenario: A member's need for production access is passed on as an access request and is not granted here
+    Given a member of the Product Team needs access to the product's production systems or providers
+    When the Delivery engineer approves the request
+    Then an access request for that member is passed to Identity & access management
+    And no access is granted within Production infrastructure operation
+
+  # Journey: pt:journey/product-transfer, stage 3.
+  Scenario: Access for the receiving team is asked for when a product is transferred
+    Given the Management Team has decided to transfer the product to a receiving team
+    And a member of the receiving team needs access to the product's production systems or providers
+    When operation of the product is transferred
+    Then an access request for that member is passed to Identity & access management once the Delivery engineer has approved it
+    And the transfer decision grants nobody access by itself
+    And the product's production hosting and services keep running
+
+  # Decisions from review: "What is reserved to the Management Team in an emergency?"
+  Scenario: Break-glass access is not held in DevOps
+    Given emergency access to a critical production account is needed
+    When it is asked for from Production infrastructure operation
+    Then no break-glass access is given there
+    And the request is directed to the Management Team, which holds break-glass access

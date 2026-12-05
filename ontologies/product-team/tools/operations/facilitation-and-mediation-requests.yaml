@@ -1,0 +1,154 @@
+# Tool design for the capability "Facilitation, coaching and advice requests". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/facilitation-and-mediation-requests, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the asking settles nothing. No operation decides a matter,
+# settles a disagreement or carries anything that was said. The mode is
+# human-only: no AI agent may call any operation, and no operation has an
+# approval block.
+
+id: "pt:tools/operations/facilitation-and-mediation-requests"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/facilitation-and-mediation-requests"
+contract: "pt:catalog/contract/facilitation-and-mediation-requests"
+
+mode: "human-only"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/facilitation-and-mediation-requests/read-help-request"
+    purpose: "Read whether the team has asked Business Support for help, and for which service."
+    kind: query
+    when_to_use: >-
+      Use it to see whether a request for consensus facilitation, conflict coaching or advice is open, before asking again or before an escalation.
+    when_not_to_use: >-
+      It shows nothing that was said in a facilitation or in coaching, and nothing of the disagreement itself.
+      It does not say whether the matter is decided: that is Consensus decision-making.
+    inputs:
+      - fact: "Which service is wanted: consensus facilitation, conflict coaching or advice"
+        from: "pt:role/consensus-facilitator"
+        personal_data: false
+        required: conditional
+        note: "To narrow the reading to one service."
+    outputs:
+      - fact: "A fact about the request: which service was asked for and that it is open; never anything said"
+        to: "pt:role/consensus-facilitator"
+        personal_data: true
+    preconditions: []
+    guarantees: [7]
+    errors:
+      - "pt.not-found.help-request-not-found"
+    permission: "pt:permission/facilitation-and-mediation-requests/read-help-request"
+    callers:
+      roles:
+        - "pt:role/consensus-facilitator"
+        - "pt:role/team-governance-liaison"
+      ai_agent: none
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/facilitation-and-mediation-requests/request-help"
+    purpose: "Ask Business Support for consensus facilitation, conflict coaching or advice."
+    kind: command
+    when_to_use: >-
+      Use it when the team has not reached consensus on a matter, or members have not settled a disagreement on their own, and help is wanted.
+      For a hiring decision without consensus, use it for consensus facilitation before the matter is escalated.
+    when_not_to_use: >-
+      Never use it to have Business Support decide the matter, settle the disagreement or act as a go-between.
+      Do not use it to take an unresolved issue to the Management Team: that is Deadlock escalation.
+      Do not use it to engage an outside mediator: the team buys one itself.
+      It carries nothing that was said, and the team may decide without asking.
+    inputs:
+      - fact: "That the team has not reached consensus on a matter it must decide collectively"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: conditional
+        note: "When consensus facilitation is asked for. Personal data depends on the matter."
+      - fact: "That members have not settled a disagreement on their own; never what was said"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: conditional
+        note: "When conflict coaching or advice is asked for. Held in the team."
+      - fact: "Which service is wanted: consensus facilitation, conflict coaching or advice"
+        from: "pt:role/consensus-facilitator"
+        personal_data: false
+        required: always
+        note: "Whether the team must have agreed the request is open (contract open question 1)."
+      - fact: "That the decision is one to open a vacancy or to select a candidate"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: conditional
+        note: "When the request follows a failed hiring consensus."
+    outputs:
+      - fact: "That the team wants help reaching consensus on a decision"
+        to: "bss:subdomain/consensus-facilitation-escalation-support"
+        personal_data: true
+      - fact: "That people in a disagreement want coaching and advice"
+        to: "bss:subdomain/mediation-conflict-resolution"
+        personal_data: true
+      - fact: "A fact about the request: which service was asked for and that it is open; never anything said"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5, 6]
+    errors:
+      - "pt.not-ready.no-matter-to-ask-help-for"
+      - "pt.not-permitted.business-support-not-asked-to-settle"
+      - "pt.undecided.who-may-ask-for-help"
+      - "pt.undecided.facilitation-request-route-not-agreed"
+      - "pt.undecided.help-request-content"
+      - "pt.undecided.persistent-deadlock-criteria"
+    permission: "pt:permission/facilitation-and-mediation-requests/request-help"
+    callers:
+      roles:
+        - "pt:role/consensus-facilitator"
+        - "pt:role/team-governance-liaison"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 (who may ask), 2 (the route to Business Support) and 3 (what the request says). The outputs are marked personal data until question 3 is settled."
+
+  - id: "pt:operation/facilitation-and-mediation-requests/withdraw-help-request"
+    purpose: "Withdraw a request the team has made of Business Support."
+    kind: command
+    when_to_use: >-
+      Use it when the team no longer wants the help it asked for.
+    when_not_to_use: >-
+      It does not record that the matter is decided or the disagreement settled.
+      What follows a withdrawal is not decided, so stop and raise the open question.
+    inputs:
+      - fact: "A fact about the request: which service was asked for and that it is open; never anything said"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "A fact about the request: which service was asked for and that it is open; never anything said"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+    preconditions: []
+    guarantees: [2, 6]
+    errors:
+      - "pt.not-found.help-request-not-found"
+      - "bss.undecided.service-request-withdrawn-or-changed"
+    permission: "pt:permission/facilitation-and-mediation-requests/withdraw-help-request"
+    callers:
+      roles:
+        - "pt:role/consensus-facilitator"
+        - "pt:role/team-governance-liaison"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 6: withdrawing or changing a request is not recorded on either side."
+
+open_questions:
+  - "No event is written: no cross-domain contract carries a request from Consensus decisions & escalation to Business Support. The row 'conflict coaching' is in both context maps and its contract is the Business Support Team's to write; no row carries consensus facilitation to a Product Team."
+  - "Contract open question 2: whether a request passes through Business Support's service request intake is not recorded, so no output is addressed to Service catalog & service levels."
+  - "Contract open question 4: whether requests for individual and team coaching are made here is not recorded; no operation is designed for them."

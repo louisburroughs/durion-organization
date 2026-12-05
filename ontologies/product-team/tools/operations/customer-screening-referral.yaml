@@ -1,0 +1,126 @@
+# Tool design for the capability "Customer screening referral". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/customer-screening-referral, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the Product Team screens nobody; an adverse result is acted on
+# by a person. A prospect's details can name a person.
+
+id: "pt:tools/operations/customer-screening-referral"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/customer-screening-referral"
+contract: "pt:catalog/contract/customer-screening-referral"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/customer-screening-referral/request-screening"
+    purpose: "Refer a prospective customer to Compliance for trade screening."
+    kind: command
+    when_to_use: >-
+      Use it when a prospective customer is known and terms are not yet agreed with it.
+    when_not_to_use: >-
+      It screens nobody and gives no result.
+      Do not use it to ask for trade advice: that is Business Support's Trade compliance advice.
+    inputs:
+      - fact: "The prospective customer's details"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: always
+        note: "Open: which details are passed (contract Inputs)."
+    outputs:
+      - fact: "The referral"
+        to: "mgmt:subdomain/compliance"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-ready.no-prospect-to-refer"
+      - "pt.undecided.screening-referral-handover-not-agreed"
+      - "pt.undecided.self-service-sign-up-screening"
+      - "pt.undecided.prospect-data-safeguards"
+    permission: "pt:permission/customer-screening-referral/request-screening"
+    callers:
+      roles:
+        - "pt:role/account-executive"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries the referral from Sales & customer contracts to Compliance (contract open question 1)."
+
+  - id: "pt:operation/customer-screening-referral/record-screening-result"
+    purpose: "Record the result Compliance returned against the prospect and tell the Account executive."
+    kind: command
+    when_to_use: >-
+      Use it when Compliance has returned the result of the screening.
+    when_not_to_use: >-
+      Never use it to give or change a result: the result is Compliance's.
+      It takes no action on an adverse result; a person acts.
+    inputs:
+      - fact: "The result of the screening"
+        from: "mgmt:subdomain/compliance"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The recorded result"
+        to: "pt:role/account-executive"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [2, 3, 4]
+    errors:
+      - "pt.not-found.screening-referral-not-found"
+      - "pt.not-permitted.screening-sits-in-compliance"
+      - "pt.undecided.adverse-screening-result-action"
+      - "pt.undecided.screening-referral-handover-not-agreed"
+    permission: "pt:permission/customer-screening-referral/record-screening-result"
+    callers:
+      roles:
+        - "pt:role/account-executive"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "What the team does on an adverse result is open (contract open question 3)."
+
+  - id: "pt:operation/customer-screening-referral/check-screening-status"
+    purpose: "Tell whether a prospect has been referred and what result, if any, has come back."
+    kind: query
+    when_to_use: >-
+      Use it before terms are agreed, a contract is routed for signature or a subscription is activated.
+    when_not_to_use: >-
+      It changes nothing and does not say whether the sale may go on: no rule makes a result a condition.
+    inputs:
+      - fact: "The prospect asked about"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The recorded result"
+        to: "pt:role/account-executive"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [3]
+    errors:
+      - "pt.not-found.screening-referral-not-found"
+      - "pt.not-ready.screening-result-not-received"
+      - "pt.undecided.terms-before-screening-result"
+    permission: "pt:permission/customer-screening-referral/check-screening-status"
+    callers:
+      roles:
+        - "pt:role/account-executive"
+        - "pt:role/pricing-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether a result is a condition of terms, signature or activation is open (contract open question 2)."
+
+open_questions:
+  - "No event is defined: no cross-domain contract carries the referral or the result between Sales & customer contracts and Compliance."
+  - "No operation records the action on an adverse result: what the action is, is open."
+  - "The personal-data flags have not been reviewed by Data Management & Security."

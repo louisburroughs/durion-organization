@@ -56,6 +56,46 @@ permissions:
   ai_agent: none
   description: Decline a request outside the access policy's rules, naming the policy and offering a path within it; a person only.
   described: true
+- id: bss:permission/access-review/list-access-held
+  capability: bss:capability/access-review
+  kind: query
+  operations:
+  - bss:operation/access-review/list-access-held
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/access-review/propose-access-review-result
+  capability: bss:capability/access-review
+  kind: command
+  operations:
+  - bss:operation/access-review/propose-access-review-result
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/access-review/approve-access-review-result
+  capability: bss:capability/access-review
+  kind: command
+  operations:
+  - bss:operation/access-review/approve-access-review-result
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/access-review/read-access-review-result
+  capability: bss:capability/access-review
+  kind: query
+  operations:
+  - bss:operation/access-review/read-access-review-result
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/access-revocation/check-access-to-remove
   capability: bss:capability/access-revocation
   kind: query
@@ -436,6 +476,56 @@ permissions:
   ai_agent: with_person
   description: Read the positions given to a team in a negotiation.
   described: true
+- id: bss:permission/contract-obligation-advice/hand-over-contract-question
+  capability: bss:capability/contract-obligation-advice
+  kind: command
+  operations:
+  - bss:operation/contract-obligation-advice/hand-over-contract-question
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/contract-obligation-advice/record-service-contract-reading
+  capability: bss:capability/contract-obligation-advice
+  kind: command
+  operations:
+  - bss:operation/contract-obligation-advice/record-service-contract-reading
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/contract-obligation-advice/propose-obligation-advice
+  capability: bss:capability/contract-obligation-advice
+  kind: command
+  operations:
+  - bss:operation/contract-obligation-advice/propose-obligation-advice
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/contract-obligation-advice/approve-obligation-advice
+  capability: bss:capability/contract-obligation-advice
+  kind: command
+  operations:
+  - bss:operation/contract-obligation-advice/approve-obligation-advice
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/contract-obligation-advice/read-obligation-advice
+  capability: bss:capability/contract-obligation-advice
+  kind: query
+  operations:
+  - bss:operation/contract-obligation-advice/read-obligation-advice
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/contract-template-maintenance/read-standard-template
   capability: bss:capability/contract-template-maintenance
   kind: query
@@ -506,6 +596,36 @@ permissions:
   ai_agent: unattended
   description: Lets the holder read the costs allocated to each product, as totals, to build a product P&L or check the figures behind profit participation.
   described: true
+- id: bss:permission/data-protection-impact-checks/propose-privacy-check-result
+  capability: bss:capability/data-protection-impact-checks
+  kind: command
+  operations:
+  - bss:operation/data-protection-impact-checks/propose-privacy-check-result
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/data-protection-impact-checks/approve-privacy-check-result
+  capability: bss:capability/data-protection-impact-checks
+  kind: command
+  operations:
+  - bss:operation/data-protection-impact-checks/approve-privacy-check-result
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/data-protection-impact-checks/read-privacy-check-result
+  capability: bss:capability/data-protection-impact-checks
+  kind: query
+  operations:
+  - bss:operation/data-protection-impact-checks/read-privacy-check-result
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/delegated-limits-publication/publish-limits
   capability: bss:capability/delegated-limits-publication
   kind: command
@@ -556,6 +676,36 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read the approved view of where demand for Business Support's services needs capacity.
   described: true
+- id: bss:permission/disagreement-mediation/request-conflict-coaching
+  capability: bss:capability/disagreement-mediation
+  kind: command
+  operations:
+  - bss:operation/disagreement-mediation/request-conflict-coaching
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/disagreement-mediation/record-conflict-coaching-given
+  capability: bss:capability/disagreement-mediation
+  kind: command
+  operations:
+  - bss:operation/disagreement-mediation/record-conflict-coaching-given
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/disagreement-mediation/read-conflict-coaching-status
+  capability: bss:capability/disagreement-mediation
+  kind: query
+  operations:
+  - bss:operation/disagreement-mediation/read-conflict-coaching-status
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/escalation-readiness-guidance/issue-remaining-steps
   capability: bss:capability/escalation-readiness-guidance
   kind: command
@@ -936,6 +1086,56 @@ permissions:
   ai_agent: none
   description: Approve the lifting of a legal hold, which tells the holders that disposal is no longer suspended.
   described: true
+- id: bss:permission/legal-obligation-tracking/hand-over-obligation-change
+  capability: bss:capability/legal-obligation-tracking
+  kind: command
+  operations:
+  - bss:operation/legal-obligation-tracking/hand-over-obligation-change
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/legal-obligation-tracking/record-service-obligation-assessment
+  capability: bss:capability/legal-obligation-tracking
+  kind: command
+  operations:
+  - bss:operation/legal-obligation-tracking/record-service-obligation-assessment
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/legal-obligation-tracking/propose-obligation-view-change
+  capability: bss:capability/legal-obligation-tracking
+  kind: command
+  operations:
+  - bss:operation/legal-obligation-tracking/propose-obligation-view-change
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/legal-obligation-tracking/approve-obligation-view-change
+  capability: bss:capability/legal-obligation-tracking
+  kind: command
+  operations:
+  - bss:operation/legal-obligation-tracking/approve-obligation-view-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/legal-obligation-tracking/read-obligation-view
+  capability: bss:capability/legal-obligation-tracking
+  kind: query
+  operations:
+  - bss:operation/legal-obligation-tracking/read-obligation-view
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/member-departure-handover/list-open-responsibilities-and-work
   capability: bss:capability/member-departure-handover
   kind: query
@@ -2006,6 +2206,36 @@ permissions:
   ai_agent: with_person
   description: Read which way a contract went (within or above the limit) and, where there is one, whether it was signed or returned.
   described: true
+- id: bss:permission/sourcing-options-advice/issue-sourcing-options
+  capability: bss:capability/sourcing-options-advice
+  kind: command
+  operations:
+  - bss:operation/sourcing-options-advice/issue-sourcing-options
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/sourcing-options-advice/hand-over-vendors-under-consideration
+  capability: bss:capability/sourcing-options-advice
+  kind: command
+  operations:
+  - bss:operation/sourcing-options-advice/hand-over-vendors-under-consideration
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/sourcing-options-advice/list-sourcing-options
+  capability: bss:capability/sourcing-options-advice
+  kind: query
+  operations:
+  - bss:operation/sourcing-options-advice/list-sourcing-options
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/staffing-needs-identification/check-staffing-need-inputs
   capability: bss:capability/staffing-needs-identification
   kind: query

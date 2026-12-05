@@ -12,8 +12,8 @@ contract: "bss:catalog/contract/signature-routing"
 mode: "deterministic"
 provider: "in-house"
 
-realization: not_decided
-realization_note: "A rule check against the published limit; it cannot be built or configured until the delegated signature limit has a value and a measure."
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a corporate records and signing application."
 
 operations:
   - id: "bss:operation/signature-routing/check-contract-against-signature-limit"

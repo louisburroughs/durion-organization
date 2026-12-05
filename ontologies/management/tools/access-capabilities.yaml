@@ -116,6 +116,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/well-being-and-safety-coordinator
+- id: mgmt:access/billing-service-configuration
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/billing-service-configuration/propose-configuration-change
+  - mgmt:permission/billing-service-configuration/approve-configuration-change
+  - mgmt:permission/billing-service-configuration/decline-configuration-change
+  - mgmt:permission/billing-service-configuration/read-billing-configuration
+  basis: owned_by
+  roles:
+  - mgmt:role/billing-operations-specialist
 - id: mgmt:access/board-change-administration
   label: Board change administration
   description: 'Carries a change to the board''s membership from nomination to the register of directors: takes up nominations, has the papers prepared, and approves or declines them.'
@@ -354,6 +366,18 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/people-and-pay-framework-steward
+- id: mgmt:access/company-benchmarking
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/company-benchmarking/read-benchmark-comparison
+  - mgmt:permission/company-benchmarking/propose-benchmark-comparison
+  - mgmt:permission/company-benchmarking/approve-benchmark-comparison
+  - mgmt:permission/company-benchmarking/decline-benchmark-comparison
+  basis: owned_by
+  roles:
+  - mgmt:role/chief-executive-officer
 - id: mgmt:access/company-card-keeping
   label: Issue, withdraw and reconcile company cards
   description: Prepare, approve or decline a card issue, withdraw a card, and settle and reconcile card spend to its team.
@@ -674,6 +698,17 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/management-consensus-facilitator
+- id: mgmt:access/delegated-limit-setting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/delegated-limit-setting/propose-limits
+  - mgmt:permission/delegated-limit-setting/record-decided-limits
+  - mgmt:permission/delegated-limit-setting/read-limits
+  basis: owned_by
+  roles:
+  - mgmt:role/governance-rules-steward
 - id: mgmt:access/departure-handover-following
   label: Following a member's handover to replan work or assess a gap
   description: Help draft the inventory from the work plan and read a handover to replan the member's open commitments or to see a gap that may need a new member.
@@ -1588,6 +1623,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/governance-rules-steward
+- id: mgmt:access/organization-ontology-stewardship
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/organization-ontology-stewardship/check-ontology-consistency
+  - mgmt:permission/organization-ontology-stewardship/propose-ontology-change
+  - mgmt:permission/organization-ontology-stewardship/approve-ontology-change
+  - mgmt:permission/organization-ontology-stewardship/decline-ontology-change
+  basis: owned_by
+  roles:
+  - mgmt:role/governance-rules-steward
 - id: mgmt:access/original-tmlu-custody
   label: Holding and supplying original TMLUs for termination cases
   description: Recording that an original TMLU is held in Governance for a termination case and supplying it to Employment & separation for that case.
@@ -1931,6 +1978,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/investor-relations-officer
+- id: mgmt:access/risk-appetite-reporting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/risk-appetite-reporting/propose-risk-position-report
+  - mgmt:permission/risk-appetite-reporting/approve-risk-position-report
+  - mgmt:permission/risk-appetite-reporting/decline-risk-position-report
+  - mgmt:permission/risk-appetite-reporting/read-risk-appetite-reporting
+  basis: owned_by
+  roles:
+  - mgmt:role/enterprise-risk-officer
 - id: mgmt:access/role-competency-drafting
   label: Contribute to drafting role competencies
   description: Read the competencies of published roles and draft new or revised ones in line with reward and advancement signals; cannot approve them.
@@ -1968,6 +2027,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/people-and-pay-framework-steward
+- id: mgmt:access/sanctions-and-export-screening
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/sanctions-and-export-screening/record-party-screening
+  - mgmt:permission/sanctions-and-export-screening/record-match-decision
+  - mgmt:permission/sanctions-and-export-screening/read-screening-result
+  basis: owned_by
+  roles:
+  - mgmt:role/trade-compliance-officer
 - id: mgmt:access/selected-hire-hand-over
   label: Handing over the person a team has selected
   description: Passing the person a team has selected by consensus, and the published role, to the Management Team to be taken on as an employee.
@@ -2115,6 +2185,18 @@ access_capabilities:
   roles:
   - mgmt:role/well-being-and-safety-coordinator
   - mgmt:role/trade-compliance-officer
+- id: mgmt:access/supplier-payment
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/supplier-payment/record-payment-due
+  - mgmt:permission/supplier-payment/issue-supplier-payment
+  - mgmt:permission/supplier-payment/record-payment-made
+  - mgmt:permission/supplier-payment/check-supplier-payment
+  basis: owned_by
+  roles:
+  - mgmt:role/payables-specialist
 - id: mgmt:access/supplier-sourcing
   label: Source and choose suppliers for the corporation
   description: Ask suppliers for offers, compare them, propose a choice, approve or decline it, and see where a choice stands.

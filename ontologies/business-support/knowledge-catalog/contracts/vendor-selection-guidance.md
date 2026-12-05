@@ -111,17 +111,14 @@ In `bss:journey/recruiting-partner-engagement`:
 
 ## Open questions
 
-For the steward (the answer would change a stage or a specification outcome):
+Questions 1, 4, 5 and 6 are for the steward (the answer would change a stage or a specification outcome); the rest are parked.
 
 1. The content of the standing guidance: no criteria, steps or checklist are written (entry, open question 1). Until they are, guarantee 1 has nothing agreed to tailor from.
+2. No context-map row runs from Vendor management advice to a Product Team; the guidance travels on the row "sourcing and vendor advice", which names another subdomain, and the team's request travels against a one-way row (entry, open question 2).
+3. "Vendors chosen" (context-map row) or "vendors under consideration" (graph) (entry, open question 3).
 4. Whether a vendor security check or a privacy impact check must come before the team's choice (entry, open question 4). Would order stage 2 of `pt:journey/outside-service-contracting` and add a scenario.
 5. How a team's vendor reaches the Management Team's sanctions and export screening (entry, open question 5). Would add a stage to both journeys, or a scenario here.
 6. Which teams may ask (entry, open question 6).
-
-Parked:
-
-2. No context-map row runs from Vendor management advice to a Product Team; the guidance travels on the row "sourcing and vendor advice", which names another subdomain, and the team's request travels against a one-way row (entry, open question 2).
-3. "Vendors chosen" (context-map row) or "vendors under consideration" (graph) (entry, open question 3).
 7. The review afterwards and what follows when it finds guidance wrong (entry, open question 7).
 8. Whether a vendor under consideration can be an individual; if so, inputs and outputs are personal data (entry, open question 10).
 9. The record of the guidance, the service level and where the standing guidance is published (entry, open question 8); whether a vendor held in the Management Team's Procurement must be considered first (entry, open question 9).

@@ -1,0 +1,182 @@
+# Tool design for the capability "Approved knowledge publishing" (Product Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/approved-knowledge-publishing, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the mode is deterministic, so no command carries an approval:
+# approval of meaning happens before, in Meaning approval. No operation
+# changes, adds or corrects meaning, and none publishes anything outside the
+# team.
+
+id: "pt:tools/operations/approved-knowledge-publishing"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/approved-knowledge-publishing"
+contract: "pt:catalog/contract/approved-knowledge-publishing"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/approved-knowledge-publishing/publish-approved-catalog"
+    purpose: "Make the approved entries of the catalog available as the product's published language."
+    kind: command
+    when_to_use: >-
+      Use it when an entry has been approved and its version recorded, or when approved meaning has changed,
+      so that Customer support, Marketing and Customer onboarding & education work from the approved catalog.
+    when_not_to_use: >-
+      Never to publish evidence, a proposal or a draft, and never to add to, reword or correct an entry: a
+      change of meaning goes to Catalog change control and an error to Catalog error correction. It publishes
+      nothing outside the team, and it is not the way to pass the ontology to a receiving team: that is
+      Product handover.
+    inputs:
+      - fact: "The approved entries of the catalog"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+        note: "From Meaning approval."
+      - fact: "The recorded version of each approved entry"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+        note: "From Catalog version history. Whether it is needed in every journey is contract open question 3."
+      - fact: "That approved meaning has changed"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: conditional
+        note: "When an entry already published is changed."
+    outputs:
+      - fact: "The published language"
+        to: "pt:subdomain/customer-support"
+        personal_data: false
+      - fact: "The published language"
+        to: "pt:subdomain/marketing"
+        personal_data: false
+      - fact: "The published language"
+        to: "pt:subdomain/customer-onboarding-education"
+        personal_data: false
+      - fact: "That the published language has changed, with the catalog version it was published from"
+        to: "pt:role/catalog-steward"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "pt.not-ready.entry-not-approved-for-publishing"
+      - "pt.not-ready.catalog-version-not-recorded"
+      - "pt.not-permitted.publishing-changes-no-meaning"
+      - "pt.undecided.publication-outside-the-team"
+      - "pt.undecided.published-language-in-product-transfer"
+    permission: "pt:permission/approved-knowledge-publishing/publish-approved-catalog"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/approved-knowledge-publishing/read-published-language"
+    purpose: "Read what the published language says about a term or rule of the product."
+    kind: query
+    when_to_use: >-
+      Use it to answer a customer, describe the product or write a guide from the product's approved language.
+    when_not_to_use: >-
+      It gives no evidence, proposal or draft, and no earlier version: what was in force at an earlier time
+      is asked of Catalog version history. A term that is not found is not approved, and nothing may rest on
+      it as a rule.
+    inputs:
+      - fact: "Which term or rule of the product is asked about"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Any of the calling roles."
+    outputs:
+      - fact: "The published language"
+        to: "open"
+        personal_data: false
+    preconditions: []
+    guarantees: [2, 3]
+    errors:
+      - "pt.not-found.published-language-entry-not-found"
+    permission: "pt:permission/approved-knowledge-publishing/read-published-language"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+        - "pt:role/support-specialist"
+        - "pt:role/product-marketer"
+        - "pt:role/education-content-author"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether the product's own AI agent reads the published language unattended when it answers customers is not examined (contract open question 5)."
+
+  - id: "pt:operation/approved-knowledge-publishing/check-published-language"
+    purpose: "Tell whether the published language matches the approved catalog, and which catalog version it was published from."
+    kind: query
+    when_to_use: >-
+      Use it before relying on the published language for a body of work, or to find what has changed since
+      material was last written from it.
+    when_not_to_use: >-
+      It says nothing about whether answers, marketing material or guides are up to date: that is for the
+      subdomain that wrote them. It does not say whether a rule is right.
+    inputs:
+      - fact: "The recorded version of each approved entry"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+        note: "From Catalog version history."
+    outputs:
+      - fact: "That the published language has changed, with the catalog version it was published from"
+        to: "open"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 4]
+    errors:
+      - "pt.not-ready.catalog-version-not-recorded"
+    permission: "pt:permission/approved-knowledge-publishing/check-published-language"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+        - "pt:role/support-specialist"
+        - "pt:role/product-marketer"
+        - "pt:role/education-content-author"
+        - "pt:role/continuity-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "pt:event/approved-knowledge-publishing/published-language-for-grounded-answers"
+    direction: emits
+    fact: "The published language, and that it has changed"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/catalog-stewardship-change-control-to-customer-support-grounded-answers"
+    counterpart: "pt:subdomain/customer-support"
+    operation: "pt:operation/approved-knowledge-publishing/publish-approved-catalog"
+  - id: "pt:event/approved-knowledge-publishing/published-language-for-accurate-positioning"
+    direction: emits
+    fact: "The published language, and that it has changed"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/catalog-stewardship-change-control-to-marketing-accurate-positioning"
+    counterpart: "pt:subdomain/marketing"
+    operation: "pt:operation/approved-knowledge-publishing/publish-approved-catalog"
+  - id: "pt:event/approved-knowledge-publishing/published-language-as-approved-knowledge"
+    direction: emits
+    fact: "The published language, and that it has changed"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/catalog-stewardship-change-control-to-customer-onboarding-education-approved-knowledge"
+    counterpart: "pt:subdomain/customer-onboarding-education"
+    operation: "pt:operation/approved-knowledge-publishing/publish-approved-catalog"
+
+open_questions:
+  - "No operation makes the published language available to a receiving team or successors: what the capability does at stage 2 of pt:journey/product-transfer is not recorded (contract open question 1)."
+  - "No operation publishes catalog content outside the team: who makes an explicit publication decision is not recorded (contract open question 2)."
+  - "No operation withdraws an entry from the published language: what happens when an entry is corrected or retired is open (contract open question 4)."
+  - "The three events have no consuming side yet: the receiving capabilities have no tool design."
+  - "The published language is flagged as holding no personal data; nothing states that the catalog holds none, and the flag has not been reviewed by Data Management & Security."

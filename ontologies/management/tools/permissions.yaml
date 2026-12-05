@@ -156,6 +156,46 @@ permissions:
   ai_agent: unattended
   description: Lets the holder read which benefit plans are on offer under the approved programme; it shows nothing about any employee.
   described: true
+- id: mgmt:permission/billing-service-configuration/propose-configuration-change
+  capability: mgmt:capability/billing-service-configuration
+  kind: command
+  operations:
+  - mgmt:operation/billing-service-configuration/propose-configuration-change
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/billing-service-configuration/approve-configuration-change
+  capability: mgmt:capability/billing-service-configuration
+  kind: command
+  operations:
+  - mgmt:operation/billing-service-configuration/approve-configuration-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/billing-service-configuration/decline-configuration-change
+  capability: mgmt:capability/billing-service-configuration
+  kind: command
+  operations:
+  - mgmt:operation/billing-service-configuration/decline-configuration-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/billing-service-configuration/read-billing-configuration
+  capability: mgmt:capability/billing-service-configuration
+  kind: query
+  operations:
+  - mgmt:operation/billing-service-configuration/read-billing-configuration
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/board-membership-changes/read-board-change
   capability: mgmt:capability/board-membership-changes
   kind: query
@@ -526,6 +566,46 @@ permissions:
   ai_agent: none
   description: Lets the holder, a person and never an AI agent, pass the people affected by a collective measure on for the termination decision and for final pay and benefits; it terminates nobody. Touches personal data.
   described: true
+- id: mgmt:permission/company-benchmarking/read-benchmark-comparison
+  capability: mgmt:capability/company-benchmarking
+  kind: query
+  operations:
+  - mgmt:operation/company-benchmarking/read-benchmark-comparison
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/company-benchmarking/propose-benchmark-comparison
+  capability: mgmt:capability/company-benchmarking
+  kind: command
+  operations:
+  - mgmt:operation/company-benchmarking/propose-benchmark-comparison
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/company-benchmarking/approve-benchmark-comparison
+  capability: mgmt:capability/company-benchmarking
+  kind: command
+  operations:
+  - mgmt:operation/company-benchmarking/approve-benchmark-comparison
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/company-benchmarking/decline-benchmark-comparison
+  capability: mgmt:capability/company-benchmarking
+  kind: command
+  operations:
+  - mgmt:operation/company-benchmarking/decline-benchmark-comparison
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/company-card-administration/propose-card-issue
   capability: mgmt:capability/company-card-administration
   kind: command
@@ -1046,6 +1126,36 @@ permissions:
   ai_agent: none
   description: Lets the holder record that a member's part in a team decision was handled under Governance's conflict-of-interest rule, or that no stake was found. It never records the team's decision.
   described: true
+- id: mgmt:permission/delegated-limit-setting/propose-limits
+  capability: mgmt:capability/delegated-limit-setting
+  kind: command
+  operations:
+  - mgmt:operation/delegated-limit-setting/propose-limits
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/delegated-limit-setting/record-decided-limits
+  capability: mgmt:capability/delegated-limit-setting
+  kind: command
+  operations:
+  - mgmt:operation/delegated-limit-setting/record-decided-limits
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/delegated-limit-setting/read-limits
+  capability: mgmt:capability/delegated-limit-setting
+  kind: query
+  operations:
+  - mgmt:operation/delegated-limit-setting/read-limits
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/device-provisioning-and-lifecycle/issue-device
   capability: mgmt:capability/device-provisioning-and-lifecycle
   kind: command
@@ -2436,6 +2546,46 @@ permissions:
   ai_agent: with_person
   description: Publish an approved operating rule or procedure in the knowledge catalog with its named owner.
   described: true
+- id: mgmt:permission/organization-ontology-stewardship/check-ontology-consistency
+  capability: mgmt:capability/organization-ontology-stewardship
+  kind: query
+  operations:
+  - mgmt:operation/organization-ontology-stewardship/check-ontology-consistency
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/organization-ontology-stewardship/propose-ontology-change
+  capability: mgmt:capability/organization-ontology-stewardship
+  kind: command
+  operations:
+  - mgmt:operation/organization-ontology-stewardship/propose-ontology-change
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/organization-ontology-stewardship/approve-ontology-change
+  capability: mgmt:capability/organization-ontology-stewardship
+  kind: command
+  operations:
+  - mgmt:operation/organization-ontology-stewardship/approve-ontology-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/organization-ontology-stewardship/decline-ontology-change
+  capability: mgmt:capability/organization-ontology-stewardship
+  kind: command
+  operations:
+  - mgmt:operation/organization-ontology-stewardship/decline-ontology-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/outbound-disclosure-compliance-check/propose-check-result
   capability: mgmt:capability/outbound-disclosure-compliance-check
   kind: command
@@ -3156,6 +3306,46 @@ permissions:
   ai_agent: with_person
   description: Record that the named deputies have stepped in for a Management Team member who is suddenly unavailable.
   described: true
+- id: mgmt:permission/risk-appetite-reporting/propose-risk-position-report
+  capability: mgmt:capability/risk-appetite-reporting
+  kind: command
+  operations:
+  - mgmt:operation/risk-appetite-reporting/propose-risk-position-report
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/risk-appetite-reporting/approve-risk-position-report
+  capability: mgmt:capability/risk-appetite-reporting
+  kind: command
+  operations:
+  - mgmt:operation/risk-appetite-reporting/approve-risk-position-report
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/risk-appetite-reporting/decline-risk-position-report
+  capability: mgmt:capability/risk-appetite-reporting
+  kind: command
+  operations:
+  - mgmt:operation/risk-appetite-reporting/decline-risk-position-report
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/risk-appetite-reporting/read-risk-appetite-reporting
+  capability: mgmt:capability/risk-appetite-reporting
+  kind: query
+  operations:
+  - mgmt:operation/risk-appetite-reporting/read-risk-appetite-reporting
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/role-and-pay-frameworks/list-published-roles
   capability: mgmt:capability/role-and-pay-frameworks
   kind: query
@@ -3236,6 +3426,36 @@ permissions:
   ai_agent: none
   description: May approve or decline drafted competencies, so that they stand as what the role requires. A person only; never an AI agent.
   described: true
+- id: mgmt:permission/sanctions-and-export-screening/record-party-screening
+  capability: mgmt:capability/sanctions-and-export-screening
+  kind: command
+  operations:
+  - mgmt:operation/sanctions-and-export-screening/record-party-screening
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/sanctions-and-export-screening/record-match-decision
+  capability: mgmt:capability/sanctions-and-export-screening
+  kind: command
+  operations:
+  - mgmt:operation/sanctions-and-export-screening/record-match-decision
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/sanctions-and-export-screening/read-screening-result
+  capability: mgmt:capability/sanctions-and-export-screening
+  kind: query
+  operations:
+  - mgmt:operation/sanctions-and-export-screening/read-screening-result
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/shared-vendor-contract-ownership/record-shared-vendor-contract
   capability: mgmt:capability/shared-vendor-contract-ownership
   kind: command
@@ -3426,6 +3646,46 @@ permissions:
   ai_agent: with_person
   description: May pass the corporate themes and goals that are set to Product portfolio management, Capital planning and the Product Teams.
   described: true
+- id: mgmt:permission/supplier-payment/record-payment-due
+  capability: mgmt:capability/supplier-payment
+  kind: command
+  operations:
+  - mgmt:operation/supplier-payment/record-payment-due
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/supplier-payment/issue-supplier-payment
+  capability: mgmt:capability/supplier-payment
+  kind: command
+  operations:
+  - mgmt:operation/supplier-payment/issue-supplier-payment
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/supplier-payment/record-payment-made
+  capability: mgmt:capability/supplier-payment
+  kind: command
+  operations:
+  - mgmt:operation/supplier-payment/record-payment-made
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/supplier-payment/check-supplier-payment
+  capability: mgmt:capability/supplier-payment
+  kind: query
+  operations:
+  - mgmt:operation/supplier-payment/check-supplier-payment
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/team-and-consolidated-bookkeeping/record-book-entry
   capability: mgmt:capability/team-and-consolidated-bookkeeping
   kind: command

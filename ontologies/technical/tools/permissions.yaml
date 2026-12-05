@@ -706,6 +706,56 @@ permissions:
   ai_agent: unattended
   description: See whether the sandbox for a stated need, or the lab environment for a person being onboarded, is ready or what it is waiting for; changes nothing.
   described: true
+- id: tech:permission/shared-vendor-selection/check-vendor-candidates
+  capability: tech:capability/shared-vendor-selection
+  kind: query
+  operations:
+  - tech:operation/shared-vendor-selection/check-vendor-candidates
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/shared-vendor-selection/record-vendor-selection
+  capability: tech:capability/shared-vendor-selection
+  kind: command
+  operations:
+  - tech:operation/shared-vendor-selection/record-vendor-selection
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/shared-vendor-selection/hand-over-vendor-selection
+  capability: tech:capability/shared-vendor-selection
+  kind: command
+  operations:
+  - tech:operation/shared-vendor-selection/hand-over-vendor-selection
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/shared-vendor-selection/read-vendor-selection
+  capability: tech:capability/shared-vendor-selection
+  kind: query
+  operations:
+  - tech:operation/shared-vendor-selection/read-vendor-selection
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/shared-vendor-selection/withdraw-vendor-selection
+  capability: tech:capability/shared-vendor-selection
+  kind: command
+  operations:
+  - tech:operation/shared-vendor-selection/withdraw-vendor-selection
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: tech:permission/team-work-planning/read-work-plan
   capability: tech:capability/team-work-planning
   kind: query
@@ -746,6 +796,46 @@ permissions:
   ai_agent: with_person
   description: Record the Technical Team's work plan, or a change to it, as a person holding the Work coordinator role has taken it up.
   described: true
+- id: tech:permission/technical-risk-reporting/list-risks-found-in-decisions
+  capability: tech:capability/technical-risk-reporting
+  kind: query
+  operations:
+  - tech:operation/technical-risk-reporting/list-risks-found-in-decisions
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/technical-risk-reporting/propose-technical-risk-report
+  capability: tech:capability/technical-risk-reporting
+  kind: command
+  operations:
+  - tech:operation/technical-risk-reporting/propose-technical-risk-report
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/technical-risk-reporting/approve-technical-risk-report
+  capability: tech:capability/technical-risk-reporting
+  kind: command
+  operations:
+  - tech:operation/technical-risk-reporting/approve-technical-risk-report
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/technical-risk-reporting/read-technical-risk-report
+  capability: tech:capability/technical-risk-reporting
+  kind: query
+  operations:
+  - tech:operation/technical-risk-reporting/read-technical-risk-report
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/technical-skills-framework/read-skills-framework
   capability: tech:capability/technical-skills-framework
   kind: query

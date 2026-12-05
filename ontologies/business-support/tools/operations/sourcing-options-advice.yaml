@@ -1,0 +1,196 @@
+# Tool design for the capability "Sourcing options advice". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from bss:catalog/contract/sourcing-options-advice, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: bss:journey/recruiting-partner-engagement, stage 2, and the capability contract only.
+# Kept visible: the advice is a service to the team and never an approval gate. The team's
+# request is an input fact. The approval blocks below are the Sourcing advisor's review AFTER
+# the effect, of the advice only, never of what the team buys, how, or from whom.
+
+id: "bss:tools/operations/sourcing-options-advice"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/sourcing-options-advice"
+contract: "bss:catalog/contract/sourcing-options-advice"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/sourcing-options-advice/issue-sourcing-options"
+    purpose: "Give a team the sourcing routes open to it for its stated need, pointing to a vendor already held for every product where one serves it."
+    kind: command
+    when_to_use: >-
+      Use it when a team has asked what to buy and how it could be sourced and has stated the
+      need, or when partner requirements for a recruiting partner have arrived from Recruiting
+      partner sourcing. A recruiting partner gets the same advice as any other outside service.
+    when_not_to_use: >-
+      Do not use it when the need is not stated. It never chooses a route or a vendor, places
+      an order or pays, and never sets, changes or waives a limit. The options bind nobody:
+      the team may take another route. Where the need is a technical component, or the asker
+      is not a Product Team, stop and raise the question. It does not compare quotes, draft
+      requirements or guide the choice among vendors.
+    inputs:
+      - fact: "Request for advice: that a team asks what to buy and how it could be sourced"
+        from: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+        required: always
+        note: "Asking is the team's choice. An input fact, not a command the team must have approved."
+      - fact: "The need: what the team needs a good or an outside service for, as the team states it"
+        from: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+        required: always
+        note: "Whether a need can name an outside provider who is one person is not recorded (contract open question 8); if it can, this flag changes."
+      - fact: "Partner requirements: what the team needs from a recruiting partner"
+        from: "bss:subdomain/recruiting-partner-sourcing"
+        personal_data: false
+        required: conditional
+        note: "When the need is a recruiting partner. An input fact; no cross-domain contract for the row 'partner requirements' is written yet."
+      - fact: "The team's budget"
+        from: "bss:subdomain/pricing-budgeting-expense-advisory"
+        personal_data: false
+        required: open
+        note: "Recorded as arriving over the row 'team budgets'; meanwhile the team states it itself."
+      - fact: "Vendors held for every product"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "Held in the Management Team's Procurement; no context-map row carries them here (contract open question 2)."
+      - fact: "Vendors already in use"
+        from: "bss:subdomain/vendor-management"
+        personal_data: false
+        required: open
+        note: "The Vendor relationship advisor's contribution in the graph; what is held is not recorded."
+      - fact: "Guide to the open sourcing routes"
+        from: "bss:subdomain/sourcing-purchasing"
+        personal_data: false
+        required: open
+        note: "The Procurement guidance curator's contribution in the graph; not written (contract open question 1)."
+    outputs:
+      - fact: "Sourcing options: the sourcing routes open to the team for its need, with a pointer to a vendor held for every product where one serves the need"
+        to: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+      - fact: "Record of the advice (open: whether, where and for how long it is recorded is not decided)"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "bss.not-ready.sourcing-need-not-stated"
+      - "bss.declined.sourcing-decision-stays-with-team"
+      - "bss.undecided.shared-vendor-pointer-source"
+      - "bss.undecided.delegated-limit-values"
+      - "bss.undecided.team-budget-handover-to-sourcing"
+      - "bss.undecided.build-or-buy-routing-of-buying-request"
+      - "bss.undecided.advice-for-other-teams"
+      - "bss.undecided.person-joining-sourcing-advice"
+    permission: "bss:permission/sourcing-options-advice/issue-sourcing-options"
+    callers:
+      roles:
+        - "bss:role/sourcing-advisor"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/sourcing-advisor"
+      moment: after_effect
+      what_is_approved: "That the sourcing options handed to the team were sound; never what the team buys, by which route or from whom."
+    open: true
+    open_note: "Contract open questions 1, 2, 3, 4, 7 and 9: which routes exist, how vendors held for every product are known, a technical component, which teams may ask, who receives the advice in the recruiting-partner journey, and when a person joins."
+
+  - id: "bss:operation/sourcing-options-advice/hand-over-vendors-under-consideration"
+    purpose: "Make known to Vendor management advice the vendors the sourcing options brought into view, for guidance on the team's choice."
+    kind: command
+    when_to_use: >-
+      Use it when a team that received sourcing options goes on to choose among vendors, so
+      that vendor selection guidance can start from the vendors under consideration.
+    when_not_to_use: >-
+      Do not use it until it is decided what passes and when: until then stop and raise the
+      question, and the team states its vendors when it asks for selection guidance. It
+      chooses no vendor and is no shortlist the team must keep to.
+    inputs:
+      - fact: "Sourcing options, as handed to the team"
+        from: "bss:subdomain/sourcing-purchasing"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The vendors under consideration"
+        to: "bss:subdomain/vendor-management"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [4, 5]
+    errors:
+      - "bss.undecided.vendors-under-consideration-handover"
+      - "bss.not-found.no-sourcing-options-given"
+    permission: "bss:permission/sourcing-options-advice/hand-over-vendors-under-consideration"
+    callers:
+      roles:
+        - "bss:role/sourcing-advisor"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/sourcing-advisor"
+      moment: after_effect
+      what_is_approved: "That what was made known to Vendor management advice matched the options the team received."
+    open: true
+    open_note: "Contract open question 5: the row says 'vendors chosen' and the graph 'vendors under consideration'; what passes and when is open. Both subdomains are in one domain, so no cross-domain contract and no event applies."
+
+  - id: "bss:operation/sourcing-options-advice/list-sourcing-options"
+    purpose: "List the sourcing options handed to teams, for the review afterwards."
+    kind: query
+    when_to_use: >-
+      Use it when the Sourcing advisor reviews, after the effect, the advice that was handed
+      to teams, or when the Procurement guidance curator looks for what the guide to the open
+      sourcing routes should cover.
+    when_not_to_use: >-
+      It changes nothing and corrects nothing. It is never a record of what a team bought,
+      from whom or for how much, and never a basis for charging a team.
+    inputs:
+      - fact: "Record of the advice"
+        from: "bss:subdomain/sourcing-purchasing"
+        personal_data: false
+        required: open
+        note: "Whether and where the advice is recorded is open (contract open question 10)."
+    outputs:
+      - fact: "Sourcing options handed over, for review"
+        to: "bss:role/sourcing-advisor"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [4, 5]
+    errors:
+      - "bss.not-found.no-sourcing-options-given"
+      - "bss.undecided.sourcing-options-found-wrong-at-review"
+    permission: "bss:permission/sourcing-options-advice/list-sourcing-options"
+    callers:
+      roles:
+        - "bss:role/sourcing-advisor"
+        - "bss:role/procurement-guidance-curator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What the review afterwards covers, and what follows when it finds advice wrong, is not recorded (contract open question 9); the record it reads is open (10)."
+
+events:
+  - id: "bss:event/sourcing-options-advice/sourcing-options"
+    direction: emits
+    fact: "The sourcing routes open to the team for its need, as advice"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice"
+    counterpart: "pt:subdomain/purchasing-outside-services"
+    operation: "bss:operation/sourcing-options-advice/issue-sourcing-options"
+
+open_questions:
+  - "No operation for the team to make the request: the request and the need arrive as input facts. Both context maps show the row 'sourcing and vendor advice' as one-way, out to the team."
+  - "The partner requirements arrive as an input fact; the cross-domain contract for the row 'partner requirements' is not written (it would be owned in Recruiting partner sourcing)."
+  - "The mode's rule puts a review after the effect on each command. It must not be built as a step the team waits on. The secondary mode (a person joining for unusual or large purchases) has no operation: what makes a purchase unusual or large is not recorded."
+  - "No operation reads the vendors held in the Management Team's Procurement: no context-map row carries them."
+  - "No operation routes a technical component to the Technical Team's build-or-buy decision: no source records the route."
+  - "The cross-domain contract for 'sourcing and vendor advice' does not yet list sourcing options in its Exposed table; the event refers to it all the same."
+  - "Other journeys use this capability; those uses are outside this design."

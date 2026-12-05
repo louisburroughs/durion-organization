@@ -7,6 +7,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | Entry | Description | Status |
 | --- | --- | --- |
 | [Access provisioning](access-provisioning.feature) | 4 scenarios. | draft |
+| [Access review](access-review.feature) | 4 scenarios. | draft |
 | [Access revocation](access-revocation.feature) | 5 scenarios. | draft |
 | [Applicant record keeping](applicant-record-keeping.feature) | 5 scenarios. | draft |
 | [Application intake](application-intake.feature) | 3 scenarios. | draft |
@@ -21,8 +22,10 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Contract obligation advice](contract-obligation-advice.feature) | 4 scenarios. | draft |
 | [Contract template maintenance](contract-template-maintenance.feature) | 4 scenarios. | draft |
 | [Cost allocation](cost-allocation.feature) | 4 scenarios. | draft |
+| [Data protection impact checks](data-protection-impact-checks.feature) | 4 scenarios. | draft |
 | [Delegated limits publication](delegated-limits-publication.feature) | 4 scenarios. | draft |
 | [Demand and capacity planning](demand-and-capacity-planning.feature) | 5 scenarios. | draft |
+| [Conflict coaching](disagreement-mediation.feature) | 4 scenarios. | draft |
 | [Escalation readiness guidance](escalation-readiness-guidance.feature) | 5 scenarios. | draft |
 | [Expense advice](expense-advice.feature) | 4 scenarios. | draft |
 | [External coach engagement](external-coach-engagement.feature) | 4 scenarios. | draft |
@@ -33,6 +36,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [IP assignment preparation](ip-assignment-preparation.feature) | 5 scenarios. | draft |
 | [Legal constraint explanation](legal-constraint-explanation.feature) | 5 scenarios. | draft |
 | [Legal hold handling](legal-hold-handling.feature) | 5 scenarios. | draft |
+| [Legal obligation tracking](legal-obligation-tracking.feature) | 5 scenarios. | draft |
 | [Member departure handover](member-departure-handover.feature) | 4 scenarios. | draft |
 | [Member selection](member-selection.feature) | 6 scenarios. | draft |
 | [New member onboarding](new-member-onboarding.feature) | 3 scenarios. | draft |
@@ -65,6 +69,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Service satisfaction measurement](service-satisfaction-measurement.feature) | 5 scenarios. | draft |
 | [Service usage recording](service-usage-recording.feature) | 5 scenarios. | draft |
 | [Signature routing](signature-routing.feature) | 4 scenarios. | draft |
+| [Sourcing options advice](sourcing-options-advice.feature) | 4 scenarios. | draft |
 | [Staffing needs identification](staffing-needs-identification.feature) | 4 scenarios. | draft |
 | [Team capacity planning](team-capacity-planning.feature) | 4 scenarios. | draft |
 | [Team coaching](team-coaching.feature) | 4 scenarios. | draft |

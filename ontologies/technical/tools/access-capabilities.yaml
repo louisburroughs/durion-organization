@@ -456,6 +456,19 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/mentor
+- id: tech:access/shared-vendor-selection
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/shared-vendor-selection/check-vendor-candidates
+  - tech:permission/shared-vendor-selection/record-vendor-selection
+  - tech:permission/shared-vendor-selection/hand-over-vendor-selection
+  - tech:permission/shared-vendor-selection/read-vendor-selection
+  - tech:permission/shared-vendor-selection/withdraw-vendor-selection
+  basis: owned_by
+  roles:
+  - tech:role/sourcing-analyst
 - id: tech:access/steward-tmlu-negotiations
   label: Steward TMLU negotiations
   description: Record that a member's TMLU negotiation with the team has been opened or has concluded, and see its status. Never the content of a TMLU outside the team's own records; no AI agent.
@@ -491,6 +504,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/work-coordinator
+- id: tech:access/technical-risk-reporting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/technical-risk-reporting/list-risks-found-in-decisions
+  - tech:permission/technical-risk-reporting/propose-technical-risk-report
+  - tech:permission/technical-risk-reporting/approve-technical-risk-report
+  - tech:permission/technical-risk-reporting/read-technical-risk-report
+  basis: owned_by
+  roles:
+  - tech:role/reference-architect
 - id: tech:access/technical-skills-framework-contribution
   label: Contributing to the technical skills framework
   description: Read the framework and draft changes to its skills and levels from mentoring practice or from the advancement and transfer criteria, for the accountable role to approve.

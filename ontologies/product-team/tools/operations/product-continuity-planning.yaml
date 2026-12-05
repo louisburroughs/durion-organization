@@ -1,0 +1,208 @@
+# Tool design for the capability "Product continuity planning". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/product-continuity-planning, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no plan stands until the members have agreed it. No operation
+# here splits a team, recruits successors, transfers a product, arranges cover,
+# changes a TMLU or moves a member. What may be recorded of a member's own
+# intentions is open.
+
+id: "pt:tools/operations/product-continuity-planning"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/product-continuity-planning"
+contract: "pt:catalog/contract/product-continuity-planning"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/product-continuity-planning/propose-continuity-plan"
+    purpose: "Draft or bring up to date the product's continuity plan for the members to discuss."
+    kind: command
+    when_to_use: >-
+      Use it at a health and continuity review, after a dependency has been reduced, when a long absence is covered, or when the Management Team has decided a succession or a transfer and the plan must follow.
+      The draft is a proposal: nothing stands until the members agree it.
+    when_not_to_use: >-
+      Do not use it to plan a handover before the Management Team has decided a transfer or split.
+      It decides nothing reserved to the Management Team and chooses no receiver.
+      It records nothing of a member's intentions beyond what the member has said in the team's own discussion.
+    inputs:
+      - fact: "Product health"
+        from: "pt:subdomain/product-succession-continuity"
+        personal_data: false
+        required: open
+        note: "Which inputs must be present is open (contract open question 2)."
+      - fact: "The agreed key dependency findings"
+        from: "pt:subdomain/product-succession-continuity"
+        personal_data: true
+        required: conditional
+        note: "When findings exist."
+      - fact: "Operational continuity input"
+        from: "pt:role/site-reliability-engineer"
+        personal_data: false
+        required: open
+        note: ""
+      - fact: "The team's vendor arrangements"
+        from: "pt:role/team-purchasing-coordinator"
+        personal_data: false
+        required: open
+        note: ""
+      - fact: "Members' own intentions and circumstances"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "From the members themselves; what may be recorded is open (contract open question 3)."
+      - fact: "The Management Team's decision on a transfer, a split or a succession"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: conditional
+        note: "When a decided action or a handover is planned. The row that carries succession decisions ends in New product & ontology proposals (contract open question 5)."
+    outputs:
+      - fact: "The proposed continuity plan"
+        to: "pt:role/continuity-steward"
+        personal_data: true
+    preconditions: [2]
+    guarantees: [3, 4, 5, 6]
+    errors:
+      - "pt.not-ready.product-handover-not-decided"
+      - "pt.not-permitted.matter-reserved-outside-team"
+      - "pt.not-permitted.not-part-of-continuity-planning"
+      - "pt.undecided.continuity-plan-content"
+      - "pt.undecided.member-intentions-in-continuity-plan"
+      - "pt.undecided.team-side-without-members"
+    permission: "pt:permission/product-continuity-planning/propose-continuity-plan"
+    callers:
+      roles:
+        - "pt:role/continuity-steward"
+        - "pt:role/site-reliability-engineer"
+        - "pt:role/team-purchasing-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1, 2, 3 and 5: whether the plan of a transfer is held here; what a plan holds; what may be recorded of members' intentions; no agreed message carries most inputs."
+
+  - id: "pt:operation/product-continuity-planning/record-continuity-plan-agreed"
+    purpose: "Record that the members have agreed, or not agreed, the proposed continuity plan."
+    kind: command
+    when_to_use: >-
+      Use it when the members have discussed the proposed plan and reached their agreement, or have not accepted it.
+      On agreement the proposal becomes the team's continuity plan.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      Do not use it to record a vote or one member's view as the team's agreement.
+      It changes no TMLU and reallocates no responsibility.
+    inputs:
+      - fact: "The members' agreement"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "Whether every update needs a consensus decision is open (contract open question 4)."
+    outputs:
+      - fact: "The agreed continuity plan"
+        to: "pt:subdomain/product-succession-continuity"
+        personal_data: true
+      - fact: "A concern that the product cannot stay supported by the team's own means"
+        to: "pt:subdomain/product-succession-continuity"
+        personal_data: false
+      - fact: "The plan of a decided action"
+        to: "pt:role/work-coordinator"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "pt.declined.continuity-plan-not-accepted"
+      - "pt.not-found.continuity-plan-not-found"
+      - "pt.undecided.continuity-plan-agreement"
+      - "pt.undecided.team-side-without-members"
+    permission: "pt:permission/product-continuity-planning/record-continuity-plan-agreed"
+    callers:
+      roles:
+        - "pt:role/continuity-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 4 and 5: how the plan is agreed and what follows when the members cannot agree; no context-map row carries the plan of a decided action to Project management."
+
+  - id: "pt:operation/product-continuity-planning/check-continuity-coverage"
+    purpose: "Check a proposed or agreed plan for places where support of the product is not covered."
+    kind: query
+    when_to_use: >-
+      Use it while drafting, or after a change in the team, to see what the plan leaves uncovered against the agreed key dependency findings and the operational and vendor inputs.
+    when_not_to_use: >-
+      It changes nothing and proposes no remedy that stands.
+      It does not judge whether the product or the team is sustainable: that is Product health assessment.
+    inputs:
+      - fact: "The agreed key dependency findings"
+        from: "pt:subdomain/product-succession-continuity"
+        personal_data: true
+        required: conditional
+        note: "When findings exist."
+    outputs:
+      - fact: "The proposed continuity plan"
+        to: "pt:role/continuity-steward"
+        personal_data: true
+    preconditions: []
+    guarantees: [4]
+    errors:
+      - "pt.not-found.continuity-plan-not-found"
+      - "pt.undecided.continuity-plan-content"
+    permission: "pt:permission/product-continuity-planning/check-continuity-coverage"
+    callers:
+      roles:
+        - "pt:role/continuity-steward"
+        - "pt:role/site-reliability-engineer"
+        - "pt:role/team-purchasing-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 2: what a plan must cover is not defined, so what counts as uncovered is open."
+
+  - id: "pt:operation/product-continuity-planning/read-continuity-plan"
+    purpose: "Read the team's agreed continuity plan, and whether a proposal is waiting for the members' agreement."
+    kind: query
+    when_to_use: >-
+      Use it to rely on the plan: when a handover or a decided action is planned, a succession case prepared, or cover planned in a long absence.
+    when_not_to_use: >-
+      It changes nothing.
+      It is the team's own plan and gives no company-wide view.
+    inputs:
+      - fact: "The product asked about"
+        from: "pt:subdomain/product-succession-continuity"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The agreed continuity plan"
+        to: "pt:subdomain/product-succession-continuity"
+        personal_data: true
+    preconditions: []
+    guarantees: [2, 6]
+    errors:
+      - "pt.not-found.continuity-plan-not-found"
+      - "pt.not-ready.continuity-plan-not-agreed"
+    permission: "pt:permission/product-continuity-planning/read-continuity-plan"
+    callers:
+      roles:
+        - "pt:role/continuity-steward"
+        - "pt:role/site-reliability-engineer"
+        - "pt:role/team-purchasing-coordinator"
+        - "pt:role/work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 3: who in the team may see what the plan holds about members' intentions is not recorded."
+
+events: []
+
+open_questions:
+  - "No event is written: the only rows that touch the subdomain are 'product health' (inside the domain) and the Management Team's cover; no cross-domain contract carries the plan out or its inputs in (contract open question 5)."
+  - "No command carries an approval block: the mode is AI-assisted. The members' agreement is its own operation (record-continuity-plan-agreed), which no AI agent may call."
+  - "Personal-data flags on the plan are set to true as a precaution: it may hold what members have said of their own intentions and the key dependency findings. What may be recorded is open (contract open question 3); the flags have not been reviewed by Data Management & Security."
+  - "No operation reports to the Management Team that the team cannot run its product: no context-map row carries it and the journey stage has a gap (contract open questions 5 and 6)."

@@ -17,8 +17,8 @@ contract: "pt:catalog/contract/profit-share-allocation"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
 
 operations:
   - id: "pt:operation/profit-share-allocation/propose-split"

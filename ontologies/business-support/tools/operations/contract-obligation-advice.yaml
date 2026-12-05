@@ -1,0 +1,247 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/contract-obligation-advice.
+
+id: "bss:tools/operations/contract-obligation-advice"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/contract-obligation-advice"
+contract: "bss:catalog/contract/contract-obligation-advice"
+
+mode: "ai-led-human-approved"
+provider: "third-party"
+
+realization: provider_handover
+realization_note: "The reading of the contract is handed to the third-party expert service; the operations describe the hand-over, the hand-back and the approval."
+
+operations:
+  - id: "bss:operation/contract-obligation-advice/hand-over-contract-question"
+    purpose: "Put a team's question about a signed contract, with the contract, to the third-party expert service."
+    kind: command
+    when_to_use: >-
+      Use it when a team has asked what a signed customer or vendor contract requires and
+      the signed contract has been provided. The team's question is an input fact, not
+      something this operation approves.
+    when_not_to_use: >-
+      Do not use it to have a notice, termination or assignment prepared: that is contract
+      ending and transfer support. Do not use it for a question about the financial effect
+      of a credit or refund, which is advised in Pricing, budgeting & expense advisory.
+    inputs:
+      - fact: "The team's question"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: always
+        note: "From Customer success & accounts for a service credit or refund; from any other subdomain, open (no context-map row)."
+      - fact: "The signed contract and its history"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: always
+        note: "Or from Purchasing & outside services for a vendor contract. Open: no context-map row carries it."
+      - fact: "The affected contracts"
+        from: "open"
+        personal_data: true
+        required: conditional
+        note: "When the question arises from a product's retirement, sale or spin-off. Open: no context-map row."
+    outputs:
+      - fact: "The question as put to the outside service"
+        to: "external party: third-party legal expert service"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [2, 5]
+    errors:
+      - "bss.not-ready.contract-question-not-stated"
+      - "bss.not-ready.signed-contract-not-provided"
+      - "bss.not-ready.affected-contracts-not-listed"
+      - "bss.undecided.contract-support-handover-message"
+      - "bss.undecided.personal-data-to-legal-expert-service"
+      - "bss.undecided.obligation-question-turned-dispute"
+      - "bss.provider-unavailable.legal-expert-service-not-delivered"
+    permission: "bss:permission/contract-obligation-advice/hand-over-contract-question"
+    callers:
+      roles:
+        - "bss:role/contract-counsel"
+        - "bss:role/vendor-relationship-advisor"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/contract-counsel"
+      moment: before_effect
+      what_is_approved: "That the question, with the signed contract, goes to the third-party expert service."
+    open: true
+    open_note: "No context-map row carries the contract in, or the question in from any subdomain but Customer success & accounts; what may go to the service when a contract names a person is open (contract open questions 1 and 3)."
+
+  - id: "bss:operation/contract-obligation-advice/record-service-contract-reading"
+    purpose: "Record the reading of the contract's obligations that the third-party expert service returns."
+    kind: command
+    when_to_use: >-
+      Use it when the service returns what the contract obliges Durion and the other party
+      to do on the point asked.
+    when_not_to_use: >-
+      Do not use it to give anything to the team: a recorded reading is not advice to the
+      team until the Contract counsel has approved it.
+    inputs:
+      - fact: "The outside service's reading"
+        from: "external party: third-party legal expert service"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The outside service's reading, held where the capability sits"
+        to: "bss:subdomain/contract-support"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [2]
+    errors:
+      - "bss.provider-unavailable.legal-expert-service-not-delivered"
+    permission: "bss:permission/contract-obligation-advice/record-service-contract-reading"
+    callers:
+      roles:
+        - "bss:role/contract-counsel"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/contract-counsel"
+      moment: before_effect
+      what_is_approved: "That what is recorded is what the service returned for this question."
+    open: true
+    open_note: "Whether the reading and the advice are kept, where and for how long is open (contract open question 7)."
+
+  - id: "bss:operation/contract-obligation-advice/propose-obligation-advice"
+    purpose: "Put written advice, drawn from the service's reading, before the Contract counsel."
+    kind: command
+    when_to_use: >-
+      Use it when the service's reading is recorded and written advice for the team is to
+      be prepared from it. Nothing reaches the team until a person approves it.
+    when_not_to_use: >-
+      Do not use it to add a reading the service did not give, or to say whether a credit
+      or refund should be given.
+    inputs:
+      - fact: "The outside service's reading"
+        from: "bss:subdomain/contract-support"
+        personal_data: true
+        required: always
+      - fact: "The team's question"
+        from: "bss:subdomain/contract-support"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The proposed written advice, awaiting the Contract counsel's approval"
+        to: "bss:role/contract-counsel"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [2, 3, 4]
+    errors:
+      - "bss.provider-unavailable.legal-expert-service-not-delivered"
+      - "bss.declined.obligation-advice-decides-nothing"
+    permission: "bss:permission/contract-obligation-advice/propose-obligation-advice"
+    callers:
+      roles:
+        - "bss:role/contract-counsel"
+        - "bss:role/vendor-relationship-advisor"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/contract-counsel"
+      moment: before_effect
+      what_is_approved: "The written advice, before it is given to the team."
+    open: false
+    open_note: ""
+
+  - id: "bss:operation/contract-obligation-advice/approve-obligation-advice"
+    purpose: "Approve the written advice so that it is given to the team that asked."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Contract counsel role has reviewed the written
+      advice against the service's reading and the team's question.
+    when_not_to_use: >-
+      An AI agent never calls it. It decides no credit or refund, prepares no notice, ends
+      no contract and signs nothing.
+    inputs:
+      - fact: "The proposed written advice, awaiting the Contract counsel's approval"
+        from: "bss:subdomain/contract-support"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The approved written advice"
+        to: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+      - fact: "The record of the Contract counsel's approval"
+        to: "bss:subdomain/contract-support"
+        personal_data: false
+    preconditions: [1, 2, 4]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "bss.declined.obligation-advice-not-accepted"
+      - "bss.declined.obligation-advice-decides-nothing"
+      - "bss.not-permitted.contract-ending-carried-out-elsewhere"
+      - "bss.not-permitted.signing-outside-signature-authority"
+      - "bss.undecided.contract-support-handover-message"
+    permission: "bss:permission/contract-obligation-advice/approve-obligation-advice"
+    callers:
+      roles:
+        - "bss:role/contract-counsel"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/contract-counsel"
+      moment: before_effect
+      what_is_approved: "The written advice, before it is given to the team."
+    open: true
+    open_note: "The receiving subdomain is the one the only context-map row names (a service credit or refund); advice to any other subdomain has no row (contract open question 1)."
+
+  - id: "bss:operation/contract-obligation-advice/read-obligation-advice"
+    purpose: "Read the approved written advice on what a signed contract obliges."
+    kind: query
+    when_to_use: >-
+      Use it when the team that asked, or a role the journeys name beside it, needs the
+      approved advice.
+    when_not_to_use: >-
+      It never returns advice the Contract counsel has not approved, and it does not say
+      what the team decided.
+    inputs:
+      - fact: "The team's question"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The approved written advice"
+        to: "pt:role/customer-success-partner"
+        personal_data: true
+    preconditions: [4]
+    guarantees: [1, 2, 3]
+    errors:
+      - "bss.not-ready.obligation-advice-not-approved"
+    permission: "bss:permission/contract-obligation-advice/read-obligation-advice"
+    callers:
+      roles:
+        - "bss:role/contract-counsel"
+        - "bss:role/vendor-relationship-advisor"
+        - "bss:role/service-credit-financial-advisor"
+        - "pt:role/customer-success-partner"
+        - "pt:role/account-executive"
+        - "pt:role/team-purchasing-coordinator"
+        - "pt:role/retirement-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Which roles may read advice on a contract that is not their team's is open; the roles listed are those the journeys name."
+
+events:
+  - id: "bss:event/contract-obligation-advice/approved-obligation-advice"
+    direction: emits
+    fact: "The approved written advice on what the customer contract obliges, when a service credit or refund is considered"
+    personal_data: true
+    cross_domain_contract: "bss:catalog/contract/contract-support-to-customer-success-accounts-advice-on-what-a-contract-obliges"
+    counterpart: "pt:subdomain/customer-success-accounts"
+    operation: "bss:operation/contract-obligation-advice/approve-obligation-advice"
+
+open_questions:
+  - "No context-map row carries the signed contract or the list of affected contracts in, or the advice out to any subdomain but Customer success & accounts (contract open question 1); the one event is for that row only."
+  - "The third-party expert service is not named on the context map and no contract covers the link, so no event is defined for the hand-over or the hand-back."
+  - "Which of this capability and contract ending and transfer support analyses the terms when a product ends is open (contract open question 2)."
+  - "What follows when a question turns into a dispute is open; no hand-over to Disputes & claims is designed."
+  - "Facts are marked personal data because a signed contract may name a person; to be reviewed by Data Management & Security."

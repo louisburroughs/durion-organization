@@ -1,0 +1,169 @@
+# Tool design for the capability "Supplier payment" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/supplier-payment, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no supplier is paid outside an approved payment run, and no cash is
+# released on an assumed authority.
+
+id: "mgmt:tools/operations/supplier-payment"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/supplier-payment"
+contract: "mgmt:catalog/contract/supplier-payment"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/supplier-payment/record-payment-due"
+    purpose: "Record a matched invoice for a purchase of the corporation as a payment due for a payment run."
+    kind: command
+    when_to_use: >-
+      Use it when a supplier's invoice for a purchase Procurement has passed on has been
+      matched, so that it can be scheduled in a payment run.
+    when_not_to_use: >-
+      It pays nobody and schedules no run. Do not use it for a team's own purchase (team
+      purchase payment) or an employee's expense claim. It never places or changes an order.
+    inputs:
+      - fact: "The purchase for payment"
+        from: "mgmt:subdomain/procurement"
+        personal_data: true
+        required: always
+        note: "Flagged because a supplier may be an individual."
+      - fact: "The matched invoice"
+        from: "mgmt:subdomain/payables"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The payment due"
+        to: "mgmt:subdomain/capital-planning"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 5]
+    errors:
+      - "mgmt.not-found.purchase-not-passed-for-payment"
+      - "mgmt.not-ready.supplier-invoice-not-matched"
+      - "mgmt.declined.purchase-not-the-corporations"
+      - "mgmt.undecided.receipt-confirmation-before-payment"
+    permission: "mgmt:permission/supplier-payment/record-payment-due"
+    callers:
+      roles:
+        - "mgmt:role/payables-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether this capability or supplier invoice processing supplies the payments due, and whether receipt is confirmed first, are open (contract open questions 2 and 3)."
+
+  - id: "mgmt:operation/supplier-payment/issue-supplier-payment"
+    purpose: "Pay the supplier for a purchase of the corporation in an approved payment run."
+    kind: command
+    when_to_use: >-
+      Use it when an approved payment run includes the matched invoice.
+    when_not_to_use: >-
+      Do not use it outside an approved payment run, or to pay more or other than the matched
+      invoice. It does not release cash on an assumed authority: who releases a run under the
+      bank mandate is not recorded.
+    inputs:
+      - fact: "The approved payment run"
+        from: "mgmt:subdomain/capital-planning"
+        personal_data: true
+        required: always
+      - fact: "The matched invoice"
+        from: "mgmt:subdomain/payables"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The payment"
+        to: "external party: suppliers"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [2, 3, 6]
+    errors:
+      - "mgmt.not-ready.payment-run-not-approved"
+      - "mgmt.not-ready.supplier-invoice-not-matched"
+      - "mgmt.undecided.cash-movement-authority-not-defined"
+      - "mgmt.provider-unavailable.bank-payment-not-confirmed"
+    permission: "mgmt:permission/supplier-payment/issue-supplier-payment"
+    callers:
+      roles:
+        - "mgmt:role/payables-specialist"
+        - "mgmt:role/treasurer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who may release the payment under the bank mandate is open (contract open question 1). The design keeps a person in the session although the mode is deterministic."
+
+  - id: "mgmt:operation/supplier-payment/record-payment-made"
+    purpose: "Record that the bank has carried out a payment to a supplier, and pass the payment on for recording in the books."
+    kind: command
+    when_to_use: >-
+      Use it when the bank confirms a payment made in an approved payment run.
+    when_not_to_use: >-
+      It posts nothing to the books itself: recording is bookkeeping's. Do not use it for a
+      payment the bank has not confirmed, or to correct a payment returned or made in error.
+    inputs:
+      - fact: "The bank's confirmation"
+        from: "external party: banks and lenders"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The payment, for recording"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: true
+    preconditions: [3]
+    guarantees: [4]
+    errors:
+      - "mgmt.provider-unavailable.bank-payment-not-confirmed"
+      - "mgmt.undecided.supplier-payment-returned-or-in-error"
+      - "mgmt.undecided.corporate-purchase-accounts-not-defined"
+    permission: "mgmt:permission/supplier-payment/record-payment-made"
+    callers:
+      roles:
+        - "mgmt:role/payables-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Which accounts a corporate purchase is charged to, and what follows a returned or mistaken payment, are open (contract open question 4; entry open question 6)."
+
+  - id: "mgmt:operation/supplier-payment/check-supplier-payment"
+    purpose: "Check what has become of a supplier's invoice for a purchase of the corporation: waiting for a run, paid, or stopped on an open question."
+    kind: query
+    when_to_use: >-
+      Use it when Payables, the Treasurer or the Corporate buyer wants to know whether a
+      supplier has been paid.
+    when_not_to_use: >-
+      It changes nothing. It is not a spend report and shows no team's own purchases.
+    inputs:
+      - fact: "The purchase for payment"
+        from: "mgmt:subdomain/procurement"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "What became of the invoice"
+        to: "mgmt:subdomain/payables"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3]
+    errors:
+      - "mgmt.not-found.supplier-payment-not-found"
+    permission: "mgmt:permission/supplier-payment/check-supplier-payment"
+    callers:
+      roles:
+        - "mgmt:role/payables-specialist"
+        - "mgmt:role/treasurer"
+        - "mgmt:role/corporate-buyer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Nothing carries the outcome back to Procurement; the output is Proposed shape (contract open question 6)."
+
+open_questions:
+  - "No event is defined: on the row Procurement to Payables, Procurement is the emitting side; the payment due and the payment for recording stay inside Finance & Investor Relations."
+  - "No operation releases a payment at the bank: the bank controls are operated in Capital planning (treasury controls administration), and who may release is not recorded."
+  - "The personal-data flags are set where a supplier may be an individual; Data Management & Security has not reviewed them."

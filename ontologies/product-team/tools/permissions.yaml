@@ -6,6 +6,36 @@ status: draft
 generated_from:
 - operations/*.yaml
 permissions:
+- id: pt:permission/approved-knowledge-publishing/publish-approved-catalog
+  capability: pt:capability/approved-knowledge-publishing
+  kind: command
+  operations:
+  - pt:operation/approved-knowledge-publishing/publish-approved-catalog
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/approved-knowledge-publishing/read-published-language
+  capability: pt:capability/approved-knowledge-publishing
+  kind: query
+  operations:
+  - pt:operation/approved-knowledge-publishing/read-published-language
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/approved-knowledge-publishing/check-published-language
+  capability: pt:capability/approved-knowledge-publishing
+  kind: query
+  operations:
+  - pt:operation/approved-knowledge-publishing/check-published-language
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/authorized-venture-handover/propose-venture-handover-material
   capability: pt:capability/authorized-venture-handover
   kind: command
@@ -36,6 +66,56 @@ permissions:
   ai_agent: unattended
   description: See whether an authorized venture has been handed over and what kinds of material passed, without seeing who the first members are.
   described: true
+- id: pt:permission/billing-integration-operation/record-subscription-in-billing-service
+  capability: pt:capability/billing-integration-operation
+  kind: command
+  operations:
+  - pt:operation/billing-integration-operation/record-subscription-in-billing-service
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/billing-integration-operation/check-integration-status
+  capability: pt:capability/billing-integration-operation
+  kind: query
+  operations:
+  - pt:operation/billing-integration-operation/check-integration-status
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/billing-integration-operation/propose-integration-change
+  capability: pt:capability/billing-integration-operation
+  kind: command
+  operations:
+  - pt:operation/billing-integration-operation/propose-integration-change
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/billing-integration-operation/approve-integration-change
+  capability: pt:capability/billing-integration-operation
+  kind: command
+  operations:
+  - pt:operation/billing-integration-operation/approve-integration-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/billing-integration-operation/decline-integration-change
+  capability: pt:capability/billing-integration-operation
+  kind: command
+  operations:
+  - pt:operation/billing-integration-operation/decline-integration-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: pt:permission/bonus-structure-design/check-corporate-rule-fit
   capability: pt:capability/bonus-structure-design
   kind: query
@@ -166,6 +246,66 @@ permissions:
   ai_agent: unattended
   description: Lets the holder read the product's capacity plan, load forecast and production cost forecast and whether they are approved; no personal data.
   described: true
+- id: pt:permission/catalog-version-history/record-approved-version
+  capability: pt:capability/catalog-version-history
+  kind: command
+  operations:
+  - pt:operation/catalog-version-history/record-approved-version
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/catalog-version-history/read-version-in-force
+  capability: pt:capability/catalog-version-history
+  kind: query
+  operations:
+  - pt:operation/catalog-version-history/read-version-in-force
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/catalog-version-history/record-generated-version-tie
+  capability: pt:capability/catalog-version-history
+  kind: command
+  operations:
+  - pt:operation/catalog-version-history/record-generated-version-tie
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/catalog-version-history/check-history-completeness
+  capability: pt:capability/catalog-version-history
+  kind: query
+  operations:
+  - pt:operation/catalog-version-history/check-history-completeness
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/catalog-version-history/record-legal-hold
+  capability: pt:capability/catalog-version-history
+  kind: command
+  operations:
+  - pt:operation/catalog-version-history/record-legal-hold
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/catalog-version-history/dispose-catalog-history
+  capability: pt:capability/catalog-version-history
+  kind: command
+  operations:
+  - pt:operation/catalog-version-history/dispose-catalog-history
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: pt:permission/commitment-and-capacity-matching/read-commitment-matches
   capability: pt:capability/commitment-and-capacity-matching
   kind: query
@@ -396,6 +536,36 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read what customer research found about a problem, without the research material or who took part.
   described: true
+- id: pt:permission/customer-screening-referral/request-screening
+  capability: pt:capability/customer-screening-referral
+  kind: command
+  operations:
+  - pt:operation/customer-screening-referral/request-screening
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/customer-screening-referral/record-screening-result
+  capability: pt:capability/customer-screening-referral
+  kind: command
+  operations:
+  - pt:operation/customer-screening-referral/record-screening-result
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/customer-screening-referral/check-screening-status
+  capability: pt:capability/customer-screening-referral
+  kind: query
+  operations:
+  - pt:operation/customer-screening-referral/check-screening-status
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/customer-terms-negotiation/check-terms-against-plans-and-prices
   capability: pt:capability/customer-terms-negotiation
   kind: query
@@ -436,6 +606,36 @@ permissions:
   ai_agent: with_person
   description: See the commercial terms agreed with a customer, before or after signature.
   described: true
+- id: pt:permission/facilitation-and-mediation-requests/read-help-request
+  capability: pt:capability/facilitation-and-mediation-requests
+  kind: query
+  operations:
+  - pt:operation/facilitation-and-mediation-requests/read-help-request
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/facilitation-and-mediation-requests/request-help
+  capability: pt:capability/facilitation-and-mediation-requests
+  kind: command
+  operations:
+  - pt:operation/facilitation-and-mediation-requests/request-help
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/facilitation-and-mediation-requests/withdraw-help-request
+  capability: pt:capability/facilitation-and-mediation-requests
+  kind: command
+  operations:
+  - pt:operation/facilitation-and-mediation-requests/withdraw-help-request
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: pt:permission/key-dependency-tracking/propose-key-dependency-findings
   capability: pt:capability/key-dependency-tracking
   kind: command
@@ -476,6 +676,36 @@ permissions:
   ai_agent: with_person
   description: Lets the holder see the team's agreed key dependencies, including which member is the single holder of a responsibility, knowledge or access. The team's own view only.
   described: true
+- id: pt:permission/lead-generation/record-lead
+  capability: pt:capability/lead-generation
+  kind: command
+  operations:
+  - pt:operation/lead-generation/record-lead
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/lead-generation/hand-over-lead
+  capability: pt:capability/lead-generation
+  kind: command
+  operations:
+  - pt:operation/lead-generation/hand-over-lead
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/lead-generation/list-leads
+  capability: pt:capability/lead-generation
+  kind: query
+  operations:
+  - pt:operation/lead-generation/list-leads
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/long-absence-cover/read-cover-plan
   capability: pt:capability/long-absence-cover
   kind: query
@@ -686,6 +916,26 @@ permissions:
   ai_agent: with_person
   description: Pass the team's selected person and the vacancy to the Management Team for employment; personal data leaves the team's records.
   described: true
+- id: pt:permission/new-account-handover/hand-over-new-account
+  capability: pt:capability/new-account-handover
+  kind: command
+  operations:
+  - pt:operation/new-account-handover/hand-over-new-account
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/new-account-handover/read-new-account-handover
+  capability: pt:capability/new-account-handover
+  kind: query
+  operations:
+  - pt:operation/new-account-handover/read-new-account-handover
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/new-member-onboarding/record-member-arrival
   capability: pt:capability/new-member-onboarding
   kind: command
@@ -796,6 +1046,56 @@ permissions:
   ai_agent: unattended
   description: Read a venture proposal, whether it has been submitted and the decision on it.
   described: true
+- id: pt:permission/on-call-and-operating-procedures/record-on-call-duty
+  capability: pt:capability/on-call-and-operating-procedures
+  kind: command
+  operations:
+  - pt:operation/on-call-and-operating-procedures/record-on-call-duty
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/on-call-and-operating-procedures/propose-runbook
+  capability: pt:capability/on-call-and-operating-procedures
+  kind: command
+  operations:
+  - pt:operation/on-call-and-operating-procedures/propose-runbook
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/on-call-and-operating-procedures/approve-runbook
+  capability: pt:capability/on-call-and-operating-procedures
+  kind: command
+  operations:
+  - pt:operation/on-call-and-operating-procedures/approve-runbook
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/on-call-and-operating-procedures/decline-runbook
+  capability: pt:capability/on-call-and-operating-procedures
+  kind: command
+  operations:
+  - pt:operation/on-call-and-operating-procedures/decline-runbook
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/on-call-and-operating-procedures/read-on-call-and-runbooks
+  capability: pt:capability/on-call-and-operating-procedures
+  kind: query
+  operations:
+  - pt:operation/on-call-and-operating-procedures/read-on-call-and-runbooks
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/operating-budget-planning/check-hire-budget-fit
   capability: pt:capability/operating-budget-planning
   kind: query
@@ -986,6 +1286,46 @@ permissions:
   ai_agent: unattended
   description: Read the business model outline of a proposed product, its assumptions and whether it is approved.
   described: true
+- id: pt:permission/product-continuity-planning/propose-continuity-plan
+  capability: pt:capability/product-continuity-planning
+  kind: command
+  operations:
+  - pt:operation/product-continuity-planning/propose-continuity-plan
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/product-continuity-planning/record-continuity-plan-agreed
+  capability: pt:capability/product-continuity-planning
+  kind: command
+  operations:
+  - pt:operation/product-continuity-planning/record-continuity-plan-agreed
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/product-continuity-planning/check-continuity-coverage
+  capability: pt:capability/product-continuity-planning
+  kind: query
+  operations:
+  - pt:operation/product-continuity-planning/check-continuity-coverage
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/product-continuity-planning/read-continuity-plan
+  capability: pt:capability/product-continuity-planning
+  kind: query
+  operations:
+  - pt:operation/product-continuity-planning/read-continuity-plan
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/product-handover/propose-product-handover-material
   capability: pt:capability/product-handover
   kind: command
@@ -1026,6 +1366,56 @@ permissions:
   ai_agent: unattended
   description: Lets the holder see whether a product has been handed over and whether the handover is confirmed. It does not show who the receivers are.
   described: true
+- id: pt:permission/product-purchasing/check-purchase-fit
+  capability: pt:capability/product-purchasing
+  kind: query
+  operations:
+  - pt:operation/product-purchasing/check-purchase-fit
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/product-purchasing/propose-order
+  capability: pt:capability/product-purchasing
+  kind: command
+  operations:
+  - pt:operation/product-purchasing/propose-order
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/product-purchasing/approve-order
+  capability: pt:capability/product-purchasing
+  kind: command
+  operations:
+  - pt:operation/product-purchasing/approve-order
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/product-purchasing/decline-order
+  capability: pt:capability/product-purchasing
+  kind: command
+  operations:
+  - pt:operation/product-purchasing/decline-order
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/product-purchasing/read-order
+  capability: pt:capability/product-purchasing
+  kind: query
+  operations:
+  - pt:operation/product-purchasing/read-order
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/product-results-reporting/propose-product-results-report
   capability: pt:capability/product-results-reporting
   kind: command
@@ -1086,6 +1476,56 @@ permissions:
   ai_agent: with_person
   description: See the product results report and its status, and the portfolio decisions, funding and capacity the team has received.
   described: true
+- id: pt:permission/product-retirement-execution/propose-retirement-plan
+  capability: pt:capability/product-retirement-execution
+  kind: command
+  operations:
+  - pt:operation/product-retirement-execution/propose-retirement-plan
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/product-retirement-execution/issue-customer-retirement-notice
+  capability: pt:capability/product-retirement-execution
+  kind: command
+  operations:
+  - pt:operation/product-retirement-execution/issue-customer-retirement-notice
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/product-retirement-execution/record-retirement-step
+  capability: pt:capability/product-retirement-execution
+  kind: command
+  operations:
+  - pt:operation/product-retirement-execution/record-retirement-step
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/product-retirement-execution/record-retirement-complete
+  capability: pt:capability/product-retirement-execution
+  kind: command
+  operations:
+  - pt:operation/product-retirement-execution/record-retirement-complete
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/product-retirement-execution/read-product-retirement
+  capability: pt:capability/product-retirement-execution
+  kind: query
+  operations:
+  - pt:operation/product-retirement-execution/read-product-retirement
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/profit-share-allocation/propose-split
   capability: pt:capability/profit-share-allocation
   kind: command
@@ -1156,6 +1596,36 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read the proposed ontology the Venture proposer has approved, to model the new product from it or to attach it to a proposal; no personal data.
   described: true
+- id: pt:permission/purchase-submission-for-payment/record-receipt-confirmation
+  capability: pt:capability/purchase-submission-for-payment
+  kind: command
+  operations:
+  - pt:operation/purchase-submission-for-payment/record-receipt-confirmation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/purchase-submission-for-payment/hand-over-purchase-for-payment
+  capability: pt:capability/purchase-submission-for-payment
+  kind: command
+  operations:
+  - pt:operation/purchase-submission-for-payment/hand-over-purchase-for-payment
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/purchase-submission-for-payment/read-purchase-submission
+  capability: pt:capability/purchase-submission-for-payment
+  kind: query
+  operations:
+  - pt:operation/purchase-submission-for-payment/read-purchase-submission
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/responsibility-allocation/read-allocation
   capability: pt:capability/responsibility-allocation
   kind: query
@@ -1586,6 +2056,56 @@ permissions:
   ai_agent: none
   description: Lets the holder dispose of a TMLU record once the retention schedule allows it and no legal hold covers it.
   described: true
+- id: pt:permission/tmlu-review/read-review-status
+  capability: pt:capability/tmlu-review
+  kind: query
+  operations:
+  - pt:operation/tmlu-review/read-review-status
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/tmlu-review/record-review-opened
+  capability: pt:capability/tmlu-review
+  kind: command
+  operations:
+  - pt:operation/tmlu-review/record-review-opened
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/tmlu-review/propose-commitment-comparison
+  capability: pt:capability/tmlu-review
+  kind: command
+  operations:
+  - pt:operation/tmlu-review/propose-commitment-comparison
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/tmlu-review/request-review-facilitation
+  capability: pt:capability/tmlu-review
+  kind: command
+  operations:
+  - pt:operation/tmlu-review/request-review-facilitation
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/tmlu-review/record-review-result
+  capability: pt:capability/tmlu-review
+  kind: command
+  operations:
+  - pt:operation/tmlu-review/record-review-result
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: pt:permission/trade-off-reporting/propose-trade-off-report
   capability: pt:capability/trade-off-reporting
   kind: command

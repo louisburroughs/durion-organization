@@ -10,6 +10,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Advancement outcome intake](advancement-outcome-intake.md) | Takes the Technical Team's advancement and transfer outcomes into pay and reward decisions. | draft |
 | [Benefits administration](benefits-administration.md) | Administers the benefit plans on offer, including enrolment and employees' claims, with the benefits providers. | draft |
 | [Benefits programme design](benefits-programme-design.md) | Chooses and shapes the benefits programmes offered to employees, with benefits providers. | draft |
+| [Billing service configuration](billing-service-configuration.md) | Configures the standard billing service and looks after the data in it, as a system separate from the finance system. | draft |
 | [Board membership changes](board-membership-changes.md) | Takes a change to the board's membership, adding or removing a board member, from nomination to the register of directors, and keeps the board's membership current. | draft |
 | [Board reporting](board-reporting.md) | Reports to the board of directors and advisors, including the corporate measures and audit and control findings, and brings back their oversight and approvals. | draft |
 | [Bonus payout](bonus-payout.md) | Pays the bonuses teams allocate from their profit participation. | draft |
@@ -25,6 +26,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Need identification (common)](common-need-identification.md) | The team works out that it needs a new member and what the member is needed for. | draft |
 | [Operating budget planning (common)](common-operating-budget-planning.md) | The team plans and keeps its operating budget and checks a planned cost against it. | draft |
 | [Vacancy definition (common)](common-vacancy-definition.md) | The team describes the vacancy it opens: the role and what it needs, within the corporate hiring procedures. | draft |
+| [Company benchmarking](company-benchmarking.md) | Compares the corporation's performance and practices with those of other companies and feeds the results into strategy. | draft |
 | [Company card administration](company-card-administration.md) | Issues company cards, controls and withdraws them, and settles and reconciles the spend made on them. | draft |
 | [Company software administration](company-software-administration.md) | Running the company software and services people use for work, and administering the platform of the HR/payroll and finance systems (accounts, integrations, vendor contact) and staff accounts and access to the billing provider's... | draft |
 | [Conditions of employment publication](conditions-of-employment-publication.md) | **Proposal.** This capability is proposed by the Human Resources domain agent to close a gap; it is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
@@ -76,6 +78,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Offering filings](offering-filings.md) | Prepares and submits offering filings to securities regulators and hands committed investors over to existing investor relations. | draft |
 | [Operating budget planning](operating-budget-planning.md) | Setting the Management Team's own operating budget. | draft |
 | [Operating procedure documentation](operating-procedure-documentation.md) | Documents and publishes the corporation's operating rules and procedures, with a named owner for each, in the organization ontology's knowledge catalog. | draft |
+| [Organization ontology stewardship](organization-ontology-stewardship.md) | Maintains the operating rules, the proposed constitution and the `durion-organization` ontology repository with its tooling. | draft |
 | [Outbound disclosure compliance check](outbound-disclosure-compliance-check.md) | Checks material leaving the company against legal and regulatory obligations, as the compliance half of the disclosure gate shared with Governance. | draft |
 | [Outplacement support](outplacement-support.md) | Arranges help for departing employees to find their next work. | draft |
 | [Pay and reward decisions](pay-and-reward-decisions.md) | Decides pay and rewards for employees within the published pay rates, including the yearly inflation adjustment. | draft |
@@ -94,12 +97,15 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Reserved authority definition](reserved-authority-definition.md) | Defines which decisions are reserved to the Management Team and which are delegated to teams, including who may change the business model, beside the named authority of the CEO and the CTO that the executive decision list records. | draft |
 | [Responsibility coverage review](responsibility-coverage-review.md) | Checking periodically that every Management Team subdomain has a member responsible for it and that no member is overcommitted. | draft |
 | [Responsibility deputy cover](responsibility-deputy-cover.md) | Naming, for each responsibility a Management Team member holds, who steps in when that member is suddenly unavailable, and keeping that cover current. | draft |
+| [Risk appetite reporting](risk-appetite-reporting.md) | Reports the corporation's aggregate risk position against the risk appetite that is set and checked in Governance. | draft |
 | [Role and pay frameworks](role-and-pay-frameworks.md) | Determines the roles and their base pay rates, based on the South Carolina market in the US and the corporate headquarters' market in each other country or region, and publishes them on the company intranet for teams to hire within. | draft |
 | [Role competency definition](role-competency-definition.md) | Defines the competencies each published role requires, as part of the role frameworks teams hire within. | draft |
+| [Sanctions and export screening](sanctions-and-export-screening.md) | Screens the parties the corporation deals with, and the transactions the trade-compliance programme covers, against sanctions and export restrictions, and decides what follows a match. | draft |
 | [Shared vendor contract ownership](shared-vendor-contract-ownership.md) | Holds the contract and owns the relationship with each vendor that every product depends on, such as the billing provider. | draft |
 | [Shareholder vote administration](shareholder-vote-administration.md) | Organizes shareholder and investor votes and records their outcomes. | draft |
 | [Signing authority register](signing-authority-register.md) | Maintains the list of who may sign for or bind the company, including the bank mandate, and keeps it current as people and roles change. | draft |
 | [Strategic theme setting](strategic-theme-setting.md) | Sets the corporate themes and goals that the product portfolio and capital follow. | draft |
+| [Supplier payment](supplier-payment.md) | Pays suppliers for the corporation's own purchases within the scheduled payment runs and records every payment. | draft |
 | [Team and consolidated bookkeeping](team-and-consolidated-bookkeeping.md) | Keeps the books for each team and for the corporation as a whole, recording revenue, payments and payroll costs. | draft |
 | [Team decision recording](team-decision-recording.md) | Keeping a record of the Management Team's own decisions and the reasoning behind them so members and later work can rely on them. | draft |
 | [Team failure determination](team-failure-determination.md) | Determines, from product results and risk signals, whether a Product Team is failing. | draft |

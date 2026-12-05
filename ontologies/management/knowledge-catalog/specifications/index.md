@@ -10,6 +10,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Advancement outcome intake](advancement-outcome-intake.feature) | 4 scenarios. | draft |
 | [Benefits administration](benefits-administration.feature) | 3 scenarios. | draft |
 | [Benefits programme design](benefits-programme-design.feature) | 4 scenarios. | draft |
+| [Billing service configuration](billing-service-configuration.feature) | 5 scenarios. | draft |
 | [Board membership changes](board-membership-changes.feature) | 4 scenarios. | draft |
 | [Board reporting](board-reporting.feature) | 5 scenarios. | draft |
 | [Bonus payout](bonus-payout.feature) | 4 scenarios. | draft |
@@ -25,6 +26,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Need identification (common)](common-need-identification.feature) | 3 scenarios. | draft |
 | [Operating budget planning (common)](common-operating-budget-planning.feature) | 8 scenarios. | draft |
 | [Vacancy definition (common)](common-vacancy-definition.feature) | 6 scenarios. | draft |
+| [Company benchmarking](company-benchmarking.feature) | 4 scenarios. | draft |
 | [Company card administration](company-card-administration.feature) | 4 scenarios. | draft |
 | [Company software administration](company-software-administration.feature) | 5 scenarios. | draft |
 | [Conditions of employment publication](conditions-of-employment-publication.feature) | 3 scenarios. | draft |
@@ -72,6 +74,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Offer of employment](offer-of-employment.feature) | 7 scenarios. | draft |
 | [Offering filings](offering-filings.feature) | 5 scenarios. | draft |
 | [Operating procedure documentation](operating-procedure-documentation.feature) | 4 scenarios. | draft |
+| [Organization ontology stewardship](organization-ontology-stewardship.feature) | 5 scenarios. | draft |
 | [Outbound disclosure compliance check](outbound-disclosure-compliance-check.feature) | 5 scenarios. | draft |
 | [Outplacement support](outplacement-support.feature) | 4 scenarios. | draft |
 | [Pay and reward decisions](pay-and-reward-decisions.feature) | 5 scenarios. | draft |
@@ -90,12 +93,15 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Reserved authority definition](reserved-authority-definition.feature) | 4 scenarios. | draft |
 | [Responsibility coverage review](responsibility-coverage-review.feature) | 4 scenarios. | draft |
 | [Responsibility deputy cover](responsibility-deputy-cover.feature) | 5 scenarios. | draft |
+| [Risk appetite reporting](risk-appetite-reporting.feature) | 5 scenarios. | draft |
 | [Role and pay frameworks](role-and-pay-frameworks.feature) | 5 scenarios. | draft |
 | [Role competency definition](role-competency-definition.feature) | 4 scenarios. | draft |
+| [Sanctions and export screening](sanctions-and-export-screening.feature) | 5 scenarios. | draft |
 | [Shared vendor contract ownership](shared-vendor-contract-ownership.feature) | 5 scenarios. | draft |
 | [Shareholder vote administration](shareholder-vote-administration.feature) | 5 scenarios. | draft |
 | [Signing authority register](signing-authority-register.feature) | 4 scenarios. | draft |
 | [Strategic theme setting](strategic-theme-setting.feature) | 4 scenarios. | draft |
+| [Supplier payment](supplier-payment.feature) | 5 scenarios. | draft |
 | [Team and consolidated bookkeeping](team-and-consolidated-bookkeeping.feature) | 5 scenarios. | draft |
 | [Team decision recording](team-decision-recording.feature) | 4 scenarios. | draft |
 | [Team failure determination](team-failure-determination.feature) | 4 scenarios. | draft |

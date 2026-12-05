@@ -20,8 +20,8 @@ contract: "pt:catalog/contract/conflict-of-interest-handling"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
 
 operations:
   - id: "pt:operation/conflict-of-interest-handling/check-known-stakes"

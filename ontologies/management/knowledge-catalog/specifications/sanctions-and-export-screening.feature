@@ -1,0 +1,50 @@
+# id: mgmt:catalog/specification/sanctions-and-export-screening
+# status: draft
+# steward: TBD
+# capability: mgmt:capability/sanctions-and-export-screening
+# sources: ontologies/management/domain-models/domain-map.md (Compliance; Decisions from review, who owns
+#          trade compliance), ontologies/management/domain-models/context-map.md (Product Teams and
+#          Compliance), ontologies/management/domain-models/journey-map.md (Screening a party against
+#          sanctions and export restrictions), ontologies/management/knowledge-graph/graph.yaml
+# rules: mgmt:catalog/policy/trade-compliance-programme-and-screening-sit-in-compliance
+# Not covered, because undecided: which restrictions and lists are screened against; what "blocked" obliges
+# the referring team to do; what must follow a true match; rescreening when a list changes and a live
+# subscription on a match; self-service sign-ups; how a team's own vendor reaches screening.
+# States no law: the RAG holds no source on sanctions or export controls.
+# See Open questions in capabilities/sanctions-and-export-screening.md.
+Feature: Sanctions and export screening
+
+  Scenario: A prospective customer a Product Team refers is screened and cleared
+    Given the Account executive of a Product Team has referred a prospective customer for trade screening
+    When the party is screened against the sanctions and export restrictions the programme covers
+    And the screening finds no match
+    Then the party is recorded as cleared
+    And the Product Team has the screening result to act on
+
+  Scenario: What follows a match is decided by a person in Compliance
+    Given a referred party has been screened
+    And the screening finds a match
+    When the Trade compliance officer decides what follows the match
+    Then the party is recorded as cleared or as blocked
+    And the decision is recorded
+    And the one who referred the party has the result to act on
+
+  Scenario: A match is never decided by the screening alone
+    Given a referred party has been screened
+    And the screening finds a match
+    When no decision on the match has been made
+    Then the party is neither cleared nor blocked
+    And the one who referred the party is told that a match awaits a decision
+
+  Scenario: The screening result is decided only in Compliance
+    Given a match awaits a decision
+    And the Regulatory advisor of the Business Support Team has given advice on the match
+    When the Trade compliance officer decides what follows the match
+    Then the advice informs the decision and does not replace it
+    And no Product Team and no adviser has decided the screening result
+
+  Scenario: A vendor proposed for the corporation is screened
+    Given the Corporate buyer has proposed a vendor for the corporation
+    When the vendor is screened against the sanctions and export restrictions the programme covers
+    Then the vendor is recorded as cleared or a match awaits a decision
+    And the Corporate buyer has the screening result to act on

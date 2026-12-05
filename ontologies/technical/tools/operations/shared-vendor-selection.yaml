@@ -1,0 +1,238 @@
+# Tool design for the capability "Shared vendor selection". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/shared-vendor-selection, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here drafts, signs or holds a contract, owns a vendor relationship,
+# or runs or tracks a change. No vendor is named anywhere in this file.
+
+id: "tech:tools/operations/shared-vendor-selection"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/shared-vendor-selection"
+contract: "tech:catalog/contract/shared-vendor-selection"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/shared-vendor-selection/check-vendor-candidates"
+    purpose: "Set candidate vendors for a component every product depends on against the stated requirements, for the Sourcing analyst to decide."
+    kind: query
+    when_to_use: >-
+      Use it to prepare the analysis a selection or a reselection rests on. An AI agent may prepare it
+      in a session a person is driving.
+    when_not_to_use: >-
+      It changes nothing and selects nothing: what it returns is not a selection, however clear the
+      comparison looks. Do not use it for a Product Team's own outside service provider.
+    inputs:
+      - fact: "The need for a shared component's vendor"
+        from: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        required: always
+        note: "Open: what makes a component one every product depends on (contract open question 1)."
+      - fact: "The requirements the vendor must meet"
+        from: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        required: always
+        note: "Integration requirements come from the Component maintainer. Open: what a selection is chosen against (contract open question 8)."
+    outputs:
+      - fact: "An analysis of candidate vendors"
+        to: "tech:role/sourcing-analyst"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 6]
+    errors:
+      - "tech.not-ready.shared-component-requirements-not-stated"
+      - "tech.declined.not-a-shared-component-vendor"
+      - "tech.undecided.shared-vendor-not-defined"
+    permission: "tech:permission/shared-vendor-selection/check-vendor-candidates"
+    callers:
+      roles:
+        - "tech:role/sourcing-analyst"
+        - "tech:role/component-maintainer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What makes a vendor one every product depends on, and what a selection is chosen against, are open (contract open questions 1 and 8)."
+
+  - id: "tech:operation/shared-vendor-selection/record-vendor-selection"
+    purpose: "Record the Sourcing analyst's decision on which vendor every product is to depend on, for a first selection or a reselection."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Sourcing analyst role has decided on the vendor, or on the
+      replacement for a vendor that must be replaced.
+    when_not_to_use: >-
+      Never called by an AI agent: the decision is a person's. It contracts nothing and closes no
+      contract; the earlier vendor's contract stays held in Procurement. Do not use it to choose a
+      Product Team's own vendor.
+    inputs:
+      - fact: "The Sourcing analyst's decision"
+        from: "tech:role/sourcing-analyst"
+        personal_data: false
+        required: always
+      - fact: "An analysis of candidate vendors"
+        from: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        required: always
+      - fact: "That a vendor must be replaced"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "When a vendor is reselected. Open: who decides it (contract open question 4)."
+    outputs:
+      - fact: "The shared vendor selection"
+        to: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+      - fact: "The selected vendor's service, for integration"
+        to: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 5, 6, 7]
+    errors:
+      - "tech.not-ready.shared-component-requirements-not-stated"
+      - "tech.declined.not-a-shared-component-vendor"
+      - "tech.undecided.shared-vendor-not-defined"
+      - "tech.undecided.vendor-selection-agreement-not-defined"
+      - "tech.undecided.vendor-replacement-decision-not-defined"
+    permission: "tech:permission/shared-vendor-selection/record-vendor-selection"
+    callers:
+      roles:
+        - "tech:role/sourcing-analyst"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Whether anyone besides the Sourcing analyst must agree a selection, and who decides that a vendor must be replaced, are open (contract open questions 2 and 4). The personal-data flags are false on the footing that a vendor is an organization; a sole trader or a named contact person would make them true."
+
+  - id: "tech:operation/shared-vendor-selection/hand-over-vendor-selection"
+    purpose: "Hand a decided selection, or reselection, over to Procurement for contracting."
+    kind: command
+    when_to_use: >-
+      Use it once the Sourcing analyst's decision is recorded, so that the contract can be drafted,
+      signed and held outside the Technical Team.
+    when_not_to_use: >-
+      Do not use it to hand over an analysis. It asks nobody's approval and obliges nobody to sign.
+      It drafts, signs and holds nothing, and it does not tell Product Teams of the choice.
+    inputs:
+      - fact: "The shared vendor selection"
+        from: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The selection, handed over for contracting"
+        to: "mgmt:subdomain/procurement"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [2, 3, 4, 5]
+    errors:
+      - "tech.not-ready.vendor-selection-not-decided"
+      - "tech.not-found.no-shared-vendor-selected"
+      - "tech.declined.selection-holds-no-contract-and-runs-no-change"
+      - "tech.withdrawn.vendor-selection-withdrawn"
+    permission: "tech:permission/shared-vendor-selection/hand-over-vendor-selection"
+    callers:
+      roles:
+        - "tech:role/sourcing-analyst"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What a selection holds beyond the vendor chosen, and so what is handed over, is open (contract open question 8)."
+
+  - id: "tech:operation/shared-vendor-selection/read-vendor-selection"
+    purpose: "Read which vendor has been selected for a component every product depends on."
+    kind: query
+    when_to_use: >-
+      Use it when the contract is to be taken up in Procurement, or when the integration to the
+      selected vendor's service is to be provided.
+    when_not_to_use: >-
+      It never returns an analysis as a selection. It says nothing about whether a contract exists or
+      is in force: that is asked of Procurement. What a Product Team may ask here is not decided.
+    inputs:
+      - fact: "Which component's selection is asked for"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: always
+        note: "An input fact, not a request to approve. Also asked from within the Technical Team."
+    outputs:
+      - fact: "The shared vendor selection"
+        to: "mgmt:role/corporate-buyer"
+        personal_data: false
+      - fact: "The selected vendor's service, for integration"
+        to: "tech:role/component-maintainer"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1]
+    errors:
+      - "tech.not-found.no-shared-vendor-selected"
+      - "tech.not-ready.vendor-selection-not-decided"
+      - "tech.withdrawn.vendor-selection-withdrawn"
+      - "tech.undecided.selection-notice-to-product-teams"
+    permission: "tech:permission/shared-vendor-selection/read-vendor-selection"
+    callers:
+      roles:
+        - "tech:role/sourcing-analyst"
+        - "tech:role/component-maintainer"
+        - "mgmt:role/corporate-buyer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether a Product Team role may read selections in pt:journey/outside-service-contracting, stage 1, is open (contract open question 5); no Product Team role is a caller."
+
+  - id: "tech:operation/shared-vendor-selection/withdraw-vendor-selection"
+    purpose: "Record that a selection no longer stands, before a contract with the vendor is signed."
+    kind: command
+    when_to_use: >-
+      Use it when the selected vendor withdraws, or the Sourcing analyst withdraws the selection,
+      before a contract is signed.
+    when_not_to_use: >-
+      Never called by an AI agent. It ends no contract and decides no exit from a vendor already
+      contracted: those sit in Procurement. It selects no replacement; record a reselection for that.
+    inputs:
+      - fact: "The shared vendor selection"
+        from: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        required: always
+      - fact: "The Sourcing analyst's decision"
+        from: "tech:role/sourcing-analyst"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That nothing was selected"
+        to: "open"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [3]
+    errors:
+      - "tech.not-found.no-shared-vendor-selected"
+      - "tech.undecided.selected-vendor-fails-later-check"
+      - "tech.declined.selection-holds-no-contract-and-runs-no-change"
+    permission: "tech:permission/shared-vendor-selection/withdraw-vendor-selection"
+    callers:
+      roles:
+        - "tech:role/sourcing-analyst"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "What follows when a selected vendor fails a later check or cannot be contracted, and how Procurement is told, are open (contract open question 3)."
+
+events:
+  - id: "tech:event/shared-vendor-selection/shared-vendor-selected"
+    direction: emits
+    fact: "The selection, handed over for contracting"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/component-sourcing-build-or-buy-to-procurement-selection-of-vendors-every-product-depends-on"
+    counterpart: "mgmt:subdomain/procurement"
+    operation: "tech:operation/shared-vendor-selection/hand-over-vendor-selection"
+
+open_questions:
+  - "pt:journey/outside-service-contracting, stage 1 (check for an existing corporate vendor contract): no operation serves a Product Team, because no context-map row runs from Component sourcing to a Product Team for selections; read-vendor-selection stops on tech.undecided.selection-notice-to-product-teams (contract open question 5)."
+  - "No operation hands anything to Business Support's Contract support: the graph relates the capability to it, and no context-map row carries it (contract open question 6)."
+  - "No operation takes in vendor security requirements, the outcome of screening or supplier risk findings: no context-map row brings them to Component sourcing (contract open question 7)."
+  - "No operation decides that a vendor must be replaced; who decides is not recorded (contract open question 4)."
+  - "The Management side's contract ownership (mgmt:capability/shared-vendor-contract-ownership) may name the consumed event differently; the two sides' ids are to be aligned by the main session."
+  - "No review of the personal-data flags by Data Management & Security has been done."

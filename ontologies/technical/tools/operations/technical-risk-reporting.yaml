@@ -1,0 +1,224 @@
+# Tool design for the capability "Technical risk reporting". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/technical-risk-reporting, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here assesses, ranks, treats or accepts a risk, changes or stops a
+# team's architecture decision, or takes over a Product Team's own risk report.
+
+id: "tech:tools/operations/technical-risk-reporting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/technical-risk-reporting"
+contract: "tech:catalog/contract/technical-risk-reporting"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/technical-risk-reporting/list-risks-found-in-decisions"
+    purpose: "List the technical risks that recorded architecture decisions show and that have not yet been reported."
+    kind: query
+    when_to_use: >-
+      Use it before drafting a report, to see what there is to report, singly or as a pattern across
+      several decisions.
+    when_not_to_use: >-
+      It changes nothing and reports nothing to the Management Team. It is not an assessment or a
+      ranking of risk. It does not list security risk as technical risk.
+    inputs:
+      - fact: "Recorded architecture decisions"
+        from: "tech:subdomain/architecture-decision-practice-adrs"
+        personal_data: false
+        required: always
+        note: "Open: whose records are read, and how a Product Team's reach the Technical Team (contract open question 2)."
+      - fact: "Risk from gaps in or exceptions to standards"
+        from: "tech:role/standards-proposer"
+        personal_data: false
+        required: conditional
+        note: "When there is one. Open: whether it is reported here with no recorded decision behind it (contract open question 5)."
+    outputs:
+      - fact: "The technical risks there are to report"
+        to: "tech:role/reference-architect"
+        personal_data: false
+    preconditions: []
+    guarantees: [5, 6]
+    errors:
+      - "tech.not-found.no-technical-risk-to-report"
+      - "tech.undecided.technical-risk-not-defined"
+      - "tech.undecided.risk-in-product-team-decisions"
+    permission: "tech:permission/technical-risk-reporting/list-risks-found-in-decisions"
+    callers:
+      roles:
+        - "tech:role/reference-architect"
+        - "tech:role/standards-proposer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "What a technical risk is, and whose recorded decisions are read, are open (contract open questions 2 and 3)."
+
+  - id: "tech:operation/technical-risk-reporting/propose-technical-risk-report"
+    purpose: "Draft a report of technical risk found in recorded architecture decisions, for the Reference architect to approve."
+    kind: command
+    when_to_use: >-
+      Use it when a recorded decision, or a pattern across several, shows a technical risk, or when
+      risk signals are being collected for a review of the product portfolio. The drafted report
+      reports nothing: nothing reaches the Management Team until it is approved.
+    when_not_to_use: >-
+      Do not use it to report a security risk, or a risk in a Product Team's own decisions while how
+      that is reported is undecided. It assesses and treats nothing and changes no decision.
+    inputs:
+      - fact: "Recorded architecture decisions"
+        from: "tech:subdomain/architecture-decision-practice-adrs"
+        personal_data: false
+        required: always
+      - fact: "Risk from gaps in or exceptions to standards"
+        from: "tech:role/standards-proposer"
+        personal_data: false
+        required: conditional
+        note: "When there is one."
+      - fact: "What a technical risk is, and how it is described"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: no definition, taxonomy or rating scale is recorded (contract open question 3)."
+      - fact: "A reporting point"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: open
+        note: "An input fact, not a request to approve. Open: when reporting happens (contract open question 4)."
+    outputs:
+      - fact: "A drafted technical risk report, awaiting approval"
+        to: "tech:role/reference-architect"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 5, 6]
+    errors:
+      - "tech.not-found.no-technical-risk-to-report"
+      - "tech.declined.security-risk-not-reported-as-technical-risk"
+      - "tech.undecided.risk-in-product-team-decisions"
+      - "tech.undecided.technical-risk-not-defined"
+      - "tech.undecided.technical-risk-reporting-point-not-defined"
+      - "tech.undecided.technical-risk-scope-not-defined"
+    permission: "tech:permission/technical-risk-reporting/propose-technical-risk-report"
+    callers:
+      roles:
+        - "tech:role/reference-architect"
+        - "tech:role/standards-proposer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/reference-architect"
+      moment: before_effect
+      what_is_approved: "The drafted report, before anything in it reaches the Management Team."
+    open: true
+    open_note: "A risk in a Product Team's decisions, what a technical risk is, when reporting happens and which other kinds of risk are reported here are open (contract open questions 1, 3, 4 and 5)."
+
+  - id: "tech:operation/technical-risk-reporting/approve-technical-risk-report"
+    purpose: "Approve a drafted report, so that the technical risk in it is reported to the Management Team, in Enterprise risk."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Reference architect role has read the drafted report and
+      agrees it goes to the Management Team. Declining leaves the report without effect.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves no treatment of the risk and no change to any team's
+      architecture decision. Do not use it to escalate a matter to the Management Team.
+    inputs:
+      - fact: "A drafted technical risk report, awaiting approval"
+        from: "tech:subdomain/architecture-decision-practice-adrs"
+        personal_data: false
+        required: always
+      - fact: "The Reference architect's approval"
+        from: "tech:role/reference-architect"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The technical risk, reported"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+      - fact: "The reported risk, for follow-through"
+        to: "tech:role/standards-proposer"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5, 6]
+    errors:
+      - "tech.not-ready.technical-risk-report-not-drafted"
+      - "tech.declined.technical-risk-report-not-accepted"
+      - "tech.declined.outside-technical-risk-reporting"
+      - "tech.declined.security-risk-not-reported-as-technical-risk"
+    permission: "tech:permission/technical-risk-reporting/approve-technical-risk-report"
+    callers:
+      roles:
+        - "tech:role/reference-architect"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/reference-architect"
+      moment: before_effect
+      what_is_approved: "That the drafted report is reported to the Management Team as it stands."
+    open: true
+    open_note: "Whether a report may name the people who took a decision is open (contract open question 9); the personal-data flags are false on the footing that it does not."
+
+  - id: "tech:operation/technical-risk-reporting/read-technical-risk-report"
+    purpose: "Read an approved report of technical risk found in architecture decisions."
+    kind: query
+    when_to_use: >-
+      Use it when the Management Team takes a reported risk into the enterprise risk register or
+      collects risk signals for a review, or when the Technical Team follows a reported risk through
+      in proposed standards and reference architectures.
+    when_not_to_use: >-
+      It never returns a drafted report that has not been approved. It gives no assessment, ranking
+      or treatment of a risk, and it is not an input to the security risk assessment while that is
+      undecided.
+    inputs:
+      - fact: "Which report is asked for"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+        note: "An input fact, not a request to approve. Also asked from within the Technical Team."
+    outputs:
+      - fact: "The technical risk, reported"
+        to: "mgmt:role/enterprise-risk-officer"
+        personal_data: false
+      - fact: "The reported risk, for follow-through"
+        to: "tech:role/standards-proposer"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1]
+    errors:
+      - "tech.not-ready.technical-risk-report-not-approved"
+      - "tech.not-found.no-technical-risk-report"
+      - "tech.undecided.technical-risk-to-security-assessment"
+    permission: "tech:permission/technical-risk-reporting/read-technical-risk-report"
+    callers:
+      roles:
+        - "tech:role/reference-architect"
+        - "tech:role/standards-proposer"
+        - "mgmt:role/enterprise-risk-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether a Business Support role may read a report for the security risk assessment is open (contract open question 6); no Business Support role is a caller."
+
+events:
+  - id: "tech:event/technical-risk-reporting/technical-risk-reported"
+    direction: emits
+    fact: "The technical risk, reported"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/architecture-decision-practice-adrs-to-enterprise-risk-technical-risk"
+    counterpart: "mgmt:subdomain/enterprise-risk"
+    operation: "tech:operation/technical-risk-reporting/approve-technical-risk-report"
+
+open_questions:
+  - "mgmt:journey/portfolio-review-cycle, stage 2 (collection of risk signals): a portfolio review is of products, and how a risk the Technical Team sees in a Product Team's decisions is reported is undecided; the propose operation stops on tech.undecided.risk-in-product-team-decisions (contract open question 1)."
+  - "bss:journey/security-risk-assessment-cycle, stage 2: no operation serves Business Support, because no context-map row carries a technical risk report to Security policy & risk (contract open question 6)."
+  - "No operation takes in the Management Team's decision on treatment: the context-map row is one-way (contract open question 7)."
+  - "No operation brings a Product Team's decision records into the Technical Team; no context-map row carries them (contract open question 2)."
+  - "The Management side's register (mgmt:capability/enterprise-risk-register), written in the same run, may name the consumed event differently; the two sides' ids are to be aligned by the main session."
+  - "No review of the personal-data flags by Data Management & Security has been done."

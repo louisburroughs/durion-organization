@@ -7,6 +7,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | Entry | Description | Status |
 | --- | --- | --- |
 | [Access provisioning](access-provisioning.md) | Grants access to Durion systems and data on request, in line with access policy. | draft |
+| [Access review](access-review.md) | Periodically checks that each person and agent still needs the access they hold. | draft |
 | [Access revocation](access-revocation.md) | Removes access promptly when a role changes, a person leaves or a risk is found. | draft |
 | [Applicant record keeping](applicant-record-keeping.md) | Keeps, for each role a team asks to have screened, the record of the applications received, the screening steps taken and their outcomes, outside this repository. | draft |
 | [Application intake](application-intake.md) | Receives applications from candidates and shortlists from recruiting partners for a team's open role. | draft |
@@ -21,8 +22,10 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Contract obligation advice](contract-obligation-advice.md) | Advises a team on what a signed contract obliges Durion and the other party to do, including notice, service level, credit, refund and liability terms. | draft |
 | [Contract template maintenance](contract-template-maintenance.md) | Keeps standard contract templates and clauses that teams can start from, with outside counsel's drafting translated at the edge. | draft |
 | [Cost allocation](cost-allocation.md) | Applies one consistent method for assigning shared and direct costs to products so that product results compare like with like. | draft |
+| [Data protection impact checks](data-protection-impact-checks.md) | Checks a planned product feature, process or vendor for privacy impact and helps the team design a compliant path. | draft |
 | [Delegated limits publication](delegated-limits-publication.md) | Publishing in the service catalog the limits the Management Team sets for outside buying, delegated contract signature and team pricing, the last of which also covers service credits and refunds. | draft |
 | [Demand and capacity planning](demand-and-capacity-planning.md) | Turning usage into a view of demand so Business Support can plan where its capacity is needed. | draft |
+| [Conflict coaching](disagreement-mediation.md) | Coaches the people in a disagreement and advises them on ways through it, so they reach their own resolution. | draft |
 | [Escalation readiness guidance](escalation-readiness-guidance.md) | Helps a deadlocked team check which resolution steps remain before it escalates to the Management Team. | draft |
 | [Expense advice](expense-advice.md) | Advises a team on planned and recurring expenses and how they affect its product economics and budget. | draft |
 | [External coach engagement](external-coach-engagement.md) | Brings in an outside coaching provider when a need exceeds in-house coaching, translating the provider's terms at the edge. | draft |
@@ -33,6 +36,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [IP assignment preparation](ip-assignment-preparation.md) | Prepares IP assignments for Management Team approval, including those the sale or spin-off of a product needs. | draft |
 | [Legal constraint explanation](legal-constraint-explanation.md) | Explains to a team which legal constraints apply to what it wants to do, and why. | draft |
 | [Legal hold handling](legal-hold-handling.md) | Receives legal hold requests, sets what each hold covers across everything Durion holds, tells whoever holds the records to suspend their disposal, and lifts the hold when the matter ends. | draft |
+| [Legal obligation tracking](legal-obligation-tracking.md) | Keeps a current view of the legal obligations that bind Durion and exchanges it with the Management Team's compliance owner. | draft |
 | [Member departure handover](member-departure-handover.md) | Reallocating a departing or long-absent member's responsibilities and commitments among the remaining members, planning cover for a long absence and handing over the work in progress. | draft |
 | [Member selection](member-selection.md) | Choosing who joins the Business Support Team, with the team making the selection decision. | draft |
 | [New member onboarding](new-member-onboarding.md) | Bringing a new member into the team's ways of working and first responsibilities. | draft |
@@ -65,6 +69,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Service satisfaction measurement](service-satisfaction-measurement.md) | Asking the teams that used a Business Support service how well their request was handled, and reporting the result alongside usage and service level performance. | draft |
 | [Service usage recording](service-usage-recording.md) | Recording what each team requests and uses from Business Support, as a record of use and never as a basis for charging. | draft |
 | [Signature routing](signature-routing.md) | Checks a contract against the delegated signature limits and sends those above them to the Management Team for signature. | draft |
+| [Sourcing options advice](sourcing-options-advice.md) | Helps a Product Team work out what to buy and which sourcing routes are open to it, including a vendor already held in the Management Team's Procurement for every product. | draft |
 | [Staffing needs identification](staffing-needs-identification.md) | Working out which skills and roles the team lacks, from service demand and members' commitments. | draft |
 | [Team capacity planning](team-capacity-planning.md) | Balancing the team's available capacity against expected demand for its services. | draft |
 | [Team coaching](team-coaching.md) | Coaches a whole team on working without managers, helping it build its own sustainable ways of working. | draft |

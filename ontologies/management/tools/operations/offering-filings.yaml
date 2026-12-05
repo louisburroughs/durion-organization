@@ -18,7 +18,7 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "The provider is third-party in the graph: an outside legal service prepares the filing; the operations describe the hand-over, the hand-back and Durion's approval."
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an investor relations workspace."
 
 operations:
   - id: "mgmt:operation/offering-filings/hand-over-filing-instruction"

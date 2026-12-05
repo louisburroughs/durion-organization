@@ -1,0 +1,194 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/risk-appetite-reporting.
+id: "mgmt:tools/operations/risk-appetite-reporting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/risk-appetite-reporting"
+contract: "mgmt:catalog/contract/risk-appetite-reporting"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/risk-appetite-reporting/propose-risk-position-report"
+    purpose: "Draft the report of the aggregate risk position against the risk appetite, from the enterprise risk picture."
+    kind: command
+    when_to_use: >-
+      Use it when a reporting period for enterprise risk opens and the register holds the
+      risks reported. The draft goes to the Enterprise risk officer and to nobody else.
+    when_not_to_use: >-
+      Do not use it to set or change the risk appetite, or to measure against an appetite
+      nobody has set. A fact about one person never enters the draft.
+    inputs:
+      - fact: "The risk appetite"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+        note: "Open: its form and how it arrives (contract precondition 1)."
+      - fact: "The enterprise risk picture"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+      - fact: "Control status"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: open
+        note: "Open: whether always needed."
+      - fact: "Financial exposure"
+        from: "mgmt:subdomain/capital-planning"
+        personal_data: false
+        required: conditional
+        note: "When reported; read from the register."
+    outputs:
+      - fact: "The drafted report"
+        to: "mgmt:role/enterprise-risk-officer"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [3, 4, 5]
+    errors:
+      - "mgmt.undecided.risk-appetite-not-set"
+      - "mgmt.not-permitted.individual-data-in-risk-reporting"
+      - "mgmt.undecided.risk-position-with-reports-missing"
+      - "mgmt.undecided.forecast-shortfall-escalation"
+    permission: "mgmt:permission/risk-appetite-reporting/propose-risk-position-report"
+    callers:
+      roles:
+        - "mgmt:role/enterprise-risk-officer"
+        - "mgmt:role/compliance-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/enterprise-risk-officer"
+      moment: before_effect
+      what_is_approved: "That the drafted position stands as the report; nothing reaches Governance until then."
+    open: true
+    open_note: "No risk appetite is recorded as set, so no position can be measured today (contract open question 1). The reporting period, a report outside it and reporting with a report missing are open (open questions 3 and 4)."
+
+  - id: "mgmt:operation/risk-appetite-reporting/approve-risk-position-report"
+    purpose: "Approve the drafted report, so that it reaches Governance as the risk appetite reporting."
+    kind: command
+    when_to_use: >-
+      Use it when the Enterprise risk officer accepts the drafted position as the report to
+      Governance.
+    when_not_to_use: >-
+      Never called by an AI agent. It accepts no risk for the corporation and changes no
+      appetite; what follows a position above the appetite is not decided.
+    inputs:
+      - fact: "The drafted report"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+      - fact: "The approval or the decline"
+        from: "mgmt:role/enterprise-risk-officer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The risk appetite reporting"
+        to: "mgmt:subdomain/governance"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 4, 5]
+    errors:
+      - "mgmt.not-found.risk-position-report-not-found"
+      - "mgmt.undecided.risk-position-above-appetite"
+    permission: "mgmt:permission/risk-appetite-reporting/approve-risk-position-report"
+    callers:
+      roles:
+        - "mgmt:role/enterprise-risk-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/enterprise-risk-officer"
+      moment: before_effect
+      what_is_approved: "The aggregate risk position against the risk appetite, as the report Governance and the board rely on."
+    open: true
+    open_note: "What the approval tests, and what follows a position above the appetite, are open (contract open questions 2 and 5)."
+
+  - id: "mgmt:operation/risk-appetite-reporting/decline-risk-position-report"
+    purpose: "Decline the drafted report, so that it does not stand and nothing reaches Governance."
+    kind: command
+    when_to_use: >-
+      Use it when the Enterprise risk officer does not accept the drafted position.
+    when_not_to_use: >-
+      Never called by an AI agent. It changes no risk in the register and no appetite.
+    inputs:
+      - fact: "The drafted report"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+      - fact: "The approval or the decline"
+        from: "mgmt:role/enterprise-risk-officer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The drafted report"
+        to: "mgmt:role/enterprise-risk-officer"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "mgmt.declined.risk-position-report-not-accepted"
+      - "mgmt.not-found.risk-position-report-not-found"
+    permission: "mgmt:permission/risk-appetite-reporting/decline-risk-position-report"
+    callers:
+      roles:
+        - "mgmt:role/enterprise-risk-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/enterprise-risk-officer"
+      moment: before_effect
+      what_is_approved: "That the drafted report does not stand."
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/risk-appetite-reporting/read-risk-appetite-reporting"
+    purpose: "Read the approved report of the risk position against the risk appetite."
+    kind: query
+    when_to_use: >-
+      Use it in Governance for the board's reporting, and in Enterprise risk to read what was
+      reported.
+    when_not_to_use: >-
+      It never returns a draft, and never a fact about one person. It changes nothing.
+    inputs: []
+    outputs:
+      - fact: "The risk appetite reporting"
+        to: "mgmt:subdomain/governance"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1, 2, 4]
+    errors:
+      - "mgmt.not-ready.risk-position-report-not-approved"
+      - "mgmt.not-permitted.individual-data-in-risk-reporting"
+    permission: "mgmt:permission/risk-appetite-reporting/read-risk-appetite-reporting"
+    callers:
+      roles:
+        - "mgmt:role/enterprise-risk-officer"
+        - "mgmt:role/corporate-secretary"
+        - "mgmt:role/chief-executive-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "mgmt:event/risk-appetite-reporting/risk-appetite-reporting"
+    direction: emits
+    fact: "The approved report of the aggregate risk position against the risk appetite"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-governance-risk-appetite-reporting"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "mgmt:operation/risk-appetite-reporting/approve-risk-position-report"
+
+open_questions:
+  - "No operation takes the risk appetite in: how it is set and reaches Enterprise risk is not recorded (contract open question 1)."
+  - "No operation starts a report after a forecast shortfall: mgmt:journey/cash-and-payment-run-cycle stage 6 names the escalation only."
+  - "Who else may read the report (the reporting domains and teams, through risk insight sharing) is that capability's to design."

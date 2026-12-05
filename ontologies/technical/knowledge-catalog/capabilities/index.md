@@ -31,6 +31,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Shared vendor selection](shared-vendor-selection.md) | Selects, and when needed reselects, the vendor for a component every product depends on, and hands the choice over for contracting. | draft |
 | [Staffing needs planning](staffing-needs-planning.md) | Working out which skills and how many members the team needs, including enough experienced mentors. | draft |
 | [Team work planning](team-work-planning.md) | Planning the Technical Team's own work across its experiments, methods and tooling, including the method and tooling it supplies for a mandatory cross-team change in time for its fixed date. | draft |
+| [Technical risk reporting](technical-risk-reporting.md) | Surfaces technical risk found in architecture decisions to the Management Team. | draft |
 | [Technical skills framework](technical-skills-framework.md) | Describes the technical skills and levels that capability assessments, development plans and advancement criteria for people placed in the Technical Team are measured against. | draft |
 | [TMLU negotiation](tmlu-negotiation.md) | Negotiating each member's Team Member Letter of Understanding (TMLU) with the team. | draft |
 | [TMLU record keeping](tmlu-record-keeping.md) | Keeping the Technical Team's own Team Member Letter of Understanding (TMLU) records current and accessible to the team, and carrying out the retention schedule and any legal hold on them. | draft |

@@ -27,6 +27,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Sandbox provisioning](sandbox-provisioning.feature) | 4 scenarios. | draft |
 | [Shared vendor selection](shared-vendor-selection.feature) | 5 scenarios. | draft |
 | [Team work planning](team-work-planning.feature) | 5 scenarios. | draft |
+| [Technical risk reporting](technical-risk-reporting.feature) | 4 scenarios. | draft |
 | [Technical skills framework](technical-skills-framework.feature) | 5 scenarios. | draft |
 | [TMLU negotiation](tmlu-negotiation.feature) | 3 scenarios. | draft |
 | [TMLU record keeping](tmlu-record-keeping.feature) | 5 scenarios. | draft |

@@ -15,6 +15,30 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/team-governance-liaison
+- id: pt:access/approved-knowledge-publishing
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/approved-knowledge-publishing/publish-approved-catalog
+  - pt:permission/approved-knowledge-publishing/read-published-language
+  - pt:permission/approved-knowledge-publishing/check-published-language
+  basis: owned_by
+  roles:
+  - pt:role/catalog-steward
+- id: pt:access/billing-integration-operation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/billing-integration-operation/record-subscription-in-billing-service
+  - pt:permission/billing-integration-operation/check-integration-status
+  - pt:permission/billing-integration-operation/propose-integration-change
+  - pt:permission/billing-integration-operation/approve-integration-change
+  - pt:permission/billing-integration-operation/decline-integration-change
+  basis: owned_by
+  roles:
+  - pt:role/delivery-engineer
 - id: pt:access/bonus-allocation-submission
   label: Working out and sending bonus allocations
   description: Working out the allocations under the agreed structure, putting them to the team and sending the agreed ones to Payroll & benefits. Touches every covered member's bonus.
@@ -86,6 +110,20 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/site-reliability-engineer
+- id: pt:access/catalog-version-history
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/catalog-version-history/record-approved-version
+  - pt:permission/catalog-version-history/read-version-in-force
+  - pt:permission/catalog-version-history/record-generated-version-tie
+  - pt:permission/catalog-version-history/check-history-completeness
+  - pt:permission/catalog-version-history/record-legal-hold
+  - pt:permission/catalog-version-history/dispose-catalog-history
+  basis: owned_by
+  roles:
+  - pt:role/catalog-steward
 - id: pt:access/check-a-planned-hire-against-the-remaining-budget
   label: Check a planned hire against the remaining budget
   description: Read the budget comparison and check a need against what remains of the budget.
@@ -241,6 +279,17 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/product-designer
+- id: pt:access/customer-screening-referral
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/customer-screening-referral/request-screening
+  - pt:permission/customer-screening-referral/record-screening-result
+  - pt:permission/customer-screening-referral/check-screening-status
+  basis: owned_by
+  roles:
+  - pt:role/account-executive
 - id: pt:access/customer-terms-agreement
   label: Agreeing terms with customers
   description: Check proposed terms against the team's plans and prices, record the terms agreed with a customer or that a negotiation ended without agreement, and read agreed terms.
@@ -275,6 +324,17 @@ access_capabilities:
   - pt:role/catalog-steward
   - pt:role/practitioner-researcher
   - pt:role/venture-proposer
+- id: pt:access/facilitation-and-mediation-requests
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/facilitation-and-mediation-requests/read-help-request
+  - pt:permission/facilitation-and-mediation-requests/request-help
+  - pt:permission/facilitation-and-mediation-requests/withdraw-help-request
+  basis: owned_by
+  roles:
+  - pt:role/consensus-facilitator
 - id: pt:access/hire-budget-check
   label: Checking a planned hire against the team budget
   description: Asking whether the cost of a planned position fits the team's operating budget, before the vacancy is opened.
@@ -329,6 +389,17 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/tmlu-steward
+- id: pt:access/lead-generation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/lead-generation/record-lead
+  - pt:permission/lead-generation/hand-over-lead
+  - pt:permission/lead-generation/list-leads
+  basis: owned_by
+  roles:
+  - pt:role/product-marketer
 - id: pt:access/long-absence-cover-consultation
   label: Consulting the cover for a long absence
   description: See who covers an absent member's responsibilities, to replan the team's work or to check the effect on the product's continuity.
@@ -467,6 +538,16 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/pricing-steward
+- id: pt:access/new-account-handover
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/new-account-handover/hand-over-new-account
+  - pt:permission/new-account-handover/read-new-account-handover
+  basis: owned_by
+  roles:
+  - pt:role/account-executive
 - id: pt:access/new-member-first-tmlu-scheduling
   label: Schedule a new member's first TMLU negotiation
   description: See that a new member has joined and take them on for the scheduling of their first TMLU negotiation; no access to the content of any TMLU through this bundle.
@@ -509,6 +590,31 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/innovation-liaison
+- id: pt:access/on-call-and-operating-procedures
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/on-call-and-operating-procedures/record-on-call-duty
+  - pt:permission/on-call-and-operating-procedures/propose-runbook
+  - pt:permission/on-call-and-operating-procedures/approve-runbook
+  - pt:permission/on-call-and-operating-procedures/decline-runbook
+  - pt:permission/on-call-and-operating-procedures/read-on-call-and-runbooks
+  basis: owned_by
+  roles:
+  - pt:role/site-reliability-engineer
+- id: pt:access/product-continuity-planning
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/product-continuity-planning/propose-continuity-plan
+  - pt:permission/product-continuity-planning/record-continuity-plan-agreed
+  - pt:permission/product-continuity-planning/check-continuity-coverage
+  - pt:permission/product-continuity-planning/read-continuity-plan
+  basis: owned_by
+  roles:
+  - pt:role/continuity-steward
 - id: pt:access/product-handover-contribution
   label: Contribute knowledge to a product handover
   description: Add operational knowledge and running procedures, or the domain model and context map, to what is handed over and take part in passing it on.
@@ -551,6 +657,19 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - mgmt:role/portfolio-steward
+- id: pt:access/product-purchasing
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/product-purchasing/check-purchase-fit
+  - pt:permission/product-purchasing/propose-order
+  - pt:permission/product-purchasing/approve-order
+  - pt:permission/product-purchasing/decline-order
+  - pt:permission/product-purchasing/read-order
+  basis: owned_by
+  roles:
+  - pt:role/team-purchasing-coordinator
 - id: pt:access/product-results-exchange-with-management-team
   label: Carry the product results exchange with the Management Team
   description: Hand the approved report to Product portfolio management, record the portfolio decisions, funding and capacity received, and read both. The role has no graph edge to the capability; journey stages name it.
@@ -586,6 +705,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/roadmap-steward
+- id: pt:access/product-retirement-execution
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/product-retirement-execution/propose-retirement-plan
+  - pt:permission/product-retirement-execution/issue-customer-retirement-notice
+  - pt:permission/product-retirement-execution/record-retirement-step
+  - pt:permission/product-retirement-execution/record-retirement-complete
+  - pt:permission/product-retirement-execution/read-product-retirement
+  basis: owned_by
+  roles:
+  - pt:role/retirement-coordinator
 - id: pt:access/promised-service-level-reading
   label: Reading promised service levels
   description: Read the service levels promised to each customer, to monitor reliability against them or to design plans. Rests on the context-map rows to SRE and Pricing & subscriptions; the graph's edges are to those subdomains, not to the roles.
@@ -618,6 +750,17 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/domain-modeler
+- id: pt:access/purchase-submission-for-payment
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/purchase-submission-for-payment/record-receipt-confirmation
+  - pt:permission/purchase-submission-for-payment/hand-over-purchase-for-payment
+  - pt:permission/purchase-submission-for-payment/read-purchase-submission
+  basis: owned_by
+  roles:
+  - pt:role/team-purchasing-coordinator
 - id: pt:access/read-the-team-vendors
   label: Read the team's vendors
   description: See the team's vendors and their signed contracts, for the budget effect of commitments and renewals.
@@ -961,6 +1104,19 @@ access_capabilities:
   - pt:permission/tmlu-record-keeping/check-tmlu-record
   - pt:permission/tmlu-record-keeping/record-legal-hold
   - pt:permission/tmlu-record-keeping/dispose-tmlu-record
+  basis: owned_by
+  roles:
+  - pt:role/tmlu-steward
+- id: pt:access/tmlu-review
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/tmlu-review/read-review-status
+  - pt:permission/tmlu-review/record-review-opened
+  - pt:permission/tmlu-review/propose-commitment-comparison
+  - pt:permission/tmlu-review/request-review-facilitation
+  - pt:permission/tmlu-review/record-review-result
   basis: owned_by
   roles:
   - pt:role/tmlu-steward

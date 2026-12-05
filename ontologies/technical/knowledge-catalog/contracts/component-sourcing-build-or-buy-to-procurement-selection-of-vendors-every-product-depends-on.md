@@ -1,0 +1,93 @@
+---
+id: tech:catalog/contract/component-sourcing-build-or-buy-to-procurement-selection-of-vendors-every-product-depends-on
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: cross-domain
+context_map_link:
+  from: tech:subdomain/component-sourcing-build-or-buy
+  to: mgmt:subdomain/procurement
+  carries: "Selection of vendors every product depends on"
+  maps: [ontologies/technical/domain-models/context-map.md, ontologies/management/domain-models/context-map.md]
+graph_nodes: [tech:subdomain/component-sourcing-build-or-buy, mgmt:subdomain/procurement]
+sources: [ontologies/technical/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, tech:catalog/capability/shared-vendor-selection, tech:catalog/specification/shared-vendor-selection, tech:catalog/contract/shared-vendor-selection, tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement, mgmt:catalog/contract/shared-vendor-contract-ownership, mgmt:catalog/policy/corporate-buying-sits-in-procurement]
+---
+
+# Component sourcing (build or buy) to Procurement, selection of vendors every product depends on: cross-domain contract
+
+Promises the Management Team that a vendor reaching Procurement as the one every product is to depend on was decided on in the Technical Team's Component sourcing, and leaves the contract, the relationship, supplier risk and exit planning to Procurement.
+
+## Context-map link realized
+
+- Technical Team context map, section 4, Management Team: "Component sourcing (build or buy) | Selection of vendors every product depends on | Out to the team" (`ontologies/technical/domain-models/context-map.md`).
+- Management Team context map, Other Durion teams: "Technical Team | Procurement | Selection of vendors every product depends on | Into the Management Team" (`ontologies/management/domain-models/context-map.md`).
+
+The two maps word what crosses identically. The Management map names the Technical Team and no subdomain; the sending subdomain is taken from the Technical map.
+
+## Owner
+
+Component sourcing (build or buy) (Technical Team, Architecture & Standards) owns the meaning of a shared vendor selection. Procurement (Management Team, Shared Operations) is its customer and owns what follows: the contract and the relationship, including supplier risk and exit planning. (A subdomain says where the responsibility lives; the accountable role is a separate question.)
+
+Source capability: `tech:capability/shared-vendor-selection`. Receiving capability: `mgmt:capability/shared-vendor-contract-ownership` (its contract's first input and precondition 1).
+
+## Exposed
+
+| What | Kind of fact | Personal data | When it is available |
+| --- | --- | --- | --- |
+| The selection of the vendor | Which vendor every product is to depend on, for which component. Open: what else it holds (open question 2) | no; yes where the vendor is a sole trader or a contact person is named, held in Component sourcing and, once handed over, in Procurement | Once the Sourcing analyst has decided (selection contract, guarantees 1 and 2) |
+| A reselection | Which vendor is to replace the vendor of a shared component | as above | Once the Sourcing analyst has decided on the replacement (selection contract, guarantee 5) |
+| That a selection no longer stands | That the selected vendor withdrew or the selection was withdrawn before a contract was signed. Open: how it is told (open question 3) | no | Open |
+
+## Required
+
+| What | Kind of fact | Personal data | When it is needed |
+| --- | --- | --- | --- |
+| Nothing is recorded as flowing back on this row | The row is one-way, into the Management Team | no | Open: whether supplier risk findings, the outcome of screening or a decision to exit come back to Component sourcing as a reason to reselect (open question 4) |
+
+For the standard billing service, the Management Team's billing requirements reach Component sourcing on another row ("billing requirements ⇄ standard billing service"); this contract does not carry them.
+
+## Permitted interactions
+
+Kind of interface: an **agreed message** from the Technical Team to the Management Team. It is not an approval gate in either direction: no source has Procurement approve a selection, and a selection obliges nobody to sign a contract.
+
+| Who (subdomain or role) | May | May not |
+| --- | --- | --- |
+| Component sourcing (build or buy) | Hand over a selection, or a reselection, once the Sourcing analyst has decided | Hand over an analysis as a selection; draft, sign or hold the contract; own the vendor relationship (`tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement`) |
+| Procurement (Management Team) | Take the selection into contracting; hold the signed contract and own the relationship; ask whether a vendor has been selected | Select the vendor every product depends on (`mgmt:catalog/contract/shared-vendor-contract-ownership`, guarantee 3: "Holding the contract selects no vendor") |
+| Either side | | Treat a Product Team's own vendor as a shared vendor (`mgmt:catalog/policy/corporate-buying-sits-in-procurement`, point 2) |
+
+## Shared meaning
+
+| Term | Glossary | Note |
+| --- | --- | --- |
+| Shared vendor (a vendor every product depends on) | Technical Team | Proposed term; not yet in a glossary. What makes a vendor one is open on both sides |
+| Shared vendor selection | Technical Team | Proposed term; not yet in a glossary |
+| Reselection | Technical Team | Proposed term; not yet in a glossary |
+
+## Error behaviour
+
+| When | Code | What the other side does next |
+| --- | --- | --- |
+| A selection is expected and the Sourcing analyst has not decided | `tech.not-ready.vendor-selection-not-decided` | Waits for, or asks for, the selection; its own side raises `mgmt.not-ready.shared-vendor-not-selected` |
+| A selection is asked about and none has been made | `tech.not-found.no-shared-vendor-selected` | Asks for a selection |
+| The Technical Team is asked through this link to draft, sign or hold the contract, own the relationship or run a change | `tech.declined.selection-holds-no-contract-and-runs-no-change` | Procurement holds the contract; Contract support drafts; Shared services management tracks a mandatory change |
+| It is in doubt whether a vendor is one every product depends on | `tech.undecided.shared-vendor-not-defined` | Either side stops and raises the open question; the Management side's code is `mgmt.undecided.shared-vendor-not-defined` |
+| A selected vendor fails a check made after selection and no rule says what follows | `tech.undecided.selected-vendor-fails-later-check` | Stops and raises the open question |
+| The selection is withdrawn before a contract is signed | `tech.withdrawn.vendor-selection-withdrawn` | Open; stops contracting on it and asks for a reselection |
+
+## Links
+
+- Capability contracts on each side: [`shared-vendor-selection.md`](shared-vendor-selection.md); Management Team: [`shared-vendor-contract-ownership`](../../../management/knowledge-catalog/contracts/shared-vendor-contract-ownership.md).
+- Specifications: [`../specifications/shared-vendor-selection.feature`](../specifications/shared-vendor-selection.feature)
+- Rules: [`../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md`](../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md); [`corporate-buying-sits-in-procurement`](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md)
+- Decisions: Technical domain map, Decisions from review, "Does the Technical Team run a mandatory cross-team change, hold a shared vendor's contract, or operate a product whose team cannot?"; Management domain map, Decisions from review, "Who holds the contract and owns the relationship with a vendor every product depends on, such as the billing provider?"
+
+## Open questions
+
+1. What makes a vendor one every product depends on. Neither side's decision defines it.
+2. What a selection holds beyond the vendor chosen (requirements, alternatives considered, licence basis, exit route), and what of it Procurement needs for contracting.
+3. How Procurement learns that a selection no longer stands, and what happens to drafting already under way.
+4. Whether anything comes back on this link: supplier risk findings, the outcome of screening, or a decision to exit, as the reason for a reselection. The row is one-way.
+5. Whether the Chief technology officer's technical judgement on the vendor's fit (Management graph, contributing role of contract ownership) is given before or after the selection, and whether it can undo one.
+6. Needs agreement from `mgmt-shared-operations`: the Management side is stated only as its context map and its contract of Shared vendor contract ownership state it.

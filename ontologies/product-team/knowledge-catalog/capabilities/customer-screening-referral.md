@@ -1,0 +1,87 @@
+---
+id: pt:catalog/capability/customer-screening-referral
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [pt:capability/customer-screening-referral]
+sources:
+  - ontologies/product-team/domain-models/domain-map.md (Decisions from review, trade compliance)
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - pt:catalog/contract/customer-terms-negotiation
+  - bss:catalog/contract/trade-compliance-advice
+---
+
+# Customer screening referral
+
+Passes a prospective customer's details to Compliance for trade screening before terms are agreed, and acts on the result. (Graph description; candidate capability, `props.basis: proposal`.)
+
+## Where it sits
+
+Sales & customer contracts subdomain, Go-to-Market domain, Product Team. (A subdomain says where the responsibility lives; it does not act.) The trade-compliance programme and the screening itself sit in Compliance (Management Team); advice on trade compliance sits in Regulatory & compliance advisory (Business Support Team). By decision: "**Compliance** owns the programme and the screening; each **Product Team** classifies its own product. Business Support's Legal domain advises" (Product Team domain map, Decisions from review).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Account executive (`pt:role/account-executive`).
+- Contributing: none recorded in the graph. In the journeys, the Trade compliance officer (`mgmt:role/trade-compliance-officer`, Management Team) screens, and the Regulatory advisor (`bss:role/regulatory-advisor`, Business Support Team) advises at the team's request.
+
+## How it is done
+
+Candidate. Mode: deterministic, with AI-assisted as a secondary mode. Provider: in-house. Reason given in the graph: sending prospect details to Compliance and blocking terms until cleared is rule-driven; acting on an adverse result needs a person. No recorded rule says terms are blocked until a result (open question 1).
+
+## Starts when
+
+A prospective customer is known and terms are not yet agreed: a qualified opportunity (*Winning a customer*, stage 2) or a self-service sign-up (*Self-service sign-up to an active subscription*, stage 2).
+
+## Ends when
+
+The result of the screening has come back from Compliance, is recorded against the prospect, and has been acted on (Management journey map: "Action on the result by the referring team"). What acting on an adverse result consists of is open.
+
+## Exceptions
+
+Settled by a recorded decision:
+
+- The referral screens nobody and decides no result: the screening is Compliance's.
+- Business Support's trade advice classifies nothing, screens nobody and approves or refuses no deal ([Trade compliance advice contract](../../../business-support/knowledge-catalog/contracts/trade-compliance-advice.md)).
+
+Not settled; each is an open question:
+
+- An adverse result: what the team does, who decides, and what the prospect is told.
+- Terms agreed before a result has come back.
+- A self-service sign-up, where no person is in the sale.
+- A customer already under contract whose screening result changes.
+
+## Rules it depends on
+
+- Product Team domain map, Decisions from review, "Who owns trade compliance (sanctions screening, export control, product classification)?". Recorded; the rule belongs to Compliance (Management Team) and no catalog entry for it is known to this entry.
+- No law on sanctions or export control is stated here. What US federal law and Canadian law require of a seller before it deals with a customer is for Compliance's entry and the RAG (open question 5).
+
+## Used by
+
+- `pt:journey/lead-to-signed-contract` (*Winning a customer*), stage 2, "Trade screening of the prospect".
+- Product Team journey map: *Self-service sign-up to an active subscription*, stage 2, "Trade screening of the sign-up".
+- Management journey map: the trade screening journey, stages 1 ("Referral of the party") and 4 ("Action on the result by the referring team").
+- Business Support journey map: the trade-question journey, stage 1 ("Intake of the trade question").
+
+## Specification
+
+[`../specifications/customer-screening-referral.feature`](../specifications/customer-screening-referral.feature)
+
+## Contract
+
+[`../contracts/customer-screening-referral.md`](../contracts/customer-screening-referral.md) (draft)
+
+## Open questions
+
+1. Whether a screening result is a condition of agreeing terms, of signing, or of activating a subscription. The graph says "before terms are agreed" and its mode reason says terms are blocked until cleared; no domain map or decision says so (the same question as Customer terms negotiation's open question 3).
+2. What the team does on an adverse result, who decides, and what the prospect is told.
+3. The link that carries the referral: the Management context map has "Product Teams | Compliance | Trade-compliance programme and screening out; each product's classification back"; the Product Team context map lands that row in Product engineering, not in Sales & customer contracts. No row carries a prospect's details from Sales & customer contracts to Compliance or a result back.
+4. Whether self-service sign-ups are screened inside the sign-up or billing flow (journey gap, *Self-service sign-up*, stage 2), and whether existing customers are screened again.
+5. Which details of a prospect are passed, and what US federal law (and the law of the states involved, which are not listed), then Canadian law, requires. Not in the Product Team's sources; no rule is stated.
+6. A prospect's details can name a person. No privacy requirement for sales is published to this subdomain.

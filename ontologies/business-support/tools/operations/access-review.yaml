@@ -1,0 +1,187 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/access-review, for one journey only:
+# a running internal system (mgmt:journey/internal-system-lifecycle, stage 5).
+
+id: "bss:tools/operations/access-review"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/access-review"
+contract: "bss:catalog/contract/access-review"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/access-review/list-access-held"
+    purpose: "List the access each person's and each agent's identity holds on a system or to data, for a review."
+    kind: query
+    when_to_use: >-
+      Use it at the start of a review, to see what is held before it is compared with the
+      access policy.
+    when_not_to_use: >-
+      It changes nothing and does not say whether access is still needed. It does not list
+      emergency access, which is held in Workplace technology & support.
+    inputs:
+      - fact: "The review that is due"
+        from: "bss:subdomain/identity-access-management"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The access held"
+        to: "bss:role/access-administrator"
+        personal_data: true
+    preconditions: [1, 3]
+    guarantees: [4, 5]
+    errors:
+      - "bss.not-found.no-access-held-on-system"
+      - "bss.declined.emergency-access-not-held-here"
+      - "bss.undecided.access-review-handover-message"
+    permission: "bss:permission/access-review/list-access-held"
+    callers:
+      roles:
+        - "bss:role/access-administrator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Whether the row from Workplace technology & support covers every account on a system at review time is open (contract open question 1)."
+
+  - id: "bss:operation/access-review/propose-access-review-result"
+    purpose: "Compare the access held with the access policy and prepare, for confirmation, whether each access is still needed and which removals follow."
+    kind: command
+    when_to_use: >-
+      Use it when a review has fallen due or been called for and the access held has been
+      listed. Confirmation of need from a data owner is an input fact here.
+    when_not_to_use: >-
+      Do not use it to remove or grant access, or to review emergency access. Do not propose
+      a removal on a rule the access policy does not state.
+    inputs:
+      - fact: "The access held"
+        from: "bss:subdomain/identity-access-management"
+        personal_data: true
+        required: always
+      - fact: "The access policy"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+        note: "Not yet written (contract open question 4)."
+      - fact: "Confirmation of need"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "For data, from its owner through the Data steward; for a system and inside a team, who confirms is open (contract open question 2)."
+    outputs:
+      - fact: "The proposed review, awaiting confirmation"
+        to: "bss:role/access-administrator"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [3, 4, 5]
+    errors:
+      - "bss.undecided.access-policy-not-defined"
+      - "bss.undecided.access-need-confirmer"
+      - "bss.declined.emergency-access-not-held-here"
+    permission: "bss:permission/access-review/propose-access-review-result"
+    callers:
+      roles:
+        - "bss:role/access-administrator"
+        - "bss:role/data-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/access-administrator"
+      moment: before_effect
+      what_is_approved: "The review: whether each access is still needed and which access is passed on for removal."
+    open: true
+    open_note: "No access policy is written (contract open question 4); who confirms need is open (open question 2); whether usage may be read is open (open question 7)."
+
+  - id: "bss:operation/access-review/approve-access-review-result"
+    purpose: "Confirm a proposed review so that it stands and the access no longer needed is passed on for removal."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the confirming role has gone through the proposed review.
+    when_not_to_use: >-
+      An AI agent never calls it. It removes no access itself: removal is done in access
+      revocation.
+    inputs:
+      - fact: "The proposed review, awaiting confirmation"
+        from: "bss:subdomain/identity-access-management"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The confirmed review"
+        to: "bss:subdomain/identity-access-management"
+        personal_data: true
+      - fact: "The access no longer needed"
+        to: "bss:subdomain/identity-access-management"
+        personal_data: true
+      - fact: "The record of the confirmation"
+        to: "bss:subdomain/identity-access-management"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "bss.declined.access-review-result-not-accepted"
+      - "bss.undecided.access-need-confirmer"
+      - "bss.undecided.access-review-handover-message"
+    permission: "bss:permission/access-review/approve-access-review-result"
+    callers:
+      roles:
+        - "bss:role/access-administrator"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/access-administrator"
+      moment: before_effect
+      what_is_approved: "The review: whether each access is still needed and which access is passed on for removal."
+    open: true
+    open_note: "Who beyond Identity & access management is told the result is open (contract open question 1)."
+
+  - id: "bss:operation/access-review/read-access-review-result"
+    purpose: "Read a confirmed review: for each access held, whether it is still needed."
+    kind: query
+    when_to_use: >-
+      Use it to see the outcome of the last confirmed review of a system, or whether one is
+      recorded.
+    when_not_to_use: >-
+      It never returns an unconfirmed review. It does not say when the next review is due,
+      which is not decided.
+    inputs:
+      - fact: "The review that is due"
+        from: "bss:subdomain/identity-access-management"
+        personal_data: false
+        required: always
+        note: "Which system or data the review is asked for."
+    outputs:
+      - fact: "The confirmed review"
+        to: "open"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 6]
+    errors:
+      - "bss.not-ready.access-review-not-confirmed"
+      - "bss.not-found.no-access-review-recorded"
+      - "bss.undecided.access-review-period"
+      - "bss.undecided.access-review-handover-message"
+    permission: "bss:permission/access-review/read-access-review-result"
+    callers:
+      roles:
+        - "bss:role/access-administrator"
+        - "bss:role/data-steward"
+        - "mgmt:role/workplace-technology-administrator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The Workplace technology administrator is listed for the internal-system journey although no context-map row carries a review's result to Workplace technology & support (contract open question 1)."
+
+open_questions:
+  - "No context-map row and no cross-domain contract carries the accounts on a system at review time, or a review's result, between Identity & access management and Workplace technology & support beyond 'the joiner signal and the accounts created' (contract open question 1), so no event is defined."
+  - "Who confirms need, and what happens when nobody does, is open (contract open question 2); no operation for recording an owner's confirmation is designed, and the confirmation is an input fact."
+  - "How often a review is due is open (contract open question 3); no scheduling operation is designed."
+  - "How an AI agent's access is reviewed is open (contract open question 6)."
+  - "Three of the four operations touch personal data (who holds which access); the flags are to be reviewed with Privacy & data protection."

@@ -1,0 +1,117 @@
+---
+id: bss:catalog/contract/sourcing-options-advice
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: bss:capability/sourcing-options-advice
+graph_nodes: [bss:capability/sourcing-options-advice]
+sources:
+  - bss:catalog/capability/sourcing-options-advice
+  - bss:catalog/specification/sourcing-options-advice
+  - bss:catalog/policy/procurement-advice-is-advisory
+  - bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog
+  - bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
+  - bss:catalog/contract/pricing-budgeting-expense-advisory-to-sourcing-purchasing-team-budgets
+  - bss:catalog/contract/recruiting-partner-search
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+---
+
+# Sourcing options advice: capability contract
+
+Promises a team that asks for it the sourcing routes open to it for the need it stated, including a pointer to a vendor already held in the Management Team's Procurement for every product, handed back as advice. It never promises, and never returns, a choice of route or vendor, an order, a payment or an approval. Written for `bss:journey/recruiting-partner-engagement`, stage 2; the capability's other journeys were not examined (capability entry, "Used by").
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| Request for advice | That a team asks what to buy and how it could be sourced (entry, "Starts when") | Purchasing & outside services (Product Team), over the row "sourcing and vendor advice", which both maps show one-way, out to the team (Open question 6) | no | always |
+| The need | What the team needs a good or an outside service for, as the team states it (specification, Background) | Purchasing & outside services (Product Team) | no. Whether a need can name an outside provider who is one person is not recorded (Open question 8) | always |
+| Partner requirements | What the team needs from a recruiting partner (Recruiting partner search contract, Outputs) | Recruiting partner sourcing (Business Support), over the row "partner requirements" | no | when the need is a recruiting partner |
+| The team's budget | Open: recorded as arriving over the row "team budgets" (that cross-domain contract); meanwhile the team states it itself | Pricing, budgeting & expense advisory (Business Support) | no (subject to that contract's open questions) | Open |
+| Vendors held for every product | Which vendors every product depends on are held in the Management Team's Procurement | Procurement (Management Team). No context-map row carries it (Open question 2) | no | when one may serve the need |
+| Vendors already in use | Pointers to vendors already in use (graph, Vendor relationship advisor's contribution) | Vendor management advice (same domain). What is held is not recorded: "No inventory of each team's vendors is held outside the team" (`bss:journey/buying-rule-change-propagation`, stage 4, gap) | no | Open |
+| Guide to the open sourcing routes | The self-service guide (graph, Procurement guidance curator's contribution) | Sourcing & purchasing advice. Not written (Open question 1) | no | Open |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| Sourcing options | The sourcing routes open to the team for its need, with a pointer to a vendor held for every product where one serves the need; advice the team may follow or not | Purchasing & outside services (Product Team). In this journey, whether directly or through Recruiting partner sourcing is Open (Open question 7) | no (subject to Open question 8) |
+| The vendors under consideration | Which vendors the options brought into view, for guidance on the team's choice | Vendor management advice (same domain), row "vendors chosen"; what passes and when is Open (Open question 5) | no (subject to Open question 8) |
+| Record of the advice | Open (entry, open question 11) | Open | Open |
+
+## Preconditions
+
+1. The advice has been asked for: by the team, or, for a recruiting partner, by the partner requirements reaching Sourcing & purchasing advice after the team asked for help finding a partner. Nothing requires a team to ask (policy `procurement-advice-is-advisory`; context map, "Enable, don't gate").
+2. The need is stated (specification, Background). For a recruiting partner: the partner requirements have reached Sourcing & purchasing advice (scenario "A recruiting partner is sourced with the same advice as any other service"); made true by Recruiting partner search (`bss:capability/recruiting-partner-search`, contract guarantee 2).
+
+## Guarantees
+
+1. The team receives the sourcing routes open to it for the need it stated. Scenario: "A team receives the sourcing routes open to it for its need".
+2. Where a vendor that serves the need is already held in the Management Team's Procurement for every product, the options point the team to it. Scenario: "The advice points to a vendor already held for every product". How such a vendor becomes known is Open (Open question 2).
+3. A recruiting partner is sourced with the same advice as any other outside service. Scenario: "A recruiting partner is sourced with the same advice as any other service".
+4. What the team buys, by which route and from whom stay with the team, which places its own order; no approval from Business Support is needed. Scenario: "The team decides and buys; the advice chooses nothing and approves nothing".
+5. It chooses no route and no vendor, places no order, pays nothing, charges the team nothing for the advice, and never sets, changes or waives a limit. Same scenario; domain map, scope decisions "Procurement" and "Funding"; policy `procurement-advice-is-advisory`, "What it does not change".
+
+## Error behaviour
+
+Codes are defined in [`errors.md`](errors.md) where marked existing; the others are new and in this run's notes. No scenario covers any of these; the `undecided` ones stop and raise the open question.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| The need is not stated, or, for a recruiting partner, no partner requirements have arrived (precondition 2) | `bss.not-ready.sourcing-need-not-stated` | Nothing is set out; nothing is decided for the team | States the need, then asks again |
+| The capability is asked to choose the route or the vendor, or to place the order | `bss.declined.sourcing-decision-stays-with-team` | Nothing is chosen or ordered (guarantees 4 and 5) | The team decides and buys within its limits |
+| It must be known which vendors are held in the Management Team's Procurement for every product, or whether the team must use one | `bss.undecided.shared-vendor-pointer-source` | No vendor is presented as held for every product on a guess (guarantee 2) | Open: Open question 2; the team may ask the Management Team's Procurement itself |
+| A route depends on an outside-buying limit and the limits have no values | `bss.undecided.delegated-limit-values` (existing) | No limit is set, assumed or waived (guarantee 5) | Raises the open question; the routes are still set out |
+| The team's budget is needed and has not arrived over the row "team budgets" | `bss.undecided.team-budget-handover-to-sourcing` (existing) | No budget is assumed | The team states its budget itself; the open question stays raised |
+| The need is a technical component | `bss.undecided.build-or-buy-routing-of-buying-request` (existing) | No build-or-buy decision is taken or assumed here | Open: Open question 3; the decision is the Technical Team's |
+| The request comes from a team that is not a Product Team | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: Open question 4 |
+| It must be known whether a purchase is unusual or large enough for a person to join | `bss.undecided.person-joining-sourcing-advice` | Open | Open: Open question 9 |
+| The vendors under consideration are to pass to Vendor management advice | `bss.undecided.vendors-under-consideration-handover` | Nothing is passed on by an unrecorded rule | The team states its vendors when it asks for selection guidance; the open question stays raised (Open question 5) |
+| The review afterwards finds advice already handed over to be wrong | `bss.undecided.sourcing-options-found-wrong-at-review` | Open; the team's decisions stay its own | Open: Open question 9 |
+| Sourcing options are looked for and none has been given | `bss.not-found.no-sourcing-options-given` | Nothing is returned as advice | Asks for the advice |
+
+## Rules enforced
+
+- `bss:catalog/policy/procurement-advice-is-advisory`: precondition 1, guarantees 4 and 5, and the declined error.
+- `bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog`: guarantee 5 (no limit set, changed or waived).
+- Context map, section 1, row "partner requirements" ("Recruiting partners are sourced with the same advice as any other service"): guarantee 3. Not a catalog rule.
+
+## Related capabilities
+
+Edges within `bss:journey/recruiting-partner-engagement` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `bss:capability/service-request-intake` | precedes | `bss:capability/sourcing-options-advice` | Stage 1 before stage 2. The request taken in is for help finding a partner, not for this advice, so not `requires` |
+| `bss:capability/sourcing-options-advice` | requires | `bss:capability/recruiting-partner-search` | Precondition 2 holds, for a recruiting partner, only because that capability passed on the partner requirements (its guarantee 2). Same stage 2 |
+| `bss:capability/sourcing-options-advice` | parallel_with | `bss:capability/recruiting-partner-performance-review` | Same stage 2; neither needs the other's output |
+| `bss:capability/sourcing-options-advice` | precedes | `bss:capability/vendor-security-requirements-guidance` | Stage 2 before stage 3 |
+| `bss:capability/sourcing-options-advice` | precedes | `bss:capability/vendor-selection-guidance` | Stage 2 before stage 4. The hand-over of the vendors under consideration is Open and the team may state them itself, so not `requires` |
+
+## Links
+
+- Capability entry: [`../capabilities/sourcing-options-advice.md`](../capabilities/sourcing-options-advice.md)
+- Specification: [`../specifications/sourcing-options-advice.feature`](../specifications/sourcing-options-advice.feature)
+- Rules: [`../policies/procurement-advice-is-advisory.md`](../policies/procurement-advice-is-advisory.md); [`../policies/delegated-limits-set-by-the-management-team-published-in-the-service-catalog.md`](../policies/delegated-limits-set-by-the-management-team-published-in-the-service-catalog.md)
+- Decisions: Business Support domain map, scope decisions "Procurement", "Funding" and "Buying services from outside"; Decisions from review, "Who buys, and who advises?" and "Who sets the limits for outside buying, delegated signature and team pricing?"
+- Cross-domain contracts it relies on: [`sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md`](sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md), over the row "sourcing and vendor advice" (exists; its "Exposed" table marks sourcing options Open); [`pricing-budgeting-expense-advisory-to-sourcing-purchasing-team-budgets.md`](pricing-budgeting-expense-advisory-to-sourcing-purchasing-team-budgets.md), over the row "team budgets" (exists). None exists for the row "partner requirements": what is exposed there is owned in Recruiting partner sourcing, so it is not written from this side. The row "vendors chosen" joins two subdomains of one domain, which may share a model, so no cross-domain contract is written for it.
+
+## Open questions
+
+Questions 2, 3, 4 and 7 are for the steward (the answer would change a stage or a specification outcome); the rest are parked.
+
+1. Which sourcing routes exist; the self-service guide is not written (entry, open question 1).
+2. How the vendors held in the Management Team's Procurement for every product are known here, and whether a team must consider or use one (entry, open question 2). Would add a context-map row and decide the outcome of the second scenario.
+3. How a need that is a technical component reaches the Technical Team's build-or-buy decision (entry, open question 3).
+4. Which teams may ask (entry, open question 4).
+5. What passes to Vendor management advice over "vendors chosen", and when (entry, open question 6).
+6. The team's request and need travel against a one-way row (cross-domain contract for "sourcing and vendor advice", open question 1).
+7. Who receives the advice in this journey: the team directly, or through Recruiting partner sourcing with the fitting partners (entry, open question 7). Would decide whether stage 2 is one hand-back to the team or two.
+8. Whether a need or an option can name an individual; if so, inputs and outputs are personal data (entry, open question 10).
+9. When a person joins for an unusual or large purchase, and the review afterwards (entry, open question 5).
+10. What "partner requirements" are, and the missing cross-domain contract for that row (entry, open question 8); whether "sourced with the same advice as any other service" becomes a policy (entry, open question 9); the record of the advice and the service level (entry, open question 11).

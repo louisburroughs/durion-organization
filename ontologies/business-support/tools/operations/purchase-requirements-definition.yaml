@@ -19,8 +19,8 @@ contract: "bss:catalog/contract/purchase-requirements-definition"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: not grouped."
 
 operations:
   - id: "bss:operation/purchase-requirements-definition/issue-purchase-requirements-drafts"

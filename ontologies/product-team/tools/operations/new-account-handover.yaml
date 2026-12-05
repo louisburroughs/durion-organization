@@ -1,0 +1,118 @@
+# Tool design for the capability "New account handover". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/new-account-handover, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the handover agrees and changes no term; the terms are the
+# ones the confirmed register entry holds.
+
+id: "pt:tools/operations/new-account-handover"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/new-account-handover"
+contract: "pt:catalog/contract/new-account-handover"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/new-account-handover/hand-over-new-account"
+    purpose: "Assemble a won customer's agreed terms from the register and pass the new account to Customer success & accounts."
+    kind: command
+    when_to_use: >-
+      Use it when a customer has been won and its signed contract has a confirmed entry in the customer contract register.
+    when_not_to_use: >-
+      Never use it for a customer that is not won, or from a proposed register entry.
+      It agrees nothing and changes no term; a change of terms goes to Customer terms negotiation.
+    inputs:
+      - fact: "The won customer"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: always
+      - fact: "The agreed terms"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: always
+      - fact: "That the subscription is active"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+        required: open
+        note: "Open: whether an active subscription is a condition (contract open question 1)."
+    outputs:
+      - fact: "The new account and its agreed terms"
+        to: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3]
+    errors:
+      - "pt.not-ready.customer-not-won"
+      - "pt.undecided.opportunity-won-not-defined"
+      - "pt.not-found.customer-contract-not-in-register"
+      - "pt.not-ready.register-entry-not-confirmed"
+      - "pt.undecided.self-service-terms-in-register"
+      - "pt.not-permitted.handover-changes-no-terms"
+      - "pt.undecided.handover-to-onboarding-not-agreed"
+      - "pt.undecided.handover-before-subscription-active"
+    permission: "pt:permission/new-account-handover/hand-over-new-account"
+    callers:
+      roles:
+        - "pt:role/account-executive"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/customer-success-partner"
+      moment: after_effect
+      what_is_approved: "That the handover received states the new account and its agreed terms, reviewed afterwards."
+    open: true
+    open_note: "What starts the handover, and whether it also goes to Customer onboarding & education, are open (contract open questions 1 and 2)."
+
+  - id: "pt:operation/new-account-handover/read-new-account-handover"
+    purpose: "Read a handover: the new account and the agreed terms passed with it."
+    kind: query
+    when_to_use: >-
+      Use it when customer success receives a new account, or reviews a handover afterwards.
+    when_not_to_use: >-
+      It changes nothing. For what a contract obliges later on, read the customer contract register, not the handover.
+    inputs:
+      - fact: "The customer asked about"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The new account and its agreed terms"
+        to: "pt:role/customer-success-partner"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "pt.not-found.new-account-handover-not-found"
+    permission: "pt:permission/new-account-handover/read-new-account-handover"
+    callers:
+      roles:
+        - "pt:role/customer-success-partner"
+        - "pt:role/account-executive"
+        - "pt:role/onboarding-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Reading by the Onboarding specialist rests on the journey alone; no context-map row carries the handover to Customer onboarding & education."
+
+events:
+  - id: "pt:event/new-account-handover/new-account-handed-over"
+    direction: emits
+    fact: "The new account and its agreed terms"
+    personal_data: true
+    cross_domain_contract: "pt:catalog/contract/sales-customer-contracts-to-customer-success-accounts-new-accounts"
+    counterpart: "pt:subdomain/customer-success-accounts"
+    operation: "pt:operation/new-account-handover/hand-over-new-account"
+
+open_questions:
+  - "The approver after the effect is the Customer success partner, following the graph's mode reason; the accountable role is the Account executive."
+  - "No operation returns a handover found wrong on review: what follows is open."
+  - "The personal-data flags have not been reviewed by Data Management & Security."

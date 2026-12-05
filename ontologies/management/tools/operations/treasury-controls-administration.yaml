@@ -17,8 +17,8 @@ contract: "mgmt:catalog/contract/treasury-controls-administration"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
 
 operations:
   - id: "mgmt:operation/treasury-controls-administration/check-bank-controls-against-authority"

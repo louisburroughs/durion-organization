@@ -1,0 +1,117 @@
+---
+id: mgmt:catalog/contract/billing-service-configuration
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/billing-service-configuration
+graph_nodes: [mgmt:capability/billing-service-configuration]
+sources:
+  - mgmt:catalog/capability/billing-service-configuration
+  - mgmt:catalog/specification/billing-service-configuration
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/management/knowledge-graph/graph.yaml
+---
+
+# Billing service configuration: capability contract
+
+Promises everyone who relies on the standard billing service that its configuration changes only by a change prepared for a stated need and approved by a role holder, that the billing service stays separate from the finance system, and promises a Product Team that configuration never weighs the prices and plans the team has agreed. Written for `pt:journey/price-and-plan-change`, stage 6. Which part of putting prices and plans live belongs to this contract and which to the Product Team's capability of the same name is open (open question 1). The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The need for a change | What the billing service is to hold or do differently, and why. An input fact, not a request that is approved. In the journey: the prices and plans a Product Team has agreed by consensus. Open: no context-map row carries it (entry, open question 7) | Pricing & subscriptions (Product Team) in the journey; Revenue collection & billing operations for its own needs; Open for the Technical Team's billing requirements | no | always |
+| The current configuration | What the billing service is set up to hold and do | Revenue collection & billing operations; reaches the provider through an anti-corruption layer (context map, Billing service provider) | no | always |
+| The team pricing limit | The delegated limit for pricing (Management glossary, "Delegated limits") | Governance; published by Business Support in the service catalog. Open: its value, and whether configuration checks it (entry, open question 2) | no | Open |
+| The approval or the decline of a prepared change | A role holder's decision on the change | Billing operations specialist (candidate role). Open: who may approve (entry, open question 4) | no | always, before a change is in effect |
+| The provider's confirmation | That the change is in effect in the billing service (context map, Billing service provider: two-way) | Billing service provider (external party, through an anti-corruption layer) | no | before a change is treated as in effect |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The prepared change, awaiting approval | A change to the configuration, prepared for the stated need. Open: whether it is tested first (entry, open question 3) | Billing operations specialist | no |
+| The configuration in effect | What the billing service is now set up to hold and do | Revenue collection & billing operations; Billing service provider (external party) | no |
+| That the change is in effect, or was declined | What became of the need. *Proposed:* shape only; no row carries it back | Whoever stated the need. In the journey: Pricing & subscriptions (Product Team) | no |
+
+The data in the billing service (customers' identities and payment records) is neither an input nor an output of a configuration change. It is held in Revenue collection & billing operations and is personal data where a customer is an individual.
+
+## Preconditions
+
+1. A need for a change has been stated ("A configuration change takes effect only once a role holder has approved it", Given: "prepared for a stated need").
+2. For a change to be in effect: a change has been prepared for the need ("A prepared change that is not approved changes nothing", Given).
+3. For a change to be in effect: a role holder has approved the prepared change ("A configuration change takes effect only once a role holder has approved it"; rests on the capability's candidate mode).
+
+## Guarantees
+
+1. A change to the configuration of the standard billing service is in effect only once a role holder has approved it ("A configuration change takes effect only once a role holder has approved it").
+2. A prepared change that no role holder has approved changes nothing: customers are billed on the configuration in effect before it ("A prepared change that is not approved changes nothing").
+3. A declined change does not stand and the configuration is unchanged ("A declined change does not stand").
+4. Nothing configured here changes the configuration or data of the finance system ("The billing service stays separate from the finance system").
+5. No account on, or access to, the billing provider's console is granted here ("Access to the billing provider's console is not granted here").
+6. Configuration never weighs, approves or refuses the prices and plans a Product Team has agreed: they arrive as a fact (entry, Exceptions; no scenario, because the split with the team's plan setup is open).
+7. Nothing here holds or changes the contract with the billing provider (entry, Exceptions; no scenario).
+
+## Error behaviour
+
+Codes marked *new* are proposed in this run's notes and are not in `errors.md` yet. No scenario covers the `undecided`, `not-found` and `provider-unavailable` ones.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A change is to be prepared and no need has been stated | `mgmt.not-ready.billing-service-change-not-stated` (*new*) | Nothing is prepared | States the need, then starts again |
+| It must be settled whether a change to a plan or a price is the team's own plan setup or the Management Team's configuration | `mgmt.undecided.billing-configuration-split-with-team-plan-setup` (*new*) | Nothing is assumed about who makes the change; the configuration is unchanged | Stops and raises the open question (entry, open question 1) |
+| The price or plan to be configured is outside the team pricing limit, or the limit has no value and a check is asked for | `mgmt.undecided.pricing-limit-check-at-configuration` (*new*) | Nothing is treated as within or outside a limit by assumption (guarantee 6) | Stops and raises the open question (entry, open question 2) |
+| A change is to take effect, or is asked for as the configuration, and no role holder has approved it | `mgmt.not-ready.billing-service-change-not-approved` (*new*) | The configuration in effect is unchanged (guarantee 2) | Takes the prepared change to approval |
+| The role holder declines a prepared change | `mgmt.declined.billing-service-change-not-accepted` (*new*) | The change does not stand; the configuration is unchanged (guarantee 3) | Changes the need or has the change prepared again |
+| A change is asked about, approved or declined and none has been prepared | `mgmt.not-found.billing-service-change-not-found` (*new*) | Nothing is returned as a change | Checks whether a need was stated |
+| It is asked whether, or how, a change must be tested before approval | `mgmt.undecided.billing-service-change-testing` (*new*) | Nothing is assumed | Stops and raises the open question (entry, open question 3) |
+| An account on, or access to, the provider's console is asked for here | `mgmt.not-permitted.console-access-outside-workplace-technology` (*new*) | No account or access is granted (guarantee 5) | Takes the need to Workplace technology & support |
+| A change to the finance system's configuration or data is asked for here | `mgmt.not-permitted.finance-system-change-outside-accounting` (*new*) | The finance system is unchanged (guarantee 4) | Takes the need to Accounting & financial reporting |
+| The billing provider has not confirmed that an approved change is in effect | `mgmt.provider-unavailable.billing-service-change-not-confirmed` (*new*) | The change is not treated as in effect | Asks the provider again; Open |
+| A change in effect is found to be wrong, or existing subscribers would be charged differently by it | `mgmt.undecided.billing-change-effect-on-existing-subscribers` (*new*) | Nothing is corrected or migrated by assumption | Stops and raises the open question (entry, open question 5; journey gap, stage 7) |
+| It is asked what looking after the billing data requires (correction, retention, disposal) | `mgmt.undecided.billing-data-care-not-defined` (*new*) | Open | Stops and raises the open question (entry, open question 6) |
+
+## Rules enforced
+
+- Management domain map, Decisions from review, "Is the standard billing service part of the finance system?" (no catalog entry): guarantees 4 and 5.
+- Management domain map, Decisions from review, the shared vendor decision (no catalog entry): guarantee 7.
+- Product Team domain map, Pricing & subscriptions ("Setting prices and plans within the Management Team's pricing limits"), and the context-map design rule that an interface to a Product Team is never a routine approval gate: guarantee 6.
+- The capability's candidate mode (graph: "a role holder approves each because errors charge every customer wrongly"): precondition 3, guarantees 1 to 3. A candidate, not a rule.
+
+## Related capabilities
+
+Edges to other capabilities of the journey *Introducing or changing prices and plans* (`pt:journey/price-and-plan-change`).
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Team decision record (`pt:capability/team-decision-record`) | precedes | Billing service configuration | Order only: stage 5 (team agreement of prices and plans) comes before stage 6. No row carries the agreed prices and plans to this capability, so no `requires` is reported |
+| Billing service configuration | parallel_with | Billing service configuration (Product Team) (`pt:capability/billing-service-configuration`) | Both are in stage 6; the split between them is not drawn, so no source makes one wait for the other |
+| Billing service configuration | parallel_with | Billing integration operation (`pt:capability/billing-integration-operation`) | Same stage; no source makes one wait for the other |
+| Billing service configuration | precedes | Subscription order handling (`pt:capability/subscription-order-handling`) | Order only: stage 6 before stage 7 |
+
+No edge is reported to delegated limit setting or delegated limits publication (stage 4): whether configuration checks the pricing limit is open.
+
+## Links
+
+- Capability entry: [`../capabilities/billing-service-configuration.md`](../capabilities/billing-service-configuration.md)
+- Specification: [`../specifications/billing-service-configuration.feature`](../specifications/billing-service-configuration.feature)
+- Rules: none in the catalog; the decisions below.
+- Decisions: Management domain map, Decisions from review, "Is the standard billing service part of the finance system?"; "Who holds the contract and owns the relationship with a vendor every product depends on, such as the billing provider?"
+- Cross-domain contracts it relies on: none written. No context-map row carries a configuration need from a Product Team or the Technical Team; the row "Workplace technology & support, Revenue collection & billing operations: Staff accounts and access to the billing provider's console" is that subdomain's to write.
+
+## Open questions
+
+1. The split with `pt:capability/billing-service-configuration` (entry, open question 1). Until it is decided this contract promises how a change takes effect, not which changes are made here.
+2. Whether configuration checks the team pricing limit (entry, open question 2). Guarantee 6 says it does not weigh the team's prices; a check against a published limit might still be wanted and no source says.
+3. Testing before approval, and who approves (entry, open questions 3 and 4).
+4. A wrong change and its effect on customers; notice to and migration of existing subscribers (entry, open question 5).
+5. The care of the billing data has no guarantee here beyond where it is held (entry, open question 6): the capability's description covers it and no source says what it requires.
+6. The output "That the change is in effect, or was declined" is *Proposed* shape with no row behind it.
