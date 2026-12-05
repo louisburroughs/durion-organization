@@ -2,7 +2,8 @@
 # status: draft
 # steward: TBD
 # capability: mgmt:capability/common-need-identification
-# rules: none of its own; the decision that follows is governed by pt:catalog/invariant/consensus-not-voting
+# rules: none of its own; the decision on opening a vacancy (stage 3, after the budget check) is governed by
+#        pt:catalog/invariant/consensus-not-voting. The need is not a consensus decision of its own (decision of 5 December 2026).
 # sources: ontologies/management/domain-models/journey-map.md ("Common journey shapes", stage 1);
 #          bss:catalog/specification/staffing-needs-identification (the only filler with a specification);
 #          ontologies/management/domain-models/domain-map.md (Decisions from review, 4 and 5 December 2026)
@@ -20,11 +21,11 @@ Feature: Need identification (common)
   Scenario: A membership need is stated
     When what the team lacks is worked out from those views
     Then the membership need states what the team lacks and what a new member is needed for
-    And the membership need is put to the team for its consensus decision
+    And the membership need goes to the check of the planned hire against the team budget
 
   Scenario: Stating a membership need does not open a vacancy
-    Given the membership need has been put to the team
-    When the team has not reached consensus on it
+    Given a membership need has been stated
+    When the team has not reached consensus on opening a vacancy for it
     Then no vacancy is defined or opened
     And the choice of what to do about the need remains the team's
 

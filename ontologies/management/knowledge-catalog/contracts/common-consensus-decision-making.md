@@ -28,6 +28,7 @@ Promises whoever brings a collective matter to the team that it ends in one of t
 | --- | --- | --- | --- | --- |
 | The matter to decide | A question the team must decide collectively | Any of the team's domains (bound per team) | depends on the matter | always |
 | The membership need | What the team lacks and what a new member is needed for | The team's Membership & hiring subdomain (Need identification (common)) | no | at stage 3 of the hiring shape |
+| The result of the budget check | Whether the planned hire fits the team's operating budget (fits / does not fit). Not a budget confirmation, which stays open | The team's budget subdomain (Operating budget planning (common)) | no | at stage 3 of the hiring shape |
 | The candidates the team has interviewed | Who the candidates are and what the team learned of them | The team's Membership & hiring subdomain (Member selection (common)) | yes; held in the team's own records, in Membership & hiring | at stage 6 of the hiring shape |
 | Each member's position on the matter | Agreement or not | The team's members | yes; held by the team | always |
 
@@ -44,7 +45,7 @@ Promises whoever brings a collective matter to the team that it ends in one of t
 
 1. The matter is one the team must decide collectively (specification, Background). A matter within one member's agreed delegated authority is not handled here (`pt:catalog/invariant/consensus-not-voting`, point 4).
 2. The matter is not reserved outside the team (entry, Exceptions).
-3. Stage 3: a membership need has been put to the team (scenario "The team agrees by consensus to open a vacancy"; made true by the team's filler of `mgmt:capability/common-need-identification`).
+3. Stage 3: a membership need has been stated and the team knows the result of the check of the planned hire against its budget (scenario "The team agrees by consensus to open a vacancy"; made true by the team's fillers of `mgmt:capability/common-need-identification` and `mgmt:capability/common-operating-budget-planning`). The need is not agreed by a consensus decision of its own; this is the only consensus before selection (decision of 5 December 2026, Management domain map, Decisions from review).
 4. Stage 6: the team has interviewed the candidates for a vacancy (scenario "The team selects a candidate by consensus"; made true in the team's filler of `mgmt:capability/common-member-selection`).
 
 ## Guarantees
@@ -65,6 +66,7 @@ Promises whoever brings a collective matter to the team that it ends in one of t
 | The matter is within one member's agreed delegated authority | `mgmt.declined.matter-within-delegated-authority` | The team makes no collective decision on it | The member acts within the delegated authority |
 | The matter is reserved outside the team | `mgmt.not-permitted.matter-reserved-outside-team` | The team makes no decision on it | Take it to where it is reserved |
 | A decision on opening a vacancy is asked for and no membership need has been put to the team | `mgmt.not-ready.membership-need-not-put-to-team` | No decision on a vacancy is made | State the need (Need identification (common)), then bring it to the team |
+| A decision on opening a vacancy is asked for and the result of the budget check is not known to the team | Open: no code is defined | No decision on a vacancy is made | Check the planned hire against the team budget (Operating budget planning (common)), then bring the matter to the team |
 | A selection is asked for and the team has no candidates for its vacancy | `mgmt.not-ready.no-candidates-for-vacancy` | Nobody is selected | See the Member selection (common) contract |
 | A member, or a candidate for membership, has a personal stake in the matter | `mgmt.undecided.personal-stake-in-decision` | Open: no source says how this changes the decision | Stop and raise the open question (the conflict-of-interest rule comes from Governance and is not in a catalog) |
 | A failed consensus may have become a persistent deadlock | `mgmt.undecided.persistent-deadlock-criteria` | The matter stays undecided | Stop and raise the open question |
@@ -80,11 +82,11 @@ Edges to capabilities of `mgmt:journey/common-member-hiring` only, and only wher
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Need identification (common) (`mgmt:capability/common-need-identification`) | triggers | Consensus decision-making (common) | At stage 3 the matter decided is the need put to the team (precondition 3). Not `requires`: that would have to hold in every journey (`bss:catalog/contract/consensus-decision-making`) |
+| Operating budget planning (common) (`mgmt:capability/common-operating-budget-planning`) | precedes | Consensus decision-making (common) | Stage 2 before stage 3: the team decides on opening the vacancy knowing the need and the result of the budget check (precondition 3; decision of 5 December 2026). Not `requires`: that would have to hold in every journey. Need identification (common) `precedes` the budget check (that slot's contract) and no longer `triggers` this capability |
 | Consensus decision-making (common) | precedes | Vacancy definition (common) (`mgmt:capability/common-vacancy-definition`) | Guarantee 4: no vacancy is defined before the consensus to open (`bss:catalog/contract/consensus-decision-making`) |
 | Member selection (common) (`mgmt:capability/common-member-selection`) | requires | Consensus decision-making (common) | Its outcome is this capability's stage 6 decision (guarantee 5; both fillers' contracts) |
 
-Not carried over: both fillers' contracts say the budget capability `requires` this one (the budget check starts from the consensus decision). The shape puts the budget check (stage 2) before the consensus (stage 3), so that edge would contradict the shape; see the entry, difference 1.
+Not carried over: both fillers' contracts say the budget capability `requires` this one (the budget check starts from the consensus decision). The shape puts the budget check (stage 2) before the consensus (stage 3), and the decision of 5 December 2026 settled that no consensus on the need comes before the check, so that edge does not hold for the hiring check; see the entry, difference 1.
 
 ## Links
 
@@ -103,5 +105,5 @@ Not carried over: both fillers' contracts say the budget capability `requires` t
 4. Whether the team may delegate opening a vacancy or the selection to one member under agreed delegated authority.
 5. No time limit is recorded for any decision, hiring included.
 6. Guarantee 6 and the rows for delegated authority and reserved matters have no scenario.
-7. Whether the need for a new member is a consensus decision of its own before the budget check (entry, difference 1); precondition 3 and guarantee 4 follow the shape.
+7. Settled; no longer open (precondition 3). The number is kept so that references to the questions below still hold. Still open here: no error code is defined for a decision on opening a vacancy asked for before the budget result is known.
 8. Guarantee 3 keeps the Product Team's wording. For the Business Support Team's own decisions coaching by its own domain is open, and for the Management Team's own decisions "goes to the Management Team" has no recorded meaning (entry, difference 2 and open question 8).

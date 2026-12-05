@@ -9,8 +9,9 @@
 #          mgmt:rag/organizational-operating-model, section "Consensus, not voting" (evidence, working draft)
 # A slot: written once for "the team"; each team's filler adds only bindings and recorded differences.
 # Not specified because undecided: what counts as consensus, who must take part, criteria for persistent deadlock,
-#          a member's personal stake, whether the need is a consensus decision of its own before the budget check.
-#          See the entry's Differences and Open questions.
+#          a member's personal stake. See the entry's Differences and Open questions.
+# Decided 5 December 2026: the need is not a consensus decision of its own; the only consensus before selection
+#          is the consensus to open the vacancy, after the budget check.
 Feature: Consensus decision-making (common)
   The team reaches a decision by consensus, never by voting.
 
@@ -38,7 +39,8 @@ Feature: Consensus decision-making (common)
     And the matter is still not a decision of the team
 
   Scenario: The team agrees by consensus to open a vacancy
-    Given a membership need has been put to the team
+    Given a membership need has been stated
+    And the team knows the result of the check of the planned hire against its budget
     When the team reaches consensus on opening a vacancy for it
     Then opening the vacancy is a decision of the team
     And no vacancy is defined or opened while consensus is not reached

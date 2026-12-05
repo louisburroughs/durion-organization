@@ -55,7 +55,7 @@ A slot has no mode and no provider. Each filler carries its own candidate mode i
 
 A matter that the team must decide collectively is raised. In the hiring shape this happens twice:
 
-- Stage 3 (`open`): a membership need has been put to the team and the team must decide whether to open a vacancy.
+- Stage 3 (`open`): a membership need has been stated (stage 1) and the planned hire checked against the team budget (stage 2), and the team must decide, knowing both, whether to open a vacancy. This is the only consensus before selection: the need is not agreed by a consensus decision of its own.
 - Stage 6 (`selection`): the team has interviewed the candidates and must choose one.
 
 ## Ends when
@@ -93,9 +93,9 @@ Recording the decision is a separate capability in each team, not part of this o
 
 ## Differences between the teams' versions
 
-Where the versions differ the Product Team's wording is kept, except where the shape itself (decided 5 December 2026) says otherwise. Nothing here is decided.
+Where the versions differ the Product Team's wording is kept, except where the shape itself (decided 5 December 2026) says otherwise. Nothing here is decided, except item 1.
 
-1. **What the first hiring decision is, and when.** Product Team: the team agrees that it needs a new member at its stage 1, and the journey then goes on to the budget check. Business Support: the team agrees to open a vacancy, and the budget is confirmed afterwards. The shape puts the consensus at stage 3, after the budget check at stage 2. The common text follows the shape's stage ("consensus to open") and says nothing about the budget.
+1. **What the first hiring decision is, and when.** Settled by the decision of 5 December 2026 (Management domain map, Decisions from review): the first hiring decision is the consensus to open the vacancy, at stage 3, after the need is stated (stage 1) and the planned hire is checked against the budget (stage 2); the need is not agreed by a consensus decision of its own. The two fillers' versions, written earlier, still differ from it (Product Team: the team agrees that it needs a new member at its stage 1, before the budget check; Business Support: the team agrees to open a vacancy, and the budget is confirmed afterwards).
 2. **Coaching and advice when consensus fails.** Product Team: the team can ask Business Support to coach and advise it. Business Support: facilitation of its own decisions by its own Coaching & Advice domain is open, and its specification omits it. The Product Team's wording is kept.
 3. **Delegated authority.** The Product Team's contract makes it a precondition; Business Support's also gives it an error row. The common contract has both.
 4. **"Reserved outside the team" (Product Team) or "reserved to the Management Team" (Business Support).** The Product Team's wording is kept. What is reserved from the non-Product teams' own decisions is not set out in their domain maps.
@@ -111,6 +111,6 @@ Where the versions differ the Product Team's wording is kept, except where the s
 4. **Time limits.** None is recorded for any decision, hiring included.
 5. **Does a member with a personal stake take part?** Depends on the Management Team's conflict-of-interest rule, which is not in a catalog.
 6. **May the team delegate the opening of a vacancy or the selection to one member** under agreed delegated authority? No source says.
-7. **Is the need for a new member a consensus decision of its own**, before the budget check, as in the Product Team's version (difference 1)?
+7. Settled; no longer open (difference 1). The number is kept so that references to the questions below still hold.
 8. **Where does an unresolved matter of the Management Team itself go?** The exception reads "goes to the Management Team"; no source says what that means for that team's own decisions.
 9. **Role question, parked:** who holds each team's consensus role, and whether it rotates, is a role question for the Management domain map's open questions.

@@ -39,7 +39,7 @@ In each team's **Team Management** domain (in the Product Team, the **Management
 
 A slot names no team's role. The roles are bound per team (candidates, none agreed):
 
-- **Accountable:** the team's membership role, for the vacancy being defined. That the team needs the member, and later whom it chooses, are the team's decisions by consensus.
+- **Accountable:** the team's membership role, for the vacancy being defined. That the team opens the vacancy, and later whom it chooses, are the team's decisions by consensus.
 - **Contributing:** the team's budget role, for the budget for the vacancy (see Differences, 2).
 - **From the Management Team:** the role that keeps the hiring procedures and the role and pay frameworks the vacancy follows (Talent acquisition).
 

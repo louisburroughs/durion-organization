@@ -19,7 +19,7 @@ sources:
 
 # Need identification (common): capability contract
 
-Promises the team that a membership need put to it states what the team lacks and what a new member is needed for, and that stating a need decides nothing. A slot's contract: written once for "the team"; each team's filler binds its own subdomain and roles and records its differences. Used at stage 1 of `mgmt:journey/common-member-hiring`. The grouping of inputs and outputs is *Proposed*.
+Promises the team that a stated membership need says what the team lacks and what a new member is needed for, and that stating a need decides nothing: the need goes to the budget check (stage 2) and then to the team's consensus decision on opening a vacancy (stage 3), and is not a consensus decision of its own (decision of 5 December 2026, Management domain map, Decisions from review). A slot's contract: written once for "the team"; each team's filler binds its own subdomain and roles and records its differences. Used at stage 1 of `mgmt:journey/common-member-hiring`. The grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
@@ -32,7 +32,7 @@ Promises the team that a membership need put to it states what the team lacks an
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The membership need, put to the team | What the team lacks and what a new member is needed for | The team's Consensus decisions & escalation subdomain (Consensus decision-making (common)) | no |
+| The stated membership need | What the team lacks and what a new member is needed for | The team's budget subdomain (Operating budget planning (common)), for the check at stage 2; then the team's Consensus decisions & escalation subdomain (Consensus decision-making (common)), for the decision on opening a vacancy at stage 3 | no |
 | No membership need | That no need was stated | The team's Membership & hiring subdomain | no |
 
 ## Preconditions
@@ -41,8 +41,8 @@ Promises the team that a membership need put to it states what the team lacks an
 
 ## Guarantees
 
-1. A membership need put to the team states what the team lacks and what a new member is needed for ("A membership need is stated").
-2. Stating a membership need opens no vacancy and decides nothing: what to do about the need is the team's consensus decision ("Stating a membership need does not open a vacancy").
+1. A stated membership need says what the team lacks and what a new member is needed for, and goes to the check of the planned hire against the team budget ("A membership need is stated").
+2. Stating a membership need opens no vacancy and decides nothing: what to do about the need is the team's consensus decision on opening a vacancy, at stage 3, after the budget check ("Stating a membership need does not open a vacancy").
 3. A membership need names skills, roles or responsibilities, never a member or a candidate ("A membership need names no person").
 
 ## Error behaviour
@@ -55,16 +55,16 @@ Promises the team that a membership need put to it states what the team lacks an
 
 ## Rules enforced
 
-- `pt:catalog/invariant/consensus-not-voting` (points 1 and 2, as far as the sources extend them to every team): guarantee 2. The capability never decides for the team.
+- `pt:catalog/invariant/consensus-not-voting` (points 1 and 2, as far as the sources extend them to every team): guarantee 2, for the decision on opening a vacancy. The capability never decides for the team.
 - `mgmt:catalog/policy/hiring-within-corporate-procedures`: nothing is enforced here; a vacancy that follows a need is opened within the procedures, outside this capability.
 
 ## Related capabilities
 
-Edges to capabilities of `mgmt:journey/common-member-hiring` only, and only where a filler's contract shows them.
+Edges to capabilities of `mgmt:journey/common-member-hiring` only. The edge below rests on the decision of 5 December 2026, not on a filler's contract: the Business Support filler's contract still reports `triggers` Consensus decision-making, which no longer holds for the shape.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Need identification (common) | triggers | Consensus decision-making (common) (`mgmt:capability/common-consensus-decision-making`) | Guarantee 1: the need is put to the team for its consensus decision (`bss:catalog/contract/staffing-needs-identification`, Related capabilities) |
+| Need identification (common) | precedes | Operating budget planning (common) (`mgmt:capability/common-operating-budget-planning`) | Guarantee 1: the stated need goes to the budget check (stage 1 before stage 2); the consensus on opening a vacancy follows the check, at stage 3 |
 
 ## Links
 
@@ -79,6 +79,6 @@ Edges to capabilities of `mgmt:journey/common-member-hiring` only, and only wher
 
 1. What makes a gap a membership need is not defined.
 2. How the company's workforce planning bears on the team's need; the input is marked Open.
-3. Whether the accountable role approves the drafted need before it is put to the team (one team's version only; entry, difference 3).
+3. Whether the accountable role approves the drafted need before it goes to the budget check (one team's version only; entry, difference 3).
 4. Which views the need is worked out from differs per team and is bound there (entry, difference 2).
 5. What is recorded when no need is stated, and for how long.
