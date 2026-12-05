@@ -111,6 +111,16 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/service-request-coordinator
+- id: bss:access/cost-allocation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/cost-allocation/record-cost-allocation
+  - bss:permission/cost-allocation/read-cost-allocation
+  basis: owned_by
+  roles:
+  - bss:role/product-economics-analyst
 - id: bss:access/demand-view-preparation-and-approval
   label: Prepare and approve the demand view
   description: Turning recorded service usage into a demand view and answering for it before Business Support plans its capacity from it.
@@ -677,6 +687,17 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/bss-tmlu-record-keeper
+- id: bss:access/responsibility-allocation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/responsibility-allocation/list-responsibility-spread
+  - bss:permission/responsibility-allocation/record-responsibility-allocation
+  - bss:permission/responsibility-allocation/withdraw-responsibility-allocation
+  basis: owned_by
+  roles:
+  - bss:role/bss-tmlu-record-keeper
 - id: bss:access/retention-period-look-up-for-employee-records
   label: Look up the retention period for employee records
   description: Reading the published period that applies to the employee record of a person whose employment has ended, so that it can be carried out where the record is held.
@@ -745,6 +766,17 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/people-practice-trainer
+- id: bss:access/security-awareness-guidance
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/security-awareness-guidance/issue-security-guidance
+  - bss:permission/security-awareness-guidance/read-awareness-material
+  - bss:permission/security-awareness-guidance/list-guidance-given
+  basis: owned_by
+  roles:
+  - bss:role/security-risk-architect
 - id: bss:access/service-catalog-reading-by-teams
   label: Find a Business Support service
   description: Reading the published service catalog to find a service and how to ask for it. Needs no approval and carries no charge.

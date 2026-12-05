@@ -196,6 +196,26 @@ permissions:
   ai_agent: none
   description: See whether a matter is a decision of the Business Support Team or still undecided, without seeing any member's position.
   described: true
+- id: bss:permission/cost-allocation/record-cost-allocation
+  capability: bss:capability/cost-allocation
+  kind: command
+  operations:
+  - bss:operation/cost-allocation/record-cost-allocation
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/cost-allocation/read-cost-allocation
+  capability: bss:capability/cost-allocation
+  kind: query
+  operations:
+  - bss:operation/cost-allocation/read-cost-allocation
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: bss:permission/demand-and-capacity-planning/propose-demand-view
   capability: bss:capability/demand-and-capacity-planning
   kind: command
@@ -916,6 +936,36 @@ permissions:
   ai_agent: none
   description: Lets a person see whether a Business Support member's resignation has been received in the team and passed on. It shows nothing of the employment side and no AI agent may use it.
   described: true
+- id: bss:permission/responsibility-allocation/list-responsibility-spread
+  capability: bss:capability/responsibility-allocation
+  kind: query
+  operations:
+  - bss:operation/responsibility-allocation/list-responsibility-spread
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/responsibility-allocation/record-responsibility-allocation
+  capability: bss:capability/responsibility-allocation
+  kind: command
+  operations:
+  - bss:operation/responsibility-allocation/record-responsibility-allocation
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/responsibility-allocation/withdraw-responsibility-allocation
+  capability: bss:capability/responsibility-allocation
+  kind: command
+  operations:
+  - bss:operation/responsibility-allocation/withdraw-responsibility-allocation
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/retention-schedule-management/propose-retention-period
   capability: bss:capability/retention-schedule-management
   kind: command
@@ -1016,6 +1066,36 @@ permissions:
   ai_agent: with_person
   description: See the screening criteria for a role and whether the requesting team has agreed them. No personal data.
   described: true
+- id: bss:permission/security-awareness-guidance/issue-security-guidance
+  capability: bss:capability/security-awareness-guidance
+  kind: command
+  operations:
+  - bss:operation/security-awareness-guidance/issue-security-guidance
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/security-awareness-guidance/read-awareness-material
+  capability: bss:capability/security-awareness-guidance
+  kind: query
+  operations:
+  - bss:operation/security-awareness-guidance/read-awareness-material
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/security-awareness-guidance/list-guidance-given
+  capability: bss:capability/security-awareness-guidance
+  kind: query
+  operations:
+  - bss:operation/security-awareness-guidance/list-guidance-given
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/service-catalog-publication/propose-catalog-change
   capability: bss:capability/service-catalog-publication
   kind: command

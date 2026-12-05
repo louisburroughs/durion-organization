@@ -1,0 +1,52 @@
+# id: pt:catalog/specification/roadmap-prioritization
+# status: draft
+# steward: TBD
+# capability: pt:capability/roadmap-prioritization
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/invariant/consensus-not-voting; mgmt:catalog/contract/strategy-to-product-roadmap-improvement-strategic-themes
+# Roles are candidates from the Product Team graph. No periods, counts or thresholds are stated because none is recorded.
+# "Prioritization proposal" and "agreed roadmap" are proposed names (shape only).
+# Not specified because undecided: what the roadmap supplies to the operating budget and over which link;
+#          what a roadmap must contain and the period it covers; which inputs must be present before an order is proposed;
+#          where the line of the existing product scope falls; whether a strategic theme binds the roadmap;
+#          what follows when the team still cannot reach consensus; how an agreed roadmap is revisited.
+Feature: Roadmap prioritization
+  Deciding and ordering the improvements to the product within its existing scope,
+  as a collective team decision informed by strategy, feedback and analysis.
+
+  # Journey: pt:journey/roadmap-cycle, stages 6 and 7. Rules: pt invariants/consensus-not-voting.
+  Scenario: The team agrees the order of improvements by consensus
+    Given the Roadmap steward has prepared a prioritization proposal for improvements within the product's existing scope
+    And the proposal is informed by the strategic themes, the stated customer needs and the usage insights at hand
+    When the Product Team reaches consensus on the proposed order
+    Then the proposed order is the agreed roadmap
+    And the agreed roadmap is kept in Product roadmap & improvement
+
+  # Rules: pt invariants/consensus-not-voting (points 1 and 2). Graph: the Roadmap steward has no authority over the final decision.
+  Scenario: A proposed order is not the roadmap until the team has agreed it
+    Given the Roadmap steward has prepared a prioritization proposal
+    And the Product Team has not reached consensus on it
+    When the roadmap is asked for
+    Then the proposed order is not given as the agreed roadmap
+    And neither the Roadmap steward, a majority of the members nor an AI agent makes it the roadmap
+
+  # Rules: pt invariants/consensus-not-voting (point 3).
+  Scenario: Without consensus the roadmap stays as it was
+    Given the Product Team has an agreed roadmap
+    And the Roadmap steward has prepared a new prioritization proposal
+    When the Product Team does not reach consensus on the new order
+    Then the earlier agreed roadmap is unchanged
+    And the matter stays undecided in the team
+
+  # Domain map: Product roadmap & improvement, "within its existing scope". Graph: pt:capability/scope-change-initiation.
+  Scenario: An improvement beyond the product's existing scope is not ordered as an improvement
+    Given an improvement is known to go beyond the product's existing scope
+    When the Roadmap steward prepares a prioritization proposal
+    Then the improvement is not placed in the proposed order
+    And it is taken up as a scope change in Product roadmap & improvement
+
+  # Catalog: mgmt:catalog/contract/strategy-to-product-roadmap-improvement-strategic-themes (Permitted interactions; Error behaviour).
+  Scenario: Strategic themes inform the roadmap and do not approve it
+    Given the Management Team has set no strategic themes
+    When the Product Team reaches consensus on a proposed order
+    Then the proposed order is the agreed roadmap
+    And the Management Team neither approves nor declines the roadmap through the strategic themes

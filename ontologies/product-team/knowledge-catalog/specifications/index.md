@@ -8,6 +8,8 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | --- | --- | --- |
 | [Authorized venture handover](authorized-venture-handover.feature) | 4 scenarios. | draft |
 | [Bonus structure design](bonus-structure-design.feature) | 5 scenarios. | draft |
+| [Capacity and cost planning](capacity-and-cost-planning.feature) | 4 scenarios. | draft |
+| [Commitment and capacity matching](commitment-and-capacity-matching.feature) | 4 scenarios. | draft |
 | [Consensus decision-making](consensus-decision-making.feature) | 8 scenarios. | draft |
 | [Customer discovery research](customer-discovery-research.feature) | 4 scenarios. | draft |
 | [Key dependency tracking](key-dependency-tracking.feature) | 5 scenarios. | draft |
@@ -25,6 +27,8 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Proposed ontology drafting](proposed-ontology-drafting.feature) | 4 scenarios. | draft |
 | [Responsibility allocation](responsibility-allocation.feature) | 4 scenarios. | draft |
 | [Revenue and cost forecasting](revenue-and-cost-forecasting.feature) | 5 scenarios. | draft |
+| [Revenue expectation forecasting](revenue-expectation-forecasting.feature) | 5 scenarios. | draft |
+| [Roadmap prioritization](roadmap-prioritization.feature) | 5 scenarios. | draft |
 | [Strategic domain modeling](strategic-domain-modeling.feature) | 5 scenarios. | draft |
 | [Team decision record](team-decision-record.feature) | 4 scenarios. | draft |
 | [Team rebuild cooperation](team-rebuild-cooperation.feature) | 4 scenarios. | draft |

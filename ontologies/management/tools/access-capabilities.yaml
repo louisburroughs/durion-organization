@@ -306,6 +306,19 @@ access_capabilities:
   - mgmt:role/workplace-technology-administrator
   - mgmt:role/employment-and-separation-officer
   - mgmt:role/payables-specialist
+- id: mgmt:access/corporate-records-keeping
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/corporate-records-keeping/propose-record-entry
+  - mgmt:permission/corporate-records-keeping/approve-record-entry
+  - mgmt:permission/corporate-records-keeping/decline-record-entry
+  - mgmt:permission/corporate-records-keeping/record-official-mail-item
+  - mgmt:permission/corporate-records-keeping/read-corporate-record
+  basis: owned_by
+  roles:
+  - mgmt:role/corporate-secretary
 - id: mgmt:access/corporate-strategy-contribution
   label: Contributing to the corporate themes and goals
   description: Read the themes and goals that are set and put drafts and input before the Management Team, without recording or publishing them.
@@ -945,6 +958,18 @@ access_capabilities:
   roles:
   - mgmt:role/people-and-pay-framework-steward
   - mgmt:role/payroll-and-benefits-administrator
+- id: mgmt:access/payment-run-planning
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/payment-run-planning/read-payment-run
+  - mgmt:permission/payment-run-planning/propose-payment-run
+  - mgmt:permission/payment-run-planning/approve-payment-run
+  - mgmt:permission/payment-run-planning/decline-payment-run
+  basis: owned_by
+  roles:
+  - mgmt:role/treasurer
 - id: mgmt:access/people-strategy-contribution
   label: Contribute to the people strategy and carry it forward
   description: Help draft the people strategy from the pay and reward side or the benefits and well-being side, and read the agreed strategy to carry it into that work.
@@ -1092,6 +1117,18 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/management-membership-steward
+- id: mgmt:access/responsibility-deputy-cover
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/responsibility-deputy-cover/check-deputy-cover
+  - mgmt:permission/responsibility-deputy-cover/record-deputy
+  - mgmt:permission/responsibility-deputy-cover/read-deputy-cover
+  - mgmt:permission/responsibility-deputy-cover/record-deputy-activation
+  basis: owned_by
+  roles:
+  - mgmt:role/management-responsibilities-steward
 - id: mgmt:access/role-competency-drafting
   label: Contribute to drafting role competencies
   description: Read the competencies of published roles and draft new or revised ones in line with reward and advancement signals; cannot approve them.

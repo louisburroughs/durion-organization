@@ -1,0 +1,100 @@
+---
+id: mgmt:catalog/capability/corporate-records-keeping
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/corporate-records-keeping]
+sources:
+  - ontologies/management/domain-models/domain-map.md (Strategy & Governance, Governance; Decisions from review on the corporation's own records, the C-level roles, the board member, outside auditor and registered agent roles, board membership changes, legal holds and the retention schedule)
+  - ontologies/management/domain-models/context-map.md (Registered agent and Governance; Existing investor relations to Governance; Board of directors & advisors and Governance)
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/role-map.md
+  - ontologies/management/knowledge-graph/graph.yaml
+  - mgmt:catalog/contract/board-reporting
+  - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+---
+
+# Corporate records keeping
+
+Keeps the corporation's own records: the register of directors and officers, board minutes and resolutions, including those by which the board sets the C-level roles, and the registered agent and official mail.
+
+It keeps what was decided and who holds office; it decides nothing. The board's decisions reach it through [Board reporting](board-reporting.md), and it is not the Management Team's own decision record ([Team decision recording](team-decision-recording.md)).
+
+## Where it sits
+
+Governance subdomain, Strategy & Governance domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) Decided: "Who keeps the corporation's own records and the list of who may bind it ...?" "**Governance.**" (Management domain map, Decisions from review). The list of who may sign for or bind the company is a separate candidate capability in the same subdomain, Signing authority register (`mgmt:capability/signing-authority-register`).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Corporate secretary (`mgmt:role/corporate-secretary`).
+- Contributing: Board member (`mgmt:role/board-member`; "Board resolutions, including those setting the C-level roles, as the source of the minutes and resolutions kept"); Registered agent (`mgmt:role/registered-agent`; "Receipt and hand-over of service of process and official mail").
+- The registered agent is a role that an outside firm may hold; it then still connects as an external party through an anti-corruption layer (Management domain map, Decisions from review, "Can someone outside Durion hold a role ...?").
+
+## How it is done
+
+Candidate. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: "AI can draft minutes and update registers, but an officer must approve corporate records; filing and mail routing follow rules."
+
+## Starts when
+
+One of these (each from a candidate journey; none is a rule):
+
+- The board has decided a matter and its decision is to be minuted and recorded as a resolution (`mgmt:journey/board-reporting-cycle`, stage 5; in `mgmt:journey/company-restructuring-or-transaction`, stage 4, the board's approval of the restructuring or transaction).
+- A fact the registers hold has changed: the board's membership (`mgmt:journey/board-membership-change`, stage 4) or a C-level role (`mgmt:journey/c-level-role-change`, stage 2).
+- The registered agent or official mail receives an item for the corporation (`mgmt:journey/official-mail-and-service-routing`, stage 1).
+
+## Ends when
+
+*Proposed shape:* the record entry is approved by the accountable role holder and is part of the corporate records; or, for an item of official mail, its receipt is recorded and it has been passed to the subdomain that must act. No source states when a corporate record is closed, disposed of or corrected.
+
+## Exceptions
+
+Settled by a recorded decision or a map:
+
+- A board resolution that sets a C-level role is kept, and the register of officers follows it (domain map, "Who sets the C-level roles?" "The **board**"; graph description).
+- A change to the board's membership is kept in the register of directors (domain map, "Where do changes to the board's membership ... sit?" "**Governance**, which keeps the register of directors").
+- Official notices that create obligations or open an inquiry go to Compliance, and lawsuits and claims served on the corporation go to Disputes & claims (graph edges of this capability; no context-map row carries either, see Open questions).
+- The retention schedule and legal holds reach the corporate records, and are carried out in Governance on the records held there ([retention policy](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md); graph edge).
+
+Not settled; each is an open question:
+
+- The board has not decided, or has not approved, the matter. Board reporting never brings such a matter back as approved (its contract, guarantee 4); what the corporate records keep about a matter the board declined is not stated.
+- The accountable role holder declines a drafted entry. *Proposed:* it does not become part of the corporate records.
+- A matter about a person (for example a complaint about a C-level executive). The journey map records the gap: "Personal data stays in Human Resources; only that a decision was made belongs in corporate records, if at all."
+- An item of official mail of a kind no source names a destination for.
+- A request to record shareholders: where the shareholder register is kept is not stated (`mgmt:journey/capital-raise`, stage 8, gap).
+
+## Rules it depends on
+
+- [The retention schedule and legal holds reach everything Durion holds](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md) (Business Support Team, draft): the holder carries the rule out, here Governance.
+- Management domain map, Decisions from review (no catalog entry yet): Governance keeps the corporation's own records; the board sets the C-level roles; Governance keeps the register of directors; the registered agent is a role.
+- Management context map, External parties: every external interface goes through an anti-corruption layer (the registered agent; the board).
+- No external constraint is linked. What a Delaware corporation must keep as its records, and what Canada would add, has no source in the RAG (see Open questions and the run's notes, `evidence_needed`).
+
+## Used by
+
+- `mgmt:journey/company-restructuring-or-transaction`, stage 4, "Board approval".
+- `mgmt:journey/board-reporting-cycle`, stage 5; `mgmt:journey/corporate-strategy-cycle`, stage 6; `mgmt:journey/capital-raise`, stages 4 and 8; `mgmt:journey/shareholder-vote`, stage 4; `mgmt:journey/board-membership-change`, stage 4; `mgmt:journey/c-level-role-change`, stage 2; `mgmt:journey/executive-decision-list-change`, stage 3; `mgmt:journey/signing-authority-change`, stage 2; `mgmt:journey/official-mail-and-service-routing`, stages 1 and 4; `mgmt:journey/outside-audit-cycle`, stage 3; `mgmt:journey/management-member-complaint`, stage 6; `mgmt:journey/emergency-communications`, stage 6; `mgmt:journey/regulatory-filing`, stage 2; `mgmt:journey/regulatory-inspection`, stage 1; `mgmt:journey/government-inquiry-response`, stage 1; `mgmt:journey/lawsuit-defence`, stage 1.
+- Also, per the graphs, by five journeys of the Business Support Team and one of the Product Team.
+
+## Specification
+
+[`../specifications/corporate-records-keeping.feature`](../specifications/corporate-records-keeping.feature)
+
+## Contract
+
+[`../contracts/corporate-records-keeping.md`](../contracts/corporate-records-keeping.md) (draft)
+
+## Open questions
+
+1. What the corporate records must hold, in what form, and for how long: this depends on Delaware law (US, for the entity) and the corporate documents, neither of which is in the RAG. Where Canada would differ (for example if Durion registers to do business in a province) is not researched. No scenario rests on a legal rule.
+2. Which company-level transactions need the board's approval, and so a resolution to keep (gap in `mgmt:journey/company-restructuring-or-transaction`, stage 4). The same gap stops Corporate restructuring and transactions (`mgmt.undecided.corporate-transaction-approval`).
+3. Whether the receipt and routing of official mail waits for the accountable role holder's approval, or follows rules with no approval (the graph's secondary mode, "filing and mail routing follow rules"). An approval that delays an item served on the corporation matters; nothing recorded says which applies.
+4. What the corporate records keep about a matter concerning a person: only that a decision was made, or nothing (gap in `mgmt:journey/management-member-complaint`, stage 6).
+5. Where the shareholder register is kept: "Governance keeps directors and officers, but the share register is not named" (gap in `mgmt:journey/capital-raise`, stage 8).
+6. No context-map row carries official notices to Compliance, lawsuits and claims to Disputes & claims, the corporate records to Tax & statutory filings, or the retention rules and legal holds from Records management & retention to Governance; the graph edges are the only source. No capability tracks the owner's acknowledgement of a routed item, and no anti-corruption layer is named for a registered agent held by an outside provider (gap in `mgmt:journey/official-mail-and-service-routing`, stage 4).
+7. Who may read the corporate records, and what a prospective investor is shown in due diligence (`mgmt:journey/capital-raise`, stage 4), is not recorded.
+8. Whether the record of who the registered agent is (its appointment and contact details, context map) is changed by a board resolution or otherwise.
+9. The role of Corporate secretary is a candidate; whether an officer of the corporation must hold it is not recorded.
+10. In `mgmt:journey/emergency-communications`, stage 6, the journey map gives the Brand and communications steward as the role for this capability, not the Corporate secretary; whether the record for a post-emergency review is a corporate record at all is not stated.

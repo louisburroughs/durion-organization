@@ -10,8 +10,10 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Access revocation](access-revocation.md) | Removes access promptly when a role changes, a person leaves or a risk is found. | draft |
 | [Applicant record keeping](applicant-record-keeping.md) | Keeps, for each role a team asks to have screened, the record of the applications received, the screening steps taken and their outcomes, outside this repository. | draft |
 | [Application intake](application-intake.md) | Receives applications from candidates and shortlists from recruiting partners for a team's open role. | draft |
+| [Budget and limit guidance](budget-and-limit-guidance.md) | Advises a team on how to buy within its budget and the outside-buying limits the Management Team sets. | draft |
 | [Budget planning advice](budget-planning-advice.md) | Helps a team draft and review its budget against its actual product results. | draft |
 | [Consensus decision-making](consensus-decision-making.md) | Making the Business Support Team's own collective decisions by consensus of its members. | draft |
+| [Cost allocation](cost-allocation.md) | Applies one consistent method for assigning shared and direct costs to products so that product results compare like with like. | draft |
 | [Demand and capacity planning](demand-and-capacity-planning.md) | Turning usage into a view of demand so Business Support can plan where its capacity is needed. | draft |
 | [Expense advice](expense-advice.md) | Advises a team on planned and recurring expenses and how they affect its product economics and budget. | draft |
 | [Funding and phasing options](funding-and-phasing-options.md) | Works out funding, phasing or lower-cost alternatives when a team's plan does not fit its budget, so the team has a viable path forward. | draft |
@@ -33,15 +35,18 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Recruiting partner performance review](recruiting-partner-performance-review.md) | Tracks how engaged recruiting partners perform, so that later recommendations to teams are grounded in results. | draft |
 | [Recruiting partner search](recruiting-partner-search.md) | Finds outside recruiting partners and agencies that fit a team's hiring need, so the team can choose one. | draft |
 | [Resignation receipt](resignation-receipt.md) | Receiving a member's resignation on behalf of the team and passing it to Employment & separation. | draft |
+| [Responsibility allocation](responsibility-allocation.md) | Deciding which member carries which of the Business Support Team's responsibilities. | draft |
 | [Retention schedule management](retention-schedule-management.md) | Sets and publishes how long each kind of record Durion holds is kept and when it is disposed of, covering company records, customer data inside a product, workplace mail and chat, AI agent logs and the records each team keeps itself. | draft |
 | [Role and pay framework alignment](role-and-pay-framework-alignment.md) | Keeps training and materials consistent with the Management Team's role and pay frameworks, so that what a team reads about roles and pay when it hires matches what the Management Team has published. | draft |
 | [Screening criteria definition](screening-criteria-definition.md) | Agrees with the requesting team the criteria candidates are filtered against before screening starts. | draft |
+| [Security awareness guidance](security-awareness-guidance.md) | Explains the security policies to teams through guidance and awareness material so they can meet them. | draft |
 | [Service catalog publication](service-catalog-publication.md) | Publishing and maintaining the single list of Business Support services that every team can find and use in its own terms. | draft |
 | [Service request intake](service-request-intake.md) | Receiving a team's request for a service, recording it and routing it to the Business Support domain that provides it. | draft |
 | [Service satisfaction measurement](service-satisfaction-measurement.md) | Asking the teams that used a Business Support service how well their request was handled, and reporting the result alongside usage and service level performance. | draft |
 | [Service usage recording](service-usage-recording.md) | Recording what each team requests and uses from Business Support, as a record of use and never as a basis for charging. | draft |
 | [Staffing needs identification](staffing-needs-identification.md) | Working out which skills and roles the team lacks, from service demand and members' commitments. | draft |
 | [Team capacity planning](team-capacity-planning.md) | Balancing the team's available capacity against expected demand for its services. | draft |
+| [Team coaching](team-coaching.md) | Coaches a whole team on working without managers, helping it build its own sustainable ways of working. | draft |
 | [Team decision log](team-decision-log.md) | Recording the team's collective decisions and their status so members can find and revisit them. | draft |
 | [Team usage reporting](team-usage-reporting.md) | Reporting each team's service usage back to it transparently. | draft |
 | [TMLU commitment negotiation support](tmlu-commitment-negotiation-support.md) | Facilitates the negotiation of TMLU commitments between a member and the team; the team keeps the record. | draft |

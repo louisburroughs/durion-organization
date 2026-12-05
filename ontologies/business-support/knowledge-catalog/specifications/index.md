@@ -10,8 +10,10 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Access revocation](access-revocation.feature) | 5 scenarios. | draft |
 | [Applicant record keeping](applicant-record-keeping.feature) | 5 scenarios. | draft |
 | [Application intake](application-intake.feature) | 3 scenarios. | draft |
+| [Budget and limit guidance](budget-and-limit-guidance.feature) | 4 scenarios. | draft |
 | [Budget planning advice](budget-planning-advice.feature) | 4 scenarios. | draft |
 | [Consensus decision-making](consensus-decision-making.feature) | 8 scenarios. | draft |
+| [Cost allocation](cost-allocation.feature) | 4 scenarios. | draft |
 | [Demand and capacity planning](demand-and-capacity-planning.feature) | 5 scenarios. | draft |
 | [Expense advice](expense-advice.feature) | 4 scenarios. | draft |
 | [Funding and phasing options](funding-and-phasing-options.feature) | 4 scenarios. | draft |
@@ -33,15 +35,18 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Recruiting partner performance review](recruiting-partner-performance-review.feature) | 5 scenarios. | draft |
 | [Recruiting partner search](recruiting-partner-search.feature) | 3 scenarios. | draft |
 | [Resignation receipt](resignation-receipt.feature) | 5 scenarios. | draft |
+| [Responsibility allocation](responsibility-allocation.feature) | 4 scenarios. | draft |
 | [Retention schedule management](retention-schedule-management.feature) | 5 scenarios. | draft |
 | [Role and pay framework alignment](role-and-pay-framework-alignment.feature) | 3 scenarios. | draft |
 | [Screening criteria definition](screening-criteria-definition.feature) | 4 scenarios. | draft |
+| [Security awareness guidance](security-awareness-guidance.feature) | 4 scenarios. | draft |
 | [Service catalog publication](service-catalog-publication.feature) | 4 scenarios. | draft |
 | [Service request intake](service-request-intake.feature) | 5 scenarios. | draft |
 | [Service satisfaction measurement](service-satisfaction-measurement.feature) | 5 scenarios. | draft |
 | [Service usage recording](service-usage-recording.feature) | 5 scenarios. | draft |
 | [Staffing needs identification](staffing-needs-identification.feature) | 4 scenarios. | draft |
 | [Team capacity planning](team-capacity-planning.feature) | 4 scenarios. | draft |
+| [Team coaching](team-coaching.feature) | 4 scenarios. | draft |
 | [Team decision log](team-decision-log.feature) | 4 scenarios. | draft |
 | [Team usage reporting](team-usage-reporting.feature) | 5 scenarios. | draft |
 | [TMLU commitment negotiation support](tmlu-commitment-negotiation-support.feature) | 4 scenarios. | draft |

@@ -1,0 +1,180 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/break-glass-access-custody.
+# Scope: a critical account a departing Technical Team member holds alone
+# (journey tech:journey/member-resignation, stage 4).
+id: "mgmt:tools/operations/break-glass-access-custody"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/break-glass-access-custody"
+contract: "mgmt:catalog/contract/break-glass-access-custody"
+
+mode: "human-only"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/break-glass-access-custody/record-critical-account-registration"
+    purpose: "Record that a critical account held by one person or one team is registered, and that emergency access to it is now held in Workplace technology & support."
+    kind: command
+    when_to_use: >-
+      Use it when a team registers a critical account that one of its members, or the team alone,
+      holds, so that emergency access to it is held. In a resignation, use it for an account the
+      departing member holds alone that is not yet registered.
+    when_not_to_use: >-
+      It recovers nothing and hands nothing over. It does not record who holds administrative
+      access; that is Business Support's Privileged access register. It arranges no cover.
+    inputs:
+      - fact: "The registration of a critical account"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "From the team that depends on the account; for the Technical Team, Responsibilities & TMLUs. Open: what makes an account critical and what is lodged; no context-map row carries it."
+      - fact: "The access policy"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+        note: "Open: no context-map row carries it to the Management Team."
+    outputs:
+      - fact: "That emergency access is held"
+        to: "open"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [1, 5, 6, 7]
+    errors:
+      - "mgmt.undecided.critical-account-not-defined"
+      - "mgmt.undecided.security-and-access-policies-not-defined"
+      - "mgmt.not-permitted.emergency-access-only-by-accountable-person"
+    permission: "mgmt:permission/break-glass-access-custody/record-critical-account-registration"
+    callers:
+      roles:
+        - "mgmt:role/workplace-technology-administrator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "What makes an account critical, who registers a Technical Team account and what is lodged are open (contract open question 3); the registration crosses a team boundary with no context-map row (open question 5)."
+
+  - id: "mgmt:operation/break-glass-access-custody/record-emergency-access-use"
+    purpose: "Record that a person used emergency access to recover a critical account, and that the account was handed to an authorised holder."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the accountable role has used emergency access to recover a
+      registered critical account whose holder is unavailable, to record the use and the
+      hand-over to the authorised holder.
+    when_not_to_use: >-
+      Never called by an AI agent. Do not use it for an account that is not registered, or before
+      an authorised holder is named. It does not authorise a use, and it reallocates no
+      responsibility.
+    inputs:
+      - fact: "That the holder is unavailable"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "Open: whether a member who has resigned and is still at work counts."
+      - fact: "The request to use emergency access, and its authorisation"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "Open: who may ask and who authorises is not set."
+      - fact: "The authorised holder"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "Open: who names them."
+    outputs:
+      - fact: "The recovered account"
+        to: "open"
+        personal_data: true
+      - fact: "The record of the use"
+        to: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+    preconditions: [1, 2, 3, 4]
+    guarantees: [2, 3, 5, 6]
+    errors:
+      - "mgmt.not-found.critical-account-not-registered"
+      - "mgmt.undecided.emergency-access-request-and-authorisation"
+      - "mgmt.undecided.emergency-access-for-a-departing-holder"
+      - "mgmt.not-ready.authorised-holder-not-named"
+      - "mgmt.not-permitted.emergency-access-only-by-accountable-person"
+    permission: "mgmt:permission/break-glass-access-custody/record-emergency-access-use"
+    callers:
+      roles:
+        - "mgmt:role/workplace-technology-administrator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Who may ask for emergency access and who authorises its use is not set (contract open question 1); whether it is used for a departing holder who is still available, and who the authorised holder is, are open (open questions 2 and 4)."
+
+  - id: "mgmt:operation/break-glass-access-custody/record-emergency-access-reset"
+    purpose: "Record that the emergency access to a critical account was reset after a use."
+    kind: command
+    when_to_use: >-
+      Use it after a recorded use of emergency access, once the access has been reset.
+    when_not_to_use: >-
+      Never called by an AI agent. Do not use it when no use is recorded. It does not close or
+      change the account itself.
+    inputs:
+      - fact: "The record of the use"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The record of the use"
+        to: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [3, 4, 6]
+    errors:
+      - "mgmt.not-found.critical-account-not-registered"
+      - "mgmt.not-permitted.emergency-access-only-by-accountable-person"
+    permission: "mgmt:permission/break-glass-access-custody/record-emergency-access-reset"
+    callers:
+      roles:
+        - "mgmt:role/workplace-technology-administrator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "What a reset consists of, and who is told of a use, are open (contract open question 6)."
+
+  - id: "mgmt:operation/break-glass-access-custody/check-emergency-access-custody"
+    purpose: "Tell whether a critical account is registered and emergency access to it is held, and whether a recorded use has been reset."
+    kind: query
+    when_to_use: >-
+      Use it to find out, for example when a member resigns, whether a critical account the
+      member holds alone has emergency access held for it.
+    when_not_to_use: >-
+      It changes nothing and gives no access. It does not show who holds administrative access
+      to a system; that is Business Support's Privileged access register.
+    inputs:
+      - fact: "The registration of a critical account"
+        from: "open"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "That emergency access is held"
+        to: "open"
+        personal_data: false
+    preconditions: []
+    guarantees: [1]
+    errors:
+      - "mgmt.not-found.critical-account-not-registered"
+    permission: "mgmt:permission/break-glass-access-custody/check-emergency-access-custody"
+    callers:
+      roles:
+        - "mgmt:role/workplace-technology-administrator"
+        - "tech:role/tmlu-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No operation asks for or authorises a use of emergency access: who may ask and who authorises is not set (contract open question 1). When it is set, the request is an input fact from the asking role, not a command with an approval here, unless the decision says otherwise."
+  - "No event is defined: the registration from a team, the hand-over with Identity & access management and the access policy cross a team boundary with no context-map row and no cross-domain contract."
+  - "The graph's secondary mode (deterministic) covers storage and logging only; no separate operation is designed for it."
+  - "The mode is human-only, so no AI agent may call any operation, the query included."

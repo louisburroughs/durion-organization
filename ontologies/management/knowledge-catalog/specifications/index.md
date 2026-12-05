@@ -11,6 +11,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Benefits programme design](benefits-programme-design.feature) | 4 scenarios. | draft |
 | [Board reporting](board-reporting.feature) | 5 scenarios. | draft |
 | [Bonus payout](bonus-payout.feature) | 4 scenarios. | draft |
+| [Break-glass access custody](break-glass-access-custody.feature) | 4 scenarios. | draft |
 | [Capital allocation](capital-allocation.feature) | 5 scenarios. | draft |
 | [Cash flow and treasury management](cash-flow-and-treasury-management.feature) | 5 scenarios. | draft |
 | [Collective separation measures](collective-separation-measures.feature) | 5 scenarios. | draft |
@@ -22,6 +23,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Vacancy definition (common)](common-vacancy-definition.feature) | 6 scenarios. | draft |
 | [Conditions of employment publication](conditions-of-employment-publication.feature) | 3 scenarios. | draft |
 | [Corporate purchasing](corporate-purchasing.feature) | 5 scenarios. | draft |
+| [Corporate records keeping](corporate-records-keeping.feature) | 5 scenarios. | draft |
 | [Corporate restructuring and transactions](corporate-restructuring-and-transactions.feature) | 5 scenarios. | draft |
 | [Credit facility management](credit-facility-management.feature) | 5 scenarios. | draft |
 | [Decision conflict handling](decision-conflict-handling.feature) | 5 scenarios. | draft |
@@ -34,6 +36,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Funding envelope accounting](funding-envelope-accounting.feature) | 5 scenarios. | draft |
 | [Hiring procedures](hiring-procedures.feature) | 4 scenarios. | draft |
 | [HR/payroll system configuration](hr-payroll-system-configuration.feature) | 5 scenarios. | draft |
+| [Internal capability assessment](internal-capability-assessment.feature) | 4 scenarios. | draft |
 | [Internal corporate announcements](internal-corporate-announcements.feature) | 4 scenarios. | draft |
 | [Investment case management](investment-case-management.feature) | 5 scenarios. | draft |
 | [IP ownership and assignment approval](ip-ownership-and-assignment-approval.feature) | 5 scenarios. | draft |
@@ -49,6 +52,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Offer of employment](offer-of-employment.feature) | 7 scenarios. | draft |
 | [Outplacement support](outplacement-support.feature) | 4 scenarios. | draft |
 | [Pay and reward decisions](pay-and-reward-decisions.feature) | 5 scenarios. | draft |
+| [Payment run planning](payment-run-planning.feature) | 4 scenarios. | draft |
 | [Payroll processing](payroll-processing.feature) | 3 scenarios. | draft |
 | [Payroll tax withholding](payroll-tax-withholding.feature) | 3 scenarios. | draft |
 | [People strategy](people-strategy.feature) | 4 scenarios. | draft |
@@ -58,6 +62,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Product Team rebuilding](product-team-rebuilding.feature) | 4 scenarios. | draft |
 | [Profit participation rule-setting](profit-participation-rule-setting.feature) | 5 scenarios. | draft |
 | [Responsibility coverage review](responsibility-coverage-review.feature) | 4 scenarios. | draft |
+| [Responsibility deputy cover](responsibility-deputy-cover.feature) | 5 scenarios. | draft |
 | [Role and pay frameworks](role-and-pay-frameworks.feature) | 5 scenarios. | draft |
 | [Role competency definition](role-competency-definition.feature) | 4 scenarios. | draft |
 | [Strategic theme setting](strategic-theme-setting.feature) | 4 scenarios. | draft |

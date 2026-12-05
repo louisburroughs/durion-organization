@@ -1,0 +1,166 @@
+# Tool design for the capability "Responsibility allocation" (Business Support Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from bss:catalog/contract/responsibility-allocation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the mode is human-only, so no AI agent may call any operation here.
+# No operation negotiates or records a TMLU, or grants, moves or removes access.
+
+id: "bss:tools/operations/responsibility-allocation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/responsibility-allocation"
+contract: "bss:catalog/contract/responsibility-allocation"
+
+mode: "human-only"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/responsibility-allocation/list-responsibility-spread"
+    purpose: "List which member carries which of the team's responsibilities, and which responsibilities no member carries."
+    kind: query
+    when_to_use: >-
+      Use it before the members agree an allocation, to see the current spread and the gaps, and afterwards
+      when work planning needs to know who carries what.
+    when_not_to_use: >-
+      It changes nothing and proposes no allocation. It shows no TMLU commitment and nothing of another
+      team's responsibilities.
+    inputs:
+      - fact: "Which member carries which responsibility, and which responsibility no member carries"
+        from: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "From the team's own records."
+      - fact: "Which responsibilities the team has to carry"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "No source names where the list comes from (contract open question 3)."
+    outputs:
+      - fact: "Which member carries which responsibility"
+        to: "bss:role/bss-work-coordinator"
+        personal_data: true
+      - fact: "Which responsibilities are not allocated"
+        to: "bss:role/bss-tmlu-record-keeper"
+        personal_data: false
+    preconditions: []
+    guarantees: [3]
+    errors:
+      - "bss.undecided.own-responsibilities-list-source"
+    permission: "bss:permission/responsibility-allocation/list-responsibility-spread"
+    callers:
+      roles:
+        - "bss:role/bss-tmlu-record-keeper"
+        - "bss:role/bss-work-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "The graph's secondary mode lets AI show the spread and gaps; the human-only rule of the method allows no AI agent, so none is allowed here. The source of the list of responsibilities is open (contract open question 3)."
+
+  - id: "bss:operation/responsibility-allocation/record-responsibility-allocation"
+    purpose: "Record that a member has agreed to carry a responsibility of the team."
+    kind: command
+    when_to_use: >-
+      Use it when a member and the rest of the team have agreed which responsibility the member carries:
+      a new member's first responsibilities, or a responsibility that moves between members.
+    when_not_to_use: >-
+      Never for a member who has not agreed, and never for a person who is not a member of the team.
+      It negotiates and records no TMLU commitment and grants no access. It does not return
+      responsibilities after a long absence: that is not decided.
+    inputs:
+      - fact: "That the person is a member of the Business Support Team"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "That the new member has been introduced and passed on for the allocation of first responsibilities"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: true
+        required: conditional
+        note: "When first responsibilities are allocated."
+      - fact: "That the member agrees to carry the responsibility"
+        from: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "The member's own agreement; no role in the graph stands for a member."
+      - fact: "That the rest of the team agrees the allocation"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "Whether this is a consensus decision is open (contract open question 1)."
+    outputs:
+      - fact: "Which member has agreed to carry which responsibility"
+        to: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+      - fact: "Which member carries which responsibility"
+        to: "bss:role/bss-work-coordinator"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "bss.not-ready.own-allocation-person-not-a-team-member"
+      - "bss.not-ready.own-new-member-not-passed-on-for-first-responsibilities"
+      - "bss.not-ready.own-allocation-member-not-agreed"
+      - "bss.not-permitted.own-responsibility-allocation-by-ai-agent"
+      - "bss.declined.own-allocation-changes-no-access"
+      - "bss.undecided.own-allocation-consensus"
+      - "bss.undecided.own-first-responsibilities-not-agreed"
+      - "bss.undecided.responsibility-no-member-takes"
+      - "bss.undecided.return-from-long-absence"
+    permission: "bss:permission/responsibility-allocation/record-responsibility-allocation"
+    callers:
+      roles:
+        - "bss:role/bss-tmlu-record-keeper"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Whether the allocation needs the team's consensus, and in what record it is kept, are open (contract open questions 1 and 4)."
+
+  - id: "bss:operation/responsibility-allocation/withdraw-responsibility-allocation"
+    purpose: "Record that a member no longer carries a responsibility, so that it is shown as not allocated."
+    kind: command
+    when_to_use: >-
+      Use it when a responsibility moves away from a member, because the member leaves, another member has
+      agreed to take it, or the team no longer has the responsibility.
+    when_not_to_use: >-
+      It does not hand over work in progress and does not close or change a TMLU. It does not end a cover
+      arrangement on return from a long absence: that is not decided.
+    inputs:
+      - fact: "Which member carries which responsibility"
+        from: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "Which responsibilities are not allocated"
+        to: "bss:role/bss-tmlu-record-keeper"
+        personal_data: false
+      - fact: "Which responsibilities are not allocated"
+        to: "bss:role/bss-work-coordinator"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3, 4, 5]
+    errors:
+      - "bss.not-permitted.own-responsibility-allocation-by-ai-agent"
+      - "bss.undecided.return-from-long-absence"
+    permission: "bss:permission/responsibility-allocation/withdraw-responsibility-allocation"
+    callers:
+      roles:
+        - "bss:role/bss-tmlu-record-keeper"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Proposed shape: the contract's third output (responsibilities no member carries) needs a way to arise; where this ends and Member departure handover starts is open (contract open question 5)."
+
+events: []
+
+open_questions:
+  - "No event is written: every hand-over stays inside Team Management, where the context map records no links and no cross-domain contract exists."
+  - "The member's own agreement is an input fact, not an operation: the graph has no role id for a team member as such."
+  - "Whether the team's consensus (Consensus decision-making) must come before record-responsibility-allocation is open (contract open question 1)."
+  - "Who gives a member access that a newly allocated responsibility needs is not this capability: access is granted in Identity & access management."

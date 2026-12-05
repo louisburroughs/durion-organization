@@ -44,6 +44,29 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/profit-participation-steward
+- id: pt:access/capacity-and-cost-planning
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/capacity-and-cost-planning/propose-capacity-plan
+  - pt:permission/capacity-and-cost-planning/approve-capacity-plan
+  - pt:permission/capacity-and-cost-planning/decline-capacity-plan
+  - pt:permission/capacity-and-cost-planning/read-capacity-plan
+  basis: owned_by
+  roles:
+  - pt:role/delivery-engineer
+- id: pt:access/commitment-and-capacity-matching
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/commitment-and-capacity-matching/read-commitment-matches
+  - pt:permission/commitment-and-capacity-matching/propose-commitment-match
+  - pt:permission/commitment-and-capacity-matching/approve-commitment-match
+  basis: owned_by
+  roles:
+  - pt:role/work-coordinator
 - id: pt:access/consensus-facilitation
   label: Carrying the team's consensus decisions
   description: Taking in collective matters, seeing that the decision is reached properly and recording whether the team reached consensus or the matter stays undecided. Never decides the content.
@@ -407,6 +430,29 @@ access_capabilities:
   roles:
   - pt:role/pricing-steward
   - pt:role/team-purchasing-coordinator
+- id: pt:access/revenue-expectation-forecasting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/revenue-expectation-forecasting/propose-revenue-expectations
+  - pt:permission/revenue-expectation-forecasting/approve-revenue-expectations
+  - pt:permission/revenue-expectation-forecasting/decline-revenue-expectations
+  - pt:permission/revenue-expectation-forecasting/read-revenue-expectations
+  basis: owned_by
+  roles:
+  - pt:role/pricing-steward
+- id: pt:access/roadmap-prioritization
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/roadmap-prioritization/record-prioritization-proposal
+  - pt:permission/roadmap-prioritization/record-agreed-roadmap
+  - pt:permission/roadmap-prioritization/read-roadmap
+  basis: owned_by
+  roles:
+  - pt:role/roadmap-steward
 - id: pt:access/successor-member-introduction
   label: Bring a successor member up to speed
   description: See a successor's onboarding progress and record their introduction to a responsibility held by one member only.

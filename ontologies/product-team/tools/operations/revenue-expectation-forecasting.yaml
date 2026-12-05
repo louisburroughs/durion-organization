@@ -1,0 +1,219 @@
+# Tool design for the capability "Revenue expectation forecasting". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/revenue-expectation-forecasting, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: revenue expectations are an expectation. No operation here sets
+# a price or a plan, agrees or changes the operating budget, or writes to the books.
+
+id: "pt:tools/operations/revenue-expectation-forecasting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/revenue-expectation-forecasting"
+contract: "pt:catalog/contract/revenue-expectation-forecasting"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/revenue-expectation-forecasting/propose-revenue-expectations"
+    purpose: "Draft what the product is expected to earn from the team's prices, plans and subscription numbers, with the assumptions the draft rests on."
+    kind: command
+    when_to_use: >-
+      Use it when a budget or forecast cycle starts, when prices or plans have
+      changed, or when the team has agreed new sales targets. The draft is not
+      the revenue expectations until it is approved.
+    when_not_to_use: >-
+      Do not use it to set or change a price or a plan, to prepare the forecast
+      of revenue and costs or to draft the operating budget; those sit in other
+      capabilities. Never use it without prices, plans and subscription numbers
+      to calculate from.
+    inputs:
+      - fact: "Prices and plans the team has set for the product"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Subscription numbers and trends"
+        from: "pt:role/business-analyst"
+        personal_data: false
+        required: always
+        note: "Where the numbers are read from is open (contract open question 5); whether they are broken down by customer is open (contract open question 3)."
+      - fact: "Sales targets the team has agreed"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: false
+        required: open
+        note: "The graph description does not name them (contract open question 3)."
+      - fact: "Pricing advice"
+        from: "bss:subdomain/pricing-budgeting-expense-advisory"
+        personal_data: false
+        required: conditional
+        note: "Only when the team asked for it; it is advice and never an approval."
+    outputs:
+      - fact: "The drafted revenue expectations with their assumptions, awaiting approval"
+        to: "pt:role/pricing-steward"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 3, 4]
+    errors:
+      - "pt.not-ready.prices-and-plans-not-set"
+      - "pt.not-ready.subscription-numbers-not-available"
+      - "pt.undecided.revenue-expectation-periods-undefined"
+      - "pt.undecided.revenue-expectations-for-unagreed-prices"
+    permission: "pt:permission/revenue-expectation-forecasting/propose-revenue-expectations"
+    callers:
+      roles:
+        - "pt:role/pricing-steward"
+        - "pt:role/business-analyst"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/pricing-steward"
+      moment: before_effect
+      what_is_approved: "The drafted revenue expectations and the assumptions they rest on, before they enter the budget."
+    open: true
+    open_note: "Contract open questions 2, 3, 5 and 6: the periods covered, what the expectations must contain, where subscription numbers are read from, and calculations on prices not agreed."
+
+  - id: "pt:operation/revenue-expectation-forecasting/approve-revenue-expectations"
+    purpose: "Approve the drafted revenue expectations and their assumptions so that they are the product's revenue expectations."
+    kind: command
+    when_to_use: >-
+      Use it when the accountable role has read the draft and owns the
+      assumptions behind it.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves the revenue expectations only:
+      it sets no price or plan, agrees no budget and approves no forecast.
+    inputs:
+      - fact: "The drafted revenue expectations with their assumptions"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the accountable role approves the draft and its assumptions"
+        from: "pt:role/pricing-steward"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The revenue expectations: what the product is expected to earn, with the assumptions it rests on"
+        to: "pt:subdomain/team-budget-pl"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3]
+    errors:
+      - "pt.not-found.revenue-expectations-not-found"
+    permission: "pt:permission/revenue-expectation-forecasting/approve-revenue-expectations"
+    callers:
+      roles:
+        - "pt:role/pricing-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/pricing-steward"
+      moment: before_effect
+      what_is_approved: "The drafted revenue expectations and the assumptions they rest on, before they enter the budget."
+    open: true
+    open_note: "Contract open question 1: whether the revenue expectations also need the team's consensus before they stand. Contract open question 4: what happens to the earlier approved ones."
+
+  - id: "pt:operation/revenue-expectation-forecasting/decline-revenue-expectations"
+    purpose: "Decline the drafted revenue expectations so that they do not stand."
+    kind: command
+    when_to_use: >-
+      Use it when the accountable role does not accept the draft or the
+      assumptions behind it.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not withdraw approved revenue
+      expectations: earlier approved ones stay as they are.
+    inputs:
+      - fact: "The drafted revenue expectations with their assumptions"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the accountable role declines the draft"
+        from: "pt:role/pricing-steward"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the draft does not stand as the revenue expectations"
+        to: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2]
+    errors:
+      - "pt.declined.revenue-expectations-not-accepted"
+      - "pt.not-found.revenue-expectations-not-found"
+    permission: "pt:permission/revenue-expectation-forecasting/decline-revenue-expectations"
+    callers:
+      roles:
+        - "pt:role/pricing-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/pricing-steward"
+      moment: before_effect
+      what_is_approved: "That the drafted revenue expectations are declined and do not stand."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/revenue-expectation-forecasting/read-revenue-expectations"
+    purpose: "Read the product's revenue expectations, their assumptions and whether they are approved."
+    kind: query
+    when_to_use: >-
+      Use it when the forecast of revenue and costs is prepared, when the
+      operating budget is drafted, or to revisit the assumptions.
+    when_not_to_use: >-
+      It changes nothing. A draft that is not approved is not returned as the
+      revenue expectations. It is not a source of revenue collected, of the
+      agreed budget or of anything in the books.
+    inputs:
+      - fact: "The product asked about"
+        from: "pt:subdomain/team-budget-pl"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The revenue expectations with their assumptions, and whether they are approved"
+        to: "pt:subdomain/team-budget-pl"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-found.revenue-expectations-not-found"
+      - "pt.not-ready.revenue-expectations-not-approved"
+      - "pt.undecided.revenue-expectation-periods-undefined"
+    permission: "pt:permission/revenue-expectation-forecasting/read-revenue-expectations"
+    callers:
+      roles:
+        - "pt:role/pricing-steward"
+        - "pt:role/team-finance-steward"
+        - "pt:role/business-analyst"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 6: no context-map row carries revenue expectations to Business Support for pricing advice, so only Product Team roles are callers."
+
+events:
+  - id: "pt:event/revenue-expectation-forecasting/revenue-expectations-approved"
+    direction: emits
+    fact: "The approved revenue expectations: what the product is expected to earn, with the assumptions it rests on"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/pricing-subscriptions-to-team-budget-pl-revenue-expectations"
+    counterpart: "pt:subdomain/team-budget-pl"
+    operation: "pt:operation/revenue-expectation-forecasting/approve-revenue-expectations"
+
+open_questions:
+  - "The approver is the capability's owning role. Whether the team must also agree the revenue expectations by consensus is for the steward (contract open question 1); a builder cannot fix when they stand until it is answered."
+  - "The periods revenue expectations cover and what they must contain are not recorded (contract open questions 2 and 3); a builder cannot fix the calculation's shape until they are."
+  - "Where subscription numbers are read from (the billing service, Business analytics or the Management Team's billing operations) is not recorded (contract open question 5)."
+  - "Whether a calculation on a pricing option the team has not agreed is this capability, for Business Support's pricing advice, is not recorded (contract open question 6); no operation is designed for it."
+  - "If revenue expectations are broken down by customer and a customer can be a person, the personal-data flags above change (contract open question 3)."

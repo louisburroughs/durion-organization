@@ -20,6 +20,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Mentor matching](mentor-matching.feature) | 5 scenarios. | draft |
 | [New-hire onboarding](new-hire-onboarding.feature) | 5 scenarios. | draft |
 | [Readiness review](readiness-review.feature) | 4 scenarios. | draft |
+| [Research partnership coordination](research-partnership-coordination.feature) | 5 scenarios. | draft |
 | [Responsibility allocation](responsibility-allocation.feature) | 4 scenarios. | draft |
 | [Responsibility cover planning](responsibility-cover-planning.feature) | 4 scenarios. | draft |
 | [Sandbox provisioning](sandbox-provisioning.feature) | 4 scenarios. | draft |
@@ -27,4 +28,5 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Technical skills framework](technical-skills-framework.feature) | 5 scenarios. | draft |
 | [TMLU negotiation](tmlu-negotiation.feature) | 3 scenarios. | draft |
 | [TMLU record keeping](tmlu-record-keeping.feature) | 5 scenarios. | draft |
+| [TMLU review](tmlu-review.feature) | 4 scenarios. | draft |
 | [Transfer candidate availability](transfer-candidate-availability.feature) | 5 scenarios. | draft |

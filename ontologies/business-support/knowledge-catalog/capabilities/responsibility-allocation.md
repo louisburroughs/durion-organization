@@ -1,0 +1,110 @@
+---
+id: bss:catalog/capability/responsibility-allocation
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [bss:capability/responsibility-allocation]
+sources:
+  - ontologies/business-support/domain-models/domain-map.md (Team Management, "Responsibilities & TMLUs"; Decisions from review, "Where does a team member's long absence sit?", "Who keeps TMLU records?")
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/knowledge-graph/graph.yaml
+  - bss:catalog/contract/new-member-onboarding
+  - bss:catalog/contract/tmlu-negotiation
+  - bss:catalog/contract/member-departure-handover
+---
+
+# Responsibility allocation
+
+Deciding which member carries which of the Business Support Team's responsibilities. In the journey *Onboarding a new Business Support Team member* it is where the new member's first responsibilities are agreed, before the first TMLU is negotiated.
+
+## Where it sits
+
+Subdomain **Responsibilities & TMLUs**, in the Business Support Team's **Team Management** domain ("Allocating responsibilities and negotiating, recording and reviewing each member's TMLU", domain map). A subdomain says where the responsibility sits; it does not act.
+
+The graph relates the capability to no other subdomain. The context map says four of the five Team Management subdomains, this one among them, have no recorded links yet.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** Business Support TMLU record keeper (`bss:role/bss-tmlu-record-keeper`).
+- **Contributing:** Business Support work coordinator (`bss:role/bss-work-coordinator`): "Matching of allocated responsibilities to the team's planned work".
+- **In `bss:journey/new-member-onboarding`, stage 3:** Business Support TMLU record keeper and Business Support work coordinator.
+
+The member who takes a responsibility and the rest of the team are Business Support Team members; no role in the graph stands for "a member", so none is named.
+
+## How it is done
+
+Candidate, from the graph: mode **human-only**, with an **AI-assisted** secondary mode; provider **in-house**. Reason given there: "Members commit themselves to responsibilities by agreement; AI can only show the current spread and gaps."
+
+## Starts when
+
+One of, from the journeys that use it:
+
+- A new member has been introduced to the team's ways of working and passed on for the allocation of first responsibilities (`bss:journey/new-member-onboarding`, stage 3; `bss:catalog/contract/new-member-onboarding`, guarantee 1 and its second output).
+- A service is added, changed or withdrawn, or a decision moves a responsibility into or out of the team (`bss:journey/responsibility-reallocation`, stages 1 and 2; `bss:journey/new-service-introduction`, stage 6).
+- A member leaves, or starts or returns from a long absence (`bss:journey/member-resignation`, stage 3; `bss:journey/member-departure-other-separation`, stage 2; `bss:journey/long-absence-cover`, stages 2 and 4).
+- A covering member is to be agreed for a single-member dependency (`bss:journey/key-person-cover-planning`, stage 2), or capacity falls short of demand (`bss:journey/capacity-shortfall-response`, stage 4).
+
+## Ends when
+
+The member has agreed to carry the responsibilities, and the allocation is held in Responsibilities & TMLUs, where the negotiation of the member's TMLU and the matching of the team's planned work can rely on it (`bss:journey/new-member-onboarding`, stages 4 and 5; graph, the work coordinator's contribution).
+
+*Proposed:* "held in Responsibilities & TMLUs" as the end point. No source says in what record the team keeps its allocation, apart from the TMLU that follows it (`bss:journey/responsibility-reallocation`, outcome: "Every responsibility of the team is allocated to a member and reflected in their TMLU").
+
+## Exceptions
+
+Settled by a source:
+
+- **No AI agent decides an allocation.** The mode is human-only; AI "can only show the current spread and gaps" (graph, candidate).
+- **Nothing is allocated to a member who has not agreed.** "Members commit themselves to responsibilities by agreement" (graph mode reason, candidate).
+- **Onboarding allocates nothing.** Onboarding "never allocates responsibilities" (`bss:catalog/contract/new-member-onboarding`, guarantee 2); it passes the new member on.
+- **An allocation is not a TMLU.** The commitments are negotiated in TMLU negotiation and recorded in TMLU record keeping; this capability negotiates and records no TMLU (`bss:journey/new-member-onboarding`, stages 3 and 4).
+- **In a long absence the leave is not the team's.** Administering the leave sits in Payroll & benefits; reallocating the absent member's responsibilities sits here (domain map, Decisions from review, "Where does a team member's long absence sit?").
+
+Not settled; each is an open question:
+
+- Whether an allocation needs the whole team's consensus. `bss:journey/responsibility-reallocation` has a stage "Consensus on the new allocation"; the onboarding journey has none.
+- The member and the rest of the team do not agree on first responsibilities.
+- No member agrees to take a responsibility (the departure handover contract leaves the same point open, `bss.undecided.responsibility-no-member-takes`).
+- Where the list of the team's responsibilities comes from.
+- How responsibilities are returned to a member who comes back from a long absence (journey gap).
+
+## Rules it depends on
+
+No rule in a catalog governs this capability, and none was written. It rests on:
+
+- The domain map's row for Responsibilities & TMLUs, and "The same TMLU framework applies to every team" (domain map, Team Management).
+- The decision "Where does a team member's long absence sit?" (domain map, Decisions from review).
+- [`access-follows-access-policy`](../policies/access-follows-access-policy.md): an allocation grants no access; access is granted in Identity & access management.
+
+The agreement of the member (mode reason) is a candidate from the graph, not a rule.
+
+## Used by
+
+- `bss:journey/new-member-onboarding`, "Onboarding a new Business Support Team member", stage 3, Allocation of first responsibilities.
+- Not taken through phase 5 yet: `bss:journey/responsibility-reallocation` (stages 1 and 2), `bss:journey/long-absence-cover` (2 and 4), `bss:journey/key-person-cover-planning` (2), `bss:journey/member-resignation` (3), `bss:journey/member-departure-other-separation` (2), `bss:journey/capacity-shortfall-response` (4), `bss:journey/new-service-introduction` (6).
+
+## Specification
+
+[`../specifications/responsibility-allocation.feature`](../specifications/responsibility-allocation.feature)
+
+## Contract
+
+[`../contracts/responsibility-allocation.md`](../contracts/responsibility-allocation.md) (draft)
+
+## Personal data
+
+Which member carries which responsibility, and that a member agreed to carry it, are facts about members. They are held in Responsibilities & TMLUs, in the team's own records, and none is stored in this repository.
+
+## Open questions
+
+1. **Whether an allocation needs the team's consensus**, and if so whether first responsibilities of a new member do too. The two journeys differ.
+2. **What happens when the member and the rest of the team do not agree** on first responsibilities, or when no member takes a responsibility.
+3. **Where the list of the team's responsibilities comes from.** `bss:journey/responsibility-reallocation`, stage 1, uses Service catalog publication; no graph relation or context-map row links the service catalog to Responsibilities & TMLUs.
+4. **In what record the allocation is kept**, and whether it is anything apart from the member's TMLU.
+5. **Overlap with Member departure handover.** That capability also "reallocat[es] a departing or long-absent member's responsibilities"; three journeys use both in one stage. Where one ends and the other starts is not recorded.
+6. **Return from a long absence** (`bss:journey/long-absence-cover`, stage 4, gap).
+7. **No link inside Team Management is recorded** for the hand-overs from Membership & hiring and to Project management; a model may be shared inside a domain, and whether an agreed message is needed is not decided.
+8. **Role question, parked:** who holds the Business Support TMLU record keeper role is a role question for the Management domain map's open questions.

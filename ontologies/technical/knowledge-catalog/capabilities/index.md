@@ -23,6 +23,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [New-hire onboarding](new-hire-onboarding.md) | Welcomes new hires and developing employees placed in the Technical Team and gets them working in its lab environment. | draft |
 | [Operating budget planning](operating-budget-planning.md) | Preparing and agreeing the Technical Team's operating budget. | draft |
 | [Readiness review](readiness-review.md) | Judges a member's readiness to advance or transfer against the published criteria, using the growth shown through mentoring. | draft |
+| [Research partnership coordination](research-partnership-coordination.md) | Working with universities and the research community on shared research questions and experiments. | draft |
 | [Responsibility allocation](responsibility-allocation.md) | Allocating the Technical Team's responsibilities among its members. | draft |
 | [Responsibility cover planning](responsibility-cover-planning.md) | Identifying responsibilities, knowledge and tool or sandbox access held by a single Technical Team member and arranging a second member able to cover each, and reallocating a member's responsibilities and planning cover during a long... | draft |
 | [Sandbox provisioning](sandbox-provisioning.md) | Sets up the non-production environments in which the Technical Team develops and tests its tools. | draft |
@@ -31,5 +32,6 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Technical skills framework](technical-skills-framework.md) | Describes the technical skills and levels that capability assessments, development plans and advancement criteria for people placed in the Technical Team are measured against. | draft |
 | [TMLU negotiation](tmlu-negotiation.md) | Negotiating each member's Team Member Letter of Understanding (TMLU) with the team. | draft |
 | [TMLU record keeping](tmlu-record-keeping.md) | Keeping the Technical Team's own Team Member Letter of Understanding (TMLU) records current and accessible to the team, and carrying out the retention schedule and any legal hold on them. | draft |
+| [TMLU review](tmlu-review.md) | Reviewing each member's Team Member Letter of Understanding (TMLU) against what was agreed and revising it when responsibilities change. | draft |
 | [Transfer candidate availability](transfer-candidate-availability.md) | Makes members who are ready available for selection by a Product Team or the Business Support Team, which decides the transfer. | draft |
 | [Vacancy definition](vacancy-definition.md) | Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. | draft |

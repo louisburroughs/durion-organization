@@ -1,0 +1,229 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/corporate-records-keeping"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/corporate-records-keeping"
+contract: "mgmt:catalog/contract/corporate-records-keeping"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/corporate-records-keeping/propose-record-entry"
+    purpose: "Draft a minute, a resolution or a change to the register of directors and officers from a decision already taken."
+    kind: command
+    when_to_use: >-
+      Use it when the board's decision has been brought back for the corporate record, or when a
+      change to the board's membership or to a C-level role has been decided and the register
+      must follow it. The draft states the decision as it was given.
+    when_not_to_use: >-
+      Do not use it for a matter the board has not decided, or to record the Management Team's
+      own consensus decisions. A draft is never a corporate record and decides nothing.
+    inputs:
+      - fact: "The board's decisions, for the corporate record"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: conditional
+        note: "For a minute or a resolution. Personal data depends on the matter; a matter about a person is open (contract error behaviour)."
+      - fact: "A change to the directors or officers"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: conditional
+        note: "For a register change."
+      - fact: "The decision on a restructuring or transaction, and its completion or abandonment"
+        from: "mgmt:subdomain/strategy"
+        personal_data: false
+        required: conditional
+        note: "In the restructuring or transaction journey."
+    outputs:
+      - fact: "The drafted record entry"
+        to: "mgmt:role/corporate-secretary"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [2, 3, 7]
+    errors:
+      - "mgmt.not-ready.board-decision-not-given"
+      - "mgmt.not-ready.register-change-not-decided"
+      - "mgmt.undecided.corporate-transaction-approval"
+      - "mgmt.undecided.corporate-record-content-not-defined"
+      - "mgmt.undecided.personal-matter-in-corporate-records"
+      - "mgmt.undecided.shareholder-register-not-placed"
+    permission: "mgmt:permission/corporate-records-keeping/propose-record-entry"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/corporate-secretary"
+      moment: before_effect
+      what_is_approved: "That the drafted entry states the decision as it was given and may become part of the corporate records."
+    open: true
+    open_note: "What a record must contain depends on Delaware law and the corporate documents, which are not in the RAG; which transactions need a board resolution is open (contract error behaviour; entry open questions 1 and 2)."
+
+  - id: "mgmt:operation/corporate-records-keeping/approve-record-entry"
+    purpose: "Approve a drafted entry so that it becomes part of the corporate records."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the accountable role confirms that a drafted minute,
+      resolution or register change states the decision as it was given.
+    when_not_to_use: >-
+      Never called by an AI agent. It is not the board's approval of the matter and does not
+      take or change any decision.
+    inputs:
+      - fact: "The drafted record entry"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: always
+      - fact: "The approval of the record entry"
+        from: "mgmt:role/corporate-secretary"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The corporate record"
+        to: "mgmt:subdomain/governance"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "mgmt.not-ready.board-decision-not-given"
+      - "mgmt.not-ready.register-change-not-decided"
+    permission: "mgmt:permission/corporate-records-keeping/approve-record-entry"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/corporate-secretary"
+      moment: before_effect
+      what_is_approved: "That the entry becomes part of the corporate records as drafted."
+    open: true
+    open_note: "Whether an officer of the corporation must hold the approving role is not recorded (entry open question 9)."
+
+  - id: "mgmt:operation/corporate-records-keeping/decline-record-entry"
+    purpose: "Decline a drafted entry so that it does not become part of the corporate records."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the accountable role finds that a drafted entry does not
+      state the decision as it was given.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not record that the board declined a matter; it
+      only sets a draft aside.
+    inputs:
+      - fact: "The drafted record entry"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "That the drafted entry does not stand"
+        to: "mgmt:subdomain/governance"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "mgmt.declined.corporate-record-entry-not-approved"
+    permission: "mgmt:permission/corporate-records-keeping/decline-record-entry"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/corporate-secretary"
+      moment: before_effect
+      what_is_approved: "That the draft is set aside and the corporate records stay unchanged."
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/corporate-records-keeping/record-official-mail-item"
+    purpose: "Record the receipt of an item served on or sent to the corporation and pass it to the subdomain that must act."
+    kind: command
+    when_to_use: >-
+      Use it when the registered agent or official mail hands over a lawsuit, a claim, an
+      official notice or statutory mail for the corporation.
+    when_not_to_use: >-
+      Do not use it to answer or act on the item; that sits where the item is passed. Do not
+      pass an item to a destination no source names.
+    inputs:
+      - fact: "An item of official mail"
+        from: "mgmt:role/registered-agent"
+        personal_data: true
+        required: always
+        note: "May hold personal data; an outside firm holding the role connects as an external party through an anti-corruption layer."
+    outputs:
+      - fact: "A lawsuit or claim served on the corporation"
+        to: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+      - fact: "An official notice that creates an obligation or opens an inquiry"
+        to: "mgmt:subdomain/compliance"
+        personal_data: true
+    preconditions: [4]
+    guarantees: [6, 7]
+    errors:
+      - "mgmt.undecided.official-mail-destination-not-defined"
+    permission: "mgmt:permission/corporate-records-keeping/record-official-mail-item"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/corporate-secretary"
+      moment: before_effect
+      what_is_approved: "That the item is recorded as received and passed to the named subdomain."
+    open: true
+    open_note: "Whether receipt and routing wait for an approval or follow rules under the secondary mode (deterministic) is open; no context-map row carries the item to Compliance or Disputes & claims (contract open questions 2 and 3)."
+
+  - id: "mgmt:operation/corporate-records-keeping/read-corporate-record"
+    purpose: "Read a minute, a resolution or the register of directors and officers as it stands in the corporate records."
+    kind: query
+    when_to_use: >-
+      Use it to learn what the board resolved or who holds an office, for example before a
+      filing, a signature or a report to the board.
+    when_not_to_use: >-
+      Do not use it to learn who may sign for or bind the company; that is the signing
+      authority register. It never returns a draft as a corporate record.
+    inputs:
+      - fact: "Which corporate record is asked for"
+        from: "open"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The corporate record"
+        to: "open"
+        personal_data: true
+    preconditions: []
+    guarantees: [2, 3]
+    errors:
+      - "mgmt.not-found.corporate-record-not-found"
+      - "mgmt.not-ready.corporate-record-entry-not-approved"
+    permission: "mgmt:permission/corporate-records-keeping/read-corporate-record"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+        - "mgmt:role/board-member"
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/compliance-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who may read the corporate records, and what is shown in due diligence or used in statutory filings, is not recorded (entry open question 7); the callers listed are those the journey map names beside this capability."
+
+events: []
+
+open_questions:
+  - "The mode's rule puts an approval block on record-official-mail-item. An item served on the corporation should not wait on a routine approval; whether that step is better treated under the secondary mode (deterministic) is for the Technical Team's method and the steward."
+  - "No event is defined: the hand-overs to Compliance, Disputes & claims and Tax & statutory filings have no context-map row and no cross-domain contract. Board reporting, Board membership changes and the signing authority register are in the same subdomain and may share a model."
+  - "No operation disposes of, corrects or places a legal hold on a corporate record: no retention period or procedure is recorded (contract open question 6)."
+  - "No operation tracks the acknowledgement of a routed item by the subdomain that must act (gap in mgmt:journey/official-mail-and-service-routing stage 4)."
+  - "No operation changes the record of who the registered agent is; how the appointment is changed is open (entry open question 8)."

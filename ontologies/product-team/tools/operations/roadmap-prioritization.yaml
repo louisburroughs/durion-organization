@@ -1,0 +1,178 @@
+# Tool design for the capability "Roadmap prioritization". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/roadmap-prioritization, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the order of improvements is the team's consensus decision.
+# No operation here decides the order, agrees a budget or commits spend, and
+# no AI agent acts without a person present.
+
+id: "pt:tools/operations/roadmap-prioritization"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/roadmap-prioritization"
+contract: "pt:catalog/contract/roadmap-prioritization"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/roadmap-prioritization/record-prioritization-proposal"
+    purpose: "Record a proposed order of improvements within the product's existing scope, with what informed it, for the team's consensus decision."
+    kind: command
+    when_to_use: >-
+      Use it when the team opens a roadmap round, or when new strategy,
+      feedback, results or a committed R&D fund call for a fresh look. An AI
+      agent may help gather the feedback and analysis in a session the Roadmap
+      steward is driving. The proposal is not the roadmap.
+    when_not_to_use: >-
+      Do not use it for an improvement known to go beyond the product's
+      existing scope; that is Scope change initiation. It decides nothing,
+      agrees no budget and commits no spend. Never use it with no person
+      present.
+    inputs:
+      - fact: "The improvements to order: candidate improvements to the product within its existing scope"
+        from: "pt:role/roadmap-steward"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Strategic themes"
+        from: "mgmt:subdomain/strategy"
+        personal_data: false
+        required: conditional
+        note: "When themes have been set; the prioritization does not wait for them."
+      - fact: "Feedback and needs: stated customer needs"
+        from: "pt:role/customer-insight-steward"
+        personal_data: false
+        required: open
+        note: "Whether it is a condition, and whether a stated need can identify a customer or a person, are not recorded (contract open questions 4 and 7)."
+      - fact: "Usage insights"
+        from: "pt:role/business-analyst"
+        personal_data: false
+        required: open
+        note: "Contract open questions 4 and 7."
+      - fact: "The R&D fund the team has committed"
+        from: "pt:role/profit-participation-steward"
+        personal_data: false
+        required: conditional
+        note: "When the team has committed one."
+    outputs:
+      - fact: "The prioritization proposal: a proposed order of improvements, with what informed it"
+        to: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 4, 5]
+    errors:
+      - "pt.declined.improvement-outside-existing-scope"
+      - "pt.undecided.new-product-scope-boundary"
+      - "mgmt.not-found.themes-and-goals-not-set"
+      - "mgmt.undecided.themes-changed-while-relied-on"
+    permission: "pt:permission/roadmap-prioritization/record-prioritization-proposal"
+    callers:
+      roles:
+        - "pt:role/roadmap-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2, 3, 4 and 6: what a roadmap must contain, where the existing scope ends, which inputs must be present, and that no context-map row carries the proposal to the team's consensus decision."
+
+  - id: "pt:operation/roadmap-prioritization/record-agreed-roadmap"
+    purpose: "Record the order of improvements the team has agreed by consensus as the product's roadmap."
+    kind: command
+    when_to_use: >-
+      Use it once the team has reached consensus on a proposed order, so that
+      the agreed roadmap is kept in Product roadmap & improvement.
+    when_not_to_use: >-
+      Never use it before the team's consensus, on a vote, or on the Roadmap
+      steward's or an AI agent's own judgement. It records the team's decision
+      and does not make it; the entry in the team decision record is a separate
+      capability. It hands no item to planning; that is Roadmap item handoff.
+    inputs:
+      - fact: "The prioritization proposal"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The team's decision on the proposed order: that the team reached consensus on it"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "An input fact from Consensus decision-making, not an approval by a role."
+    outputs:
+      - fact: "The agreed roadmap: the order of improvements the team has agreed by consensus"
+        to: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3]
+    errors:
+      - "pt.not-ready.roadmap-order-not-agreed"
+      - "pt.declined.consensus-not-reached"
+      - "pt.declined.vote-or-tie-breaker"
+      - "pt.not-found.prioritization-proposal-not-found"
+      - "pt.undecided.decision-revisiting"
+    permission: "pt:permission/roadmap-prioritization/record-agreed-roadmap"
+    callers:
+      roles:
+        - "pt:role/roadmap-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 8 and 9: what follows when the team still cannot reach consensus, and what becomes of the earlier agreed roadmap."
+
+  - id: "pt:operation/roadmap-prioritization/read-roadmap"
+    purpose: "Read the product's agreed roadmap, or a prioritization proposal and whether the team has agreed it."
+    kind: query
+    when_to_use: >-
+      Use it to see the order of improvements the team has agreed, to prepare
+      the team's decision on a proposal, or when the planned spend for the
+      operating budget is gathered.
+    when_not_to_use: >-
+      It changes nothing. A proposed order the team has not agreed is never
+      returned as the roadmap. It returns no cost of an item, no budget and no
+      planned work.
+    inputs:
+      - fact: "The product asked about"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The agreed roadmap, or the prioritization proposal and whether the team has agreed it"
+        to: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+      - fact: "The agreed roadmap, for the gathering of planned spend"
+        to: "open"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-found.roadmap-not-found"
+      - "pt.not-found.prioritization-proposal-not-found"
+      - "pt.not-ready.roadmap-order-not-agreed"
+      - "pt.undecided.roadmap-handover-to-budget-not-agreed"
+    permission: "pt:permission/roadmap-prioritization/read-roadmap"
+    callers:
+      roles:
+        - "pt:role/roadmap-steward"
+        - "pt:role/customer-insight-steward"
+        - "pt:role/business-analyst"
+        - "pt:role/profit-participation-steward"
+        - "pt:role/consensus-facilitator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: no context-map row carries the roadmap to Team budget & P&L and what the budget takes from it is not recorded, so the Team finance steward is not yet a caller and the second output's destination is open."
+
+events: []
+
+open_questions:
+  - "No event is written: the only cross-domain contract on this capability's links (strategic themes) is emitted by the Management Team, and no cross-domain contract exists for a hand-over this capability emits."
+  - "What the operating budget takes from the roadmap, and over which link, is for the steward (contract open question 1); a builder cannot fix what the budget side may read until it is answered."
+  - "The team's consensus is an input fact to record-agreed-roadmap, not an approval block: the mode is AI-assisted and the decision is made in Consensus decision-making."
+  - "The personal-data flags assume needs and insights are stated by kind and name no customer or person (contract open question 7); not reviewed by Data Management & Security."
+  - "What a roadmap must contain and the period it covers are not recorded (contract open question 2); a builder cannot fix the roadmap's shape until they are."

@@ -1,0 +1,131 @@
+---
+id: tech:catalog/capability/tmlu-review
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/tmlu-review]
+sources:
+  - mgmt:rag/organizational-operating-model
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/management/domain-models/domain-map.md
+  - pt:catalog/policy/team-keeps-its-own-tmlu-records
+  - bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record
+  - mgmt:catalog/policy/published-roles-and-base-pay
+  - tech:catalog/contract/tmlu-record-keeping
+  - tech:catalog/contract/tmlu-negotiation
+  - tech:catalog/contract/responsibility-allocation
+---
+
+# TMLU review
+
+Reviewing each member's Team Member Letter of Understanding (TMLU) against what was agreed and revising it when responsibilities change. In *Advancing a member within the Technical Team* it is where the TMLU of a member whose advancement has been recognised is reviewed against the responsibilities the member now holds.
+
+## Where it sits
+
+Subdomain **Responsibilities & TMLUs**, in the Technical Team's **Team Management** domain ("negotiating, recording and reviewing each member's TMLU. The team keeps its own TMLU records", Technical domain map). The subdomain says where the responsibility sits; it does not act.
+
+The graph gives the capability no relation to another subdomain. The Technical Team context map says the five Team Management subdomains have no recorded links inside the team yet; inside one domain the subdomains may share a model (context map, "Team Management: Partnership").
+
+## Roles
+
+All candidates from the graph; none is agreed.
+
+- **Accountable:** TMLU steward (`tech:role/tmlu-steward`).
+- **Contributing:** Work coordinator (`tech:role/work-coordinator`): "Evidence of delivered work against members' commitments".
+- **In `tech:journey/member-advancement`, stage 5:** the stage's only role is the TMLU steward.
+- **In other journeys:** Business Support's TMLU facilitator (`bss:role/tmlu-facilitator`) takes part in the review stages of `tech:journey/tmlu-review-cycle`, supporting teams "without holding any TMLU record" (Business Support graph).
+
+The member whose TMLU is reviewed, and the colleagues who take part in the review, are Technical Team members; no role in the graph stands for "a member", so none is named.
+
+## How it is done
+
+Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "Reviewing a member against their commitments is a confidential conversation between people; AI can only gather evidence of what was agreed."
+
+## Starts when
+
+One of, from the journeys that use it:
+
+- A scheduled TMLU review falls due, or a member's responsibilities change (`tech:journey/tmlu-review-cycle`, trigger).
+- In `tech:journey/member-advancement` (stage 5, "Update of responsibilities and TMLU"): a member's advancement has been recognised, reported to the Management Team and followed by the pay and reward decision (stages 2 to 4), and the member's responsibilities are being updated in [Responsibility allocation](responsibility-allocation.md), in the same stage.
+- A member or the team finds that TMLU commitments are not being met or are disputed (`tech:journey/tmlu-commitment-shortfall`, stage 1).
+- A member's long absence or return, a cover arrangement, or a member taking on mentoring (`tech:journey/long-absence-cover`, stages 4 and 6; `tech:journey/single-holder-cover-review`, stage 2; `tech:journey/mentor-development`, stage 1).
+
+## Ends when
+
+*Proposed:* the review has a result, reached by people in the review conversation. The journeys give two results ("Each reviewed TMLU is confirmed or revised, agreed and recorded", `tech:journey/tmlu-review-cycle`, outcome):
+
+- **Confirmed:** the member's current TMLU stands as it is.
+- **Revision needed:** the member's TMLU no longer matches what was agreed or the responsibilities the member now holds, and it is to be revised.
+
+In `tech:journey/tmlu-review-cycle` a revision is then negotiated ([TMLU negotiation](tmlu-negotiation.md), stage 3), agreed by the team ([Consensus decision-making](consensus-decision-making.md), stage 4) and recorded ([TMLU record keeping](tmlu-record-keeping.md), stage 4). `tech:journey/member-advancement` has none of those three capabilities in stage 5 or after it (Open questions 1).
+
+Where a review shows commitments that are not met, the cycle journey leads to `tech:journey/tmlu-commitment-shortfall`.
+
+## Exceptions
+
+Settled by a source:
+
+- **What an AI agent gathers is not a review.** "AI can only gather evidence of what was agreed"; the review is "a confidential conversation between people" (graph mode reason, candidate). The operating model, as evidence only, says "AI must not make consequential personnel decisions".
+- **The review by itself changes no TMLU.** Nothing is recorded as a member's TMLU that the team has not agreed, and a current TMLU stands until an agreed one replaces it (`tech:catalog/contract/tmlu-record-keeping`, guarantee 2).
+- **The content stays in the team's own records** ([The team keeps its own TMLU records](../../../product-team/knowledge-catalog/policies/team-keeps-its-own-tmlu-records.md); Technical domain map). Another capability learns only a fact about the review, never what was said or what the TMLU holds.
+- **The review decides no advancement and sets no role and no pay.** In the journey the advancement decision is stage 2 and the pay and reward decision is the Management Team's, in Talent retention (stage 4; [Published roles and base pay](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md)).
+- **Facilitation holds no record.** Where Business Support's TMLU facilitator supports a review, the record stays with the team ([TMLU facilitation supports the process and holds no TMLU record](../../../business-support/knowledge-catalog/policies/tmlu-facilitation-holds-no-tmlu-record.md)).
+- **The procedures are not the team's.** The TMLU procedures sit in Governance, Management Team (Management domain map, Decisions from review, "Who owns the TMLU procedures?"). No catalog entry holds them; "the review interval is set by Management's TMLU procedures and is not stated here" (`tech:journey/tmlu-review-cycle`, stage 1, gap).
+
+Not settled; each is an open question:
+
+- Where a revision that follows an advancement is negotiated, agreed and recorded (Open questions 1).
+- Who decides an advancement, so when it counts as recognised (journey stage 2, gap).
+- Whether the review may itself revise a TMLU (Open questions 3).
+- Who takes part in the review conversation, and how its result is reached.
+- What follows when the member disagrees with the result.
+- What an AI agent may read to gather evidence.
+
+## Rules it depends on
+
+No rule in the Technical Team's catalog governs this capability, and none was written.
+
+- [The team keeps its own TMLU records](../../../product-team/knowledge-catalog/policies/team-keeps-its-own-tmlu-records.md) (Product Team catalog; the Technical domain map states the same for this team). Its point 4 names TMLU review as one of the three capabilities that handle a TMLU's content.
+- [TMLU facilitation supports the process and holds no TMLU record](../../../business-support/knowledge-catalog/policies/tmlu-facilitation-holds-no-tmlu-record.md) (Business Support catalog).
+- [Published roles and base pay](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md) (Management catalog): the review sets no role and no pay.
+- The TMLU procedures, in Governance (Management domain map); no catalog entry yet.
+- Consensus, for the team's agreement of a revised TMLU: the slot's files govern, [Consensus decision-making (common)](../../../management/knowledge-catalog/capabilities/common-consensus-decision-making.md).
+
+The operating model's "Review and revise: Use outcomes and peer feedback to improve commitments; revise when circumstances change" and its "proposed implementation: quarterly reviews, amendments as needed" are evidence, not policy.
+
+## Used by
+
+- `tech:journey/member-advancement`, "Advancing a member within the Technical Team", stage 5, Update of responsibilities and TMLU.
+- Other journeys in the graph, not taken through phase 5 for this capability: `tech:journey/tmlu-review-cycle` (stages 1 and 2), `tech:journey/tmlu-commitment-shortfall` (1), `tech:journey/long-absence-cover` (4, 6), `tech:journey/single-holder-cover-review` (2), `tech:journey/mentor-development` (1); Business Support's `bss:journey/quarterly-tmlu-review` (2). The full list is in [`../../domain-models/journey-map.md`](../../domain-models/journey-map.md).
+
+## Specification
+
+[`../specifications/tmlu-review.feature`](../specifications/tmlu-review.feature)
+
+## Contract
+
+[`../contracts/tmlu-review.md`](../contracts/tmlu-review.md) (draft)
+
+## Personal data
+
+A member's TMLU, the evidence of delivered work set against the member's commitments, what is said in the review and its result are personal to the member and confidential to the team. They are held in the team's own TMLU records, in Responsibilities & TMLUs; none is stored in this repository, and no individual TMLU or review is ever recorded here.
+
+## Open questions
+
+1. **Where is the revised TMLU negotiated, agreed and recorded after an advancement?** Stage 5 of `tech:journey/member-advancement` uses Responsibility allocation and TMLU review only. `tech:journey/tmlu-review-cycle` follows a review with TMLU negotiation, the team's agreement and TMLU record keeping; the advancement journey has none of them and does not lead to the cycle. Until it is decided, the journey's outcome ("reflected in their responsibilities") can be met for the allocation and not for the TMLU.
+2. **Who decides an advancement?** The journey's stage 2 gap: "Who decides an advancement (the team by consensus, or the Management Team) is not recorded." Until it is decided, whether the review at stage 5 can start cannot be checked.
+3. **Does the review itself revise a TMLU?** The graph description says "revising it when responsibilities change". The cycle journey puts the revision in TMLU negotiation; `tech:journey/long-absence-cover` stage 4 ("Temporary revision of affected TMLUs") uses TMLU review and TMLU record keeping with no negotiation and no team agreement. The TMLU record keeping contract records only an agreed TMLU.
+4. **Does the review wait for the pay and reward decision?** Stage 4 comes before stage 5; no source says the review depends on it.
+5. **Who takes part in the review conversation, and how is its result reached?** The graph says "between people"; the operating model says "outcomes and peer feedback" and "peer evaluation should be evidence-based and allow a fair response" (evidence only). It is for the TMLU procedures (Governance), which are not in a catalog.
+6. **What follows when the member disagrees with the result, or the review shows commitments not met?** `tech:journey/tmlu-commitment-shortfall` is a candidate journey that itself starts with this capability; no rule says when a review becomes a shortfall.
+7. **The review interval** is set by Management's TMLU procedures and is not stated; "quarterly" is the operating model's proposal and the name of Business Support's facilitation capability, not a recorded decision for this team.
+8. **What an AI agent may read to gather evidence.** TMLUs are confidential to the team; who in the team may see the content of a member's TMLU is open in the TMLU record keeping contract (its open question 3).
+9. **No context-map row carries Business Support's review facilitation to the Technical Team**, nor the TMLU procedures from Governance, nor a recognised advancement from Advancement & transfer pathways into Responsibilities & TMLUs.
+10. **How the new development plan (stage 6) and the revised TMLU relate.** The same question is open for a first TMLU (`tech:journey/new-hire-onboarding-and-assessment`, stage 7, gap).
+11. **Which law applies to a TMLU review as an employment record** (for example a record of performance): none is stated. US federal law first, then the states involved, which are not listed; Canada differs by province. The RAG holds no source.
+12. **Role question, parked:** who holds the TMLU steward role is a role question for the Management domain map's open questions.

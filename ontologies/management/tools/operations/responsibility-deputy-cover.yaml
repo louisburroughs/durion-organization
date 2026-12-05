@@ -1,0 +1,199 @@
+# Tool design for the capability "Responsibility deputy cover" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/responsibility-deputy-cover, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here reallocates a responsibility, administers a
+# leave, holds the reason for an absence or grants access.
+
+id: "mgmt:tools/operations/responsibility-deputy-cover"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/responsibility-deputy-cover"
+contract: "mgmt:catalog/contract/responsibility-deputy-cover"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/responsibility-deputy-cover/check-deputy-cover"
+    purpose: "Check which responsibilities held by Management Team members have no named deputy."
+    kind: query
+    when_to_use: >-
+      Use it when deputy cover is renewed after a reallocation, when a single-person dependency is
+      being reduced, or before cover is planned for an absence.
+    when_not_to_use: >-
+      It changes nothing and names no person.
+      It does not say that cover is stale: no rule defines that.
+      It does not say that the team needs a new member.
+    inputs:
+      - fact: "Which member holds which responsibility"
+        from: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "From Responsibility allocation."
+    outputs:
+      - fact: "Which responsibility has no named deputy; it names no person"
+        to: "mgmt:role/management-responsibilities-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1]
+    errors:
+      - "mgmt.not-ready.allocation-of-responsibilities-missing"
+      - "mgmt.undecided.stale-deputy-cover"
+    permission: "mgmt:permission/responsibility-deputy-cover/check-deputy-cover"
+    callers:
+      roles:
+        - "mgmt:role/management-responsibilities-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 3: when cover is stale. Open question 7: whether a deputy is named per responsibility, per subdomain or per role."
+
+  - id: "mgmt:operation/responsibility-deputy-cover/record-deputy"
+    purpose: "Record the member who has agreed to step in for a responsibility another member holds."
+    kind: command
+    when_to_use: >-
+      Use it when a member has agreed to deputise for a responsibility, or when a deputy is
+      replaced by another member who has agreed.
+    when_not_to_use: >-
+      Do not use it before the member proposed has agreed.
+      It moves no responsibility to the deputy; reallocation sits in Responsibility allocation.
+      It grants the deputy no access.
+    inputs:
+      - fact: "Which member holds which responsibility"
+        from: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "Which member is proposed to step in for a responsibility"
+        from: "mgmt:role/management-responsibilities-steward"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "That the proposed member agrees to deputise"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "From the member proposed; the graph has no role id for a member as such."
+    outputs:
+      - fact: "For each responsibility a member holds: the named deputy"
+        to: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 2, 5, 6]
+    errors:
+      - "mgmt.not-ready.allocation-of-responsibilities-missing"
+      - "mgmt.not-ready.deputy-not-agreed"
+      - "mgmt.undecided.no-deputy-available"
+      - "mgmt.not-permitted.reallocation-leave-or-access-outside-deputy-cover"
+    permission: "mgmt:permission/responsibility-deputy-cover/record-deputy"
+    callers:
+      roles:
+        - "mgmt:role/management-responsibilities-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 4: what happens when no member agrees or is able to deputise."
+
+  - id: "mgmt:operation/responsibility-deputy-cover/read-deputy-cover"
+    purpose: "Read, for the responsibilities a member holds, the named deputy or the lack of one."
+    kind: query
+    when_to_use: >-
+      Use it when a member is suddenly unavailable or absent for a long period and the team needs
+      to know who was named to step in, as the start of its planning of cover.
+    when_not_to_use: >-
+      It changes nothing and records no stepping in.
+      It returns nothing about the leave or the reason for an absence.
+    inputs:
+      - fact: "Which member holds which responsibility"
+        from: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "The fact of the long absence; never the reason"
+        from: "open"
+        personal_data: true
+        required: conditional
+        note: "When cover is planned for a long absence. No context-map row carries the notice (contract open question 1)."
+    outputs:
+      - fact: "For each responsibility a member holds: the named deputy"
+        to: "mgmt:role/management-responsibilities-steward"
+        personal_data: true
+      - fact: "Which responsibility has no named deputy; it names no person"
+        to: "mgmt:role/management-responsibilities-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 4, 5]
+    errors:
+      - "mgmt.not-ready.allocation-of-responsibilities-missing"
+      - "mgmt.not-found.deputy-not-named"
+      - "mgmt.undecided.long-absence-not-defined"
+    permission: "mgmt:permission/responsibility-deputy-cover/read-deputy-cover"
+    callers:
+      roles:
+        - "mgmt:role/management-responsibilities-steward"
+        - "mgmt:role/management-work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: how the notice of a long absence reaches the team. Open question 6: what counts as a long absence."
+
+  - id: "mgmt:operation/responsibility-deputy-cover/record-deputy-activation"
+    purpose: "Record that the named deputies have stepped in for the responsibilities of a member who is suddenly unavailable."
+    kind: command
+    when_to_use: >-
+      Use it when a Management Team member is unavailable without notice and the named deputies
+      take up that member's responsibilities until the absence is understood.
+    when_not_to_use: >-
+      Do not use it to reallocate a responsibility, to administer a leave or to give the deputy access.
+      Whether it applies for the whole of a long absence is not decided.
+      Never called by an AI agent with no person present.
+    inputs:
+      - fact: "That a Management Team member is unavailable without notice; never the reason"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "Who says so and on what evidence is open (contract open question 5)."
+      - fact: "For each responsibility a member holds: the named deputy"
+        from: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the named deputy has stepped in for a responsibility of an unavailable or absent member"
+        to: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+      - fact: "That the named deputy has stepped in for a responsibility of an unavailable or absent member"
+        to: "mgmt:subdomain/project-management"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [3, 5, 6]
+    errors:
+      - "mgmt.not-ready.member-unavailability-not-known"
+      - "mgmt.not-found.deputy-not-named"
+      - "mgmt.undecided.no-deputy-available"
+      - "mgmt.undecided.deputy-cover-and-reallocation-in-long-absence"
+      - "mgmt.not-permitted.reallocation-leave-or-access-outside-deputy-cover"
+    permission: "mgmt:permission/responsibility-deputy-cover/record-deputy-activation"
+    callers:
+      roles:
+        - "mgmt:role/management-responsibilities-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2 and 5: whether a deputy holds the responsibility through a long absence, and who records a sudden unavailability on what evidence."
+
+events: []
+
+open_questions:
+  - "No event is written: what passes to Project management stays inside the Team Management domain, and no cross-domain contract exists for the notice of a long absence or for critical accounts a deputy may need (contract open question 1)."
+  - "No operation passes a responsibility with no possible deputy to Membership & hiring: the graph gives the capability no such relation (contract open question 4)."
+  - "No operation ends a deputy activation or hands a responsibility back on return: no capability names the return (contract open question 8)."
+  - "The deputy's agreement comes from a member; the graph has no role id for the team's members as such, so its source is marked open."
+  - "mgmt.not-ready.allocation-of-responsibilities-missing is reused; its meaning in errors.md is worded for the coverage review and would need widening."

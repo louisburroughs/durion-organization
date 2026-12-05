@@ -11,6 +11,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Benefits programme design](benefits-programme-design.md) | Chooses and shapes the benefits programmes offered to employees, with benefits providers. | draft |
 | [Board reporting](board-reporting.md) | Reports to the board of directors and advisors, including the corporate measures and audit and control findings, and brings back their oversight and approvals. | draft |
 | [Bonus payout](bonus-payout.md) | Pays the bonuses teams allocate from their profit participation. | draft |
+| [Break-glass access custody](break-glass-access-custody.md) | Holding emergency access to critical accounts that one person or one team otherwise controls, and using it to recover them when the holder is unavailable. | draft |
 | [Capital allocation](capital-allocation.md) | Allocates capital across the product portfolio and sets the funding envelope for each product and team. | draft |
 | [Cash flow and treasury management](cash-flow-and-treasury-management.md) | Forecasts and manages the corporation's cash position, tracking the plan against receipts and actuals. | draft |
 | [Collective separation measures](collective-separation-measures.md) | Plans and carries out the measures needed when many people leave at once, including the notices and consultation that apply. | draft |
@@ -23,6 +24,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Conditions of employment publication](conditions-of-employment-publication.md) | **Proposal.** This capability is proposed by the Human Resources domain agent to close a gap; it is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
 | [Consensus decision-making](consensus-decision-making.md) | Making the Management Team's own collective decisions by consensus among its members, apart from the decisions listed in Governance as belonging to the CEO or the CTO. | draft |
 | [Corporate purchasing](corporate-purchasing.md) | Places the corporation's own orders, for example workplace devices and company software, and passes them on for payment. | draft |
+| [Corporate records keeping](corporate-records-keeping.md) | Keeps the corporation's own records: the register of directors and officers, board minutes and resolutions, including those by which the board sets the C-level roles, and the registered agent and official mail. | draft |
 | [Corporate restructuring and transactions](corporate-restructuring-and-transactions.md) | Plans and leads company-level restructuring, mergers, acquisitions and exit. | draft |
 | [Credit facility management](credit-facility-management.md) | Arranges and maintains credit facilities with banks and lenders, including covenant reporting. | draft |
 | [Decision conflict handling](decision-conflict-handling.md) | Recognizing when a Management Team member has a personal stake in one of the team's own decisions and handling that member's part in the decision under the conflict-of-interest rule set in Governance. | draft |
@@ -35,6 +37,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Funding envelope accounting](funding-envelope-accounting.md) | Tracks each product's and team's spending and results against its funding envelope in the books, giving capital planning and investor reporting the use of capital and returns. | draft |
 | [Hiring procedures](hiring-procedures.md) | Defines and publishes the hiring procedures every team follows when it selects and hires its own members. | draft |
 | [HR/payroll system configuration](hr-payroll-system-configuration.md) | Owns the configuration and the data of the corporation's HR/payroll system, on the platform administered in Workplace technology & support. | draft |
+| [Internal capability assessment](internal-capability-assessment.md) | **Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed; no domain map names it. | draft |
 | [Internal corporate announcements](internal-corporate-announcements.md) | Communicates corporate decisions and news to all teams. | draft |
 | [Investment case management](investment-case-management.md) | Prepares and maintains the investment case for each product and Product Team as the single message sent to capital planning. | draft |
 | [IP ownership and assignment approval](ip-ownership-and-assignment-approval.md) | Holds Durion's intellectual property and approves the IP assignments Business Support prepares. | draft |
@@ -53,6 +56,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Operating budget planning](operating-budget-planning.md) | Setting the Management Team's own operating budget. | draft |
 | [Outplacement support](outplacement-support.md) | Arranges help for departing employees to find their next work. | draft |
 | [Pay and reward decisions](pay-and-reward-decisions.md) | Decides pay and rewards for employees within the published pay rates, including the yearly inflation adjustment. | draft |
+| [Payment run planning](payment-run-planning.md) | Schedules and releases payment runs so that payments are made within the cash plan. | draft |
 | [Payroll processing](payroll-processing.md) | Calculates and pays employees' pay each cycle and passes the payroll costs to the books. | draft |
 | [Payroll tax withholding](payroll-tax-withholding.md) | **Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
 | [People strategy](people-strategy.md) | Sets the people strategy for the company as a whole, in line with the corporate strategy. | draft |
@@ -62,6 +66,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Product Team rebuilding](product-team-rebuilding.md) | Rebuilds a Product Team that has lost most of its people, choosing members until the team can select and hire for itself again. | draft |
 | [Profit participation rule-setting](profit-participation-rule-setting.md) | Defines and maintains the profit participation rules that Business Support applies when it calculates each team's share. | draft |
 | [Responsibility coverage review](responsibility-coverage-review.md) | Checking periodically that every Management Team subdomain has a member responsible for it and that no member is overcommitted. | draft |
+| [Responsibility deputy cover](responsibility-deputy-cover.md) | Naming, for each responsibility a Management Team member holds, who steps in when that member is suddenly unavailable, and keeping that cover current. | draft |
 | [Role and pay frameworks](role-and-pay-frameworks.md) | Determines the roles and their base pay rates, based on the South Carolina market in the US and the corporate headquarters' market in each other country or region, and publishes them on the company intranet for teams to hire within. | draft |
 | [Role competency definition](role-competency-definition.md) | Defines the competencies each published role requires, as part of the role frameworks teams hire within. | draft |
 | [Strategic theme setting](strategic-theme-setting.md) | Sets the corporate themes and goals that the product portfolio and capital follow. | draft |

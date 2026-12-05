@@ -86,6 +86,76 @@ permissions:
   ai_agent: with_person
   description: Lets the holder send the bonus allocations the team agreed to Payroll & benefits to be paid; this passes on every covered member's bonus.
   described: true
+- id: pt:permission/capacity-and-cost-planning/propose-capacity-plan
+  capability: pt:capability/capacity-and-cost-planning
+  kind: command
+  operations:
+  - pt:operation/capacity-and-cost-planning/propose-capacity-plan
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/capacity-and-cost-planning/approve-capacity-plan
+  capability: pt:capability/capacity-and-cost-planning
+  kind: command
+  operations:
+  - pt:operation/capacity-and-cost-planning/approve-capacity-plan
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/capacity-and-cost-planning/decline-capacity-plan
+  capability: pt:capability/capacity-and-cost-planning
+  kind: command
+  operations:
+  - pt:operation/capacity-and-cost-planning/decline-capacity-plan
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/capacity-and-cost-planning/read-capacity-plan
+  capability: pt:capability/capacity-and-cost-planning
+  kind: query
+  operations:
+  - pt:operation/capacity-and-cost-planning/read-capacity-plan
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/commitment-and-capacity-matching/read-commitment-matches
+  capability: pt:capability/commitment-and-capacity-matching
+  kind: query
+  operations:
+  - pt:operation/commitment-and-capacity-matching/read-commitment-matches
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/commitment-and-capacity-matching/propose-commitment-match
+  capability: pt:capability/commitment-and-capacity-matching
+  kind: command
+  operations:
+  - pt:operation/commitment-and-capacity-matching/propose-commitment-match
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/commitment-and-capacity-matching/approve-commitment-match
+  capability: pt:capability/commitment-and-capacity-matching
+  kind: command
+  operations:
+  - pt:operation/commitment-and-capacity-matching/approve-commitment-match
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: pt:permission/consensus-decision-making/request-team-decision
   capability: pt:capability/consensus-decision-making
   kind: command
@@ -686,6 +756,76 @@ permissions:
   ai_agent: unattended
   description: Lets the holder read the product's forecast of revenue and costs, its assumptions and whether it is approved. It changes nothing.
   described: true
+- id: pt:permission/revenue-expectation-forecasting/propose-revenue-expectations
+  capability: pt:capability/revenue-expectation-forecasting
+  kind: command
+  operations:
+  - pt:operation/revenue-expectation-forecasting/propose-revenue-expectations
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/revenue-expectation-forecasting/approve-revenue-expectations
+  capability: pt:capability/revenue-expectation-forecasting
+  kind: command
+  operations:
+  - pt:operation/revenue-expectation-forecasting/approve-revenue-expectations
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/revenue-expectation-forecasting/decline-revenue-expectations
+  capability: pt:capability/revenue-expectation-forecasting
+  kind: command
+  operations:
+  - pt:operation/revenue-expectation-forecasting/decline-revenue-expectations
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/revenue-expectation-forecasting/read-revenue-expectations
+  capability: pt:capability/revenue-expectation-forecasting
+  kind: query
+  operations:
+  - pt:operation/revenue-expectation-forecasting/read-revenue-expectations
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/roadmap-prioritization/record-prioritization-proposal
+  capability: pt:capability/roadmap-prioritization
+  kind: command
+  operations:
+  - pt:operation/roadmap-prioritization/record-prioritization-proposal
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/roadmap-prioritization/record-agreed-roadmap
+  capability: pt:capability/roadmap-prioritization
+  kind: command
+  operations:
+  - pt:operation/roadmap-prioritization/record-agreed-roadmap
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/roadmap-prioritization/read-roadmap
+  capability: pt:capability/roadmap-prioritization
+  kind: query
+  operations:
+  - pt:operation/roadmap-prioritization/read-roadmap
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/strategic-domain-modeling/propose-domain-model-draft
   capability: pt:capability/strategic-domain-modeling
   kind: command

@@ -416,6 +416,56 @@ permissions:
   ai_agent: unattended
   description: 'See where a purchase for the corporation stands: proposed, approved, declined, or placed and passed on for payment. Changes nothing and shows no personal data.'
   described: true
+- id: mgmt:permission/corporate-records-keeping/propose-record-entry
+  capability: mgmt:capability/corporate-records-keeping
+  kind: command
+  operations:
+  - mgmt:operation/corporate-records-keeping/propose-record-entry
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/corporate-records-keeping/approve-record-entry
+  capability: mgmt:capability/corporate-records-keeping
+  kind: command
+  operations:
+  - mgmt:operation/corporate-records-keeping/approve-record-entry
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/corporate-records-keeping/decline-record-entry
+  capability: mgmt:capability/corporate-records-keeping
+  kind: command
+  operations:
+  - mgmt:operation/corporate-records-keeping/decline-record-entry
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/corporate-records-keeping/record-official-mail-item
+  capability: mgmt:capability/corporate-records-keeping
+  kind: command
+  operations:
+  - mgmt:operation/corporate-records-keeping/record-official-mail-item
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/corporate-records-keeping/read-corporate-record
+  capability: mgmt:capability/corporate-records-keeping
+  kind: query
+  operations:
+  - mgmt:operation/corporate-records-keeping/read-corporate-record
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/corporate-restructuring-and-transactions/read-corporate-transaction
   capability: mgmt:capability/corporate-restructuring-and-transactions
   kind: query
@@ -1506,6 +1556,46 @@ permissions:
   ai_agent: none
   description: Lets the holder, a person and never an AI agent, decline a proposed pay and reward decision so that it is not paid. Touches personal data.
   described: true
+- id: mgmt:permission/payment-run-planning/read-payment-run
+  capability: mgmt:capability/payment-run-planning
+  kind: query
+  operations:
+  - mgmt:operation/payment-run-planning/read-payment-run
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/payment-run-planning/propose-payment-run
+  capability: mgmt:capability/payment-run-planning
+  kind: command
+  operations:
+  - mgmt:operation/payment-run-planning/propose-payment-run
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/payment-run-planning/approve-payment-run
+  capability: mgmt:capability/payment-run-planning
+  kind: command
+  operations:
+  - mgmt:operation/payment-run-planning/approve-payment-run
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/payment-run-planning/decline-payment-run
+  capability: mgmt:capability/payment-run-planning
+  kind: command
+  operations:
+  - mgmt:operation/payment-run-planning/decline-payment-run
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/payroll-processing/record-employee-on-payroll
   capability: mgmt:capability/payroll-processing
   kind: command
@@ -1856,6 +1946,46 @@ permissions:
   ai_agent: unattended
   description: 'Lets the holder see the confirmed findings of the latest coverage review: which of the team''s subdomains are uncovered.'
   described: true
+- id: mgmt:permission/responsibility-deputy-cover/check-deputy-cover
+  capability: mgmt:capability/responsibility-deputy-cover
+  kind: query
+  operations:
+  - mgmt:operation/responsibility-deputy-cover/check-deputy-cover
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/responsibility-deputy-cover/record-deputy
+  capability: mgmt:capability/responsibility-deputy-cover
+  kind: command
+  operations:
+  - mgmt:operation/responsibility-deputy-cover/record-deputy
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/responsibility-deputy-cover/read-deputy-cover
+  capability: mgmt:capability/responsibility-deputy-cover
+  kind: query
+  operations:
+  - mgmt:operation/responsibility-deputy-cover/read-deputy-cover
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/responsibility-deputy-cover/record-deputy-activation
+  capability: mgmt:capability/responsibility-deputy-cover
+  kind: command
+  operations:
+  - mgmt:operation/responsibility-deputy-cover/record-deputy-activation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/role-and-pay-frameworks/list-published-roles
   capability: mgmt:capability/role-and-pay-frameworks
   kind: query

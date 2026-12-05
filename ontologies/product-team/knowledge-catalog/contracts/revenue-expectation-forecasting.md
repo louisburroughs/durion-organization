@@ -1,0 +1,120 @@
+---
+id: pt:catalog/contract/revenue-expectation-forecasting
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/revenue-expectation-forecasting
+graph_nodes: [pt:capability/revenue-expectation-forecasting]
+sources:
+  - pt:catalog/capability/revenue-expectation-forecasting
+  - pt:catalog/specification/revenue-expectation-forecasting
+  - pt:catalog/contract/revenue-and-cost-forecasting
+  - pt:catalog/contract/operating-budget-planning
+  - pt:catalog/invariant/consensus-not-voting
+  - bss:catalog/policy/financial-advice-is-advisory
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+---
+
+# Revenue expectation forecasting: capability contract
+
+Promises a Product Team, and Team budget & P&L in particular, that the revenue expectations it uses for its forecast and its budget are calculated from the prices and plans the team has set and from subscription numbers, with assumptions the accountable role has approved, and that revenue expectations decide nothing by themselves. Written for `pt:journey/operating-budget-setting`, stage 1 ("Gathering of revenue expectations and planned spend"); the capability's other five journeys were read for inputs and triggers only. The capability sits in **Pricing & subscriptions** (`pt:subdomain/pricing-subscriptions`). It is a draft of a candidate capability; all roles named are candidates, and the grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| Prices and plans | The prices and plans the team has set for the product | Pricing & subscriptions; Pricing steward (same subdomain; set by Price setting and Plan and subscription design) | no | always (spec scenario 1; graph description) |
+| Subscription numbers and trends | How many subscriptions the product has on each plan and how that is changing | Business analyst (graph edge "Subscription numbers and trends"; Business analytics, same domain). Open: where the numbers are read from (open question 5) | no, as counts. Open: whether they are broken down by customer (open question 3) | always (spec scenario 1; graph description) |
+| Sales targets | The sales targets the team has agreed | Sales & customer contracts (same domain; `pt:journey/commercial-goal-setting`, stage 5; description of `pt:journey/revenue-expectation`) | no | Open: the graph description does not name them (open question 3) |
+| The approval of the revenue expectations | That the accountable role approves or declines the draft and its assumptions | Pricing steward | no | always, before a draft is the revenue expectations |
+| Pricing advice | Business Support's advice on prices, as its own capability gives it | Pricing, budgeting & expense advisory (Business Support Team). Open: the advice row ends at Team budget & P&L (open question 6) | no | when the team asks for it |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The revenue expectations | What the product is expected to earn, with the assumptions it rests on | Team budget & P&L; Team finance steward (context-map row "revenue expectations"; cross-domain contract `pt:catalog/contract/pricing-subscriptions-to-team-budget-pl-revenue-expectations`) | no. Open if broken down by customer (open question 3) |
+| The revenue expectations, kept where they were made | The same fact | Pricing & subscriptions; Pricing steward | no |
+
+Business Support's journey "Advising a team on pricing" also uses the capability, at stage 4. No context-map row carries revenue expectations to Business Support, so that is not an output here (open question 6).
+
+## Preconditions
+
+1. The team has set prices and plans for the product (spec scenario "Revenue expectations are calculated from prices, plans and subscription numbers and approved"; graph description; made true in the same subdomain by Price setting and Plan and subscription design, which are not capabilities of this journey).
+2. Subscription numbers and trends have been supplied (same scenario; graph edge from the Business analyst).
+3. Before a draft is the revenue expectations: the Pricing steward has approved it and its assumptions (scenario "Drafted revenue expectations do not enter the budget until the Pricing steward has approved them"; rests on the candidate mode and its reason in the graph).
+
+## Guarantees
+
+1. Approved revenue expectations state what the product is expected to earn, are calculated from the team's prices, plans and subscription numbers, and state the assumptions they rest on; they are available to Team budget & P&L for the budget and the forecast (scenario "Revenue expectations are calculated from prices, plans and subscription numbers and approved"; context-map row "revenue expectations").
+2. A draft is never given as the revenue expectations before the Pricing steward has approved it, and a declined draft does not stand; earlier approved revenue expectations are unchanged by a declined draft (scenarios "Drafted revenue expectations do not enter the budget until the Pricing steward has approved them" and "A draft the Pricing steward declines does not stand").
+3. Revenue expectations decide nothing: they change no price or plan; they do not change the team's operating budget, which only the team's consensus agrees; and they are not a record of revenue in the books the Management Team keeps (scenario "Approved revenue expectations change neither the prices nor the budget"; `pt:catalog/invariant/consensus-not-voting`; Product Team domain map, Pricing & subscriptions and Team budget & P&L).
+4. Pricing advice never approves or refuses the revenue expectations; a draft becomes the revenue expectations only by the Pricing steward's approval (scenario "Pricing advice leaves the revenue expectations with the team"; `bss:catalog/policy/financial-advice-is-advisory`).
+
+It promises nothing about which periods the revenue expectations cover, what else they allow for, how close they come to the revenue collected, whether the team must also agree them by consensus, or whether the prices they rest on are within the Management Team's pricing limits (open questions 1 to 3; the limits are not defined).
+
+## Error behaviour
+
+Codes are proposed in the notes for the team's `contracts/errors.md`. No scenario covers the `undecided` rows; they stop and raise the open question.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| Revenue expectations are to be drafted and the team has set no prices and plans for the product (precondition 1) | `pt.not-ready.prices-and-plans-not-set` | Nothing is drafted; earlier approved revenue expectations are unchanged | Have the prices and plans set in Pricing & subscriptions, then start again |
+| Revenue expectations are to be drafted and no subscription numbers have been supplied (precondition 2) | `pt.not-ready.subscription-numbers-not-available` | Nothing is drafted; earlier approved revenue expectations are unchanged | Have the subscription numbers and trends supplied (Business analyst), then start again |
+| The revenue expectations are asked for and only a draft exists that the Pricing steward has not approved (precondition 3) | `pt.not-ready.revenue-expectations-not-approved` | The draft is not given as the revenue expectations (guarantee 2) | Take the draft to the Pricing steward |
+| The Pricing steward declines the draft | `pt.declined.revenue-expectations-not-accepted` | The draft does not stand; earlier approved revenue expectations are unchanged (guarantee 2) | Change the draft or its assumptions and propose it again |
+| Revenue expectations, or a draft of them, are looked for and none exists for the product | `pt.not-found.revenue-expectations-not-found` | Nothing is returned as revenue expectations | Have them prepared |
+| The caller asks for revenue expectations for a stated period or budget period | `pt.undecided.revenue-expectation-periods-undefined` | Open: no rule says which periods revenue expectations cover | Stop and raise the open question (open question 2) |
+| Revenue expectations are asked for on prices or plans the team has not agreed (a pricing option) | `pt.undecided.revenue-expectations-for-unagreed-prices` | Open: no rule says whether such a calculation is revenue expectations or needs approval; nothing is given to the budget or the forecast as revenue expectations | Stop and raise the open question (open question 6) |
+
+Failures of the pricing advice itself are Business Support's to define, not this contract's. On its own side, Revenue and cost forecasting raises `pt.not-ready.revenue-expectations-not-available` when it finds none.
+
+## Rules enforced
+
+- `pt:catalog/invariant/consensus-not-voting`: guarantee 3 (revenue expectations are not an agreed budget).
+- `bss:catalog/policy/financial-advice-is-advisory` (Business Support's rule; honoured from the team's side): guarantee 4.
+- Precondition 3 and guarantee 2 rest on the candidate mode in the graph, not on a catalog rule.
+
+## Related capabilities
+
+Edges within `pt:journey/operating-budget-setting` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `pt:capability/revenue-and-cost-forecasting` | requires | `pt:capability/revenue-expectation-forecasting` | Both in stage 1. That contract's precondition 1 (revenue expectations are available) is "made true by" this capability, over the context-map row "revenue expectations" |
+| `pt:capability/revenue-expectation-forecasting` | parallel_with | `pt:capability/capacity-and-cost-planning` | Both in stage 1; no source shows either using the other's output |
+| `pt:capability/revenue-expectation-forecasting` | parallel_with | `pt:capability/roadmap-prioritization` | Both in stage 1; no source shows either using the other's output |
+| `pt:capability/revenue-expectation-forecasting` | precedes | `pt:capability/operating-budget-planning` | Stage 1 before stage 4; `pt:journey/revenue-expectation` hands the expectations to the budget, and the context-map row ends in Team budget & P&L. Not `requires`: that contract names no revenue expectations among its preconditions (open question 7) |
+
+Not reported: edges to the capabilities of stages 2, 3, 5 and 6. Nothing but stage order links them to this capability.
+
+## Links
+
+- Capability entry: [`../capabilities/revenue-expectation-forecasting.md`](../capabilities/revenue-expectation-forecasting.md)
+- Specification: [`../specifications/revenue-expectation-forecasting.feature`](../specifications/revenue-expectation-forecasting.feature)
+- Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md); [`financial-advice-is-advisory`](../../../business-support/knowledge-catalog/policies/financial-advice-is-advisory.md)
+- Decisions (domain map "Decisions from review" row, ADR or DDR): none recorded for this capability.
+- Cross-domain contracts it relies on: [`pricing-subscriptions-to-team-budget-pl-revenue-expectations`](pricing-subscriptions-to-team-budget-pl-revenue-expectations.md) (written with this contract; carries the revenue expectations to Team budget & P&L).
+
+## Open questions
+
+For the steward:
+
+1. **Whether revenue expectations stand on the Pricing steward's approval alone, or only once the team has agreed them by consensus.** The graph gives approval to a role holder; the targets they use are agreed by consensus, and the same question is open for the forecast. The answer would change precondition 3, guarantee 2 and the scenarios on approval.
+
+Parked:
+
+2. **The periods revenue expectations cover**, and their relation to the budget period (not recorded either).
+3. **What revenue expectations must contain**: whether sales targets are an input every time; whether they allow for negotiated discounts, service credits and refunds, cancellations, non-payment or sales tax; whether they are broken down by customer. If a breakdown can identify a customer who is a person, the tables above change.
+4. **What happens to approved revenue expectations when new ones are approved**, and how long they are kept (Records management & retention sets the rules; no period is recorded).
+5. **Where subscription numbers are read from**: the billing service, Business analytics or the Management Team's billing operations. The context map shows "subscriptions, invoices" with the billing service provider and "billing data" out to the Management Team; none names subscription numbers coming back. Needs agreement from `mgmt-finance-investor-relations`.
+6. **Use for Business Support's pricing advice** (`bss:journey/pricing-advice`, stage 4): whether a calculation on a pricing option is this capability, whether it needs approval, and which row carries it. The advice row ends at Team budget & P&L. Needs agreement from `bss-financial-advisory` and `pt-finance`.
+7. **Whether the draft operating budget requires approved revenue expectations.** `pt:catalog/contract/operating-budget-planning` names none among its preconditions. Needs agreement from `pt-finance`.
+8. **Revenue expectations for a product with no subscribers yet** (domain map, open question 4).
+9. **How expected revenue relates to revenue as the books record it** (US accounting standards; Canada may differ): no source in the RAG; nothing is stated.
