@@ -14,8 +14,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that an existing customer could use more of the product, and what shows it.
+  described: true
 - id: pt:permission/account-expansion/record-pursuit-decision
   capability: pt:capability/account-expansion
   kind: command
@@ -24,8 +24,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the decision to pursue an expansion opportunity with the customer, or to close it.
+  described: true
 - id: pt:permission/account-expansion/record-proposal-outcome
   capability: pt:capability/account-expansion
   kind: command
@@ -34,8 +34,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the expansion proposal put to a customer and the customer's answer, bringing an accepted one to be agreed.
+  described: true
 - id: pt:permission/account-expansion/read-expansion-opportunity
   capability: pt:capability/account-expansion
   kind: query
@@ -44,8 +44,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: 'See an expansion opportunity: what shows it, the decision taken, the proposal and how it ended.'
+  described: true
 - id: pt:permission/approved-knowledge-publishing/publish-approved-catalog
   capability: pt:capability/approved-knowledge-publishing
   kind: command
@@ -644,8 +644,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Prepare the off-boarding case for a departing customer; the case changes nothing until it is approved.
+  described: true
 - id: pt:permission/customer-off-boarding/approve-off-boarding-case
   capability: pt:capability/customer-off-boarding
   kind: command
@@ -654,8 +654,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a customer's off-boarding case, which lets the subscription be ended, the environment closed and the data returned or deleted. Irreversible for the customer.
+  described: true
 - id: pt:permission/customer-off-boarding/decline-off-boarding-case
   capability: pt:capability/customer-off-boarding
   kind: command
@@ -664,8 +664,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a prepared off-boarding case so that nothing changes for the customer.
+  described: true
 - id: pt:permission/customer-off-boarding/record-reasons-for-leaving
   capability: pt:capability/customer-off-boarding
   kind: command
@@ -674,8 +674,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the reasons a departing customer gives for leaving and pass them to feedback and discovery.
+  described: true
 - id: pt:permission/customer-off-boarding/record-off-boarding-complete
   capability: pt:capability/customer-off-boarding
   kind: command
@@ -684,8 +684,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that every off-boarding step is done and confirm completion to the customer.
+  described: true
 - id: pt:permission/customer-off-boarding/read-off-boarding
   capability: pt:capability/customer-off-boarding
   kind: query
@@ -694,8 +694,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: 'See a customer''s off-boarding: the case, its approval, the steps done and whether it is complete.'
+  described: true
 - id: pt:permission/customer-screening-referral/request-screening
   capability: pt:capability/customer-screening-referral
   kind: command
@@ -774,8 +774,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder draft the escalation of an issue the team could not resolve by consensus, including the record of steps already taken; the draft stays in the team and may concern named members or candidates.
+  described: true
 - id: pt:permission/deadlock-escalation/hand-over-escalation
   capability: pt:capability/deadlock-escalation
   kind: command
@@ -784,8 +784,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder submit to the Management Team an escalation the team's members have decided on; no AI agent may do this.
+  described: true
 - id: pt:permission/deadlock-escalation/record-escalation-outcome
   capability: pt:capability/deadlock-escalation
   kind: command
@@ -794,8 +794,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record what the Management Team returned on an escalated issue and route it back to the team, never as the team's own decision on a hiring matter.
+  described: true
 - id: pt:permission/deadlock-escalation/read-escalation
   capability: pt:capability/deadlock-escalation
   kind: query
@@ -804,8 +804,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder see whether an unresolved issue is drafted, escalated or returned with an outcome, without seeing anything said in coaching.
+  described: true
 - id: pt:permission/facilitation-and-mediation-requests/read-help-request
   capability: pt:capability/facilitation-and-mediation-requests
   kind: query
@@ -2074,8 +2074,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which customers' subscriptions are coming up for renewal.
+  described: true
 - id: pt:permission/renewal-management/record-renewal-preparation
   capability: pt:capability/renewal-management
   kind: command
@@ -2084,8 +2084,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the material prepared for a customer's renewal conversation (account health, current terms, plans and prices).
+  described: true
 - id: pt:permission/renewal-management/record-renewal-outcome
   capability: pt:capability/renewal-management
   kind: command
@@ -2094,8 +2094,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: 'Record what came of the renewal conversation held with a customer: a renewal to be agreed, or a non-renewal that starts off-boarding.'
+  described: true
 - id: pt:permission/renewal-management/read-renewal
   capability: pt:capability/renewal-management
   kind: query
@@ -2104,8 +2104,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: 'See a customer''s renewal: what was prepared and what outcome was recorded.'
+  described: true
 - id: pt:permission/responsibility-allocation/read-allocation
   capability: pt:capability/responsibility-allocation
   kind: query
@@ -2334,8 +2334,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets a member, with AI help, draft the team's situation and options for a succession case; the draft is not the case and goes nowhere outside the team.
+  described: true
 - id: pt:permission/succession-case-preparation/record-succession-case
   capability: pt:capability/succession-case-preparation
   kind: command
@@ -2344,8 +2344,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the Continuity steward record the succession case the members have written as the team's own; no AI agent may do this, and it decides nothing about the team or the product.
+  described: true
 - id: pt:permission/succession-case-preparation/hand-over-succession-case
   capability: pt:capability/succession-case-preparation
   kind: command
@@ -2354,8 +2354,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets a member put the team's recorded succession case to the Management Team for its decision; the case may concern members' futures.
+  described: true
 - id: pt:permission/succession-case-preparation/read-succession-case
   capability: pt:capability/succession-case-preparation
   kind: query
@@ -2364,8 +2364,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets a member read the team's recorded succession case, which may concern members' futures.
+  described: true
 - id: pt:permission/team-decision-record/propose-decision-entry
   capability: pt:capability/team-decision-record
   kind: command
@@ -2454,8 +2454,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft, for one of the team's own vendors, the assessment of how far the product depends on it and the plan for replacing it; the draft changes nothing until approved.
+  described: true
 - id: pt:permission/team-vendor-exit-planning/approve-vendor-exit-plan
   capability: pt:capability/team-vendor-exit-planning
   kind: command
@@ -2464,8 +2464,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted dependency assessment and exit plan for a team vendor so that they stand; ends no contract and commits no spend.
+  described: true
 - id: pt:permission/team-vendor-exit-planning/decline-vendor-exit-plan
   capability: pt:capability/team-vendor-exit-planning
   kind: command
@@ -2474,8 +2474,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted exit plan for a team vendor so that it does not stand.
+  described: true
 - id: pt:permission/team-vendor-exit-planning/read-vendor-exit-plan
   capability: pt:capability/team-vendor-exit-planning
   kind: query
@@ -2484,8 +2484,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read the approved dependency assessment and exit plan for one of the team's own vendors, which may name the vendor's contact and the kinds of data it holds.
+  described: true
 - id: pt:permission/team-vendor-management/propose-vendor-record-entry
   capability: pt:capability/team-vendor-management
   kind: command

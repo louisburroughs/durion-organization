@@ -11723,6 +11723,342 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["mgmt:catalog/contract/period-close"]
+  - id: mgmt:term/provider-matter
+    type: Concept
+    label: "Provider matter"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/supplier-risk-assessment
+    type: Concept
+    label: "Supplier risk assessment"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/exit-plan
+    type: Concept
+    label: "Exit plan"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/supplier-risk-position
+    type: Concept
+    label: "Supplier risk position"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/billing-requirements
+    type: Concept
+    label: "Billing requirements"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/decided-credit-or-refund
+    type: Concept
+    label: "Decided credit or refund"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/financial-register-of-assets
+    type: Concept
+    label: "Financial register of assets"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/asset-judgement
+    type: Concept
+    label: "Asset judgement"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/provision
+    type: Concept
+    label: "Provision"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/proposed-close
+    type: Concept
+    label: "Proposed close"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/financial-period
+    type: Concept
+    label: "Financial period"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/accounting-policy
+    type: Concept
+    label: "Accounting policy"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/fraud-prevention-strategy
+    type: Concept
+    label: "Fraud-prevention strategy"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/fraud-control
+    type: Concept
+    label: "Fraud control"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/fraud-alert
+    type: Concept
+    label: "Fraud alert"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/investor-feedback
+    type: Concept
+    label: "Investor feedback"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/market-intelligence
+    type: Concept
+    label: "Market intelligence"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/strategic-account-input
+    type: Concept
+    label: "Strategic account input"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/vision-and-mission
+    type: Concept
+    label: "Vision and mission"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/baseline-of-a-measure
+    type: Concept
+    label: "Baseline (of a measure)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/invoice-customer
+    type: Concept
+    label: "Invoice (customer)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/failed-payment
+    type: Concept
+    label: "Failed payment"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/billing-record
+    type: Concept
+    label: "Billing record"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/escalated-decision
+    type: Concept
+    label: "Escalated decision"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/escalated-deadlock-resolution
+    type: Concept
+    label: "Escalated deadlock resolution"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/deadlock-management-team
+    type: Concept
+    label: "Deadlock (Management Team)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/referral-to-the-ceo-or-the-cto
+    type: Concept
+    label: "Referral to the CEO or the CTO"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/steps-already-taken
+    type: Concept
+    label: "Steps already taken"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/outcome-of-coaching
+    type: Concept
+    label: "Outcome of coaching"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/budget-position
+    type: Concept
+    label: "Budget position"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/drift
+    type: Concept
+    label: "Drift"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/aggregate-people-risk
+    type: Concept
+    label: "Aggregate people risk"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/people-risk-signal
+    type: Concept
+    label: "People-risk signal"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/people-risk-report
+    type: Concept
+    label: "People-risk report"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/retention-risk-trends
+    type: Concept
+    label: "Retention-risk trends"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/complaint-trends
+    type: Concept
+    label: "Complaint trends"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/control-status
+    type: Concept
+    label: "Control status"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/control-test-result
+    type: Concept
+    label: "Control test result"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/control-shortfall
+    type: Concept
+    label: "Control shortfall"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/agreed-fix
+    type: Concept
+    label: "Agreed fix"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/operating-domain-of-a-control
+    type: Concept
+    label: "Operating domain (of a control)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/retest
+    type: Concept
+    label: "Retest"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/control-findings
+    type: Concept
+    label: "Control findings"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/enterprise-risk-picture
+    type: Concept
+    label: "Enterprise risk picture"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/risk-insight
+    type: Concept
+    label: "Risk insight"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/spend-overview
+    type: Concept
+    label: "Spend overview"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/category-approach
+    type: Concept
+    label: "Category approach"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/buying-category
+    type: Concept
+    label: "Buying category"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -30963,3 +31299,385 @@ edges:
   - from: mgmt:capability/period-close
     to: mgmt:contract/period-close
     type: documented_by
+  - from: mgmt:capability/billing-provider-management
+    to: mgmt:capability/shared-vendor-contract-ownership
+    type: requires
+    props:
+      basis: "ontologies/management/knowledge-catalog/contracts/billing-provider-management.md; Management journey map, Contracting a vendor every product depends on"
+      note: "Day-to-day work with the provider starts only once the signed contract is held in Procurement (precondition 1; that capability's guarantee 1); stage 5 to stage 6."
+  - from: mgmt:capability/billing-provider-management
+    to: mgmt:capability/billing-service-configuration
+    type: parallel_with
+    props:
+      basis: "Management journey map, Contracting a vendor every product depends on, stage 6"
+      note: "Both in stage 6; no source makes one wait for the other."
+  - from: mgmt:capability/billing-provider-management
+    to: mgmt:capability/company-software-administration
+    type: parallel_with
+    props:
+      basis: "Management journey map, Contracting a vendor every product depends on, stage 6"
+      note: "Both in stage 6; no source says console access comes first."
+  - from: mgmt:capability/billing-provider-management
+    to: tech:capability/standard-billing-integration
+    type: parallel_with
+    props:
+      basis: "Management journey map, Contracting a vendor every product depends on, stage 6"
+      note: "Both in stage 6; no source makes one wait for the other."
+  - from: mgmt:capability/billing-provider-management
+    to: pt:capability/billing-integration-operation
+    type: parallel_with
+    props:
+      basis: "Management journey map, Contracting a vendor every product depends on, stage 6"
+      note: "Both in stage 6; no source makes one wait for the other."
+  - from: mgmt:capability/supplier-risk-and-exit-planning
+    to: tech:capability/shared-vendor-selection
+    type: requires
+    props:
+      basis: "ontologies/management/knowledge-catalog/contracts/supplier-risk-and-exit-planning.md precondition 1; Management domain map, Decisions from review; journey trigger"
+      note: "For a vendor every product depends on, precondition 1 (the vendor is identified) holds only because the Technical Team selected it."
+  - from: mgmt:capability/supplier-risk-and-exit-planning
+    to: bss:capability/contract-drafting
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Contracting a vendor every product depends on"
+      note: "Order of the journey only (stage 2, then stage 3); whether drafting waits for an accepted assessment is open."
+  - from: mgmt:capability/supplier-risk-and-exit-planning
+    to: mgmt:capability/shared-vendor-contract-ownership
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Contracting a vendor every product depends on"
+      note: "Order of the journey only (stage 2, then stage 5)."
+  - from: mgmt:capability/shared-vendor-contract-ownership
+    to: tech:capability/standard-billing-integration
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Contracting a vendor every product depends on"
+      note: "Order of the journey only (stage 5, then stage 6); whether a signed contract is a precondition is open."
+  - from: mgmt:capability/product-succession-and-retirement
+    to: mgmt:capability/refund-and-credit-issuance
+    type: precedes
+    props:
+      basis: "Management journey map, Financial wind-down of a retired, sold or transferred product"
+      note: "Order only: stage 1 before stage 2; the retirement decision is not the decision on a credit or refund."
+  - from: mgmt:capability/product-sale-and-spin-off
+    to: mgmt:capability/refund-and-credit-issuance
+    type: precedes
+    props:
+      basis: "Management journey map, Financial wind-down of a retired, sold or transferred product"
+      note: "Order only: stage 1 before stage 2."
+  - from: mgmt:capability/refund-and-credit-issuance
+    to: mgmt:capability/billing-service-configuration
+    type: parallel_with
+    props:
+      basis: "Management journey map, same journey, stage 2"
+      note: "Both in stage 2; no source says whether billing ends before or after the final credits and refunds."
+  - from: mgmt:capability/refund-and-credit-issuance
+    to: pt:capability/product-retirement-execution
+    type: parallel_with
+    props:
+      basis: "Management journey map, same journey, stage 2"
+      note: "Both in stage 2; no source makes one wait for the other."
+  - from: mgmt:capability/refund-and-credit-issuance
+    to: mgmt:capability/period-close
+    type: precedes
+    props:
+      basis: "Management journey map, same journey"
+      note: "Order only: stage 2 before stage 5."
+  - from: mgmt:capability/fixed-asset-accounting
+    to: mgmt:capability/provision-and-liability-accounting
+    type: parallel_with
+    props:
+      basis: "Management journey map, same journey, stage 4"
+      note: "Both in stage 4; no source makes one wait for the other."
+  - from: mgmt:capability/fixed-asset-accounting
+    to: mgmt:capability/period-close
+    type: precedes
+    props:
+      basis: "Management journey map, same journey"
+      note: "Order only: stage 4 before stage 5; the close contract states no precondition on asset entries."
+  - from: mgmt:capability/team-purchase-payment
+    to: mgmt:capability/fixed-asset-accounting
+    type: precedes
+    props:
+      basis: "Management journey map, same journey"
+      note: "Order only: stage 3 before stage 4."
+  - from: mgmt:capability/company-card-administration
+    to: mgmt:capability/fixed-asset-accounting
+    type: precedes
+    props:
+      basis: "Management journey map, same journey"
+      note: "Order only: stage 3 before stage 4."
+  - from: mgmt:capability/refund-and-credit-issuance
+    to: mgmt:capability/provision-and-liability-accounting
+    type: precedes
+    props:
+      basis: "Management journey map, same journey"
+      note: "Order only: stage 2 before stage 4."
+  - from: mgmt:capability/provision-and-liability-accounting
+    to: mgmt:capability/period-close
+    type: precedes
+    props:
+      basis: "Management journey map, same journey"
+      note: "Order only: stage 4 before stage 5; the close contract states no precondition on provisions."
+  - from: mgmt:capability/period-close
+    to: bss:capability/profit-participation-calculation
+    type: parallel_with
+    props:
+      basis: "Management journey map, same journey, stage 5; bss:catalog/contract/profit-participation-calculation open question 3"
+      note: "Both in stage 5; whether the calculation may rest on a period that is not closed is open in the Business Support contract."
+  - from: mgmt:capability/period-close
+    to: mgmt:capability/capital-allocation
+    type: precedes
+    props:
+      basis: "Management journey map, same journey"
+      note: "Order only: stage 5 before stage 6."
+  - from: mgmt:capability/period-close
+    to: mgmt:capability/cash-flow-and-treasury-management
+    type: precedes
+    props:
+      basis: "Management journey map, same journey"
+      note: "Order only: stage 5 before stage 6."
+  - from: mgmt:capability/accounting-policy-maintenance
+    to: mgmt:capability/provision-and-liability-accounting
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (period-close, stage 3)"
+      note: "Both are used in stage 3; whether a provision needs a published policy first is open, so no requires."
+  - from: mgmt:capability/accounting-policy-maintenance
+    to: mgmt:capability/fixed-asset-accounting
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (period-close, stage 3)"
+      note: "Both are used in stage 3."
+  - from: mgmt:capability/accounting-policy-maintenance
+    to: mgmt:capability/period-close
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (period-close)"
+      note: "Order only: stage 3 before stage 5."
+  - from: mgmt:capability/financial-fraud-controls
+    to: mgmt:capability/period-close
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (period-close, stage 5)"
+      note: "Both are used in stage 5; whether the lock waits on the controls is open."
+  - from: mgmt:capability/team-and-consolidated-bookkeeping
+    to: mgmt:capability/financial-fraud-controls
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (period-close)"
+      note: "Order only: stages 2 and 4 before stage 5."
+  - from: mgmt:capability/investor-feedback-handling
+    to: mgmt:capability/investor-feedback-intake
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/context-map.md (Existing investor relations to Strategy); journey-map.md (corporate-strategy-cycle, stage 2)"
+      note: "The feedback passed on over the context-map row 'Investor feedback' is what intake takes into the strategy; both are used in stage 2."
+  - from: mgmt:capability/investor-feedback-handling
+    to: mgmt:capability/strategic-theme-setting
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (corporate-strategy-cycle)"
+      note: "Order only: stage 2 before stage 5."
+  - from: mgmt:capability/market-intelligence-gathering
+    to: mgmt:capability/strategic-theme-setting
+    type: precedes
+    props:
+      basis: "contracts/market-intelligence-gathering.md guarantee 1; contracts/strategic-theme-setting.md Inputs"
+      note: "Stage 1 before stage 5: the intelligence informs the drafting; theme setting takes it 'when there is any', so not requires."
+  - from: mgmt:capability/investor-feedback-intake
+    to: mgmt:capability/strategic-theme-setting
+    type: precedes
+    props:
+      basis: "contracts/investor-feedback-intake.md guarantee 1; contracts/strategic-theme-setting.md Inputs"
+      note: "Stage 2 before stage 5: the feedback informs the drafting; taken 'when there is any', so not requires."
+  - from: mgmt:capability/vision-and-mission-stewardship
+    to: mgmt:capability/strategic-theme-setting
+    type: precedes
+    props:
+      basis: "Management journey map, mgmt:journey/corporate-strategy-cycle; contracts/vision-and-mission-stewardship.md guarantee 1"
+      note: "Stage 4 before stage 5: the current vision and mission are at hand for the drafting."
+  - from: mgmt:capability/vision-and-mission-stewardship
+    to: mgmt:capability/board-reporting
+    type: precedes
+    props:
+      basis: "graph edge of mgmt:capability/vision-and-mission-stewardship to mgmt:subdomain/governance; Management journey map"
+      note: "Stage 4 before stage 6: submission to the board for oversight and approval; whether the board approves is open."
+  - from: mgmt:capability/vision-and-mission-stewardship
+    to: mgmt:capability/internal-corporate-announcements
+    type: precedes
+    props:
+      basis: "graph edge of mgmt:capability/vision-and-mission-stewardship to mgmt:subdomain/brand-corporate-communications; Management journey map"
+      note: "Stage 4 before stage 8: Brand & corporate communications communicates the vision and mission inside the company."
+  - from: mgmt:capability/corporate-performance-measurement
+    to: mgmt:capability/strategic-theme-setting
+    type: requires
+    props:
+      basis: "graph description of mgmt:capability/corporate-performance-measurement; contracts/corporate-performance-measurement.md precondition 1"
+      note: "A measure shows progress toward a corporate goal, so the goals must be set first."
+  - from: mgmt:contract/existing-investor-relations-to-strategy-investor-feedback
+    to: mgmt:term/investor-feedback
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/existing-investor-relations-to-strategy-investor-feedback
+    to: mgmt:term/disclosure-policy
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/existing-investor-relations-to-strategy-investor-feedback
+    to: mgmt:term/strategic-themes
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/billing-operations
+    to: pt:capability/subscription-order-handling
+    type: requires
+    props:
+      basis: "pt:catalog/contract/subscription-order-handling; pt:catalog/contract/pricing-subscriptions-to-revenue-collection-billing-operations-billing-data"
+      note: "Billing's precondition 1 (billing data has reached central billing) holds only because of order handling's guarantee 5."
+  - from: mgmt:capability/billing-operations
+    to: pt:capability/payment-terms-and-service-suspension
+    type: requires
+    props:
+      basis: "pt:catalog/contract/payment-terms-and-service-suspension"
+      note: "Precondition 2 (card on file or prepayment) holds only because of that capability's guarantee 1."
+  - from: mgmt:capability/billing-operations
+    to: pt:capability/billing-service-configuration
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (self-service-subscription, stages 1 and 3)"
+      note: "Precondition 3: the plan and price billed are those set up in the billing service at stage 1."
+  - from: mgmt:capability/sanctions-and-export-screening
+    to: mgmt:capability/billing-operations
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (self-service-subscription)"
+      note: "Order only: stage 2 before stage 3; whether billing waits for the result is open."
+  - from: mgmt:capability/billing-operations
+    to: pt:capability/customer-contract-register
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (self-service-subscription)"
+      note: "Order only: stage 3 before stage 4."
+  - from: mgmt:capability/decision-conflict-handling
+    to: mgmt:capability/escalated-deadlock-resolution
+    type: precedes
+    props:
+      basis: "Management journey map, mgmt:journey/escalated-deadlock-resolution"
+      note: "Stage 5 before stage 6; mere order, whether the check is a condition is open."
+  - from: mgmt:capability/escalated-deadlock-resolution
+    to: mgmt:capability/team-decision-recording
+    type: precedes
+    props:
+      basis: "Management journey map, mgmt:journey/escalated-deadlock-resolution"
+      note: "Stage 6 before stage 7: the resolution is recorded after it is given."
+  - from: mgmt:capability/escalated-deadlock-resolution
+    to: pt:capability/team-decision-record
+    type: precedes
+    props:
+      basis: "Management journey map, mgmt:journey/escalated-deadlock-resolution"
+      note: "Stage 6 before stage 7: the team records what was returned to it."
+  - from: mgmt:capability/consensus-decision-making
+    to: mgmt:capability/own-deadlock-handling
+    type: precedes
+    props:
+      basis: "mgmt:catalog/contract/own-deadlock-handling precondition 2; mgmt:journey/mgmt-own-deadlock stage 1"
+      note: "The team has sought consensus and not reached it before a deadlock is handled; only when consensus fails, so mere order."
+  - from: mgmt:capability/escalated-deadlock-resolution
+    to: mgmt:capability/own-deadlock-handling
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (mgmt-own-deadlock, Comes from)"
+      note: "Same stage 6; the Management Team's own deadlock journey 'comes from' escalated-deadlock-resolution when the team's own consensus on the escalated matter fails. Mere order, and only then; rests on an open question, so the main session may prefer to leave it out."
+  - from: mgmt:capability/own-deadlock-handling
+    to: mgmt:capability/team-decision-recording
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "The outcome of the deadlock is recorded after it (stage 6 before stage 7; mgmt-own-deadlock stage 4 before 5). Mere order: how a CEO or CTO outcome is recorded is open."
+  - from: mgmt:capability/aggregate-people-risk-reporting
+    to: mgmt:capability/enterprise-risk-register
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/context-map.md, row 'Organizational well-being | Enterprise risk | Aggregate people risk (no individual data)'; mgmt:journey/people-risk-reporting stages 1 and 2"
+      note: "The approved aggregate people-risk report is taken into the enterprise risk register."
+  - from: mgmt:capability/control-testing
+    to: mgmt:capability/control-remediation-follow-up
+    type: triggers
+    props:
+      basis: "graph description of control-remediation-follow-up; mgmt:catalog/contract/control-testing guarantee 5"
+      note: "A shortfall an approved test result shows is passed on and starts the follow-up."
+  - from: mgmt:capability/control-testing
+    to: mgmt:capability/risk-assessment-and-treatment
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (enterprise risk reporting cycle); mgmt:catalog/contract/risk-assessment-and-treatment"
+      note: "Stage 3 before stage 4; control status is an input of the assessment, whose contract leaves open whether it is always needed."
+  - from: mgmt:capability/control-remediation-follow-up
+    to: mgmt:capability/risk-assessment-and-treatment
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; graph edge 'destination of open shortfalls as control status'"
+      note: "Stage 3 before stage 4; open shortfalls are part of the control status the assessment takes in."
+  - from: mgmt:capability/risk-insight-sharing
+    to: mgmt:capability/enterprise-risk-register
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/risk-insight-sharing precondition 1; graph description"
+      note: "Insight is drawn from the risk entries and from who reported them, which only the register produces."
+  - from: mgmt:capability/risk-appetite-reporting
+    to: mgmt:capability/risk-insight-sharing
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (enterprise risk reporting cycle)"
+      note: "Stage 5 before stage 6; no source says insight waits for the approved report."
+  - from: mgmt:capability/risk-assessment-and-treatment
+    to: mgmt:capability/risk-insight-sharing
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (enterprise risk reporting cycle; risk treatment, stage 6)"
+      note: "Stage 4 before stage 6; the picture shared is the one assessed and ranked."
+  - from: mgmt:contract/organizational-well-being-to-enterprise-risk-aggregate-people-risk
+    to: mgmt:term/aggregate-people-risk
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/organizational-well-being-to-enterprise-risk-aggregate-people-risk
+    to: mgmt:term/people-risk-report
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/organizational-well-being-to-enterprise-risk-aggregate-people-risk
+    to: mgmt:term/risk-report
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/organizational-well-being-to-enterprise-risk-aggregate-people-risk
+    to: mgmt:term/health-and-safety-trends
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/organizational-well-being-to-enterprise-risk-aggregate-people-risk
+    to: mgmt:term/engagement-signals
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/renewal-and-licence-tracking
+    to: bss:capability/renewal-and-exit-advice
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Stage 1 before stage 2; whether a vendor the Management Team holds is advised on here is open."
+  - from: mgmt:capability/product-succession-and-retirement
+    to: bss:capability/subscription-end-data-handling
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Deciding the succession, transfer or retirement of a product"
+      note: "Stage 2 (decision) before stage 3 (contract, data and customer obligations check). Not requires: no context-map row carries the decision to Records management & retention."
+  - from: mgmt:capability/product-succession-and-retirement
+    to: pt:capability/customer-off-boarding
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Deciding the succession, transfer or retirement of a product); mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team"
+      note: "Stage 2 before stage 4. Not requires: off-boarding's precondition 1 also holds for a cancellation or non-renewal."

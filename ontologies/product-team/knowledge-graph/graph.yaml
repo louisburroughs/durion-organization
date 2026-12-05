@@ -8150,6 +8150,167 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["pt:catalog/contract/customer-off-boarding"]
+  - id: pt:term/vendor-dependency-assessment
+    type: Concept
+    label: "Vendor dependency assessment"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/vendor-exit-plan
+    type: Concept
+    label: "Vendor exit plan"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/second-source
+    type: Concept
+    label: "Second source"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/deadlock-escalation
+    type: Concept
+    label: "Deadlock escalation"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/unresolved-issue
+    type: Concept
+    label: "Unresolved issue"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/drafted-escalation
+    type: Concept
+    label: "Drafted escalation"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/renewal-of-a-customer
+    type: Concept
+    label: "Renewal (of a customer)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/renewal-preparation
+    type: Concept
+    label: "Renewal preparation"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/renewal-conversation
+    type: Concept
+    label: "Renewal conversation"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/renewal-outcome
+    type: Concept
+    label: "Renewal outcome"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/non-renewal
+    type: Concept
+    label: "Non-renewal"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/renewal-signals
+    type: Concept
+    label: "Renewal signals"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/expansion-opportunity
+    type: Concept
+    label: "Expansion opportunity"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/expansion-proposal
+    type: Concept
+    label: "Expansion proposal"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/expansion-signals
+    type: Concept
+    label: "Expansion signals"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/customer-off-boarding
+    type: Concept
+    label: "Customer off-boarding"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/off-boarding-case
+    type: Concept
+    label: "Off-boarding case"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/off-boarding-process
+    type: Concept
+    label: "Off-boarding process"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/data-rules-for-off-boarding
+    type: Concept
+    label: "Data rules (for off-boarding)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/reasons-for-leaving
+    type: Concept
+    label: "Reasons for leaving"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/off-boarding-complete
+    type: Concept
+    label: "Off-boarding complete"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/succession-case
+    type: Concept
+    label: "Succession case"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/drafted-succession-case
+    type: Concept
+    label: "Drafted succession case"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
 
 edges:
   - from: pt:domain/product-development
@@ -23098,3 +23259,147 @@ edges:
   - from: pt:subdomain/product-engineering
     to: tech:contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration
     type: documented_by
+  - from: pt:capability/billing-integration-operation
+    to: tech:capability/standard-billing-integration
+    type: requires
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/billing-integration-operation.md inputs and precondition 1; context-map row 'frameworks, standard billing integration'"
+      note: "Its first input (the standard billing integration) and precondition 1 hold only because a release exists."
+  - from: pt:capability/team-vendor-exit-planning
+    to: mgmt:capability/provision-and-liability-accounting
+    type: precedes
+    props:
+      basis: "Management journey map, same journey"
+      note: "Order only: stage 3 before stage 4; no row carries what is still owed to a supplier."
+  - from: pt:capability/team-vendor-exit-planning
+    to: mgmt:capability/team-purchase-payment
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (stage 3); pt:catalog/contract/team-vendor-exit-planning"
+      note: "Both in stage 3 of mgmt:journey/product-financial-wind-down; no source shows either using the other's output."
+  - from: pt:capability/team-vendor-exit-planning
+    to: mgmt:capability/company-card-administration
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (stage 3); pt:catalog/contract/team-vendor-exit-planning"
+      note: "Both in stage 3 of mgmt:journey/product-financial-wind-down; no source shows either using the other's output."
+  - from: pt:capability/deadlock-escalation
+    to: mgmt:capability/escalated-deadlock-resolution
+    type: triggers
+    props:
+      basis: "Management context map, Product Teams and Governance ('escalated deadlocks in'); contracts/escalated-deadlock-resolution.md"
+      note: "A Product Team's escalation starts the resolution (contract precondition 1)."
+  - from: pt:capability/deadlock-escalation
+    to: pt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "pt:catalog/contract/deadlock-escalation precondition 1; journey trigger and stages 1 and 3"
+      note: "Precondition 1: an issue is escalated only because the team sought consensus and did not reach it."
+  - from: pt:capability/facilitation-and-mediation-requests
+    to: pt:capability/deadlock-escalation
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/facilitation-and-mediation-requests guarantee 4; journey stages 1 and 3"
+      note: "Help is asked for before an issue is escalated; required only for a hiring decision."
+  - from: pt:capability/deadlock-escalation
+    to: bss:capability/escalation-readiness-guidance
+    type: parallel_with
+    props:
+      basis: "journey stage 3; bss:catalog/contract/escalation-readiness-guidance guarantee 3"
+      note: "Same stage; the guidance tells the team which steps remain and nothing waits for it."
+  - from: pt:contract/consensus-decisions-escalation-to-governance-escalations
+    to: pt:term/deadlock-escalation
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/consensus-decisions-escalation-to-governance-escalations
+    to: tech:term/unresolved-issue
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/consensus-decisions-escalation-to-governance-escalations
+    to: bss:term/steps-already-taken
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/consensus-decisions-escalation-to-governance-escalations
+    to: mgmt:term/hiring-decision
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/consensus-decisions-escalation-to-governance-escalations
+    to: mgmt:term/direction-outcome-of-an-escalation
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/consensus-decisions-escalation-to-governance-escalations
+    to: bss:term/consensus-facilitation
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:capability/team-vendor-management
+    to: bss:capability/renewal-and-exit-advice
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Stage 1 (notice of the upcoming decision) before stage 2; the team states the relationship itself, so not requires."
+  - from: pt:capability/renewal-management
+    to: pt:capability/customer-terms-negotiation
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (Renewal, renegotiation or termination of a contract); pt:catalog/contract/customer-terms-negotiation, precondition 2"
+      note: "Stage 1 before stage 4; a renewal is brought there to be agreed. Not requires: that capability's precondition 2 also holds for a qualified opportunity."
+  - from: pt:capability/renewal-management
+    to: pt:capability/customer-contract-register
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (Renewal, renegotiation or termination of a contract)"
+      note: "Stage 1 before stage 6: the register is updated with the renewed terms. Mere order in this journey."
+  - from: pt:capability/account-expansion
+    to: pt:capability/customer-terms-negotiation
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Amending a customer contract for renewal or expansion); pt:catalog/contract/customer-terms-negotiation, precondition 2"
+      note: "Stage 1 before stage 2; an expansion is brought there to be agreed. Not requires: that capability's precondition 2 also holds for an opportunity or a renewal."
+  - from: pt:capability/account-expansion
+    to: pt:capability/subscription-order-handling
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Amending a customer contract for renewal or expansion)"
+      note: "Stage 1 before stage 4: the subscription is changed there once the amendment is signed. Mere order."
+  - from: pt:capability/renewal-management
+    to: pt:capability/subscription-order-handling
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Amending a customer contract for renewal or expansion; Renewing a customer, stage 4)"
+      note: "Stage 1 before stage 4 of the same journey: the subscription is renewed there. Mere order. (Renewal management was written in the run for bss:journey/contract-renewal-renegotiation-termination; this edge belongs to pt:journey/contract-amendment.)"
+  - from: pt:capability/product-retirement-execution
+    to: bss:capability/subscription-end-data-handling
+    type: requires
+    props:
+      basis: "pt:catalog/contract/product-retirement-execution, precondition 3; bss:catalog/contract/subscription-end-data-handling, guarantee 2"
+      note: "Its precondition 3 (the data rules are available before customer data is returned or deleted) holds only because the data rules were supplied."
+  - from: pt:capability/customer-off-boarding
+    to: pt:capability/product-retirement-execution
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; pt:catalog/contract/product-retirement-execution (input 'That a step has been done where it sits')"
+      note: "Both are stage 4; the retirement is recorded complete only when customers have been off-boarded."
+  - from: pt:capability/product-health-assessment
+    to: pt:capability/succession-case-preparation
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/product-health-assessment (Outputs); pt:journey/succession-decision stages 1 and 2"
+      note: "The health judgement is read by Succession case preparation; no source makes it a required part of a case, so not requires. Both are at stage 1 of this journey."
+  - from: pt:capability/succession-case-preparation
+    to: mgmt:capability/product-succession-and-retirement
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; mgmt:catalog/contract/product-succession-and-retirement precondition 1"
+      note: "The journey's trigger is a Product Team preparing a succession case; the Management contract's precondition 1 also accepts two other grounds, so not requires."
+  - from: pt:capability/succession-case-preparation
+    to: mgmt:capability/investment-case-management
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Stage 1 before stage 2; mere order."

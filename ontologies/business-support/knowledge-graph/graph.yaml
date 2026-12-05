@@ -8765,6 +8765,265 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["bss:catalog/contract/restricted-repository-management"]
+  - id: bss:term/quote-comparison
+    type: Concept
+    label: "Quote comparison"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/vendor-quote
+    type: Concept
+    label: "Vendor quote"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/quote-comparison-template
+    type: Concept
+    label: "Quote-comparison template"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/shared-analytics-method
+    type: Concept
+    label: "Shared analytics method"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/shared-library
+    type: Concept
+    label: "Shared library"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/goal-and-measure-setting-method
+    type: Concept
+    label: "Goal and measure-setting method"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/market-and-competitor-research-methods
+    type: Concept
+    label: "Market and competitor research methods"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/method-need
+    type: Concept
+    label: "Method need"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/cost-driver
+    type: Concept
+    label: "Cost driver"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/cost-driver-analysis
+    type: Concept
+    label: "Cost driver analysis"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/team-p-l-explained
+    type: Concept
+    label: "Team P&L explained"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/modelled-effect-of-a-change
+    type: Concept
+    label: "Modelled effect of a change"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/restricted-repository
+    type: Concept
+    label: "Restricted repository"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/repository-rules
+    type: Concept
+    label: "Repository rules"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/deposit-in-a-restricted-repository
+    type: Concept
+    label: "Deposit (in a restricted repository)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/restricted-record
+    type: Concept
+    label: "Restricted record"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/process-history
+    type: Concept
+    label: "Process history"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/escalated-issue
+    type: Concept
+    label: "Escalated issue"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/conflict-coaching-suitability-check
+    type: Concept
+    label: "Conflict coaching suitability check"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/complaint-route
+    type: Concept
+    label: "Complaint route"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/unresolved-collective-issue
+    type: Concept
+    label: "Unresolved collective issue"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/escalation-to-the-management-team
+    type: Concept
+    label: "Escalation (to the Management Team)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/unresolved-issue
+    type: Concept
+    label: "Unresolved issue"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/escalation-record
+    type: Concept
+    label: "Escalation record"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/emergency-referral
+    type: Concept
+    label: "Emergency referral"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/licence-advice
+    type: Concept
+    label: "Licence advice"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/licence-question
+    type: Concept
+    label: "Licence question"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/intended-use-of-a-component
+    type: Concept
+    label: "Intended use (of a component)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/routine-clearance
+    type: Concept
+    label: "Routine clearance"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/team-risk
+    type: Concept
+    label: "Team risk"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/risk-list
+    type: Concept
+    label: "Risk list"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/team-risk-report
+    type: Concept
+    label: "Team risk report"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/renewal-and-exit-advice
+    type: Concept
+    label: "Renewal and exit advice"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/vendor-relationship-up-for-decision
+    type: Concept
+    label: "Vendor relationship up for decision"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/data-rules-for-customer-off-boarding
+    type: Concept
+    label: "Data rules (for customer off-boarding)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/customer-data-in-scope
+    type: Concept
+    label: "Customer data in scope"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/company-record
+    type: Concept
+    label: "Company record"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
 
 edges:
   - from: bss:domain/service-management
@@ -22819,3 +23078,327 @@ edges:
   - from: bss:capability/restricted-repository-management
     to: bss:contract/restricted-repository-management
     type: documented_by
+  - from: bss:capability/purchase-requirements-definition
+    to: bss:capability/quote-comparison
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Stage 2 before stage 6; whether the requirements are the basis of the comparison is open, so not requires."
+  - from: bss:capability/sourcing-options-advice
+    to: bss:capability/quote-comparison
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Stage 4 before stage 6."
+  - from: bss:capability/budget-and-limit-guidance
+    to: bss:capability/quote-comparison
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Stage 5 before stage 6; no output of it is a precondition of the comparison."
+  - from: bss:capability/quote-comparison
+    to: pt:capability/product-purchasing
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Stage 6 before stage 7; the team may choose and order without the comparison, so not requires."
+  - from: bss:capability/quote-comparison
+    to: pt:capability/consensus-decision-making
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Stage 6 before stage 7."
+  - from: bss:capability/analytics-method-library
+    to: mgmt:capability/market-intelligence-gathering
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (bss:journey/management-team-method-support, stage 2 before stage 4); graph relates_to of mgmt:capability/market-intelligence-gathering"
+      note: "The methods are selected before the Management Team uses them; no source makes a published method a condition of gathering market intelligence."
+  - from: bss:capability/market-and-competitor-research-methods
+    to: mgmt:capability/market-intelligence-gathering
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (bss:journey/management-team-method-support, stage 2 before stage 4)"
+      note: "The methods are selected before the Management Team uses them; whether the capability serves corporate market intelligence is open."
+  - from: bss:capability/analytics-method-library
+    to: bss:capability/market-and-competitor-research-methods
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (mgmt:journey/corporate-strategy-cycle, stage 1)"
+      note: "Both at stage 1 of the strategy cycle; no source orders them."
+  - from: bss:capability/goal-and-measure-setting-methods
+    to: mgmt:capability/corporate-performance-measurement
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (bss:journey/management-team-method-support, stage 2 before stage 4); graph relates_to of mgmt:capability/corporate-performance-measurement"
+      note: "The method is selected before the Management Team sets its measures with it; no source makes the method a condition."
+  - from: bss:contract/business-analytics-methods-training-to-strategy-analytics-methods-training
+    to: bss:term/shared-analytics-method
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/business-analytics-methods-training-to-strategy-analytics-methods-training
+    to: bss:term/goal-and-measure-setting-method
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/business-analytics-methods-training-to-strategy-analytics-methods-training
+    to: mgmt:term/corporate-performance-measures
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/business-analytics-methods-training-to-strategy-analytics-methods-training
+    to: mgmt:term/corporate-themes-and-goals
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:capability/service-request-intake
+    to: bss:capability/cost-driver-analysis
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (bss:journey/pricing-advice)"
+      note: "Stage 1 comes before stage 3; nothing says an analysis is made only on a recorded request."
+  - from: bss:capability/delegated-limits-publication
+    to: bss:capability/cost-driver-analysis
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (bss:journey/pricing-advice)"
+      note: "Stage 2 comes before stage 3; the analysis uses no limit."
+  - from: bss:capability/cost-driver-analysis
+    to: bss:capability/product-p-l-reporting
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md; ontologies/business-support/knowledge-graph/graph.yaml"
+      note: "Same stage 3; the graph names the team books and actuals, not the view, as the analysis's source."
+  - from: bss:capability/cost-driver-analysis
+    to: bss:capability/pricing-advice
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md; bss:catalog/contract/pricing-advice"
+      note: "Stage 3 comes before stage 4; Pricing advice's precondition 4 names product results, not the cost drivers."
+  - from: bss:capability/product-results-explanation
+    to: bss:capability/profit-participation-calculation
+    type: requires
+    props:
+      basis: "bss:catalog/contract/profit-participation-calculation; graph description of the capability"
+      note: "The participation and its derivation that are explained exist only because the calculation produced them under the rules (precondition 1 and 3)."
+  - from: bss:capability/pricing-advice
+    to: bss:capability/product-results-explanation
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (bss:journey/profit-rule-or-limit-change-impact)"
+      note: "Stage 2 comes before stage 3; no source says what Pricing advice hands over."
+  - from: bss:capability/budget-planning-advice
+    to: bss:capability/product-results-explanation
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (bss:journey/profit-rule-or-limit-change-impact)"
+      note: "Stage 2 comes before stage 3; no source says what Budget planning advice hands over."
+  - from: bss:capability/product-results-explanation
+    to: pt:capability/price-setting
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md; bss:catalog/policy/financial-advice-is-advisory"
+      note: "Stage 3 comes before stage 4; the team may set its prices without the explanation."
+  - from: bss:capability/product-results-explanation
+    to: pt:capability/operating-budget-planning
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md; bss:catalog/policy/financial-advice-is-advisory"
+      note: "Stage 3 comes before stage 4; the team may plan its budget without the explanation."
+  - from: bss:capability/restricted-repository-management
+    to: bss:capability/applicant-record-keeping
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, Keeping and disposing of applicant records, stage 1"
+      note: "Both are used at stage 1 (opening of the applicant record with restricted access); no source orders them."
+  - from: bss:capability/restricted-repository-management
+    to: bss:capability/access-provisioning
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, stage 1; ontologies/business-support/domain-models/context-map.md, section 1"
+      note: "Both are used at stage 1; no source orders them. The context-map row carries access to restricted records from Identity & access management."
+  - from: bss:capability/restricted-repository-management
+    to: bss:capability/access-review
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, Keeping and disposing of applicant records"
+      note: "Stage 1 before stage 3."
+  - from: bss:capability/escalation-process-history
+    to: pt:capability/deadlock-escalation
+    type: requires
+    props:
+      basis: "bss:catalog/contract/escalation-process-history, precondition 1; bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall"
+      note: "The history is told only on escalation; for a Product Team's issue this capability produces the escalation (stage 3 before stage 4)."
+  - from: bss:capability/escalation-process-history
+    to: bss:capability/escalation-to-management-team
+    type: requires
+    props:
+      basis: "bss:catalog/contract/escalation-process-history, precondition 1"
+      note: "The same, for the Business Support Team's own issue. One of three alternative producers of precondition 1."
+  - from: bss:capability/escalation-process-history
+    to: tech:capability/escalation-to-management
+    type: requires
+    props:
+      basis: "bss:catalog/contract/escalation-process-history, precondition 1"
+      note: "The same, for the Technical Team's issue. One of three alternative producers of precondition 1."
+  - from: bss:capability/disagreement-mediation
+    to: bss:capability/escalation-process-history
+    type: precedes
+    props:
+      basis: "graph relates_to edge ('source of whether conflict coaching took place'); journey stages 2 and 4"
+      note: "Source of 'That conflict coaching took place'; mere order, the history is given whether or not conflict coaching took place."
+  - from: bss:capability/consensus-facilitation
+    to: bss:capability/escalation-process-history
+    type: precedes
+    props:
+      basis: "bss:catalog/contract/consensus-facilitation, Outputs; journey stages 1 and 4"
+      note: "Source of 'That a facilitated discussion took place'; mere order."
+  - from: bss:capability/escalation-process-history
+    to: mgmt:capability/escalated-deadlock-resolution
+    type: precedes
+    props:
+      basis: "Business Support domain map, Consensus facilitation & escalation support; journey stages 4 and 6"
+      note: "The Management Team talks with Business Support first; whether the resolution rests on the history is for the Management contract to state."
+  - from: bss:capability/disagreement-mediation
+    to: bss:capability/mediation-suitability-screening
+    type: requires
+    props:
+      basis: "bss:catalog/contract/disagreement-mediation, precondition 2; bss:catalog/contract/mediation-suitability-screening, guarantee 1"
+      note: "Precondition 2 of the conflict coaching contract (the matter is a disagreement) holds because of the check. Falls away if the steward folds the check into conflict coaching."
+  - from: bss:capability/unresolved-issue-handover
+    to: bss:capability/disagreement-mediation
+    type: requires
+    props:
+      basis: "bss:catalog/contract/unresolved-issue-handover, precondition 1"
+      note: "Only an issue conflict coaching could not settle is handed over."
+  - from: bss:capability/unresolved-issue-handover
+    to: bss:capability/consensus-facilitation
+    type: precedes
+    props:
+      basis: "Business Support context map, section 1"
+      note: "Unresolved collective issues 'need consensus facilitation, then escalation'; not triggers, because facilitation waits for the team's request. The journey's stage numbers run the other way (stage 4 and stage 1)."
+  - from: bss:capability/consensus-facilitation
+    to: bss:capability/escalation-to-management-team
+    type: precedes
+    props:
+      basis: "Business Support domain map, Decisions from review, 5 December 2026; bss:catalog/contract/escalation-to-management-team precondition 3"
+      note: "For a hiring decision, consensus facilitation comes before escalation; not requires, since other matters are open and facilitation of the team's own disagreement is parked."
+  - from: bss:capability/escalation-to-management-team
+    to: mgmt:capability/escalated-deadlock-resolution
+    type: precedes
+    props:
+      basis: "Management domain map, Governance, 'resolving escalated deadlocks'; bss:catalog/contract/escalation-to-management-team guarantees 1 and 8"
+      note: "The issue is taken to Governance, where the resolution sits (stage 3 before stage 6)."
+  - from: bss:capability/consensus-facilitation
+    to: pt:capability/deadlock-escalation
+    type: precedes
+    props:
+      basis: "Management domain map, Decisions from review, 5 December 2026"
+      note: "For a hiring decision, facilitation is tried before escalation; for other matters whether it must come first is open, so not requires."
+  - from: bss:contract/consensus-facilitation-escalation-support-to-governance-escalation-steps-already-taken
+    to: bss:term/steps-already-taken
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/consensus-facilitation-escalation-support-to-governance-escalation-steps-already-taken
+    to: bss:term/confidentiality-wall
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/consensus-facilitation-escalation-support-to-governance-escalation-steps-already-taken
+    to: bss:term/process-history
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/consensus-facilitation-escalation-support-to-governance-escalation-steps-already-taken
+    to: bss:term/escalated-issue
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/consensus-decisions-escalation-to-governance-own-hiring-decisions-escalated
+    to: mgmt:term/hiring-decision
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/consensus-decisions-escalation-to-governance-own-hiring-decisions-escalated
+    to: mgmt:term/direction-outcome-of-an-escalation
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/consensus-decisions-escalation-to-governance-own-hiring-decisions-escalated
+    to: bss:term/escalation-to-the-management-team
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/consensus-decisions-escalation-to-governance-own-hiring-decisions-escalated
+    to: bss:term/steps-already-taken
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:capability/team-risk-reporting
+    to: mgmt:capability/enterprise-risk-register
+    type: precedes
+    props:
+      basis: "bss:catalog/contract/team-risk-reporting guarantee 2; ontologies/business-support/domain-models/journey-map.md (Reporting the team's own risks, outcome)"
+      note: "The reported team risk is what the register takes in (stage 1, then stage 2). Not triggers or requires: no agreed link carries the report and the register draws risk from every domain and team."
+  - from: bss:capability/renewal-and-exit-advice
+    to: bss:capability/contract-obligation-advice
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Same stage 2; no source orders them."
+  - from: bss:capability/renewal-and-exit-advice
+    to: bss:capability/contract-drafting
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Stage 2 before stage 3; the team may decide and ask for terms without the advice, so not requires."
+  - from: bss:capability/subscription-end-data-handling
+    to: bss:capability/contract-ending-and-transfer-support
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, stage 3"
+      note: "Both are used at stage 3; no source orders them."
+  - from: bss:capability/subscription-end-data-handling
+    to: pt:capability/customer-off-boarding
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/context-map.md, Product Teams, Data rules for customer off-boarding"
+      note: "Stage 3 before stage 4; the context-map row carries the data rules into Customer success & accounts. May be requires if the customer off-boarding contract (written in the same run by pt-customer-experience) makes the data rules a precondition."
+  - from: bss:capability/contract-ending-and-transfer-support
+    to: pt:capability/customer-off-boarding
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Deciding the succession, transfer or retirement of a product)"
+      note: "Stage 3 before stage 4: notices and terminations are prepared before customers are off-boarded. Mere order."
+  - from: bss:contract/records-management-retention-to-customer-success-accounts-data-rules-for-customer-off-boarding
+    to: bss:term/data-rules-for-customer-off-boarding
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/records-management-retention-to-customer-success-accounts-data-rules-for-customer-off-boarding
+    to: bss:term/legal-hold
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/records-management-retention-to-customer-success-accounts-data-rules-for-customer-off-boarding
+    to: bss:term/retention-schedule
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/records-management-retention-to-customer-success-accounts-data-rules-for-customer-off-boarding
+    to: bss:term/retention-period
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/records-management-retention-to-customer-success-accounts-data-rules-for-customer-off-boarding
+    to: bss:term/holder-of-a-record
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/records-management-retention-to-customer-success-accounts-data-rules-for-customer-off-boarding
+    to: bss:term/company-record
+    type: relates_to
+    props:
+      role: "shared-meaning"

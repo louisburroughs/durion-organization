@@ -97,6 +97,25 @@ entries:
   documents:
   - tech:contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection
   related: []
+- key: tech:term/billing-sourcing-result
+  terms:
+    en:
+    - Billing sourcing result
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/component-sourcing-build-or-buy-to-revenue-collection-billing-operations-standard-billing-service
+  related: []
+- key: tech:term/build-or-buy-outcome
+  terms:
+    en:
+    - Build-or-buy outcome
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/closed-tmlu-record
   terms:
     en:
@@ -626,6 +645,16 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/release-of-the-standard-billing-integration
+  terms:
+    en:
+    - Release (of the standard billing integration)
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration
+  related: []
 - key: tech:term/remaining-development-needs
   terms:
     en:
@@ -812,6 +841,16 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/standard-billing-integration
+  terms:
+    en:
+    - Standard billing integration
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration
+  related: []
 - key: tech:term/standing-aside
   terms:
     en:
@@ -834,6 +873,24 @@ entries:
   terms:
     en:
     - Team membership (Technical Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/team-risk
+  terms:
+    en:
+    - Team risk
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/team-risk-report
+  terms:
+    en:
+    - Team risk report
   capabilities: []
   rules: []
   operations: []
@@ -926,6 +983,16 @@ entries:
   terms:
     en:
     - Unresolved issue
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/consensus-decisions-escalation-to-governance-escalations
+  related: []
+- key: tech:term/vendor-and-licence-assessment
+  terms:
+    en:
+    - Vendor and licence assessment
   capabilities: []
   rules: []
   operations: []

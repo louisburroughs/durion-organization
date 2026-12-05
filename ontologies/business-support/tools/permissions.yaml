@@ -134,8 +134,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder draft a new or revised shared analytics method and put it forward for approval; nothing is published by it.
+  described: true
 - id: bss:permission/analytics-method-library/approve-method-release
   capability: bss:capability/analytics-method-library
   kind: command
@@ -144,8 +144,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder approve or decline a drafted analytics method, which decides whether it is published to every team.
+  described: true
 - id: bss:permission/analytics-method-library/read-published-method
   capability: bss:capability/analytics-method-library
   kind: query
@@ -154,8 +154,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder read the published shared analytics methods; it shows no drafts and no team's analysis.
+  described: true
 - id: bss:permission/applicant-record-keeping/record-screening-step
   capability: bss:capability/applicant-record-keeping
   kind: command
@@ -634,8 +634,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: May prepare, from a team's books and actuals, a proposed analysis of what drives its product's costs; nothing is relied on until a person approves it.
+  described: true
 - id: bss:permission/cost-driver-analysis/approve-cost-driver-analysis
   capability: bss:capability/cost-driver-analysis
   kind: command
@@ -644,8 +644,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: May confirm a proposed cost driver analysis so that advisors may rely on it; a person only, and never an approval of a team's price, budget or spending.
+  described: true
 - id: bss:permission/cost-driver-analysis/read-cost-driver-analysis
   capability: bss:capability/cost-driver-analysis
   kind: query
@@ -654,8 +654,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: May read the reviewed cost driver analysis of a product, to ground pricing, expense or budget advice.
+  described: true
 - id: bss:permission/data-protection-impact-checks/propose-privacy-check-result
   capability: bss:capability/data-protection-impact-checks
   kind: command
@@ -774,8 +774,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder confirm, once a team has escalated an issue, whether conflict coaching took place on it; shows that named people were coached, never what was said.
+  described: true
 - id: bss:permission/escalation-process-history/issue-steps-already-taken
   capability: bss:capability/escalation-process-history
   kind: command
@@ -784,8 +784,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder tell the Management Team which earlier steps have been taken on an escalated issue; the list is about a named team's members and carries nothing that was said.
+  described: true
 - id: bss:permission/escalation-process-history/read-steps-already-taken
   capability: bss:capability/escalation-process-history
   kind: query
@@ -794,8 +794,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder read the steps already taken that were reported to the Management Team on an escalated issue.
+  described: true
 - id: bss:permission/escalation-readiness-guidance/issue-remaining-steps
   capability: bss:capability/escalation-readiness-guidance
   kind: command
@@ -834,8 +834,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder draft the record of an issue the Business Support Team could not settle by consensus and the steps it has already taken; the draft stays in the team and may concern a member or a candidate.
+  described: true
 - id: bss:permission/escalation-to-management-team/hand-over-escalation
   capability: bss:capability/escalation-to-management-team
   kind: command
@@ -844,8 +844,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder take an issue the Business Support Team's members judge they cannot resolve by consensus to the Management Team; a person only, never an AI agent.
+  described: true
 - id: bss:permission/escalation-to-management-team/hand-over-emergency-referral
   capability: bss:capability/escalation-to-management-team
   kind: command
@@ -854,8 +854,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder refer to the Management Team an issue of the Business Support Team that crosses teams or cannot wait for consensus; it declares no emergency.
+  described: true
 - id: bss:permission/escalation-to-management-team/record-escalation-outcome
   capability: bss:capability/escalation-to-management-team
   kind: command
@@ -864,8 +864,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record what the Management Team returned on an escalated issue so the team can take it up; on a hiring decision this is direction, never the team's decision.
+  described: true
 - id: bss:permission/escalation-to-management-team/read-escalation
   capability: bss:capability/escalation-to-management-team
   kind: query
@@ -874,8 +874,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder see whether an issue of the Business Support Team has been drafted for escalation, escalated, or returned with an outcome.
+  described: true
 - id: bss:permission/expense-advice/issue-expense-advice
   capability: bss:capability/expense-advice
   kind: command
@@ -984,8 +984,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder draft a new or revised goal and measure-setting method and put it forward for approval; it sets no goal or target.
+  described: true
 - id: bss:permission/goal-and-measure-setting-methods/approve-method
   capability: bss:capability/goal-and-measure-setting-methods
   kind: command
@@ -994,8 +994,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder approve or decline a drafted goal and measure-setting method, which decides whether teams can pick it up.
+  described: true
 - id: bss:permission/goal-and-measure-setting-methods/read-method
   capability: bss:capability/goal-and-measure-setting-methods
   kind: query
@@ -1004,8 +1004,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder read the approved goal and measure-setting method; it shows no team's goals, measures or targets.
+  described: true
 - id: bss:permission/hiring-and-interviewing-training/propose-materials-release
   capability: bss:capability/hiring-and-interviewing-training
   kind: command
@@ -1314,8 +1314,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder draft a new or revised market or competitor research method and put it forward for approval; it makes no study.
+  described: true
 - id: bss:permission/market-and-competitor-research-methods/approve-method
   capability: bss:capability/market-and-competitor-research-methods
   kind: command
@@ -1324,8 +1324,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder approve or decline a drafted research method, which decides whether teams can pick it up.
+  described: true
 - id: bss:permission/market-and-competitor-research-methods/read-methods
   capability: bss:capability/market-and-competitor-research-methods
   kind: query
@@ -1334,8 +1334,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder read the approved market and competitor research methods; it shows no study and no finding about any competitor.
+  described: true
 - id: bss:permission/mediation-suitability-screening/record-kind-of-matter
   capability: bss:capability/mediation-suitability-screening
   kind: command
@@ -1344,8 +1344,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the Conflict coach record whether a matter brought to conflict coaching is a disagreement or a conduct or wage complaint; sensitive personal data, and whether it may be kept at all is not decided.
+  described: true
 - id: bss:permission/mediation-suitability-screening/record-coaching-not-applicable
   capability: bss:capability/mediation-suitability-screening
   kind: command
@@ -1354,8 +1354,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Would let the holder record, for a later escalation, that conflict coaching was not the applicable step for named people; not to be granted until it is decided whether that record may exist.
+  described: true
 - id: bss:permission/mediation-suitability-screening/read-kind-of-matter
   capability: bss:capability/mediation-suitability-screening
   kind: query
@@ -1364,8 +1364,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the Conflict coach read their own recorded judgement of the kind of matter in an engagement of their own; sensitive personal data.
+  described: true
 - id: bss:permission/member-departure-handover/list-open-responsibilities-and-work
   capability: bss:capability/member-departure-handover
   kind: query
@@ -1544,8 +1544,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder send a team's question about a component's licence terms to the outside legal expert service.
+  described: true
 - id: bss:permission/open-source-licence-advice/record-service-licence-advice
   capability: bss:capability/open-source-licence-advice
   kind: command
@@ -1554,8 +1554,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder record the advice the outside legal expert service returns on a licence question.
+  described: true
 - id: bss:permission/open-source-licence-advice/issue-licence-advice
   capability: bss:capability/open-source-licence-advice
   kind: command
@@ -1564,8 +1564,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder pass the outside service's licence advice to the team that asked; it approves or refuses nothing about the component.
+  described: true
 - id: bss:permission/open-source-licence-advice/read-licence-advice
   capability: bss:capability/open-source-licence-advice
   kind: query
@@ -1574,8 +1574,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder read licence advice that was passed on for a component; it changes nothing.
+  described: true
 - id: bss:permission/operating-budget-management/check-vacancy-budget-fit
   capability: bss:capability/operating-budget-management
   kind: query
@@ -1804,8 +1804,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: May give a team an explanation of its reported results, of how its profit participation was derived and of what a changed rule or limit does to them; changes no figure, rule or limit.
+  described: true
 - id: bss:permission/product-results-explanation/list-product-results-explanations
   capability: bss:capability/product-results-explanation
   kind: query
@@ -1814,8 +1814,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: May list the explanations given to teams, to review afterwards that they matched the reported figures.
+  described: true
 - id: bss:permission/profit-participation-calculation/propose-profit-participation
   capability: bss:capability/profit-participation-calculation
   kind: command
@@ -1914,8 +1914,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Give a team a like-for-like comparison of the vendor quotes it provided; the team chooses its vendor itself, and a role samples comparisons afterwards.
+  described: true
 - id: bss:permission/quote-comparison/list-quote-comparisons
   capability: bss:capability/quote-comparison
   kind: query
@@ -1924,8 +1924,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the quote comparisons handed to teams, to sample them afterwards or to keep the comparison template up to date.
+  described: true
 - id: bss:permission/records-disposal/check-disposal-allowed
   capability: bss:capability/records-disposal
   kind: query
@@ -2114,8 +2114,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Prepare, for approval, advice to a team on whether and how to renew, renegotiate or end one of its vendor relationships; nothing reaches the team until a person approves it.
+  described: true
 - id: bss:permission/renewal-and-exit-advice/approve-renewal-and-exit-advice
   capability: bss:capability/renewal-and-exit-advice
   kind: command
@@ -2124,8 +2124,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve prepared renewal and exit advice so that it is given to the team that asked; this approves the advice only, never the team's decision.
+  described: true
 - id: bss:permission/renewal-and-exit-advice/decline-renewal-and-exit-advice
   capability: bss:capability/renewal-and-exit-advice
   kind: command
@@ -2134,8 +2134,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Turn down prepared renewal and exit advice so that it is not given to the team and is prepared again.
+  described: true
 - id: bss:permission/renewal-and-exit-advice/read-renewal-and-exit-advice
   capability: bss:capability/renewal-and-exit-advice
   kind: query
@@ -2144,8 +2144,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the approved advice given to a team about a vendor relationship that came up for decision.
+  described: true
 - id: bss:permission/resignation-receipt/record-resignation
   capability: bss:capability/resignation-receipt
   kind: command
@@ -2254,8 +2254,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder find out whether a restricted repository is provided for a kind of record and under which rules. It shows no record and grants no access.
+  described: true
 - id: bss:permission/restricted-repository-management/record-repository-rules
   capability: bss:capability/restricted-repository-management
   kind: command
@@ -2264,8 +2264,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: 'Lets the holder set or change the rules for a restricted repository: which kind of record it is for and how records in it are organised and controlled. It does not decide who may see the records.'
+  described: true
 - id: bss:permission/restricted-repository-management/record-deposit
   capability: bss:capability/restricted-repository-management
   kind: command
@@ -2274,8 +2274,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder place a record of a covered kind in its restricted repository and have the deposit recorded. The record can be about a person; placing it gives nobody sight of it.
+  described: true
 - id: bss:permission/restricted-repository-management/read-deposit-record
   capability: bss:capability/restricted-repository-management
   kind: query
@@ -2284,8 +2284,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder read what was placed in a restricted repository by kind, when and under which rules, never a record's content. It can name the person a record is about.
+  described: true
 - id: bss:permission/retention-schedule-management/propose-retention-period
   capability: bss:capability/retention-schedule-management
   kind: command
@@ -2724,8 +2724,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder read the approved rules on what customer data of a product is returned to the customer, kept as a company record or deleted. It shows kinds of data, never customer data.
+  described: true
 - id: bss:permission/subscription-end-data-handling/propose-data-rules
   capability: bss:capability/subscription-end-data-handling
   kind: command
@@ -2734,8 +2734,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder draft the data rules for a product from the kinds of customer data it holds, the retention schedule, the privacy requirements and the legal holds in force. A draft binds nobody until the Records manager approves it.
+  described: true
 - id: bss:permission/subscription-end-data-handling/approve-data-rules
   capability: bss:capability/subscription-end-data-handling
   kind: command
@@ -2744,8 +2744,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder approve drafted data rules so that they are supplied to the Product Team that off-boards the product's customers. Held by a person; it approves the rules, not a retirement or an off-boarding.
+  described: true
 - id: bss:permission/team-capacity-planning/propose-capacity-balance
   capability: bss:capability/team-capacity-planning
   kind: command
@@ -2864,8 +2864,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder see which risks to the Business Support Team's own delivery and budget the plan and budget data show and have not yet been reported; it names no member.
+  described: true
 - id: bss:permission/team-risk-reporting/propose-team-risk-report
   capability: bss:capability/team-risk-reporting
   kind: command
@@ -2874,8 +2874,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder draft the list of risks to the team's delivery and budget for the Work coordinator to approve; the draft reports nothing to the Management Team.
+  described: true
 - id: bss:permission/team-risk-reporting/approve-team-risk-report
   capability: bss:capability/team-risk-reporting
   kind: command
@@ -2884,8 +2884,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder, a person and never an AI agent, approve the drafted risk list so that it is reported to the Management Team's Enterprise risk on the team's behalf.
+  described: true
 - id: bss:permission/team-risk-reporting/read-team-risk-report
   capability: bss:capability/team-risk-reporting
   kind: query
@@ -2894,8 +2894,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder read an approved report of the Business Support Team's own delivery and budget risks; drafts are never shown.
+  described: true
 - id: bss:permission/team-usage-reporting/issue-usage-report
   capability: bss:capability/team-usage-reporting
   kind: command
@@ -3214,8 +3214,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the Conflict coach tell the Consensus facilitator that a team has a collective issue conflict coaching could not settle; shows that members of a named team were coached, never what was said.
+  described: true
 - id: bss:permission/unresolved-issue-handover/read-unresolved-issue
   capability: bss:capability/unresolved-issue-handover
   kind: query
@@ -3224,8 +3224,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder see that an unresolved collective issue was passed on to consensus facilitation; nothing that was said.
+  described: true
 - id: bss:permission/vacancy-definition/propose-role-description
   capability: bss:capability/vacancy-definition
   kind: command

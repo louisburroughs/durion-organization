@@ -308,6 +308,25 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/company-record
+  terms:
+    en:
+    - Company record
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/records-management-retention-to-customer-success-accounts-data-rules-for-customer-off-boarding
+  related: []
+- key: bss:term/complaint-route
+  terms:
+    en:
+    - Complaint route
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/compliant-path
   terms:
     en:
@@ -334,6 +353,7 @@ entries:
   rules: []
   operations: []
   documents:
+  - bss:contract/consensus-facilitation-escalation-support-to-governance-escalation-steps-already-taken
   - bss:contract/mediation-conflict-resolution-to-consensus-decisions-escalation-conflict-coaching
   - bss:contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews
   related: []
@@ -365,6 +385,15 @@ entries:
   documents:
   - bss:contract/mediation-conflict-resolution-to-consensus-decisions-escalation-conflict-coaching
   related: []
+- key: bss:term/conflict-coaching-suitability-check
+  terms:
+    en:
+    - Conflict coaching suitability check
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/consensus-facilitation
   terms:
     en:
@@ -373,6 +402,7 @@ entries:
   rules: []
   operations: []
   documents:
+  - pt:contract/consensus-decisions-escalation-to-governance-escalations
   - tech:contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated
   related: []
 - key: bss:term/contract-obligation-advice
@@ -389,6 +419,24 @@ entries:
   terms:
     en:
     - Cost allocation method
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/cost-driver
+  terms:
+    en:
+    - Cost driver
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/cost-driver-analysis
+  terms:
+    en:
+    - Cost driver analysis
   capabilities: []
   rules: []
   operations: []
@@ -457,6 +505,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/customer-data-in-scope
+  terms:
+    en:
+    - Customer data in scope
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/data-protection-impact-check
   terms:
     en:
@@ -465,6 +522,16 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: bss:term/data-rules-for-customer-off-boarding
+  terms:
+    en:
+    - Data rules (for customer off-boarding)
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/records-management-retention-to-customer-success-accounts-data-rules-for-customer-off-boarding
   related: []
 - key: bss:term/deal-facts
   terms:
@@ -531,6 +598,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/deposit-in-a-restricted-repository
+  terms:
+    en:
+    - Deposit (in a restricted repository)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/disposal-method
   terms:
     en:
@@ -569,6 +645,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/emergency-referral
+  terms:
+    en:
+    - Emergency referral
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/engaged-recruiting-partner
   terms:
     en:
@@ -578,6 +663,16 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/escalated-issue
+  terms:
+    en:
+    - Escalated issue
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/consensus-facilitation-escalation-support-to-governance-escalation-steps-already-taken
+  related: []
 - key: bss:term/escalation-readiness-guidance
   terms:
     en:
@@ -586,6 +681,25 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: bss:term/escalation-record
+  terms:
+    en:
+    - Escalation record
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/escalation-to-the-management-team
+  terms:
+    en:
+    - Escalation (to the Management Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/consensus-decisions-escalation-to-governance-own-hiring-decisions-escalated
   related: []
 - key: bss:term/evidence-of-disposal
   terms:
@@ -706,6 +820,16 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/goal-and-measure-setting-method
+  terms:
+    en:
+    - Goal and measure-setting method
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/business-analytics-methods-training-to-strategy-analytics-methods-training
+  related: []
 - key: bss:term/holder-of-a-record
   terms:
     en:
@@ -713,12 +837,22 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/records-management-retention-to-customer-success-accounts-data-rules-for-customer-off-boarding
   related: []
 - key: bss:term/identity
   terms:
     en:
     - Identity
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/intended-use-of-a-component
+  terms:
+    en:
+    - Intended use (of a component)
   capabilities: []
   rules: []
   operations: []
@@ -758,7 +892,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/records-management-retention-to-customer-success-accounts-data-rules-for-customer-off-boarding
   related: []
 - key: bss:term/legal-hold-request
   terms:
@@ -788,6 +923,24 @@ entries:
   documents:
   - bss:contract/regulatory-compliance-advisory-to-privacy-data-protection-legal-requirements
   related: []
+- key: bss:term/licence-advice
+  terms:
+    en:
+    - Licence advice
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/licence-question
+  terms:
+    en:
+    - Licence question
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/lifting-of-a-hold
   terms:
     en:
@@ -810,6 +963,15 @@ entries:
   terms:
     en:
     - Long absence
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/market-and-competitor-research-methods
+  terms:
+    en:
+    - Market and competitor research methods
   capabilities: []
   rules: []
   operations: []
@@ -842,10 +1004,28 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/method-need
+  terms:
+    en:
+    - Method need
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/misroute
   terms:
     en:
     - Misroute
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/modelled-effect-of-a-change
+  terms:
+    en:
+    - Modelled effect of a change
   capabilities: []
   rules: []
   operations: []
@@ -1184,6 +1364,16 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/process-history
+  terms:
+    en:
+    - Process history
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/consensus-facilitation-escalation-support-to-governance-escalation-steps-already-taken
+  related: []
 - key: bss:term/product-level-p-l-view
   terms:
     en:
@@ -1260,6 +1450,24 @@ entries:
   documents:
   - bss:contract/sourcing-purchasing-to-contract-support-vendor-contracts
   related: []
+- key: bss:term/quote-comparison
+  terms:
+    en:
+    - Quote comparison
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/quote-comparison-template
+  terms:
+    en:
+    - Quote-comparison template
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/reasons-a-candidate-passed
   terms:
     en:
@@ -1314,6 +1522,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/renewal-and-exit-advice
+  terms:
+    en:
+    - Renewal and exit advice
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/report-definitions
   terms:
     en:
@@ -1336,6 +1553,15 @@ entries:
   terms:
     en:
     - Reporting standards
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/repository-rules
+  terms:
+    en:
+    - Repository rules
   capabilities: []
   rules: []
   operations: []
@@ -1396,6 +1622,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/restricted-record
+  terms:
+    en:
+    - Restricted record
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/restricted-repository
+  terms:
+    en:
+    - Restricted repository
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/retention-period
   terms:
     en:
@@ -1403,7 +1647,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/records-management-retention-to-customer-success-accounts-data-rules-for-customer-off-boarding
   related: []
 - key: bss:term/retention-rules-for-personal-data
   terms:
@@ -1421,12 +1666,22 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/records-management-retention-to-customer-success-accounts-data-rules-for-customer-off-boarding
   related: []
 - key: bss:term/retired-identity
   terms:
     en:
     - Retired identity
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/risk-list
+  terms:
+    en:
+    - Risk list
   capabilities: []
   rules: []
   operations: []
@@ -1446,6 +1701,15 @@ entries:
   terms:
     en:
     - Role description
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/routine-clearance
+  terms:
+    en:
+    - Routine clearance
   capabilities: []
   rules: []
   operations: []
@@ -1629,10 +1893,29 @@ entries:
   documents:
   - bss:contract/service-usage-demand-reporting-to-team-budget-pl-usage-reports
   related: []
+- key: bss:term/shared-analytics-method
+  terms:
+    en:
+    - Shared analytics method
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/business-analytics-methods-training-to-strategy-analytics-methods-training
+  related: []
 - key: bss:term/shared-and-direct-costs
   terms:
     en:
     - Shared and direct costs
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/shared-library
+  terms:
+    en:
+    - Shared library
   capabilities: []
   rules: []
   operations: []
@@ -1791,7 +2074,10 @@ entries:
   rules: []
   operations: []
   documents:
+  - bss:contract/consensus-decisions-escalation-to-governance-own-hiring-decisions-escalated
+  - bss:contract/consensus-facilitation-escalation-support-to-governance-escalation-steps-already-taken
   - bss:contract/mediation-conflict-resolution-to-consensus-decisions-escalation-conflict-coaching
+  - pt:contract/consensus-decisions-escalation-to-governance-escalations
   related: []
 - key: bss:term/steps-that-remain
   terms:
@@ -1866,6 +2152,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/team-p-l-explained
+  terms:
+    en:
+    - Team P&L explained
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/team-pricing-limit
   terms:
     en:
@@ -1875,6 +2170,24 @@ entries:
   operations: []
   documents:
   - bss:contract/contract-support-to-customer-success-accounts-advice-on-what-a-contract-obliges
+  related: []
+- key: bss:term/team-risk
+  terms:
+    en:
+    - Team risk
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/team-risk-report
+  terms:
+    en:
+    - Team risk report
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: bss:term/team-s-selection-business-support-team
   terms:
@@ -2010,6 +2323,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/unresolved-collective-issue
+  terms:
+    en:
+    - Unresolved collective issue
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/unresolved-issue
+  terms:
+    en:
+    - Unresolved issue
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/unusual-case
   terms:
     en:
@@ -2081,6 +2412,24 @@ entries:
   terms:
     en:
     - Vendor held for every product
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/vendor-quote
+  terms:
+    en:
+    - Vendor quote
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/vendor-relationship-up-for-decision
+  terms:
+    en:
+    - Vendor relationship up for decision
   capabilities: []
   rules: []
   operations: []

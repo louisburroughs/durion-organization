@@ -351,6 +351,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/customer-off-boarding
+  terms:
+    en:
+    - Customer off-boarding
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/customer-retirement-notice
   terms:
     en:
@@ -368,6 +377,25 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: pt:term/data-rules-for-off-boarding
+  terms:
+    en:
+    - Data rules (for off-boarding)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/deadlock-escalation
+  terms:
+    en:
+    - Deadlock escalation
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/consensus-decisions-escalation-to-governance-escalations
   related: []
 - key: pt:term/deal-facts-for-a-vendor-contract
   terms:
@@ -468,6 +496,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/drafted-escalation
+  terms:
+    en:
+    - Drafted escalation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/drafted-forecast
   terms:
     en:
@@ -481,6 +518,15 @@ entries:
   terms:
     en:
     - Drafted revenue expectations
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/drafted-succession-case
+  terms:
+    en:
+    - Drafted succession case
   capabilities: []
   rules: []
   operations: []
@@ -517,6 +563,33 @@ entries:
   terms:
     en:
     - Existing product scope
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/expansion-opportunity
+  terms:
+    en:
+    - Expansion opportunity
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/expansion-proposal
+  terms:
+    en:
+    - Expansion proposal
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/expansion-signals
+  terms:
+    en:
+    - Expansion signals
   capabilities: []
   rules: []
   operations: []
@@ -827,6 +900,42 @@ entries:
   terms:
     en:
     - New product idea referral
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/non-renewal
+  terms:
+    en:
+    - Non-renewal
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/off-boarding-case
+  terms:
+    en:
+    - Off-boarding case
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/off-boarding-complete
+  terms:
+    en:
+    - Off-boarding complete
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/off-boarding-process
+  terms:
+    en:
+    - Off-boarding process
   capabilities: []
   rules: []
   operations: []
@@ -1263,6 +1372,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/reasons-for-leaving
+  terms:
+    en:
+    - Reasons for leaving
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/receipt-confirmation
   terms:
     en:
@@ -1318,6 +1436,51 @@ entries:
   operations: []
   documents:
   - bss:contract/mediation-conflict-resolution-to-consensus-decisions-escalation-conflict-coaching
+  related: []
+- key: pt:term/renewal-conversation
+  terms:
+    en:
+    - Renewal conversation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/renewal-of-a-customer
+  terms:
+    en:
+    - Renewal (of a customer)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/renewal-outcome
+  terms:
+    en:
+    - Renewal outcome
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/renewal-preparation
+  terms:
+    en:
+    - Renewal preparation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/renewal-signals
+  terms:
+    en:
+    - Renewal signals
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: pt:term/research-material
   terms:
@@ -1499,6 +1662,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/second-source
+  terms:
+    en:
+    - Second source
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/selection-of-a-member
   terms:
     en:
@@ -1547,7 +1719,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - tech:contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration
   related: []
 - key: pt:term/stated-need
   terms:
@@ -1613,6 +1786,15 @@ entries:
   operations: []
   documents:
   - pt:contract/pricing-subscriptions-to-revenue-collection-billing-operations-billing-data
+  related: []
+- key: pt:term/succession-case
+  terms:
+    en:
+    - Succession case
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: pt:term/successor-member
   terms:
@@ -1790,6 +1972,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/unresolved-issue
+  terms:
+    en:
+    - Unresolved issue
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/usage-insights
   terms:
     en:
@@ -1804,6 +1995,24 @@ entries:
   terms:
     en:
     - Variance
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/vendor-dependency-assessment
+  terms:
+    en:
+    - Vendor dependency assessment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/vendor-exit-plan
+  terms:
+    en:
+    - Vendor exit plan
   capabilities: []
   rules: []
   operations: []

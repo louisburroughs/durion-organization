@@ -54,8 +54,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Compare candidate billing services against the Management Team's billing requirements; decides nothing.
+  described: true
 - id: tech:permission/billing-service-sourcing/record-billing-sourcing-result
   capability: tech:capability/billing-service-sourcing
   kind: command
@@ -64,8 +64,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record the Sourcing analyst's decision on which billing services meet the requirements; held by a person, never an AI agent.
+  described: true
 - id: tech:permission/billing-service-sourcing/hand-over-standard-billing-service
   capability: tech:capability/billing-service-sourcing
   kind: command
@@ -74,8 +74,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Tell Revenue collection & billing operations which service is the one standard billing service, once it is sourced.
+  described: true
 - id: tech:permission/billing-service-sourcing/read-billing-sourcing-result
   capability: tech:capability/billing-service-sourcing
   kind: query
@@ -84,8 +84,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the billing sourcing result, or which service is the standard billing service.
+  described: true
 - id: tech:permission/build-or-buy-evaluation/check-build-or-buy-options
   capability: tech:capability/build-or-buy-evaluation
   kind: query
@@ -94,8 +94,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Compare the options to source and to build a technical component; decides nothing.
+  described: true
 - id: tech:permission/build-or-buy-evaluation/record-build-or-buy-outcome
   capability: tech:capability/build-or-buy-evaluation
   kind: command
@@ -104,8 +104,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record the Sourcing analyst's decision on whether a component is sourced or built; held by a person, never an AI agent.
+  described: true
 - id: tech:permission/build-or-buy-evaluation/read-build-or-buy-outcome
   capability: tech:capability/build-or-buy-evaluation
   kind: query
@@ -114,8 +114,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See whether a component is to be sourced or built and which options were compared.
+  described: true
 - id: tech:permission/build-or-buy-evaluation/withdraw-build-or-buy-outcome
   capability: tech:capability/build-or-buy-evaluation
   kind: command
@@ -124,8 +124,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record that a build-or-buy outcome no longer stands; held by a person, never an AI agent.
+  described: true
 - id: tech:permission/capability-assessment/check-assessment-readiness
   capability: tech:capability/capability-assessment
   kind: query
@@ -844,8 +844,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a change to the standard billing integration, for the Component maintainer to approve.
+  described: true
 - id: tech:permission/standard-billing-integration/approve-integration-change
   capability: tech:capability/standard-billing-integration
   kind: command
@@ -854,8 +854,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted change so that it may be in a release every product can embed; held by a person, never an AI agent.
+  described: true
 - id: tech:permission/standard-billing-integration/decline-integration-change
   capability: tech:capability/standard-billing-integration
   kind: command
@@ -864,8 +864,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted change so that no release contains it; held by a person, never an AI agent.
+  described: true
 - id: tech:permission/standard-billing-integration/publish-integration-release
   capability: tech:capability/standard-billing-integration
   kind: command
@@ -874,8 +874,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Make a release of the standard billing integration, with approved changes only, available to every Product Team; changes no product.
+  described: true
 - id: tech:permission/standard-billing-integration/read-integration-release
   capability: tech:capability/standard-billing-integration
   kind: query
@@ -884,8 +884,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which release of the standard billing integration is current and what it contains.
+  described: true
 - id: tech:permission/team-risk-reporting/list-team-risks
   capability: tech:capability/team-risk-reporting
   kind: query
@@ -894,8 +894,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See which risks to the Technical Team's own work, commitments and budget have been found and not yet reported; changes nothing.
+  described: true
 - id: tech:permission/team-risk-reporting/propose-team-risk-report
   capability: tech:capability/team-risk-reporting
   kind: command
@@ -904,8 +904,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft the Technical Team's report of its own delivery and financial risks for the Work coordinator to approve; the draft reports nothing.
+  described: true
 - id: tech:permission/team-risk-reporting/approve-team-risk-report
   capability: tech:capability/team-risk-reporting
   kind: command
@@ -914,8 +914,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted team risk report so that it is reported to the Management Team's Enterprise risk; only a person holding the Work coordinator role.
+  described: true
 - id: tech:permission/team-risk-reporting/read-team-risk-report
   capability: tech:capability/team-risk-reporting
   kind: query
@@ -924,8 +924,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read an approved report of the Technical Team's own risks; never a draft.
+  described: true
 - id: tech:permission/team-work-planning/read-work-plan
   capability: tech:capability/team-work-planning
   kind: query
@@ -1204,8 +1204,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft an assessment of the technical fit of a vendor or open-source component and its licence, for the Sourcing analyst to approve.
+  described: true
 - id: tech:permission/vendor-and-licence-assessment/approve-vendor-assessment
   capability: tech:capability/vendor-and-licence-assessment
   kind: command
@@ -1214,8 +1214,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted assessment so that it stands as the statement of technical fit; held by a person, never an AI agent.
+  described: true
 - id: tech:permission/vendor-and-licence-assessment/decline-vendor-assessment
   capability: tech:capability/vendor-and-licence-assessment
   kind: command
@@ -1224,8 +1224,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted assessment so that it does not stand; held by a person, never an AI agent.
+  described: true
 - id: tech:permission/vendor-and-licence-assessment/read-vendor-assessment
   capability: tech:capability/vendor-and-licence-assessment
   kind: query
@@ -1234,5 +1234,5 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the approved assessment of technical fit for a vendor or component; never a draft.
+  described: true

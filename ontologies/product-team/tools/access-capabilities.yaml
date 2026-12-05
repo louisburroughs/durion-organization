@@ -15,18 +15,6 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/team-governance-liaison
-- id: pt:access/account-expansion
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - pt:permission/account-expansion/record-expansion-opportunity
-  - pt:permission/account-expansion/record-pursuit-decision
-  - pt:permission/account-expansion/record-proposal-outcome
-  - pt:permission/account-expansion/read-expansion-opportunity
-  basis: owned_by
-  roles:
-  - pt:role/customer-success-partner
 - id: pt:access/asking-business-support-for-help-in-a-disagreement
   label: Asking Business Support for help in a disagreement
   description: Asks Business Support for consensus facilitation, conflict coaching or advice for the team, sees whether a request is open and withdraws one. Sees nothing that is said in facilitation or coaching.
@@ -155,6 +143,32 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/site-reliability-engineer
+- id: pt:access/carry-out-customer-off-boarding
+  label: Carry out customer off-boarding
+  description: Prepare, approve or decline a departing customer's off-boarding case, record the reasons for leaving and record completion.
+  described: true
+  permissions:
+  - pt:permission/customer-off-boarding/propose-off-boarding-case
+  - pt:permission/customer-off-boarding/approve-off-boarding-case
+  - pt:permission/customer-off-boarding/decline-off-boarding-case
+  - pt:permission/customer-off-boarding/record-reasons-for-leaving
+  - pt:permission/customer-off-boarding/record-off-boarding-complete
+  - pt:permission/customer-off-boarding/read-off-boarding
+  basis: owned_by
+  roles:
+  - pt:role/customer-success-partner
+- id: pt:access/carry-out-customer-renewals
+  label: Carry out customer renewals
+  description: Prepare each customer's renewal, hold the renewal conversation and record its outcome.
+  described: true
+  permissions:
+  - pt:permission/renewal-management/list-upcoming-renewals
+  - pt:permission/renewal-management/record-renewal-preparation
+  - pt:permission/renewal-management/record-renewal-outcome
+  - pt:permission/renewal-management/read-renewal
+  basis: owned_by
+  roles:
+  - pt:role/customer-success-partner
 - id: pt:access/catalog-history-for-handover
   label: Check the catalog's history for a handover
   description: Checking that the catalog's history is complete before the ontology passes to successors or a receiving team, and reading the version in force and the state of the published language.
@@ -332,6 +346,16 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/team-purchasing-coordinator
+- id: pt:access/coordinate-off-boarding-on-retirement
+  label: Coordinate off-boarding on a product retirement
+  description: Have an off-boarding case prepared for every customer of a product being retired and follow each to completion.
+  described: true
+  permissions:
+  - pt:permission/customer-off-boarding/propose-off-boarding-case
+  - pt:permission/customer-off-boarding/read-off-boarding
+  basis: contributes
+  roles:
+  - pt:role/retirement-coordinator
 - id: pt:access/customer-base-analysis
   label: Analyse the customer base
   description: Run customer analysis on prepared data, record the findings and review them afterwards.
@@ -410,20 +434,6 @@ access_capabilities:
   - pt:role/product-marketer
   - pt:role/customer-insight-steward
   - pt:role/customer-success-partner
-- id: pt:access/customer-off-boarding
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - pt:permission/customer-off-boarding/propose-off-boarding-case
-  - pt:permission/customer-off-boarding/approve-off-boarding-case
-  - pt:permission/customer-off-boarding/decline-off-boarding-case
-  - pt:permission/customer-off-boarding/record-reasons-for-leaving
-  - pt:permission/customer-off-boarding/record-off-boarding-complete
-  - pt:permission/customer-off-boarding/read-off-boarding
-  basis: owned_by
-  roles:
-  - pt:role/customer-success-partner
 - id: pt:access/customer-terms-agreement
   label: Agreeing terms with customers
   description: Check proposed terms against the team's plans and prices, record the terms agreed with a customer or that a negotiation ended without agreement, and read agreed terms.
@@ -436,17 +446,27 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/account-executive
-- id: pt:access/deadlock-escalation
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/deadlock-escalation-preparation
+  label: Preparing an escalation
+  description: 'Preparing the team''s case when consensus has failed: drafting the escalation and the record of steps already taken, and following where it stands.'
+  described: true
   permissions:
   - pt:permission/deadlock-escalation/propose-escalation
-  - pt:permission/deadlock-escalation/hand-over-escalation
-  - pt:permission/deadlock-escalation/record-escalation-outcome
   - pt:permission/deadlock-escalation/read-escalation
   basis: owned_by
   roles:
+  - pt:role/consensus-facilitator
+- id: pt:access/deadlock-escalation-submission-and-return
+  label: Submitting an escalation and routing the outcome back
+  description: 'Carrying out what the team''s members decided: submitting the escalation to the Management Team, recording the outcome and routing it back to the team.'
+  described: true
+  permissions:
+  - pt:permission/deadlock-escalation/hand-over-escalation
+  - pt:permission/deadlock-escalation/record-escalation-outcome
+  - pt:permission/deadlock-escalation/read-escalation
+  basis: contributes
+  roles:
+  - pt:role/team-governance-liaison
   - pt:role/consensus-facilitator
 - id: pt:access/domain-model-drafting-and-agreement-recording
   label: Draft the domain model and record the team's agreement
@@ -480,6 +500,44 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/consensus-facilitator
+- id: pt:access/flag-expansion-opportunities
+  label: Flag expansion opportunities
+  description: Record an expansion opportunity that the team's usage or customer analysis shows, for the Customer success partner to decide on.
+  described: true
+  permissions:
+  - pt:permission/account-expansion/record-expansion-opportunity
+  basis: contributes
+  roles:
+  - pt:role/business-analyst
+- id: pt:access/follow-account-expansion
+  label: Follow account expansion
+  description: See expansion opportunities and accepted proposals, to agree the terms of an expanded contract.
+  described: true
+  permissions:
+  - pt:permission/account-expansion/read-expansion-opportunity
+  basis: contributes
+  roles:
+  - pt:role/account-executive
+- id: pt:access/follow-customer-renewals
+  label: Follow customer renewals
+  description: See upcoming renewals and where each stands, to agree renewal terms and keep the contract register.
+  described: true
+  permissions:
+  - pt:permission/renewal-management/list-upcoming-renewals
+  - pt:permission/renewal-management/read-renewal
+  basis: contributes
+  roles:
+  - pt:role/account-executive
+- id: pt:access/follow-off-boarding-steps
+  label: Follow an off-boarding's steps
+  description: See where a customer's off-boarding stands, to end the subscription or close the environment where that sits.
+  described: true
+  permissions:
+  - pt:permission/customer-off-boarding/read-off-boarding
+  basis: cross-team-caller
+  roles:
+  - pt:role/pricing-steward
+  - pt:role/delivery-engineer
 - id: pt:access/hire-budget-check
   label: Checking a planned hire against the team budget
   description: Asking whether the cost of a planned position fits the team's operating budget, before the vacancy is opened.
@@ -1105,6 +1163,18 @@ access_capabilities:
   - pt:role/education-content-author
   - pt:role/product-marketer
   - pt:role/support-specialist
+- id: pt:access/pursue-account-expansion
+  label: Pursue account expansion
+  description: Record expansion opportunities for existing customers, decide which to pursue, put proposals to customers and record the outcome.
+  described: true
+  permissions:
+  - pt:permission/account-expansion/record-expansion-opportunity
+  - pt:permission/account-expansion/record-pursuit-decision
+  - pt:permission/account-expansion/record-proposal-outcome
+  - pt:permission/account-expansion/read-expansion-opportunity
+  basis: owned_by
+  roles:
+  - pt:role/customer-success-partner
 - id: pt:access/read-the-team-vendors
   label: Read the team's vendors
   description: See the team's vendors and their signed contracts, for the budget effect of commitments and renewals.
@@ -1124,18 +1194,6 @@ access_capabilities:
   - pt:permission/customer-contract-register/read-promised-service-levels
   - pt:permission/customer-terms-negotiation/read-agreed-terms
   basis: contributes
-  roles:
-  - pt:role/customer-success-partner
-- id: pt:access/renewal-management
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - pt:permission/renewal-management/list-upcoming-renewals
-  - pt:permission/renewal-management/record-renewal-preparation
-  - pt:permission/renewal-management/record-renewal-outcome
-  - pt:permission/renewal-management/read-renewal
-  basis: owned_by
   roles:
   - pt:role/customer-success-partner
 - id: pt:access/reporting-the-products-financial-risks
@@ -1465,10 +1523,20 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/customer-success-partner
-- id: pt:access/succession-case-preparation
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/succession-case-contribution
+  label: Contributing results and roadmap outlook to the succession case
+  description: Helping draft the succession case from product results and the roadmap outlook, and reading the recorded case.
+  described: true
+  permissions:
+  - pt:permission/succession-case-preparation/propose-succession-case
+  - pt:permission/succession-case-preparation/read-succession-case
+  basis: contributes
+  roles:
+  - pt:role/roadmap-steward
+- id: pt:access/succession-case-stewardship
+  label: Preparing and recording the team's succession case
+  description: Drafting, recording and reading the team's succession case, and putting it to the Management Team.
+  described: true
   permissions:
   - pt:permission/succession-case-preparation/propose-succession-case
   - pt:permission/succession-case-preparation/record-succession-case
@@ -1477,6 +1545,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/continuity-steward
+- id: pt:access/succession-case-submission
+  label: Putting the succession case to the Management Team
+  description: Reading the recorded succession case and handing it to the Management Team on the team's behalf.
+  described: true
+  permissions:
+  - pt:permission/succession-case-preparation/hand-over-succession-case
+  - pt:permission/succession-case-preparation/read-succession-case
+  basis: contributes
+  roles:
+  - pt:role/team-governance-liaison
 - id: pt:access/successor-member-introduction
   label: Bring a successor member up to speed
   description: See a successor's onboarding progress and record their introduction to a responsibility held by one member only.
@@ -1487,6 +1565,16 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/continuity-steward
+- id: pt:access/take-in-reasons-for-leaving
+  label: Take in reasons for leaving
+  description: Record and read the reasons departing customers give, as customer signals.
+  described: true
+  permissions:
+  - pt:permission/customer-off-boarding/record-reasons-for-leaving
+  - pt:permission/customer-off-boarding/read-off-boarding
+  basis: contributes
+  roles:
+  - pt:role/customer-insight-steward
 - id: pt:access/team-budget-stewardship
   label: Keeping the team's budget record for a planned hire
   description: Checking a planned hire against the budget, preparing the record of the alternative the team takes and any change to the budget, and confirming that what is recorded is what the team agreed by consensus.
@@ -1572,18 +1660,6 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/tmlu-steward
-- id: pt:access/team-vendor-exit-planning
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - pt:permission/team-vendor-exit-planning/propose-vendor-exit-plan
-  - pt:permission/team-vendor-exit-planning/approve-vendor-exit-plan
-  - pt:permission/team-vendor-exit-planning/decline-vendor-exit-plan
-  - pt:permission/team-vendor-exit-planning/read-vendor-exit-plan
-  basis: owned_by
-  roles:
-  - pt:role/team-purchasing-coordinator
 - id: pt:access/technical-team-member-selection
   label: Carrying a selection from the Technical Team through
   description: See who the Technical Team has made available, record the team's consensus selection (or that nobody was selected) and tell the Technical Team of it.
@@ -1714,6 +1790,28 @@ access_capabilities:
   - pt:role/pricing-steward
   - pt:role/site-reliability-engineer
   - pt:role/customer-success-partner
+- id: pt:access/vendor-exit-plan-costing
+  label: Cost a second source or replacement vendor
+  description: Supplies the cost of a second source or a replacement to a drafted exit plan and reads the approved plan; approves nothing.
+  described: true
+  permissions:
+  - pt:permission/team-vendor-exit-planning/propose-vendor-exit-plan
+  - pt:permission/team-vendor-exit-planning/read-vendor-exit-plan
+  basis: contributes
+  roles:
+  - pt:role/team-finance-steward
+- id: pt:access/vendor-exit-plan-stewardship
+  label: Prepare and decide the team's vendor exit plans
+  description: Has dependency assessments and exit plans drafted for the team's own vendors, approves or declines them, and reads them.
+  described: true
+  permissions:
+  - pt:permission/team-vendor-exit-planning/propose-vendor-exit-plan
+  - pt:permission/team-vendor-exit-planning/approve-vendor-exit-plan
+  - pt:permission/team-vendor-exit-planning/decline-vendor-exit-plan
+  - pt:permission/team-vendor-exit-planning/read-vendor-exit-plan
+  basis: owned_by
+  roles:
+  - pt:role/team-purchasing-coordinator
 - id: pt:access/venture-handover
   label: Handing over an authorized venture
   description: Gather what passes with an authorized venture, hand it to those who take the venture up and see where the hand-over stands.

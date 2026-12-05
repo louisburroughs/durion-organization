@@ -49,10 +49,40 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/capability-assessor
+- id: tech:access/billing-integration-design-input
+  label: Contribute the integration design for the selected billing service
+  description: Draft a change to the integration from the design for the selected billing service, and read the current release.
+  described: true
+  permissions:
+  - tech:permission/standard-billing-integration/propose-integration-change
+  - tech:permission/standard-billing-integration/read-integration-release
+  basis: contributes
+  roles:
+  - tech:role/sourcing-analyst
+- id: tech:access/billing-integration-release-reading-for-product-teams
+  label: Read the current release of the standard billing integration
+  description: See which release of the integration is current and what it contains, to embed and run it in the team's own product.
+  described: true
+  permissions:
+  - tech:permission/standard-billing-integration/read-integration-release
+  basis: cross-team-caller
+  roles:
+  - pt:role/product-engineer
+  - pt:role/delivery-engineer
+- id: tech:access/billing-service-integration-feasibility
+  label: Give integration feasibility for candidate billing services
+  description: Take part in comparing candidate billing services by saying whether an integration every product can embed is feasible, and read the result.
+  described: true
+  permissions:
+  - tech:permission/billing-service-sourcing/check-billing-service-candidates
+  - tech:permission/billing-service-sourcing/read-billing-sourcing-result
+  basis: contributes
+  roles:
+  - tech:role/component-maintainer
 - id: tech:access/billing-service-sourcing
-  label: TODO
-  description: TODO
-  described: false
+  label: Source the standard billing service
+  description: Compare candidate billing services against the Management Team's billing requirements, record the sourcing result and make the sourced service known to Revenue collection & billing operations.
+  described: true
   permissions:
   - tech:permission/billing-service-sourcing/check-billing-service-candidates
   - tech:permission/billing-service-sourcing/record-billing-sourcing-result
@@ -62,9 +92,9 @@ access_capabilities:
   roles:
   - tech:role/sourcing-analyst
 - id: tech:access/build-or-buy-evaluation
-  label: TODO
-  description: TODO
-  described: false
+  label: Decide whether a component is sourced or built
+  description: Compare the options to source and to build a technical component, record the outcome, read it and withdraw it when it no longer stands.
+  described: true
   permissions:
   - tech:permission/build-or-buy-evaluation/check-build-or-buy-options
   - tech:permission/build-or-buy-evaluation/record-build-or-buy-outcome
@@ -73,6 +103,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/sourcing-analyst
+- id: tech:access/build-or-buy-option-input
+  label: Contribute to a build-or-buy comparison
+  description: Give the estimate of build and upkeep effort or the view of fit with the reference architectures, take part in the comparison and read the outcome.
+  described: true
+  permissions:
+  - tech:permission/build-or-buy-evaluation/check-build-or-buy-options
+  - tech:permission/build-or-buy-evaluation/read-build-or-buy-outcome
+  basis: contributes
+  roles:
+  - tech:role/component-maintainer
+  - tech:role/reference-architect
 - id: tech:access/checking-a-members-tmlu-status
   label: Checking a member's TMLU status
   description: Learning that a member has a current TMLU, or no longer has one, for planning work, preparing the team's agreement or adjusting membership; never the content.
@@ -513,9 +554,9 @@ access_capabilities:
   roles:
   - mgmt:role/corporate-buyer
 - id: tech:access/standard-billing-integration
-  label: TODO
-  description: TODO
-  described: false
+  label: Maintain and release the standard billing integration
+  description: Draft changes to the integration, approve or decline them, publish a release for Product Teams to embed and read the current release.
+  described: true
   permissions:
   - tech:permission/standard-billing-integration/propose-integration-change
   - tech:permission/standard-billing-integration/approve-integration-change
@@ -525,6 +566,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/component-maintainer
+- id: tech:access/standard-billing-service-reading-for-billing-operations
+  label: Read which service is the standard billing service
+  description: See which service the Technical Team has sourced as the one standard billing service, to configure it and collect revenue through it.
+  described: true
+  permissions:
+  - tech:permission/billing-service-sourcing/read-billing-sourcing-result
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/billing-operations-specialist
 - id: tech:access/steward-tmlu-negotiations
   label: Steward TMLU negotiations
   description: Record that a member's TMLU negotiation with the team has been opened or has concluded, and see its status. Never the content of a TMLU outside the team's own records; no AI agent.
@@ -536,10 +586,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/tmlu-steward
-- id: tech:access/team-risk-reporting
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/team-risk-report-reading
+  label: Reading the Technical Team's reported risks
+  description: Read an approved team risk report to take it into the enterprise risk register.
+  described: true
+  permissions:
+  - tech:permission/team-risk-reporting/read-team-risk-report
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/enterprise-risk-officer
+- id: tech:access/team-risk-reporting-approval
+  label: Reporting the Technical Team's own risks
+  description: Find the risks to the team's work, commitments and budget, draft the team risk report, approve it for the Management Team and read what was reported.
+  described: true
   permissions:
   - tech:permission/team-risk-reporting/list-team-risks
   - tech:permission/team-risk-reporting/propose-team-risk-report
@@ -548,6 +607,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/work-coordinator
+- id: tech:access/team-risk-reporting-budget-contribution
+  label: Contributing budget risk to the team risk report
+  description: See the team's unreported risks, add budget and financial risk to a drafted report and read what was reported; cannot approve.
+  described: true
+  permissions:
+  - tech:permission/team-risk-reporting/list-team-risks
+  - tech:permission/team-risk-reporting/propose-team-risk-report
+  - tech:permission/team-risk-reporting/read-team-risk-report
+  basis: contributes
+  roles:
+  - tech:role/team-budget-steward
 - id: tech:access/team-work-plan-reading
   label: See what the Technical Team has planned
   description: Read the team's work plan and the workload view from it, for staffing needs planning, TMLU work and the team's consensus decisions. It changes nothing.
@@ -698,9 +768,9 @@ access_capabilities:
   roles:
   - tech:role/capability-assessor
 - id: tech:access/vendor-and-licence-assessment
-  label: TODO
-  description: TODO
-  described: false
+  label: Assess vendors, open-source components and licences
+  description: Draft an assessment of technical fit, approve or decline it, and read the approved assessment.
+  described: true
   permissions:
   - tech:permission/vendor-and-licence-assessment/propose-vendor-assessment
   - tech:permission/vendor-and-licence-assessment/approve-vendor-assessment
@@ -709,3 +779,13 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/sourcing-analyst
+- id: tech:access/vendor-assessment-reading
+  label: Read approved vendor and licence assessments
+  description: 'See the approved assessment of technical fit when estimating a build option, judging architectural fit or preparing an integration. Proposed: neither role is a contributing role of the capability in the graph.'
+  described: true
+  permissions:
+  - tech:permission/vendor-and-licence-assessment/read-vendor-assessment
+  basis: contributes
+  roles:
+  - tech:role/component-maintainer
+  - tech:role/reference-architect

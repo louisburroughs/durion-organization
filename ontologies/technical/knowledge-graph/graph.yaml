@@ -6333,6 +6333,55 @@ nodes:
       kind: contract
       contract_kind: cross-domain
     sources: ["tech:catalog/contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration"]
+  - id: tech:term/billing-sourcing-result
+    type: Concept
+    label: "Billing sourcing result"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/build-or-buy-outcome
+    type: Concept
+    label: "Build-or-buy outcome"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/vendor-and-licence-assessment
+    type: Concept
+    label: "Vendor and licence assessment"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/standard-billing-integration
+    type: Concept
+    label: "Standard billing integration"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/release-of-the-standard-billing-integration
+    type: Concept
+    label: "Release (of the standard billing integration)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/team-risk
+    type: Concept
+    label: "Team risk"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/team-risk-report
+    type: Concept
+    label: "Team risk report"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -16730,3 +16779,93 @@ edges:
   - from: tech:subdomain/reusable-frameworks-components
     to: tech:contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration
     type: documented_by
+  - from: tech:capability/billing-service-sourcing
+    to: tech:capability/shared-vendor-selection
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/billing-service-sourcing.md precondition 4; tech:catalog/contract/shared-vendor-selection guarantee 2"
+      note: "The standard billing service is made known as sourced only because a provider was selected there (precondition 4). Rests on a proposed split between the two capabilities."
+  - from: tech:capability/billing-service-sourcing
+    to: tech:capability/vendor-and-licence-assessment
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md, Sourcing and integrating the standard billing service"
+      note: "Same stage here and in tech:journey/billing-service-sourcing-and-integration stage 2; no source makes one wait for the other."
+  - from: tech:capability/billing-service-sourcing
+    to: mgmt:capability/billing-service-configuration
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Contracting a vendor every product depends on"
+      note: "Order of the journey only (stage 1, then stage 6); the service handed back is what is configured."
+  - from: tech:capability/billing-service-sourcing
+    to: tech:capability/standard-billing-integration
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Contracting a vendor every product depends on"
+      note: "Order of the journey only (stage 1, then stage 6)."
+  - from: tech:capability/vendor-and-licence-assessment
+    to: tech:capability/build-or-buy-evaluation
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md, Deciding to build or buy a technical component"
+      note: "Order only: assessment (stage 2) before the build-or-buy recommendation (stage 3) in tech:journey/build-or-buy-decision; same stage in this journey."
+  - from: tech:capability/vendor-and-licence-assessment
+    to: tech:capability/shared-vendor-selection
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md, Sourcing and integrating the standard billing service"
+      note: "Order only: assessment of providers (stage 2) before selection (stage 3) in tech:journey/billing-service-sourcing-and-integration; same stage in this journey."
+  - from: tech:capability/standard-billing-integration
+    to: tech:capability/shared-vendor-selection
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/standard-billing-integration.md precondition 1; tech:catalog/contract/shared-vendor-selection guarantee 7"
+      note: "Precondition 1 (a billing provider is selected) holds only because of the selection contract's guarantee 7 (the selected vendor's service is made known for integration)."
+  - from: tech:capability/standard-billing-integration
+    to: mgmt:capability/billing-service-configuration
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Contracting a vendor every product depends on"
+      note: "Same stage; no source makes one wait for the other."
+  - from: tech:contract/component-sourcing-build-or-buy-to-revenue-collection-billing-operations-standard-billing-service
+    to: mgmt:term/standard-billing-service
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/component-sourcing-build-or-buy-to-revenue-collection-billing-operations-standard-billing-service
+    to: mgmt:term/billing-requirements
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/component-sourcing-build-or-buy-to-revenue-collection-billing-operations-standard-billing-service
+    to: tech:term/billing-sourcing-result
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration
+    to: tech:term/standard-billing-integration
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration
+    to: pt:term/standard-billing-service
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration
+    to: tech:term/release-of-the-standard-billing-integration
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:capability/escalation-to-management
+    to: mgmt:capability/escalated-deadlock-resolution
+    type: triggers
+    props:
+      basis: "Management context map, Technical Team to Governance; tech:catalog/contract/escalation-to-management guarantee 1"
+      note: "The Technical Team's escalation starts the resolution (contract precondition 1)."
+  - from: tech:capability/team-risk-reporting
+    to: mgmt:capability/enterprise-risk-register
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/team-risk-reporting.md (Related capabilities); mgmt:journey/enterprise-risk-reporting-cycle stages 1 and 2"
+      note: "Stage 1 (collection of risk reports) before stage 2 (translation into the taxonomy); the reported risk is what the register takes in. Not triggers or requires: no context-map row carries the report and the register draws from every domain and team."
