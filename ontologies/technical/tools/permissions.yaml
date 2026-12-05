@@ -46,6 +46,86 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read an approved report of advancement and transfer outcomes, which may concern named members.
   described: true
+- id: tech:permission/billing-service-sourcing/check-billing-service-candidates
+  capability: tech:capability/billing-service-sourcing
+  kind: query
+  operations:
+  - tech:operation/billing-service-sourcing/check-billing-service-candidates
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/billing-service-sourcing/record-billing-sourcing-result
+  capability: tech:capability/billing-service-sourcing
+  kind: command
+  operations:
+  - tech:operation/billing-service-sourcing/record-billing-sourcing-result
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/billing-service-sourcing/hand-over-standard-billing-service
+  capability: tech:capability/billing-service-sourcing
+  kind: command
+  operations:
+  - tech:operation/billing-service-sourcing/hand-over-standard-billing-service
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/billing-service-sourcing/read-billing-sourcing-result
+  capability: tech:capability/billing-service-sourcing
+  kind: query
+  operations:
+  - tech:operation/billing-service-sourcing/read-billing-sourcing-result
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/build-or-buy-evaluation/check-build-or-buy-options
+  capability: tech:capability/build-or-buy-evaluation
+  kind: query
+  operations:
+  - tech:operation/build-or-buy-evaluation/check-build-or-buy-options
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/build-or-buy-evaluation/record-build-or-buy-outcome
+  capability: tech:capability/build-or-buy-evaluation
+  kind: command
+  operations:
+  - tech:operation/build-or-buy-evaluation/record-build-or-buy-outcome
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/build-or-buy-evaluation/read-build-or-buy-outcome
+  capability: tech:capability/build-or-buy-evaluation
+  kind: query
+  operations:
+  - tech:operation/build-or-buy-evaluation/read-build-or-buy-outcome
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/build-or-buy-evaluation/withdraw-build-or-buy-outcome
+  capability: tech:capability/build-or-buy-evaluation
+  kind: command
+  operations:
+  - tech:operation/build-or-buy-evaluation/withdraw-build-or-buy-outcome
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: tech:permission/capability-assessment/check-assessment-readiness
   capability: tech:capability/capability-assessment
   kind: query
@@ -756,6 +836,56 @@ permissions:
   ai_agent: none
   description: Record that a selection no longer stands before a contract is signed. Ends no contract and decides no exit from a contracted vendor.
   described: true
+- id: tech:permission/standard-billing-integration/propose-integration-change
+  capability: tech:capability/standard-billing-integration
+  kind: command
+  operations:
+  - tech:operation/standard-billing-integration/propose-integration-change
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/standard-billing-integration/approve-integration-change
+  capability: tech:capability/standard-billing-integration
+  kind: command
+  operations:
+  - tech:operation/standard-billing-integration/approve-integration-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/standard-billing-integration/decline-integration-change
+  capability: tech:capability/standard-billing-integration
+  kind: command
+  operations:
+  - tech:operation/standard-billing-integration/decline-integration-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/standard-billing-integration/publish-integration-release
+  capability: tech:capability/standard-billing-integration
+  kind: command
+  operations:
+  - tech:operation/standard-billing-integration/publish-integration-release
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/standard-billing-integration/read-integration-release
+  capability: tech:capability/standard-billing-integration
+  kind: query
+  operations:
+  - tech:operation/standard-billing-integration/read-integration-release
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/team-risk-reporting/list-team-risks
   capability: tech:capability/team-risk-reporting
   kind: query
@@ -1066,3 +1196,43 @@ permissions:
   ai_agent: with_person
   description: End a member's listing so that the member is no longer shown as available for selection.
   described: true
+- id: tech:permission/vendor-and-licence-assessment/propose-vendor-assessment
+  capability: tech:capability/vendor-and-licence-assessment
+  kind: command
+  operations:
+  - tech:operation/vendor-and-licence-assessment/propose-vendor-assessment
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/vendor-and-licence-assessment/approve-vendor-assessment
+  capability: tech:capability/vendor-and-licence-assessment
+  kind: command
+  operations:
+  - tech:operation/vendor-and-licence-assessment/approve-vendor-assessment
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/vendor-and-licence-assessment/decline-vendor-assessment
+  capability: tech:capability/vendor-and-licence-assessment
+  kind: command
+  operations:
+  - tech:operation/vendor-and-licence-assessment/decline-vendor-assessment
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/vendor-and-licence-assessment/read-vendor-assessment
+  capability: tech:capability/vendor-and-licence-assessment
+  kind: query
+  operations:
+  - tech:operation/vendor-and-licence-assessment/read-vendor-assessment
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false

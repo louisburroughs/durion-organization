@@ -1,0 +1,138 @@
+# Tool design for the capability "Refund and credit issuance" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/refund-and-credit-issuance, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: nothing is issued that no Product Team decided, and the team's decision
+# is never approved, changed or refused here.
+
+id: "mgmt:tools/operations/refund-and-credit-issuance"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/refund-and-credit-issuance"
+contract: "mgmt:catalog/contract/refund-and-credit-issuance"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/refund-and-credit-issuance/issue-credit-or-refund"
+    purpose: "Issue to the customer, through central billing, a service credit or refund a Product Team has decided and passed on."
+    kind: command
+    when_to_use: >-
+      Use it when a Product Team's Customer success & accounts has decided a service credit
+      or refund within the team pricing limit and passed the decision on. The decision
+      arrives as a fact.
+    when_not_to_use: >-
+      It never decides, changes or refuses a credit or refund, and applies no limit of its
+      own. Do not use it for a chargeback (payment dispute handling). Where no team's
+      decision stands behind a final credit or refund at a product's wind-down, it stops.
+    inputs:
+      - fact: "The decided credit or refund"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: always
+        note: "An input fact, not a request that is approved. Flagged because a customer may be an individual."
+      - fact: "The team pricing limit"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: open
+        note: "Open: its value, and whether issuance checks it."
+    outputs:
+      - fact: "The credit or refund"
+        to: "external party: customers"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 3, 4, 5, 6]
+    errors:
+      - "mgmt.not-ready.credit-or-refund-not-decided"
+      - "mgmt.not-permitted.credit-or-refund-decision-sits-in-product-team"
+      - "mgmt.declined.no-separate-limit-for-credits-and-refunds"
+      - "mgmt.undecided.credit-or-refund-above-pricing-limit"
+      - "mgmt.undecided.final-credits-and-refunds-at-wind-down"
+    permission: "mgmt:permission/refund-and-credit-issuance/issue-credit-or-refund"
+    callers:
+      roles:
+        - "mgmt:role/billing-operations-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "What the decided credit or refund carries, the limit check and the wind-down case are open (contract open questions 1 to 3). No Product Team role is a caller: the decision is an input fact."
+
+  - id: "mgmt:operation/refund-and-credit-issuance/record-credit-or-refund-issued"
+    purpose: "Record that the billing provider has carried out a credit or refund, and pass it on to be recorded against the team's revenue."
+    kind: command
+    when_to_use: >-
+      Use it when the billing provider confirms a credit or refund that was issued.
+    when_not_to_use: >-
+      It posts nothing to the books itself: recording is bookkeeping's. Do not use it for a
+      credit or refund the provider has not confirmed, or to correct a refund that failed or
+      was returned.
+    inputs:
+      - fact: "The billing provider's confirmation"
+        from: "external party: billing service provider"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The credit or refund, for recording"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+      - fact: "That the credit or refund was issued"
+        to: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+    preconditions: [3]
+    guarantees: [2]
+    errors:
+      - "mgmt.provider-unavailable.credit-or-refund-not-confirmed"
+      - "mgmt.undecided.refund-failed-or-returned"
+      - "mgmt.undecided.billing-to-finance-system-interface-not-defined"
+    permission: "mgmt:permission/refund-and-credit-issuance/record-credit-or-refund-issued"
+    callers:
+      roles:
+        - "mgmt:role/billing-operations-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "How the credit or refund reaches the finance system, and what carries the outcome back to the team, are open (contract open questions 5 and 6)."
+
+  - id: "mgmt:operation/refund-and-credit-issuance/check-credit-or-refund"
+    purpose: "Check what has become of a decided credit or refund: passed on, issued, or stopped on an open question."
+    kind: query
+    when_to_use: >-
+      Use it when the Billing operations specialist, the Financial controller or the team
+      that decided it wants to know whether a credit or refund has been issued.
+    when_not_to_use: >-
+      It changes nothing and shows no other customer's payments.
+    inputs:
+      - fact: "The decided credit or refund"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "That the credit or refund was issued"
+        to: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+    preconditions: [2]
+    guarantees: [3]
+    errors:
+      - "mgmt.not-found.credit-or-refund-not-found"
+    permission: "mgmt:permission/refund-and-credit-issuance/check-credit-or-refund"
+    callers:
+      roles:
+        - "mgmt:role/billing-operations-specialist"
+        - "mgmt:role/financial-controller"
+        - "pt:role/customer-success-partner"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Nothing carries the outcome back to the team; the output is Proposed shape (contract open question 6)."
+
+open_questions:
+  - "No event is defined: the row 'Service credits and refunds the team has decided' has no cross-domain contract, and the Product Team is its emitting side."
+  - "No operation receives the team's decision as a command: it is an input fact. How it arrives is the Product Team's contract to state."
+  - "The personal-data flags are set where a customer may be an individual; Data Management & Security has not reviewed them."

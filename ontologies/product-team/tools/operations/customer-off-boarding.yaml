@@ -1,0 +1,301 @@
+# Tool design for the capability "Customer off-boarding". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/customer-off-boarding, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a prepared case changes nothing. Ending service and returning
+# or deleting customer data are irreversible, so the Customer success partner
+# approves each case first. Off-boarding calls for each step where it sits
+# and does none of them itself.
+
+id: "pt:tools/operations/customer-off-boarding"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/customer-off-boarding"
+contract: "pt:catalog/contract/customer-off-boarding"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/customer-off-boarding/propose-off-boarding-case"
+    purpose: "Prepare the off-boarding case for a departing customer: the ending, what the contract obliges at the end, the steps of the process and how the data rules apply."
+    kind: command
+    when_to_use: >-
+      Use it when a customer has cancelled or does not renew, or a retirement the Management Team has decided requires every customer of the product to be off-boarded.
+    when_not_to_use: >-
+      What it prepares is a proposal: it ends no subscription, closes no environment and returns or deletes no data.
+      Do not use it for service stopped for non-payment: central billing stops and resumes service, and when such a subscription passes to off-boarding is not decided.
+      Do not use it on an assumed process or assumed data rules.
+    inputs:
+      - fact: "The ending"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: always
+        note: "A decided retirement comes from Product succession & continuity; no context-map row carries it (contract open question 2)."
+      - fact: "What the contract obliges at the end"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: always
+      - fact: "The off-boarding process"
+        from: "bss:subdomain/contract-support"
+        personal_data: false
+        required: always
+      - fact: "The data rules"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: always
+      - fact: "What the customer agrees on data return"
+        from: "external party: customers"
+        personal_data: true
+        required: conditional
+        note: "Before data is returned; what is returned, in what form and by when is open (contract open question 4)."
+    outputs:
+      - fact: "The off-boarding case"
+        to: "pt:role/customer-success-partner"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 6]
+    errors:
+      - "pt.not-ready.no-subscription-ending"
+      - "pt.not-ready.product-retirement-not-decided"
+      - "pt.not-permitted.matter-reserved-outside-team"
+      - "pt.not-ready.off-boarding-process-not-published"
+      - "pt.not-found.customer-contract-not-in-register"
+      - "pt.not-ready.off-boarding-data-rules-not-available"
+      - "pt.undecided.off-boarding-after-non-payment"
+      - "pt.undecided.customer-data-return-terms"
+      - "pt.undecided.retirement-step-ownership"
+    permission: "pt:permission/customer-off-boarding/propose-off-boarding-case"
+    callers:
+      roles:
+        - "pt:role/customer-success-partner"
+        - "pt:role/retirement-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/customer-success-partner"
+      moment: before_effect
+      what_is_approved: "That the case states the ending, what the contract obliges and how the process and the data rules apply to this customer."
+    open: true
+    open_note: "The process and the data rules are not in the repository; non-payment, data-return terms and the split with Product retirement execution are open (contract open questions 1, 3, 4 and 5)."
+
+  - id: "pt:operation/customer-off-boarding/approve-off-boarding-case"
+    purpose: "Approve a prepared off-boarding case, so that the ending of the subscription, the closure of the environment and the return or deletion of data are called for where each sits."
+    kind: command
+    when_to_use: >-
+      Use it when the Customer success partner has checked the prepared case with the customer and it is right.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      It ends, closes and deletes nothing itself: each step is done in Pricing & subscriptions, DevOps and Revenue collection & billing operations.
+      Do not approve deletion of data a legal hold or the retention schedule keeps.
+    inputs:
+      - fact: "The off-boarding case"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: always
+      - fact: "The approval of the case"
+        from: "pt:role/customer-success-partner"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The call to end the subscription"
+        to: "pt:subdomain/pricing-subscriptions"
+        personal_data: true
+      - fact: "The call to close the environment"
+        to: "pt:subdomain/devops"
+        personal_data: true
+      - fact: "The call to stop billing"
+        to: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+    preconditions: [1, 2, 3, 4]
+    guarantees: [2, 3, 4]
+    errors:
+      - "pt.not-found.off-boarding-not-found"
+      - "pt.declined.customer-data-under-legal-hold"
+      - "pt.not-ready.off-boarding-data-rules-not-available"
+      - "pt.not-permitted.off-boarding-step-done-where-it-sits"
+      - "pt.undecided.off-boarding-handover-not-agreed"
+      - "pt.withdrawn.customer-withdrew-cancellation"
+    permission: "pt:permission/customer-off-boarding/approve-off-boarding-case"
+    callers:
+      roles:
+        - "pt:role/customer-success-partner"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/customer-success-partner"
+      moment: before_effect
+      what_is_approved: "That this customer's subscription is to be ended, its environment closed and its data returned, kept or deleted as the case says."
+    open: true
+    open_note: "No context-map row carries the calls to DevOps, Pricing & subscriptions or billing; whether one approval covers every irreversible step, and who approves a retirement's cases, are open (contract open questions 2 and 8)."
+
+  - id: "pt:operation/customer-off-boarding/decline-off-boarding-case"
+    purpose: "Decline a prepared off-boarding case that is wrong or that the customer has withdrawn from."
+    kind: command
+    when_to_use: >-
+      Use it when the Customer success partner finds the prepared case wrong, or the customer withdraws its cancellation before the case is approved.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      It does not undo a step already done after an approval.
+    inputs:
+      - fact: "The off-boarding case"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: always
+      - fact: "The approval of the case"
+        from: "pt:role/customer-success-partner"
+        personal_data: false
+        required: always
+        note: "Here: declined."
+    outputs:
+      - fact: "The off-boarding case"
+        to: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "pt.not-found.off-boarding-not-found"
+      - "pt.declined.off-boarding-case-not-accepted"
+      - "pt.withdrawn.customer-withdrew-cancellation"
+    permission: "pt:permission/customer-off-boarding/decline-off-boarding-case"
+    callers:
+      roles:
+        - "pt:role/customer-success-partner"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/customer-success-partner"
+      moment: before_effect
+      what_is_approved: "That the prepared case does not stand and nothing changes for the customer."
+    open: true
+    open_note: "What follows a withdrawn cancellation is not recorded (contract open question 7)."
+
+  - id: "pt:operation/customer-off-boarding/record-reasons-for-leaving"
+    purpose: "Record the reasons a customer gives for leaving and pass them to Customer feedback & discovery."
+    kind: command
+    when_to_use: >-
+      Use it after the exit conversation, when the customer has given its reasons for leaving.
+    when_not_to_use: >-
+      Do not record reasons the customer did not give.
+      It changes nothing in the off-boarding itself.
+    inputs:
+      - fact: "The reasons for leaving"
+        from: "external party: customers"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The reasons for leaving"
+        to: "pt:subdomain/customer-feedback-discovery"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [7]
+    errors:
+      - "pt.not-found.off-boarding-not-found"
+    permission: "pt:permission/customer-off-boarding/record-reasons-for-leaving"
+    callers:
+      roles:
+        - "pt:role/customer-success-partner"
+        - "pt:role/customer-insight-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/customer-success-partner"
+      moment: before_effect
+      what_is_approved: "That the reasons recorded are what the customer said."
+    open: true
+    open_note: "Whether recorded reasons are a condition of completion is open (contract open question 6)."
+
+  - id: "pt:operation/customer-off-boarding/record-off-boarding-complete"
+    purpose: "Record that each step has been done where it sits and that the off-boarding is complete, and confirm completion to the customer."
+    kind: command
+    when_to_use: >-
+      Use it when the subscription is ended, the environment is closed and the data is returned, kept or deleted as the data rules say.
+    when_not_to_use: >-
+      Never use it while a step is not done, or on the ground that data under a legal hold was deleted.
+      It does none of the steps itself.
+    inputs:
+      - fact: "That a step has been done where it sits"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "From Pricing & subscriptions, DevOps and Revenue collection & billing operations; no context-map row carries any of them back (contract open question 2)."
+    outputs:
+      - fact: "Confirmation of completion"
+        to: "external party: customers"
+        personal_data: true
+      - fact: "Confirmation of completion"
+        to: "pt:role/retirement-coordinator"
+        personal_data: false
+    preconditions: [4, 5]
+    guarantees: [3, 4, 5]
+    errors:
+      - "pt.not-found.off-boarding-not-found"
+      - "pt.not-ready.off-boarding-case-not-approved"
+      - "pt.not-ready.off-boarding-steps-not-complete"
+      - "pt.declined.customer-data-under-legal-hold"
+      - "pt.undecided.off-boarding-handover-not-agreed"
+    permission: "pt:permission/customer-off-boarding/record-off-boarding-complete"
+    callers:
+      roles:
+        - "pt:role/customer-success-partner"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/customer-success-partner"
+      moment: before_effect
+      what_is_approved: "That every step is done and completion may be confirmed to the customer."
+    open: true
+    open_note: "Whether the stopping of billing and the recording of reasons are conditions of completion is open (contract open question 6)."
+
+  - id: "pt:operation/customer-off-boarding/read-off-boarding"
+    purpose: "Read a customer's off-boarding: the case, whether it is approved, which steps are done and whether it is complete."
+    kind: query
+    when_to_use: >-
+      Use it to see where an off-boarding stands, for the customer, for the steps done elsewhere or for a retirement's coordination.
+    when_not_to_use: >-
+      It changes nothing. A prepared case it returns is not an approval.
+    inputs:
+      - fact: "The ending"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: always
+        note: "Which customer's off-boarding is asked about."
+    outputs:
+      - fact: "The off-boarding case"
+        to: "pt:role/customer-success-partner"
+        personal_data: true
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "pt.not-found.off-boarding-not-found"
+    permission: "pt:permission/customer-off-boarding/read-off-boarding"
+    callers:
+      roles:
+        - "pt:role/customer-success-partner"
+        - "pt:role/retirement-coordinator"
+        - "pt:role/customer-insight-steward"
+        - "pt:role/pricing-steward"
+        - "pt:role/delivery-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: the three context-map rows that end in Customer success & accounts (process, data rules, tools) are owned on the other side and have no cross-domain contract; no row carries the calls to DevOps, Pricing & subscriptions or billing."
+  - "The off-boarding process and the data rules are not in the repository, so the steps of a case cannot be designed further (contract open question 1)."
+  - "The Pricing steward and the Delivery engineer read an off-boarding on the journeys' evidence; the graph gives those roles no edge to this capability."
+  - "The personal-data flags have not been reviewed by Data Management & Security."

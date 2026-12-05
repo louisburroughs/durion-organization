@@ -49,6 +49,30 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/capability-assessor
+- id: tech:access/billing-service-sourcing
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/billing-service-sourcing/check-billing-service-candidates
+  - tech:permission/billing-service-sourcing/record-billing-sourcing-result
+  - tech:permission/billing-service-sourcing/hand-over-standard-billing-service
+  - tech:permission/billing-service-sourcing/read-billing-sourcing-result
+  basis: owned_by
+  roles:
+  - tech:role/sourcing-analyst
+- id: tech:access/build-or-buy-evaluation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/build-or-buy-evaluation/check-build-or-buy-options
+  - tech:permission/build-or-buy-evaluation/record-build-or-buy-outcome
+  - tech:permission/build-or-buy-evaluation/read-build-or-buy-outcome
+  - tech:permission/build-or-buy-evaluation/withdraw-build-or-buy-outcome
+  basis: owned_by
+  roles:
+  - tech:role/sourcing-analyst
 - id: tech:access/checking-a-members-tmlu-status
   label: Checking a member's TMLU status
   description: Learning that a member has a current TMLU, or no longer has one, for planning work, preparing the team's agreement or adjusting membership; never the content.
@@ -488,6 +512,19 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - mgmt:role/corporate-buyer
+- id: tech:access/standard-billing-integration
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/standard-billing-integration/propose-integration-change
+  - tech:permission/standard-billing-integration/approve-integration-change
+  - tech:permission/standard-billing-integration/decline-integration-change
+  - tech:permission/standard-billing-integration/publish-integration-release
+  - tech:permission/standard-billing-integration/read-integration-release
+  basis: owned_by
+  roles:
+  - tech:role/component-maintainer
 - id: tech:access/steward-tmlu-negotiations
   label: Steward TMLU negotiations
   description: Record that a member's TMLU negotiation with the team has been opened or has concluded, and see its status. Never the content of a TMLU outside the team's own records; no AI agent.
@@ -660,3 +697,15 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/capability-assessor
+- id: tech:access/vendor-and-licence-assessment
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/vendor-and-licence-assessment/propose-vendor-assessment
+  - tech:permission/vendor-and-licence-assessment/approve-vendor-assessment
+  - tech:permission/vendor-and-licence-assessment/decline-vendor-assessment
+  - tech:permission/vendor-and-licence-assessment/read-vendor-assessment
+  basis: owned_by
+  roles:
+  - tech:role/sourcing-analyst

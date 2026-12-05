@@ -126,6 +126,36 @@ permissions:
   ai_agent: with_person
   description: See what access was removed for an employee's move between teams and what was left in place.
   described: true
+- id: bss:permission/analytics-method-library/propose-method-release
+  capability: bss:capability/analytics-method-library
+  kind: command
+  operations:
+  - bss:operation/analytics-method-library/propose-method-release
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/analytics-method-library/approve-method-release
+  capability: bss:capability/analytics-method-library
+  kind: command
+  operations:
+  - bss:operation/analytics-method-library/approve-method-release
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/analytics-method-library/read-published-method
+  capability: bss:capability/analytics-method-library
+  kind: query
+  operations:
+  - bss:operation/analytics-method-library/read-published-method
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: bss:permission/applicant-record-keeping/record-screening-step
   capability: bss:capability/applicant-record-keeping
   kind: command
@@ -736,6 +766,36 @@ permissions:
   ai_agent: none
   description: Lets the Conflict coach see whether conflict coaching that was asked for has been received or has taken place, never what was said. No AI agent may use it.
   described: true
+- id: bss:permission/escalation-process-history/check-conflict-coaching-took-place
+  capability: bss:capability/escalation-process-history
+  kind: query
+  operations:
+  - bss:operation/escalation-process-history/check-conflict-coaching-took-place
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/escalation-process-history/issue-steps-already-taken
+  capability: bss:capability/escalation-process-history
+  kind: command
+  operations:
+  - bss:operation/escalation-process-history/issue-steps-already-taken
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/escalation-process-history/read-steps-already-taken
+  capability: bss:capability/escalation-process-history
+  kind: query
+  operations:
+  - bss:operation/escalation-process-history/read-steps-already-taken
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/escalation-readiness-guidance/issue-remaining-steps
   capability: bss:capability/escalation-readiness-guidance
   kind: command
@@ -766,6 +826,56 @@ permissions:
   ai_agent: with_person
   description: Lets the team that asked, or the Consensus facilitator, read the guidance on remaining steps given to that team; it shows nothing that was said in coaching or facilitation.
   described: true
+- id: bss:permission/escalation-to-management-team/propose-escalation-record
+  capability: bss:capability/escalation-to-management-team
+  kind: command
+  operations:
+  - bss:operation/escalation-to-management-team/propose-escalation-record
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/escalation-to-management-team/hand-over-escalation
+  capability: bss:capability/escalation-to-management-team
+  kind: command
+  operations:
+  - bss:operation/escalation-to-management-team/hand-over-escalation
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/escalation-to-management-team/hand-over-emergency-referral
+  capability: bss:capability/escalation-to-management-team
+  kind: command
+  operations:
+  - bss:operation/escalation-to-management-team/hand-over-emergency-referral
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/escalation-to-management-team/record-escalation-outcome
+  capability: bss:capability/escalation-to-management-team
+  kind: command
+  operations:
+  - bss:operation/escalation-to-management-team/record-escalation-outcome
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/escalation-to-management-team/read-escalation
+  capability: bss:capability/escalation-to-management-team
+  kind: query
+  operations:
+  - bss:operation/escalation-to-management-team/read-escalation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/expense-advice/issue-expense-advice
   capability: bss:capability/expense-advice
   kind: command
@@ -866,6 +976,36 @@ permissions:
   ai_agent: with_person
   description: Lets the holder give a team the alternatives that were worked out, as advice; it approves nothing and decides nothing for the team.
   described: true
+- id: bss:permission/goal-and-measure-setting-methods/propose-method
+  capability: bss:capability/goal-and-measure-setting-methods
+  kind: command
+  operations:
+  - bss:operation/goal-and-measure-setting-methods/propose-method
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/goal-and-measure-setting-methods/approve-method
+  capability: bss:capability/goal-and-measure-setting-methods
+  kind: command
+  operations:
+  - bss:operation/goal-and-measure-setting-methods/approve-method
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/goal-and-measure-setting-methods/read-method
+  capability: bss:capability/goal-and-measure-setting-methods
+  kind: query
+  operations:
+  - bss:operation/goal-and-measure-setting-methods/read-method
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: bss:permission/hiring-and-interviewing-training/propose-materials-release
   capability: bss:capability/hiring-and-interviewing-training
   kind: command
@@ -1166,6 +1306,66 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read the approved view of the legal obligations that bind Durion; it holds no personal data.
   described: true
+- id: bss:permission/market-and-competitor-research-methods/propose-method
+  capability: bss:capability/market-and-competitor-research-methods
+  kind: command
+  operations:
+  - bss:operation/market-and-competitor-research-methods/propose-method
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/market-and-competitor-research-methods/approve-method
+  capability: bss:capability/market-and-competitor-research-methods
+  kind: command
+  operations:
+  - bss:operation/market-and-competitor-research-methods/approve-method
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/market-and-competitor-research-methods/read-methods
+  capability: bss:capability/market-and-competitor-research-methods
+  kind: query
+  operations:
+  - bss:operation/market-and-competitor-research-methods/read-methods
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/mediation-suitability-screening/record-kind-of-matter
+  capability: bss:capability/mediation-suitability-screening
+  kind: command
+  operations:
+  - bss:operation/mediation-suitability-screening/record-kind-of-matter
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/mediation-suitability-screening/record-coaching-not-applicable
+  capability: bss:capability/mediation-suitability-screening
+  kind: command
+  operations:
+  - bss:operation/mediation-suitability-screening/record-coaching-not-applicable
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/mediation-suitability-screening/read-kind-of-matter
+  capability: bss:capability/mediation-suitability-screening
+  kind: query
+  operations:
+  - bss:operation/mediation-suitability-screening/read-kind-of-matter
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/member-departure-handover/list-open-responsibilities-and-work
   capability: bss:capability/member-departure-handover
   kind: query
@@ -1596,6 +1796,26 @@ permissions:
   ai_agent: unattended
   description: Lets the holder read a team's product-level P&L view as the product results that financial advice and profit participation work rest on.
   described: true
+- id: bss:permission/product-results-explanation/issue-product-results-explanation
+  capability: bss:capability/product-results-explanation
+  kind: command
+  operations:
+  - bss:operation/product-results-explanation/issue-product-results-explanation
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/product-results-explanation/list-product-results-explanations
+  capability: bss:capability/product-results-explanation
+  kind: query
+  operations:
+  - bss:operation/product-results-explanation/list-product-results-explanations
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/profit-participation-calculation/propose-profit-participation
   capability: bss:capability/profit-participation-calculation
   kind: command
@@ -1686,6 +1906,26 @@ permissions:
   ai_agent: with_person
   description: Lets the holder see the draft requirements and draft requests handed to teams, to review them afterwards or to improve the self-service templates; it changes nothing.
   described: true
+- id: bss:permission/quote-comparison/issue-quote-comparison
+  capability: bss:capability/quote-comparison
+  kind: command
+  operations:
+  - bss:operation/quote-comparison/issue-quote-comparison
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/quote-comparison/list-quote-comparisons
+  capability: bss:capability/quote-comparison
+  kind: query
+  operations:
+  - bss:operation/quote-comparison/list-quote-comparisons
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/records-disposal/check-disposal-allowed
   capability: bss:capability/records-disposal
   kind: query
@@ -2006,6 +2246,46 @@ permissions:
   ai_agent: with_person
   description: Record that a responsibility has no member able to cover it, so that it stays visible for the team's risk reporting.
   described: true
+- id: bss:permission/restricted-repository-management/check-repository-for-record-kind
+  capability: bss:capability/restricted-repository-management
+  kind: query
+  operations:
+  - bss:operation/restricted-repository-management/check-repository-for-record-kind
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/restricted-repository-management/record-repository-rules
+  capability: bss:capability/restricted-repository-management
+  kind: command
+  operations:
+  - bss:operation/restricted-repository-management/record-repository-rules
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/restricted-repository-management/record-deposit
+  capability: bss:capability/restricted-repository-management
+  kind: command
+  operations:
+  - bss:operation/restricted-repository-management/record-deposit
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/restricted-repository-management/read-deposit-record
+  capability: bss:capability/restricted-repository-management
+  kind: query
+  operations:
+  - bss:operation/restricted-repository-management/read-deposit-record
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/retention-schedule-management/propose-retention-period
   capability: bss:capability/retention-schedule-management
   kind: command
@@ -2436,6 +2716,36 @@ permissions:
   ai_agent: none
   description: Decline a drafted staffing need so that no need is stated from that draft.
   described: true
+- id: bss:permission/subscription-end-data-handling/read-data-rules
+  capability: bss:capability/subscription-end-data-handling
+  kind: query
+  operations:
+  - bss:operation/subscription-end-data-handling/read-data-rules
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/subscription-end-data-handling/propose-data-rules
+  capability: bss:capability/subscription-end-data-handling
+  kind: command
+  operations:
+  - bss:operation/subscription-end-data-handling/propose-data-rules
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/subscription-end-data-handling/approve-data-rules
+  capability: bss:capability/subscription-end-data-handling
+  kind: command
+  operations:
+  - bss:operation/subscription-end-data-handling/approve-data-rules
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/team-capacity-planning/propose-capacity-balance
   capability: bss:capability/team-capacity-planning
   kind: command
@@ -2546,6 +2856,46 @@ permissions:
   ai_agent: with_person
   description: Dispose of the part of the team's decision record that the retention schedule no longer requires to be kept, never while a legal hold applies.
   described: true
+- id: bss:permission/team-risk-reporting/list-team-risks
+  capability: bss:capability/team-risk-reporting
+  kind: query
+  operations:
+  - bss:operation/team-risk-reporting/list-team-risks
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/team-risk-reporting/propose-team-risk-report
+  capability: bss:capability/team-risk-reporting
+  kind: command
+  operations:
+  - bss:operation/team-risk-reporting/propose-team-risk-report
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/team-risk-reporting/approve-team-risk-report
+  capability: bss:capability/team-risk-reporting
+  kind: command
+  operations:
+  - bss:operation/team-risk-reporting/approve-team-risk-report
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/team-risk-reporting/read-team-risk-report
+  capability: bss:capability/team-risk-reporting
+  kind: query
+  operations:
+  - bss:operation/team-risk-reporting/read-team-risk-report
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/team-usage-reporting/issue-usage-report
   capability: bss:capability/team-usage-reporting
   kind: command
@@ -2856,6 +3206,26 @@ permissions:
   ai_agent: with_person
   description: Read approved trade-compliance advice for a question that was asked.
   described: true
+- id: bss:permission/unresolved-issue-handover/hand-over-unresolved-issue
+  capability: bss:capability/unresolved-issue-handover
+  kind: command
+  operations:
+  - bss:operation/unresolved-issue-handover/hand-over-unresolved-issue
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/unresolved-issue-handover/read-unresolved-issue
+  capability: bss:capability/unresolved-issue-handover
+  kind: query
+  operations:
+  - bss:operation/unresolved-issue-handover/read-unresolved-issue
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/vacancy-definition/propose-role-description
   capability: bss:capability/vacancy-definition
   kind: command

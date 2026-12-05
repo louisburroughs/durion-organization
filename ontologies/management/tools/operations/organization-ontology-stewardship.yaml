@@ -11,8 +11,8 @@ contract: "mgmt:catalog/contract/organization-ontology-stewardship"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an organization knowledge catalog Durion keeps."
 
 operations:
   - id: "mgmt:operation/organization-ontology-stewardship/check-ontology-consistency"

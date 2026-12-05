@@ -1,0 +1,152 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/mediation-suitability-screening (label: Conflict coaching
+# suitability check), for mgmt:journey/escalated-deadlock-resolution, stage 2. The capability
+# is a proposal in the graph.
+# Kept visible: the capability is human-only, so no AI agent may call any operation. The
+# check is the Conflict coach's judgement in a confidential conversation; no operation
+# stores anything that was said, and nothing is reported to Human Resources or Governance.
+# Whether anything about a check is kept at all is open, so every operation is marked open.
+
+id: "bss:tools/operations/mediation-suitability-screening"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/mediation-suitability-screening"
+contract: "bss:catalog/contract/mediation-suitability-screening"
+
+mode: "human-only"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/mediation-suitability-screening/record-kind-of-matter"
+    purpose: "Record the Conflict coach's judgement of whether a matter is a disagreement coaching can help with or a conduct or wage complaint."
+    kind: command
+    when_to_use: >-
+      Use it when the Conflict coach, before conflict coaching starts or when something
+      comes up during it, has judged the kind of matter. Where it is a complaint, the
+      person is then told where such complaints are received.
+    when_not_to_use: >-
+      Do not use it to record anything that was said, or to report a complaint to Human
+      Resources or to Governance: the person decides whether to report. Do not use it for
+      a concern raised in team or individual coaching, which is complaint route
+      signposting. It does not receive, investigate or decide a complaint.
+    inputs:
+      - fact: "Request for conflict coaching"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: "It shows that named people are in a disagreement."
+      - fact: "Where complaints are received"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+        note: "The routes decided in the Management domain map; no context-map row carries them (contract open question 4)."
+    outputs:
+      - fact: "The kind of matter"
+        to: "bss:role/mediator"
+        personal_data: true
+      - fact: "That the person is to be told the complaint route"
+        to: "bss:subdomain/team-individual-coaching"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 2, 3, 4, 5, 6, 7]
+    errors:
+      - "bss.not-ready.conflict-coaching-not-requested"
+      - "bss.declined.complaint-not-taken-in-conflict-coaching"
+      - "bss.undecided.complaint-heard-in-conflict-coaching"
+      - "bss.undecided.matter-both-disagreement-and-complaint"
+      - "bss.undecided.suitability-check-record"
+    permission: "bss:permission/mediation-suitability-screening/record-kind-of-matter"
+    callers:
+      roles:
+        - "bss:role/mediator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Whether anything about a check is kept is open (contract open question 7), and so is what follows when the person does not report (contract open question 2) or the matter is both (contract open question 3)."
+
+  - id: "bss:operation/mediation-suitability-screening/record-coaching-not-applicable"
+    purpose: "Record, for the escalation process history, that conflict coaching was not the applicable step."
+    kind: command
+    when_to_use: >-
+      Not to be used until it is decided whether this record may exist. The graph has the
+      Consensus facilitator making it when the Conflict coach has judged a matter to be a
+      complaint, so that a later escalation does not show conflict coaching as a step
+      left untaken.
+    when_not_to_use: >-
+      Do not use it to say that a complaint was raised, who raised it or about whom. Do
+      not use it when the person has not been told the route. Until the open question is
+      answered it records nothing.
+    inputs:
+      - fact: "The kind of matter"
+        from: "bss:role/mediator"
+        personal_data: true
+        required: always
+        note: "Only that conflict coaching does not apply; never why."
+    outputs:
+      - fact: "That conflict coaching was not the applicable step"
+        to: "bss:role/consensus-facilitator"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [5]
+    errors:
+      - "bss.undecided.coaching-not-applicable-record"
+      - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
+    permission: "bss:permission/mediation-suitability-screening/record-coaching-not-applicable"
+    callers:
+      roles:
+        - "bss:role/consensus-facilitator"
+        - "bss:role/mediator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Whether the record may be made at all is open: it would show that a complaint may exist (contract open question 1)."
+
+  - id: "bss:operation/mediation-suitability-screening/read-kind-of-matter"
+    purpose: "See the Conflict coach's own recorded judgement of the kind of matter."
+    kind: query
+    when_to_use: >-
+      Use it when the Conflict coach needs to see, for an engagement of their own, what
+      was judged before, for example when something new comes up during the coaching.
+    when_not_to_use: >-
+      Nobody outside the engagement uses it, including the rest of the team, Human
+      Resources, Governance and the Consensus facilitator. It returns nothing that was
+      said.
+    inputs:
+      - fact: "Request for conflict coaching"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "The kind of matter"
+        to: "bss:role/mediator"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [5]
+    errors:
+      - "bss.not-ready.conflict-coaching-not-requested"
+      - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
+      - "bss.undecided.suitability-check-record"
+    permission: "bss:permission/mediation-suitability-screening/read-kind-of-matter"
+    callers:
+      roles:
+        - "bss:role/mediator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Whether a result is kept at all is open (contract open question 7)."
+
+events: []
+
+open_questions:
+  - "Whether anything about a check is kept is not decided; if nothing is, this capability needs no tool and is manual (contract open question 7)."
+  - "Whether conflict coaching not being the applicable step may be recorded for the process history is not decided (contract open question 1)."
+  - "No law is stated: what must be done with a complaint heard in conflict coaching, in the US (federal and the states involved) and in Canada, has no source in the RAG (contract open question 2)."
+  - "Telling the person the route is complaint route signposting, a candidate capability in Team & individual coaching with no contract; no operation here does it."
+  - "No event is defined: no context-map row links Conflict coaching & advice with Human Resources or Governance, and nothing is announced (contract open question 4)."
+  - "Callers for the Technical, Management and Business Support Teams' own members are the same Conflict coach; the inputs name the Product Team's subdomain only because the conflict coaching contract does."

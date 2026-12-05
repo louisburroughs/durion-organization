@@ -1,0 +1,226 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/sourcing-strategy-and-spend-overview.
+# Scope: keeping a company-wide view of what is spent with which vendors and setting how the corporation
+# approaches its buying categories (journey mgmt:journey/corporate-vendor-lifecycle, stage 1).
+id: "mgmt:tools/operations/sourcing-strategy-and-spend-overview"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/sourcing-strategy-and-spend-overview"
+contract: "mgmt:catalog/contract/sourcing-strategy-and-spend-overview"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/sourcing-strategy-and-spend-overview/read-spend-overview"
+    purpose: "Give the company-wide view of what is spent with which vendors, compiled by rule from what was paid."
+    kind: query
+    when_to_use: >-
+      Use it when a corporate need calls for a vendor and the existing spend is to be seen, or at a
+      review point before a category approach is drafted.
+    when_not_to_use: >-
+      It changes nothing: it places no order, chooses no supplier and pays nothing. Do not use it as a
+      team's spend report against its budget; that is team spend reporting in Payables.
+    inputs:
+      - fact: "What was paid to each supplier"
+        from: "mgmt:subdomain/payables"
+        personal_data: true
+        required: always
+        note: "Open: no context-map row carries it. Personal data only where a payee is a person; open (entry open question 8)."
+      - fact: "The corporation's purchases and vendors"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: always
+      - fact: "The teams' own purchases and vendors"
+        from: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+        required: open
+        note: "Open: no context-map row carries it, and whether a team supplies it is not decided."
+    outputs:
+      - fact: "The spend overview"
+        to: "mgmt:role/corporate-buyer"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 4, 5]
+    errors:
+      - "mgmt.not-ready.supplier-payments-not-available-for-overview"
+      - "mgmt.not-permitted.spend-overview-places-no-order"
+      - "mgmt.undecided.spend-overview-sources-not-agreed"
+      - "mgmt.undecided.team-purchases-in-spend-overview"
+      - "mgmt.undecided.spend-overview-period-and-readers"
+      - "mgmt.undecided.person-as-payee-in-spend-overview"
+    permission: "mgmt:permission/sourcing-strategy-and-spend-overview/read-spend-overview"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+        - "mgmt:role/workplace-technology-planner"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Proposed shape: the overview is compiled by rule when read (the candidate secondary mode), so no command records it. Its sources, period and readers are open (contract open questions 1, 2 and 6); the personal-data flag is set until it is decided whether a payee can be a person."
+
+  - id: "mgmt:operation/sourcing-strategy-and-spend-overview/propose-category-approach"
+    purpose: "Draft how the corporation approaches a buying category, from the spend overview, for the Corporate buyer to approve."
+    kind: command
+    when_to_use: >-
+      Use it when a spend overview has been compiled and an approach to one of the corporation's own
+      buying categories is to be set or changed.
+    when_not_to_use: >-
+      Do not use it to set a rule for a Product Team's own buying: a category approach binds no Product
+      Team. A drafted approach is not an approved one.
+    inputs:
+      - fact: "The spend overview"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: always
+        note: "Used in aggregate by vendor and category."
+      - fact: "The workplace technology buying categories"
+        from: "mgmt:role/workplace-technology-planner"
+        personal_data: false
+        required: conditional
+        note: "When the approach covers workplace technology."
+    outputs:
+      - fact: "The approved category approach"
+        to: "mgmt:role/corporate-buyer"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [3, 4, 5]
+    errors:
+      - "mgmt.not-ready.spend-overview-not-compiled"
+      - "mgmt.not-permitted.category-approach-binds-no-product-team"
+      - "mgmt.undecided.buying-categories-not-defined"
+    permission: "mgmt:permission/sourcing-strategy-and-spend-overview/propose-category-approach"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/corporate-buyer"
+      moment: before_effect
+      what_is_approved: "The category approach as drafted."
+    open: true
+    open_note: "What the buying categories are is open (contract open question 6). The output named 'The approved category approach' is only drafted until approve-category-approach."
+
+  - id: "mgmt:operation/sourcing-strategy-and-spend-overview/approve-category-approach"
+    purpose: "Approve a drafted category approach, so that it stands for the corporation's own buying in the category."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role accepts the drafted approach.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves no purchase, no supplier and nothing a Product Team buys.
+    inputs:
+      - fact: "The approved category approach"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: always
+        note: "As drafted."
+    outputs:
+      - fact: "The approved category approach"
+        to: "mgmt:subdomain/procurement"
+        personal_data: false
+      - fact: "The overview and approach, for advice"
+        to: "open"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [2, 3, 4, 5]
+    errors:
+      - "mgmt.not-found.category-approach-not-found"
+      - "mgmt.not-permitted.category-approach-binds-no-product-team"
+      - "mgmt.undecided.spend-overview-sharing-not-agreed"
+    permission: "mgmt:permission/sourcing-strategy-and-spend-overview/approve-category-approach"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/corporate-buyer"
+      moment: before_effect
+      what_is_approved: "That this category approach stands for the corporation's own buying."
+    open: true
+    open_note: "Who approves is the capability's candidate owner (contract open question 3); how the approach reaches Business Support's procurement advice has no context-map row (contract open question 1)."
+
+  - id: "mgmt:operation/sourcing-strategy-and-spend-overview/decline-category-approach"
+    purpose: "Decline a drafted category approach, so that it does not stand."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role does not accept the drafted approach.
+    when_not_to_use: >-
+      Never called by an AI agent. Do not use it to decline a purchase or a supplier.
+    inputs:
+      - fact: "The approved category approach"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: always
+        note: "As drafted."
+    outputs:
+      - fact: "The declined category approach"
+        to: "mgmt:subdomain/procurement"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [3]
+    errors:
+      - "mgmt.declined.category-approach-declined"
+      - "mgmt.not-found.category-approach-not-found"
+    permission: "mgmt:permission/sourcing-strategy-and-spend-overview/decline-category-approach"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/corporate-buyer"
+      moment: before_effect
+      what_is_approved: "That the drafted approach is declined and does not stand."
+    open: true
+    open_note: "Whether an earlier approved approach still stands after a later draft is declined is open (contract open question 4)."
+
+  - id: "mgmt:operation/sourcing-strategy-and-spend-overview/read-category-approach"
+    purpose: "Tell what category approach stands for a buying category of the corporation, or what it is waiting for."
+    kind: query
+    when_to_use: >-
+      Use it when a supplier is to be sourced for a need of the corporation, or when workplace
+      technology is being planned.
+    when_not_to_use: >-
+      It changes nothing. Do not read it as a condition of a Product Team's own purchase.
+    inputs:
+      - fact: "The workplace technology buying categories"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: what identifies a buying category is not defined."
+    outputs:
+      - fact: "The approved category approach"
+        to: "open"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [2, 3, 4]
+    errors:
+      - "mgmt.not-found.category-approach-not-found"
+      - "mgmt.not-ready.category-approach-not-approved"
+      - "mgmt.undecided.category-approach-in-sourcing"
+      - "mgmt.undecided.buying-categories-not-defined"
+    permission: "mgmt:permission/sourcing-strategy-and-spend-overview/read-category-approach"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+        - "mgmt:role/workplace-technology-planner"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Whether sourcing must follow the approach, and who outside Procurement may read it (Business Support's advisers), are open (entry open questions 3, 5 and 6)."
+
+open_questions:
+  - "No event is defined: no context-map row or cross-domain contract carries payments from Payables, a team's own purchases from a Product Team, or the overview to Business Support's Sourcing & purchasing."
+  - "Payments and team purchases are input facts, not commands: no team is approved or declined as a supplier of facts, and whether a Product Team supplies its purchases at all is not decided."
+  - "Proposed shape: the spend overview is a query compiled by rule, so only the category approach carries commands and approvals."
+  - "Business Support's advisers are not listed as callers: no context-map row gives them the overview."

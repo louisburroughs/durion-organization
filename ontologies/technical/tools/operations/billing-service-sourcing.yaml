@@ -1,0 +1,199 @@
+# Tool design for the capability "Billing service sourcing". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/billing-service-sourcing, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here drafts, signs or holds a contract, configures the billing
+# service, runs billing or collects revenue. No provider is named anywhere in this file.
+
+id: "tech:tools/operations/billing-service-sourcing"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/billing-service-sourcing"
+contract: "tech:catalog/contract/billing-service-sourcing"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/billing-service-sourcing/check-billing-service-candidates"
+    purpose: "Set candidate billing services against the Management Team's billing requirements, for the Sourcing analyst to decide."
+    kind: query
+    when_to_use: >-
+      Use it to prepare the comparison a billing sourcing result rests on. An AI agent may prepare it
+      in a session a person is driving.
+    when_not_to_use: >-
+      It changes nothing and decides nothing: what it returns is not a result. Do not use it to
+      compare a billing service of its own for one product.
+    inputs:
+      - fact: "The billing requirements"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: false
+        required: always
+        note: "An input fact, not a request to approve. Open: what they hold (contract open question 3)."
+      - fact: "Material on candidate billing services"
+        from: "external party: billing service provider"
+        personal_data: false
+        required: always
+        note: "Through an anti-corruption layer. A named contact person at a provider would be personal data, held in Component sourcing."
+      - fact: "Integration feasibility of candidate billing services"
+        from: "tech:role/component-maintainer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A comparison of candidate billing services"
+        to: "tech:role/sourcing-analyst"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 3]
+    errors:
+      - "tech.not-ready.billing-requirements-not-stated"
+      - "tech.declined.one-standard-billing-service-only"
+      - "tech.provider-unavailable.billing-provider-material-not-obtained"
+      - "tech.undecided.billing-third-party-not-decided"
+      - "tech.undecided.billing-sales-tax-coverage-not-defined"
+    permission: "tech:permission/billing-service-sourcing/check-billing-service-candidates"
+    callers:
+      roles:
+        - "tech:role/sourcing-analyst"
+        - "tech:role/component-maintainer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What the billing requirements hold, whether a third party is decided, and which states' and provinces' sales-tax handling must be covered are open (contract open questions 2, 3 and 5)."
+
+  - id: "tech:operation/billing-service-sourcing/record-billing-sourcing-result"
+    purpose: "Record the Sourcing analyst's decision on which candidate billing services meet the billing requirements and how they compare."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Sourcing analyst role has decided the billing sourcing result
+      on a comparison made against stated billing requirements.
+    when_not_to_use: >-
+      Never called by an AI agent: the decision is a person's. It selects no provider for contracting;
+      that is recorded in Shared vendor selection. It contracts and configures nothing.
+    inputs:
+      - fact: "The Sourcing analyst's decision"
+        from: "tech:role/sourcing-analyst"
+        personal_data: false
+        required: always
+      - fact: "A comparison of candidate billing services"
+        from: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The billing sourcing result"
+        to: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 6]
+    errors:
+      - "tech.not-ready.billing-requirements-not-stated"
+      - "tech.declined.one-standard-billing-service-only"
+      - "tech.undecided.billing-sourcing-and-selection-split"
+      - "tech.undecided.billing-sourcing-agreement-not-defined"
+      - "tech.undecided.billing-third-party-not-decided"
+    permission: "tech:permission/billing-service-sourcing/record-billing-sourcing-result"
+    callers:
+      roles:
+        - "tech:role/sourcing-analyst"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "The split with Shared vendor selection and whose agreement the result needs are open (contract open questions 1 and 4)."
+
+  - id: "tech:operation/billing-service-sourcing/hand-over-standard-billing-service"
+    purpose: "Make the one standard billing service known to Revenue collection & billing operations once it is sourced."
+    kind: command
+    when_to_use: >-
+      Use it once the billing sourcing result is decided and the provider has been selected in Shared
+      vendor selection, so that the Management Team knows which service it is to configure and collect through.
+    when_not_to_use: >-
+      Do not use it to hand over a comparison. It asks nobody's approval. It hands no contract to
+      Procurement: Shared vendor selection hands the selection over for contracting. It configures nothing.
+    inputs:
+      - fact: "The billing sourcing result"
+        from: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        required: always
+      - fact: "The shared vendor selection"
+        from: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The standard billing service, made known as sourced"
+        to: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: false
+    preconditions: [3, 4]
+    guarantees: [4, 5, 7]
+    errors:
+      - "tech.not-ready.billing-sourcing-not-decided"
+      - "tech.not-found.no-billing-service-sourced"
+      - "tech.not-found.no-shared-vendor-selected"
+      - "tech.declined.sourcing-holds-no-contract-and-runs-no-billing"
+      - "tech.undecided.standard-billing-service-hand-back-not-defined"
+    permission: "tech:permission/billing-service-sourcing/hand-over-standard-billing-service"
+    callers:
+      roles:
+        - "tech:role/sourcing-analyst"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What is handed back besides which service it is, and whether it waits for the signed contract, are open (contract open question 3)."
+
+  - id: "tech:operation/billing-service-sourcing/read-billing-sourcing-result"
+    purpose: "Read the billing sourcing result, or which service is the one standard billing service."
+    kind: query
+    when_to_use: >-
+      Use it when the provider is to be selected, when the integration is to be designed, or when the
+      Management Team asks which service is the standard billing service.
+    when_not_to_use: >-
+      It never returns a comparison as a result. It says nothing about whether a contract exists or how
+      the service is configured: those are asked of Procurement and of Revenue collection & billing operations.
+    inputs:
+      - fact: "That the result or the sourced service is asked for"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "An input fact, not a request to approve. Asked from within the Technical Team or by the Billing operations specialist."
+    outputs:
+      - fact: "The billing sourcing result"
+        to: "tech:role/sourcing-analyst"
+        personal_data: false
+      - fact: "The standard billing service, made known as sourced"
+        to: "mgmt:role/billing-operations-specialist"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [2]
+    errors:
+      - "tech.not-found.no-billing-service-sourced"
+      - "tech.not-ready.billing-sourcing-not-decided"
+    permission: "tech:permission/billing-service-sourcing/read-billing-sourcing-result"
+    callers:
+      roles:
+        - "tech:role/sourcing-analyst"
+        - "tech:role/component-maintainer"
+        - "mgmt:role/billing-operations-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "tech:event/billing-service-sourcing/standard-billing-service-sourced"
+    direction: emits
+    fact: "The standard billing service, made known as sourced"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/component-sourcing-build-or-buy-to-revenue-collection-billing-operations-standard-billing-service"
+    counterpart: "mgmt:subdomain/revenue-collection-billing-operations"
+    operation: "tech:operation/billing-service-sourcing/hand-over-standard-billing-service"
+
+open_questions:
+  - "The billing requirements are consumed as an input fact on the same cross-domain contract; the Management side has no contract that emits them yet (cross-domain contract open question 3)."
+  - "No operation selects the provider or hands it to Procurement: Shared vendor selection does (contract open question 1)."
+  - "No operation serves Pricing & subscriptions (Product Team) or takes in vendor security requirements: no context-map row carries either (contract open question 6)."
+  - "No review of the personal-data flags by Data Management & Security has been done."

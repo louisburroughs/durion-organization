@@ -11,8 +11,8 @@ contract: "mgmt:catalog/contract/revenue-concentration-monitoring"
 mode: "deterministic"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an enterprise risk register application."
 
 operations:
   - id: "mgmt:operation/revenue-concentration-monitoring/record-concentration-thresholds"

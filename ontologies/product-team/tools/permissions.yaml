@@ -6,6 +6,46 @@ status: draft
 generated_from:
 - operations/*.yaml
 permissions:
+- id: pt:permission/account-expansion/record-expansion-opportunity
+  capability: pt:capability/account-expansion
+  kind: command
+  operations:
+  - pt:operation/account-expansion/record-expansion-opportunity
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/account-expansion/record-pursuit-decision
+  capability: pt:capability/account-expansion
+  kind: command
+  operations:
+  - pt:operation/account-expansion/record-pursuit-decision
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/account-expansion/record-proposal-outcome
+  capability: pt:capability/account-expansion
+  kind: command
+  operations:
+  - pt:operation/account-expansion/record-proposal-outcome
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/account-expansion/read-expansion-opportunity
+  capability: pt:capability/account-expansion
+  kind: query
+  operations:
+  - pt:operation/account-expansion/read-expansion-opportunity
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/approved-knowledge-publishing/publish-approved-catalog
   capability: pt:capability/approved-knowledge-publishing
   kind: command
@@ -596,6 +636,66 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read what customer research found about a problem, without the research material or who took part.
   described: true
+- id: pt:permission/customer-off-boarding/propose-off-boarding-case
+  capability: pt:capability/customer-off-boarding
+  kind: command
+  operations:
+  - pt:operation/customer-off-boarding/propose-off-boarding-case
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/customer-off-boarding/approve-off-boarding-case
+  capability: pt:capability/customer-off-boarding
+  kind: command
+  operations:
+  - pt:operation/customer-off-boarding/approve-off-boarding-case
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/customer-off-boarding/decline-off-boarding-case
+  capability: pt:capability/customer-off-boarding
+  kind: command
+  operations:
+  - pt:operation/customer-off-boarding/decline-off-boarding-case
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/customer-off-boarding/record-reasons-for-leaving
+  capability: pt:capability/customer-off-boarding
+  kind: command
+  operations:
+  - pt:operation/customer-off-boarding/record-reasons-for-leaving
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/customer-off-boarding/record-off-boarding-complete
+  capability: pt:capability/customer-off-boarding
+  kind: command
+  operations:
+  - pt:operation/customer-off-boarding/record-off-boarding-complete
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/customer-off-boarding/read-off-boarding
+  capability: pt:capability/customer-off-boarding
+  kind: query
+  operations:
+  - pt:operation/customer-off-boarding/read-off-boarding
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/customer-screening-referral/request-screening
   capability: pt:capability/customer-screening-referral
   kind: command
@@ -666,6 +766,46 @@ permissions:
   ai_agent: with_person
   description: See the commercial terms agreed with a customer, before or after signature.
   described: true
+- id: pt:permission/deadlock-escalation/propose-escalation
+  capability: pt:capability/deadlock-escalation
+  kind: command
+  operations:
+  - pt:operation/deadlock-escalation/propose-escalation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/deadlock-escalation/hand-over-escalation
+  capability: pt:capability/deadlock-escalation
+  kind: command
+  operations:
+  - pt:operation/deadlock-escalation/hand-over-escalation
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/deadlock-escalation/record-escalation-outcome
+  capability: pt:capability/deadlock-escalation
+  kind: command
+  operations:
+  - pt:operation/deadlock-escalation/record-escalation-outcome
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/deadlock-escalation/read-escalation
+  capability: pt:capability/deadlock-escalation
+  kind: query
+  operations:
+  - pt:operation/deadlock-escalation/read-escalation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/facilitation-and-mediation-requests/read-help-request
   capability: pt:capability/facilitation-and-mediation-requests
   kind: query
@@ -1926,6 +2066,46 @@ permissions:
   ai_agent: unattended
   description: See which of the team's purchases have been passed to Payables for payment.
   described: true
+- id: pt:permission/renewal-management/list-upcoming-renewals
+  capability: pt:capability/renewal-management
+  kind: query
+  operations:
+  - pt:operation/renewal-management/list-upcoming-renewals
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/renewal-management/record-renewal-preparation
+  capability: pt:capability/renewal-management
+  kind: command
+  operations:
+  - pt:operation/renewal-management/record-renewal-preparation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/renewal-management/record-renewal-outcome
+  capability: pt:capability/renewal-management
+  kind: command
+  operations:
+  - pt:operation/renewal-management/record-renewal-outcome
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/renewal-management/read-renewal
+  capability: pt:capability/renewal-management
+  kind: query
+  operations:
+  - pt:operation/renewal-management/read-renewal
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/responsibility-allocation/read-allocation
   capability: pt:capability/responsibility-allocation
   kind: query

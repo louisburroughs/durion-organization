@@ -1,0 +1,193 @@
+# Tool design for the capability "Billing operations" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/billing-operations, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: every fee is billed through the one standard billing service, by card on
+# file or prepayment and never on credit, and billing changes no price, plan or term.
+
+id: "mgmt:tools/operations/billing-operations"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/billing-operations"
+contract: "mgmt:catalog/contract/billing-operations"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/billing-operations/issue-invoice"
+    purpose: "Invoice a fee that has fallen due on a subscription, at the plan and price the team set."
+    kind: command
+    when_to_use: >-
+      Use it when a billing date arrives on an active subscription, or a customer buys or
+      tops up a prepayment, and the subscription's billing data is with central billing.
+      It runs on the billing service's rules with no judgement per case.
+    when_not_to_use: >-
+      It sets no price, changes no plan or term and refuses no order. Do not use it for a
+      service credit or a refund, or for a fee outside the standard billing service. Where
+      the plan's rules do not say when a fee is due or what it is, it stops.
+    inputs:
+      - fact: "Billing data"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: true
+        required: always
+        note: "Flagged because a customer may be a person."
+      - fact: "That a fee is due"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: false
+        required: always
+      - fact: "The result of trade screening for the customer"
+        from: "mgmt:subdomain/compliance"
+        personal_data: true
+        required: open
+        note: "Open: no context-map row carries it to billing, and whether billing waits for it is not decided (contract open question 2)."
+    outputs:
+      - fact: "The invoice"
+        to: "external party: customers"
+        personal_data: true
+      - fact: "The billing record of a subscription"
+        to: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+    preconditions: [1, 3, 4]
+    guarantees: [1, 2, 3, 5, 6]
+    errors:
+      - "mgmt.not-ready.subscription-billing-data-not-received"
+      - "mgmt.not-ready.plan-not-set-up-for-billing"
+      - "mgmt.not-permitted.price-or-terms-changed-in-billing"
+      - "mgmt.not-permitted.billing-outside-the-standard-billing-service"
+      - "mgmt.undecided.billing-part-in-taking-an-order"
+      - "mgmt.undecided.screening-handover-not-agreed"
+      - "mgmt.undecided.invoice-content-and-timing-not-defined"
+      - "mgmt.undecided.billing-in-another-currency"
+      - "mgmt.provider-unavailable.billing-run-not-completed"
+    permission: "mgmt:permission/billing-operations/issue-invoice"
+    callers:
+      roles:
+        - "mgmt:role/billing-operations-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What billing does when a self-service order is taken, whether it waits for trade screening, and when fees fall due are open (contract open questions 1, 2 and 4)."
+
+  - id: "mgmt:operation/billing-operations/record-payment-collection"
+    purpose: "Collect an invoiced fee from the card on file or the prepayment and record whether it was collected or failed."
+    kind: command
+    when_to_use: >-
+      Use it when a fee has been invoiced. A collected payment goes on to central revenue
+      collection; a failed one goes on to failed payment follow-up.
+    when_not_to_use: >-
+      It never leaves a fee owing on credit and never agrees to payment later. It does not
+      stop or resume service, attribute revenue to a team or follow up a failed payment:
+      those are other capabilities of the same subdomain.
+    inputs:
+      - fact: "The billing record of a subscription"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+        required: always
+      - fact: "The result of the charge or the draw-down"
+        from: "external party: billing service provider"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The collected payment"
+        to: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+      - fact: "The failed payment"
+        to: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+    preconditions: [1, 2, 4]
+    guarantees: [1, 2, 4, 6]
+    errors:
+      - "mgmt.not-ready.no-payment-method-for-billing"
+      - "mgmt.declined.payment-not-collected"
+      - "mgmt.not-permitted.customer-credit-in-billing"
+      - "mgmt.not-permitted.billing-outside-the-standard-billing-service"
+      - "mgmt.provider-unavailable.billing-run-not-completed"
+    permission: "mgmt:permission/billing-operations/record-payment-collection"
+    callers:
+      roles:
+        - "mgmt:role/billing-operations-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether a subscription is active before its first fee is collected is open (contract open question 1). Where payment details are held is not recorded (contract open question 6)."
+
+  - id: "mgmt:operation/billing-operations/check-billing-readiness"
+    purpose: "Check whether a subscription can be billed: its billing data has arrived, its plan and price are set up and it has a way of paying."
+    kind: query
+    when_to_use: >-
+      Use it when an order and payment method are taken, or after a change to a product's
+      billing integration, to see whether central billing can invoice and collect.
+    when_not_to_use: >-
+      It approves nothing: it is not a gate on a team's order, plan or release. It charges
+      nobody and shows no payment details.
+    inputs:
+      - fact: "The wish to know whether a subscription can be billed, or what has been billed"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: false
+        required: always
+        note: "Or from the Product Team (Pricing & subscriptions, DevOps). An input fact, not a request that is approved."
+    outputs:
+      - fact: "That the subscription can be billed, or what is missing"
+        to: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: false
+    preconditions: []
+    guarantees: [3]
+    errors:
+      - "mgmt.not-ready.subscription-billing-data-not-received"
+      - "mgmt.not-ready.plan-not-set-up-for-billing"
+      - "mgmt.not-ready.no-payment-method-for-billing"
+      - "mgmt.undecided.billing-part-in-taking-an-order"
+    permission: "mgmt:permission/billing-operations/check-billing-readiness"
+    callers:
+      roles:
+        - "mgmt:role/billing-operations-specialist"
+        - "pt:role/delivery-engineer"
+        - "pt:role/pricing-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries the answer to the Product Team; its roles are listed as the journey names them beside this capability (contract open question 5)."
+
+  - id: "mgmt:operation/billing-operations/read-billing-record"
+    purpose: "Read what has been invoiced, collected or failed on a subscription."
+    kind: query
+    when_to_use: >-
+      Use it inside Revenue collection & billing operations when a payment is followed up,
+      a refund or credit is issued, or a chargeback is answered.
+    when_not_to_use: >-
+      It is not revenue by team and not a team's numbers: central revenue collection and
+      the books give those. It changes nothing.
+    inputs:
+      - fact: "The wish to know whether a subscription can be billed, or what has been billed"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The billing record of a subscription"
+        to: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [6]
+    errors:
+      - "mgmt.not-found.billing-record-not-found"
+    permission: "mgmt:permission/billing-operations/read-billing-record"
+    callers:
+      roles:
+        - "mgmt:role/billing-operations-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether a Product Team may read the billing record of its customers is open (contract open question 5); its roles are not callers."
+
+open_questions:
+  - "No event is defined: billing data comes over the Product Team's cross-domain contract (named as an input fact), and what billing passes on stays inside Revenue collection & billing operations. The invoice goes to an external party, not over a cross-domain contract."
+  - "The Product Team's cross-domain contract for billing data emits an event that this side would receive on issue-invoice; consuming entries are not written here."
+  - "No operation takes a payment method: the customer gives it through the product's embedded billing (the team's payment terms capability). Which capability confirms it can be used is open."
+  - "realization is left not_decided; the Technical Team sources the one standard billing service (context map, Technical Team: billing requirements out, the standard billing service back)."

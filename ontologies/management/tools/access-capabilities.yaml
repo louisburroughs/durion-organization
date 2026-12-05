@@ -140,6 +140,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/well-being-and-safety-coordinator
+- id: mgmt:access/billing-operations
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/billing-operations/issue-invoice
+  - mgmt:permission/billing-operations/record-payment-collection
+  - mgmt:permission/billing-operations/check-billing-readiness
+  - mgmt:permission/billing-operations/read-billing-record
+  basis: owned_by
+  roles:
+  - mgmt:role/billing-operations-specialist
 - id: mgmt:access/billing-provider-management
   label: TODO
   description: TODO
@@ -259,6 +271,17 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/profit-participation-steward
+- id: mgmt:access/budget-spend-tracking
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/budget-spend-tracking/record-spend-against-budget
+  - mgmt:permission/budget-spend-tracking/read-budget-position
+  - mgmt:permission/budget-spend-tracking/check-budget-drift
+  basis: owned_by
+  roles:
+  - mgmt:role/management-budget-steward
 - id: mgmt:access/business-model-development
   label: Develop and revise the corporate business model
   description: Draft a revision of the business model, record an approved one and read the model in force.
@@ -566,6 +589,20 @@ access_capabilities:
   roles:
   - mgmt:role/financial-controller
   - mgmt:role/treasurer
+- id: mgmt:access/control-remediation-follow-up
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/control-remediation-follow-up/record-control-shortfall
+  - mgmt:permission/control-remediation-follow-up/propose-control-fix
+  - mgmt:permission/control-remediation-follow-up/approve-control-fix
+  - mgmt:permission/control-remediation-follow-up/decline-control-fix
+  - mgmt:permission/control-remediation-follow-up/record-shortfall-closure
+  - mgmt:permission/control-remediation-follow-up/list-open-shortfalls
+  basis: owned_by
+  roles:
+  - mgmt:role/compliance-officer
 - id: mgmt:access/control-testing
   label: TODO
   description: TODO
@@ -609,6 +646,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/brand-communications-steward
+- id: mgmt:access/corporate-capital-spending-planning
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/corporate-capital-spending-planning/read-capital-spending-plan
+  - mgmt:permission/corporate-capital-spending-planning/propose-capital-item-case
+  - mgmt:permission/corporate-capital-spending-planning/record-routine-item-decision
+  - mgmt:permission/corporate-capital-spending-planning/request-board-approval
+  - mgmt:permission/corporate-capital-spending-planning/record-board-outcome
+  basis: owned_by
+  roles:
+  - mgmt:role/management-budget-steward
 - id: mgmt:access/corporate-communication-release
   label: Producing and releasing corporate communications
   description: Drafting, approving or withholding, and releasing what is said in the corporation's name to outside audiences.
@@ -635,6 +685,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/corporate-buyer
+- id: mgmt:access/corporate-performance-measurement
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/corporate-performance-measurement/propose-measure
+  - mgmt:permission/corporate-performance-measurement/approve-measure
+  - mgmt:permission/corporate-performance-measurement/record-measure-value
+  - mgmt:permission/corporate-performance-measurement/read-measures
+  basis: owned_by
+  roles:
+  - mgmt:role/chief-executive-officer
 - id: mgmt:access/corporate-procedure-authoring
   label: Corporate procedure authoring
   description: Writes up and approves the procedures for the corporate records and signing authority, and reads the rules it works under.
@@ -1048,6 +1110,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/workplace-technology-administrator
+- id: mgmt:access/escalated-deadlock-resolution
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/escalated-deadlock-resolution/read-escalated-decision
+  - mgmt:permission/escalated-deadlock-resolution/record-steps-already-taken
+  - mgmt:permission/escalated-deadlock-resolution/record-resolution
+  - mgmt:permission/escalated-deadlock-resolution/hand-over-outcome
+  basis: owned_by
+  roles:
+  - mgmt:role/chief-executive-officer
 - id: mgmt:access/execute-supplier-payments-in-a-run
   label: Execute supplier payments in a payment run
   description: Pay suppliers inside a payment run the Treasurer has scheduled, and see what has been paid.
@@ -1123,6 +1197,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/financial-controller
+- id: mgmt:access/financial-fraud-controls
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/financial-fraud-controls/record-transaction-check
+  - mgmt:permission/financial-fraud-controls/issue-fraud-alert
+  - mgmt:permission/financial-fraud-controls/list-fraud-alerts
+  basis: owned_by
+  roles:
+  - mgmt:role/financial-controller
 - id: mgmt:access/financial-information-for-a-filing
   label: Supply financial information for a filing
   description: Give the financial information an offering filing needs when the outside legal service is instructed.
@@ -1155,6 +1240,20 @@ access_capabilities:
   roles:
   - mgmt:role/investor-relations-officer
   - mgmt:role/treasurer
+- id: mgmt:access/fixed-asset-accounting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/fixed-asset-accounting/record-asset-acquisition
+  - mgmt:permission/fixed-asset-accounting/record-depreciation
+  - mgmt:permission/fixed-asset-accounting/propose-asset-judgement
+  - mgmt:permission/fixed-asset-accounting/approve-asset-judgement
+  - mgmt:permission/fixed-asset-accounting/decline-asset-judgement
+  - mgmt:permission/fixed-asset-accounting/read-financial-asset-register
+  basis: owned_by
+  roles:
+  - mgmt:role/financial-controller
 - id: mgmt:access/follow-a-corporate-purchase-to-payment
   label: Follow a corporate purchase to payment
   description: See whether the supplier of an order placed for the corporation has been paid.
@@ -1439,6 +1538,30 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/portfolio-steward
+- id: mgmt:access/investor-feedback-handling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/investor-feedback-handling/record-investor-feedback
+  - mgmt:permission/investor-feedback-handling/propose-feedback-summary
+  - mgmt:permission/investor-feedback-handling/hand-over-investor-feedback
+  - mgmt:permission/investor-feedback-handling/list-investor-feedback
+  basis: owned_by
+  roles:
+  - mgmt:role/investor-relations-officer
+- id: mgmt:access/investor-feedback-intake
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/investor-feedback-intake/record-investor-feedback
+  - mgmt:permission/investor-feedback-intake/record-feedback-weighing
+  - mgmt:permission/investor-feedback-intake/check-reply-against-disclosure-policy
+  - mgmt:permission/investor-feedback-intake/read-investor-feedback
+  basis: owned_by
+  roles:
+  - mgmt:role/chief-executive-officer
 - id: mgmt:access/investor-pitch-running
   label: Run the pitch to prospective investors
   description: Prepare the case for investment, check its clearance and record that it was presented.
@@ -1695,6 +1818,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/management-responsibilities-steward
+- id: mgmt:access/market-intelligence-gathering
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/market-intelligence-gathering/record-market-intelligence
+  - mgmt:permission/market-intelligence-gathering/record-strategic-account-input
+  - mgmt:permission/market-intelligence-gathering/read-market-intelligence
+  basis: owned_by
+  roles:
+  - mgmt:role/chief-executive-officer
 - id: mgmt:access/member-resignation-receiving
   label: Receiving and passing on a Management Team member's resignation
   description: Record a member's resignation as received in the team, pass it to Employment & separation for the employment side and see where it stands.
@@ -2032,6 +2166,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/people-and-pay-framework-steward
+- id: mgmt:access/period-close
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/period-close/propose-period-close
+  - mgmt:permission/period-close/approve-period-close
+  - mgmt:permission/period-close/decline-period-close
+  - mgmt:permission/period-close/check-period-closed
+  basis: owned_by
+  roles:
+  - mgmt:role/financial-controller
 - id: mgmt:access/pre-employment-checks
   label: Running the checks a published condition calls for
   description: Ordering a background check from the screening provider, examining evidence of the right to work, and reporting to intake only whether each published condition is met.
@@ -2143,6 +2289,18 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - bss:role/profit-participation-calculator
+- id: mgmt:access/provision-and-liability-accounting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/provision-and-liability-accounting/propose-provision
+  - mgmt:permission/provision-and-liability-accounting/approve-provision
+  - mgmt:permission/provision-and-liability-accounting/decline-provision
+  - mgmt:permission/provision-and-liability-accounting/read-provision
+  basis: owned_by
+  roles:
+  - mgmt:role/financial-controller
 - id: mgmt:access/published-obligations-reading
   label: Reading the published obligations
   description: Reading the obligations and required controls that apply to one's own work, as published, in the Management Team's domains.
@@ -2206,6 +2364,17 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/chief-executive-officer
+- id: mgmt:access/refund-and-credit-issuance
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/refund-and-credit-issuance/issue-credit-or-refund
+  - mgmt:permission/refund-and-credit-issuance/record-credit-or-refund-issued
+  - mgmt:permission/refund-and-credit-issuance/check-credit-or-refund
+  basis: owned_by
+  roles:
+  - mgmt:role/billing-operations-specialist
 - id: mgmt:access/release-controls-and-fraud-controls-alignment
   label: Align the release controls with the fraud controls
   description: Check the controls, help prepare a change to a release control, and record capital received for the books.
@@ -2274,6 +2443,17 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/compliance-officer
+- id: mgmt:access/risk-insight-sharing
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/risk-insight-sharing/issue-risk-insight
+  - mgmt:permission/risk-insight-sharing/read-risk-insight
+  - mgmt:permission/risk-insight-sharing/list-insight-awaiting-review
+  basis: owned_by
+  roles:
+  - mgmt:role/enterprise-risk-officer
 - id: mgmt:access/risk-position-report-drafting
   label: Contribute control status to the risk position report
   description: Help draft the risk position report with the control status behind it.
@@ -2455,6 +2635,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/corporate-secretary
+- id: mgmt:access/sourcing-strategy-and-spend-overview
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/sourcing-strategy-and-spend-overview/read-spend-overview
+  - mgmt:permission/sourcing-strategy-and-spend-overview/propose-category-approach
+  - mgmt:permission/sourcing-strategy-and-spend-overview/approve-category-approach
+  - mgmt:permission/sourcing-strategy-and-spend-overview/decline-category-approach
+  - mgmt:permission/sourcing-strategy-and-spend-overview/read-category-approach
+  basis: owned_by
+  roles:
+  - mgmt:role/corporate-buyer
 - id: mgmt:access/succession-decision-reading-by-product-team
   label: Reading the decision on one's own product
   description: A Product Team's continuity and retirement roles reading the succession, transfer or retirement decided for their product, in order to carry it out.
@@ -2495,6 +2688,18 @@ access_capabilities:
   roles:
   - mgmt:role/well-being-and-safety-coordinator
   - mgmt:role/trade-compliance-officer
+- id: mgmt:access/supplier-invoice-processing
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/supplier-invoice-processing/record-supplier-invoice
+  - mgmt:permission/supplier-invoice-processing/record-invoice-match
+  - mgmt:permission/supplier-invoice-processing/list-unmatched-invoices
+  - mgmt:permission/supplier-invoice-processing/check-invoice-match
+  basis: owned_by
+  roles:
+  - mgmt:role/payables-specialist
 - id: mgmt:access/supplier-risk-and-exit-planning
   label: TODO
   description: TODO
@@ -2931,6 +3136,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/portfolio-steward
+- id: mgmt:access/vision-and-mission-stewardship
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/vision-and-mission-stewardship/propose-vision-and-mission
+  - mgmt:permission/vision-and-mission-stewardship/record-vision-and-mission-decision
+  - mgmt:permission/vision-and-mission-stewardship/check-themes-alignment
+  - mgmt:permission/vision-and-mission-stewardship/read-vision-and-mission
+  basis: owned_by
+  roles:
+  - mgmt:role/chief-executive-officer
 - id: mgmt:access/well-being-programme-reference
   label: Looking up well-being programmes
   description: Looks up which well-being programmes are running, to point people leaving or staying to them or to decide a retention action; sees nothing about any individual.

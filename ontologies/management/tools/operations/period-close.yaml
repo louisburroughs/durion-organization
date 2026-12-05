@@ -1,0 +1,192 @@
+# Tool design for the capability "Period close" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/period-close, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a period is closed only once a role holder has approved the close; the
+# actuals of a closed period are not changed; nothing is closed for good or settled on
+# an assumption when a product ends.
+
+id: "mgmt:tools/operations/period-close"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/period-close"
+contract: "mgmt:catalog/contract/period-close"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/period-close/propose-period-close"
+    purpose: "Prepare the close of a period that has ended, with its reconciliations and accruals run, for a role holder to approve."
+    kind: command
+    when_to_use: >-
+      Use it when a financial period has ended and its books are to be made final,
+      including the period in which a product's wind-down was recorded.
+    when_not_to_use: >-
+      It closes nothing. It never closes a team's accounts for good and never settles
+      profit participation for a product that ends mid-period: neither is defined. It does
+      not reopen a closed period.
+    inputs:
+      - fact: "That the period has ended"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+      - fact: "The period's books"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+      - fact: "The cut-offs and reconciliations for the period"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "From the Billing operations specialist, the Payables specialist and the Treasurer (graph). Open: whether each is confirmed and what else must be complete."
+    outputs:
+      - fact: "The proposed close, awaiting approval"
+        to: "mgmt:role/financial-controller"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 5, 6, 7]
+    errors:
+      - "mgmt.not-ready.period-not-ended"
+      - "mgmt.undecided.financial-period-not-defined"
+      - "mgmt.undecided.close-readiness-not-defined"
+      - "mgmt.undecided.team-accounts-closing-at-wind-down"
+      - "mgmt.undecided.profit-participation-for-a-product-ending-mid-period"
+      - "mgmt.undecided.reopening-a-closed-period"
+    permission: "mgmt:permission/period-close/propose-period-close"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/financial-controller"
+      moment: before_effect
+      what_is_approved: "That the period's books are closed and its actuals final."
+    open: true
+    open_note: "What a period is, what must be complete before a close, and the wind-down cases are open (contract open questions 1 to 3)."
+
+  - id: "mgmt:operation/period-close/approve-period-close"
+    purpose: "Approve a proposed close, so that the period's books are closed and its actuals are final."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role accepts the proposed close of a
+      period.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves no team's spending and changes no budget.
+    inputs:
+      - fact: "The proposed close, awaiting approval"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+      - fact: "The approval or the decline of a proposed close"
+        from: "mgmt:role/financial-controller"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That the period is closed"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+      - fact: "Actuals"
+        to: "mgmt:subdomain/capital-planning"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 4, 5]
+    errors:
+      - "mgmt.not-found.period-close-not-found"
+    permission: "mgmt:permission/period-close/approve-period-close"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/financial-controller"
+      moment: before_effect
+      what_is_approved: "That the period is closed."
+    open: true
+    open_note: "Who may approve, and what announces the close, are open (contract open questions 5 and 6)."
+
+  - id: "mgmt:operation/period-close/decline-period-close"
+    purpose: "Decline a proposed close, so that the period stays open and the close can be proposed again."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role finds the proposed close is not
+      ready to stand.
+    when_not_to_use: >-
+      Never called by an AI agent.
+    inputs:
+      - fact: "The proposed close, awaiting approval"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The proposed close, awaiting approval"
+        to: "mgmt:role/financial-controller"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [3]
+    errors:
+      - "mgmt.not-found.period-close-not-found"
+      - "mgmt.declined.period-close-not-accepted"
+    permission: "mgmt:permission/period-close/decline-period-close"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/financial-controller"
+      moment: before_effect
+      what_is_approved: "That the proposed close does not stand."
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/period-close/check-period-closed"
+    purpose: "Check whether a period is closed, so that its actuals can be relied on as final."
+    kind: query
+    when_to_use: >-
+      Use it before planning, reporting or calculating from a period's actuals, or before
+      recording an item, to know whether the period is open or closed.
+    when_not_to_use: >-
+      It changes nothing and returns no books: reading a team's books is bookkeeping's. A
+      proposed close is never returned as a closed period.
+    inputs:
+      - fact: "That the period has ended"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That the period is closed"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 4]
+    errors:
+      - "mgmt.not-ready.period-not-closed"
+      - "mgmt.undecided.entry-for-closed-period"
+    permission: "mgmt:permission/period-close/check-period-closed"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+        - "mgmt:role/billing-operations-specialist"
+        - "mgmt:role/payables-specialist"
+        - "mgmt:role/treasurer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No event is defined: closed actuals reach Business Support under the team books and actuals cross-domain contract, which bookkeeping emits on; nothing of its own announces the close."
+  - "No operation records a contributing role's cut-off or reconciliation: whether each is confirmed is not recorded (contract open question 2)."
+  - "No operation closes a team's accounts for good or reopens a period: neither is defined."

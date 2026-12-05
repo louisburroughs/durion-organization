@@ -7,6 +7,8 @@ What the business can do. Back to the [catalog index](../index.md).
 | Entry | Description | Status |
 | --- | --- | --- |
 | [Advancement and transfer reporting](advancement-and-transfer-reporting.md) | Reports advancement and transfer outcomes to the Management Team, including members who are ready but have remained unselected for a long time, so the team is seen to be neither second-class nor a holding area. | draft |
+| [Billing service sourcing](billing-service-sourcing.md) | Sources the one standard billing service for every product, most likely a third party so card data and sales-tax handling stay with the provider. | draft |
+| [Build-or-buy evaluation](build-or-buy-evaluation.md) | Decides, for a technical component, whether to source it or build it. | draft |
 | [Capability assessment](capability-assessment.md) | Assesses what a new hire or developing employee can already do and where they need to grow. | draft |
 | [Commitment matching](commitment-matching.md) | Matching planned work to the commitments members have made in their TMLUs. | draft |
 | [Conduct and conflict-of-interest application](conduct-and-conflict-of-interest-application.md) | Applying the code of conduct and the conflict-of-interest rule in the Technical Team's own consensus decisions, including a member declaring an interest and standing aside. | draft |
@@ -30,6 +32,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Sandbox provisioning](sandbox-provisioning.md) | Sets up the non-production environments in which the Technical Team develops and tests its tools. | draft |
 | [Shared vendor selection](shared-vendor-selection.md) | Selects, and when needed reselects, the vendor for a component every product depends on, and hands the choice over for contracting. | draft |
 | [Staffing needs planning](staffing-needs-planning.md) | Working out which skills and how many members the team needs, including enough experienced mentors. | draft |
+| [Standard billing integration](standard-billing-integration.md) | Provides the integration each product embeds to use the one standard billing service. | draft |
 | [Team risk reporting](team-risk-reporting.md) | Identifies the risks to the Technical Team's own work, commitments and budget and reports them to the Management Team. | draft |
 | [Team work planning](team-work-planning.md) | Planning the Technical Team's own work across its experiments, methods and tooling, including the method and tooling it supplies for a mandatory cross-team change in time for its fixed date. | draft |
 | [Technical risk reporting](technical-risk-reporting.md) | Surfaces technical risk found in architecture decisions to the Management Team. | draft |
@@ -39,3 +42,4 @@ What the business can do. Back to the [catalog index](../index.md).
 | [TMLU review](tmlu-review.md) | Reviewing each member's Team Member Letter of Understanding (TMLU) against what was agreed and revising it when responsibilities change. | draft |
 | [Transfer candidate availability](transfer-candidate-availability.md) | Makes members who are ready available for selection by a Product Team or the Business Support Team, which decides the transfer. | draft |
 | [Vacancy definition](vacancy-definition.md) | Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. | draft |
+| [Vendor and licence assessment](vendor-and-licence-assessment.md) | Assesses technology vendors, open-source components and their licences for technical fit before a component is sourced. | draft |

@@ -1,0 +1,223 @@
+# Tool design for the capability "Team risk reporting" (Business Support Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from bss:catalog/contract/team-risk-reporting, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here assesses or ranks a risk for the enterprise, changes the team's
+# work plan or operating budget, translates a risk into the enterprise risk taxonomy, or names a
+# member. Nothing reaches the Management Team until a person holding the Business Support work
+# coordinator role has approved it.
+
+id: "bss:tools/operations/team-risk-reporting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/team-risk-reporting"
+contract: "bss:catalog/contract/team-risk-reporting"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/team-risk-reporting/list-team-risks"
+    purpose: "List the risks to the team's own delivery and budget that plan and budget data show and that have not yet been reported."
+    kind: query
+    when_to_use: >-
+      Use it before drafting a report, to see what there is to report from the team's plan, its
+      progress and its budget against actuals.
+    when_not_to_use: >-
+      It changes nothing and reports nothing to the Management Team. It is not an assessment or a
+      ranking of risk, it lists no security risk, and it names no member.
+    inputs:
+      - fact: "The team's planned work and its progress, in which a risk to delivery may show"
+        from: "bss:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: "Open where a plan item points to one member's commitments."
+      - fact: "The team's operating budget against actuals, and the risks the Budget steward sees in them"
+        from: "bss:subdomain/team-budget-profit-share-allocation"
+        personal_data: false
+        required: conditional
+        note: "When there is one."
+      - fact: "That a responsibility can be carried by one member only"
+        from: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: open
+        note: "Open: whether a key-person dependency is reported at all (contract open question 5). It may point to one member; the output names none."
+    outputs:
+      - fact: "The risks to the team's delivery and budget there are to report"
+        to: "bss:role/bss-work-coordinator"
+        personal_data: false
+    preconditions: []
+    guarantees: [4, 7]
+    errors:
+      - "bss.not-found.own-no-team-risk-to-report"
+      - "bss.undecided.own-team-risk-not-defined"
+    permission: "bss:permission/team-risk-reporting/list-team-risks"
+    callers:
+      roles:
+        - "bss:role/bss-work-coordinator"
+        - "bss:role/bss-budget-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "What a team risk is is open (contract open question 2)."
+
+  - id: "bss:operation/team-risk-reporting/propose-team-risk-report"
+    purpose: "Draft the list of risks to the team's delivery and budget, for the Business Support work coordinator to approve."
+    kind: command
+    when_to_use: >-
+      Use it when a risk review falls due, a new risk to the team's delivery or budget appears, or a
+      reporting period for enterprise risk has opened. The draft reports nothing: nothing reaches the
+      Management Team until it is approved.
+    when_not_to_use: >-
+      Do not use it to report a security risk, or to name a member. It assesses nothing for the
+      enterprise, puts nothing into the enterprise risk taxonomy and changes neither plan nor budget.
+    inputs:
+      - fact: "The team's planned work and its progress, in which a risk to delivery may show"
+        from: "bss:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The team's operating budget against actuals, and the risks the Budget steward sees in them"
+        from: "bss:role/bss-budget-steward"
+        personal_data: false
+        required: conditional
+        note: "When there is one."
+      - fact: "That a responsibility can be carried by one member only"
+        from: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: open
+        note: "Open (contract open question 5)."
+      - fact: "What the team has agreed to do about a risk"
+        from: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: open
+        note: "Open: whether it must exist before reporting (contract open question 4)."
+      - fact: "That a risk review falls due, a new risk has appeared, or a reporting period for enterprise risk has opened"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "An input fact, not a request to approve. Open: when reporting happens (contract open question 3)."
+    outputs:
+      - fact: "A drafted risk list, awaiting approval"
+        to: "bss:role/bss-work-coordinator"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 4, 7]
+    errors:
+      - "bss.not-found.own-no-team-risk-to-report"
+      - "bss.not-permitted.own-member-named-in-team-risk-report"
+      - "bss.declined.own-security-risk-not-reported-as-team-risk"
+      - "bss.undecided.own-team-risk-not-defined"
+      - "bss.undecided.own-team-risk-reporting-point-not-defined"
+      - "bss.undecided.own-key-person-dependency-risk-reporting"
+    permission: "bss:permission/team-risk-reporting/propose-team-risk-report"
+    callers:
+      roles:
+        - "bss:role/bss-work-coordinator"
+        - "bss:role/bss-budget-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/bss-work-coordinator"
+      moment: before_effect
+      what_is_approved: "The drafted risk list, before anything in it reaches the Management Team."
+    open: true
+    open_note: "What a team risk is, when reporting happens, and whether a key-person dependency is reported are open (contract open questions 2, 3 and 5)."
+
+  - id: "bss:operation/team-risk-reporting/approve-team-risk-report"
+    purpose: "Approve a drafted risk list, so that the team's risks are reported to the Management Team, in Enterprise risk."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Business Support work coordinator role has read the drafted
+      risk list and answers for its going to the Management Team. Declining leaves the draft without
+      effect.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves no treatment of a risk and no change to the work plan
+      or the operating budget, and it is not the team's consensus on anything. Do not use it to
+      escalate an unresolved issue.
+    inputs:
+      - fact: "A drafted risk list, awaiting approval"
+        from: "bss:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the drafted report may go to the Management Team as it stands"
+        from: "bss:role/bss-work-coordinator"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The approved report of the team's delivery and budget risks, in the team's own terms, saying that it comes from the Business Support Team"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5, 6, 7]
+    errors:
+      - "bss.not-ready.own-team-risk-list-not-drafted"
+      - "bss.declined.own-team-risk-report-not-accepted"
+      - "bss.declined.own-outside-team-risk-reporting"
+      - "bss.not-permitted.own-member-named-in-team-risk-report"
+      - "bss.undecided.own-team-risk-report-link-not-agreed"
+      - "bss.undecided.own-team-risk-treatment-before-reporting"
+    permission: "bss:permission/team-risk-reporting/approve-team-risk-report"
+    callers:
+      roles:
+        - "bss:role/bss-work-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/bss-work-coordinator"
+      moment: before_effect
+      what_is_approved: "That the drafted risk list is reported to the Management Team as it stands."
+    open: true
+    open_note: "No context-map row carries the report to Enterprise risk, and whether the team's treatment must be agreed first is open (contract open questions 1 and 4)."
+
+  - id: "bss:operation/team-risk-reporting/read-team-risk-report"
+    purpose: "Read an approved report of the team's own delivery and budget risks."
+    kind: query
+    when_to_use: >-
+      Use it when the Management Team collects risk reports for the enterprise risk register, or when
+      the team looks back at what it reported.
+    when_not_to_use: >-
+      It never returns a drafted risk list that has not been approved. It gives no assessment or
+      ranking of a risk and nothing about one person.
+    inputs:
+      - fact: "Which report is asked for"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+        note: "An input fact, not a request to approve. Also asked from within the team."
+    outputs:
+      - fact: "The approved report of the team's delivery and budget risks, in the team's own terms, saying that it comes from the Business Support Team"
+        to: "mgmt:role/enterprise-risk-officer"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1, 4]
+    errors:
+      - "bss.not-ready.own-team-risk-report-not-approved"
+      - "bss.not-found.own-team-risk-report-not-found"
+      - "bss.undecided.own-team-risk-report-link-not-agreed"
+    permission: "bss:permission/team-risk-reporting/read-team-risk-report"
+    callers:
+      roles:
+        - "bss:role/bss-work-coordinator"
+        - "bss:role/bss-budget-steward"
+        - "mgmt:role/enterprise-risk-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether the Enterprise risk officer reads the report is open until a context-map link is agreed (contract open question 1)."
+
+open_questions:
+  - "No event is written: no context-map row and no cross-domain contract carries the team's risk report from Project management to Enterprise risk (contract open question 1). The register (mgmt:capability/enterprise-risk-register) stops such a report on mgmt.undecided.risk-report-link-not-agreed."
+  - "No operation takes in risk insight coming back from Enterprise risk: no row carries it (contract open question 7)."
+  - "No operation records the team's own treatment of a risk: that is a team decision (Consensus decision-making, Team decision log); it is an input fact here."
+  - "No review of the personal-data flags by Data Management & Security has been done; the single-member dependency input is flagged true."

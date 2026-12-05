@@ -236,6 +236,46 @@ permissions:
   ai_agent: unattended
   description: Lets the holder read which benefit plans are on offer under the approved programme; it shows nothing about any employee.
   described: true
+- id: mgmt:permission/billing-operations/issue-invoice
+  capability: mgmt:capability/billing-operations
+  kind: command
+  operations:
+  - mgmt:operation/billing-operations/issue-invoice
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/billing-operations/record-payment-collection
+  capability: mgmt:capability/billing-operations
+  kind: command
+  operations:
+  - mgmt:operation/billing-operations/record-payment-collection
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/billing-operations/check-billing-readiness
+  capability: mgmt:capability/billing-operations
+  kind: query
+  operations:
+  - mgmt:operation/billing-operations/check-billing-readiness
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/billing-operations/read-billing-record
+  capability: mgmt:capability/billing-operations
+  kind: query
+  operations:
+  - mgmt:operation/billing-operations/read-billing-record
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/billing-provider-management/record-provider-matter
   capability: mgmt:capability/billing-provider-management
   kind: command
@@ -476,6 +516,36 @@ permissions:
   ai_agent: none
   description: Lets a person see whether a critical account is registered and emergency access to it is held; gives no access to the account.
   described: true
+- id: mgmt:permission/budget-spend-tracking/record-spend-against-budget
+  capability: mgmt:capability/budget-spend-tracking
+  kind: command
+  operations:
+  - mgmt:operation/budget-spend-tracking/record-spend-against-budget
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/budget-spend-tracking/read-budget-position
+  capability: mgmt:capability/budget-spend-tracking
+  kind: query
+  operations:
+  - mgmt:operation/budget-spend-tracking/read-budget-position
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/budget-spend-tracking/check-budget-drift
+  capability: mgmt:capability/budget-spend-tracking
+  kind: query
+  operations:
+  - mgmt:operation/budget-spend-tracking/check-budget-drift
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/business-model-development/propose-business-model-revision
   capability: mgmt:capability/business-model-development
   kind: command
@@ -916,6 +986,66 @@ permissions:
   ai_agent: unattended
   description: Read the conflict-of-interest rule in force.
   described: true
+- id: mgmt:permission/control-remediation-follow-up/record-control-shortfall
+  capability: mgmt:capability/control-remediation-follow-up
+  kind: command
+  operations:
+  - mgmt:operation/control-remediation-follow-up/record-control-shortfall
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/control-remediation-follow-up/propose-control-fix
+  capability: mgmt:capability/control-remediation-follow-up
+  kind: command
+  operations:
+  - mgmt:operation/control-remediation-follow-up/propose-control-fix
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/control-remediation-follow-up/approve-control-fix
+  capability: mgmt:capability/control-remediation-follow-up
+  kind: command
+  operations:
+  - mgmt:operation/control-remediation-follow-up/approve-control-fix
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/control-remediation-follow-up/decline-control-fix
+  capability: mgmt:capability/control-remediation-follow-up
+  kind: command
+  operations:
+  - mgmt:operation/control-remediation-follow-up/decline-control-fix
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/control-remediation-follow-up/record-shortfall-closure
+  capability: mgmt:capability/control-remediation-follow-up
+  kind: command
+  operations:
+  - mgmt:operation/control-remediation-follow-up/record-shortfall-closure
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/control-remediation-follow-up/list-open-shortfalls
+  capability: mgmt:capability/control-remediation-follow-up
+  kind: query
+  operations:
+  - mgmt:operation/control-remediation-follow-up/list-open-shortfalls
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/control-testing/propose-control-test-result
   capability: mgmt:capability/control-testing
   kind: command
@@ -964,6 +1094,56 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/corporate-capital-spending-planning/read-capital-spending-plan
+  capability: mgmt:capability/corporate-capital-spending-planning
+  kind: query
+  operations:
+  - mgmt:operation/corporate-capital-spending-planning/read-capital-spending-plan
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/corporate-capital-spending-planning/propose-capital-item-case
+  capability: mgmt:capability/corporate-capital-spending-planning
+  kind: command
+  operations:
+  - mgmt:operation/corporate-capital-spending-planning/propose-capital-item-case
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/corporate-capital-spending-planning/record-routine-item-decision
+  capability: mgmt:capability/corporate-capital-spending-planning
+  kind: command
+  operations:
+  - mgmt:operation/corporate-capital-spending-planning/record-routine-item-decision
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/corporate-capital-spending-planning/request-board-approval
+  capability: mgmt:capability/corporate-capital-spending-planning
+  kind: command
+  operations:
+  - mgmt:operation/corporate-capital-spending-planning/request-board-approval
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/corporate-capital-spending-planning/record-board-outcome
+  capability: mgmt:capability/corporate-capital-spending-planning
+  kind: command
+  operations:
+  - mgmt:operation/corporate-capital-spending-planning/record-board-outcome
+  personal_data: false
+  approval: false
+  ai_agent: none
   description: TODO
   described: false
 - id: mgmt:permission/corporate-communications/propose-communication
@@ -1016,6 +1196,46 @@ permissions:
   ai_agent: unattended
   description: See what has been released in the corporation's name and which drafts await the gate, approval or release.
   described: true
+- id: mgmt:permission/corporate-performance-measurement/propose-measure
+  capability: mgmt:capability/corporate-performance-measurement
+  kind: command
+  operations:
+  - mgmt:operation/corporate-performance-measurement/propose-measure
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/corporate-performance-measurement/approve-measure
+  capability: mgmt:capability/corporate-performance-measurement
+  kind: command
+  operations:
+  - mgmt:operation/corporate-performance-measurement/approve-measure
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/corporate-performance-measurement/record-measure-value
+  capability: mgmt:capability/corporate-performance-measurement
+  kind: command
+  operations:
+  - mgmt:operation/corporate-performance-measurement/record-measure-value
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/corporate-performance-measurement/read-measures
+  capability: mgmt:capability/corporate-performance-measurement
+  kind: query
+  operations:
+  - mgmt:operation/corporate-performance-measurement/read-measures
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/corporate-purchasing/propose-purchase-order
   capability: mgmt:capability/corporate-purchasing
   kind: command
@@ -1726,6 +1946,46 @@ permissions:
   ai_agent: with_person
   description: See what was recorded in the enterprise risk register and has not yet been reviewed by the Enterprise risk officer.
   described: true
+- id: mgmt:permission/escalated-deadlock-resolution/read-escalated-decision
+  capability: mgmt:capability/escalated-deadlock-resolution
+  kind: query
+  operations:
+  - mgmt:operation/escalated-deadlock-resolution/read-escalated-decision
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/escalated-deadlock-resolution/record-steps-already-taken
+  capability: mgmt:capability/escalated-deadlock-resolution
+  kind: command
+  operations:
+  - mgmt:operation/escalated-deadlock-resolution/record-steps-already-taken
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/escalated-deadlock-resolution/record-resolution
+  capability: mgmt:capability/escalated-deadlock-resolution
+  kind: command
+  operations:
+  - mgmt:operation/escalated-deadlock-resolution/record-resolution
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/escalated-deadlock-resolution/hand-over-outcome
+  capability: mgmt:capability/escalated-deadlock-resolution
+  kind: command
+  operations:
+  - mgmt:operation/escalated-deadlock-resolution/hand-over-outcome
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/exit-feedback-collection/request-exit-feedback
   capability: mgmt:capability/exit-feedback-collection
   kind: command
@@ -1816,6 +2076,36 @@ permissions:
   ai_agent: none
   description: Decline a prepared change to the finance system's configuration so that the system keeps what it held.
   described: true
+- id: mgmt:permission/financial-fraud-controls/record-transaction-check
+  capability: mgmt:capability/financial-fraud-controls
+  kind: command
+  operations:
+  - mgmt:operation/financial-fraud-controls/record-transaction-check
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/financial-fraud-controls/issue-fraud-alert
+  capability: mgmt:capability/financial-fraud-controls
+  kind: command
+  operations:
+  - mgmt:operation/financial-fraud-controls/issue-fraud-alert
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/financial-fraud-controls/list-fraud-alerts
+  capability: mgmt:capability/financial-fraud-controls
+  kind: query
+  operations:
+  - mgmt:operation/financial-fraud-controls/list-fraud-alerts
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/financial-statement-preparation/propose-financial-statements
   capability: mgmt:capability/financial-statement-preparation
   kind: command
@@ -1866,6 +2156,66 @@ permissions:
   ai_agent: with_person
   description: May record what was given to the outside auditor in answer to a request; may show accounting records that name persons.
   described: true
+- id: mgmt:permission/fixed-asset-accounting/record-asset-acquisition
+  capability: mgmt:capability/fixed-asset-accounting
+  kind: command
+  operations:
+  - mgmt:operation/fixed-asset-accounting/record-asset-acquisition
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/fixed-asset-accounting/record-depreciation
+  capability: mgmt:capability/fixed-asset-accounting
+  kind: command
+  operations:
+  - mgmt:operation/fixed-asset-accounting/record-depreciation
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/fixed-asset-accounting/propose-asset-judgement
+  capability: mgmt:capability/fixed-asset-accounting
+  kind: command
+  operations:
+  - mgmt:operation/fixed-asset-accounting/propose-asset-judgement
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/fixed-asset-accounting/approve-asset-judgement
+  capability: mgmt:capability/fixed-asset-accounting
+  kind: command
+  operations:
+  - mgmt:operation/fixed-asset-accounting/approve-asset-judgement
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/fixed-asset-accounting/decline-asset-judgement
+  capability: mgmt:capability/fixed-asset-accounting
+  kind: command
+  operations:
+  - mgmt:operation/fixed-asset-accounting/decline-asset-judgement
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/fixed-asset-accounting/read-financial-asset-register
+  capability: mgmt:capability/fixed-asset-accounting
+  kind: query
+  operations:
+  - mgmt:operation/fixed-asset-accounting/read-financial-asset-register
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/funding-envelope-accounting/record-funding-envelope
   capability: mgmt:capability/funding-envelope-accounting
   kind: command
@@ -2096,6 +2446,86 @@ permissions:
   ai_agent: with_person
   description: May send an approved investment case to Capital planning as the portfolio's single message.
   described: true
+- id: mgmt:permission/investor-feedback-handling/record-investor-feedback
+  capability: mgmt:capability/investor-feedback-handling
+  kind: command
+  operations:
+  - mgmt:operation/investor-feedback-handling/record-investor-feedback
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/investor-feedback-handling/propose-feedback-summary
+  capability: mgmt:capability/investor-feedback-handling
+  kind: command
+  operations:
+  - mgmt:operation/investor-feedback-handling/propose-feedback-summary
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/investor-feedback-handling/hand-over-investor-feedback
+  capability: mgmt:capability/investor-feedback-handling
+  kind: command
+  operations:
+  - mgmt:operation/investor-feedback-handling/hand-over-investor-feedback
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/investor-feedback-handling/list-investor-feedback
+  capability: mgmt:capability/investor-feedback-handling
+  kind: query
+  operations:
+  - mgmt:operation/investor-feedback-handling/list-investor-feedback
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/investor-feedback-intake/record-investor-feedback
+  capability: mgmt:capability/investor-feedback-intake
+  kind: command
+  operations:
+  - mgmt:operation/investor-feedback-intake/record-investor-feedback
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/investor-feedback-intake/record-feedback-weighing
+  capability: mgmt:capability/investor-feedback-intake
+  kind: command
+  operations:
+  - mgmt:operation/investor-feedback-intake/record-feedback-weighing
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/investor-feedback-intake/check-reply-against-disclosure-policy
+  capability: mgmt:capability/investor-feedback-intake
+  kind: query
+  operations:
+  - mgmt:operation/investor-feedback-intake/check-reply-against-disclosure-policy
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/investor-feedback-intake/read-investor-feedback
+  capability: mgmt:capability/investor-feedback-intake
+  kind: query
+  operations:
+  - mgmt:operation/investor-feedback-intake/read-investor-feedback
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/investor-pitching/propose-pitch-material
   capability: mgmt:capability/investor-pitching
   kind: command
@@ -2316,6 +2746,36 @@ permissions:
   ai_agent: with_person
   description: Lets the holder record that an employee is on a long absence, and the return, so that the leave is administered.
   described: true
+- id: mgmt:permission/market-intelligence-gathering/record-market-intelligence
+  capability: mgmt:capability/market-intelligence-gathering
+  kind: command
+  operations:
+  - mgmt:operation/market-intelligence-gathering/record-market-intelligence
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/market-intelligence-gathering/record-strategic-account-input
+  capability: mgmt:capability/market-intelligence-gathering
+  kind: command
+  operations:
+  - mgmt:operation/market-intelligence-gathering/record-strategic-account-input
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/market-intelligence-gathering/read-market-intelligence
+  capability: mgmt:capability/market-intelligence-gathering
+  kind: query
+  operations:
+  - mgmt:operation/market-intelligence-gathering/read-market-intelligence
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/member-departure-handover/propose-handover-inventory
   capability: mgmt:capability/member-departure-handover
   kind: command
@@ -3116,6 +3576,46 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read the agreed people strategy; it holds no personal data.
   described: true
+- id: mgmt:permission/period-close/propose-period-close
+  capability: mgmt:capability/period-close
+  kind: command
+  operations:
+  - mgmt:operation/period-close/propose-period-close
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/period-close/approve-period-close
+  capability: mgmt:capability/period-close
+  kind: command
+  operations:
+  - mgmt:operation/period-close/approve-period-close
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/period-close/decline-period-close
+  capability: mgmt:capability/period-close
+  kind: command
+  operations:
+  - mgmt:operation/period-close/decline-period-close
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/period-close/check-period-closed
+  capability: mgmt:capability/period-close
+  kind: query
+  operations:
+  - mgmt:operation/period-close/check-period-closed
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/pre-employment-background-check/hand-over-check-request
   capability: mgmt:capability/pre-employment-background-check
   kind: command
@@ -3396,6 +3896,76 @@ permissions:
   ai_agent: none
   description: Pass the bonuses of a board-approved Management Team allocation to Payroll & benefits to be paid, and the rest on to be applied.
   described: true
+- id: mgmt:permission/provision-and-liability-accounting/propose-provision
+  capability: mgmt:capability/provision-and-liability-accounting
+  kind: command
+  operations:
+  - mgmt:operation/provision-and-liability-accounting/propose-provision
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/provision-and-liability-accounting/approve-provision
+  capability: mgmt:capability/provision-and-liability-accounting
+  kind: command
+  operations:
+  - mgmt:operation/provision-and-liability-accounting/approve-provision
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/provision-and-liability-accounting/decline-provision
+  capability: mgmt:capability/provision-and-liability-accounting
+  kind: command
+  operations:
+  - mgmt:operation/provision-and-liability-accounting/decline-provision
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/provision-and-liability-accounting/read-provision
+  capability: mgmt:capability/provision-and-liability-accounting
+  kind: query
+  operations:
+  - mgmt:operation/provision-and-liability-accounting/read-provision
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/refund-and-credit-issuance/issue-credit-or-refund
+  capability: mgmt:capability/refund-and-credit-issuance
+  kind: command
+  operations:
+  - mgmt:operation/refund-and-credit-issuance/issue-credit-or-refund
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/refund-and-credit-issuance/record-credit-or-refund-issued
+  capability: mgmt:capability/refund-and-credit-issuance
+  kind: command
+  operations:
+  - mgmt:operation/refund-and-credit-issuance/record-credit-or-refund-issued
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/refund-and-credit-issuance/check-credit-or-refund
+  capability: mgmt:capability/refund-and-credit-issuance
+  kind: query
+  operations:
+  - mgmt:operation/refund-and-credit-issuance/check-credit-or-refund
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/regulatory-filings-and-inspections/propose-filing
   capability: mgmt:capability/regulatory-filings-and-inspections
   kind: command
@@ -3706,6 +4276,36 @@ permissions:
   ai_agent: with_person
   description: Read a risk's assessment, rank, agreed treatment and current state.
   described: true
+- id: mgmt:permission/risk-insight-sharing/issue-risk-insight
+  capability: mgmt:capability/risk-insight-sharing
+  kind: command
+  operations:
+  - mgmt:operation/risk-insight-sharing/issue-risk-insight
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/risk-insight-sharing/read-risk-insight
+  capability: mgmt:capability/risk-insight-sharing
+  kind: query
+  operations:
+  - mgmt:operation/risk-insight-sharing/read-risk-insight
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/risk-insight-sharing/list-insight-awaiting-review
+  capability: mgmt:capability/risk-insight-sharing
+  kind: query
+  operations:
+  - mgmt:operation/risk-insight-sharing/list-insight-awaiting-review
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/role-and-pay-frameworks/list-published-roles
   capability: mgmt:capability/role-and-pay-frameworks
   kind: query
@@ -3966,6 +4566,56 @@ permissions:
   ai_agent: none
   description: Lets the holder decline a proposed change to the list of who may sign, leaving the list as it is; a person only, never an AI agent.
   described: true
+- id: mgmt:permission/sourcing-strategy-and-spend-overview/read-spend-overview
+  capability: mgmt:capability/sourcing-strategy-and-spend-overview
+  kind: query
+  operations:
+  - mgmt:operation/sourcing-strategy-and-spend-overview/read-spend-overview
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/sourcing-strategy-and-spend-overview/propose-category-approach
+  capability: mgmt:capability/sourcing-strategy-and-spend-overview
+  kind: command
+  operations:
+  - mgmt:operation/sourcing-strategy-and-spend-overview/propose-category-approach
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/sourcing-strategy-and-spend-overview/approve-category-approach
+  capability: mgmt:capability/sourcing-strategy-and-spend-overview
+  kind: command
+  operations:
+  - mgmt:operation/sourcing-strategy-and-spend-overview/approve-category-approach
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/sourcing-strategy-and-spend-overview/decline-category-approach
+  capability: mgmt:capability/sourcing-strategy-and-spend-overview
+  kind: command
+  operations:
+  - mgmt:operation/sourcing-strategy-and-spend-overview/decline-category-approach
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/sourcing-strategy-and-spend-overview/read-category-approach
+  capability: mgmt:capability/sourcing-strategy-and-spend-overview
+  kind: query
+  operations:
+  - mgmt:operation/sourcing-strategy-and-spend-overview/read-category-approach
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/strategic-theme-setting/read-themes-and-goals
   capability: mgmt:capability/strategic-theme-setting
   kind: query
@@ -4006,6 +4656,46 @@ permissions:
   ai_agent: with_person
   description: May pass the corporate themes and goals that are set to Product portfolio management, Capital planning and the Product Teams.
   described: true
+- id: mgmt:permission/supplier-invoice-processing/record-supplier-invoice
+  capability: mgmt:capability/supplier-invoice-processing
+  kind: command
+  operations:
+  - mgmt:operation/supplier-invoice-processing/record-supplier-invoice
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/supplier-invoice-processing/record-invoice-match
+  capability: mgmt:capability/supplier-invoice-processing
+  kind: command
+  operations:
+  - mgmt:operation/supplier-invoice-processing/record-invoice-match
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/supplier-invoice-processing/list-unmatched-invoices
+  capability: mgmt:capability/supplier-invoice-processing
+  kind: query
+  operations:
+  - mgmt:operation/supplier-invoice-processing/list-unmatched-invoices
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/supplier-invoice-processing/check-invoice-match
+  capability: mgmt:capability/supplier-invoice-processing
+  kind: query
+  operations:
+  - mgmt:operation/supplier-invoice-processing/check-invoice-match
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/supplier-payment/record-payment-due
   capability: mgmt:capability/supplier-payment
   kind: command
@@ -4716,6 +5406,46 @@ permissions:
   ai_agent: with_person
   description: Record that a new team's first members are formed, or that the team runs itself and its venture's establishment has ended.
   described: true
+- id: mgmt:permission/vision-and-mission-stewardship/propose-vision-and-mission
+  capability: mgmt:capability/vision-and-mission-stewardship
+  kind: command
+  operations:
+  - mgmt:operation/vision-and-mission-stewardship/propose-vision-and-mission
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/vision-and-mission-stewardship/record-vision-and-mission-decision
+  capability: mgmt:capability/vision-and-mission-stewardship
+  kind: command
+  operations:
+  - mgmt:operation/vision-and-mission-stewardship/record-vision-and-mission-decision
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/vision-and-mission-stewardship/check-themes-alignment
+  capability: mgmt:capability/vision-and-mission-stewardship
+  kind: query
+  operations:
+  - mgmt:operation/vision-and-mission-stewardship/check-themes-alignment
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/vision-and-mission-stewardship/read-vision-and-mission
+  capability: mgmt:capability/vision-and-mission-stewardship
+  kind: query
+  operations:
+  - mgmt:operation/vision-and-mission-stewardship/read-vision-and-mission
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/well-being-programmes/record-programme
   capability: mgmt:capability/well-being-programmes
   kind: command

@@ -1,0 +1,48 @@
+# id: tech:catalog/specification/standard-billing-integration
+# status: draft
+# steward: TBD
+# capability: tech:capability/standard-billing-integration
+# sources: ontologies/technical/domain-models/domain-map.md (Reusable frameworks & components; purpose,
+#          "Practices and tooling, not execution"; scope decisions "Billing" and "Production operations"),
+#          ontologies/technical/domain-models/context-map.md (Product Teams, "frameworks, standard billing
+#          integration"),
+#          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and reason),
+#          ontologies/product-team/knowledge-catalog/contracts/billing-integration-operation.md (guarantee 4)
+# rules: tech:catalog/policy/one-standard-billing-service-for-every-product,
+#        tech:catalog/policy/tools-development-sandboxes-are-non-production
+# Not covered, because undecided: what is checked before a change is approved; whether and by when a Product
+# Team must take a release, and how teams are told; whether work may start before the provider's contract is
+# signed; what billing and payment data the integration handles; what follows a faulty release. See Open
+# questions in capabilities/standard-billing-integration.md.
+Feature: Standard billing integration
+
+  Scenario: A change to the integration is released only once the Component maintainer has approved it
+    Given a billing provider has been selected for every product in Component sourcing
+    And a change to the standard billing integration has been drafted
+    When the Component maintainer approves the change
+    Then a release of the integration containing the change is available to every Product Team for embedding
+
+  Scenario: A drafted change that is not approved is in no release
+    Given a change to the standard billing integration has been drafted
+    When the Component maintainer has not approved it
+    Then no release contains the change
+    And every product keeps the release it embeds
+
+  Scenario: A declined change does not stand
+    Given a change to the standard billing integration has been drafted
+    When the Component maintainer declines it
+    Then the change is in no release
+    And the released integration is unchanged
+
+  Scenario: The integration is provided to Product Teams and run by them
+    Given a release of the standard billing integration is available
+    When a Product Team embeds and runs it in its product
+    Then the product changes only by the Product Team's own embedding of the release
+    And the Technical Team embeds, deploys and runs nothing in the product
+    And the Technical Team configures nothing in the billing service and collects no revenue
+
+  Scenario: No integration is provided to a billing service other than the one standard billing service
+    Given a standard billing service has been selected for every product
+    When an integration to a different billing service is asked for one product
+    Then no such integration is provided
+    And the product embeds the standard billing integration

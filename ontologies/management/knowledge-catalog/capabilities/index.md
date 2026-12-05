@@ -12,12 +12,14 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Aggregate people-risk reporting](aggregate-people-risk-reporting.md) | Reports aggregate people-risk signals, such as burnout or attrition trends, to enterprise risk without any individual data. | draft |
 | [Benefits administration](benefits-administration.md) | Administers the benefit plans on offer, including enrolment and employees' claims, with the benefits providers. | draft |
 | [Benefits programme design](benefits-programme-design.md) | Chooses and shapes the benefits programmes offered to employees, with benefits providers. | draft |
+| [Billing operations](billing-operations.md) | Runs invoicing and payment collection for every product through the one standard billing service. | draft |
 | [Billing provider management](billing-provider-management.md) | Works with the billing service provider day to day on its handling of card payments and sales tax, under the contract and vendor relationship held in Procurement. | draft |
 | [Billing service configuration](billing-service-configuration.md) | Configures the standard billing service and looks after the data in it, as a system separate from the finance system. | draft |
 | [Board membership changes](board-membership-changes.md) | Takes a change to the board's membership, adding or removing a board member, from nomination to the register of directors, and keeps the board's membership current. | draft |
 | [Board reporting](board-reporting.md) | Reports to the board of directors and advisors, including the corporate measures and audit and control findings, and brings back their oversight and approvals. | draft |
 | [Bonus payout](bonus-payout.md) | Pays the bonuses teams allocate from their profit participation. | draft |
 | [Break-glass access custody](break-glass-access-custody.md) | Holding emergency access to critical accounts that one person or one team otherwise controls, and using it to recover them when the holder is unavailable. | draft |
+| [Budget spend tracking](budget-spend-tracking.md) | Following the Management Team's spending against its operating budget and adjusting plans when it drifts. | draft |
 | [Business model development](business-model-development.md) | Develops the corporate business model and revises it from feedback on how it works in practice. | draft |
 | [Capital allocation](capital-allocation.md) | Allocates capital across the product portfolio and sets the funding envelope for each product and team. | draft |
 | [Cash flow and treasury management](cash-flow-and-treasury-management.md) | Forecasts and manages the corporation's cash position, tracking the plan against receipts and actuals. | draft |
@@ -38,7 +40,9 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Consensus decision-making](consensus-decision-making.md) | Making the Management Team's own collective decisions by consensus among its members, apart from the decisions listed in Governance as belonging to the CEO or the CTO. | draft |
 | [Control remediation follow-up](control-remediation-follow-up.md) | Records the shortfalls that control testing, audits and inspections find, agrees a fix with the domain that operates the control, and follows it up until the control is retested. | draft |
 | [Control testing](control-testing.md) | Tests whether the controls that meet each obligation work, including testing by external auditors, and reports control status back to enterprise risk and the findings to Governance for board reporting. | draft |
+| [Corporate capital spending planning](corporate-capital-spending-planning.md) | Planning the corporation's own capital spending within the Management Team's own budget, deciding routine spending inside the team and taking larger items to the board, apart from the portfolio capital allocated in Capital planning. | draft |
 | [Corporate communications](corporate-communications.md) | Produces communications made in the corporation's name to outside audiences. | draft |
+| [Corporate performance measurement](corporate-performance-measurement.md) | Defines the measures that show progress toward the corporate goals, baselines them and monitors them. | draft |
 | [Corporate purchasing](corporate-purchasing.md) | Places the corporation's own orders, for example workplace devices and company software, and passes them on for payment. | draft |
 | [Corporate records keeping](corporate-records-keeping.md) | Keeps the corporation's own records: the register of directors and officers, board minutes and resolutions, including those by which the board sets the C-level roles, and the registered agent and official mail. | draft |
 | [Corporate restructuring and transactions](corporate-restructuring-and-transactions.md) | Plans and leads company-level restructuring, mergers, acquisitions and exit. | draft |
@@ -60,18 +64,23 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Escalated deadlock resolution](escalated-deadlock-resolution.md) | Resolves decisions escalated by a team that could not reach consensus. | draft |
 | [Exit feedback collection](exit-feedback-collection.md) | **Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
 | [Finance system configuration](finance-system-configuration.md) | Configures the corporation's finance system and looks after the data in it, on the platform administered in Workplace technology & support. | draft |
+| [Financial fraud controls](financial-fraud-controls.md) | Operates the controls that prevent and detect financial fraud in payments, expenses, cards, billing and the books, under Compliance's fraud-prevention strategy. | draft |
 | [Financial statement preparation](financial-statement-preparation.md) | Produces the company's financial statements and supports their audit by external auditors. | draft |
+| [Fixed-asset accounting](fixed-asset-accounting.md) | Keeps the financial register of the corporation's assets and records their acquisition, depreciation, capitalisation and disposal in the books. | draft |
 | [Funding envelope accounting](funding-envelope-accounting.md) | Tracks each product's and team's spending and results against its funding envelope in the books, giving capital planning and investor reporting the use of capital and returns. | draft |
 | [Hiring procedures](hiring-procedures.md) | Defines and publishes the hiring procedures every team follows when it selects and hires its own members. | draft |
 | [HR/payroll system configuration](hr-payroll-system-configuration.md) | Owns the configuration and the data of the corporation's HR/payroll system, on the platform administered in Workplace technology & support. | draft |
 | [Internal capability assessment](internal-capability-assessment.md) | **Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed; no domain map names it. | draft |
 | [Internal corporate announcements](internal-corporate-announcements.md) | Communicates corporate decisions and news to all teams. | draft |
 | [Investment case management](investment-case-management.md) | Prepares and maintains the investment case for each product and Product Team as the single message sent to capital planning. | draft |
+| [Investor feedback handling](investor-feedback-handling.md) | Gathers investor and shareholder feedback and passes it on to inform strategy. | draft |
+| [Investor feedback intake](investor-feedback-intake.md) | Takes investor expectations and feedback into the strategy without letting them bypass the disclosure policy. | draft |
 | [Investor pitching](investor-pitching.md) | Prepares and presents the case for investment to prospective investors, sized to the funding needs in the capital plan. | draft |
 | [Investor reporting](investor-reporting.md) | Reports to investors and shareholders on use of capital, portfolio progress and financial statements under the disclosure policy. | draft |
 | [IP ownership and assignment approval](ip-ownership-and-assignment-approval.md) | Holds Durion's intellectual property and approves the IP assignments Business Support prepares. | draft |
 | [Joiner and leaver setup](joiner-and-leaver-setup.md) | Equipping new people with devices and software when they join, and recovering devices and closing accounts when they leave. | draft |
 | [Leave administration](leave-administration.md) | Records leave requested, taken and remaining for each employee, administers the leave in a long absence, and applies it to pay and benefits. | draft |
+| [Market intelligence gathering](market-intelligence-gathering.md) | Collects and interprets market intelligence from industry analysts, associations and key accounts to inform strategy. | draft |
 | [Member departure handover](member-departure-handover.md) | Reallocating a departing or long-absent Management Team member's responsibilities, planning cover for a long absence, and handing over the knowledge and open commitments that go with them. | draft |
 | [Member resignation intake](member-resignation-intake.md) | Receiving a Management Team member's resignation and passing it to Employment & separation, where the employment side is handled. | draft |
 | [Member selection](member-selection.md) | Selecting who joins the Management Team as one of its own members. | draft |
@@ -95,12 +104,15 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Payroll processing](payroll-processing.md) | Calculates and pays employees' pay each cycle and passes the payroll costs to the books. | draft |
 | [Payroll tax withholding](payroll-tax-withholding.md) | **Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
 | [People strategy](people-strategy.md) | Sets the people strategy for the company as a whole, in line with the corporate strategy. | draft |
+| [Period close](period-close.md) | Closes the books each period so that actuals are final for planning and reporting. | draft |
 | [Pre-employment background check](pre-employment-background-check.md) | **Proposal.** This capability is proposed by the Human Resources domain agent to close a gap; it is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
 | [Product sale and spin-off](product-sale-and-spin-off.md) | Decides and leads the sale or spin-off of a product from the portfolio. | draft |
 | [Product succession and retirement](product-succession-and-retirement.md) | Decides the succession, transfer and retirement of products in the portfolio. | draft |
 | [Product Team rebuilding](product-team-rebuilding.md) | Rebuilds a Product Team that has lost most of its people, choosing members until the team can select and hire for itself again. | draft |
 | [Profit participation rule-setting](profit-participation-rule-setting.md) | Defines and maintains the profit participation rules that Business Support applies when it calculates each team's share. | draft |
 | [Profit-share allocation](profit-share-allocation.md) | Allocating the Management Team's share of corporate profits to whatever the team decides, with the board's approval. | draft |
+| [Provision and liability accounting](provision-and-liability-accounting.md) | Recognizes and records provisions, penalties and contingent liabilities in the books when claims, assessments or customer commitments give rise to them. | draft |
+| [Refund and credit issuance](refund-and-credit-issuance.md) | Issues the service credits and refunds decided in a Product Team's Customer success & accounts within the team pricing limit to the customer through central billing, and passes them to the books. | draft |
 | [Regulatory filings and inspections](regulatory-filings-and-inspections.md) | Handles the corporation's routine compliance filings, inspections and notices with regulators and government agencies, passing a notice that opens an inquiry or audit to the government inquiry response. | draft |
 | [Renewal and licence tracking](renewal-and-licence-tracking.md) | Tracking the corporation's subscriptions, licences and vendor contract renewals so they are renewed, renegotiated or ended on time. | draft |
 | [Reserved authority definition](reserved-authority-definition.md) | Defines which decisions are reserved to the Management Team and which are delegated to teams, including who may change the business model, beside the named authority of the CEO and the CTO that the executive decision list records. | draft |
@@ -109,13 +121,16 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Revenue concentration monitoring](revenue-concentration-monitoring.md) | Watches the exposure created by dependence on large clients and key accounts and feeds it into the enterprise risk picture. | draft |
 | [Risk appetite reporting](risk-appetite-reporting.md) | Reports the corporation's aggregate risk position against the risk appetite that is set and checked in Governance. | draft |
 | [Risk assessment and treatment](risk-assessment-and-treatment.md) | Assesses and ranks the risks in the enterprise risk register, agrees with the owning domain or team how each is to be treated, and follows the treatment up until it is done. | draft |
+| [Risk insight sharing](risk-insight-sharing.md) | Shares what the enterprise risk picture shows back with the domains and teams that reported into it, so they can act on risks that reach them from elsewhere. | draft |
 | [Role and pay frameworks](role-and-pay-frameworks.md) | Determines the roles and their base pay rates, based on the South Carolina market in the US and the corporate headquarters' market in each other country or region, and publishes them on the company intranet for teams to hire within. | draft |
 | [Role competency definition](role-competency-definition.md) | Defines the competencies each published role requires, as part of the role frameworks teams hire within. | draft |
 | [Sanctions and export screening](sanctions-and-export-screening.md) | Screens the parties the corporation deals with, and the transactions the trade-compliance programme covers, against sanctions and export restrictions, and decides what follows a match. | draft |
 | [Shared vendor contract ownership](shared-vendor-contract-ownership.md) | Holds the contract and owns the relationship with each vendor that every product depends on, such as the billing provider. | draft |
 | [Shareholder vote administration](shareholder-vote-administration.md) | Organizes shareholder and investor votes and records their outcomes. | draft |
 | [Signing authority register](signing-authority-register.md) | Maintains the list of who may sign for or bind the company, including the bank mandate, and keeps it current as people and roles change. | draft |
+| [Sourcing strategy and spend overview](sourcing-strategy-and-spend-overview.md) | Sets how the corporation approaches its buying categories and keeps a company-wide view of what is spent with which vendors. | draft |
 | [Strategic theme setting](strategic-theme-setting.md) | Sets the corporate themes and goals that the product portfolio and capital follow. | draft |
+| [Supplier invoice processing](supplier-invoice-processing.md) | Receives supplier invoices and matches them to the purchases they belong to before payment. | draft |
 | [Supplier payment](supplier-payment.md) | Pays suppliers for the corporation's own purchases within the scheduled payment runs and records every payment. | draft |
 | [Supplier risk and exit planning](supplier-risk-and-exit-planning.md) | Assesses the risk of losing a vendor the corporation or every product depends on, and prepares how Durion would leave or replace it. | draft |
 | [Team and consolidated bookkeeping](team-and-consolidated-bookkeeping.md) | Keeps the books for each team and for the corporation as a whole, recording revenue, payments and payroll costs. | draft |
@@ -135,6 +150,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Vacancy definition](vacancy-definition.md) | Describing the role the Management Team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. | draft |
 | [Vendor sourcing and selection](vendor-sourcing-and-selection.md) | Finds, compares and chooses suppliers for the corporation's needs from quotes and proposals. | draft |
 | [Venture establishment](venture-establishment.md) | Stands up an authorized venture as a product with its mandate and funding envelope, forms the first members of its Product Team, and follows it until the team runs itself. | draft |
+| [Vision and mission stewardship](vision-and-mission-stewardship.md) | Formulates the corporation's vision and mission, keeps them current and aligns the themes and goals with them. | draft |
 | [Well-being programmes](well-being-programmes.md) | Runs well-being programmes for a remote workforce. | draft |
 | [Workforce planning](workforce-planning.md) | Plans the numbers and kinds of roles the company as a whole will need, and adjusts the role frameworks and hiring procedures to match. | draft |
 | [Workplace asset register](workplace-asset-register.md) | Keeping the record of the corporation's devices and company software: what exists, who holds it and what state it is in. | draft |

@@ -1,0 +1,158 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/market-and-competitor-research-methods.
+
+id: "bss:tools/operations/market-and-competitor-research-methods"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/market-and-competitor-research-methods"
+contract: "bss:catalog/contract/market-and-competitor-research-methods"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/market-and-competitor-research-methods/propose-method"
+    purpose: "Prepare a new or revised market or competitor research method for approval."
+    kind: command
+    when_to_use: >-
+      Use it when a research method is drafted, or revised on a team's need. Nothing is
+      provided to teams until a person approves it.
+    when_not_to_use: >-
+      It makes no study, sizes no market and reports nothing about any competitor. It
+      states no legal limit on research on a guess and does not retire a method: where no
+      source covers the point, stop and raise the open question.
+    inputs:
+      - fact: "Method need"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: conditional
+        note: "Also from Business analytics (Product Team). From the Management Team's Strategy: open, no context-map row (contract open question 1)."
+      - fact: "Analysis methods for what the research produces"
+        from: "bss:role/analytics-methods-steward"
+        personal_data: false
+        required: conditional
+        note: "When a method is drafted or revised."
+    outputs:
+      - fact: "Proposed method awaiting approval"
+        to: "bss:role/marketing-methods-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "bss.declined.marketing-and-analysis-stay-with-team"
+      - "bss.undecided.legal-limits-of-competitor-research"
+      - "bss.undecided.method-revision-or-retirement"
+    permission: "bss:permission/market-and-competitor-research-methods/propose-method"
+    callers:
+      roles:
+        - "bss:role/marketing-methods-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/marketing-methods-steward"
+      moment: before_effect
+      what_is_approved: "The new or revised research method, before any team can pick it up."
+    open: true
+    open_note: "Legal limits on competitor research have no source (contract open question 4); revision and retirement are not covered by any capability (open question 3)."
+
+  - id: "bss:operation/market-and-competitor-research-methods/approve-method"
+    purpose: "Approve a proposed research method so that it is among the methods teams pick up."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has read the proposed method and
+      judges it sound. Declining leaves the methods as last approved.
+    when_not_to_use: >-
+      An AI agent never calls it. It approves a method only, never a team's study or its
+      findings, and it is not an approval a team needs before studying its market.
+    inputs:
+      - fact: "Proposed method awaiting approval"
+        from: "bss:subdomain/marketing-methods-training"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Market and competitor research methods"
+        to: "pt:subdomain/marketing"
+        personal_data: false
+      - fact: "Market and competitor research methods"
+        to: "pt:subdomain/business-analytics"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1, 3]
+    errors:
+      - "bss.declined.research-method-draft-not-accepted"
+      - "bss.undecided.legal-limits-of-competitor-research"
+    permission: "bss:permission/market-and-competitor-research-methods/approve-method"
+    callers:
+      roles:
+        - "bss:role/marketing-methods-steward"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/marketing-methods-steward"
+      moment: before_effect
+      what_is_approved: "The new or revised research method, before any team can pick it up."
+    open: true
+    open_note: "Whether the approved methods are then published through the Marketing method library is open (contract open question 2)."
+
+  - id: "bss:operation/market-and-competitor-research-methods/read-methods"
+    purpose: "Pick up the approved market and competitor research methods."
+    kind: query
+    when_to_use: >-
+      Use it when a team is about to size its market or analyse its competitors and
+      substitute products. It needs no request and no approval.
+    when_not_to_use: >-
+      It returns methods, never a study or a finding. It shows no draft that has not been
+      approved. For methods to analyse the data a study produces, use the analytics method
+      library.
+    inputs:
+      - fact: "Method need"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: conditional
+        note: "What the team wants a method for; the methods need no request."
+    outputs:
+      - fact: "Market and competitor research methods"
+        to: "pt:subdomain/marketing"
+        personal_data: false
+      - fact: "Market and competitor research methods"
+        to: "pt:subdomain/business-analytics"
+        personal_data: false
+      - fact: "Market and competitor research methods"
+        to: "open"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 3]
+    errors:
+      - "bss.not-found.no-research-method-published"
+      - "bss.not-ready.research-method-not-approved"
+      - "bss.undecided.research-methods-for-corporate-market-intelligence"
+    permission: "bss:permission/market-and-competitor-research-methods/read-methods"
+    callers:
+      roles:
+        - "pt:role/business-analyst"
+        - "pt:role/product-marketer"
+        - "pt:role/pricing-steward"
+        - "mgmt:role/portfolio-steward"
+        - "mgmt:role/chief-executive-officer"
+        - "bss:role/marketing-methods-steward"
+        - "bss:role/analytics-methods-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "The Management Team's roles are listed because the Management journey map names them at stage 1 of the strategy cycle; whether the capability serves corporate market intelligence, and the row to Strategy, are open (contract open question 1). The output marked open is that use."
+
+events: []
+
+open_questions:
+  - "No event is written: no cross-domain contract exists for the rows 'marketing methods, training' (Product Teams; Brand & corporate communications), and no context-map row carries the methods to Strategy (contract open question 1)."
+  - "Whether this capability or the Marketing method library publishes the approved methods is open (contract open question 2)."
+  - "No operation revises or retires a method (contract open question 3)."
+  - "No operation answers a team's question on applying a method: where that help stops is not defined (contract open question 5)."

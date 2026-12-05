@@ -1,0 +1,164 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/vision-and-mission-stewardship"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/vision-and-mission-stewardship"
+contract: "mgmt:catalog/contract/vision-and-mission-stewardship"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/vision-and-mission-stewardship/propose-vision-and-mission"
+    purpose: "Put forward a draft of the vision or the mission, or a change to them, for decision."
+    kind: command
+    when_to_use: >-
+      Use it when the vision and mission are formulated, or when a review at a strategy renewal
+      finds that they should be revised.
+    when_not_to_use: >-
+      A proposal is never the vision and mission. Do not use it to pass anything on for
+      communication.
+    inputs:
+      - fact: "A proposed vision or mission, or a change"
+        from: "mgmt:subdomain/strategy"
+        personal_data: false
+        required: always
+      - fact: "Decision rights and approvals"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: open
+        note: "Open: the content of the decision rights Governance grants for strategy."
+    outputs:
+      - fact: "A proposed vision or mission, or a change"
+        to: "mgmt:role/chief-executive-officer"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.undecided.vision-and-mission-decision-authority"
+    permission: "mgmt:permission/vision-and-mission-stewardship/propose-vision-and-mission"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+        - "mgmt:role/brand-communications-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who decides the vision and mission is open (entry, open question 2), so the proposal's destination is the graph's accountable role, a candidate."
+
+  - id: "mgmt:operation/vision-and-mission-stewardship/record-vision-and-mission-decision"
+    purpose: "Record that the people accountable have decided the vision and mission, so that they stand."
+    kind: command
+    when_to_use: >-
+      Use it when the people accountable have decided a proposed vision and mission, or have
+      decided at a review to keep them as they are.
+    when_not_to_use: >-
+      Never called by an AI agent, and never on a draft alone. It communicates nothing outside
+      the company.
+    inputs:
+      - fact: "The decision on the vision and mission"
+        from: open
+        personal_data: false
+        required: always
+        note: "Open: who decides, and whether the board approves or only oversees."
+    outputs:
+      - fact: "The vision and mission that stand"
+        to: "mgmt:subdomain/strategy"
+        personal_data: false
+      - fact: "The vision and mission that stand"
+        to: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+      - fact: "The vision and mission that stand"
+        to: "mgmt:subdomain/governance"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 4]
+    errors:
+      - "mgmt.not-ready.vision-and-mission-not-decided"
+      - "mgmt.not-permitted.vision-and-mission-communicated-outside-communications"
+      - "mgmt.undecided.vision-and-mission-decision-authority"
+      - "mgmt.undecided.vision-and-mission-board-approval"
+      - "mgmt.undecided.vision-and-mission-changed-while-relied-on"
+    permission: "mgmt:permission/vision-and-mission-stewardship/record-vision-and-mission-decision"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/corporate-secretary"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Who decides, and whether the board approves or only oversees, are open (entry, open question 2)."
+
+  - id: "mgmt:operation/vision-and-mission-stewardship/check-themes-alignment"
+    purpose: "Check drafted themes and goals against the vision and mission and report where they align and where they do not."
+    kind: query
+    when_to_use: >-
+      Use it while the corporate themes and goals are drafted, once a vision and mission stand.
+    when_not_to_use: >-
+      It changes neither the draft nor the vision and mission, and it does not choose the themes
+      and goals.
+    inputs:
+      - fact: "Drafted themes and goals"
+        from: "mgmt:subdomain/strategy"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The alignment report"
+        to: "mgmt:subdomain/strategy"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [3]
+    errors:
+      - "mgmt.not-found.vision-and-mission-not-set"
+      - "mgmt.not-ready.no-draft-themes-to-align"
+      - "mgmt.undecided.themes-not-aligned-with-vision-and-mission"
+    permission: "mgmt:permission/vision-and-mission-stewardship/check-themes-alignment"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What follows when the themes and goals do not align is open (entry, open question 3)."
+
+  - id: "mgmt:operation/vision-and-mission-stewardship/read-vision-and-mission"
+    purpose: "See the vision and mission that stand."
+    kind: query
+    when_to_use: >-
+      Use it when drafting themes and goals, preparing a communication or preparing a
+      submission to the board.
+    when_not_to_use: >-
+      It never returns a draft as the vision and mission.
+    inputs: []
+    outputs:
+      - fact: "The vision and mission that stand"
+        to: "mgmt:subdomain/strategy"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.not-found.vision-and-mission-not-set"
+    permission: "mgmt:permission/vision-and-mission-stewardship/read-vision-and-mission"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+        - "mgmt:role/brand-communications-steward"
+        - "mgmt:role/corporate-secretary"
+      ai_agent: unattended
+      on_behalf_of: not_applicable
+    open: true
+    open_note: "Whether roles of other teams may read it is open: no context-map row carries the vision and mission out of the domain (contract open question 1)."
+
+events: []
+
+open_questions:
+  - "No event is defined: every hand-over stays inside the Strategy & Governance domain, and no row carries the vision and mission to other teams or to Capital planning."
+  - "The capability rests on a graph proposal no domain map names (entry, open question 1); a builder should wait for the steward's answer."

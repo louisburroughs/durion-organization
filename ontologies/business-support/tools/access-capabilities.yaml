@@ -83,6 +83,17 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/profit-participation-calculator
+- id: bss:access/analytics-method-library
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/analytics-method-library/propose-method-release
+  - bss:permission/analytics-method-library/approve-method-release
+  - bss:permission/analytics-method-library/read-published-method
+  basis: owned_by
+  roles:
+  - bss:role/analytics-methods-steward
 - id: bss:access/applicant-records-for-retention-and-privacy
   label: Find applicant records for retention, holds and privacy requests
   description: Finds which applicant records Candidate screening support holds so that the retention schedule, a legal hold or a candidate's privacy request can be carried out; the records manager can also see a record produced under a hold.
@@ -518,6 +529,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/self-management-coach
+- id: bss:access/escalation-process-history
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/escalation-process-history/check-conflict-coaching-took-place
+  - bss:permission/escalation-process-history/issue-steps-already-taken
+  - bss:permission/escalation-process-history/read-steps-already-taken
+  basis: owned_by
+  roles:
+  - bss:role/consensus-facilitator
 - id: bss:access/escalation-readiness-guidance-reading
   label: Reading the guidance a team asked for
   description: Seeing again the remaining steps given to one's own team before it decides whether to escalate.
@@ -538,6 +560,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/consensus-facilitator
+- id: bss:access/escalation-to-management-team
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/escalation-to-management-team/propose-escalation-record
+  - bss:permission/escalation-to-management-team/hand-over-escalation
+  - bss:permission/escalation-to-management-team/hand-over-emergency-referral
+  - bss:permission/escalation-to-management-team/record-escalation-outcome
+  - bss:permission/escalation-to-management-team/read-escalation
+  basis: owned_by
+  roles:
+  - bss:role/bss-consensus-steward
 - id: bss:access/expense-advice-review-support
   label: Supporting the review of expense advice
   description: See the expense advice given, to check the effect on product economics it stated.
@@ -619,6 +654,17 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/product-economics-analyst
+- id: bss:access/goal-and-measure-setting-methods
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/goal-and-measure-setting-methods/propose-method
+  - bss:permission/goal-and-measure-setting-methods/approve-method
+  - bss:permission/goal-and-measure-setting-methods/read-method
+  basis: owned_by
+  roles:
+  - bss:role/analytics-methods-steward
 - id: bss:access/holder-disposal-check-and-evidence
   label: Checking and evidencing disposal as a holder of records
   description: Asking whether records in a system being retired may be disposed of, returning evidence of the holder's own disposal, and reading it.
@@ -731,6 +777,28 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/regulatory-advisor
+- id: bss:access/market-and-competitor-research-methods
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/market-and-competitor-research-methods/propose-method
+  - bss:permission/market-and-competitor-research-methods/approve-method
+  - bss:permission/market-and-competitor-research-methods/read-methods
+  basis: owned_by
+  roles:
+  - bss:role/marketing-methods-steward
+- id: bss:access/mediation-suitability-screening
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/mediation-suitability-screening/record-kind-of-matter
+  - bss:permission/mediation-suitability-screening/record-coaching-not-applicable
+  - bss:permission/mediation-suitability-screening/read-kind-of-matter
+  basis: owned_by
+  roles:
+  - bss:role/mediator
 - id: bss:access/negotiation-position-reading
   label: Reading the positions given in one's own negotiation
   description: Read the positions Contract support gave the role's team on the terms it is negotiating.
@@ -1358,6 +1426,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/product-economics-analyst
+- id: bss:access/product-results-explanation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/product-results-explanation/issue-product-results-explanation
+  - bss:permission/product-results-explanation/list-product-results-explanations
+  basis: owned_by
+  roles:
+  - bss:role/product-economics-analyst
 - id: bss:access/product-results-reading
   label: Reading product results
   description: Read a team's product results to ground financial advice or to reconcile the P&L with the profit participation base.
@@ -1409,6 +1487,16 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/procurement-guidance-curator
+- id: bss:access/quote-comparison
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/quote-comparison/issue-quote-comparison
+  - bss:permission/quote-comparison/list-quote-comparisons
+  basis: owned_by
+  roles:
+  - bss:role/sourcing-advisor
 - id: bss:access/read-tmlu-procedure-guidance
   label: Read guidance on the TMLU procedures
   description: See whether the procedures have been received and read the explanations given to one's own team.
@@ -1512,6 +1600,18 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/bss-tmlu-record-keeper
+- id: bss:access/restricted-repository-management
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/restricted-repository-management/check-repository-for-record-kind
+  - bss:permission/restricted-repository-management/record-repository-rules
+  - bss:permission/restricted-repository-management/record-deposit
+  - bss:permission/restricted-repository-management/read-deposit-record
+  basis: owned_by
+  roles:
+  - bss:role/records-manager
 - id: bss:access/retention-period-look-up-for-employee-records
   label: Look up the retention period for employee records
   description: Reading the published period that applies to the employee record of a person whose employment has ended, so that it can be carried out where the record is held.
@@ -1773,6 +1873,17 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/procurement-guidance-curator
+- id: bss:access/subscription-end-data-handling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/subscription-end-data-handling/read-data-rules
+  - bss:permission/subscription-end-data-handling/propose-data-rules
+  - bss:permission/subscription-end-data-handling/approve-data-rules
+  basis: owned_by
+  roles:
+  - bss:role/records-manager
 - id: bss:access/support-tmlu-needs-identification
   label: Support a team's TMLU needs identification
   description: Offer a team structure, prompts and a draft list of needs, record that the support has ended and see where a request stands.
@@ -1848,6 +1959,18 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/team-purchasing-coordinator
+- id: bss:access/team-risk-reporting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/team-risk-reporting/list-team-risks
+  - bss:permission/team-risk-reporting/propose-team-risk-report
+  - bss:permission/team-risk-reporting/approve-team-risk-report
+  - bss:permission/team-risk-reporting/read-team-risk-report
+  basis: owned_by
+  roles:
+  - bss:role/bss-work-coordinator
 - id: bss:access/team-use-of-people-enablement
   label: Use People Enablement's hiring services as a team
   description: 'As the team running its own hiring: pick up the current materials, read the screening result and the partner recommendation it asked for, ask for help engaging a chosen partner, and tell Business Support that the hiring has ended.'
@@ -1916,6 +2039,16 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/contract-counsel
+- id: bss:access/unresolved-issue-handover
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/unresolved-issue-handover/hand-over-unresolved-issue
+  - bss:permission/unresolved-issue-handover/read-unresolved-issue
+  basis: owned_by
+  roles:
+  - bss:role/mediator
 - id: bss:access/usage-report-issuing
   label: Issue and review teams' usage reports
   description: Issue each team's usage report from recorded service usage and have the issued reports to hand when Business Support compares demand with its capacity.

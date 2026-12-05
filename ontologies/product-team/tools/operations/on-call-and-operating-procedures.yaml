@@ -17,8 +17,8 @@ contract: "pt:catalog/contract/on-call-and-operating-procedures"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product's production operations tooling."
 
 operations:
   - id: "pt:operation/on-call-and-operating-procedures/record-on-call-duty"

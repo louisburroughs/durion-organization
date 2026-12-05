@@ -1,0 +1,231 @@
+# Tool design for the capability "Corporate capital spending planning". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/corporate-capital-spending-planning, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the line between routine and larger items is NOT set. No operation here
+# sorts an item by an assumed limit. A larger item is approved by the board, never here.
+# No operation places an order or pays.
+
+id: "mgmt:tools/operations/corporate-capital-spending-planning"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/corporate-capital-spending-planning"
+contract: "mgmt:catalog/contract/corporate-capital-spending-planning"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/corporate-capital-spending-planning/read-capital-spending-plan"
+    purpose: "Read the corporation's own planned capital items and where each stands: planned, decided inside the team, put to the board, approved or not approved."
+    kind: query
+    when_to_use: >-
+      Use it to see whether a capital item of the corporation's own is planned and decided at its level,
+      for example before a purchase is prepared.
+    when_not_to_use: >-
+      It says nothing about portfolio capital, funding envelopes or corporate retained funds.
+      It is not the report of spend against the plan.
+    inputs:
+      - fact: "The capital need"
+        from: "mgmt:role/management-budget-steward"
+        personal_data: false
+        required: conditional
+        note: "When one item is asked about."
+    outputs:
+      - fact: "The capital spending plan"
+        to: "mgmt:role/management-budget-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 3]
+    errors:
+      - "mgmt.not-ready.capital-need-not-stated"
+      - "mgmt.not-ready.capital-item-not-decided"
+      - "mgmt.not-ready.board-decision-not-given"
+    permission: "mgmt:permission/corporate-capital-spending-planning/read-capital-spending-plan"
+    callers:
+      roles:
+        - "mgmt:role/management-budget-steward"
+        - "mgmt:role/management-consensus-facilitator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/corporate-capital-spending-planning/propose-capital-item-case"
+    purpose: "Prepare the case for a capital item of the corporation's own and place it in the plan: the need, its expected cost and the options."
+    kind: command
+    when_to_use: >-
+      Use it when a capital need of the corporation's own has been stated and the team wants the case set out.
+      An AI agent may prepare it in a session a person is driving.
+    when_not_to_use: >-
+      A case decides nothing and commits no money. Do not use it for portfolio capital, corporate retained
+      funds or another team's funding; those are returned, to be taken to Capital planning.
+      It does not say whether the item is routine or larger.
+    inputs:
+      - fact: "The capital need"
+        from: "mgmt:role/management-budget-steward"
+        personal_data: false
+        required: always
+        note: "Stated by a Management Team function or drawn from the workplace technology plan."
+      - fact: "The Management Team's own budget"
+        from: "mgmt:subdomain/team-budget"
+        personal_data: false
+        required: always
+      - fact: "The check against funding and cash"
+        from: "mgmt:subdomain/capital-planning"
+        personal_data: false
+        required: open
+        note: "No context-map row carries it (contract open question 6)."
+    outputs:
+      - fact: "The capital spending plan"
+        to: "mgmt:subdomain/team-budget"
+        personal_data: false
+      - fact: "The matter, returned as not for this capability"
+        to: "mgmt:role/management-budget-steward"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 5, 6, 7]
+    errors:
+      - "mgmt.not-ready.operating-budget-missing"
+      - "mgmt.not-ready.capital-need-not-stated"
+      - "mgmt.not-permitted.not-corporate-own-capital-spending"
+      - "mgmt.undecided.capital-or-operating-spending"
+      - "mgmt.undecided.capital-item-beyond-budget-or-cash"
+    permission: "mgmt:permission/corporate-capital-spending-planning/propose-capital-item-case"
+    callers:
+      roles:
+        - "mgmt:role/management-budget-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2 and 4: what makes an item capital, and what follows when it does not fit the budget or the cash forecast."
+
+  - id: "mgmt:operation/corporate-capital-spending-planning/record-routine-item-decision"
+    purpose: "Record what the Management Team has decided on a routine capital item and, where it decided to spend, pass what the plan provides for on to Procurement."
+    kind: command
+    when_to_use: >-
+      Use it when the team has itself decided a routine item of the corporation's own capital spending.
+    when_not_to_use: >-
+      Never for a larger item: that goes to the board. Never by or for an AI agent, and never on a case
+      the team has not decided. It places no order and pays nothing.
+    inputs:
+      - fact: "The team's consensus on the item"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+      - fact: "The line between routine and larger items"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Not set (contract open question 1)."
+    outputs:
+      - fact: "The decision on a routine item"
+        to: "mgmt:subdomain/team-budget"
+        personal_data: false
+      - fact: "What the plan provides for"
+        to: "mgmt:subdomain/procurement"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [2, 4, 7]
+    errors:
+      - "mgmt.declined.consensus-not-reached"
+      - "mgmt.undecided.routine-or-larger-capital-item"
+      - "mgmt.undecided.capital-item-beyond-budget-or-cash"
+      - "mgmt.undecided.personal-stake-in-decision"
+      - "mgmt.not-ready.capital-item-not-decided"
+    permission: "mgmt:permission/corporate-capital-spending-planning/record-routine-item-decision"
+    callers:
+      roles:
+        - "mgmt:role/management-budget-steward"
+        - "mgmt:role/management-consensus-facilitator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1, 3 and 6: the line is not set, and no context-map row carries what the plan provides for to Procurement."
+
+  - id: "mgmt:operation/corporate-capital-spending-planning/request-board-approval"
+    purpose: "Put a larger capital item, with its case, forward for the board's approval."
+    kind: command
+    when_to_use: >-
+      Use it when the team has agreed to put a larger item of the corporation's own capital spending to the board.
+    when_not_to_use: >-
+      Never for a routine item, and never for portfolio capital. It approves nothing:
+      the item is not approved until the board has approved it.
+    inputs:
+      - fact: "The team's consensus on the item"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "That the team agreed to put the item forward."
+      - fact: "The line between routine and larger items"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Not set (contract open question 1)."
+    outputs:
+      - fact: "A larger item, for approval"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [3, 7]
+    errors:
+      - "mgmt.declined.consensus-not-reached"
+      - "mgmt.undecided.routine-or-larger-capital-item"
+      - "mgmt.not-ready.capital-need-not-stated"
+    permission: "mgmt:permission/corporate-capital-spending-planning/request-board-approval"
+    callers:
+      roles:
+        - "mgmt:role/management-budget-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 5: whether the item goes to the board directly (context map) or through Board reporting in Governance (journey map) is not settled, so the destination is open."
+
+  - id: "mgmt:operation/corporate-capital-spending-planning/record-board-outcome"
+    purpose: "Record the board's decision on a larger capital item as the board gave it and, where approved, pass what the plan provides for on to Procurement."
+    kind: command
+    when_to_use: >-
+      Use it when the board's decision on a larger item has been brought back.
+    when_not_to_use: >-
+      Never before the board has decided, and never to record an approval the board has not given.
+      It places no order and pays nothing.
+    inputs:
+      - fact: "The board's approval, brought back"
+        from: "external party: board of directors and advisors"
+        personal_data: false
+        required: always
+        note: "Through an anti-corruption layer; in the journey map, through Board reporting in Governance."
+    outputs:
+      - fact: "The capital spending plan"
+        to: "mgmt:subdomain/team-budget"
+        personal_data: false
+      - fact: "What the plan provides for"
+        to: "mgmt:subdomain/procurement"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [3, 4]
+    errors:
+      - "mgmt.not-ready.board-decision-not-given"
+      - "mgmt.declined.board-approval-not-given"
+      - "mgmt.not-ready.capital-item-not-decided"
+    permission: "mgmt:permission/corporate-capital-spending-planning/record-board-outcome"
+    callers:
+      roles:
+        - "mgmt:role/management-budget-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 5 and 6: what the team may do when the board does not approve, and the missing row to Procurement."
+
+events: []
+
+open_questions:
+  - "No event is written: no cross-domain contract links Team budget & profit-share allocation with Procurement, Capital planning or Governance; the one context-map row is with the board, an external party."
+  - "No operation sorts an item into routine or larger: no line is set, and none may be assumed."
+  - "The board acts as a group outside these operations; no board member is a caller here."

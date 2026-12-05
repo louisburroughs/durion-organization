@@ -1,0 +1,201 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/restricted-repository-management, for one journey only:
+# keeping and disposing of applicant records (bss:journey/applicant-record-lifecycle, stage 1).
+#
+# Kept visible: whether the applicant record is kept in a restricted repository provided here
+# is not decided, so every operation that would touch an applicant record is marked open.
+# Access to a restricted record is never granted by these operations; it is granted in
+# Identity & access management.
+
+id: "bss:tools/operations/restricted-repository-management"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/restricted-repository-management"
+contract: "bss:catalog/contract/restricted-repository-management"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/restricted-repository-management/check-repository-for-record-kind"
+    purpose: "Tell whether a restricted repository is provided for a kind of record, and under which rules."
+    kind: query
+    when_to_use: >-
+      Use it before a record is to be kept with restricted access, to learn whether a
+      restricted repository is provided for its kind; in this journey, when an applicant
+      record is opened.
+    when_not_to_use: >-
+      It shows no record and no record's content, and grants no access. It does not decide
+      whether a kind of record is sensitive: where that is not defined, it says so.
+    inputs:
+      - fact: "The record put forward"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Here only the kind of record, not the record. For this journey the Candidate screener asks; no context-map row carries it (contract open question 2)."
+      - fact: "The repository rules"
+        from: "bss:role/records-manager"
+        personal_data: false
+        required: always
+        note: "None is written yet (contract open question 3)."
+    outputs:
+      - fact: "Whether a restricted repository is provided for a kind of record"
+        to: "open"
+        personal_data: false
+    preconditions: []
+    guarantees: [6]
+    errors:
+      - "bss.not-found.no-restricted-repository-for-record-kind"
+      - "bss.undecided.sensitive-record-kinds-not-defined"
+      - "bss.undecided.applicant-record-in-restricted-repository"
+      - "bss.undecided.restricted-repository-handover-message"
+    permission: "bss:permission/restricted-repository-management/check-repository-for-record-kind"
+    callers:
+      roles:
+        - "bss:role/records-manager"
+        - "bss:role/access-administrator"
+        - "bss:role/candidate-screener"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Whether applicant records are kept in a restricted repository is open (contract open question 1); the Candidate screener is listed although no context-map row links Candidate screening support (2)."
+
+  - id: "bss:operation/restricted-repository-management/record-repository-rules"
+    purpose: "Record the rules for a restricted repository: the kind of record it is provided for, and how records in it are organised and controlled."
+    kind: command
+    when_to_use: >-
+      Use it when the person holding the Records manager role sets or changes the rules for
+      a restricted repository, or settles a case the rules did not cover by a rule.
+    when_not_to_use: >-
+      It grants no access and sets no access policy: who may see a restricted record follows
+      the access policy and is granted in Identity & access management. It sets no retention
+      period. An AI agent does not set the rules on its own.
+    inputs:
+      - fact: "The repository rules"
+        from: "bss:role/records-manager"
+        personal_data: false
+        required: always
+      - fact: "The Records manager's decision on a case the rules do not cover"
+        from: "bss:role/records-manager"
+        personal_data: false
+        required: conditional
+        note: "When a rule is set because of such a case. What may be decided is open (contract open question 3); the flag is to be reviewed."
+    outputs:
+      - fact: "Whether a restricted repository is provided for a kind of record"
+        to: "bss:subdomain/records-management-retention"
+        personal_data: false
+    preconditions: []
+    guarantees: [2, 5, 6]
+    errors:
+      - "bss.undecided.sensitive-record-kinds-not-defined"
+      - "bss.undecided.applicant-record-in-restricted-repository"
+      - "bss.undecided.access-policy-not-defined"
+    permission: "bss:permission/restricted-repository-management/record-repository-rules"
+    callers:
+      roles:
+        - "bss:role/records-manager"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No repository rule is written, which kinds of record are sensitive is not defined, and which system provides a repository is not decided (contract open questions 3, 4 and 6)."
+
+  - id: "bss:operation/restricted-repository-management/record-deposit"
+    purpose: "Place a record of a covered kind in its restricted repository, organised as the rules say, and record the deposit."
+    kind: command
+    when_to_use: >-
+      Use it when a record of a kind the repository rules cover is to be kept with restricted
+      access. It runs by rule; a record the rules do not cover is not placed and goes to the
+      Records manager.
+    when_not_to_use: >-
+      Never to give anyone sight of a record: ask Identity & access management. Never to
+      dispose of or remove a record: use records disposal. Do not use it for an applicant
+      record while it is undecided whether applicant records are kept here. No record is
+      ever placed in the organization ontology.
+    inputs:
+      - fact: "The record put forward"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "An input fact, not a request to be approved. Personal data where the record is about a person; for an applicant record it is held in Candidate screening support. No context-map row carries it (contract open question 2)."
+      - fact: "The repository rules"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The record held in the restricted repository"
+        to: "bss:subdomain/records-management-retention"
+        personal_data: true
+      - fact: "The record of the deposit"
+        to: "bss:subdomain/records-management-retention"
+        personal_data: true
+      - fact: "The case for the Records manager"
+        to: "bss:role/records-manager"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 3, 4, 5]
+    errors:
+      - "bss.not-ready.repository-rules-not-set"
+      - "bss.not-ready.repository-case-awaits-records-manager"
+      - "bss.undecided.sensitive-record-kinds-not-defined"
+      - "bss.undecided.applicant-record-in-restricted-repository"
+      - "bss.declined.access-not-granted-by-repository-management"
+      - "bss.declined.repository-management-disposes-of-nothing"
+      - "bss.undecided.restricted-repository-handover-message"
+    permission: "bss:permission/restricted-repository-management/record-deposit"
+    callers:
+      roles:
+        - "bss:role/records-manager"
+        - "bss:role/candidate-screener"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Whether an applicant record is deposited here and who is then its holder is open (contract open question 1); what the record of a deposit records about a person is open (7). The Candidate screener is listed for this journey although no context-map row carries the record (2)."
+
+  - id: "bss:operation/restricted-repository-management/read-deposit-record"
+    purpose: "Read the record of what was placed in a restricted repository: which kind of record, when and under which rules."
+    kind: query
+    when_to_use: >-
+      Use it to show that a record was placed with restricted access, or to see what a
+      restricted repository holds by kind when access to it is granted or reviewed.
+    when_not_to_use: >-
+      It never shows a record's content; sight of a record needs access granted in Identity
+      & access management. It is not evidence of who has seen a record.
+    inputs:
+      - fact: "The record put forward"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "Which deposit, or which kind of record, is asked about; personal data where it names the person a record is about."
+    outputs:
+      - fact: "The record of the deposit"
+        to: "open"
+        personal_data: true
+    preconditions: []
+    guarantees: [6]
+    errors:
+      - "bss.not-found.no-restricted-repository-for-record-kind"
+      - "bss.undecided.restricted-repository-handover-message"
+    permission: "bss:permission/restricted-repository-management/read-deposit-record"
+    callers:
+      roles:
+        - "bss:role/records-manager"
+        - "bss:role/access-administrator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What the record of a deposit records about a person, and who may read it, is open (contract open question 7)."
+
+events: []
+
+open_questions:
+  - "No event is defined: no context-map row and no cross-domain contract carries a record, a deposit or its record between Records management & retention and Candidate screening support or another team (contract open question 2)."
+  - "No operation grants, reviews or removes access to a restricted repository: that is access provisioning, access review and access revocation in Identity & access management. How the access held reaches this capability inside the domain is a shared model, not designed here."
+  - "No operation takes a record out of a restricted repository: release, production and disposal belong to other capabilities, and this journey does not use them at stage 1."
+  - "No operation records the Records manager's decision on a case the rules do not cover as its own step: what may be decided is open (contract open question 3). Today it shows only as a new rule (record-repository-rules)."
+  - "Which system provides a restricted repository is not decided (contract open question 6), so realization stays not_decided."
+  - "The personal-data flags follow the contract's Inputs and Outputs and have not been reviewed against a privacy requirement; none is published."

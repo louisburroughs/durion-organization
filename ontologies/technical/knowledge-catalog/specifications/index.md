@@ -7,6 +7,8 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | Entry | Description | Status |
 | --- | --- | --- |
 | [Advancement and transfer reporting](advancement-and-transfer-reporting.feature) | 5 scenarios. | draft |
+| [Billing service sourcing](billing-service-sourcing.feature) | 5 scenarios. | draft |
+| [Build-or-buy evaluation](build-or-buy-evaluation.feature) | 4 scenarios. | draft |
 | [Capability assessment](capability-assessment.feature) | 5 scenarios. | draft |
 | [Commitment matching](commitment-matching.feature) | 4 scenarios. | draft |
 | [Conduct and conflict-of-interest application](conduct-and-conflict-of-interest-application.feature) | 5 scenarios. | draft |
@@ -26,6 +28,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Responsibility cover planning](responsibility-cover-planning.feature) | 4 scenarios. | draft |
 | [Sandbox provisioning](sandbox-provisioning.feature) | 4 scenarios. | draft |
 | [Shared vendor selection](shared-vendor-selection.feature) | 5 scenarios. | draft |
+| [Standard billing integration](standard-billing-integration.feature) | 5 scenarios. | draft |
 | [Team risk reporting](team-risk-reporting.feature) | 5 scenarios. | draft |
 | [Team work planning](team-work-planning.feature) | 5 scenarios. | draft |
 | [Technical risk reporting](technical-risk-reporting.feature) | 4 scenarios. | draft |
@@ -34,3 +37,4 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [TMLU record keeping](tmlu-record-keeping.feature) | 5 scenarios. | draft |
 | [TMLU review](tmlu-review.feature) | 4 scenarios. | draft |
 | [Transfer candidate availability](transfer-candidate-availability.feature) | 5 scenarios. | draft |
+| [Vendor and licence assessment](vendor-and-licence-assessment.feature) | 5 scenarios. | draft |

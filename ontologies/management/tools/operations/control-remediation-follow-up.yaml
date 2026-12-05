@@ -1,0 +1,277 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/control-remediation-follow-up.
+id: "mgmt:tools/operations/control-remediation-follow-up"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/control-remediation-follow-up"
+contract: "mgmt:catalog/contract/control-remediation-follow-up"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/control-remediation-follow-up/record-control-shortfall"
+    purpose: "Record a shortfall found in a required control as open against that control."
+    kind: command
+    when_to_use: >-
+      Use it when an approved result of control testing, or the findings of an inspection or
+      an audit, show that a required control does not work. The finding is an input fact.
+    when_not_to_use: >-
+      Do not use it for a draft test result, or to propose a fix. It never records a fact
+      about one person.
+    inputs:
+      - fact: "A shortfall from control testing"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: conditional
+        note: "When testing finds one."
+      - fact: "The findings of an inspection"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: conditional
+        note: "When an inspection finds a shortfall."
+      - fact: "The findings of an audit"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "Open: no context-map row carries audit findings to Compliance as shortfalls (contract open question 6)."
+    outputs:
+      - fact: "The shortfall record"
+        to: "mgmt:subdomain/compliance"
+        personal_data: false
+      - fact: "Open shortfalls as control status"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 4, 6]
+    errors:
+      - "mgmt.undecided.audit-shortfall-link-not-agreed"
+      - "mgmt.undecided.operating-domain-of-control-not-recorded"
+    permission: "mgmt:permission/control-remediation-follow-up/record-control-shortfall"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/compliance-officer"
+      moment: before_effect
+      what_is_approved: "That the shortfall stands as recorded against the control."
+    open: true
+    open_note: "How findings of the outside auditor, a certification audit or a government inquiry arrive is open (contract open question 6). Whether recording needs an approval of its own is open (open question 7)."
+
+  - id: "mgmt:operation/control-remediation-follow-up/propose-control-fix"
+    purpose: "Propose a fix for an open shortfall, to be agreed with the domain that operates the control and approved by the Compliance officer."
+    kind: command
+    when_to_use: >-
+      Use it when a shortfall is recorded as open and has no agreed fix, or a proposed fix
+      was declined or not agreed.
+    when_not_to_use: >-
+      Do not use it to instruct a domain or a team: a proposed fix is never an agreed fix. It
+      makes no fix itself.
+    inputs:
+      - fact: "The shortfall record"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The proposed fix"
+        to: "mgmt:role/compliance-officer"
+        personal_data: false
+      - fact: "The proposed fix"
+        to: "open"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 5, 6]
+    errors:
+      - "mgmt.not-found.control-shortfall-not-found"
+      - "mgmt.undecided.operating-domain-of-control-not-recorded"
+      - "mgmt.undecided.working-standard-update-link-not-agreed"
+    permission: "mgmt:permission/control-remediation-follow-up/propose-control-fix"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+        - "mgmt:role/standards-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/compliance-officer"
+      moment: before_effect
+      what_is_approved: "That the proposed fix, agreed with the operating domain, stands as the agreed fix."
+    open: true
+    open_note: "Which domain operates a control, which role agrees for it and by which link the proposal reaches it are open (contract open question 1). A fix that requires a working standard to change has no link to Standards (open question 5)."
+
+  - id: "mgmt:operation/control-remediation-follow-up/approve-control-fix"
+    purpose: "Approve a proposed fix the operating domain has agreed to, so that it stands as the agreed fix."
+    kind: command
+    when_to_use: >-
+      Use it when the domain that operates the control has agreed to the proposed fix and the
+      Compliance officer accepts it.
+    when_not_to_use: >-
+      Never called by an AI agent. Not for a fix the operating domain has not agreed to: what
+      follows a disagreement is not decided. It closes no shortfall.
+    inputs:
+      - fact: "The proposed fix"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+      - fact: "The operating domain's agreement"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Open: which domain and role (contract open question 1)."
+      - fact: "The approval or the decline"
+        from: "mgmt:role/compliance-officer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The agreed fix"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [2, 3, 5]
+    errors:
+      - "mgmt.not-found.control-shortfall-not-found"
+      - "mgmt.not-ready.fix-not-agreed-with-operating-domain"
+      - "mgmt.undecided.fix-disagreement-with-operating-domain"
+    permission: "mgmt:permission/control-remediation-follow-up/approve-control-fix"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/compliance-officer"
+      moment: before_effect
+      what_is_approved: "The fix, as the one agreed with the domain that operates the control."
+    open: true
+    open_note: "What the approval tests, and what follows a disagreement, are open (contract open questions 2 and 7)."
+
+  - id: "mgmt:operation/control-remediation-follow-up/decline-control-fix"
+    purpose: "Decline a proposed fix, so that it does not stand and the shortfall stays open."
+    kind: command
+    when_to_use: >-
+      Use it when the Compliance officer does not accept a proposed fix.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not close or withdraw the shortfall.
+    inputs:
+      - fact: "The proposed fix"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+      - fact: "The approval or the decline"
+        from: "mgmt:role/compliance-officer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The proposed fix"
+        to: "mgmt:role/compliance-officer"
+        personal_data: false
+    preconditions: []
+    guarantees: [2, 3]
+    errors:
+      - "mgmt.declined.control-fix-not-accepted"
+      - "mgmt.not-found.control-shortfall-not-found"
+    permission: "mgmt:permission/control-remediation-follow-up/decline-control-fix"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/compliance-officer"
+      moment: before_effect
+      what_is_approved: "That the proposed fix does not stand."
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/control-remediation-follow-up/record-shortfall-closure"
+    purpose: "Record that a shortfall is closed, once the agreed fix has been made and the control has been retested."
+    kind: command
+    when_to_use: >-
+      Use it when control testing has retested the control after the agreed fix was made.
+    when_not_to_use: >-
+      Do not use it because the fix was made: a shortfall stays open until the retest. It
+      makes no retest; control testing does. What follows a retest that still fails is not
+      decided.
+    inputs:
+      - fact: "The shortfall record"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+      - fact: "The retest result"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The shortfall record"
+        to: "mgmt:subdomain/compliance"
+        personal_data: false
+      - fact: "Open shortfalls as control status"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+    preconditions: [1, 4]
+    guarantees: [3, 4]
+    errors:
+      - "mgmt.not-found.control-shortfall-not-found"
+      - "mgmt.not-ready.control-not-retested"
+      - "mgmt.undecided.failed-retest-not-defined"
+    permission: "mgmt:permission/control-remediation-follow-up/record-shortfall-closure"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/compliance-officer"
+      moment: before_effect
+      what_is_approved: "That the shortfall is closed on the retest result."
+    open: true
+    open_note: "What follows a failed retest, and whether closing needs an approval of its own, are open (contract open questions 4 and 7)."
+
+  - id: "mgmt:operation/control-remediation-follow-up/list-open-shortfalls"
+    purpose: "List the shortfalls that are open, each with its control and whether a fix is agreed."
+    kind: query
+    when_to_use: >-
+      Use it in Enterprise risk when control status is taken into the enterprise risk picture,
+      and in Compliance to follow fixes up and ask for retests.
+    when_not_to_use: >-
+      It is not the status of every control; control testing holds that. An empty list is not
+      a finding that every control works.
+    inputs: []
+    outputs:
+      - fact: "Open shortfalls as control status"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+      - fact: "The shortfall record"
+        to: "mgmt:subdomain/compliance"
+        personal_data: false
+    preconditions: []
+    guarantees: [3, 4, 6]
+    errors:
+      - "mgmt.undecided.remediation-time-limit-not-defined"
+    permission: "mgmt:permission/control-remediation-follow-up/list-open-shortfalls"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+        - "mgmt:role/enterprise-risk-officer"
+        - "mgmt:role/standards-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Whether a fix has a time limit, and so whether an overdue fix can be shown, is open (contract open question 3). Whether the operating domain may read its own shortfalls here is not decided."
+
+open_questions:
+  - "No event is defined: open shortfalls pass inside the Risk & Compliance domain, and neither the agreement of a fix with an operating domain nor the update of a working standard has a context-map row."
+  - "The method gives one approve operation (the fix). Recording a shortfall and closing it carry an approval block as the mode requires; whether each needs its own approve operation is for the Technical Team's method and the steward."
+  - "The operating domain's agreement is an input fact, not an operation of this capability: how it is given is open (contract open question 1)."

@@ -34,6 +34,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Expense advice](expense-advice.md) | Advises a team on planned and recurring expenses and how they affect its product economics and budget. | draft |
 | [External coach engagement](external-coach-engagement.md) | Brings in an outside coaching provider when a need exceeds in-house coaching, translating the provider's terms at the edge. | draft |
 | [Funding and phasing options](funding-and-phasing-options.md) | Works out funding, phasing or lower-cost alternatives when a team's plan does not fit its budget, so the team has a viable path forward. | draft |
+| [Goal and measure-setting methods](goal-and-measure-setting-methods.md) | Provides the method teams use to choose their own goals, measures, baselines and targets, and to review performance against them, without setting any goal or target for them. | draft |
 | [Hiring and interviewing training and materials](hiring-and-interviewing-training.md) | Trains teams in how to hire and interview, and publishes the materials they use, so they can run their own hiring. | draft |
 | [Hiring under corporate procedures](hiring-under-corporate-procedures.md) | Carrying a selected candidate through hiring within corporate personnel and budget procedures. | draft |
 | [Identity lifecycle management](identity-lifecycle-management.md) | Creates, maintains and retires the identities of people, services and agents that access is granted to. | draft |
@@ -41,6 +42,8 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Legal constraint explanation](legal-constraint-explanation.md) | Explains to a team which legal constraints apply to what it wants to do, and why. | draft |
 | [Legal hold handling](legal-hold-handling.md) | Receives legal hold requests, sets what each hold covers across everything Durion holds, tells whoever holds the records to suspend their disposal, and lifts the hold when the matter ends. | draft |
 | [Legal obligation tracking](legal-obligation-tracking.md) | Keeps a current view of the legal obligations that bind Durion and exchanges it with the Management Team's compliance owner. | draft |
+| [Market and competitor research methods](market-and-competitor-research-methods.md) | Provides methods teams use to size a market and to analyse competitors and substitute products for their own product. | draft |
+| [Conflict coaching suitability check](mediation-suitability-screening.md) | Checks, before and during conflict coaching, whether the matter is a disagreement that coaching and advice can help with, or a conduct or wage complaint that belongs to Human Resources (or to Governance when it is about a Management... | draft |
 | [Member departure handover](member-departure-handover.md) | Reallocating a departing or long-absent member's responsibilities and commitments among the remaining members, planning cover for a long absence and handing over the work in progress. | draft |
 | [Member selection](member-selection.md) | Choosing who joins the Business Support Team, with the team making the selection decision. | draft |
 | [New member onboarding](new-member-onboarding.md) | Bringing a new member into the team's ways of working and first responsibilities. | draft |
@@ -54,9 +57,11 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Privacy requirements publication](privacy-requirements-publication.md) | Turns privacy law into published requirements that every team must meet, with explanation and help to meet them. | draft |
 | [Privileged access register](privileged-access-register.md) | Keeps a record of who holds administrative access to Durion's critical systems, accounts and shared secrets, and flags any held by a single person or team. | draft |
 | [Product P&L reporting](product-p-l-reporting.md) | Builds each team's product-level profit-and-loss view from the books and actuals the Management Team keeps. | draft |
+| [Product results explanation](product-results-explanation.md) | Walks a team through its numbers, explaining what drove the period's results and how its profit participation was derived. | draft |
 | [Profit participation calculation](profit-participation-calculation.md) | Calculates each team's profit participation under the Management Team's profit rules and issues the result to the team. | draft |
 | [Profit-share allocation](profit-share-allocation.md) | Allocating among members the Business Support Team's agreed percentage of total company profits. | draft |
 | [Purchase requirements definition](purchase-requirements-definition.md) | Helps a team turn a need into clear requirements and a request it can send to vendors. | draft |
+| [Quote comparison](quote-comparison.md) | Helping a team compare vendor quotes on a like-for-like basis before it chooses. | draft |
 | [Records disposal](records-disposal.md) | Sets how records are disposed of at the end of their retention period in a controlled, evidenced way, and disposes of the records it holds itself, while whoever holds any other record carries out its disposal. | draft |
 | [Recruiting partner engagement support](recruiting-partner-engagement-support.md) | Helps a team engage a chosen recruiting partner, including getting terms and a contract in place. | draft |
 | [Recruiting partner performance review](recruiting-partner-performance-review.md) | Tracks how engaged recruiting partners perform, so that later recommendations to teams are grounded in results. | draft |
@@ -65,6 +70,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Resignation receipt](resignation-receipt.md) | Receiving a member's resignation on behalf of the team and passing it to Employment & separation. | draft |
 | [Responsibility allocation](responsibility-allocation.md) | Deciding which member carries which of the Business Support Team's responsibilities. | draft |
 | [Responsibility cover planning](responsibility-cover-planning.md) | Managing the Business Support Team's own key-person dependency by identifying the responsibilities that only one member can carry and arranging a second member able to cover each. | draft |
+| [Restricted repository management](restricted-repository-management.md) | Provides restricted repositories for sensitive company records and keeps them organised and controlled. | draft |
 | [Retention schedule management](retention-schedule-management.md) | Sets and publishes how long each kind of record Durion holds is kept and when it is disposed of, covering company records, customer data inside a product, workplace mail and chat, AI agent logs and the records each team keeps itself. | draft |
 | [Role and pay framework alignment](role-and-pay-framework-alignment.md) | Keeps training and materials consistent with the Management Team's role and pay frameworks, so that what a team reads about roles and pay when it hires matches what the Management Team has published. | draft |
 | [Screening criteria definition](screening-criteria-definition.md) | Agrees with the requesting team the criteria candidates are filtered against before screening starts. | draft |
@@ -82,6 +88,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Team capacity planning](team-capacity-planning.md) | Balancing the team's available capacity against expected demand for its services. | draft |
 | [Team coaching](team-coaching.md) | Coaches a whole team on working without managers, helping it build its own sustainable ways of working. | draft |
 | [Team decision log](team-decision-log.md) | Recording the team's collective decisions and their status so members can find and revisit them. | draft |
+| [Team risk reporting](team-risk-reporting.md) | Identifying the risks to the Business Support Team's own delivery and budget and reporting them to the Management Team's enterprise risk owner. | draft |
 | [Team usage reporting](team-usage-reporting.md) | Reporting each team's service usage back to it transparently. | draft |
 | [Team work planning](team-work-planning.md) | Planning and coordinating the Business Support Team's own work. | draft |
 | [TMLU commitment negotiation support](tmlu-commitment-negotiation-support.md) | Facilitates the negotiation of TMLU commitments between a member and the team; the team keeps the record. | draft |
@@ -90,6 +97,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [TMLU procedure guidance](tmlu-procedure-guidance.md) | Explains the Management Team's TMLU procedures to teams and helps them apply them. | draft |
 | [TMLU record keeping](tmlu-record-keeping.md) | Keeping the Business Support Team's own TMLU records, outside this repository, and carrying out the retention rules and legal holds that apply to them. | draft |
 | [Trade compliance advice](trade-compliance-advice.md) | Advises the Management Team's compliance owner and Product Teams on the sanctions and export-control constraints that apply, including how a team classifies its own product. | draft |
+| [Unresolved issue handover](unresolved-issue-handover.md) | Passes a collective issue that the people could not settle with conflict coaching on to consensus facilitation, without passing on what was said. | draft |
 | [Vacancy definition](vacancy-definition.md) | Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. | draft |
 | [Vendor security requirements guidance](vendor-security-requirements-guidance.md) | Explains the security requirements vendors must meet and helps a team check a vendor against them. | draft |
 | [Vendor security requirements](vendor-security-requirements.md) | Defines the security requirements vendors must meet and helps assess vendors against them. | draft |

@@ -1,0 +1,182 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/corporate-performance-measurement"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/corporate-performance-measurement"
+contract: "mgmt:catalog/contract/corporate-performance-measurement"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/corporate-performance-measurement/propose-measure"
+    purpose: "Put forward a draft definition of a corporate performance measure with a proposed baseline, or a change to one."
+    kind: command
+    when_to_use: >-
+      Use it when measures are set for newly set or renewed corporate goals, or when a measure
+      no longer shows progress toward its goal.
+    when_not_to_use: >-
+      A proposal is never a measure and is never monitored. Do not use it to record a value.
+    inputs:
+      - fact: "The corporate themes and goals"
+        from: "mgmt:subdomain/strategy"
+        personal_data: false
+        required: always
+      - fact: "A proposed measure, or a change to one"
+        from: "mgmt:subdomain/strategy"
+        personal_data: false
+        required: always
+      - fact: "Analytics methods and common metric definitions"
+        from: "bss:subdomain/business-analytics-methods-training"
+        personal_data: false
+        required: open
+        note: "Open: which Management subdomain uses them (Management domain map, open question 3)."
+    outputs:
+      - fact: "A proposed measure, or a change to one"
+        to: "mgmt:role/chief-executive-officer"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 4]
+    errors:
+      - "mgmt.not-found.themes-and-goals-not-set"
+      - "mgmt.undecided.corporate-measures-not-chosen"
+      - "mgmt.undecided.corporate-measure-and-common-metric-definition"
+    permission: "mgmt:permission/corporate-performance-measurement/propose-measure"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/portfolio-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Which measures are kept and who decides them are open (entry, open questions 1 and 2); the proposal goes to the graph's accountable role, a candidate."
+
+  - id: "mgmt:operation/corporate-performance-measurement/approve-measure"
+    purpose: "Decide a proposed measure's definition and baseline, so that it is monitored."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the accountable role decides a proposed measure or a proposed
+      change.
+    when_not_to_use: >-
+      Never called by an AI agent. It sets no corporate goal and computes no value.
+    inputs:
+      - fact: "A proposed measure, or a change to one"
+        from: "mgmt:subdomain/strategy"
+        personal_data: false
+        required: always
+      - fact: "The decision on a measure"
+        from: open
+        personal_data: false
+        required: always
+        note: "Open: who decides."
+    outputs:
+      - fact: "The corporate performance measures"
+        to: "mgmt:subdomain/strategy"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 4]
+    errors:
+      - "mgmt.not-ready.corporate-measure-not-decided"
+      - "mgmt.not-ready.corporate-measure-not-baselined"
+      - "mgmt.undecided.corporate-measure-decision-authority"
+      - "mgmt.undecided.goal-changed-while-measured"
+    permission: "mgmt:permission/corporate-performance-measurement/approve-measure"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/chief-executive-officer"
+      moment: before_effect
+      what_is_approved: "The measure's definition and its baseline."
+    open: true
+    open_note: "Who decides a measure is open (entry, open question 1); the approver is the graph's accountable role, a candidate."
+
+  - id: "mgmt:operation/corporate-performance-measurement/record-measure-value"
+    purpose: "Compute a defined measure's value from its sources and record it against the baseline."
+    kind: command
+    when_to_use: >-
+      Use it on the measure's monitoring schedule, or when the measures are collected for board
+      reporting, once the sources the definition names are at hand.
+    when_not_to_use: >-
+      Never for a draft measure, and never with an estimate in place of a missing source. It
+      changes no definition and no baseline.
+    inputs:
+      - fact: "Financial actuals"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: conditional
+        note: "When the measure's definition uses them. No context-map row carries them (contract open question 1)."
+      - fact: "The state of the products and Product Teams"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: conditional
+        note: "When the measure's definition uses them."
+    outputs:
+      - fact: "The corporate performance measures"
+        to: "mgmt:subdomain/strategy"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [2, 4, 5]
+    errors:
+      - "mgmt.not-found.corporate-measure-not-defined"
+      - "mgmt.not-ready.corporate-measure-not-decided"
+      - "mgmt.not-ready.corporate-measure-not-baselined"
+      - "mgmt.not-ready.corporate-measure-source-missing"
+      - "mgmt.undecided.open-period-figures-in-corporate-measures"
+    permission: "mgmt:permission/corporate-performance-measurement/record-measure-value"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/portfolio-steward"
+      ai_agent: unattended
+      on_behalf_of: not_applicable
+    open: true
+    open_note: "How often measures are monitored, and whether a period that is not closed may be used, are open (entry, open questions 2 and 5)."
+
+  - id: "mgmt:operation/corporate-performance-measurement/read-measures"
+    purpose: "See the corporate performance measures: definition, baseline, current value and progress."
+    kind: query
+    when_to_use: >-
+      Use it when reviewing progress toward the corporate goals, or when collecting the measures
+      for the board's reporting.
+    when_not_to_use: >-
+      It never returns a draft as a measure, and it is not a way to send measures outside the
+      company.
+    inputs: []
+    outputs:
+      - fact: "The corporate performance measures"
+        to: "mgmt:subdomain/strategy"
+        personal_data: false
+      - fact: "The corporate performance measures"
+        to: "mgmt:subdomain/governance"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "mgmt.not-found.corporate-measure-not-defined"
+      - "mgmt.not-ready.corporate-measure-source-missing"
+    permission: "mgmt:permission/corporate-performance-measurement/read-measures"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/portfolio-steward"
+        - "mgmt:role/corporate-secretary"
+      ai_agent: unattended
+      on_behalf_of: not_applicable
+    open: true
+    open_note: "Whether Existing investor relations or Business Support roles may read the measures is open: journeys use them there and no context-map row carries them (contract open question 2)."
+
+events: []
+
+open_questions:
+  - "No event is defined: the hand-over to Board reporting stays inside the Strategy & Governance domain, and no cross-domain contract carries the measures or the financial actuals."
+  - "The primary mode is deterministic; choosing and baselining a measure fall under the secondary mode (AI-assisted), so approve-measure carries a human approval although the primary mode asks for none."
+  - "Setting a baseline is part of approve-measure; whether a baseline can be reset on its own is not recorded."

@@ -1,0 +1,148 @@
+# Tool design for the capability "Budget spend tracking" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/budget-spend-tracking, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: this capability follows the Management Team's OWN spending only.
+# It changes no budget and no books, and it compares nothing for a Product Team.
+# What counts as drift is not set; no operation applies an assumed measure.
+
+id: "mgmt:tools/operations/budget-spend-tracking"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/budget-spend-tracking"
+contract: "mgmt:catalog/contract/budget-spend-tracking"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/budget-spend-tracking/record-spend-against-budget"
+    purpose: "Set the Management Team's reported spend for a period against its operating budget and keep the resulting budget position."
+    kind: command
+    when_to_use: >-
+      Use it when the Management Team's own spend report for a period has been issued.
+    when_not_to_use: >-
+      Never for another team's spend. It changes neither the budget nor the books,
+      and it shows only spend that was reported and a budget the team has set.
+    inputs:
+      - fact: "The Management Team's operating budget"
+        from: "mgmt:subdomain/team-budget"
+        personal_data: false
+        required: always
+      - fact: "The Management Team's own spend report"
+        from: "mgmt:subdomain/payables"
+        personal_data: true
+        required: always
+        note: "Flagged until decided: whether the report shows which person claimed or spent. No context-map row carries it (contract open question 3)."
+      - fact: "The team's actuals from the books"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: true
+        required: open
+        note: "Open: whether beside the report or only through it. No context-map row."
+    outputs:
+      - fact: "The budget position"
+        to: "mgmt:subdomain/team-budget"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 4, 5]
+    errors:
+      - "mgmt.not-ready.operating-budget-missing"
+      - "mgmt.not-found.spend-report-not-issued"
+      - "mgmt.not-permitted.not-management-team-spend"
+      - "mgmt.not-permitted.tracking-changes-no-budget"
+      - "mgmt.undecided.spend-reporting-period"
+      - "mgmt.undecided.capital-plan-spend-tracking"
+    permission: "mgmt:permission/budget-spend-tracking/record-spend-against-budget"
+    callers:
+      roles:
+        - "mgmt:role/management-budget-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 3 to 5: no row carries the report or the actuals, capital-plan spend, and what the report holds."
+
+  - id: "mgmt:operation/budget-spend-tracking/read-budget-position"
+    purpose: "Read the Management Team's spending for a period compared with its operating budget, and what is left."
+    kind: query
+    when_to_use: >-
+      Use it to see how the Management Team's spending stands against its own budget,
+      for example before the team decides a spending item.
+    when_not_to_use: >-
+      It says nothing about another team's budget, a funding envelope or corporate retained funds.
+      It is not the spend report itself; that is read in Payables.
+    inputs:
+      - fact: "The Management Team's operating budget"
+        from: "mgmt:subdomain/team-budget"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The budget position"
+        to: "mgmt:role/management-budget-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 5]
+    errors:
+      - "mgmt.not-ready.operating-budget-missing"
+      - "mgmt.not-found.spend-report-not-issued"
+      - "mgmt.not-permitted.not-management-team-spend"
+    permission: "mgmt:permission/budget-spend-tracking/read-budget-position"
+    callers:
+      roles:
+        - "mgmt:role/management-budget-steward"
+        - "mgmt:role/management-consensus-facilitator"
+        - "mgmt:role/management-work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/budget-spend-tracking/check-budget-drift"
+    purpose: "Check whether the Management Team's spending has drifted from its operating budget, so that plans can be adjusted in work planning."
+    kind: query
+    when_to_use: >-
+      Use it after spend has been set against the budget, to learn whether there is a drift to act on.
+    when_not_to_use: >-
+      It adjusts no plan and changes no budget: plans are adjusted in the team's work planning
+      and a budget change is the team's consensus decision.
+    inputs:
+      - fact: "What counts as drift"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Not set (contract open question 2)."
+    outputs:
+      - fact: "The drift"
+        to: "mgmt:role/management-budget-steward"
+        personal_data: false
+      - fact: "The drift"
+        to: "mgmt:subdomain/project-management"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [3, 4]
+    errors:
+      - "mgmt.not-ready.operating-budget-missing"
+      - "mgmt.not-found.spend-report-not-issued"
+      - "mgmt.undecided.budget-drift-not-defined"
+    permission: "mgmt:permission/budget-spend-tracking/check-budget-drift"
+    callers:
+      roles:
+        - "mgmt:role/management-budget-steward"
+        - "mgmt:role/management-work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 2: what counts as drift, who is told and when, is not set."
+
+events: []
+
+open_questions:
+  - "No event is written: the Management Team's own spend report and its actuals cross from Finance & Investor Relations with no context-map row and no cross-domain contract; Payables is the side that exposes the report."
+  - "The drift stays inside Team Management (Team budget & profit-share allocation to Project management), where subdomains may share a model."
+  - "The secondary mode (AI-autonomous) has AI explain drift; no operation is designed for it while drift is undefined."
+  - "A Product Team's journeys use this capability (pt:journey/product-purchase-to-payment stage 7); no Product Team role is a caller here, since by the contract nothing is compared for another team."

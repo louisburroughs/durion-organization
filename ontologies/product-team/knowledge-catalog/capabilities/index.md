@@ -6,6 +6,7 @@ What the business can do. Back to the [catalog index](../index.md).
 
 | Entry | Description | Status |
 | --- | --- | --- |
+| [Account expansion](account-expansion.md) | Identifying and pursuing opportunities for an existing customer to use more of the product. | draft |
 | [Approved knowledge publishing](approved-knowledge-publishing.md) | Making the approved catalog available as the product's published language for support, marketing and customer education. | draft |
 | [Authorized venture handover](authorized-venture-handover.md) | Passes the proposal, the drafted ontology and what the proposing team learned to whoever takes up the venture once the Management Team has authorized it, including the first members it forms for a new Product Team. | draft |
 | [Billing integration operation](billing-integration-operation.md) | Embedding the standard billing service in the product and keeping the integration running. | draft |
@@ -21,6 +22,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Customer analysis](customer-analysis.md) | Analyzes the customer base, such as segments, acquisition and retention patterns. | draft |
 | [Customer contract register](customer-contract-register.md) | Keeps the register of the team's signed customer contracts, what each one obliges the team to do and the service levels promised to each customer. | draft |
 | [Customer discovery research](customer-discovery-research.md) | Actively explores customer problems through interviews, surveys and observation, beyond what arrives as feedback. | draft |
+| [Customer off-boarding](customer-off-boarding.md) | Carrying out the end of a customer's subscription with the customer, following the off-boarding process developed in Business Support's Contract support and using the tools built in the Technical Team's Automation & agent tooling to... | draft |
 | [Customer screening referral](customer-screening-referral.md) | Passes a prospective customer's details to Compliance for trade screening before terms are agreed, and acts on the result. | draft |
 | [Customer terms negotiation](customer-terms-negotiation.md) | Agrees commercial terms with a customer on the plans and prices the team has set. | draft |
 | [Deadlock escalation](deadlock-escalation.md) | Taking an issue that stays unresolved after direct discussion, renegotiation, facilitation and conflict coaching to the Management Team. | draft |

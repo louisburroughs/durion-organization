@@ -1,0 +1,45 @@
+# id: bss:catalog/specification/mediation-suitability-screening
+# status: draft
+# steward: TBD
+# capability: bss:capability/mediation-suitability-screening
+# Roles named here are candidate roles from the graph; none is agreed.
+# Written for mgmt:journey/escalated-deadlock-resolution, stage 2. The capability is a
+# proposal (label: Conflict coaching suitability check; the id keeps the earlier name).
+# No scenario covers a matter that holds both a disagreement and a complaint, what Business
+# Support must do when the person does not report, whether "conflict coaching was not the
+# applicable step" is recorded for the process history, or what is kept of a check: all are
+# open questions in the capability entry. No scenario states any law.
+Feature: Conflict coaching suitability check
+  Before and during conflict coaching the Conflict coach checks whether the matter is
+  a disagreement that coaching and advice can help with, or a conduct or wage complaint.
+
+  Scenario: A disagreement goes on to conflict coaching
+    Given people in a disagreement have asked for conflict coaching
+    When the Conflict coach judges the matter to be a disagreement that coaching and advice can help with
+    Then conflict coaching goes on
+    And any resolution stays the people's own
+
+  Scenario: A conduct or wage complaint is not taken into conflict coaching
+    Given people have asked for conflict coaching
+    When the Conflict coach judges the matter to be a conduct or wage complaint
+    Then conflict coaching does not take the complaint
+    And the person is told that such complaints are received in Human Resources
+    And the decision to report stays with the person
+    And nothing that was said is passed on
+
+  Scenario: A complaint about a Management Team member is pointed to Governance
+    Given people have asked for conflict coaching
+    When the Conflict coach judges the matter to be a conduct or wage complaint about a Management Team member
+    Then the person is told that such complaints are received in Governance
+    And the decision to report stays with the person
+
+  Scenario: A complaint that comes up during conflict coaching is checked in the same way
+    Given the Conflict coach is coaching people in a disagreement
+    When something a person raises is a conduct or wage complaint
+    Then the Conflict coach does not receive, investigate or decide the complaint
+    And the person is told where such complaints are received
+
+  Scenario: Nobody outside the engagement learns what the check found
+    Given the Conflict coach has judged a matter raised in conflict coaching
+    When somebody outside the engagement asks what was said or whether a complaint was raised
+    Then nothing that was said is passed on

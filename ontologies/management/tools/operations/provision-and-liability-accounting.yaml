@@ -1,0 +1,190 @@
+# Tool design for the capability "Provision and liability accounting" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/provision-and-liability-accounting, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a provision is in the books only once a role holder has approved it;
+# nothing is recognised on an assumed policy; recording settles and pays nothing.
+
+id: "mgmt:tools/operations/provision-and-liability-accounting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/provision-and-liability-accounting"
+contract: "mgmt:catalog/contract/provision-and-liability-accounting"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/provision-and-liability-accounting/propose-provision"
+    purpose: "Draft a provision, a penalty or a contingent liability for an obligation that has been made known, for a role holder to approve."
+    kind: command
+    when_to_use: >-
+      Use it when a claim, an assessment, a penalty, an exposure or a customer commitment
+      has been made known and may give rise to a provision, or when a product's remaining
+      obligations are to be provided for in a wind-down. The obligation arrives as a fact.
+    when_not_to_use: >-
+      It puts nothing in the books. It never recognises or measures on an assumed policy,
+      and never settles a claim, agrees a penalty or pays. Where it is not recorded which
+      obligations remain for a product, it stops.
+    inputs:
+      - fact: "The obligation"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "An input fact, not a request that is approved. From Disputes & claims, Compliance, Enterprise risk or Tax & statutory filings; no context-map row carries it. Flagged because a claim may be by or against a person."
+      - fact: "The remaining obligations of a product"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "In a wind-down. Open: who states them."
+      - fact: "The rule in force"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+        note: "Open: no accounting policy is recorded."
+    outputs:
+      - fact: "The proposed provision, awaiting approval"
+        to: "mgmt:role/financial-controller"
+        personal_data: true
+    preconditions: [1, 4]
+    guarantees: [2, 4, 5, 6]
+    errors:
+      - "mgmt.not-ready.obligation-not-made-known"
+      - "mgmt.undecided.provision-recognition-policy-not-defined"
+      - "mgmt.undecided.remaining-obligations-at-wind-down"
+      - "mgmt.undecided.obligation-handover-not-agreed"
+      - "mgmt.undecided.provision-release-not-defined"
+      - "mgmt.not-permitted.not-part-of-provision-accounting"
+    permission: "mgmt:permission/provision-and-liability-accounting/propose-provision"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/financial-controller"
+      moment: before_effect
+      what_is_approved: "That the drafted provision, penalty or contingent liability is recorded in the books."
+    open: true
+    open_note: "The policy, the hand-over of the obligation and the wind-down case are open (contract open questions 1 to 3). No role of another subdomain is a caller: the obligation is an input fact."
+
+  - id: "mgmt:operation/provision-and-liability-accounting/approve-provision"
+    purpose: "Approve a proposed provision, so that it is recorded in the books."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role accepts the recognition and the
+      measurement of a proposed provision.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves no settlement and no payment, and records
+      nothing into a closed period.
+    inputs:
+      - fact: "The proposed provision, awaiting approval"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: true
+        required: always
+      - fact: "The approval or the decline of a proposed provision"
+        from: "mgmt:role/financial-controller"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The provision in the books"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 4, 6]
+    errors:
+      - "mgmt.not-found.provision-not-found"
+      - "mgmt.undecided.entry-for-closed-period"
+    permission: "mgmt:permission/provision-and-liability-accounting/approve-provision"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/financial-controller"
+      moment: before_effect
+      what_is_approved: "That the provision stands in the books as proposed."
+    open: true
+    open_note: "Who may approve, and whether a large provision goes further, are open (contract open question 4)."
+
+  - id: "mgmt:operation/provision-and-liability-accounting/decline-provision"
+    purpose: "Decline a proposed provision, so that it does not stand and the books are unchanged."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role does not accept a proposed provision.
+    when_not_to_use: >-
+      Never called by an AI agent. Declining says nothing about the claim or the penalty
+      itself.
+    inputs:
+      - fact: "The proposed provision, awaiting approval"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "That the proposal was declined"
+        to: "open"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [3]
+    errors:
+      - "mgmt.not-found.provision-not-found"
+      - "mgmt.declined.provision-not-accepted"
+    permission: "mgmt:permission/provision-and-liability-accounting/decline-provision"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/financial-controller"
+      moment: before_effect
+      what_is_approved: "That the proposed provision does not stand."
+    open: true
+    open_note: "Nothing carries the decline back to whoever made the obligation known (contract open question 7)."
+
+  - id: "mgmt:operation/provision-and-liability-accounting/read-provision"
+    purpose: "Read a provision in the books, or a proposed provision and what became of it."
+    kind: query
+    when_to_use: >-
+      Use it to see whether a provision is proposed, recorded or declined, for the close
+      and for the financial statements.
+    when_not_to_use: >-
+      It changes nothing and returns no facts of a claim: those stay where they are held.
+      A proposed provision is never returned as recorded.
+    inputs:
+      - fact: "The obligation"
+        from: "open"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The provision in the books"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 6]
+    errors:
+      - "mgmt.not-found.provision-not-found"
+      - "mgmt.not-ready.provision-not-approved"
+    permission: "mgmt:permission/provision-and-liability-accounting/read-provision"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No event is defined: no cross-domain contract carries an obligation to this capability or a provision from it."
+  - "No operation releases or uses a provision: how that is done is not recorded (contract open question 6)."
+  - "The personal-data flags are set where a claim may be by or against a person; Data Management & Security has not reviewed them."

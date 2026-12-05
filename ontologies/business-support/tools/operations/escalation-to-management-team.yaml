@@ -1,0 +1,244 @@
+# Tool design for the capability "Escalation to Management Team" (Business Support Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from bss:catalog/contract/escalation-to-management-team, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the mode is AI-assisted. An AI agent may draft the escalation record
+# from the steps already taken in a session a person is driving; no command runs with
+# no person present, and nothing is taken to the Management Team on a draft alone.
+# No operation resolves an issue, declares an emergency, or makes the outcome of an
+# escalation the team's decision.
+
+id: "bss:tools/operations/escalation-to-management-team"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/escalation-to-management-team"
+contract: "bss:catalog/contract/escalation-to-management-team"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/escalation-to-management-team/propose-escalation-record"
+    purpose: "Draft the escalation record of an unresolved issue: what the issue is and which steps the team has already taken."
+    kind: command
+    when_to_use: >-
+      Use it when the team has sought consensus on an issue and not reached it, to prepare the record the
+      team's members will judge and present. An AI agent may draft it from the steps already taken in a
+      session a person is driving.
+    when_not_to_use: >-
+      A draft takes nothing to the Management Team and is not a judgement that consensus has failed.
+      It names steps only and never holds what was said in coaching. Do not use it to help another team
+      escalate: that is Coaching & Advice.
+    inputs:
+      - fact: "A matter the team must decide collectively and has not decided"
+        from: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: "Personal data depends on the matter (a hiring selection concerns candidates; a TMLU matter concerns a member)."
+      - fact: "Which steps the team has taken to resolve the issue (never the content of coaching)"
+        from: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "A drafted escalation record, kept in the team"
+        to: "bss:role/bss-consensus-steward"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [5, 6]
+    errors:
+      - "bss.not-ready.own-consensus-not-sought"
+      - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
+    permission: "bss:permission/escalation-to-management-team/propose-escalation-record"
+    callers:
+      roles:
+        - "bss:role/bss-consensus-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What an escalation record holds, and how a matter resting on a member's TMLU or on candidates is put, are open (contract open question 7); so is whether it and the process history are one report (open question 11)."
+
+  - id: "bss:operation/escalation-to-management-team/hand-over-escalation"
+    purpose: "Take an issue the team cannot resolve by consensus to the Management Team (Governance) for resolution."
+    kind: command
+    when_to_use: >-
+      Use it when the team's members have themselves judged that consensus has failed; for one of the
+      team's own hiring decisions, only once consensus facilitation has been tried and consensus is still
+      not reached.
+    when_not_to_use: >-
+      Never on a draft alone and never by an AI agent. It resolves nothing and decides nothing for the
+      team: the issue stays undecided. Do not use it for a hiring decision before consensus facilitation,
+      or for an issue that cannot wait for consensus (use the emergency referral).
+    inputs:
+      - fact: "A matter the team must decide collectively and has not decided"
+        from: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: "Personal data depends on the matter."
+      - fact: "That the team's members judge that consensus has failed"
+        from: "bss:role/bss-consensus-steward"
+        personal_data: false
+        required: always
+        note: "The judgement is the members'; the graph has no role for a team member as such. How it is reached is open (contract open question 9)."
+      - fact: "Which steps the team has taken to resolve the issue (never the content of coaching)"
+        from: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "That consensus facilitation was tried on the matter and consensus is still not reached"
+        from: "bss:subdomain/consensus-facilitation-escalation-support"
+        personal_data: false
+        required: conditional
+        note: "When the issue is a hiring decision. Open for other matters (contract open question 5); facilitation of the team's own disagreement is parked (open question 3)."
+    outputs:
+      - fact: "That the Business Support Team has an issue it cannot resolve by consensus, what the issue is and which steps have been taken"
+        to: "mgmt:subdomain/governance"
+        personal_data: true
+      - fact: "That the issue is escalated and still undecided"
+        to: "bss:role/bss-consensus-steward"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 5, 6, 8]
+    errors:
+      - "bss.not-ready.own-consensus-not-sought"
+      - "bss.not-ready.own-failed-consensus-not-judged-by-members"
+      - "bss.not-ready.own-consensus-facilitation-not-tried"
+      - "bss.undecided.consensus-facilitation-of-own-team"
+      - "bss.undecided.own-persistent-deadlock-criteria"
+      - "bss.undecided.own-escalation-procedure-not-defined"
+      - "bss.undecided.own-service-complaint-escalation-route"
+    permission: "bss:permission/escalation-to-management-team/hand-over-escalation"
+    callers:
+      roles:
+        - "bss:role/bss-consensus-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Only a hiring decision has a context-map row and a cross-domain contract; for any other matter the route, the steps that must come first and the receiving role are open (contract open questions 1, 4, 5, 6 and 8)."
+
+  - id: "bss:operation/escalation-to-management-team/hand-over-emergency-referral"
+    purpose: "Refer to the Management Team an issue of the team that crosses teams or cannot wait for consensus."
+    kind: command
+    when_to_use: >-
+      Use it when the team has an issue that crosses teams or cannot wait for consensus, so that the
+      Management Team can declare and coordinate an emergency and make the binding decisions.
+    when_not_to_use: >-
+      It declares no emergency and leads none. Do not use it for a security incident: that referral
+      starts in Security operations & incident response. Do not use it for a failed consensus that can
+      wait: use the escalation.
+    inputs:
+      - fact: "That the team has an issue that crosses teams or cannot wait for consensus, and what it is"
+        from: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: "Personal data depends on the matter."
+    outputs:
+      - fact: "That the team has an issue that crosses teams or cannot wait for consensus"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: true
+    preconditions: []
+    guarantees: [7]
+    errors:
+      - "bss.declined.own-cross-team-emergency-not-led-by-team"
+      - "bss.undecided.own-emergency-referral-route"
+    permission: "bss:permission/escalation-to-management-team/hand-over-emergency-referral"
+    callers:
+      roles:
+        - "bss:role/bss-consensus-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries an emergency referral from this subdomain, and nothing says what makes an issue one that cannot wait or who in the team may refer it (contract open question 2)."
+
+  - id: "bss:operation/escalation-to-management-team/record-escalation-outcome"
+    purpose: "Record what the Management Team returned on an escalated issue, for the team to take up."
+    kind: command
+    when_to_use: >-
+      Use it when the Management Team has given its outcome on an issue the team escalated. For a hiring
+      decision the outcome is recorded as direction, and the matter goes back to the team's own consensus.
+    when_not_to_use: >-
+      Never to record the outcome as the team's decision on a hiring matter, to open a vacancy or to hand
+      anybody over for employment. It does not record the team's decision itself: that is Team decision
+      log. It does not cover the team resolving the issue itself after escalating: that handling is not
+      decided.
+    inputs:
+      - fact: "What the Management Team returns on the escalated issue"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: always
+        note: "No context-map row carries it back (contract open question 1). Personal data depends on the matter."
+    outputs:
+      - fact: "For a hiring decision, direction to the team; for any other matter, open"
+        to: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: true
+    preconditions: []
+    guarantees: [4]
+    errors:
+      - "bss.not-found.own-escalated-issue-not-found"
+      - "bss.declined.own-escalation-outcome-not-the-teams-decision"
+      - "bss.undecided.own-escalation-outcome-for-other-matters"
+      - "bss.withdrawn.own-escalated-issue-resolved-in-team"
+    permission: "bss:permission/escalation-to-management-team/record-escalation-outcome"
+    callers:
+      roles:
+        - "bss:role/bss-consensus-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What the outcome is for the team when the matter is not a hiring decision, where its receipt sits, and what follows when the team resolves the issue itself or still cannot reach consensus, are open (contract open questions 5 and 10)."
+
+  - id: "bss:operation/escalation-to-management-team/read-escalation"
+    purpose: "Read where an unresolved issue stands: drafted, escalated, or returned with an outcome."
+    kind: query
+    when_to_use: >-
+      Use it to see whether an issue has been taken to the Management Team and whether an outcome has
+      come back, for example before the team takes a returned hiring decision up again.
+    when_not_to_use: >-
+      It changes nothing. It does not say that the team has decided the matter, and it shows nothing of
+      the process history reported to the Management Team or of any coaching.
+    inputs:
+      - fact: "A matter the team must decide collectively and has not decided"
+        from: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the issue is drafted, escalated and still undecided, or returned with an outcome"
+        to: "bss:role/bss-consensus-steward"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "bss.not-found.own-escalated-issue-not-found"
+    permission: "bss:permission/escalation-to-management-team/read-escalation"
+    callers:
+      roles:
+        - "bss:role/bss-consensus-steward"
+        - "bss:role/bss-membership-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "bss:event/escalation-to-management-team/own-hiring-decision-escalated"
+    direction: emits
+    fact: "Business Support's own hiring decisions escalated when consensus is still not reached after facilitation"
+    personal_data: true
+    cross_domain_contract: "bss:catalog/contract/consensus-decisions-escalation-to-governance-own-hiring-decisions-escalated"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "bss:operation/escalation-to-management-team/hand-over-escalation"
+
+open_questions:
+  - "No event is written for an escalated matter that is not a hiring decision, for the Management Team's outcome coming back, or for an emergency referral: no context-map row and no cross-domain contract carries any of them from this subdomain (contract open questions 1 and 2)."
+  - "No operation asks for consensus facilitation or for escalation readiness guidance: those are Coaching & Advice capabilities; that facilitation was tried is an input fact. Whether Business Support can facilitate its own disagreement is parked (contract open question 3)."
+  - "The members' judgement that consensus has failed must come from the members, but the graph has no role id for a team member as such; the caller is the candidate Business Support consensus steward role only."
+  - "Whether the event carries personal data depends on what an escalated hiring decision holds, which is open (cross-domain contract, open question 2); it is flagged true until decided."
+  - "No operation withdraws an escalation; what happens when the team resolves the issue itself after escalating is open (contract open question 10)."
+  - "No review of the personal-data flags by Data Management & Security has been done."

@@ -6,6 +6,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 
 | Entry | Description | Status |
 | --- | --- | --- |
+| [Account expansion](account-expansion.feature) | 4 scenarios. | draft |
 | [Approved knowledge publishing](approved-knowledge-publishing.feature) | 4 scenarios. | draft |
 | [Authorized venture handover](authorized-venture-handover.feature) | 4 scenarios. | draft |
 | [Billing integration operation](billing-integration-operation.feature) | 4 scenarios. | draft |
@@ -21,6 +22,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Customer analysis](customer-analysis.feature) | 4 scenarios. | draft |
 | [Customer contract register](customer-contract-register.feature) | 5 scenarios. | draft |
 | [Customer discovery research](customer-discovery-research.feature) | 4 scenarios. | draft |
+| [Customer off-boarding](customer-off-boarding.feature) | 5 scenarios. | draft |
 | [Customer screening referral](customer-screening-referral.feature) | 4 scenarios. | draft |
 | [Customer terms negotiation](customer-terms-negotiation.feature) | 4 scenarios. | draft |
 | [Deadlock escalation](deadlock-escalation.feature) | 5 scenarios. | draft |

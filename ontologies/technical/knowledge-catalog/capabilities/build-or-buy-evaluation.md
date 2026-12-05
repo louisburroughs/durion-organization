@@ -1,0 +1,101 @@
+---
+id: tech:catalog/capability/build-or-buy-evaluation
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/build-or-buy-evaluation]
+sources:
+  - ontologies/technical/domain-models/domain-map.md (Architecture & Standards; Component sourcing (build or buy); purpose rule "Demonstrate, don't police"; scope decision "Billing")
+  - ontologies/technical/domain-models/context-map.md (subdomain link Component sourcing to Reusable frameworks & components, "sourced or built components"; External parties, "Technology vendors & open-source communities")
+  - ontologies/technical/domain-models/journey-map.md (Deciding to build or buy a technical component)
+  - ontologies/management/domain-models/journey-map.md (Contracting a vendor every product depends on; Exiting or replacing a critical vendor)
+  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - mgmt:catalog/policy/corporate-buying-sits-in-procurement
+  - tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
+  - tech:catalog/policy/one-standard-billing-service-for-every-product
+---
+
+# Build-or-buy evaluation
+
+Decides, for a technical component, whether to source it or build it. It evaluates and decides the route; it buys nothing, signs nothing, builds nothing and obliges no Product Team to adopt the result.
+
+## Where it sits
+
+Subdomain **Component sourcing (build or buy)**, in the Technical Team's **Architecture & Standards** domain ("Deciding whether to source or build components", domain map). The subdomain says where the responsibility sits; it does not act.
+
+The graph relates the capability to:
+
+- **Reusable frameworks & components**, in the same domain ("destination of the sourced or built component"); context-map row "Component sourcing (build or buy) | Reusable frameworks & components | sourced or built components".
+- Business Support's **Sourcing & purchasing** ("sourcing and purchasing advice"). No context-map row runs between Component sourcing and Sourcing & purchasing (Open questions 5).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** Sourcing analyst (`tech:role/sourcing-analyst`). The decision "needs an accountable role; AI gathers options and compares them" (graph mode reason). The role's own description speaks of "build-or-buy recommendations" (Open questions 1).
+- **Contributing:** Component maintainer (`tech:role/component-maintainer`): "Estimate of the build and upkeep effort for the build option". Reference architect (`tech:role/reference-architect`): "Fit of each option with the reference architectures".
+
+## How it is done
+
+Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "The decision weighs cost, risk and strategy and needs an accountable role; AI gathers options and compares them."
+
+## Starts when
+
+- A team or the Technical Team needs a technical component that several products could embed, and the options have been assessed (`tech:journey/build-or-buy-decision`, trigger and stages 1 to 3).
+- A vendor every product will depend on is being chosen (`mgmt:journey/shared-vendor-contracting`, stage 1), or replaced (`mgmt:journey/supplier-exit`, stage 3; `tech:journey/mandatory-change-method-supply`, stage 2).
+- A recommended component has a vulnerability, a licence change or an end of support and the recommendation is reviewed (`tech:journey/recommended-component-watch`, stage 3).
+- Other journeys use it at a point where a team weighs a purchase: `tech:journey/agent-framework-recommendation` (stage 4), `bss:journey/open-source-licence-clearance` (stage 1), `bss:journey/purchase-advice` (stage 3), `pt:journey/product-purchase-to-payment` (stage 2), `pt:journey/team-vendor-exit` (stage 2). What a Product Team or Business Support asks of it there is not recorded (Open questions 4).
+
+## Ends when
+
+The Sourcing analyst has decided whether the component is to be sourced or built, and the **build-or-buy outcome** is recorded in Component sourcing with the options that were compared. What follows (assessing and selecting a vendor, buying, building, taking the component into the reusable set) is other capabilities' work.
+
+## Exceptions
+
+Settled by a recorded decision or a catalog rule:
+
+- **Evaluating buys nothing.** Buying for the corporation sits in Procurement; a Product Team buys for itself within its limits ([Corporate buying sits in Procurement](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md), points 1 and 2, Management Team, draft). For a vendor every product depends on, the contract is held in Procurement ([policy](../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md)).
+- **An outcome binds no Product Team.** "Demonstrate, don't police": adoption is driven by demonstrated value and only standards approved by the Management Team's Standards subdomain bind (Technical domain map, purpose). A build-or-buy outcome is not a standard.
+- **Billing is the recorded exception to free choice:** it stays standardized, and its service is "most likely" a third party ([policy](../policies/one-standard-billing-service-for-every-product.md)). Whether building it is still weighed here is open (Open questions 3).
+- **A comparison prepared with AI is not an outcome.** The accountable role decides (graph mode reason; candidate).
+
+Not settled; each is an open question:
+
+- Whether the outcome is a decision or a recommendation that needs agreement elsewhere when money is spent (Open questions 1).
+- Who buys a component that is to be sourced for shared use (Open questions 2).
+- What the options are weighed against (Open questions 6).
+
+## Rules it depends on
+
+- [Corporate buying sits in Procurement](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md) (Management Team, draft), points 1, 2 and 5 (the limits for outside buying are set in Governance; their values are not yet defined).
+- [A vendor every product depends on is selected in Component sourcing; its contract is held in Procurement](../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md) (Technical Team, draft).
+- [There is one standard billing service for every product](../policies/one-standard-billing-service-for-every-product.md) (Technical Team, draft).
+- Technical domain map, purpose: "Practices and tooling, not execution" and "Demonstrate, don't police". Recorded; no catalog entry.
+
+## Used by
+
+- `mgmt:journey/shared-vendor-contracting`, "Contracting a vendor every product depends on", stage 1, Selection of the vendor. The specification and contract are written for this journey.
+- Also, in the graphs: `tech:journey/build-or-buy-decision` (stage 3), `tech:journey/agent-framework-recommendation` (stage 4), `tech:journey/recommended-component-watch` (stage 3), `tech:journey/mandatory-change-method-supply` (stage 2), `mgmt:journey/supplier-exit` (stage 3), `bss:journey/open-source-licence-clearance` (stage 1), `bss:journey/purchase-advice` (stage 3), `pt:journey/product-purchase-to-payment` (stage 2) and `pt:journey/team-vendor-exit` (stage 2).
+
+## Specification
+
+[`../specifications/build-or-buy-evaluation.feature`](../specifications/build-or-buy-evaluation.feature)
+
+## Contract
+
+[`../contracts/build-or-buy-evaluation.md`](../contracts/build-or-buy-evaluation.md) (draft). No cross-domain contract: the only context-map row it uses is inside its own domain.
+
+## Personal data
+
+None is needed. Options, vendors and components are facts about organizations and software. A named contact person at a vendor, or a sole trader, would be personal data held in Component sourcing; never in this repository.
+
+## Open questions
+
+1. **Decision or recommendation.** The graph description says "Deciding"; the Sourcing analyst's role description says "build-or-buy recommendations"; `tech:journey/build-or-buy-decision`, stage 3, records the gap: "Whether the recommendation is a decision or needs agreement elsewhere when money is spent is not stated; the outside-buying limits are not yet defined." This entry follows the graph description. If the outcome is only a recommendation, the specification's first scenario changes.
+2. **Who buys a component sourced for shared use.** "Whether a component bought for shared use is bought by Management Procurement or by a team within its limits is not decided" (gap, `tech:journey/build-or-buy-decision`, stage 4).
+3. **Billing.** Whether "most likely a third party" leaves building the billing service to be weighed here.
+4. **What other teams ask of it.** Four Business Support and Product Team journeys use this capability for a team's own purchase. Whether that is the Technical Team's advice on request, and on which link it travels, is not recorded; no context-map row runs from Component sourcing to a Product Team or to Business Support.
+5. **Links the graph has and the context maps do not:** Component sourcing to Business Support's Sourcing & purchasing ("sourcing and purchasing advice").
+6. **What the options are weighed against.** The graph mode reason names cost, risk and strategy; no criteria, weights or thresholds are recorded, and none is invented here.
+7. **Order within stage 1 of this journey.** Build-or-buy evaluation, Vendor and licence assessment, Billing service sourcing and Shared vendor selection share one stage; `tech:journey/build-or-buy-decision` puts assessment (stage 2) before evaluation (stage 3). Whether a shared vendor can be selected before an outcome of "source" is recorded is not stated.
+8. **Role question, parked:** who holds the Sourcing analyst role is a role question for the Management domain map's open questions.

@@ -15,6 +15,18 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/team-governance-liaison
+- id: pt:access/account-expansion
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/account-expansion/record-expansion-opportunity
+  - pt:permission/account-expansion/record-pursuit-decision
+  - pt:permission/account-expansion/record-proposal-outcome
+  - pt:permission/account-expansion/read-expansion-opportunity
+  basis: owned_by
+  roles:
+  - pt:role/customer-success-partner
 - id: pt:access/asking-business-support-for-help-in-a-disagreement
   label: Asking Business Support for help in a disagreement
   description: Asks Business Support for consensus facilitation, conflict coaching or advice for the team, sees whether a request is open and withdraws one. Sees nothing that is said in facilitation or coaching.
@@ -398,6 +410,20 @@ access_capabilities:
   - pt:role/product-marketer
   - pt:role/customer-insight-steward
   - pt:role/customer-success-partner
+- id: pt:access/customer-off-boarding
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/customer-off-boarding/propose-off-boarding-case
+  - pt:permission/customer-off-boarding/approve-off-boarding-case
+  - pt:permission/customer-off-boarding/decline-off-boarding-case
+  - pt:permission/customer-off-boarding/record-reasons-for-leaving
+  - pt:permission/customer-off-boarding/record-off-boarding-complete
+  - pt:permission/customer-off-boarding/read-off-boarding
+  basis: owned_by
+  roles:
+  - pt:role/customer-success-partner
 - id: pt:access/customer-terms-agreement
   label: Agreeing terms with customers
   description: Check proposed terms against the team's plans and prices, record the terms agreed with a customer or that a negotiation ended without agreement, and read agreed terms.
@@ -410,6 +436,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/account-executive
+- id: pt:access/deadlock-escalation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/deadlock-escalation/propose-escalation
+  - pt:permission/deadlock-escalation/hand-over-escalation
+  - pt:permission/deadlock-escalation/record-escalation-outcome
+  - pt:permission/deadlock-escalation/read-escalation
+  basis: owned_by
+  roles:
+  - pt:role/consensus-facilitator
 - id: pt:access/domain-model-drafting-and-agreement-recording
   label: Draft the domain model and record the team's agreement
   description: 'The work of modelling the product''s domain: drafting and putting forward a division into subdomains, recording that the team has agreed it by consensus, and reading the model.'
@@ -1086,6 +1124,18 @@ access_capabilities:
   - pt:permission/customer-contract-register/read-promised-service-levels
   - pt:permission/customer-terms-negotiation/read-agreed-terms
   basis: contributes
+  roles:
+  - pt:role/customer-success-partner
+- id: pt:access/renewal-management
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/renewal-management/list-upcoming-renewals
+  - pt:permission/renewal-management/record-renewal-preparation
+  - pt:permission/renewal-management/record-renewal-outcome
+  - pt:permission/renewal-management/read-renewal
+  basis: owned_by
   roles:
   - pt:role/customer-success-partner
 - id: pt:access/reporting-the-products-financial-risks

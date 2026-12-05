@@ -19,8 +19,8 @@ contract: "pt:catalog/contract/financial-risk-reporting"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
 
 operations:
   - id: "pt:operation/financial-risk-reporting/propose-financial-risk-report"

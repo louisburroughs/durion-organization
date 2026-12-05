@@ -1,0 +1,143 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/market-intelligence-gathering"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/market-intelligence-gathering"
+contract: "mgmt:catalog/contract/market-intelligence-gathering"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/market-intelligence-gathering/record-market-intelligence"
+    purpose: "Record market intelligence collected from industry analysts and associations, with its interpretation."
+    kind: command
+    when_to_use: >-
+      Use it to collect and summarize what industry analysts and associations report on the
+      market, so that it is at hand as evidence for strategy.
+    when_not_to_use: >-
+      Do not use it for a key account's input, and never to state a theme or a goal. It gives
+      nothing about Durion to an outside party.
+    inputs:
+      - fact: "Market intelligence"
+        from: "external party: industry analysts and associations"
+        personal_data: false
+        required: conditional
+        note: "When there is any."
+      - fact: "Analytics methods and training"
+        from: "bss:subdomain/business-analytics-methods-training"
+        personal_data: false
+        required: open
+        note: "Open: which Management subdomain uses the methods (Management domain map, open question 3)."
+    outputs:
+      - fact: "The gathered market intelligence"
+        to: "mgmt:subdomain/strategy"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2, 4]
+    errors:
+      - "mgmt.provider-unavailable.market-source-not-available"
+      - "mgmt.not-ready.market-exchange-not-cleared-at-disclosure-gate"
+      - "mgmt.undecided.market-intelligence-sources-and-frequency"
+      - "mgmt.undecided.market-material-licence-terms"
+    permission: "mgmt:permission/market-intelligence-gathering/record-market-intelligence"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+        - "mgmt:role/portfolio-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/chief-executive-officer"
+      moment: after_effect
+      what_is_approved: "That what was collected and how it was interpreted may stand as evidence for strategy."
+    open: true
+    open_note: "Which sources, how often, who reviews and when, and the licence terms of outside material are open (entry, open questions 2, 7 and 8)."
+
+  - id: "mgmt:operation/market-intelligence-gathering/record-strategic-account-input"
+    purpose: "Record what a key account has said, in a conversation a person held, that bears on strategy."
+    kind: command
+    when_to_use: >-
+      Use it after a person has held the conversation with a key account, to record the input
+      as evidence for strategy.
+    when_not_to_use: >-
+      Never to record input no person gathered from the key account. It does not approach a
+      customer and it promises a customer nothing.
+    inputs:
+      - fact: "Strategic account input"
+        from: "external party: large clients and key accounts"
+        personal_data: true
+        required: conditional
+        note: "When there is any. Open: whether it can name a person at a customer; flagged true as the cautious reading."
+    outputs:
+      - fact: "The gathered strategic account input"
+        to: "mgmt:subdomain/strategy"
+        personal_data: true
+    preconditions: []
+    guarantees: [2, 3, 4]
+    errors:
+      - "mgmt.not-permitted.account-input-not-gathered-by-a-person"
+      - "mgmt.not-ready.market-exchange-not-cleared-at-disclosure-gate"
+      - "mgmt.undecided.key-account-input-route-and-customer-data"
+    permission: "mgmt:permission/market-intelligence-gathering/record-strategic-account-input"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/portfolio-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/chief-executive-officer"
+      moment: after_effect
+      what_is_approved: "That the recorded input is what the key account said to the person who held the conversation."
+    open: true
+    open_note: "The route of key-account input when a Product Team holds the relationship is open (entry, open question 3). The primary mode's rule makes this command unattended; the graph's secondary mode (AI-assisted) is the one that fits it, since a person holds the conversation."
+
+  - id: "mgmt:operation/market-intelligence-gathering/read-market-intelligence"
+    purpose: "See the market intelligence and strategic account input gathered so far."
+    kind: query
+    when_to_use: >-
+      Use it when drafting or reviewing the corporate themes and goals, to see the evidence
+      gathered from the market and from key accounts.
+    when_not_to_use: >-
+      Do not read it as the corporate themes and goals. It returns nothing where nothing has
+      been gathered.
+    inputs: []
+    outputs:
+      - fact: "The gathered market intelligence"
+        to: "mgmt:subdomain/strategy"
+        personal_data: false
+      - fact: "The gathered strategic account input"
+        to: "mgmt:subdomain/strategy"
+        personal_data: true
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.not-found.market-intelligence-not-gathered"
+      - "mgmt.not-permitted.market-intelligence-passed-on-as-strategy"
+      - "mgmt.undecided.market-intelligence-review"
+    permission: "mgmt:permission/market-intelligence-gathering/read-market-intelligence"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+        - "mgmt:role/portfolio-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Whether a Product Team role may read it is open: a Product Team journey uses the capability and no context-map row carries it (contract open question 2)."
+
+events: []
+
+open_questions:
+  - "No event is defined: the external parties connect through an anti-corruption layer with no cross-domain contract, and the output stays inside Strategy."
+  - "The contract has no precondition, so no operation lists one."
+  - "Whether strategic account input is personal data, and where it is held, is open."

@@ -1,0 +1,161 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/investor-feedback-intake"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/investor-feedback-intake"
+contract: "mgmt:catalog/contract/investor-feedback-intake"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/investor-feedback-intake/record-investor-feedback"
+    purpose: "Record investor feedback handed over by Existing investor relations as taken into Strategy, with a summary."
+    kind: command
+    when_to_use: >-
+      Use it when Existing investor relations has handed investor feedback over, to record and
+      summarize it as evidence for strategy.
+    when_not_to_use: >-
+      Do not use it to collect feedback from investors; that sits in Existing investor relations.
+      A summary it records is not the weighed view of what investors expect.
+    inputs:
+      - fact: "Investor feedback"
+        from: "mgmt:subdomain/existing-investor-relations"
+        personal_data: true
+        required: always
+        note: "Open: whether it can name an investor; flagged true as the cautious reading."
+    outputs:
+      - fact: "Investor feedback, taken in"
+        to: "mgmt:subdomain/strategy"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 4]
+    errors:
+      - "mgmt.not-found.investor-feedback-not-handed-over"
+      - "mgmt.undecided.investor-feedback-outside-investor-relations"
+      - "mgmt.undecided.investor-named-in-feedback"
+    permission: "mgmt:permission/investor-feedback-intake/record-investor-feedback"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/investor-relations-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether feedback crosses with the investor's identity, and feedback given outside Existing investor relations, are open (entry, open questions 3 and 4)."
+
+  - id: "mgmt:operation/investor-feedback-intake/record-feedback-weighing"
+    purpose: "Record an accountable person's judgement of what the investor feedback means for the strategy."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the accountable role has weighed the investor feedback.
+    when_not_to_use: >-
+      Never called by an AI agent. It sets no theme or goal, and it does not decide whether an
+      investor's expectation binds.
+    inputs:
+      - fact: "Investor feedback, taken in"
+        from: "mgmt:subdomain/strategy"
+        personal_data: true
+        required: always
+      - fact: "The weighing of the feedback"
+        from: "mgmt:role/chief-executive-officer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Investor feedback, taken in"
+        to: "mgmt:subdomain/strategy"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2, 4]
+    errors:
+      - "mgmt.not-found.investor-feedback-not-handed-over"
+      - "mgmt.not-permitted.investor-feedback-passed-on-as-strategy"
+      - "mgmt.undecided.investor-expectation-binding-force"
+    permission: "mgmt:permission/investor-feedback-intake/record-feedback-weighing"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Whether an investor's expectation can bind the strategy is open (entry, open question 2)."
+
+  - id: "mgmt:operation/investor-feedback-intake/check-reply-against-disclosure-policy"
+    purpose: "Check whether something proposed to be said to investors in reply stays within the disclosure policy and goes through Existing investor relations."
+    kind: query
+    when_to_use: >-
+      Use it before anything about what was done with investor feedback is passed on for
+      investors.
+    when_not_to_use: >-
+      It is not the disclosure gate and clears nothing for release; the gate sits in Governance
+      and Compliance. It sends nothing to investors.
+    inputs:
+      - fact: "What is proposed to be said in reply"
+        from: "mgmt:subdomain/strategy"
+        personal_data: false
+        required: always
+      - fact: "The disclosure policy in force"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "What is proposed to be said in reply"
+        to: "mgmt:subdomain/existing-investor-relations"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [3]
+    errors:
+      - "mgmt.not-found.disclosure-policy-not-in-force"
+      - "mgmt.not-ready.reply-to-investors-not-cleared"
+      - "mgmt.not-permitted.reply-to-investors-outside-investor-relations"
+    permission: "mgmt:permission/investor-feedback-intake/check-reply-against-disclosure-policy"
+    callers:
+      roles:
+        - "mgmt:role/governance-rules-steward"
+        - "mgmt:role/chief-executive-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries a reply from Strategy to Existing investor relations (contract open question 1); the content of the disclosure policy is not recorded."
+
+  - id: "mgmt:operation/investor-feedback-intake/read-investor-feedback"
+    purpose: "See the investor feedback taken into Strategy, and whether a person has weighed it."
+    kind: query
+    when_to_use: >-
+      Use it when drafting or reviewing the corporate themes and goals, to see what investors
+      expect and say.
+    when_not_to_use: >-
+      Do not read it as the corporate themes and goals, and do not read an unweighed summary as
+      the weighed view.
+    inputs: []
+    outputs:
+      - fact: "Investor feedback, taken in"
+        to: "mgmt:subdomain/strategy"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 2, 4]
+    errors:
+      - "mgmt.not-found.investor-feedback-not-handed-over"
+      - "mgmt.not-ready.investor-feedback-not-weighed"
+    permission: "mgmt:permission/investor-feedback-intake/read-investor-feedback"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+        - "mgmt:role/governance-rules-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is defined: the row from Existing investor relations to Strategy is owned on the other side and has no cross-domain contract; nothing is emitted from Strategy on a row."
+  - "The hand-over of investor feedback is an input fact from another domain, not a command with an approval."
+  - "Whether these operations touch personal data depends on whether feedback can name an investor (entry, open question 4)."

@@ -299,6 +299,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "AI can explain drivers and derivations from the reported figures on demand; a person steps in when a team disputes its numbers."
+    sources: ["bss:catalog/capability/product-results-explanation", "bss:catalog/contract/product-results-explanation"]
   - id: bss:capability/cost-driver-analysis
     type: Capability
     label: "Cost driver analysis"
@@ -311,6 +312,7 @@ nodes:
       mode_reason: "AI can find and measure drivers from the data, but causal claims that steer a team's decisions need a role's review."
 
   # Capabilities of Pricing, budgeting & expense advisory
+    sources: ["bss:catalog/capability/cost-driver-analysis", "bss:catalog/contract/cost-driver-analysis"]
   - id: bss:capability/pricing-advice
     type: Capability
     label: "Pricing advice"
@@ -579,6 +581,7 @@ nodes:
       mode_secondary: [ai-led-human-approved]
       provider: third-party
       mode_reason: "Licence advice is legal advice from the outside service; routine clearances flow through within set limits, unusual ones need a role holder's approval."
+    sources: ["bss:catalog/capability/open-source-licence-advice", "bss:catalog/contract/open-source-licence-advice"]
   - id: bss:capability/licence-clearance-recording
     type: Capability
     label: "Licence clearance recording"
@@ -689,6 +692,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "The coach judges that coaching has not settled it and what may be passed; the handover itself is a fixed content-free message."
+    sources: ["bss:catalog/capability/unresolved-issue-handover", "bss:catalog/contract/unresolved-issue-handover"]
   - id: bss:capability/mediation-suitability-screening
     type: Capability
     label: "Conflict coaching suitability check"
@@ -701,6 +705,7 @@ nodes:
       mode_reason: "Telling a disagreement from a conduct or wage complaint is accountable judgement inside a confidential conversation; may be required by law (jurisdiction to check)."
 
   # Capabilities of Consensus facilitation & escalation support
+    sources: ["bss:catalog/capability/mediation-suitability-screening", "bss:catalog/contract/mediation-suitability-screening"]
   - id: bss:capability/consensus-facilitation
     type: Capability
     label: "Consensus facilitation"
@@ -722,6 +727,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Which steps were taken is a factual log reportable by rule; a fixed format keeps coaching content out by construction."
+    sources: ["bss:catalog/capability/escalation-process-history", "bss:catalog/contract/escalation-process-history"]
   - id: bss:capability/escalation-readiness-guidance
     type: Capability
     label: "Escalation readiness guidance"
@@ -977,6 +983,7 @@ nodes:
       mode_reason: "The capability supplies methods, not research; AI drafts them from published practice and a role holder approves each."
 
   # Capabilities of Business analytics methods & training
+    sources: ["bss:catalog/capability/market-and-competitor-research-methods", "bss:catalog/contract/market-and-competitor-research-methods"]
   - id: bss:capability/analytics-method-library
     type: Capability
     label: "Analytics method library"
@@ -987,6 +994,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft and maintain analytics methods; a role holder approves each because teams' analysis depends on their soundness."
+    sources: ["bss:catalog/capability/analytics-method-library", "bss:catalog/contract/analytics-method-library"]
   - id: bss:capability/reporting-standards-definition
     type: Capability
     label: "Reporting standards definition"
@@ -1032,6 +1040,7 @@ nodes:
       mode_reason: "AI drafts the method and a role holder approves it; teams apply it themselves, so no person acts per case."
 
   # Capabilities of Sourcing & purchasing advice
+    sources: ["bss:catalog/capability/goal-and-measure-setting-methods", "bss:catalog/contract/goal-and-measure-setting-methods"]
   - id: bss:capability/sourcing-options-advice
     type: Capability
     label: "Sourcing options advice"
@@ -1055,6 +1064,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Normalising quotes to a like-for-like table is extraction and arithmetic; the team makes the choice and a role samples results afterwards."
+    sources: ["bss:catalog/capability/quote-comparison", "bss:catalog/contract/quote-comparison"]
   - id: bss:capability/budget-and-limit-guidance
     type: Capability
     label: "Budget and limit guidance"
@@ -1112,6 +1122,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can analyse terms, spend and options, but renegotiating or ending a relationship carries commercial and contractual consequences a role should check."
+    sources: ["bss:catalog/capability/renewal-and-exit-advice", "bss:catalog/contract/renewal-and-exit-advice"]
   - id: bss:capability/vendor-security-requirements-guidance
     type: Capability
     label: "Vendor security requirements guidance"
@@ -1269,6 +1280,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Repository structure and access controls are configured rules; a role owns the rules and handles exceptions."
+    sources: ["bss:catalog/capability/restricted-repository-management", "bss:catalog/contract/restricted-repository-management"]
   - id: bss:capability/records-disposal
     type: Capability
     label: "Records disposal"
@@ -1304,6 +1316,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI can draft return, keep and delete rules per product; a role approves them, after which execution and evidence follow rules."
+    sources: ["bss:catalog/capability/subscription-end-data-handling", "bss:catalog/contract/subscription-end-data-handling"]
   - id: bss:capability/records-production
     type: Capability
     label: "Records production"
@@ -1528,6 +1541,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Members judge that consensus has failed and present the issue; AI drafts the escalation record from the steps already taken."
+    sources: ["bss:catalog/capability/escalation-to-management-team", "bss:catalog/contract/escalation-to-management-team"]
   - id: bss:capability/team-decision-log
     type: Capability
     label: "Team decision log"
@@ -1735,6 +1749,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft the risk list from plan and budget data; a member answers for what is reported to Management."
+    sources: ["bss:catalog/capability/team-risk-reporting", "bss:catalog/contract/team-risk-reporting"]
   - id: bss:capability/team-process-improvement
     type: Capability
     label: "Team process improvement"
@@ -8485,6 +8500,271 @@ nodes:
       status: draft
       glossary: bss:catalog/glossary
     sources: ["bss:catalog/glossary"]
+  - id: bss:policy/marketing-and-analytics-methods-and-training-only
+    type: Rule
+    label: "Marketing and analytics: methods and training only"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["bss:catalog/policy/marketing-and-analytics-methods-and-training-only"]
+  - id: bss:specification/analytics-method-library
+    type: Document
+    label: "Analytics method library (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/analytics-method-library"]
+  - id: bss:specification/cost-driver-analysis
+    type: Document
+    label: "Cost driver analysis (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/cost-driver-analysis"]
+  - id: bss:specification/escalation-process-history
+    type: Document
+    label: "Escalation process history (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/escalation-process-history"]
+  - id: bss:specification/escalation-to-management-team
+    type: Document
+    label: "Escalation to Management Team (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/escalation-to-management-team"]
+  - id: bss:specification/goal-and-measure-setting-methods
+    type: Document
+    label: "Goal and measure-setting methods (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/goal-and-measure-setting-methods"]
+  - id: bss:specification/market-and-competitor-research-methods
+    type: Document
+    label: "Market and competitor research methods (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/market-and-competitor-research-methods"]
+  - id: bss:specification/mediation-suitability-screening
+    type: Document
+    label: "Conflict coaching suitability check (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/mediation-suitability-screening"]
+  - id: bss:specification/open-source-licence-advice
+    type: Document
+    label: "Open-source licence advice (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/open-source-licence-advice"]
+  - id: bss:specification/product-results-explanation
+    type: Document
+    label: "Product results explanation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/product-results-explanation"]
+  - id: bss:specification/quote-comparison
+    type: Document
+    label: "Quote comparison (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/quote-comparison"]
+  - id: bss:specification/renewal-and-exit-advice
+    type: Document
+    label: "Renewal and exit advice (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/renewal-and-exit-advice"]
+  - id: bss:specification/subscription-end-data-handling
+    type: Document
+    label: "Subscription-end data handling (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/subscription-end-data-handling"]
+  - id: bss:specification/team-risk-reporting
+    type: Document
+    label: "Team risk reporting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/team-risk-reporting"]
+  - id: bss:contract/analytics-method-library
+    type: Document
+    label: "Analytics method library: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/analytics-method-library"]
+  - id: bss:contract/business-analytics-methods-training-to-strategy-analytics-methods-training
+    type: Document
+    label: "Business analytics methods & training to Strategy, analytics methods and training: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/business-analytics-methods-training-to-strategy-analytics-methods-training"]
+  - id: bss:contract/consensus-decisions-escalation-to-governance-own-hiring-decisions-escalated
+    type: Document
+    label: "Consensus decisions & escalation to Governance, own hiring decisions escalated: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/consensus-decisions-escalation-to-governance-own-hiring-decisions-escalated"]
+  - id: bss:contract/consensus-facilitation-escalation-support-to-governance-escalation-steps-already-taken
+    type: Document
+    label: "Consensus facilitation & escalation support to Governance, escalation: steps already taken: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/consensus-facilitation-escalation-support-to-governance-escalation-steps-already-taken"]
+  - id: bss:contract/cost-driver-analysis
+    type: Document
+    label: "Cost driver analysis: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/cost-driver-analysis"]
+  - id: bss:contract/escalation-process-history
+    type: Document
+    label: "Escalation process history: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/escalation-process-history"]
+  - id: bss:contract/escalation-to-management-team
+    type: Document
+    label: "Escalation to Management Team: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/escalation-to-management-team"]
+  - id: bss:contract/goal-and-measure-setting-methods
+    type: Document
+    label: "Goal and measure-setting methods: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/goal-and-measure-setting-methods"]
+  - id: bss:contract/market-and-competitor-research-methods
+    type: Document
+    label: "Market and competitor research methods: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/market-and-competitor-research-methods"]
+  - id: bss:contract/mediation-suitability-screening
+    type: Document
+    label: "Conflict coaching suitability check: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/mediation-suitability-screening"]
+  - id: bss:contract/open-source-licence-advice
+    type: Document
+    label: "Open-source licence advice: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/open-source-licence-advice"]
+  - id: bss:contract/product-results-explanation
+    type: Document
+    label: "Product results explanation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/product-results-explanation"]
+  - id: bss:contract/quote-comparison
+    type: Document
+    label: "Quote comparison: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/quote-comparison"]
+  - id: bss:contract/records-management-retention-to-customer-success-accounts-data-rules-for-customer-off-boarding
+    type: Document
+    label: "Records management & retention to Customer success & accounts, data rules for customer off-boarding: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/records-management-retention-to-customer-success-accounts-data-rules-for-customer-off-boarding"]
+  - id: bss:contract/renewal-and-exit-advice
+    type: Document
+    label: "Renewal and exit advice: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/renewal-and-exit-advice"]
+  - id: bss:contract/subscription-end-data-handling
+    type: Document
+    label: "Subscription-end data handling: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/subscription-end-data-handling"]
+  - id: bss:specification/restricted-repository-management
+    type: Document
+    label: "Restricted repository management (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/restricted-repository-management"]
+  - id: bss:specification/unresolved-issue-handover
+    type: Document
+    label: "Unresolved issue handover (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/unresolved-issue-handover"]
+  - id: bss:contract/team-risk-reporting
+    type: Document
+    label: "Team risk reporting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/team-risk-reporting"]
+  - id: bss:contract/unresolved-issue-handover
+    type: Document
+    label: "Unresolved issue handover: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/unresolved-issue-handover"]
+  - id: bss:contract/restricted-repository-management
+    type: Document
+    label: "Restricted repository management: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/restricted-repository-management"]
 
 edges:
   - from: bss:domain/service-management
@@ -22356,3 +22636,186 @@ edges:
     props:
       basis: "mgmt:journey/delegated-limit-setting stages 5 and 6"
       note: "Stage 5 comes before stage 6; neither contract takes the other's result as a precondition."
+  - from: bss:domain/marketing-analytics-enablement
+    to: bss:policy/marketing-and-analytics-methods-and-training-only
+    type: governed_by
+  - from: bss:capability/analytics-method-library
+    to: bss:policy/marketing-and-analytics-methods-and-training-only
+    type: governed_by
+  - from: bss:capability/goal-and-measure-setting-methods
+    to: bss:policy/marketing-and-analytics-methods-and-training-only
+    type: governed_by
+  - from: bss:capability/market-and-competitor-research-methods
+    to: bss:policy/marketing-and-analytics-methods-and-training-only
+    type: governed_by
+  - from: bss:capability/analytics-method-library
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: bss:capability/analytics-method-library
+    to: bss:specification/analytics-method-library
+    type: documented_by
+  - from: bss:capability/cost-driver-analysis
+    to: bss:policy/financial-advice-is-advisory
+    type: governed_by
+  - from: bss:capability/cost-driver-analysis
+    to: mgmt:policy/books-kept-per-team-and-consolidated
+    type: governed_by
+  - from: bss:capability/cost-driver-analysis
+    to: bss:specification/cost-driver-analysis
+    type: documented_by
+  - from: bss:capability/escalation-process-history
+    to: bss:policy/coaching-content-stays-behind-confidentiality-wall
+    type: governed_by
+  - from: bss:capability/escalation-process-history
+    to: bss:specification/escalation-process-history
+    type: documented_by
+  - from: bss:capability/escalation-to-management-team
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: bss:capability/escalation-to-management-team
+    to: bss:policy/coaching-content-stays-behind-confidentiality-wall
+    type: governed_by
+  - from: bss:capability/escalation-to-management-team
+    to: bss:specification/escalation-to-management-team
+    type: documented_by
+  - from: bss:capability/goal-and-measure-setting-methods
+    to: bss:specification/goal-and-measure-setting-methods
+    type: documented_by
+  - from: bss:capability/market-and-competitor-research-methods
+    to: bss:specification/market-and-competitor-research-methods
+    type: documented_by
+  - from: bss:capability/mediation-suitability-screening
+    to: bss:policy/coaching-content-stays-behind-confidentiality-wall
+    type: governed_by
+  - from: bss:capability/mediation-suitability-screening
+    to: bss:specification/mediation-suitability-screening
+    type: documented_by
+  - from: bss:capability/open-source-licence-advice
+    to: bss:policy/legal-advice-from-third-party-expert-service
+    type: governed_by
+  - from: bss:capability/open-source-licence-advice
+    to: bss:specification/open-source-licence-advice
+    type: documented_by
+  - from: bss:capability/product-results-explanation
+    to: mgmt:policy/profit-participation-rules-set-by-management-applied-by-business-support
+    type: governed_by
+  - from: bss:capability/product-results-explanation
+    to: bss:policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog
+    type: governed_by
+  - from: bss:capability/product-results-explanation
+    to: bss:policy/financial-advice-is-advisory
+    type: governed_by
+  - from: bss:capability/product-results-explanation
+    to: pt:policy/team-allocates-its-own-profit-participation
+    type: governed_by
+  - from: bss:capability/product-results-explanation
+    to: bss:specification/product-results-explanation
+    type: documented_by
+  - from: bss:capability/quote-comparison
+    to: bss:policy/procurement-advice-is-advisory
+    type: governed_by
+  - from: bss:capability/quote-comparison
+    to: bss:specification/quote-comparison
+    type: documented_by
+  - from: bss:capability/renewal-and-exit-advice
+    to: bss:policy/procurement-advice-is-advisory
+    type: governed_by
+  - from: bss:capability/renewal-and-exit-advice
+    to: bss:policy/legal-advice-from-third-party-expert-service
+    type: governed_by
+  - from: bss:capability/renewal-and-exit-advice
+    to: bss:specification/renewal-and-exit-advice
+    type: documented_by
+  - from: bss:capability/subscription-end-data-handling
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: bss:capability/subscription-end-data-handling
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: bss:capability/subscription-end-data-handling
+    to: mgmt:policy/product-succession-and-retirement-reserved-to-the-management-team
+    type: governed_by
+  - from: bss:capability/subscription-end-data-handling
+    to: bss:specification/subscription-end-data-handling
+    type: documented_by
+  - from: bss:capability/team-risk-reporting
+    to: pt:policy/team-manages-its-own-key-person-dependency
+    type: governed_by
+  - from: bss:capability/team-risk-reporting
+    to: bss:specification/team-risk-reporting
+    type: documented_by
+  - from: bss:capability/analytics-method-library
+    to: bss:contract/analytics-method-library
+    type: documented_by
+  - from: bss:subdomain/business-analytics-methods-training
+    to: bss:contract/business-analytics-methods-training-to-strategy-analytics-methods-training
+    type: documented_by
+  - from: bss:subdomain/consensus-decisions-escalation
+    to: bss:contract/consensus-decisions-escalation-to-governance-own-hiring-decisions-escalated
+    type: documented_by
+  - from: bss:subdomain/consensus-facilitation-escalation-support
+    to: bss:contract/consensus-facilitation-escalation-support-to-governance-escalation-steps-already-taken
+    type: documented_by
+  - from: bss:capability/cost-driver-analysis
+    to: bss:contract/cost-driver-analysis
+    type: documented_by
+  - from: bss:capability/escalation-process-history
+    to: bss:contract/escalation-process-history
+    type: documented_by
+  - from: bss:capability/escalation-to-management-team
+    to: bss:contract/escalation-to-management-team
+    type: documented_by
+  - from: bss:capability/goal-and-measure-setting-methods
+    to: bss:contract/goal-and-measure-setting-methods
+    type: documented_by
+  - from: bss:capability/market-and-competitor-research-methods
+    to: bss:contract/market-and-competitor-research-methods
+    type: documented_by
+  - from: bss:capability/mediation-suitability-screening
+    to: bss:contract/mediation-suitability-screening
+    type: documented_by
+  - from: bss:capability/open-source-licence-advice
+    to: bss:contract/open-source-licence-advice
+    type: documented_by
+  - from: bss:capability/product-results-explanation
+    to: bss:contract/product-results-explanation
+    type: documented_by
+  - from: bss:capability/quote-comparison
+    to: bss:contract/quote-comparison
+    type: documented_by
+  - from: bss:subdomain/records-management-retention
+    to: bss:contract/records-management-retention-to-customer-success-accounts-data-rules-for-customer-off-boarding
+    type: documented_by
+  - from: bss:capability/renewal-and-exit-advice
+    to: bss:contract/renewal-and-exit-advice
+    type: documented_by
+  - from: bss:capability/subscription-end-data-handling
+    to: bss:contract/subscription-end-data-handling
+    type: documented_by
+  - from: bss:capability/restricted-repository-management
+    to: bss:policy/access-follows-access-policy
+    type: governed_by
+  - from: bss:capability/restricted-repository-management
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: bss:capability/restricted-repository-management
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: bss:capability/restricted-repository-management
+    to: bss:specification/restricted-repository-management
+    type: documented_by
+  - from: bss:capability/unresolved-issue-handover
+    to: bss:policy/coaching-content-stays-behind-confidentiality-wall
+    type: governed_by
+  - from: bss:capability/unresolved-issue-handover
+    to: bss:specification/unresolved-issue-handover
+    type: documented_by
+  - from: bss:capability/team-risk-reporting
+    to: bss:contract/team-risk-reporting
+    type: documented_by
+  - from: bss:capability/unresolved-issue-handover
+    to: bss:contract/unresolved-issue-handover
+    type: documented_by
+  - from: bss:capability/restricted-repository-management
+    to: bss:contract/restricted-repository-management
+    type: documented_by

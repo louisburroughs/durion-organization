@@ -344,6 +344,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can compile the aggregate report; a person approves each one to confirm no individual can be identified."
+    sources: ["mgmt:catalog/capability/aggregate-people-risk-reporting", "mgmt:catalog/contract/aggregate-people-risk-reporting"]
   - id: mgmt:capability/complainant-protection-and-support
     type: Capability
     label: "Complainant protection and support"
@@ -606,6 +607,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "AI can collect and summarize public market sources continuously with later review; key-account conversations still need a person."
+    sources: ["mgmt:catalog/capability/market-intelligence-gathering", "mgmt:catalog/contract/market-intelligence-gathering"]
   - id: mgmt:capability/strategic-partnership-planning
     type: Capability
     label: "Strategic partnership planning"
@@ -626,6 +628,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Investors speak to people, and weighing their feedback against the disclosure policy is judgement; AI records and summarizes."
+    sources: ["mgmt:catalog/capability/investor-feedback-intake", "mgmt:catalog/contract/investor-feedback-intake"]
   - id: mgmt:capability/vision-and-mission-stewardship
     type: Capability
     label: "Vision and mission stewardship"
@@ -636,6 +639,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Vision and mission express what the people accountable for the company intend; AI helps draft and check alignment."
+    sources: ["mgmt:catalog/capability/vision-and-mission-stewardship", "mgmt:catalog/contract/vision-and-mission-stewardship"]
   - id: mgmt:capability/business-model-development
     type: Capability
     label: "Business model development"
@@ -669,6 +673,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "Once defined, measures are computed and monitored by code; choosing and baselining them is occasional work by a person with AI help."
+    sources: ["mgmt:catalog/capability/corporate-performance-measurement", "mgmt:catalog/contract/corporate-performance-measurement"]
   - id: mgmt:capability/industry-and-analyst-relations
     type: Capability
     label: "Industry and analyst relations"
@@ -737,6 +742,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "A team accepts a deadlock ruling only from accountable people it trusts; AI at most summarizes the steps already taken."
+    sources: ["mgmt:catalog/capability/escalated-deadlock-resolution", "mgmt:catalog/contract/escalated-deadlock-resolution"]
   - id: mgmt:capability/tmlu-procedure-stewardship
     type: Capability
     label: "TMLU procedure stewardship"
@@ -1154,6 +1160,7 @@ nodes:
       mode: ai-autonomous
       provider: in-house
       mode_reason: "Routing relevant parts of the risk picture to the teams affected can run within set limits and be reviewed afterwards."
+    sources: ["mgmt:catalog/capability/risk-insight-sharing", "mgmt:catalog/contract/risk-insight-sharing"]
   - id: mgmt:capability/emergency-declaration-and-coordination
     type: Capability
     label: "Emergency declaration and coordination"
@@ -1189,6 +1196,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Many tests can be coded or run by AI on evidence; a role holder must approve results reported to Governance and auditors."
+    sources: ["mgmt:catalog/capability/control-testing", "mgmt:catalog/contract/control-testing"]
   - id: mgmt:capability/regulatory-filings-and-inspections
     type: Capability
     label: "Regulatory filings and inspections"
@@ -1223,6 +1231,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI can record shortfalls, propose fixes and chase them by rule; a role holder agrees each fix with the operating domain."
+    sources: ["mgmt:catalog/capability/control-remediation-follow-up", "mgmt:catalog/contract/control-remediation-follow-up"]
   - id: mgmt:capability/regulator-relationship-management
     type: Capability
     label: "Regulator relationship management"
@@ -1428,6 +1437,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Investors give frank feedback to a person they know; AI summarises it and passes the themes on."
+    sources: ["mgmt:catalog/capability/investor-feedback-handling", "mgmt:catalog/contract/investor-feedback-handling"]
   - id: mgmt:capability/periodic-regulatory-disclosure
     type: Capability
     label: "Periodic regulatory disclosure"
@@ -1450,6 +1460,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Invoicing and charging cards or prepayments run on the billing service's rules with no judgement per case."
+    sources: ["mgmt:catalog/capability/billing-operations", "mgmt:catalog/contract/billing-operations"]
   - id: mgmt:capability/central-revenue-collection
     type: Capability
     label: "Central revenue collection"
@@ -1482,6 +1493,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Day-to-day dealings with the provider are a working relationship a person holds; AI monitors service and prepares issues."
+    sources: ["mgmt:catalog/capability/billing-provider-management", "mgmt:catalog/contract/billing-provider-management"]
   - id: mgmt:capability/refund-and-credit-issuance
     type: Capability
     label: "Refund and credit issuance"
@@ -1492,6 +1504,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "The decision is made in the Product Team; issuing it and posting it to the books is execution by rule."
+    sources: ["mgmt:catalog/capability/refund-and-credit-issuance", "mgmt:catalog/contract/refund-and-credit-issuance"]
   - id: mgmt:capability/payment-dispute-handling
     type: Capability
     label: "Payment dispute handling"
@@ -1548,6 +1561,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI runs reconciliations and accruals; a role holder must approve the close because it makes the figures final."
+    sources: ["mgmt:catalog/capability/period-close", "mgmt:catalog/contract/period-close"]
   - id: mgmt:capability/financial-statement-preparation
     type: Capability
     label: "Financial statement preparation"
@@ -1580,6 +1594,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Choosing accounting policies is professional judgement with accountability; AI researches standards and drafts the wording."
+    sources: ["mgmt:catalog/capability/accounting-policy-maintenance", "mgmt:catalog/contract/accounting-policy-maintenance"]
   - id: mgmt:capability/fixed-asset-accounting
     type: Capability
     label: "Fixed-asset accounting"
@@ -1591,6 +1606,7 @@ nodes:
       mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "The register and depreciation run by rule; capitalisation and disposal judgements are proposed by AI and approved."
+    sources: ["mgmt:catalog/capability/fixed-asset-accounting", "mgmt:catalog/contract/fixed-asset-accounting"]
   - id: mgmt:capability/funding-envelope-accounting
     type: Capability
     label: "Funding envelope accounting"
@@ -1612,6 +1628,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft the estimate from the claim or assessment; recognising and measuring it is a judgement a role holder approves."
+    sources: ["mgmt:catalog/capability/provision-and-liability-accounting", "mgmt:catalog/contract/provision-and-liability-accounting"]
   - id: mgmt:capability/financial-fraud-controls
     type: Capability
     label: "Financial fraud controls"
@@ -1623,6 +1640,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Rule-based blocks and AI anomaly detection run on every transaction; a role holder reviews alerts and outcomes afterwards."
+    sources: ["mgmt:catalog/capability/financial-fraud-controls", "mgmt:catalog/contract/financial-fraud-controls"]
   - id: mgmt:capability/financial-fraud-investigation
     type: Capability
     label: "Financial fraud investigation"
@@ -1657,6 +1675,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI reads invoices and matches them to purchases within tolerances; only mismatches reach a person."
+    sources: ["mgmt:catalog/capability/supplier-invoice-processing", "mgmt:catalog/contract/supplier-invoice-processing"]
   - id: mgmt:capability/supplier-payment
     type: Capability
     label: "Supplier payment"
@@ -2071,6 +2090,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can assess dependency risk and draft exit plans; a role holder must accept each assessment and plan as accountable for continuity."
+    sources: ["mgmt:catalog/capability/supplier-risk-and-exit-planning", "mgmt:catalog/contract/supplier-risk-and-exit-planning"]
   - id: mgmt:capability/sourcing-strategy-and-spend-overview
     type: Capability
     label: "Sourcing strategy and spend overview"
@@ -2084,6 +2104,7 @@ nodes:
       mode_reason: "The spend view is compiled by rule and AI can draft category approaches; a role holder approves the strategy."
 
   # Capabilities of Consensus decisions & escalation
+    sources: ["mgmt:catalog/capability/sourcing-strategy-and-spend-overview", "mgmt:catalog/contract/sourcing-strategy-and-spend-overview"]
   - id: mgmt:capability/consensus-decision-making
     type: Capability
     label: "Consensus decision-making"
@@ -2117,6 +2138,7 @@ nodes:
       mode: human-only
       provider: in-house
       mode_reason: "Admitting a deadlock, being coached through it and accepting a CEO or CTO decision rest on trust between people."
+    sources: ["mgmt:catalog/capability/own-deadlock-handling", "mgmt:catalog/contract/own-deadlock-handling"]
   - id: mgmt:capability/decision-conflict-handling
     type: Capability
     label: "Decision conflict handling"
@@ -2345,6 +2367,7 @@ nodes:
       mode_secondary: [ai-autonomous]
       provider: in-house
       mode_reason: "Comparing actual spending with budget is calculation; AI can explain drift, and adjusting plans falls to work planning."
+    sources: ["mgmt:catalog/capability/budget-spend-tracking", "mgmt:catalog/contract/budget-spend-tracking"]
   - id: mgmt:capability/team-spending-decisions
     type: Capability
     label: "Team spending decisions"
@@ -2380,6 +2403,7 @@ nodes:
       provider: in-house
       mode_reason: "AI can prepare cases and compare options, but members judge priorities and take larger items to the board."
   # Capabilities of Disputes & claims
+    sources: ["mgmt:catalog/capability/corporate-capital-spending-planning", "mgmt:catalog/contract/corporate-capital-spending-planning"]
   - id: mgmt:capability/lawsuit-and-claim-intake
     type: Capability
     label: "Lawsuit and claim intake"
@@ -11291,6 +11315,414 @@ nodes:
       status: draft
       glossary: mgmt:catalog/glossary
     sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:policy/escalated-deadlocks-resolved-in-governance
+    type: Rule
+    label: "Escalated deadlocks are resolved in Governance"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/escalated-deadlocks-resolved-in-governance"]
+  - id: mgmt:policy/fraud-controls-operated-in-finance-under-compliance-strategy
+    type: Rule
+    label: "Finance operates the fraud controls under Compliance's strategy"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/fraud-controls-operated-in-finance-under-compliance-strategy"]
+  - id: mgmt:policy/people-risk-reported-in-aggregate-only
+    type: Rule
+    label: "People risk is reported in aggregate only"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/people-risk-reported-in-aggregate-only"]
+  - id: mgmt:specification/accounting-policy-maintenance
+    type: Document
+    label: "Accounting policy maintenance (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/accounting-policy-maintenance"]
+  - id: mgmt:specification/aggregate-people-risk-reporting
+    type: Document
+    label: "Aggregate people-risk reporting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/aggregate-people-risk-reporting"]
+  - id: mgmt:specification/billing-provider-management
+    type: Document
+    label: "Billing provider management (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/billing-provider-management"]
+  - id: mgmt:specification/control-remediation-follow-up
+    type: Document
+    label: "Control remediation follow-up (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/control-remediation-follow-up"]
+  - id: mgmt:specification/control-testing
+    type: Document
+    label: "Control testing (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/control-testing"]
+  - id: mgmt:specification/corporate-capital-spending-planning
+    type: Document
+    label: "Corporate capital spending planning (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/corporate-capital-spending-planning"]
+  - id: mgmt:specification/escalated-deadlock-resolution
+    type: Document
+    label: "Escalated deadlock resolution (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/escalated-deadlock-resolution"]
+  - id: mgmt:specification/financial-fraud-controls
+    type: Document
+    label: "Financial fraud controls (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/financial-fraud-controls"]
+  - id: mgmt:specification/market-intelligence-gathering
+    type: Document
+    label: "Market intelligence gathering (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/market-intelligence-gathering"]
+  - id: mgmt:specification/own-deadlock-handling
+    type: Document
+    label: "Own-deadlock handling (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/own-deadlock-handling"]
+  - id: mgmt:specification/risk-insight-sharing
+    type: Document
+    label: "Risk insight sharing (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/risk-insight-sharing"]
+  - id: mgmt:specification/sourcing-strategy-and-spend-overview
+    type: Document
+    label: "Sourcing strategy and spend overview (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/sourcing-strategy-and-spend-overview"]
+  - id: mgmt:specification/supplier-invoice-processing
+    type: Document
+    label: "Supplier invoice processing (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/supplier-invoice-processing"]
+  - id: mgmt:specification/supplier-risk-and-exit-planning
+    type: Document
+    label: "Supplier risk and exit planning (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/supplier-risk-and-exit-planning"]
+  - id: mgmt:contract/accounting-policy-maintenance
+    type: Document
+    label: "Accounting policy maintenance: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/accounting-policy-maintenance"]
+  - id: mgmt:contract/aggregate-people-risk-reporting
+    type: Document
+    label: "Aggregate people-risk reporting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/aggregate-people-risk-reporting"]
+  - id: mgmt:contract/billing-provider-management
+    type: Document
+    label: "Billing provider management: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/billing-provider-management"]
+  - id: mgmt:contract/control-remediation-follow-up
+    type: Document
+    label: "Control remediation follow-up: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/control-remediation-follow-up"]
+  - id: mgmt:contract/control-testing
+    type: Document
+    label: "Control testing: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/control-testing"]
+  - id: mgmt:contract/corporate-capital-spending-planning
+    type: Document
+    label: "Corporate capital spending planning: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/corporate-capital-spending-planning"]
+  - id: mgmt:contract/escalated-deadlock-resolution
+    type: Document
+    label: "Escalated deadlock resolution: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/escalated-deadlock-resolution"]
+  - id: mgmt:contract/financial-fraud-controls
+    type: Document
+    label: "Financial fraud controls: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/financial-fraud-controls"]
+  - id: mgmt:contract/market-intelligence-gathering
+    type: Document
+    label: "Market intelligence gathering: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/market-intelligence-gathering"]
+  - id: mgmt:contract/organizational-well-being-to-enterprise-risk-aggregate-people-risk
+    type: Document
+    label: "Aggregate people risk: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/organizational-well-being-to-enterprise-risk-aggregate-people-risk"]
+  - id: mgmt:contract/own-deadlock-handling
+    type: Document
+    label: "Own-deadlock handling: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/own-deadlock-handling"]
+  - id: mgmt:contract/risk-insight-sharing
+    type: Document
+    label: "Risk insight sharing: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/risk-insight-sharing"]
+  - id: mgmt:contract/sourcing-strategy-and-spend-overview
+    type: Document
+    label: "Sourcing strategy and spend overview: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/sourcing-strategy-and-spend-overview"]
+  - id: mgmt:contract/supplier-invoice-processing
+    type: Document
+    label: "Supplier invoice processing: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/supplier-invoice-processing"]
+  - id: mgmt:contract/supplier-risk-and-exit-planning
+    type: Document
+    label: "Supplier risk and exit planning: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/supplier-risk-and-exit-planning"]
+  - id: mgmt:specification/refund-and-credit-issuance
+    type: Document
+    label: "Refund and credit issuance (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/refund-and-credit-issuance"]
+  - id: mgmt:contract/refund-and-credit-issuance
+    type: Document
+    label: "Refund and credit issuance: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/refund-and-credit-issuance"]
+  - id: mgmt:specification/budget-spend-tracking
+    type: Document
+    label: "Budget spend tracking (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/budget-spend-tracking"]
+  - id: mgmt:specification/fixed-asset-accounting
+    type: Document
+    label: "Fixed-asset accounting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/fixed-asset-accounting"]
+  - id: mgmt:specification/investor-feedback-handling
+    type: Document
+    label: "Investor feedback handling (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/investor-feedback-handling"]
+  - id: mgmt:specification/investor-feedback-intake
+    type: Document
+    label: "Investor feedback intake (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/investor-feedback-intake"]
+  - id: mgmt:contract/budget-spend-tracking
+    type: Document
+    label: "Budget spend tracking: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/budget-spend-tracking"]
+  - id: mgmt:contract/existing-investor-relations-to-strategy-investor-feedback
+    type: Document
+    label: "Investor feedback: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/existing-investor-relations-to-strategy-investor-feedback"]
+  - id: mgmt:contract/investor-feedback-handling
+    type: Document
+    label: "Investor feedback handling: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/investor-feedback-handling"]
+  - id: mgmt:contract/investor-feedback-intake
+    type: Document
+    label: "Investor feedback intake: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/investor-feedback-intake"]
+  - id: mgmt:specification/vision-and-mission-stewardship
+    type: Document
+    label: "Vision and mission stewardship (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/vision-and-mission-stewardship"]
+  - id: mgmt:contract/fixed-asset-accounting
+    type: Document
+    label: "Fixed-asset accounting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/fixed-asset-accounting"]
+  - id: mgmt:contract/vision-and-mission-stewardship
+    type: Document
+    label: "Vision and mission stewardship: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/vision-and-mission-stewardship"]
+  - id: mgmt:policy/billing-and-collection-through-the-standard-billing-service
+    type: Rule
+    label: "Billing runs through the one standard billing service and revenue is collected centrally"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/billing-and-collection-through-the-standard-billing-service"]
+  - id: mgmt:specification/corporate-performance-measurement
+    type: Document
+    label: "Corporate performance measurement (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/corporate-performance-measurement"]
+  - id: mgmt:specification/provision-and-liability-accounting
+    type: Document
+    label: "Provision and liability accounting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/provision-and-liability-accounting"]
+  - id: mgmt:contract/provision-and-liability-accounting
+    type: Document
+    label: "Provision and liability accounting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/provision-and-liability-accounting"]
+  - id: mgmt:specification/billing-operations
+    type: Document
+    label: "Billing operations (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/billing-operations"]
+  - id: mgmt:specification/period-close
+    type: Document
+    label: "Period close (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/period-close"]
+  - id: mgmt:contract/billing-operations
+    type: Document
+    label: "Billing operations: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/billing-operations"]
+  - id: mgmt:contract/corporate-performance-measurement
+    type: Document
+    label: "Corporate performance measurement: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/corporate-performance-measurement"]
+  - id: mgmt:contract/period-close
+    type: Document
+    label: "Period close: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/period-close"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -30216,3 +30648,318 @@ edges:
     type: relates_to
     props:
       role: "shared-meaning"
+  - from: mgmt:capability/escalated-deadlock-resolution
+    to: mgmt:policy/escalated-deadlocks-resolved-in-governance
+    type: governed_by
+  - from: mgmt:subdomain/governance
+    to: mgmt:policy/escalated-deadlocks-resolved-in-governance
+    type: governed_by
+  - from: mgmt:capability/financial-fraud-controls
+    to: mgmt:policy/fraud-controls-operated-in-finance-under-compliance-strategy
+    type: governed_by
+  - from: mgmt:subdomain/accounting-financial-reporting
+    to: mgmt:policy/fraud-controls-operated-in-finance-under-compliance-strategy
+    type: governed_by
+  - from: mgmt:subdomain/compliance
+    to: mgmt:policy/fraud-controls-operated-in-finance-under-compliance-strategy
+    type: governed_by
+  - from: mgmt:capability/aggregate-people-risk-reporting
+    to: mgmt:policy/people-risk-reported-in-aggregate-only
+    type: governed_by
+  - from: mgmt:subdomain/organizational-well-being
+    to: mgmt:policy/people-risk-reported-in-aggregate-only
+    type: governed_by
+  - from: mgmt:subdomain/enterprise-risk
+    to: mgmt:policy/people-risk-reported-in-aggregate-only
+    type: governed_by
+  - from: mgmt:capability/accounting-policy-maintenance
+    to: mgmt:policy/books-kept-per-team-and-consolidated
+    type: governed_by
+  - from: mgmt:capability/accounting-policy-maintenance
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/accounting-policy-maintenance
+    to: mgmt:policy/profit-participation-rules-set-by-management-applied-by-business-support
+    type: governed_by
+  - from: mgmt:capability/accounting-policy-maintenance
+    to: mgmt:specification/accounting-policy-maintenance
+    type: documented_by
+  - from: mgmt:capability/aggregate-people-risk-reporting
+    to: mgmt:specification/aggregate-people-risk-reporting
+    type: documented_by
+  - from: mgmt:capability/billing-provider-management
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: mgmt:capability/billing-provider-management
+    to: mgmt:specification/billing-provider-management
+    type: documented_by
+  - from: mgmt:capability/control-remediation-follow-up
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/control-remediation-follow-up
+    to: mgmt:specification/control-remediation-follow-up
+    type: documented_by
+  - from: mgmt:capability/control-testing
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/control-testing
+    to: mgmt:specification/control-testing
+    type: documented_by
+  - from: mgmt:capability/corporate-capital-spending-planning
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: mgmt:capability/corporate-capital-spending-planning
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/corporate-capital-spending-planning
+    to: mgmt:specification/corporate-capital-spending-planning
+    type: documented_by
+  - from: mgmt:capability/escalated-deadlock-resolution
+    to: mgmt:policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
+    type: governed_by
+  - from: mgmt:capability/escalated-deadlock-resolution
+    to: bss:policy/coaching-content-stays-behind-confidentiality-wall
+    type: governed_by
+  - from: mgmt:capability/escalated-deadlock-resolution
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/escalated-deadlock-resolution
+    to: mgmt:specification/escalated-deadlock-resolution
+    type: documented_by
+  - from: mgmt:capability/financial-fraud-controls
+    to: mgmt:policy/books-kept-per-team-and-consolidated
+    type: governed_by
+  - from: mgmt:capability/financial-fraud-controls
+    to: mgmt:policy/signing-authority-kept-in-governance
+    type: governed_by
+  - from: mgmt:capability/financial-fraud-controls
+    to: mgmt:specification/financial-fraud-controls
+    type: documented_by
+  - from: mgmt:capability/market-intelligence-gathering
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: mgmt:capability/market-intelligence-gathering
+    to: mgmt:specification/market-intelligence-gathering
+    type: documented_by
+  - from: mgmt:capability/own-deadlock-handling
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/own-deadlock-handling
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: mgmt:capability/own-deadlock-handling
+    to: mgmt:specification/own-deadlock-handling
+    type: documented_by
+  - from: mgmt:capability/risk-insight-sharing
+    to: mgmt:specification/risk-insight-sharing
+    type: documented_by
+  - from: mgmt:capability/sourcing-strategy-and-spend-overview
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: mgmt:capability/sourcing-strategy-and-spend-overview
+    to: mgmt:policy/spend-reported-back-to-each-team
+    type: governed_by
+  - from: mgmt:capability/sourcing-strategy-and-spend-overview
+    to: mgmt:specification/sourcing-strategy-and-spend-overview
+    type: documented_by
+  - from: mgmt:capability/supplier-invoice-processing
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: mgmt:capability/supplier-invoice-processing
+    to: mgmt:policy/books-kept-per-team-and-consolidated
+    type: governed_by
+  - from: mgmt:capability/supplier-invoice-processing
+    to: mgmt:specification/supplier-invoice-processing
+    type: documented_by
+  - from: mgmt:capability/supplier-risk-and-exit-planning
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: mgmt:capability/supplier-risk-and-exit-planning
+    to: mgmt:specification/supplier-risk-and-exit-planning
+    type: documented_by
+  - from: mgmt:capability/accounting-policy-maintenance
+    to: mgmt:contract/accounting-policy-maintenance
+    type: documented_by
+  - from: mgmt:capability/aggregate-people-risk-reporting
+    to: mgmt:contract/aggregate-people-risk-reporting
+    type: documented_by
+  - from: mgmt:capability/billing-provider-management
+    to: mgmt:contract/billing-provider-management
+    type: documented_by
+  - from: mgmt:capability/control-remediation-follow-up
+    to: mgmt:contract/control-remediation-follow-up
+    type: documented_by
+  - from: mgmt:capability/control-testing
+    to: mgmt:contract/control-testing
+    type: documented_by
+  - from: mgmt:capability/corporate-capital-spending-planning
+    to: mgmt:contract/corporate-capital-spending-planning
+    type: documented_by
+  - from: mgmt:capability/escalated-deadlock-resolution
+    to: mgmt:contract/escalated-deadlock-resolution
+    type: documented_by
+  - from: mgmt:capability/financial-fraud-controls
+    to: mgmt:contract/financial-fraud-controls
+    type: documented_by
+  - from: mgmt:capability/market-intelligence-gathering
+    to: mgmt:contract/market-intelligence-gathering
+    type: documented_by
+  - from: mgmt:subdomain/organizational-well-being
+    to: mgmt:contract/organizational-well-being-to-enterprise-risk-aggregate-people-risk
+    type: documented_by
+  - from: mgmt:subdomain/enterprise-risk
+    to: mgmt:contract/organizational-well-being-to-enterprise-risk-aggregate-people-risk
+    type: documented_by
+  - from: mgmt:capability/own-deadlock-handling
+    to: mgmt:contract/own-deadlock-handling
+    type: documented_by
+  - from: mgmt:capability/risk-insight-sharing
+    to: mgmt:contract/risk-insight-sharing
+    type: documented_by
+  - from: mgmt:capability/sourcing-strategy-and-spend-overview
+    to: mgmt:contract/sourcing-strategy-and-spend-overview
+    type: documented_by
+  - from: mgmt:capability/supplier-invoice-processing
+    to: mgmt:contract/supplier-invoice-processing
+    type: documented_by
+  - from: mgmt:capability/supplier-risk-and-exit-planning
+    to: mgmt:contract/supplier-risk-and-exit-planning
+    type: documented_by
+  - from: mgmt:subdomain/strategy
+    to: bss:contract/business-analytics-methods-training-to-strategy-analytics-methods-training
+    type: documented_by
+  - from: mgmt:subdomain/governance
+    to: bss:contract/consensus-decisions-escalation-to-governance-own-hiring-decisions-escalated
+    type: documented_by
+  - from: mgmt:subdomain/governance
+    to: bss:contract/consensus-facilitation-escalation-support-to-governance-escalation-steps-already-taken
+    type: documented_by
+  - from: mgmt:subdomain/revenue-collection-billing-operations
+    to: tech:contract/component-sourcing-build-or-buy-to-revenue-collection-billing-operations-standard-billing-service
+    type: documented_by
+  - from: mgmt:subdomain/governance
+    to: pt:contract/consensus-decisions-escalation-to-governance-escalations
+    type: documented_by
+  - from: mgmt:capability/investor-feedback-handling
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: mgmt:capability/refund-and-credit-issuance
+    to: mgmt:policy/books-kept-per-team-and-consolidated
+    type: governed_by
+  - from: mgmt:capability/refund-and-credit-issuance
+    to: mgmt:specification/refund-and-credit-issuance
+    type: documented_by
+  - from: mgmt:capability/refund-and-credit-issuance
+    to: mgmt:contract/refund-and-credit-issuance
+    type: documented_by
+  - from: mgmt:capability/budget-spend-tracking
+    to: mgmt:policy/spend-reported-back-to-each-team
+    type: governed_by
+  - from: mgmt:capability/budget-spend-tracking
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/budget-spend-tracking
+    to: mgmt:specification/budget-spend-tracking
+    type: documented_by
+  - from: mgmt:capability/fixed-asset-accounting
+    to: mgmt:policy/books-kept-per-team-and-consolidated
+    type: governed_by
+  - from: mgmt:capability/fixed-asset-accounting
+    to: mgmt:policy/portfolio-capital-apart-from-corporate-own-spending
+    type: governed_by
+  - from: mgmt:capability/fixed-asset-accounting
+    to: mgmt:specification/fixed-asset-accounting
+    type: documented_by
+  - from: mgmt:capability/investor-feedback-handling
+    to: mgmt:specification/investor-feedback-handling
+    type: documented_by
+  - from: mgmt:capability/investor-feedback-intake
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: mgmt:capability/investor-feedback-intake
+    to: mgmt:specification/investor-feedback-intake
+    type: documented_by
+  - from: mgmt:capability/budget-spend-tracking
+    to: mgmt:contract/budget-spend-tracking
+    type: documented_by
+  - from: mgmt:subdomain/existing-investor-relations
+    to: mgmt:contract/existing-investor-relations-to-strategy-investor-feedback
+    type: documented_by
+  - from: mgmt:subdomain/strategy
+    to: mgmt:contract/existing-investor-relations-to-strategy-investor-feedback
+    type: documented_by
+  - from: mgmt:capability/investor-feedback-handling
+    to: mgmt:contract/investor-feedback-handling
+    type: documented_by
+  - from: mgmt:capability/investor-feedback-intake
+    to: mgmt:contract/investor-feedback-intake
+    type: documented_by
+  - from: mgmt:capability/vision-and-mission-stewardship
+    to: mgmt:policy/outside-communications-in-the-corporations-name
+    type: governed_by
+  - from: mgmt:capability/vision-and-mission-stewardship
+    to: mgmt:specification/vision-and-mission-stewardship
+    type: documented_by
+  - from: mgmt:capability/fixed-asset-accounting
+    to: mgmt:contract/fixed-asset-accounting
+    type: documented_by
+  - from: mgmt:capability/vision-and-mission-stewardship
+    to: mgmt:contract/vision-and-mission-stewardship
+    type: documented_by
+  - from: mgmt:capability/billing-operations
+    to: mgmt:policy/billing-and-collection-through-the-standard-billing-service
+    type: governed_by
+  - from: mgmt:capability/central-revenue-collection
+    to: mgmt:policy/billing-and-collection-through-the-standard-billing-service
+    type: governed_by
+  - from: mgmt:subdomain/revenue-collection-billing-operations
+    to: mgmt:policy/billing-and-collection-through-the-standard-billing-service
+    type: governed_by
+  - from: mgmt:capability/corporate-performance-measurement
+    to: mgmt:policy/books-kept-per-team-and-consolidated
+    type: governed_by
+  - from: mgmt:capability/corporate-performance-measurement
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: mgmt:capability/corporate-performance-measurement
+    to: mgmt:specification/corporate-performance-measurement
+    type: documented_by
+  - from: mgmt:capability/provision-and-liability-accounting
+    to: mgmt:policy/books-kept-per-team-and-consolidated
+    type: governed_by
+  - from: mgmt:capability/provision-and-liability-accounting
+    to: mgmt:specification/provision-and-liability-accounting
+    type: documented_by
+  - from: mgmt:capability/provision-and-liability-accounting
+    to: mgmt:contract/provision-and-liability-accounting
+    type: documented_by
+  - from: mgmt:capability/billing-operations
+    to: pt:policy/subscription-fees-by-card-on-file-or-prepayment
+    type: governed_by
+  - from: mgmt:capability/billing-operations
+    to: pt:policy/prices-and-plans-within-the-team-pricing-limit
+    type: governed_by
+  - from: mgmt:capability/billing-operations
+    to: mgmt:policy/trade-compliance-programme-and-screening-sit-in-compliance
+    type: governed_by
+  - from: mgmt:capability/billing-operations
+    to: mgmt:specification/billing-operations
+    type: documented_by
+  - from: mgmt:capability/period-close
+    to: mgmt:policy/books-kept-per-team-and-consolidated
+    type: governed_by
+  - from: mgmt:capability/period-close
+    to: mgmt:policy/profit-participation-rules-set-by-management-applied-by-business-support
+    type: governed_by
+  - from: mgmt:capability/period-close
+    to: mgmt:specification/period-close
+    type: documented_by
+  - from: mgmt:capability/billing-operations
+    to: mgmt:contract/billing-operations
+    type: documented_by
+  - from: mgmt:capability/corporate-performance-measurement
+    to: mgmt:contract/corporate-performance-measurement
+    type: documented_by
+  - from: mgmt:capability/period-close
+    to: mgmt:contract/period-close
+    type: documented_by

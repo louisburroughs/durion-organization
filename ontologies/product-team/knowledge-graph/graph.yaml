@@ -882,6 +882,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "The renewal conversation rests on trust between people and on commitments a person must stand behind; AI prepares the material."
+    sources: ["pt:catalog/capability/renewal-management", "pt:catalog/contract/renewal-management"]
   - id: pt:capability/account-expansion
     type: Capability
     label: "Account expansion"
@@ -892,6 +893,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "AI can identify opportunities from usage, but pursuing them with a customer is a relationship and judgement held by a person."
+    sources: ["pt:catalog/capability/account-expansion", "pt:catalog/contract/account-expansion"]
   - id: pt:capability/customer-account-reviews
     type: Capability
     label: "Customer account reviews"
@@ -923,6 +925,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "The process is defined and tooled for automation, but ending service and handling customer data is irreversible, so a person approves each case."
+    sources: ["pt:catalog/capability/customer-off-boarding", "pt:catalog/contract/customer-off-boarding"]
   - id: pt:capability/service-credit-and-refund-decisions
     type: Capability
     label: "Service credit and refund decisions"
@@ -1383,6 +1386,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Members decide to escalate and own the case; AI can assemble the record of steps already taken."
+    sources: ["pt:catalog/capability/deadlock-escalation", "pt:catalog/contract/deadlock-escalation"]
   - id: pt:capability/team-decision-record
     type: Capability
     label: "Team decision record"
@@ -1799,6 +1803,7 @@ nodes:
       mode_reason: "AI can assess dependency and draft exit plans from contracts and usage; the team approves which risks to accept."
 
   # Capabilities of Product roadmap & improvement
+    sources: ["pt:catalog/capability/team-vendor-exit-planning", "pt:catalog/contract/team-vendor-exit-planning"]
   - id: pt:capability/roadmap-prioritization
     type: Capability
     label: "Roadmap prioritization"
@@ -1989,6 +1994,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "The case concerns members' futures and may admit the team cannot continue; members must write it honestly themselves, with AI help."
+    sources: ["pt:catalog/capability/succession-case-preparation", "pt:catalog/contract/succession-case-preparation"]
   - id: pt:capability/product-handover
     type: Capability
     label: "Product handover"
@@ -8038,6 +8044,112 @@ nodes:
       status: draft
       glossary: pt:catalog/glossary
     sources: ["pt:catalog/glossary"]
+  - id: pt:specification/account-expansion
+    type: Document
+    label: "Account expansion (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/account-expansion"]
+  - id: pt:specification/deadlock-escalation
+    type: Document
+    label: "Deadlock escalation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/deadlock-escalation"]
+  - id: pt:specification/renewal-management
+    type: Document
+    label: "Renewal management (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/renewal-management"]
+  - id: pt:specification/succession-case-preparation
+    type: Document
+    label: "Succession case preparation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/succession-case-preparation"]
+  - id: pt:specification/team-vendor-exit-planning
+    type: Document
+    label: "Team vendor exit planning (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/team-vendor-exit-planning"]
+  - id: pt:contract/account-expansion
+    type: Document
+    label: "Account expansion: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/account-expansion"]
+  - id: pt:contract/consensus-decisions-escalation-to-governance-escalations
+    type: Document
+    label: "Consensus decisions & escalation to Governance, escalations: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/consensus-decisions-escalation-to-governance-escalations"]
+  - id: pt:contract/deadlock-escalation
+    type: Document
+    label: "Deadlock escalation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/deadlock-escalation"]
+  - id: pt:contract/renewal-management
+    type: Document
+    label: "Renewal management: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/renewal-management"]
+  - id: pt:contract/succession-case-preparation
+    type: Document
+    label: "Succession case preparation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/succession-case-preparation"]
+  - id: pt:contract/team-vendor-exit-planning
+    type: Document
+    label: "Team vendor exit planning: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/team-vendor-exit-planning"]
+  - id: pt:policy/team-carries-out-customer-off-boarding
+    type: Rule
+    label: "The team carries out customer off-boarding, by the process Business Support develops and with the tools the Technical Team builds"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["pt:catalog/policy/team-carries-out-customer-off-boarding"]
+  - id: pt:specification/customer-off-boarding
+    type: Document
+    label: "Customer off-boarding (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/customer-off-boarding"]
+  - id: pt:contract/customer-off-boarding
+    type: Document
+    label: "Customer off-boarding: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/customer-off-boarding"]
 
 edges:
   - from: pt:domain/product-development
@@ -22884,3 +22996,105 @@ edges:
     props:
       basis: "plan for pt:journey/member-removal, stage 1"
       note: "Same stage, where the members ask for conflict coaching and advice; neither produces a precondition of the other."
+  - from: pt:subdomain/customer-success-accounts
+    to: bss:contract/records-management-retention-to-customer-success-accounts-data-rules-for-customer-off-boarding
+    type: documented_by
+  - from: pt:capability/account-expansion
+    to: bss:policy/contract-signature-by-delegated-authority-or-the-management-team
+    type: governed_by
+  - from: pt:capability/account-expansion
+    to: pt:policy/prices-and-plans-within-the-team-pricing-limit
+    type: governed_by
+  - from: pt:capability/account-expansion
+    to: pt:specification/account-expansion
+    type: documented_by
+  - from: pt:capability/deadlock-escalation
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/deadlock-escalation
+    to: bss:policy/coaching-content-stays-behind-confidentiality-wall
+    type: governed_by
+  - from: pt:capability/deadlock-escalation
+    to: pt:specification/deadlock-escalation
+    type: documented_by
+  - from: pt:capability/renewal-management
+    to: bss:policy/contract-signature-by-delegated-authority-or-the-management-team
+    type: governed_by
+  - from: pt:capability/renewal-management
+    to: pt:policy/team-keeps-its-customer-contract-register
+    type: governed_by
+  - from: pt:capability/renewal-management
+    to: pt:policy/prices-and-plans-within-the-team-pricing-limit
+    type: governed_by
+  - from: pt:capability/renewal-management
+    to: pt:policy/subscription-fees-by-card-on-file-or-prepayment
+    type: governed_by
+  - from: pt:capability/renewal-management
+    to: pt:specification/renewal-management
+    type: documented_by
+  - from: pt:capability/succession-case-preparation
+    to: mgmt:policy/product-succession-and-retirement-reserved-to-the-management-team
+    type: governed_by
+  - from: pt:capability/succession-case-preparation
+    to: mgmt:policy/team-failure-determination-reserved-to-the-management-team
+    type: governed_by
+  - from: pt:capability/succession-case-preparation
+    to: mgmt:policy/first-members-and-rebuilding-in-portfolio
+    type: governed_by
+  - from: pt:capability/succession-case-preparation
+    to: pt:specification/succession-case-preparation
+    type: documented_by
+  - from: pt:capability/team-vendor-exit-planning
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: pt:capability/team-vendor-exit-planning
+    to: bss:policy/procurement-advice-is-advisory
+    type: governed_by
+  - from: pt:capability/team-vendor-exit-planning
+    to: pt:specification/team-vendor-exit-planning
+    type: documented_by
+  - from: pt:capability/account-expansion
+    to: pt:contract/account-expansion
+    type: documented_by
+  - from: pt:subdomain/consensus-decisions-escalation
+    to: pt:contract/consensus-decisions-escalation-to-governance-escalations
+    type: documented_by
+  - from: pt:capability/deadlock-escalation
+    to: pt:contract/deadlock-escalation
+    type: documented_by
+  - from: pt:capability/renewal-management
+    to: pt:contract/renewal-management
+    type: documented_by
+  - from: pt:capability/succession-case-preparation
+    to: pt:contract/succession-case-preparation
+    type: documented_by
+  - from: pt:capability/team-vendor-exit-planning
+    to: pt:contract/team-vendor-exit-planning
+    type: documented_by
+  - from: pt:capability/customer-off-boarding
+    to: pt:policy/team-carries-out-customer-off-boarding
+    type: governed_by
+  - from: pt:subdomain/customer-success-accounts
+    to: pt:policy/team-carries-out-customer-off-boarding
+    type: governed_by
+  - from: pt:capability/customer-off-boarding
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: pt:capability/customer-off-boarding
+    to: mgmt:policy/product-succession-and-retirement-reserved-to-the-management-team
+    type: governed_by
+  - from: pt:capability/customer-off-boarding
+    to: pt:policy/team-keeps-its-customer-contract-register
+    type: governed_by
+  - from: pt:capability/customer-off-boarding
+    to: pt:policy/subscription-fees-by-card-on-file-or-prepayment
+    type: governed_by
+  - from: pt:capability/customer-off-boarding
+    to: pt:specification/customer-off-boarding
+    type: documented_by
+  - from: pt:capability/customer-off-boarding
+    to: pt:contract/customer-off-boarding
+    type: documented_by
+  - from: pt:subdomain/product-engineering
+    to: tech:contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration
+    type: documented_by

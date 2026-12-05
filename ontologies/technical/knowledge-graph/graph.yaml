@@ -1065,6 +1065,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "Agents can build and update the integration; a role approves each change because it touches revenue collection in every product."
+    sources: ["tech:catalog/capability/standard-billing-integration", "tech:catalog/contract/standard-billing-integration"]
   - id: tech:capability/component-intake
     type: Capability
     label: "Component intake"
@@ -1119,6 +1120,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "The decision weighs cost, risk and strategy and needs an accountable role; AI gathers options and compares them."
+    sources: ["tech:catalog/capability/build-or-buy-evaluation", "tech:catalog/contract/build-or-buy-evaluation"]
   - id: tech:capability/billing-service-sourcing
     type: Capability
     label: "Billing service sourcing"
@@ -1129,6 +1131,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "A rare, high-stakes choice involving provider dealings and several teams' agreement; AI helps compare, a person leads."
+    sources: ["tech:catalog/capability/billing-service-sourcing", "tech:catalog/contract/billing-service-sourcing"]
   - id: tech:capability/vendor-and-licence-assessment
     type: Capability
     label: "Vendor and licence assessment"
@@ -1139,6 +1142,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can read licences and vendor material and report technical fit; a role approves each assessment and refers legal doubts on."
+    sources: ["tech:catalog/capability/vendor-and-licence-assessment", "tech:catalog/contract/vendor-and-licence-assessment"]
   - id: tech:capability/shared-vendor-selection
     type: Capability
     label: "Shared vendor selection"
@@ -1799,6 +1803,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft the risk report from plans, commitments and budget data; a role holder is accountable for what Management is told."
+    sources: ["tech:catalog/capability/team-risk-reporting", "tech:catalog/contract/team-risk-reporting"]
   - id: tech:capability/team-process-improvement
     type: Capability
     label: "Team process improvement"
@@ -6229,6 +6234,105 @@ nodes:
       status: draft
       glossary: tech:catalog/glossary
     sources: ["tech:catalog/glossary"]
+  - id: tech:policy/one-standard-billing-service-for-every-product
+    type: Rule
+    label: "There is one standard billing service for every product; the Technical Team sources it and provides the integration"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["tech:catalog/policy/one-standard-billing-service-for-every-product"]
+  - id: tech:specification/billing-service-sourcing
+    type: Document
+    label: "Billing service sourcing (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/billing-service-sourcing"]
+  - id: tech:specification/team-risk-reporting
+    type: Document
+    label: "Team risk reporting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/team-risk-reporting"]
+  - id: tech:contract/billing-service-sourcing
+    type: Document
+    label: "Billing service sourcing: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/billing-service-sourcing"]
+  - id: tech:contract/component-sourcing-build-or-buy-to-revenue-collection-billing-operations-standard-billing-service
+    type: Document
+    label: "Component sourcing (build or buy) to Revenue collection & billing operations, standard billing service: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/component-sourcing-build-or-buy-to-revenue-collection-billing-operations-standard-billing-service"]
+  - id: tech:contract/team-risk-reporting
+    type: Document
+    label: "Team risk reporting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/team-risk-reporting"]
+  - id: tech:specification/build-or-buy-evaluation
+    type: Document
+    label: "Build-or-buy evaluation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/build-or-buy-evaluation"]
+  - id: tech:contract/build-or-buy-evaluation
+    type: Document
+    label: "Build-or-buy evaluation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/build-or-buy-evaluation"]
+  - id: tech:specification/vendor-and-licence-assessment
+    type: Document
+    label: "Vendor and licence assessment (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/vendor-and-licence-assessment"]
+  - id: tech:contract/vendor-and-licence-assessment
+    type: Document
+    label: "Vendor and licence assessment: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/vendor-and-licence-assessment"]
+  - id: tech:specification/standard-billing-integration
+    type: Document
+    label: "Standard billing integration (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/standard-billing-integration"]
+  - id: tech:contract/standard-billing-integration
+    type: Document
+    label: "Standard billing integration: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/standard-billing-integration"]
+  - id: tech:contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration
+    type: Document
+    label: "Reusable frameworks & components to Product engineering, frameworks and standard billing integration: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -16560,3 +16664,69 @@ edges:
     type: relates_to
     props:
       role: "shared-meaning"
+  - from: tech:subdomain/component-sourcing-build-or-buy
+    to: tech:policy/one-standard-billing-service-for-every-product
+    type: governed_by
+  - from: tech:subdomain/reusable-frameworks-components
+    to: tech:policy/one-standard-billing-service-for-every-product
+    type: governed_by
+  - from: tech:capability/billing-service-sourcing
+    to: tech:policy/one-standard-billing-service-for-every-product
+    type: governed_by
+  - from: tech:capability/standard-billing-integration
+    to: tech:policy/one-standard-billing-service-for-every-product
+    type: governed_by
+  - from: tech:capability/billing-service-sourcing
+    to: tech:policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
+    type: governed_by
+  - from: tech:capability/billing-service-sourcing
+    to: tech:specification/billing-service-sourcing
+    type: documented_by
+  - from: tech:capability/team-risk-reporting
+    to: tech:specification/team-risk-reporting
+    type: documented_by
+  - from: tech:capability/billing-service-sourcing
+    to: tech:contract/billing-service-sourcing
+    type: documented_by
+  - from: tech:subdomain/component-sourcing-build-or-buy
+    to: tech:contract/component-sourcing-build-or-buy-to-revenue-collection-billing-operations-standard-billing-service
+    type: documented_by
+  - from: tech:capability/team-risk-reporting
+    to: tech:contract/team-risk-reporting
+    type: documented_by
+  - from: tech:capability/build-or-buy-evaluation
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: tech:capability/build-or-buy-evaluation
+    to: tech:policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
+    type: governed_by
+  - from: tech:capability/build-or-buy-evaluation
+    to: tech:policy/one-standard-billing-service-for-every-product
+    type: governed_by
+  - from: tech:capability/build-or-buy-evaluation
+    to: tech:specification/build-or-buy-evaluation
+    type: documented_by
+  - from: tech:capability/build-or-buy-evaluation
+    to: tech:contract/build-or-buy-evaluation
+    type: documented_by
+  - from: tech:capability/vendor-and-licence-assessment
+    to: tech:policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
+    type: governed_by
+  - from: tech:capability/vendor-and-licence-assessment
+    to: tech:specification/vendor-and-licence-assessment
+    type: documented_by
+  - from: tech:capability/vendor-and-licence-assessment
+    to: tech:contract/vendor-and-licence-assessment
+    type: documented_by
+  - from: tech:capability/standard-billing-integration
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/standard-billing-integration
+    to: tech:specification/standard-billing-integration
+    type: documented_by
+  - from: tech:capability/standard-billing-integration
+    to: tech:contract/standard-billing-integration
+    type: documented_by
+  - from: tech:subdomain/reusable-frameworks-components
+    to: tech:contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration
+    type: documented_by

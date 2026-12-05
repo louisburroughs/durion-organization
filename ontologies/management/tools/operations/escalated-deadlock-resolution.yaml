@@ -1,0 +1,185 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/escalated-deadlock-resolution"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/escalated-deadlock-resolution"
+contract: "mgmt:catalog/contract/escalated-deadlock-resolution"
+
+mode: "human-only"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/escalated-deadlock-resolution/read-escalated-decision"
+    purpose: "See a decision a team has escalated, with the steps already taken and whether it is a hiring decision."
+    kind: query
+    when_to_use: >-
+      Use it to see what a team has escalated and whether the conditions for taking it up are met.
+    when_not_to_use: >-
+      Do not use it to look for decisions no team has escalated. It never returns the content of
+      coaching.
+    inputs:
+      - fact: "The escalated decision"
+        from: open
+        personal_data: true
+        required: always
+        note: "From the Consensus decisions & escalation subdomain of the team that escalated. Personal data depends on the matter; what an escalation may hold is open (contract Inputs)."
+    outputs:
+      - fact: "The escalated decision, the steps already taken and whether consensus facilitation has been tried"
+        to: "mgmt:subdomain/governance"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2, 6]
+    errors:
+      - "mgmt.not-found.no-escalated-decision"
+      - "mgmt.not-permitted.coaching-content-in-escalation"
+    permission: "mgmt:permission/escalated-deadlock-resolution/read-escalated-decision"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+        - "mgmt:role/management-consensus-facilitator"
+        - "mgmt:role/governance-rules-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "What an escalated decision may hold is open (entry, open question 5)."
+
+  - id: "mgmt:operation/escalated-deadlock-resolution/record-steps-already-taken"
+    purpose: "Record which earlier steps Business Support reports as taken on an escalated decision."
+    kind: command
+    when_to_use: >-
+      Use it after the Management Team has talked with Business Support about an escalated
+      decision, and before a resolution is given.
+    when_not_to_use: >-
+      Never record the content of coaching, or anything said in it. It does not judge whether the
+      steps were enough.
+    inputs:
+      - fact: "The steps already taken"
+        from: "bss:subdomain/consensus-facilitation-escalation-support"
+        personal_data: false
+        required: always
+      - fact: "That consensus facilitation has been tried"
+        from: "bss:subdomain/consensus-facilitation-escalation-support"
+        personal_data: false
+        required: conditional
+        note: "When the matter is a hiring decision; open otherwise."
+    outputs:
+      - fact: "The steps already taken, as learned"
+        to: "mgmt:subdomain/governance"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "mgmt.not-found.no-escalated-decision"
+      - "mgmt.not-permitted.coaching-content-in-escalation"
+      - "mgmt.not-ready.consensus-facilitation-not-tried"
+      - "mgmt.undecided.persistent-deadlock-criteria"
+    permission: "mgmt:permission/escalated-deadlock-resolution/record-steps-already-taken"
+    callers:
+      roles:
+        - "mgmt:role/management-consensus-facilitator"
+        - "mgmt:role/governance-rules-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Which steps must come first for a matter that is not a hiring decision is open (entry, open question 4). The graph's secondary mode lets AI summarize the steps; under the primary mode no agent calls this."
+
+  - id: "mgmt:operation/escalated-deadlock-resolution/record-resolution"
+    purpose: "Record the resolution a person holding an accountable role has given on an escalated decision."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding an accountable role has resolved an escalated decision whose
+      steps already taken have been learned.
+    when_not_to_use: >-
+      Never for a decision no team escalated, and never on a summary alone. For a hiring decision
+      it records direction, not the team's decision to open a vacancy or its selection.
+    inputs:
+      - fact: "The escalated decision"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: always
+      - fact: "The steps already taken"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+      - fact: "The outcome of the check for conflicts of interest"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: open
+        note: "Open: whether the check is a condition, and what the rule requires (contract Inputs)."
+    outputs:
+      - fact: "The resolution, for recording"
+        to: "mgmt:subdomain/governance"
+        personal_data: true
+      - fact: "The resolution, for recording"
+        to: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 3, 4, 5]
+    errors:
+      - "mgmt.not-found.no-escalated-decision"
+      - "mgmt.not-ready.steps-already-taken-not-learned"
+      - "mgmt.not-ready.consensus-facilitation-not-tried"
+      - "mgmt.not-permitted.resolution-not-given-by-accountable-role"
+      - "mgmt.undecided.escalated-deadlock-resolving-authority"
+      - "mgmt.undecided.escalation-outcome-for-other-matters"
+      - "mgmt.undecided.conflict-of-interest-in-escalated-resolution"
+      - "mgmt.withdrawn.escalated-decision-resolved-in-team"
+    permission: "mgmt:permission/escalated-deadlock-resolution/record-resolution"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Which role gives the resolution, whether it is the Management Team's consensus, and what the outcome is for a matter that is not a hiring decision are open (entry, open questions 1 and 2)."
+
+  - id: "mgmt:operation/escalated-deadlock-resolution/hand-over-outcome"
+    purpose: "Return the outcome of an escalated decision to the team that escalated it."
+    kind: command
+    when_to_use: >-
+      Use it once a resolution has been recorded, to return the outcome to the team that escalated.
+    when_not_to_use: >-
+      Never before a resolution is recorded. For a hiring decision the outcome goes back as
+      direction only; it opens no vacancy and hands nobody over for employment.
+    inputs:
+      - fact: "The resolution, for recording"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The outcome, returned to the team"
+        to: open
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 4, 5]
+    errors:
+      - "mgmt.not-found.no-escalated-decision"
+      - "mgmt.not-permitted.resolution-not-given-by-accountable-role"
+      - "mgmt.declined.escalation-outcome-not-the-teams-decision"
+      - "mgmt.undecided.escalation-outcome-for-other-matters"
+      - "mgmt.withdrawn.escalated-decision-resolved-in-team"
+    permission: "mgmt:permission/escalated-deadlock-resolution/hand-over-outcome"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/governance-rules-steward"
+        - "mgmt:role/management-consensus-facilitator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries the outcome back to a team (contract open question 1), so the receiving subdomain is open: Consensus decisions & escalation of the team that escalated."
+
+events: []
+
+open_questions:
+  - "No event is defined: the only cross-domain contract on this link is the Technical Team's, for the escalation coming in; nothing carries the outcome going out (contract open question 1)."
+  - "A team's escalation is an input fact, not a command of this capability: taking it up must not read as a gate on the team's decisions."
+  - "The escalation procedure and the criteria for persistent deadlock are not defined; no operation tests them."
+  - "What an escalation may hold, and so whether these operations touch personal data, depends on the matter and is open; the flags are set to true as the cautious reading."
