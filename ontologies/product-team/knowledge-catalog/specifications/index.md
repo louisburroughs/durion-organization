@@ -9,6 +9,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Approved knowledge publishing](approved-knowledge-publishing.feature) | 4 scenarios. | draft |
 | [Authorized venture handover](authorized-venture-handover.feature) | 4 scenarios. | draft |
 | [Billing integration operation](billing-integration-operation.feature) | 4 scenarios. | draft |
+| [Billing service configuration (Product Team)](billing-service-configuration.feature) | 4 scenarios. | draft |
 | [Bonus structure design](bonus-structure-design.feature) | 5 scenarios. | draft |
 | [Budget tracking and variance](budget-tracking-and-variance.feature) | 4 scenarios. | draft |
 | [Capacity and cost planning](capacity-and-cost-planning.feature) | 4 scenarios. | draft |
@@ -17,6 +18,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Conflict of interest handling](conflict-of-interest-handling.feature) | 4 scenarios. | draft |
 | [Consensus decision-making](consensus-decision-making.feature) | 8 scenarios. | draft |
 | [Contract signature routing](contract-signature-routing.feature) | 4 scenarios. | draft |
+| [Customer analysis](customer-analysis.feature) | 4 scenarios. | draft |
 | [Customer contract register](customer-contract-register.feature) | 5 scenarios. | draft |
 | [Customer discovery research](customer-discovery-research.feature) | 4 scenarios. | draft |
 | [Customer screening referral](customer-screening-referral.feature) | 4 scenarios. | draft |
@@ -41,6 +43,8 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Opportunity management](opportunity-management.feature) | 4 scenarios. | draft |
 | [Outside service contracting](outside-service-contracting.feature) | 5 scenarios. | draft |
 | [Subscription payment terms](payment-terms-and-service-suspension.feature) | 4 scenarios. | draft |
+| [Plan and subscription design](plan-and-subscription-design.feature) | 4 scenarios. | draft |
+| [Price setting](price-setting.feature) | 4 scenarios. | draft |
 | [Product business model outline](product-business-model-outline.feature) | 4 scenarios. | draft |
 | [Product continuity planning](product-continuity-planning.feature) | 4 scenarios. | draft |
 | [Product handover](product-handover.feature) | 4 scenarios. | draft |
@@ -57,6 +61,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Revenue expectation forecasting](revenue-expectation-forecasting.feature) | 5 scenarios. | draft |
 | [Roadmap prioritization](roadmap-prioritization.feature) | 5 scenarios. | draft |
 | [Strategic domain modeling](strategic-domain-modeling.feature) | 5 scenarios. | draft |
+| [Subscription order handling](subscription-order-handling.feature) | 5 scenarios. | draft |
 | [Team decision record](team-decision-record.feature) | 4 scenarios. | draft |
 | [Team rebuild cooperation](team-rebuild-cooperation.feature) | 4 scenarios. | draft |
 | [Team vendor management](team-vendor-management.feature) | 5 scenarios. | draft |
@@ -65,3 +70,4 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [TMLU record keeping](tmlu-record-keeping.feature) | 4 scenarios. | draft |
 | [TMLU review](tmlu-review.feature) | 5 scenarios. | draft |
 | [Trade-off reporting](trade-off-reporting.feature) | 4 scenarios. | draft |
+| [Usage analysis](usage-analysis.feature) | 3 scenarios. | draft |

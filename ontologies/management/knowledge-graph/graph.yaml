@@ -646,6 +646,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Revising the business model is a judgement with company-wide consequences; AI gathers the feedback and models alternatives."
+    sources: ["mgmt:catalog/capability/business-model-development", "mgmt:catalog/contract/business-model-development"]
   - id: mgmt:capability/internal-capability-assessment
     type: Capability
     label: "Internal capability assessment"
@@ -689,6 +690,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can gather comparators and produce the comparison; a role holder checks its validity before it feeds strategy."
+    sources: ["mgmt:catalog/capability/company-benchmarking", "mgmt:catalog/contract/company-benchmarking"]
   - id: mgmt:capability/corporate-restructuring-and-transactions
     type: Capability
     label: "Corporate restructuring and transactions"
@@ -712,6 +714,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Setting the limits is a reserved decision by people; AI models the effect of candidate limits on teams and risk."
+    sources: ["mgmt:catalog/capability/delegated-limit-setting", "mgmt:catalog/contract/delegated-limit-setting"]
   - id: mgmt:capability/above-limit-contract-signature
     type: Capability
     label: "Above-limit contract signature"
@@ -780,6 +783,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Agents draft changes and scripts validate them; a role holder approves each change because the repository records decisions."
+    sources: ["mgmt:catalog/capability/organization-ontology-stewardship", "mgmt:catalog/contract/organization-ontology-stewardship"]
   - id: mgmt:capability/reserved-authority-definition
     type: Capability
     label: "Reserved authority definition"
@@ -1074,6 +1078,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Collecting reports and mapping them to one taxonomy is pattern work AI can do; a role reviews the register afterwards."
+    sources: ["mgmt:catalog/capability/enterprise-risk-register", "mgmt:catalog/contract/enterprise-risk-register"]
   - id: mgmt:capability/risk-appetite-reporting
     type: Capability
     label: "Risk appetite reporting"
@@ -1085,6 +1090,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI can aggregate and draft the position, but a report that Governance and the board rely on needs an accountable role's approval."
+    sources: ["mgmt:catalog/capability/risk-appetite-reporting", "mgmt:catalog/contract/risk-appetite-reporting"]
   - id: mgmt:capability/insurance-programme-management
     type: Capability
     label: "Insurance programme management"
@@ -1105,6 +1111,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Concentration is a calculation on revenue data against set thresholds; a role owns the thresholds and the rules."
+    sources: ["mgmt:catalog/capability/revenue-concentration-monitoring", "mgmt:catalog/contract/revenue-concentration-monitoring"]
   - id: mgmt:capability/corporate-continuity-planning
     type: Capability
     label: "Corporate continuity planning"
@@ -1136,6 +1143,7 @@ nodes:
       mode_secondary: [ai-autonomous]
       provider: in-house
       mode_reason: "Ranking risks and agreeing treatment with the owning team needs judgement and agreement between people; AI can score and chase follow-up."
+    sources: ["mgmt:catalog/capability/risk-assessment-and-treatment", "mgmt:catalog/contract/risk-assessment-and-treatment"]
   - id: mgmt:capability/risk-insight-sharing
     type: Capability
     label: "Risk insight sharing"
@@ -1280,6 +1288,7 @@ nodes:
       mode_reason: "Screening against lists is programmable and takes almost no time; deciding what follows a match needs a person."
 
   # Capabilities of Capital planning
+    sources: ["mgmt:catalog/capability/sanctions-and-export-screening", "mgmt:catalog/contract/sanctions-and-export-screening"]
   - id: mgmt:capability/capital-allocation
     type: Capability
     label: "Capital allocation"
@@ -1451,6 +1460,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Receipts are collected and attributed to the earning team by product and subscription identifiers, which is a rule."
+    sources: ["mgmt:catalog/capability/central-revenue-collection", "mgmt:catalog/contract/central-revenue-collection"]
   - id: mgmt:capability/overdue-payment-follow-up
     type: Capability
     label: "Failed payment follow-up"
@@ -1515,6 +1525,7 @@ nodes:
       mode_reason: "AI can prepare and test configuration changes; a role holder approves each because errors charge every customer wrongly."
 
   # Capabilities of Accounting & financial reporting
+    sources: ["mgmt:catalog/capability/billing-service-configuration", "mgmt:catalog/contract/billing-service-configuration"]
   - id: mgmt:capability/team-and-consolidated-bookkeeping
     type: Capability
     label: "Team and consolidated bookkeeping"
@@ -1656,6 +1667,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Matched invoices are paid and recorded by rule inside a payment run that a role holder has already approved."
+    sources: ["mgmt:catalog/capability/supplier-payment", "mgmt:catalog/contract/supplier-payment"]
   - id: mgmt:capability/team-purchase-payment
     type: Capability
     label: "Team purchase payment"
@@ -1967,6 +1979,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can gather needs and draft the plan and reviews; a role holder approves it because it commits spending and priorities."
+    sources: ["mgmt:catalog/capability/workplace-technology-planning", "mgmt:catalog/contract/workplace-technology-planning"]
   - id: mgmt:capability/workplace-service-management
     type: Capability
     label: "Workplace service management"
@@ -10750,6 +10763,233 @@ nodes:
       status: draft
       glossary: mgmt:catalog/glossary
     sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:policy/trade-compliance-programme-and-screening-sit-in-compliance
+    type: Rule
+    label: "The trade-compliance programme and the screening sit in Compliance; each Product Team classifies its own product"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/trade-compliance-programme-and-screening-sit-in-compliance"]
+  - id: mgmt:specification/billing-service-configuration
+    type: Document
+    label: "Billing service configuration (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/billing-service-configuration"]
+  - id: mgmt:specification/business-model-development
+    type: Document
+    label: "Business model development (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/business-model-development"]
+  - id: mgmt:specification/central-revenue-collection
+    type: Document
+    label: "Central revenue collection (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/central-revenue-collection"]
+  - id: mgmt:specification/company-benchmarking
+    type: Document
+    label: "Company benchmarking (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/company-benchmarking"]
+  - id: mgmt:specification/delegated-limit-setting
+    type: Document
+    label: "Delegated limit setting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/delegated-limit-setting"]
+  - id: mgmt:specification/organization-ontology-stewardship
+    type: Document
+    label: "Organization ontology stewardship (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/organization-ontology-stewardship"]
+  - id: mgmt:specification/risk-appetite-reporting
+    type: Document
+    label: "Risk appetite reporting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/risk-appetite-reporting"]
+  - id: mgmt:specification/risk-assessment-and-treatment
+    type: Document
+    label: "Risk assessment and treatment (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/risk-assessment-and-treatment"]
+  - id: mgmt:specification/sanctions-and-export-screening
+    type: Document
+    label: "Sanctions and export screening (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/sanctions-and-export-screening"]
+  - id: mgmt:specification/supplier-payment
+    type: Document
+    label: "Supplier payment (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/supplier-payment"]
+  - id: mgmt:specification/workplace-technology-planning
+    type: Document
+    label: "Workplace technology planning (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/workplace-technology-planning"]
+  - id: mgmt:contract/billing-service-configuration
+    type: Document
+    label: "Billing service configuration: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/billing-service-configuration"]
+  - id: mgmt:contract/business-model-development
+    type: Document
+    label: "Business model development: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/business-model-development"]
+  - id: mgmt:contract/central-revenue-collection
+    type: Document
+    label: "Central revenue collection: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/central-revenue-collection"]
+  - id: mgmt:contract/company-benchmarking
+    type: Document
+    label: "Company benchmarking: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/company-benchmarking"]
+  - id: mgmt:contract/compliance-to-product-engineering-trade-compliance-programme-and-screening
+    type: Document
+    label: "Trade screening for a Product Team: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/compliance-to-product-engineering-trade-compliance-programme-and-screening"]
+  - id: mgmt:contract/delegated-limit-setting
+    type: Document
+    label: "Delegated limit setting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/delegated-limit-setting"]
+  - id: mgmt:contract/enterprise-risk-to-governance-risk-appetite-reporting
+    type: Document
+    label: "Risk appetite reporting: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/enterprise-risk-to-governance-risk-appetite-reporting"]
+  - id: mgmt:contract/governance-to-service-catalog-service-levels-delegated-limits
+    type: Document
+    label: "Delegated limits: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/governance-to-service-catalog-service-levels-delegated-limits"]
+  - id: mgmt:contract/organization-ontology-stewardship
+    type: Document
+    label: "Organization ontology stewardship: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/organization-ontology-stewardship"]
+  - id: mgmt:contract/risk-appetite-reporting
+    type: Document
+    label: "Risk appetite reporting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/risk-appetite-reporting"]
+  - id: mgmt:contract/sanctions-and-export-screening
+    type: Document
+    label: "Sanctions and export screening: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/sanctions-and-export-screening"]
+  - id: mgmt:contract/supplier-payment
+    type: Document
+    label: "Supplier payment: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/supplier-payment"]
+  - id: mgmt:contract/workplace-technology-planning
+    type: Document
+    label: "Workplace technology planning: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/workplace-technology-planning"]
+  - id: mgmt:contract/risk-assessment-and-treatment
+    type: Document
+    label: "Risk assessment and treatment: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/risk-assessment-and-treatment"]
+  - id: mgmt:specification/enterprise-risk-register
+    type: Document
+    label: "Enterprise risk register (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/enterprise-risk-register"]
+  - id: mgmt:specification/revenue-concentration-monitoring
+    type: Document
+    label: "Revenue concentration monitoring (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/revenue-concentration-monitoring"]
+  - id: mgmt:contract/enterprise-risk-register
+    type: Document
+    label: "Enterprise risk register: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/enterprise-risk-register"]
+  - id: mgmt:contract/revenue-concentration-monitoring
+    type: Document
+    label: "Revenue concentration monitoring: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/revenue-concentration-monitoring"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -29230,3 +29470,159 @@ edges:
     props:
       basis: "ontologies/management/domain-models/journey-map.md, Choosing and renewing the benefits programme"
       note: "Contracting with the providers (stage 4) comes before configuration and enrolment (stages 5 and 6); order only."
+  - from: mgmt:subdomain/compliance
+    to: mgmt:policy/trade-compliance-programme-and-screening-sit-in-compliance
+    type: governed_by
+  - from: mgmt:capability/trade-compliance-programme
+    to: mgmt:policy/trade-compliance-programme-and-screening-sit-in-compliance
+    type: governed_by
+  - from: mgmt:capability/sanctions-and-export-screening
+    to: mgmt:policy/trade-compliance-programme-and-screening-sit-in-compliance
+    type: governed_by
+  - from: mgmt:capability/billing-service-configuration
+    to: mgmt:specification/billing-service-configuration
+    type: documented_by
+  - from: mgmt:capability/business-model-development
+    to: mgmt:policy/profit-participation-rules-set-by-management-applied-by-business-support
+    type: governed_by
+  - from: mgmt:capability/business-model-development
+    to: mgmt:policy/profit-sharing-follows-team-membership
+    type: governed_by
+  - from: mgmt:capability/business-model-development
+    to: mgmt:specification/business-model-development
+    type: documented_by
+  - from: mgmt:capability/central-revenue-collection
+    to: mgmt:policy/books-kept-per-team-and-consolidated
+    type: governed_by
+  - from: mgmt:capability/central-revenue-collection
+    to: mgmt:specification/central-revenue-collection
+    type: documented_by
+  - from: mgmt:capability/company-benchmarking
+    to: mgmt:specification/company-benchmarking
+    type: documented_by
+  - from: mgmt:capability/delegated-limit-setting
+    to: bss:policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog
+    type: governed_by
+  - from: mgmt:capability/delegated-limit-setting
+    to: mgmt:specification/delegated-limit-setting
+    type: documented_by
+  - from: mgmt:capability/organization-ontology-stewardship
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/organization-ontology-stewardship
+    to: mgmt:specification/organization-ontology-stewardship
+    type: documented_by
+  - from: mgmt:capability/risk-appetite-reporting
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: mgmt:capability/risk-appetite-reporting
+    to: mgmt:specification/risk-appetite-reporting
+    type: documented_by
+  - from: mgmt:capability/risk-assessment-and-treatment
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/risk-assessment-and-treatment
+    to: mgmt:specification/risk-assessment-and-treatment
+    type: documented_by
+  - from: mgmt:capability/sanctions-and-export-screening
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/sanctions-and-export-screening
+    to: mgmt:specification/sanctions-and-export-screening
+    type: documented_by
+  - from: mgmt:capability/supplier-payment
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: mgmt:capability/supplier-payment
+    to: mgmt:policy/books-kept-per-team-and-consolidated
+    type: governed_by
+  - from: mgmt:capability/supplier-payment
+    to: mgmt:specification/supplier-payment
+    type: documented_by
+  - from: mgmt:capability/workplace-technology-planning
+    to: mgmt:policy/workplace-technology-within-security-and-access-policies
+    type: governed_by
+  - from: mgmt:capability/workplace-technology-planning
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: mgmt:capability/workplace-technology-planning
+    to: mgmt:specification/workplace-technology-planning
+    type: documented_by
+  - from: mgmt:capability/billing-service-configuration
+    to: mgmt:contract/billing-service-configuration
+    type: documented_by
+  - from: mgmt:capability/business-model-development
+    to: mgmt:contract/business-model-development
+    type: documented_by
+  - from: mgmt:capability/central-revenue-collection
+    to: mgmt:contract/central-revenue-collection
+    type: documented_by
+  - from: mgmt:capability/company-benchmarking
+    to: mgmt:contract/company-benchmarking
+    type: documented_by
+  - from: mgmt:capability/company-benchmarking
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: mgmt:subdomain/compliance
+    to: mgmt:contract/compliance-to-product-engineering-trade-compliance-programme-and-screening
+    type: documented_by
+  - from: mgmt:capability/delegated-limit-setting
+    to: mgmt:contract/delegated-limit-setting
+    type: documented_by
+  - from: mgmt:subdomain/enterprise-risk
+    to: mgmt:contract/enterprise-risk-to-governance-risk-appetite-reporting
+    type: documented_by
+  - from: mgmt:subdomain/governance
+    to: mgmt:contract/enterprise-risk-to-governance-risk-appetite-reporting
+    type: documented_by
+  - from: mgmt:subdomain/governance
+    to: mgmt:contract/governance-to-service-catalog-service-levels-delegated-limits
+    type: documented_by
+  - from: mgmt:capability/organization-ontology-stewardship
+    to: mgmt:contract/organization-ontology-stewardship
+    type: documented_by
+  - from: mgmt:capability/risk-appetite-reporting
+    to: mgmt:contract/risk-appetite-reporting
+    type: documented_by
+  - from: mgmt:capability/sanctions-and-export-screening
+    to: mgmt:contract/sanctions-and-export-screening
+    type: documented_by
+  - from: mgmt:capability/supplier-payment
+    to: mgmt:contract/supplier-payment
+    type: documented_by
+  - from: mgmt:capability/workplace-technology-planning
+    to: mgmt:contract/workplace-technology-planning
+    type: documented_by
+  - from: mgmt:subdomain/enterprise-risk
+    to: bss:contract/security-policy-risk-to-enterprise-risk-security-risk
+    type: documented_by
+  - from: mgmt:subdomain/enterprise-risk
+    to: tech:contract/architecture-decision-practice-adrs-to-enterprise-risk-technical-risk
+    type: documented_by
+  - from: mgmt:subdomain/procurement
+    to: tech:contract/component-sourcing-build-or-buy-to-procurement-selection-of-vendors-every-product-depends-on
+    type: documented_by
+  - from: mgmt:subdomain/payables
+    to: pt:contract/purchasing-outside-services-to-payables-purchases-for-payment
+    type: documented_by
+  - from: mgmt:capability/risk-assessment-and-treatment
+    to: mgmt:contract/risk-assessment-and-treatment
+    type: documented_by
+  - from: mgmt:capability/enterprise-risk-register
+    to: mgmt:specification/enterprise-risk-register
+    type: documented_by
+  - from: mgmt:subdomain/revenue-collection-billing-operations
+    to: pt:contract/pricing-subscriptions-to-revenue-collection-billing-operations-billing-data
+    type: documented_by
+  - from: mgmt:capability/revenue-concentration-monitoring
+    to: mgmt:policy/books-kept-per-team-and-consolidated
+    type: governed_by
+  - from: mgmt:capability/revenue-concentration-monitoring
+    to: mgmt:specification/revenue-concentration-monitoring
+    type: documented_by
+  - from: mgmt:capability/enterprise-risk-register
+    to: mgmt:contract/enterprise-risk-register
+    type: documented_by
+  - from: mgmt:capability/revenue-concentration-monitoring
+    to: mgmt:contract/revenue-concentration-monitoring
+    type: documented_by

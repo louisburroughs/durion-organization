@@ -956,6 +956,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can spot and summarise risk in decision records; a role is accountable for what is put to the Management Team."
+    sources: ["tech:catalog/capability/technical-risk-reporting", "tech:catalog/contract/technical-risk-reporting"]
   - id: tech:capability/decision-input-to-standards
     type: Capability
     label: "Decision input to standards"
@@ -1148,6 +1149,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Every product depends on the choice and it is handed over for contracting, so an accountable person decides with AI analysis."
+    sources: ["tech:catalog/capability/shared-vendor-selection", "tech:catalog/contract/shared-vendor-selection"]
   - id: tech:capability/recommended-component-watch
     type: Capability
     label: "Recommended component watch"
@@ -6124,6 +6126,60 @@ nodes:
       status: draft
       glossary: tech:catalog/glossary
     sources: ["tech:catalog/glossary"]
+  - id: tech:policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
+    type: Rule
+    label: "A vendor every product depends on is selected in Component sourcing; its contract is held in Procurement"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement"]
+  - id: tech:specification/shared-vendor-selection
+    type: Document
+    label: "Shared vendor selection (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/shared-vendor-selection"]
+  - id: tech:specification/technical-risk-reporting
+    type: Document
+    label: "Technical risk reporting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/technical-risk-reporting"]
+  - id: tech:contract/architecture-decision-practice-adrs-to-enterprise-risk-technical-risk
+    type: Document
+    label: "Architecture decision practice (ADRs) to Enterprise risk, technical risk: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/architecture-decision-practice-adrs-to-enterprise-risk-technical-risk"]
+  - id: tech:contract/component-sourcing-build-or-buy-to-procurement-selection-of-vendors-every-product-depends-on
+    type: Document
+    label: "Component sourcing (build or buy) to Procurement, selection of vendors every product depends on: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/component-sourcing-build-or-buy-to-procurement-selection-of-vendors-every-product-depends-on"]
+  - id: tech:contract/shared-vendor-selection
+    type: Document
+    label: "Shared vendor selection: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/shared-vendor-selection"]
+  - id: tech:contract/technical-risk-reporting
+    type: Document
+    label: "Technical risk reporting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/technical-risk-reporting"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -16381,3 +16437,30 @@ edges:
     props:
       basis: "ontologies/management/domain-models/journey-map.md; mgmt:catalog/contract/bonus-payout"
       note: "Stage 2 before stages 3 and 4 of mgmt:journey/profit-share-bonus-payout; the bonus payout contract covers a Product Team's allocations only, so it is order and not yet a precondition."
+  - from: tech:subdomain/component-sourcing-build-or-buy
+    to: tech:policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
+    type: governed_by
+  - from: tech:capability/shared-vendor-selection
+    to: tech:policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
+    type: governed_by
+  - from: tech:capability/shared-vendor-selection
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: tech:capability/shared-vendor-selection
+    to: tech:specification/shared-vendor-selection
+    type: documented_by
+  - from: tech:capability/technical-risk-reporting
+    to: tech:specification/technical-risk-reporting
+    type: documented_by
+  - from: tech:subdomain/architecture-decision-practice-adrs
+    to: tech:contract/architecture-decision-practice-adrs-to-enterprise-risk-technical-risk
+    type: documented_by
+  - from: tech:subdomain/component-sourcing-build-or-buy
+    to: tech:contract/component-sourcing-build-or-buy-to-procurement-selection-of-vendors-every-product-depends-on
+    type: documented_by
+  - from: tech:capability/shared-vendor-selection
+    to: tech:contract/shared-vendor-selection
+    type: documented_by
+  - from: tech:capability/technical-risk-reporting
+    to: tech:contract/technical-risk-reporting
+    type: documented_by

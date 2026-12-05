@@ -1616,6 +1616,56 @@ permissions:
   ai_agent: with_person
   description: Lets the holder see the draft requirements and draft requests handed to teams, to review them afterwards or to improve the self-service templates; it changes nothing.
   described: true
+- id: bss:permission/records-disposal/check-disposal-allowed
+  capability: bss:capability/records-disposal
+  kind: query
+  operations:
+  - bss:operation/records-disposal/check-disposal-allowed
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/records-disposal/approve-disposal-method
+  capability: bss:capability/records-disposal
+  kind: command
+  operations:
+  - bss:operation/records-disposal/approve-disposal-method
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/records-disposal/dispose-records-held
+  capability: bss:capability/records-disposal
+  kind: command
+  operations:
+  - bss:operation/records-disposal/dispose-records-held
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/records-disposal/record-disposal-evidence
+  capability: bss:capability/records-disposal
+  kind: command
+  operations:
+  - bss:operation/records-disposal/record-disposal-evidence
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/records-disposal/read-disposal-evidence
+  capability: bss:capability/records-disposal
+  kind: query
+  operations:
+  - bss:operation/records-disposal/read-disposal-evidence
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/recruiting-partner-engagement-support/request-engagement-support
   capability: bss:capability/recruiting-partner-engagement-support
   kind: command
@@ -2736,6 +2786,56 @@ permissions:
   ai_agent: unattended
   description: 'See the Business Support Team''s vacancy: its published role, its approved role description and whether it is opened. Holds nothing about candidates.'
   described: true
+- id: bss:permission/vendor-security-requirements-guidance/read-applicable-vendor-security-requirements
+  capability: bss:capability/vendor-security-requirements-guidance
+  kind: query
+  operations:
+  - bss:operation/vendor-security-requirements-guidance/read-applicable-vendor-security-requirements
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/vendor-security-requirements-guidance/propose-vendor-check-result
+  capability: bss:capability/vendor-security-requirements-guidance
+  kind: command
+  operations:
+  - bss:operation/vendor-security-requirements-guidance/propose-vendor-check-result
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/vendor-security-requirements-guidance/approve-vendor-check-result
+  capability: bss:capability/vendor-security-requirements-guidance
+  kind: command
+  operations:
+  - bss:operation/vendor-security-requirements-guidance/approve-vendor-check-result
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/vendor-security-requirements-guidance/decline-vendor-check-result
+  capability: bss:capability/vendor-security-requirements-guidance
+  kind: command
+  operations:
+  - bss:operation/vendor-security-requirements-guidance/decline-vendor-check-result
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/vendor-security-requirements-guidance/read-vendor-check-result
+  capability: bss:capability/vendor-security-requirements-guidance
+  kind: query
+  operations:
+  - bss:operation/vendor-security-requirements-guidance/read-vendor-check-result
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/vendor-security-requirements/propose-vendor-security-requirements
   capability: bss:capability/vendor-security-requirements
   kind: command

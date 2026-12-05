@@ -1,0 +1,199 @@
+# Tool design for the capability "Subscription order handling". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/subscription-order-handling, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: nothing is activated without card on file or prepayment; order
+# handling sets no price, agrees no term and decides no credit or refund.
+
+id: "pt:tools/operations/subscription-order-handling"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/subscription-order-handling"
+contract: "pt:catalog/contract/subscription-order-handling"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/subscription-order-handling/record-subscription-order"
+    purpose: "Take an agreed order and activate the subscription on the plan and price agreed."
+    kind: command
+    when_to_use: >-
+      Use it when an order has been agreed, the plan and price are set up in the billing service and the subscription is set up for card on file or prepayment.
+    when_not_to_use: >-
+      Never use it to agree a price or a term, or for a customer with no card on file and no prepayment.
+      It does not enter the contract in the register.
+    inputs:
+      - fact: "The agreed order"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: always
+        note: "For self-service the order comes from the customer; how acceptance of standard terms is captured is open."
+      - fact: "The plans and prices as set up in the billing service"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+        required: always
+      - fact: "The subscription's payment terms"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The active subscription, or the subscription as changed or ended"
+        to: "pt:subdomain/pricing-subscriptions"
+        personal_data: true
+      - fact: "Billing data"
+        to: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 3, 5, 6]
+    errors:
+      - "pt.not-ready.no-agreed-order"
+      - "pt.not-ready.plan-not-configured-in-billing"
+      - "pt.not-ready.payment-method-not-given"
+      - "pt.not-permitted.order-handling-sets-no-terms-or-prices"
+      - "pt.undecided.self-service-terms-in-register"
+      - "pt.undecided.terms-before-screening-result"
+      - "pt.provider-unavailable.billing-service-not-reachable"
+    permission: "pt:permission/subscription-order-handling/record-subscription-order"
+    callers:
+      roles:
+        - "pt:role/pricing-steward"
+        - "pt:role/account-executive"
+        - "pt:role/delivery-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "The agreed order for a self-service customer, and activation before a screening result, are open (contract open questions 2 and 5)."
+
+  - id: "pt:operation/subscription-order-handling/record-subscription-change"
+    purpose: "Carry out an upgrade, a downgrade, a cancellation, a renewal or an expansion as the plan's rules say."
+    kind: command
+    when_to_use: >-
+      Use it when a change to an active subscription is asked for and the plan's rules cover it.
+    when_not_to_use: >-
+      Never use it to decide a service credit or refund: Customer success & accounts decides those.
+      Do not use it to move existing subscribers on a price or plan change; no rule covers that.
+    inputs:
+      - fact: "A change asked for"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: always
+        note: "Also from the customer directly. Open: no context-map row carries it from Customer success & accounts."
+    outputs:
+      - fact: "The active subscription, or the subscription as changed or ended"
+        to: "pt:subdomain/pricing-subscriptions"
+        personal_data: true
+      - fact: "Billing data"
+        to: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+    preconditions: [2, 4, 5]
+    guarantees: [2, 3, 5]
+    errors:
+      - "pt.not-found.subscription-not-found"
+      - "pt.not-ready.plan-not-configured-in-billing"
+      - "pt.not-permitted.order-handling-sets-no-terms-or-prices"
+      - "pt.undecided.subscription-change-outside-plan-rules"
+      - "pt.undecided.subscriber-notice-and-migration"
+      - "pt.undecided.subscription-change-handover-not-agreed"
+      - "pt.provider-unavailable.billing-service-not-reachable"
+    permission: "pt:permission/subscription-order-handling/record-subscription-change"
+    callers:
+      roles:
+        - "pt:role/pricing-steward"
+        - "pt:role/customer-success-partner"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Notice to and migration of existing subscribers, and changes arriving from Customer success & accounts, are open (contract open questions 1 and 3)."
+
+  - id: "pt:operation/subscription-order-handling/record-subscription-end"
+    purpose: "End a customer's subscription when the customer is off-boarded or the product is retired."
+    kind: command
+    when_to_use: >-
+      Use it when Customer success & accounts carries out an off-boarding, or a retirement ends the product's subscriptions.
+    when_not_to_use: >-
+      It does not close the customer's environment or return or delete its data: those sit elsewhere in the off-boarding.
+      It does not stop service for non-payment; central billing does that.
+    inputs:
+      - fact: "That the customer is off-boarded, or the product retired"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: always
+        note: "For a retirement, from the Retirement coordinator. Open: no context-map row carries either."
+    outputs:
+      - fact: "The active subscription, or the subscription as changed or ended"
+        to: "pt:subdomain/pricing-subscriptions"
+        personal_data: true
+      - fact: "Billing data"
+        to: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+    preconditions: [4, 5]
+    guarantees: [3, 4, 5]
+    errors:
+      - "pt.not-found.subscription-not-found"
+      - "pt.not-permitted.order-handling-sets-no-terms-or-prices"
+      - "pt.undecided.subscription-change-handover-not-agreed"
+      - "pt.provider-unavailable.billing-service-not-reachable"
+    permission: "pt:permission/subscription-order-handling/record-subscription-end"
+    callers:
+      roles:
+        - "pt:role/pricing-steward"
+        - "pt:role/customer-success-partner"
+        - "pt:role/retirement-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "How an off-boarding or a retirement reaches Pricing & subscriptions is open (contract open question 3)."
+
+  - id: "pt:operation/subscription-order-handling/read-subscription"
+    purpose: "Read a customer's subscription: its plan, its price and whether it is active, changed or ended."
+    kind: query
+    when_to_use: >-
+      Use it to see what a customer is subscribed to, before a change, a renewal, a handover or an off-boarding.
+    when_not_to_use: >-
+      It changes nothing and returns no payment details. For what the contract obliges, read the customer contract register.
+    inputs:
+      - fact: "The customer asked about"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The active subscription, or the subscription as changed or ended"
+        to: "pt:subdomain/pricing-subscriptions"
+        personal_data: true
+    preconditions: [5]
+    guarantees: [1]
+    errors:
+      - "pt.not-found.subscription-not-found"
+      - "pt.provider-unavailable.billing-service-not-reachable"
+    permission: "pt:permission/subscription-order-handling/read-subscription"
+    callers:
+      roles:
+        - "pt:role/pricing-steward"
+        - "pt:role/account-executive"
+        - "pt:role/customer-success-partner"
+        - "pt:role/business-analyst"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "pt:event/subscription-order-handling/billing-data"
+    direction: emits
+    fact: "Billing data"
+    personal_data: true
+    cross_domain_contract: "pt:catalog/contract/pricing-subscriptions-to-revenue-collection-billing-operations-billing-data"
+    counterpart: "mgmt:subdomain/revenue-collection-billing-operations"
+    operation: "pt:operation/subscription-order-handling/record-subscription-order"
+
+open_questions:
+  - "No operation tells existing subscribers of a price or plan change or moves them between plans: no capability covers it (journey gap)."
+  - "Billing data is emitted on a change and an ending as well as on activation; one event is defined and tied to the order operation."
+  - "The personal-data flags assume a customer can be a person; not reviewed by Data Management & Security."

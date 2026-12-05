@@ -1,0 +1,86 @@
+---
+id: pt:catalog/capability/plan-and-subscription-design
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [pt:capability/plan-and-subscription-design]
+sources:
+  - ontologies/product-team/domain-models/domain-map.md (Go-to-Market; Decisions from review, record of promised service levels)
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - pt:catalog/policy/prices-and-plans-within-the-team-pricing-limit
+  - pt:catalog/policy/team-keeps-its-customer-contract-register
+  - pt:catalog/invariant/consensus-not-voting
+  - pt:catalog/contract/customer-contract-register
+---
+
+# Plan and subscription design
+
+Defines the product's plans and subscription tiers and what each includes, including the service levels and guarantees each plan offers. (Graph description; candidate capability, `props.basis: map`.)
+
+## Where it sits
+
+Pricing & subscriptions subdomain, Go-to-Market domain, Product Team. (A subdomain says where the responsibility lives; it does not act.) Sales & customer contracts sells the plans and keeps the record of the service levels promised to each customer, which plan design reads (graph; context map, section 1: "Sales & customer contracts | Pricing & subscriptions | Service levels promised to each customer").
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Pricing steward (`pt:role/pricing-steward`).
+- Contributing: Account executive (`pt:role/account-executive`): "Service levels promised to customers, from the contract register"; Business analyst (`pt:role/business-analyst`): "Usage and customer analysis behind the plan tiers".
+
+## How it is done
+
+Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: plans commit the team to service levels and guarantees it must be able to keep; AI models tiers and drafts definitions.
+
+## Starts when
+
+A new product, a market or cost change, analysis findings or a launch calls for new or revised plans (trigger of *Introducing or changing prices and plans*; stage 2, "Design of the plans and their service levels").
+
+## Ends when
+
+The team has agreed the plans (stage 5, "Team agreement of prices and plans") and they stand as the product's plans, each stating what it includes and the service levels and guarantees it offers; or the draft is dropped. Agreed plans are priced ([Price setting](price-setting.md)), set up in billing ([Billing service configuration](billing-service-configuration.md)) and sold by Sales & customer contracts.
+
+## Exceptions
+
+Settled by a recorded rule:
+
+- Plan design keeps no record of its own of what was promised to a customer: it reads the promised service levels from the contract register ([policy](../policies/team-keeps-its-customer-contract-register.md), point 3; the second half of that point is *Proposed* there).
+- Plans are the team's own to set, within the team pricing limit ([policy](../policies/prices-and-plans-within-the-team-pricing-limit.md)).
+
+Not settled; each is an open question:
+
+- Who confirms that the team can keep a service level before a plan offers it.
+- A plan that is withdrawn or changed while customers subscribe to it (journey gap, stage 7).
+- The team cannot reach consensus on the plans: the general route applies ([Consensus decision-making](consensus-decision-making.md)).
+
+## Rules it depends on
+
+- [The team sets its own prices and plans, within the team pricing limit](../policies/prices-and-plans-within-the-team-pricing-limit.md) (Product Team, draft).
+- [The team keeps its own customer contract register, with the service levels promised to each customer](../policies/team-keeps-its-customer-contract-register.md) (Product Team, draft).
+- [Consensus, never voting](../invariants/consensus-not-voting.md) (Product Team, draft): the journey has the team agree prices and plans (stage 5).
+
+## Used by
+
+- `pt:journey/price-and-plan-change` (*Introducing or changing prices and plans*), stage 2, "Design of the plans and their service levels".
+- Product Team journey map: self-service sign-up (stage 1, "Offer of published plans and standard terms"); the launch journey (stage 3, "Preparation of plans and prices for the release"); the billing integration journey (stage 1, "Receipt of the plan or price change").
+- Business Support journey map: the pricing advice journey, stage 5. Management journey map: the plan and price journey, stage 1, "Design of the plan and price".
+
+## Specification
+
+[`../specifications/plan-and-subscription-design.feature`](../specifications/plan-and-subscription-design.feature)
+
+## Contract
+
+[`../contracts/plan-and-subscription-design.md`](../contracts/plan-and-subscription-design.md) (draft)
+
+## Open questions
+
+1. What a plan definition must hold, and what a "service level" or "guarantee" in a plan consists of. Neither is defined (the same gap as the register's "promised service level").
+2. Who confirms that a service level a plan offers can be kept. The graph's mode reason says the team "must be able to keep" it; no link from SRE to Pricing & subscriptions carries a view on it, and no rule requires one.
+3. Whether every plan is agreed by the team's consensus (the same question as Price setting's open question 3).
+4. What happens to customers subscribed to a plan that is changed or withdrawn (journey gap, stage 7).
+5. Whether a service level may be promised to one customer beyond what its plan offers (Customer terms negotiation, open question 7).
+6. Whether the team pricing limit bounds anything about a plan other than its price.
+7. What law requires a plan's terms to state to a customer, for example on renewal and cancellation (US federal and the customers' states, which are not listed; then Canada). Not in the RAG; no rule is stated.

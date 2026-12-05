@@ -424,6 +424,7 @@ nodes:
       mode: ai-led-human-approved
       provider: third-party
       mode_reason: "Reading what a contract obliges is legal advice from the outside service; a role holder approves it before a team acts."
+    sources: ["bss:catalog/capability/contract-obligation-advice", "bss:catalog/contract/contract-obligation-advice"]
   - id: bss:capability/contract-ending-and-transfer-support
     type: Capability
     label: "Contract ending and transfer support"
@@ -479,6 +480,7 @@ nodes:
       mode: ai-led-human-approved
       provider: third-party
       mode_reason: "Deciding which obligations bind Durion is legal judgement from the outside service; a role holder approves changes to the view."
+    sources: ["bss:catalog/capability/legal-obligation-tracking", "bss:catalog/contract/legal-obligation-tracking"]
   - id: bss:capability/outside-counsel-engagement
     type: Capability
     label: "Outside counsel engagement"
@@ -665,6 +667,7 @@ nodes:
       mode: human-only
       provider: in-house
       mode_reason: "People in conflict need a trusted person, and confidential coaching content should not pass through AI."
+    sources: ["bss:catalog/capability/disagreement-mediation", "bss:catalog/contract/disagreement-mediation"]
   - id: bss:capability/tmlu-commitment-mediation
     type: Capability
     label: "TMLU commitment conflict coaching"
@@ -732,6 +735,7 @@ nodes:
       mode_reason: "Checking remaining steps against the published escalation path suits AI; a deadlocked team may still want a person to talk it through."
 
   # Capabilities of TMLU facilitation
+    sources: ["bss:catalog/capability/escalation-readiness-guidance", "bss:catalog/contract/escalation-readiness-guidance"]
   - id: bss:capability/tmlu-needs-identification
     type: Capability
     label: "TMLU needs identification"
@@ -1039,6 +1043,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "Advice only and the team decides; AI can set out routes and held vendors, with a person joining for unusual or large purchases."
+    sources: ["bss:catalog/capability/sourcing-options-advice", "bss:catalog/contract/sourcing-options-advice"]
   - id: bss:capability/quote-comparison
     type: Capability
     label: "Quote comparison"
@@ -1085,6 +1090,7 @@ nodes:
       mode: ai-autonomous
       provider: in-house
       mode_reason: "Criteria and steps are standing guidance AI can tailor to a case; the team chooses the vendor and a role reviews the guidance periodically."
+    sources: ["bss:catalog/capability/vendor-selection-guidance", "bss:catalog/contract/vendor-selection-guidance"]
   - id: bss:capability/vendor-performance-review-guidance
     type: Capability
     label: "Vendor performance review guidance"
@@ -1117,6 +1123,7 @@ nodes:
       mode_secondary: [ai-autonomous]
       provider: in-house
       mode_reason: "Explaining requirements can be autonomous, but a vendor check that wrongly passes creates security risk, so a role approves each assessment."
+    sources: ["bss:catalog/capability/vendor-security-requirements-guidance", "bss:catalog/contract/vendor-security-requirements-guidance"]
   - id: bss:capability/vendor-dependency-advice
     type: Capability
     label: "Vendor dependency advice"
@@ -1206,6 +1213,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "AI can run the check and draft a compliant path; a role approves each result and joins the design for hard cases."
+    sources: ["bss:catalog/capability/data-protection-impact-checks", "bss:catalog/contract/data-protection-impact-checks"]
   - id: bss:capability/breach-notification
     type: Capability
     label: "Breach notification"
@@ -1272,6 +1280,7 @@ nodes:
       mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "Disposal at period end runs by rule with logged evidence and hold checks; a role approves the disposal method and exceptions."
+    sources: ["bss:catalog/capability/records-disposal", "bss:catalog/contract/records-disposal"]
   - id: bss:capability/legal-hold-handling
     type: Capability
     label: "Legal hold handling"
@@ -1327,6 +1336,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can identify and rate risks from system and threat data; a role approves ratings and recommended treatment."
+    sources: ["bss:catalog/capability/security-risk-assessment", "bss:catalog/contract/security-risk-assessment"]
   - id: bss:capability/vendor-security-requirements
     type: Capability
     label: "Vendor security requirements"
@@ -1460,6 +1470,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Rules and AI compare access held with roles and usage and propose removals; a role confirms each review."
+    sources: ["bss:catalog/capability/access-review", "bss:catalog/contract/access-review"]
   - id: bss:capability/access-revocation
     type: Capability
     label: "Access revocation"
@@ -8074,6 +8085,203 @@ nodes:
       status: draft
       glossary: bss:catalog/glossary
     sources: ["bss:catalog/glossary"]
+  - id: bss:specification/access-review
+    type: Document
+    label: "Access review (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/access-review"]
+  - id: bss:specification/contract-obligation-advice
+    type: Document
+    label: "Contract obligation advice (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/contract-obligation-advice"]
+  - id: bss:specification/data-protection-impact-checks
+    type: Document
+    label: "Data protection impact checks (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/data-protection-impact-checks"]
+  - id: bss:specification/disagreement-mediation
+    type: Document
+    label: "Conflict coaching (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/disagreement-mediation"]
+  - id: bss:specification/escalation-readiness-guidance
+    type: Document
+    label: "Escalation readiness guidance (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/escalation-readiness-guidance"]
+  - id: bss:specification/legal-obligation-tracking
+    type: Document
+    label: "Legal obligation tracking (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/legal-obligation-tracking"]
+  - id: bss:specification/records-disposal
+    type: Document
+    label: "Records disposal (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/records-disposal"]
+  - id: bss:specification/security-risk-assessment
+    type: Document
+    label: "Security risk assessment (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/security-risk-assessment"]
+  - id: bss:specification/sourcing-options-advice
+    type: Document
+    label: "Sourcing options advice (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/sourcing-options-advice"]
+  - id: bss:specification/vendor-security-requirements-guidance
+    type: Document
+    label: "Vendor security requirements guidance (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/vendor-security-requirements-guidance"]
+  - id: bss:specification/vendor-selection-guidance
+    type: Document
+    label: "Vendor selection guidance (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/vendor-selection-guidance"]
+  - id: bss:contract/access-review
+    type: Document
+    label: "Access review: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/access-review"]
+  - id: bss:contract/contract-obligation-advice
+    type: Document
+    label: "Contract obligation advice: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/contract-obligation-advice"]
+  - id: bss:contract/contract-support-to-customer-success-accounts-advice-on-what-a-contract-obliges
+    type: Document
+    label: "Contract support to Customer success & accounts, advice on what a contract obliges: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/contract-support-to-customer-success-accounts-advice-on-what-a-contract-obliges"]
+  - id: bss:contract/data-protection-impact-checks
+    type: Document
+    label: "Data protection impact checks: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/data-protection-impact-checks"]
+  - id: bss:contract/disagreement-mediation
+    type: Document
+    label: "Conflict coaching: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/disagreement-mediation"]
+  - id: bss:contract/escalation-readiness-guidance
+    type: Document
+    label: "Escalation readiness guidance: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/escalation-readiness-guidance"]
+  - id: bss:contract/legal-obligation-tracking
+    type: Document
+    label: "Legal obligation tracking: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/legal-obligation-tracking"]
+  - id: bss:contract/mediation-conflict-resolution-to-consensus-decisions-escalation-conflict-coaching
+    type: Document
+    label: "Conflict coaching & advice to Consensus decisions & escalation, conflict coaching: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/mediation-conflict-resolution-to-consensus-decisions-escalation-conflict-coaching"]
+  - id: bss:contract/records-disposal
+    type: Document
+    label: "Records disposal: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/records-disposal"]
+  - id: bss:contract/regulatory-compliance-advisory-to-privacy-data-protection-legal-requirements
+    type: Document
+    label: "Regulatory & compliance advisory to Privacy & data protection, legal requirements: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/regulatory-compliance-advisory-to-privacy-data-protection-legal-requirements"]
+  - id: bss:contract/security-policy-risk-to-enterprise-risk-security-risk
+    type: Document
+    label: "Security policy & risk to Enterprise risk, security risk: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/security-policy-risk-to-enterprise-risk-security-risk"]
+  - id: bss:contract/security-risk-assessment
+    type: Document
+    label: "Security risk assessment: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/security-risk-assessment"]
+  - id: bss:contract/sourcing-options-advice
+    type: Document
+    label: "Sourcing options advice: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/sourcing-options-advice"]
+  - id: bss:contract/vendor-security-requirements-guidance
+    type: Document
+    label: "Vendor security requirements guidance: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/vendor-security-requirements-guidance"]
+  - id: bss:contract/vendor-selection-guidance
+    type: Document
+    label: "Vendor selection guidance: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/vendor-selection-guidance"]
 
 edges:
   - from: bss:domain/service-management
@@ -21476,3 +21684,156 @@ edges:
     props:
       basis: "ontologies/business-support/domain-models/journey-map.md; bss:catalog/contract/consensus-facilitation guarantee 6"
       note: "Both are in stage 5 of bss:journey/new-team-self-management-start; the facilitated discussion is the team's own decision-making and neither produces a precondition of the other."
+  - from: bss:subdomain/service-catalog-service-levels
+    to: mgmt:contract/governance-to-service-catalog-service-levels-delegated-limits
+    type: documented_by
+  - from: bss:capability/access-review
+    to: bss:policy/access-follows-access-policy
+    type: governed_by
+  - from: bss:capability/access-review
+    to: bss:policy/emergency-access-not-held-in-identity-access-management
+    type: governed_by
+  - from: bss:capability/access-review
+    to: bss:specification/access-review
+    type: documented_by
+  - from: bss:capability/contract-obligation-advice
+    to: bss:policy/legal-advice-from-third-party-expert-service
+    type: governed_by
+  - from: bss:capability/contract-obligation-advice
+    to: bss:policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog
+    type: governed_by
+  - from: bss:capability/contract-obligation-advice
+    to: bss:policy/contract-signature-by-delegated-authority-or-the-management-team
+    type: governed_by
+  - from: bss:capability/contract-obligation-advice
+    to: bss:specification/contract-obligation-advice
+    type: documented_by
+  - from: bss:capability/data-protection-impact-checks
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: bss:capability/data-protection-impact-checks
+    to: bss:policy/procurement-advice-is-advisory
+    type: governed_by
+  - from: bss:capability/data-protection-impact-checks
+    to: bss:specification/data-protection-impact-checks
+    type: documented_by
+  - from: bss:capability/disagreement-mediation
+    to: bss:policy/coaching-content-stays-behind-confidentiality-wall
+    type: governed_by
+  - from: bss:capability/disagreement-mediation
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: bss:capability/disagreement-mediation
+    to: bss:specification/disagreement-mediation
+    type: documented_by
+  - from: bss:capability/escalation-readiness-guidance
+    to: bss:policy/coaching-content-stays-behind-confidentiality-wall
+    type: governed_by
+  - from: bss:capability/escalation-readiness-guidance
+    to: bss:specification/escalation-readiness-guidance
+    type: documented_by
+  - from: bss:capability/legal-obligation-tracking
+    to: bss:policy/legal-advice-from-third-party-expert-service
+    type: governed_by
+  - from: bss:capability/legal-obligation-tracking
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: bss:capability/legal-obligation-tracking
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: bss:capability/legal-obligation-tracking
+    to: bss:specification/legal-obligation-tracking
+    type: documented_by
+  - from: bss:capability/records-disposal
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: bss:capability/records-disposal
+    to: bss:policy/who-may-request-a-legal-hold
+    type: governed_by
+  - from: bss:capability/records-disposal
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: bss:capability/records-disposal
+    to: mgmt:policy/employment-and-payroll-records-kept
+    type: governed_by
+  - from: bss:capability/records-disposal
+    to: bss:specification/records-disposal
+    type: documented_by
+  - from: bss:capability/security-risk-assessment
+    to: bss:policy/procurement-advice-is-advisory
+    type: governed_by
+  - from: bss:capability/security-risk-assessment
+    to: bss:specification/security-risk-assessment
+    type: documented_by
+  - from: bss:capability/sourcing-options-advice
+    to: bss:policy/procurement-advice-is-advisory
+    type: governed_by
+  - from: bss:capability/sourcing-options-advice
+    to: bss:policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog
+    type: governed_by
+  - from: bss:capability/sourcing-options-advice
+    to: bss:specification/sourcing-options-advice
+    type: documented_by
+  - from: bss:capability/vendor-security-requirements-guidance
+    to: bss:policy/procurement-advice-is-advisory
+    type: governed_by
+  - from: bss:capability/vendor-security-requirements-guidance
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: bss:capability/vendor-security-requirements-guidance
+    to: bss:specification/vendor-security-requirements-guidance
+    type: documented_by
+  - from: bss:capability/vendor-selection-guidance
+    to: bss:policy/procurement-advice-is-advisory
+    type: governed_by
+  - from: bss:capability/vendor-selection-guidance
+    to: bss:specification/vendor-selection-guidance
+    type: documented_by
+  - from: bss:capability/access-review
+    to: bss:contract/access-review
+    type: documented_by
+  - from: bss:capability/contract-obligation-advice
+    to: bss:contract/contract-obligation-advice
+    type: documented_by
+  - from: bss:subdomain/contract-support
+    to: bss:contract/contract-support-to-customer-success-accounts-advice-on-what-a-contract-obliges
+    type: documented_by
+  - from: bss:capability/data-protection-impact-checks
+    to: bss:contract/data-protection-impact-checks
+    type: documented_by
+  - from: bss:capability/disagreement-mediation
+    to: bss:contract/disagreement-mediation
+    type: documented_by
+  - from: bss:capability/escalation-readiness-guidance
+    to: bss:contract/escalation-readiness-guidance
+    type: documented_by
+  - from: bss:capability/legal-obligation-tracking
+    to: bss:contract/legal-obligation-tracking
+    type: documented_by
+  - from: bss:subdomain/mediation-conflict-resolution
+    to: bss:contract/mediation-conflict-resolution-to-consensus-decisions-escalation-conflict-coaching
+    type: documented_by
+  - from: bss:capability/records-disposal
+    to: bss:contract/records-disposal
+    type: documented_by
+  - from: bss:subdomain/regulatory-compliance-advisory
+    to: bss:contract/regulatory-compliance-advisory-to-privacy-data-protection-legal-requirements
+    type: documented_by
+  - from: bss:subdomain/privacy-data-protection
+    to: bss:contract/regulatory-compliance-advisory-to-privacy-data-protection-legal-requirements
+    type: documented_by
+  - from: bss:subdomain/security-policy-risk
+    to: bss:contract/security-policy-risk-to-enterprise-risk-security-risk
+    type: documented_by
+  - from: bss:capability/security-risk-assessment
+    to: bss:contract/security-risk-assessment
+    type: documented_by
+  - from: bss:capability/sourcing-options-advice
+    to: bss:contract/sourcing-options-advice
+    type: documented_by
+  - from: bss:capability/vendor-security-requirements-guidance
+    to: bss:contract/vendor-security-requirements-guidance
+    type: documented_by
+  - from: bss:capability/vendor-selection-guidance
+    to: bss:contract/vendor-selection-guidance
+    type: documented_by

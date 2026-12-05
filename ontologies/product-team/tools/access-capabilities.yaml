@@ -39,6 +39,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/delivery-engineer
+- id: pt:access/billing-service-configuration
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/billing-service-configuration/propose-billing-setup
+  - pt:permission/billing-service-configuration/approve-billing-setup
+  - pt:permission/billing-service-configuration/decline-billing-setup
+  - pt:permission/billing-service-configuration/read-billing-setup
+  basis: owned_by
+  roles:
+  - pt:role/pricing-steward
 - id: pt:access/bonus-allocation-submission
   label: Working out and sending bonus allocations
   description: Working out the allocations under the agreed structure, putting them to the team and sending the agreed ones to Payroll & benefits. Touches every covered member's bonus.
@@ -223,6 +235,16 @@ access_capabilities:
   roles:
   - pt:role/team-finance-steward
   - pt:role/product-marketer
+- id: pt:access/customer-analysis
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/customer-analysis/record-customer-findings
+  - pt:permission/customer-analysis/read-customer-findings
+  basis: owned_by
+  roles:
+  - pt:role/business-analyst
 - id: pt:access/customer-contract-register-keeping
   label: Keeping the customer contract register
   description: Prepare, confirm or reject register entries for signed customer contracts, read entries and promised service levels, and check whether a contract record may be disposed of.
@@ -616,6 +638,40 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/site-reliability-engineer
+- id: pt:access/payment-terms-and-service-suspension
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/payment-terms-and-service-suspension/record-payment-terms
+  - pt:permission/payment-terms-and-service-suspension/read-payment-terms
+  - pt:permission/payment-terms-and-service-suspension/read-service-stop-status
+  basis: owned_by
+  roles:
+  - pt:role/pricing-steward
+- id: pt:access/plan-and-subscription-design
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/plan-and-subscription-design/record-plan-definition
+  - pt:permission/plan-and-subscription-design/publish-agreed-plans
+  - pt:permission/plan-and-subscription-design/read-plan-definition
+  basis: owned_by
+  roles:
+  - pt:role/pricing-steward
+- id: pt:access/price-setting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/price-setting/record-price-proposal
+  - pt:permission/price-setting/check-price-against-limit
+  - pt:permission/price-setting/publish-agreed-prices
+  - pt:permission/price-setting/read-prices
+  basis: owned_by
+  roles:
+  - pt:role/pricing-steward
 - id: pt:access/product-continuity-planning
   label: TODO
   description: TODO
@@ -670,6 +726,18 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - mgmt:role/portfolio-steward
+- id: pt:access/product-health-assessment
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/product-health-assessment/check-result-indicators
+  - pt:permission/product-health-assessment/propose-health-assessment
+  - pt:permission/product-health-assessment/record-health-judgement
+  - pt:permission/product-health-assessment/read-health-judgement
+  basis: owned_by
+  roles:
+  - pt:role/continuity-steward
 - id: pt:access/product-purchasing
   label: TODO
   description: TODO
@@ -963,6 +1031,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/profit-participation-steward
+- id: pt:access/subscription-order-handling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/subscription-order-handling/record-subscription-order
+  - pt:permission/subscription-order-handling/record-subscription-change
+  - pt:permission/subscription-order-handling/record-subscription-end
+  - pt:permission/subscription-order-handling/read-subscription
+  basis: owned_by
+  roles:
+  - pt:role/pricing-steward
 - id: pt:access/successor-member-introduction
   label: Bring a successor member up to speed
   description: See a successor's onboarding progress and record their introduction to a responsibility held by one member only.
@@ -1188,6 +1268,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/work-coordinator
+- id: pt:access/usage-analysis
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/usage-analysis/record-usage-insights
+  - pt:permission/usage-analysis/read-usage-insights
+  basis: owned_by
+  roles:
+  - pt:role/business-analyst
 - id: pt:access/venture-handover
   label: Handing over an authorized venture
   description: Gather what passes with an authorized venture, hand it to those who take the venture up and see where the hand-over stands.

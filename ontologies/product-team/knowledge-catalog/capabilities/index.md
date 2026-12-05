@@ -9,6 +9,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Approved knowledge publishing](approved-knowledge-publishing.md) | Making the approved catalog available as the product's published language for support, marketing and customer education. | draft |
 | [Authorized venture handover](authorized-venture-handover.md) | Passes the proposal, the drafted ontology and what the proposing team learned to whoever takes up the venture once the Management Team has authorized it, including the first members it forms for a new Product Team. | draft |
 | [Billing integration operation](billing-integration-operation.md) | Embedding the standard billing service in the product and keeping the integration running. | draft |
+| [Billing service configuration (Product Team)](billing-service-configuration.md) | Keeps plans and prices correctly set up in the standard billing service embedded in the product. | draft |
 | [Bonus structure design](bonus-structure-design.md) | Setting the team's bonus structure within corporate rules and sending the resulting bonus allocations to be paid. | draft |
 | [Budget tracking and variance](budget-tracking-and-variance.md) | Comparing actual spend and revenue with the budget, including the expense and company-card spend reported back from Payables and the cost of service credits and refunds, and flagging variances for the team to decide on. | draft |
 | [Capacity and cost planning](capacity-and-cost-planning.md) | Forecasting production load, planning the infrastructure capacity to meet it and tracking what that capacity costs. | draft |
@@ -17,6 +18,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Conflict of interest handling](conflict-of-interest-handling.md) | Recognizing when a member has a personal stake in a team decision, such as a removal, a bonus allocation or a TMLU review, and applying the conflict-of-interest rule set in Governance so the decision can still be made and stand. | draft |
 | [Consensus decision-making](consensus-decision-making.md) | Reaching the team's collective decisions by consensus, never by voting. | draft |
 | [Contract signature routing](contract-signature-routing.md) | Gets each customer contract signed under delegated authority when within limits, and by the Management Team when above them. | draft |
+| [Customer analysis](customer-analysis.md) | Analyzes the customer base, such as segments, acquisition and retention patterns. | draft |
 | [Customer contract register](customer-contract-register.md) | Keeps the register of the team's signed customer contracts, what each one obliges the team to do and the service levels promised to each customer. | draft |
 | [Customer discovery research](customer-discovery-research.md) | Actively explores customer problems through interviews, surveys and observation, beyond what arrives as feedback. | draft |
 | [Customer screening referral](customer-screening-referral.md) | Passes a prospective customer's details to Compliance for trade screening before terms are agreed, and acts on the result. | draft |
@@ -42,6 +44,8 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Opportunity management](opportunity-management.md) | Qualifies leads and works each sales opportunity through to a won or lost outcome. | draft |
 | [Outside service contracting](outside-service-contracting.md) | Agreeing terms with outside service providers, with contract support, and routing anything above the delegated limits for signature. | draft |
 | [Subscription payment terms](payment-terms-and-service-suspension.md) | Sets up each subscription to be paid by card on file or prepayment, leaving the stopping and resuming of service on non-payment to central billing. | draft |
+| [Plan and subscription design](plan-and-subscription-design.md) | Defines the product's plans and subscription tiers and what each includes, including the service levels and guarantees each plan offers. | draft |
+| [Price setting](price-setting.md) | Sets and revises the product's prices within the Management Team's pricing limits. | draft |
 | [Product business model outline](product-business-model-outline.md) | Sets out, as part of a new product proposal, how the proposed product would earn and what it would need before it pays for itself. | draft |
 | [Product continuity planning](product-continuity-planning.md) | Planning how a successful product stays supported as the team and its members change. | draft |
 | [Product handover](product-handover.md) | Passing the product and its knowledge to successors or a receiving team once the Management Team has decided on a transfer, or to whoever the Management Team arranges as cover when the team cannot run its product. | draft |
@@ -58,6 +62,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Revenue expectation forecasting](revenue-expectation-forecasting.md) | Turning prices, plans and subscription numbers into revenue expectations for the team budget. | draft |
 | [Roadmap prioritization](roadmap-prioritization.md) | Deciding and ordering the improvements to the product within its existing scope, as a collective team decision informed by strategy, feedback and analysis. | draft |
 | [Strategic domain modeling](strategic-domain-modeling.md) | Modelling the product's domain and dividing it into subdomains, using the Technical Team's ontology methods and coaching. | draft |
+| [Subscription order handling](subscription-order-handling.md) | Takes and activates subscription orders and carries out changes to them, including upgrades, downgrades and cancellations, and ends the subscription when a customer is off-boarded. | draft |
 | [Team decision record](team-decision-record.md) | Keeping a record of the team's decisions, including those taken within limits set by the Management Team, so members can find and revisit them. | draft |
 | [Team rebuild cooperation](team-rebuild-cooperation.md) | Cooperating with the Management Team when the team's first members are formed, or a team that has lost most of its people is rebuilt, from its Product portfolio management, and taking membership back into the team's own hands afterwards. | draft |
 | [Team vendor management](team-vendor-management.md) | Managing the team's own vendors and outside service providers, including their performance and renewals. | draft |
@@ -66,4 +71,5 @@ What the business can do. Back to the [catalog index](../index.md).
 | [TMLU record keeping](tmlu-record-keeping.md) | Keeping the team's own TMLU records within the team and carrying out the retention rules and legal holds that apply to them. | draft |
 | [TMLU review](tmlu-review.md) | Reviewing each member's TMLU against what was committed and revising it when responsibilities change. | draft |
 | [Trade-off reporting](trade-off-reporting.md) | Setting out progress and trade-offs in scope, time and capacity for the team to decide on by consensus. | draft |
+| [Usage analysis](usage-analysis.md) | Analyzes how customers use the product and reports usage insights for the roadmap. | draft |
 | [Vacancy definition](vacancy-definition.md) | Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. | draft |

@@ -1,0 +1,147 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/business-model-development.
+id: "mgmt:tools/operations/business-model-development"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/business-model-development"
+contract: "mgmt:catalog/contract/business-model-development"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/business-model-development/propose-business-model-revision"
+    purpose: "Draft a revision of the corporate business model from the evidence of how the model works in practice."
+    kind: command
+    when_to_use: >-
+      Use it when feedback from teams, product results or investors shows the business model is
+      not working as intended. The result is a draft with the alternatives that were modelled.
+    when_not_to_use: >-
+      Do not use it to change a profit participation rule: those are set in Accounting &
+      financial reporting. It never brings a revision into force and never decides who may
+      change the model.
+    inputs:
+      - fact: "Evidence on how the model works"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: always
+        note: "Also investor feedback from Existing investor relations; the rows for product results and the product P&L do not reach Strategy (contract Inputs)."
+      - fact: "The profit participation rules in force"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: conditional
+        note: "When the revision touches how profits are shared. Open: no context-map row to Strategy."
+      - fact: "A product's own business model outline"
+        from: "pt:subdomain/new-product-ontology-proposals"
+        personal_data: false
+        required: open
+      - fact: "A drafted revision"
+        from: "mgmt:role/chief-executive-officer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The drafted revision, awaiting approval"
+        to: "mgmt:role/chief-executive-officer"
+        personal_data: false
+      - fact: "A need to change a profit participation rule"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "mgmt.not-ready.business-model-evidence-missing"
+      - "mgmt.not-permitted.profit-participation-rule-change-in-business-model"
+      - "mgmt.undecided.product-business-model-fit"
+    permission: "mgmt:permission/business-model-development/propose-business-model-revision"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/portfolio-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What the business model holds, and how three of its inputs reach Strategy, are open (contract open questions 2 and 3)."
+
+  - id: "mgmt:operation/business-model-development/record-approved-business-model"
+    purpose: "Record a revision that those with the right to change the business model have approved, so that it is the model in force."
+    kind: command
+    when_to_use: >-
+      Use it when people with the right to change the business model have approved a drafted revision.
+    when_not_to_use: >-
+      Never called by an AI agent, and never for a draft nobody has approved. It publishes
+      nothing and changes no profit participation rule.
+    inputs:
+      - fact: "The drafted revision, awaiting approval"
+        from: "mgmt:subdomain/strategy"
+        personal_data: false
+        required: always
+      - fact: "Who may change the business model"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+        note: "Open: not recorded."
+      - fact: "The approval of the revision"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Open: by whom, and whether the board must approve (contract open question 1)."
+    outputs:
+      - fact: "The corporate business model in force"
+        to: "mgmt:subdomain/strategy"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [2, 3, 4]
+    errors:
+      - "mgmt.not-ready.business-model-revision-not-approved"
+      - "mgmt.undecided.business-model-change-authority"
+    permission: "mgmt:permission/business-model-development/record-approved-business-model"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Who may change the business model is not recorded, so nothing can yet be recorded as approved (contract open question 1)."
+
+  - id: "mgmt:operation/business-model-development/read-business-model"
+    purpose: "Read the corporate business model in force."
+    kind: query
+    when_to_use: >-
+      Use it to learn the corporate business model, for example when a product's own business
+      model is outlined within it.
+    when_not_to_use: >-
+      Do not read a draft as the business model. For how profits are shared, read the profit
+      participation rules in force.
+    inputs: []
+    outputs:
+      - fact: "The corporate business model in force"
+        to: "open"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "mgmt.not-found.business-model-not-recorded"
+    permission: "mgmt:permission/business-model-development/read-business-model"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+        - "mgmt:role/portfolio-steward"
+        - "mgmt:role/governance-rules-steward"
+        - "mgmt:role/financial-controller"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "No business model is recorded as such, so there is nothing to return yet; which roles in other teams read it is for their domain agents."
+
+events: []
+
+open_questions:
+  - "No event is defined: no cross-domain contract carries the business model, the evidence or a need to change a profit participation rule across a domain boundary."
+  - "No operation records the approval itself: who may change the business model, and whether the board must approve, are not decided."
+  - "Publication of the revised model is done by Internal corporate announcements and Operating procedure documentation; nothing here publishes."

@@ -235,6 +235,17 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/profit-participation-steward
+- id: mgmt:access/business-model-development
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/business-model-development/propose-business-model-revision
+  - mgmt:permission/business-model-development/record-approved-business-model
+  - mgmt:permission/business-model-development/read-business-model
+  basis: owned_by
+  roles:
+  - mgmt:role/chief-executive-officer
 - id: mgmt:access/capability-assessment-approval
   label: Approving the corporation's capability assessment
   description: Read, put forward, approve or return the corporation's capability assessment before strategy relies on it.
@@ -887,6 +898,17 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/reward-and-retention-specialist
+- id: mgmt:access/enterprise-risk-register
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/enterprise-risk-register/record-risk-report
+  - mgmt:permission/enterprise-risk-register/read-risk-register
+  - mgmt:permission/enterprise-risk-register/list-entries-awaiting-review
+  basis: owned_by
+  roles:
+  - mgmt:role/enterprise-risk-officer
 - id: mgmt:access/equip-a-new-employee
   label: Equip a new employee
   description: Start the setup of a new employee on the joiner signal, issue the workplace device, ask for a purchase and for access where needed, and record when the person is equipped.
@@ -1978,6 +2000,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/investor-relations-officer
+- id: mgmt:access/revenue-concentration-monitoring
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/revenue-concentration-monitoring/record-concentration-thresholds
+  - mgmt:permission/revenue-concentration-monitoring/record-concentration-measure
+  - mgmt:permission/revenue-concentration-monitoring/read-concentration-exposure
+  basis: owned_by
+  roles:
+  - mgmt:role/enterprise-risk-officer
 - id: mgmt:access/risk-appetite-reporting
   label: TODO
   description: TODO
@@ -1987,6 +2020,19 @@ access_capabilities:
   - mgmt:permission/risk-appetite-reporting/approve-risk-position-report
   - mgmt:permission/risk-appetite-reporting/decline-risk-position-report
   - mgmt:permission/risk-appetite-reporting/read-risk-appetite-reporting
+  basis: owned_by
+  roles:
+  - mgmt:role/enterprise-risk-officer
+- id: mgmt:access/risk-assessment-and-treatment
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/risk-assessment-and-treatment/record-risk-assessment
+  - mgmt:permission/risk-assessment-and-treatment/propose-risk-treatment
+  - mgmt:permission/risk-assessment-and-treatment/record-agreed-treatment
+  - mgmt:permission/risk-assessment-and-treatment/record-treatment-progress
+  - mgmt:permission/risk-assessment-and-treatment/read-risk-assessment
   basis: owned_by
   roles:
   - mgmt:role/enterprise-risk-officer

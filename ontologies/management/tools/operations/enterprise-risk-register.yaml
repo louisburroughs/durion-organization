@@ -1,0 +1,162 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/enterprise-risk-register.
+id: "mgmt:tools/operations/enterprise-risk-register"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/enterprise-risk-register"
+contract: "mgmt:catalog/contract/enterprise-risk-register"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/enterprise-risk-register/record-risk-report"
+    purpose: "Take a risk a domain or team reports in its own terms into the register, translated into the enterprise risk taxonomy."
+    kind: command
+    when_to_use: >-
+      Use it when a domain or team reports a risk: delivery, financial, technical, security or
+      aggregate people risk, a Product Team's AI agent risk, or its report after customer data
+      was lost or corrupted without a security breach. The report is an input fact, kept as
+      given.
+    when_not_to_use: >-
+      Do not use it to assess, rank or treat a risk, or to approve anything the reporter does.
+      It never asks the reporter to use the risk taxonomy and never records a fact about one
+      person.
+    inputs:
+      - fact: "A risk report"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "From the reporting domain or team, in its own terms. Open: which links are agreed (contract open question 5)."
+      - fact: "The report after customer data loss without a security breach"
+        from: "pt:subdomain/sre"
+        personal_data: true
+        required: conditional
+        note: "When such a loss has happened. Flagged until it is decided whether the report may identify a customer."
+      - fact: "Financial exposure"
+        from: "mgmt:subdomain/capital-planning"
+        personal_data: false
+        required: conditional
+        note: "When reported."
+      - fact: "Product and delivery risk"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: conditional
+        note: "When reported."
+      - fact: "Revenue concentration exposure"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: conditional
+        note: "When measured."
+      - fact: "The enterprise risk taxonomy"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+        note: "Open: not defined (contract precondition 2)."
+    outputs:
+      - fact: "The risk entry"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+      - fact: "Entries awaiting review"
+        to: "mgmt:role/enterprise-risk-officer"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5, 6, 7]
+    errors:
+      - "mgmt.undecided.risk-taxonomy-not-defined"
+      - "mgmt.not-ready.risk-report-source-not-stated"
+      - "mgmt.not-permitted.individual-data-in-risk-reporting"
+      - "mgmt.undecided.risk-report-link-not-agreed"
+      - "mgmt.undecided.risk-register-review-not-defined"
+      - "mgmt.undecided.financial-exposure-content-not-defined"
+    permission: "mgmt:permission/enterprise-risk-register/record-risk-report"
+    callers:
+      roles:
+        - "mgmt:role/enterprise-risk-officer"
+        - "mgmt:role/compliance-officer"
+        - "mgmt:role/continuity-and-emergency-coordinator"
+        - "mgmt:role/well-being-and-safety-coordinator"
+        - "mgmt:role/portfolio-steward"
+        - "mgmt:role/treasurer"
+        - "mgmt:role/corporate-buyer"
+        - "bss:role/security-risk-architect"
+        - "tech:role/reference-architect"
+        - "pt:role/team-finance-steward"
+        - "pt:role/site-reliability-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/enterprise-risk-officer"
+      moment: after_effect
+      what_is_approved: "Afterwards, that what was recorded stands as the reported risk in the right place in the taxonomy."
+    open: true
+    open_note: "The taxonomy is not defined, so nothing can be translated today (contract open question 1). What the review tests and the limits the AI works within are open (open question 4). The reporting roles are candidates from the journeys; which Product Team role reports is an open role question."
+
+  - id: "mgmt:operation/enterprise-risk-register/read-risk-register"
+    purpose: "Read the risks in the enterprise risk register, in the enterprise risk taxonomy."
+    kind: query
+    when_to_use: >-
+      Use it in Enterprise risk for assessment, treatment and reporting, and in Compliance for
+      the obligations that arise from risks.
+    when_not_to_use: >-
+      It is not the risk appetite reporting. It gives no risk signals to the portfolio review:
+      no agreed link carries them. An absent risk is not a finding that there is none.
+    inputs: []
+    outputs:
+      - fact: "The risk entry"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+      - fact: "The risk entry"
+        to: "mgmt:subdomain/compliance"
+        personal_data: false
+    preconditions: []
+    guarantees: [4, 7]
+    errors:
+      - "mgmt.not-found.risk-not-in-register"
+      - "mgmt.undecided.risk-signals-to-portfolio-not-agreed"
+    permission: "mgmt:permission/enterprise-risk-register/read-risk-register"
+    callers:
+      roles:
+        - "mgmt:role/enterprise-risk-officer"
+        - "mgmt:role/compliance-officer"
+        - "mgmt:role/continuity-and-emergency-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Who else may read the register, and whether the portfolio review reads risk signals from it, are open (contract open questions 2 and 6)."
+
+  - id: "mgmt:operation/enterprise-risk-register/list-entries-awaiting-review"
+    purpose: "List what was recorded in the register and has not yet been reviewed by the Enterprise risk officer."
+    kind: query
+    when_to_use: >-
+      Use it when the Enterprise risk officer reviews the register afterwards.
+    when_not_to_use: >-
+      It changes nothing and is not an assessment of any risk.
+    inputs: []
+    outputs:
+      - fact: "Entries awaiting review"
+        to: "mgmt:role/enterprise-risk-officer"
+        personal_data: false
+    preconditions: []
+    guarantees: [3]
+    errors:
+      - "mgmt.undecided.risk-register-review-not-defined"
+    permission: "mgmt:permission/enterprise-risk-register/list-entries-awaiting-review"
+    callers:
+      roles:
+        - "mgmt:role/enterprise-risk-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What the review tests, and what happens to an entry found wrong, are open (contract open question 4)."
+
+open_questions:
+  - "No event is defined: this capability receives reports and emits nothing across a domain boundary over an agreed row. Risk signals to Product portfolio management have no context-map row (contract open question 2)."
+  - "The mode allows no separate command for the review: it is carried as the after-effect approval of record-risk-report. Whether a correction is a new report or an operation of its own is for the Technical Team's method and the steward."
+  - "Whether a risk entry may name a customer or a supplier is open; the personal-data flags need review by Data Management & Security (Business Support)."

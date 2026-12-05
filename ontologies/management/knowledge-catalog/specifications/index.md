@@ -50,6 +50,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Employment agreements](employment-agreements.feature) | 6 scenarios. | draft |
 | [Employment eligibility verification](employment-eligibility-verification.feature) | 4 scenarios. | draft |
 | [Engagement measurement](engagement-measurement.feature) | 4 scenarios. | draft |
+| [Enterprise risk register](enterprise-risk-register.feature) | 5 scenarios. | draft |
 | [Exit feedback collection](exit-feedback-collection.feature) | 5 scenarios. | draft |
 | [Finance system configuration](finance-system-configuration.feature) | 5 scenarios. | draft |
 | [Financial statement preparation](financial-statement-preparation.feature) | 5 scenarios. | draft |
@@ -94,7 +95,9 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Reserved authority definition](reserved-authority-definition.feature) | 4 scenarios. | draft |
 | [Responsibility coverage review](responsibility-coverage-review.feature) | 4 scenarios. | draft |
 | [Responsibility deputy cover](responsibility-deputy-cover.feature) | 5 scenarios. | draft |
+| [Revenue concentration monitoring](revenue-concentration-monitoring.feature) | 3 scenarios. | draft |
 | [Risk appetite reporting](risk-appetite-reporting.feature) | 5 scenarios. | draft |
+| [Risk assessment and treatment](risk-assessment-and-treatment.feature) | 5 scenarios. | draft |
 | [Role and pay frameworks](role-and-pay-frameworks.feature) | 5 scenarios. | draft |
 | [Role competency definition](role-competency-definition.feature) | 4 scenarios. | draft |
 | [Sanctions and export screening](sanctions-and-export-screening.feature) | 5 scenarios. | draft |

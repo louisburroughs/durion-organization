@@ -116,6 +116,46 @@ permissions:
   ai_agent: none
   description: TODO
   described: false
+- id: pt:permission/billing-service-configuration/propose-billing-setup
+  capability: pt:capability/billing-service-configuration
+  kind: command
+  operations:
+  - pt:operation/billing-service-configuration/propose-billing-setup
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/billing-service-configuration/approve-billing-setup
+  capability: pt:capability/billing-service-configuration
+  kind: command
+  operations:
+  - pt:operation/billing-service-configuration/approve-billing-setup
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/billing-service-configuration/decline-billing-setup
+  capability: pt:capability/billing-service-configuration
+  kind: command
+  operations:
+  - pt:operation/billing-service-configuration/decline-billing-setup
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/billing-service-configuration/read-billing-setup
+  capability: pt:capability/billing-service-configuration
+  kind: query
+  operations:
+  - pt:operation/billing-service-configuration/read-billing-setup
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/bonus-structure-design/check-corporate-rule-fit
   capability: pt:capability/bonus-structure-design
   kind: query
@@ -446,6 +486,26 @@ permissions:
   ai_agent: with_person
   description: Record that a routed customer contract was signed, and by whom, or was returned unsigned with reasons.
   described: true
+- id: pt:permission/customer-analysis/record-customer-findings
+  capability: pt:capability/customer-analysis
+  kind: command
+  operations:
+  - pt:operation/customer-analysis/record-customer-findings
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/customer-analysis/read-customer-findings
+  capability: pt:capability/customer-analysis
+  kind: query
+  operations:
+  - pt:operation/customer-analysis/read-customer-findings
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/customer-contract-register/propose-register-entry
   capability: pt:capability/customer-contract-register
   kind: command
@@ -1306,6 +1366,106 @@ permissions:
   ai_agent: with_person
   description: Lets the holder record that the team or the provider withdrew before a vendor contract was signed.
   described: true
+- id: pt:permission/payment-terms-and-service-suspension/record-payment-terms
+  capability: pt:capability/payment-terms-and-service-suspension
+  kind: command
+  operations:
+  - pt:operation/payment-terms-and-service-suspension/record-payment-terms
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/payment-terms-and-service-suspension/read-payment-terms
+  capability: pt:capability/payment-terms-and-service-suspension
+  kind: query
+  operations:
+  - pt:operation/payment-terms-and-service-suspension/read-payment-terms
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/payment-terms-and-service-suspension/read-service-stop-status
+  capability: pt:capability/payment-terms-and-service-suspension
+  kind: query
+  operations:
+  - pt:operation/payment-terms-and-service-suspension/read-service-stop-status
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/plan-and-subscription-design/record-plan-definition
+  capability: pt:capability/plan-and-subscription-design
+  kind: command
+  operations:
+  - pt:operation/plan-and-subscription-design/record-plan-definition
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/plan-and-subscription-design/publish-agreed-plans
+  capability: pt:capability/plan-and-subscription-design
+  kind: command
+  operations:
+  - pt:operation/plan-and-subscription-design/publish-agreed-plans
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/plan-and-subscription-design/read-plan-definition
+  capability: pt:capability/plan-and-subscription-design
+  kind: query
+  operations:
+  - pt:operation/plan-and-subscription-design/read-plan-definition
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/price-setting/record-price-proposal
+  capability: pt:capability/price-setting
+  kind: command
+  operations:
+  - pt:operation/price-setting/record-price-proposal
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/price-setting/check-price-against-limit
+  capability: pt:capability/price-setting
+  kind: query
+  operations:
+  - pt:operation/price-setting/check-price-against-limit
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/price-setting/publish-agreed-prices
+  capability: pt:capability/price-setting
+  kind: command
+  operations:
+  - pt:operation/price-setting/publish-agreed-prices
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/price-setting/read-prices
+  capability: pt:capability/price-setting
+  kind: query
+  operations:
+  - pt:operation/price-setting/read-prices
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/product-business-model-outline/propose-business-model-outline
   capability: pt:capability/product-business-model-outline
   kind: command
@@ -1416,6 +1576,46 @@ permissions:
   ai_agent: unattended
   description: Lets the holder see whether a product has been handed over and whether the handover is confirmed. It does not show who the receivers are.
   described: true
+- id: pt:permission/product-health-assessment/check-result-indicators
+  capability: pt:capability/product-health-assessment
+  kind: query
+  operations:
+  - pt:operation/product-health-assessment/check-result-indicators
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/product-health-assessment/propose-health-assessment
+  capability: pt:capability/product-health-assessment
+  kind: command
+  operations:
+  - pt:operation/product-health-assessment/propose-health-assessment
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/product-health-assessment/record-health-judgement
+  capability: pt:capability/product-health-assessment
+  kind: command
+  operations:
+  - pt:operation/product-health-assessment/record-health-judgement
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/product-health-assessment/read-health-judgement
+  capability: pt:capability/product-health-assessment
+  kind: query
+  operations:
+  - pt:operation/product-health-assessment/read-health-judgement
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/product-purchasing/check-purchase-fit
   capability: pt:capability/product-purchasing
   kind: query
@@ -1906,6 +2106,46 @@ permissions:
   ai_agent: with_person
   description: Lets the holder see the model of a product's or new product idea's domain and whether it is the agreed model or a draft. No personal data.
   described: true
+- id: pt:permission/subscription-order-handling/record-subscription-order
+  capability: pt:capability/subscription-order-handling
+  kind: command
+  operations:
+  - pt:operation/subscription-order-handling/record-subscription-order
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/subscription-order-handling/record-subscription-change
+  capability: pt:capability/subscription-order-handling
+  kind: command
+  operations:
+  - pt:operation/subscription-order-handling/record-subscription-change
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/subscription-order-handling/record-subscription-end
+  capability: pt:capability/subscription-order-handling
+  kind: command
+  operations:
+  - pt:operation/subscription-order-handling/record-subscription-end
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/subscription-order-handling/read-subscription
+  capability: pt:capability/subscription-order-handling
+  kind: query
+  operations:
+  - pt:operation/subscription-order-handling/read-subscription
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/team-decision-record/propose-decision-entry
   capability: pt:capability/team-decision-record
   kind: command
@@ -2236,3 +2476,23 @@ permissions:
   ai_agent: unattended
   description: Lets the holder read the approved trade-off report the team is asked to decide on.
   described: true
+- id: pt:permission/usage-analysis/record-usage-insights
+  capability: pt:capability/usage-analysis
+  kind: command
+  operations:
+  - pt:operation/usage-analysis/record-usage-insights
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/usage-analysis/read-usage-insights
+  capability: pt:capability/usage-analysis
+  kind: query
+  operations:
+  - pt:operation/usage-analysis/read-usage-insights
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false

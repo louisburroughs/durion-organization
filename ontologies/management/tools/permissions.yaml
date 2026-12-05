@@ -356,6 +356,36 @@ permissions:
   ai_agent: none
   description: Lets a person see whether a critical account is registered and emergency access to it is held; gives no access to the account.
   described: true
+- id: mgmt:permission/business-model-development/propose-business-model-revision
+  capability: mgmt:capability/business-model-development
+  kind: command
+  operations:
+  - mgmt:operation/business-model-development/propose-business-model-revision
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/business-model-development/record-approved-business-model
+  capability: mgmt:capability/business-model-development
+  kind: command
+  operations:
+  - mgmt:operation/business-model-development/record-approved-business-model
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/business-model-development/read-business-model
+  capability: mgmt:capability/business-model-development
+  kind: query
+  operations:
+  - mgmt:operation/business-model-development/read-business-model
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/capital-allocation/read-funding-envelopes
   capability: mgmt:capability/capital-allocation
   kind: query
@@ -1496,6 +1526,36 @@ permissions:
   ai_agent: unattended
   description: Read engagement signals in aggregate, with nothing about one person, for benefits, well-being and retention work inside Human Resources.
   described: true
+- id: mgmt:permission/enterprise-risk-register/record-risk-report
+  capability: mgmt:capability/enterprise-risk-register
+  kind: command
+  operations:
+  - mgmt:operation/enterprise-risk-register/record-risk-report
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/enterprise-risk-register/read-risk-register
+  capability: mgmt:capability/enterprise-risk-register
+  kind: query
+  operations:
+  - mgmt:operation/enterprise-risk-register/read-risk-register
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/enterprise-risk-register/list-entries-awaiting-review
+  capability: mgmt:capability/enterprise-risk-register
+  kind: query
+  operations:
+  - mgmt:operation/enterprise-risk-register/list-entries-awaiting-review
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/exit-feedback-collection/request-exit-feedback
   capability: mgmt:capability/exit-feedback-collection
   kind: command
@@ -3306,6 +3366,36 @@ permissions:
   ai_agent: with_person
   description: Record that the named deputies have stepped in for a Management Team member who is suddenly unavailable.
   described: true
+- id: mgmt:permission/revenue-concentration-monitoring/record-concentration-thresholds
+  capability: mgmt:capability/revenue-concentration-monitoring
+  kind: command
+  operations:
+  - mgmt:operation/revenue-concentration-monitoring/record-concentration-thresholds
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/revenue-concentration-monitoring/record-concentration-measure
+  capability: mgmt:capability/revenue-concentration-monitoring
+  kind: command
+  operations:
+  - mgmt:operation/revenue-concentration-monitoring/record-concentration-measure
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/revenue-concentration-monitoring/read-concentration-exposure
+  capability: mgmt:capability/revenue-concentration-monitoring
+  kind: query
+  operations:
+  - mgmt:operation/revenue-concentration-monitoring/read-concentration-exposure
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/risk-appetite-reporting/propose-risk-position-report
   capability: mgmt:capability/risk-appetite-reporting
   kind: command
@@ -3341,6 +3431,56 @@ permissions:
   kind: query
   operations:
   - mgmt:operation/risk-appetite-reporting/read-risk-appetite-reporting
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/risk-assessment-and-treatment/record-risk-assessment
+  capability: mgmt:capability/risk-assessment-and-treatment
+  kind: command
+  operations:
+  - mgmt:operation/risk-assessment-and-treatment/record-risk-assessment
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/risk-assessment-and-treatment/propose-risk-treatment
+  capability: mgmt:capability/risk-assessment-and-treatment
+  kind: command
+  operations:
+  - mgmt:operation/risk-assessment-and-treatment/propose-risk-treatment
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/risk-assessment-and-treatment/record-agreed-treatment
+  capability: mgmt:capability/risk-assessment-and-treatment
+  kind: command
+  operations:
+  - mgmt:operation/risk-assessment-and-treatment/record-agreed-treatment
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/risk-assessment-and-treatment/record-treatment-progress
+  capability: mgmt:capability/risk-assessment-and-treatment
+  kind: command
+  operations:
+  - mgmt:operation/risk-assessment-and-treatment/record-treatment-progress
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/risk-assessment-and-treatment/read-risk-assessment
+  capability: mgmt:capability/risk-assessment-and-treatment
+  kind: query
+  operations:
+  - mgmt:operation/risk-assessment-and-treatment/read-risk-assessment
   personal_data: false
   approval: false
   ai_agent: with_person

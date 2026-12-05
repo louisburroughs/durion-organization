@@ -92,7 +92,7 @@ Edges inside `mgmt:journey/business-model-revision`.
 - Specification: [`../specifications/business-model-development.feature`](../specifications/business-model-development.feature)
 - Rules: [`../policies/profit-participation-rules-set-by-management-applied-by-business-support.md`](../policies/profit-participation-rules-set-by-management-applied-by-business-support.md)
 - Decisions: Management domain map, Decisions from review, "Who owns the profit participation rules?" and "The Management Team sets the profit rules it is paid under. Is there a check?".
-- Cross-domain contracts it relies on: none. The rows "Decision rights, approvals" (Governance to Strategy) is inside one domain; "Investor feedback" (Existing investor relations to Strategy) has no contract yet and is owned on the other side.
+- Cross-domain contracts it relies on: none. The row "Decision rights, approvals" (Governance to Strategy) is inside one domain; "Investor feedback" (Existing investor relations to Strategy) has no contract yet and is owned on the other side.
 
 ## Open questions
 

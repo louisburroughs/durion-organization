@@ -1281,6 +1281,19 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/tmlu-steward
+- id: bss:access/records-disposal
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/records-disposal/check-disposal-allowed
+  - bss:permission/records-disposal/approve-disposal-method
+  - bss:permission/records-disposal/dispose-records-held
+  - bss:permission/records-disposal/record-disposal-evidence
+  - bss:permission/records-disposal/read-disposal-evidence
+  basis: owned_by
+  roles:
+  - bss:role/records-manager
 - id: bss:access/recruiting-partner-results-tracking
   label: Track how engaged recruiting partners perform
   description: Collect each engaged partner's results, keep its performance summary up to date, and look over the summaries in the periodic review.
@@ -1742,6 +1755,19 @@ access_capabilities:
   - bss:permission/vendor-security-requirements/propose-vendor-assessment-result
   - bss:permission/vendor-security-requirements/read-vendor-security-requirements
   basis: contributes
+  roles:
+  - bss:role/vendor-security-liaison
+- id: bss:access/vendor-security-requirements-guidance
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/vendor-security-requirements-guidance/read-applicable-vendor-security-requirements
+  - bss:permission/vendor-security-requirements-guidance/propose-vendor-check-result
+  - bss:permission/vendor-security-requirements-guidance/approve-vendor-check-result
+  - bss:permission/vendor-security-requirements-guidance/decline-vendor-check-result
+  - bss:permission/vendor-security-requirements-guidance/read-vendor-check-result
+  basis: owned_by
   roles:
   - bss:role/vendor-security-liaison
 - id: bss:access/vendor-security-requirements-ownership
