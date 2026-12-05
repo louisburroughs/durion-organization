@@ -6691,6 +6691,216 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["bss:catalog/contract/retention-schedule-management"]
+  - id: bss:term/retired-identity
+    type: Concept
+    label: "Retired identity"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/privileged-access-register
+    type: Concept
+    label: "Privileged access register"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/single-holder-flag
+    type: Concept
+    label: "Single-holder flag"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/administrative-access
+    type: Concept
+    label: "Administrative access"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/shared-secret
+    type: Concept
+    label: "Shared secret"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/critical-system
+    type: Concept
+    label: "Critical system"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/departure-handover
+    type: Concept
+    label: "Departure handover"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/long-absence
+    type: Concept
+    label: "Long absence"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/work-in-progress-of-a-member
+    type: Concept
+    label: "Work in progress (of a member)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/taking-member
+    type: Concept
+    label: "Taking member"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/shared-secrets-handover-of
+    type: Concept
+    label: "Shared secrets (handover of)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/product-level-p-l-view
+    type: Concept
+    label: "Product-level P&L view"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/team-books-and-actuals
+    type: Concept
+    label: "Team books and actuals"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/report-definitions
+    type: Concept
+    label: "Report definitions"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/cost-allocation-method
+    type: Concept
+    label: "Cost allocation method"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/reporting-standards
+    type: Concept
+    label: "Reporting standards"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/expense-advice
+    type: Concept
+    label: "Expense advice"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/planned-or-recurring-expense
+    type: Concept
+    label: "Planned or recurring expense"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/team-budget-for-sourcing-advice
+    type: Concept
+    label: "Team budget (for sourcing advice)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/consensus-facilitation
+    type: Concept
+    label: "Consensus facilitation"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/retention-period
+    type: Concept
+    label: "Retention period"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/kind-of-record
+    type: Concept
+    label: "Kind of record"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/holder-of-a-record
+    type: Concept
+    label: "Holder (of a record)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/legal-minimum-for-retention
+    type: Concept
+    label: "Legal minimum (for retention)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/retention-rules-for-personal-data
+    type: Concept
+    label: "Retention rules (for personal data)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/resignation-of-a-team-member
+    type: Concept
+    label: "Resignation (of a team member)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/team-membership-business-support-team
+    type: Concept
+    label: "Team membership (Business Support Team)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/negotiated-commitments
+    type: Concept
+    label: "Negotiated commitments"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/member-arriving-by-transfer
+    type: Concept
+    label: "Member arriving by transfer"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/first-responsibilities
+    type: Concept
+    label: "First responsibilities"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
 
 edges:
   - from: bss:domain/service-management
@@ -18831,3 +19041,172 @@ edges:
   - from: bss:capability/retention-schedule-management
     to: bss:contract/retention-schedule-management
     type: documented_by
+  - from: bss:capability/identity-lifecycle-management
+    to: mgmt:capability/joiner-and-leaver-setup
+    type: requires
+    props:
+      basis: "ontologies/business-support/domain-models/context-map.md (Management Team, Identity & access management row); the same row in the Management context map"
+      note: "An identity is created once the joiner signal and the accounts created in joiner setup have reached Identity & access management (precondition 1)."
+  - from: bss:capability/access-provisioning
+    to: bss:capability/identity-lifecycle-management
+    type: requires
+    props:
+      basis: "bss:catalog/contract/access-provisioning (precondition 3)"
+      note: "Access provisioning's precondition 3: the person has an identity to which access can be granted. May already be in the graph from the access-provisioning contract."
+  - from: bss:capability/access-revocation
+    to: bss:capability/identity-lifecycle-management
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (person-access-lifecycle, stages 5 and 6)"
+      note: "Order of the journey only: access is removed at stage 5 and the identity is retired at stage 6."
+  - from: bss:capability/identity-lifecycle-management
+    to: bss:capability/privileged-access-register
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (stage 6)"
+      note: "Both are used at stage 6; no source orders them."
+  - from: bss:capability/identity-lifecycle-management
+    to: bss:capability/member-departure-handover
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (stage 6)"
+      note: "Both are used at stage 6; no source orders them."
+  - from: bss:capability/identity-lifecycle-management
+    to: mgmt:capability/member-departure-handover
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (stage 6)"
+      note: "Both are used at stage 6; no source orders them."
+  - from: bss:capability/privileged-access-register
+    to: bss:capability/access-provisioning
+    type: requires
+    props:
+      basis: "bss:catalog/contract/privileged-access-register; graph mode reason (generated from access systems)"
+      note: "The register shows administrative access that access provisioning granted (precondition 1)."
+  - from: bss:capability/privileged-access-register
+    to: bss:capability/access-revocation
+    type: requires
+    props:
+      basis: "bss:catalog/contract/privileged-access-register; journey stages 5 and 6"
+      note: "At stage 6 the register stops showing a leaver as holder only once their access has been removed (precondition 3)."
+  - from: bss:capability/privileged-access-register
+    to: bss:capability/member-departure-handover
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (stage 6)"
+      note: "Both are used at stage 6, 'Retirement of the identity and handover of shared secrets'; no source orders them."
+  - from: bss:capability/privileged-access-register
+    to: mgmt:capability/member-departure-handover
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (stage 6)"
+      note: "As above."
+  - from: bss:capability/member-departure-handover
+    to: bss:capability/identity-lifecycle-management
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, 'Granting, changing and removing a person's access', stage 6"
+      note: "Both are used at stage 6 of bss:journey/person-access-lifecycle; no source orders them or makes either a condition of the other."
+  - from: bss:capability/member-departure-handover
+    to: bss:capability/privileged-access-register
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, same stage"
+      note: "Same stage; no source orders them."
+  - from: bss:capability/service-request-intake
+    to: bss:capability/product-p-l-reporting
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (Advising a team on its budget)"
+      note: "Stage 1 before stage 2; nothing says a view is built only on a recorded request."
+  - from: bss:capability/budget-planning-advice
+    to: bss:capability/product-p-l-reporting
+    type: requires
+    props:
+      basis: "bss:catalog/contract/budget-planning-advice precondition 4; context-map row 'product results'; glossary 'Product results'"
+      note: "Budget planning advice's precondition 4 (product results available) holds only because the P&L view was built."
+  - from: bss:capability/expense-advice
+    to: bss:capability/product-p-l-reporting
+    type: requires
+    props:
+      basis: "bss:catalog/contract/expense-advice precondition 4; context-map row 'product results'"
+      note: "Expense advice's precondition 4, the same product results."
+  - from: bss:capability/product-p-l-reporting
+    to: pt:capability/revenue-and-cost-forecasting
+    type: parallel_with
+    props:
+      basis: "journey-map.md stage 2"
+      note: "Same stage 2; neither is the other's input."
+  - from: bss:capability/product-p-l-reporting
+    to: mgmt:capability/team-spend-reporting
+    type: parallel_with
+    props:
+      basis: "journey-map.md stage 2"
+      note: "Same stage 2; neither is the other's input."
+  - from: bss:capability/expense-advice
+    to: bss:capability/budget-planning-advice
+    type: parallel_with
+    props:
+      basis: "journey-map.md stage 3"
+      note: "Same stage 3, review of the draft budget."
+  - from: bss:capability/expense-advice
+    to: bss:capability/funding-and-phasing-options
+    type: precedes
+    props:
+      basis: "journey-map.md stages 3 and 4; bss:catalog/contract/funding-and-phasing-options precondition 1"
+      note: "Stage 3 before stage 4; asking for alternatives is the team's choice, so not triggers."
+  - from: bss:capability/expense-advice
+    to: pt:capability/operating-budget-planning
+    type: precedes
+    props:
+      basis: "journey-map.md stages 3 and 5"
+      note: "Stage 3 before the team's decision at stage 5. The draft budget comes from the same capability (started, not finished); written as precedes to keep the stage order."
+  - from: bss:capability/service-request-intake
+    to: pt:capability/revenue-and-cost-forecasting
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Stage 1 before stage 2 of bss:journey/budget-planning-advice; mere order."
+  - from: bss:contract/pricing-budgeting-expense-advisory-to-sourcing-purchasing-team-budgets
+    to: pt:term/operating-budget
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/pricing-budgeting-expense-advisory-to-sourcing-purchasing-team-budgets
+    to: bss:term/advice-as-opposed-to-approval
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:capability/retention-schedule-management
+    to: mgmt:capability/employee-record-keeping
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (voluntary-separation, stage 7)"
+      note: "Both are used at stage 7, 'Closing and retention of the employee record'; no source orders them. A 'requires' from Employee record keeping would follow once its closing side is written and a context-map row carries the schedule."
+  - from: bss:capability/resignation-receipt
+    to: bss:capability/member-departure-handover
+    type: triggers
+    props:
+      basis: "Business Support graph: relation of bss:capability/member-departure-handover to bss:subdomain/membership-hiring ('receipt of the resignation that starts a departure handover') and of bss:role/bss-membership-coordinator to it; bss:journey/member-resignation stages 1 to 3"
+      note: "The receipt of the resignation starts the departure handover."
+  - from: bss:contract/membership-hiring-to-employment-separation-team-members-resignation
+    to: tech:term/resignation-of-a-team-member
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/membership-hiring-to-employment-separation-team-members-resignation
+    to: mgmt:term/employment-side
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/membership-hiring-to-employment-separation-team-members-resignation
+    to: mgmt:term/offboarding
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:capability/new-member-onboarding
+    to: bss:capability/tmlu-negotiation
+    type: precedes
+    props:
+      basis: "bss:catalog/contract/new-member-onboarding guarantees 1 and 2; ontologies/business-support/domain-models/journey-map.md, 'Onboarding a new Business Support Team member'"
+      note: "Onboarding introduces the new member and passes the member on for the first TMLU; both are in stage 6 of the transfer journey, and bss:journey/new-member-onboarding puts onboarding at stage 2 and negotiation at stage 4. Not requires: the precondition holds for a first TMLU only."

@@ -224,8 +224,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record that a member of the Product Team has resigned, as the member told the team; it passes nothing outside the team.
+  described: true
 - id: pt:permission/member-departure-handling/hand-over-resignation
   capability: pt:capability/member-departure-handling
   kind: command
@@ -234,8 +234,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder pass a member's resignation to the Management Team's Employment & separation and tell the team's TMLU steward and Continuity steward that the member is leaving.
+  described: true
 - id: pt:permission/member-departure-handling/read-departure
   capability: pt:capability/member-departure-handling
   kind: query
@@ -244,8 +244,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder see whether a member's resignation has been received in the team, passed on, and the team's stewards told; it shows nothing of the employment side.
+  described: true
 - id: pt:permission/member-exchange/record-exchange-proposal
   capability: pt:capability/member-exchange
   kind: command
@@ -654,8 +654,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent acting for the holder, draft the product's forecast of revenue and costs with its assumptions; the draft is not the forecast until the Team finance steward approves it.
+  described: true
 - id: pt:permission/revenue-and-cost-forecasting/approve-forecast
   capability: pt:capability/revenue-and-cost-forecasting
   kind: command
@@ -664,8 +664,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person approve a drafted forecast and the assumptions behind it, so that it becomes the product's forecast. It agrees no budget and sets no price.
+  described: true
 - id: pt:permission/revenue-and-cost-forecasting/decline-forecast
   capability: pt:capability/revenue-and-cost-forecasting
   kind: command
@@ -674,8 +674,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person decline a drafted forecast so that it does not stand; an earlier approved forecast is left as it is.
+  described: true
 - id: pt:permission/revenue-and-cost-forecasting/read-forecast
   capability: pt:capability/revenue-and-cost-forecasting
   kind: query
@@ -684,8 +684,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder read the product's forecast of revenue and costs, its assumptions and whether it is approved. It changes nothing.
+  described: true
 - id: pt:permission/strategic-domain-modeling/propose-domain-model-draft
   capability: pt:capability/strategic-domain-modeling
   kind: command

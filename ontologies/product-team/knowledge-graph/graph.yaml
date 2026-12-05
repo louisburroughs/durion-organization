@@ -6346,6 +6346,62 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["pt:catalog/contract/revenue-and-cost-forecasting"]
+  - id: pt:term/resignation-of-a-team-member
+    type: Concept
+    label: "Resignation (of a team member)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/departing-member
+    type: Concept
+    label: "Departing member"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/team-s-side-of-a-departure
+    type: Concept
+    label: "Team's side (of a departure)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/forecast-of-revenue-and-costs
+    type: Concept
+    label: "Forecast (of revenue and costs)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/drafted-forecast
+    type: Concept
+    label: "Drafted forecast"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/forecast-assumptions
+    type: Concept
+    label: "Forecast assumptions"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/revenue-expectations
+    type: Concept
+    label: "Revenue expectations"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/planned-spend
+    type: Concept
+    label: "Planned spend"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
 
 edges:
   - from: pt:domain/product-development
@@ -19674,3 +19730,53 @@ edges:
   - from: pt:capability/revenue-and-cost-forecasting
     to: pt:contract/revenue-and-cost-forecasting
     type: documented_by
+  - from: pt:contract/membership-hiring-to-employment-separation-team-members-resignation
+    to: pt:term/resignation-of-a-team-member
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/membership-hiring-to-employment-separation-team-members-resignation
+    to: mgmt:term/employment-side-of-a-resignation
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/membership-hiring-to-employment-separation-team-members-resignation
+    to: mgmt:term/departure
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/membership-hiring-to-employment-separation-team-members-resignation
+    to: pt:term/team-removal
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:capability/revenue-and-cost-forecasting
+    to: bss:capability/expense-advice
+    type: precedes
+    props:
+      basis: "journey-map.md stages 2 and 3"
+      note: "Stage 2 before stage 3; no output of it is a precondition."
+  - from: pt:capability/revenue-and-cost-forecasting
+    to: bss:capability/product-p-l-reporting
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Both in stage 2 (Assembly of results, forecasts and recorded spend); no source shows either using the other's output."
+  - from: pt:capability/revenue-and-cost-forecasting
+    to: mgmt:capability/team-spend-reporting
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Both in stage 2; no source shows either using the other's output."
+  - from: pt:capability/revenue-and-cost-forecasting
+    to: bss:capability/budget-planning-advice
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md; bss:catalog/contract/budget-planning-advice"
+      note: "Stage 2 before stage 3. Not requires: bss:catalog/contract/budget-planning-advice names no forecast among its preconditions."
+  - from: pt:capability/technical-team-member-selection
+    to: tech:capability/advancement-and-transfer-reporting
+    type: precedes
+    props:
+      basis: "tech:catalog/policy/transfer-needs-selection-by-the-receiving-team; ontologies/technical/domain-models/journey-map.md"
+      note: "Stage 3 before stage 7. A transfer outcome rests on a selection; left as precedes because a selection by the Business Support Team, or an advancement, are other sources of an outcome."

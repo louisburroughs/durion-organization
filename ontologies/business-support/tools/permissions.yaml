@@ -234,8 +234,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder give a team advice on how a planned or recurring expense affects its product economics and budget; it approves, pays and records nothing.
+  described: true
 - id: bss:permission/expense-advice/hand-over-team-budget
   capability: bss:capability/expense-advice
   kind: command
@@ -244,8 +244,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder pass a team's budget to Sourcing & purchasing advice so that sourcing advice works within it; open until it is decided what is passed on and on whose say.
+  described: true
 - id: bss:permission/expense-advice/list-expense-advice
   capability: bss:capability/expense-advice
   kind: query
@@ -254,8 +254,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder list the expense advice given to teams, to review it after the effect.
+  described: true
 - id: bss:permission/funding-and-phasing-options/propose-alternatives
   capability: bss:capability/funding-and-phasing-options
   kind: command
@@ -354,8 +354,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Create the identity of a new employee so that access can be granted to it; it grants no access and creates no account.
+  described: true
 - id: bss:permission/identity-lifecycle-management/withdraw-identity
   capability: bss:capability/identity-lifecycle-management
   kind: command
@@ -364,8 +364,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Retire the identity of a person who has left Durion so that no access is granted to it again; it removes no access and closes no account.
+  described: true
 - id: bss:permission/identity-lifecycle-management/check-identity
   capability: bss:capability/identity-lifecycle-management
   kind: query
@@ -374,8 +374,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See whether a person has an identity to which access can be granted, or whether it is retired.
+  described: true
 - id: bss:permission/legal-constraint-explanation/hand-over-legal-question
   capability: bss:capability/legal-constraint-explanation
   kind: command
@@ -434,8 +434,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which responsibilities, commitments and open work of a Business Support Team member who is leaving or on long absence still have nobody to take them.
+  described: true
 - id: bss:permission/member-departure-handover/record-responsibility-reallocation
   capability: bss:capability/member-departure-handover
   kind: command
@@ -444,8 +444,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that a remaining Business Support Team member has agreed to take, or to cover for an absence, a responsibility or commitment of a member who is leaving or absent.
+  described: true
 - id: bss:permission/member-departure-handover/record-work-in-progress-handover
   capability: bss:capability/member-departure-handover
   kind: command
@@ -454,8 +454,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that a piece of open work of a member who is leaving or absent has been handed over to the member who takes it.
+  described: true
 - id: bss:permission/member-departure-handover/read-handover-status
   capability: bss:capability/member-departure-handover
   kind: query
@@ -464,8 +464,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See whether the handover for a member who is leaving or absent is complete and how much is still open, without seeing the content of any commitment.
+  described: true
 - id: bss:permission/member-selection/check-selection-readiness
   capability: bss:capability/member-selection
   kind: query
@@ -714,8 +714,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Bring the register of who holds administrative access to critical systems, accounts and shared secrets up to date, and flag what a single person or team holds; it changes no access.
+  described: true
 - id: bss:permission/privileged-access-register/read-privileged-access
   capability: bss:capability/privileged-access-register
   kind: query
@@ -724,8 +724,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See who holds administrative access to a critical system, account or shared secret, or what a named person or team holds.
+  described: true
 - id: bss:permission/privileged-access-register/list-single-holder-access
   capability: bss:capability/privileged-access-register
   kind: query
@@ -734,8 +734,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the list of critical systems, accounts and shared secrets that only one person or one team can reach.
+  described: true
 - id: bss:permission/product-p-l-reporting/record-product-p-l-view
   capability: bss:capability/product-p-l-reporting
   kind: command
@@ -744,8 +744,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder build and hold a team's product-level P&L view from the books and actuals the Management Team keeps; it changes nothing in the books.
+  described: true
 - id: bss:permission/product-p-l-reporting/read-product-p-l-view
   capability: bss:capability/product-p-l-reporting
   kind: query
@@ -754,8 +754,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder read a team's product-level P&L view as the product results that financial advice and profit participation work rest on.
+  described: true
 - id: bss:permission/recruiting-partner-engagement-support/request-engagement-support
   capability: bss:capability/recruiting-partner-engagement-support
   kind: command
@@ -894,8 +894,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person record that a Business Support Team member has told the team the member is resigning. It passes nothing outside the team and no AI agent may use it.
+  described: true
 - id: bss:permission/resignation-receipt/hand-over-resignation
   capability: bss:capability/resignation-receipt
   kind: command
@@ -904,8 +904,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person pass a resignation received in the Business Support Team to Employment & separation in the Management Team, and give notice inside the team that the member's responsibilities need reallocating. It ends no employment and no AI agent may use it.
+  described: true
 - id: bss:permission/resignation-receipt/read-resignation-status
   capability: bss:capability/resignation-receipt
   kind: query
@@ -914,8 +914,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person see whether a Business Support member's resignation has been received in the team and passed on. It shows nothing of the employment side and no AI agent may use it.
+  described: true
 - id: bss:permission/retention-schedule-management/propose-retention-period
   capability: bss:capability/retention-schedule-management
   kind: command
@@ -924,8 +924,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a new or changed retention period for a kind of record; nothing is published until the Records manager approves it.
+  described: true
 - id: bss:permission/retention-schedule-management/approve-retention-period
   capability: bss:capability/retention-schedule-management
   kind: command
@@ -934,8 +934,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a proposed retention period so that it is published and binds whoever holds records of that kind.
+  described: true
 - id: bss:permission/retention-schedule-management/read-retention-period
   capability: bss:capability/retention-schedule-management
   kind: query
@@ -944,8 +944,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read how long a kind of record is to be kept under the published retention schedule.
+  described: true
 - id: bss:permission/role-and-pay-framework-alignment/check-materials-alignment
   capability: bss:capability/role-and-pay-framework-alignment
   kind: query
@@ -1324,8 +1324,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: See whether a Business Support Team member's TMLU negotiation has not started, is open or has concluded, without seeing any commitment or anything said.
+  described: true
 - id: bss:permission/tmlu-negotiation/record-negotiation-opened
   capability: bss:capability/tmlu-negotiation
   kind: command
@@ -1334,8 +1334,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record that a Business Support Team member and the rest of the team have started negotiating the member's TMLU commitments. People only; no AI agent.
+  described: true
 - id: bss:permission/tmlu-negotiation/record-negotiation-concluded
   capability: bss:capability/tmlu-negotiation
   kind: command
@@ -1344,8 +1344,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record that a Business Support Team member and the rest of the team have reached negotiated commitments and pass them on to the team's own TMLU records. People only; no AI agent.
+  described: true
 - id: bss:permission/vacancy-definition/propose-role-description
   capability: bss:capability/vacancy-definition
   kind: command

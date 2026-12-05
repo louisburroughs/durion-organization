@@ -8779,6 +8779,258 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["mgmt:catalog/contract/finance-system-configuration"]
+  - id: mgmt:term/handover-inventory
+    type: Concept
+    label: "Handover inventory"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/open-commitment
+    type: Concept
+    label: "Open commitment"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/long-absence
+    type: Concept
+    label: "Long absence"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/gap-left-by-a-departure
+    type: Concept
+    label: "Gap (left by a departure)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/employment-side-of-a-resignation
+    type: Concept
+    label: "Employment side (of a resignation)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/spend-report
+    type: Concept
+    label: "Spend report"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/recorded-spend
+    type: Concept
+    label: "Recorded spend"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/cash-forecast
+    type: Concept
+    label: "Cash forecast"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/cash-receipts
+    type: Concept
+    label: "Cash receipts"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/cash-plan
+    type: Concept
+    label: "Cash plan"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/financial-exposure
+    type: Concept
+    label: "Financial exposure"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/funding-gap
+    type: Concept
+    label: "Funding gap"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/credit-facility
+    type: Concept
+    label: "Credit facility"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/borrowing-capacity
+    type: Concept
+    label: "Borrowing capacity"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/covenant-report
+    type: Concept
+    label: "Covenant report"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/disclosure-gate
+    type: Concept
+    label: "Disclosure gate"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/finance-system
+    type: Concept
+    label: "Finance system"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/platform-administration-finance-system
+    type: Concept
+    label: "Platform administration (finance system)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/configuration-change-finance-system
+    type: Concept
+    label: "Configuration change (finance system)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/board-reporting
+    type: Concept
+    label: "Board reporting"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/board-pack
+    type: Concept
+    label: "Board pack"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/matter-for-the-board
+    type: Concept
+    label: "Matter for the board"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/corporate-performance-measures
+    type: Concept
+    label: "Corporate performance measures"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/audit-and-control-findings
+    type: Concept
+    label: "Audit and control findings"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/hiring-decision
+    type: Concept
+    label: "Hiring decision"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/direction-outcome-of-an-escalation
+    type: Concept
+    label: "Direction (outcome of an escalation)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/exit-feedback
+    type: Concept
+    label: "Exit feedback"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/leave-record
+    type: Concept
+    label: "Leave record"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/remaining-leave-balance
+    type: Concept
+    label: "Remaining leave balance"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/leave-rules
+    type: Concept
+    label: "Leave rules"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/leave-entitlement
+    type: Concept
+    label: "Leave entitlement"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/workplace-asset-register
+    type: Concept
+    label: "Workplace asset register"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/holder-of-a-workplace-asset
+    type: Concept
+    label: "Holder (of a workplace asset)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/asset-state
+    type: Concept
+    label: "Asset state"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/resignation-of-a-team-member
+    type: Concept
+    label: "Resignation (of a team member)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/team-s-side-of-a-resignation
+    type: Concept
+    label: "Team's side (of a resignation)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -25579,3 +25831,214 @@ edges:
   - from: mgmt:capability/finance-system-configuration
     to: mgmt:contract/finance-system-configuration
     type: documented_by
+  - from: mgmt:capability/offboarding
+    to: pt:capability/member-departure-handling
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/offboarding precondition 1 and guarantee 5; pt:catalog/contract/member-departure-handling guarantee 1; context-map row 'A team member's resignation, passed on for the employment side'"
+      note: "For a Product Team member who resigns only: Offboarding's precondition 1 (a resignation passed on by the member's team) holds because Member departure handling passed it on (its guarantee 1). Not for a termination, retirement or death, nor for another team's member; the edge is conditional and the main session should decide whether a conditional requires is recorded."
+  - from: mgmt:capability/team-spend-reporting
+    to: bss:capability/expense-advice
+    type: precedes
+    props:
+      basis: "journey-map.md stages 2 and 3"
+      note: "Stage 2 before stage 3; no source names recorded spend as an input."
+  - from: mgmt:capability/team-spend-reporting
+    to: bss:capability/product-p-l-reporting
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, Advising a team on its budget, stage 2"
+      note: "Both are in stage 2 of the journey (assembly of results, forecasts and recorded spend); no source makes one wait for the other."
+  - from: mgmt:capability/team-spend-reporting
+    to: pt:capability/revenue-and-cost-forecasting
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, Advising a team on its budget, stage 2"
+      note: "Same stage; no source makes one wait for the other."
+  - from: mgmt:capability/team-spend-reporting
+    to: bss:capability/budget-planning-advice
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md; bss:catalog/contract/budget-planning-advice (Inputs)"
+      note: "Order only: stage 2 before stage 3. The advice contract's inputs do not name the spend report, so no requires."
+  - from: mgmt:contract/payables-to-team-budget-pl-spend-against-budget
+    to: mgmt:term/spend-report
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/payables-to-team-budget-pl-spend-against-budget
+    to: mgmt:term/the-books
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/payables-to-team-budget-pl-spend-against-budget
+    to: mgmt:term/actuals
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/payables-to-team-budget-pl-spend-against-budget
+    to: pt:term/operating-budget
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/capital-allocation
+    to: mgmt:capability/cash-flow-and-treasury-management
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/capital-allocation precondition 3; mgmt:catalog/contract/cash-flow-and-treasury-management guarantee 1; journey map stage 2"
+      note: "Capital allocation's precondition 3 (a forecast of available cash and funding sources exists) holds only because cash flow and treasury management produced the approved forecast."
+  - from: mgmt:capability/cash-flow-and-treasury-management
+    to: mgmt:capability/credit-facility-management
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (portfolio-capital-allocation, stage 2)"
+      note: "Both are used in stage 2; no source says how the one's result enters the other's."
+  - from: mgmt:capability/investment-case-management
+    to: mgmt:capability/cash-flow-and-treasury-management
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (portfolio-capital-allocation, stages 1 and 2)"
+      note: "Order only: stage 1 comes before stage 2; nothing is handed over."
+  - from: mgmt:capability/credit-facility-management
+    to: mgmt:capability/capital-allocation
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (portfolio-capital-allocation, stages 2 and 4)"
+      note: "Order only: stage 2 comes before stage 4. Capital allocation's precondition names the forecast, not the facilities."
+  - from: mgmt:capability/finance-system-configuration
+    to: mgmt:capability/funding-envelope-accounting
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (portfolio-capital-allocation, stage 6)"
+      note: "Both are used in stage 6; whether recording an envelope always needs a configuration change first is open, so no requires is claimed."
+  - from: mgmt:capability/capital-allocation
+    to: mgmt:capability/finance-system-configuration
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (portfolio-capital-allocation, stages 4 and 6)"
+      note: "Order only: stage 4 comes before stage 6; configuration takes no envelope and sets none."
+  - from: mgmt:capability/capital-allocation
+    to: mgmt:capability/board-reporting
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (mgmt:journey/portfolio-capital-allocation, stages 4 and 5)"
+      note: "Order only: the allocation and envelopes are drafted at stage 4 and their approval is at stage 5. Not requires, because whether the allocation goes to the board is not decided."
+  - from: mgmt:capability/board-reporting
+    to: mgmt:capability/funding-envelope-accounting
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (mgmt:journey/portfolio-capital-allocation, stages 5 and 6)"
+      note: "Order only: approval at stage 5, recording of the envelopes in the books at stage 6."
+  - from: mgmt:contract/capital-planning-to-enterprise-risk-financial-exposure
+    to: mgmt:term/financial-exposure
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/capital-planning-to-enterprise-risk-financial-exposure
+    to: mgmt:term/funding-gap
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/capital-planning-to-enterprise-risk-financial-exposure
+    to: mgmt:term/cash-forecast
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/capital-planning-to-enterprise-risk-financial-exposure
+    to: mgmt:term/actuals
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/advancement-outcome-intake
+    to: tech:capability/advancement-and-transfer-reporting
+    type: requires
+    props:
+      basis: "ontologies/management/knowledge-catalog/contracts/advancement-outcome-intake.md (precondition 1); ontologies/technical/knowledge-catalog/contracts/advancement-and-transfer-reporting.md"
+      note: "Intake's precondition 1 ('The Technical Team has reported an advancement or transfer outcome') holds only because of the reporting contract's guarantee 2; both in stage 7. The intake contract names this edge in its prose."
+  - from: mgmt:capability/offboarding
+    to: bss:capability/resignation-receipt
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/offboarding precondition 1 and guarantee 5; Business Support and Management context maps, row 'A team member's resignation, passed on for the employment side'"
+      note: "For a Business Support member who resigns, offboarding's precondition 1 (the departure is established by a resignation passed on by the member's team) and guarantee 5 hold only because resignation receipt passed it on. Not for a termination, retirement, death or another team's member."
+  - from: mgmt:capability/exit-feedback-collection
+    to: mgmt:capability/offboarding
+    type: requires
+    props:
+      basis: "graph edge 'signal of a departure during offboarding'; mgmt:catalog/contract/exit-feedback-collection precondition 1; journey stages 2 and 6"
+      note: "Exit feedback is asked for only once offboarding has signalled the departure."
+  - from: mgmt:capability/exit-feedback-collection
+    to: mgmt:capability/employee-record-keeping
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, mgmt:journey/voluntary-separation"
+      note: "Order of the journey only (stages 6 and 7)."
+  - from: mgmt:capability/leave-administration
+    to: mgmt:capability/employee-record-keeping
+    type: requires
+    props:
+      basis: "graph edge 'source of where each person works'; mgmt:catalog/contract/leave-administration precondition 1"
+      note: "The employment record states where the person works, which decides the leave rules that apply."
+  - from: mgmt:capability/leave-administration
+    to: mgmt:capability/offboarding
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/offboarding guarantee 2; mgmt:catalog/contract/leave-administration precondition 3; journey stages 2 and 4"
+      note: "The leave balance is stated for settlement only once offboarding has passed the ending of pay and benefits to Payroll & benefits."
+  - from: mgmt:capability/leave-administration
+    to: mgmt:capability/payroll-processing
+    type: precedes
+    props:
+      basis: "graph description ('applies it to pay'); mgmt:journey/payroll-run stages 1 and 3; both are in stage 4 of mgmt:journey/voluntary-separation"
+      note: "The remaining balance is stated before final pay is settled."
+  - from: mgmt:capability/leave-administration
+    to: mgmt:capability/benefits-administration
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, mgmt:journey/voluntary-separation stage 4"
+      note: "Both are in stage 4 of the journey; no source orders them."
+  - from: mgmt:capability/leave-administration
+    to: mgmt:capability/termination-execution
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, mgmt:journey/voluntary-separation stage 4"
+      note: "Both are in stage 4 of the journey; no source orders them."
+  - from: mgmt:capability/workplace-asset-register
+    to: mgmt:capability/joiner-and-leaver-setup
+    type: requires
+    props:
+      basis: "graph description of joiner-and-leaver-setup and mode reason of workplace-asset-register; journey-map.md, voluntary separation stage 5"
+      note: "The register shows a device as recovered only because the leaver side of the setup recovered it and reported it (contract precondition 3)."
+  - from: mgmt:capability/offboarding
+    to: mgmt:capability/workplace-asset-register
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; mgmt:catalog/contract/offboarding guarantee 3"
+      note: "Order of the journey: stage 2, then stage 5. The request itself goes to Joiner and leaver setup."
+  - from: mgmt:capability/member-resignation-intake
+    to: mgmt:capability/offboarding
+    type: triggers
+    props:
+      basis: "Management context map row 'A Management Team member's resignation'; mgmt:catalog/specification/offboarding, 'A resignation reaches offboarding from the member's own team'; mgmt:catalog/contract/member-resignation-intake guarantee 1"
+      note: "A resignation received in the team is passed to Employment & separation, where offboarding starts for the person."
+  - from: mgmt:capability/member-resignation-intake
+    to: mgmt:capability/member-departure-handover
+    type: triggers
+    props:
+      basis: "Management graph, relation to Responsibilities & TMLUs 'reallocation of the resigning member's responsibilities'; mgmt:catalog/contract/member-resignation-intake guarantee 2; mgmt:catalog/contract/member-departure-handover precondition 1"
+      note: "Receipt of the resignation tells the responsibilities steward that the member's responsibilities need reallocating."
+  - from: mgmt:contract/membership-hiring-to-employment-separation-management-team-members-resignation
+    to: tech:term/resignation-of-a-team-member
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/membership-hiring-to-employment-separation-management-team-members-resignation
+    to: mgmt:term/employment-side
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/membership-hiring-to-employment-separation-management-team-members-resignation
+    to: mgmt:term/departure
+    type: relates_to
+    props:
+      role: "shared-meaning"

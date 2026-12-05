@@ -41,6 +41,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/administrative-access
+  terms:
+    en:
+    - Administrative access
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/advice-as-opposed-to-approval
   terms:
     en:
@@ -51,6 +60,7 @@ entries:
   - bss:policy/screening-is-advisory
   operations: []
   documents:
+  - bss:contract/pricing-budgeting-expense-advisory-to-sourcing-purchasing-team-budgets
   - bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
   related: []
 - key: bss:term/alternatives-funding-phasing-or-lower-cost
@@ -196,10 +206,38 @@ entries:
   documents:
   - bss:contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews
   related: []
+- key: bss:term/consensus-facilitation
+  terms:
+    en:
+    - Consensus facilitation
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated
+  related: []
+- key: bss:term/cost-allocation-method
+  terms:
+    en:
+    - Cost allocation method
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/cost-of-a-planned-vacancy
   terms:
     en:
     - Cost of a planned vacancy
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/critical-system
+  terms:
+    en:
+    - Critical system
   capabilities: []
   rules: []
   operations: []
@@ -241,6 +279,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/departure-handover
+  terms:
+    en:
+    - Departure handover
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/emergency-break-glass-access
   terms:
     en:
@@ -254,6 +301,15 @@ entries:
   terms:
     en:
     - Engaged recruiting partner
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/expense-advice
+  terms:
+    en:
+    - Expense advice
   capabilities: []
   rules: []
   operations: []
@@ -296,6 +352,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/first-responsibilities
+  terms:
+    en:
+    - First responsibilities
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/first-tmlu
   terms:
     en:
@@ -305,10 +370,28 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/holder-of-a-record
+  terms:
+    en:
+    - Holder (of a record)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/identity
   terms:
     en:
     - Identity
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/kind-of-record
+  terms:
+    en:
+    - Kind of record
   capabilities: []
   rules: []
   operations: []
@@ -332,6 +415,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/legal-minimum-for-retention
+  terms:
+    en:
+    - Legal minimum (for retention)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/legal-requirements-for-privacy
   terms:
     en:
@@ -341,10 +433,37 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/long-absence
+  terms:
+    en:
+    - Long absence
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/member-arriving-by-transfer
+  terms:
+    en:
+    - Member arriving by transfer
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/misroute
   terms:
     en:
     - Misroute
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/negotiated-commitments
+  terms:
+    en:
+    - Negotiated commitments
   capabilities: []
   rules: []
   operations: []
@@ -483,6 +602,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/planned-or-recurring-expense
+  terms:
+    en:
+    - Planned or recurring expense
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/preliminary-screening
   terms:
     en:
@@ -511,6 +639,24 @@ entries:
   terms:
     en:
     - Privileged access
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/privileged-access-register
+  terms:
+    en:
+    - Privileged access register
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/product-level-p-l-view
+  terms:
+    en:
+    - Product-level P&L view
   capabilities: []
   rules: []
   operations: []
@@ -562,10 +708,28 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/report-definitions
+  terms:
+    en:
+    - Report definitions
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/reporting-period
   terms:
     en:
     - Reporting period
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/reporting-standards
+  terms:
+    en:
+    - Reporting standards
   capabilities: []
   rules: []
   operations: []
@@ -590,10 +754,46 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/resignation-of-a-team-member
+  terms:
+    en:
+    - Resignation (of a team member)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/retention-period
+  terms:
+    en:
+    - Retention period
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/retention-rules-for-personal-data
+  terms:
+    en:
+    - Retention rules (for personal data)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/retention-schedule
   terms:
     en:
     - Retention schedule
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/retired-identity
+  terms:
+    en:
+    - Retired identity
   capabilities: []
   rules: []
   operations: []
@@ -729,6 +929,24 @@ entries:
   documents:
   - bss:contract/service-usage-demand-reporting-to-team-budget-pl-usage-reports
   related: []
+- key: bss:term/shared-secret
+  terms:
+    en:
+    - Shared secret
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/shared-secrets-handover-of
+  terms:
+    en:
+    - Shared secrets (handover of)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/shortfall
   terms:
     en:
@@ -738,10 +956,46 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/single-holder-flag
+  terms:
+    en:
+    - Single-holder flag
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/staffing-need
   terms:
     en:
     - Staffing need
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/taking-member
+  terms:
+    en:
+    - Taking member
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/team-books-and-actuals
+  terms:
+    en:
+    - Team books and actuals
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/team-budget-for-sourcing-advice
+  terms:
+    en:
+    - Team budget (for sourcing advice)
   capabilities: []
   rules: []
   operations: []
@@ -765,6 +1019,15 @@ entries:
   operations: []
   documents:
   - bss:contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews
+  related: []
+- key: bss:term/team-membership-business-support-team
+  terms:
+    en:
+    - Team membership (Business Support Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: bss:term/team-s-selection-business-support-team
   terms:
@@ -835,6 +1098,15 @@ entries:
   terms:
     en:
     - Wording options
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/work-in-progress-of-a-member
+  terms:
+    en:
+    - Work in progress (of a member)
   capabilities: []
   rules: []
   operations: []

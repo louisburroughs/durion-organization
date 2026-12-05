@@ -12,7 +12,9 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - mgmt:contract/capital-planning-to-enterprise-risk-financial-exposure
+  - mgmt:contract/payables-to-team-budget-pl-spend-against-budget
   related: []
 - key: mgmt:term/advancement-or-transfer-outcome
   terms:
@@ -21,7 +23,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - tech:contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes
   related: []
 - key: mgmt:term/agreed-move
   terms:
@@ -63,6 +66,24 @@ entries:
   terms:
     en:
     - Allocation of responsibilities
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/asset-state
+  terms:
+    en:
+    - Asset state
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/audit-and-control-findings
+  terms:
+    en:
+    - Audit and control findings
   capabilities: []
   rules: []
   operations: []
@@ -129,6 +150,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/board-pack
+  terms:
+    en:
+    - Board pack
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/board-reporting
+  terms:
+    en:
+    - Board reporting
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/bonus-allocation
   terms:
     en:
@@ -156,6 +195,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/borrowing-capacity
+  terms:
+    en:
+    - Borrowing capacity
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/break-glass-access
   terms:
     en:
@@ -178,6 +226,34 @@ entries:
   terms:
     en:
     - Capital allocation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/cash-forecast
+  terms:
+    en:
+    - Cash forecast
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/capital-planning-to-enterprise-risk-financial-exposure
+  related: []
+- key: mgmt:term/cash-plan
+  terms:
+    en:
+    - Cash plan
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/cash-receipts
+  terms:
+    en:
+    - Cash receipts
   capabilities: []
   rules: []
   operations: []
@@ -247,6 +323,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/configuration-change-finance-system
+  terms:
+    en:
+    - Configuration change (finance system)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/configuration-change-hr-payroll-system
   terms:
     en:
@@ -278,6 +363,15 @@ entries:
   terms:
     en:
     - Corporate bonus rules
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/corporate-performance-measures
+  terms:
+    en:
+    - Corporate performance measures
   capabilities: []
   rules: []
   operations: []
@@ -329,6 +423,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/covenant-report
+  terms:
+    en:
+    - Covenant report
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/cover-for-a-product
   terms:
     en:
@@ -342,6 +445,15 @@ entries:
   terms:
     en:
     - Coverage finding
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/credit-facility
+  terms:
+    en:
+    - Credit facility
   capabilities: []
   rules: []
   operations: []
@@ -374,7 +486,9 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - mgmt:contract/membership-hiring-to-employment-separation-management-team-members-resignation
+  - pt:contract/membership-hiring-to-employment-separation-team-members-resignation
   related: []
 - key: mgmt:term/departure-signal
   terms:
@@ -403,6 +517,25 @@ entries:
   operations: []
   documents:
   - mgmt:contract/talent-acquisition-to-onboarding-capability-assessment-placed-people
+  related: []
+- key: mgmt:term/direction-outcome-of-an-escalation
+  terms:
+    en:
+    - Direction (outcome of an escalation)
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated
+  related: []
+- key: mgmt:term/disclosure-gate
+  terms:
+    en:
+    - Disclosure gate
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: mgmt:term/employment-agreement
   terms:
@@ -448,7 +581,19 @@ entries:
   rules: []
   operations: []
   documents:
+  - bss:contract/membership-hiring-to-employment-separation-team-members-resignation
+  - mgmt:contract/membership-hiring-to-employment-separation-management-team-members-resignation
   - tech:contract/membership-hiring-to-employment-separation-team-members-resignation
+  related: []
+- key: mgmt:term/employment-side-of-a-resignation
+  terms:
+    en:
+    - Employment side (of a resignation)
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/membership-hiring-to-employment-separation-team-members-resignation
   related: []
 - key: mgmt:term/engagement-signals
   terms:
@@ -467,6 +612,34 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: mgmt:term/exit-feedback
+  terms:
+    en:
+    - Exit feedback
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/finance-system
+  terms:
+    en:
+    - Finance system
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/financial-exposure
+  terms:
+    en:
+    - Financial exposure
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/capital-planning-to-enterprise-risk-financial-exposure
   related: []
 - key: mgmt:term/first-members
   terms:
@@ -497,6 +670,34 @@ entries:
   - mgmt:contract/capital-planning-to-product-portfolio-management-funding-envelopes
   - mgmt:contract/product-portfolio-management-to-capital-planning-investment-cases
   related: []
+- key: mgmt:term/funding-gap
+  terms:
+    en:
+    - Funding gap
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/capital-planning-to-enterprise-risk-financial-exposure
+  related: []
+- key: mgmt:term/gap-left-by-a-departure
+  terms:
+    en:
+    - Gap (left by a departure)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/handover-inventory
+  terms:
+    en:
+    - Handover inventory
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/hire-approval
   terms:
     en:
@@ -508,6 +709,16 @@ entries:
   - mgmt:contract/enterprise-risk-to-talent-acquisition-conditions-required
   - mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
   related: []
+- key: mgmt:term/hiring-decision
+  terms:
+    en:
+    - Hiring decision
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated
+  related: []
 - key: mgmt:term/hiring-procedures
   terms:
     en:
@@ -518,6 +729,15 @@ entries:
   operations: []
   documents:
   - mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
+  related: []
+- key: mgmt:term/holder-of-a-workplace-asset
+  terms:
+    en:
+    - Holder (of a workplace asset)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: mgmt:term/hr-payroll-system
   terms:
@@ -602,6 +822,33 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/leave-entitlement
+  terms:
+    en:
+    - Leave entitlement
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/leave-record
+  terms:
+    en:
+    - Leave record
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/leave-rules
+  terms:
+    en:
+    - Leave rules
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/leaver-signal
   terms:
     en:
@@ -611,10 +858,28 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/long-absence
+  terms:
+    en:
+    - Long absence
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/mandate-of-a-venture
   terms:
     en:
     - Mandate (of a venture)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/matter-for-the-board
+  terms:
+    en:
+    - Matter for the board
   capabilities: []
   rules: []
   operations: []
@@ -739,7 +1004,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/membership-hiring-to-employment-separation-team-members-resignation
   related: []
 - key: mgmt:term/offer-of-employment
   terms:
@@ -758,6 +1024,15 @@ entries:
   terms:
     en:
     - On payroll
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/open-commitment
+  terms:
+    en:
+    - Open commitment
   capabilities: []
   rules: []
   operations: []
@@ -923,6 +1198,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/platform-administration-finance-system
+  terms:
+    en:
+    - Platform administration (finance system)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/platform-administration-hr-payroll-system
   terms:
     en:
@@ -1043,6 +1327,7 @@ entries:
   - mgmt:contract/product-portfolio-management-to-talent-acquisition-team-capacity-needs
   - mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
   - mgmt:contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks
+  - tech:contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes
   related: []
 - key: mgmt:term/published-version-of-the-obligations-register
   terms:
@@ -1100,6 +1385,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/recorded-spend
+  terms:
+    en:
+    - Recorded spend
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/remaining-leave-balance
+  terms:
+    en:
+    - Remaining leave balance
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/required-control
   terms:
     en:
@@ -1109,6 +1412,15 @@ entries:
   operations: []
   documents:
   - mgmt:contract/compliance-to-regulatory-compliance-advisory-legal-obligations
+  related: []
+- key: mgmt:term/resignation-of-a-team-member
+  terms:
+    en:
+    - Resignation (of a team member)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: mgmt:term/return-of-hiring-to-a-team
   terms:
@@ -1204,6 +1516,16 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: mgmt:term/spend-report
+  terms:
+    en:
+    - Spend report
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/payables-to-team-budget-pl-spend-against-budget
   related: []
 - key: mgmt:term/spin-off
   terms:
@@ -1307,6 +1629,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/team-s-side-of-a-resignation
+  terms:
+    en:
+    - Team's side (of a resignation)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/termination-case
   terms:
     en:
@@ -1341,7 +1672,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - mgmt:contract/payables-to-team-budget-pl-spend-against-budget
   related: []
 - key: mgmt:term/tmlu-procedures
   terms:
@@ -1449,6 +1781,15 @@ entries:
   operations: []
   documents:
   - mgmt:contract/product-portfolio-management-to-talent-acquisition-team-capacity-needs
+  related: []
+- key: mgmt:term/workplace-asset-register
+  terms:
+    en:
+    - Workplace asset register
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: mgmt:term/workplace-device
   terms:

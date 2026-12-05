@@ -14,8 +14,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder see which advancement and transfer outcomes have not yet been reported and which ready members are still available and unselected; it shows facts about named members.
+  described: true
 - id: tech:permission/advancement-and-transfer-reporting/propose-outcome-report
   capability: tech:capability/advancement-and-transfer-reporting
   kind: command
@@ -24,8 +24,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent acting for the holder, compile a report of advancement and transfer outcomes for approval; nothing reaches the Management Team by it.
+  described: true
 - id: tech:permission/advancement-and-transfer-reporting/approve-outcome-report
   capability: tech:capability/advancement-and-transfer-reporting
   kind: command
@@ -34,8 +34,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person approve a compiled report so that it is reported to the Management Team; it approves no advancement, transfer or pay.
+  described: true
 - id: tech:permission/advancement-and-transfer-reporting/read-outcome-report
   capability: tech:capability/advancement-and-transfer-reporting
   kind: query
@@ -44,8 +44,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder read an approved report of advancement and transfer outcomes, which may concern named members.
+  described: true
 - id: tech:permission/capability-assessment/check-assessment-readiness
   capability: tech:capability/capability-assessment
   kind: query
@@ -94,8 +94,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which of the Technical Team's planned work is matched to which member's TMLU commitment, and which planned work no commitment covers; it shows no TMLU.
+  described: true
 - id: tech:permission/commitment-matching/propose-commitment-match
   capability: tech:capability/commitment-matching
   kind: command
@@ -104,8 +104,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Compare the team's planned work with members' recorded TMLU commitments and propose matches for the members and the Work coordinator; nothing is matched by it.
+  described: true
 - id: tech:permission/commitment-matching/approve-commitment-match
   capability: tech:capability/commitment-matching
   kind: command
@@ -114,8 +114,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve, as the Work coordinator, a proposed match that the member concerned has confirmed, so that the planned work is matched to that member's commitment.
+  described: true
 - id: tech:permission/conduct-and-conflict-of-interest-application/read-conduct-code-and-rule
   capability: tech:capability/conduct-and-conflict-of-interest-application
   kind: query
@@ -194,8 +194,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder draft, with or without an AI agent's help, the referral of an issue the Technical Team has not resolved by consensus, including the steps already taken; the draft stays in the team.
+  described: true
 - id: tech:permission/escalation-to-management/hand-over-escalation
   capability: tech:capability/escalation-to-management
   kind: command
@@ -204,8 +204,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder take an unresolved issue to the Management Team for resolution once the team's members have judged that consensus has failed; no AI agent may do this.
+  described: true
 - id: tech:permission/escalation-to-management/record-escalation-outcome
   capability: tech:capability/escalation-to-management
   kind: command
@@ -214,8 +214,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record what the Management Team returned on an escalated issue, as direction for the team to take up; it never records a team decision.
+  described: true
 - id: tech:permission/escalation-to-management/read-escalation
   capability: tech:capability/escalation-to-management
   kind: query
@@ -224,8 +224,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder see whether an unresolved issue has been drafted, escalated or returned with an outcome, without seeing what Business Support told the Management Team.
+  described: true
 - id: tech:permission/graduate-intake/record-graduate-received
   capability: tech:capability/graduate-intake
   kind: command
@@ -234,8 +234,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record that a graduate hire the Management Team placed in the Technical Team has been received for onboarding; it involves the person's identity and placement.
+  described: true
 - id: tech:permission/graduate-intake/record-intake-arrangements
   capability: tech:capability/graduate-intake
   kind: command
@@ -244,8 +244,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record which Onboarding guide is assigned to a received graduate hire and that an initial assessment is scheduled; it gives no access to an assessment.
+  described: true
 - id: tech:permission/graduate-intake/hand-over-to-onboarding
   capability: tech:capability/graduate-intake
   kind: command
@@ -254,8 +254,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder pass a received graduate hire on to onboarding once a guide is assigned and an initial assessment is scheduled.
+  described: true
 - id: tech:permission/graduate-intake/list-graduates-in-intake
   capability: tech:capability/graduate-intake
   kind: query
@@ -264,8 +264,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder see which graduate hires have been received and what is still to be arranged for each, without any employment record or assessment.
+  described: true
 - id: tech:permission/hiring-within-corporate-procedures/check-hire-readiness
   capability: tech:capability/hiring-within-corporate-procedures
   kind: query
@@ -486,6 +486,46 @@ permissions:
   ai_agent: with_person
   description: Lets the holder pass an onboarded person on to capability assessment and tell the Talent pathway steward that onboarding has ended.
   described: true
+- id: tech:permission/readiness-review/record-mentoring-evidence
+  capability: tech:capability/readiness-review
+  kind: command
+  operations:
+  - tech:operation/readiness-review/record-mentoring-evidence
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets a Mentor record the evidence of a member's growth that a readiness review will rest on; it concerns a named member.
+  described: true
+- id: tech:permission/readiness-review/check-evidence-against-criteria
+  capability: tech:capability/readiness-review
+  kind: query
+  operations:
+  - tech:operation/readiness-review/check-evidence-against-criteria
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder see a member's mentoring evidence set against the published advancement and transfer criteria; it gives no judgement.
+  described: true
+- id: tech:permission/readiness-review/record-readiness-finding
+  capability: tech:capability/readiness-review
+  kind: command
+  operations:
+  - tech:operation/readiness-review/record-readiness-finding
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Lets a person record the judgement that a member is ready, or not ready, to advance or to transfer; no AI agent may use it.
+  described: true
+- id: tech:permission/readiness-review/read-readiness-finding
+  capability: tech:capability/readiness-review
+  kind: query
+  operations:
+  - tech:operation/readiness-review/read-readiness-finding
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder read whether a member has been found ready or not ready; it shows a judgement about a named member.
+  described: true
 - id: tech:permission/responsibility-allocation/read-allocation
   capability: tech:capability/responsibility-allocation
   kind: query
@@ -594,8 +634,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the Technical Team's work plan, the planned work that is to be matched to members' commitments and the workload it asks of the team.
+  described: true
 - id: tech:permission/team-work-planning/check-fixed-dates
   capability: tech:capability/team-work-planning
   kind: query
@@ -604,8 +644,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Check whether the team's method and tooling work for a declared mandatory cross-team change is planned to be ready by the change's fixed date; it changes nothing.
+  described: true
 - id: tech:permission/team-work-planning/propose-work-plan-draft
   capability: tech:capability/team-work-planning
   kind: command
@@ -614,8 +654,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft the team's work plan, or a change to it, for the Work coordinator; a draft is not the plan and changes nothing in it.
+  described: true
 - id: tech:permission/team-work-planning/record-work-plan
   capability: tech:capability/team-work-planning
   kind: command
@@ -624,8 +664,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the Technical Team's work plan, or a change to it, as a person holding the Work coordinator role has taken it up.
+  described: true
 - id: tech:permission/technical-skills-framework/read-skills-framework
   capability: tech:capability/technical-skills-framework
   kind: query
@@ -694,8 +734,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder record a TMLU the Technical Team has agreed as a member's current TMLU in the team's own confidential records; no AI agent may do this.
+  described: true
 - id: tech:permission/tmlu-record-keeping/read-tmlu-record
   capability: tech:capability/tmlu-record-keeping
   kind: query
@@ -704,8 +744,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder read the content of a member's TMLU inside the Technical Team; this is confidential personal data and no AI agent may read it.
+  described: true
 - id: tech:permission/tmlu-record-keeping/check-tmlu-record
   capability: tech:capability/tmlu-record-keeping
   kind: query
@@ -714,8 +754,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder learn whether a member has a current TMLU and when it was last agreed, without seeing anything the TMLU says.
+  described: true
 - id: tech:permission/tmlu-record-keeping/record-tmlu-record-closed
   capability: tech:capability/tmlu-record-keeping
   kind: command
@@ -724,8 +764,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder mark the TMLU record of a person who has left the Technical Team's membership as closed; it deletes nothing and passes nothing on.
+  described: true
 - id: tech:permission/tmlu-record-keeping/record-legal-hold
   capability: tech:capability/tmlu-record-keeping
   kind: command
@@ -734,8 +774,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder record that a legal hold from Records management & retention applies to, or is lifted from, the team's TMLU records, which suspends or restores their disposal.
+  described: true
 - id: tech:permission/tmlu-record-keeping/dispose-tmlu-record
   capability: tech:capability/tmlu-record-keeping
   kind: command
@@ -744,8 +784,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder dispose of a TMLU record once the retention schedule allows it and no legal hold covers it; disposal cannot be undone.
+  described: true
 - id: tech:permission/transfer-candidate-availability/propose-availability-profile
   capability: tech:capability/transfer-candidate-availability
   kind: command

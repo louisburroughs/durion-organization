@@ -128,6 +128,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/departing-member
+  terms:
+    en:
+    - Departing member
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/discovery-findings
   terms:
     en:
@@ -150,6 +159,15 @@ entries:
   terms:
     en:
     - Drafted division (of a domain)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/drafted-forecast
+  terms:
+    en:
+    - Drafted forecast
   capabilities: []
   rules: []
   operations: []
@@ -191,6 +209,24 @@ entries:
   operations: []
   documents:
   - bss:contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews
+  related: []
+- key: pt:term/forecast-assumptions
+  terms:
+    en:
+    - Forecast assumptions
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/forecast-of-revenue-and-costs
+  terms:
+    en:
+    - Forecast (of revenue and costs)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: pt:term/formation-of-a-team-s-first-members
   terms:
@@ -363,8 +399,10 @@ entries:
   rules: []
   operations: []
   documents:
+  - bss:contract/pricing-budgeting-expense-advisory-to-sourcing-purchasing-team-budgets
   - bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
   - bss:contract/service-usage-demand-reporting-to-team-budget-pl-usage-reports
+  - mgmt:contract/payables-to-team-budget-pl-spend-against-budget
   related: []
 - key: pt:term/opportunity-assessment
   terms:
@@ -379,6 +417,15 @@ entries:
   terms:
     en:
     - Outgoing member
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/planned-spend
+  terms:
+    en:
+    - Planned spend
   capabilities: []
   rules: []
   operations: []
@@ -488,6 +535,16 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/resignation-of-a-team-member
+  terms:
+    en:
+    - Resignation (of a team member)
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/membership-hiring-to-employment-separation-team-members-resignation
+  related: []
 - key: pt:term/responsibility
   terms:
     en:
@@ -516,6 +573,15 @@ entries:
   terms:
     en:
     - Return of membership
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/revenue-expectations
+  terms:
+    en:
+    - Revenue expectations
   capabilities: []
   rules: []
   operations: []
@@ -566,6 +632,16 @@ entries:
   terms:
     en:
     - Team removal
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/membership-hiring-to-employment-separation-team-members-resignation
+  related: []
+- key: pt:term/team-s-side-of-a-departure
+  terms:
+    en:
+    - Team's side (of a departure)
   capabilities: []
   rules: []
   operations: []

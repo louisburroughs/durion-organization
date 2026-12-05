@@ -184,17 +184,16 @@ access_capabilities:
   roles:
   - pt:role/product-marketer
   - pt:role/pricing-steward
-- id: pt:access/member-departure-handling
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/member-departure-follow-up
+  label: Follow a member's departure to plan the team's side
+  description: Seeing where a member's resignation stands in the team, in order to reallocate the member's responsibilities or assess the effect on the product's continuity.
+  described: true
   permissions:
-  - pt:permission/member-departure-handling/record-resignation
-  - pt:permission/member-departure-handling/hand-over-resignation
   - pt:permission/member-departure-handling/read-departure
-  basis: owned_by
+  basis: contributes
   roles:
-  - pt:role/membership-coordinator
+  - pt:role/tmlu-steward
+  - pt:role/continuity-steward
 - id: pt:access/member-exchange-arrangement
   label: Arranging a member exchange
   description: Recording a proposed exchange of members with another team and its outcome once each team has decided, and reading the agreed exchange. People only; no AI agent.
@@ -215,6 +214,17 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/tmlu-steward
+- id: pt:access/member-resignation-handling
+  label: Handle a member's resignation for the team
+  description: Receiving a member's resignation in the team, passing it to Employment & separation for the employment side and telling the roles who handle the team's side of the departure.
+  described: true
+  permissions:
+  - pt:permission/member-departure-handling/record-resignation
+  - pt:permission/member-departure-handling/hand-over-resignation
+  - pt:permission/member-departure-handling/read-departure
+  basis: owned_by
+  roles:
+  - pt:role/membership-coordinator
 - id: pt:access/member-selection-coordination
   label: Coordinating the team's selection of a new member
   description: Checking that selection may start, gathering the candidates for the team's deliberation, recording the team's selection by consensus and handing the selected hire over for employment.
@@ -374,10 +384,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/tmlu-steward
-- id: pt:access/revenue-and-cost-forecasting
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/revenue-and-cost-forecast-approval
+  label: Approving the product's forecast
+  description: Preparing the product's forecast of revenue and costs and deciding whether a draft and its assumptions stand as the forecast.
+  described: true
   permissions:
   - pt:permission/revenue-and-cost-forecasting/propose-forecast
   - pt:permission/revenue-and-cost-forecasting/approve-forecast
@@ -386,6 +396,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/team-finance-steward
+- id: pt:access/revenue-and-cost-forecast-contribution
+  label: Contributing to the product's forecast
+  description: Supplying revenue expectations or the expected cost of outside goods and services to a draft of the forecast, and reading the forecast and its assumptions.
+  described: true
+  permissions:
+  - pt:permission/revenue-and-cost-forecasting/propose-forecast
+  - pt:permission/revenue-and-cost-forecasting/read-forecast
+  basis: contributes
+  roles:
+  - pt:role/pricing-steward
+  - pt:role/team-purchasing-coordinator
 - id: pt:access/successor-member-introduction
   label: Bring a successor member up to speed
   description: See a successor's onboarding progress and record their introduction to a responsibility held by one member only.

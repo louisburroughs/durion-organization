@@ -76,10 +76,42 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/board-member
-- id: mgmt:access/board-reporting
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/board-decision-follow-up
+  label: Following up a matter put to the board
+  description: Seeing what the board decided on a matter the holder's subdomain put to it, so that the work that depends on it can go ahead or stop.
+  described: true
+  permissions:
+  - mgmt:permission/board-reporting/read-board-decision
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/management-budget-steward
+  - mgmt:role/financial-controller
+  - mgmt:role/treasurer
+- id: mgmt:access/board-reporting-contribute-technology
+  label: Contributing technology reporting to the board pack
+  description: Putting technology reporting into the board pack and seeing what the board decided.
+  described: true
+  permissions:
+  - mgmt:permission/board-reporting/propose-board-pack
+  - mgmt:permission/board-reporting/read-board-decision
+  basis: contributes
+  roles:
+  - mgmt:role/chief-technology-officer
+- id: mgmt:access/board-reporting-present
+  label: Contributing to and presenting the board's reporting
+  description: Putting strategy, corporate measures or technology reporting into the board pack, and seeing what the board decided. The Chief executive officer may also pass the approved pack to the board.
+  described: true
+  permissions:
+  - mgmt:permission/board-reporting/propose-board-pack
+  - mgmt:permission/board-reporting/issue-board-pack
+  - mgmt:permission/board-reporting/read-board-decision
+  basis: contributes
+  roles:
+  - mgmt:role/chief-executive-officer
+- id: mgmt:access/board-reporting-run
+  label: Running the board's reporting
+  description: Assembling the board pack, approving it, passing it to the board and bringing back what the board decided.
+  described: true
   permissions:
   - mgmt:permission/board-reporting/read-board-decision
   - mgmt:permission/board-reporting/propose-board-pack
@@ -131,10 +163,10 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/portfolio-steward
-- id: mgmt:access/cash-flow-and-treasury-management
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/cash-forecast-keeping
+  label: Keeping the cash forecast
+  description: Having the cash forecast built, approving or declining it, reading it, and reporting what it shows to Enterprise risk.
+  described: true
   permissions:
   - mgmt:permission/cash-flow-and-treasury-management/read-cash-forecast
   - mgmt:permission/cash-flow-and-treasury-management/propose-cash-forecast
@@ -144,6 +176,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/treasurer
+- id: mgmt:access/cash-forecast-reading
+  label: Reading the cash forecast
+  description: Reading the approved cash forecast and its tracking, for the role that supplies the actuals it is tracked against.
+  described: true
+  permissions:
+  - mgmt:permission/cash-flow-and-treasury-management/read-cash-forecast
+  basis: contributes
+  roles:
+  - mgmt:role/financial-controller
 - id: mgmt:access/collective-separation-leading
   label: Plan and carry out a collective separation measure
   description: Plan the measure from its cause, record who is affected, check and complete the notices and consultation that apply, and pass the people affected on for the termination decision and final pay.
@@ -300,10 +341,20 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/chief-executive-officer
-- id: mgmt:access/credit-facility-management
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/covenant-figures-contribution
+  label: Supplying figures for covenant reports
+  description: Reading the facilities and drafting a covenant report from the financial figures of the books.
+  described: true
+  permissions:
+  - mgmt:permission/credit-facility-management/read-facilities
+  - mgmt:permission/credit-facility-management/propose-covenant-report
+  basis: contributes
+  roles:
+  - mgmt:role/financial-controller
+- id: mgmt:access/credit-facility-keeping
+  label: Keeping the credit facilities
+  description: Reading and recording the credit facilities, and drafting, approving and issuing their covenant reports.
+  described: true
   permissions:
   - mgmt:permission/credit-facility-management/read-facilities
   - mgmt:permission/credit-facility-management/record-facility
@@ -313,6 +364,36 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/treasurer
+- id: mgmt:access/departure-handover-following
+  label: Following a member's handover to replan work or assess a gap
+  description: Help draft the inventory from the work plan and read a handover to replan the member's open commitments or to see a gap that may need a new member.
+  described: true
+  permissions:
+  - mgmt:permission/member-departure-handover/propose-handover-inventory
+  - mgmt:permission/member-departure-handover/read-handover
+  basis: contributes
+  roles:
+  - mgmt:role/management-work-coordinator
+- id: mgmt:access/departure-handover-gap-reading
+  label: Reading a handover's gaps for the membership need
+  description: Read a member's handover to see which responsibility nobody takes on, as an input to the membership need.
+  described: true
+  permissions:
+  - mgmt:permission/member-departure-handover/read-handover
+  basis: contributes
+  roles:
+  - mgmt:role/management-membership-steward
+- id: mgmt:access/departure-handover-running
+  label: Running a member's departure or long-absence handover
+  description: Draft the handover inventory, record who takes each responsibility and close the handover for a Management Team member who leaves or is absent for a long period.
+  described: true
+  permissions:
+  - mgmt:permission/member-departure-handover/propose-handover-inventory
+  - mgmt:permission/member-departure-handover/record-handover
+  - mgmt:permission/member-departure-handover/read-handover
+  basis: owned_by
+  roles:
+  - mgmt:role/management-responsibilities-steward
 - id: mgmt:access/employee-record-opening
   label: Opening and keeping a new employee's record
   description: Opening the employment record of an approved hire with where the person works, reading it, and confirming the person is on payroll before the hand-over.
@@ -378,23 +459,31 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/corporate-secretary
-- id: mgmt:access/exit-feedback-collection
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/exit-feedback-gathering
+  label: Gather exit feedback
+  description: Ask people who are leaving for their reasons, record what they give, and pass anyone who prefers to talk to a person.
+  described: true
   permissions:
   - mgmt:permission/exit-feedback-collection/request-exit-feedback
   - mgmt:permission/exit-feedback-collection/record-exit-feedback
   - mgmt:permission/exit-feedback-collection/hand-over-conversation
-  - mgmt:permission/exit-feedback-collection/hand-over-aggregate-signal
-  - mgmt:permission/exit-feedback-collection/read-exit-feedback
   basis: owned_by
   roles:
   - mgmt:role/reward-and-retention-specialist
-- id: mgmt:access/finance-system-configuration
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/exit-feedback-use-in-retention-work
+  label: Use exit feedback in retention work
+  description: Read the reasons people gave for leaving for retention work, and pass them on to Organizational well-being in aggregate.
+  described: true
+  permissions:
+  - mgmt:permission/exit-feedback-collection/read-exit-feedback
+  - mgmt:permission/exit-feedback-collection/hand-over-aggregate-signal
+  basis: owned_by
+  roles:
+  - mgmt:role/reward-and-retention-specialist
+- id: mgmt:access/finance-system-configuration-keeping
+  label: Keeping the finance system's configuration
+  description: Checking the finance system's configuration, having a change prepared, and approving or declining it.
+  described: true
   permissions:
   - mgmt:permission/finance-system-configuration/check-envelope-configuration
   - mgmt:permission/finance-system-configuration/propose-configuration-change
@@ -581,18 +670,46 @@ access_capabilities:
   - mgmt:role/chief-technology-officer
   - bss:role/ip-recorder
 - id: mgmt:access/leave-administration
-  label: TODO
-  description: TODO
-  described: false
+  label: Administer leave
+  description: Record employees' leave and long absences, work out entitlement from the published rules, and read the leave record.
+  described: true
   permissions:
   - mgmt:permission/leave-administration/record-leave
+  - mgmt:permission/leave-administration/record-long-absence
   - mgmt:permission/leave-administration/check-leave-entitlement
   - mgmt:permission/leave-administration/read-leave-record
-  - mgmt:permission/leave-administration/hand-over-leave-balance-at-separation
-  - mgmt:permission/leave-administration/record-long-absence
   basis: owned_by
   roles:
   - mgmt:role/payroll-and-benefits-administrator
+- id: mgmt:access/leave-balance-for-close-out
+  label: Obtain a leaver's leave balance for the close-out
+  description: Read a leaving person's leave record and have the remaining balance stated, as part of closing out the employment.
+  described: true
+  permissions:
+  - mgmt:permission/leave-administration/read-leave-record
+  - mgmt:permission/leave-administration/hand-over-leave-balance-at-separation
+  basis: contributes
+  roles:
+  - mgmt:role/employment-and-separation-officer
+- id: mgmt:access/leave-balance-settlement-at-separation
+  label: State the leave balance of a person who leaves
+  description: State a leaving person's remaining leave balance, up to the end of employment, for the settlement of final pay.
+  described: true
+  permissions:
+  - mgmt:permission/leave-administration/hand-over-leave-balance-at-separation
+  - mgmt:permission/leave-administration/read-leave-record
+  basis: owned_by
+  roles:
+  - mgmt:role/payroll-and-benefits-administrator
+- id: mgmt:access/leave-entitlement-check-against-published-rules
+  label: Check leave entitlement against the published rules
+  description: Work out what leave the published rules give an employee where the person works, as the journeys have the Compliance officer take part in the check. The graph does not list this role as contributing to the capability.
+  described: true
+  permissions:
+  - mgmt:permission/leave-administration/check-leave-entitlement
+  basis: contributes
+  roles:
+  - mgmt:role/compliance-officer
 - id: mgmt:access/leaver-pay-and-benefits-hand-over
   label: Starting a leaver's final pay and benefits
   description: Pass a decided termination, or the ending of a leaving person's pay and benefits, to Payroll & benefits for settlement.
@@ -667,21 +784,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/management-responsibilities-steward
-- id: mgmt:access/member-departure-handover
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - mgmt:permission/member-departure-handover/propose-handover-inventory
-  - mgmt:permission/member-departure-handover/record-handover
-  - mgmt:permission/member-departure-handover/read-handover
-  basis: owned_by
-  roles:
-  - mgmt:role/management-responsibilities-steward
-- id: mgmt:access/member-resignation-intake
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/member-resignation-receiving
+  label: Receiving and passing on a Management Team member's resignation
+  description: Record a member's resignation as received in the team, pass it to Employment & separation for the employment side and see where it stands.
+  described: true
   permissions:
   - mgmt:permission/member-resignation-intake/record-resignation
   - mgmt:permission/member-resignation-intake/hand-over-resignation
@@ -689,6 +795,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/management-membership-steward
+- id: mgmt:access/member-resignation-status-reading
+  label: Seeing that a member's resignation has been passed on
+  description: See whether a member's resignation has been received and passed on, before the member's responsibilities are handed over.
+  described: true
+  permissions:
+  - mgmt:permission/member-resignation-intake/read-resignation
+  basis: contributes
+  roles:
+  - mgmt:role/management-responsibilities-steward
 - id: mgmt:access/new-employee-pay-tax-and-benefits-set-up
   label: Setting a new employee up on payroll, tax withholding and benefits
   description: Reading the employment record and the work location, setting the person up on payroll at the published rate, setting up tax withholding under Compliance's published rules, and enrolling the person with the benefits provider in the plans the person chose.
@@ -784,6 +899,18 @@ access_capabilities:
   roles:
   - mgmt:role/management-responsibilities-steward
   - mgmt:role/management-work-coordinator
+- id: mgmt:access/own-team-spend-report-reading
+  label: Reading one's own team's spend report
+  description: Reading the spend report issued for one's own team, to set recorded spend beside the team's budget when tracking or drafting it.
+  described: true
+  permissions:
+  - mgmt:permission/team-spend-reporting/read-spend-report
+  basis: cross-team-caller
+  roles:
+  - pt:role/team-finance-steward
+  - bss:role/bss-budget-steward
+  - tech:role/team-budget-steward
+  - mgmt:role/management-budget-steward
 - id: mgmt:access/pay-and-reward-deciding
   label: Decide pay and reward within the published rates
   description: Check a pay against the published rates, prepare a pay and reward decision for an employee, and approve or decline it so that payroll pays only what is decided.
@@ -1066,10 +1193,10 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/chief-technology-officer
-- id: mgmt:access/team-spend-reporting
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/team-spend-report-issuing
+  label: Issuing teams' spend reports
+  description: Reporting each team's expense and company-card spend back to it against its budget, and reading the issued reports to answer a team's questions about them.
+  described: true
   permissions:
   - mgmt:permission/team-spend-reporting/issue-spend-report
   - mgmt:permission/team-spend-reporting/read-spend-report
@@ -1273,10 +1400,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/people-and-pay-framework-steward
-- id: mgmt:access/workplace-asset-register
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/workplace-asset-register-leaver-holdings-view
+  label: See what a leaver holds
+  description: Look up the devices and company software a departing employee holds, to release the licences bought for them.
+  described: true
+  permissions:
+  - mgmt:permission/workplace-asset-register/read-leaver-holdings
+  basis: contributes
+  roles:
+  - mgmt:role/corporate-buyer
+- id: mgmt:access/workplace-asset-register-leaver-upkeep
+  label: Keep the asset register up to date for a leaver
+  description: Look up what a departing employee holds and record each device recovered and each piece of company software released.
+  described: true
   permissions:
   - mgmt:permission/workplace-asset-register/read-leaver-holdings
   - mgmt:permission/workplace-asset-register/record-device-recovered

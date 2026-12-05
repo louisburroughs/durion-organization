@@ -133,10 +133,52 @@ access_capabilities:
   - bss:role/service-catalog-owner
   - bss:role/bss-work-coordinator
   - bss:role/bss-membership-coordinator
-- id: bss:access/expense-advice
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/departure-handover-following
+  label: Following a handover after a resignation
+  description: Seeing what is open and whether the handover is complete for a member whose resignation was received, without recording anything.
+  described: true
+  permissions:
+  - bss:permission/member-departure-handover/list-open-responsibilities-and-work
+  - bss:permission/member-departure-handover/read-handover-status
+  basis: contributes
+  roles:
+  - bss:role/bss-membership-coordinator
+- id: bss:access/departure-handover-keeping
+  label: Keeping a member's departure or absence handover
+  description: Listing what a departing or long-absent member carries, recording which remaining member agreed to take each responsibility and commitment, recording the work handed over and reading the state of the handover.
+  described: true
+  permissions:
+  - bss:permission/member-departure-handover/list-open-responsibilities-and-work
+  - bss:permission/member-departure-handover/record-responsibility-reallocation
+  - bss:permission/member-departure-handover/record-work-in-progress-handover
+  - bss:permission/member-departure-handover/read-handover-status
+  basis: owned_by
+  roles:
+  - bss:role/bss-tmlu-record-keeper
+- id: bss:access/departure-handover-work-replanning
+  label: Replanning work around a departure or absence
+  description: Seeing the departing or absent member's open work, recording that work has been handed over and reading the state of the handover, to replan the team's work.
+  described: true
+  permissions:
+  - bss:permission/member-departure-handover/list-open-responsibilities-and-work
+  - bss:permission/member-departure-handover/record-work-in-progress-handover
+  - bss:permission/member-departure-handover/read-handover-status
+  basis: contributes
+  roles:
+  - bss:role/bss-work-coordinator
+- id: bss:access/expense-advice-review-support
+  label: Supporting the review of expense advice
+  description: See the expense advice given, to check the effect on product economics it stated.
+  described: true
+  permissions:
+  - bss:permission/expense-advice/list-expense-advice
+  basis: contributes
+  roles:
+  - bss:role/product-economics-analyst
+- id: bss:access/expense-advising
+  label: Advising teams on expenses
+  description: Give teams expense advice, pass a team's budget on for sourcing advice, and review the advice given afterwards.
+  described: true
   permissions:
   - bss:permission/expense-advice/issue-expense-advice
   - bss:permission/expense-advice/hand-over-team-budget
@@ -163,10 +205,10 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/product-economics-analyst
-- id: bss:access/identity-lifecycle-management
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/identity-administration
+  label: Create and retire people's identities
+  description: Creating the identity of a new employee, retiring the identity of a person who has left, and checking either.
+  described: true
   permissions:
   - bss:permission/identity-lifecycle-management/issue-identity
   - bss:permission/identity-lifecycle-management/withdraw-identity
@@ -174,6 +216,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/access-administrator
+- id: bss:access/identity-check-for-restricted-records
+  label: Check an identity for restricted records
+  description: Seeing whether a person has an identity, or a retired one, when access to restricted records depends on it.
+  described: true
+  permissions:
+  - bss:permission/identity-lifecycle-management/check-identity
+  basis: contributes
+  roles:
+  - bss:role/records-manager
 - id: bss:access/legal-constraint-explaining
   label: Explaining legal constraints to a team
   description: Putting a team's question to the outside legal expert service, recording what comes back, preparing the explanation and approving it before the team is told.
@@ -197,18 +248,6 @@ access_capabilities:
   roles:
   - bss:role/people-practice-trainer
   - bss:role/candidate-screener
-- id: bss:access/member-departure-handover
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - bss:permission/member-departure-handover/list-open-responsibilities-and-work
-  - bss:permission/member-departure-handover/record-responsibility-reallocation
-  - bss:permission/member-departure-handover/record-work-in-progress-handover
-  - bss:permission/member-departure-handover/read-handover-status
-  basis: owned_by
-  roles:
-  - bss:role/bss-tmlu-record-keeper
 - id: bss:access/new-employee-access-granting
   label: Granting a new employee's access
   description: Check what the access policy sets for a role, take in the request for a new employee and grant the access the policy sets or a person has approved.
@@ -368,6 +407,27 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/team-finance-steward
+- id: bss:access/own-tmlu-negotiation-following
+  label: Following a member's TMLU negotiation
+  description: Seeing whether a new or transferred member's TMLU negotiation has started or concluded, to finish onboarding and to include the member in the team's work plan. No content of a TMLU.
+  described: true
+  permissions:
+  - bss:permission/tmlu-negotiation/read-negotiation-status
+  basis: contributes
+  roles:
+  - bss:role/bss-membership-coordinator
+  - bss:role/bss-work-coordinator
+- id: bss:access/own-tmlu-negotiation-keeping
+  label: Keeping track of the team's own TMLU negotiations
+  description: Recording that a member's TMLU negotiation with the rest of the Business Support Team has opened or concluded, and reading its state. Held by a person; never by an AI agent.
+  described: true
+  permissions:
+  - bss:permission/tmlu-negotiation/read-negotiation-status
+  - bss:permission/tmlu-negotiation/record-negotiation-opened
+  - bss:permission/tmlu-negotiation/record-negotiation-concluded
+  basis: owned_by
+  roles:
+  - bss:role/bss-tmlu-record-keeper
 - id: bss:access/own-vacancy-budget-confirming
   label: Checking a planned vacancy against the team budget
   description: Setting the cost of a planned vacancy against the Business Support Team's operating budget (the team's own check, which nobody confirms or approves), and proposing and recording a budget change the team agrees.
@@ -508,10 +568,10 @@ access_capabilities:
   - bss:role/regulatory-advisor
   - bss:role/people-practice-trainer
   - bss:role/candidate-screener
-- id: bss:access/privileged-access-register
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/privileged-access-register-keeping
+  label: Keep the privileged access register
+  description: Bringing the register up to date, reading who holds administrative access and listing what a single person or team holds.
+  described: true
   permissions:
   - bss:permission/privileged-access-register/record-privileged-access
   - bss:permission/privileged-access-register/read-privileged-access
@@ -519,16 +579,36 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/access-administrator
-- id: bss:access/product-p-l-reporting
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/privileged-access-risk-view
+  label: Read privileged access for risk rating
+  description: Reading who holds administrative access and which access depends on a single holder, to set the access policy for privileged accounts and rate the risk.
+  described: true
+  permissions:
+  - bss:permission/privileged-access-register/read-privileged-access
+  - bss:permission/privileged-access-register/list-single-holder-access
+  basis: contributes
+  roles:
+  - bss:role/security-risk-architect
+- id: bss:access/product-p-l-view-upkeep
+  label: Building product P&L views
+  description: Build each team's product-level P&L view from the Management Team's books and read it back, as the owner of the report definitions.
+  described: true
   permissions:
   - bss:permission/product-p-l-reporting/record-product-p-l-view
   - bss:permission/product-p-l-reporting/read-product-p-l-view
   basis: owned_by
   roles:
   - bss:role/product-economics-analyst
+- id: bss:access/product-results-reading
+  label: Reading product results
+  description: Read a team's product results to ground financial advice or to reconcile the P&L with the profit participation base.
+  described: true
+  permissions:
+  - bss:permission/product-p-l-reporting/read-product-p-l-view
+  basis: contributes
+  roles:
+  - bss:role/pricing-and-budget-advisor
+  - bss:role/profit-participation-calculator
 - id: bss:access/recruiting-partner-results-tracking
   label: Track how engaged recruiting partners perform
   description: Collect each engaged partner's results, keep its performance summary up to date, and look over the summaries in the periodic review.
@@ -577,10 +657,10 @@ access_capabilities:
   roles:
   - bss:role/bss-membership-coordinator
   - pt:role/membership-coordinator
-- id: bss:access/resignation-receipt
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/resignation-receiving-and-passing-on
+  label: Receiving and passing on a member's resignation
+  description: Receiving a Business Support Team member's resignation in confidence, recording that it was received, passing it to Employment & separation and seeing where it stands.
+  described: true
   permissions:
   - bss:permission/resignation-receipt/record-resignation
   - bss:permission/resignation-receipt/hand-over-resignation
@@ -588,10 +668,37 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/bss-membership-coordinator
-- id: bss:access/retention-schedule-management
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/resignation-status-for-reallocation
+  label: Seeing that a resignation has been passed on, to track reallocation
+  description: Seeing whether a member's resignation has been received and passed on, so that the reallocation of the departing member's responsibilities can be tracked. Whether and when this is allowed depends on what 'in confidence' covers, which is open.
+  described: true
+  permissions:
+  - bss:permission/resignation-receipt/read-resignation-status
+  basis: contributes
+  roles:
+  - bss:role/bss-tmlu-record-keeper
+- id: bss:access/retention-period-look-up-for-employee-records
+  label: Look up the retention period for employee records
+  description: Reading the published period that applies to the employee record of a person whose employment has ended, so that it can be carried out where the record is held.
+  described: true
+  permissions:
+  - bss:permission/retention-schedule-management/read-retention-period
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/employment-and-separation-officer
+- id: bss:access/retention-schedule-reading-for-privacy
+  label: Read the retention schedule for privacy
+  description: Reading published retention periods to see that they follow the retention rules for personal data.
+  described: true
+  permissions:
+  - bss:permission/retention-schedule-management/read-retention-period
+  basis: contributes
+  roles:
+  - bss:role/privacy-officer
+- id: bss:access/retention-schedule-setting
+  label: Set the retention schedule
+  description: Drafting, approving and reading the retention periods that bind everything Durion holds.
+  described: true
   permissions:
   - bss:permission/retention-schedule-management/propose-retention-period
   - bss:permission/retention-schedule-management/approve-retention-period
@@ -789,17 +896,6 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/membership-coordinator
-- id: bss:access/tmlu-negotiation
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - bss:permission/tmlu-negotiation/read-negotiation-status
-  - bss:permission/tmlu-negotiation/record-negotiation-opened
-  - bss:permission/tmlu-negotiation/record-negotiation-concluded
-  basis: owned_by
-  roles:
-  - bss:role/bss-tmlu-record-keeper
 - id: bss:access/tmlu-negotiation-facilitation
   label: Facilitate a TMLU negotiation
   description: 'The work of facilitating a negotiation of TMLU commitments a team asked to have facilitated: offering wording options, recording that the facilitation has ended and seeing where a facilitation stands.'

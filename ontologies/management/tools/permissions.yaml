@@ -124,8 +124,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder see what the board decided on a matter that was put to it, including that it has not decided or did not approve.
+  described: true
 - id: mgmt:permission/board-reporting/propose-board-pack
   capability: mgmt:capability/board-reporting
   kind: command
@@ -134,8 +134,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder assemble a board pack from the measures, findings and matters supplied and put it to the Corporate secretary for approval; nothing reaches the board by this.
+  described: true
 - id: mgmt:permission/board-reporting/approve-board-pack
   capability: mgmt:capability/board-reporting
   kind: command
@@ -144,8 +144,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder approve an assembled board pack as what the board will receive; a person only, never an AI agent.
+  described: true
 - id: mgmt:permission/board-reporting/issue-board-pack
   capability: mgmt:capability/board-reporting
   kind: command
@@ -154,8 +154,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder pass the approved board pack to the board; a person only, never an AI agent.
+  described: true
 - id: mgmt:permission/board-reporting/record-board-decision
   capability: mgmt:capability/board-reporting
   kind: command
@@ -164,8 +164,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record what the board decided on a matter, as the board gave it, and bring it back to where the matter sits.
+  described: true
 - id: mgmt:permission/bonus-payout/record-bonus-allocations
   capability: mgmt:capability/bonus-payout
   kind: command
@@ -244,8 +244,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the corporation's approved cash forecast and how the cash plan stands against what was received and spent.
+  described: true
 - id: mgmt:permission/cash-flow-and-treasury-management/propose-cash-forecast
   capability: mgmt:capability/cash-flow-and-treasury-management
   kind: command
@@ -254,8 +254,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Build a cash forecast from the cash receipts and the actuals and put it forward for approval; nothing stands until it is approved.
+  described: true
 - id: mgmt:permission/cash-flow-and-treasury-management/approve-cash-forecast
   capability: mgmt:capability/cash-flow-and-treasury-management
   kind: command
@@ -264,8 +264,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a prepared cash forecast so that it becomes the forecast capital allocation relies on.
+  described: true
 - id: mgmt:permission/cash-flow-and-treasury-management/decline-cash-forecast
   capability: mgmt:capability/cash-flow-and-treasury-management
   kind: command
@@ -274,8 +274,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a prepared cash forecast so that it does not stand.
+  described: true
 - id: mgmt:permission/cash-flow-and-treasury-management/hand-over-financial-exposure
   capability: mgmt:capability/cash-flow-and-treasury-management
   kind: command
@@ -284,8 +284,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Report a funding gap or a commitment shown by the approved cash forecast to Enterprise risk.
+  described: true
 - id: mgmt:permission/collective-separation-measures/record-measure-plan
   capability: mgmt:capability/collective-separation-measures
   kind: command
@@ -474,8 +474,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the corporation's credit facilities in place and how much can still be borrowed under each.
+  described: true
 - id: mgmt:permission/credit-facility-management/record-facility
   capability: mgmt:capability/credit-facility-management
   kind: command
@@ -484,8 +484,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record a credit facility as in place, renewed or closed once its agreement is signed under the corporation's signing authority.
+  described: true
 - id: mgmt:permission/credit-facility-management/propose-covenant-report
   capability: mgmt:capability/credit-facility-management
   kind: command
@@ -494,8 +494,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft a covenant report for a lender from the financial figures of the books; the draft goes nowhere until approved.
+  described: true
 - id: mgmt:permission/credit-facility-management/approve-covenant-report
   capability: mgmt:capability/credit-facility-management
   kind: command
@@ -504,8 +504,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted covenant report so that it may be issued to the lender.
+  described: true
 - id: mgmt:permission/credit-facility-management/issue-covenant-report
   capability: mgmt:capability/credit-facility-management
   kind: command
@@ -514,8 +514,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Send an approved covenant report to the lender once it has passed the disclosure gate.
+  described: true
 - id: mgmt:permission/decision-conflict-handling/record-personal-stake
   capability: mgmt:capability/decision-conflict-handling
   kind: command
@@ -684,8 +684,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent acting for the holder, ask a person whose departure has been signalled why they are leaving.
+  described: true
 - id: mgmt:permission/exit-feedback-collection/record-exit-feedback
   capability: mgmt:capability/exit-feedback-collection
   kind: command
@@ -694,8 +694,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent acting for the holder, record the reasons a departing person gave for leaving; personal data that stays in Talent retention.
+  described: true
 - id: mgmt:permission/exit-feedback-collection/hand-over-conversation
   capability: mgmt:capability/exit-feedback-collection
   kind: command
@@ -704,8 +704,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets an AI agent pass a departing person who prefers to talk to a person in Human Resources.
+  described: true
 - id: mgmt:permission/exit-feedback-collection/hand-over-aggregate-signal
   capability: mgmt:capability/exit-feedback-collection
   kind: command
@@ -714,8 +714,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder pass exit feedback to Organizational well-being in aggregate, never what one person said.
+  described: true
 - id: mgmt:permission/exit-feedback-collection/read-exit-feedback
   capability: mgmt:capability/exit-feedback-collection
   kind: query
@@ -724,8 +724,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder read what individual people gave as their reasons for leaving, inside Talent retention only.
+  described: true
 - id: mgmt:permission/finance-system-configuration/check-envelope-configuration
   capability: mgmt:capability/finance-system-configuration
   kind: query
@@ -734,8 +734,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See whether the finance system is set up to hold a funding envelope for a product and team.
+  described: true
 - id: mgmt:permission/finance-system-configuration/propose-configuration-change
   capability: mgmt:capability/finance-system-configuration
   kind: command
@@ -744,8 +744,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Prepare a change to the finance system's configuration and put it forward for approval; nothing takes effect until it is approved.
+  described: true
 - id: mgmt:permission/finance-system-configuration/approve-configuration-change
   capability: mgmt:capability/finance-system-configuration
   kind: command
@@ -754,8 +754,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a prepared change to the finance system's configuration so that it takes effect.
+  described: true
 - id: mgmt:permission/finance-system-configuration/decline-configuration-change
   capability: mgmt:capability/finance-system-configuration
   kind: command
@@ -764,8 +764,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a prepared change to the finance system's configuration so that the system keeps what it held.
+  described: true
 - id: mgmt:permission/funding-envelope-accounting/record-funding-envelope
   capability: mgmt:capability/funding-envelope-accounting
   kind: command
@@ -1054,8 +1054,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record leave an employee has requested or taken and the balance that remains.
+  described: true
 - id: mgmt:permission/leave-administration/check-leave-entitlement
   capability: mgmt:capability/leave-administration
   kind: query
@@ -1064,8 +1064,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder work out an employee's leave entitlement from the rules published for where the person works.
+  described: true
 - id: mgmt:permission/leave-administration/read-leave-record
   capability: mgmt:capability/leave-administration
   kind: query
@@ -1074,8 +1074,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder read an employee's leave requested, taken and remaining, inside Human Resources.
+  described: true
 - id: mgmt:permission/leave-administration/hand-over-leave-balance-at-separation
   capability: mgmt:capability/leave-administration
   kind: command
@@ -1084,8 +1084,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder state a leaving person's remaining leave balance for the settlement of final pay; it pays nothing.
+  described: true
 - id: mgmt:permission/leave-administration/record-long-absence
   capability: mgmt:capability/leave-administration
   kind: command
@@ -1094,8 +1094,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record that an employee is on a long absence, and the return, so that the leave is administered.
+  described: true
 - id: mgmt:permission/member-departure-handover/propose-handover-inventory
   capability: mgmt:capability/member-departure-handover
   kind: command
@@ -1104,8 +1104,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder draft the list of a departing or long-absent Management Team member's responsibilities, open commitments and documented knowledge.
+  described: true
 - id: mgmt:permission/member-departure-handover/record-handover
   capability: mgmt:capability/member-departure-handover
   kind: command
@@ -1114,8 +1114,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: 'Lets the holder record a member''s handover as done: who holds or covers each responsibility, which are gaps, and that open commitments and gaps were passed on.'
+  described: true
 - id: mgmt:permission/member-departure-handover/read-handover
   capability: mgmt:capability/member-departure-handover
   kind: query
@@ -1124,8 +1124,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: 'Lets the holder see where a member''s handover stands: what is listed, who holds or covers each responsibility, and which are gaps.'
+  described: true
 - id: mgmt:permission/member-resignation-intake/record-resignation
   capability: mgmt:capability/member-resignation-intake
   kind: command
@@ -1134,8 +1134,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder record that a Management Team member has resigned to the team. People only; no AI agent.
+  described: true
 - id: mgmt:permission/member-resignation-intake/hand-over-resignation
   capability: mgmt:capability/member-resignation-intake
   kind: command
@@ -1144,8 +1144,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder pass a member's resignation to Employment & separation and tell the responsibilities steward the member is leaving. People only; no AI agent.
+  described: true
 - id: mgmt:permission/member-resignation-intake/read-resignation
   capability: mgmt:capability/member-resignation-intake
   kind: query
@@ -1154,8 +1154,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder see whether a member's resignation has been received in the team and passed on. People only; no AI agent.
+  described: true
 - id: mgmt:permission/new-hire-intake/record-selected-hire
   capability: mgmt:capability/new-hire-intake
   kind: command
@@ -2044,8 +2044,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder issue each team's report of its expense and company-card spend against its budget, drawn from the team's books; it changes neither the books nor any budget.
+  described: true
 - id: mgmt:permission/team-spend-reporting/read-spend-report
   capability: mgmt:capability/team-spend-reporting
   kind: query
@@ -2054,8 +2054,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder read the spend report issued for their own team; the report may show spend tied to individual claims or cards until that is decided.
+  described: true
 - id: mgmt:permission/technical-team-placement/propose-placement-options
   capability: mgmt:capability/technical-team-placement
   kind: command
@@ -2334,8 +2334,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See which workplace devices and company software the register shows as held by a person who is leaving.
+  described: true
 - id: mgmt:permission/workplace-asset-register/record-device-recovered
   capability: mgmt:capability/workplace-asset-register
   kind: command
@@ -2344,8 +2344,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Record in the asset register that a device has come back from a person who is leaving, and the state it is in.
+  described: true
 - id: mgmt:permission/workplace-asset-register/record-software-released
   capability: mgmt:capability/workplace-asset-register
   kind: command
@@ -2354,5 +2354,5 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Record in the asset register that company software is no longer held by a person who is leaving.
+  described: true
