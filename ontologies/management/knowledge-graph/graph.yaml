@@ -5854,13 +5854,13 @@ nodes:
         - kind: add-capability
           stage: need
           capability: mgmt:capability/responsibility-coverage-review
-          reason: "In the journey as first proposed; not yet confirmed as a deliberate difference."
-          decision: ""
+          reason: "The team's own capability, used in this stage alongside the shape's."
+          decision: "Deliberate difference: Management domain map, Decisions from review, 5 December 2026."
         - kind: add-capability
           stage: selection
           capability: mgmt:capability/decision-conflict-handling
-          reason: "In the journey as first proposed; not yet confirmed as a deliberate difference."
-          decision: ""
+          reason: "The team's own capability, used in this stage alongside the shape's."
+          decision: "Deliberate difference: Management domain map, Decisions from review, 5 December 2026."
       stages:
         - name: "Identification of the membership need"
           of: need

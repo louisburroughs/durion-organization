@@ -4497,18 +4497,18 @@ nodes:
         - kind: add-capability
           stage: need
           capability: tech:capability/mentor-capacity-monitoring
-          reason: "In the journey as first proposed; not yet confirmed as a deliberate difference."
-          decision: ""
+          reason: "The team's own capability, used in this stage alongside the shape's."
+          decision: "Deliberate difference: Management domain map, Decisions from review, 5 December 2026."
         - kind: add-capability
           stage: need
           capability: tech:capability/responsibility-cover-planning
-          reason: "In the journey as first proposed; not yet confirmed as a deliberate difference."
-          decision: ""
+          reason: "The team's own capability, used in this stage alongside the shape's."
+          decision: "Deliberate difference: Management domain map, Decisions from review, 5 December 2026."
         - kind: add-capability
           stage: selection
           capability: tech:capability/conduct-and-conflict-of-interest-application
-          reason: "In the journey as first proposed; not yet confirmed as a deliberate difference."
-          decision: ""
+          reason: "The team's own capability, used in this stage alongside the shape's."
+          decision: "Deliberate difference: Management domain map, Decisions from review, 5 December 2026."
       stages:
         - name: "Identification of the staffing need"
           of: need

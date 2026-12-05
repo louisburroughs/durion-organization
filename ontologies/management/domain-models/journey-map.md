@@ -2393,12 +2393,12 @@ Takes the Management Team from a gap in its own membership to a selected person 
 
 | # | Stage | Capabilities | Roles | Differences from the shape |
 | --- | --- | --- | --- | --- |
-| 1 | Identification of the membership need | Membership needs assessment, Responsibility coverage review | Management Team membership steward, Management Team responsibilities steward | adds Responsibility coverage review (*proposed*): In the journey as first proposed; not yet confirmed as a deliberate difference. |
+| 1 | Identification of the membership need | Membership needs assessment, Responsibility coverage review | Management Team membership steward, Management Team responsibilities steward | adds Responsibility coverage review (*decided: Deliberate difference: Management domain map, Decisions from review, 5 December 2026.*): The team's own capability, used in this stage alongside the shape's. |
 | 2 | Confirmation that the hire fits the team budget | Operating budget planning | Management Team budget steward, Management Team membership steward | – |
 | 3 | Consensus to open, and opening of the search within corporate hiring procedures<br>*Gap:* Where a C-level role is being filled, the board sets the C-level roles; how a board-level search joins the team's own selection is not modelled. | Consensus decision-making, Hiring procedures, Role and pay frameworks, Conditions of employment publication, Vacancy definition | Management Team membership steward, Management Team consensus facilitator, People and pay framework steward | – |
 | 4 | Sourcing of candidates and application intake | Recruiting partner search (Business Support Team), Application intake (Business Support Team), Applicant record keeping (Business Support Team) | Management Team membership steward, Recruiting partner liaison (Business Support Team), Candidate screener (Business Support Team) | – |
 | 5 | Preliminary screening of candidates | Screening criteria definition (Business Support Team), Preliminary candidate screening (Business Support Team) | Candidate screener (Business Support Team), Management Team membership steward | – |
-| 6 | Selection of the new member by consensus | Member selection, Consensus decision-making, Decision conflict handling | Management Team membership steward, Management Team consensus facilitator | adds Decision conflict handling (*proposed*): In the journey as first proposed; not yet confirmed as a deliberate difference. |
+| 6 | Selection of the new member by consensus | Member selection, Consensus decision-making, Decision conflict handling | Management Team membership steward, Management Team consensus facilitator | adds Decision conflict handling (*decided: Deliberate difference: Management domain map, Decisions from review, 5 December 2026.*): The team's own capability, used in this stage alongside the shape's. |
 | 7 | Hiring and employment of the selected person | Team hiring within procedures, Offer of employment, Pre-employment background check, Employment eligibility verification, Employment agreements, New-hire intake | Management Team membership steward, Employment and separation officer | – |
 | 8 | Closing of the applicant record and disposal of records of candidates not hired | Applicant record keeping (Business Support Team), Non-hire record disposal (Business Support Team) | Candidate screener (Business Support Team), Management Team membership steward | – |
 
@@ -2701,16 +2701,16 @@ The one shape of hiring a team member for every team: from a need for a new memb
 
 | Stage | Business Support Team | Management Team | Product Team | Technical Team |
 | --- | --- | --- | --- | --- |
-| 1 `need` | Staffing needs identification<br>adds Team capacity planning *(proposed)*<br>adds Demand and capacity planning *(proposed)* | Membership needs assessment<br>adds Responsibility coverage review *(proposed)* | Membership need identification<br>adds Responsibility allocation *(proposed)* | Staffing needs planning<br>adds Mentor capacity monitoring *(proposed)*<br>adds Responsibility cover planning *(proposed)* |
+| 1 `need` | Staffing needs identification<br>adds Team capacity planning<br>adds Demand and capacity planning | Membership needs assessment<br>adds Responsibility coverage review | Membership need identification<br>adds Responsibility allocation | Staffing needs planning<br>adds Mentor capacity monitoring<br>adds Responsibility cover planning |
 | 2 `budget` | Operating budget management | Operating budget planning | Operating budget planning | Operating budget planning |
-| 3 `open` | Consensus decision-making<br>Vacancy definition<br>adds Team decision log *(proposed)* | Consensus decision-making<br>Vacancy definition | Consensus decision-making<br>Vacancy definition | Consensus decision-making<br>Vacancy definition |
+| 3 `open` | Consensus decision-making<br>Vacancy definition<br>adds Team decision log | Consensus decision-making<br>Vacancy definition | Consensus decision-making<br>Vacancy definition | Consensus decision-making<br>Vacancy definition |
 | 4 `sourcing` | as the shape | as the shape | as the shape | as the shape |
 | 5 `screening` | as the shape | as the shape | as the shape | as the shape |
-| 6 `selection` | Member selection<br>Consensus decision-making | Member selection<br>Consensus decision-making<br>adds Decision conflict handling *(proposed)* | Member selection and hiring<br>Consensus decision-making | Member selection<br>Consensus decision-making<br>adds Conduct and conflict-of-interest application *(proposed)* |
+| 6 `selection` | Member selection<br>Consensus decision-making | Member selection<br>Consensus decision-making<br>adds Decision conflict handling | Member selection and hiring<br>Consensus decision-making | Member selection<br>Consensus decision-making<br>adds Conduct and conflict-of-interest application |
 | 7 `employment` | Hiring under corporate procedures | Team hiring within procedures | Member selection and hiring | Hiring within corporate procedures |
 | 8 `close` | as the shape | as the shape | as the shape | as the shape |
 | Added stages | – | – | – | – |
-| Differences | 0 decided, 3 proposed, 0 gaps | 0 decided, 2 proposed, 0 gaps | 0 decided, 1 proposed, 0 gaps | 0 decided, 3 proposed, 0 gaps |
+| Differences | 3 decided, 0 proposed, 0 gaps | 2 decided, 0 proposed, 0 gaps | 1 decided, 0 proposed, 0 gaps | 3 decided, 0 proposed, 0 gaps |
 
 ## Capabilities in no journey
 
