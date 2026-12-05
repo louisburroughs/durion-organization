@@ -39,6 +39,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Employee record keeping](employee-record-keeping.md) | **Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
 | [Employment agreements](employment-agreements.md) | Prepares, issues and maintains the employment agreements between the corporation and its employees. | draft |
 | [Employment eligibility verification](employment-eligibility-verification.md) | **Proposal.** This capability is proposed by the Human Resources domain agent to close a gap; it is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
+| [Engagement measurement](engagement-measurement.md) | **Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
 | [Exit feedback collection](exit-feedback-collection.md) | **Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
 | [Finance system configuration](finance-system-configuration.md) | Configures the corporation's finance system and looks after the data in it, on the platform administered in Workplace technology & support. | draft |
 | [Funding envelope accounting](funding-envelope-accounting.md) | Tracks each product's and team's spending and results against its funding envelope in the books, giving capital planning and investor reporting the use of capital and returns. | draft |
