@@ -7,7 +7,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | Entry | Description | Status |
 | --- | --- | --- |
 | [Benefits administration](benefits-administration.feature) | 3 scenarios. | draft |
-| [Consensus decision-making (common)](common-consensus-decision-making.feature) | 6 scenarios. | draft |
+| [Consensus decision-making (common)](common-consensus-decision-making.feature) | 8 scenarios. | draft |
 | [Hiring within corporate procedures (common)](common-hiring-within-corporate-procedures.feature) | 4 scenarios. | draft |
 | [Member selection (common)](common-member-selection.feature) | 4 scenarios. | draft |
 | [Need identification (common)](common-need-identification.feature) | 3 scenarios. | draft |

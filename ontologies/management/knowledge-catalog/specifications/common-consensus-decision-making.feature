@@ -14,6 +14,14 @@
 #          is the consensus to open the vacancy, after the budget check.
 # Decided 5 December 2026: the consensus to open a vacancy can only be taken on a result of "fits" from the team's own
 #          budget check; a result of "does not fit" stops the vacancy. What the team does next is not specified (undecided).
+# Decided 5 December 2026: a hiring decision (to open the vacancy, or to select a candidate) that a team other than a
+#          Product Team cannot reach by consensus goes the same route as a Product Team's: Business Support's consensus
+#          facilitation first, then escalation to the Management Team (Governance). It holds for the Technical Team and
+#          for Business Support's own hires. For the Management Team's own hires the earlier decision on its own
+#          deadlocks stands (Business Support coaches the team through it; if unresolved, the CEO or the CTO decides,
+#          by the domain the matter belongs to and its weight). Not specified because undecided: how facilitation and
+#          escalation work, the criteria for persistent deadlock, what the resolution yields, and (parked) that
+#          Business Support would be facilitating its own disagreement.
 Feature: Consensus decision-making (common)
   The team reaches a decision by consensus, never by voting.
 
@@ -39,6 +47,27 @@ Feature: Consensus decision-making (common)
     Then the team can ask Business Support to coach and advise it
     And a matter that stays unresolved goes to the Management Team
     And the matter is still not a decision of the team
+
+  # Decision of 5 December 2026 (Management domain map, Decisions from review).
+  Scenario: A hiring decision without consensus goes to consensus facilitation first, then to the Management Team
+    Given the team is a Product Team, the Technical Team or the Business Support Team
+    And the matter is opening a vacancy or the selection of a candidate
+    And the team has not reached consensus on it
+    When the team cannot settle the matter on its own
+    Then the matter goes first to the Business Support Team's consensus facilitation
+    And a matter that stays unresolved after that is escalated to the Management Team
+    And the matter is still not a decision of the team
+    And no vacancy is opened and no candidate is selected on it
+
+  # Management domain map, Decisions from review: "How are the Management Team's own deadlocks resolved?", kept for its
+  # own hires by the decision of 5 December 2026.
+  Scenario: The Management Team's own hiring decision without consensus goes to coaching, then to the CEO or the CTO
+    Given the team is the Management Team
+    And the matter is opening a vacancy or the selection of a candidate for the team itself
+    And the team has not reached consensus on it
+    When the team cannot settle the matter on its own
+    Then the Business Support Team coaches the team through it
+    And if that does not resolve it, the CEO or the CTO decides
 
   Scenario: The team agrees by consensus to open a vacancy
     Given a membership need has been stated

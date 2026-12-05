@@ -158,6 +158,7 @@ Business Support sets the security and privacy policies the Technical Team build
 | Packaging & dissemination | service catalog | Two-way |
 | Automation & agent tooling | The customer off-boarding process the tools automate | Into the Technical Team |
 | Project management | Kaizen and gemba walks for sharing process improvements between teams | Two-way |
+| Consensus decisions & escalation | Consensus facilitation when the team's own hiring consensus fails | Two-way |
 
 ### Management Team
 
@@ -181,6 +182,7 @@ The Management Team approves standards, receives technical priorities and risk, 
 | Technical standards | Proposals to retire a standard, and advice on a team's request for an exception | Out to the team |
 | Technology portability & migration methods | The method for a mandatory change every team must make by a fixed date | Out to the team |
 | CI/CD practices & pipeline tooling | The tooling for a mandatory change every team must make by a fixed date | Out to the team |
+| Consensus decisions & escalation | Hiring decisions escalated when consensus is still not reached after facilitation | Out to the team |
 
 ## Editing the diagrams
 

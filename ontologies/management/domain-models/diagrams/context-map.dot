@@ -190,10 +190,12 @@ screening support", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both
   DC -> BST [label="legal hold requests", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
   CO -> BST [label="legal hold requests, also for\nTax & statutory filings", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
   WT -> BST [label="joiner signal & accounts created,\nfor access provisioning", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
+  GV -> BST [label="own hiring decisions escalated when consensus\nis still not reached after facilitation", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   ES -> TT [label="team member's resignation", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   SD -> TT [label="proposals to retire a standard;\nadvice on exception requests", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   SSM -> TT [label="method for a mandatory change\nby a fixed date", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   SSM -> TT [label="tooling for a mandatory change\nby a fixed date", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  GV -> TT [label="own hiring decisions escalated when consensus\nis still not reached after facilitation", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   BOARD -> TMB [label="larger items of the corporation's own\ncapital spending, for approval", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;
     lg [shape=plain, style="", fillcolor="#ffffff", label=<<table border="0" cellpadding="6" cellspacing="0"><tr><td align="left"><font color="#2b4c78" point-size="18">━━  External interface (always through an anti-corruption layer)</font></td></tr><tr><td align="left"><font color="#158f83" point-size="18">━━  Interface with another Durion team (published service, ACL at the team boundary)</font></td></tr><tr><td align="left"><font color="#727986" point-size="18">Links between Management Team subdomains: see section 1 of context-map.md</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Arrow points from provider to consumer; two heads = two-way</font></td></tr></table>>];

@@ -96,4 +96,5 @@ access management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   AM -> RM [label="access to restricted records", color="#2b4c78", fontcolor="#1c2e48"];
   SO -> PV [label="breach notification triggers", color="#2b4c78", fontcolor="#1c2e48"];
   RA -> RM [label="legal hold requests", color="#2b4c78", fontcolor="#1c2e48"];
+  TMC -> CF [label="own failed hiring consensus,\nfor consensus facilitation", color="#2b4c78", fontcolor="#1c2e48"];
 }
