@@ -1,0 +1,44 @@
+# id: mgmt:catalog/specification/control-testing
+# status: draft
+# steward: TBD
+# capability: mgmt:capability/control-testing
+# sources: ontologies/management/domain-models/domain-map.md (Compliance; Decisions from review, independent audit),
+#          ontologies/management/domain-models/context-map.md (Enterprise risk and Compliance, "Obligations;
+#          control status"; External auditors and Compliance, "Control testing"),
+#          ontologies/management/knowledge-graph/graph.yaml
+# rules: mgmt:catalog/policy/obligations-published-once-for-every-domain
+# Not covered, because undecided: what a test consists of and how often it is made; the statuses a control
+# can have; how evidence reaches Compliance from the domain that operates a control; whether the outside
+# auditor's result needs the Compliance officer's approval; the auditor's testing being late; the split
+# between the outside financial audit, certification audits and control testing.
+# See Open questions in capabilities/control-testing.md.
+Feature: Control testing
+
+  Scenario: A tested control has a known status once the Compliance officer approves the result
+    Given a required control is published with the obligation it meets
+    And a test of whether the control works has been made and its result drafted
+    When the Compliance officer approves the test result
+    Then the control has a known control status
+
+  Scenario: A test result that is not approved is not control status
+    Given a test result for a required control has been drafted
+    And the Compliance officer has not approved it
+    When control status is asked for
+    Then the drafted result is not given as the control status
+
+  Scenario: Control status is reported back to Enterprise risk
+    Given the Compliance officer has approved the test result for a required control
+    When the control status is reported
+    Then Enterprise risk has the control status for the enterprise risk picture
+
+  Scenario: Testing by the outside auditor is taken in as control testing
+    Given Governance has arranged the outside auditor
+    And the outside auditor has tested a required control
+    When the auditor's result reaches Compliance
+    Then the result is recorded as coming from the outside auditor
+
+  Scenario: A shortfall a test finds is passed to remediation follow-up
+    Given an approved test result shows that a required control does not work
+    When the control status is reported
+    Then the shortfall is passed to control remediation follow-up
+    And control testing agrees no fix itself

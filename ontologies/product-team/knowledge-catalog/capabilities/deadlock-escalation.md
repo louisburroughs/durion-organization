@@ -1,0 +1,110 @@
+---
+id: pt:catalog/capability/deadlock-escalation
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [pt:capability/deadlock-escalation]
+sources:
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/management/domain-models/domain-map.md (Decisions from review, 5 December 2026, where a failed hiring consensus goes; what the outcome of an escalation yields)
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md (Resolving a team's deadlock)
+  - ontologies/business-support/domain-models/domain-map.md (Decisions from review, "What is shared on escalation?")
+  - ontologies/business-support/domain-models/journey-map.md
+  - pt:catalog/invariant/consensus-not-voting
+  - pt:catalog/contract/consensus-decision-making
+  - pt:catalog/contract/facilitation-and-mediation-requests
+  - bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
+  - bss:catalog/contract/escalation-readiness-guidance
+  - tech:catalog/contract/escalation-to-management
+---
+
+# Deadlock escalation
+
+Taking an issue that stays unresolved after direct discussion, renegotiation, facilitation and conflict coaching to the Management Team.
+
+This capability is the team's own act of escalating. Seeking consensus is Consensus decision-making; asking Business Support for help is Facilitation, coaching and advice requests; resolving the escalated deadlock sits in the Management Team's Governance (`mgmt:capability/escalated-deadlock-resolution`). It resolves nothing itself.
+
+## Where it sits
+
+Subdomain **Consensus decisions & escalation**, in the Product Team's **Management** domain (the team's own self-management, not the Management Team): "When consensus fails, Business Support can coach the team through it and advise it; unresolved issues go to the Management Team" (domain map). The subdomain says where the responsibility sits; it does not act.
+
+The graph relates the capability to Governance in the Management Team ("receipt and resolution of escalations") and to Consensus facilitation & escalation support in the Business Support Team ("support for the escalation").
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** Consensus facilitator (`pt:role/consensus-facilitator`), whose description includes "preparing an escalation when consensus fails, without any authority over members or decisions".
+- **Contributing:** Team governance liaison (`pt:role/team-governance-liaison`): "Submission of the escalation to the Management Team and routing of the resolution back to the team".
+- **The team's members** decide to escalate and own the case (graph mode reason). The graph has no role for a team member as such.
+- **In the journey, on other sides:** Business Support's Consensus facilitator (`bss:role/consensus-facilitator`); in the Management Team, the Chief executive officer and the Chief technology officer at the resolution stage. Which Management role receives the escalation is not recorded.
+
+## How it is done
+
+Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "Members decide to escalate and own the case; AI can assemble the record of steps already taken."
+
+## Starts when
+
+The team has sought consensus on a matter it must decide collectively, has not reached it, and the issue stays unresolved (graph description; trigger of `mgmt:journey/escalated-deadlock-resolution`: "A team cannot reach consensus on a matter"; stage 3, "Preparation and escalation to the Management Team").
+
+## Ends when
+
+The issue is with the Management Team (Governance) for resolution and still undecided in the team; and, when the Management Team gives its outcome, the outcome has been routed back to the team (graph, Team governance liaison). Recording a decision the team then reaches is Team decision record.
+
+## Exceptions
+
+Settled by the sources:
+
+- **The issue stays undecided in the team.** Escalating settles nothing; no vote or tie-breaker settles it meanwhile ([Consensus, never voting](../invariants/consensus-not-voting.md)).
+- **A hiring decision goes to consensus facilitation first.** A decision to open a vacancy or to select a candidate that the team cannot reach by consensus goes first to Business Support's consensus facilitation, then by escalation to the Management Team (Management domain map, Decisions from review, 5 December 2026; `pt:catalog/contract/consensus-decision-making`, guarantee 8).
+- **The outcome of an escalated hiring decision only returns the matter to the team.** "The escalation gives direction; the team must then reach consensus itself before anything proceeds. No vacancy is opened and nobody is handed over for employment on the outcome of an escalation alone" (Management domain map, Decisions from review, 5 December 2026).
+- **The escalation never carries the content of coaching.** The Management Team learns which earlier steps were taken from Business Support, "not the content of coaching" (Business Support domain map, Decisions from review, "What is shared on escalation?"; [coaching content stays behind the confidentiality wall](../../../business-support/knowledge-catalog/policies/coaching-content-stays-behind-confidentiality-wall.md)). The team's own record of steps names the steps only.
+- **A draft is not an escalation.** An AI agent may assemble the record of steps already taken; the members decide to escalate and own the case (graph mode reason, a candidate).
+- **Business Support does not escalate for the team.** Its guidance on which steps remain declines to decide or to escalate (`bss:catalog/contract/escalation-readiness-guidance`, guarantee 3; code `bss.declined.escalation-decision-stays-with-team`). Asking for that guidance is not a condition of escalating.
+
+Not settled; each is an open question:
+
+- When a failed consensus counts as a persistent deadlock, and the escalation procedure (domain map, open question 2).
+- Which of the steps the graph description names (direct discussion, renegotiation, facilitation, conflict coaching) must have been taken for a matter that is not a hiring decision.
+- How the members' decision to escalate is reached when the team cannot reach consensus, and whether one member may escalate.
+- What an escalation holds.
+- What the Management Team's outcome is for the team when the matter is not a hiring decision.
+- The team resolves the issue itself after escalating, or still cannot reach consensus after a hiring decision is returned to it.
+
+## Rules it depends on
+
+- [Consensus, never voting](../invariants/consensus-not-voting.md) (Product Team, draft).
+- [Coaching content stays behind the confidentiality wall](../../../business-support/knowledge-catalog/policies/coaching-content-stays-behind-confidentiality-wall.md) (Business Support Team, draft).
+- The two decisions of 5 December 2026 on where a failed hiring consensus goes and on what the outcome yields (Management domain map, Decisions from review). No policy or invariant in a catalog states them yet; they are carried by `pt:catalog/contract/consensus-decision-making`, guarantee 8.
+
+## Used by
+
+- `mgmt:journey/escalated-deadlock-resolution`, "Resolving a team's deadlock", stage 3, Preparation and escalation to the Management Team.
+- Other journeys in the graphs, not taken through phase 5 here: `bss:journey/escalation-support` (stage 1), `bss:journey/tmlu-commitment-dispute` (stage 7), `bss:journey/compliant-path-design` (stage 6, with the gap "No capability covers referral of a legal question that only the Management Team's Compliance can settle; route not decided").
+
+## Specification
+
+[`../specifications/deadlock-escalation.feature`](../specifications/deadlock-escalation.feature)
+
+## Contract
+
+[`../contracts/deadlock-escalation.md`](../contracts/deadlock-escalation.md) (draft). Cross-domain contract for the escalation crossing to Governance: [`../contracts/consensus-decisions-escalation-to-governance-escalations.md`](../contracts/consensus-decisions-escalation-to-governance-escalations.md) (draft).
+
+## Personal data
+
+An unresolved issue may concern named members (a disagreement over a TMLU commitment) or candidates (a selection). Which facts an escalation may hold is open. The team's record of the issue and of the steps taken is held in the team, in Consensus decisions & escalation. None of it is stored in this repository.
+
+## Open questions
+
+1. **Escalation procedure and persistent deadlock.** Both are still to define (domain map, open question 2; journey stage 3, gap).
+2. **Steps that must come first.** Only for a hiring decision is an order decided (consensus facilitation, then escalation). For any other matter no source says which steps are required.
+3. **The decision to escalate.** How members who cannot reach consensus decide to escalate, and whether one member may escalate alone.
+4. **What an escalation holds,** and how a matter resting on a member's TMLU or on candidates is put to the Management Team.
+5. **The outcome for other matters.** The decision of 5 December 2026 speaks of hiring decisions; whether the Management Team's resolution of another matter binds the team or returns it is not recorded. The journey's outcome reads "The matter is resolved, by the team or by the Management Team".
+6. **After escalating.** What happens when the team reaches consensus itself after escalating, and when it still cannot after a hiring decision is returned to it.
+7. **The receiving role.** Which Management Team role receives a Product Team's escalation. Role question, parked with who holds the Consensus facilitator and Team governance liaison roles, for the Management domain map's open questions.
+8. **Referral of a reserved matter.** `bss:journey/compliant-path-design`, stage 6, uses this capability to refer a constraint that is a reserved matter, without a failed consensus; whether that use fits is not decided.
+9. **Law.** No legal point is stated. Whether an escalated workplace disagreement creates duties for the employer (US federal and the states involved, which are not listed; Canada by province) has no source in the RAG.

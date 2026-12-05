@@ -1415,6 +1415,18 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/customer-success-partner
+- id: pt:access/succession-case-preparation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/succession-case-preparation/propose-succession-case
+  - pt:permission/succession-case-preparation/record-succession-case
+  - pt:permission/succession-case-preparation/hand-over-succession-case
+  - pt:permission/succession-case-preparation/read-succession-case
+  basis: owned_by
+  roles:
+  - pt:role/continuity-steward
 - id: pt:access/successor-member-introduction
   label: Bring a successor member up to speed
   description: See a successor's onboarding progress and record their introduction to a responsibility held by one member only.
@@ -1510,6 +1522,18 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/tmlu-steward
+- id: pt:access/team-vendor-exit-planning
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/team-vendor-exit-planning/propose-vendor-exit-plan
+  - pt:permission/team-vendor-exit-planning/approve-vendor-exit-plan
+  - pt:permission/team-vendor-exit-planning/decline-vendor-exit-plan
+  - pt:permission/team-vendor-exit-planning/read-vendor-exit-plan
+  basis: owned_by
+  roles:
+  - pt:role/team-purchasing-coordinator
 - id: pt:access/technical-team-member-selection
   label: Carrying a selection from the Technical Team through
   description: See who the Technical Team has made available, record the team's consensus selection (or that nobody was selected) and tell the Technical Team of it.

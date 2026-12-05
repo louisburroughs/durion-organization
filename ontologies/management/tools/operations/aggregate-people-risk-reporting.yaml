@@ -1,0 +1,209 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/aggregate-people-risk-reporting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/aggregate-people-risk-reporting"
+contract: "mgmt:catalog/contract/aggregate-people-risk-reporting"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/aggregate-people-risk-reporting/propose-people-risk-report"
+    purpose: "Compile a people-risk report from the aggregate signals supplied, in Human Resources' own terms, for a person to approve."
+    kind: command
+    when_to_use: >-
+      Use it when Enterprise risk's reporting cycle has opened, or a people-risk signal cannot
+      wait, and aggregate signals are available. The opening of the cycle is an input fact, not
+      a request that needs approving.
+    when_not_to_use: >-
+      Do not use it to pass anything to Enterprise risk: a compiled report reports nothing until
+      it is approved. It never takes in a fact about one person, never puts a group that could
+      point to one person into a report, and never translates into the risk taxonomy.
+    inputs:
+      - fact: "What calls for a report"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+        note: "The cycle has opened, or a signal cannot wait (then from Organizational well-being). Open: what makes a signal one that cannot wait."
+      - fact: "Retention-risk trends"
+        from: "mgmt:subdomain/talent-retention"
+        personal_data: false
+        required: open
+        note: "Open: which signals a report must contain, and whether they arrive already in aggregate (contract Inputs)."
+      - fact: "Complaint trends"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: false
+        required: open
+        note: "In aggregate; never an individual case. Open, as above."
+      - fact: "Health and safety trends"
+        from: "mgmt:subdomain/organizational-well-being"
+        personal_data: false
+        required: open
+      - fact: "Engagement signals"
+        from: "mgmt:subdomain/organizational-well-being"
+        personal_data: false
+        required: open
+        note: "Open: whether this capability draws on them is not recorded."
+    outputs:
+      - fact: "The compiled people-risk report, awaiting approval"
+        to: "mgmt:role/well-being-and-safety-coordinator"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 4]
+    errors:
+      - "mgmt.not-ready.people-risk-signals-not-available"
+      - "mgmt.not-permitted.individual-data-in-risk-reporting"
+      - "mgmt.undecided.people-risk-aggregation-level"
+      - "mgmt.undecided.people-risk-report-content-and-timing"
+      - "mgmt.undecided.team-people-risk-signal-route"
+    permission: "mgmt:permission/aggregate-people-risk-reporting/propose-people-risk-report"
+    callers:
+      roles:
+        - "mgmt:role/well-being-and-safety-coordinator"
+        - "mgmt:role/reward-and-retention-specialist"
+        - "mgmt:role/employee-relations-investigator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/well-being-and-safety-coordinator"
+      moment: before_effect
+      what_is_approved: "That the compiled report is aggregate, holds nothing about one person and may be passed to Enterprise risk."
+    open: true
+    open_note: "Which signals a report contains, how they arrive from Talent retention and Employment & separation, and the level of aggregation are open (contract open questions 1 and 2). A team's own people-risk signal has no route (open question 3)."
+
+  - id: "mgmt:operation/aggregate-people-risk-reporting/approve-people-risk-report"
+    purpose: "Approve a compiled people-risk report and pass it to Enterprise risk."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Well-being and safety coordinator role has reviewed a
+      compiled report and confirms that no individual can be identified in it.
+    when_not_to_use: >-
+      Never called by an AI agent. Do not use it for a report that holds a fact about one
+      person. It assesses and treats no risk: that sits in Enterprise risk.
+    inputs:
+      - fact: "The compiled people-risk report, awaiting approval"
+        from: "mgmt:subdomain/organizational-well-being"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved people-risk report"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 6]
+    errors:
+      - "mgmt.not-found.people-risk-report-not-found"
+      - "mgmt.not-permitted.individual-data-in-risk-reporting"
+      - "mgmt.undecided.people-risk-aggregation-level"
+    permission: "mgmt:permission/aggregate-people-risk-reporting/approve-people-risk-report"
+    callers:
+      roles:
+        - "mgmt:role/well-being-and-safety-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/well-being-and-safety-coordinator"
+      moment: before_effect
+      what_is_approved: "That the report is aggregate, that no individual can be identified in it, and that it is passed to Enterprise risk."
+    open: true
+    open_note: "The approving person has no recorded test for a small group: the level of aggregation is not decided (contract open question 1)."
+
+  - id: "mgmt:operation/aggregate-people-risk-reporting/decline-people-risk-report"
+    purpose: "Record that a compiled people-risk report is not approved, and why, so that nothing from it reaches Enterprise risk."
+    kind: command
+    when_to_use: >-
+      Use it when the reviewing person finds that a compiled report holds a fact about one
+      person, or could point to one.
+    when_not_to_use: >-
+      Never called by an AI agent. The reason recorded never names a person. It does not tell
+      Enterprise risk that there is no people risk.
+    inputs:
+      - fact: "The compiled people-risk report, awaiting approval"
+        from: "mgmt:subdomain/organizational-well-being"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That a compiled report was not approved, and why"
+        to: "mgmt:subdomain/organizational-well-being"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "mgmt.declined.people-risk-report-not-approved"
+      - "mgmt.not-found.people-risk-report-not-found"
+    permission: "mgmt:permission/aggregate-people-risk-reporting/decline-people-risk-report"
+    callers:
+      roles:
+        - "mgmt:role/well-being-and-safety-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/well-being-and-safety-coordinator"
+      moment: before_effect
+      what_is_approved: "That the compiled report is not passed on, and the reason recorded."
+    open: true
+    open_note: "On which grounds, beyond a person being identifiable, a report may be left unapproved, and what then reaches Enterprise risk for the period, are open (contract open question 4)."
+
+  - id: "mgmt:operation/aggregate-people-risk-reporting/read-people-risk-report"
+    purpose: "Read a people-risk report: the approved report, or inside Organizational well-being one awaiting approval."
+    kind: query
+    when_to_use: >-
+      Use it to see the aggregate people-risk picture that was reported, or to review a compiled
+      report before approving it.
+    when_not_to_use: >-
+      Do not use it to find the facts about one person behind a trend: nothing about a person is
+      returned to anyone. A report that is not approved is not returned outside Organizational
+      well-being.
+    inputs:
+      - fact: "Which report is asked for"
+        from: "open"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved people-risk report"
+        to: "mgmt:role/enterprise-risk-officer"
+        personal_data: false
+      - fact: "The compiled people-risk report, awaiting approval"
+        to: "mgmt:role/well-being-and-safety-coordinator"
+        personal_data: false
+    preconditions: []
+    guarantees: [2, 5]
+    errors:
+      - "mgmt.not-found.people-risk-report-not-found"
+      - "mgmt.not-ready.people-risk-report-not-approved"
+      - "mgmt.not-permitted.individual-data-in-risk-reporting"
+    permission: "mgmt:permission/aggregate-people-risk-reporting/read-people-risk-report"
+    callers:
+      roles:
+        - "mgmt:role/well-being-and-safety-coordinator"
+        - "mgmt:role/reward-and-retention-specialist"
+        - "mgmt:role/employee-relations-investigator"
+        - "mgmt:role/enterprise-risk-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who in Human Resources may read a report, where reports are kept and for how long are open (entry, open question 9). Whether Enterprise risk may ask outside its cycle is open (contract open question 5)."
+
+events:
+  - id: "mgmt:event/aggregate-people-risk-reporting/aggregate-people-risk-reported"
+    direction: emits
+    fact: "The approved people-risk report"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/organizational-well-being-to-enterprise-risk-aggregate-people-risk"
+    counterpart: "mgmt:subdomain/enterprise-risk"
+    operation: "mgmt:operation/aggregate-people-risk-reporting/approve-people-risk-report"
+
+open_questions:
+  - "The level of aggregation that keeps a person unidentifiable in a small company is not decided; no operation applies a threshold, and the approval is the only safeguard recorded."
+  - "Whether the contributing subdomains supply trends already in aggregate, or this capability reads their records, is open. If it reads records, propose-people-risk-report would touch personal data and its flags change."
+  - "A team's own people-risk signal (for example a single-person dependency) and the Technical Team's outcome report have no route into this capability; no operation takes them in."
+  - "Nothing comes back from Enterprise risk on the context-map row; risk insight sharing to Organizational well-being has no row and no input is defined for it."

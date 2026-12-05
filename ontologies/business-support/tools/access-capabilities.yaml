@@ -401,6 +401,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/product-economics-analyst
+- id: bss:access/cost-driver-analysis
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/cost-driver-analysis/propose-cost-driver-analysis
+  - bss:permission/cost-driver-analysis/approve-cost-driver-analysis
+  - bss:permission/cost-driver-analysis/read-cost-driver-analysis
+  basis: owned_by
+  roles:
+  - bss:role/product-economics-analyst
 - id: bss:access/delegated-limits-publishing
   label: Publishing the delegated limits
   description: Keeping the service catalog's delegated limits identical to what the Management Team has set.
@@ -825,6 +836,18 @@ access_capabilities:
   roles:
   - pt:role/membership-coordinator
   - bss:role/self-management-coach
+- id: bss:access/open-source-licence-advice
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/open-source-licence-advice/hand-over-licence-question
+  - bss:permission/open-source-licence-advice/record-service-licence-advice
+  - bss:permission/open-source-licence-advice/issue-licence-advice
+  - bss:permission/open-source-licence-advice/read-licence-advice
+  basis: owned_by
+  roles:
+  - bss:role/ip-recorder
 - id: bss:access/outside-counsel-engagement
   label: Engaging outside counsel
   description: Brief an external law firm on a specialist need, record what it returns, put it into Durion's own terms and read it.
@@ -1437,6 +1460,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/recruiting-partner-liaison
+- id: bss:access/renewal-and-exit-advice
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/renewal-and-exit-advice/propose-renewal-and-exit-advice
+  - bss:permission/renewal-and-exit-advice/approve-renewal-and-exit-advice
+  - bss:permission/renewal-and-exit-advice/decline-renewal-and-exit-advice
+  - bss:permission/renewal-and-exit-advice/read-renewal-and-exit-advice
+  basis: owned_by
+  roles:
+  - bss:role/vendor-relationship-advisor
 - id: bss:access/request-route-upkeep-review
   label: Checking request routes against routings
   description: See which requests were routed to which domain, to keep the published request routes right.

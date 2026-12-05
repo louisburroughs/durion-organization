@@ -1,0 +1,221 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/control-testing.
+id: "mgmt:tools/operations/control-testing"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/control-testing"
+contract: "mgmt:catalog/contract/control-testing"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/control-testing/propose-control-test-result"
+    purpose: "Draft the result of a test of whether a required control works, for the Compliance officer to approve."
+    kind: command
+    when_to_use: >-
+      Use it when a control testing period opens or an enterprise risk reporting period needs
+      control status, and a published required control has been tested. The draft goes to the
+      Compliance officer and to nobody else.
+    when_not_to_use: >-
+      Do not use it for a control that is not published with its obligation, or to agree a
+      fix for a shortfall. A draft is never control status.
+    inputs:
+      - fact: "The required control"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+      - fact: "Evidence of the control's working"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "From the domain that operates the control; which domain, and the link, are open (contract open question 2). Flagged until it is decided what evidence may hold."
+    outputs:
+      - fact: "The drafted test result"
+        to: "mgmt:role/compliance-officer"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 6]
+    errors:
+      - "mgmt.not-found.required-control-not-published"
+      - "mgmt.undecided.control-test-method-not-defined"
+      - "mgmt.undecided.control-evidence-link-not-agreed"
+      - "mgmt.undecided.audit-and-control-testing-split-not-defined"
+    permission: "mgmt:permission/control-testing/propose-control-test-result"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/compliance-officer"
+      moment: before_effect
+      what_is_approved: "That the drafted result stands as the control's status; nothing is reported until then."
+    open: true
+    open_note: "What a test consists of, its frequency and the possible statuses are not defined, and no link carries evidence from the operating domain (contract open questions 1 and 2)."
+
+  - id: "mgmt:operation/control-testing/record-auditor-test-result"
+    purpose: "Take in the result of the outside auditor's testing of a control, recorded as coming from the outside auditor."
+    kind: command
+    when_to_use: >-
+      Use it when the outside auditor Governance has arranged has tested a required control
+      and its result reaches Compliance.
+    when_not_to_use: >-
+      Do not use it for the audit of the financial statements or for a certification audit:
+      where those end and control testing begins is not decided. It does not report to the
+      board; the auditor does that through Governance.
+    inputs:
+      - fact: "The outside auditor's test result"
+        from: "external party: external auditors"
+        personal_data: false
+        required: always
+      - fact: "The required control"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The drafted test result"
+        to: "mgmt:role/compliance-officer"
+        personal_data: false
+    preconditions: [1, 2, 4]
+    guarantees: [2, 4, 6]
+    errors:
+      - "mgmt.not-found.required-control-not-published"
+      - "mgmt.provider-unavailable.auditor-test-result-not-delivered"
+      - "mgmt.undecided.audit-and-control-testing-split-not-defined"
+    permission: "mgmt:permission/control-testing/record-auditor-test-result"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+        - "mgmt:role/outside-auditor"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/compliance-officer"
+      moment: before_effect
+      what_is_approved: "That the auditor's result, as recorded, stands as the control's status."
+    open: true
+    open_note: "Whether the outside auditor's result needs the Compliance officer's approval or stands as given, and the split between the kinds of audit, are open (contract open questions 4 and 5)."
+
+  - id: "mgmt:operation/control-testing/approve-control-test-result"
+    purpose: "Approve a drafted test result, so that it stands as control status and is reported back to Enterprise risk."
+    kind: command
+    when_to_use: >-
+      Use it when the Compliance officer accepts a drafted result as the control's status.
+    when_not_to_use: >-
+      Never called by an AI agent. It agrees no fix and changes no obligation or required
+      control. It passes nothing to Governance: no agreed link carries the findings.
+    inputs:
+      - fact: "The drafted test result"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+      - fact: "The approval or the decline"
+        from: "mgmt:role/compliance-officer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Control status"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+      - fact: "A shortfall"
+        to: "mgmt:subdomain/compliance"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 5]
+    errors:
+      - "mgmt.not-found.control-test-result-not-found"
+      - "mgmt.undecided.control-findings-to-governance-link-not-agreed"
+    permission: "mgmt:permission/control-testing/approve-control-test-result"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/compliance-officer"
+      moment: before_effect
+      what_is_approved: "The test result, as the control status Enterprise risk and the board's reporting rely on."
+    open: true
+    open_note: "What the approval tests is open (contract open question 5). The findings to Governance have no context-map row (open question 3)."
+
+  - id: "mgmt:operation/control-testing/decline-control-test-result"
+    purpose: "Decline a drafted test result, so that it does not stand and the control gets no new status."
+    kind: command
+    when_to_use: >-
+      Use it when the Compliance officer does not accept a drafted result.
+    when_not_to_use: >-
+      Never called by an AI agent. It is not a finding that the control fails.
+    inputs:
+      - fact: "The drafted test result"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+      - fact: "The approval or the decline"
+        from: "mgmt:role/compliance-officer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The drafted test result"
+        to: "mgmt:role/compliance-officer"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "mgmt.declined.control-test-result-not-accepted"
+      - "mgmt.not-found.control-test-result-not-found"
+    permission: "mgmt:permission/control-testing/decline-control-test-result"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/compliance-officer"
+      moment: before_effect
+      what_is_approved: "That the drafted result does not stand."
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/control-testing/read-control-status"
+    purpose: "Read the approved status of tested controls."
+    kind: query
+    when_to_use: >-
+      Use it in Enterprise risk when control status is taken into the enterprise risk picture,
+      and in Compliance to see which controls have a known status.
+    when_not_to_use: >-
+      It never returns a draft. An absent status is not a finding that a control works. It is
+      not the list of open shortfalls; control remediation follow-up holds that.
+    inputs: []
+    outputs:
+      - fact: "Control status"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.not-ready.control-test-result-not-approved"
+      - "mgmt.not-found.required-control-not-published"
+    permission: "mgmt:permission/control-testing/read-control-status"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+        - "mgmt:role/enterprise-risk-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No event is defined: control status passes inside the Risk & Compliance domain, and the findings to Governance have no context-map row (contract open question 3)."
+  - "No operation asks the operating domain for evidence: no link carries it and who operates a control is not decided (contract open question 2)."
+  - "The personal-data flag on evidence needs review by Data Management & Security (Business Support)."

@@ -1,0 +1,119 @@
+---
+id: bss:catalog/contract/cost-driver-analysis
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: bss:capability/cost-driver-analysis
+graph_nodes: [bss:capability/cost-driver-analysis]
+sources:
+  - bss:catalog/capability/cost-driver-analysis
+  - bss:catalog/specification/cost-driver-analysis
+  - bss:catalog/policy/financial-advice-is-advisory
+  - mgmt:catalog/policy/books-kept-per-team-and-consolidated
+  - bss:catalog/contract/product-p-l-reporting
+  - bss:catalog/contract/pricing-advice
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+---
+
+# Cost driver analysis: capability contract
+
+Promises Pricing, budgeting & expense advisory, and whoever else in Financial Advisory relies on it, an analysis of what drives a product's costs, measured from the books and actuals the Management Team keeps and reviewed by the accountable role before anyone relies on it; and promises the Management Team that making it changes nothing in the books. Written for `bss:journey/pricing-advice`, stage 3; the capability's other journeys were not examined (capability entry, "Used by").
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| Team books and actuals | The team's books and actuals as the Management Team keeps them (context-map row "team books & actuals"; glossary, "Team books and actuals") | Accounting & financial reporting (Management Team) | Open: whether what is handed over shows one person's pay is not recorded (Open question 6). Treated as "no" until then | always |
+| Product-level P&L view | The product's results with costs assigned by the cost allocation method (glossary, "Product-level P&L view") | Product economics & profit participation (Product P&L reporting, same subdomain) | no | Open: the graph names only the books as the source; the journey places the two side by side (Open question 2) |
+| The product and the period analysed | Which product, and which period of its costs | Open (Open question 1) | no | always; who states the period is Open |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| Proposed cost driver analysis | The drivers found and their measured effect, awaiting review | Candidate role Product economics analyst | no (subject to Open question 6) |
+| Cost driver analysis | What drives the product's costs and how much each driver moves them, as reviewed (specification, scenario 1). What a driver is and how it is measured is Open (Open question 4) | Product economics & profit participation (held there); Pricing, budgeting & expense advisory (same domain), to ground advice | no (subject to Open question 6) |
+| The analysis for the team | Open: the graph has Team budget & P&L (Product Team) as the destination; no context-map row carries it (Open question 3) | Open | Open |
+| Record of the analysis | Open (entry, open question 7) | Open | Open |
+
+## Preconditions
+
+1. Team books and actuals for the team have been received from Accounting & financial reporting (specification, Background; context maps, row "team books & actuals"). No capability of this journey makes it true.
+2. The product and the period to analyse are stated. In this journey they follow from the team's request for pricing advice (journey map, stage 1); no source says how the period is chosen (Open question 1).
+
+## Guarantees
+
+1. The analysis shows what drives the product's costs and how much each driver moves them, and rests on the team books and actuals as the Management Team keeps them. Scenario: "The cost drivers of a product are identified and measured from the books the Management Team keeps".
+2. Once reviewed, the analysis is available to Pricing, budgeting & expense advisory to ground pricing, expense and budget advice. Same scenario; graph edge "use of the cost drivers to ground expense and budget advice".
+3. Nothing is made available as the analysis until the accountable role has reviewed and accepted it. Scenario: "The analysis is reviewed before anyone relies on it". This follows the capability's candidate mode in the graph, not a rule.
+4. The team books and actuals stay as the Management Team keeps them; no finance transaction is recorded by the Business Support Team. Scenario: "Analysing the costs changes nothing in the books".
+5. The analysis decides nothing: it is never an approval or a refusal, and the decision on the team's prices, budget and spending stays with the team. Scenario: "The analysis informs and decides nothing".
+
+It does not guarantee that the figures are final, that the costs analysed are comparable like with like across products (no cost allocation method is agreed), or that the analysis reaches the team (Open questions 1 to 3).
+
+## Error behaviour
+
+Codes are new unless marked existing; the new ones are in this run's notes for [`errors.md`](errors.md). No scenario covers any of these except the review (scenario 2); the handling is *Proposed:* shape only, and the `undecided` ones stop and raise the open question.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| No team books and actuals have been received for the team (precondition 1) | `bss.not-ready.team-books-and-actuals-not-received` (existing) | No analysis is prepared | Waits for the books and actuals from Accounting & financial reporting |
+| The product has no actual figures yet, for example a proposed product | `bss.undecided.no-product-results-baseline` (existing) | No driver is given as if a baseline of actual figures existed | Open: waits on the Pricing advice contract's open question 2 |
+| The analysis is asked for a period that is not closed, or nothing says which period it covers (precondition 2) | `bss.undecided.cost-driver-analysis-period` | No analysis is given as if the figures were final | Open: waits on Open question 1 |
+| The analysis would rest on allocated costs and the cost allocation method is not defined | `bss.undecided.cost-allocation-method-not-defined` (existing) | No driver is presented as comparable like with like | Open: waits on Open question 2 |
+| Nothing defines what counts as a cost driver or how one is measured | `bss.undecided.cost-driver-definition` | No analysis is presented as following an agreed method | Open: waits on Open question 4 |
+| The accountable role does not accept the proposed analysis | `bss.declined.cost-driver-analysis-not-accepted` | Nothing is made available as the analysis (guarantee 3) | The analysis is prepared again |
+| The analysis is asked for and it has been proposed and not yet reviewed | `bss.not-ready.cost-driver-analysis-not-approved` | Nothing is returned as the analysis (guarantee 3) | Waits for the review |
+| The analysis is asked for and none has been made | `bss.not-found.no-cost-driver-analysis-made` | Nothing is returned | Asks for the analysis to be made, or waits for the books |
+| The analysis is to be handed to the team itself | `bss.undecided.cost-driver-analysis-handover-to-team` | The analysis is not handed over on a link no context map records | Open: waits on Open question 3 |
+| The analysis is asked for a team that has no product, or that is not a Product Team | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: entry open question 5 |
+
+## Rules enforced
+
+- `bss:catalog/policy/financial-advice-is-advisory`: guarantee 5.
+- `mgmt:catalog/policy/books-kept-per-team-and-consolidated`: guarantee 4, honoured from this side; the rule is the Management Team's.
+- Business Support domain map, Decisions from review, "Who handles finance transactions?" (a decision, not a rule entry): guarantee 4.
+- No rule entry exists for what a cost driver is or how it is measured (Open question 4).
+
+## Related capabilities
+
+Edges within `bss:journey/pricing-advice` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `bss:capability/service-request-intake` | precedes | `bss:capability/cost-driver-analysis` | Stage 1 comes before stage 3. Not `requires`: nothing says an analysis is made only on a recorded request (Open question 1) |
+| `bss:capability/delegated-limits-publication` | precedes | `bss:capability/cost-driver-analysis` | Stage 2 comes before stage 3; the analysis uses no limit |
+| `bss:capability/cost-driver-analysis` | parallel_with | `bss:capability/product-p-l-reporting` | Same stage 3. Not `requires`: the graph names the team books and actuals, not the view, as the source (Open question 2) |
+| `bss:capability/cost-driver-analysis` | precedes | `bss:capability/pricing-advice` | Stage 3 comes before stage 4. Not `requires`: the Pricing advice contract's precondition 4 names product results from Product P&L reporting, not the cost drivers |
+
+No edge is reported to `mgmt:capability/delegated-limit-setting` (stage 2) or to the Product Team capabilities of stages 4 and 5: no source relates them to this capability beyond the order of the stages.
+
+## Links
+
+- Capability entry: [`../capabilities/cost-driver-analysis.md`](../capabilities/cost-driver-analysis.md)
+- Specification: [`../specifications/cost-driver-analysis.feature`](../specifications/cost-driver-analysis.feature)
+- Rules: [`../policies/financial-advice-is-advisory.md`](../policies/financial-advice-is-advisory.md); [`books-kept-per-team-and-consolidated`](../../../management/knowledge-catalog/policies/books-kept-per-team-and-consolidated.md)
+- Decisions: Business Support domain map, Decisions from review, "Who handles finance transactions?"; scope decision "Funding" (no charges to teams)
+- Related contracts: [`product-p-l-reporting.md`](product-p-l-reporting.md); [`pricing-advice.md`](pricing-advice.md)
+- Cross-domain contracts it relies on: none exists and none was written. The row "team books & actuals" (Accounting & financial reporting → Product economics & profit participation) has no cross-domain contract; the Management Team owns what is exposed. The use by Pricing, budgeting & expense advisory is inside the Financial Advisory domain (a shared model). No context-map row carries the analysis to a team, so no contract could be written for it (Open question 3).
+
+## Open questions
+
+For the steward (the answer would change a stage or a specification outcome):
+
+1. When the analysis is made (each closed period, each request, or both) and whether it may rest on a period that is not closed (entry, open question 1). Would change guarantee 1.
+2. What the analysis is built from: the books alone, or the product-level P&L view and its allocated costs (entry, open question 2). If the view, this capability `requires` Product P&L reporting and stage 3 of the journey has an order inside it.
+3. Whether the analysis reaches the team itself, as the graph's edge to Team budget & P&L says, and over which message (entry, open question 3). Would add a guarantee, a scenario and a context-map row in both teams' maps. Needs agreement from `pt-finance`.
+
+Parked:
+
+4. What a cost driver is and how one is measured (entry, open question 4).
+5. Teams without a product, and teams other than Product Teams (entry, open question 5).
+6. Whether the team books and actuals, and so a driver, can show one person's pay (entry, open question 6). Needs agreement from `mgmt-finance-investor-relations` and `bss-data-management-security`.
+7. Record and retention of the analysis; the candidate capability, mode and role names (entry, open questions 7 and 8).
+8. No cross-domain contract exists for "team books & actuals"; needs writing by `mgmt-finance-investor-relations` (the Product P&L reporting contract reports the same).

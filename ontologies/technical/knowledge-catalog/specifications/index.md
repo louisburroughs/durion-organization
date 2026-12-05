@@ -26,6 +26,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Responsibility cover planning](responsibility-cover-planning.feature) | 4 scenarios. | draft |
 | [Sandbox provisioning](sandbox-provisioning.feature) | 4 scenarios. | draft |
 | [Shared vendor selection](shared-vendor-selection.feature) | 5 scenarios. | draft |
+| [Team risk reporting](team-risk-reporting.feature) | 5 scenarios. | draft |
 | [Team work planning](team-work-planning.feature) | 5 scenarios. | draft |
 | [Technical risk reporting](technical-risk-reporting.feature) | 4 scenarios. | draft |
 | [Technical skills framework](technical-skills-framework.feature) | 5 scenarios. | draft |

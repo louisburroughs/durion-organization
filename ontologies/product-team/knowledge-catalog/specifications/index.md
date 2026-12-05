@@ -23,6 +23,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Customer discovery research](customer-discovery-research.feature) | 4 scenarios. | draft |
 | [Customer screening referral](customer-screening-referral.feature) | 4 scenarios. | draft |
 | [Customer terms negotiation](customer-terms-negotiation.feature) | 4 scenarios. | draft |
+| [Deadlock escalation](deadlock-escalation.feature) | 5 scenarios. | draft |
 | [Facilitation, coaching and advice requests](facilitation-and-mediation-requests.feature) | 5 scenarios. | draft |
 | [Financial risk reporting](financial-risk-reporting.feature) | 5 scenarios. | draft |
 | [Key dependency tracking](key-dependency-tracking.feature) | 5 scenarios. | draft |
@@ -56,14 +57,17 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Profit share allocation](profit-share-allocation.feature) | 5 scenarios. | draft |
 | [Proposed ontology drafting](proposed-ontology-drafting.feature) | 4 scenarios. | draft |
 | [Purchase submission for payment](purchase-submission-for-payment.feature) | 4 scenarios. | draft |
+| [Renewal management](renewal-management.feature) | 4 scenarios. | draft |
 | [Responsibility allocation](responsibility-allocation.feature) | 4 scenarios. | draft |
 | [Revenue and cost forecasting](revenue-and-cost-forecasting.feature) | 5 scenarios. | draft |
 | [Revenue expectation forecasting](revenue-expectation-forecasting.feature) | 5 scenarios. | draft |
 | [Roadmap prioritization](roadmap-prioritization.feature) | 5 scenarios. | draft |
 | [Strategic domain modeling](strategic-domain-modeling.feature) | 5 scenarios. | draft |
 | [Subscription order handling](subscription-order-handling.feature) | 5 scenarios. | draft |
+| [Succession case preparation](succession-case-preparation.feature) | 4 scenarios. | draft |
 | [Team decision record](team-decision-record.feature) | 4 scenarios. | draft |
 | [Team rebuild cooperation](team-rebuild-cooperation.feature) | 4 scenarios. | draft |
+| [Team vendor exit planning](team-vendor-exit-planning.feature) | 5 scenarios. | draft |
 | [Team vendor management](team-vendor-management.feature) | 5 scenarios. | draft |
 | [Technical Team member selection](technical-team-member-selection.feature) | 5 scenarios. | draft |
 | [TMLU negotiation](tmlu-negotiation.feature) | 5 scenarios. | draft |

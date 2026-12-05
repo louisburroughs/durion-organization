@@ -756,6 +756,46 @@ permissions:
   ai_agent: none
   description: Record that a selection no longer stands before a contract is signed. Ends no contract and decides no exit from a contracted vendor.
   described: true
+- id: tech:permission/team-risk-reporting/list-team-risks
+  capability: tech:capability/team-risk-reporting
+  kind: query
+  operations:
+  - tech:operation/team-risk-reporting/list-team-risks
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/team-risk-reporting/propose-team-risk-report
+  capability: tech:capability/team-risk-reporting
+  kind: command
+  operations:
+  - tech:operation/team-risk-reporting/propose-team-risk-report
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/team-risk-reporting/approve-team-risk-report
+  capability: tech:capability/team-risk-reporting
+  kind: command
+  operations:
+  - tech:operation/team-risk-reporting/approve-team-risk-report
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/team-risk-reporting/read-team-risk-report
+  capability: tech:capability/team-risk-reporting
+  kind: query
+  operations:
+  - tech:operation/team-risk-reporting/read-team-risk-report
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/team-work-planning/read-work-plan
   capability: tech:capability/team-work-planning
   kind: query

@@ -596,6 +596,36 @@ permissions:
   ai_agent: unattended
   description: Lets the holder read the costs allocated to each product, as totals, to build a product P&L or check the figures behind profit participation.
   described: true
+- id: bss:permission/cost-driver-analysis/propose-cost-driver-analysis
+  capability: bss:capability/cost-driver-analysis
+  kind: command
+  operations:
+  - bss:operation/cost-driver-analysis/propose-cost-driver-analysis
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/cost-driver-analysis/approve-cost-driver-analysis
+  capability: bss:capability/cost-driver-analysis
+  kind: command
+  operations:
+  - bss:operation/cost-driver-analysis/approve-cost-driver-analysis
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/cost-driver-analysis/read-cost-driver-analysis
+  capability: bss:capability/cost-driver-analysis
+  kind: query
+  operations:
+  - bss:operation/cost-driver-analysis/read-cost-driver-analysis
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: bss:permission/data-protection-impact-checks/propose-privacy-check-result
   capability: bss:capability/data-protection-impact-checks
   kind: command
@@ -1306,6 +1336,46 @@ permissions:
   ai_agent: with_person
   description: Lets the holder record that a team that asked for onboarding or feedback training has been trained. The record names the team and nothing about any individual.
   described: true
+- id: bss:permission/open-source-licence-advice/hand-over-licence-question
+  capability: bss:capability/open-source-licence-advice
+  kind: command
+  operations:
+  - bss:operation/open-source-licence-advice/hand-over-licence-question
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/open-source-licence-advice/record-service-licence-advice
+  capability: bss:capability/open-source-licence-advice
+  kind: command
+  operations:
+  - bss:operation/open-source-licence-advice/record-service-licence-advice
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/open-source-licence-advice/issue-licence-advice
+  capability: bss:capability/open-source-licence-advice
+  kind: command
+  operations:
+  - bss:operation/open-source-licence-advice/issue-licence-advice
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/open-source-licence-advice/read-licence-advice
+  capability: bss:capability/open-source-licence-advice
+  kind: query
+  operations:
+  - bss:operation/open-source-licence-advice/read-licence-advice
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/operating-budget-management/check-vacancy-budget-fit
   capability: bss:capability/operating-budget-management
   kind: query
@@ -1796,6 +1866,46 @@ permissions:
   ai_agent: with_person
   description: Read the approved partner recommendation, or the notice that none fits, for the team's own request.
   described: true
+- id: bss:permission/renewal-and-exit-advice/propose-renewal-and-exit-advice
+  capability: bss:capability/renewal-and-exit-advice
+  kind: command
+  operations:
+  - bss:operation/renewal-and-exit-advice/propose-renewal-and-exit-advice
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/renewal-and-exit-advice/approve-renewal-and-exit-advice
+  capability: bss:capability/renewal-and-exit-advice
+  kind: command
+  operations:
+  - bss:operation/renewal-and-exit-advice/approve-renewal-and-exit-advice
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/renewal-and-exit-advice/decline-renewal-and-exit-advice
+  capability: bss:capability/renewal-and-exit-advice
+  kind: command
+  operations:
+  - bss:operation/renewal-and-exit-advice/decline-renewal-and-exit-advice
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/renewal-and-exit-advice/read-renewal-and-exit-advice
+  capability: bss:capability/renewal-and-exit-advice
+  kind: query
+  operations:
+  - bss:operation/renewal-and-exit-advice/read-renewal-and-exit-advice
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/resignation-receipt/record-resignation
   capability: bss:capability/resignation-receipt
   kind: command

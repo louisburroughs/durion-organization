@@ -2146,6 +2146,46 @@ permissions:
   ai_agent: unattended
   description: See what a customer is subscribed to and whether the subscription is active, without payment details.
   described: true
+- id: pt:permission/succession-case-preparation/propose-succession-case
+  capability: pt:capability/succession-case-preparation
+  kind: command
+  operations:
+  - pt:operation/succession-case-preparation/propose-succession-case
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/succession-case-preparation/record-succession-case
+  capability: pt:capability/succession-case-preparation
+  kind: command
+  operations:
+  - pt:operation/succession-case-preparation/record-succession-case
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/succession-case-preparation/hand-over-succession-case
+  capability: pt:capability/succession-case-preparation
+  kind: command
+  operations:
+  - pt:operation/succession-case-preparation/hand-over-succession-case
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/succession-case-preparation/read-succession-case
+  capability: pt:capability/succession-case-preparation
+  kind: query
+  operations:
+  - pt:operation/succession-case-preparation/read-succession-case
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/team-decision-record/propose-decision-entry
   capability: pt:capability/team-decision-record
   kind: command
@@ -2226,6 +2266,46 @@ permissions:
   ai_agent: none
   description: Record that membership decisions have passed back from Product portfolio management to the team, so the team selects its own members again.
   described: true
+- id: pt:permission/team-vendor-exit-planning/propose-vendor-exit-plan
+  capability: pt:capability/team-vendor-exit-planning
+  kind: command
+  operations:
+  - pt:operation/team-vendor-exit-planning/propose-vendor-exit-plan
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/team-vendor-exit-planning/approve-vendor-exit-plan
+  capability: pt:capability/team-vendor-exit-planning
+  kind: command
+  operations:
+  - pt:operation/team-vendor-exit-planning/approve-vendor-exit-plan
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/team-vendor-exit-planning/decline-vendor-exit-plan
+  capability: pt:capability/team-vendor-exit-planning
+  kind: command
+  operations:
+  - pt:operation/team-vendor-exit-planning/decline-vendor-exit-plan
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/team-vendor-exit-planning/read-vendor-exit-plan
+  capability: pt:capability/team-vendor-exit-planning
+  kind: query
+  operations:
+  - pt:operation/team-vendor-exit-planning/read-vendor-exit-plan
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/team-vendor-management/propose-vendor-record-entry
   capability: pt:capability/team-vendor-management
   kind: command

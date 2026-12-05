@@ -499,6 +499,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/tmlu-steward
+- id: tech:access/team-risk-reporting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/team-risk-reporting/list-team-risks
+  - tech:permission/team-risk-reporting/propose-team-risk-report
+  - tech:permission/team-risk-reporting/approve-team-risk-report
+  - tech:permission/team-risk-reporting/read-team-risk-report
+  basis: owned_by
+  roles:
+  - tech:role/work-coordinator
 - id: tech:access/team-work-plan-reading
   label: See what the Technical Team has planned
   description: Read the team's work plan and the workload view from it, for staffing needs planning, TMLU work and the team's consensus decisions. It changes nothing.

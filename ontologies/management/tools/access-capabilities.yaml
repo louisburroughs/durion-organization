@@ -27,6 +27,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/chief-executive-officer
+- id: mgmt:access/accounting-policy-maintenance
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/accounting-policy-maintenance/propose-accounting-policy
+  - mgmt:permission/accounting-policy-maintenance/publish-accounting-policy
+  - mgmt:permission/accounting-policy-maintenance/record-finance-system-requirement
+  - mgmt:permission/accounting-policy-maintenance/read-accounting-policy
+  basis: owned_by
+  roles:
+  - mgmt:role/financial-controller
 - id: mgmt:access/administer-shareholder-votes
   label: Administer shareholder and investor votes
   description: Prepare, approve or decline and send the notice and voting materials, record the votes cast, certify the outcome and read it.
@@ -71,6 +83,18 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/people-and-pay-framework-steward
+- id: mgmt:access/aggregate-people-risk-reporting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/aggregate-people-risk-reporting/propose-people-risk-report
+  - mgmt:permission/aggregate-people-risk-reporting/approve-people-risk-report
+  - mgmt:permission/aggregate-people-risk-reporting/decline-people-risk-report
+  - mgmt:permission/aggregate-people-risk-reporting/read-people-risk-report
+  basis: owned_by
+  roles:
+  - mgmt:role/well-being-and-safety-coordinator
 - id: mgmt:access/answer-due-diligence-requests
   label: Answer due diligence requests
   description: Draft answers to prospective investors' due diligence requests, approve or decline their release, and release what was approved.
@@ -116,6 +140,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/well-being-and-safety-coordinator
+- id: mgmt:access/billing-provider-management
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/billing-provider-management/record-provider-matter
+  - mgmt:permission/billing-provider-management/request-provider-action
+  - mgmt:permission/billing-provider-management/record-provider-outcome
+  - mgmt:permission/billing-provider-management/read-provider-matter
+  basis: owned_by
+  roles:
+  - mgmt:role/billing-operations-specialist
 - id: mgmt:access/board-change-administration
   label: Board change administration
   description: 'Carries a change to the board''s membership from nomination to the register of directors: takes up nominations, has the papers prepared, and approves or declines them.'
@@ -530,6 +566,19 @@ access_capabilities:
   roles:
   - mgmt:role/financial-controller
   - mgmt:role/treasurer
+- id: mgmt:access/control-testing
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/control-testing/propose-control-test-result
+  - mgmt:permission/control-testing/record-auditor-test-result
+  - mgmt:permission/control-testing/approve-control-test-result
+  - mgmt:permission/control-testing/decline-control-test-result
+  - mgmt:permission/control-testing/read-control-status
+  basis: owned_by
+  roles:
+  - mgmt:role/compliance-officer
 - id: mgmt:access/corporate-announcement-approval
   label: Approving corporate announcements
   description: Decide whether a drafted announcement is communicated to all teams.
@@ -1826,6 +1875,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/employment-and-separation-officer
+- id: mgmt:access/own-deadlock-handling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/own-deadlock-handling/record-deadlock
+  - mgmt:permission/own-deadlock-handling/request-deadlock-coaching
+  - mgmt:permission/own-deadlock-handling/record-coaching-outcome
+  - mgmt:permission/own-deadlock-handling/request-executive-decision
+  - mgmt:permission/own-deadlock-handling/record-executive-decision
+  basis: owned_by
+  roles:
+  - mgmt:role/management-consensus-facilitator
 - id: mgmt:access/own-team-hire-hand-over
   label: Hand over the Management Team's own hire
   description: 'Carry the team''s side of hiring a member the Management Team has selected: check that the hire is ready and hand the selected person over to be employed.'
@@ -2433,6 +2495,19 @@ access_capabilities:
   roles:
   - mgmt:role/well-being-and-safety-coordinator
   - mgmt:role/trade-compliance-officer
+- id: mgmt:access/supplier-risk-and-exit-planning
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/supplier-risk-and-exit-planning/propose-supplier-risk-assessment
+  - mgmt:permission/supplier-risk-and-exit-planning/propose-exit-plan
+  - mgmt:permission/supplier-risk-and-exit-planning/approve-assessment-or-plan
+  - mgmt:permission/supplier-risk-and-exit-planning/decline-assessment-or-plan
+  - mgmt:permission/supplier-risk-and-exit-planning/read-supplier-risk-position
+  basis: owned_by
+  roles:
+  - mgmt:role/corporate-buyer
 - id: mgmt:access/supplier-sourcing
   label: Source and choose suppliers for the corporation
   description: Ask suppliers for offers, compare them, propose a choice, approve or decline it, and see where a choice stands.

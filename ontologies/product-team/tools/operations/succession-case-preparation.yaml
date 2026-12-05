@@ -1,0 +1,218 @@
+# Tool design for the capability "Succession case preparation". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/succession-case-preparation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a drafted text is never the team's succession case. The
+# members write the case and the Continuity steward records it. No operation
+# here decides a split, successors or a transfer, arranges cover, begins a
+# rebuild or declares a team failing. No agreed message carries the case to
+# the Management Team yet, so the hand-over operation is open and emits no event.
+
+id: "pt:tools/operations/succession-case-preparation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/succession-case-preparation"
+contract: "pt:catalog/contract/succession-case-preparation"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/succession-case-preparation/propose-succession-case"
+    purpose: "Set out the team's situation, the options and the evidence as a draft for the members to write their succession case from."
+    kind: command
+    when_to_use: >-
+      Use it when the health review shows the product has outgrown the team, members' plans put support of the product at risk,
+      or the team can no longer run its product.
+      The draft is help for the members; it is not the case.
+    when_not_to_use: >-
+      It records no succession case and sends nothing to the Management Team.
+      It does not show computed indicators as a health judgement.
+      It records nothing about a named member.
+    inputs:
+      - fact: "The team's situation"
+        from: "pt:role/continuity-steward"
+        personal_data: true
+        required: always
+        note: "Flagged as a precaution: it concerns members' futures (contract open question 4)."
+      - fact: "The options"
+        from: "pt:role/continuity-steward"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The health judgement"
+        from: "pt:subdomain/product-succession-continuity"
+        personal_data: true
+        required: open
+        note: "Whether it is a required part of a case is open (contract open question 2)."
+      - fact: "The key dependencies and the continuity plan, with any continuity concern"
+        from: "pt:subdomain/product-succession-continuity"
+        personal_data: true
+        required: open
+        note: "A key dependency finding says which member is the single holder."
+      - fact: "Product results and roadmap outlook"
+        from: "pt:role/roadmap-steward"
+        personal_data: false
+        required: open
+        note: ""
+      - fact: "A forecast of revenue and cost"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "From Team budget & P&L; no context-map row carries it here (contract open question 7)."
+    outputs:
+      - fact: "The drafted succession case"
+        to: "pt:role/continuity-steward"
+        personal_data: true
+    preconditions: []
+    guarantees: [2, 6]
+    errors:
+      - "pt.not-ready.product-health-not-judged"
+      - "pt.undecided.succession-case-content"
+      - "pt.undecided.succession-case-about-members"
+      - "pt.undecided.forecast-handover-not-agreed"
+    permission: "pt:permission/succession-case-preparation/propose-succession-case"
+    callers:
+      roles:
+        - "pt:role/continuity-steward"
+        - "pt:role/roadmap-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2, 4 and 7: what a case must hold; what it may say about named members; the forecast has no agreed route."
+
+  - id: "pt:operation/succession-case-preparation/record-succession-case"
+    purpose: "Record the succession case the members have written: the team's situation and its options, and where it is so, that the team can no longer run its product."
+    kind: command
+    when_to_use: >-
+      Use it when the members have set out the situation and the options themselves and the Continuity steward takes the case as theirs.
+      The case then stands and can be a ground for the Management Team's decision.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      It decides no split, successors or transfer, arranges no cover, begins no rebuild and declares no team failing: those are the Management Team's.
+      It does not send the case to the Management Team.
+    inputs:
+      - fact: "The team's situation"
+        from: "pt:role/continuity-steward"
+        personal_data: true
+        required: always
+        note: "Flagged as a precaution (contract open question 4)."
+      - fact: "The options"
+        from: "pt:role/continuity-steward"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the team can no longer run its product"
+        from: "pt:role/continuity-steward"
+        personal_data: true
+        required: conditional
+        note: "When it is so; the case then says that cover or a rebuild is needed."
+    outputs:
+      - fact: "The succession case"
+        to: "pt:subdomain/product-succession-continuity"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5, 6]
+    errors:
+      - "pt.not-ready.succession-case-not-set-out"
+      - "pt.not-permitted.matter-reserved-outside-team"
+      - "pt.undecided.succession-case-content"
+      - "pt.undecided.succession-case-team-agreement"
+      - "pt.undecided.succession-case-about-members"
+      - "pt.undecided.succession-case-change-or-withdrawal"
+    permission: "pt:permission/succession-case-preparation/record-succession-case"
+    callers:
+      roles:
+        - "pt:role/continuity-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2 to 5: what a case must hold; whether the team must agree it; what it may say about named members; whether it can be changed."
+
+  - id: "pt:operation/succession-case-preparation/hand-over-succession-case"
+    purpose: "Give the recorded succession case to the Management Team as a ground for its succession decision."
+    kind: command
+    when_to_use: >-
+      Use it once a succession case stands and the team puts it to the Management Team,
+      including when the case says the team can no longer run its product.
+    when_not_to_use: >-
+      Never for a draft.
+      It asks for no approval and is no decision: the Management Team decides in Product portfolio management.
+      It is not the emergency referral, which sits in Consensus decisions & escalation.
+      Until an agreed message carries the case, it passes nothing.
+    inputs:
+      - fact: "The succession case"
+        from: "pt:subdomain/product-succession-continuity"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "The succession case, for the Management Team's decision"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: true
+    preconditions: [3]
+    guarantees: [3, 4, 5]
+    errors:
+      - "pt.not-ready.succession-case-not-recorded"
+      - "pt.not-found.succession-case-not-found"
+      - "pt.undecided.succession-case-handover-not-agreed"
+      - "pt.undecided.succession-case-team-agreement"
+      - "pt.undecided.succession-case-about-members"
+    permission: "pt:permission/succession-case-preparation/hand-over-succession-case"
+    callers:
+      roles:
+        - "pt:role/continuity-steward"
+        - "pt:role/team-governance-liaison"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1, 3 and 4: no context-map row carries the case; whether the team must first agree it; what the Management Team may see about named members."
+
+  - id: "pt:operation/succession-case-preparation/read-succession-case"
+    purpose: "Read the product's recorded succession case."
+    kind: query
+    when_to_use: >-
+      Use it inside the team to rely on the case, for continuity planning or for planning what the Management Team has decided.
+    when_not_to_use: >-
+      It changes nothing.
+      When no case has been recorded it returns none, never a draft in its place.
+      It is not how the Management Team receives the case; that route is open.
+    inputs:
+      - fact: "The product asked about"
+        from: "pt:subdomain/product-succession-continuity"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The succession case"
+        to: "pt:subdomain/product-succession-continuity"
+        personal_data: true
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "pt.not-found.succession-case-not-found"
+      - "pt.not-ready.succession-case-not-recorded"
+    permission: "pt:permission/succession-case-preparation/read-succession-case"
+    callers:
+      roles:
+        - "pt:role/continuity-steward"
+        - "pt:role/roadmap-steward"
+        - "pt:role/team-governance-liaison"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 4: who may see the case, inside and outside the team, is not recorded."
+
+events: []
+
+open_questions:
+  - "No event is written: no context-map row leaves Product succession & continuity for the Management Team and no cross-domain contract carries the succession case (contract open question 1). The hand-over operation names the graph's destination and stays open; the Portfolio steward is not a caller of any operation."
+  - "No command carries an approval block: the mode is AI-assisted. Recording the case is its own operation, which no AI agent may call."
+  - "The case is flagged as personal data as a precaution, because it concerns members' futures; the Management Team's contract marks the ground for a decision as holding none. The flags have not been reviewed by Data Management & Security."
+  - "Whether a team agreement must exist before record or hand-over is open (contract open question 3); no operation checks for one."

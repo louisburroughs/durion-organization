@@ -1,0 +1,214 @@
+# Tool design for the capability "Open-source licence advice". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from bss:catalog/contract/open-source-licence-advice, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: pt:journey/product-purchase-to-payment, stage 2, and the capability contract only.
+# Kept visible: the advice is a service to the team and never an approval gate. The team's
+# request is an input fact. The approval blocks below are the IP recorder's review AFTER the
+# effect, of the advice only, never of whether a team uses, ships or buys a component.
+
+id: "bss:tools/operations/open-source-licence-advice"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/open-source-licence-advice"
+contract: "bss:catalog/contract/open-source-licence-advice"
+
+mode: "ai-autonomous"
+provider: "third-party"
+
+realization: provider_handover
+realization_note: "The legal reading is the third-party expert service's; the operations describe the hand-over and the hand-back."
+
+operations:
+  - id: "bss:operation/open-source-licence-advice/hand-over-licence-question"
+    purpose: "Put a team's question about the licence terms of a component it wants to use to the third-party expert service."
+    kind: command
+    when_to_use: >-
+      Use it when a team has asked for advice on the licence terms of a third-party or
+      open-source component and has named the component, its licence terms and the use it
+      intends. In the buying journey, use it when the Sourcing analyst or the Product
+      engineer asks while the build-or-buy position is being formed.
+    when_not_to_use: >-
+      Do not use it when the component, its licence terms or the intended use is not stated.
+      Do not use it to have the use of a component approved or refused, or to assess a
+      component's technical fit. A team's request is an input fact here, never something this
+      operation approves. Where the question would name a person, stop and raise the question.
+    inputs:
+      - fact: "The request for licence advice"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "From the team that asks: Component sourcing (build or buy) or Product engineering in the buying journey. No context-map row carries it (contract open question 1). An input fact, not a command the team must have approved."
+      - fact: "The component and its licence terms"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "From the team that asks. Whether a licensor who is one person makes this personal data is open (contract open question 8)."
+      - fact: "The intended use"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "From the team that asks."
+      - fact: "The jurisdictions involved"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "When known. The US states where people and customers are located are not listed."
+    outputs:
+      - fact: "The licence question as put to the outside service"
+        to: "external party: third-party legal expert service"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2]
+    errors:
+      - "bss.not-ready.licence-question-not-stated"
+      - "bss.provider-unavailable.legal-expert-service-not-delivered"
+      - "bss.undecided.routine-licence-clearance-limits"
+      - "bss.undecided.licence-advice-handover-message"
+      - "bss.undecided.personal-data-to-legal-expert-service"
+    permission: "bss:permission/open-source-licence-advice/hand-over-licence-question"
+    callers:
+      roles:
+        - "bss:role/ip-recorder"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/ip-recorder"
+      moment: after_effect
+      what_is_approved: "That the question put to the third-party expert service was the question the team asked."
+    open: true
+    open_note: "Contract open questions 1, 2, 4 and 8: no agreed message carries the request; the limits for a routine clearance are not recorded; whether the service is the External law firms party; personal data in a question."
+
+  - id: "bss:operation/open-source-licence-advice/record-service-licence-advice"
+    purpose: "Record the advice the third-party expert service returns on a licence question that was handed over."
+    kind: command
+    when_to_use: >-
+      Use it when the service delivers its advice on a licence question handed over to it.
+    when_not_to_use: >-
+      Do not use it to record a judgement the service did not give. It is not the record of
+      clearance a team shows later, which is kept in licence clearance recording.
+    inputs:
+      - fact: "The outside service's advice"
+        from: "external party: third-party legal expert service"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The outside service's advice, held where the capability sits"
+        to: "bss:subdomain/intellectual-property-support"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2]
+    errors:
+      - "bss.provider-unavailable.legal-expert-service-not-delivered"
+    permission: "bss:permission/open-source-licence-advice/record-service-licence-advice"
+    callers:
+      roles:
+        - "bss:role/ip-recorder"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/ip-recorder"
+      moment: after_effect
+      what_is_approved: "That what was recorded is the service's advice on this question."
+    open: true
+    open_note: "What happens when the service does not deliver, and whether a time limit applies, is open (contract open question 5)."
+
+  - id: "bss:operation/open-source-licence-advice/issue-licence-advice"
+    purpose: "Pass the licence advice to the team that asked: what the licence terms allow and require for the use it stated, the jurisdiction of each legal point and any point left open."
+    kind: command
+    when_to_use: >-
+      Use it when the service's advice on the team's question is recorded and the clearance
+      is routine.
+    when_not_to_use: >-
+      Do not use it where the service has given no advice, or to state a point the service
+      did not give. Do not choose a jurisdiction that is not recorded: name it as an open
+      point. It never approves or refuses the use of a component, records what a product
+      ships, places an order or accepts licence terms. Where it is in doubt whether the
+      clearance is routine, stop and raise the question.
+    inputs:
+      - fact: "The outside service's advice"
+        from: "bss:subdomain/intellectual-property-support"
+        personal_data: false
+        required: always
+      - fact: "The intended use"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "As the team stated it."
+    outputs:
+      - fact: "The licence advice"
+        to: "open"
+        personal_data: false
+      - fact: "The record of the review"
+        to: "bss:subdomain/intellectual-property-support"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "bss.not-found.no-licence-advice-given"
+      - "bss.declined.licence-advice-is-not-approval"
+      - "bss.undecided.routine-licence-clearance-limits"
+      - "bss.undecided.licence-advice-found-wrong-at-review"
+      - "bss.undecided.licence-advice-handover-message"
+    permission: "bss:permission/open-source-licence-advice/issue-licence-advice"
+    callers:
+      roles:
+        - "bss:role/ip-recorder"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/ip-recorder"
+      moment: after_effect
+      what_is_approved: "That the advice passed to the team was the service's advice on the use the team stated; never whether the team uses, ships or buys the component."
+    open: true
+    open_note: "Contract open questions 1 and 2: no context-map row carries the advice to the asking team (so the receiving subdomain is open), and what makes a clearance routine, and what the review covers, is not recorded."
+
+  - id: "bss:operation/open-source-licence-advice/read-licence-advice"
+    purpose: "Read the licence advice passed on for a question a team asked."
+    kind: query
+    when_to_use: >-
+      Use it when the team that asked needs the advice again, when the IP recorder reviews
+      advice after it was passed on, or when the Contract counsel reads the licence terms as
+      contract terms.
+    when_not_to_use: >-
+      It changes nothing. It is not a statement that a component is approved or refused, and
+      not a record of what a product ships.
+    inputs:
+      - fact: "The component and its licence terms"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Which question the advice was given on."
+    outputs:
+      - fact: "The licence advice"
+        to: "open"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 5]
+    errors:
+      - "bss.not-found.no-licence-advice-given"
+    permission: "bss:permission/open-source-licence-advice/read-licence-advice"
+    callers:
+      roles:
+        - "bss:role/ip-recorder"
+        - "bss:role/contract-counsel"
+        - "tech:role/sourcing-analyst"
+        - "pt:role/product-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Which roles of the other journeys' teams may read advice is not designed here; only this journey's roles are listed. Whether one team may read advice given to another is not recorded."
+
+open_questions:
+  - "No context-map row and no cross-domain contract links Intellectual property support with a Product Team or the Technical Team (contract open question 1), so no event is defined for the request or the advice."
+  - "The third-party expert service has no contract for its link (contract open question 4), so no event is defined for the hand-over or the hand-back."
+  - "The mode's rule puts a review after the effect on each command. The secondary mode (a role holder's approval before an unusual clearance) has no operation: what makes a clearance unusual, and the limits for a routine one, are not recorded (contract open question 2)."
+  - "No operation hands the advice to licence clearance recording: both sit in one subdomain and that capability has no contract yet."
+  - "No decline or withdraw operation is designed: what happens when the service cannot deliver, or when a review finds advice wrong, is open."
+  - "Other journeys use this capability (seven more); their asking teams and uses are outside this design."

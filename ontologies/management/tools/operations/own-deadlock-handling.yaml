@@ -1,0 +1,213 @@
+# Tool design for the capability "Own-deadlock handling". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/own-deadlock-handling, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: these operations record that a route was followed. None coaches,
+# none decides a matter, and none says which of the CEO or the CTO decides (not set).
+# No coaching content is ever an input or an output. No AI agent may call any
+# operation here (mode human-only).
+
+id: "mgmt:tools/operations/own-deadlock-handling"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/own-deadlock-handling"
+contract: "mgmt:catalog/contract/own-deadlock-handling"
+
+mode: "human-only"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/own-deadlock-handling/record-deadlock"
+    purpose: "Record that the Management Team has sought consensus on one of its own decisions and has not reached it."
+    kind: command
+    when_to_use: >-
+      Use it when the team has tried to decide a matter of its own by consensus and cannot.
+    when_not_to_use: >-
+      Do not use it for a matter the team has not yet tried to decide, or for a deadlock another team escalated,
+      which is resolved in Governance. It settles nothing and is never a vote or a tie-breaker.
+    inputs:
+      - fact: "The matter without consensus"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: "Personal data depends on the matter; for a selection it involves the candidates, held in Membership & hiring."
+      - fact: "That the team has not reached consensus"
+        from: "mgmt:role/management-consensus-facilitator"
+        personal_data: true
+        required: always
+        note: "Open: when a failed consensus counts as a deadlock (contract open question 2)."
+    outputs:
+      - fact: "That the team has not reached consensus"
+        to: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [2, 7, 8]
+    errors:
+      - "mgmt.not-ready.consensus-not-yet-sought"
+      - "mgmt.undecided.persistent-deadlock-criteria"
+      - "mgmt.not-permitted.deadlock-not-the-teams-own"
+    permission: "mgmt:permission/own-deadlock-handling/record-deadlock"
+    callers:
+      roles:
+        - "mgmt:role/management-consensus-facilitator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 2: the criteria for a deadlock are not defined."
+
+  - id: "mgmt:operation/own-deadlock-handling/request-deadlock-coaching"
+    purpose: "Take a deadlocked matter to Business Support for coaching through it."
+    kind: command
+    when_to_use: >-
+      Use it once a deadlock is recorded, before anything else is done with the matter: coaching comes first.
+    when_not_to_use: >-
+      It does not coach; the coaching is Business Support's own capability.
+      Do not use it to send the matter to the CEO or the CTO.
+    inputs:
+      - fact: "The matter without consensus"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: "Personal data depends on the matter."
+    outputs:
+      - fact: "The matter brought for coaching"
+        to: "bss:subdomain/consensus-facilitation-escalation-support"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 8]
+    errors:
+      - "mgmt.not-ready.consensus-not-yet-sought"
+      - "mgmt.not-permitted.deadlock-not-the-teams-own"
+    permission: "mgmt:permission/own-deadlock-handling/request-deadlock-coaching"
+    callers:
+      roles:
+        - "mgmt:role/management-consensus-facilitator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 4: the context-map row for the coaching has no cross-domain contract, so no event is written and what Business Support answers when it cannot coach has no code."
+
+  - id: "mgmt:operation/own-deadlock-handling/record-coaching-outcome"
+    purpose: "Record whether the team reached consensus after coaching or the coaching has not resolved the matter."
+    kind: command
+    when_to_use: >-
+      Use it when coaching has ended or the team has reached consensus on the matter.
+    when_not_to_use: >-
+      Never record anything said in coaching: only the outcome.
+      The team's decision itself is recorded in Team decision recording, not here.
+    inputs:
+      - fact: "The outcome of coaching"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Open: who judges that coaching has not resolved the matter (contract open question 2). Never the content of coaching."
+    outputs:
+      - fact: "The outcome of the deadlock"
+        to: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [3, 8]
+    errors:
+      - "mgmt.not-ready.deadlock-not-yet-coached"
+      - "mgmt.not-permitted.coaching-content-in-referral"
+    permission: "mgmt:permission/own-deadlock-handling/record-coaching-outcome"
+    callers:
+      roles:
+        - "mgmt:role/management-consensus-facilitator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 2."
+
+  - id: "mgmt:operation/own-deadlock-handling/request-executive-decision"
+    purpose: "Refer a matter coaching has not resolved to the CEO or the CTO to decide, with the steps already taken."
+    kind: command
+    when_to_use: >-
+      Use it only after the matter has been coached by Business Support and the coaching has not resolved it.
+    when_not_to_use: >-
+      Never before coaching. Never with any content of the coaching.
+      It does not choose between the CEO and the CTO: nothing sets which decides a matter.
+    inputs:
+      - fact: "The matter without consensus"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: "Personal data depends on the matter."
+      - fact: "The outcome of coaching"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+      - fact: "The steps already taken"
+        from: "bss:subdomain/consensus-facilitation-escalation-support"
+        personal_data: false
+        required: always
+        note: "The process history only. Open: the context-map row does not name this fact."
+    outputs:
+      - fact: "The referral"
+        to: "open"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [4, 5, 8]
+    errors:
+      - "mgmt.not-ready.deadlock-not-yet-coached"
+      - "mgmt.not-ready.coaching-outcome-not-known"
+      - "mgmt.not-permitted.coaching-content-in-referral"
+      - "mgmt.undecided.deadlock-decider-not-set"
+      - "mgmt.undecided.deadlock-decider-party-to-matter"
+    permission: "mgmt:permission/own-deadlock-handling/request-executive-decision"
+    callers:
+      roles:
+        - "mgmt:role/management-consensus-facilitator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: which matters go to the CEO and which to the CTO, and which are weighty enough, is not set."
+
+  - id: "mgmt:operation/own-deadlock-handling/record-executive-decision"
+    purpose: "Record what the CEO or the CTO decided on a referred deadlock; for a hiring decision, record it as direction to the team."
+    kind: command
+    when_to_use: >-
+      Use it when the CEO or the CTO has decided a matter referred after coaching.
+    when_not_to_use: >-
+      Never use it to open a vacancy or to select a candidate: on a hiring decision the outcome is direction,
+      and the team must still reach consensus itself. It is not the team's decision record.
+    inputs:
+      - fact: "The CEO's or the CTO's decision"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "From the Chief executive officer or the Chief technology officer; which is open. Personal data depends on the matter."
+    outputs:
+      - fact: "The outcome of the deadlock"
+        to: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+    preconditions: [1, 3]
+    guarantees: [4, 6, 8]
+    errors:
+      - "mgmt.not-ready.deadlock-not-yet-coached"
+      - "mgmt.undecided.deadlock-decider-not-set"
+      - "mgmt.undecided.deadlock-decider-party-to-matter"
+      - "mgmt.undecided.no-consensus-after-direction"
+    permission: "mgmt:permission/own-deadlock-handling/record-executive-decision"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 and 3: who decides, and whether outside hiring the decision stands without the team's consensus."
+
+events: []
+
+open_questions:
+  - "No event is written: the one context-map row that crosses a boundary (coaching, with Business Support) has no cross-domain contract, and Business Support is the side that exposes the coaching."
+  - "The referral's destination is open: no source sets which of the CEO or the CTO decides, and no context-map row carries the referral."
+  - "How a CEO or CTO outcome reaches the team's decision record is open in Team decision recording (mgmt.undecided.executive-outcome-recording)."
+  - "Members' positions on a deadlocked matter are personal data; who beyond the consensus facilitator may read the record is not set."

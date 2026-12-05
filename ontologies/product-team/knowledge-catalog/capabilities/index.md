@@ -23,6 +23,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Customer discovery research](customer-discovery-research.md) | Actively explores customer problems through interviews, surveys and observation, beyond what arrives as feedback. | draft |
 | [Customer screening referral](customer-screening-referral.md) | Passes a prospective customer's details to Compliance for trade screening before terms are agreed, and acts on the result. | draft |
 | [Customer terms negotiation](customer-terms-negotiation.md) | Agrees commercial terms with a customer on the plans and prices the team has set. | draft |
+| [Deadlock escalation](deadlock-escalation.md) | Taking an issue that stays unresolved after direct discussion, renegotiation, facilitation and conflict coaching to the Management Team. | draft |
 | [Facilitation, coaching and advice requests](facilitation-and-mediation-requests.md) | Asking Business Support for consensus facilitation, coaching or advice when the team cannot reach consensus or settle a disagreement on its own. | draft |
 | [Financial risk reporting](financial-risk-reporting.md) | Identifying the financial risks in the product's budget, forecast and P&L and reporting them to the Management Team's Enterprise risk. | draft |
 | [Key dependency tracking](key-dependency-tracking.md) | Managing the team's own key-person dependency: identifying where the product's operation, knowledge or critical access rests with a single holder, and reducing those dependencies before they threaten support of the product. | draft |
@@ -57,14 +58,17 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Profit share allocation](profit-share-allocation.md) | Deciding how the team's share of net subscription profits is split between marketing, bonuses and R&D. | draft |
 | [Proposed ontology drafting](proposed-ontology-drafting.md) | Outlining the proposed ontology that a new product would start from. | draft |
 | [Purchase submission for payment](purchase-submission-for-payment.md) | Confirming what was received and passing the team's purchases to the Management Team's Payables to be paid. | draft |
+| [Renewal management](renewal-management.md) | Preparing and carrying out customer renewals, including the renewal conversation and review with the customer. | draft |
 | [Responsibility allocation](responsibility-allocation.md) | Allocating the team's responsibilities among its members and surfacing gaps, overlaps and responsibilities held by one member only. | draft |
 | [Revenue and cost forecasting](revenue-and-cost-forecasting.md) | Projecting the product's revenue and costs, including the cost of running it in production, for the coming periods from prices, subscriptions and planned spend. | draft |
 | [Revenue expectation forecasting](revenue-expectation-forecasting.md) | Turning prices, plans and subscription numbers into revenue expectations for the team budget. | draft |
 | [Roadmap prioritization](roadmap-prioritization.md) | Deciding and ordering the improvements to the product within its existing scope, as a collective team decision informed by strategy, feedback and analysis. | draft |
 | [Strategic domain modeling](strategic-domain-modeling.md) | Modelling the product's domain and dividing it into subdomains, using the Technical Team's ontology methods and coaching. | draft |
 | [Subscription order handling](subscription-order-handling.md) | Takes and activates subscription orders and carries out changes to them, including upgrades, downgrades and cancellations, and ends the subscription when a customer is off-boarded. | draft |
+| [Succession case preparation](succession-case-preparation.md) | Setting out the team's situation and options for the Management Team's decision on splitting the team, recruiting successors or transferring the product, including telling it when the team can no longer run its product and needs cover... | draft |
 | [Team decision record](team-decision-record.md) | Keeping a record of the team's decisions, including those taken within limits set by the Management Team, so members can find and revisit them. | draft |
 | [Team rebuild cooperation](team-rebuild-cooperation.md) | Cooperating with the Management Team when the team's first members are formed, or a team that has lost most of its people is rebuilt, from its Product portfolio management, and taking membership back into the team's own hands afterwards. | draft |
+| [Team vendor exit planning](team-vendor-exit-planning.md) | Assessing how far the product depends on each of the team's own vendors and preparing how to replace one, including a second source and the return of data. | draft |
 | [Team vendor management](team-vendor-management.md) | Managing the team's own vendors and outside service providers, including their performance and renewals. | draft |
 | [Technical Team member selection](technical-team-member-selection.md) | Selecting members from those the Technical Team makes available for transfer. | draft |
 | [TMLU negotiation](tmlu-negotiation.md) | Negotiating each member's TMLU with the team, including new members' first commitments. | draft |

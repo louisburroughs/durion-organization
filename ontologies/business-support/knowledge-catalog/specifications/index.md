@@ -9,6 +9,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Access provisioning](access-provisioning.feature) | 4 scenarios. | draft |
 | [Access review](access-review.feature) | 4 scenarios. | draft |
 | [Access revocation](access-revocation.feature) | 5 scenarios. | draft |
+| [Analytics method library](analytics-method-library.feature) | 4 scenarios. | draft |
 | [Applicant record keeping](applicant-record-keeping.feature) | 5 scenarios. | draft |
 | [Application intake](application-intake.feature) | 3 scenarios. | draft |
 | [Budget and limit guidance](budget-and-limit-guidance.feature) | 4 scenarios. | draft |
@@ -22,11 +23,14 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Contract obligation advice](contract-obligation-advice.feature) | 4 scenarios. | draft |
 | [Contract template maintenance](contract-template-maintenance.feature) | 4 scenarios. | draft |
 | [Cost allocation](cost-allocation.feature) | 4 scenarios. | draft |
+| [Cost driver analysis](cost-driver-analysis.feature) | 4 scenarios. | draft |
 | [Data protection impact checks](data-protection-impact-checks.feature) | 4 scenarios. | draft |
 | [Delegated limits publication](delegated-limits-publication.feature) | 4 scenarios. | draft |
 | [Demand and capacity planning](demand-and-capacity-planning.feature) | 5 scenarios. | draft |
 | [Conflict coaching](disagreement-mediation.feature) | 4 scenarios. | draft |
+| [Escalation process history](escalation-process-history.feature) | 5 scenarios. | draft |
 | [Escalation readiness guidance](escalation-readiness-guidance.feature) | 5 scenarios. | draft |
+| [Escalation to Management Team](escalation-to-management-team.feature) | 5 scenarios. | draft |
 | [Expense advice](expense-advice.feature) | 4 scenarios. | draft |
 | [External coach engagement](external-coach-engagement.feature) | 4 scenarios. | draft |
 | [Funding and phasing options](funding-and-phasing-options.feature) | 4 scenarios. | draft |
@@ -42,6 +46,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [New member onboarding](new-member-onboarding.feature) | 3 scenarios. | draft |
 | [Non-hire record disposal](non-hire-record-disposal.feature) | 4 scenarios. | draft |
 | [Onboarding and feedback training and materials](onboarding-and-feedback-materials.feature) | 5 scenarios. | draft |
+| [Open-source licence advice](open-source-licence-advice.feature) | 5 scenarios. | draft |
 | [Operating budget management](operating-budget-management.feature) | 6 scenarios. | draft |
 | [Outside counsel engagement](outside-counsel-engagement.feature) | 4 scenarios. | draft |
 | [Preliminary candidate screening](preliminary-candidate-screening.feature) | 7 scenarios. | draft |
@@ -56,6 +61,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Recruiting partner engagement support](recruiting-partner-engagement-support.feature) | 4 scenarios. | draft |
 | [Recruiting partner performance review](recruiting-partner-performance-review.feature) | 5 scenarios. | draft |
 | [Recruiting partner search](recruiting-partner-search.feature) | 3 scenarios. | draft |
+| [Renewal and exit advice](renewal-and-exit-advice.feature) | 5 scenarios. | draft |
 | [Resignation receipt](resignation-receipt.feature) | 5 scenarios. | draft |
 | [Responsibility allocation](responsibility-allocation.feature) | 4 scenarios. | draft |
 | [Responsibility cover planning](responsibility-cover-planning.feature) | 4 scenarios. | draft |
@@ -72,6 +78,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Signature routing](signature-routing.feature) | 4 scenarios. | draft |
 | [Sourcing options advice](sourcing-options-advice.feature) | 4 scenarios. | draft |
 | [Staffing needs identification](staffing-needs-identification.feature) | 4 scenarios. | draft |
+| [Subscription-end data handling](subscription-end-data-handling.feature) | 5 scenarios. | draft |
 | [Team capacity planning](team-capacity-planning.feature) | 4 scenarios. | draft |
 | [Team coaching](team-coaching.feature) | 4 scenarios. | draft |
 | [Team decision log](team-decision-log.feature) | 4 scenarios. | draft |

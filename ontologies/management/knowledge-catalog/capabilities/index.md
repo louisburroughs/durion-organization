@@ -7,9 +7,12 @@ What the business can do. Back to the [catalog index](../index.md).
 | Entry | Description | Status |
 | --- | --- | --- |
 | [Above-limit contract signature](above-limit-contract-signature.md) | Reviews and signs contracts that exceed a team's delegated signature limit. | draft |
+| [Accounting policy maintenance](accounting-policy-maintenance.md) | Sets, documents and publishes the accounting policies the per-team and consolidated books follow, and states what the finance system must do to apply them. | draft |
 | [Advancement outcome intake](advancement-outcome-intake.md) | Takes the Technical Team's advancement and transfer outcomes into pay and reward decisions. | draft |
+| [Aggregate people-risk reporting](aggregate-people-risk-reporting.md) | Reports aggregate people-risk signals, such as burnout or attrition trends, to enterprise risk without any individual data. | draft |
 | [Benefits administration](benefits-administration.md) | Administers the benefit plans on offer, including enrolment and employees' claims, with the benefits providers. | draft |
 | [Benefits programme design](benefits-programme-design.md) | Chooses and shapes the benefits programmes offered to employees, with benefits providers. | draft |
+| [Billing provider management](billing-provider-management.md) | Works with the billing service provider day to day on its handling of card payments and sales tax, under the contract and vendor relationship held in Procurement. | draft |
 | [Billing service configuration](billing-service-configuration.md) | Configures the standard billing service and looks after the data in it, as a system separate from the finance system. | draft |
 | [Board membership changes](board-membership-changes.md) | Takes a change to the board's membership, adding or removing a board member, from nomination to the register of directors, and keeps the board's membership current. | draft |
 | [Board reporting](board-reporting.md) | Reports to the board of directors and advisors, including the corporate measures and audit and control findings, and brings back their oversight and approvals. | draft |
@@ -33,6 +36,8 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Conditions of employment publication](conditions-of-employment-publication.md) | **Proposal.** This capability is proposed by the Human Resources domain agent to close a gap; it is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
 | [Conflict-of-interest rule setting](conflict-of-interest-rule-setting.md) | Sets and maintains the conflict-of-interest rule that every team applies in its consensus decisions. | draft |
 | [Consensus decision-making](consensus-decision-making.md) | Making the Management Team's own collective decisions by consensus among its members, apart from the decisions listed in Governance as belonging to the CEO or the CTO. | draft |
+| [Control remediation follow-up](control-remediation-follow-up.md) | Records the shortfalls that control testing, audits and inspections find, agrees a fix with the domain that operates the control, and follows it up until the control is retested. | draft |
+| [Control testing](control-testing.md) | Tests whether the controls that meet each obligation work, including testing by external auditors, and reports control status back to enterprise risk and the findings to Governance for board reporting. | draft |
 | [Corporate communications](corporate-communications.md) | Produces communications made in the corporation's name to outside audiences. | draft |
 | [Corporate purchasing](corporate-purchasing.md) | Places the corporation's own orders, for example workplace devices and company software, and passes them on for payment. | draft |
 | [Corporate records keeping](corporate-records-keeping.md) | Keeps the corporation's own records: the register of directors and officers, board minutes and resolutions, including those by which the board sets the C-level roles, and the registered agent and official mail. | draft |
@@ -52,6 +57,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Employment eligibility verification](employment-eligibility-verification.md) | **Proposal.** This capability is proposed by the Human Resources domain agent to close a gap; it is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
 | [Engagement measurement](engagement-measurement.md) | **Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
 | [Enterprise risk register](enterprise-risk-register.md) | Collects the risks every domain and team reports in its own terms, including each Product Team's report of its own AI agents' risk and its report after customer data is lost or corrupted without a security breach, and translates them... | draft |
+| [Escalated deadlock resolution](escalated-deadlock-resolution.md) | Resolves decisions escalated by a team that could not reach consensus. | draft |
 | [Exit feedback collection](exit-feedback-collection.md) | **Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
 | [Finance system configuration](finance-system-configuration.md) | Configures the corporation's finance system and looks after the data in it, on the platform administered in Workplace technology & support. | draft |
 | [Financial statement preparation](financial-statement-preparation.md) | Produces the company's financial statements and supports their audit by external auditors. | draft |
@@ -83,6 +89,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Organization ontology stewardship](organization-ontology-stewardship.md) | Maintains the operating rules, the proposed constitution and the `durion-organization` ontology repository with its tooling. | draft |
 | [Outbound disclosure compliance check](outbound-disclosure-compliance-check.md) | Checks material leaving the company against legal and regulatory obligations, as the compliance half of the disclosure gate shared with Governance. | draft |
 | [Outplacement support](outplacement-support.md) | Arranges help for departing employees to find their next work. | draft |
+| [Own-deadlock handling](own-deadlock-handling.md) | Recognizing when the Management Team cannot reach consensus, taking the matter first to Business Support for coaching through it, and, if that does not resolve it, to the CEO or the CTO to decide, by the domain the matter belongs to and... | draft |
 | [Pay and reward decisions](pay-and-reward-decisions.md) | Decides pay and rewards for employees within the published pay rates, including the yearly inflation adjustment. | draft |
 | [Payment run planning](payment-run-planning.md) | Schedules and releases payment runs so that payments are made within the cash plan. | draft |
 | [Payroll processing](payroll-processing.md) | Calculates and pays employees' pay each cycle and passes the payroll costs to the books. | draft |
@@ -110,6 +117,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Signing authority register](signing-authority-register.md) | Maintains the list of who may sign for or bind the company, including the bank mandate, and keeps it current as people and roles change. | draft |
 | [Strategic theme setting](strategic-theme-setting.md) | Sets the corporate themes and goals that the product portfolio and capital follow. | draft |
 | [Supplier payment](supplier-payment.md) | Pays suppliers for the corporation's own purchases within the scheduled payment runs and records every payment. | draft |
+| [Supplier risk and exit planning](supplier-risk-and-exit-planning.md) | Assesses the risk of losing a vendor the corporation or every product depends on, and prepares how Durion would leave or replace it. | draft |
 | [Team and consolidated bookkeeping](team-and-consolidated-bookkeeping.md) | Keeps the books for each team and for the corporation as a whole, recording revenue, payments and payroll costs. | draft |
 | [Team decision recording](team-decision-recording.md) | Keeping a record of the Management Team's own decisions and the reasoning behind them so members and later work can rely on them. | draft |
 | [Team failure determination](team-failure-determination.md) | Determines, from product results and risk signals, whether a Product Team is failing. | draft |

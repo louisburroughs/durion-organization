@@ -1,0 +1,106 @@
+---
+id: bss:catalog/capability/analytics-method-library
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [bss:capability/analytics-method-library]
+sources:
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+---
+
+# Analytics method library
+
+Publishes and maintains the shared analytics methods that Product Teams and the Management Team use to produce their own analysis. Business Support supplies the methods; each team produces its own analysis with them.
+
+## Where it sits
+
+Business analytics methods & training subdomain, Marketing & Analytics Enablement domain, Business Support Team. (A subdomain says where the responsibility lives; it does not act.)
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Analytics methods steward (`bss:role/analytics-methods-steward`).
+- Contributing: Marketing and analytics trainer (`bss:role/marketing-analytics-trainer`): feedback from training sessions on how usable the methods are.
+- In `mgmt:journey/corporate-strategy-cycle`, stage 1, the Management Team's Portfolio steward and Chief executive officer use the published methods for their own gathering of market intelligence. In the Product Team journeys the Business analyst uses them.
+
+## How it is done
+
+Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can draft and maintain analytics methods; a role holder approves each because teams' analysis depends on their soundness.
+
+## Starts when
+
+One of these, each from a journey map (candidates):
+
+- A Product Team or the Management Team asks for an analytics method the library lacks, or a method in use no longer fits (`bss:journey/analytics-method-lifecycle`, trigger).
+- A changed data-governance, classification or privacy requirement touches a published method (`bss:journey/data-policy-change-update`, stage 3).
+- A reporting standard is to be published (`bss:journey/reporting-standard-lifecycle`, stage 5).
+- A team shares a practice that is to become a shared method (`bss:journey/team-practice-harvest`, stages 2 and 4).
+- The scheduled review point of the library is reached (`bss:journey/method-library-review`, stage 2).
+- A team picks up a published method for its own analysis. In `mgmt:journey/corporate-strategy-cycle`, stage 1, that is the Management Team gathering its own market intelligence.
+
+## Ends when
+
+A shared analytics method is published in the shared library and kept current, and the teams that want it hold it and use it themselves (`bss:journey/analytics-method-lifecycle`, outcome). Retirement of a method is named in that outcome, and no capability covers it (see Open questions).
+
+## Exceptions
+
+Settled by recorded text:
+
+- Business Support is asked to produce a team's analysis, or in the strategy cycle to gather the Management Team's market intelligence: it declines; the team still holds the methods and produces its own analysis ([Marketing and analytics: methods and training only](../policies/marketing-and-analytics-methods-and-training-only.md)).
+
+Resting on the graph's mode (candidate):
+
+- A drafted method has not been approved by the Analytics methods steward: it is not published, and the last approved release of a method stays the published one.
+
+Not settled; each is an open question:
+
+- A published method is to be revised or retired.
+- A team's own practice that is product-specific or competitively sensitive is offered for the library.
+- A draft method is to be tried with a team before it is published.
+
+## Rules it depends on
+
+- [Marketing and analytics: methods and training only](../policies/marketing-and-analytics-methods-and-training-only.md) (Business Support Team, draft).
+- [Privacy requirements published once for every team](../policies/privacy-requirements-published-once-for-every-team.md) (Business Support Team, draft): a method that touches personal data is checked against the published privacy requirements (`bss:journey/analytics-method-lifecycle`, stage 3). How that check shows in this capability is open.
+- Business Support context map, design principles 1 and 2 ("Product Teams are customers", "Enable, don't gate"): a team needs no approval to use a published method. No catalog entry states the principles yet.
+
+## Used by
+
+- `mgmt:journey/corporate-strategy-cycle`, stage 1, "Gathering of market intelligence".
+- `bss:journey/analytics-method-lifecycle`, stages 2, 4 and 6.
+- `bss:journey/reporting-standard-lifecycle`, stage 5.
+- `bss:journey/new-member-method-introduction`, stage 2.
+- `bss:journey/method-application-help`, stage 2.
+- `bss:journey/data-policy-change-update`, stage 3.
+- `bss:journey/team-practice-harvest`, stages 2 and 4.
+- `bss:journey/method-library-review`, stage 2.
+- `bss:journey/management-team-method-support`, stage 2.
+- Product Team journey map: "Setting sales and marketing goals", stage 1, "Preparation of baselines".
+
+## Specification
+
+[`../specifications/analytics-method-library.feature`](../specifications/analytics-method-library.feature)
+
+## Contract
+
+[`../contracts/analytics-method-library.md`](../contracts/analytics-method-library.md) (draft)
+
+## Open questions
+
+1. Which Management subdomain uses Business Support's analytics methods: Management domain map, open question 3; the context maps place it in Strategy until decided. The strategy cycle's stage 1 carries the same gap.
+2. Revision and retirement: no capability covers versioning or retirement of a method (gap in `bss:journey/analytics-method-lifecycle`, stage 6), and who decides to retire a method is a role question not yet agreed (gap in `bss:journey/method-library-review`, stage 2). No scenario was written.
+3. Whether a method must pass the check against data-governance and privacy rules before it is published, or only may (`bss:journey/analytics-method-lifecycle` lists the check as stage 3, before publication in stage 4; the journey is a candidate and no rule states the order).
+4. How a method need reaches this subdomain from Service request intake, and how a published method is listed in the service catalog: both cross to the Service Management domain and no context-map row carries either (`bss:journey/analytics-method-lifecycle`, stages 1 and 4).
+5. Whether a team's practice that is product-specific or competitively sensitive may be shared (gap in `bss:journey/team-practice-harvest`, stage 2).
+6. How a draft method is tried with a team before publication is not described.
+7. Where help with applying a method stops and doing the team's analysis begins (gap in `bss:journey/method-application-help`, stage 2). No scenario covers giving that help.
+8. Whether the goal and measure-setting method and the reporting standards are published through this library or by their own capabilities: the journey map names this capability at the publication stage of both lifecycles; the graph descriptions do not say.
+9. Whether the Technical Team uses the library: the Business Support context map has no row for it.
+10. Which published practice the methods are drafted from is not recorded, and the RAG holds no source for analytics methods.

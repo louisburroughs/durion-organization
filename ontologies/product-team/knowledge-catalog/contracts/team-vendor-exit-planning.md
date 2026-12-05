@@ -1,0 +1,122 @@
+---
+id: pt:catalog/contract/team-vendor-exit-planning
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/team-vendor-exit-planning
+graph_nodes: [pt:capability/team-vendor-exit-planning]
+sources:
+  - pt:catalog/capability/team-vendor-exit-planning
+  - pt:catalog/specification/team-vendor-exit-planning
+  - pt:catalog/capability/team-vendor-management
+  - mgmt:catalog/policy/corporate-buying-sits-in-procurement
+  - bss:catalog/policy/procurement-advice-is-advisory
+  - bss:catalog/contract/contract-ending-and-transfer-support
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+---
+
+# Team vendor exit planning: capability contract
+
+Promises a Product Team, and those who rely on its preparation for losing or leaving a vendor, that a vendor dependency assessment and a vendor exit plan for one of the team's own vendors stand only on the accountable role's approval, and that a plan ends no contract and pays nobody. Written for `mgmt:journey/product-financial-wind-down`, stage 3 ("Settlement of the product's suppliers and withdrawal of cards"); what the plan holds when the product ends is left open. The capability sits in **Purchasing & outside services** (`pt:subdomain/purchasing-outside-services`). It is a draft of a candidate capability; all roles named are candidates, and "vendor dependency assessment", "vendor exit plan" and the grouping of inputs and outputs are *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The team vendor | Which team vendor the plan is for, with its signed contract | Purchasing & outside services (team vendor record; `pt:capability/team-vendor-management`) | Open: yes where the vendor, its signatory or its contact is a person; held in Purchasing & outside services | always |
+| What the product's reliability depends on | Which vendor services the product's reliability depends on | SRE (Product Team; graph). Open: no context-map row carries it (question 4) | no | Open (question 5) |
+| The cost of a second source or replacement vendor | What a second source or a replacement would cost | Team finance steward (graph contributing role); Team budget & P&L, same domain | no | when the plan names a second source or a replacement |
+| The drafted assessment and plan | How far the product depends on the vendor, and how it would be replaced, with a second source and the return of data, as drafted | Purchasing & outside services; Team purchasing coordinator | Open: the kinds of data the vendor holds may include personal data (question 8) | always |
+| The approval of the plan | That the accountable role approves or declines the drafted plan | Team purchasing coordinator. Open: or the team's consensus (question 1) | no | always, before a plan stands |
+| Vendor dependency advice; renewal and exit advice | Business Support's advice on the vendor | Vendor management (Business Support Team), over the row "sourcing and vendor advice" | no | when the team asks for it |
+| Notice that a model changes or is ending | That an AI model provider the product depends on changes a model or ends its support | Automation & agent tooling (Technical Team; domain map decision). Open: no context-map row carries it to this subdomain (question 4) | no | when the vendor is a model provider |
+| The decision that the product ends | That the Management Team has decided to retire, sell or spin off the product | Open: no context-map row carries it to this subdomain; the journeys show it reaching the team through Product retirement execution (question 2) | no | when the plan is used in a wind-down |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The vendor dependency assessment | How far the product depends on the team vendor | Purchasing & outside services; Team purchasing coordinator | no by kind; Open (question 8) |
+| The vendor exit plan | How the vendor would be replaced, with a second source and the return of data, and that it was approved | Purchasing & outside services; Team purchasing coordinator | Open (question 8) |
+| Supplier risk the team reports | The risk of losing the team vendor | Enterprise risk (Management Team; graph). Open: no context-map row carries it (question 4) | no |
+
+## Preconditions
+
+1. The provider is a team vendor: its signed contract is in the team vendor record (scenario "An exit plan for a team vendor stands once it is approved", first Given; made true by `pt:capability/team-vendor-management`, guarantee 1). Whether a plan may be prepared earlier is Open (question 6).
+2. The vendor is not one every product depends on (scenario "Exit planning for a vendor every product depends on stays with Procurement").
+3. Before a plan stands: the Team purchasing coordinator has approved it (scenario "An exit plan for a team vendor stands once it is approved"; rests on the candidate mode and accountable role in the graph; question 1).
+
+## Guarantees
+
+1. Once approved, the vendor dependency assessment and the vendor exit plan stand for the team vendor, and the plan says how the vendor would be replaced, with a second source and the return of data (scenario "An exit plan for a team vendor stands once it is approved").
+2. A drafted plan that is not approved does not stand, and no risk is recorded as accepted by it (scenario "A drafted exit plan that is not approved does not stand").
+3. No exit plan is prepared here for a vendor every product depends on; its supplier risk and exit planning stay with Procurement (scenario "Exit planning for a vendor every product depends on stays with Procurement").
+4. Advice on dependency or exit never approves or refuses anything; the plan changes only on the Team purchasing coordinator's approval (scenario "Advice on dependency and exit leaves the decision with the team").
+5. A plan ends no contract, gives no notice, signs nothing and pays no supplier (scenario "An exit plan ends no contract and pays no supplier").
+
+It promises nothing about what a dependency assessment tests, about what is settled with a supplier when the product ends, or about who carries out an exit (questions 2, 3 and 5).
+
+## Error behaviour
+
+Codes marked *new* are proposed in the notes for the team's `contracts/errors.md`. No scenario covers the `undecided` rows.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A plan is asked for and the provider is not in the team vendor record (precondition 1) | `pt.not-found.team-vendor-not-found` | Nothing is drafted | Check whether a contract was signed and filed |
+| A plan is asked for a vendor every product depends on (precondition 2) | `pt.not-permitted.shared-vendor-exit-planning-stays-with-procurement` (*new*) | No plan is prepared in the team (guarantee 3) | Procurement (Management Team) holds the supplier risk and the exit planning |
+| A vendor exit plan is looked for and none exists for the team vendor | `pt.not-found.vendor-exit-plan-not-found` (*new*) | Nothing is returned | Ask for a plan to be drafted |
+| A vendor exit plan is asked for and only a draft exists that has not been approved (precondition 3) | `pt.not-ready.vendor-exit-plan-not-approved` (*new*) | The draft is not given as the plan | Take the draft to the Team purchasing coordinator |
+| The Team purchasing coordinator declines the drafted plan | `pt.declined.vendor-exit-plan-not-accepted` (*new*) | The draft does not stand; no risk is recorded as accepted (guarantee 2) | Correct the draft and propose it again |
+| A plan is offered as the ending of a contract, a notice to the vendor or a payment to a supplier | `pt.not-permitted.exit-plan-ends-no-contract-and-pays-nothing` (*new*) | No contract is ended and nobody is paid by the plan (guarantee 5) | Have the notice or termination prepared in Contract support; pass purchases on to Payables |
+| The team's consensus, and not the accountable role, is said to be needed to approve the plan or to accept a risk | `pt.undecided.vendor-exit-plan-approval-route` (*new*) | Open: no rule says which approves | Stop and raise the open question (question 1) |
+| A plan is to be drawn up or used because the product is retired, sold, spun off or transferred, and it must say what is ended, what passes on and what is settled | `pt.undecided.vendor-exit-at-product-end` (*new*) | Nothing is assumed about what is ended, assigned or settled | Stop and raise the open question (questions 2, 3 and 9) |
+| Supplier risk, a dependency or a notice is to cross to or from a subdomain no context-map row links for it | `pt.undecided.vendor-exit-handover-not-agreed` (*new*) | Nothing crosses on an unrecorded link | Stop and raise the open question (question 4) |
+
+## Rules enforced
+
+- `mgmt:catalog/policy/corporate-buying-sits-in-procurement`: precondition 2 and guarantee 3 (point 1; Management domain map decision on vendors every product depends on), and the team's own vendors (point 2).
+- `bss:catalog/policy/procurement-advice-is-advisory`: guarantee 4.
+- Guarantee 5 rests on the Product Team domain map ("The Management Team's Payables pays") and on `bss:catalog/contract/contract-ending-and-transfer-support`, guarantee 3, not on a Product Team rule entry.
+- Precondition 3 rests on the candidate mode in the graph, not on a catalog rule.
+
+## Related capabilities
+
+Edges within `mgmt:journey/product-financial-wind-down` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `pt:capability/team-vendor-exit-planning` | parallel_with | `mgmt:capability/team-purchase-payment` | Both in stage 3; no source shows either using the other's output (what the plan passes to Payables is question 2) |
+| `pt:capability/team-vendor-exit-planning` | parallel_with | `mgmt:capability/company-card-administration` | Both in stage 3; no source shows either using the other's output |
+
+Not reported: an edge with `pt:capability/product-retirement-execution` (stage 2 here, but in `pt:journey/product-retirement` it runs before and after the ending of vendor contracts, and its contract takes "vendor arrangements ended" as an input from the Team purchasing coordinator; the order is not one direction); a `requires` on `pt:capability/team-vendor-management` (precondition 1; that capability is not in this journey).
+
+## Links
+
+- Capability entry: [`../capabilities/team-vendor-exit-planning.md`](../capabilities/team-vendor-exit-planning.md)
+- Specification: [`../specifications/team-vendor-exit-planning.feature`](../specifications/team-vendor-exit-planning.feature)
+- Rules: [`corporate-buying-sits-in-procurement`](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md); [`procurement-advice-is-advisory`](../../../business-support/knowledge-catalog/policies/procurement-advice-is-advisory.md)
+- Decisions (domain map "Decisions from review" row, ADR or DDR): Product Team domain map, "Who places a team's orders and manages its vendors?" and "Who watches the risk from AI agents and from the AI model providers they depend on?"; Management domain map, "Who holds the contract and owns the relationship with a vendor every product depends on, such as the billing provider?".
+- Cross-domain contracts it relies on: [`sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice`](../../../business-support/knowledge-catalog/contracts/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md) (Business Support's; carries the advice). None is written here: this capability exposes nothing over a context-map row.
+
+## Open questions
+
+For the steward:
+
+1. **Who approves a vendor exit plan and which risks to accept**: the accountable role or the team by consensus. The answer would change precondition 3 and the first two scenarios.
+2. **What the capability does when the product ends**, where nothing is replaced, and what it hands to Payables and Company card administration at stage 3. The answer could move the stage to another capability.
+3. **Who carries out the exit** (notice, ending of the contract, return of data): the Product Team or the Management Team, and where.
+
+Parked:
+
+4. **Hand-overs with no context-map row**: from SRE; to Enterprise risk; to and from Procurement; from Automation & agent tooling.
+5. **What a dependency assessment tests**, and when a vendor counts as one the product depends on.
+6. **Whether a plan may be prepared before the provider is a team vendor.**
+7. **Whether the assessment and the plan belong to the team vendor record**, and so to the retention schedule and legal holds.
+8. **Personal data**: the kinds of data a vendor holds, and a vendor's contact, where the plan names them.
+9. **Sale, spin-off or transfer**: the plan for a vendor whose contract is assigned and not ended.

@@ -9,6 +9,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Access provisioning](access-provisioning.md) | Grants access to Durion systems and data on request, in line with access policy. | draft |
 | [Access review](access-review.md) | Periodically checks that each person and agent still needs the access they hold. | draft |
 | [Access revocation](access-revocation.md) | Removes access promptly when a role changes, a person leaves or a risk is found. | draft |
+| [Analytics method library](analytics-method-library.md) | Publishes and maintains the shared analytics methods that Product Teams and the Management Team use to produce their own analysis. | draft |
 | [Applicant record keeping](applicant-record-keeping.md) | Keeps, for each role a team asks to have screened, the record of the applications received, the screening steps taken and their outcomes, outside this repository. | draft |
 | [Application intake](application-intake.md) | Receives applications from candidates and shortlists from recruiting partners for a team's open role. | draft |
 | [Budget and limit guidance](budget-and-limit-guidance.md) | Advises a team on how to buy within its budget and the outside-buying limits the Management Team sets. | draft |
@@ -22,11 +23,14 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Contract obligation advice](contract-obligation-advice.md) | Advises a team on what a signed contract obliges Durion and the other party to do, including notice, service level, credit, refund and liability terms. | draft |
 | [Contract template maintenance](contract-template-maintenance.md) | Keeps standard contract templates and clauses that teams can start from, with outside counsel's drafting translated at the edge. | draft |
 | [Cost allocation](cost-allocation.md) | Applies one consistent method for assigning shared and direct costs to products so that product results compare like with like. | draft |
+| [Cost driver analysis](cost-driver-analysis.md) | Identifies and measures what drives a product's costs, so the team can see which activities and resources move its results. | draft |
 | [Data protection impact checks](data-protection-impact-checks.md) | Checks a planned product feature, process or vendor for privacy impact and helps the team design a compliant path. | draft |
 | [Delegated limits publication](delegated-limits-publication.md) | Publishing in the service catalog the limits the Management Team sets for outside buying, delegated contract signature and team pricing, the last of which also covers service credits and refunds. | draft |
 | [Demand and capacity planning](demand-and-capacity-planning.md) | Turning usage into a view of demand so Business Support can plan where its capacity is needed. | draft |
 | [Conflict coaching](disagreement-mediation.md) | Coaches the people in a disagreement and advises them on ways through it, so they reach their own resolution. | draft |
+| [Escalation process history](escalation-process-history.md) | Tells the Management Team which earlier steps (direct discussion, renegotiation, conflict coaching) have been taken on an escalated issue, never their content. | draft |
 | [Escalation readiness guidance](escalation-readiness-guidance.md) | Helps a deadlocked team check which resolution steps remain before it escalates to the Management Team. | draft |
+| [Escalation to Management Team](escalation-to-management-team.md) | Taking an issue the Business Support Team cannot resolve by consensus to the Management Team for resolution, and referring to it an issue that crosses teams or cannot wait for consensus. | draft |
 | [Expense advice](expense-advice.md) | Advises a team on planned and recurring expenses and how they affect its product economics and budget. | draft |
 | [External coach engagement](external-coach-engagement.md) | Brings in an outside coaching provider when a need exceeds in-house coaching, translating the provider's terms at the edge. | draft |
 | [Funding and phasing options](funding-and-phasing-options.md) | Works out funding, phasing or lower-cost alternatives when a team's plan does not fit its budget, so the team has a viable path forward. | draft |
@@ -42,6 +46,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [New member onboarding](new-member-onboarding.md) | Bringing a new member into the team's ways of working and first responsibilities. | draft |
 | [Non-hire record disposal](non-hire-record-disposal.md) | Retains the records of candidates who were not hired for the period the retention schedule sets and then disposes of them in an evidenced way. | draft |
 | [Onboarding and feedback training and materials](onboarding-and-feedback-materials.md) | Trains teams in onboarding new members and giving each other feedback, and publishes the materials they use to do both. | draft |
+| [Open-source licence advice](open-source-licence-advice.md) | Advises teams on the licence terms of third-party and open-source components they want to use. | draft |
 | [Operating budget management](operating-budget-management.md) | Setting and managing the Business Support Team's own operating budget. | draft |
 | [Outside counsel engagement](outside-counsel-engagement.md) | Obtains specialist advice from external law firms and translates it into Durion's own terms, apart from counsel for disputes and litigation, which is instructed from the Management Team's Disputes & claims. | draft |
 | [Preliminary candidate screening](preliminary-candidate-screening.md) | Filters candidates at a team's request and hands the screened shortlist back, with the reasons each candidate passed, for the team to decide. | draft |
@@ -56,6 +61,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Recruiting partner engagement support](recruiting-partner-engagement-support.md) | Helps a team engage a chosen recruiting partner, including getting terms and a contract in place. | draft |
 | [Recruiting partner performance review](recruiting-partner-performance-review.md) | Tracks how engaged recruiting partners perform, so that later recommendations to teams are grounded in results. | draft |
 | [Recruiting partner search](recruiting-partner-search.md) | Finds outside recruiting partners and agencies that fit a team's hiring need, so the team can choose one. | draft |
+| [Renewal and exit advice](renewal-and-exit-advice.md) | Advice on whether and how to renew, renegotiate or end a vendor relationship when its term or the team's need comes up for decision. | draft |
 | [Resignation receipt](resignation-receipt.md) | Receiving a member's resignation on behalf of the team and passing it to Employment & separation. | draft |
 | [Responsibility allocation](responsibility-allocation.md) | Deciding which member carries which of the Business Support Team's responsibilities. | draft |
 | [Responsibility cover planning](responsibility-cover-planning.md) | Managing the Business Support Team's own key-person dependency by identifying the responsibilities that only one member can carry and arranging a second member able to cover each. | draft |
@@ -72,6 +78,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Signature routing](signature-routing.md) | Checks a contract against the delegated signature limits and sends those above them to the Management Team for signature. | draft |
 | [Sourcing options advice](sourcing-options-advice.md) | Helps a Product Team work out what to buy and which sourcing routes are open to it, including a vendor already held in the Management Team's Procurement for every product. | draft |
 | [Staffing needs identification](staffing-needs-identification.md) | Working out which skills and roles the team lacks, from service demand and members' commitments. | draft |
+| [Subscription-end data handling](subscription-end-data-handling.md) | Supplies the data rules for the customer off-boarding process developed in Contract support: what is returned to the customer, what is kept as a company record and what is deleted, with evidence, when a subscription ends or a product is... | draft |
 | [Team capacity planning](team-capacity-planning.md) | Balancing the team's available capacity against expected demand for its services. | draft |
 | [Team coaching](team-coaching.md) | Coaches a whole team on working without managers, helping it build its own sustainable ways of working. | draft |
 | [Team decision log](team-decision-log.md) | Recording the team's collective decisions and their status so members can find and revisit them. | draft |

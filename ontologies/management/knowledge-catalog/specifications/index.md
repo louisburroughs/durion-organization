@@ -7,9 +7,12 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | Entry | Description | Status |
 | --- | --- | --- |
 | [Above-limit contract signature](above-limit-contract-signature.feature) | 5 scenarios. | draft |
+| [Accounting policy maintenance](accounting-policy-maintenance.feature) | 4 scenarios. | draft |
 | [Advancement outcome intake](advancement-outcome-intake.feature) | 4 scenarios. | draft |
+| [Aggregate people-risk reporting](aggregate-people-risk-reporting.feature) | 5 scenarios. | draft |
 | [Benefits administration](benefits-administration.feature) | 3 scenarios. | draft |
 | [Benefits programme design](benefits-programme-design.feature) | 4 scenarios. | draft |
+| [Billing provider management](billing-provider-management.feature) | 5 scenarios. | draft |
 | [Billing service configuration](billing-service-configuration.feature) | 5 scenarios. | draft |
 | [Board membership changes](board-membership-changes.feature) | 4 scenarios. | draft |
 | [Board reporting](board-reporting.feature) | 5 scenarios. | draft |
@@ -32,6 +35,8 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Company software administration](company-software-administration.feature) | 5 scenarios. | draft |
 | [Conditions of employment publication](conditions-of-employment-publication.feature) | 3 scenarios. | draft |
 | [Conflict-of-interest rule setting](conflict-of-interest-rule-setting.feature) | 4 scenarios. | draft |
+| [Control remediation follow-up](control-remediation-follow-up.feature) | 5 scenarios. | draft |
+| [Control testing](control-testing.feature) | 5 scenarios. | draft |
 | [Corporate communications](corporate-communications.feature) | 5 scenarios. | draft |
 | [Corporate purchasing](corporate-purchasing.feature) | 5 scenarios. | draft |
 | [Corporate records keeping](corporate-records-keeping.feature) | 5 scenarios. | draft |
@@ -51,6 +56,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Employment eligibility verification](employment-eligibility-verification.feature) | 4 scenarios. | draft |
 | [Engagement measurement](engagement-measurement.feature) | 4 scenarios. | draft |
 | [Enterprise risk register](enterprise-risk-register.feature) | 5 scenarios. | draft |
+| [Escalated deadlock resolution](escalated-deadlock-resolution.feature) | 5 scenarios. | draft |
 | [Exit feedback collection](exit-feedback-collection.feature) | 5 scenarios. | draft |
 | [Finance system configuration](finance-system-configuration.feature) | 5 scenarios. | draft |
 | [Financial statement preparation](financial-statement-preparation.feature) | 5 scenarios. | draft |
@@ -79,6 +85,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Organization ontology stewardship](organization-ontology-stewardship.feature) | 5 scenarios. | draft |
 | [Outbound disclosure compliance check](outbound-disclosure-compliance-check.feature) | 5 scenarios. | draft |
 | [Outplacement support](outplacement-support.feature) | 4 scenarios. | draft |
+| [Own-deadlock handling](own-deadlock-handling.feature) | 5 scenarios. | draft |
 | [Pay and reward decisions](pay-and-reward-decisions.feature) | 5 scenarios. | draft |
 | [Payment run planning](payment-run-planning.feature) | 4 scenarios. | draft |
 | [Payroll processing](payroll-processing.feature) | 3 scenarios. | draft |
@@ -106,6 +113,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Signing authority register](signing-authority-register.feature) | 4 scenarios. | draft |
 | [Strategic theme setting](strategic-theme-setting.feature) | 4 scenarios. | draft |
 | [Supplier payment](supplier-payment.feature) | 5 scenarios. | draft |
+| [Supplier risk and exit planning](supplier-risk-and-exit-planning.feature) | 5 scenarios. | draft |
 | [Team and consolidated bookkeeping](team-and-consolidated-bookkeeping.feature) | 5 scenarios. | draft |
 | [Team decision recording](team-decision-recording.feature) | 4 scenarios. | draft |
 | [Team failure determination](team-failure-determination.feature) | 4 scenarios. | draft |

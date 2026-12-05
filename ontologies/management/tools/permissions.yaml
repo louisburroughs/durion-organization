@@ -46,6 +46,46 @@ permissions:
   ai_agent: with_person
   description: See whether a contract passed on for signature is signed, returned or still awaiting a decision, and who signed.
   described: true
+- id: mgmt:permission/accounting-policy-maintenance/propose-accounting-policy
+  capability: mgmt:capability/accounting-policy-maintenance
+  kind: command
+  operations:
+  - mgmt:operation/accounting-policy-maintenance/propose-accounting-policy
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/accounting-policy-maintenance/publish-accounting-policy
+  capability: mgmt:capability/accounting-policy-maintenance
+  kind: command
+  operations:
+  - mgmt:operation/accounting-policy-maintenance/publish-accounting-policy
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/accounting-policy-maintenance/record-finance-system-requirement
+  capability: mgmt:capability/accounting-policy-maintenance
+  kind: command
+  operations:
+  - mgmt:operation/accounting-policy-maintenance/record-finance-system-requirement
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/accounting-policy-maintenance/read-accounting-policy
+  capability: mgmt:capability/accounting-policy-maintenance
+  kind: query
+  operations:
+  - mgmt:operation/accounting-policy-maintenance/read-accounting-policy
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/advancement-outcome-intake/record-outcome
   capability: mgmt:capability/advancement-outcome-intake
   kind: command
@@ -76,6 +116,46 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read an advancement or transfer outcome that Human Resources has received, which is personal data about an employee.
   described: true
+- id: mgmt:permission/aggregate-people-risk-reporting/propose-people-risk-report
+  capability: mgmt:capability/aggregate-people-risk-reporting
+  kind: command
+  operations:
+  - mgmt:operation/aggregate-people-risk-reporting/propose-people-risk-report
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/aggregate-people-risk-reporting/approve-people-risk-report
+  capability: mgmt:capability/aggregate-people-risk-reporting
+  kind: command
+  operations:
+  - mgmt:operation/aggregate-people-risk-reporting/approve-people-risk-report
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/aggregate-people-risk-reporting/decline-people-risk-report
+  capability: mgmt:capability/aggregate-people-risk-reporting
+  kind: command
+  operations:
+  - mgmt:operation/aggregate-people-risk-reporting/decline-people-risk-report
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/aggregate-people-risk-reporting/read-people-risk-report
+  capability: mgmt:capability/aggregate-people-risk-reporting
+  kind: query
+  operations:
+  - mgmt:operation/aggregate-people-risk-reporting/read-people-risk-report
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/benefits-administration/list-plans-on-offer
   capability: mgmt:capability/benefits-administration
   kind: query
@@ -156,6 +236,46 @@ permissions:
   ai_agent: unattended
   description: Lets the holder read which benefit plans are on offer under the approved programme; it shows nothing about any employee.
   described: true
+- id: mgmt:permission/billing-provider-management/record-provider-matter
+  capability: mgmt:capability/billing-provider-management
+  kind: command
+  operations:
+  - mgmt:operation/billing-provider-management/record-provider-matter
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/billing-provider-management/request-provider-action
+  capability: mgmt:capability/billing-provider-management
+  kind: command
+  operations:
+  - mgmt:operation/billing-provider-management/request-provider-action
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/billing-provider-management/record-provider-outcome
+  capability: mgmt:capability/billing-provider-management
+  kind: command
+  operations:
+  - mgmt:operation/billing-provider-management/record-provider-outcome
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/billing-provider-management/read-provider-matter
+  capability: mgmt:capability/billing-provider-management
+  kind: query
+  operations:
+  - mgmt:operation/billing-provider-management/read-provider-matter
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/billing-service-configuration/propose-configuration-change
   capability: mgmt:capability/billing-service-configuration
   kind: command
@@ -796,6 +916,56 @@ permissions:
   ai_agent: unattended
   description: Read the conflict-of-interest rule in force.
   described: true
+- id: mgmt:permission/control-testing/propose-control-test-result
+  capability: mgmt:capability/control-testing
+  kind: command
+  operations:
+  - mgmt:operation/control-testing/propose-control-test-result
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/control-testing/record-auditor-test-result
+  capability: mgmt:capability/control-testing
+  kind: command
+  operations:
+  - mgmt:operation/control-testing/record-auditor-test-result
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/control-testing/approve-control-test-result
+  capability: mgmt:capability/control-testing
+  kind: command
+  operations:
+  - mgmt:operation/control-testing/approve-control-test-result
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/control-testing/decline-control-test-result
+  capability: mgmt:capability/control-testing
+  kind: command
+  operations:
+  - mgmt:operation/control-testing/decline-control-test-result
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/control-testing/read-control-status
+  capability: mgmt:capability/control-testing
+  kind: query
+  operations:
+  - mgmt:operation/control-testing/read-control-status
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/corporate-communications/propose-communication
   capability: mgmt:capability/corporate-communications
   kind: command
@@ -2736,6 +2906,56 @@ permissions:
   ai_agent: with_person
   description: Lets the holder record what the outplacement provider reports back about one departing employee.
   described: true
+- id: mgmt:permission/own-deadlock-handling/record-deadlock
+  capability: mgmt:capability/own-deadlock-handling
+  kind: command
+  operations:
+  - mgmt:operation/own-deadlock-handling/record-deadlock
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/own-deadlock-handling/request-deadlock-coaching
+  capability: mgmt:capability/own-deadlock-handling
+  kind: command
+  operations:
+  - mgmt:operation/own-deadlock-handling/request-deadlock-coaching
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/own-deadlock-handling/record-coaching-outcome
+  capability: mgmt:capability/own-deadlock-handling
+  kind: command
+  operations:
+  - mgmt:operation/own-deadlock-handling/record-coaching-outcome
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/own-deadlock-handling/request-executive-decision
+  capability: mgmt:capability/own-deadlock-handling
+  kind: command
+  operations:
+  - mgmt:operation/own-deadlock-handling/request-executive-decision
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/own-deadlock-handling/record-executive-decision
+  capability: mgmt:capability/own-deadlock-handling
+  kind: command
+  operations:
+  - mgmt:operation/own-deadlock-handling/record-executive-decision
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/pay-and-reward-decisions/check-pay-within-published-rates
   capability: mgmt:capability/pay-and-reward-decisions
   kind: query
@@ -3826,6 +4046,56 @@ permissions:
   ai_agent: with_person
   description: See whether a supplier's invoice for a purchase of the corporation is waiting for a run, paid or stopped.
   described: true
+- id: mgmt:permission/supplier-risk-and-exit-planning/propose-supplier-risk-assessment
+  capability: mgmt:capability/supplier-risk-and-exit-planning
+  kind: command
+  operations:
+  - mgmt:operation/supplier-risk-and-exit-planning/propose-supplier-risk-assessment
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/supplier-risk-and-exit-planning/propose-exit-plan
+  capability: mgmt:capability/supplier-risk-and-exit-planning
+  kind: command
+  operations:
+  - mgmt:operation/supplier-risk-and-exit-planning/propose-exit-plan
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/supplier-risk-and-exit-planning/approve-assessment-or-plan
+  capability: mgmt:capability/supplier-risk-and-exit-planning
+  kind: command
+  operations:
+  - mgmt:operation/supplier-risk-and-exit-planning/approve-assessment-or-plan
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/supplier-risk-and-exit-planning/decline-assessment-or-plan
+  capability: mgmt:capability/supplier-risk-and-exit-planning
+  kind: command
+  operations:
+  - mgmt:operation/supplier-risk-and-exit-planning/decline-assessment-or-plan
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/supplier-risk-and-exit-planning/read-supplier-risk-position
+  capability: mgmt:capability/supplier-risk-and-exit-planning
+  kind: query
+  operations:
+  - mgmt:operation/supplier-risk-and-exit-planning/read-supplier-risk-position
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/team-and-consolidated-bookkeeping/record-book-entry
   capability: mgmt:capability/team-and-consolidated-bookkeeping
   kind: command

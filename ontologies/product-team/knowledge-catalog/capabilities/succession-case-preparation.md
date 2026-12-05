@@ -87,7 +87,7 @@ Not settled; each is an open question:
 
 - [The succession, transfer and retirement of a product are reserved to the Management Team](../../../management/knowledge-catalog/policies/product-succession-and-retirement-reserved-to-the-management-team.md) (Management Team, draft).
 - [Determining that a team is failing is reserved to the Management Team](../../../management/knowledge-catalog/policies/team-failure-determination-reserved-to-the-management-team.md) (Management Team, draft).
-- [First members and rebuilding in the portfolio](../../../management/knowledge-catalog/policies/first-members-and-rebuilding-in-portfolio.md) (Management Team, draft).
+- [First members and rebuilding sit in Product portfolio management](../../../management/knowledge-catalog/policies/first-members-and-rebuilding-in-portfolio.md) (Management Team, draft).
 - Arranging cover when the team cannot run its product is reserved to the Management Team: Product Team domain map, Decisions from review. No catalog policy states it yet.
 - No rule in a catalog says what a succession case holds or who writes it; that members write it themselves rests on the graph's candidate mode and its reason.
 
