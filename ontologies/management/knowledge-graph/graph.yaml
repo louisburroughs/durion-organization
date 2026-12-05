@@ -22504,3 +22504,9 @@ edges:
     props:
       basis: "Management domain map, decision of 5 December 2026; contracts/common-vacancy-definition.md precondition 5"
       note: "The vacancy cannot be opened until the team's own check gives \"fits\" against the existing budget. It depends on the result of the check, not on a confirmation."
+  - from: mgmt:capability/common-consensus-decision-making
+    to: bss:capability/consensus-facilitation
+    type: precedes
+    props:
+      basis: "Management domain map, decision of 5 December 2026; contracts/common-consensus-decision-making.md guarantee 8"
+      note: "A hiring decision the team cannot reach by consensus goes first to Business Support's consensus facilitation. On failure only. Not for the Management Team's own hires."

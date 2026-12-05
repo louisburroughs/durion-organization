@@ -17621,3 +17621,9 @@ edges:
     props:
       basis: "pt:catalog/contract/member-selection-and-hiring"
       note: "Offered when the team is about to interview; not a condition. Business Support's contract says parallel_with (see conflicts)"
+  - from: bss:capability/consensus-facilitation
+    to: mgmt:capability/escalated-deadlock-resolution
+    type: precedes
+    props:
+      basis: "Management domain map, decision of 5 December 2026; contracts/common-consensus-decision-making.md guarantee 8"
+      note: "A hiring decision still unresolved after facilitation is escalated to the Management Team. Not for the Management Team's own hires."
