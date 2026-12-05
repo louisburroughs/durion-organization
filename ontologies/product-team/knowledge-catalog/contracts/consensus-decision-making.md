@@ -19,15 +19,16 @@ sources:
 
 # Consensus decision-making: capability contract
 
-Promises whoever brings a collective matter to the team that it ends in one of two ways only: a decision the team reached by consensus, or no decision. Never a vote, never a tie-breaker. It sits in **Consensus decisions & escalation** (Product Team, Management domain). `pt:journey/member-hiring` uses it twice: the need for a new member (stage 1) and the choice of candidate (stage 5). The grouping of inputs and outputs is *Proposed*.
+Promises whoever brings a collective matter to the team that it ends in one of two ways only: a decision the team reached by consensus, or no decision. Never a vote, never a tie-breaker. It sits in **Consensus decisions & escalation** (Product Team, Management domain). `pt:journey/member-hiring` uses it twice: the consensus to open a vacancy (stage 3) and the choice of candidate (stage 6). It fills the slot Consensus decision-making (common) (`mgmt:catalog/contract/common-consensus-decision-making`) and follows it. The grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The matter to decide | A question the team must decide collectively | Any of the team's domains (journey `pt:journey/consensus-decision`, "Comes from") | depends on the matter | always |
-| A gap in the team's membership | A responsibility no present member takes | Responsibilities & TMLUs (context map, "commitments & gaps") | no | at stage 1 of the hiring journey |
-| The candidates the team has interviewed | Who the candidates are and what the team learned of them | Membership & hiring | yes; held in the team's own records, in Membership & hiring | at stage 5 of the hiring journey |
+| The membership need | What the team lacks and what a new member is needed for. Stated, not agreed by a consensus decision of its own (decision of 5 December 2026, Management domain map, Decisions from review) | Membership & hiring (`pt:capability/membership-need-identification`) | no | at stage 3 of the hiring journey |
+| The result of the budget check | Whether the planned hire fits the team's operating budget (fits, or does not fit). The team's own check, which it weighs in this decision; not an approval, and nobody confirms it (decision of 5 December 2026). Its result binds: the decision to open a vacancy can only be taken on "fits" (precondition 5) | Team budget & P&L (`pt:capability/operating-budget-planning`) | no | at stage 3 of the hiring journey |
+| The candidates the team has interviewed | Who the candidates are and what the team learned of them | Membership & hiring | yes; held in the team's own records, in Membership & hiring | at stage 6 of the hiring journey |
 | Each member's position on the matter | Agreement or not | The team's members | yes; held by the team | always |
 
 ## Outputs
@@ -35,7 +36,7 @@ Promises whoever brings a collective matter to the team that it ends in one of t
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | A decision of the team | What the team decided | The subdomain that raised the matter; recording is a separate candidate capability (`pt:capability/team-decision-record`) | depends on the matter |
-| The need for a new member, decided | That the team needs a new member | Team budget & P&L (budget check, stage 2); Membership & hiring | no |
+| The decision to open a vacancy | That the team has agreed to open a vacancy for the membership need | Membership & hiring (`pt:capability/vacancy-definition`) | no |
 | The team's selection | The selected person's identity | Membership & hiring | yes; held in Membership & hiring |
 | No decision | That the matter is undecided | The subdomain that raised the matter | no |
 
@@ -43,54 +44,68 @@ Promises whoever brings a collective matter to the team that it ends in one of t
 
 1. The matter is one the team must decide collectively (specification, Background). A matter within one member's agreed delegated authority is not handled here (`pt:catalog/invariant/consensus-not-voting`, point 4).
 2. The matter is not reserved outside the team (domain map, "What the team decides, and what is reserved", reserved column).
-3. Stage 1: Responsibility allocation has surfaced a gap in the team's membership (scenario "The team agrees by consensus that it needs a new member").
-4. Stage 5: the team has interviewed the candidates for a vacancy (scenario "The team selects a candidate by consensus").
+3. Stage 3: a membership need has been stated and the team knows the result of the check of the planned hire against its budget (scenario "The team agrees by consensus to open a vacancy"; made true by `pt:capability/membership-need-identification` and `pt:capability/operating-budget-planning`). The need is not agreed by a consensus decision of its own; this is the only consensus before selection (decision of 5 December 2026, Management domain map, Decisions from review). The check is the team's own: no role and no other team confirms or approves the budget for the hire, and the team weighs the result in this decision (same decision). What the result must be is precondition 5. This replaces the earlier precondition (Responsibility allocation has surfaced a gap, for a consensus on the need at stage 1), removed by the decision of 5 December 2026.
+4. Stage 6: the team has interviewed the candidates for a vacancy (scenario "The team selects a candidate by consensus").
+5. Stage 3: the result of the team's own check of the planned hire against its existing operating budget is "fits" (scenarios "The team agrees by consensus to open a vacancy" and "The team cannot agree to open a vacancy for a hire that does not fit its budget"). The consensus to open the vacancy can only be taken on that result; a result of "does not fit" stops the vacancy (decision of 5 December 2026, Management domain map, Decisions from review, "When a team's own check says a planned hire does not fit its operating budget, what can the team do?"). It is a condition on the result of the team's own check, not a confirmation or an approval by anyone. It applies to the decision to open a vacancy only, not to other matters the team decides.
 
 ## Guarantees
 
 1. A matter is a decision of the team only when the team has reached consensus on it (scenario "The team decides a matter by consensus").
 2. A majority never decides, and no vote or tie-breaker settles a matter (scenario "A majority does not decide for the team").
 3. A matter without consensus stays undecided; the team can ask Business Support to coach and advise it, and a matter that stays unresolved goes to the Management Team (scenario "An unresolved matter leaves the team undecided, not outvoted").
-4. Once the team agrees it needs a new member, the hiring journey can go on to the budget check (scenario "The team agrees by consensus that it needs a new member").
+4. Opening a vacancy is a decision of the team only by consensus; no vacancy is defined or opened while consensus is not reached (scenario "The team agrees by consensus to open a vacancy"). This replaces the earlier guarantee (once the team agrees it needs a new member, the journey goes on to the budget check), removed by the decision of 5 December 2026: the need is not agreed by consensus and the budget check comes before this decision.
 5. One candidate is the team's selection only by consensus; no candidate is selected while consensus is not reached (scenario "The team selects a candidate by consensus").
 6. The capability carries the decision being reached properly, not its content; nobody consents for a member (capability entry, Roles and How it is done; no scenario).
+7. Opening a vacancy for a planned hire whose budget check gave "does not fit" is never a decision of the team: the members' agreement to open it anyway does not make it one, and no vacancy is defined or opened on it (scenario "The team cannot agree to open a vacancy for a hire that does not fit its budget"; decision of 5 December 2026). It promises nothing about what the team does next.
+8. A hiring decision (to open the vacancy, stage 3, or to select a candidate, stage 6) that the team cannot reach by consensus goes first to Business Support's consensus facilitation (subdomain Consensus facilitation & escalation support), then by escalation to the Management Team (Governance, which resolves escalated deadlocks) (scenario "A hiring decision without consensus goes to consensus facilitation first, then to the Management Team"; decision of 5 December 2026, Management domain map, Decisions from review). The outcome of that route is not the team's decision: it only returns the matter to the team. The escalation gives direction, and the team must then reach consensus itself before anything proceeds (scenario "The outcome of an escalation returns a hiring decision to the team"; decision of 5 December 2026, same table). Throughout, guarantees 4 and 5 hold: no vacancy is opened and no candidate is selected on the outcome of an escalation alone, only on the team's own consensus. It promises nothing about how facilitation or escalation works, when a failed consensus counts as a persistent deadlock, or what happens if the team still cannot reach consensus after the matter has returned to it (open questions 2 and 9).
 
 ## Error behaviour
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The team has not reached consensus | `pt.declined.consensus-not-reached` | The matter is not a decision of the team; no option stands | Keep working on it, ask Business Support for coaching and advice, or escalate an unresolved issue to the Management Team (separate candidate capabilities) |
+| The team has not reached consensus | `pt.declined.consensus-not-reached` | The matter is not a decision of the team; no option stands | Keep working on it, ask Business Support for coaching and advice, or escalate an unresolved issue to the Management Team (separate candidate capabilities). For a hiring decision (to open the vacancy, or to select a candidate) the order is set (guarantee 8; decision of 5 December 2026): Business Support's consensus facilitation first (`bss:capability/consensus-facilitation`, asked for through `pt:capability/facilitation-and-mediation-requests`), then escalation to the Management Team (`mgmt:capability/escalated-deadlock-resolution`, through `pt:capability/deadlock-escalation`). The outcome only returns the matter to the team: it is direction, and the team must then reach consensus itself before a vacancy is opened or a candidate is selected. How facilitation and escalation work, and what happens if the team still cannot reach consensus, are not set here (open questions 2 and 9) |
 | A vote or tie-breaker is proposed to settle the matter | `pt.declined.vote-or-tie-breaker` | The matter is not decided | Return to seeking consensus |
 | The matter is reserved outside the team | `pt.not-permitted.matter-reserved-outside-team` | The team makes no decision on it | Take it to where the domain map reserves it |
+| A decision on opening a vacancy is asked for and no membership need has been put to the team | `pt.not-ready.membership-need-not-put-to-team` | No decision on a vacancy is made | State the need (`pt:capability/membership-need-identification`), then bring it to the team |
+| A decision on opening a vacancy is asked for and the result of the budget check is not known to the team | Open: no code is defined | No decision on a vacancy is made | Check the planned hire against the team budget (`pt:capability/operating-budget-planning`), then bring the matter to the team |
+| A decision on opening a vacancy is asked for and the result of the budget check is "does not fit" | `pt.declined.hire-does-not-fit-budget` | Opening the vacancy is not a decision of the team, whatever the members' positions; no vacancy is defined or opened (guarantee 7) | Do not open the vacancy. The decision can be taken only when the team's own check gives "fits" against the existing budget; what the team does to get there is not recorded (open question 8) |
 | A member, or a candidate for membership, has a personal stake in the matter | `pt.undecided.personal-stake-in-decision` | Open: no source says how this changes the decision | Stop and raise the open question (the conflict-of-interest rule comes from the Management Team and is not in a catalog) |
 | A failed consensus may have become a persistent deadlock | `pt.undecided.persistent-deadlock-criteria` | The matter stays undecided | Stop and raise the open question (domain map, open question 2) |
 
 ## Rules enforced
 
 - `pt:catalog/invariant/consensus-not-voting`: guarantees 1 to 3 and the first two error rows.
-- `pt:catalog/policy/team-selects-its-own-members` (point 3): the selection at stage 5 is a collective decision; guarantee 5.
+- `pt:catalog/policy/team-selects-its-own-members` (point 3): the selection at stage 6 is a collective decision; guarantee 5.
+- Preconditions 3 and 5 and guarantees 4, 7 and 8 rest on the decisions of 5 December 2026 (Management domain map, Decisions from review); no policy or invariant in a catalog states them yet.
 
 ## Related capabilities
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `pt:capability/consensus-decision-making` | requires | `pt:capability/responsibility-allocation` | At stage 1 the matter decided is the gap that allocation surfaced (precondition 3). Holds for this journey only, so the graph does not hold this edge: `requires` must hold in any journey. The graph holds `responsibility-allocation` `triggers` this capability |
-| `pt:capability/operating-budget-planning` | requires | `pt:capability/consensus-decision-making` | The budget check starts from the membership need agreed by consensus (guarantee 4; operating-budget-planning entry, Starts when) |
-| `pt:capability/member-selection-and-hiring` | requires | `pt:capability/consensus-decision-making` | Selection starts only once the need is agreed by consensus, and its outcome is this capability's stage 5 decision |
+| `pt:capability/operating-budget-planning` | precedes | `pt:capability/consensus-decision-making` | Stage 2 before stage 3: the team decides on opening the vacancy knowing the need and the result of the budget check, and only on a result of "fits" (preconditions 3 and 5; decisions of 5 December 2026). Not `requires`: that would have to hold in every journey, and preconditions 3 and 5 hold for the decision to open a vacancy only |
+| `pt:capability/consensus-decision-making` | precedes | `pt:capability/vacancy-definition` | Guarantee 4: no vacancy is defined before the consensus to open |
+| `pt:capability/member-selection-and-hiring` | requires | `pt:capability/consensus-decision-making` | The vacancy it selects for was opened by this capability's stage 3 decision, and its outcome is this capability's stage 6 decision (guarantee 5) |
+| `pt:capability/consensus-decision-making` | precedes | `bss:capability/consensus-facilitation` | Guarantee 8: a hiring decision the team cannot reach by consensus goes first to Business Support's consensus facilitation. Only when consensus fails, so `precedes` and not `requires` or `triggers`. Proposed; not in a graph (as in the common contract) |
+
+No longer hold (decision of 5 December 2026: the need is not agreed by a consensus decision of its own, and the budget check comes before the consensus): `pt:capability/operating-budget-planning` `requires` this capability (the budget check started from the need agreed by consensus), and `pt:capability/responsibility-allocation` `triggers` this capability (a surfaced gap was brought to the team for a decision on the need at stage 1). Both are still in the graph and are to be removed there; the earlier row "this capability `requires` `pt:capability/responsibility-allocation`" (never in the graph) goes with them.
 
 ## Links
 
 - Capability entry: [`../capabilities/consensus-decision-making.md`](../capabilities/consensus-decision-making.md)
 - Specification: [`../specifications/consensus-decision-making.feature`](../specifications/consensus-decision-making.feature)
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md), [`../policies/team-selects-its-own-members.md`](../policies/team-selects-its-own-members.md)
-- Decisions: Product Team domain map, Purpose and Management domain row "Consensus decisions & escalation".
-- Cross-domain contracts it relies on: none written for this journey. Coaching and escalation cross to Business Support and the Management Team (context map: "conflict coaching"; "limits, contract signature, escalations"), outside this slice.
+- Decisions: Product Team domain map, Purpose and Management domain row "Consensus decisions & escalation". Management domain map, Decisions from review, 5 December 2026 (the need is not agreed by consensus before the budget check; there is no budget confirmation; the vacancy cannot be opened until the hire fits the existing budget; where a failed consensus on a hiring decision goes; the outcome of consensus facilitation and escalation only returns the matter to the team).
+- Common version: [`common-consensus-decision-making`](../../../management/knowledge-catalog/contracts/common-consensus-decision-making.md) (the slot this capability fills).
+- Cross-domain contracts it relies on: none written for this journey. Coaching and escalation cross to Business Support and the Management Team (context map: "conflict coaching"; "limits, contract signature, escalations") through separate capabilities (`bss:capability/consensus-facilitation`, `mgmt:capability/escalated-deadlock-resolution`; guarantee 8).
 
 ## Open questions
 
 1. What counts as consensus, and who must take part for a decision to stand, are not defined. Guarantee 1 cannot be checked more closely until they are.
-2. The escalation procedure and the criteria for persistent deadlock are still to define (domain map, open question 2).
+2. The escalation procedure and the criteria for persistent deadlock are still to define (domain map, open question 2). The decision of 5 December 2026 on where a failed hiring consensus goes (guarantee 8) sets the route only and leaves both open.
 3. Whether a member with a personal stake, or a candidate for membership, takes part in the decision.
-4. Whether the team may delegate the need or the selection to one member under agreed delegated authority (policy `team-selects-its-own-members`, note on point 3).
+4. Whether the team may delegate opening a vacancy or the selection to one member under agreed delegated authority (policy `team-selects-its-own-members`, note on point 3). Settled; no longer open, for the need: it is not a consensus decision of its own (decision of 5 December 2026).
 5. No time limit is recorded for any decision, hiring included.
 6. Guarantee 6 and the "reserved outside the team" row have no scenario in the specification.
+7. No error code is defined for a decision on opening a vacancy asked for before the result of the budget check is known (the common contract has none either).
+8. What the team does after a budget result of "does not fit" is not recorded: the decision of 5 December 2026 says only that the vacancy cannot be opened until the hire fits the existing budget, and that opening anyway, and changing the budget first so that the hire fits, were not chosen (Operating budget planning (common) contract, open questions 9 to 11).
+9. What happens if the team still cannot reach consensus after the matter has returned to it with direction is not recorded. The decision of 5 December 2026 says only that nothing proceeds until the team itself reaches consensus. It speaks of hiring decisions only; whether it holds for other matters the team decides is not recorded either.

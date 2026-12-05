@@ -4,8 +4,10 @@
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
 # Kept visible: stating a staffing need decides nothing. No operation here opens a
-# vacancy or decides for the team; what to do about a need is the team's consensus
-# decision, in Consensus decision-making.
+# vacancy or decides for the team. A stated need goes to the team's own budget check
+# (Operating budget management, stage 2); what to do about it is the team's consensus
+# decision on opening a vacancy, in Consensus decision-making (stage 3). The need is not
+# a consensus decision of its own (decision of 5 December 2026, Management domain map).
 
 id: "bss:tools/operations/staffing-needs-identification"
 status: draft
@@ -64,7 +66,7 @@ operations:
     when_to_use: >-
       Use it when the team identifies skills or capacity it lacks, to prepare a staffing need for the accountable role to look at.
     when_not_to_use: >-
-      A draft changes nothing and is not put to the team until a person approves it.
+      A draft changes nothing and is not passed on to the budget check until a person approves it.
       It never names a member or a candidate, and it never proposes or opens a vacancy.
     inputs:
       - fact: "The demand for the Business Support Team's services"
@@ -103,17 +105,18 @@ operations:
       required: true
       approver_role: "bss:role/bss-membership-coordinator"
       moment: before_effect
-      what_is_approved: "That the drafted staffing need is the one to put to the team; whether the gap is real stays the team's consensus decision."
+      what_is_approved: "That the drafted staffing need is the one to pass on to the budget check; whether to open a vacancy for it stays the team's consensus decision, after that check."
     open: true
     open_note: "Contract open question 2: what makes a shortfall a staffing need is not defined. Open question 4: how workforce planning bears on the need."
 
   - id: "bss:operation/staffing-needs-identification/approve-staffing-need"
-    purpose: "A person approves the drafted staffing need, so that it is put to the team for its consensus decision."
+    purpose: "A person approves the drafted staffing need, so that it is stated and goes to the check of the planned hire against the team budget."
     kind: command
     when_to_use: >-
-      Use it when the accountable role has read the drafted staffing need and finds it is the one to put to the team.
+      Use it when the accountable role has read the drafted staffing need and finds it is the one to pass on to the budget check.
     when_not_to_use: >-
-      It does not agree for the team that the gap is real, and it opens no vacancy.
+      It decides nothing for the team and opens no vacancy: the need is not a consensus decision of its own,
+      and the team decides by consensus on opening a vacancy only after the budget check.
     inputs:
       - fact: "The skills and roles the team lacks, as drafted"
         from: "bss:subdomain/membership-hiring"
@@ -122,7 +125,7 @@ operations:
         note: ""
     outputs:
       - fact: "The skills and roles the team lacks, approved by the accountable role"
-        to: "bss:subdomain/consensus-decisions-escalation"
+        to: "bss:subdomain/team-budget-profit-share-allocation"
         personal_data: false
     preconditions: [1, 2]
     guarantees: [1, 2, 3, 4]
@@ -138,7 +141,7 @@ operations:
       required: true
       approver_role: "bss:role/bss-membership-coordinator"
       moment: before_effect
-      what_is_approved: "The staffing need as it will be put to the team."
+      what_is_approved: "The staffing need as it will be passed on to the budget check."
     open: true
     open_note: "Contract open question 3: the approval rests on the graph's candidate mode only."
 
@@ -146,7 +149,7 @@ operations:
     purpose: "A person declines the drafted staffing need, so that no need is stated from that draft."
     kind: command
     when_to_use: >-
-      Use it when the accountable role finds the draft is not a need to put to the team.
+      Use it when the accountable role finds the draft is not a need to pass on to the budget check.
     when_not_to_use: >-
       It does not decide for the team that it has no staffing need; a member can still bring the matter to the team.
     inputs:
@@ -180,5 +183,5 @@ events: []
 
 open_questions:
   - "No event is written: no context-map row and no cross-domain contract carries the demand view or workforce planning into Membership & hiring (contract open question 1)."
-  - "The approved need passes to Consensus decisions & escalation inside Team Management, where subdomains may share a model; no event is defined."
+  - "The approved need passes to Team budget & profit-share allocation (the budget check, stage 2) inside Team Management, where subdomains may share a model; no event is defined. It no longer passes straight to Consensus decisions & escalation (decision of 5 December 2026, Management domain map)."
   - "The line 'a member can still bring the matter to the team' in decline-staffing-need follows from the consensus rule, not from a scenario of this capability."

@@ -24,24 +24,20 @@ realization_note: "Proposed by the Technical Team (Component sourcing), not deci
 
 operations:
   - id: "tech:operation/hiring-within-corporate-procedures/check-hire-readiness"
-    purpose: "Check what a hire still lacks before it can be handed over: the staffing need, the confirmed budget, the team's selection and the published role."
+    purpose: "Check what a hire still lacks before it can be handed over: the team's selection, the published role and the hiring procedures."
     kind: query
     when_to_use: >-
-      Use it at any point in a hire to see which of the contract's preconditions hold.
+      Use it once the team is selecting or has selected, to see which of the contract's preconditions hold.
     when_not_to_use: >-
       It does not check a candidate or a person, and it does not test the published conditions of employment,
-      which the Management Team tests at intake.
+      which the Management Team tests at intake. It does not check, confirm or approve a budget: the budget check
+      is the team's own, at stage 2 of the journey, and is no condition of the hand-over (decision of 5 December 2026).
     inputs:
-      - fact: "That the team needs a new member, and for which skills"
-        from: "tech:subdomain/membership-hiring"
-        personal_data: false
-        required: always
-        note: "The staffing need."
-      - fact: "That the budget for the hire is confirmed"
-        from: "tech:subdomain/membership-hiring"
+      - fact: "Which published role"
+        from: "mgmt:subdomain/talent-acquisition"
         personal_data: false
         required: conditional
-        note: "Once recorded."
+        note: "Once the team has selected. No context-map row carries it to this subdomain (contract open question 1)."
       - fact: "The corporate procedures a team hires within"
         from: "mgmt:subdomain/talent-acquisition"
         personal_data: false
@@ -51,12 +47,9 @@ operations:
       - fact: "Which preconditions of the hire hold"
         to: "tech:role/membership-coordinator"
         personal_data: false
-    preconditions: [1]
+    preconditions: []
     guarantees: [4]
     errors:
-      - "tech.not-ready.staffing-need-not-identified"
-      - "tech.not-ready.operating-budget-missing"
-      - "tech.not-ready.hire-budget-not-confirmed"
       - "tech.not-ready.member-not-selected"
       - "mgmt.not-found.role-not-published"
       - "mgmt.undecided.hiring-procedures-not-defined"
@@ -65,64 +58,24 @@ operations:
     callers:
       roles:
         - "tech:role/membership-coordinator"
-        - "tech:role/team-budget-steward"
       ai_agent: unattended
       on_behalf_of: required
     open: true
     open_note: "Corporate personnel and budget procedures are not defined, so fit with them cannot be checked (contract open question 2)."
 
-  - id: "tech:operation/hiring-within-corporate-procedures/record-budget-confirmation"
-    purpose: "Record that the budget for the hire is confirmed against the team's operating budget."
-    kind: command
-    when_to_use: >-
-      Use it when the team has identified a staffing need and the Team budget steward confirms the budget for the hire.
-    when_not_to_use: >-
-      Do not use it when the budget does not cover the hire: no rule says what then happens.
-      It does not set or change the team's operating budget.
-    inputs:
-      - fact: "That the team needs a new member, and for which skills"
-        from: "tech:subdomain/membership-hiring"
-        personal_data: false
-        required: always
-        note: "The staffing need."
-      - fact: "The budget the cost of the hire is set against"
-        from: "tech:subdomain/team-budget-profit-share-allocation"
-        personal_data: false
-        required: always
-        note: "The team's operating budget."
-    outputs:
-      - fact: "That the budget for the hire is confirmed"
-        to: "tech:subdomain/membership-hiring"
-        personal_data: false
-    preconditions: [1, 2]
-    guarantees: [1]
-    errors:
-      - "tech.not-ready.staffing-need-not-identified"
-      - "tech.not-ready.operating-budget-missing"
-      - "tech.undecided.hire-not-within-budget"
-    permission: "tech:permission/hiring-within-corporate-procedures/record-budget-confirmation"
-    callers:
-      roles:
-        - "tech:role/team-budget-steward"
-        - "tech:role/membership-coordinator"
-      ai_agent: with_person
-      on_behalf_of: required
-    approval:
-      required: true
-      approver_role: "tech:role/team-budget-steward"
-      moment: before_effect
-      what_is_approved: "That the budget for the hire is confirmed."
-    open: true
-    open_note: "Whether the confirmation is a result of Operating budget planning or a step of this capability is open (contract open question 6), as is a budget that does not cover the hire (open question 2)."
+  # The operation record-budget-confirmation was removed with the decision of 5 December 2026
+  # (Management domain map, Decisions from review): there is no budget confirmation. The budget check
+  # is the hiring team's own check, a check and not an approval, and is not part of this capability.
 
   - id: "tech:operation/hiring-within-corporate-procedures/propose-hire-hand-over"
-    purpose: "Prepare the hand-over of the team's selected hire from the selection, the published role and the confirmed budget."
+    purpose: "Prepare the hand-over of the team's selected hire from the selection and the published role."
     kind: command
     when_to_use: >-
-      Use it when the team has selected a person, to prepare the procedure and budget checks for the Membership coordinator.
+      Use it when the team has selected a person by consensus, to prepare the procedure checks for the Membership coordinator.
     when_not_to_use: >-
-      Never use it for a person the team has not selected. It never compares, ranks or judges a person,
-      and it hands nothing over.
+      Never use it for a person the team has not selected by consensus, and never on the outcome of consensus
+      facilitation or an escalation alone: that outcome only returns the selection to the team (decision of 5 December 2026).
+      It never compares, ranks or judges a person, and it hands nothing over.
     inputs:
       - fact: "The selected person's identity"
         from: "tech:subdomain/membership-hiring"
@@ -134,11 +87,6 @@ operations:
         personal_data: false
         required: always
         note: "No context-map row carries it to this subdomain (contract open question 1)."
-      - fact: "That the budget for the hire is confirmed"
-        from: "tech:subdomain/membership-hiring"
-        personal_data: false
-        required: always
-        note: "Proposed as a condition of the hand-over (contract guarantee 2)."
     outputs:
       - fact: "The prepared hand-over of the selected hire"
         to: "tech:role/membership-coordinator"
@@ -147,7 +95,6 @@ operations:
     guarantees: [4]
     errors:
       - "tech.not-ready.member-not-selected"
-      - "tech.not-ready.hire-budget-not-confirmed"
       - "mgmt.not-found.role-not-published"
       - "mgmt.undecided.hiring-procedures-not-defined"
       - "tech.undecided.hire-outside-corporate-procedures"
@@ -171,7 +118,8 @@ operations:
     when_to_use: >-
       Use it when a person holding the Membership coordinator role confirms the prepared hand-over.
     when_not_to_use: >-
-      Never called by an AI agent. It does not choose the person, and it is not the Management Team's hire approval at intake.
+      Never called by an AI agent. It does not choose the person, it is not the Management Team's hire approval at intake,
+      and it does not confirm or approve a budget (decision of 5 December 2026: no role does).
     inputs:
       - fact: "The prepared hand-over of the selected hire"
         from: "tech:subdomain/membership-hiring"
@@ -186,7 +134,6 @@ operations:
     guarantees: [3, 4]
     errors:
       - "tech.not-ready.member-not-selected"
-      - "tech.not-ready.hire-budget-not-confirmed"
     permission: "tech:permission/hiring-within-corporate-procedures/approve-hire-hand-over"
     callers:
       roles:
@@ -197,9 +144,9 @@ operations:
       required: true
       approver_role: "tech:role/membership-coordinator"
       moment: before_effect
-      what_is_approved: "That the hand-over reflects the team's selection, the published role and the confirmed budget."
+      what_is_approved: "That the hand-over reflects the team's selection and the published role; never the choice of person and never a budget."
     open: true
-    open_note: "What the approval covers, and on what grounds it may be withheld, is open (contract open question 4)."
+    open_note: "What the approval covers, on what grounds it may be withheld, and whether it stays at all (the common version leaves it out) are open (contract open question 4)."
 
   - id: "tech:operation/hiring-within-corporate-procedures/hand-over-selected-hire"
     purpose: "Hand the team's selected hire over to the Management Team for employment."
@@ -207,7 +154,8 @@ operations:
     when_to_use: >-
       Use it when the hand-over is approved, to pass the selected person and the published role to new-hire intake.
     when_not_to_use: >-
-      Never use it without the team's selection or the Membership coordinator's approval.
+      Never use it without the team's selection by consensus or the Membership coordinator's approval,
+      and never on the outcome of an escalation alone (decision of 5 December 2026).
       It does not make the offer, employ the person or carry the findings of any check.
     inputs:
       - fact: "That the hand-over is approved"
@@ -236,7 +184,6 @@ operations:
     guarantees: [2, 3, 4, 5, 6]
     errors:
       - "tech.not-ready.member-not-selected"
-      - "tech.not-ready.hire-budget-not-confirmed"
       - "tech.not-ready.hand-over-not-approved"
       - "mgmt.declined.published-condition-not-met"
       - "mgmt.withdrawn.selected-person-withdrew"
@@ -260,3 +207,5 @@ open_questions:
   - "The mode's rule puts an approval block on hand-over-selected-hire as well as on approve-hire-hand-over; they are one human decision, not two. Whether the hand-over is better treated under the secondary mode (deterministic) is for the method and the steward."
   - "No operation records that the Membership coordinator withheld approval, or why: the grounds are open (contract open question 4)."
   - "No operation covers sourcing of candidates or recruiting partners (entry, open question 9)."
+  - "Settled; no longer open: no operation records, checks or approves a budget for the hire. There is no budget confirmation (decision of 5 December 2026, Management domain map); record-budget-confirmation was removed, and the realization note's 'readiness check' covers the selection, the published role and the procedures only."
+  - "No operation records that a selection went through consensus facilitation and escalation, or what the team does if it still cannot reach consensus afterwards: not recorded (Consensus decision-making (common) contract, open question 12)."

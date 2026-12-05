@@ -2,8 +2,14 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/operating-budget-planning
-# sources: mgmt:rag/organizational-operating-model; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/journey-map.md
+# sources: mgmt:rag/organizational-operating-model; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/management/domain-models/domain-map.md (Decisions from review, 5 December 2026); mgmt:catalog/specification/common-operating-budget-planning
 # Roles are candidates from the Product Team graph. No amounts, periods or thresholds are stated because none is recorded.
+# Not specified because undecided: what the team does after a result of "does not fit"; what "the existing budget" covers
+#          when the budget later changes; how a planned hire is costed;
+#          fit with corporate personnel and budget procedures (not defined).
+# Decided 5 December 2026: the need is stated, not agreed by a consensus of its own, before the check.
+# Decided 5 December 2026: the check is the team's own and gives a result only; nobody approves or confirms it.
+# Decided 5 December 2026: the result binds; the vacancy cannot be opened until the hire fits the existing budget.
 Feature: Operating budget planning
   Drafting and agreeing the team's operating budget for the product, by consensus,
   with Business Support's budget advice.
@@ -19,14 +25,34 @@ Feature: Operating budget planning
     Then the operating budget is agreed
     And the team records the decision
 
-  # Rules: pt invariants/consensus-not-voting; mgmt policies/hiring-within-corporate-procedures
+  # Rules: mgmt policies/hiring-within-corporate-procedures
   # Journey: pt:journey/member-hiring, stage 2
   Scenario: The cost of a planned hire is set against the team's operating budget
-    Given the Product Team has identified, by consensus, a need for a new member
+    Given a need for a new member has been stated
     And the Membership coordinator has supplied the cost of the planned hire
     When the Team finance steward sets that cost against the team's operating budget
     Then the Product Team knows whether the planned hire fits its operating budget
     And the Product Team has the result before the vacancy is opened
+
+  # Journey: pt:journey/member-hiring, stage 2. Decision of 5 December 2026 (Management domain map).
+  Scenario: A planned hire that does not fit the budget stops the vacancy
+    Given the Product Team's own check gives the result that the planned hire does not fit the team's existing operating budget
+    When the vacancy for the planned hire is to be opened
+    Then the vacancy is not opened
+    And the Product Team's consensus to open the vacancy cannot be taken on that result
+    And the vacancy cannot be opened until the hire fits the existing budget
+    And no role and no other team approves or confirms the result
+
+  # Decision of 5 December 2026: the two options below were put to the steward and not chosen.
+  Scenario: A hire that does not fit is not opened by the team agreeing to open it anyway
+    Given the Product Team's own check gives the result that the planned hire does not fit the team's existing operating budget
+    When the members of the Product Team agree to open the vacancy anyway
+    Then the vacancy is not opened
+
+  Scenario: A hire that does not fit is not opened by changing the budget first
+    Given the Product Team's own check gives the result that the planned hire does not fit the team's existing operating budget
+    When the Product Team changes the budget by consensus first so that the hire would fit
+    Then the vacancy is not opened
 
   # Rules: none recorded in the catalog yet. Rests on the operating model, section 09 (evidence, working draft).
   Scenario: A planned hire does not fit the budget and Business Support helps find a path
@@ -35,6 +61,7 @@ Feature: Operating budget planning
     Then the Pricing and budget advisor sets out funding, phasing, pricing or cost alternatives
     And the Business Support Team neither approves nor refuses the hire
     And the Product Team decides which alternative, if any, to take
+    And the vacancy stays unopened until the hire fits the existing budget
 
   # Rules: pt invariants/consensus-not-voting
   Scenario: The team cannot reach consensus on the budget

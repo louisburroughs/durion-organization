@@ -33,9 +33,11 @@ operations:
     purpose: "Bring a collective matter to the team for a decision by consensus."
     kind: command
     when_to_use: >-
-      Use it when a matter must be decided by the team collectively: in the hiring journey, a gap in membership (stage 1) or the choice among interviewed candidates (stage 5).
+      Use it when a matter must be decided by the team collectively: in the hiring journey, whether to open a vacancy (stage 3, once the need is stated and the team's own budget check has given "fits") or the choice among interviewed candidates (stage 6).
     when_not_to_use: >-
       Do not use it for a matter within one member's agreed delegated authority, or for a matter reserved outside the team.
+      Do not use it to have the membership need agreed on its own before the budget check: the need is stated, not decided by consensus (decision of 5 December 2026).
+      Do not use it to open a vacancy for a planned hire whose budget check gave "does not fit".
       It never proposes a vote or a tie-breaker as the way to settle the matter, and it decides nothing itself.
     inputs:
       - fact: "A question the team must decide collectively"
@@ -43,25 +45,32 @@ operations:
         personal_data: false
         required: always
         note: "Comes from any of the team's domains. Whether it holds personal data depends on the matter."
-      - fact: "A responsibility no present member takes"
-        from: "pt:subdomain/responsibilities-tmlus"
+      - fact: "What the team lacks and what a new member is needed for"
+        from: "pt:subdomain/membership-hiring"
         personal_data: false
         required: conditional
-        note: "At stage 1 of the hiring journey."
+        note: "At stage 3 of the hiring journey. The stated membership need; it is not agreed by a consensus decision of its own."
+      - fact: "Whether the planned hire fits the team's operating budget"
+        from: "pt:subdomain/team-budget-pl"
+        personal_data: false
+        required: conditional
+        note: "At stage 3 of the hiring journey. The result of the team's own check: not an approval, and nobody confirms it. The decision to open a vacancy can only be taken on a result of fits (precondition 5)."
       - fact: "Who the candidates are and what the team learned of them"
         from: "pt:subdomain/membership-hiring"
         personal_data: true
         required: conditional
-        note: "At stage 5 of the hiring journey. Held in the team's own records, in Membership & hiring."
+        note: "At stage 6 of the hiring journey. Held in the team's own records, in Membership & hiring."
     outputs:
       - fact: "A question the team must decide collectively"
         to: "pt:role/consensus-facilitator"
         personal_data: false
-    preconditions: [1, 2, 3, 4]
-    guarantees: [2, 6]
+    preconditions: [1, 2, 3, 4, 5]
+    guarantees: [2, 6, 7]
     errors:
       - "pt.not-permitted.matter-reserved-outside-team"
       - "pt.declined.vote-or-tie-breaker"
+      - "pt.not-ready.membership-need-not-put-to-team"
+      - "pt.declined.hire-does-not-fit-budget"
       - "pt.undecided.personal-stake-in-decision"
     permission: "pt:permission/consensus-decision-making/request-team-decision"
     callers:
@@ -75,7 +84,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 3: whether a member with a personal stake, or a candidate for membership, takes part is not recorded. Open question 4: whether the need or the selection may be delegated to one member."
+    open_note: "Contract open question 3: whether a member with a personal stake, or a candidate for membership, takes part is not recorded. Open question 4: whether opening a vacancy or the selection may be delegated to one member. Open question 7: no error code is defined for a decision on opening a vacancy asked for before the result of the budget check is known."
 
   - id: "pt:operation/consensus-decision-making/record-consensus-outcome"
     purpose: "Record how a matter ended: the team reached consensus on it, or it stays undecided."
@@ -85,6 +94,8 @@ operations:
     when_not_to_use: >-
       Never use it to record a vote, a majority, a tally of positions or a tie-breaker as the outcome: without consensus the only outcome is no decision.
       Nobody gives a position for a member, and no caller or tool derives the outcome for the team.
+      Never use it to record the outcome of consensus facilitation or of an escalation as the team's decision: that outcome is direction and only returns the matter to the team, which must then reach consensus itself.
+      Never use it to record a decision to open a vacancy for a planned hire whose budget check gave "does not fit".
       It is not the team's lasting decision record, which is a separate candidate capability.
     inputs:
       - fact: "A question the team must decide collectively"
@@ -101,10 +112,7 @@ operations:
       - fact: "What the team decided"
         to: "pt:subdomain/consensus-decisions-escalation"
         personal_data: false
-      - fact: "That the team needs a new member"
-        to: "pt:subdomain/team-budget-pl"
-        personal_data: false
-      - fact: "That the team needs a new member"
+      - fact: "That the team has agreed to open a vacancy for the membership need"
         to: "pt:subdomain/membership-hiring"
         personal_data: false
       - fact: "The selected person's identity"
@@ -113,11 +121,12 @@ operations:
       - fact: "That the matter is undecided"
         to: "pt:subdomain/consensus-decisions-escalation"
         personal_data: false
-    preconditions: [1, 2, 3, 4]
-    guarantees: [1, 2, 3, 4, 5, 6]
+    preconditions: [1, 2, 3, 4, 5]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
     errors:
       - "pt.declined.consensus-not-reached"
       - "pt.declined.vote-or-tie-breaker"
+      - "pt.declined.hire-does-not-fit-budget"
       - "pt.undecided.personal-stake-in-decision"
       - "pt.undecided.persistent-deadlock-criteria"
     permission: "pt:permission/consensus-decision-making/record-consensus-outcome"
@@ -127,13 +136,13 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 1: what counts as consensus, and who must take part for a decision to stand, are not defined. Open question 2: the criteria for persistent deadlock. Open question 5: no time limit is recorded."
+    open_note: "Contract open question 1: what counts as consensus, and who must take part for a decision to stand, are not defined. Open question 2: the criteria for persistent deadlock. Open question 5: no time limit is recorded. Open question 9: what happens if the team still cannot reach consensus after an escalation has returned the matter to it."
 
   - id: "pt:operation/consensus-decision-making/check-team-decision"
     purpose: "Check whether a matter is a decision of the team or is still undecided."
     kind: query
     when_to_use: >-
-      Use it before work that depends on a team decision starts: in the hiring journey, before the budget check and before selection.
+      Use it before work that depends on a team decision starts: in the hiring journey, before the vacancy is defined and opened and before the selected hire is handed over.
     when_not_to_use: >-
       It changes nothing and does not show any member's position.
     inputs:
@@ -168,10 +177,10 @@ operations:
     open_note: ""
 
 open_questions:
-  - "No event is written for the agreed membership need passed to Team budget & P&L (Finance domain): no cross-domain contract carries it."
+  - "Settled; no longer open: no agreed membership need is passed to Team budget & P&L, because the need is not agreed by a consensus decision of its own and the budget check comes before the consensus to open the vacancy (decision of 5 December 2026). Still open: no cross-domain contract carries the result of the budget check from Team budget & P&L (Finance domain) into this decision, so no consuming event is written for it."
   - "The outputs go to the subdomain that raised the matter, which can be any of the team's domains; no cross-domain contract carries a team decision out of the Management domain."
   - "A member's position must come from that member, but the graph has no role id for a team member as such, so callers.roles cannot express that only the member gives it."
   - "No error code exists for a matter that is not collective (within one member's agreed delegated authority, precondition 1)."
-  - "No error code exists for the stage preconditions not holding (no gap surfaced, precondition 3; candidates not interviewed, precondition 4)."
+  - "No error code exists for the stage preconditions not holding (the result of the budget check not known to the team, precondition 3; candidates not interviewed, precondition 4)."
   - "Whether record-consensus-outcome and the separate candidate capability pt:capability/team-decision-record are one recording or two is not settled by the contract."
   - "Mode human-only means check-team-decision is also closed to AI agents; whether a query on the outcome alone could be opened is a mode question for the graph, not decided here."

@@ -16,7 +16,9 @@ sources:
 
 # Operating budget management
 
-Setting and managing the Business Support Team's own operating budget. This entry is written for the hiring journey, where the capability sets the cost of a planned vacancy against that budget and gives the budget confirmation for the vacancy; setting the budget itself and managing spending through the period belong to other journeys and are not examined here.
+Setting and managing the Business Support Team's own operating budget. This entry is written for the hiring journey, where the capability sets the cost of a planned vacancy against that budget, so that the team knows whether the planned hire fits before a vacancy is opened; setting the budget itself and managing spending through the period belong to other journeys and are not examined here.
+
+The check is the team's own: a check, not an approval. It gives a result only (the hire fits, or it does not). There is no budget confirmation: no role, no other team and not the Management Team confirms or approves the budget for a hire (decision of 5 December 2026, Management domain map, Decisions from review). The result binds all the same: the vacancy cannot be opened until the hire fits the existing budget (later decision of the same day, same table). The common version of this capability is [Operating budget planning (common)](../../../management/knowledge-catalog/capabilities/common-operating-budget-planning.md), in the Management catalog.
 
 ## Where it sits
 
@@ -28,11 +30,11 @@ The graph gives the capability no `relates_to` edge to another subdomain. It is 
 
 Candidates from the graph; none is agreed.
 
-- **Accountable:** Business Support budget steward (`bss:role/bss-budget-steward`): "preparing and tracking the Business Support Team's operating budget".
+- **Accountable:** Business Support budget steward (`bss:role/bss-budget-steward`): "preparing and tracking the Business Support Team's operating budget". The steward keeps the budget and sets the cost against it; the steward approves and confirms nothing for a hire.
 - **Contributing:** the graph lists no contributing role for this capability.
-- **In the hiring journey, stage 3:** Business Support membership coordinator (the vacancy), Business Support budget steward, and the Management Team's People and pay framework steward (the published role and its base pay).
+- **In the hiring journey, stage 2:** Business Support budget steward and Business Support membership coordinator (the cost of the planned vacancy).
 
-The graph makes the budget steward a contributor to Vacancy definition ("Confirmation of the budget for the vacancy") and to Hiring under corporate procedures ("Confirmation of the team budget for the hire").
+The graph still makes the budget steward a contributor to Vacancy definition ("Confirmation of the budget for the vacancy") and to Hiring under corporate procedures ("Confirmation of the team budget for the hire"). Those two edges describe a budget confirmation, which the decision of 5 December 2026 removed; they are to be brought into line in the graph.
 
 ## How it is done
 
@@ -40,20 +42,23 @@ Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason g
 
 ## Starts when
 
-In the hiring journey: the team has agreed by consensus to open a vacancy (stage 2) and the vacancy is being defined (stage 3, "Definition of the vacancy and budget confirmation").
+In the hiring journey: a staffing need has been stated (stage 1), and the cost of the planned hire is then checked against the team budget (stage 2, "Check of the hire against the team budget"). The need is not agreed by a consensus decision of its own before the check (decision of 5 December 2026, Management domain map, Decisions from review).
 
 In its own journey (`bss:journey/operating-budget-cycle`): a budget period begins, or the team's funding changes. Not examined here.
 
 ## Ends when
 
-In the hiring journey: the team knows whether the planned vacancy fits its operating budget, and the budget steward's confirmation of the team budget for the vacancy has been given to Membership & hiring; or it has not been given and the vacancy goes no further on budget grounds (what then follows is open).
+In the hiring journey: the team knows whether the planned vacancy fits its operating budget. On a result of "fits" the journey moves to the consensus on opening the vacancy and the definition of the vacancy (stage 3), where the team decides knowing the need and the result of the check. On a result of "does not fit" the journey does not move to stage 3: the vacancy cannot be opened until the hire fits the existing budget (decision of 5 December 2026).
 
 ## Exceptions
 
-No recorded decision settles an exception for this capability. Each of these is an open question:
+Settled by a recorded decision:
 
-- The planned vacancy does not fit the team's operating budget.
-- The vacancy would need the budget to change. A budget, or a change to it, is a collective matter of the team (journey `bss:journey/operating-budget-cycle`, stage 2, "Consensus on the budget"; candidate), so a change goes to Consensus decision-making.
+- **The planned vacancy does not fit the team's operating budget.** The result binds: the vacancy cannot be opened until the hire fits the existing budget, and the team's consensus to open it can only be taken on a result of "fits". The check stays the team's own and nobody approves or confirms it. Opening the vacancy anyway by consensus, and changing the budget by consensus first so that the hire fits, were put to the steward and not chosen (decision of 5 December 2026, Management domain map, Decisions from review, "When a team's own check says a planned hire does not fit its operating budget, what can the team do?"). What the team does next is open (open question 3).
+- **A change to the budget.** A budget, or a change to it, is a collective matter of the team and is agreed by its consensus (same decisions; journey `bss:journey/operating-budget-cycle`, stage 2, "Consensus on the budget"; candidate). It is not a way to open a vacancy for a hire that does not fit.
+
+Not settled; each is an open question:
+
 - The fit of the hire with the corporate personnel and budget procedures. They are not defined (operating model, "To define"), and this capability speaks for the team's own budget only.
 - The team has no agreed operating budget yet. How the team's funding becomes its operating budget, and who confirms it, is not recorded (journey map, gap on the operating budget cycle, stage 1).
 
@@ -61,14 +66,15 @@ No recorded decision settles an exception for this capability. Each of these is 
 
 No new rule is written for this capability.
 
-- [Hiring within corporate procedures](../../../management/knowledge-catalog/policies/hiring-within-corporate-procedures.md) (Management Team, draft): the reason a budget confirmation exists in this journey. Its content is undefined.
+- [Hiring within corporate procedures](../../../management/knowledge-catalog/policies/hiring-within-corporate-procedures.md) (Management Team, draft): the reason the check exists in this journey. Its content is undefined.
 - [Published roles and base pay](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md) (Management Team, draft): the vacancy is for a published role with a published base pay rate.
-- [Consensus, never voting](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md) (Product Team, draft), as the Business Support domain map and the operating model extend it to this team: the decision to open the vacancy, and any change to the budget.
+- [Consensus, never voting](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md) (Product Team, draft), as the Business Support domain map and the operating model extend it to this team: the decision to open the vacancy (stage 3, after this check), and any change to the budget.
 - [Financial advice is advisory](../policies/financial-advice-is-advisory.md) (draft) concerns advice to Product Teams. Whether the Business Support Team takes budget advice from its own Financial Advisory domain for its own budget is not recorded.
+- The binding result rests on the decision of 5 December 2026 only; no policy or invariant in a catalog states it yet.
 
 ## Used by
 
-- `bss:journey/member-hiring`, "Hiring a Business Support Team member", stage 3, Definition of the vacancy and budget confirmation.
+- `bss:journey/member-hiring`, "Hiring a Business Support Team member", stage 2, Check of the hire against the team budget.
 - `bss:journey/operating-budget-cycle`, "Setting and managing the team's operating budget" (stages 1 and 3), which is this capability's own journey; and `bss:journey/demand-and-capacity-planning`, `bss:journey/budget-planning-advice` and `bss:journey/external-training-programme-adoption`. None is taken through phase 5 yet.
 
 ## Specification
@@ -81,16 +87,16 @@ No new rule is written for this capability.
 
 ## Personal data
 
-None in this journey. The cost set against the budget is the cost of a planned vacancy for a published role, never of a person: at stage 3 nobody has been selected. A member's pay is held in Human Resources (Management Team) and is not an input here.
+None in this journey. The cost set against the budget is the cost of a planned vacancy for a published role, never of a person: at stage 2 nobody has been selected. A member's pay is held in Human Resources (Management Team) and is not an input here.
 
 ## Open questions
 
-1. **What "confirmed" means** for the team budget for a vacancy or a hire, and whether the confirmation is a condition of opening the vacancy or of the hand-over (Hiring under corporate procedures, entry open question 3). The confirmation rests on the graph and a candidate journey stage only.
-2. **One confirmation or two.** The graph names a confirmation "of the budget for the vacancy" (Vacancy definition, stage 3) and "of the team budget for the hire" (Hiring under corporate procedures, stage 7). Whether they are the same fact, and whether it is recorded here or there, is not recorded; the tool design of Hiring under corporate procedures already has an operation that records it.
-3. **A vacancy that does not fit the budget.** No rule says whether the vacancy stops, waits or goes to a change of budget.
-4. **How a planned vacancy is costed** (published base pay only, or with benefits, employer payroll taxes and equipment) and where the figures come from. Needs agreement from `mgmt-human-resources` and `mgmt-finance-investor-relations`. The answer depends on US federal law and on the state the hire works in (not known), and differs in Canada; no source is in the RAG.
-5. **How the team's funding becomes its operating budget**, who confirms it, and what the budget period is.
-6. **Whether a budget change in this journey needs its own consensus decision.** Stage 3 lists no Consensus decision-making.
+1. Settled; no longer open: there is no budget confirmation. The check is the team's own and gives a result only; no role, no other team and not the Management Team confirms or approves the budget for a hire, and none is a condition of opening the vacancy or of the hand-over (decision of 5 December 2026, Management domain map, Decisions from review). The number is kept so that references to the questions below still hold.
+2. Settled; no longer open: with no budget confirmation there is neither one confirmation nor two (same decision). The operation that recorded one in the tool design of Hiring under corporate procedures, and the one in this capability's own tool design, were removed. The number is kept so that references to the questions below still hold.
+3. Settled; no longer open: a vacancy that does not fit the budget cannot be opened until the hire fits the existing budget (decision of 5 December 2026; Exceptions). Still open: what the team does after a result of "does not fit" (whether the need is dropped, kept or restated, and whether and when the check may be made again); what "the existing budget" covers when the budget later changes for another reason or a new period begins; and where the result is recorded, for how long a result of "fits" stands and where it is noticed that a vacancy was opened without one. Nobody approves or confirms the check, so the last may not be answered with an approval (Operating budget planning (common), open questions 9 to 11).
+4. **How a planned vacancy is costed** (published base pay only, or with benefits, employer payroll taxes and equipment) and where the figures come from. Needs agreement from `mgmt-human-resources` and `mgmt-finance-investor-relations`. The answer depends on US federal law and on the state the hire works in (not known), and differs in Canada; no source is in the RAG. The cost is supplied before the vacancy is defined (stage 2 comes before stage 3), so which published role it rests on at that point is also not recorded.
+5. **How the team's funding becomes its operating budget**, who confirms it, and what the budget period is. This is the journey map's gap on the operating budget cycle and concerns the budget itself, not a hire's fit with it.
+6. **Whether a budget change in this journey needs its own consensus decision.** Since the decision of 5 December 2026 the hire must fit the existing budget, and changing the budget by consensus first so that the hire fits was not chosen; whether anything of this question remains is for the steward.
 7. **Corporate personnel and budget procedures are not defined.**
 8. **No Business Support capability names the team's own spending decisions** (journey map, gap on the operating budget cycle, stage 3).
 9. **Role question, parked:** who holds the Business Support budget steward role is a role question for the Management domain map's open questions.

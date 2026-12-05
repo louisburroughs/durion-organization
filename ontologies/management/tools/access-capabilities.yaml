@@ -176,7 +176,6 @@ access_capabilities:
   described: true
   permissions:
   - mgmt:permission/team-hiring-within-procedures/check-hire-readiness
-  - mgmt:permission/team-hiring-within-procedures/record-budget-fit
   basis: contributes
   roles:
   - mgmt:role/management-budget-steward

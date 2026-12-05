@@ -27,4 +27,4 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Payroll tax withholding](payroll-tax-withholding.feature) | 3 scenarios. | draft |
 | [Pre-employment background check](pre-employment-background-check.feature) | 3 scenarios. | draft |
 | [Role and pay frameworks](role-and-pay-frameworks.feature) | 5 scenarios. | draft |
-| [Team hiring within procedures](team-hiring-within-procedures.feature) | 4 scenarios. | draft |
+| [Team hiring within procedures](team-hiring-within-procedures.feature) | 5 scenarios. | draft |

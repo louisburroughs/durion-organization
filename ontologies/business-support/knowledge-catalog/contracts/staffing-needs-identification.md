@@ -19,7 +19,7 @@ sources:
 
 # Staffing needs identification: capability contract
 
-Promises the Business Support Team that a staffing need put to it states the skills and roles it lacks, was worked out from service demand and members' commitments, and was approved by a person before it reached the team; and that stating a need decides nothing. It sits in **Membership & hiring** (Business Support Team, Team Management) and is used at stage 1 of `bss:journey/member-hiring`. The grouping of inputs and outputs is *Proposed*.
+Promises the Business Support Team that a stated staffing need states the skills and roles it lacks, was worked out from service demand and members' commitments, and was approved by a person before it was passed on; and that stating a need decides nothing: the need goes to the budget check (stage 2) and then to the team's consensus decision on opening a vacancy (stage 3), and is not a consensus decision of its own (decision of 5 December 2026, Management domain map, Decisions from review). It sits in **Membership & hiring** (Business Support Team, Team Management) and is used at stage 1 of `bss:journey/member-hiring`. The grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
@@ -34,7 +34,7 @@ Promises the Business Support Team that a staffing need put to it states the ski
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The drafted staffing need | The skills and roles the team lacks, as drafted | Business Support membership coordinator | no |
-| The staffing need, put to the team | The skills and roles the team lacks, approved by the accountable role | Consensus decisions & escalation (the team's consensus decision on opening a vacancy) | no |
+| The stated staffing need | The skills and roles the team lacks, approved by the accountable role | Team budget & profit-share allocation (Operating budget management), for the check at stage 2; then Consensus decisions & escalation (Consensus decision-making), for the decision on opening a vacancy at stage 3 | no |
 | No staffing need | That no need was stated | Membership & hiring | no |
 
 ## Preconditions
@@ -44,9 +44,9 @@ Promises the Business Support Team that a staffing need put to it states the ski
 
 ## Guarantees
 
-1. A staffing need put to the team states the skills and roles the team lacks, worked out from the two views ("A staffing need is stated from demand and commitments").
-2. A drafted staffing need is not put to the team until the Business Support membership coordinator approves it; until then nothing changes ("A drafted staffing need is not put to the team until a person approves it").
-3. Stating a staffing need opens no vacancy and decides nothing: what to do about the need is the team's consensus decision ("Stating a staffing need does not open a vacancy").
+1. A stated staffing need states the skills and roles the team lacks, worked out from the two views, and goes to the check of the planned hire against the team budget ("A staffing need is stated from demand and commitments").
+2. A drafted staffing need is not passed on to the budget check until the Business Support membership coordinator approves it; until then nothing changes ("A drafted staffing need is not passed on until a person approves it").
+3. Stating a staffing need opens no vacancy and decides nothing: what to do about the need is the team's consensus decision on opening a vacancy, at stage 3, after the budget check ("Stating a staffing need does not open a vacancy").
 4. A staffing need names skills and roles, never a member or a candidate ("A staffing need names skills and roles, not a person").
 
 ## Error behaviour
@@ -54,38 +54,39 @@ Promises the Business Support Team that a staffing need put to it states the ski
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The demand view or the view of work against commitments is missing | `bss.not-ready.staffing-need-inputs-missing` | No staffing need is drafted | Obtain the missing view (Service usage & demand reporting; Project management), then start again |
-| A drafted staffing need is to be put to the team and the accountable role has not approved it | `bss.not-ready.staffing-need-not-approved` | The need is not put to the team (guarantee 2) | Ask the Business Support membership coordinator to approve or decline the draft |
+| A drafted staffing need is to be passed on to the budget check and the accountable role has not approved it | `bss.not-ready.staffing-need-not-approved` | The need is not passed on (guarantee 2) | Ask the Business Support membership coordinator to approve or decline the draft |
 | Whether a shortfall counts as a staffing need cannot be told, because no measure is defined | `bss.undecided.staffing-need-measure` | Open | Stops and raises the open question (entry, open question 2) |
 | The need appears to conflict with the company's workforce planning | `bss.undecided.staffing-need-and-workforce-planning` | Open: no source says how the two relate | Stops and raises the open question (entry, open question 4) |
 
 ## Rules enforced
 
-- `pt:catalog/invariant/consensus-not-voting` (points 1 and 2, as far as the Business Support domain map and the operating model extend them to this team): guarantee 3. The capability never decides for the team.
+- `pt:catalog/invariant/consensus-not-voting` (points 1 and 2, as far as the Business Support domain map and the operating model extend them to this team): guarantee 3, for the decision on opening a vacancy. The capability never decides for the team.
 - `mgmt:catalog/policy/hiring-within-corporate-procedures`: nothing is enforced here; a vacancy that follows a need is opened within the procedures, outside this capability.
 
 ## Related capabilities
 
-Edges to capabilities of `bss:journey/member-hiring`.
+Edges to capabilities of `bss:journey/member-hiring`. The last row rests on the decision of 5 December 2026 (Management domain map, Decisions from review); it replaces the earlier row in which this capability `triggers` Consensus decision-making, which no longer holds.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Team capacity planning (`bss:capability/team-capacity-planning`) | precedes | Staffing needs identification | Same stage here; in `bss:journey/capacity-and-staffing-review`, which this journey comes from, the comparison of demand with capacity (stage 1) comes before the staffing need (stage 2). Mere order: no source says which capability supplies the view in precondition 2 |
 | Demand and capacity planning (`bss:capability/demand-and-capacity-planning`) | precedes | Staffing needs identification | The same two stages; the graph relates this capability to Service usage & demand reporting as "source of demand". Mere order, for the same reason |
-| Staffing needs identification | triggers | Consensus decision-making (`bss:capability/consensus-decision-making`) | Guarantee 1: the approved need is put to the team for its consensus decision on opening a vacancy (stage 2) |
+| Staffing needs identification | precedes | Operating budget management (`bss:capability/operating-budget-management`) | Guarantee 1: the stated need goes to the budget check (stage 1 before stage 2); the consensus on opening a vacancy follows the check, at stage 3 |
 
 ## Links
 
 - Capability entry: [`../capabilities/staffing-needs-identification.md`](../capabilities/staffing-needs-identification.md)
 - Specification: [`../specifications/staffing-needs-identification.feature`](../specifications/staffing-needs-identification.feature)
 - Rules: [`consensus-not-voting`](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md), [`hiring-within-corporate-procedures`](../../../management/knowledge-catalog/policies/hiring-within-corporate-procedures.md)
-- Decisions: Business Support domain map, Decisions from review, "How does Business Support run itself?".
+- Decisions: Business Support domain map, Decisions from review, "How does Business Support run itself?"; Management domain map, Decisions from review, 5 December 2026 ("In hiring a team member, is the need for a new member agreed by consensus before the budget check?").
+- Common version: [`common-need-identification`](../../../management/knowledge-catalog/contracts/common-need-identification.md) (Management catalog), the slot this capability fills.
 - Cross-domain contracts it relies on: none exists. No context-map row carries the demand view or workforce planning into Membership & hiring.
 
 ## Open questions
 
 1. No context-map row carries the demand view from Service usage & demand reporting, or workforce planning from Talent acquisition, into Membership & hiring. No cross-domain contract was written and the tool design has no event.
 2. What makes a shortfall a staffing need is not defined.
-3. Guarantee 2 rests on the graph's candidate mode only; whether the accountable role's approval is wanted before the team's own consensus decision is not recorded.
+3. Guarantee 2 rests on the graph's candidate mode only; whether the accountable role's approval is wanted before the need goes to the budget check is not recorded.
 4. How the company's workforce planning bears on the team's need; the input is marked Open.
 5. Which capability in Project management supplies the view of work against commitments.
 6. What is recorded when no staffing need is stated, and for how long, is not recorded.
