@@ -22,7 +22,7 @@ Making the Business Support Team's own collective decisions by consensus of its 
 
 Subdomain **Consensus decisions & escalation**, in the Business Support Team's **Team Management** domain. (A subdomain says where the responsibility sits; it does not act.) The domain map: "Making the team's own collective decisions by consensus. Unresolved issues go to the Management Team."
 
-The graph relates the capability to Consensus facilitation & escalation support ("facilitation of consensus when asked") and to Governance in the Management Team ("the code of conduct and the conflict-of-interest rule the team applies"). The second is a context-map row: "Consensus decisions & escalation | Code of conduct and conflict-of-interest rule | Into Business Support".
+The graph relates the capability to Consensus facilitation & escalation support ("facilitation of consensus when asked") and to Governance in the Management Team ("the code of conduct and the conflict-of-interest rule the team applies"). The second is a context-map row: "Consensus decisions & escalation | Code of conduct and conflict-of-interest rule | Into Business Support". Since the decision of 5 December 2026 the context map also carries the team's own failed hiring consensus to Consensus facilitation & escalation support, and its own hiring decisions, escalated when consensus is still not reached after facilitation, to the Management Team.
 
 ## Roles
 
@@ -30,7 +30,7 @@ Candidates from the graph; none is agreed.
 
 - **Accountable:** Business Support consensus steward (`bss:role/bss-consensus-steward`): convening the team's consensus decisions, "without authority over members".
 - **Contributing:** the graph lists no contributing role for this capability.
-- **In the hiring journey:** Business Support consensus steward at stage 2; Business Support membership coordinator, Business Support consensus steward and People-practice trainer at stage 6.
+- **In the hiring journey:** Business Support consensus steward and Business Support membership coordinator at stage 3; Business Support membership coordinator, Business Support consensus steward and People-practice trainer at stage 6.
 
 The steward is accountable for the decision being reached properly, not for its content. The decision belongs to the members.
 
@@ -42,7 +42,7 @@ Candidate, from the graph: mode **human-only**, with **AI-assisted** as a second
 
 A matter the team must decide collectively is raised. In the hiring journey this happens twice:
 
-- Stage 2, Consensus on opening a vacancy: a staffing need has been put to the team (from Staffing needs identification).
+- Stage 3, Consensus on opening a vacancy, and definition of the vacancy: a staffing need has been stated (stage 1, Staffing needs identification) and the planned hire checked against the team budget (stage 2, Operating budget management), with a result of "fits", and the team must decide, knowing both, whether to open a vacancy. This is the only consensus before selection: the need is not agreed by a consensus decision of its own. On a result of "does not fit" the decision to open cannot be taken (decisions of 5 December 2026, Management domain map, Decisions from review; see Exceptions).
 - Stage 6, Selection of the new member by the team: the team has candidates for its vacancy and must choose one.
 
 ## Ends when
@@ -54,6 +54,8 @@ Recording the decision so members can find and revisit it is a separate candidat
 ## Exceptions
 
 - **No consensus.** The matter stays undecided inside the team. A majority does not decide it and nobody breaks the tie ([consensus, never voting](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md), as extended to this team; see Rules). An unresolved issue goes to the Management Team (domain map); taking it there is a separate candidate capability (`bss:capability/escalation-to-management-team`).
+- **No consensus on a hiring decision** (to open the vacancy, stage 3, or to select a candidate, stage 6). The route is the same as a Product Team's: Business Support's consensus facilitation first (subdomain Consensus facilitation & escalation support; `bss:capability/consensus-facilitation`), then escalation to the Management Team (Governance, which resolves escalated deadlocks; `mgmt:capability/escalated-deadlock-resolution`). The outcome is not the team's decision: it only returns the matter to the team. The escalation gives direction, and the team must then reach consensus itself before anything proceeds. No vacancy is opened and nobody is selected on the outcome of an escalation alone (decisions of 5 December 2026, Management domain map, Decisions from review: "When a team other than a Product Team cannot reach consensus on a hiring decision ..., where does it go?" and "When a hiring decision has gone through consensus facilitation and escalation, does the outcome count as the team's own decision?"). Parked, not decided: that Business Support would be facilitating its own disagreement. How facilitation and escalation work, and what happens if the team still cannot reach consensus, are not set here (open questions 3, 4 and 11).
+- **Opening a vacancy for a planned hire that does not fit the budget.** The team's consensus to open a vacancy can only be taken on a result of "fits" from its own budget check; a result of "does not fit" stops the vacancy, and the members' agreement to open it anyway does not make it a decision of the team (decision of 5 December 2026). The check is the team's own and nobody approves or confirms it. What the team does next is not recorded ([Operating budget management](operating-budget-management.md), open question 3).
 - **Matter within one member's delegated authority.** Not a collective decision: "Individuals act independently within agreed delegated authority" (operating model, "Consensus, not voting"; evidence).
 - **Matter reserved to the Management Team.** The team cannot decide it by consensus. The context map names reserved decisions (contracts above delegated limits, IP assignment, escalated deadlocks); the Business Support domain map has no table of what the team decides and what is reserved.
 - **A member has a personal stake.** The rule the team applies comes from Governance (context-map row above). How it changes a consensus decision is not recorded; see Open questions.
@@ -69,7 +71,7 @@ No new rule is written for this capability.
 ## Used by
 
 - `bss:journey/member-hiring`, "Hiring a Business Support Team member":
-  - stage 2, Consensus on opening a vacancy
+  - stage 3, Consensus on opening a vacancy, and definition of the vacancy
   - stage 6, Selection of the new member by the team
 - `bss:journey/consensus-decision`, "Making a team decision by consensus" (stages 1 and 3), which is this capability's own journey.
 - Other Business Support journeys, among them the operating budget cycle, profit-share allocation, capacity review, responsibility reallocation and new-service introduction; see [`../../domain-models/journey-map.md`](../../domain-models/journey-map.md). They are not taken through phase 5 yet.
