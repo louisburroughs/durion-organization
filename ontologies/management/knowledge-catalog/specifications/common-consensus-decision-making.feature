@@ -12,6 +12,8 @@
 #          a member's personal stake. See the entry's Differences and Open questions.
 # Decided 5 December 2026: the need is not a consensus decision of its own; the only consensus before selection
 #          is the consensus to open the vacancy, after the budget check.
+# Decided 5 December 2026: the consensus to open a vacancy can only be taken on a result of "fits" from the team's own
+#          budget check; a result of "does not fit" stops the vacancy. What the team does next is not specified (undecided).
 Feature: Consensus decision-making (common)
   The team reaches a decision by consensus, never by voting.
 

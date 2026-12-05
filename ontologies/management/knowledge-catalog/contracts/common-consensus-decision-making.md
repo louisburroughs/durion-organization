@@ -45,8 +45,9 @@ Promises whoever brings a collective matter to the team that it ends in one of t
 
 1. The matter is one the team must decide collectively (specification, Background). A matter within one member's agreed delegated authority is not handled here (`pt:catalog/invariant/consensus-not-voting`, point 4).
 2. The matter is not reserved outside the team (entry, Exceptions).
-3. Stage 3: a membership need has been stated and the team knows the result of the check of the planned hire against its budget (scenario "The team agrees by consensus to open a vacancy"; made true by the team's fillers of `mgmt:capability/common-need-identification` and `mgmt:capability/common-operating-budget-planning`). The need is not agreed by a consensus decision of its own; this is the only consensus before selection (decision of 5 December 2026, Management domain map, Decisions from review). The check has been made and its result is known to the team; nothing more is required: no role and no other team confirms or approves the budget for the hire, and the team weighs the result in this decision (same decision). A result of "does not fit" is not stated here to forbid the decision (Open questions, 9).
+3. Stage 3: a membership need has been stated and the team knows the result of the check of the planned hire against its budget (scenario "The team agrees by consensus to open a vacancy"; made true by the team's fillers of `mgmt:capability/common-need-identification` and `mgmt:capability/common-operating-budget-planning`). The need is not agreed by a consensus decision of its own; this is the only consensus before selection (decision of 5 December 2026, Management domain map, Decisions from review). The check has been made and its result is known to the team; no role and no other team confirms or approves the budget for the hire, and the team weighs the result in this decision (same decision). What the result must be is precondition 5.
 4. Stage 6: the team has interviewed the candidates for a vacancy (scenario "The team selects a candidate by consensus"; made true in the team's filler of `mgmt:capability/common-member-selection`).
+5. Stage 3: the result of the team's own check of the planned hire against its existing operating budget is "fits" (scenarios "The team agrees by consensus to open a vacancy" and "The team cannot agree to open a vacancy for a hire that does not fit its budget"; made true by the team's filler of `mgmt:capability/common-operating-budget-planning`). The consensus to open the vacancy can only be taken on that result; a result of "does not fit" stops the vacancy (decision of 5 December 2026, Management domain map, Decisions from review, "When a team's own check says a planned hire does not fit its operating budget, what can the team do?"). It is a condition on the result of the team's own check, not a confirmation or an approval by anyone. It applies to the decision to open a vacancy only, not to other matters the team decides.
 
 ## Guarantees
 
@@ -56,6 +57,7 @@ Promises whoever brings a collective matter to the team that it ends in one of t
 4. Opening a vacancy is a decision of the team only by consensus; no vacancy is defined or opened while consensus is not reached ("The team agrees by consensus to open a vacancy").
 5. One candidate is the team's selection only by consensus; no candidate is selected while consensus is not reached ("The team selects a candidate by consensus").
 6. The capability carries the decision being reached properly, not its content; nobody consents for a member (entry, Roles and How it is done; no scenario).
+7. Opening a vacancy for a planned hire whose budget check gave "does not fit" is never a decision of the team: the members' agreement to open it anyway does not make it one, and no vacancy is defined or opened on it ("The team cannot agree to open a vacancy for a hire that does not fit its budget"; decision of 5 December 2026). It promises nothing about what the team does next.
 
 ## Error behaviour
 
@@ -67,6 +69,7 @@ Promises whoever brings a collective matter to the team that it ends in one of t
 | The matter is reserved outside the team | `mgmt.not-permitted.matter-reserved-outside-team` | The team makes no decision on it | Take it to where it is reserved |
 | A decision on opening a vacancy is asked for and no membership need has been put to the team | `mgmt.not-ready.membership-need-not-put-to-team` | No decision on a vacancy is made | State the need (Need identification (common)), then bring it to the team |
 | A decision on opening a vacancy is asked for and the result of the budget check is not known to the team | Open: no code is defined | No decision on a vacancy is made | Check the planned hire against the team budget (Operating budget planning (common)), then bring the matter to the team |
+| A decision on opening a vacancy is asked for and the result of the budget check is "does not fit" | `mgmt.declined.hire-does-not-fit-budget` | Opening the vacancy is not a decision of the team, whatever the members' positions; no vacancy is defined or opened (guarantee 7) | Do not open the vacancy. The decision can be taken only when the team's own check gives "fits" against the existing budget; what the team does to get there is not recorded (Operating budget planning (common), open questions 9 to 11) |
 | A selection is asked for and the team has no candidates for its vacancy | `mgmt.not-ready.no-candidates-for-vacancy` | Nobody is selected | See the Member selection (common) contract |
 | A member, or a candidate for membership, has a personal stake in the matter | `mgmt.undecided.personal-stake-in-decision` | Open: no source says how this changes the decision | Stop and raise the open question (the conflict-of-interest rule comes from Governance and is not in a catalog) |
 | A failed consensus may have become a persistent deadlock | `mgmt.undecided.persistent-deadlock-criteria` | The matter stays undecided | Stop and raise the open question |
@@ -74,6 +77,7 @@ Promises whoever brings a collective matter to the team that it ends in one of t
 ## Rules enforced
 
 - `pt:catalog/invariant/consensus-not-voting` (as far as the sources extend it to every team): guarantees 1 to 3, precondition 1 and the first three error rows.
+- Precondition 5 and guarantee 7 rest on the decision of 5 December 2026 (Management domain map, Decisions from review); no policy or invariant in a catalog states it yet.
 - `mgmt:catalog/policy/hiring-within-corporate-procedures` (every team selects its own members): the selection at stage 6 is the team's; guarantee 5. For a Product Team also `pt:catalog/policy/team-selects-its-own-members` (point 3).
 
 ## Related capabilities
@@ -82,7 +86,7 @@ Edges to capabilities of `mgmt:journey/common-member-hiring` only, and only wher
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Operating budget planning (common) (`mgmt:capability/common-operating-budget-planning`) | precedes | Consensus decision-making (common) | Stage 2 before stage 3: the team decides on opening the vacancy knowing the need and the result of the budget check (precondition 3; decision of 5 December 2026). Not `requires`: that would have to hold in every journey. Need identification (common) `precedes` the budget check (that slot's contract) and no longer `triggers` this capability |
+| Operating budget planning (common) (`mgmt:capability/common-operating-budget-planning`) | precedes | Consensus decision-making (common) | Stage 2 before stage 3: the team decides on opening the vacancy knowing the need and the result of the budget check, and only on a result of "fits" (preconditions 3 and 5; decisions of 5 December 2026). Not `requires`: that would have to hold in every journey, and preconditions 3 and 5 hold for the decision to open a vacancy only. The dependency on the result is carried by the `requires` edge from Vacancy definition (common) to Operating budget planning (common) (those slots' contracts). Need identification (common) `precedes` the budget check (that slot's contract) and no longer `triggers` this capability |
 | Consensus decision-making (common) | precedes | Vacancy definition (common) (`mgmt:capability/common-vacancy-definition`) | Guarantee 4: no vacancy is defined before the consensus to open (`bss:catalog/contract/consensus-decision-making`) |
 | Member selection (common) (`mgmt:capability/common-member-selection`) | requires | Consensus decision-making (common) | Its outcome is this capability's stage 6 decision (guarantee 5; both fillers' contracts) |
 
@@ -93,7 +97,7 @@ Not carried over: both fillers' contracts say the budget capability `requires` t
 - Capability entry: [`../capabilities/common-consensus-decision-making.md`](../capabilities/common-consensus-decision-making.md)
 - Specification: [`../specifications/common-consensus-decision-making.feature`](../specifications/common-consensus-decision-making.feature)
 - Rules: [`consensus-not-voting`](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md), [`hiring-within-corporate-procedures`](../policies/hiring-within-corporate-procedures.md), [`team-selects-its-own-members`](../../../product-team/knowledge-catalog/policies/team-selects-its-own-members.md)
-- Decisions: Management domain map, Decisions from review, 4 and 5 December 2026 (abstract and concrete journeys; a slot's entry, specification and contract are written once); "How do the Management, Business Support and Technical Teams run themselves?".
+- Decisions: Management domain map, Decisions from review, 4 and 5 December 2026 (abstract and concrete journeys; a slot's entry, specification and contract are written once; the vacancy cannot be opened until the hire fits the existing budget); "How do the Management, Business Support and Technical Teams run themselves?".
 - Fillers' contracts: [Product Team](../../../product-team/knowledge-catalog/contracts/consensus-decision-making.md), [Business Support Team](../../../business-support/knowledge-catalog/contracts/consensus-decision-making.md). The Technical and Management Teams' fillers have none yet.
 - Cross-domain contracts it relies on: none written. Coaching and escalation cross to Business Support and the Management Team through separate capabilities.
 
@@ -107,4 +111,4 @@ Not carried over: both fillers' contracts say the budget capability `requires` t
 6. Guarantee 6 and the rows for delegated authority and reserved matters have no scenario.
 7. Settled; no longer open (precondition 3). The number is kept so that references to the questions below still hold. Still open here: no error code is defined for a decision on opening a vacancy asked for before the budget result is known.
 8. Guarantee 3 keeps the Product Team's wording. For the Business Support Team's own decisions coaching by its own domain is open, and for the Management Team's own decisions "goes to the Management Team" has no recorded meaning (entry, difference 2 and open question 8).
-9. Whether the team may agree to open a vacancy when the result of the budget check is "does not fit": the team weighs the result (decision of 5 December 2026), and no source says that such a result by itself forbids the decision (entry, open question 10).
+9. Settled; no longer open: the team may not agree to open a vacancy when the result of the budget check is "does not fit" (precondition 5, guarantee 7; decision of 5 December 2026; entry, open question 10). The number is kept so that references to the questions still hold. What the team does after such a result is open in the Operating budget planning (common) contract, open questions 9 to 11.
