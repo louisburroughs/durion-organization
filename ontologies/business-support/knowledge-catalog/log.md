@@ -2,6 +2,10 @@
 
 Structural changes to this catalog, newest first: entries added, moved, retired or renamed, and changes to the layout. One line per change. Changes of wording inside an entry are in version control, not here.
 
+## 2026-12-05
+
+- The team's hiring capabilities brought into line with the decisions of 5 December 2026 (no budget confirmation; the budget check binds; one consensus, after it): no entry added or removed; error codes and tool operations for a budget confirmation removed. See [the consolidation note](../../management/domain-models/reviews/hiring-consolidation.md).
+
 ## 2026-12-04
 
 - *Screened shortlist handover* removed (entry, specification, contract, tool design): folded into *Preliminary candidate screening* by the decision of 4 December 2026 in the domain map. Error code `screening-not-completed` removed with it.

@@ -2,6 +2,10 @@
 
 Structural changes to this catalog, newest first: entries added, moved, retired or renamed, and changes to the layout. One line per change. Changes of wording inside an entry are in version control, not here.
 
+## 2026-12-05
+
+- The team's hiring capabilities brought into line with the decisions of 5 December 2026 (no budget confirmation; the budget check binds; one consensus, after it): no entry added or removed; error codes and tool operations for a budget confirmation removed. See [the consolidation note](../../management/domain-models/reviews/hiring-consolidation.md).
+
 ## 2026-12-04
 
 - Journey *Employing a person a team has selected* (`mgmt:journey/new-hire-employment`) taken through phases 5 to 8 in one run: 2 capabilities (hiring within corporate procedures, new-hire onboarding): this catalog's first entries, with `contracts/errors.md`, each capability with entry, specification, contract and tool design; glossary terms and error codes added. All draft.

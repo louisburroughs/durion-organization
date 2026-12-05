@@ -60,7 +60,7 @@ Promises the team that a stated membership need says what the team lacks and wha
 
 ## Related capabilities
 
-Edges to capabilities of `mgmt:journey/common-member-hiring` only. The edge below rests on the decision of 5 December 2026, not on a filler's contract: the Business Support filler's contract still reports `triggers` Consensus decision-making, which no longer holds for the shape.
+Edges to capabilities of `mgmt:journey/common-member-hiring` only. The edge below rests on the decision of 5 December 2026, not on a filler's contract as first written: the Business Support filler's contract reported `triggers` Consensus decision-making, and was brought into line on 5 December 2026 (it now reports `precedes` Operating budget management).
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
@@ -72,7 +72,7 @@ Edges to capabilities of `mgmt:journey/common-member-hiring` only. The edge belo
 - Specification: [`../specifications/common-need-identification.feature`](../specifications/common-need-identification.feature)
 - Rules: [`consensus-not-voting`](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md), [`hiring-within-corporate-procedures`](../policies/hiring-within-corporate-procedures.md)
 - Decisions: Management domain map, Decisions from review, 4 and 5 December 2026 (abstract and concrete journeys; a slot's entry, specification and contract are written once).
-- Fillers' contracts: [`staffing-needs-identification`](../../../business-support/knowledge-catalog/contracts/staffing-needs-identification.md) (Business Support Team). The Technical and Management Teams' fillers have none yet; the Product Team has no filler.
+- Fillers' contracts: [`staffing-needs-identification`](../../../business-support/knowledge-catalog/contracts/staffing-needs-identification.md) (Business Support Team). The Technical and Management Teams' fillers have none yet; nor has the Product Team's filler (`pt:capability/membership-need-identification`, added by the decision of 5 December 2026 that every team fills every slot).
 - Cross-domain contracts it relies on: none exists.
 
 ## Open questions
