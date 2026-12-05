@@ -15,6 +15,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Board reporting](board-reporting.md) | Reports to the board of directors and advisors, including the corporate measures and audit and control findings, and brings back their oversight and approvals. | draft |
 | [Bonus payout](bonus-payout.md) | Pays the bonuses teams allocate from their profit participation. | draft |
 | [Break-glass access custody](break-glass-access-custody.md) | Holding emergency access to critical accounts that one person or one team otherwise controls, and using it to recover them when the holder is unavailable. | draft |
+| [Business model development](business-model-development.md) | Develops the corporate business model and revises it from feedback on how it works in practice. | draft |
 | [Capital allocation](capital-allocation.md) | Allocates capital across the product portfolio and sets the funding envelope for each product and team. | draft |
 | [Cash flow and treasury management](cash-flow-and-treasury-management.md) | Forecasts and manages the corporation's cash position, tracking the plan against receipts and actuals. | draft |
 | [Central revenue collection](central-revenue-collection.md) | Collects all product revenue centrally and attributes it to the team that earned it. | draft |

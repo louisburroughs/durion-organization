@@ -41,6 +41,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Opportunity assessment](opportunity-assessment.md) | Assembles the case for a new product idea, including who it serves and why it falls outside the existing product's scope. | draft |
 | [Opportunity management](opportunity-management.md) | Qualifies leads and works each sales opportunity through to a won or lost outcome. | draft |
 | [Outside service contracting](outside-service-contracting.md) | Agreeing terms with outside service providers, with contract support, and routing anything above the delegated limits for signature. | draft |
+| [Subscription payment terms](payment-terms-and-service-suspension.md) | Sets up each subscription to be paid by card on file or prepayment, leaving the stopping and resuming of service on non-payment to central billing. | draft |
 | [Product business model outline](product-business-model-outline.md) | Sets out, as part of a new product proposal, how the proposed product would earn and what it would need before it pays for itself. | draft |
 | [Product continuity planning](product-continuity-planning.md) | Planning how a successful product stays supported as the team and its members change. | draft |
 | [Product handover](product-handover.md) | Passing the product and its knowledge to successors or a receiving team once the Management Team has decided on a transfer, or to whoever the Management Team arranges as cover when the team cannot run its product. | draft |

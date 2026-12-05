@@ -335,6 +335,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/consensus-facilitator
+- id: pt:access/financial-risk-reporting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/financial-risk-reporting/propose-financial-risk-report
+  - pt:permission/financial-risk-reporting/approve-financial-risk-report
+  - pt:permission/financial-risk-reporting/decline-financial-risk-report
+  - pt:permission/financial-risk-reporting/read-financial-risk-report
+  - pt:permission/financial-risk-reporting/hand-over-financial-risk-report
+  basis: owned_by
+  roles:
+  - pt:role/team-finance-steward
 - id: pt:access/hire-budget-check
   label: Checking a planned hire against the team budget
   description: Asking whether the cost of a planned position fits the team's operating budget, before the vacancy is opened.
@@ -718,6 +731,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/retirement-coordinator
+- id: pt:access/production-infrastructure-operation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/production-infrastructure-operation/propose-production-change
+  - pt:permission/production-infrastructure-operation/approve-production-change
+  - pt:permission/production-infrastructure-operation/decline-production-change
+  - pt:permission/production-infrastructure-operation/request-production-access
+  - pt:permission/production-infrastructure-operation/read-production-state
+  basis: owned_by
+  roles:
+  - pt:role/delivery-engineer
 - id: pt:access/promised-service-level-reading
   label: Reading promised service levels
   description: Read the service levels promised to each customer, to monitor reliability against them or to design plans. Rests on the context-map rows to SRE and Pricing & subscriptions; the graph's edges are to those subdomains, not to the roles.

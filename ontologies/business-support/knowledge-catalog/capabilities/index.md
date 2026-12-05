@@ -84,6 +84,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [TMLU record keeping](tmlu-record-keeping.md) | Keeping the Business Support Team's own TMLU records, outside this repository, and carrying out the retention rules and legal holds that apply to them. | draft |
 | [Trade compliance advice](trade-compliance-advice.md) | Advises the Management Team's compliance owner and Product Teams on the sanctions and export-control constraints that apply, including how a team classifies its own product. | draft |
 | [Vacancy definition](vacancy-definition.md) | Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. | draft |
+| [Vendor security requirements guidance](vendor-security-requirements-guidance.md) | Explains the security requirements vendors must meet and helps a team check a vendor against them. | draft |
 | [Vendor security requirements](vendor-security-requirements.md) | Defines the security requirements vendors must meet and helps assess vendors against them. | draft |
 | [Vendor selection guidance](vendor-selection-guidance.md) | Guidance on the criteria and steps a team uses to choose a vendor. | draft |
 | [Work-to-commitment matching](work-to-commitment-matching.md) | Matching the Business Support Team's planned work to what members have committed to in their TMLUs. | draft |

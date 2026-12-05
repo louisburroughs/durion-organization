@@ -15,6 +15,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Board reporting](board-reporting.feature) | 5 scenarios. | draft |
 | [Bonus payout](bonus-payout.feature) | 4 scenarios. | draft |
 | [Break-glass access custody](break-glass-access-custody.feature) | 4 scenarios. | draft |
+| [Business model development](business-model-development.feature) | 3 scenarios. | draft |
 | [Capital allocation](capital-allocation.feature) | 5 scenarios. | draft |
 | [Cash flow and treasury management](cash-flow-and-treasury-management.feature) | 5 scenarios. | draft |
 | [Central revenue collection](central-revenue-collection.feature) | 4 scenarios. | draft |

@@ -84,6 +84,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [TMLU record keeping](tmlu-record-keeping.feature) | 4 scenarios. | draft |
 | [Trade compliance advice](trade-compliance-advice.feature) | 5 scenarios. | draft |
 | [Vacancy definition](vacancy-definition.feature) | 6 scenarios. | draft |
+| [Vendor security requirements guidance](vendor-security-requirements-guidance.feature) | 4 scenarios. | draft |
 | [Vendor security requirements](vendor-security-requirements.feature) | 4 scenarios. | draft |
 | [Vendor selection guidance](vendor-selection-guidance.feature) | 4 scenarios. | draft |
 | [Work-to-commitment matching](work-to-commitment-matching.feature) | 3 scenarios. | draft |

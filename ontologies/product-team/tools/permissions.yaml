@@ -636,6 +636,56 @@ permissions:
   ai_agent: none
   description: TODO
   described: false
+- id: pt:permission/financial-risk-reporting/propose-financial-risk-report
+  capability: pt:capability/financial-risk-reporting
+  kind: command
+  operations:
+  - pt:operation/financial-risk-reporting/propose-financial-risk-report
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/financial-risk-reporting/approve-financial-risk-report
+  capability: pt:capability/financial-risk-reporting
+  kind: command
+  operations:
+  - pt:operation/financial-risk-reporting/approve-financial-risk-report
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/financial-risk-reporting/decline-financial-risk-report
+  capability: pt:capability/financial-risk-reporting
+  kind: command
+  operations:
+  - pt:operation/financial-risk-reporting/decline-financial-risk-report
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/financial-risk-reporting/read-financial-risk-report
+  capability: pt:capability/financial-risk-reporting
+  kind: query
+  operations:
+  - pt:operation/financial-risk-reporting/read-financial-risk-report
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/financial-risk-reporting/hand-over-financial-risk-report
+  capability: pt:capability/financial-risk-reporting
+  kind: command
+  operations:
+  - pt:operation/financial-risk-reporting/hand-over-financial-risk-report
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/key-dependency-tracking/propose-key-dependency-findings
   capability: pt:capability/key-dependency-tracking
   kind: command
@@ -1522,6 +1572,56 @@ permissions:
   operations:
   - pt:operation/product-retirement-execution/read-product-retirement
   personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/production-infrastructure-operation/propose-production-change
+  capability: pt:capability/production-infrastructure-operation
+  kind: command
+  operations:
+  - pt:operation/production-infrastructure-operation/propose-production-change
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/production-infrastructure-operation/approve-production-change
+  capability: pt:capability/production-infrastructure-operation
+  kind: command
+  operations:
+  - pt:operation/production-infrastructure-operation/approve-production-change
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/production-infrastructure-operation/decline-production-change
+  capability: pt:capability/production-infrastructure-operation
+  kind: command
+  operations:
+  - pt:operation/production-infrastructure-operation/decline-production-change
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/production-infrastructure-operation/request-production-access
+  capability: pt:capability/production-infrastructure-operation
+  kind: command
+  operations:
+  - pt:operation/production-infrastructure-operation/request-production-access
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/production-infrastructure-operation/read-production-state
+  capability: pt:capability/production-infrastructure-operation
+  kind: query
+  operations:
+  - pt:operation/production-infrastructure-operation/read-production-state
+  personal_data: true
   approval: false
   ai_agent: unattended
   description: TODO

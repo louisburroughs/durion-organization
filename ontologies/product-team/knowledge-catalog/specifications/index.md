@@ -40,9 +40,11 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Opportunity assessment](opportunity-assessment.feature) | 4 scenarios. | draft |
 | [Opportunity management](opportunity-management.feature) | 4 scenarios. | draft |
 | [Outside service contracting](outside-service-contracting.feature) | 5 scenarios. | draft |
+| [Subscription payment terms](payment-terms-and-service-suspension.feature) | 4 scenarios. | draft |
 | [Product business model outline](product-business-model-outline.feature) | 4 scenarios. | draft |
 | [Product continuity planning](product-continuity-planning.feature) | 4 scenarios. | draft |
 | [Product handover](product-handover.feature) | 4 scenarios. | draft |
+| [Product health assessment](product-health-assessment.feature) | 3 scenarios. | draft |
 | [Product purchasing](product-purchasing.feature) | 5 scenarios. | draft |
 | [Product results reporting](product-results-reporting.feature) | 5 scenarios. | draft |
 | [Product retirement execution](product-retirement-execution.feature) | 4 scenarios. | draft |

@@ -18,7 +18,7 @@ graph_nodes:
   - mgmt:capability/delegated-limit-setting
 sources:
   - ontologies/management/domain-models/context-map.md (section 3, Other Durion teams: Business Support Team and Governance, "Delegated limits for outside buying, contract signature and team pricing")
-  - ontologies/business-support/domain-models/context-map.md (Management Team: Service catalog & service levels, "limits: outside buying, signature, pricing")
+  - 'ontologies/business-support/domain-models/context-map.md (Management Team: Service catalog & service levels, "limits: outside buying, signature, pricing")'
   - ontologies/management/domain-models/domain-map.md (Governance; Responsibilities confirmed in review; Decisions from review, service credits and refunds)
   - mgmt:catalog/capability/delegated-limit-setting
   - mgmt:catalog/specification/delegated-limit-setting
