@@ -386,6 +386,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/talent-pathway-steward
+- id: tech:access/model-provider-watch
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/model-provider-watch/record-provider-announcement
+  - tech:permission/model-provider-watch/list-teams-known-to-depend-on-model
+  - tech:permission/model-provider-watch/issue-model-change-notice
+  - tech:permission/model-provider-watch/list-model-change-notices
+  basis: owned_by
+  roles:
+  - tech:role/model-provider-watcher
 - id: tech:access/new-hire-onboarding-guide
   label: Onboard a person placed in the Technical Team
   description: Receive a person handed to the team, check that the lab environment is ready, record the welcome and pass the person on to capability assessment.

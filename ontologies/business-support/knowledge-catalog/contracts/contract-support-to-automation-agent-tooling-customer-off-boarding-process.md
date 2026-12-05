@@ -1,0 +1,78 @@
+---
+id: bss:catalog/contract/contract-support-to-automation-agent-tooling-customer-off-boarding-process
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: cross-domain
+context_map_link:
+  from: bss:subdomain/contract-support
+  to: tech:subdomain/automation-agent-tooling
+  carries: The customer off-boarding process the tools automate
+  maps: [ontologies/business-support/domain-models/context-map.md, ontologies/technical/domain-models/context-map.md]
+graph_nodes: [bss:subdomain/contract-support, tech:subdomain/automation-agent-tooling]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/technical/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/off-boarding-process-development, bss:catalog/specification/off-boarding-process-development, pt:catalog/policy/team-carries-out-customer-off-boarding]
+---
+
+# Contract support to Automation & agent tooling, the customer off-boarding process: cross-domain contract
+
+Promises the Technical Team the current customer off-boarding process, so that the tools it builds automate that process and no other.
+
+## Context-map link realized
+
+- Business Support context map, section 4, Technical Team: "Contract support | The customer off-boarding process the tools automate | Out to the team" (`ontologies/business-support/domain-models/context-map.md`).
+- Technical Team context map, Business Support Team: "Automation & agent tooling | The customer off-boarding process the tools automate | Into the Technical Team" (`ontologies/technical/domain-models/context-map.md`).
+
+The two maps word it the same. Both give one direction only (out of Business Support); neither carries back what the tools can and cannot automate (open question 1).
+
+## Owner
+
+Contract support (Business Support Team, Legal) owns the meaning of the off-boarding process that is exposed. Automation & agent tooling (Technical Team) is its customer and builds the tools (Decisions from review, "Which subdomains hold customer off-boarding in each team?"). (A subdomain says where the responsibility lives; the accountable role is a separate question.)
+
+## Exposed
+
+| What | Kind of fact | Personal data | When it is available |
+| --- | --- | --- | --- |
+| The process the tools automate | The current off-boarding process, and each published revision of it | no | Once a person holding the Contract counsel role has published it. None is written yet |
+
+## Required
+
+| What | Kind of fact | Personal data | When it is needed |
+| --- | --- | --- | --- |
+| Nothing a source records | Open: whether Contract support needs to know what the tools automate before it revises the process (open question 1) | no | Open |
+
+## Permitted interactions
+
+An **agreed message** between two teams: the published process, and each revision. Neither side approves the other's work.
+
+| Who (subdomain or role) | May | May not |
+| --- | --- | --- |
+| Automation & agent tooling (Technical Team) | Read the current process and build tools that automate it | Change the process; run the tools for a Product Team (the Technical Team runs nothing in production) |
+| Contract support | Publish the process and its revisions, and explain them | Build the tools or decide how they are built; set a data rule |
+
+## Shared meaning
+
+| Term | Glossary | Note |
+| --- | --- | --- |
+| Off-boarding process | Product Team | Business Support's glossary does not hold it; proposed for it in this run. Whether the Technical glossary holds it was not checked |
+| Customer off-boarding | Product Team | |
+
+## Error behaviour
+
+| When | Code | What the other side does next |
+| --- | --- | --- |
+| The process is asked for and none is published | `bss.not-found.no-off-boarding-process-published` | Asks Contract support; builds nothing on an assumed process |
+| What the tools automate, or a need to change the process, is to come back | `bss.undecided.contract-support-handover-message` | Stops and raises the open question |
+
+## Links
+
+- Capability contracts on each side: [`off-boarding-process-development.md`](off-boarding-process-development.md); Technical Team side: `tech:capability/customer-off-boarding-automation-tooling` (its contract is written in the same run by its own agent; not checked here).
+- Specifications: [`../specifications/off-boarding-process-development.feature`](../specifications/off-boarding-process-development.feature)
+- Rules: [`../../../product-team/knowledge-catalog/policies/team-carries-out-customer-off-boarding.md`](../../../product-team/knowledge-catalog/policies/team-carries-out-customer-off-boarding.md) (statements 1 and 4)
+- Decisions: Business Support domain map, Decisions from review, "Who owns the end of a customer subscription (off-boarding)?" and "Which subdomains hold customer off-boarding in each team?"
+
+## Open questions
+
+1. The row is one-way. Whether what the tools can automate, or a step they cannot, comes back to Contract support is not carried by a row.
+2. The data rules are part of what the tools must respect; the graph names Automation & agent tooling beside subscription-end data handling, and no row carries the data rules to the Technical Team. Needs agreement from `bss-data-management-security` and `tech-ai-agent-engineering`.
+3. Whether a revision of the process obliges a revision of the tools, and by when, is not recorded (`tech:journey/off-boarding-automation-revision`).

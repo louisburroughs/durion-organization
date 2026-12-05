@@ -111,6 +111,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Profit-share allocation](profit-share-allocation.feature) | 5 scenarios. | draft |
 | [Provision and liability accounting](provision-and-liability-accounting.feature) | 4 scenarios. | draft |
 | [Refund and credit issuance](refund-and-credit-issuance.feature) | 4 scenarios. | draft |
+| [Regulator relationship management](regulator-relationship-management.feature) | 5 scenarios. | draft |
 | [Regulatory filings and inspections](regulatory-filings-and-inspections.feature) | 5 scenarios. | draft |
 | [Renewal and licence tracking](renewal-and-licence-tracking.feature) | 4 scenarios. | draft |
 | [Reserved authority definition](reserved-authority-definition.feature) | 4 scenarios. | draft |
@@ -132,6 +133,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Supplier invoice processing](supplier-invoice-processing.feature) | 4 scenarios. | draft |
 | [Supplier payment](supplier-payment.feature) | 5 scenarios. | draft |
 | [Supplier risk and exit planning](supplier-risk-and-exit-planning.feature) | 5 scenarios. | draft |
+| [Tax assessment handling](tax-assessment-handling.feature) | 5 scenarios. | draft |
 | [Team and consolidated bookkeeping](team-and-consolidated-bookkeeping.feature) | 5 scenarios. | draft |
 | [Team decision recording](team-decision-recording.feature) | 4 scenarios. | draft |
 | [Team failure determination](team-failure-determination.feature) | 4 scenarios. | draft |

@@ -576,6 +576,46 @@ permissions:
   ai_agent: unattended
   description: Read whether a person in development has a mentor, and which Mentor.
   described: true
+- id: tech:permission/model-provider-watch/record-provider-announcement
+  capability: tech:capability/model-provider-watch
+  kind: command
+  operations:
+  - tech:operation/model-provider-watch/record-provider-announcement
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/model-provider-watch/list-teams-known-to-depend-on-model
+  capability: tech:capability/model-provider-watch
+  kind: query
+  operations:
+  - tech:operation/model-provider-watch/list-teams-known-to-depend-on-model
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/model-provider-watch/issue-model-change-notice
+  capability: tech:capability/model-provider-watch
+  kind: command
+  operations:
+  - tech:operation/model-provider-watch/issue-model-change-notice
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/model-provider-watch/list-model-change-notices
+  capability: tech:capability/model-provider-watch
+  kind: query
+  operations:
+  - tech:operation/model-provider-watch/list-model-change-notices
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/new-hire-onboarding/record-handover-received
   capability: tech:capability/new-hire-onboarding
   kind: command

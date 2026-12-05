@@ -104,6 +104,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Trade compliance advice](trade-compliance-advice.feature) | 5 scenarios. | draft |
 | [Unresolved issue handover](unresolved-issue-handover.feature) | 4 scenarios. | draft |
 | [Vacancy definition](vacancy-definition.feature) | 6 scenarios. | draft |
+| [Vendor dependency advice](vendor-dependency-advice.feature) | 5 scenarios. | draft |
 | [Vendor performance review guidance](vendor-performance-review-guidance.feature) | 4 scenarios. | draft |
 | [Vendor security requirements guidance](vendor-security-requirements-guidance.feature) | 4 scenarios. | draft |
 | [Vendor security requirements](vendor-security-requirements.feature) | 4 scenarios. | draft |

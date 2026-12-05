@@ -1,0 +1,42 @@
+# id: mgmt:catalog/specification/regulator-relationship-management
+# status: draft
+# steward: TBD
+# capability: mgmt:capability/regulator-relationship-management
+# sources: ontologies/management/domain-models/journey-map.md (mgmt:journey/government-inquiry-response, stage 7;
+#          mgmt:journey/regulatory-filing, stage 5; mgmt:journey/regulatory-inspection, stage 6),
+#          ontologies/management/domain-models/context-map.md (section 3, External parties),
+#          ontologies/management/knowledge-graph/graph.yaml (candidate; basis proposal)
+# rules: none of its own; mgmt:catalog/policy/compliance-leads-every-government-inquiry for the source of an
+#        inquiry's record
+# Not covered, because undecided: whether anything is delivered to a regulator from here; how dealings had
+# outside Compliance reach the history; what the review afterwards tests; what is kept about a contact.
+# See Open questions in capabilities/regulator-relationship-management.md.
+Feature: Regulator relationship management
+
+  Scenario: The outcome of an inquiry is recorded in the history of dealings with the agency
+    Given an inquiry or audit recorded in Compliance has closed
+    When the record of the inquiry is passed on
+    Then the inquiry and its outcome are in the history of dealings with that agency
+    And the entry shows as not yet reviewed
+
+  Scenario: A filing or an inspection is recorded in the history of dealings with the regulator
+    Given a routine compliance filing has been submitted or a routine inspection has been closed
+    When the record of the filing or the inspection is passed on
+    Then it is in the history of dealings with that regulator
+
+  Scenario: A regulator the corporation has not dealt with before is added to those it deals with
+    Given a dealing is passed on for a regulator or government agency that is not yet recorded
+    When the dealing is recorded
+    Then the regulator or agency is among those the corporation deals with
+    And the dealing is the first entry in its history
+
+  Scenario: What was recorded is reviewed afterwards by the Compliance officer
+    Given a dealing has been recorded in the history
+    When the Compliance officer reviews the entry
+    Then the history shows the entry as reviewed
+
+  Scenario: The history conducts no dealing
+    Given a filing, an inspection or an inquiry is still to be made, hosted or answered
+    When it is brought to the history of dealings
+    Then nothing is filed, hosted or answered from the history
+    And the one who brought it is told which capability has the dealing
