@@ -49,7 +49,7 @@ Promises the team that the person it selected, and nobody else, is handed over f
 1. The team has selected the candidate by consensus (specification, "The team's selected hire is handed over for employment"; made true by the team's fillers of `mgmt:capability/common-member-selection` and `mgmt:capability/common-consensus-decision-making`).
 2. The person was selected for a vacancy opened within corporate hiring procedures, for a published role (specification, Background; made true by `mgmt:capability/hiring-procedures` and `mgmt:capability/role-and-pay-frameworks`).
 
-The team's budget confirmation is not a precondition here: three teams' versions have it, the Product Team's does not (entry, difference 2).
+There is no budget condition on the hand-over: the budget check is the team's own check at stage 2, and nobody confirms or approves the budget for a hire (decision of 5 December 2026, Management domain map, Decisions from review; entry, difference 2).
 
 ## Guarantees
 
@@ -66,7 +66,7 @@ The team's budget confirmation is not a precondition here: three teams' versions
 | A hand-over is asked for and the team has not selected a candidate by consensus | `mgmt.not-ready.member-not-selected` | Nobody is handed over | Take the selection to the team's consensus decision. Open: what the team does when it cannot reach consensus on a candidate |
 | No vacancy has been opened within corporate hiring procedures | `mgmt.not-ready.vacancy-not-opened` | Nobody is handed over | Have the vacancy agreed, defined and opened (stage 3 of the shape) |
 | The role is not in the published role and pay frameworks | `mgmt.not-found.role-not-published` | Nobody is handed over | See the role and pay frameworks contract |
-| The hire does not fit the team budget, the hiring procedures or a published role and rate | `mgmt.undecided.hire-outside-procedures-budget-or-rate` | Open: the procedures are not defined | Stop and raise the open question |
+| The hire does not fit the hiring procedures or a published role and rate | `mgmt.undecided.hire-outside-procedures-budget-or-rate` | Open: the procedures are not defined | Stop and raise the open question |
 | No hiring procedures are published yet | `mgmt.undecided.hiring-procedures-not-defined` | Open | Stop and raise the open question |
 | After the hand-over, a published condition of employment is not met | `mgmt.declined.published-condition-not-met`, passed on from intake | The person does not become a member of the team (guarantee 4) | The team decides what to do with its vacancy; Open |
 | After the hand-over, the selected person withdraws or declines the offer | `mgmt.withdrawn.selected-person-withdrew`, passed on from intake | Open | Open (entry, open question 4) |
@@ -103,7 +103,7 @@ Edges to capabilities of `mgmt:journey/common-member-hiring` only, and only wher
 
 ## Open questions
 
-1. Whether the team's budget confirmation is a condition of the hand-over (entry, difference 2).
+1. Settled; no longer open: no budget confirmation is a condition of the hand-over (decision of 5 December 2026, Management domain map; entry, difference 2). The number is kept so that references to the questions below still hold.
 2. What the team hands over beyond the selected person's identity and the published role.
 3. Corporate personnel and budget procedures are not defined, so a hire that does not fit them has no outcome.
 4. What the team does when a hire is declined at intake, the person withdraws, or the team changes its selection after the hand-over.

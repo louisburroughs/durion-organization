@@ -44,7 +44,7 @@ In each team's **Team Management** domain (in the Product Team, the **Management
 No role id is used here; roles are bound per team.
 
 - **Accountable:** the team's membership role (the role each filler is `owned_by`).
-- **Contributing:** the team's budget role (bound per team; see Differences on the budget confirmation).
+- **Contributing:** none in the common version. The team's budget role does not contribute to the hand-over: there is no budget confirmation (decision of 5 December 2026; see Differences, 2).
 - **From the Management Team:** the roles behind the shared capabilities of stage 7 (New-hire intake, Offer of employment, the checks, Employment agreements).
 
 The accountable role is accountable for the hire being carried through. The choice of person is the team's, made in [Member selection (common)](common-member-selection.md).
@@ -105,12 +105,12 @@ Who the selected person is, and how the hire ended, are the team's own records, 
 
 ## Differences between the teams' versions
 
-Where the versions differ the Product Team's wording is kept. Nothing here is decided.
+Where the versions differ the Product Team's wording is kept. Nothing here is decided, except items 2 and 4.
 
 1. **One capability or two.** In the Product Team the selection and the hand-over are one capability filling two slots; in the other three teams the hand-over is its own capability.
-2. **Budget confirmation as a condition of the hand-over.** Business Support, Technical and Management make the team's budget confirmation a precondition of the hand-over (each notes that it rests on candidates only, not a recorded decision). The Product Team's contract has no such precondition: the budget check is its own stage. The shape checks the budget at stage 2. The common contract has no budget precondition.
+2. **Budget confirmation as a condition of the hand-over.** Settled by the decision of 5 December 2026 (Management domain map, Decisions from review): the budget check is the hiring team's own check at stage 2, not an approval; nobody confirms or approves the budget for a hire, and no budget confirmation is a condition of the hand-over. The common contract has no budget condition. The Business Support, Technical and Management versions still carry a budget confirmation as a precondition of the hand-over and are to be brought into line; the Product Team's has none.
 3. **Approval of the hand-over by the team's membership role.** Technical Team only (from its filler's candidate mode). Left out.
-4. **Budget confirmation inside the capability, at an earlier stage.** The Technical Team's filler is also used at its stage 2 and takes the staffing need and the operating budget as inputs. Left out.
+4. **Budget confirmation inside the capability, at an earlier stage.** The Technical Team's filler is also used at its stage 2 and takes the staffing need and the operating budget as inputs. Left out; settled with item 2 (there is no budget confirmation), and that version is to be brought into line.
 5. **The hand-back and placement.** Business Support's version receives the employee back and places the person in the team, then passes to onboarding. The Product Team's says the person is a member of the team once employed by Durion. The Product Team's wording is kept; when a person counts as placed is open.
 6. **Published base pay in the hand-over.** The Management Team's version guarantees that no base pay other than the published rate is put forward. The others name the published role only.
 7. **Own-team conflict of interest and C-level roles.** Management Team only: the people who receive, approve or offer belong to the team that selected; the board sets C-level roles.
@@ -120,7 +120,7 @@ Where the versions differ the Product Team's wording is kept. Nothing here is de
 ## Open questions
 
 1. Corporate personnel and budget procedures are not defined, so a hire that does not fit them has no outcome.
-2. Whether the team's budget confirmation is a condition of the hand-over (difference 2).
+2. Settled; no longer open (difference 2). The number is kept so that references to the questions below still hold.
 3. What the team hands over beyond the selected person's identity and the published role: no agreed message exists.
 4. What the team does when a hire is declined at intake, the person withdraws, or the team changes its selection after the hand-over.
 5. When a person counts as a member of the team (hand-back, start date, first day) is not recorded.

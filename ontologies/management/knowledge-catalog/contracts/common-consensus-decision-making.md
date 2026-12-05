@@ -28,7 +28,7 @@ Promises whoever brings a collective matter to the team that it ends in one of t
 | --- | --- | --- | --- | --- |
 | The matter to decide | A question the team must decide collectively | Any of the team's domains (bound per team) | depends on the matter | always |
 | The membership need | What the team lacks and what a new member is needed for | The team's Membership & hiring subdomain (Need identification (common)) | no | at stage 3 of the hiring shape |
-| The result of the budget check | Whether the planned hire fits the team's operating budget (fits / does not fit). Not a budget confirmation, which stays open | The team's budget subdomain (Operating budget planning (common)) | no | at stage 3 of the hiring shape |
+| The result of the budget check | Whether the planned hire fits the team's operating budget (fits, or does not fit, with what would have to change). The team's own check, which it weighs in this decision; not an approval and not a budget confirmation (decision of 5 December 2026, Management domain map, Decisions from review) | The team's budget subdomain (Operating budget planning (common)) | no | at stage 3 of the hiring shape |
 | The candidates the team has interviewed | Who the candidates are and what the team learned of them | The team's Membership & hiring subdomain (Member selection (common)) | yes; held in the team's own records, in Membership & hiring | at stage 6 of the hiring shape |
 | Each member's position on the matter | Agreement or not | The team's members | yes; held by the team | always |
 
@@ -45,7 +45,7 @@ Promises whoever brings a collective matter to the team that it ends in one of t
 
 1. The matter is one the team must decide collectively (specification, Background). A matter within one member's agreed delegated authority is not handled here (`pt:catalog/invariant/consensus-not-voting`, point 4).
 2. The matter is not reserved outside the team (entry, Exceptions).
-3. Stage 3: a membership need has been stated and the team knows the result of the check of the planned hire against its budget (scenario "The team agrees by consensus to open a vacancy"; made true by the team's fillers of `mgmt:capability/common-need-identification` and `mgmt:capability/common-operating-budget-planning`). The need is not agreed by a consensus decision of its own; this is the only consensus before selection (decision of 5 December 2026, Management domain map, Decisions from review).
+3. Stage 3: a membership need has been stated and the team knows the result of the check of the planned hire against its budget (scenario "The team agrees by consensus to open a vacancy"; made true by the team's fillers of `mgmt:capability/common-need-identification` and `mgmt:capability/common-operating-budget-planning`). The need is not agreed by a consensus decision of its own; this is the only consensus before selection (decision of 5 December 2026, Management domain map, Decisions from review). The check has been made and its result is known to the team; nothing more is required: no role and no other team confirms or approves the budget for the hire, and the team weighs the result in this decision (same decision). A result of "does not fit" is not stated here to forbid the decision (Open questions, 9).
 4. Stage 6: the team has interviewed the candidates for a vacancy (scenario "The team selects a candidate by consensus"; made true in the team's filler of `mgmt:capability/common-member-selection`).
 
 ## Guarantees
@@ -107,3 +107,4 @@ Not carried over: both fillers' contracts say the budget capability `requires` t
 6. Guarantee 6 and the rows for delegated authority and reserved matters have no scenario.
 7. Settled; no longer open (precondition 3). The number is kept so that references to the questions below still hold. Still open here: no error code is defined for a decision on opening a vacancy asked for before the budget result is known.
 8. Guarantee 3 keeps the Product Team's wording. For the Business Support Team's own decisions coaching by its own domain is open, and for the Management Team's own decisions "goes to the Management Team" has no recorded meaning (entry, difference 2 and open question 8).
+9. Whether the team may agree to open a vacancy when the result of the budget check is "does not fit": the team weighs the result (decision of 5 December 2026), and no source says that such a result by itself forbids the decision (entry, open question 10).

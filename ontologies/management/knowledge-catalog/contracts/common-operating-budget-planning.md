@@ -37,11 +37,11 @@ Promises the team (any of the four) that the cost of a planned hire is set again
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The result of the check | Whether the planned hire fits the team's operating budget (fits / does not fit) | The team, for its consensus decision on opening the vacancy (stage 3); its Membership & hiring subdomain | no |
+| The result of the check | Whether the planned hire fits the team's operating budget (it fits, or it does not, with what would have to change). The team's own check, not an approval | The team, for its consensus decision on opening the vacancy (stage 3); its Membership & hiring subdomain | no |
 | The team's decision on an alternative | Which funding, phasing, pricing or cost alternative the team takes, if any | The team | no |
 | A revised agreed budget, recorded by the team | The team's consensus decision | The team's budget subdomain | no |
 
-Open: whether a **budget confirmation** is also an output (entry, Differences, 2). It is not stated here.
+The result is the only output of the check. There is no budget confirmation: no role, no other team and not the Management Team confirms or approves the budget for a hire; the team weighs the result in its consensus decision to open the vacancy (decision of 5 December 2026, Management domain map, Decisions from review; entry, Differences, 2).
 
 ## Preconditions
 
@@ -91,9 +91,8 @@ Only edges between capabilities of `mgmt:journey/common-member-hiring`, and only
 | `mgmt:capability/common-operating-budget-planning` | precedes | `mgmt:capability/role-and-pay-frameworks` | Stage 2 before stage 3 (Product Team contract). The Business Support contract has the opposite order (entry, Differences, 9) |
 | `mgmt:capability/common-operating-budget-planning` | precedes | `bss:capability/role-and-pay-framework-alignment` | Stage 2 before stage 3 (Product Team contract) |
 | `mgmt:capability/common-operating-budget-planning` | precedes | `mgmt:capability/conditions-of-employment-publication` | Stage 2 before stage 3 (Product Team contract) |
-| `mgmt:capability/common-hiring-within-corporate-procedures` | requires | `mgmt:capability/common-operating-budget-planning` | The hand-over's precondition that the team budget for the hire is confirmed (Business Support contract; the Management Team's hand-over contract has the same condition). Not shown in the Product Team's contract; rests on the open budget confirmation |
 
-The edge to `mgmt:capability/common-vacancy-definition` is reported by that slot's contract. No typed edge is reported to `bss:capability/budget-planning-advice` (same stage, optional): the advice starts on the team's separate request, and no source says the check cannot end without it (Product Team contract).
+Removed by the decision of 5 December 2026 (no budget confirmation): the row in which the hand-over `requires` this capability, and the `requires` edge from `mgmt:capability/common-vacancy-definition` that that slot's contract reported. Neither the hand-over nor the vacancy depends on a confirmation from here. No typed edge is reported to `bss:capability/budget-planning-advice` (same stage, optional): the advice starts on the team's separate request, and no source says the check cannot end without it (Product Team contract).
 
 ## Links
 
@@ -107,7 +106,7 @@ The edge to `mgmt:capability/common-vacancy-definition` is reported by that slot
 ## Open questions
 
 1. Settled; no longer open (precondition 1). The number is kept so that references to the questions below still hold.
-2. **Budget confirmation.** Whether the check gives a confirmation that stages 3 and 7 depend on, or only a result. Would change this specification's outcome and the edges to Vacancy definition and to the hand-over.
+2. Settled; no longer open: the check gives a result only, and there is no budget confirmation (Outputs). The number is kept so that references to the questions below still hold.
 3. **A hire that does not fit and for which no alternative is taken**, and whether guarantee 3 holds for the Business Support Team's own budget.
 4. Whether the check needs its own consensus decision when the hire changes the agreed budget.
 5. How a planned hire is costed, and where the figures come from. Parked.

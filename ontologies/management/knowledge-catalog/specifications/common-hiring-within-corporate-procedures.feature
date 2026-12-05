@@ -11,9 +11,9 @@
 #          4 December 2026; abstract and concrete journeys, 4 and 5 December 2026)
 # A slot: written once for "the team"; each team's filler adds only bindings and recorded differences.
 # Not specified because undecided: a hire that does not fit corporate personnel and budget procedures (not yet defined);
-#          whether the team's budget confirmation is a condition of the hand-over (three teams' versions, not the
-#          Product Team's); a selected person who withdraws; what the team does with its vacancy after a decline.
+#          a selected person who withdraws; what the team does with its vacancy after a decline.
 #          See the entry's Differences and Open questions.
+# Decided 5 December 2026: no budget confirmation is a condition of the hand-over (the budget check is the team's own).
 Feature: Hiring within corporate procedures (common)
   The team hands its selected hire over for employment and follows the corporate hiring procedures.
 
