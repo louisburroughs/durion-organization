@@ -86,8 +86,7 @@ Edges to capabilities of `bss:journey/member-hiring`.
 | Member selection | requires | Consensus decision-making (`bss:capability/consensus-decision-making`) | Guarantee 1: the selection is that capability's stage 6 decision, and none exists without it |
 | Member selection | requires | Vacancy definition (`bss:capability/vacancy-definition`) | Precondition 1: the vacancy the candidates are for. Written by another run |
 | Member selection | requires | Hiring procedures (`mgmt:capability/hiring-procedures`) | Precondition 1: the vacancy is opened within the procedures kept there |
-| Preliminary candidate screening (`bss:capability/preliminary-candidate-screening`) | precedes | Member selection | Stage 5 before stage 6; not required (precondition 3) |
-| Screened shortlist handover (`bss:capability/screened-shortlist-handover`) | precedes | Member selection | Stage 5 before stage 6; the screened candidates are an input only when the team asked |
+| Preliminary candidate screening (`bss:capability/preliminary-candidate-screening`) | precedes | Member selection | Stage 5 before stage 6; not required (precondition 3). The screened candidates, handed over with reasons, are an input only when the team asked |
 | Hiring and interviewing training (`bss:capability/hiring-and-interviewing-training`) | parallel_with | Member selection | Same stage 6; offered on request, not a condition |
 | Hiring under corporate procedures (`bss:capability/hiring-under-corporate-procedures`) | requires | Member selection | Its precondition 1 (the team has selected the candidate by consensus) holds only through this capability's recorded selection |
 

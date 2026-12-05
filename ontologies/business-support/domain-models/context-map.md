@@ -20,7 +20,7 @@ How the Business Support Team's subdomains depend on each other, which domains a
 
 Arrows point from the subdomain that provides something to the one that relies on it.
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Business Support subdomain connections: 26 links between 29 subdomains in nine domains" width="100%"></a>
+<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Business Support subdomain connections: 27 links between 29 subdomains in nine domains" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -52,8 +52,9 @@ Click the diagram to open it full size.
 | Identity & access management | Records management & retention | access to restricted records | Restricted records need controlled access |
 | Security operations & incident response | Privacy & data protection | breach notification triggers | A breach may trigger notification duties |
 | Regulatory & compliance advisory | Records management & retention | Legal hold requests | Legal may request a hold directly |
+| Consensus decisions & escalation | Consensus facilitation & escalation support | the team's own failed hiring consensus, for consensus facilitation | When Business Support cannot reach consensus on one of its own hiring decisions, it follows the same route as a Product Team: consensus facilitation first, then escalation to the Management Team. Parked, not decided: whether Business Support can facilitate its own disagreement |
 
-The five Team Management subdomains have no recorded links yet.
+Four of the five Team Management subdomains have no recorded links yet (all but Consensus decisions & escalation).
 
 ## 2. Domain coupling
 
@@ -166,6 +167,7 @@ The Technical Team builds or sources components and runs nothing in production. 
 | Team & individual coaching | coaching | Two-way |
 | Contract support | The customer off-boarding process the tools automate | Out to the team |
 | Team & individual coaching | Kaizen and gemba walks for sharing process improvements between teams | Two-way |
+| Consensus facilitation & escalation support | Consensus facilitation when the Technical Team's own hiring consensus fails | Two-way |
 
 ### Management Team
 
@@ -198,6 +200,7 @@ The Management Team sets the rules Business Support applies (profit rules, role 
 | Records management & retention | Legal hold requests | Into Business Support |
 | Records management & retention | Legal hold requests, also on behalf of Tax & statutory filings | Into Business Support |
 | Identity & access management | The joiner signal and the accounts created in the Management Team's Workplace technology & support, so that access is granted, reviewed and revoked under the access policy | Into Business Support |
+| Consensus decisions & escalation | Business Support's own hiring decisions escalated when consensus is still not reached after facilitation | Out to the team |
 
 ## Editing the diagrams
 

@@ -7,12 +7,14 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/preliminary-candidate-screening
 graph_nodes: [bss:capability/preliminary-candidate-screening]
-sources: [bss:catalog/capability/preliminary-candidate-screening, bss:catalog/specification/preliminary-candidate-screening, bss:catalog/policy/screening-is-advisory, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/journey-map.md]
+sources: [bss:catalog/capability/preliminary-candidate-screening, bss:catalog/specification/preliminary-candidate-screening, bss:catalog/policy/screening-is-advisory, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/journey-map.md]
 ---
 
 # Preliminary candidate screening: capability contract
 
-Promises a team that asks for it a filtering of the candidates for its open role, handed back for the team to decide. It sits in Candidate screening support. The hiring decision is the team's.
+Promises a team that asks for it a filtering of the candidates for its open role, handed back as a screened shortlist with the reasons each candidate passed, for the team to decide. It sits in Candidate screening support. The hiring decision is the team's.
+
+The hand-over of the screened shortlist is part of this contract: it was a separate candidate capability and was folded in by the steward's decision of 4 December 2026.
 
 ## Inputs
 
@@ -29,7 +31,9 @@ Promises a team that asks for it a filtering of the candidates for its open role
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | Screened candidates | The result of the filtering, covering direct and partner-sourced candidates | Membership & hiring (Product Team) | yes; held in Candidate screening support, and by the team once handed back |
+| Reasons each candidate passed | Why each screened candidate passed the filter, against the screening criteria. Open: what they must contain | Membership & hiring (Product Team) | yes; held as above |
 | Records of the candidates screened | Applicant records created by the screening | Stay in Candidate screening support, for `bss:capability/non-hire-record-disposal` | yes; held in Candidate screening support |
+| Record of the handover | That the shortlist was handed over, as a screening outcome | Stays in Candidate screening support, for `bss:capability/applicant-record-keeping` | yes; held in Candidate screening support |
 
 ## Preconditions
 
@@ -43,22 +47,27 @@ Promises a team that asks for it a filtering of the candidates for its open role
 3. Business Support neither selects a candidate nor rejects one on the team's behalf; the selection is the team's (scenario "Screening does not decide who is hired").
 4. It is never a gate: a team needs no screening result to decide (scenario "No request, no screening").
 5. No background check is carried out as part of screening (scenario "Screening does not include a background check"; decision of 4 December 2026).
+6. The requesting team holds the screened candidates and, for each, the reasons it passed the filter (scenario "The requesting team receives the screened candidates with reasons").
+7. No reason rests on a background check and no result of one is handed over (scenario "The handover carries nothing from a background check"; decision of 4 December 2026).
 
 ## Error behaviour
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The team has no open role | `bss.not-ready.role-not-open` | No screening starts | Opens the vacancy within corporate hiring procedures, then asks again |
+| The team has not asked for screening | `bss.not-ready.screening-not-requested` | No screening starts and nothing is handed over | Asks for screening if it wants it; it needs none to decide |
 | The request asks Business Support to select or reject a candidate | `bss.declined.selection-stays-with-team` | The result is still handed back as a filter only | Makes the decision itself, by consensus |
-| The request asks for a background check | `bss.declined.background-check-not-in-screening` | No background check is made; screening goes on without it | Nothing: it sits in Human Resources after selection |
-| The request asks for a reference check | `bss.undecided.reference-check-in-screening` | No rule exists; none is assumed either way | Raises the open question (decision of 4 December 2026) |
+| The request asks for a background check, or for the result of one with the shortlist | `bss.declined.background-check-not-in-screening` | No background check is made and none is handed over; screening goes on without it | Nothing: it sits in Human Resources after selection |
+| The request asks for a reference check, or for the result of one with the shortlist | `bss.undecided.reference-check-in-screening` | No rule exists; none is assumed either way | Raises the open question (decision of 4 December 2026) |
 | No criteria are agreed for the role | `bss.undecided.screening-criteria` | Open | Raises the open question |
-| The team challenges a result | `bss.undecided.screening-result-challenge` | The result does not bind the team in any case | Decides as it sees fit; raises the open question |
+| No candidate passed the filter | `bss.undecided.no-candidate-passed-filter` | Open: no source says what is handed over | Raises the open question; the team's decision is unaffected |
+| The team asks about candidates who did not pass | `bss.undecided.candidates-not-passed` | Open | Raises the open question (policy, open question 3) |
+| The team challenges a result or its reasons | `bss.undecided.screening-result-challenge` | The result does not bind the team in any case | Decides as it sees fit; raises the open question |
 
 ## Rules enforced
 
 - `bss:catalog/policy/screening-is-advisory`: precondition 2, guarantees 1, 3 and 4.
-- `pt:catalog/policy/team-selects-its-own-members` and `pt:catalog/invariant/consensus-not-voting`: guarantee 3 (the Product Team's rules, cited).
+- `pt:catalog/policy/team-selects-its-own-members` and `pt:catalog/invariant/consensus-not-voting`: guarantee 3 (the Product Team's rules, cited; the Business Support domain map mirrors the Product Team's self-management in its Team Management domain).
 - `mgmt:catalog/policy/hiring-within-corporate-procedures`: precondition 1 (the Management Team's rule, cited).
 
 ## Related capabilities
@@ -68,6 +77,8 @@ Promises a team that asks for it a filtering of the candidates for its open role
 | `bss:capability/preliminary-candidate-screening` | precedes | `pt:capability/member-selection-and-hiring` | Stage 4 before stage 5; selection starts "with or without" screening, so it is not required |
 | `bss:capability/preliminary-candidate-screening` | parallel_with | `bss:capability/recruiting-partner-search` | Both at stage 4; screening can run on direct applications alone |
 | `mgmt:capability/hiring-procedures` | precedes | `bss:capability/preliminary-candidate-screening` | The vacancy is opened at stage 3 |
+| `bss:capability/preliminary-candidate-screening` | precedes | `bss:capability/member-selection` | In `bss:journey/member-hiring`, stage 5 before stage 6. Not `requires`: the team needs no shortlist to select (guarantee 4) |
+| `bss:capability/preliminary-candidate-screening` | triggers | `bss:capability/applicant-record-keeping` | The handover is a screening outcome the applicant record keeps (graph description of applicant record keeping) |
 
 ## Links
 
@@ -75,7 +86,7 @@ Promises a team that asks for it a filtering of the candidates for its open role
 - Specification: [`../specifications/preliminary-candidate-screening.feature`](../specifications/preliminary-candidate-screening.feature)
 - Rules: [`../policies/screening-is-advisory.md`](../policies/screening-is-advisory.md); [`../../../product-team/knowledge-catalog/policies/team-selects-its-own-members.md`](../../../product-team/knowledge-catalog/policies/team-selects-its-own-members.md); [`../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md`](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md); [`../../../management/knowledge-catalog/policies/hiring-within-corporate-procedures.md`](../../../management/knowledge-catalog/policies/hiring-within-corporate-procedures.md)
 - Decisions: Business Support domain map, Decisions from review, "Is a background check part of Business Support's preliminary candidate screening?" (4 December 2026).
-- Cross-domain contracts it relies on: [`candidate-screening-support-to-membership-hiring-screened-candidates.md`](candidate-screening-support-to-membership-hiring-screened-candidates.md)
+- Cross-domain contracts it relies on: for a Product Team, [`candidate-screening-support-to-membership-hiring-screened-candidates.md`](candidate-screening-support-to-membership-hiring-screened-candidates.md); for the Business Support Team's own hiring, none exists. See open question 8.
 
 ## Open questions
 
@@ -83,4 +94,7 @@ Promises a team that asks for it a filtering of the candidates for its open role
 2. Screening criteria, and whether they are checked against equal-employment rules first (entry, open question 2).
 3. Whether human review of each result is required by law: US federal law and the states involved, which are not listed; Canada after (entry, open question 1).
 4. Privacy requirements for candidate data are not written (Privacy & data protection). Business Support holding applicant records during screening runs into the Management domain map, open question 8, second point.
-5. Whether the team may consider a candidate the filter did not pass (policy, open question 3).
+5. Whether the team may consider a candidate the filter did not pass, and what it is told about such candidates (policy, open question 3; entry, open question 7).
+6. What the reasons must contain, and whether they are part of the applicant record (entry, open question 8).
+7. A screening where no candidate passed: what is handed over (entry, open question 9).
+8. No context-map row carries "screened candidates" from Candidate screening support to the Business Support Team's own Membership & hiring. The existing cross-domain contract is with Product Teams only, and its own open question 5 asks whether it serves other teams.

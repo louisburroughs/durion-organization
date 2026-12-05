@@ -14,8 +14,12 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 TEAMS = ["management", "business-support", "technical", "product-team"]
 
 
+ALL = {}
+
+
 def load():
     graphs = {f: yaml.safe_load((ROOT / "ontologies" / f / "knowledge-graph/graph.yaml").read_text()) for f in TEAMS}
+    ALL.update(graphs)
     nodes = {n["id"]: n for g in graphs.values() for n in g["nodes"]}
     team = {g["prefix"]: next(n["label"] for n in g["nodes"] if n["type"] == "Team") for g in graphs.values()}
     return graphs, nodes, team
@@ -58,7 +62,7 @@ def render(g, nodes, team):
     for e in g["edges"]:
         if e["type"] == "relates_to" and e["from"].startswith(f"{prefix}:capability/"):
             spans.setdefault(e["from"], []).append(e)
-    caps = [n for n in g["nodes"] if n["type"] == "Capability"]
+    caps = [n for n in g["nodes"] if n["type"] == "Capability" and not (n.get("props") or {}).get("abstract")]
     owner = {e["from"]: e["to"] for e in g["edges"] if e["type"] == "owned_by" and e["to"].startswith(f"{prefix}:role/")}
     helpers = {}
     for e in g["edges"]:
@@ -177,9 +181,92 @@ def render_roles(g, nodes, team):
     return "\n".join(out).rstrip("\n") + "\n"
 
 
+def deviation(d, nodes):
+    what = {"add-capability": "adds", "omit-capability": "leaves out", "slot-unfilled": "no capability for", "add-stage": "added stage",
+            "omit-stage": "stage left out", "move-stage": "stage moved"}[d["kind"]]
+    cap = f" {cell(nodes[d['capability']]['label'])}" if d.get("capability") else ""
+    state = "gap" if d["kind"] == "slot-unfilled" else ("decided: " + cell(d["decision"]) if d.get("decision") else "proposed")
+    return f"{what}{cap} (*{state}*): {cell(d.get('reason', ''))}"
+
+
+def render_shapes(shapes, nodes, team, prefix):
+    """The abstract journeys held in this graph, each with a table of how the teams' journeys conform."""
+    out = ["## Common journey shapes", "",
+           "An abstract journey describes once a journey that several teams run. Its stages use *shared capabilities* (one capability serves every team) "
+           "and *slots* (each team fills the slot with its own capability). Each team's own journey is a kind of the shape; "
+           "whatever it does beyond filling slots is a recorded difference. See [`_schemas/README.md`](../../_schemas/README.md).", ""]
+    edges = [e for gg in ALL.values() for e in gg["edges"]]
+    fills = {}
+    for e in edges:
+        if e["type"] == "is_a":
+            fills.setdefault(e["to"], []).append(e["from"])
+    lab = lambda i: cell(nodes[i]["label"]) + (f" ({team[i.split(':')[0]]})" if i.split(":")[0] != prefix and not (nodes[i].get("props") or {}).get("abstract") else "")
+    for a in shapes:
+        pr = a["props"]
+        keys = [s["key"] for s in pr["stages"]]
+        au = {}
+        for e in edges:
+            if e["from"] == a["id"] and e["type"] == "uses":
+                au.setdefault(e["props"]["stage"], []).append((e["to"], e["props"].get("optional")))
+        out += [f"### {a['label']}", "", cell(a.get("description", "")), "", f"- **Id:** `{a['id']}`", f"- **Trigger:** {cell(pr.get('trigger', ''))}",
+                f"- **Outcome:** {cell(pr.get('outcome', ''))}"]
+        if pr.get("hands_to"):
+            out.append("- **Leads to:** " + cell("; ".join(pr["hands_to"])))
+        out += ["", "| # | Key | Stage | Slots | Shared capabilities |", "| --- | --- | --- | --- | --- |"]
+        for i, s in enumerate(pr["stages"], 1):
+            slots = ", ".join(lab(c) for c, _ in au.get(i, []) if (nodes[c].get("props") or {}).get("abstract")) or "–"
+            shared = ", ".join(lab(c) + (" *(optional)*" if o else "") for c, o in au.get(i, []) if not (nodes[c].get("props") or {}).get("abstract")) or "–"
+            st = cell(s["name"]) + (f"<br>*Gap:* {cell(s['gap'])}" if s.get("gap") else "")
+            out.append(f"| {i} | `{s['key']}` | {st} | {slots} | {shared} |")
+        kids = sorted(e["from"] for e in edges if e["type"] == "is_a" and e["to"] == a["id"])
+        if not kids:
+            out += ["", "No team's journey is a kind of this shape yet.", ""]
+            continue
+        out += ["", "**How each team's journey conforms.** A slot shows the team's capability that fills it; *as the shape* means only the shape's shared capabilities are used.", "",
+                "| Stage | " + " | ".join(f"{team[k.split(':')[0]]}" for k in kids) + " |", "| --- |" + " --- |" * len(kids)]
+        ku = {}
+        for e in edges:
+            if e["from"] in kids and e["type"] == "uses":
+                ku.setdefault((e["from"], e["props"]["stage"]), []).append(e["to"])
+        for i, key in enumerate(keys, 1):
+            row = []
+            for k in kids:
+                kp = nodes[k]["props"]
+                num = next((n for n, s in enumerate(kp["stages"], 1) if s.get("of") == key), None)
+                if num is None:
+                    row.append("*omitted*")
+                    continue
+                mine = ku.get((k, num), [])
+                parts = []
+                for c, _ in au.get(i, []):
+                    if (nodes[c].get("props") or {}).get("abstract"):
+                        f = [m for m in mine if m in fills.get(c, []) and m.split(":")[0] == k.split(":")[0]]
+                        parts.append(", ".join(cell(nodes[m]["label"]) for m in f) if f else f"*gap: no {cell(nodes[c]['label'])}*")
+                for d in kp.get("deviations") or []:
+                    if d.get("stage") == key and d["kind"] in ("add-capability", "omit-capability"):
+                        parts.append(("adds " if d["kind"] == "add-capability" else "leaves out ") + cell(nodes[d["capability"]]["label"]) + (" *(proposed)*" if not d.get("decision") else ""))
+                row.append("<br>".join(dict.fromkeys(parts)) or "as the shape")
+            out.append(f"| {i} `{key}` | " + " | ".join(row) + " |")
+        row = []
+        for k in kids:
+            added = [d for d in nodes[k]["props"].get("deviations") or [] if d["kind"] == "add-stage"]
+            row.append("<br>".join(cell(d["name"]) + (" *(proposed)*" if not d.get("decision") else "") for d in added) or "–")
+        out.append("| Added stages | " + " | ".join(row) + " |")
+        row = []
+        for k in kids:
+            ds = nodes[k]["props"].get("deviations") or []
+            gaps = sum(d["kind"] == "slot-unfilled" for d in ds)
+            dec = sum(bool(d.get("decision")) for d in ds if d["kind"] != "slot-unfilled")
+            row.append(f"{dec} decided, {len(ds) - gaps - dec} proposed, {gaps} gaps")
+        out += ["| Differences | " + " | ".join(row) + " |", ""]
+    return out
+
+
 def render_journeys(g, nodes, team, used):
     prefix = g["prefix"]
-    journeys = [n for n in g["nodes"] if n["type"] == "Journey"]
+    shapes = [n for n in g["nodes"] if n["type"] == "Journey" and (n.get("props") or {}).get("abstract")]
+    journeys = [n for n in g["nodes"] if n["type"] == "Journey" and n not in shapes]
+    shape_of = {e["from"]: e["to"] for gg in ALL.values() for e in gg["edges"] if e["type"] == "is_a" and ":journey/" in e["from"]}
     home = {e["from"]: e["to"] for e in g["edges"] if e["type"] == "relates_to" and e["from"].startswith(f"{prefix}:journey/") and (e.get("props") or {}).get("home")}
     uses = {}
     for e in g["edges"]:
@@ -192,7 +279,7 @@ def render_journeys(g, nodes, team, used):
         return cell(n["label"]) + (f" ({team[other]})" if other != prefix else "")
 
     par = {e["from"]: e["to"] for e in g["edges"] if e["type"] == "part_of"}
-    caps = [n for n in g["nodes"] if n["type"] == "Capability"]
+    caps = [n for n in g["nodes"] if n["type"] == "Capability" and not (n.get("props") or {}).get("abstract")]
     unused = [c for c in caps if c["id"] not in used]
     n_stages = sum(len(j["props"].get("stages") or []) for j in journeys)
     out = [
@@ -221,13 +308,25 @@ def render_journeys(g, nodes, team, used):
                 out.append("- **Comes from:** " + cell("; ".join(pr["hands_from"])))
             if pr.get("hands_to"):
                 out.append("- **Leads to:** " + cell("; ".join(pr["hands_to"])))
-            out += ["", "| # | Stage | Capabilities | Roles |", "| --- | --- | --- | --- |"]
+            shape = shape_of.get(j["id"])
+            if not shape:
+                out += ["", "| # | Stage | Capabilities | Roles |", "| --- | --- | --- | --- |"]
+            else:
+                out += [f"- **Shape:** {cell(nodes[shape]['label'])} (`{shape}`). Differences from the shape are listed per stage: *decided* or *proposed* (no decision yet).",
+                        "", "| # | Stage | Capabilities | Roles | Differences from the shape |", "| --- | --- | --- | --- | --- |"]
             for i, s in enumerate(pr.get("stages") or [], 1):
                 cs = ", ".join(name(c) for c in uses.get((j["id"], i), [])) or "–"
                 rs = ", ".join(name(r) for r in s.get("roles") or []) or "–"
                 st = cell(s["name"]) + (f"<br>*Gap:* {cell(s['gap'])}" if s.get("gap") else "")
-                out.append(f"| {i} | {st} | {cs} | {rs} |")
+                if not shape:
+                    out.append(f"| {i} | {st} | {cs} | {rs} |")
+                    continue
+                ds = [d for d in pr.get("deviations") or [] if (d.get("stage") == s.get("of") and d["kind"] != "add-stage") or (d["kind"] == "add-stage" and d.get("name") == s["name"])]
+                diff = "<br>".join(deviation(d, nodes) for d in ds) or "–"
+                out.append(f"| {i} | {st} | {cs} | {rs} | {diff} |")
             out.append("")
+    if shapes:
+        out += render_shapes(shapes, nodes, team, prefix)
     out += ["## Capabilities in no journey", ""]
     if unused:
         out += [f"{len(unused)} of this team's {len(caps)} capabilities are used by no journey of any team:", ""]

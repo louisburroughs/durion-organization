@@ -19,7 +19,7 @@ Promises that, for each role a team asks to have screened, there is a record of 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | Filed applications | The applications and partner-sourced candidates received for the role, each with its origin | Already in Candidate screening support (`bss:capability/application-intake`) | yes; held in Candidate screening support | always |
-| Screening steps and outcomes | What was done in screening and what came of it, including the handover of the shortlist | Already in Candidate screening support (`bss:capability/preliminary-candidate-screening`, `bss:capability/screened-shortlist-handover`) | yes; held in Candidate screening support | as they happen |
+| Screening steps and outcomes | What was done in screening and what came of it, including the handover of the shortlist | Already in Candidate screening support (`bss:capability/preliminary-candidate-screening`) | yes; held in Candidate screening support | as they happen |
 | End of the hiring | That the team's hiring for the role has ended | The requesting team's Membership & hiring | no | to end |
 | Legal hold | That a hold covers the record, or has been lifted | Records management & retention | no | when a hold is requested |
 | Privacy requirements for candidate data | What the record must meet; not written | Privacy & data protection | no | Open |

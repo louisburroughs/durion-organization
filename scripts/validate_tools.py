@@ -229,7 +229,7 @@ for path, ev in events:
         other = "consumes" if ev.get("direction") == "emits" else "emits"
         warn(path, f"event {ev.get('id')}: no tool design {other} it")
 
-caps = sum(n["type"] == "Capability" for n in nodes.values())
+caps = sum(n["type"] == "Capability" and not (n.get("props") or {}).get("abstract") for n in nodes.values())
 for w in warnings:
     print("warning:", w)
 if errors:

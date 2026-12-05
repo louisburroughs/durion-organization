@@ -4484,34 +4484,58 @@ nodes:
   - id: tech:journey/member-hiring
     type: Journey
     label: "Hiring a Technical Team member"
-    description: "Takes the Technical Team from a recognised staffing need to a selected person employed and placed in the team, within corporate personnel and budget procedures."
+    description: "Takes the Technical Team from a recognised staffing need to a selected person employed by Durion, within corporate personnel and budget procedures. Placement in the team and workplace set-up follow in their own journeys."
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
       trigger: "The team identifies a need for a new member, for example a skill gap, a mentor shortfall or a cover gap"
-      outcome: "The selected person is employed by Durion and placed in the Technical Team as a member"
+      outcome: "The selected person is employed by Durion; the applicant record is closed"
       hands_from: ["Staffing plan review (this domain)", "Responsibility cover planning (this domain) where a gap needs a new member"]
-      hands_to: ["New-hire onboarding and capability assessment (tech-talent-development)", "First TMLU agreement (this domain)", "Payroll set-up (mgmt-human-resources)"]
+      hands_to: ["Placing a person in the Technical Team (Management Team, mgmt:journey/technical-team-placement)", "New-hire onboarding and capability assessment (tech-talent-development)", "First TMLU agreement (this domain)", "Payroll set-up (mgmt-human-resources)"]
+      deviations:
+        - kind: add-capability
+          stage: need
+          capability: tech:capability/mentor-capacity-monitoring
+          reason: "The team's own capability, used in this stage alongside the shape's."
+          decision: "Deliberate difference: Management domain map, Decisions from review, 5 December 2026."
+        - kind: add-capability
+          stage: need
+          capability: tech:capability/responsibility-cover-planning
+          reason: "The team's own capability, used in this stage alongside the shape's."
+          decision: "Deliberate difference: Management domain map, Decisions from review, 5 December 2026."
+        - kind: add-capability
+          stage: selection
+          capability: tech:capability/conduct-and-conflict-of-interest-application
+          reason: "The team's own capability, used in this stage alongside the shape's."
+          decision: "Deliberate difference: Management domain map, Decisions from review, 5 December 2026."
       stages:
         - name: "Identification of the staffing need"
+          of: need
           roles: ["tech:role/membership-coordinator", "tech:role/talent-pathway-steward", "tech:role/work-coordinator"]
         - name: "Confirmation of budget for the hire"
+          of: budget
           roles: ["tech:role/team-budget-steward", "tech:role/membership-coordinator", "bss:role/pricing-and-budget-advisor"]
-        - name: "Consensus agreement to open the position"
-          roles: ["tech:role/consensus-facilitator"]
-        - name: "Sourcing of candidates"
-          roles: ["tech:role/membership-coordinator", "bss:role/recruiting-partner-liaison", "mgmt:role/people-and-pay-framework-steward"]
+        - name: "Consensus agreement to open the position, and opening of the vacancy within corporate hiring procedures"
+          of: open
+          roles: ["tech:role/consensus-facilitator", "tech:role/membership-coordinator", "mgmt:role/people-and-pay-framework-steward"]
+        - name: "Sourcing of candidates and application intake"
+          of: sourcing
+          roles: ["tech:role/membership-coordinator", "bss:role/recruiting-partner-liaison", "bss:role/candidate-screener"]
           gap: "Whether the Technical Team posts and sources candidates itself or relies on Talent acquisition for the corporate posting is not stated in the domain maps."
         - name: "Preliminary screening of candidates"
+          of: screening
           roles: ["bss:role/candidate-screener", "tech:role/membership-coordinator"]
         - name: "Selection of the new member"
+          of: selection
           roles: ["tech:role/membership-coordinator", "tech:role/talent-pathway-steward", "tech:role/consensus-facilitator"]
         - name: "Offer and employment within corporate procedures"
+          of: employment
           roles: ["tech:role/membership-coordinator", "mgmt:role/employment-and-separation-officer", "mgmt:role/people-and-pay-framework-steward"]
           gap: "Who signs the employment agreement is not decided in the domain maps; roles are candidates only. (The Management Team makes the offer, in Talent acquisition: decided 4 December 2026.)"
-        - name: "Placement in the team and workplace set-up"
-          roles: ["tech:role/membership-coordinator", "mgmt:role/workplace-technology-administrator"]
+        - name: "Closing of the applicant record and disposal of records of candidates not hired"
+          of: close
+          roles: ["bss:role/candidate-screener", "tech:role/membership-coordinator"]
   - id: tech:journey/graduate-and-developing-employee-placement
     type: Journey
     label: "Taking in a placed graduate or developing employee"
@@ -5045,6 +5069,17 @@ nodes:
       status: draft
       glossary: tech:catalog/glossary
     sources: ["tech:catalog/glossary"]
+
+  - id: tech:capability/vacancy-definition
+    type: Capability
+    label: "Vacancy definition"
+    description: "Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures."
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI drafts the role description from the identified need; the team approves it before asking for the vacancy to be opened. Mirrors Business Support's filler of the same slot (decision of 5 December 2026 that every team fills every slot); not yet reviewed by the team's domain agent."
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -13462,11 +13497,6 @@ edges:
     props:
       stage: 1
   - from: tech:journey/member-hiring
-    to: tech:capability/hiring-within-corporate-procedures
-    type: uses
-    props:
-      stage: 2
-  - from: tech:journey/member-hiring
     to: tech:capability/operating-budget-planning
     type: uses
     props:
@@ -13485,7 +13515,17 @@ edges:
     to: mgmt:capability/hiring-procedures
     type: uses
     props:
-      stage: 4
+      stage: 3
+  - from: tech:journey/member-hiring
+    to: mgmt:capability/role-and-pay-frameworks
+    type: uses
+    props:
+      stage: 3
+  - from: tech:journey/member-hiring
+    to: mgmt:capability/conditions-of-employment-publication
+    type: uses
+    props:
+      stage: 3
   - from: tech:journey/member-hiring
     to: bss:capability/recruiting-partner-search
     type: uses
@@ -13497,17 +13537,22 @@ edges:
     props:
       stage: 4
   - from: tech:journey/member-hiring
-    to: bss:capability/preliminary-candidate-screening
+    to: bss:capability/application-intake
     type: uses
     props:
-      stage: 5
+      stage: 4
+  - from: tech:journey/member-hiring
+    to: bss:capability/applicant-record-keeping
+    type: uses
+    props:
+      stage: 4
   - from: tech:journey/member-hiring
     to: bss:capability/screening-criteria-definition
     type: uses
     props:
       stage: 5
   - from: tech:journey/member-hiring
-    to: bss:capability/screened-shortlist-handover
+    to: bss:capability/preliminary-candidate-screening
     type: uses
     props:
       stage: 5
@@ -13532,6 +13577,21 @@ edges:
     props:
       stage: 7
   - from: tech:journey/member-hiring
+    to: mgmt:capability/offer-of-employment
+    type: uses
+    props:
+      stage: 7
+  - from: tech:journey/member-hiring
+    to: mgmt:capability/pre-employment-background-check
+    type: uses
+    props:
+      stage: 7
+  - from: tech:journey/member-hiring
+    to: mgmt:capability/employment-eligibility-verification
+    type: uses
+    props:
+      stage: 7
+  - from: tech:journey/member-hiring
     to: mgmt:capability/employment-agreements
     type: uses
     props:
@@ -13542,15 +13602,18 @@ edges:
     props:
       stage: 7
   - from: tech:journey/member-hiring
-    to: mgmt:capability/technical-team-placement
+    to: bss:capability/applicant-record-keeping
     type: uses
     props:
       stage: 8
   - from: tech:journey/member-hiring
-    to: mgmt:capability/joiner-and-leaver-setup
+    to: bss:capability/non-hire-record-disposal
     type: uses
     props:
       stage: 8
+  - from: tech:journey/member-hiring
+    to: mgmt:journey/common-member-hiring
+    type: is_a
   - from: tech:journey/member-hiring
     to: tech:domain/team-management
     type: relates_to
@@ -14670,3 +14733,32 @@ edges:
     props:
       basis: "ontologies/technical/domain-models/journey-map.md, tech:journey/member-hiring. Not a capability of mgmt:journey/new-hire-employment."
       note: "Stage 1 before stage 2."
+  - from: tech:capability/staffing-needs-planning
+    to: mgmt:capability/common-need-identification
+    type: is_a
+  - from: tech:capability/operating-budget-planning
+    to: mgmt:capability/common-operating-budget-planning
+    type: is_a
+  - from: tech:capability/consensus-decision-making
+    to: mgmt:capability/common-consensus-decision-making
+    type: is_a
+  - from: tech:capability/member-selection
+    to: mgmt:capability/common-member-selection
+    type: is_a
+  - from: tech:capability/hiring-within-corporate-procedures
+    to: mgmt:capability/common-hiring-within-corporate-procedures
+    type: is_a
+  - from: tech:capability/vacancy-definition
+    to: tech:subdomain/membership-hiring
+    type: part_of
+  - from: tech:capability/vacancy-definition
+    to: tech:role/membership-coordinator
+    type: owned_by
+  - from: tech:capability/vacancy-definition
+    to: mgmt:capability/common-vacancy-definition
+    type: is_a
+  - from: tech:journey/member-hiring
+    to: tech:capability/vacancy-definition
+    type: uses
+    props:
+      stage: 3

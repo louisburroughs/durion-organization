@@ -48,7 +48,7 @@ for g in sorted(glob.glob(str(ONT / "*/knowledge-graph/graph.yaml"))):
     graph_edges |= {(e["from"], e["type"], e["to"]) for e in data["edges"]}
     for n in data["nodes"]:
         graph_ids.add(n["id"])
-        caps += n["type"] == "Capability"
+        caps += n["type"] == "Capability" and not (n.get("props") or {}).get("abstract")
         if n["type"] in ("Rule", "Document", "Concept") and not n.get("sources"):
             err(g, f"node {n['id']} ({n['type']}) has no sources")
         for s in n.get("sources") or []:
@@ -175,8 +175,10 @@ for msg in errors:
 accepted = sum(1 for k, m, *_ in files.values() if m.get("status") == "accepted")
 print(f"{len(files)} catalog file(s): " + ", ".join(f"{v} {k}" for k, v in sorted(count.items()))
       + f"; {accepted} accepted; {len(defined)} error code(s)")
-print(f"coverage: {count.get('capability', 0)} of {caps} capabilities have a catalog entry, "
-      f"{count.get('specification', 0)} a specification, "
-      f"{sum(1 for k, m, *_ in files.values() if k == 'contract' and m.get('contract_kind') == 'capability')} a contract")
+slots = len(glob.glob(str(ONT / "*/knowledge-catalog/capabilities/common-*.md")))  # slots (abstract capabilities) are not candidates
+print(f"coverage: {count.get('capability', 0) - slots} of {caps} capabilities have a catalog entry, "
+      f"{count.get('specification', 0) - slots} a specification, "
+      f"{sum(1 for k, m, *_ in files.values() if k == 'contract' and m.get('contract_kind') == 'capability') - slots} a contract"
+      + (f"; {slots} slot(s) of common journey shapes are written once" if slots else ""))
 print(f"{len(errors)} error(s)")
 sys.exit(1 if errors else 0)

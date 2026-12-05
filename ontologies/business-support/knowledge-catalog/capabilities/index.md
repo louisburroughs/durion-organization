@@ -18,11 +18,10 @@ What the business can do. Back to the [catalog index](../index.md).
 | [New member onboarding](new-member-onboarding.md) | Bringing a new member into the team's ways of working and first responsibilities. | draft |
 | [Non-hire record disposal](non-hire-record-disposal.md) | Retains the records of candidates who were not hired for the period the retention schedule sets and then disposes of them in an evidenced way. | draft |
 | [Operating budget management](operating-budget-management.md) | Setting and managing the Business Support Team's own operating budget. | draft |
-| [Preliminary candidate screening](preliminary-candidate-screening.md) | Filters candidates at a team's request and hands the result back for the team to decide. | draft |
+| [Preliminary candidate screening](preliminary-candidate-screening.md) | Filters candidates at a team's request and hands the screened shortlist back, with the reasons each candidate passed, for the team to decide. | draft |
 | [Recruiting partner engagement support](recruiting-partner-engagement-support.md) | Helps a team engage a chosen recruiting partner, including getting terms and a contract in place. | draft |
 | [Recruiting partner search](recruiting-partner-search.md) | Finds outside recruiting partners and agencies that fit a team's hiring need, so the team can choose one. | draft |
 | [Role and pay framework alignment](role-and-pay-framework-alignment.md) | Keeps training and materials consistent with the Management Team's role and pay frameworks, so that what a team reads about roles and pay when it hires matches what the Management Team has published. | draft |
-| [Screened shortlist handover](screened-shortlist-handover.md) | Passes screened candidates to the requesting team with the reasons each one passed the filter. | draft |
 | [Screening criteria definition](screening-criteria-definition.md) | Agrees with the requesting team the criteria candidates are filtered against before screening starts. | draft |
 | [Staffing needs identification](staffing-needs-identification.md) | Working out which skills and roles the team lacks, from service demand and members' commitments. | draft |
 | [Team capacity planning](team-capacity-planning.md) | Balancing the team's available capacity against expected demand for its services. | draft |

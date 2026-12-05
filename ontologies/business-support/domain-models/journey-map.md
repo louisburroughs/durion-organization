@@ -1145,7 +1145,7 @@ At a team's request, candidates for its open role are filtered against criteria 
 | 2 | Agreement of screening criteria with the team<br>*Gap:* Whether criteria need any check against equal-employment rules before screening starts is not decided. | Screening criteria definition, Member selection and hiring (Product Team), Role competency definition (Management Team) | Candidate screener, People-practice trainer, Membership coordinator (Product Team) |
 | 3 | Intake of applications and partner shortlists<br>*Gap:* Where job adverts are published and who runs them is not placed in any domain map. | Application intake, Applicant record keeping | Candidate screener, Recruiting partner liaison |
 | 4 | Preliminary filtering of candidates<br>*Gap:* Whether any reference check is part of preliminary screening is not decided. A background check is not: it sits in the Management Team's Human Resources domain, after selection. | Preliminary candidate screening | Candidate screener, Recruiting partner liaison |
-| 5 | Handover of the screened shortlist with reasons | Screened shortlist handover | Candidate screener, Membership coordinator (Product Team) |
+| 5 | Handover of the screened shortlist with reasons | Preliminary candidate screening | Candidate screener, Membership coordinator (Product Team) |
 | 6 | Hiring decision by the team | Member selection and hiring (Product Team) | Membership coordinator (Product Team) |
 
 ### Keeping and disposing of applicant records
@@ -1263,7 +1263,7 @@ A team being established or rebuilt is equipped with hiring practice, screening 
 | --- | --- | --- | --- |
 | 1 | Notice of the new or rebuilding team<br>*Gap:* No agreed message tells Business Support that a team is being established or rebuilt. | Venture establishment (Management Team), Product Team rebuilding (Management Team), Team rebuild cooperation (Product Team) | Portfolio steward (Management Team), Membership coordinator (Product Team) |
 | 2 | Hiring and interviewing training for the founding members | Hiring and interviewing training and materials, Onboarding and feedback training and materials | People-practice trainer |
-| 3 | Screening support for the team's open roles | Screening criteria definition, Preliminary candidate screening, Screened shortlist handover | Candidate screener |
+| 3 | Screening support for the team's open roles | Screening criteria definition, Preliminary candidate screening | Candidate screener |
 | 4 | Recruiting partner sourcing, if the team wants it | Recruiting partner search, Recruiting partner engagement support | Recruiting partner liaison |
 | 5 | Hiring decisions by the team<br>*Gap:* Who makes hiring decisions before a new team has enough members to reach consensus is not decided. | Member selection and hiring (Product Team), Technical Team member selection (Product Team) | Membership coordinator (Product Team) |
 
@@ -2103,17 +2103,18 @@ Takes the Business Support Team from a staffing need to a selected person employ
 - **Outcome:** The selected candidate is employed by Durion and placed in the Business Support Team
 - **Comes from:** Team capacity and staffing review (this domain)
 - **Leads to:** New member onboarding (this domain); Employment start and payroll set-up (Management Team, Human Resources)
+- **Shape:** Hiring a team member (common shape) (`mgmt:journey/common-member-hiring`). Differences from the shape are listed per stage: *decided* or *proposed* (no decision yet).
 
-| # | Stage | Capabilities | Roles |
-| --- | --- | --- | --- |
-| 1 | Identification of the staffing need | Staffing needs identification, Team capacity planning, Demand and capacity planning | Business Support membership coordinator, Business Support work coordinator, Service demand analyst |
-| 2 | Consensus on opening a vacancy | Consensus decision-making, Team decision log | Business Support consensus steward |
-| 3 | Definition of the vacancy and budget confirmation<br>*Gap:* Whether opening a vacancy needs any Management Team step beyond following the corporate procedures is not recorded in the domain map. | Vacancy definition, Operating budget management, Hiring procedures (Management Team), Role and pay frameworks (Management Team) | Business Support membership coordinator, Business Support budget steward, People and pay framework steward (Management Team) |
-| 4 | Sourcing of candidates | Recruiting partner search, Recruiting partner engagement support, Application intake | Recruiting partner liaison, Candidate screener |
-| 5 | Preliminary screening of candidates (on request) | Screening criteria definition, Preliminary candidate screening, Screened shortlist handover | Candidate screener, Business Support membership coordinator |
-| 6 | Selection of the new member by the team | Member selection, Consensus decision-making, Hiring and interviewing training and materials | Business Support membership coordinator, Business Support consensus steward, People-practice trainer |
-| 7 | Hiring under corporate procedures | Hiring under corporate procedures, Employment agreements (Management Team), New-hire intake (Management Team) | Business Support membership coordinator, People and pay framework steward (Management Team), Employment and separation officer (Management Team) |
-| 8 | Disposal of records of candidates not hired | Applicant record keeping, Non-hire record disposal | Candidate screener, Records manager |
+| # | Stage | Capabilities | Roles | Differences from the shape |
+| --- | --- | --- | --- | --- |
+| 1 | Identification of the staffing need | Staffing needs identification, Team capacity planning, Demand and capacity planning | Business Support membership coordinator, Business Support work coordinator, Service demand analyst | adds Team capacity planning (*decided: Deliberate difference: Management domain map, Decisions from review, 5 December 2026.*): The team's own capability, used in this stage alongside the shape's.<br>adds Demand and capacity planning (*decided: Deliberate difference: Management domain map, Decisions from review, 5 December 2026.*): The team's own capability, used in this stage alongside the shape's. |
+| 2 | Check of the hire against the team budget | Operating budget management | Business Support budget steward, Business Support membership coordinator | – |
+| 3 | Consensus on opening a vacancy, and definition of the vacancy<br>*Gap:* Whether opening a vacancy needs any Management Team step beyond following the corporate procedures is not recorded in the domain map. | Consensus decision-making, Vacancy definition, Team decision log, Hiring procedures (Management Team), Role and pay frameworks (Management Team), Conditions of employment publication (Management Team) | Business Support consensus steward, Business Support membership coordinator, People and pay framework steward (Management Team) | adds Team decision log (*decided: Deliberate difference: Management domain map, Decisions from review, 5 December 2026.*): The team's own capability, used in this stage alongside the shape's. |
+| 4 | Sourcing of candidates and application intake | Recruiting partner search, Recruiting partner engagement support, Application intake, Applicant record keeping | Recruiting partner liaison, Candidate screener | – |
+| 5 | Preliminary screening of candidates (on request) | Screening criteria definition, Preliminary candidate screening | Candidate screener, Business Support membership coordinator | – |
+| 6 | Selection of the new member by the team | Member selection, Consensus decision-making, Hiring and interviewing training and materials | Business Support membership coordinator, Business Support consensus steward, People-practice trainer | – |
+| 7 | Hiring under corporate procedures | Hiring under corporate procedures, Offer of employment (Management Team), Pre-employment background check (Management Team), Employment eligibility verification (Management Team), Employment agreements (Management Team), New-hire intake (Management Team) | Business Support membership coordinator, People and pay framework steward (Management Team), Employment and separation officer (Management Team) | – |
+| 8 | Closing of the applicant record and disposal of records of candidates not hired | Applicant record keeping, Non-hire record disposal | Candidate screener, Records manager | – |
 
 ### Onboarding a new Business Support Team member
 
@@ -2394,4 +2395,4 @@ Carries out the retention schedule and any legal hold on the records the Busines
 
 ## Capabilities in no journey
 
-Every one of this team's 146 capabilities is used by at least one journey.
+Every one of this team's 145 capabilities is used by at least one journey.

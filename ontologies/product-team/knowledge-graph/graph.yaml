@@ -3396,24 +3396,40 @@ nodes:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "The team identifies, by consensus, a need for a new member"
+      trigger: "The team identifies a need for a new member"
       outcome: "The selected person is employed by Durion and is a member of the team"
       hands_to: ["new-member-integration (this file)", "Employment agreement and new-hire intake (Management Team, Human Resources)"]
+      deviations:
+        - kind: add-capability
+          stage: need
+          capability: pt:capability/responsibility-allocation
+          reason: "The team's own capability, used in this stage alongside the shape's."
+          decision: "Deliberate difference: Management domain map, Decisions from review, 5 December 2026."
       stages:
         - name: "Identification of the membership need"
-          roles: ["pt:role/tmlu-steward", "pt:role/consensus-facilitator", "pt:role/membership-coordinator"]
+          of: need
+          roles: ["pt:role/tmlu-steward", "pt:role/membership-coordinator"]
         - name: "Check of the hire against the team budget"
+          of: budget
           roles: ["pt:role/team-finance-steward", "bss:role/pricing-and-budget-advisor"]
           gap: "The corporate personnel and budget procedures a hire must fit are not yet defined (domain map open question 3)."
-        - name: "Opening of the vacancy within corporate hiring procedures"
-          roles: ["pt:role/membership-coordinator", "mgmt:role/people-and-pay-framework-steward"]
-        - name: "Sourcing and preliminary screening of candidates"
-          roles: ["bss:role/candidate-screener", "bss:role/recruiting-partner-liaison", "pt:role/membership-coordinator"]
+        - name: "Consensus to open, and opening of the vacancy within corporate hiring procedures"
+          of: open
+          roles: ["pt:role/consensus-facilitator", "pt:role/membership-coordinator", "mgmt:role/people-and-pay-framework-steward"]
+        - name: "Sourcing of candidates and application intake"
+          of: sourcing
+          roles: ["bss:role/recruiting-partner-liaison", "bss:role/candidate-screener", "pt:role/membership-coordinator"]
+        - name: "Preliminary screening of candidates (on request)"
+          of: screening
+          roles: ["bss:role/candidate-screener", "pt:role/membership-coordinator"]
         - name: "Interviewing and selection of the candidate by the team"
+          of: selection
           roles: ["pt:role/membership-coordinator", "pt:role/consensus-facilitator", "bss:role/people-practice-trainer"]
         - name: "Hand-over of the selected hire for employment"
+          of: employment
           roles: ["pt:role/membership-coordinator", "mgmt:role/people-and-pay-framework-steward", "mgmt:role/employment-and-separation-officer"]
-        - name: "Disposal of unsuccessful candidates' records"
+        - name: "Closing of the applicant record and disposal of unsuccessful candidates' records"
+          of: close
           roles: ["bss:role/candidate-screener", "pt:role/membership-coordinator"]
   - id: pt:journey/technical-team-member-selection
     type: Journey
@@ -5588,6 +5604,27 @@ nodes:
       status: draft
       glossary: pt:catalog/glossary
     sources: ["pt:catalog/glossary"]
+
+  - id: pt:capability/membership-need-identification
+    type: Capability
+    label: "Membership need identification"
+    description: "Working out which skills and roles the team lacks, from its work and its members' commitments, and stating the need for a new member."
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can derive skill gaps from work and commitment data; the team states the need. Mirrors Business Support's filler of the same slot (decision of 5 December 2026 that every team fills every slot); not yet reviewed by the team's domain agent."
+  - id: pt:capability/vacancy-definition
+    type: Capability
+    label: "Vacancy definition"
+    description: "Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures."
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI drafts the role description from the identified need; the team approves it before asking for the vacancy to be opened. Mirrors Business Support's filler of the same slot (decision of 5 December 2026 that every team fills every slot); not yet reviewed by the team's domain agent."
 
 edges:
   - from: pt:domain/product-development
@@ -12803,11 +12840,6 @@ edges:
     props:
       stage: 1
   - from: pt:journey/member-hiring
-    to: pt:capability/consensus-decision-making
-    type: uses
-    props:
-      stage: 1
-  - from: pt:journey/member-hiring
     to: pt:capability/operating-budget-planning
     type: uses
     props:
@@ -12817,6 +12849,11 @@ edges:
     type: uses
     props:
       stage: 2
+  - from: pt:journey/member-hiring
+    to: pt:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 3
   - from: pt:journey/member-hiring
     to: mgmt:capability/hiring-procedures
     type: uses
@@ -12828,15 +12865,15 @@ edges:
     props:
       stage: 3
   - from: pt:journey/member-hiring
-    to: bss:capability/role-and-pay-framework-alignment
+    to: mgmt:capability/conditions-of-employment-publication
     type: uses
     props:
       stage: 3
   - from: pt:journey/member-hiring
-    to: bss:capability/preliminary-candidate-screening
+    to: bss:capability/role-and-pay-framework-alignment
     type: uses
     props:
-      stage: 4
+      stage: 3
   - from: pt:journey/member-hiring
     to: bss:capability/recruiting-partner-search
     type: uses
@@ -12848,35 +12885,78 @@ edges:
     props:
       stage: 4
   - from: pt:journey/member-hiring
-    to: pt:capability/member-selection-and-hiring
+    to: bss:capability/application-intake
+    type: uses
+    props:
+      stage: 4
+  - from: pt:journey/member-hiring
+    to: bss:capability/applicant-record-keeping
+    type: uses
+    props:
+      stage: 4
+  - from: pt:journey/member-hiring
+    to: bss:capability/preliminary-candidate-screening
     type: uses
     props:
       stage: 5
+  - from: pt:journey/member-hiring
+    to: pt:capability/member-selection-and-hiring
+    type: uses
+    props:
+      stage: 6
   - from: pt:journey/member-hiring
     to: pt:capability/consensus-decision-making
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: pt:journey/member-hiring
     to: bss:capability/hiring-and-interviewing-training
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: pt:journey/member-hiring
-    to: mgmt:capability/new-hire-intake
+    to: pt:capability/member-selection-and-hiring
     type: uses
     props:
-      stage: 6
+      stage: 7
+  - from: pt:journey/member-hiring
+    to: mgmt:capability/offer-of-employment
+    type: uses
+    props:
+      stage: 7
+  - from: pt:journey/member-hiring
+    to: mgmt:capability/pre-employment-background-check
+    type: uses
+    props:
+      stage: 7
+  - from: pt:journey/member-hiring
+    to: mgmt:capability/employment-eligibility-verification
+    type: uses
+    props:
+      stage: 7
   - from: pt:journey/member-hiring
     to: mgmt:capability/employment-agreements
     type: uses
     props:
-      stage: 6
+      stage: 7
+  - from: pt:journey/member-hiring
+    to: mgmt:capability/new-hire-intake
+    type: uses
+    props:
+      stage: 7
+  - from: pt:journey/member-hiring
+    to: bss:capability/applicant-record-keeping
+    type: uses
+    props:
+      stage: 8
   - from: pt:journey/member-hiring
     to: bss:capability/non-hire-record-disposal
     type: uses
     props:
-      stage: 7
+      stage: 8
+  - from: pt:journey/member-hiring
+    to: mgmt:journey/common-member-hiring
+    type: is_a
   - from: pt:journey/member-hiring
     to: pt:domain/management
     type: relates_to
@@ -17932,21 +18012,6 @@ edges:
     type: relates_to
     props:
       home: true
-  - from: pt:journey/member-hiring
-    to: mgmt:capability/conditions-of-employment-publication
-    type: uses
-    props:
-      stage: 3
-  - from: pt:journey/member-hiring
-    to: mgmt:capability/employment-eligibility-verification
-    type: uses
-    props:
-      stage: 6
-  - from: pt:journey/member-hiring
-    to: mgmt:capability/pre-employment-background-check
-    type: uses
-    props:
-      stage: 6
   - from: pt:capability/member-selection-and-hiring
     to: pt:policy/team-selects-its-own-members
     type: governed_by
@@ -18111,11 +18176,6 @@ edges:
     type: relates_to
     props:
       role: "Hands over the team's selection the offer is made on; does not make the offer"
-  - from: pt:journey/member-hiring
-    to: mgmt:capability/offer-of-employment
-    type: uses
-    props:
-      stage: 6
   - from: pt:capability/member-selection-and-hiring
     to: mgmt:policy/hire-approval-on-published-conditions
     type: governed_by
@@ -18171,3 +18231,43 @@ edges:
     props:
       basis: "ontologies/product-team/domain-models/journey-map.md (new-member-integration, stages 2 and 4); pt:catalog/contract/responsibility-allocation, Inputs"
       note: "The new member becomes one of the members available to hold the team's responsibilities. Outside mgmt:journey/new-hire-employment."
+  - from: pt:capability/operating-budget-planning
+    to: mgmt:capability/common-operating-budget-planning
+    type: is_a
+  - from: pt:capability/consensus-decision-making
+    to: mgmt:capability/common-consensus-decision-making
+    type: is_a
+  - from: pt:capability/member-selection-and-hiring
+    to: mgmt:capability/common-member-selection
+    type: is_a
+  - from: pt:capability/member-selection-and-hiring
+    to: mgmt:capability/common-hiring-within-corporate-procedures
+    type: is_a
+  - from: pt:capability/membership-need-identification
+    to: pt:subdomain/membership-hiring
+    type: part_of
+  - from: pt:capability/membership-need-identification
+    to: pt:role/membership-coordinator
+    type: owned_by
+  - from: pt:capability/membership-need-identification
+    to: mgmt:capability/common-need-identification
+    type: is_a
+  - from: pt:journey/member-hiring
+    to: pt:capability/membership-need-identification
+    type: uses
+    props:
+      stage: 1
+  - from: pt:capability/vacancy-definition
+    to: pt:subdomain/membership-hiring
+    type: part_of
+  - from: pt:capability/vacancy-definition
+    to: pt:role/membership-coordinator
+    type: owned_by
+  - from: pt:capability/vacancy-definition
+    to: mgmt:capability/common-vacancy-definition
+    type: is_a
+  - from: pt:journey/member-hiring
+    to: pt:capability/vacancy-definition
+    type: uses
+    props:
+      stage: 3

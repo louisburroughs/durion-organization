@@ -5841,29 +5841,64 @@ nodes:
   - id: mgmt:journey/mgmt-member-hiring
     type: Journey
     label: "Hiring a Management Team member"
-    description: "Takes the Management Team from a gap in its own membership to a new member who is employed, onboarded and carrying responsibilities."
+    description: "Takes the Management Team from a gap in its own membership to a selected person who is employed. Onboarding and the allocation of responsibilities follow in their own journey."
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
       trigger: "The Management Team finds a responsibility uncovered or a role and skills it lacks"
-      outcome: "The selected person is employed, onboarded and holds allocated responsibilities in the Management Team"
+      outcome: "The selected person is employed by Durion; the applicant record is closed"
       hands_from: ["Responsibility coverage cycle (this domain)", "Departure handover (this domain)", "Workforce planning (mgmt-human-resources, Talent acquisition)"]
-      hands_to: ["New-hire intake and employment (mgmt-human-resources, Talent acquisition and Employment & separation)", "Joiner set-up (mgmt-shared-operations, Workplace technology & support)"]
+      hands_to: ["New-hire intake and employment (mgmt-human-resources, Talent acquisition and Employment & separation)", "Onboarding a new Management Team member (this domain)"]
+      deviations:
+        - kind: add-capability
+          stage: need
+          capability: mgmt:capability/responsibility-coverage-review
+          reason: "The team's own capability, used in this stage alongside the shape's."
+          decision: "Deliberate difference: Management domain map, Decisions from review, 5 December 2026."
+        - kind: add-capability
+          stage: selection
+          capability: mgmt:capability/decision-conflict-handling
+          reason: "The team's own capability, used in this stage alongside the shape's."
+          decision: "Deliberate difference: Management domain map, Decisions from review, 5 December 2026."
       stages:
         - name: "Identification of the membership need"
+          of: need
           roles: ["mgmt:role/management-membership-steward", "mgmt:role/management-responsibilities-steward"]
         - name: "Confirmation that the hire fits the team budget"
+          of: budget
           roles: ["mgmt:role/management-budget-steward", "mgmt:role/management-membership-steward"]
-        - name: "Opening of the search within corporate hiring procedures"
-          roles: ["mgmt:role/management-membership-steward", "mgmt:role/people-and-pay-framework-steward", "bss:role/recruiting-partner-liaison"]
+        - name: "Consensus to open, and opening of the search within corporate hiring procedures"
+          of: open
+          roles: ["mgmt:role/management-membership-steward", "mgmt:role/management-consensus-facilitator", "mgmt:role/people-and-pay-framework-steward"]
           gap: "Where a C-level role is being filled, the board sets the C-level roles; how a board-level search joins the team's own selection is not modelled."
+        - name: "Sourcing of candidates and application intake"
+          of: sourcing
+          roles: ["mgmt:role/management-membership-steward", "bss:role/recruiting-partner-liaison", "bss:role/candidate-screener"]
         - name: "Preliminary screening of candidates"
+          of: screening
           roles: ["bss:role/candidate-screener", "mgmt:role/management-membership-steward"]
         - name: "Selection of the new member by consensus"
+          of: selection
           roles: ["mgmt:role/management-membership-steward", "mgmt:role/management-consensus-facilitator"]
         - name: "Hiring and employment of the selected person"
+          of: employment
           roles: ["mgmt:role/management-membership-steward", "mgmt:role/employment-and-separation-officer"]
+        - name: "Closing of the applicant record and disposal of records of candidates not hired"
+          of: close
+          roles: ["bss:role/candidate-screener", "mgmt:role/management-membership-steward"]
+  - id: mgmt:journey/mgmt-new-member-onboarding
+    type: Journey
+    label: "Onboarding a new Management Team member"
+    description: "Takes a person the Management Team has hired from employment to working in the team and carrying allocated responsibilities. Moved out of Hiring a Management Team member by the decision of 5 December 2026 that hiring ends where the common shape ends."
+    props:
+      status: candidate
+      basis: proposal
+      kind: lifecycle
+      trigger: "A person the Management Team selected has been employed"
+      outcome: "The new member is onboarded and holds allocated responsibilities in the Management Team"
+      hands_from: ["Hiring a Management Team member (this domain)"]
+      stages:
         - name: "Onboarding into the team's work and ways of working"
           roles: ["mgmt:role/management-membership-steward", "mgmt:role/management-work-coordinator", "mgmt:role/workplace-technology-administrator", "bss:role/people-practice-trainer"]
         - name: "Allocation of responsibilities to the new member"
@@ -6842,6 +6877,242 @@ nodes:
       kind: policy
       rule_kind: external-constraint
     sources: ["mgmt:catalog/policy/payroll-tax-withholding-for-a-new-employee"]
+
+  - id: mgmt:capability/common-need-identification
+    type: Capability
+    label: "Need identification (common)"
+    description: "The team works out that it needs a new member and what the member is needed for."
+    props:
+      abstract: true
+      status: candidate
+      basis: proposal
+    sources: ["mgmt:catalog/capability/common-need-identification", "mgmt:catalog/contract/common-need-identification"]
+  - id: mgmt:capability/common-operating-budget-planning
+    type: Capability
+    label: "Operating budget planning (common)"
+    description: "The team plans and keeps its operating budget and checks a planned cost against it."
+    props:
+      abstract: true
+      status: candidate
+      basis: proposal
+    sources: ["mgmt:catalog/capability/common-operating-budget-planning", "mgmt:catalog/contract/common-operating-budget-planning"]
+  - id: mgmt:capability/common-consensus-decision-making
+    type: Capability
+    label: "Consensus decision-making (common)"
+    description: "The team reaches a decision by consensus, never by voting."
+    props:
+      abstract: true
+      status: candidate
+      basis: proposal
+    sources: ["mgmt:catalog/capability/common-consensus-decision-making", "mgmt:catalog/contract/common-consensus-decision-making"]
+  - id: mgmt:capability/common-vacancy-definition
+    type: Capability
+    label: "Vacancy definition (common)"
+    description: "The team describes the vacancy it opens: the role and what it needs, within the corporate hiring procedures."
+    props:
+      abstract: true
+      status: candidate
+      basis: proposal
+    sources: ["mgmt:catalog/capability/common-vacancy-definition", "mgmt:catalog/contract/common-vacancy-definition"]
+  - id: mgmt:capability/common-member-selection
+    type: Capability
+    label: "Member selection (common)"
+    description: "The team interviews and selects its new member itself."
+    props:
+      abstract: true
+      status: candidate
+      basis: proposal
+    sources: ["mgmt:catalog/capability/common-member-selection", "mgmt:catalog/contract/common-member-selection"]
+  - id: mgmt:capability/common-hiring-within-corporate-procedures
+    type: Capability
+    label: "Hiring within corporate procedures (common)"
+    description: "The team hands its selected hire over for employment and follows the corporate hiring procedures."
+    props:
+      abstract: true
+      status: candidate
+      basis: proposal
+    sources: ["mgmt:catalog/capability/common-hiring-within-corporate-procedures", "mgmt:catalog/contract/common-hiring-within-corporate-procedures"]
+  - id: mgmt:journey/common-member-hiring
+    type: Journey
+    label: "Hiring a team member (common shape)"
+    description: "The one shape of hiring a team member for every team: from a need for a new member to the selected person employed, with the applicant record closed. Each team's own hiring journey is a kind of this one."
+    props:
+      abstract: true
+      status: candidate
+      basis: proposal
+      kind: lifecycle
+      trigger: "The team identifies a need for a new member"
+      outcome: "The selected person is employed by Durion and is a member of the team"
+      hands_to: ["Employing a person a team has selected (mgmt:journey/new-hire-employment)", "The team's own onboarding journey"]
+      stages:
+        - name: "Identification of the membership need"
+          key: need
+        - name: "Check of the hire against the team budget"
+          key: budget
+        - name: "Consensus to open, and opening of the vacancy within corporate hiring procedures"
+          key: open
+        - name: "Sourcing of candidates and application intake"
+          key: sourcing
+          gap: "No capability for posting the vacancy is in any team's graph."
+        - name: "Preliminary screening of candidates (on request, advisory)"
+          key: screening
+        - name: "Interviewing and selection of the candidate by the team"
+          key: selection
+        - name: "Hand-over of the selected hire for employment"
+          key: employment
+          gap: "The order of the offer, the checks, the approval and the agreement is not decided (Management domain map, open questions)."
+        - name: "Closing of the applicant record and disposal of unsuccessful candidates' records"
+          key: close
+  - id: mgmt:specification/common-consensus-decision-making
+    type: Document
+    label: "Consensus decision-making (common) (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/common-consensus-decision-making"]
+  - id: mgmt:specification/common-hiring-within-corporate-procedures
+    type: Document
+    label: "Hiring within corporate procedures (common) (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/common-hiring-within-corporate-procedures"]
+  - id: mgmt:specification/common-member-selection
+    type: Document
+    label: "Member selection (common) (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/common-member-selection"]
+  - id: mgmt:specification/common-need-identification
+    type: Document
+    label: "Need identification (common) (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/common-need-identification"]
+  - id: mgmt:specification/common-operating-budget-planning
+    type: Document
+    label: "Operating budget planning (common) (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/common-operating-budget-planning"]
+  - id: mgmt:specification/common-vacancy-definition
+    type: Document
+    label: "Vacancy definition (common) (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/common-vacancy-definition"]
+  - id: mgmt:contract/common-consensus-decision-making
+    type: Document
+    label: "Consensus decision-making (common): capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/common-consensus-decision-making"]
+  - id: mgmt:contract/common-hiring-within-corporate-procedures
+    type: Document
+    label: "Hiring within corporate procedures (common): capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/common-hiring-within-corporate-procedures"]
+  - id: mgmt:contract/common-member-selection
+    type: Document
+    label: "Member selection (common): capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/common-member-selection"]
+  - id: mgmt:contract/common-need-identification
+    type: Document
+    label: "Need identification (common): capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/common-need-identification"]
+  - id: mgmt:contract/common-operating-budget-planning
+    type: Document
+    label: "Operating budget planning (common): capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/common-operating-budget-planning"]
+  - id: mgmt:contract/common-vacancy-definition
+    type: Document
+    label: "Vacancy definition (common): capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/common-vacancy-definition"]
+  - id: mgmt:term/membership-need
+    type: Concept
+    label: "Membership need"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/team-s-selection
+    type: Concept
+    label: "Team's selection"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/slot
+    type: Concept
+    label: "Slot"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/role-description
+    type: Concept
+    label: "Role description"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/planned-hire-cost-of
+    type: Concept
+    label: "Planned hire (cost of)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/operating-budget-of-a-team
+    type: Concept
+    label: "Operating budget (of a team)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/need-for-a-new-member
+    type: Concept
+    label: "Need for a new member"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+
+  - id: mgmt:capability/vacancy-definition
+    type: Capability
+    label: "Vacancy definition"
+    description: "Describing the role the Management Team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures."
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI drafts the role description from the identified need; the team approves it before asking for the vacancy to be opened. Mirrors Business Support's filler of the same slot (decision of 5 December 2026 that every team fills every slot); not yet reviewed by the team's domain agent."
 
 edges:
   - from: mgmt:domain/human-resources
@@ -19658,15 +19929,15 @@ edges:
     props:
       stage: 1
   - from: mgmt:journey/mgmt-member-hiring
-    to: mgmt:capability/team-hiring-within-procedures
-    type: uses
-    props:
-      stage: 2
-  - from: mgmt:journey/mgmt-member-hiring
     to: mgmt:capability/operating-budget-planning
     type: uses
     props:
       stage: 2
+  - from: mgmt:journey/mgmt-member-hiring
+    to: mgmt:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 3
   - from: mgmt:journey/mgmt-member-hiring
     to: mgmt:capability/hiring-procedures
     type: uses
@@ -19678,86 +19949,129 @@ edges:
     props:
       stage: 3
   - from: mgmt:journey/mgmt-member-hiring
-    to: bss:capability/recruiting-partner-search
+    to: mgmt:capability/conditions-of-employment-publication
     type: uses
     props:
       stage: 3
   - from: mgmt:journey/mgmt-member-hiring
-    to: bss:capability/screening-criteria-definition
+    to: bss:capability/recruiting-partner-search
     type: uses
     props:
       stage: 4
+  - from: mgmt:journey/mgmt-member-hiring
+    to: bss:capability/application-intake
+    type: uses
+    props:
+      stage: 4
+  - from: mgmt:journey/mgmt-member-hiring
+    to: bss:capability/applicant-record-keeping
+    type: uses
+    props:
+      stage: 4
+  - from: mgmt:journey/mgmt-member-hiring
+    to: bss:capability/screening-criteria-definition
+    type: uses
+    props:
+      stage: 5
   - from: mgmt:journey/mgmt-member-hiring
     to: bss:capability/preliminary-candidate-screening
     type: uses
     props:
-      stage: 4
-  - from: mgmt:journey/mgmt-member-hiring
-    to: bss:capability/screened-shortlist-handover
-    type: uses
-    props:
-      stage: 4
+      stage: 5
   - from: mgmt:journey/mgmt-member-hiring
     to: mgmt:capability/member-selection
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: mgmt:journey/mgmt-member-hiring
     to: mgmt:capability/consensus-decision-making
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: mgmt:journey/mgmt-member-hiring
     to: mgmt:capability/decision-conflict-handling
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: mgmt:journey/mgmt-member-hiring
     to: mgmt:capability/team-hiring-within-procedures
     type: uses
     props:
-      stage: 6
+      stage: 7
   - from: mgmt:journey/mgmt-member-hiring
-    to: mgmt:capability/new-hire-intake
+    to: mgmt:capability/offer-of-employment
     type: uses
     props:
-      stage: 6
+      stage: 7
+  - from: mgmt:journey/mgmt-member-hiring
+    to: mgmt:capability/pre-employment-background-check
+    type: uses
+    props:
+      stage: 7
+  - from: mgmt:journey/mgmt-member-hiring
+    to: mgmt:capability/employment-eligibility-verification
+    type: uses
+    props:
+      stage: 7
   - from: mgmt:journey/mgmt-member-hiring
     to: mgmt:capability/employment-agreements
     type: uses
     props:
-      stage: 6
+      stage: 7
   - from: mgmt:journey/mgmt-member-hiring
+    to: mgmt:capability/new-hire-intake
+    type: uses
+    props:
+      stage: 7
+  - from: mgmt:journey/mgmt-member-hiring
+    to: bss:capability/applicant-record-keeping
+    type: uses
+    props:
+      stage: 8
+  - from: mgmt:journey/mgmt-member-hiring
+    to: bss:capability/non-hire-record-disposal
+    type: uses
+    props:
+      stage: 8
+  - from: mgmt:journey/mgmt-new-member-onboarding
     to: mgmt:capability/new-member-onboarding
     type: uses
     props:
-      stage: 7
-  - from: mgmt:journey/mgmt-member-hiring
+      stage: 1
+  - from: mgmt:journey/mgmt-new-member-onboarding
     to: mgmt:capability/joiner-and-leaver-setup
     type: uses
     props:
-      stage: 7
-  - from: mgmt:journey/mgmt-member-hiring
+      stage: 1
+  - from: mgmt:journey/mgmt-new-member-onboarding
     to: bss:capability/onboarding-and-feedback-materials
     type: uses
     props:
-      stage: 7
-  - from: mgmt:journey/mgmt-member-hiring
+      stage: 1
+  - from: mgmt:journey/mgmt-new-member-onboarding
     to: mgmt:capability/responsibility-allocation
     type: uses
     props:
-      stage: 8
-  - from: mgmt:journey/mgmt-member-hiring
+      stage: 2
+  - from: mgmt:journey/mgmt-new-member-onboarding
     to: mgmt:capability/member-tmlu-agreement
     type: uses
     props:
-      stage: 8
-  - from: mgmt:journey/mgmt-member-hiring
+      stage: 2
+  - from: mgmt:journey/mgmt-new-member-onboarding
     to: mgmt:capability/commitment-matching
     type: uses
     props:
-      stage: 8
+      stage: 2
   - from: mgmt:journey/mgmt-member-hiring
+    to: mgmt:journey/common-member-hiring
+    type: is_a
+  - from: mgmt:journey/mgmt-member-hiring
+    to: mgmt:domain/team-management
+    type: relates_to
+    props:
+      home: true
+  - from: mgmt:journey/mgmt-new-member-onboarding
     to: mgmt:domain/team-management
     type: relates_to
     props:
@@ -21815,3 +22129,412 @@ edges:
     props:
       basis: "journey map stage 3; mgmt:catalog/policy/published-roles-and-base-pay"
       note: "The published role and base pay rate the cost of the planned vacancy rests on; same stage 3. Mere order: how a vacancy is costed is open."
+  - from: mgmt:capability/membership-needs-assessment
+    to: mgmt:capability/common-need-identification
+    type: is_a
+  - from: mgmt:capability/operating-budget-planning
+    to: mgmt:capability/common-operating-budget-planning
+    type: is_a
+  - from: mgmt:capability/consensus-decision-making
+    to: mgmt:capability/common-consensus-decision-making
+    type: is_a
+  - from: mgmt:capability/member-selection
+    to: mgmt:capability/common-member-selection
+    type: is_a
+  - from: mgmt:capability/team-hiring-within-procedures
+    to: mgmt:capability/common-hiring-within-corporate-procedures
+    type: is_a
+  - from: mgmt:journey/common-member-hiring
+    to: mgmt:capability/common-need-identification
+    type: uses
+    props:
+      stage: 1
+  - from: mgmt:journey/common-member-hiring
+    to: mgmt:capability/common-operating-budget-planning
+    type: uses
+    props:
+      stage: 2
+  - from: mgmt:journey/common-member-hiring
+    to: bss:capability/budget-planning-advice
+    type: uses
+    props:
+      stage: 2
+      optional: true
+  - from: mgmt:journey/common-member-hiring
+    to: mgmt:capability/common-consensus-decision-making
+    type: uses
+    props:
+      stage: 3
+  - from: mgmt:journey/common-member-hiring
+    to: mgmt:capability/common-vacancy-definition
+    type: uses
+    props:
+      stage: 3
+  - from: mgmt:journey/common-member-hiring
+    to: mgmt:capability/hiring-procedures
+    type: uses
+    props:
+      stage: 3
+  - from: mgmt:journey/common-member-hiring
+    to: mgmt:capability/role-and-pay-frameworks
+    type: uses
+    props:
+      stage: 3
+  - from: mgmt:journey/common-member-hiring
+    to: mgmt:capability/conditions-of-employment-publication
+    type: uses
+    props:
+      stage: 3
+  - from: mgmt:journey/common-member-hiring
+    to: bss:capability/role-and-pay-framework-alignment
+    type: uses
+    props:
+      stage: 3
+      optional: true
+  - from: mgmt:journey/common-member-hiring
+    to: bss:capability/application-intake
+    type: uses
+    props:
+      stage: 4
+  - from: mgmt:journey/common-member-hiring
+    to: bss:capability/applicant-record-keeping
+    type: uses
+    props:
+      stage: 4
+  - from: mgmt:journey/common-member-hiring
+    to: bss:capability/recruiting-partner-search
+    type: uses
+    props:
+      stage: 4
+      optional: true
+  - from: mgmt:journey/common-member-hiring
+    to: bss:capability/recruiting-partner-engagement-support
+    type: uses
+    props:
+      stage: 4
+      optional: true
+  - from: mgmt:journey/common-member-hiring
+    to: bss:capability/screening-criteria-definition
+    type: uses
+    props:
+      stage: 5
+      optional: true
+  - from: mgmt:journey/common-member-hiring
+    to: bss:capability/preliminary-candidate-screening
+    type: uses
+    props:
+      stage: 5
+      optional: true
+  - from: mgmt:journey/common-member-hiring
+    to: mgmt:capability/common-member-selection
+    type: uses
+    props:
+      stage: 6
+  - from: mgmt:journey/common-member-hiring
+    to: mgmt:capability/common-consensus-decision-making
+    type: uses
+    props:
+      stage: 6
+  - from: mgmt:journey/common-member-hiring
+    to: bss:capability/hiring-and-interviewing-training
+    type: uses
+    props:
+      stage: 6
+      optional: true
+  - from: mgmt:journey/common-member-hiring
+    to: mgmt:capability/common-hiring-within-corporate-procedures
+    type: uses
+    props:
+      stage: 7
+  - from: mgmt:journey/common-member-hiring
+    to: mgmt:capability/offer-of-employment
+    type: uses
+    props:
+      stage: 7
+  - from: mgmt:journey/common-member-hiring
+    to: mgmt:capability/pre-employment-background-check
+    type: uses
+    props:
+      stage: 7
+  - from: mgmt:journey/common-member-hiring
+    to: mgmt:capability/employment-eligibility-verification
+    type: uses
+    props:
+      stage: 7
+  - from: mgmt:journey/common-member-hiring
+    to: mgmt:capability/employment-agreements
+    type: uses
+    props:
+      stage: 7
+  - from: mgmt:journey/common-member-hiring
+    to: mgmt:capability/new-hire-intake
+    type: uses
+    props:
+      stage: 7
+  - from: mgmt:journey/common-member-hiring
+    to: bss:capability/applicant-record-keeping
+    type: uses
+    props:
+      stage: 8
+  - from: mgmt:journey/common-member-hiring
+    to: bss:capability/non-hire-record-disposal
+    type: uses
+    props:
+      stage: 8
+  - from: mgmt:capability/common-consensus-decision-making
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/common-consensus-decision-making
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: mgmt:capability/common-consensus-decision-making
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: mgmt:capability/common-consensus-decision-making
+    to: mgmt:specification/common-consensus-decision-making
+    type: documented_by
+  - from: mgmt:capability/common-hiring-within-corporate-procedures
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: mgmt:capability/common-hiring-within-corporate-procedures
+    to: mgmt:policy/hire-approval-on-published-conditions
+    type: governed_by
+  - from: mgmt:capability/common-hiring-within-corporate-procedures
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/common-hiring-within-corporate-procedures
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/common-hiring-within-corporate-procedures
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/common-hiring-within-corporate-procedures
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: mgmt:capability/common-hiring-within-corporate-procedures
+    to: mgmt:specification/common-hiring-within-corporate-procedures
+    type: documented_by
+  - from: mgmt:capability/common-member-selection
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: mgmt:capability/common-member-selection
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/common-member-selection
+    to: bss:policy/screening-is-advisory
+    type: governed_by
+  - from: mgmt:capability/common-member-selection
+    to: mgmt:policy/hire-approval-on-published-conditions
+    type: governed_by
+  - from: mgmt:capability/common-member-selection
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/common-member-selection
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: mgmt:capability/common-member-selection
+    to: mgmt:specification/common-member-selection
+    type: documented_by
+  - from: mgmt:capability/common-need-identification
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: mgmt:capability/common-need-identification
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/common-need-identification
+    to: mgmt:specification/common-need-identification
+    type: documented_by
+  - from: mgmt:capability/common-operating-budget-planning
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: mgmt:capability/common-operating-budget-planning
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/common-operating-budget-planning
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/common-operating-budget-planning
+    to: bss:policy/financial-advice-is-advisory
+    type: governed_by
+  - from: mgmt:capability/common-operating-budget-planning
+    to: mgmt:specification/common-operating-budget-planning
+    type: documented_by
+  - from: mgmt:capability/common-vacancy-definition
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: mgmt:capability/common-vacancy-definition
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/common-vacancy-definition
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/common-vacancy-definition
+    to: bss:policy/screening-is-advisory
+    type: governed_by
+  - from: mgmt:capability/common-vacancy-definition
+    to: mgmt:specification/common-vacancy-definition
+    type: documented_by
+  - from: mgmt:capability/common-consensus-decision-making
+    to: mgmt:contract/common-consensus-decision-making
+    type: documented_by
+  - from: mgmt:capability/common-hiring-within-corporate-procedures
+    to: mgmt:contract/common-hiring-within-corporate-procedures
+    type: documented_by
+  - from: mgmt:capability/common-member-selection
+    to: mgmt:contract/common-member-selection
+    type: documented_by
+  - from: mgmt:capability/common-need-identification
+    to: mgmt:contract/common-need-identification
+    type: documented_by
+  - from: mgmt:capability/common-operating-budget-planning
+    to: mgmt:contract/common-operating-budget-planning
+    type: documented_by
+  - from: mgmt:capability/common-vacancy-definition
+    to: mgmt:contract/common-vacancy-definition
+    type: documented_by
+  - from: mgmt:capability/common-consensus-decision-making
+    to: mgmt:capability/common-vacancy-definition
+    type: precedes
+    props:
+      basis: "bss:catalog/contract/consensus-decision-making"
+      note: "No vacancy is defined before the consensus to open"
+  - from: mgmt:capability/common-member-selection
+    to: mgmt:capability/common-consensus-decision-making
+    type: requires
+    props:
+      basis: "pt:catalog/contract/member-selection-and-hiring; bss:catalog/contract/member-selection"
+      note: "The selection is the consensus decision of stage 6"
+  - from: mgmt:capability/common-member-selection
+    to: mgmt:capability/common-vacancy-definition
+    type: requires
+    props:
+      basis: "bss:catalog/contract/member-selection (only team with a filler for that slot)"
+      note: "The vacancy the candidates are for"
+  - from: mgmt:capability/common-member-selection
+    to: mgmt:capability/hiring-procedures
+    type: requires
+    props:
+      basis: "pt:catalog/contract/member-selection-and-hiring; bss:catalog/contract/member-selection"
+      note: "The vacancy is opened within the procedures kept there"
+  - from: mgmt:capability/common-hiring-within-corporate-procedures
+    to: mgmt:capability/common-member-selection
+    type: requires
+    props:
+      basis: "bss:catalog/contract/member-selection; tech:catalog/contract/hiring-within-corporate-procedures"
+      note: "The hand-over carries the team's selection"
+  - from: mgmt:capability/common-hiring-within-corporate-procedures
+    to: mgmt:capability/hiring-procedures
+    type: requires
+    props:
+      basis: "pt:catalog/contract/member-selection-and-hiring; tech:catalog/contract/hiring-within-corporate-procedures"
+      note: "The procedures hired within are kept there"
+  - from: mgmt:capability/common-hiring-within-corporate-procedures
+    to: mgmt:capability/role-and-pay-frameworks
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/team-hiring-within-procedures"
+      note: "The hand-over names a published role"
+  - from: mgmt:capability/new-hire-intake
+    to: mgmt:capability/common-hiring-within-corporate-procedures
+    type: requires
+    props:
+      basis: "all four fillers' contracts"
+      note: "Intake starts only when a team passes on the person it has selected"
+  - from: mgmt:capability/common-hiring-within-corporate-procedures
+    to: bss:capability/non-hire-record-disposal
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/member-selection-and-hiring"
+      note: "Disposal starts when the team's hiring has ended"
+  - from: mgmt:capability/common-operating-budget-planning
+    to: mgmt:capability/hiring-procedures
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/operating-budget-planning"
+      note: "Stage 2 before stage 3; the result is held before the vacancy is opened."
+  - from: mgmt:capability/common-operating-budget-planning
+    to: mgmt:capability/role-and-pay-frameworks
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/operating-budget-planning"
+      note: "Stage 2 before stage 3. Business Support's contract has the opposite order."
+  - from: mgmt:capability/common-operating-budget-planning
+    to: bss:capability/role-and-pay-framework-alignment
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/operating-budget-planning"
+      note: "Stage 2 before stage 3."
+  - from: mgmt:capability/common-operating-budget-planning
+    to: mgmt:capability/conditions-of-employment-publication
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/operating-budget-planning"
+      note: "Stage 2 before stage 3."
+  - from: mgmt:capability/common-vacancy-definition
+    to: mgmt:capability/common-need-identification
+    type: requires
+    props:
+      basis: "bss:catalog/contract/vacancy-definition"
+      note: "Precondition 2: the role description is drafted from the identified need."
+  - from: mgmt:capability/common-vacancy-definition
+    to: mgmt:capability/hiring-procedures
+    type: requires
+    props:
+      basis: "bss:catalog/contract/vacancy-definition"
+      note: "Precondition 3: the vacancy is opened within the published procedures."
+  - from: mgmt:capability/common-vacancy-definition
+    to: mgmt:capability/role-and-pay-frameworks
+    type: requires
+    props:
+      basis: "bss:catalog/contract/vacancy-definition"
+      note: "Precondition 4: the vacancy is for a published role."
+  - from: mgmt:capability/common-hiring-within-corporate-procedures
+    to: mgmt:capability/common-vacancy-definition
+    type: requires
+    props:
+      basis: "bss:catalog/contract/vacancy-definition; bss:catalog/contract/hiring-under-corporate-procedures precondition 2"
+      note: "The person was selected for a vacancy opened within corporate hiring procedures."
+  - from: mgmt:capability/common-vacancy-definition
+    to: bss:capability/screening-criteria-definition
+    type: precedes
+    props:
+      basis: "bss:catalog/contract/vacancy-definition"
+      note: "Destination of the role's requirements when screening is requested; on request, so not required."
+  - from: mgmt:capability/common-need-identification
+    to: mgmt:capability/common-operating-budget-planning
+    type: precedes
+    props:
+      basis: "Management domain map, decision of 5 December 2026; contracts/common-need-identification.md"
+      note: ""
+  - from: mgmt:capability/common-operating-budget-planning
+    to: mgmt:capability/common-consensus-decision-making
+    type: precedes
+    props:
+      basis: "Management domain map, decision of 5 December 2026; contracts/common-operating-budget-planning.md"
+      note: ""
+  - from: mgmt:capability/common-vacancy-definition
+    to: mgmt:capability/common-operating-budget-planning
+    type: requires
+    props:
+      basis: "Management domain map, decision of 5 December 2026; contracts/common-vacancy-definition.md precondition 5"
+      note: "The vacancy cannot be opened until the team's own check gives \"fits\" against the existing budget. It depends on the result of the check, not on a confirmation."
+  - from: mgmt:capability/common-consensus-decision-making
+    to: bss:capability/consensus-facilitation
+    type: precedes
+    props:
+      basis: "Management domain map, decision of 5 December 2026; contracts/common-consensus-decision-making.md guarantee 8"
+      note: "A hiring decision the team cannot reach by consensus goes first to Business Support's consensus facilitation. On failure only. Not for the Management Team's own hires."
+  - from: mgmt:capability/vacancy-definition
+    to: mgmt:subdomain/membership-hiring
+    type: part_of
+  - from: mgmt:capability/vacancy-definition
+    to: mgmt:role/management-membership-steward
+    type: owned_by
+  - from: mgmt:capability/vacancy-definition
+    to: mgmt:capability/common-vacancy-definition
+    type: is_a
+  - from: mgmt:journey/mgmt-member-hiring
+    to: mgmt:capability/vacancy-definition
+    type: uses
+    props:
+      stage: 3

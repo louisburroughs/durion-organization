@@ -186,6 +186,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/membership-need
+  terms:
+    en:
+    - Membership need
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/need-for-a-new-member
+  terms:
+    en:
+    - Need for a new member
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/new-employee
   terms:
     en:
@@ -235,6 +253,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/operating-budget-of-a-team
+  terms:
+    en:
+    - Operating budget (of a team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/pay-and-reward-decision
   terms:
     en:
@@ -269,6 +296,15 @@ entries:
     - Placement in the Technical Team
   capabilities:
   - mgmt:capability/technical-team-placement
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/planned-hire-cost-of
+  terms:
+    en:
+    - Planned hire (cost of)
+  capabilities: []
   rules: []
   operations: []
   documents: []
@@ -347,6 +383,15 @@ entries:
   - bss:contract/people-practice-training-materials-to-membership-hiring-training
   - mgmt:contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks
   related: []
+- key: mgmt:term/role-description
+  terms:
+    en:
+    - Role description
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/selected-hire
   terms:
     en:
@@ -363,10 +408,28 @@ entries:
   documents:
   - mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
   related: []
+- key: mgmt:term/slot
+  terms:
+    en:
+    - Slot
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/tax-withholding-set-up
   terms:
     en:
     - Tax withholding set-up
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/team-s-selection
+  terms:
+    en:
+    - Team's selection
   capabilities: []
   rules: []
   operations: []

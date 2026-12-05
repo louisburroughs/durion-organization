@@ -111,6 +111,7 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   TC -> TT [label="coaching", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   CS -> TT [label="customer off-boarding process", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
   TC -> TT [label="kaizen and gemba walks", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
+  CF -> TT [label="consensus facilitation when the Technical\nTeam's own hiring consensus fails", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   SC -> MT [label="service agreements", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   PE -> MT [label="team books & actuals", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   PE -> MT [label="profit rules ⇄ allocations", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
@@ -136,6 +137,7 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   RM -> MT [label="legal hold requests", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   RM -> MT [label="legal hold requests, also for Tax & statutory filings", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   AM -> MT [label="joiner signal and accounts created", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
+  TMC -> MT [label="own hiring decisions escalated when consensus\nis still not reached after facilitation", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   { rank=same; SC IC PE FA CS RA IP TC MD CF TF }
   { rank=same; PT SS RP MM AN SP VM DG PV RM SR SO AM TMC TMM TMR TMP TMB }
   { rank=max; PTM TT MT }

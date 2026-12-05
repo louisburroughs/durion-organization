@@ -9,7 +9,7 @@ sources: [mgmt:model/domain-map]
 
 # Management Team journey map
 
-A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 152 journeys with 808 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
+A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 153 journeys with 810 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
 
 The domain agents proposed these in December 2026. **None is agreed.**
 
@@ -2382,24 +2382,39 @@ Builds a company-wide view of what Durion spends with which vendors and sets the
 
 ### Hiring a Management Team member
 
-Takes the Management Team from a gap in its own membership to a new member who is employed, onboarded and carrying responsibilities.
+Takes the Management Team from a gap in its own membership to a selected person who is employed. Onboarding and the allocation of responsibilities follow in their own journey.
 
 - **Kind:** lifecycle
 - **Trigger:** The Management Team finds a responsibility uncovered or a role and skills it lacks
-- **Outcome:** The selected person is employed, onboarded and holds allocated responsibilities in the Management Team
+- **Outcome:** The selected person is employed by Durion; the applicant record is closed
 - **Comes from:** Responsibility coverage cycle (this domain); Departure handover (this domain); Workforce planning (mgmt-human-resources, Talent acquisition)
-- **Leads to:** New-hire intake and employment (mgmt-human-resources, Talent acquisition and Employment & separation); Joiner set-up (mgmt-shared-operations, Workplace technology & support)
+- **Leads to:** New-hire intake and employment (mgmt-human-resources, Talent acquisition and Employment & separation); Onboarding a new Management Team member (this domain)
+- **Shape:** Hiring a team member (common shape) (`mgmt:journey/common-member-hiring`). Differences from the shape are listed per stage: *decided* or *proposed* (no decision yet).
+
+| # | Stage | Capabilities | Roles | Differences from the shape |
+| --- | --- | --- | --- | --- |
+| 1 | Identification of the membership need | Membership needs assessment, Responsibility coverage review | Management Team membership steward, Management Team responsibilities steward | adds Responsibility coverage review (*decided: Deliberate difference: Management domain map, Decisions from review, 5 December 2026.*): The team's own capability, used in this stage alongside the shape's. |
+| 2 | Confirmation that the hire fits the team budget | Operating budget planning | Management Team budget steward, Management Team membership steward | – |
+| 3 | Consensus to open, and opening of the search within corporate hiring procedures<br>*Gap:* Where a C-level role is being filled, the board sets the C-level roles; how a board-level search joins the team's own selection is not modelled. | Consensus decision-making, Hiring procedures, Role and pay frameworks, Conditions of employment publication, Vacancy definition | Management Team membership steward, Management Team consensus facilitator, People and pay framework steward | – |
+| 4 | Sourcing of candidates and application intake | Recruiting partner search (Business Support Team), Application intake (Business Support Team), Applicant record keeping (Business Support Team) | Management Team membership steward, Recruiting partner liaison (Business Support Team), Candidate screener (Business Support Team) | – |
+| 5 | Preliminary screening of candidates | Screening criteria definition (Business Support Team), Preliminary candidate screening (Business Support Team) | Candidate screener (Business Support Team), Management Team membership steward | – |
+| 6 | Selection of the new member by consensus | Member selection, Consensus decision-making, Decision conflict handling | Management Team membership steward, Management Team consensus facilitator | adds Decision conflict handling (*decided: Deliberate difference: Management domain map, Decisions from review, 5 December 2026.*): The team's own capability, used in this stage alongside the shape's. |
+| 7 | Hiring and employment of the selected person | Team hiring within procedures, Offer of employment, Pre-employment background check, Employment eligibility verification, Employment agreements, New-hire intake | Management Team membership steward, Employment and separation officer | – |
+| 8 | Closing of the applicant record and disposal of records of candidates not hired | Applicant record keeping (Business Support Team), Non-hire record disposal (Business Support Team) | Candidate screener (Business Support Team), Management Team membership steward | – |
+
+### Onboarding a new Management Team member
+
+Takes a person the Management Team has hired from employment to working in the team and carrying allocated responsibilities. Moved out of Hiring a Management Team member by the decision of 5 December 2026 that hiring ends where the common shape ends.
+
+- **Kind:** lifecycle
+- **Trigger:** A person the Management Team selected has been employed
+- **Outcome:** The new member is onboarded and holds allocated responsibilities in the Management Team
+- **Comes from:** Hiring a Management Team member (this domain)
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Identification of the membership need | Membership needs assessment, Responsibility coverage review | Management Team membership steward, Management Team responsibilities steward |
-| 2 | Confirmation that the hire fits the team budget | Team hiring within procedures, Operating budget planning | Management Team budget steward, Management Team membership steward |
-| 3 | Opening of the search within corporate hiring procedures<br>*Gap:* Where a C-level role is being filled, the board sets the C-level roles; how a board-level search joins the team's own selection is not modelled. | Hiring procedures, Role and pay frameworks, Recruiting partner search (Business Support Team) | Management Team membership steward, People and pay framework steward, Recruiting partner liaison (Business Support Team) |
-| 4 | Preliminary screening of candidates | Screening criteria definition (Business Support Team), Preliminary candidate screening (Business Support Team), Screened shortlist handover (Business Support Team) | Candidate screener (Business Support Team), Management Team membership steward |
-| 5 | Selection of the new member by consensus | Member selection, Consensus decision-making, Decision conflict handling | Management Team membership steward, Management Team consensus facilitator |
-| 6 | Hiring and employment of the selected person | Team hiring within procedures, New-hire intake, Employment agreements | Management Team membership steward, Employment and separation officer |
-| 7 | Onboarding into the team's work and ways of working | New member onboarding, Joiner and leaver setup, Onboarding and feedback training and materials (Business Support Team) | Management Team membership steward, Management Team work coordinator, Workplace technology administrator, People-practice trainer (Business Support Team) |
-| 8 | Allocation of responsibilities to the new member<br>*Gap:* TMLUs for Management Team members are proposed in the operating model but not ratified. | Responsibility allocation, Member TMLU agreement, Commitment matching | Management Team responsibilities steward, Management Team work coordinator |
+| 1 | Onboarding into the team's work and ways of working | New member onboarding, Joiner and leaver setup, Onboarding and feedback training and materials (Business Support Team) | Management Team membership steward, Management Team work coordinator, Workplace technology administrator, People-practice trainer (Business Support Team) |
+| 2 | Allocation of responsibilities to the new member<br>*Gap:* TMLUs for Management Team members are proposed in the operating model but not ratified. | Responsibility allocation, Member TMLU agreement, Commitment matching | Management Team responsibilities steward, Management Team work coordinator |
 
 ### Handing over a departing Management Team member's responsibilities
 
@@ -2658,6 +2673,45 @@ Keeps the Management Team's own decisions and members' conduct within the code o
 | 2 | Referral of a complaint about a member<br>*Gap:* What the team may handle itself, short of a complaint, is not defined. | Management member complaint intake | Governance rules steward |
 | 3 | Adjustment of the team's work while a complaint is open<br>*Gap:* Whether and how responsibilities change during an investigation is not modelled. | Responsibility allocation, Team work planning | Management Team responsibilities steward, Management Team work coordinator |
 
+## Common journey shapes
+
+An abstract journey describes once a journey that several teams run. Its stages use *shared capabilities* (one capability serves every team) and *slots* (each team fills the slot with its own capability). Each team's own journey is a kind of the shape; whatever it does beyond filling slots is a recorded difference. See [`_schemas/README.md`](../../_schemas/README.md).
+
+### Hiring a team member (common shape)
+
+The one shape of hiring a team member for every team: from a need for a new member to the selected person employed, with the applicant record closed. Each team's own hiring journey is a kind of this one.
+
+- **Id:** `mgmt:journey/common-member-hiring`
+- **Trigger:** The team identifies a need for a new member
+- **Outcome:** The selected person is employed by Durion and is a member of the team
+- **Leads to:** Employing a person a team has selected (mgmt:journey/new-hire-employment); The team's own onboarding journey
+
+| # | Key | Stage | Slots | Shared capabilities |
+| --- | --- | --- | --- | --- |
+| 1 | `need` | Identification of the membership need | Need identification (common) | – |
+| 2 | `budget` | Check of the hire against the team budget | Operating budget planning (common) | Budget planning advice (Business Support Team) *(optional)* |
+| 3 | `open` | Consensus to open, and opening of the vacancy within corporate hiring procedures | Consensus decision-making (common), Vacancy definition (common) | Hiring procedures, Role and pay frameworks, Conditions of employment publication, Role and pay framework alignment (Business Support Team) *(optional)* |
+| 4 | `sourcing` | Sourcing of candidates and application intake<br>*Gap:* No capability for posting the vacancy is in any team's graph. | – | Application intake (Business Support Team), Applicant record keeping (Business Support Team), Recruiting partner search (Business Support Team) *(optional)*, Recruiting partner engagement support (Business Support Team) *(optional)* |
+| 5 | `screening` | Preliminary screening of candidates (on request, advisory) | – | Screening criteria definition (Business Support Team) *(optional)*, Preliminary candidate screening (Business Support Team) *(optional)* |
+| 6 | `selection` | Interviewing and selection of the candidate by the team | Member selection (common), Consensus decision-making (common) | Hiring and interviewing training and materials (Business Support Team) *(optional)* |
+| 7 | `employment` | Hand-over of the selected hire for employment<br>*Gap:* The order of the offer, the checks, the approval and the agreement is not decided (Management domain map, open questions). | Hiring within corporate procedures (common) | Offer of employment, Pre-employment background check, Employment eligibility verification, Employment agreements, New-hire intake |
+| 8 | `close` | Closing of the applicant record and disposal of unsuccessful candidates' records | – | Applicant record keeping (Business Support Team), Non-hire record disposal (Business Support Team) |
+
+**How each team's journey conforms.** A slot shows the team's capability that fills it; *as the shape* means only the shape's shared capabilities are used.
+
+| Stage | Business Support Team | Management Team | Product Team | Technical Team |
+| --- | --- | --- | --- | --- |
+| 1 `need` | Staffing needs identification<br>adds Team capacity planning<br>adds Demand and capacity planning | Membership needs assessment<br>adds Responsibility coverage review | Membership need identification<br>adds Responsibility allocation | Staffing needs planning<br>adds Mentor capacity monitoring<br>adds Responsibility cover planning |
+| 2 `budget` | Operating budget management | Operating budget planning | Operating budget planning | Operating budget planning |
+| 3 `open` | Consensus decision-making<br>Vacancy definition<br>adds Team decision log | Consensus decision-making<br>Vacancy definition | Consensus decision-making<br>Vacancy definition | Consensus decision-making<br>Vacancy definition |
+| 4 `sourcing` | as the shape | as the shape | as the shape | as the shape |
+| 5 `screening` | as the shape | as the shape | as the shape | as the shape |
+| 6 `selection` | Member selection<br>Consensus decision-making | Member selection<br>Consensus decision-making<br>adds Decision conflict handling | Member selection and hiring<br>Consensus decision-making | Member selection<br>Consensus decision-making<br>adds Conduct and conflict-of-interest application |
+| 7 `employment` | Hiring under corporate procedures | Team hiring within procedures | Member selection and hiring | Hiring within corporate procedures |
+| 8 `close` | as the shape | as the shape | as the shape | as the shape |
+| Added stages | – | – | – | – |
+| Differences | 3 decided, 0 proposed, 0 gaps | 2 decided, 0 proposed, 0 gaps | 1 decided, 0 proposed, 0 gaps | 3 decided, 0 proposed, 0 gaps |
+
 ## Capabilities in no journey
 
-Every one of this team's 206 capabilities is used by at least one journey.
+Every one of this team's 207 capabilities is used by at least one journey.

@@ -135,6 +135,7 @@ From the operating model:
 | Where does Business Support's advice on service credits and refunds sit? | **In two places, by question.** **Contract support** advises on what the contract obliges; **Pricing, budgeting & expense advisory** advises on the financial effect. |
 | Can the Management Team decline to employ a person the team has selected? | **Only against specific published conditions of employment** (for example a background check or the right to work in the jurisdiction, where insurance, risk or the law require them). The Management Team approves each hire at intake on those conditions and **does not otherwise substitute its judgment for the team's**; the choice of person stays with the team. The conditions are still to be defined (see the Management Team's domain map). |
 | Who makes the offer to the person the team has selected? | **The Management Team, in Talent acquisition, on the team's selection.** The team chooses the person and hands the selection over; the offer of employment comes from the corporation as employer, with the published role, base pay and conditions of employment. The offer does not reopen the team's choice. Decided 4 December 2026 (mirrors the Management Team's domain map). |
+| Does the team have its own capability for each slot of the common hiring shape? (5 December 2026) | **Yes: every team fills every slot.** *Membership need identification* and *Vacancy definition* added as candidate capabilities in Membership & hiring. Recorded in the Management domain map for all teams. |
 
 ## Open questions
 

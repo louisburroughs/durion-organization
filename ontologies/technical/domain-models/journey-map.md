@@ -1812,24 +1812,25 @@ Closes the development side when a member in development resigns or leaves Durio
 
 ### Hiring a Technical Team member
 
-Takes the Technical Team from a recognised staffing need to a selected person employed and placed in the team, within corporate personnel and budget procedures.
+Takes the Technical Team from a recognised staffing need to a selected person employed by Durion, within corporate personnel and budget procedures. Placement in the team and workplace set-up follow in their own journeys.
 
 - **Kind:** lifecycle
 - **Trigger:** The team identifies a need for a new member, for example a skill gap, a mentor shortfall or a cover gap
-- **Outcome:** The selected person is employed by Durion and placed in the Technical Team as a member
+- **Outcome:** The selected person is employed by Durion; the applicant record is closed
 - **Comes from:** Staffing plan review (this domain); Responsibility cover planning (this domain) where a gap needs a new member
-- **Leads to:** New-hire onboarding and capability assessment (tech-talent-development); First TMLU agreement (this domain); Payroll set-up (mgmt-human-resources)
+- **Leads to:** Placing a person in the Technical Team (Management Team, mgmt:journey/technical-team-placement); New-hire onboarding and capability assessment (tech-talent-development); First TMLU agreement (this domain); Payroll set-up (mgmt-human-resources)
+- **Shape:** Hiring a team member (common shape) (`mgmt:journey/common-member-hiring`). Differences from the shape are listed per stage: *decided* or *proposed* (no decision yet).
 
-| # | Stage | Capabilities | Roles |
-| --- | --- | --- | --- |
-| 1 | Identification of the staffing need | Staffing needs planning, Mentor capacity monitoring, Responsibility cover planning | Membership coordinator, Talent pathway steward, Work coordinator |
-| 2 | Confirmation of budget for the hire | Hiring within corporate procedures, Operating budget planning, Budget planning advice (Business Support Team) | Team budget steward, Membership coordinator, Pricing and budget advisor (Business Support Team) |
-| 3 | Consensus agreement to open the position | Consensus decision-making | Consensus facilitator |
-| 4 | Sourcing of candidates<br>*Gap:* Whether the Technical Team posts and sources candidates itself or relies on Talent acquisition for the corporate posting is not stated in the domain maps. | Hiring procedures (Management Team), Recruiting partner search (Business Support Team), Recruiting partner engagement support (Business Support Team) | Membership coordinator, Recruiting partner liaison (Business Support Team), People and pay framework steward (Management Team) |
-| 5 | Preliminary screening of candidates | Preliminary candidate screening (Business Support Team), Screening criteria definition (Business Support Team), Screened shortlist handover (Business Support Team) | Candidate screener (Business Support Team), Membership coordinator |
-| 6 | Selection of the new member | Member selection, Consensus decision-making, Conduct and conflict-of-interest application | Membership coordinator, Talent pathway steward, Consensus facilitator |
-| 7 | Offer and employment within corporate procedures<br>*Gap:* Who signs the employment agreement is not decided in the domain maps; roles are candidates only. (The Management Team makes the offer, in Talent acquisition: decided 4 December 2026.) | Hiring within corporate procedures, Employment agreements (Management Team), New-hire intake (Management Team) | Membership coordinator, Employment and separation officer (Management Team), People and pay framework steward (Management Team) |
-| 8 | Placement in the team and workplace set-up | Technical Team placement (Management Team), Joiner and leaver setup (Management Team) | Membership coordinator, Workplace technology administrator (Management Team) |
+| # | Stage | Capabilities | Roles | Differences from the shape |
+| --- | --- | --- | --- | --- |
+| 1 | Identification of the staffing need | Staffing needs planning, Mentor capacity monitoring, Responsibility cover planning | Membership coordinator, Talent pathway steward, Work coordinator | adds Mentor capacity monitoring (*decided: Deliberate difference: Management domain map, Decisions from review, 5 December 2026.*): The team's own capability, used in this stage alongside the shape's.<br>adds Responsibility cover planning (*decided: Deliberate difference: Management domain map, Decisions from review, 5 December 2026.*): The team's own capability, used in this stage alongside the shape's. |
+| 2 | Confirmation of budget for the hire | Operating budget planning, Budget planning advice (Business Support Team) | Team budget steward, Membership coordinator, Pricing and budget advisor (Business Support Team) | – |
+| 3 | Consensus agreement to open the position, and opening of the vacancy within corporate hiring procedures | Consensus decision-making, Hiring procedures (Management Team), Role and pay frameworks (Management Team), Conditions of employment publication (Management Team), Vacancy definition | Consensus facilitator, Membership coordinator, People and pay framework steward (Management Team) | – |
+| 4 | Sourcing of candidates and application intake<br>*Gap:* Whether the Technical Team posts and sources candidates itself or relies on Talent acquisition for the corporate posting is not stated in the domain maps. | Recruiting partner search (Business Support Team), Recruiting partner engagement support (Business Support Team), Application intake (Business Support Team), Applicant record keeping (Business Support Team) | Membership coordinator, Recruiting partner liaison (Business Support Team), Candidate screener (Business Support Team) | – |
+| 5 | Preliminary screening of candidates | Screening criteria definition (Business Support Team), Preliminary candidate screening (Business Support Team) | Candidate screener (Business Support Team), Membership coordinator | – |
+| 6 | Selection of the new member | Member selection, Consensus decision-making, Conduct and conflict-of-interest application | Membership coordinator, Talent pathway steward, Consensus facilitator | adds Conduct and conflict-of-interest application (*decided: Deliberate difference: Management domain map, Decisions from review, 5 December 2026.*): The team's own capability, used in this stage alongside the shape's. |
+| 7 | Offer and employment within corporate procedures<br>*Gap:* Who signs the employment agreement is not decided in the domain maps; roles are candidates only. (The Management Team makes the offer, in Talent acquisition: decided 4 December 2026.) | Hiring within corporate procedures, Offer of employment (Management Team), Pre-employment background check (Management Team), Employment eligibility verification (Management Team), Employment agreements (Management Team), New-hire intake (Management Team) | Membership coordinator, Employment and separation officer (Management Team), People and pay framework steward (Management Team) | – |
+| 8 | Closing of the applicant record and disposal of records of candidates not hired | Applicant record keeping (Business Support Team), Non-hire record disposal (Business Support Team) | Candidate screener (Business Support Team), Membership coordinator | – |
 
 ### Taking in a placed graduate or developing employee
 
@@ -2186,4 +2187,4 @@ Carries out the retention schedule and any legal hold on the decision and TMLU r
 
 ## Capabilities in no journey
 
-Every one of this team's 157 capabilities is used by at least one journey.
+Every one of this team's 158 capabilities is used by at least one journey.

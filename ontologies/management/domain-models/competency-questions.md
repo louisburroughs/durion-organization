@@ -140,3 +140,77 @@ The questions below are for the journey *Employing a person a team has selected*
 - **How:** The Error behaviour rows for mgmt.withdrawn.selected-person-withdrew and mgmt.undecided.eligibility-unverified-after-agreement in the six contracts (employee-record-keeping, payroll-processing, payroll-tax-withholding, benefits-administration, joiner-and-leaver-setup, device-provisioning-and-lifecycle); the Exceptions sections of the entries; outgoing typed edges of the six capabilities.
 - **Answer:** The ontology says only that it is open. Each contract names the case and gives 'Open' for what is guaranteed afterwards and for what the caller does next; the joiner contract adds that recovering the device and closing the accounts 'is the leaver side, not covered by this draft'.
 - **Gap:** A recorded decision on each outcome. No edge joins any of the six capabilities to a capability that would undo the set-up, and no state model holds a state for a hire that did not go ahead. The benefits contract does not say whether the provider is told. The new rule mgmt:catalog/policy/employment-and-payroll-records-kept sets minimum periods for records once they exist, but no entry says whether a record opened for a person who never started falls under it.
+
+The questions below are for the journey *Hiring a team member (common shape)* (`mgmt:journey/common-member-hiring`), an abstract journey: the shape, its six slots and how the four teams' hiring journeys conform to it. They were proposed by the `pt-management` domain agent on 5 December 2026 and tested by it against the four graphs, the Management catalog and the tools files as they stood that day. They are **Proposals**: none is agreed. Result: **2 answered, 5 partly, 1 not** (of 8).
+
+## `common-hiring-01` Which capability fills each slot of the hiring shape in each team, and which slots does a team not fill?
+
+- **Kind:** placement
+- **Asked by:** an agent building one hiring application for all four teams (or mgmt:role/management-membership-steward)
+- **Answered today:** yes
+- **How:** In each team's graph, follow incoming `is_a` edges to the six `mgmt:capability/common-<slug>` nodes; for the slots with no filler read `props.deviations` (kind `slot-unfilled`) of pt:journey/member-hiring, bss:journey/member-hiring, tech:journey/member-hiring and mgmt:journey/mgmt-member-hiring. The same is rendered in ontologies/management/domain-models/journey-map.md, "How each team's journey conforms".
+- **Answer:** Need identification (common): bss:capability/staffing-needs-identification, tech:capability/staffing-needs-planning, mgmt:capability/membership-needs-assessment; unfilled in the Product Team. Operating budget planning (common): pt:, tech: and mgmt:capability/operating-budget-planning, bss:capability/operating-budget-management. Consensus decision-making (common): each team's `<prefix>:capability/consensus-decision-making`. Vacancy definition (common): bss:capability/vacancy-definition only; unfilled in the Product, Technical and Management Teams. Member selection (common): pt:capability/member-selection-and-hiring, and bss:, tech: and mgmt:capability/member-selection. Hiring within corporate procedures (common): pt:capability/member-selection-and-hiring, bss:capability/hiring-under-corporate-procedures, tech:capability/hiring-within-corporate-procedures, mgmt:capability/team-hiring-within-procedures. Four unfilled slots in all; only Business Support fills all six.
+- **Gap:** None for the answer itself. The Product Team's one capability fills two slots (selection and hand-over); whether it is split is not recorded as a question in its graph. The slots and every filler are candidates, none agreed.
+
+## `common-hiring-02` Which differences between a team's hiring journey and the shape are decided, and which are only proposed?
+
+- **Kind:** conformance
+- **Asked by:** mgmt:role/management-membership-steward (or an agent checking a team's journey before it is automated)
+- **Answered today:** yes
+- **How:** `props.deviations` of the four journeys that `is_a` mgmt:journey/common-member-hiring: each item's `kind`, `stage`, `reason` and `decision` (empty means proposed). The counts are in the last row of the conformance table in ontologies/management/domain-models/journey-map.md.
+- **Answer:** None is decided. Proposed, 12: Business Support 3 (adds Team capacity planning and Demand and capacity planning at `need`, Team decision log at `open`); Management 4 (adds Responsibility coverage review at `need`, Decision conflict handling at `selection`, and two stages after `close`: onboarding into the team's work, allocation of responsibilities); Product Team 1 (adds Responsibility allocation at `need`); Technical 4 (adds Mentor capacity monitoring and Responsibility cover planning at `need`, Conduct and conflict-of-interest application at `selection`, and the stage Placement in the team and workplace set-up after `close`). The 4 unfilled slots are recorded as gaps, not as differences awaiting a decision.
+- **Gap:** Every proposed difference carries the same reason, 'In the journey as first proposed; not yet confirmed as a deliberate difference', so the graph cannot say why a team differs. A `slot-unfilled` item has no `decision` field, so 'the team will get a filler' cannot be told apart from 'the team does not need one'. Differences that the slots' entries record between the teams' versions of one slot (budget confirmation, approval of a drafted need) are in catalog text only, not in `props.deviations`.
+
+## `common-hiring-03` What must be true, in every team, before the selected hire is handed over for employment at stage 7?
+
+- **Kind:** dependency
+- **Asked by:** pt:role/membership-coordinator, bss:role/bss-membership-coordinator, tech:role/membership-coordinator or mgmt:role/management-membership-steward
+- **Answered today:** partly
+- **How:** Outgoing `requires` edges of mgmt:capability/common-hiring-within-corporate-procedures in ontologies/management/knowledge-graph/graph.yaml; then ontologies/management/knowledge-catalog/contracts/common-hiring-within-corporate-procedures.md (Preconditions, Error behaviour, Open questions 1 and 7).
+- **Answer:** The team has selected the candidate by consensus (precondition 1; `requires` mgmt:capability/common-member-selection, which `requires` mgmt:capability/common-consensus-decision-making), and the person was selected for a vacancy opened within corporate hiring procedures for a published role (precondition 2; `requires` mgmt:capability/common-vacancy-definition, mgmt:capability/hiring-procedures and mgmt:capability/role-and-pay-frameworks). Otherwise nobody is handed over (mgmt.not-ready.member-not-selected, mgmt.not-ready.vacancy-not-opened, mgmt.not-found.role-not-published). No budget confirmation is a precondition (decision of 5 December 2026).
+- **Gap:** It was decided on 5 December 2026 that there is no budget confirmation; three teams' own versions still carry one and are to be brought into line. The graph's `requires` edge to Vacancy definition (common) is not in the contract's 'Related capabilities' table, and that slot has no filler in three teams, so for them a required capability cannot be reached. No hiring procedures are published yet (mgmt.undecided.hiring-procedures-not-defined). Whether the published conditions and checks apply to the non-Product teams' own hires is open.
+
+## `common-hiring-04` If the rule 'consensus, not voting' changes, which slots, specifications, contracts and team capabilities have to be reviewed?
+
+- **Kind:** impact
+- **Asked by:** an agent building the change-impact check (or mgmt:role/management-consensus-facilitator)
+- **Answered today:** partly
+- **How:** Start at pt:invariant/consensus-not-voting; follow incoming `governed_by` in the Management graph to the slots; from each slot follow `documented_by` to its specification and contract, and incoming `is_a` in all four graphs to the fillers; read each slot contract's 'Rules enforced' for the preconditions and guarantees that rest on it.
+- **Answer:** All six slots are governed_by it. Each is documented_by mgmt:specification/common-<slug> and mgmt:contract/common-<slug>. The fillers are the 20 `is_a` edges of `common-hiring-01` (19 capabilities, the Product Team's member-selection-and-hiring counted once). The contracts scope it: in Consensus decision-making (common), guarantees 1 to 3, precondition 1 and the first three error rows; in Hiring within corporate procedures (common), precondition 1 and guarantee 2; in Operating budget planning (common), precondition 1 and guarantee 5.
+- **Gap:** The rule is a Product Team catalog entry worded for a Product Team; every slot cites it 'as far as the sources extend it to every team', and no common wording or Management-catalog rule exists (parked). The graph holds the rule as one node, so a change to one of its points cannot be scoped from the graph. The Technical and Management fillers of several slots have no catalog entry, so what would change in them cannot be read. No edge joins a Rule to a contract.
+
+## `common-hiring-05` What crosses between a team and Talent acquisition at the hand-over for employment, in each direction, and does the same hold for all four teams?
+
+- **Kind:** hand-over
+- **Asked by:** an agent building the hand-over of a selected hire (or mgmt:role/people-and-pay-framework-steward)
+- **Answered today:** partly
+- **How:** ontologies/management/knowledge-catalog/contracts/common-hiring-within-corporate-procedures.md (Inputs, Outputs, Guarantees 3 to 5, Error behaviour, Links, Open questions 2 and 5); incoming `requires` from mgmt:capability/new-hire-intake.
+- **Answer:** From the team: the selected person's identity and the published role the person was selected for (personal data; held in Membership & hiring until hand-over, then in Human Resources). To the team: the hiring procedures, and after the hand-over the hire approval or the decline with the condition it rests on, never the findings of a check. The hand-over never offers and never employs. mgmt:capability/new-hire-intake `requires` the slot ('all four fillers' contracts'). The promise is worded once for 'the team'.
+- **Gap:** The message is agreed for Product Teams only: the cross-domain contract talent-acquisition-to-membership-hiring-procedures-and-hires covers them, and no context-map row carries the hand-over for the Business Support, Technical and Management Teams' own hires (mgmt.undecided.hire-handover-message-not-agreed). What is handed over beyond identity and role is open. For the Management Team the two sides of the hand-over are in one team, and the contract does not say how the separation holds there.
+
+## `common-hiring-06` What happens when a team cannot reach consensus on opening a vacancy or on a candidate?
+
+- **Kind:** exception
+- **Asked by:** pt:role/consensus-facilitator, bss:role/bss-consensus-steward, tech:role/consensus-facilitator or mgmt:role/management-consensus-facilitator
+- **Answered today:** partly
+- **How:** ontologies/management/knowledge-catalog/contracts/common-consensus-decision-making.md (Guarantees 2 to 5, Error behaviour, Open questions); the code mgmt.declined.consensus-not-reached in contracts/errors.md; the `precedes` edge to mgmt:capability/common-vacancy-definition and the `requires` edge from mgmt:capability/common-member-selection.
+- **Answer:** The matter stays undecided: no vacancy is defined or opened and nobody is selected (guarantees 4 and 5; mgmt.declined.consensus-not-reached). No vote or tie-breaker settles it (mgmt.declined.vote-or-tie-breaker). The team keeps working on it, can ask Business Support to coach and advise it, and an unresolved matter goes to the Management Team, through separate capabilities in each team (guarantee 3).
+- **Gap:** Guarantee 3 keeps the Product Team's wording. Whether Business Support can be coached on its own decisions, and where an unresolved matter of the Management Team itself goes, are with the steward. What counts as consensus, who must take part, and the criteria for a persistent deadlock are not defined (mgmt.undecided.persistent-deadlock-criteria). The coaching and escalation capabilities are not slots or shared capabilities of the shape, so no edge leads from the failed decision to them.
+
+## `common-hiring-07` Which role is accountable for a slot in a given team?
+
+- **Kind:** accountability
+- **Asked by:** mgmt:role/management-membership-steward (or an agent assigning permissions per team)
+- **Answered today:** partly
+- **How:** A slot has no `owned_by` edge. Follow incoming `is_a` to the team's filler, then the filler's `owned_by`; the roles per stage are also in `props.stages[].roles` of each team's journey.
+- **Answer:** Need identification: bss:role/bss-membership-coordinator, tech:role/membership-coordinator, mgmt:role/management-membership-steward. Budget: pt:role/team-finance-steward, bss:role/bss-budget-steward, tech:role/team-budget-steward, mgmt:role/management-budget-steward. Consensus: pt:role/consensus-facilitator, bss:role/bss-consensus-steward, tech:role/consensus-facilitator, mgmt:role/management-consensus-facilitator. Vacancy definition: bss:role/bss-membership-coordinator. Selection and hand-over: pt:role/membership-coordinator, bss:role/bss-membership-coordinator, tech:role/membership-coordinator, mgmt:role/management-membership-steward.
+- **Gap:** For the four unfilled slots no role can be reached: need identification in the Product Team and vacancy definition in the Product, Technical and Management Teams (the journeys' stage roles name candidates, but no capability is owned). The slots' contracts are written for 'the team' and bind no role. Every role is a candidate, none agreed; role questions are parked in the Management domain map.
+
+## `common-hiring-08` Which operations and permissions does a tool offer for a slot, once for every team?
+
+- **Kind:** tooling
+- **Asked by:** an agent building the hiring application from the tool designs (Technical Team, Component sourcing)
+- **Answered today:** no
+- **How:** Look for ontologies/management/tools/operations/common-<slug>.yaml and for the six slots in ontologies/management/tools/permissions.yaml and access-capabilities.yaml; then the fillers' operations files in each team's tools/operations/.
+- **Answer:** The ontology does not say. No operations file exists for any of the six slots. Tool designs exist only per team, for the fillers that already had one (for example the Product Team's and Business Support's hiring capabilities), each written from the filler's own contract, not from the slot's.
+- **Gap:** Whether a slot gets one tool design that every team's filler binds, or the fillers keep their own, is not decided; the method (ontologies/_schemas/README.md, 'Abstract and concrete journeys') says nothing about tools. Until then the equivalent error codes of the teams (parked in the review notes) and the fillers' separate operations stay unreconciled, and the Technical and Management fillers with no contract have no tool design at all.
