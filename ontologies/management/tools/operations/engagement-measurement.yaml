@@ -1,0 +1,199 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/engagement-measurement"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/engagement-measurement"
+contract: "mgmt:catalog/contract/engagement-measurement"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/engagement-measurement/request-engagement-signals"
+    purpose: "Start the gathering of engagement signals across the workforce."
+    kind: command
+    when_to_use: >-
+      Use it when something calls for the measuring: a benefits plan comes up for renewal, an
+      engagement survey or review point is reached, departures rise, or a well-being programme
+      is to be designed or reviewed.
+    when_not_to_use: >-
+      Do not use it until how engagement is measured and the privacy limits it runs within are
+      decided. It never makes taking part a condition of anything, and it asks nothing about a
+      named person on another role's behalf.
+    inputs:
+      - fact: "What calls for the measuring"
+        from: "mgmt:role/well-being-and-safety-coordinator"
+        personal_data: false
+        required: always
+        note: "The Reward and retention specialist may also bring it. Open: whether measuring also runs on a schedule of its own."
+    outputs:
+      - fact: "That engagement signals are being gathered"
+        to: "mgmt:subdomain/organizational-well-being"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [5]
+    errors:
+      - "mgmt.undecided.engagement-measurement-method"
+      - "mgmt.undecided.engagement-privacy-limits-not-set"
+    permission: "mgmt:permission/engagement-measurement/request-engagement-signals"
+    callers:
+      roles:
+        - "mgmt:role/well-being-and-safety-coordinator"
+        - "mgmt:role/reward-and-retention-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/well-being-and-safety-coordinator"
+      moment: after_effect
+      what_is_approved: "Afterwards, that the gathering stayed within the set privacy limits."
+    open: true
+    open_note: "How engagement is measured and the privacy limits are not recorded (contract precondition 1; entry open questions 1 and 2)."
+
+  - id: "mgmt:operation/engagement-measurement/record-engagement-signals"
+    purpose: "Record the engagement signals gathered, in Organizational well-being."
+    kind: command
+    when_to_use: >-
+      Use it when signals have been gathered, or when exit feedback or take-up of a well-being
+      programme arrives in aggregate as an engagement signal.
+    when_not_to_use: >-
+      Do not use it to receive a complaint about conduct or pay, or a health and safety report;
+      those are received elsewhere in Human Resources. It records nothing a person did not answer
+      or show.
+    inputs:
+      - fact: "What people answer or show"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "From the workforce. Open: what is asked or observed, and whether it is tied to a person."
+      - fact: "Exit feedback as an engagement signal"
+        from: "mgmt:subdomain/talent-retention"
+        personal_data: false
+        required: conditional
+        note: "When exit feedback has been passed on, in aggregate."
+      - fact: "Take-up and effect of well-being programmes"
+        from: "mgmt:subdomain/organizational-well-being"
+        personal_data: false
+        required: conditional
+        note: "When a programme is reviewed, in aggregate."
+      - fact: "Take-up of the benefit plans on offer"
+        from: "mgmt:subdomain/payroll-benefits"
+        personal_data: false
+        required: open
+        note: "Open: whether this is an engagement signal or a separate input to benefits programme design."
+    outputs:
+      - fact: "Engagement signals"
+        to: "mgmt:subdomain/organizational-well-being"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 2, 4, 5]
+    errors:
+      - "mgmt.undecided.engagement-measurement-method"
+      - "mgmt.undecided.engagement-privacy-limits-not-set"
+      - "mgmt.undecided.engagement-participation"
+      - "mgmt.undecided.complaint-raised-in-engagement-signal"
+    permission: "mgmt:permission/engagement-measurement/record-engagement-signals"
+    callers:
+      roles:
+        - "mgmt:role/well-being-and-safety-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/well-being-and-safety-coordinator"
+      moment: after_effect
+      what_is_approved: "Afterwards, the results: that what is recorded is what was gathered, within the set privacy limits."
+    open: true
+    open_note: "Whether what is held is tied to a person is open, so the output is flagged as personal data until it is decided (contract Outputs, first row; entry open question 1)."
+
+  - id: "mgmt:operation/engagement-measurement/hand-over-engagement-signals"
+    purpose: "Share the engagement signals gathered with Talent retention."
+    kind: command
+    when_to_use: >-
+      Use it when engagement signals have been gathered and recorded, so that retention work is
+      informed by them.
+    when_not_to_use: >-
+      Never use it to pass anything outside Human Resources, or to tell a team about its own
+      members. Until it is decided what Talent retention may receive, it shares aggregates only,
+      and no aggregate for a group so small that it could show one person.
+    inputs:
+      - fact: "Engagement signals"
+        from: "mgmt:subdomain/organizational-well-being"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "Engagement signals shared with retention"
+        to: "mgmt:subdomain/talent-retention"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1, 4]
+    errors:
+      - "mgmt.not-found.engagement-signals-not-gathered"
+      - "mgmt.undecided.engagement-signal-aggregation-level"
+      - "mgmt.undecided.engagement-signals-shared-within-human-resources"
+      - "mgmt.undecided.engagement-signals-to-a-team"
+    permission: "mgmt:permission/engagement-measurement/hand-over-engagement-signals"
+    callers:
+      roles:
+        - "mgmt:role/well-being-and-safety-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/well-being-and-safety-coordinator"
+      moment: after_effect
+      what_is_approved: "Afterwards, that what was shared was aggregate and pointed to no one person."
+    open: true
+    open_note: "Whether Talent retention may receive anything that is not aggregate, and the level of aggregation, are open (entry open questions 4 and 5)."
+
+  - id: "mgmt:operation/engagement-measurement/read-engagement-signals"
+    purpose: "Read engagement signals in aggregate, for work inside Human Resources that uses them."
+    kind: query
+    when_to_use: >-
+      Use it when the review of the benefits programme, the design or review of a well-being
+      programme, or retention work needs the engagement signals in aggregate.
+    when_not_to_use: >-
+      It is not a way to learn what one person answered, and not a way for another domain or a
+      team to learn about its members. Aggregate people risk for Enterprise risk is a different
+      capability.
+    inputs:
+      - fact: "Which period, and which part of the workforce"
+        from: "mgmt:role/well-being-and-safety-coordinator"
+        personal_data: false
+        required: always
+        note: "Open: whether signals are broken down by team."
+    outputs:
+      - fact: "Engagement signals for the review of the benefits programme"
+        to: "mgmt:subdomain/organizational-well-being"
+        personal_data: false
+      - fact: "Engagement signals for a well-being programme"
+        to: "mgmt:subdomain/organizational-well-being"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [3, 4]
+    errors:
+      - "mgmt.not-found.engagement-signals-not-gathered"
+      - "mgmt.not-permitted.individual-engagement-data-requested"
+      - "mgmt.undecided.engagement-signal-aggregation-level"
+      - "mgmt.undecided.engagement-signals-to-a-team"
+    permission: "mgmt:permission/engagement-measurement/read-engagement-signals"
+    callers:
+      roles:
+        - "mgmt:role/well-being-and-safety-coordinator"
+        - "mgmt:role/reward-and-retention-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "The level of aggregation, and what happens for a small group, are open (entry open question 4)."
+
+open_questions:
+  - "Every hand-over here stays inside Human Resources (one domain, shared model); no event is defined and no cross-domain contract exists."
+  - "The mode's rule makes every command unattended with review afterwards; the privacy limits the AI agent works within are not recorded, so the review has nothing yet to test against (entry open question 2)."
+  - "How engagement is measured is not decided, so request-engagement-signals and record-engagement-signals cannot be designed further (entry open question 1)."
+  - "The Technical Team's journey tech:journey/talent-practice-review uses this capability to collect member feedback; no operation serves a team, because no context-map row carries engagement signals to a team (contract open question 4)."
+  - "The AI-agent and personal-data flags are drafts, not reviewed by Data Management & Security."

@@ -1086,6 +1086,46 @@ permissions:
   ai_agent: with_person
   description: Lets the holder examine a person's evidence of the right to work and record whether the published condition is met; intake is told the answer only.
   described: true
+- id: mgmt:permission/engagement-measurement/request-engagement-signals
+  capability: mgmt:capability/engagement-measurement
+  kind: command
+  operations:
+  - mgmt:operation/engagement-measurement/request-engagement-signals
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/engagement-measurement/record-engagement-signals
+  capability: mgmt:capability/engagement-measurement
+  kind: command
+  operations:
+  - mgmt:operation/engagement-measurement/record-engagement-signals
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/engagement-measurement/hand-over-engagement-signals
+  capability: mgmt:capability/engagement-measurement
+  kind: command
+  operations:
+  - mgmt:operation/engagement-measurement/hand-over-engagement-signals
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/engagement-measurement/read-engagement-signals
+  capability: mgmt:capability/engagement-measurement
+  kind: query
+  operations:
+  - mgmt:operation/engagement-measurement/read-engagement-signals
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/exit-feedback-collection/request-exit-feedback
   capability: mgmt:capability/exit-feedback-collection
   kind: command

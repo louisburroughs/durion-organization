@@ -41,6 +41,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Engagement measurement](engagement-measurement.feature) | 4 scenarios. | draft |
 | [Exit feedback collection](exit-feedback-collection.feature) | 5 scenarios. | draft |
 | [Finance system configuration](finance-system-configuration.feature) | 5 scenarios. | draft |
+| [Financial statement preparation](financial-statement-preparation.feature) | 5 scenarios. | draft |
 | [Funding envelope accounting](funding-envelope-accounting.feature) | 5 scenarios. | draft |
 | [Hiring procedures](hiring-procedures.feature) | 4 scenarios. | draft |
 | [HR/payroll system configuration](hr-payroll-system-configuration.feature) | 5 scenarios. | draft |
@@ -59,6 +60,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Obligations register publication](obligations-register-publication.feature) | 5 scenarios. | draft |
 | [Offboarding](offboarding.feature) | 5 scenarios. | draft |
 | [Offer of employment](offer-of-employment.feature) | 7 scenarios. | draft |
+| [Outbound disclosure compliance check](outbound-disclosure-compliance-check.feature) | 5 scenarios. | draft |
 | [Outplacement support](outplacement-support.feature) | 4 scenarios. | draft |
 | [Pay and reward decisions](pay-and-reward-decisions.feature) | 5 scenarios. | draft |
 | [Payment run planning](payment-run-planning.feature) | 4 scenarios. | draft |
@@ -75,6 +77,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Responsibility deputy cover](responsibility-deputy-cover.feature) | 5 scenarios. | draft |
 | [Role and pay frameworks](role-and-pay-frameworks.feature) | 5 scenarios. | draft |
 | [Role competency definition](role-competency-definition.feature) | 4 scenarios. | draft |
+| [Shared vendor contract ownership](shared-vendor-contract-ownership.feature) | 5 scenarios. | draft |
 | [Shareholder vote administration](shareholder-vote-administration.feature) | 5 scenarios. | draft |
 | [Signing authority register](signing-authority-register.feature) | 4 scenarios. | draft |
 | [Strategic theme setting](strategic-theme-setting.feature) | 4 scenarios. | draft |

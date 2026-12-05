@@ -25,6 +25,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Opportunity assessment](opportunity-assessment.feature) | 4 scenarios. | draft |
 | [Product business model outline](product-business-model-outline.feature) | 4 scenarios. | draft |
 | [Product handover](product-handover.feature) | 4 scenarios. | draft |
+| [Product results reporting](product-results-reporting.feature) | 5 scenarios. | draft |
 | [Proposed ontology drafting](proposed-ontology-drafting.feature) | 4 scenarios. | draft |
 | [Responsibility allocation](responsibility-allocation.feature) | 4 scenarios. | draft |
 | [Revenue and cost forecasting](revenue-and-cost-forecasting.feature) | 5 scenarios. | draft |

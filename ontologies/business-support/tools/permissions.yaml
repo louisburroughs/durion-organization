@@ -196,6 +196,36 @@ permissions:
   ai_agent: none
   description: May confirm proposed budget advice so that it is given to the team as advice; this is never an approval or refusal of the team's budget or hire, and an AI agent cannot hold it.
   described: true
+- id: bss:permission/budget-to-actuals-tracking/record-budget-comparison
+  capability: bss:capability/budget-to-actuals-tracking
+  kind: command
+  operations:
+  - bss:operation/budget-to-actuals-tracking/record-budget-comparison
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/budget-to-actuals-tracking/read-budget-comparison
+  capability: bss:capability/budget-to-actuals-tracking
+  kind: query
+  operations:
+  - bss:operation/budget-to-actuals-tracking/read-budget-comparison
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/budget-to-actuals-tracking/record-spend-divergence
+  capability: bss:capability/budget-to-actuals-tracking
+  kind: command
+  operations:
+  - bss:operation/budget-to-actuals-tracking/record-spend-divergence
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/consensus-decision-making/request-team-decision
   capability: bss:capability/consensus-decision-making
   kind: command

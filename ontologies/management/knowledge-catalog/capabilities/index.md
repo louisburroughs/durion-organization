@@ -42,6 +42,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Engagement measurement](engagement-measurement.md) | **Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
 | [Exit feedback collection](exit-feedback-collection.md) | **Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
 | [Finance system configuration](finance-system-configuration.md) | Configures the corporation's finance system and looks after the data in it, on the platform administered in Workplace technology & support. | draft |
+| [Financial statement preparation](financial-statement-preparation.md) | Produces the company's financial statements and supports their audit by external auditors. | draft |
 | [Funding envelope accounting](funding-envelope-accounting.md) | Tracks each product's and team's spending and results against its funding envelope in the books, giving capital planning and investor reporting the use of capital and returns. | draft |
 | [Hiring procedures](hiring-procedures.md) | Defines and publishes the hiring procedures every team follows when it selects and hires its own members. | draft |
 | [HR/payroll system configuration](hr-payroll-system-configuration.md) | Owns the configuration and the data of the corporation's HR/payroll system, on the platform administered in Workplace technology & support. | draft |
@@ -63,6 +64,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Offboarding](offboarding.md) | Closes out the employment of anyone who leaves, whether by resignation passed on by the member's team, retirement, termination or death, including pay, benefits and company equipment. | draft |
 | [Offer of employment](offer-of-employment.md) | **Proposal.** This capability is proposed by the Human Resources domain agent to carry a recorded decision; it is a candidate in the graph (`basis: proposal`) and is not agreed. | draft |
 | [Operating budget planning](operating-budget-planning.md) | Setting the Management Team's own operating budget. | draft |
+| [Outbound disclosure compliance check](outbound-disclosure-compliance-check.md) | Checks material leaving the company against legal and regulatory obligations, as the compliance half of the disclosure gate shared with Governance. | draft |
 | [Outplacement support](outplacement-support.md) | Arranges help for departing employees to find their next work. | draft |
 | [Pay and reward decisions](pay-and-reward-decisions.md) | Decides pay and rewards for employees within the published pay rates, including the yearly inflation adjustment. | draft |
 | [Payment run planning](payment-run-planning.md) | Schedules and releases payment runs so that payments are made within the cash plan. | draft |

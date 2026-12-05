@@ -19,6 +19,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Mentor capacity monitoring](mentor-capacity-monitoring.feature) | 3 scenarios. | draft |
 | [Mentor matching](mentor-matching.feature) | 5 scenarios. | draft |
 | [New-hire onboarding](new-hire-onboarding.feature) | 5 scenarios. | draft |
+| [Profit-share allocation](profit-share-allocation.feature) | 5 scenarios. | draft |
 | [Readiness review](readiness-review.feature) | 4 scenarios. | draft |
 | [Research partnership coordination](research-partnership-coordination.feature) | 5 scenarios. | draft |
 | [Responsibility allocation](responsibility-allocation.feature) | 4 scenarios. | draft |

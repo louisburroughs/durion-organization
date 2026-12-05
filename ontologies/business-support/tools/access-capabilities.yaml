@@ -122,6 +122,17 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/procurement-guidance-curator
+- id: bss:access/budget-to-actuals-tracking
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/budget-to-actuals-tracking/record-budget-comparison
+  - bss:permission/budget-to-actuals-tracking/read-budget-comparison
+  - bss:permission/budget-to-actuals-tracking/record-spend-divergence
+  basis: owned_by
+  roles:
+  - bss:role/bss-budget-steward
 - id: bss:access/candidate-intake-and-records
   label: Receive applications and keep the applicant record
   description: Receives and files applications and partner shortlists for a team's open role, keeps the record of screening steps and outcomes, and can look up what is held.

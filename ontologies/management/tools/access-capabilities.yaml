@@ -705,6 +705,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/employment-and-separation-officer
+- id: mgmt:access/engagement-measurement
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/engagement-measurement/request-engagement-signals
+  - mgmt:permission/engagement-measurement/record-engagement-signals
+  - mgmt:permission/engagement-measurement/hand-over-engagement-signals
+  - mgmt:permission/engagement-measurement/read-engagement-signals
+  basis: owned_by
+  roles:
+  - mgmt:role/well-being-and-safety-coordinator
 - id: mgmt:access/equip-a-new-employee
   label: Equip a new employee
   description: Start the setup of a new employee on the joiner signal, issue the workplace device, ask for a purchase and for access where needed, and record when the person is equipped.

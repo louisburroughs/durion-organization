@@ -26,6 +26,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Opportunity assessment](opportunity-assessment.md) | Assembles the case for a new product idea, including who it serves and why it falls outside the existing product's scope. | draft |
 | [Product business model outline](product-business-model-outline.md) | Sets out, as part of a new product proposal, how the proposed product would earn and what it would need before it pays for itself. | draft |
 | [Product handover](product-handover.md) | Passing the product and its knowledge to successors or a receiving team once the Management Team has decided on a transfer, or to whoever the Management Team arranges as cover when the team cannot run its product. | draft |
+| [Product results reporting](product-results-reporting.md) | Reporting product results to the Management Team and taking in its portfolio decisions, funding and capacity. | draft |
 | [Proposed ontology drafting](proposed-ontology-drafting.md) | Outlining the proposed ontology that a new product would start from. | draft |
 | [Responsibility allocation](responsibility-allocation.md) | Allocating the team's responsibilities among its members and surfacing gaps, overlaps and responsibilities held by one member only. | draft |
 | [Revenue and cost forecasting](revenue-and-cost-forecasting.md) | Projecting the product's revenue and costs, including the cost of running it in production, for the coming periods from prices, subscriptions and planned spend. | draft |

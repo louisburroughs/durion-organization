@@ -14,6 +14,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Budget planning advice](budget-planning-advice.md) | Helps a team draft and review its budget against its actual product results. | draft |
 | [Budget-to-actuals tracking](budget-to-actuals-tracking.md) | Comparing the Business Support Team's spending with its operating budget and adjusting plans when they diverge. | draft |
 | [Consensus decision-making](consensus-decision-making.md) | Making the Business Support Team's own collective decisions by consensus of its members. | draft |
+| [Consensus facilitation](consensus-facilitation.md) | Facilitates a team's discussion so it can reach its own consensus decision. | draft |
 | [Contract drafting](contract-drafting.md) | Drafts customer, partner and vendor contracts for a team's deals and purchases, and the contracts with vendors every product depends on that are held in the Management Team's Procurement. | draft |
 | [Contract ending and transfer support](contract-ending-and-transfer-support.md) | Prepares the notices, terminations and assignments of customer and vendor contracts when a product is retired, sold or spun off, for the Product Team or the Management Team to carry out. | draft |
 | [Contract negotiation support](contract-negotiation-support.md) | Supports a team through negotiation of contract terms with customers, partners and vendors. | draft |
@@ -34,6 +35,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Onboarding and feedback training and materials](onboarding-and-feedback-materials.md) | Trains teams in onboarding new members and giving each other feedback, and publishes the materials they use to do both. | draft |
 | [Operating budget management](operating-budget-management.md) | Setting and managing the Business Support Team's own operating budget. | draft |
 | [Preliminary candidate screening](preliminary-candidate-screening.md) | Filters candidates at a team's request and hands the screened shortlist back, with the reasons each candidate passed, for the team to decide. | draft |
+| [Pricing advice](pricing-advice.md) | Advises a team on pricing options within the published pricing limits, leaving the pricing decision to the team. | draft |
 | [Privacy requirements publication](privacy-requirements-publication.md) | Turns privacy law into published requirements that every team must meet, with explanation and help to meet them. | draft |
 | [Privileged access register](privileged-access-register.md) | Keeps a record of who holds administrative access to Durion's critical systems, accounts and shared secrets, and flags any held by a single person or team. | draft |
 | [Product P&L reporting](product-p-l-reporting.md) | Builds each team's product-level profit-and-loss view from the books and actuals the Management Team keeps. | draft |

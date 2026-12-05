@@ -1,0 +1,43 @@
+# id: bss:catalog/specification/pricing-advice
+# status: draft
+# steward: TBD
+# capability: bss:capability/pricing-advice
+# sources: ontologies/business-support/domain-models/domain-map.md (Financial Advisory; scope decisions; Decisions from review),
+#          ontologies/business-support/domain-models/context-map.md (Financial Advisory -> Product Teams),
+#          ontologies/product-team/domain-models/domain-map.md (Pricing & subscriptions),
+#          mgmt:rag/organizational-operating-model (section 09; evidence, a working draft)
+# rules: bss:catalog/policy/financial-advice-is-advisory,
+#        mgmt:catalog/policy/venture-authorization-reserved-to-the-management-team
+# Written for bss:journey/new-product-economics, stage 1. Roles named here are candidates from the knowledge graph.
+# Scenarios cover only what recorded sources settle. No scenario is written for: a pricing limit with no value,
+# a proposed product with no product results, or a preferred price outside the limit; see the capability entry's
+# open questions.
+Feature: Pricing advice
+  Advises a team on pricing options within the published pricing limits.
+  The pricing decision stays with the team; advice never becomes approval.
+
+  Background:
+    Given a Venture proposer who is costing the business model of a proposed product
+    And the team pricing limit set by the Management Team is published in the service catalog
+
+  Scenario: Pricing options are set out within the published pricing limits
+    When the Venture proposer asks the Business Support Team for pricing advice
+    Then the Pricing and budget advisor sets out pricing options and the effect of each
+    And every option is within the published team pricing limit
+    And the options are given as advice
+
+  Scenario: The pricing decision stays with those who asked
+    Given pricing options have been given as advice
+    When those who asked settle on a price within the published team pricing limit that is not one of the options
+    Then their decision stands
+    And no approval from the Business Support Team is needed for the decision
+
+  Scenario: Pricing advice does not authorize the proposed product
+    Given pricing options have been given for the proposed product
+    When the proposal goes to the Management Team
+    Then the decision on whether the proposal becomes a new venture stays with the Management Team
+    And the pricing advice is not presented as that decision
+
+  Scenario: The advice is not charged
+    When pricing advice is given
+    Then no charge for the advice is made to those who asked
