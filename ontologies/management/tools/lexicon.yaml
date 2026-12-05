@@ -14,6 +14,33 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/advancement-or-transfer-outcome
+  terms:
+    en:
+    - Advancement or transfer outcome
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/agreed-move
+  terms:
+    en:
+    - Agreed move
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/agreed-move-between-teams
+  terms:
+    en:
+    - Agreed move (between teams)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/agreed-people-strategy
   terms:
     en:
@@ -129,6 +156,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/break-glass-access
+  terms:
+    en:
+    - Break-glass access
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/budget-confirmation-of-a-hire
   terms:
     en:
@@ -147,6 +183,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/close-out-of-employment
+  terms:
+    en:
+    - Close-out (of employment)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/closed-period
   terms:
     en:
@@ -154,7 +199,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules
   related: []
 - key: mgmt:term/code-of-conduct
   terms:
@@ -178,6 +224,15 @@ entries:
   terms:
     en:
     - Company intranet
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/company-level-move
+  terms:
+    en:
+    - Company-level move
   capabilities: []
   rules: []
   operations: []
@@ -237,6 +292,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/corporate-purchase
+  terms:
+    en:
+    - Corporate purchase
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/corporate-themes-and-goals
   terms:
     en:
@@ -265,6 +329,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/cover-for-a-product
+  terms:
+    en:
+    - Cover (for a product)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/coverage-finding
   terms:
     en:
@@ -283,6 +356,34 @@ entries:
   operations: []
   documents:
   - bss:contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog
+  - mgmt:contract/procurement-to-payables-purchases-for-payment
+  related: []
+- key: mgmt:term/departing-employee
+  terms:
+    en:
+    - Departing employee
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/departure
+  terms:
+    en:
+    - Departure
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/departure-signal
+  terms:
+    en:
+    - Departure signal
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: mgmt:term/described-need-for-a-role
   terms:
@@ -300,7 +401,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - mgmt:contract/talent-acquisition-to-onboarding-capability-assessment-placed-people
   related: []
 - key: mgmt:term/employment-agreement
   terms:
@@ -335,7 +437,18 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - mgmt:contract/talent-acquisition-to-onboarding-capability-assessment-placed-people
+  related: []
+- key: mgmt:term/employment-side
+  terms:
+    en:
+    - Employment side
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/membership-hiring-to-employment-separation-team-members-resignation
   related: []
 - key: mgmt:term/engagement-signals
   terms:
@@ -415,6 +528,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/intake-of-an-outcome
+  terms:
+    en:
+    - Intake (of an outcome)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/internal-corporate-announcement
   terms:
     en:
@@ -462,6 +584,33 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/kind-of-move
+  terms:
+    en:
+    - Kind of move
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/kind-of-placement
+  terms:
+    en:
+    - Kind of placement
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/leaver-signal
+  terms:
+    en:
+    - Leaver signal
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/mandate-of-a-venture
   terms:
     en:
@@ -498,6 +647,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/need-for-a-purchase
+  terms:
+    en:
+    - Need for a purchase
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/new-employee
   terms:
     en:
@@ -506,6 +664,16 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: mgmt:term/new-hire
+  terms:
+    en:
+    - New hire
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/talent-acquisition-to-onboarding-capability-assessment-placed-people
   related: []
 - key: mgmt:term/new-hire-handover
   terms:
@@ -564,6 +732,15 @@ entries:
   documents:
   - mgmt:contract/compliance-to-regulatory-compliance-advisory-legal-obligations
   related: []
+- key: mgmt:term/offboarding
+  terms:
+    en:
+    - Offboarding
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/offer-of-employment
   terms:
     en:
@@ -590,6 +767,42 @@ entries:
   terms:
     en:
     - Operating budget (of a team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/order-for-the-corporation
+  terms:
+    en:
+    - Order (for the corporation)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/original-tmlu
+  terms:
+    en:
+    - Original TMLU
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/outplacement-arrangement
+  terms:
+    en:
+    - Outplacement arrangement
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/outplacement-support
+  terms:
+    en:
+    - Outplacement support
   capabilities: []
   rules: []
   operations: []
@@ -641,6 +854,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/people-affected-by-a-collective-separation
+  terms:
+    en:
+    - People affected (by a collective separation)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/people-strategy
   terms:
     en:
@@ -659,6 +881,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/placed-person
+  terms:
+    en:
+    - Placed person
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/placement-in-the-technical-team
   terms:
     en:
@@ -671,6 +902,16 @@ entries:
   - mgmt:operation/technical-team-placement/record-placement
   - mgmt:operation/technical-team-placement/hand-over-placed-person
   - mgmt:operation/technical-team-placement/read-placement
+  documents:
+  - mgmt:contract/talent-acquisition-to-onboarding-capability-assessment-placed-people
+  related: []
+- key: mgmt:term/placement-options
+  terms:
+    en:
+    - Placement options
+  capabilities: []
+  rules: []
+  operations: []
   documents: []
   related: []
 - key: mgmt:term/planned-hire-cost-of
@@ -714,6 +955,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/product-level-move
+  terms:
+    en:
+    - Product-level move
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/product-portfolio-management
   terms:
     en:
@@ -729,6 +979,25 @@ entries:
   terms:
     en:
     - Product results
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/profit-participation-rules
+  terms:
+    en:
+    - Profit participation rules
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules
+  related: []
+- key: mgmt:term/profit-share-eligibility
+  terms:
+    en:
+    - Profit-share eligibility
   capabilities: []
   rules: []
   operations: []
@@ -784,6 +1053,16 @@ entries:
   operations: []
   documents:
   - mgmt:contract/compliance-to-regulatory-compliance-advisory-legal-obligations
+  related: []
+- key: mgmt:term/purchase-for-payment
+  terms:
+    en:
+    - Purchase for payment
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/procurement-to-payables-purchases-for-payment
   related: []
 - key: mgmt:term/rate-load
   terms:
@@ -883,6 +1162,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/rules-in-force
+  terms:
+    en:
+    - Rules in force
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/runs-itself-a-team
   terms:
     en:
@@ -917,6 +1205,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/spin-off
+  terms:
+    en:
+    - Spin-off
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/staffing-intention
   terms:
     en:
@@ -935,6 +1232,43 @@ entries:
   operations: []
   documents:
   - mgmt:contract/strategy-to-capital-planning-strategic-priorities
+  related: []
+- key: mgmt:term/succession-case
+  terms:
+    en:
+    - Succession case
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/succession-decision
+  terms:
+    en:
+    - Succession decision
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/supplier
+  terms:
+    en:
+    - Supplier
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/procurement-to-payables-purchases-for-payment
+  related: []
+- key: mgmt:term/take-up-of-a-well-being-programme
+  terms:
+    en:
+    - Take-up (of a well-being programme)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: mgmt:term/tax-withholding-set-up
   terms:
@@ -973,10 +1307,46 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/termination-case
+  terms:
+    en:
+    - Termination case
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/termination-decision
+  terms:
+    en:
+    - Termination decision
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/termination-execution
+  terms:
+    en:
+    - Termination execution
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/the-books
   terms:
     en:
     - The books
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/tmlu-procedures
+  terms:
+    en:
+    - TMLU procedures
   capabilities: []
   rules: []
   operations: []
@@ -1042,6 +1412,24 @@ entries:
   operations: []
   documents:
   - mgmt:contract/product-portfolio-management-to-new-product-ontology-proposals-venture-decisions
+  related: []
+- key: mgmt:term/well-being-programme
+  terms:
+    en:
+    - Well-being programme
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/well-being-support
+  terms:
+    en:
+    - Well-being support
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: mgmt:term/work-location
   terms:

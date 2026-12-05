@@ -488,7 +488,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "A person must tell the employee and answer for the process; AI prepares the documents and checklist."
-    sources: ["mgmt:catalog/capability/termination-execution"]
+    sources: ["mgmt:catalog/capability/termination-execution", "mgmt:catalog/contract/termination-execution"]
   - id: mgmt:capability/offboarding
     type: Capability
     label: "Offboarding"
@@ -500,6 +500,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Final pay, benefits and equipment steps are largely programmable; a person approves each close-out, and sensitive cases need human contact."
+    sources: ["mgmt:catalog/capability/offboarding", "mgmt:catalog/contract/offboarding"]
   - id: mgmt:capability/complaint-intake
     type: Capability
     label: "Complaint intake"
@@ -563,6 +564,7 @@ nodes:
       mode: ai-led-human-approved
       provider: third-party
       mode_reason: "An outplacement provider brings job-search expertise Durion does not hold; a role holder approves the arrangement for each departure."
+    sources: ["mgmt:catalog/capability/outplacement-support", "mgmt:catalog/contract/outplacement-support"]
   - id: mgmt:capability/governance-report-handling
     type: Capability
     label: "Governance report handling"
@@ -691,6 +693,7 @@ nodes:
       mode_reason: "Leading a merger, acquisition or exit needs accountable people negotiating in confidence, working with outside advisers; AI supports analysis and documents."
 
   # Capabilities of Governance
+    sources: ["mgmt:catalog/capability/corporate-restructuring-and-transactions", "mgmt:catalog/contract/corporate-restructuring-and-transactions"]
   - id: mgmt:capability/delegated-limit-setting
     type: Capability
     label: "Delegated limit setting"
@@ -8237,6 +8240,353 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["mgmt:catalog/contract/product-sale-and-spin-off"]
+  - id: mgmt:specification/corporate-restructuring-and-transactions
+    type: Document
+    label: "Corporate restructuring and transactions (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/corporate-restructuring-and-transactions"]
+  - id: mgmt:specification/offboarding
+    type: Document
+    label: "Offboarding (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/offboarding"]
+  - id: mgmt:specification/outplacement-support
+    type: Document
+    label: "Outplacement support (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/outplacement-support"]
+  - id: mgmt:contract/corporate-restructuring-and-transactions
+    type: Document
+    label: "Corporate restructuring and transactions: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/corporate-restructuring-and-transactions"]
+  - id: mgmt:contract/offboarding
+    type: Document
+    label: "Offboarding: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/offboarding"]
+  - id: mgmt:contract/outplacement-support
+    type: Document
+    label: "Outplacement support: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/outplacement-support"]
+  - id: mgmt:contract/termination-execution
+    type: Document
+    label: "Termination execution: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/termination-execution"]
+  - id: mgmt:term/agreed-move-between-teams
+    type: Concept
+    label: "Agreed move (between teams)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/profit-participation-rules
+    type: Concept
+    label: "Profit participation rules"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/rules-in-force
+    type: Concept
+    label: "Rules in force"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/profit-share-eligibility
+    type: Concept
+    label: "Profit-share eligibility"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/kind-of-move
+    type: Concept
+    label: "Kind of move"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/advancement-or-transfer-outcome
+    type: Concept
+    label: "Advancement or transfer outcome"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/intake-of-an-outcome
+    type: Concept
+    label: "Intake (of an outcome)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/agreed-move
+    type: Concept
+    label: "Agreed move"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/employment-side
+    type: Concept
+    label: "Employment side"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/termination-decision
+    type: Concept
+    label: "Termination decision"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/termination-case
+    type: Concept
+    label: "Termination case"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/termination-execution
+    type: Concept
+    label: "Termination execution"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/offboarding
+    type: Concept
+    label: "Offboarding"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/close-out-of-employment
+    type: Concept
+    label: "Close-out (of employment)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/departure
+    type: Concept
+    label: "Departure"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/leaver-signal
+    type: Concept
+    label: "Leaver signal"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/outplacement-support
+    type: Concept
+    label: "Outplacement support"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/outplacement-arrangement
+    type: Concept
+    label: "Outplacement arrangement"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/departing-employee
+    type: Concept
+    label: "Departing employee"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/original-tmlu
+    type: Concept
+    label: "Original TMLU"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/well-being-programme
+    type: Concept
+    label: "Well-being programme"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/well-being-support
+    type: Concept
+    label: "Well-being support"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/people-affected-by-a-collective-separation
+    type: Concept
+    label: "People affected (by a collective separation)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/take-up-of-a-well-being-programme
+    type: Concept
+    label: "Take-up (of a well-being programme)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/corporate-purchase
+    type: Concept
+    label: "Corporate purchase"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/need-for-a-purchase
+    type: Concept
+    label: "Need for a purchase"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/order-for-the-corporation
+    type: Concept
+    label: "Order (for the corporation)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/purchase-for-payment
+    type: Concept
+    label: "Purchase for payment"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/supplier
+    type: Concept
+    label: "Supplier"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/succession-decision
+    type: Concept
+    label: "Succession decision"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/succession-case
+    type: Concept
+    label: "Succession case"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/product-level-move
+    type: Concept
+    label: "Product-level move"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/company-level-move
+    type: Concept
+    label: "Company-level move"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/departure-signal
+    type: Concept
+    label: "Departure signal"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/spin-off
+    type: Concept
+    label: "Spin-off"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/tmlu-procedures
+    type: Concept
+    label: "TMLU procedures"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/break-glass-access
+    type: Concept
+    label: "Break-glass access"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/cover-for-a-product
+    type: Concept
+    label: "Cover (for a product)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/placement-options
+    type: Concept
+    label: "Placement options"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/placed-person
+    type: Concept
+    label: "Placed person"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/new-hire
+    type: Concept
+    label: "New hire"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/kind-of-placement
+    type: Concept
+    label: "Kind of placement"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -24634,3 +24984,265 @@ edges:
   - from: mgmt:capability/product-sale-and-spin-off
     to: mgmt:contract/product-sale-and-spin-off
     type: documented_by
+  - from: mgmt:capability/corporate-restructuring-and-transactions
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/corporate-restructuring-and-transactions
+    to: mgmt:policy/advance-notice-of-a-collective-separation
+    type: governed_by
+  - from: mgmt:capability/corporate-restructuring-and-transactions
+    to: mgmt:specification/corporate-restructuring-and-transactions
+    type: documented_by
+  - from: mgmt:capability/offboarding
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/offboarding
+    to: mgmt:policy/employment-and-payroll-records-kept
+    type: governed_by
+  - from: mgmt:capability/offboarding
+    to: mgmt:policy/workplace-technology-within-security-and-access-policies
+    type: governed_by
+  - from: mgmt:capability/offboarding
+    to: mgmt:specification/offboarding
+    type: documented_by
+  - from: mgmt:capability/outplacement-support
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/outplacement-support
+    to: mgmt:specification/outplacement-support
+    type: documented_by
+  - from: mgmt:capability/corporate-restructuring-and-transactions
+    to: mgmt:contract/corporate-restructuring-and-transactions
+    type: documented_by
+  - from: mgmt:capability/offboarding
+    to: mgmt:contract/offboarding
+    type: documented_by
+  - from: mgmt:capability/outplacement-support
+    to: mgmt:contract/outplacement-support
+    type: documented_by
+  - from: mgmt:capability/termination-execution
+    to: mgmt:contract/termination-execution
+    type: documented_by
+  - from: mgmt:capability/employee-record-keeping
+    to: bss:capability/access-revocation
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Moving an employee between teams, stages 4 and 5)"
+      note: "Order of the journey only: the record is updated at stage 4, access is changed at stage 5."
+  - from: mgmt:capability/payroll-processing
+    to: bss:capability/access-revocation
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Moving an employee between teams, stages 4 and 5)"
+      note: "Order of the journey only: payroll is updated at stage 4, access is changed at stage 5."
+  - from: mgmt:capability/pay-and-reward-decisions
+    to: mgmt:capability/profit-participation-rule-setting
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Moving an employee between teams, stages 2 and 3"
+      note: "Role and pay are updated (stage 2) before the change of profit-share eligibility (stage 3). Stage order only; nothing stronger is sourced."
+  - from: mgmt:capability/profit-participation-rule-setting
+    to: mgmt:capability/payroll-processing
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Moving an employee between teams, stages 3 and 4"
+      note: "The change of profit-share eligibility (stage 3) comes before the update of the record and payroll (stage 4). Stage order only."
+  - from: mgmt:capability/advancement-outcome-intake
+    to: mgmt:capability/pay-and-reward-decisions
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (pay-change-after-advancement, trigger and stages 1 and 2; employee-transfer-between-teams, stage 2); graph description of mgmt:capability/advancement-outcome-intake"
+      note: "Receipt of an advancement or transfer outcome starts the pay and reward decision that follows it."
+  - from: mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules
+    to: pt:term/profit-participation
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules
+    to: mgmt:term/profit-participation-rules
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules
+    to: bss:term/calculated-allocation
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules
+    to: mgmt:term/closed-period
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/collective-separation-measures
+    to: mgmt:capability/termination-decision
+    type: precedes
+    props:
+      basis: "mgmt:catalog/contract/termination-decision precondition 2; mgmt:catalog/contract/collective-separation-measures guarantee 4"
+      note: "The measure passes the people affected on for the termination decision once the notices and consultation are done (stages 4 and 5). Not requires: outside a collective separation a decision needs no measure."
+  - from: mgmt:capability/termination-execution
+    to: mgmt:capability/termination-decision
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/termination-execution precondition 1; mgmt:catalog/invariant/only-management-ends-employment"
+      note: "A termination is carried out only on a recorded decision of the Management Team."
+  - from: mgmt:capability/termination-execution
+    to: mgmt:capability/payroll-processing
+    type: triggers
+    props:
+      basis: "graph edge termination-execution to mgmt:subdomain/payroll-benefits (settlement of final pay and benefits); mgmt:catalog/contract/termination-execution guarantee 3"
+      note: "Carrying out a termination passes the settlement of final pay to Payroll & benefits (stage 6)."
+  - from: mgmt:capability/termination-execution
+    to: mgmt:capability/benefits-administration
+    type: triggers
+    props:
+      basis: "same graph edge; mgmt:catalog/contract/termination-execution guarantee 3"
+      note: "Carrying out a termination passes the settlement of benefits to Payroll & benefits (stage 6)."
+  - from: mgmt:capability/termination-execution
+    to: mgmt:capability/outplacement-support
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, collective-separation"
+      note: "Order of the journey only (stages 5 and 7)."
+  - from: mgmt:capability/termination-execution
+    to: mgmt:capability/offboarding
+    type: precedes
+    props:
+      basis: "mgmt:catalog/contract/termination-execution guarantee 4; journey map (termination stages 5 and 6; collective-separation stages 5 and 8)"
+      note: "A person whose termination is carried out is passed on to offboarding (stages 5 and 8); offboarding also starts from other departures, so not requires."
+  - from: mgmt:capability/outplacement-support
+    to: mgmt:capability/corporate-purchasing
+    type: requires
+    props:
+      basis: "graph edge outplacement-support to mgmt:subdomain/procurement; mgmt:catalog/contract/outplacement-support precondition 2"
+      note: "Nobody is handed over unless a provider has been contracted through Procurement (stage 7)."
+  - from: mgmt:capability/outplacement-support
+    to: mgmt:capability/well-being-programmes
+    type: parallel_with
+    props:
+      basis: "graph edge outplacement-support to mgmt:subdomain/organizational-well-being; journey map"
+      note: "Same stage 7; Organizational well-being supports the people affected during the transition."
+  - from: mgmt:capability/outplacement-support
+    to: mgmt:capability/offboarding
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, collective-separation"
+      note: "Order of the journey only (stages 7 and 8)."
+  - from: mgmt:capability/payroll-processing
+    to: mgmt:capability/offboarding
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, collective-separation"
+      note: "Order of the journey only (stages 6 and 8). Offboarding's own graph edge has it pass the ending of pay and benefits to Payroll & benefits, which points the other way: see for_steward."
+  - from: mgmt:capability/benefits-administration
+    to: mgmt:capability/offboarding
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, collective-separation"
+      note: "Order of the journey only (stages 6 and 8); same caveat."
+  - from: mgmt:capability/well-being-programmes
+    to: mgmt:capability/collective-separation-measures
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Carrying out a collective separation, stages 2 and 7; mgmt:catalog/capability/collective-separation-measures (Well-being and safety coordinator contributes support for the people affected). Rests on a candidate journey; which facts pass is open."
+      note: "Well-being support in a collective separation is for the people affected, and only the measure records who they are (contract precondition 2)."
+  - from: mgmt:capability/well-being-programmes
+    to: mgmt:capability/outplacement-support
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Carrying out a collective separation, stage 7 (candidate journey; the stage only)"
+      note: "Both are in the same stage, 'Outplacement and well-being support'."
+  - from: mgmt:capability/product-succession-and-retirement
+    to: mgmt:capability/collective-separation-measures
+    type: triggers
+    props:
+      basis: "mgmt:journey/collective-separation trigger, hands_from and stages 1 to 2; mgmt:catalog/contract/collective-separation-measures precondition 1"
+      note: "A decided retirement or transfer that means many people leave is one of the causes the measure is planned from. Conditional: only when people leave. Not requires, because an agreed workforce plan or another signal can also be the cause."
+  - from: mgmt:capability/product-sale-and-spin-off
+    to: mgmt:capability/collective-separation-measures
+    type: triggers
+    props:
+      basis: "mgmt:journey/collective-separation trigger, hands_from and stages 1 to 2; mgmt:catalog/contract/collective-separation-measures precondition 1"
+      note: "A decided sale or spin-off that means many people leave is one of the causes the measure is planned from. Conditional; not requires."
+  - from: mgmt:capability/corporate-restructuring-and-transactions
+    to: mgmt:capability/collective-separation-measures
+    type: triggers
+    props:
+      basis: "mgmt:journey/collective-separation trigger and hands_from; graph edge from the capability to mgmt:subdomain/employment-separation ('collective measures when a restructuring affects many people')"
+      note: "A decided company restructuring that means many people leave is one of the causes the measure is planned from. Conditional; not requires."
+  - from: mgmt:capability/product-succession-and-retirement
+    to: mgmt:capability/internal-corporate-announcements
+    type: precedes
+    props:
+      basis: "mgmt:journey/collective-separation stages 1 and 4"
+      note: "The change is signalled in stage 1 and communicated to the company in stage 4. Order only."
+  - from: mgmt:capability/product-sale-and-spin-off
+    to: mgmt:capability/internal-corporate-announcements
+    type: precedes
+    props:
+      basis: "mgmt:journey/collective-separation stages 1 and 4"
+      note: "The change is signalled in stage 1 and communicated to the company in stage 4. Order only."
+  - from: mgmt:capability/corporate-restructuring-and-transactions
+    to: mgmt:capability/internal-corporate-announcements
+    type: precedes
+    props:
+      basis: "mgmt:journey/collective-separation stages 1 and 4"
+      note: "The change is signalled in stage 1 and communicated to the company in stage 4. Order only."
+  - from: mgmt:contract/procurement-to-payables-purchases-for-payment
+    to: mgmt:term/purchase-for-payment
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/procurement-to-payables-purchases-for-payment
+    to: mgmt:term/supplier
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/procurement-to-payables-purchases-for-payment
+    to: mgmt:term/delegated-limits
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/new-hire-intake
+    to: pt:capability/product-handover
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; pt:catalog/contract/product-handover precondition 1"
+      note: "Stage 3 before stage 4; a formed member has joined either by intake's hand-back or by transfer, so not requires."
+  - from: mgmt:capability/technical-team-placement
+    to: mgmt:capability/new-hire-intake
+    type: requires
+    props:
+      basis: "ontologies/management/knowledge-catalog/contracts/technical-team-placement.md; mgmt:journey/new-hire-employment (hands on to placement)"
+      note: "For a new hire, the person is an employee of Durion only because intake took the person on and handed the person back (placement contract precondition 1; intake contract guarantee 6). Both are in stage 1; the order within the stage is an open question."
+  - from: mgmt:capability/joiner-and-leaver-setup
+    to: tech:capability/sandbox-provisioning
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (same journey, stages 2 and 3)"
+      note: "Order only: stage 2 before stage 3."
+  - from: mgmt:capability/device-provisioning-and-lifecycle
+    to: tech:capability/sandbox-provisioning
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (same journey, stages 2 and 3)"
+      note: "Order only: stage 2 before stage 3."
+  - from: mgmt:contract/talent-acquisition-to-onboarding-capability-assessment-placed-people
+    to: mgmt:term/placement-in-the-technical-team
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/talent-acquisition-to-onboarding-capability-assessment-placed-people
+    to: mgmt:term/developing-employee
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/talent-acquisition-to-onboarding-capability-assessment-placed-people
+    to: mgmt:term/new-hire
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/talent-acquisition-to-onboarding-capability-assessment-placed-people
+    to: mgmt:term/employment-record
+    type: relates_to
+    props:
+      role: "shared-meaning"

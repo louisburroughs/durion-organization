@@ -1476,7 +1476,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can propose pairings from plans, skills and capacity; mentor and member must accept each pairing for it to work."
-    sources: ["tech:catalog/capability/mentor-matching"]
+    sources: ["tech:catalog/capability/mentor-matching", "tech:catalog/contract/mentor-matching"]
   - id: tech:capability/experiment-based-learning
     type: Capability
     label: "Experiment-based learning"
@@ -5450,6 +5450,175 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["tech:catalog/contract/tmlu-negotiation"]
+  - id: tech:contract/mentor-matching
+    type: Document
+    label: "Mentor matching: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/mentor-matching"]
+  - id: tech:term/transfer-hand-over
+    type: Concept
+    label: "Transfer hand-over"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/hand-over-summary
+    type: Concept
+    label: "Hand-over summary"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/remaining-development-needs
+    type: Concept
+    label: "Remaining development needs"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/selected-member
+    type: Concept
+    label: "Selected member"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/resignation-of-a-team-member
+    type: Concept
+    label: "Resignation (of a team member)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/membership-change
+    type: Concept
+    label: "Membership change"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/team-membership-technical-team
+    type: Concept
+    label: "Team membership (Technical Team)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/move-date
+    type: Concept
+    label: "Move date"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/tools-development-sandbox
+    type: Concept
+    label: "Tools-development sandbox"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/ready-sandbox
+    type: Concept
+    label: "Ready sandbox"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/sandbox-definition
+    type: Concept
+    label: "Sandbox definition"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/need-for-a-sandbox
+    type: Concept
+    label: "Need for a sandbox"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/assessment-of-a-person
+    type: Concept
+    label: "Assessment (of a person)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/initial-assessment
+    type: Concept
+    label: "Initial assessment"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/prepared-evidence
+    type: Concept
+    label: "Prepared evidence"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/development-plan
+    type: Concept
+    label: "Development plan"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/drafted-plan
+    type: Concept
+    label: "Drafted plan"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/pairing-mentor
+    type: Concept
+    label: "Pairing (mentor)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/allocation-of-responsibilities
+    type: Concept
+    label: "Allocation of responsibilities"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/first-responsibilities
+    type: Concept
+    label: "First responsibilities"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/allocated-commitments
+    type: Concept
+    label: "Allocated commitments"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/tmlu-negotiation
+    type: Concept
+    label: "TMLU negotiation"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/negotiated-commitments
+    type: Concept
+    label: "Negotiated commitments"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -15316,3 +15485,118 @@ edges:
   - from: tech:capability/tmlu-negotiation
     to: tech:contract/tmlu-negotiation
     type: documented_by
+  - from: tech:capability/mentor-matching
+    to: tech:contract/mentor-matching
+    type: documented_by
+  - from: tech:capability/member-transfer-handover
+    to: mgmt:capability/advancement-outcome-intake
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (transfer to a Product Team, stages 4 and 7); ontologies/management/domain-models/journey-map.md (employee-transfer-between-teams, stages 1 and 2)"
+      note: "The handover to the receiving team comes before the transfer outcome is reported and taken in; mere order."
+  - from: tech:capability/member-transfer-handover
+    to: tech:capability/membership-change-handling
+    type: parallel_with
+    props:
+      basis: "mgmt:journey/employee-transfer-between-teams stage 1; tech:journey/membership-adjustment-after-transfer stage 2. Note: tech:journey/transfer-to-product-team orders them as stages 4 and 5."
+      note: "Both are used in stage 1 of the journey and in one stage of the Technical Team's own journey ('Agreement of the move date and handover'); neither produces a precondition of the other."
+  - from: tech:capability/membership-change-handling
+    to: pt:capability/technical-team-member-selection
+    type: requires
+    props:
+      basis: "tech:catalog/contract/membership-change-handling precondition 3; pt:catalog/contract/technical-team-member-selection guarantee 1; tech:journey/membership-adjustment-after-transfer stage 1"
+      note: "Precondition 3: for a move to a Product Team, the membership is adjusted only on that capability's selection. Not for a resignation, and not for a selection by the Business Support Team."
+  - from: tech:contract/membership-hiring-to-employment-separation-team-members-resignation
+    to: tech:term/resignation-of-a-team-member
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/membership-hiring-to-employment-separation-team-members-resignation
+    to: mgmt:term/employment-side
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:capability/member-transfer-handover
+    to: pt:capability/product-handover
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Stage 3 before stage 4, for a member who joins by transfer; mere order."
+  - from: tech:capability/new-hire-onboarding
+    to: mgmt:capability/technical-team-placement
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/new-hire-onboarding.md precondition 2; ontologies/management/knowledge-catalog/contracts/technical-team-placement.md"
+      note: "The onboarding contract's precondition 2 (the person is placed in the Technical Team) holds only because of the placement (placement contract guarantees 1, 2 and 4). The Technical contract named it as outside the earlier journey and reported no edge."
+  - from: tech:capability/new-hire-onboarding
+    to: tech:capability/sandbox-provisioning
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/new-hire-onboarding.md precondition 3; ontologies/technical/knowledge-catalog/contracts/sandbox-provisioning.md guarantee 2; tech:journey/new-hire-onboarding-and-assessment stage 3"
+      note: "Precondition 3 of the onboarding contract ('A lab environment is ready for the person') holds only because Sandbox provisioning made it ready (its guarantee 2)."
+  - from: tech:capability/capability-assessment
+    to: tech:capability/new-hire-onboarding
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/capability-assessment.md precondition 1; contracts/new-hire-onboarding.md guarantee 5"
+      note: "The initial assessment's precondition 1 holds only because onboarding passes the onboarded person on (its guarantee 5)."
+  - from: tech:capability/capability-assessment
+    to: tech:capability/technical-skills-framework
+    type: requires
+    props:
+      basis: "contracts/capability-assessment.md precondition 2; contracts/technical-skills-framework.md guarantees 1 and 2"
+      note: "Precondition 2: an assessment is measured only against the approved framework."
+  - from: tech:capability/development-planning
+    to: tech:capability/capability-assessment
+    type: requires
+    props:
+      basis: "contracts/development-planning.md precondition 1; contracts/capability-assessment.md guarantee 4"
+      note: "Precondition 1: a plan is drafted only from a recorded assessment."
+  - from: tech:capability/development-planning
+    to: tech:capability/technical-skills-framework
+    type: requires
+    props:
+      basis: "contracts/development-planning.md precondition 2; graph mode reason of tech:capability/development-planning"
+      note: "Precondition 2: the plan is drawn from the approved framework."
+  - from: tech:capability/mentor-matching
+    to: tech:capability/development-planning
+    type: requires
+    props:
+      basis: "contracts/mentor-matching.md precondition 1; Technical context map row 'development plans'"
+      note: "Precondition 1: a pairing is proposed only from an agreed plan passed to Mentoring & skill growth."
+  - from: tech:capability/mentor-matching
+    to: tech:capability/responsibility-allocation
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md"
+      note: "Order only: stage 6 before stage 7."
+  - from: tech:capability/mentor-matching
+    to: tech:capability/tmlu-negotiation
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md"
+      note: "Order only: stage 6 before stage 7."
+  - from: tech:capability/mentor-matching
+    to: bss:capability/tmlu-commitment-negotiation-support
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md"
+      note: "Order only: stage 6 before stage 7."
+  - from: tech:capability/responsibility-allocation
+    to: tech:capability/tmlu-negotiation
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-graph/graph.yaml (tech:journey/first-tmlu-agreement stages 1 and 2); tech:catalog/contract/tmlu-negotiation precondition 2"
+      note: "Both in stage 7; first-tmlu-agreement puts identification of the responsibilities to offer (stage 1) before negotiation of the TMLU (stage 2). Not requires: TMLU negotiation is used in tmlu-commitment-shortfall without the allocation."
+  - from: tech:capability/new-hire-onboarding
+    to: tech:capability/responsibility-allocation
+    type: precedes
+    props:
+      basis: "tech:journey/new-hire-onboarding-and-assessment stages 3 and 7; tech:catalog/contract/new-hire-onboarding (Outputs)"
+      note: "Stage 3 comes before stage 7; the onboarding contract's output 'The onboarded person, for first responsibilities and TMLU' is Open there."
+  - from: tech:capability/tmlu-negotiation
+    to: bss:capability/tmlu-commitment-negotiation-support
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/knowledge-graph/graph.yaml (relates_to edge and uses edges)"
+      note: "Same stage (7), and same stage 2 of first-tmlu-agreement; the graph relates TMLU negotiation to TMLU facilitation, 'facilitation of TMLU conversations on request'. Only where the team asks."

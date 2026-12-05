@@ -6,7 +6,7 @@ Read this index first, then one group's index. What each folder holds is in the 
 
 | Group | Entries | Contents |
 | --- | --- | --- |
-| [Glossary](glossary.md) | 76 terms | Terms and their definitions |
+| [Glossary](glossary.md) | 89 terms | Terms and their definitions |
 | [Capabilities](capabilities/index.md) | 33 | What the business can do |
 | [Policies](policies/index.md) | 10 | Rules Durion has chosen |
 | Invariants | 0 | Rules that must always hold |

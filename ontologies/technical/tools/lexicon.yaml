@@ -5,6 +5,33 @@ id: tech:tools/lexicon
 status: draft
 language_default: en
 entries:
+- key: tech:term/allocated-commitments
+  terms:
+    en:
+    - Allocated commitments
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/allocation-of-responsibilities
+  terms:
+    en:
+    - Allocation of responsibilities
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/assessment-of-a-person
+  terms:
+    en:
+    - Assessment (of a person)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/availability-profile
   terms:
     en:
@@ -51,6 +78,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/development-plan
+  terms:
+    en:
+    - Development plan
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/drafted-plan
+  terms:
+    en:
+    - Drafted plan
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/experienced-mentor
   terms:
     en:
@@ -60,10 +105,37 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/first-responsibilities
+  terms:
+    en:
+    - First responsibilities
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/hand-over-of-the-selected-hire
   terms:
     en:
     - Hand-over of the selected hire
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/hand-over-summary
+  terms:
+    en:
+    - Hand-over summary
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/initial-assessment
+  terms:
+    en:
+    - Initial assessment
   capabilities: []
   rules: []
   operations: []
@@ -119,6 +191,15 @@ entries:
   documents:
   - tech:contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection
   related: []
+- key: tech:term/membership-change
+  terms:
+    en:
+    - Membership change
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/mentor-capacity
   terms:
     en:
@@ -132,6 +213,33 @@ entries:
   terms:
     en:
     - Mentor shortfall
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/move-date
+  terms:
+    en:
+    - Move date
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/need-for-a-sandbox
+  terms:
+    en:
+    - Need for a sandbox
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/negotiated-commitments
+  terms:
+    en:
+    - Negotiated commitments
   capabilities: []
   rules: []
   operations: []
@@ -161,10 +269,28 @@ entries:
   documents: []
   related:
   - tech:journey/new-hire-onboarding-and-assessment
+- key: tech:term/pairing-mentor
+  terms:
+    en:
+    - Pairing (mentor)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/person-in-development
   terms:
     en:
     - Person in development
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/prepared-evidence
+  terms:
+    en:
+    - Prepared evidence
   capabilities: []
   rules: []
   operations: []
@@ -180,6 +306,15 @@ entries:
   documents:
   - tech:contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection
   related: []
+- key: tech:term/ready-sandbox
+  terms:
+    en:
+    - Ready sandbox
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/receiving-team
   terms:
     en:
@@ -189,10 +324,47 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/remaining-development-needs
+  terms:
+    en:
+    - Remaining development needs
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/resignation-of-a-team-member
+  terms:
+    en:
+    - Resignation (of a team member)
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/membership-hiring-to-employment-separation-team-members-resignation
+  related: []
 - key: tech:term/revision-of-the-skills-framework
   terms:
     en:
     - Revision of the skills framework
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/sandbox-definition
+  terms:
+    en:
+    - Sandbox definition
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/selected-member
+  terms:
+    en:
+    - Selected member
   capabilities: []
   rules: []
   operations: []
@@ -234,10 +406,46 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/team-membership-technical-team
+  terms:
+    en:
+    - Team membership (Technical Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/technical-skills-framework
   terms:
     en:
     - Technical skills framework
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/tmlu-negotiation
+  terms:
+    en:
+    - TMLU negotiation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/tools-development-sandbox
+  terms:
+    en:
+    - Tools-development sandbox
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/transfer-hand-over
+  terms:
+    en:
+    - Transfer hand-over
   capabilities: []
   rules: []
   operations: []

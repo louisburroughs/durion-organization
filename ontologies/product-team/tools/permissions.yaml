@@ -124,8 +124,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record which customer problem the team wants to understand and the question the research is to answer, before any customer is approached.
+  described: true
 - id: pt:permission/customer-discovery-research/record-discovery-findings
   capability: pt:capability/customer-discovery-research
   kind: command
@@ -134,8 +134,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record what customer interviews, surveys or observation found, working from research material that is personal data of the people who took part.
+  described: true
 - id: pt:permission/customer-discovery-research/read-discovery-findings
   capability: pt:capability/customer-discovery-research
   kind: query
@@ -144,8 +144,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder read what customer research found about a problem, without the research material or who took part.
+  described: true
 - id: pt:permission/key-dependency-tracking/propose-key-dependency-findings
   capability: pt:capability/key-dependency-tracking
   kind: command
@@ -154,8 +154,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder prepare, or have an AI agent prepare, the list of places where the product depends on a single member, with a proposed remedy for each; it reads who holds which responsibility and production access. Nothing stands until the Continuity steward agrees.
+  described: true
 - id: pt:permission/key-dependency-tracking/approve-key-dependency-findings
   capability: pt:capability/key-dependency-tracking
   kind: command
@@ -164,8 +164,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder agree, as the accountable person, which single-holder findings and remedies stand as the team's key dependencies. People only.
+  described: true
 - id: pt:permission/key-dependency-tracking/record-dependency-reduced
   capability: pt:capability/key-dependency-tracking
   kind: command
@@ -174,8 +174,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record that a key dependency has been shared or documented and has cover, once the Continuity steward agrees the remedy was carried out.
+  described: true
 - id: pt:permission/key-dependency-tracking/read-key-dependencies
   capability: pt:capability/key-dependency-tracking
   kind: query
@@ -184,8 +184,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder see the team's agreed key dependencies, including which member is the single holder of a responsibility, knowledge or access. The team's own view only.
+  described: true
 - id: pt:permission/market-and-competitor-analysis/propose-market-study
   capability: pt:capability/market-and-competitor-analysis
   kind: command
@@ -194,8 +194,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder prepare or revise a study of the product's market, its size and competing or substitute products; the study informs nothing until the Business analyst approves it.
+  described: true
 - id: pt:permission/market-and-competitor-analysis/approve-market-study
   capability: pt:capability/market-and-competitor-analysis
   kind: command
@@ -204,8 +204,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder, after checking a prepared market study, approve or decline it so that it can or cannot inform positioning and pricing; never held by an AI agent.
+  described: true
 - id: pt:permission/market-and-competitor-analysis/read-market-study
   capability: pt:capability/market-and-competitor-analysis
   kind: query
@@ -214,8 +214,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder read a market study and see whether it has been approved.
+  described: true
 - id: pt:permission/member-exchange/record-exchange-proposal
   capability: pt:capability/member-exchange
   kind: command
@@ -224,8 +224,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person record that an exchange of members with another team has been proposed, naming who would leave and who would join; it agrees nothing.
+  described: true
 - id: pt:permission/member-exchange/record-exchange-outcome
   capability: pt:capability/member-exchange
   kind: command
@@ -234,8 +234,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person record that the team and the other team have agreed an exchange of members, or that no exchange was agreed; it changes nobody's employment, pay or access.
+  described: true
 - id: pt:permission/member-exchange/read-agreed-exchange
   capability: pt:capability/member-exchange
   kind: query
@@ -244,8 +244,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person see whether an exchange of members has been agreed and which member leaves and which joins.
+  described: true
 - id: pt:permission/member-selection-and-hiring/check-selection-readiness
   capability: pt:capability/member-selection-and-hiring
   kind: query
@@ -334,8 +334,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: May draft or revise the referral of an innovation as a new product idea; the draft passes nothing on until the Innovation liaison approves it.
+  described: true
 - id: pt:permission/new-product-idea-referral/approve-new-product-idea-referral
   capability: pt:capability/new-product-idea-referral
   kind: command
@@ -344,8 +344,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: May decide whether a drafted referral is passed on to New product & ontology proposals as a new product idea. A person only; never an AI agent.
+  described: true
 - id: pt:permission/new-product-idea-referral/read-new-product-idea-referral
   capability: pt:capability/new-product-idea-referral
   kind: query
@@ -354,8 +354,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: May see the referral of an innovation as a new product idea and whether it has been approved.
+  described: true
 - id: pt:permission/new-venture-proposal/propose-venture-proposal
   capability: pt:capability/new-venture-proposal
   kind: command
@@ -504,8 +504,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder gather, with AI help, what is written down about the product so it can be checked and passed on once the Management Team has decided a transfer, arranged cover or begun a rebuild.
+  described: true
 - id: pt:permission/product-handover/hand-over-product
   capability: pt:capability/product-handover
   kind: command
@@ -514,8 +514,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder pass the product's ontology, knowledge and running procedures to the people or team named to receive it. It cannot choose who receives the product.
+  described: true
 - id: pt:permission/product-handover/record-receivers-ready
   capability: pt:capability/product-handover
   kind: command
@@ -524,8 +524,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder record a person's confirmation that those who received the product are ready to run it, which confirms the handover. People only.
+  described: true
 - id: pt:permission/product-handover/read-product-handover
   capability: pt:capability/product-handover
   kind: query
@@ -534,8 +534,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder see whether a product has been handed over and whether the handover is confirmed. It does not show who the receivers are.
+  described: true
 - id: pt:permission/proposed-ontology-drafting/propose-ontology-outline
   capability: pt:capability/proposed-ontology-drafting
   kind: command
@@ -624,8 +624,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder put a drafted division of the product's domain, or of a new product idea's domain, forward for the team or for the outline of a proposed ontology. A draft agrees nothing and changes nothing in the catalog.
+  described: true
 - id: pt:permission/strategic-domain-modeling/record-domain-model-agreed
   capability: pt:capability/strategic-domain-modeling
   kind: command
@@ -634,8 +634,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record that the team has agreed a division of the domain by consensus, which makes it the agreed model available to Catalog stewardship & change control. It does not make the consensus and changes nothing in the catalog.
+  described: true
 - id: pt:permission/strategic-domain-modeling/read-domain-model
   capability: pt:capability/strategic-domain-modeling
   kind: query
@@ -644,8 +644,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder see the model of a product's or new product idea's domain and whether it is the agreed model or a draft. No personal data.
+  described: true
 - id: pt:permission/team-decision-record/propose-decision-entry
   capability: pt:capability/team-decision-record
   kind: command
@@ -764,8 +764,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: See whether a TMLU negotiation is due or open for a member of the team, without seeing any content of a TMLU.
+  described: true
 - id: pt:permission/tmlu-negotiation/record-negotiation-opened
   capability: pt:capability/tmlu-negotiation
   kind: command
@@ -774,8 +774,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record that a member's TMLU negotiation with the team has been opened.
+  described: true
 - id: pt:permission/tmlu-negotiation/request-facilitation
   capability: pt:capability/tmlu-negotiation
   kind: command
@@ -784,8 +784,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Ask the Business Support Team to facilitate a member's open TMLU negotiation, without handing over the content of the TMLU.
+  described: true
 - id: pt:permission/tmlu-negotiation/record-negotiated-commitments
   capability: pt:capability/tmlu-negotiation
   kind: command
@@ -794,5 +794,5 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record the commitments a member and the team have negotiated, in the team's own TMLU records, and pass on that they await the team's agreement. Touches the content of a member's TMLU.
+  described: true

@@ -14,8 +14,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record that the Technical Team has reported an employee's advancement or transfer, as reported; it touches personal data and changes nobody's pay.
+  described: true
 - id: mgmt:permission/advancement-outcome-intake/hand-over-outcome
   capability: mgmt:capability/advancement-outcome-intake
   kind: command
@@ -24,8 +24,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder pass a received advancement or transfer outcome on to the pay and reward decision that follows it, inside Human Resources only.
+  described: true
 - id: mgmt:permission/advancement-outcome-intake/read-outcome
   capability: mgmt:capability/advancement-outcome-intake
   kind: query
@@ -34,8 +34,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder read an advancement or transfer outcome that Human Resources has received, which is personal data about an employee.
+  described: true
 - id: mgmt:permission/benefits-administration/list-plans-on-offer
   capability: mgmt:capability/benefits-administration
   kind: query
@@ -274,8 +274,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Prepare an order for the corporation from a stated need and a chosen supplier, for the Corporate buyer to approve. Places nothing and commits no money.
+  described: true
 - id: mgmt:permission/corporate-purchasing/approve-purchase-order
   capability: mgmt:capability/corporate-purchasing
   kind: command
@@ -284,8 +284,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve an order for the corporation so that it may be placed, which commits the corporation's money. A person only.
+  described: true
 - id: mgmt:permission/corporate-purchasing/decline-purchase-order
   capability: mgmt:capability/corporate-purchasing
   kind: command
@@ -294,8 +294,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a proposed order for the corporation so that it is not placed. A person only.
+  described: true
 - id: mgmt:permission/corporate-purchasing/issue-purchase-order
   capability: mgmt:capability/corporate-purchasing
   kind: command
@@ -304,8 +304,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Place an approved order with the supplier and pass the purchase to Payables for payment.
+  described: true
 - id: mgmt:permission/corporate-purchasing/check-purchase-order
   capability: mgmt:capability/corporate-purchasing
   kind: query
@@ -314,8 +314,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: 'See where a purchase for the corporation stands: proposed, approved, declined, or placed and passed on for payment. Changes nothing and shows no personal data.'
+  described: true
 - id: mgmt:permission/corporate-restructuring-and-transactions/read-corporate-transaction
   capability: mgmt:capability/corporate-restructuring-and-transactions
   kind: query
@@ -324,8 +324,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See whether a company-level restructuring, merger, acquisition or exit is decided, completed or abandoned. May reveal a confidential transaction.
+  described: true
 - id: mgmt:permission/corporate-restructuring-and-transactions/propose-corporate-transaction-plan
   capability: mgmt:capability/corporate-restructuring-and-transactions
   kind: command
@@ -334,8 +334,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Put the plan of a company-level restructuring or transaction before the people who decide. Decides and signs nothing.
+  described: true
 - id: mgmt:permission/corporate-restructuring-and-transactions/record-corporate-transaction-decision
   capability: mgmt:capability/corporate-restructuring-and-transactions
   kind: command
@@ -344,8 +344,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the decision on a company-level restructuring or transaction once it has been taken.
+  described: true
 - id: mgmt:permission/corporate-restructuring-and-transactions/issue-departure-signal
   capability: mgmt:capability/corporate-restructuring-and-transactions
   kind: command
@@ -354,8 +354,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Tell Employment & separation that a decided company-level restructuring or transaction means people will leave, without naming anyone.
+  described: true
 - id: mgmt:permission/corporate-restructuring-and-transactions/record-corporate-transaction-outcome
   capability: mgmt:capability/corporate-restructuring-and-transactions
   kind: command
@@ -364,8 +364,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that a company-level restructuring or transaction is completed, or abandoned with the reasons.
+  described: true
 - id: mgmt:permission/decision-conflict-handling/record-personal-stake
   capability: mgmt:capability/decision-conflict-handling
   kind: command
@@ -984,8 +984,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record that a person is leaving and by which way of leaving, so that offboarding starts.
+  described: true
 - id: mgmt:permission/offboarding/hand-over-ending-of-pay-and-benefits
   capability: mgmt:capability/offboarding
   kind: command
@@ -994,8 +994,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder pass the ending of a leaving person's pay and benefits to Payroll & benefits.
+  described: true
 - id: mgmt:permission/offboarding/request-leaver-recovery
   capability: mgmt:capability/offboarding
   kind: command
@@ -1004,8 +1004,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder give the leaver signal that asks Workplace technology & support to recover a leaving person's devices and close their accounts.
+  described: true
 - id: mgmt:permission/offboarding/propose-close-out
   capability: mgmt:capability/offboarding
   kind: command
@@ -1014,8 +1014,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent acting for the holder, prepare the close-out of a leaving person's employment for approval.
+  described: true
 - id: mgmt:permission/offboarding/approve-close-out
   capability: mgmt:capability/offboarding
   kind: command
@@ -1024,8 +1024,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder approve that a leaving person's employment is closed out; no AI agent may use it.
+  described: true
 - id: mgmt:permission/offboarding/decline-close-out
   capability: mgmt:capability/offboarding
   kind: command
@@ -1034,8 +1034,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder decline a proposed close-out so that it does not stand; no AI agent may use it.
+  described: true
 - id: mgmt:permission/offer-of-employment/propose-offer
   capability: mgmt:capability/offer-of-employment
   kind: command
@@ -1074,8 +1074,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent acting for the holder, prepare the arrangement of outplacement help for one departing employee, for approval.
+  described: true
 - id: mgmt:permission/outplacement-support/approve-outplacement-arrangement
   capability: mgmt:capability/outplacement-support
   kind: command
@@ -1084,8 +1084,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder approve that outplacement help is arranged for one departure; no AI agent may use it.
+  described: true
 - id: mgmt:permission/outplacement-support/decline-outplacement-arrangement
   capability: mgmt:capability/outplacement-support
   kind: command
@@ -1094,8 +1094,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder decline a proposed outplacement arrangement so that it does not stand; no AI agent may use it.
+  described: true
 - id: mgmt:permission/outplacement-support/hand-over-departing-employee-to-provider
   capability: mgmt:capability/outplacement-support
   kind: command
@@ -1104,8 +1104,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder hand a departing employee's identity to the contracted outside outplacement provider under an approved arrangement.
+  described: true
 - id: mgmt:permission/outplacement-support/record-provider-outcome
   capability: mgmt:capability/outplacement-support
   kind: command
@@ -1114,8 +1114,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record what the outplacement provider reports back about one departing employee.
+  described: true
 - id: mgmt:permission/pay-and-reward-decisions/check-pay-within-published-rates
   capability: mgmt:capability/pay-and-reward-decisions
   kind: query
@@ -1284,8 +1284,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See whether the sale or spin-off of a product is decided and whether it is closed. May reveal a confidential transaction.
+  described: true
 - id: mgmt:permission/product-sale-and-spin-off/propose-product-sale-case
   capability: mgmt:capability/product-sale-and-spin-off
   kind: command
@@ -1294,8 +1294,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Put the case for selling or spinning off a product, with valuation and documents, before the people who decide. Decides and signs nothing.
+  described: true
 - id: mgmt:permission/product-sale-and-spin-off/record-product-sale-decision
   capability: mgmt:capability/product-sale-and-spin-off
   kind: command
@@ -1304,8 +1304,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the decision to sell or spin off a product once it has been taken.
+  described: true
 - id: mgmt:permission/product-sale-and-spin-off/issue-departure-signal
   capability: mgmt:capability/product-sale-and-spin-off
   kind: command
@@ -1314,8 +1314,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Tell Employment & separation that a decided sale or spin-off means people will leave, without naming anyone.
+  described: true
 - id: mgmt:permission/product-sale-and-spin-off/record-product-sale-closing
   capability: mgmt:capability/product-sale-and-spin-off
   kind: command
@@ -1324,8 +1324,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that the sale or spin-off of a product has closed, or that it was abandoned.
+  described: true
 - id: mgmt:permission/product-succession-and-retirement/read-succession-decision
   capability: mgmt:capability/product-succession-and-retirement
   kind: query
@@ -1334,8 +1334,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: 'See what the Management Team has decided for a product: succession, transfer or retirement. No analysis or draft is shown as a decision.'
+  described: true
 - id: mgmt:permission/product-succession-and-retirement/propose-succession-options
   capability: mgmt:capability/product-succession-and-retirement
   kind: command
@@ -1344,8 +1344,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Put the options for a product, with analysis and a transition plan, before the people who decide. Decides nothing.
+  described: true
 - id: mgmt:permission/product-succession-and-retirement/record-succession-decision
   capability: mgmt:capability/product-succession-and-retirement
   kind: command
@@ -1354,8 +1354,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the succession, transfer or retirement the Management Team has decided for a product, and later that the product's team has completed it.
+  described: true
 - id: mgmt:permission/product-succession-and-retirement/publish-succession-decision
   capability: mgmt:capability/product-succession-and-retirement
   kind: command
@@ -1364,8 +1364,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Return a recorded succession decision to the product's own team so that the team can carry it out.
+  described: true
 - id: mgmt:permission/product-succession-and-retirement/issue-departure-signal
   capability: mgmt:capability/product-succession-and-retirement
   kind: command
@@ -1374,8 +1374,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Tell Employment & separation that a decided retirement or transfer means people will leave, without naming anyone.
+  described: true
 - id: mgmt:permission/product-team-rebuilding/read-rebuilding-status
   capability: mgmt:capability/product-team-rebuilding
   kind: query
@@ -1434,8 +1434,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the profit participation rules that are in force and the period each applies from; shows no proposal and nothing about any person.
+  described: true
 - id: mgmt:permission/profit-participation-rule-setting/check-rule-for-move
   capability: mgmt:capability/profit-participation-rule-setting
   kind: query
@@ -1444,8 +1444,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Ask which profits a member shares in after a kind of move between teams, without naming the employee; sets nobody's eligibility.
+  described: true
 - id: mgmt:permission/profit-participation-rule-setting/propose-rule
   capability: mgmt:capability/profit-participation-rule-setting
   kind: command
@@ -1454,8 +1454,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Prepare a proposed profit participation rule and model what it would do to the teams' shares; puts nothing in force.
+  described: true
 - id: mgmt:permission/profit-participation-rule-setting/record-rule-in-force
   capability: mgmt:capability/profit-participation-rule-setting
   kind: command
@@ -1464,8 +1464,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record a profit participation rule as in force, deciding the basis on which members earn profit share; held by a person only, never an AI agent.
+  described: true
 - id: mgmt:permission/profit-participation-rule-setting/publish-rules-in-force
   capability: mgmt:capability/profit-participation-rule-setting
   kind: command
@@ -1474,8 +1474,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Send the profit participation rules in force, or a change to them, to Business Support to apply in its calculations.
+  described: true
 - id: mgmt:permission/responsibility-coverage-review/propose-coverage-findings
   capability: mgmt:capability/responsibility-coverage-review
   kind: command
@@ -1694,8 +1694,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder have options prepared for placing a named new hire or developing employee in the Technical Team; it places nobody.
+  described: true
 - id: mgmt:permission/technical-team-placement/record-placement
   capability: mgmt:capability/technical-team-placement
   kind: command
@@ -1704,8 +1704,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record the decision that a named employee is placed in the Technical Team, as a new hire or as a developing employee; it decides no pay and ends no employment.
+  described: true
 - id: mgmt:permission/technical-team-placement/hand-over-placed-person
   capability: mgmt:capability/technical-team-placement
   kind: command
@@ -1714,8 +1714,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder pass a placed person to the Technical Team for onboarding, telling it only that the person is placed and whether as a new hire or a developing employee.
+  described: true
 - id: mgmt:permission/technical-team-placement/read-placement
   capability: mgmt:capability/technical-team-placement
   kind: query
@@ -1724,8 +1724,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder see whether a named person is placed in the Technical Team and whether as a new hire or a developing employee; nothing from the employment record.
+  described: true
 - id: mgmt:permission/termination-decision/record-termination-case
   capability: mgmt:capability/termination-decision
   kind: command
@@ -1734,8 +1734,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder record that a termination case about an employee has been prepared and put for decision; it decides nothing.
+  described: true
 - id: mgmt:permission/termination-decision/request-original-tmlu
   capability: mgmt:capability/termination-decision
   kind: command
@@ -1744,8 +1744,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder ask Governance for the original of a member's TMLU, for a termination case only.
+  described: true
 - id: mgmt:permission/termination-decision/record-termination-decision
   capability: mgmt:capability/termination-decision
   kind: command
@@ -1754,8 +1754,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder record the Management Team's decision that a person's employment is to be terminated, or is not; holding it does not make the holder the decider.
+  described: true
 - id: mgmt:permission/termination-decision/read-termination-decision
   capability: mgmt:capability/termination-decision
   kind: query
@@ -1764,8 +1764,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder see whether a termination decision is recorded for an employee and what it is, without what the case rests on.
+  described: true
 - id: mgmt:permission/termination-execution/propose-termination-documents
   capability: mgmt:capability/termination-execution
   kind: command
@@ -1774,8 +1774,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder prepare the documents and checklist for carrying out a decided termination, with an AI agent's help in the holder's own session.
+  described: true
 - id: mgmt:permission/termination-execution/record-employee-told
   capability: mgmt:capability/termination-execution
   kind: command
@@ -1784,8 +1784,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder record that a person has told the employee the employment is ended; no AI agent may use it.
+  described: true
 - id: mgmt:permission/termination-execution/hand-over-final-pay-and-benefits
   capability: mgmt:capability/termination-execution
   kind: command
@@ -1794,8 +1794,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder pass a decided termination to Payroll & benefits so that final pay and benefits are settled there.
+  described: true
 - id: mgmt:permission/termination-execution/hand-over-to-offboarding
   capability: mgmt:capability/termination-execution
   kind: command
@@ -1804,8 +1804,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record that a termination has been carried out and pass the person on to offboarding.
+  described: true
 - id: mgmt:permission/venture-establishment/read-establishment-status
   capability: mgmt:capability/venture-establishment
   kind: query
@@ -1884,8 +1884,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record a well-being programme for the remote workforce as designed and as running; holds no facts about any individual.
+  described: true
 - id: mgmt:permission/well-being-programmes/read-programme
   capability: mgmt:capability/well-being-programmes
   kind: query
@@ -1894,8 +1894,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which well-being programmes are recorded and whether each is running; shows nothing about any person.
+  described: true
 - id: mgmt:permission/well-being-programmes/record-support-made-available
   capability: mgmt:capability/well-being-programmes
   kind: command
@@ -1904,8 +1904,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that well-being support was made available to the people an event concerns, such as the people affected by a collective separation; this touches personal data held in Human Resources.
+  described: true
 - id: mgmt:permission/well-being-programmes/read-take-up-in-aggregate
   capability: mgmt:capability/well-being-programmes
   kind: query
@@ -1914,8 +1914,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See how much a well-being programme or well-being support is used and with what effect, in aggregate only, never for a named person.
+  described: true
 - id: mgmt:permission/workforce-planning/read-workforce-plan
   capability: mgmt:capability/workforce-planning
   kind: query

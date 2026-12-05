@@ -5,6 +5,24 @@ id: pt:tools/lexicon
 status: draft
 language_default: en
 entries:
+- key: pt:term/agreed-exchange
+  terms:
+    en:
+    - Agreed exchange
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/agreed-model
+  terms:
+    en:
+    - Agreed model
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/bonus-allocation
   terms:
     en:
@@ -83,6 +101,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/critical-account
+  terms:
+    en:
+    - Critical account
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/decision-entry
   terms:
     en:
@@ -96,6 +123,51 @@ entries:
   terms:
     en:
     - Delegated authority (of a member)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/discovery-findings
+  terms:
+    en:
+    - Discovery findings
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/draft-division-for-a-new-product-idea
+  terms:
+    en:
+    - Draft division for a new product idea
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/drafted-division-of-a-domain
+  terms:
+    en:
+    - Drafted division (of a domain)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/exchange-of-members
+  terms:
+    en:
+    - Exchange (of members)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/exchanged-member
+  terms:
+    en:
+    - Exchanged member
   capabilities: []
   rules: []
   operations: []
@@ -117,7 +189,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews
   related: []
 - key: pt:term/formation-of-a-team-s-first-members
   terms:
@@ -146,6 +219,69 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/handover-confirmation
+  terms:
+    en:
+    - Handover confirmation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/incoming-member
+  terms:
+    en:
+    - Incoming member
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/innovation
+  terms:
+    en:
+    - Innovation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/key-dependency-finding
+  terms:
+    en:
+    - Key dependency finding
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/key-person-dependency
+  terms:
+    en:
+    - Key-person dependency
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/market-question
+  terms:
+    en:
+    - Market question
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/market-study
+  terms:
+    en:
+    - Market study
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/member-available-for-selection
   terms:
     en:
@@ -165,6 +301,15 @@ entries:
   documents: []
   related:
   - pt:journey/member-hiring
+- key: pt:term/negotiated-commitments-negotiated-tmlu
+  terms:
+    en:
+    - Negotiated commitments (negotiated TMLU)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/new-member
   terms:
     en:
@@ -178,6 +323,24 @@ entries:
   terms:
     en:
     - New product idea
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/new-product-idea-referral
+  terms:
+    en:
+    - New product idea referral
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/ontology-methods-and-coaching
+  terms:
+    en:
+    - Ontology methods and coaching
   capabilities: []
   rules: []
   operations: []
@@ -212,6 +375,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/outgoing-member
+  terms:
+    en:
+    - Outgoing member
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/product-handover
+  terms:
+    en:
+    - Product handover
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/product-ontology-guidelines
   terms:
     en:
@@ -239,6 +420,7 @@ entries:
   rules: []
   operations: []
   documents:
+  - mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules
   - pt:contract/profit-participation-allocation-to-payroll-benefits-bonus-allocations
   related: []
 - key: pt:term/proposed-ontology
@@ -251,6 +433,60 @@ entries:
   documents:
   - pt:contract/new-product-ontology-proposals-to-domain-modeling-context-mapping-proposed-ontology
   - pt:contract/new-product-ontology-proposals-to-product-portfolio-management-proposals
+  related: []
+- key: pt:term/receivers-of-a-product
+  terms:
+    en:
+    - Receivers (of a product)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/reduced-of-a-key-dependency
+  terms:
+    en:
+    - Reduced (of a key dependency)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/remedy-for-a-key-dependency
+  terms:
+    en:
+    - Remedy (for a key dependency)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/research-material
+  terms:
+    en:
+    - Research material
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/research-participant
+  terms:
+    en:
+    - Research participant
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/research-question-customer-discovery
+  terms:
+    en:
+    - Research question (customer discovery)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: pt:term/responsibility
   terms:
@@ -335,6 +571,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/tmlu-facilitation-as-the-team-uses-it
+  terms:
+    en:
+    - TMLU facilitation (as the team uses it)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/tmlu-negotiation
+  terms:
+    en:
+    - TMLU negotiation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/tmlu-team-member-letter-of-understanding
   terms:
     en:
@@ -343,6 +597,7 @@ entries:
   rules: []
   operations: []
   documents:
+  - bss:contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews
   - pt:contract/profit-participation-allocation-to-responsibilities-tmlus-bonus-structure
   related: []
 - key: pt:term/transfer-of-a-member

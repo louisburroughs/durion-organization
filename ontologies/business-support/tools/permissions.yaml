@@ -64,8 +64,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See which of a moving employee's access the access policy would have removed and which it would leave, without changing anything.
+  described: true
 - id: bss:permission/access-revocation/withdraw-access
   capability: bss:capability/access-revocation
   kind: command
@@ -74,8 +74,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Remove from an employee who has moved to another team the access the access policy does not set for their role there.
+  described: true
 - id: bss:permission/access-revocation/read-access-removal
   capability: bss:capability/access-revocation
   kind: query
@@ -84,8 +84,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See what access was removed for an employee's move between teams and what was left in place.
+  described: true
 - id: bss:permission/applicant-record-keeping/record-screening-step
   capability: bss:capability/applicant-record-keeping
   kind: command
@@ -234,8 +234,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder work out funding, phasing or lower-cost alternatives for a team's plan that does not fit its budget, using the plan the team stated and the product's results; nothing is given to the team by this.
+  described: true
 - id: bss:permission/funding-and-phasing-options/issue-alternatives
   capability: bss:capability/funding-and-phasing-options
   kind: command
@@ -244,8 +244,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder give a team the alternatives that were worked out, as advice; it approves nothing and decides nothing for the team.
+  described: true
 - id: bss:permission/hiring-and-interviewing-training/propose-materials-release
   capability: bss:capability/hiring-and-interviewing-training
   kind: command
@@ -924,8 +924,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder record a team's recorded service request as service usage, by rule; it approves nothing, charges nothing and asks nothing of the team.
+  described: true
 - id: bss:permission/service-usage-recording/read-service-usage
   capability: bss:capability/service-usage-recording
   kind: query
@@ -934,8 +934,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder read which teams requested which Business Support services, for reporting, capacity planning and satisfaction measurement; never as a basis for charging.
+  described: true
 - id: bss:permission/staffing-needs-identification/check-staffing-need-inputs
   capability: bss:capability/staffing-needs-identification
   kind: query
@@ -1074,8 +1074,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets a team's TMLU steward ask Business Support to facilitate a TMLU negotiation between a named member and the team.
+  described: true
 - id: bss:permission/tmlu-commitment-negotiation-support/propose-wording-options
   capability: bss:capability/tmlu-commitment-negotiation-support
   kind: command
@@ -1084,8 +1084,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the TMLU facilitator, with AI help and in the session, offer the member and the team options for wording a commitment; it sees what is said in the negotiation and decides nothing.
+  described: true
 - id: bss:permission/tmlu-commitment-negotiation-support/record-facilitation-ended
   capability: bss:capability/tmlu-commitment-negotiation-support
   kind: command
@@ -1094,8 +1094,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the TMLU facilitator record that a facilitated negotiation has ended, as a fact about it and nothing of the commitments or what was said.
+  described: true
 - id: bss:permission/tmlu-commitment-negotiation-support/read-facilitation-status
   capability: bss:capability/tmlu-commitment-negotiation-support
   kind: query
@@ -1104,8 +1104,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the TMLU facilitator and the requesting team's TMLU steward see whether a requested facilitation has been received, is under way or has ended; never any content.
+  described: true
 - id: bss:permission/vacancy-definition/propose-role-description
   capability: bss:capability/vacancy-definition
   kind: command

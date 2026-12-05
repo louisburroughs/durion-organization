@@ -23,10 +23,10 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/security-risk-architect
-- id: bss:access/access-revocation
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/access-removal-on-a-team-move
+  label: Removing access on a move between teams
+  description: Work out which access an employee who moves to another team should no longer hold under the access policy, remove it, and see what was removed.
+  described: true
   permissions:
   - bss:permission/access-revocation/check-access-to-remove
   - bss:permission/access-revocation/withdraw-access
@@ -34,6 +34,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/access-administrator
+- id: bss:access/access-removal-read
+  label: Seeing what access was removed on a move
+  description: See what access was removed and what was left in place for an employee who moved between teams, to confirm the workplace setup matches.
+  described: true
+  permissions:
+  - bss:permission/access-revocation/read-access-removal
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/workplace-technology-administrator
 - id: bss:access/applicant-records-for-retention-and-privacy
   label: Find applicant records for retention, holds and privacy requests
   description: Finds which applicant records Candidate screening support holds so that the retention schedule, a legal hold or a candidate's privacy request can be carried out; the records manager can also see a record produced under a hold.
@@ -124,16 +133,25 @@ access_capabilities:
   - bss:role/service-catalog-owner
   - bss:role/bss-work-coordinator
   - bss:role/bss-membership-coordinator
-- id: bss:access/funding-and-phasing-options
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/funding-and-phasing-advice
+  label: Advise a team whose plan does not fit its budget
+  description: Work out funding, phasing or lower-cost alternatives for a team that has asked, and give them to the team as advice.
+  described: true
   permissions:
   - bss:permission/funding-and-phasing-options/propose-alternatives
   - bss:permission/funding-and-phasing-options/issue-alternatives
   basis: owned_by
   roles:
   - bss:role/pricing-and-budget-advisor
+- id: bss:access/funding-and-phasing-modelling
+  label: Model alternatives against product results
+  description: Model the effect of each alternative on the product's results while the alternatives are being worked out; gives nothing to the team.
+  described: true
+  permissions:
+  - bss:permission/funding-and-phasing-options/propose-alternatives
+  basis: contributes
+  roles:
+  - bss:role/product-economics-analyst
 - id: bss:access/legal-constraint-explaining
   label: Explaining legal constraints to a team
   description: Putting a team's question to the outside legal expert service, recording what comes back, preparing the explanation and approving it before the team is told.
@@ -598,10 +616,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/service-demand-analyst
+- id: bss:access/service-usage-reading-for-reporting-and-planning
+  label: Reading service usage for reporting and planning
+  description: Read recorded service usage to prepare usage reports, the demand view and satisfaction questions.
+  described: true
+  permissions:
+  - bss:permission/service-usage-recording/read-service-usage
+  basis: contributes
+  roles:
+  - bss:role/service-demand-analyst
 - id: bss:access/service-usage-recording
-  label: TODO
-  description: TODO
-  described: false
+  label: Recording service usage
+  description: Record teams' recorded service requests as service usage and read the record to check it.
+  described: true
   permissions:
   - bss:permission/service-usage-recording/record-service-usage
   - bss:permission/service-usage-recording/read-service-usage
@@ -685,18 +712,27 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/membership-coordinator
-- id: bss:access/tmlu-commitment-negotiation-support
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/tmlu-negotiation-facilitation
+  label: Facilitate a TMLU negotiation
+  description: 'The work of facilitating a negotiation of TMLU commitments a team asked to have facilitated: offering wording options, recording that the facilitation has ended and seeing where a facilitation stands.'
+  described: true
   permissions:
-  - bss:permission/tmlu-commitment-negotiation-support/request-facilitation
   - bss:permission/tmlu-commitment-negotiation-support/propose-wording-options
   - bss:permission/tmlu-commitment-negotiation-support/record-facilitation-ended
   - bss:permission/tmlu-commitment-negotiation-support/read-facilitation-status
   basis: owned_by
   roles:
   - bss:role/tmlu-facilitator
+- id: bss:access/tmlu-negotiation-facilitation-request
+  label: Ask for facilitation of a TMLU negotiation
+  description: The work of a team's TMLU steward in asking Business Support to facilitate a member's TMLU negotiation and following where the facilitation stands.
+  described: true
+  permissions:
+  - bss:permission/tmlu-commitment-negotiation-support/request-facilitation
+  - bss:permission/tmlu-commitment-negotiation-support/read-facilitation-status
+  basis: cross-team-caller
+  roles:
+  - pt:role/tmlu-steward
 - id: bss:access/usage-report-issuing
   label: Issue and review teams' usage reports
   description: Issue each team's usage report from recorded service usage and have the issued reports to hand when Business Support compares demand with its capacity.

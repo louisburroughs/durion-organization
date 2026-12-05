@@ -6448,6 +6448,97 @@ nodes:
       kind: contract
       contract_kind: cross-domain
     sources: ["bss:catalog/contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews"]
+  - id: bss:term/alternatives-funding-phasing-or-lower-cost
+    type: Concept
+    label: "Alternatives (funding, phasing or lower-cost)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/plan-that-does-not-fit
+    type: Concept
+    label: "Plan that does not fit"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/shortfall
+    type: Concept
+    label: "Shortfall"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/phasing
+    type: Concept
+    label: "Phasing"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/access-revocation
+    type: Concept
+    label: "Access revocation"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/access-held
+    type: Concept
+    label: "Access held"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/calculated-allocation
+    type: Concept
+    label: "Calculated allocation"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/usage-record
+    type: Concept
+    label: "Usage record"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/tmlu-commitment
+    type: Concept
+    label: "TMLU commitment"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/facilitation-of-a-tmlu-negotiation
+    type: Concept
+    label: "Facilitation (of a TMLU negotiation)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/wording-options
+    type: Concept
+    label: "Wording options"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/confidentiality-wall
+    type: Concept
+    label: "Confidentiality wall"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/tmlu-procedures
+    type: Concept
+    label: "TMLU procedures"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
 
 edges:
   - from: bss:domain/service-management
@@ -18396,3 +18487,75 @@ edges:
   - from: bss:subdomain/tmlu-facilitation
     to: bss:contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews
     type: documented_by
+  - from: bss:capability/funding-and-phasing-options
+    to: pt:capability/operating-budget-planning
+    type: precedes
+    props:
+      basis: "ontologies/product-team/knowledge-graph/graph.yaml (journey stages); bss:catalog/contract/funding-and-phasing-options"
+      note: "Stage 2 before stage 3; nothing says a first budget cannot be drafted without the alternatives."
+  - from: bss:capability/access-revocation
+    to: bss:capability/access-provisioning
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Moving an employee between teams, stage 5)"
+      note: "Both are used at stage 5, 'Change of access for the new team'; no source orders them."
+  - from: bss:capability/access-revocation
+    to: mgmt:capability/joiner-and-leaver-setup
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Moving an employee between teams, stage 5)"
+      note: "Both are used at stage 5; no source orders them or says one triggers the other on a move."
+  - from: bss:capability/service-usage-recording
+    to: bss:capability/service-request-intake
+    type: requires
+    props:
+      basis: "ontologies/business-support/domain-models/context-map.md row 'service usage' ('Requests are recorded as usage'); bss:catalog/contract/service-request-intake guarantees 1 and 5; bss:catalog/contract/service-usage-recording precondition 1"
+      note: "Usage is recorded from the request record that intake produced; precondition 1 holds only because of it."
+  - from: bss:capability/service-satisfaction-measurement
+    to: bss:capability/service-usage-recording
+    type: requires
+    props:
+      basis: "bss:catalog/contract/service-satisfaction-measurement precondition 1"
+      note: "The satisfaction contract's precondition 1 is that the team's request has been recorded as service usage, naming this capability; both are used by this journey (stages 6 and 1)."
+  - from: bss:capability/tmlu-commitment-negotiation-support
+    to: pt:capability/tmlu-negotiation
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Rebuilding a Product Team, stage 5; bss:catalog/contract/tmlu-commitment-negotiation-support guarantee 5"
+      note: "The facilitation runs alongside the team's own negotiation in the same stage; neither produces a precondition of the other, since a team may negotiate without facilitation."
+  - from: bss:contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews
+    to: bss:term/team-member-letter-of-understanding-tmlu
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews
+    to: pt:term/tmlu-team-member-letter-of-understanding
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews
+    to: pt:term/first-commitments
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews
+    to: bss:term/tmlu-commitment
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews
+    to: bss:term/facilitation-of-a-tmlu-negotiation
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews
+    to: bss:term/confidentiality-wall
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:capability/access-provisioning
+    to: tech:capability/sandbox-provisioning
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Onboarding and assessing a new hire placed in the Technical Team, stages 2 and 3)"
+      note: "Order only: equipment and access are stage 2, the lab environment stage 3. Whether the lab environment needs the access first is open."
