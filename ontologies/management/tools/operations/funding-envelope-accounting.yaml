@@ -1,0 +1,154 @@
+# Tool design for the capability "Funding envelope accounting" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/funding-envelope-accounting, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: an envelope comes only from a decided capital allocation, the
+# tracking is a calculation from the closed books, and nothing here sets or
+# changes an envelope or the actuals.
+
+id: "mgmt:tools/operations/funding-envelope-accounting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/funding-envelope-accounting"
+contract: "mgmt:catalog/contract/funding-envelope-accounting"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/funding-envelope-accounting/record-funding-envelope"
+    purpose: "Record in the books, against its product and team, a funding envelope set by a decided capital allocation."
+    kind: command
+    when_to_use: >-
+      Use it when Capital planning has decided the capital allocation and hands the funding
+      envelopes over for recording, including the envelope of a newly authorized venture once
+      its accounts are open.
+    when_not_to_use: >-
+      It never sets or decides an envelope; that is capital allocation. Do not use it for the
+      corporation's own capital spending, or to change, release or transfer an envelope already
+      in the books, which no rule covers yet.
+    inputs:
+      - fact: "The funding envelope for a product and team"
+        from: "mgmt:subdomain/capital-planning"
+        personal_data: false
+        required: always
+        note: "Open: what an envelope contains (contract open question 1)."
+      - fact: "The accounts of the product and team in the books"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The funding envelope as recorded in the books"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 4, 5]
+    errors:
+      - "mgmt.not-ready.capital-allocation-not-decided"
+      - "mgmt.not-ready.team-accounts-not-opened"
+      - "mgmt.not-permitted.corporate-own-capital-spending"
+      - "mgmt.undecided.funding-envelope-change-between-rounds"
+      - "mgmt.undecided.funding-envelope-content-not-defined"
+    permission: "mgmt:permission/funding-envelope-accounting/record-funding-envelope"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What a funding envelope contains is not defined, and no rule covers recording a changed, released or transferred envelope (contract open questions 1 and 4)."
+
+  - id: "mgmt:operation/funding-envelope-accounting/record-spend-against-envelopes"
+    purpose: "Set a closed period's spending and results of each product and team against its funding envelope, calculated from the books."
+    kind: command
+    when_to_use: >-
+      Use it when a period is closed, for every product and team that has a funding envelope
+      in the books.
+    when_not_to_use: >-
+      Do not use it for a period that is not closed. It adds no judgement, changes neither an
+      envelope nor the actuals, and shows no envelope for a product and team that has none.
+      It decides nothing when spending goes beyond an envelope.
+    inputs:
+      - fact: "That the period is closed"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+      - fact: "The closed actuals of the product and team"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+      - fact: "The funding envelope as recorded in the books"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Spending and results against each funding envelope"
+        to: "mgmt:subdomain/capital-planning"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [2, 4, 5]
+    errors:
+      - "mgmt.not-ready.period-not-closed"
+      - "mgmt.not-ready.team-accounts-not-opened"
+      - "mgmt.undecided.spend-beyond-funding-envelope"
+      - "mgmt.undecided.funding-envelope-content-not-defined"
+    permission: "mgmt:permission/funding-envelope-accounting/record-spend-against-envelopes"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No rule says what follows when spending goes beyond an envelope, or whether figures for an open period may be given (contract open questions 4 and 5)."
+
+  - id: "mgmt:operation/funding-envelope-accounting/read-use-of-capital"
+    purpose: "Read the use of capital and returns against the funding envelope of a product and team, for a closed period."
+    kind: query
+    when_to_use: >-
+      Use it inside Finance & Investor Relations to track the capital plan against actuals, or
+      to assemble the use of capital for investor reporting.
+    when_not_to_use: >-
+      It releases nothing to investors; what they are told sits in Existing investor relations
+      under the disclosure policy. It shows nothing for an open period, nothing on the
+      corporation's own capital spending, and it is not a team's budget report.
+    inputs:
+      - fact: "Which product and team, and which period"
+        from: "mgmt:subdomain/capital-planning"
+        personal_data: false
+        required: always
+        note: "Or from Existing investor relations (mgmt:subdomain/existing-investor-relations)."
+    outputs:
+      - fact: "Spending and results against each funding envelope"
+        to: "mgmt:subdomain/capital-planning"
+        personal_data: false
+      - fact: "The use of capital and returns"
+        to: "mgmt:subdomain/existing-investor-relations"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [3, 4]
+    errors:
+      - "mgmt.not-ready.period-not-closed"
+      - "mgmt.not-found.funding-envelope-not-set"
+      - "mgmt.undecided.funding-envelope-recipient-not-agreed"
+    permission: "mgmt:permission/funding-envelope-accounting/read-use-of-capital"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+        - "mgmt:role/treasurer"
+        - "mgmt:role/investor-relations-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries the tracking to Product portfolio management, a team or Business Support, so the Portfolio steward (a contributing role in the graph) and team roles are not callers (contract open question 2)."
+
+open_questions:
+  - "What a funding envelope contains is not defined, so what is recorded and compared cannot be designed beyond 'the envelope as set'."
+  - "No event is defined: everything this capability gives stays inside Finance & Investor Relations, and no cross-domain contract carries its tracking to Product portfolio management, a team or Business Support."
+  - "No operation changes, releases or transfers an envelope in the books; mgmt.undecided.funding-envelope-change-between-rounds is listed where it can surface."
+  - "Whether record-spend-against-envelopes may run unattended after each close is not decided; the mode is deterministic and the design keeps a person in the session."

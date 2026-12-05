@@ -1,0 +1,209 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/recruiting-partner-performance-review, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here renews, ends or chooses a recruiting partner.
+# The partner is the team's vendor and the team decides (contract guarantee 4).
+
+id: "bss:tools/operations/recruiting-partner-performance-review"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/recruiting-partner-performance-review"
+contract: "bss:catalog/contract/recruiting-partner-performance-review"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/recruiting-partner-performance-review/record-partner-results"
+    purpose: "Collect the results of an engaged recruiting partner, from the team that engaged it and from the screening of the candidates it put forward."
+    kind: command
+    when_to_use: >-
+      Use it when a partner engagement ends or a periodic review of recruiting partners falls
+      due, to bring the partner's results together by the collection rule.
+    when_not_to_use: >-
+      Do not use it for a partner no team has engaged. It never takes in the result of a
+      background check, and it decides nothing about the partner.
+    inputs:
+      - fact: "Partner engagement"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "The engaging team's Purchasing & outside services in the journeys; no context-map row carries it (contract open question 1)."
+      - fact: "The team's results with the partner"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "Flagged because it may name a candidate or a hire; what counts as a result is open, and no context-map row carries it."
+      - fact: "Screening outcomes of partner-sourced candidates"
+        from: "bss:subdomain/candidate-screening-support"
+        personal_data: true
+        required: conditional
+        note: "When the team asked for screening of the partner's candidates. Held in the applicant record; whether candidate-level outcomes or only results per partner cross is open (contract open question 3)."
+      - fact: "Measures and collection rule"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "No source defines them (contract open question 2)."
+    outputs:
+      - fact: "Partner results"
+        to: "bss:subdomain/recruiting-partner-sourcing"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 4]
+    errors:
+      - "bss.not-ready.recruiting-partner-not-engaged"
+      - "bss.undecided.partner-performance-measures"
+      - "bss.undecided.partner-results-handover-message"
+      - "bss.undecided.candidate-privacy-requirements"
+    permission: "bss:permission/recruiting-partner-performance-review/record-partner-results"
+    callers:
+      roles:
+        - "bss:role/recruiting-partner-liaison"
+        - "bss:role/candidate-screener"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/recruiting-partner-liaison"
+      moment: after_effect
+      what_is_approved: "The results collected per partner, looked over in the periodic review, not case by case."
+    open: true
+    open_note: "The collection rule and what counts as a result are not defined (contract open question 2); the privacy requirements for candidate data are not written (contract open question 3); no agreed message brings the team's results in (contract open question 1)."
+
+  - id: "bss:operation/recruiting-partner-performance-review/record-partner-performance-summary"
+    purpose: "Summarise an engaged recruiting partner's results within the set measures and keep the summary up to date."
+    kind: command
+    when_to_use: >-
+      Use it once results have been collected for a partner, so that Recruiting partner
+      sourcing holds an up-to-date summary. The summary is available at once; a person
+      reviews summaries periodically afterwards.
+    when_not_to_use: >-
+      Do not use it where no results are held for the partner. It names no candidate, and it
+      never recommends renewing, ending or choosing a partner.
+    inputs:
+      - fact: "Partner results"
+        from: "bss:subdomain/recruiting-partner-sourcing"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "Measures and collection rule"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "No source defines the measures (contract open question 2)."
+    outputs:
+      - fact: "Partner performance summary"
+        to: "bss:subdomain/recruiting-partner-sourcing"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [1, 2, 4]
+    errors:
+      - "bss.not-found.no-partner-results-held"
+      - "bss.undecided.partner-performance-measures"
+      - "bss.undecided.partner-summary-found-wrong-at-review"
+    permission: "bss:permission/recruiting-partner-performance-review/record-partner-performance-summary"
+    callers:
+      roles:
+        - "bss:role/recruiting-partner-liaison"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/recruiting-partner-liaison"
+      moment: after_effect
+      what_is_approved: "The partner performance summaries, reviewed periodically after they are made, not each case."
+    open: true
+    open_note: "The measures are not defined (contract open question 2); how often summaries are reviewed and what follows when one is found wrong are not decided (contract open question 4)."
+
+  - id: "bss:operation/recruiting-partner-performance-review/read-partner-performance-summary"
+    purpose: "Read the performance summary held for an engaged recruiting partner, or learn that no results are held."
+    kind: query
+    when_to_use: >-
+      Use it when a recommendation of recruiting partners is being prepared, when advice on a
+      partner's renewal or exit is being prepared, or when a scheduled review of the
+      people-practice materials collects what partner-sourced hiring showed.
+    when_not_to_use: >-
+      It does not show a candidate's screening outcome: that stays in the applicant record. It
+      is not a ranking or a decision; the team chooses, renews and ends.
+    inputs:
+      - fact: "Partner engagement"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Which partner the summary is asked for."
+    outputs:
+      - fact: "Partner performance summary"
+        to: "bss:subdomain/recruiting-partner-sourcing"
+        personal_data: false
+      - fact: "Partner performance summary, for advice"
+        to: "open"
+        personal_data: false
+      - fact: "Notice that no partner results are held"
+        to: "open"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [2, 3, 5, 6]
+    errors:
+      - "bss.not-found.no-partner-results-held"
+      - "bss.declined.partner-review-does-not-decide"
+      - "bss.undecided.partner-results-handover-message"
+    permission: "bss:permission/recruiting-partner-performance-review/read-partner-performance-summary"
+    callers:
+      roles:
+        - "bss:role/recruiting-partner-liaison"
+        - "bss:role/people-practice-trainer"
+        - "bss:role/vendor-relationship-advisor"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries the summary to Vendor management advice, so that output is to open (contract open question 1); who else may read it, a partner or a team included, is not stated (contract open question 6)."
+
+  - id: "bss:operation/recruiting-partner-performance-review/list-partner-performance-summaries"
+    purpose: "List the performance summaries held, so that the accountable role can review them periodically."
+    kind: query
+    when_to_use: >-
+      Use it for the periodic review of summaries by the accountable role, and when a
+      scheduled review of the people-practice materials collects the summaries.
+    when_not_to_use: >-
+      It is not a list of recommended recruiting partners: no capability holds one. It changes
+      nothing.
+    inputs:
+      - fact: "Partner performance summary"
+        from: "bss:subdomain/recruiting-partner-sourcing"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Partner performance summary"
+        to: "bss:role/recruiting-partner-liaison"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [2, 5]
+    errors:
+      - "bss.not-found.no-partner-results-held"
+    permission: "bss:permission/recruiting-partner-performance-review/list-partner-performance-summaries"
+    callers:
+      roles:
+        - "bss:role/recruiting-partner-liaison"
+        - "bss:role/people-practice-trainer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: no context-map row and no cross-domain contract carries the team's results in, or partner results out to Vendor management advice or to Talent acquisition (contract open question 1)."
+  - "The periodic review has no operation of its own: in this mode every command is unattended with review after effect, so the review shows only as the approval block. What a reviewer does with a summary found wrong is not decided (bss.undecided.partner-summary-found-wrong-at-review)."
+  - "The measures and the collection rule are not defined, so both record operations are open (bss.undecided.partner-performance-measures)."
+  - "Whether screening outcomes may be used as performance evidence, and at what level of detail, waits on the privacy requirements for candidate data; unattended reading of applicant-record facts needs review by Data Management & Security."
+  - "The team's results are an input fact, not an operation: no agreed message carries them and a team is not asked to approve or be approved."
+  - "What this capability contributes to the stage about feedback on the people-practice materials is open (contract open question 5)."
+  - "How long partner results are kept is not recorded; no dispose operation is written."

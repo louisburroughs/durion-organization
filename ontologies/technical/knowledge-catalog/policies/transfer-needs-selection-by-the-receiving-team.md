@@ -1,0 +1,48 @@
+---
+id: tech:catalog/policy/transfer-needs-selection-by-the-receiving-team
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+graph_nodes: [tech:capability/transfer-candidate-availability, tech:subdomain/advancement-transfer-pathways]
+rule_kind: application-policy
+sources:
+  - ontologies/technical/domain-models/domain-map.md
+  - mgmt:rag/organizational-operating-model
+---
+
+# A transfer needs selection by the receiving team
+
+A Technical Team member moves to another team only when that team selects the member. The Technical Team makes ready members available; it does not decide a transfer.
+
+## Statement
+
+1. A member of the Technical Team moves to another team only when the member has been **selected** by a Product Team or by the Business Support Team.
+2. Being ready, and being made available for selection, is not a transfer and does not decide one.
+
+## Where it comes from
+
+- Technical Team domain map, Decisions from review: "Who decides a transfer? The member must be **selected** by a Product Team or the Business Support Team." (`ontologies/technical/domain-models/domain-map.md`).
+- Technical Team domain map, Talent Development, subdomain *Advancement & transfer pathways*: "Moving to another team needs that team to select the member: a Product Team, or the Business Support Team."
+- Operating model (evidence, not policy): "A member moves to another team when a Product Team or the Business Support Team selects them." (`mgmt:rag/organizational-operating-model`).
+
+Point 2 is the same decision read from the Technical Team's side; no source states it in one sentence.
+
+## Standing of this entry
+
+Draft. A policy, not an invariant: a choice of the operating model that a recorded decision could change. The domain map it cites is itself `status: draft`.
+
+## Not settled by this rule
+
+- How a receiving team selects a member from the Technical Team (Product Team journey map, *Technical Team member selection*, stage 1, gap).
+- Who selects for a Product Team that does not exist yet, when Product portfolio management forms the first members of a new team or rebuilds one (Technical and Management domain maps, Decisions from review: "Who forms the first members of a new Product Team, or rebuilds a team that has lost most of its people? Product portfolio management."). The two decisions are both recorded; neither says how they meet.
+- Whether the member may decline to be put forward or to move (Technical journey map, *Answering a team's request for Technical Team candidates*, stage 3, gap).
+- Whether a move to the Management Team is possible; the decision names two receiving teams only.
+
+## Depends on rules held elsewhere
+
+- The team selects its own members (Product Team, draft): [`../../../product-team/knowledge-catalog/policies/team-selects-its-own-members.md`](../../../product-team/knowledge-catalog/policies/team-selects-its-own-members.md).
+
+## Governs
+
+- [`../capabilities/transfer-candidate-availability.md`](../capabilities/transfer-candidate-availability.md)

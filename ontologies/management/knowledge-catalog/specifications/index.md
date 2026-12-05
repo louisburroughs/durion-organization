@@ -23,11 +23,15 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Employee record keeping](employee-record-keeping.feature) | 3 scenarios. | draft |
 | [Employment agreements](employment-agreements.feature) | 6 scenarios. | draft |
 | [Employment eligibility verification](employment-eligibility-verification.feature) | 4 scenarios. | draft |
+| [Funding envelope accounting](funding-envelope-accounting.feature) | 5 scenarios. | draft |
 | [Hiring procedures](hiring-procedures.feature) | 4 scenarios. | draft |
+| [HR/payroll system configuration](hr-payroll-system-configuration.feature) | 5 scenarios. | draft |
+| [Internal corporate announcements](internal-corporate-announcements.feature) | 4 scenarios. | draft |
 | [Investment case management](investment-case-management.feature) | 5 scenarios. | draft |
 | [Joiner and leaver setup](joiner-and-leaver-setup.feature) | 3 scenarios. | draft |
 | [New-hire intake](new-hire-intake.feature) | 8 scenarios. | draft |
 | [New member onboarding](new-member-onboarding.feature) | 4 scenarios. | draft |
+| [New venture authorization](new-venture-authorization.feature) | 5 scenarios. | draft |
 | [Obligations register publication](obligations-register-publication.feature) | 5 scenarios. | draft |
 | [Offer of employment](offer-of-employment.feature) | 7 scenarios. | draft |
 | [Pay and reward decisions](pay-and-reward-decisions.feature) | 5 scenarios. | draft |

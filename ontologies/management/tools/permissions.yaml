@@ -396,6 +396,36 @@ permissions:
   ai_agent: with_person
   description: Lets the holder examine a person's evidence of the right to work and record whether the published condition is met; intake is told the answer only.
   described: true
+- id: mgmt:permission/funding-envelope-accounting/record-funding-envelope
+  capability: mgmt:capability/funding-envelope-accounting
+  kind: command
+  operations:
+  - mgmt:operation/funding-envelope-accounting/record-funding-envelope
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/funding-envelope-accounting/record-spend-against-envelopes
+  capability: mgmt:capability/funding-envelope-accounting
+  kind: command
+  operations:
+  - mgmt:operation/funding-envelope-accounting/record-spend-against-envelopes
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/funding-envelope-accounting/read-use-of-capital
+  capability: mgmt:capability/funding-envelope-accounting
+  kind: query
+  operations:
+  - mgmt:operation/funding-envelope-accounting/read-use-of-capital
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/hiring-procedures/read-hiring-procedures
   capability: mgmt:capability/hiring-procedures
   kind: query
@@ -426,6 +456,86 @@ permissions:
   ai_agent: none
   description: Lets a person approve a revision of the hiring procedures, which then binds every team that hires.
   described: true
+- id: mgmt:permission/hr-payroll-system-configuration/check-loaded-rates
+  capability: mgmt:capability/hr-payroll-system-configuration
+  kind: query
+  operations:
+  - mgmt:operation/hr-payroll-system-configuration/check-loaded-rates
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/hr-payroll-system-configuration/propose-rate-load
+  capability: mgmt:capability/hr-payroll-system-configuration
+  kind: command
+  operations:
+  - mgmt:operation/hr-payroll-system-configuration/propose-rate-load
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/hr-payroll-system-configuration/approve-rate-load
+  capability: mgmt:capability/hr-payroll-system-configuration
+  kind: command
+  operations:
+  - mgmt:operation/hr-payroll-system-configuration/approve-rate-load
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/hr-payroll-system-configuration/decline-rate-load
+  capability: mgmt:capability/hr-payroll-system-configuration
+  kind: command
+  operations:
+  - mgmt:operation/hr-payroll-system-configuration/decline-rate-load
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/internal-corporate-announcements/propose-announcement
+  capability: mgmt:capability/internal-corporate-announcements
+  kind: command
+  operations:
+  - mgmt:operation/internal-corporate-announcements/propose-announcement
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/internal-corporate-announcements/approve-announcement
+  capability: mgmt:capability/internal-corporate-announcements
+  kind: command
+  operations:
+  - mgmt:operation/internal-corporate-announcements/approve-announcement
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/internal-corporate-announcements/decline-announcement
+  capability: mgmt:capability/internal-corporate-announcements
+  kind: command
+  operations:
+  - mgmt:operation/internal-corporate-announcements/decline-announcement
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/internal-corporate-announcements/list-announcements
+  capability: mgmt:capability/internal-corporate-announcements
+  kind: query
+  operations:
+  - mgmt:operation/internal-corporate-announcements/list-announcements
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/investment-case-management/read-investment-case
   capability: mgmt:capability/investment-case-management
   kind: query

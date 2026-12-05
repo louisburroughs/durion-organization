@@ -11,3 +11,5 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Mentor capacity monitoring](mentor-capacity-monitoring.feature) | 3 scenarios. | draft |
 | [New-hire onboarding](new-hire-onboarding.feature) | 5 scenarios. | draft |
 | [Responsibility cover planning](responsibility-cover-planning.feature) | 4 scenarios. | draft |
+| [Technical skills framework](technical-skills-framework.feature) | 5 scenarios. | draft |
+| [Transfer candidate availability](transfer-candidate-availability.feature) | 5 scenarios. | draft |

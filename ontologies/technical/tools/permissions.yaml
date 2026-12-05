@@ -196,3 +196,33 @@ permissions:
   ai_agent: with_person
   description: Record that no present member can cover a responsibility and pass it to Membership & hiring as a cover gap that needs a new member; this opens no vacancy.
   described: true
+- id: tech:permission/technical-skills-framework/read-skills-framework
+  capability: tech:capability/technical-skills-framework
+  kind: query
+  operations:
+  - tech:operation/technical-skills-framework/read-skills-framework
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/technical-skills-framework/propose-framework-revision
+  capability: tech:capability/technical-skills-framework
+  kind: command
+  operations:
+  - tech:operation/technical-skills-framework/propose-framework-revision
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/technical-skills-framework/approve-framework-revision
+  capability: tech:capability/technical-skills-framework
+  kind: command
+  operations:
+  - tech:operation/technical-skills-framework/approve-framework-revision
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false

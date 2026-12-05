@@ -1,0 +1,97 @@
+---
+id: bss:catalog/contract/service-usage-demand-reporting-to-team-budget-pl-usage-reports
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: cross-domain
+context_map_link:
+  from: bss:subdomain/service-usage-demand-reporting
+  to: pt:subdomain/team-budget-pl
+  carries: "usage reports"
+  maps:
+    - ontologies/business-support/domain-models/context-map.md
+    - ontologies/product-team/domain-models/context-map.md
+graph_nodes:
+  - bss:subdomain/service-usage-demand-reporting
+  - pt:subdomain/team-budget-pl
+sources:
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - bss:catalog/capability/team-usage-reporting
+  - bss:catalog/specification/team-usage-reporting
+  - bss:catalog/policy/usage-is-not-a-basis-for-charging
+---
+
+# Usage reports to a Product Team: cross-domain contract
+
+What a Product Team may expect of the usage report Business Support issues about it: a transparent view of what the team used, as information and never as a charge.
+
+## Context-map link realized
+
+The two maps word the row identically:
+
+- Business Support context map, section 4, "Product Teams": `| Service usage & demand reporting | usage reports | Out to the team |` (`ontologies/business-support/domain-models/context-map.md`). This table does not name the Product Team subdomain.
+- Product Team context map, section 4, "Business Support Team": `| Team budget & P&L | usage reports | Into the Product Team |` (`ontologies/product-team/domain-models/context-map.md`). This table does not name the Business Support subdomain.
+
+The two ends are joined by the identical text and by the graph, which relates `bss:capability/team-usage-reporting` to `pt:subdomain/team-budget-pl` ("destination of the usage reports"). At domain level the pattern is **Open host service**: "Service Management → Product Teams ... Product Teams are customers" (Business Support context map).
+
+## Owner
+
+**Service usage & demand reporting**, Service Management domain, Business Support Team, owns the meaning of the usage report and so governs this contract. **Team budget & P&L** (Product Team, Finance) is its customer and owns the team's budget, its P&L and every decision on them.
+
+## Exposed
+
+| What | Kind of fact | Personal data | When it is available |
+| --- | --- | --- | --- |
+| The usage report | What the team requested and used of Business Support's services in a reporting period, drawn from recorded service usage | no. Open: whether a usage record names the person who asked | Once issued (journey *Reporting service usage to teams*: "A reporting period ends"). The reporting period is Open |
+
+## Required
+
+| What | Kind of fact | Personal data | When it is needed |
+| --- | --- | --- | --- |
+| Nothing | The row is one-way ("Out to the team"; "Into the Product Team"). The usage itself arises from the team's service requests, which cross on the separate row "service catalog, service levels" | no | – |
+
+## Permitted interactions
+
+Kind of interface: a **service** (open host service): information the team may read. It is not an approval gate and not a charge (policy `usage-is-not-a-basis-for-charging`; Product Team context map: "Everything here is a service the team requests").
+
+| Who (subdomain or role) | May | May not |
+| --- | --- | --- |
+| Team budget & P&L (Product Team) | Read its own usage report beside its budget and P&L; decide for itself what, if anything, to do with it | Be required to approve, accept or act on the report |
+| Service usage & demand reporting (Business Support) | Issue the report from recorded service usage | Charge the team from it, or provide it as a basis for charging; show coaching or TMLU content in it |
+
+## Shared meaning
+
+| Term | Glossary | Note |
+| --- | --- | --- |
+| Service usage | bss | |
+| Usage report | bss | Proposed with the capability entry; not yet in the glossary |
+| Operating budget | pt | What the report is read beside. The Product Team journeys speak of "Business Support usage costs" (Open question 1) |
+
+## Error behaviour
+
+Codes are defined in [`errors.md`](errors.md); raised by the capability contract.
+
+| When | Code | What the other side does next |
+| --- | --- | --- |
+| The team asks for its usage report and none has been issued for that reporting period | `bss.not-found.usage-report-not-issued` | Asks again once the report has been issued |
+| The usage report is asked for as a basis for charging the team | `bss.declined.usage-not-a-basis-for-charging` | Nothing; teams are not charged for Business Support's services |
+| A usage report of another team is asked for | `bss.undecided.usage-report-readers` | Open; the team's own report stays available to it |
+
+## Links
+
+- Capability contracts on each side: [`team-usage-reporting.md`](team-usage-reporting.md) (Business Support). Product Team side: Budget tracking and variance (`pt:capability/budget-tracking-and-variance`) has no catalog entry or contract yet.
+- Specifications: [`../specifications/team-usage-reporting.feature`](../specifications/team-usage-reporting.feature)
+- Rules: [`../policies/usage-is-not-a-basis-for-charging.md`](../policies/usage-is-not-a-basis-for-charging.md)
+- Decisions: Business Support domain map, scope decision "Funding" ("An agreed percentage of total company profits. No charges to teams.")
+
+## Open questions
+
+1. **Cross-team wording, reported and not resolved.** The Product Team journey `pt:journey/operating-budget-setting` has a stage "Collection of people, purchasing and Business Support usage costs" with the gap "Whether Business Support services are charged to a team's budget, and on what basis, is not recorded in the domain maps"; the Business Support domain map says "No charges to teams". Needs agreement from `pt-finance`.
+2. The reporting period, and whether a report is issued when a team used nothing.
+3. Whether one team may read another team's usage report ("reported transparently").
+4. Whether a usage record, and so a usage report, names a person. If it does, the Personal data cells change and Data Management & Security must review them.
+5. Usage reports to the Technical Team and the Management Team have no context-map row; this contract covers Product Teams only.

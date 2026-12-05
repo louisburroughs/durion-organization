@@ -121,6 +121,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/membership-coordinator
+- id: pt:access/opportunity-assessment
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/opportunity-assessment/propose-opportunity-assessment
+  - pt:permission/opportunity-assessment/approve-opportunity-assessment
+  - pt:permission/opportunity-assessment/read-opportunity-assessment
+  basis: owned_by
+  roles:
+  - pt:role/venture-proposer
 - id: pt:access/responsibility-allocation-continuity-watch
   label: Watching for responsibilities held by one member only
   description: Checking the allocation for single-holder responsibilities and passing them on for key dependency tracking.

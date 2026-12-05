@@ -64,6 +64,8 @@ None is settled by a recorded decision; each is an open question.
 - "Payroll is recorded in each team's books" (Management context map, Payroll & benefits to Accounting & financial reporting). No catalog entry.
 - "Personal data stays inside this domain" (Management domain map, Human Resources). Recorded; no catalog entry.
 - [Employment and payroll records an employer must keep](../policies/employment-and-payroll-records-kept.md) (external constraint, draft; US federal and Canada federal only): the pay and payment records kept. Whether and how it reaches a bonus payment is not stated in the note behind it; see Open questions.
+- [Tax withholding on a bonus](../policies/tax-withholding-on-a-bonus.md) (`mgmt:catalog/policy/tax-withholding-on-a-bonus`; external constraint, draft; US federal and Canada federal only, no state or provincial law): a bonus is supplemental wages with withholding rules of its own. The Canadian income tax method is not verified. Added on 5 December 2026; the rest of this entry was written before it and has not been brought into line.
+- [A bonus and the regular rate of pay for overtime](../policies/bonus-and-the-regular-rate-of-pay.md) (`mgmt:catalog/policy/bonus-and-the-regular-rate-of-pay`; external constraint, draft; US federal only): a bonus can change what is owed for overtime hours already worked. Whether it applies is not known: which roles are overtime-exempt is not recorded, and whether a team's bonus from its profit participation is excluded as a bona fide profit-sharing plan was not read. Added on 5 December 2026.
 
 ## Used by
 

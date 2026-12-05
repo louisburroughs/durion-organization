@@ -1,0 +1,99 @@
+---
+id: mgmt:catalog/capability/new-venture-authorization
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/new-venture-authorization]
+sources:
+  - ontologies/management/domain-models/domain-map.md (Strategy & Governance, Product portfolio management; Team Management, Consensus decisions & escalation; Decisions from review, "How do the executives fit a Management Team that decides by consensus?" and "How are the Management Team's own deadlocks resolved?"; open question 6)
+  - ontologies/management/domain-models/context-map.md (section 1, Strategy to Product portfolio management, Product portfolio management to Talent acquisition; section 3, Product Teams and Product portfolio management)
+  - ontologies/management/domain-models/journey-map.md (Authorizing and establishing a new venture)
+  - ontologies/product-team/domain-models/domain-map.md (New product & ontology proposals)
+  - ontologies/product-team/domain-models/context-map.md (design rule 4; section 4, Management Team)
+  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - mgmt:rag/organizational-operating-model
+  - mgmt:catalog/policy/venture-authorization-reserved-to-the-management-team
+  - mgmt:catalog/capability/consensus-decision-making
+  - mgmt:catalog/capability/investment-case-management
+  - mgmt:catalog/capability/strategic-theme-setting
+---
+
+# New venture authorization
+
+Decides whether a proposed new product or ontology becomes a funded venture with its own Product Team.
+
+## Where it sits
+
+Product portfolio management subdomain, Strategy & Governance domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The domain map lists "authorizing new ventures" among what the subdomain holds.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Portfolio steward (`mgmt:role/portfolio-steward`).
+- Contributing: Chief executive officer (`mgmt:role/chief-executive-officer`), "Strategic fit of the proposed venture"; Chief technology officer (`mgmt:role/chief-technology-officer`), "Technical feasibility of the proposed product or ontology".
+- On the other side: Venture proposer (`pt:role/venture-proposer`, Product Team), which submits the proposal and receives the decision.
+
+## How it is done
+
+Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: "Committing capital and people to a new venture is an accountable decision; AI evaluates the proposal and its assumptions."
+
+**Whose decision it is.** The operating model and the Product Team domain map say "the Management Team decides whether to authorize a new venture". In the Management Team "consensus stays the rule", and Governance's list of decisions that belong to the CEO or the CTO has one entry, which is not this one (Management domain map, Decisions from review). The candidate journey pairs this capability with Consensus decision-making at its stage 3. This entry therefore treats the venture decision as the Management Team's own decision by consensus, which this capability prepares, takes to the team, records and returns. That reading is put to the steward (open question 1).
+
+## Starts when
+
+A proposal for a new product or ontology is submitted to Product portfolio management (context map: "Proposals for new products or ontologies", from Product Teams). The candidate journey's trigger also names the Technical Team and the Management Team as proposers; no context-map row carries a proposal from either (open question 4).
+
+## Ends when
+
+The proposal is either authorized as a venture or declined with reasons (journey outcome, candidate), the decision is recorded, and it has been returned to the proposing team (context map: "decisions on new ventures", back to Product Teams).
+
+## Exceptions
+
+Settled by the maps or by recorded decisions:
+
+- A proposing team does not authorize its own venture, and does not replace its product mandate with a new product ([policy](../policies/venture-authorization-reserved-to-the-management-team.md)).
+- An evaluation prepared with AI decides nothing: the proposal is authorized or declined only by the Management Team's decision (graph, mode reason).
+- While the Management Team has not reached consensus, the proposal is neither authorized nor declined ([Consensus decision-making (common)](common-consensus-decision-making.md), guarantee 3: a matter without consensus stays undecided). The Management Team's own deadlocks go first to Business Support's coaching and then to the CEO or the CTO (Management domain map, Decisions from review).
+- Authorizing a venture sets no funding envelope: that sits in Capital planning (Management domain map; [Capital allocation](capital-allocation.md)).
+
+Not settled; each is an open question:
+
+- What a proposal is judged on.
+- A proposal that does not follow the corporate themes and goals.
+- A member of the Management Team with a personal stake in the proposal.
+- A proposal authorized in part, with conditions, or sent back for more work.
+- A decision that is later revisited, or an authorized venture that is never funded.
+
+## Rules it depends on
+
+- [Authorizing a new venture is reserved to the Management Team](../policies/venture-authorization-reserved-to-the-management-team.md) (draft).
+- [Consensus, not voting](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md) (Product Team catalog), as the common consensus slot applies it to every team.
+- The corporate themes and goals the strategic fit is judged against: [Strategic theme setting](strategic-theme-setting.md) (draft).
+- Governance's conflict-of-interest rule, which every team applies: not recorded in any catalog.
+
+## Used by
+
+- `mgmt:journey/new-venture-to-running-team`, stage 3, "Authorization decision", with Consensus decision-making.
+- Also, in the graphs, not taken through phase 5: `mgmt:journey/venture-financial-setup` (stage 1), `pt:journey/new-product-proposal` (stage 7), `pt:journey/new-product-initial-budget` (stage 1) and `tech:journey/new-product-ontology-start` (stage 1).
+
+## Specification
+
+[`../specifications/new-venture-authorization.feature`](../specifications/new-venture-authorization.feature)
+
+## Contract
+
+[`../contracts/new-venture-authorization.md`](../contracts/new-venture-authorization.md) (draft). The decision returns to the proposing team under [`product-portfolio-management-to-new-product-ontology-proposals-venture-decisions`](../contracts/product-portfolio-management-to-new-product-ontology-proposals-venture-decisions.md) (draft).
+
+## Open questions
+
+1. **Whose decision the authorization is.** This entry reads it as the Management Team's consensus decision (see "How it is done"). The alternatives nothing rules out: it belongs to the CEO or the CTO (Governance's list, Management domain map open question 6, tabled), to the holder of the accountable role, or needs the board or the investors because capital is committed. For the steward: it changes the specification's outcome and stage 3 of the journey.
+2. **What a proposal is judged on.** No criteria are recorded. The Product Team graph marks the venture decision with the gap "Incubation criteria for new products are open". The CEO contributes strategic fit and the CTO technical feasibility (graph); how either weighs is not recorded.
+3. **The investment case and the order with funding.** The journey puts "Investment case and strategic fit" (stage 2) before the decision and "Funding envelope" (stage 4) after it. Whether an approved investment case is a condition of the decision, and whether an authorization stands if no funding envelope follows, is not recorded. The capital allocation contract requires an investment case, not an authorization.
+4. **Who may propose.** The journey's trigger names a Product Team, the Technical Team or the Management Team; both context maps carry proposals from Product Teams only.
+5. **Team capacity needs.** The graph relates this capability to Talent acquisition as "destination of team capacity needs", and the context map has a row "Team capacity needs" from Product portfolio management to Talent acquisition. The journey first uses Human Resources capabilities at stage 5, with Venture establishment. Whether the authorization itself sends capacity needs, or only the establishment does, is not recorded; no such output is written here.
+6. **Conditions, partial authorization and return for rework.** Only "authorized" and "declined with reasons" are recorded.
+7. **A personal stake.** How a Management Team member's stake in a proposal (for example a member who proposed it) changes the decision depends on Governance's conflict-of-interest rule, which is not recorded.
+8. **What happens after a decline.** Whether a declined proposal may be submitted again, and whether the proposing team can contest the decision, is not recorded. The decision must not become a routine gate on a team's own product: it concerns a new venture only.
+9. **What "venture" and "venture proposal" mean** and what a proposal must contain. Neither term is in a glossary.
+10. Role question, parked: who holds the Portfolio steward role (Management domain map, open question 7).

@@ -15,4 +15,6 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Operating budget planning](operating-budget-planning.md) | Preparing and agreeing the Technical Team's operating budget. | draft |
 | [Responsibility cover planning](responsibility-cover-planning.md) | Identifying responsibilities, knowledge and tool or sandbox access held by a single Technical Team member and arranging a second member able to cover each, and reallocating a member's responsibilities and planning cover during a long... | draft |
 | [Staffing needs planning](staffing-needs-planning.md) | Working out which skills and how many members the team needs, including enough experienced mentors. | draft |
+| [Technical skills framework](technical-skills-framework.md) | Describes the technical skills and levels that capability assessments, development plans and advancement criteria for people placed in the Technical Team are measured against. | draft |
+| [Transfer candidate availability](transfer-candidate-availability.md) | Makes members who are ready available for selection by a Product Team or the Business Support Team, which decides the transfer. | draft |
 | [Vacancy definition](vacancy-definition.md) | Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. | draft |

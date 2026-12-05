@@ -1,0 +1,180 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/internal-corporate-announcements"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/internal-corporate-announcements"
+contract: "mgmt:catalog/contract/internal-corporate-announcements"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/internal-corporate-announcements/propose-announcement"
+    purpose: "Draft an announcement of a corporate decision or news for all teams, from the recorded decision or the fact to be told."
+    kind: command
+    when_to_use: >-
+      Use it when there is a corporate decision or news to tell all teams, for example that the
+      role and pay frameworks are published on the company intranet. Nothing is communicated
+      until the draft is approved.
+    when_not_to_use: >-
+      Do not use it for a communication to an outside audience, or to publish the frameworks
+      themselves, which stays in Talent acquisition. It decides nothing and never states the
+      pay of a named person.
+    inputs:
+      - fact: "The corporate decision or news to announce"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "From the subdomain whose matter it is; no context-map row carries it. Personal data depends on the matter (none in the role and pay journey); whether an announcement may carry any is open."
+      - fact: "That the role and pay frameworks are published"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: conditional
+        note: "In mgmt:journey/role-and-pay-framework-publication, stage 6."
+    outputs:
+      - fact: "The drafted announcement, awaiting approval"
+        to: "mgmt:role/brand-communications-steward"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [2, 3, 5]
+    errors:
+      - "mgmt.not-ready.decision-to-announce-not-recorded"
+      - "mgmt.not-ready.frameworks-not-published"
+      - "mgmt.undecided.announcement-source-of-record"
+      - "mgmt.undecided.announcement-personal-or-restricted-content"
+    permission: "mgmt:permission/internal-corporate-announcements/propose-announcement"
+    callers:
+      roles:
+        - "mgmt:role/brand-communications-steward"
+        - "mgmt:role/chief-executive-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/brand-communications-steward"
+      moment: before_effect
+      what_is_approved: "The announcement, before any team receives it."
+    open: true
+    open_note: "Which record a decision must be in, what news rests on, and whether the role whose matter is announced confirms the draft are open (contract open questions 2 and 3). Precondition 2 applies in the role and pay journey only, and its order with the publication is open (open question 1)."
+
+  - id: "mgmt:operation/internal-corporate-announcements/approve-announcement"
+    purpose: "Approve a drafted announcement so that it is communicated to all teams."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has read the draft against what it
+      announces and stands behind the message.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not approve the decision announced, the frameworks
+      or anyone's pay.
+    inputs:
+      - fact: "The drafted announcement, awaiting approval"
+        from: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The announcement"
+        to: "mgmt:team"
+        personal_data: true
+      - fact: "The announcement"
+        to: "bss:team"
+        personal_data: true
+      - fact: "The announcement"
+        to: "tech:team"
+        personal_data: true
+      - fact: "The announcement"
+        to: "pt:team"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 3, 4, 5]
+    errors:
+      - "mgmt.not-ready.frameworks-not-published"
+      - "mgmt.undecided.announcement-personal-or-restricted-content"
+      - "mgmt.undecided.announcement-audience-and-channel"
+    permission: "mgmt:permission/internal-corporate-announcements/approve-announcement"
+    callers:
+      roles:
+        - "mgmt:role/brand-communications-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/brand-communications-steward"
+      moment: before_effect
+      what_is_approved: "That the announcement says what was decided or what is to be told, and is communicated to all teams."
+    open: true
+    open_note: "How all teams are reached, which subdomain or role receives the announcement in each team and what counts as told are open (contract Outputs; entry open question 6). The outputs name the four teams, not a channel. Personal data depends on the matter; none in the role and pay journey."
+
+  - id: "mgmt:operation/internal-corporate-announcements/decline-announcement"
+    purpose: "Decline a drafted announcement so that it is not communicated."
+    kind: command
+    when_to_use: >-
+      Use it when the person holding the approving role does not stand behind the draft as written.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not undo or question the decision the draft announces,
+      and it does not withdraw an announcement already communicated.
+    inputs:
+      - fact: "The drafted announcement, awaiting approval"
+        from: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The decline of the drafted announcement"
+        to: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+    preconditions: []
+    guarantees: [2, 5]
+    errors:
+      - "mgmt.declined.announcement-not-approved"
+    permission: "mgmt:permission/internal-corporate-announcements/decline-announcement"
+    callers:
+      roles:
+        - "mgmt:role/brand-communications-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/brand-communications-steward"
+      moment: before_effect
+      what_is_approved: "That the draft is not communicated."
+    open: true
+    open_note: "What follows a decline beyond the draft not being communicated is not recorded (contract Error behaviour)."
+
+  - id: "mgmt:operation/internal-corporate-announcements/list-announcements"
+    purpose: "List the announcements communicated to all teams, and the drafts awaiting approval."
+    kind: query
+    when_to_use: >-
+      Use it to see what all teams have been told, or which drafts wait for approval.
+    when_not_to_use: >-
+      Do not use it to read the decision itself or the published roles and rates; read those
+      where they are recorded. A draft listed here has reached no team.
+    inputs: []
+    outputs:
+      - fact: "The announcement"
+        to: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: true
+      - fact: "The drafted announcement, awaiting approval"
+        to: "mgmt:role/brand-communications-steward"
+        personal_data: true
+    preconditions: []
+    guarantees: [1, 2]
+    errors: []
+    permission: "mgmt:permission/internal-corporate-announcements/list-announcements"
+    callers:
+      roles:
+        - "mgmt:role/brand-communications-steward"
+        - "mgmt:role/chief-executive-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Who in each team may read communicated announcements is open: the audience is all teams, and no role in a graph stands for every member (entry open question 6)."
+
+open_questions:
+  - "No context-map row carries the matter to announce into Brand & corporate communications or the announcement out to the other teams, so no cross-domain contract exists and no event is defined (contract open question 4)."
+  - "Whether the announcement is part of the publication of the frameworks, follows it or is made alongside it is open (contract open question 1); no operation publishes the frameworks."
+  - "No operation corrects or withdraws a communicated announcement: how that is done is open (mgmt.undecided.announcement-correction-or-withdrawal)."
+  - "Approval communicates the announcement; whether approving and communicating are one step or two is not stated in the sources."

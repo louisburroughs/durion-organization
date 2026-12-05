@@ -67,6 +67,7 @@ Not settled; each is an open question:
 - Obligations and required controls are published once by Risk & Compliance in a stable form that every domain consumes as is (Management context map, between domains: open host service, published language). Recorded; no catalog rule, and no subdomain row from Compliance to Employment & separation.
 - "Personal data stays inside this domain" (Management domain map, Human Resources). Recorded; no catalog entry. Who is affected by a measure is personal data.
 - [Employment and payroll records an employer must keep](../policies/employment-and-payroll-records-kept.md) (external constraint, draft; US federal and Canada federal only): bears on the records of the people affected, which Employment & separation and Payroll & benefits keep.
+- [Advance notice of a collective separation](../policies/advance-notice-of-a-collective-separation.md) (`mgmt:catalog/policy/advance-notice-of-a-collective-separation`; external constraint, draft; US federal and Canada federal only, no state or provincial law): the written notice a covered employer gives before a plant closing or a mass layoff. Whether it applies to Durion is not known: headcount is not recorded, and how a "single site" reads for a remote workforce is not settled. Added on 5 December 2026; the rest of this entry was written before it and has not been brought into line.
 
 ## Used by
 

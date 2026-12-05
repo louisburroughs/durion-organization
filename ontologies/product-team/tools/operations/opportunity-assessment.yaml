@@ -1,0 +1,162 @@
+# Tool design for the capability "Opportunity assessment". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/opportunity-assessment, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: an assessment supports a proposal and authorizes nothing.
+# No operation here starts a venture or commits funding or people.
+
+id: "pt:tools/operations/opportunity-assessment"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/opportunity-assessment"
+contract: "pt:catalog/contract/opportunity-assessment"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/opportunity-assessment/propose-opportunity-assessment"
+    purpose: "Assemble the case for a referred new product idea: who it would serve and why it falls outside the existing product's scope."
+    kind: command
+    when_to_use: >-
+      Use it when a new product idea has been referred to New product & ontology proposals and its case is to be assembled or revised.
+      The draft supports no proposal until the accountable role approves it.
+    when_not_to_use: >-
+      Do not use it for an improvement within the existing product's scope: that sits in Product roadmap & improvement.
+      It never states a claim about who the product serves as approved, and it names no customer or person.
+      It authorizes nothing.
+    inputs:
+      - fact: "The new product idea"
+        from: "pt:subdomain/local-innovation"
+        personal_data: false
+        required: always
+        note: "Open: how an idea from another origin arrives (contract open question 1)."
+      - fact: "The scope of the existing product"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Evidence of customer needs beyond the existing product's scope, by kind"
+        from: "pt:role/customer-insight-steward"
+        personal_data: false
+        required: always
+        note: "Open: whether the evidence may identify a customer or a person; no context-map row carries it (contract open question 3)."
+      - fact: "Customer and usage analysis for the opportunity case"
+        from: "pt:role/business-analyst"
+        personal_data: false
+        required: open
+        note: "No context-map row carries it."
+    outputs:
+      - fact: "The drafted opportunity assessment, awaiting approval"
+        to: "pt:role/venture-proposer"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3, 4]
+    errors:
+      - "pt.not-ready.new-product-idea-not-referred"
+      - "pt.declined.idea-within-existing-product-scope"
+      - "pt.undecided.incubation-criteria-undefined"
+    permission: "pt:permission/opportunity-assessment/propose-opportunity-assessment"
+    callers:
+      roles:
+        - "pt:role/venture-proposer"
+        - "pt:role/business-analyst"
+        - "pt:role/customer-insight-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/venture-proposer"
+      moment: before_effect
+      what_is_approved: "The assembled case and its claims about who the product would serve, before it supports a proposal."
+    open: true
+    open_note: "Contract open questions 1 to 3: other origins of an idea, what an assessment must contain, and whether customer evidence may identify anyone."
+
+  - id: "pt:operation/opportunity-assessment/approve-opportunity-assessment"
+    purpose: "Approve the assembled case so that it can support a venture proposal."
+    kind: command
+    when_to_use: >-
+      Use it when the drafted assessment has been read and its claims about who the product would serve are ones the accountable role stands behind.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      It approves the case only: it does not agree the proposal for the team and authorizes no venture.
+    inputs:
+      - fact: "The drafted opportunity assessment"
+        from: "pt:subdomain/new-product-ontology-proposals"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the accountable role approves or declines the assembled case"
+        from: "pt:role/venture-proposer"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The opportunity assessment: who the product serves and why it falls outside the existing product's scope"
+        to: "pt:subdomain/new-product-ontology-proposals"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "pt.declined.opportunity-assessment-not-accepted"
+      - "pt.declined.idea-within-existing-product-scope"
+    permission: "pt:permission/opportunity-assessment/approve-opportunity-assessment"
+    callers:
+      roles:
+        - "pt:role/venture-proposer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/venture-proposer"
+      moment: before_effect
+      what_is_approved: "The assembled case and its claims about who the product would serve, before it supports a proposal."
+    open: true
+    open_note: "Contract open question 5: whether the team agrees the assessment by consensus, or only the proposal."
+
+  - id: "pt:operation/opportunity-assessment/read-opportunity-assessment"
+    purpose: "Read the opportunity assessment for a new product idea and whether it is approved."
+    kind: query
+    when_to_use: >-
+      Use it to find the case for an idea, for example when the venture proposal is assembled.
+    when_not_to_use: >-
+      It changes nothing.
+      A draft that is not approved is not returned as an assessment that supports a proposal.
+    inputs:
+      - fact: "The new product idea asked about"
+        from: "pt:subdomain/new-product-ontology-proposals"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The opportunity assessment, and whether it is approved"
+        to: "pt:subdomain/new-product-ontology-proposals"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-found.opportunity-assessment-not-found"
+      - "pt.not-ready.opportunity-assessment-not-approved"
+    permission: "pt:permission/opportunity-assessment/read-opportunity-assessment"
+    callers:
+      roles:
+        - "pt:role/venture-proposer"
+        - "pt:role/business-analyst"
+        - "pt:role/customer-insight-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: the idea arrives inside the Product Evolution domain, and no context-map row carries customer needs or usage analysis into New product & ontology proposals (contract open question 3)."
+  - "No operation passes an idea found to be within the existing scope to Product roadmap & improvement: no row carries it (contract open question 4)."
+  - "The personal-data flags assume the assessment states needs by kind and names no person; this is a proposal and has not been reviewed by Data Management & Security."

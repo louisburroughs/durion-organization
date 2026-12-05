@@ -556,6 +556,46 @@ permissions:
   ai_agent: with_person
   description: Send a partner contract above the delegated limits towards Management Team signature, by way of Contract support.
   described: true
+- id: bss:permission/recruiting-partner-performance-review/record-partner-results
+  capability: bss:capability/recruiting-partner-performance-review
+  kind: command
+  operations:
+  - bss:operation/recruiting-partner-performance-review/record-partner-results
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/recruiting-partner-performance-review/record-partner-performance-summary
+  capability: bss:capability/recruiting-partner-performance-review
+  kind: command
+  operations:
+  - bss:operation/recruiting-partner-performance-review/record-partner-performance-summary
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/recruiting-partner-performance-review/read-partner-performance-summary
+  capability: bss:capability/recruiting-partner-performance-review
+  kind: query
+  operations:
+  - bss:operation/recruiting-partner-performance-review/read-partner-performance-summary
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/recruiting-partner-performance-review/list-partner-performance-summaries
+  capability: bss:capability/recruiting-partner-performance-review
+  kind: query
+  operations:
+  - bss:operation/recruiting-partner-performance-review/list-partner-performance-summaries
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/recruiting-partner-search/propose-partner-recommendation
   capability: bss:capability/recruiting-partner-search
   kind: command
@@ -666,6 +706,46 @@ permissions:
   ai_agent: with_person
   description: See the screening criteria for a role and whether the requesting team has agreed them. No personal data.
   described: true
+- id: bss:permission/service-request-intake/record-service-request
+  capability: bss:capability/service-request-intake
+  kind: command
+  operations:
+  - bss:operation/service-request-intake/record-service-request
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/service-request-intake/hand-over-service-request
+  capability: bss:capability/service-request-intake
+  kind: command
+  operations:
+  - bss:operation/service-request-intake/hand-over-service-request
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/service-request-intake/read-service-request
+  capability: bss:capability/service-request-intake
+  kind: query
+  operations:
+  - bss:operation/service-request-intake/read-service-request
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/service-request-intake/list-routed-service-requests
+  capability: bss:capability/service-request-intake
+  kind: query
+  operations:
+  - bss:operation/service-request-intake/list-routed-service-requests
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/staffing-needs-identification/check-staffing-need-inputs
   capability: bss:capability/staffing-needs-identification
   kind: query
@@ -776,6 +856,26 @@ permissions:
   ai_agent: with_person
   description: Dispose of the part of the team's decision record that the retention schedule no longer requires to be kept, never while a legal hold applies.
   described: true
+- id: bss:permission/team-usage-reporting/issue-usage-report
+  capability: bss:capability/team-usage-reporting
+  kind: command
+  operations:
+  - bss:operation/team-usage-reporting/issue-usage-report
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/team-usage-reporting/read-usage-report
+  capability: bss:capability/team-usage-reporting
+  kind: query
+  operations:
+  - bss:operation/team-usage-reporting/read-usage-report
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/vacancy-definition/propose-role-description
   capability: bss:capability/vacancy-definition
   kind: command

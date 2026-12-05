@@ -1,0 +1,195 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/service-request-intake, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: intake is a service to the requesting team and never an approval
+# gate. The team's request is an input fact, not a command a team must have
+# approved. The approval blocks below are the Service request coordinator's
+# review AFTER the effect, of the recording and the routing only, never of the
+# request.
+
+id: "bss:tools/operations/service-request-intake"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/service-request-intake"
+contract: "bss:catalog/contract/service-request-intake"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/service-request-intake/record-service-request"
+    purpose: "Record a team's request for a Business Support service, as the team worded it."
+    kind: command
+    when_to_use: >-
+      Use it when a team asks Business Support for a service; in the screening journey, when a
+      team with an open role asks for candidates to be screened. The request is recorded in the
+      team's own terms.
+    when_not_to_use: >-
+      It never approves or refuses a request and tests no condition of the service asked for.
+      Do not use it to work out a charge: teams are not charged. It does not route the request;
+      use hand-over-service-request.
+    inputs:
+      - fact: "Service request"
+        from: "pt:role/membership-coordinator"
+        personal_data: false
+        required: always
+        note: "In the screening journey. Which Product Team subdomain the request comes from is open (contract open question 1); whether the record names the person who asked is open (6)."
+      - fact: "The published request route for the service"
+        from: "bss:subdomain/service-catalog-service-levels"
+        personal_data: false
+        required: always
+        note: "Whether preliminary screening is listed is open (contract open question 2)."
+    outputs:
+      - fact: "The recorded service request"
+        to: "bss:subdomain/service-catalog-service-levels"
+        personal_data: false
+      - fact: "The recorded service request"
+        to: "bss:subdomain/service-usage-demand-reporting"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 3, 4, 5]
+    errors:
+      - "bss.not-found.service-not-in-catalog"
+      - "bss.undecided.confidential-request-record"
+      - "bss.undecided.service-request-withdrawn-or-changed"
+    permission: "bss:permission/service-request-intake/record-service-request"
+    callers:
+      roles:
+        - "bss:role/service-request-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/service-request-coordinator"
+      moment: after_effect
+      what_is_approved: "That the request was recorded as the team worded it; never the request itself."
+    open: true
+    open_note: "What happens to a request for a service the catalog does not list, and to a request withdrawn or changed, is open (contract open question 5); so is whether the record holds personal data (6)."
+
+  - id: "bss:operation/service-request-intake/hand-over-service-request"
+    purpose: "Route a recorded request to the Business Support domain that provides the service."
+    kind: command
+    when_to_use: >-
+      Use it once a request is recorded, to pass it to the domain that provides the service; a
+      screening request goes to Candidate screening support. Use it again when the review
+      afterwards finds a request was routed to a domain that does not provide the service.
+    when_not_to_use: >-
+      It never decides whether the team gets the service and never starts the service itself.
+      Where the providing domain cannot be told, stop and raise the question.
+    inputs:
+      - fact: "The recorded service request"
+        from: "bss:subdomain/service-catalog-service-levels"
+        personal_data: false
+        required: always
+      - fact: "The published request route for the service"
+        from: "bss:subdomain/service-catalog-service-levels"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The routed service request"
+        to: "bss:subdomain/candidate-screening-support"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 4, 6]
+    errors:
+      - "bss.undecided.providing-domain-not-determined"
+      - "bss.undecided.service-request-handover-message"
+      - "bss.not-found.no-service-request-recorded"
+    permission: "bss:permission/service-request-intake/hand-over-service-request"
+    callers:
+      roles:
+        - "bss:role/service-request-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/service-request-coordinator"
+      moment: after_effect
+      what_is_approved: "That the request was routed to the domain that provides the service; never the request itself."
+    open: true
+    open_note: "No context-map row or cross-domain contract carries the request to Candidate screening support, and whether a screening request passes through intake at all is open (contract open question 1). What the review of a misroute covers is open (3)."
+
+  - id: "bss:operation/service-request-intake/read-service-request"
+    purpose: "Read whether a team's request is recorded and to which domain it was routed."
+    kind: query
+    when_to_use: >-
+      Use it when the requesting team or the Service request coordinator needs to know that a
+      request was recorded and where it was routed.
+    when_not_to_use: >-
+      It changes nothing and says nothing about how the service itself is going; ask the
+      providing domain. It is never a basis for charging a team.
+    inputs:
+      - fact: "Service request"
+        from: "pt:role/membership-coordinator"
+        personal_data: false
+        required: always
+        note: "Which request is asked about."
+    outputs:
+      - fact: "The recorded service request"
+        to: "pt:role/membership-coordinator"
+        personal_data: false
+      - fact: "The routed service request"
+        to: "pt:role/membership-coordinator"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 5]
+    errors:
+      - "bss.not-found.no-service-request-recorded"
+      - "bss.declined.usage-not-a-basis-for-charging"
+    permission: "bss:permission/service-request-intake/read-service-request"
+    callers:
+      roles:
+        - "pt:role/membership-coordinator"
+        - "bss:role/service-request-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether a team may read only its own requests is not stated in the sources; which teams may ask is open (contract open question 7)."
+
+  - id: "bss:operation/service-request-intake/list-routed-service-requests"
+    purpose: "List which requests were routed to which domain, for the review afterwards."
+    kind: query
+    when_to_use: >-
+      Use it when the Service request coordinator reviews recordings and routings after the
+      effect, to find a request sent to a domain that does not provide the service.
+    when_not_to_use: >-
+      It changes nothing. To correct a routing, use hand-over-service-request. It is never a
+      basis for charging a team.
+    inputs:
+      - fact: "The recorded service request"
+        from: "bss:subdomain/service-catalog-service-levels"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Routings for review"
+        to: "bss:role/service-request-coordinator"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [6]
+    errors:
+      - "bss.declined.usage-not-a-basis-for-charging"
+    permission: "bss:permission/service-request-intake/list-routed-service-requests"
+    callers:
+      roles:
+        - "bss:role/service-request-coordinator"
+        - "bss:role/service-catalog-owner"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What the review covers and how soon is not recorded (contract open question 3)."
+
+events: []
+
+open_questions:
+  - "No event is defined: no cross-domain contract carries a request into Service catalog & service levels or on to Candidate screening support (contract open question 1)."
+  - "Whether a screening request passes through intake or goes straight to Candidate screening support is open; if it goes straight, this journey needs none of these operations."
+  - "The mode's rule puts a review after the effect on both commands. It is a review of recording and routing; it must not be built as a step the requesting team waits on."
+  - "The secondary mode is deterministic (recording is rule-based); the template cannot express a call with nobody calling it, so the recording is written as unattended."
+  - "The output of hand-over-service-request names Candidate screening support because this design is limited to the screening journey; the other providing domains are outside it."
+  - "No operation records a request's withdrawal, change or closing: none is settled (contract open question 5)."

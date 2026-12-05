@@ -206,6 +206,36 @@ permissions:
   ai_agent: none
   description: May confirm, as a person, that a prepared alternative decision or revised budget is what the team agreed by consensus, so that it goes on record.
   described: true
+- id: pt:permission/opportunity-assessment/propose-opportunity-assessment
+  capability: pt:capability/opportunity-assessment
+  kind: command
+  operations:
+  - pt:operation/opportunity-assessment/propose-opportunity-assessment
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/opportunity-assessment/approve-opportunity-assessment
+  capability: pt:capability/opportunity-assessment
+  kind: command
+  operations:
+  - pt:operation/opportunity-assessment/approve-opportunity-assessment
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/opportunity-assessment/read-opportunity-assessment
+  capability: pt:capability/opportunity-assessment
+  kind: query
+  operations:
+  - pt:operation/opportunity-assessment/read-opportunity-assessment
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/responsibility-allocation/read-allocation
   capability: pt:capability/responsibility-allocation
   kind: query

@@ -82,3 +82,14 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/onboarding-guide
+- id: tech:access/technical-skills-framework
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/technical-skills-framework/read-skills-framework
+  - tech:permission/technical-skills-framework/propose-framework-revision
+  - tech:permission/technical-skills-framework/approve-framework-revision
+  basis: owned_by
+  roles:
+  - tech:role/capability-assessor

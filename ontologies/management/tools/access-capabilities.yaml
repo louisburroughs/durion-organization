@@ -197,6 +197,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/workplace-technology-administrator
+- id: mgmt:access/funding-envelope-accounting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/funding-envelope-accounting/record-funding-envelope
+  - mgmt:permission/funding-envelope-accounting/record-spend-against-envelopes
+  - mgmt:permission/funding-envelope-accounting/read-use-of-capital
+  basis: owned_by
+  roles:
+  - mgmt:role/financial-controller
 - id: mgmt:access/funding-envelope-reading
   label: Reading funding envelopes for the books and the Management Team's own budget
   description: See the decided allocation and funding envelopes, to track spend against them in the books and to keep the corporation's own capital spending plan apart from them.
@@ -296,6 +307,30 @@ access_capabilities:
   - mgmt:role/management-membership-steward
   - bss:role/people-practice-trainer
   - bss:role/candidate-screener
+- id: mgmt:access/hr-payroll-system-configuration
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/hr-payroll-system-configuration/check-loaded-rates
+  - mgmt:permission/hr-payroll-system-configuration/propose-rate-load
+  - mgmt:permission/hr-payroll-system-configuration/approve-rate-load
+  - mgmt:permission/hr-payroll-system-configuration/decline-rate-load
+  basis: owned_by
+  roles:
+  - mgmt:role/payroll-and-benefits-administrator
+- id: mgmt:access/internal-corporate-announcements
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/internal-corporate-announcements/propose-announcement
+  - mgmt:permission/internal-corporate-announcements/approve-announcement
+  - mgmt:permission/internal-corporate-announcements/decline-announcement
+  - mgmt:permission/internal-corporate-announcements/list-announcements
+  basis: owned_by
+  roles:
+  - mgmt:role/brand-communications-steward
 - id: mgmt:access/investment-case-reading
   label: Reading the investment cases
   description: Read the current approved investment cases, to check them against the corporate strategy or to allocate capital on them.

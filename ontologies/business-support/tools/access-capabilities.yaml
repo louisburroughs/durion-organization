@@ -345,6 +345,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/people-practice-trainer
+- id: bss:access/recruiting-partner-performance-review
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/recruiting-partner-performance-review/record-partner-results
+  - bss:permission/recruiting-partner-performance-review/record-partner-performance-summary
+  - bss:permission/recruiting-partner-performance-review/read-partner-performance-summary
+  - bss:permission/recruiting-partner-performance-review/list-partner-performance-summaries
+  basis: owned_by
+  roles:
+  - bss:role/recruiting-partner-liaison
 - id: bss:access/recruiting-partner-sourcing
   label: Find recruiting partners and help a team engage one
   description: Search for partners that fit a team's need, approve each recommendation, pass partner requirements to sourcing advice, ask Contract support for the contract, record agreed terms and the signed contract, and send a contract above the limits for Management Team signature.
@@ -392,6 +404,18 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/people-practice-trainer
+- id: bss:access/service-request-intake
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/service-request-intake/record-service-request
+  - bss:permission/service-request-intake/hand-over-service-request
+  - bss:permission/service-request-intake/read-service-request
+  - bss:permission/service-request-intake/list-routed-service-requests
+  basis: owned_by
+  roles:
+  - bss:role/service-request-coordinator
 - id: bss:access/take-up-new-member-first-tmlu
   label: Take up a new member's first TMLU
   description: Pass a new member on, or pick the member up, for the negotiation and recording of the first TMLU in the team's own records.
@@ -456,6 +480,16 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/team-purchasing-coordinator
+- id: bss:access/team-usage-reporting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/team-usage-reporting/issue-usage-report
+  - bss:permission/team-usage-reporting/read-usage-report
+  basis: owned_by
+  roles:
+  - bss:role/service-demand-analyst
 - id: bss:access/team-use-of-people-enablement
   label: Use People Enablement's hiring services as a team
   description: 'As the team running its own hiring: pick up the current materials, read the screening result and the partner recommendation it asked for, ask for help engaging a chosen partner, and tell Business Support that the hiring has ended.'
