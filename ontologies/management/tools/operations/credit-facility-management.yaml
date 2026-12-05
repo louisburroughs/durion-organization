@@ -1,0 +1,225 @@
+# Tool design for the capability "Credit facility management" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/credit-facility-management, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation approves borrowing, a facility counts as in place only
+# when signed under the authority Governance records, and no covenant report leaves
+# the company unapproved or outside the disclosure gate.
+
+id: "mgmt:tools/operations/credit-facility-management"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/credit-facility-management"
+contract: "mgmt:catalog/contract/credit-facility-management"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/credit-facility-management/read-facilities"
+    purpose: "Read the credit facilities in place and the borrowing capacity available under each."
+    kind: query
+    when_to_use: >-
+      Use it in a capital planning round, or when the cash forecast shows a shortfall, to learn
+      what borrowing capacity is available as a funding source.
+    when_not_to_use: >-
+      It does not show the lender's own wording, only Durion's terms. It says nothing about
+      whether borrowing is approved, and it does not show the cash forecast.
+    inputs: []
+    outputs:
+      - fact: "The credit facilities in place and the borrowing capacity available under each"
+        to: "mgmt:subdomain/capital-planning"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2, 4]
+    errors:
+      - "mgmt.not-found.credit-facility-not-recorded"
+      - "mgmt.undecided.cash-forecast-content-not-defined"
+    permission: "mgmt:permission/credit-facility-management/read-facilities"
+    callers:
+      roles:
+        - "mgmt:role/treasurer"
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How the borrowing capacity enters the forecast of available cash and funding sources is open (contract error behaviour; entry open question 2)."
+
+  - id: "mgmt:operation/credit-facility-management/record-facility"
+    purpose: "Record a facility as in place, renewed or closed, in Durion's own terms."
+    kind: command
+    when_to_use: >-
+      Use it when a facility agreement has been signed under the authority Governance records,
+      or when a facility in place is renewed or closed.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not approve borrowing and does not arrange anything
+      with a lender. Do not use it for an agreement that is not yet signed under authority.
+    inputs:
+      - fact: "The facility a lender has agreed, with its covenants"
+        from: "external party: banks and lenders"
+        personal_data: false
+        required: always
+      - fact: "That the facility agreement is signed under authority"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: conditional
+        note: "When a facility is recorded as in place."
+      - fact: "The approval to borrow"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: who may approve borrowing is not recorded (contract Inputs)."
+    outputs:
+      - fact: "The credit facilities in place and the borrowing capacity available under each"
+        to: "mgmt:subdomain/capital-planning"
+        personal_data: false
+      - fact: "That a facility is renewed or closed"
+        to: "mgmt:subdomain/capital-planning"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3, 4, 7]
+    errors:
+      - "mgmt.not-permitted.facility-signatory-not-authorized"
+      - "mgmt.undecided.borrowing-approval-not-defined"
+      - "mgmt.not-found.credit-facility-not-recorded"
+    permission: "mgmt:permission/credit-facility-management/record-facility"
+    callers:
+      roles:
+        - "mgmt:role/treasurer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Who may approve borrowing is not recorded (contract open question 1); no approval block is written until it is. The link from Governance has no cross-domain contract."
+
+  - id: "mgmt:operation/credit-facility-management/propose-covenant-report"
+    purpose: "Draft a covenant report for a facility from the financial figures supplied."
+    kind: command
+    when_to_use: >-
+      Use it when a covenant report falls due on a facility in place and the financial figures
+      for it have been supplied. The draft goes nowhere until a role holder approves it.
+    when_not_to_use: >-
+      Do not use it without the figures from the books. It sends nothing to a lender and
+      changes no figure.
+    inputs:
+      - fact: "The financial figures for covenant reporting"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The drafted covenant report, awaiting approval"
+        to: "mgmt:role/treasurer"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [4, 5]
+    errors:
+      - "mgmt.not-ready.covenant-figures-missing"
+      - "mgmt.not-found.credit-facility-not-recorded"
+      - "mgmt.undecided.covenant-at-risk-or-not-met"
+      - "mgmt.undecided.open-period-covenant-figures"
+    permission: "mgmt:permission/credit-facility-management/propose-covenant-report"
+    callers:
+      roles:
+        - "mgmt:role/treasurer"
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/treasurer"
+      moment: before_effect
+      what_is_approved: "That the drafted covenant report is the one to go to the lender."
+    open: true
+    open_note: "What follows a covenant at risk or not met, and whether open-period figures may be used, are open (contract open question 3; entry open question 5)."
+
+  - id: "mgmt:operation/credit-facility-management/approve-covenant-report"
+    purpose: "Approve a drafted covenant report so that it may be issued to the lender."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has read the draft against the figures
+      supplied and accepts it.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not send the report and does not pass it through
+      the disclosure gate.
+    inputs:
+      - fact: "The drafted covenant report"
+        from: "mgmt:subdomain/capital-planning"
+        personal_data: false
+        required: always
+      - fact: "The approval of a drafted covenant report"
+        from: "mgmt:role/treasurer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved covenant report"
+        to: "mgmt:subdomain/capital-planning"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [5]
+    errors:
+      - "mgmt.not-ready.covenant-figures-missing"
+      - "mgmt.undecided.covenant-at-risk-or-not-met"
+    permission: "mgmt:permission/credit-facility-management/approve-covenant-report"
+    callers:
+      roles:
+        - "mgmt:role/treasurer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/treasurer"
+      moment: before_effect
+      what_is_approved: "That the covenant report states the figures supplied and may go to the lender."
+    open: true
+    open_note: "Who may approve a covenant report is a role question and is not recorded (entry open question 6)."
+
+  - id: "mgmt:operation/credit-facility-management/issue-covenant-report"
+    purpose: "Issue an approved covenant report to the lender once it has passed the disclosure gate."
+    kind: command
+    when_to_use: >-
+      Use it when a covenant report is approved and has passed the disclosure gate in
+      Governance and Compliance.
+    when_not_to_use: >-
+      Do not use it for a draft, or for a report that has not passed the disclosure gate. It
+      sends nothing but the covenant report.
+    inputs:
+      - fact: "The approved covenant report"
+        from: "mgmt:subdomain/capital-planning"
+        personal_data: false
+        required: always
+      - fact: "That the report has passed the disclosure gate"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Governance and Compliance per the context map; no context-map row carries it."
+    outputs:
+      - fact: "The covenant report"
+        to: "external party: banks and lenders"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [4, 5, 6]
+    errors:
+      - "mgmt.not-ready.covenant-report-not-approved"
+      - "mgmt.not-ready.disclosure-gate-not-passed"
+      - "mgmt.undecided.disclosure-gate-for-lender-reporting"
+    permission: "mgmt:permission/credit-facility-management/issue-covenant-report"
+    callers:
+      roles:
+        - "mgmt:role/treasurer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How the disclosure gate works for a covenant report, and by what link the report reaches it, is not recorded (contract open question 2)."
+
+events: []
+
+open_questions:
+  - "No operation arranges a facility or approves borrowing: who may approve borrowing is not recorded (mgmt.undecided.borrowing-approval-not-defined)."
+  - "The interface with banks and lenders is external and goes through an anti-corruption layer; no event is defined for it because it is not a link between domains."
+  - "The links from Governance (signing authority) and to the disclosure gate have no cross-domain contract, so their facts are input facts only."
+  - "Whether a covenant at risk is reported to Enterprise risk as financial exposure is open; no operation reports it."

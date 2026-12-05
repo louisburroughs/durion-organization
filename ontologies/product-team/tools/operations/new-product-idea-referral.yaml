@@ -17,8 +17,8 @@ contract: "pt:catalog/contract/new-product-idea-referral"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a venture proposal workspace Durion builds."
 
 operations:
   - id: "pt:operation/new-product-idea-referral/propose-new-product-idea-referral"

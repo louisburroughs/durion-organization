@@ -4,6 +4,18 @@
 id: tech:tools/access-capabilities
 status: draft
 access_capabilities:
+- id: tech:access/advancement-and-transfer-reporting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/advancement-and-transfer-reporting/list-outcomes-to-report
+  - tech:permission/advancement-and-transfer-reporting/propose-outcome-report
+  - tech:permission/advancement-and-transfer-reporting/approve-outcome-report
+  - tech:permission/advancement-and-transfer-reporting/read-outcome-report
+  basis: owned_by
+  roles:
+  - tech:role/talent-pathway-steward
 - id: tech:access/allocate-team-responsibilities
   label: Allocate the team's responsibilities
   description: 'Keep the Technical Team''s allocation of responsibilities: see who holds what, see load, skills and gaps, and record a responsibility a member has agreed to take.'
@@ -92,6 +104,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/capability-assessor
+- id: tech:access/escalation-to-management
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/escalation-to-management/propose-escalation
+  - tech:permission/escalation-to-management/hand-over-escalation
+  - tech:permission/escalation-to-management/record-escalation-outcome
+  - tech:permission/escalation-to-management/read-escalation
+  basis: owned_by
+  roles:
+  - tech:role/consensus-facilitator
 - id: tech:access/facilitate-the-teams-side-of-allocation-and-tmlus
   label: Facilitate the team's side of allocations and TMLU negotiations
   description: See the allocation, its load and gaps, and whether a member's TMLU negotiation is open or concluded, to facilitate the team's consensus on an allocation and the team's side of a negotiation. No change to either.
@@ -103,6 +127,18 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/consensus-facilitator
+- id: tech:access/graduate-intake
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/graduate-intake/record-graduate-received
+  - tech:permission/graduate-intake/record-intake-arrangements
+  - tech:permission/graduate-intake/hand-over-to-onboarding
+  - tech:permission/graduate-intake/list-graduates-in-intake
+  basis: owned_by
+  roles:
+  - tech:role/onboarding-guide
 - id: tech:access/hire-coordination
   label: Coordinating a Technical Team hire
   description: 'Carry a hire the Technical Team has selected through the team''s side of the corporate procedures: check what it lacks, prepare and approve the hand-over, and hand the selected hire to the Management Team.'
@@ -293,6 +329,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/tmlu-steward
+- id: tech:access/team-work-planning
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/team-work-planning/read-work-plan
+  - tech:permission/team-work-planning/check-fixed-dates
+  - tech:permission/team-work-planning/propose-work-plan-draft
+  - tech:permission/team-work-planning/record-work-plan
+  basis: owned_by
+  roles:
+  - tech:role/work-coordinator
 - id: tech:access/technical-skills-framework-contribution
   label: Contributing to the technical skills framework
   description: Read the framework and draft changes to its skills and levels from mentoring practice or from the advancement and transfer criteria, for the accountable role to approve.
@@ -324,6 +372,20 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - mgmt:role/people-and-pay-framework-steward
+- id: tech:access/tmlu-record-keeping
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/tmlu-record-keeping/record-agreed-tmlu
+  - tech:permission/tmlu-record-keeping/read-tmlu-record
+  - tech:permission/tmlu-record-keeping/check-tmlu-record
+  - tech:permission/tmlu-record-keeping/record-tmlu-record-closed
+  - tech:permission/tmlu-record-keeping/record-legal-hold
+  - tech:permission/tmlu-record-keeping/dispose-tmlu-record
+  basis: owned_by
+  roles:
+  - tech:role/tmlu-steward
 - id: tech:access/transfer-availability-stewardship
   label: Making ready members available for selection
   description: Prepare and approve the listing of members found ready to transfer, see who is still available, and end a listing. Never selects or moves a member.

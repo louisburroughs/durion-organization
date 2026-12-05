@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/corporate-restructuring-and-transactions"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: manual
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a portfolio and workforce planning workspace Durion builds."
 
 operations:
   - id: "mgmt:operation/corporate-restructuring-and-transactions/read-corporate-transaction"

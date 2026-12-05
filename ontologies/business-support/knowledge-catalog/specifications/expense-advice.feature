@@ -1,0 +1,44 @@
+# id: bss:catalog/specification/expense-advice
+# status: draft
+# steward: TBD
+# capability: bss:capability/expense-advice
+# sources: ontologies/business-support/domain-models/domain-map.md (Financial Advisory; scope decision "Funding"; Decisions from review),
+#          ontologies/business-support/domain-models/context-map.md (Financial Advisory -> Product Teams; row "product results"),
+#          mgmt:rag/organizational-operating-model (section 09; evidence, a working draft)
+# rules: bss:catalog/policy/financial-advice-is-advisory, bss:catalog/policy/alternatives-when-a-plan-does-not-fit,
+#        pt:catalog/invariant/consensus-not-voting
+# Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle;
+# whether a role reviews the advice before or after the team receives it is an open question in the capability entry.
+Feature: Expense advice
+  Advises a team on planned and recurring expenses and how they affect its product economics and budget.
+  The team decides; advice never becomes approval.
+
+  Background:
+    Given a Product Team that is drafting or revising its operating budget
+    And the team has stated a planned or recurring expense
+    And the Team finance steward holds the team's draft operating budget
+
+  Scenario: A team is shown how an expense affects its product economics and its budget
+    Given the product results for the team's product are available from Product economics & profit participation
+    When the team asks the Business Support Team for expense advice
+    Then the team receives advice on how the expense affects its product economics
+    And the team receives advice on how the expense affects its operating budget
+    And the decision on the expense stays with the team
+
+  Scenario: The team decides, whatever the advice says
+    Given the team has received advice that the expense does not fit its operating budget
+    When the team decides by consensus to go ahead with the expense
+    Then the team's decision stands
+    And no approval from the Business Support Team is needed for the decision
+
+  Scenario: An expense that does not fit leads to alternatives, not a refusal
+    Given the expense does not fit the team's operating budget
+    When the expense advice is given
+    Then the advice states that the expense does not fit
+    And the team is offered funding, phasing or cost alternatives
+    And the choice among them stays with the team
+
+  Scenario: Advice pays nothing and records nothing in the books
+    When the team receives expense advice
+    Then no payment, reimbursement or entry in the books is made by the Business Support Team
+    And no charge for the advice is made to the team

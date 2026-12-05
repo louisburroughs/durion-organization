@@ -226,6 +226,36 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read the approved view of where demand for Business Support's services needs capacity.
   described: true
+- id: bss:permission/expense-advice/issue-expense-advice
+  capability: bss:capability/expense-advice
+  kind: command
+  operations:
+  - bss:operation/expense-advice/issue-expense-advice
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/expense-advice/hand-over-team-budget
+  capability: bss:capability/expense-advice
+  kind: command
+  operations:
+  - bss:operation/expense-advice/hand-over-team-budget
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/expense-advice/list-expense-advice
+  capability: bss:capability/expense-advice
+  kind: query
+  operations:
+  - bss:operation/expense-advice/list-expense-advice
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/funding-and-phasing-options/propose-alternatives
   capability: bss:capability/funding-and-phasing-options
   kind: command
@@ -316,6 +346,36 @@ permissions:
   ai_agent: with_person
   description: 'Record how the Business Support Team''s own hire ended: the person employed and placed in the team, declined on a published condition, or withdrawn. Never the findings of a check.'
   described: true
+- id: bss:permission/identity-lifecycle-management/issue-identity
+  capability: bss:capability/identity-lifecycle-management
+  kind: command
+  operations:
+  - bss:operation/identity-lifecycle-management/issue-identity
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/identity-lifecycle-management/withdraw-identity
+  capability: bss:capability/identity-lifecycle-management
+  kind: command
+  operations:
+  - bss:operation/identity-lifecycle-management/withdraw-identity
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/identity-lifecycle-management/check-identity
+  capability: bss:capability/identity-lifecycle-management
+  kind: query
+  operations:
+  - bss:operation/identity-lifecycle-management/check-identity
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: bss:permission/legal-constraint-explanation/hand-over-legal-question
   capability: bss:capability/legal-constraint-explanation
   kind: command
@@ -646,6 +706,56 @@ permissions:
   ai_agent: with_person
   description: Read the published privacy requirements and an approved explanation of them. Holds no personal data.
   described: true
+- id: bss:permission/privileged-access-register/record-privileged-access
+  capability: bss:capability/privileged-access-register
+  kind: command
+  operations:
+  - bss:operation/privileged-access-register/record-privileged-access
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/privileged-access-register/read-privileged-access
+  capability: bss:capability/privileged-access-register
+  kind: query
+  operations:
+  - bss:operation/privileged-access-register/read-privileged-access
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/privileged-access-register/list-single-holder-access
+  capability: bss:capability/privileged-access-register
+  kind: query
+  operations:
+  - bss:operation/privileged-access-register/list-single-holder-access
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/product-p-l-reporting/record-product-p-l-view
+  capability: bss:capability/product-p-l-reporting
+  kind: command
+  operations:
+  - bss:operation/product-p-l-reporting/record-product-p-l-view
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/product-p-l-reporting/read-product-p-l-view
+  capability: bss:capability/product-p-l-reporting
+  kind: query
+  operations:
+  - bss:operation/product-p-l-reporting/read-product-p-l-view
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: bss:permission/recruiting-partner-engagement-support/request-engagement-support
   capability: bss:capability/recruiting-partner-engagement-support
   kind: command
@@ -804,6 +914,36 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/retention-schedule-management/propose-retention-period
+  capability: bss:capability/retention-schedule-management
+  kind: command
+  operations:
+  - bss:operation/retention-schedule-management/propose-retention-period
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/retention-schedule-management/approve-retention-period
+  capability: bss:capability/retention-schedule-management
+  kind: command
+  operations:
+  - bss:operation/retention-schedule-management/approve-retention-period
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/retention-schedule-management/read-retention-period
+  capability: bss:capability/retention-schedule-management
+  kind: query
+  operations:
+  - bss:operation/retention-schedule-management/read-retention-period
+  personal_data: false
+  approval: false
+  ai_agent: with_person
   description: TODO
   described: false
 - id: bss:permission/role-and-pay-framework-alignment/check-materials-alignment
@@ -1176,6 +1316,36 @@ permissions:
   ai_agent: with_person
   description: Lets the TMLU facilitator and the requesting team's TMLU steward see whether a requested facilitation has been received, is under way or has ended; never any content.
   described: true
+- id: bss:permission/tmlu-negotiation/read-negotiation-status
+  capability: bss:capability/tmlu-negotiation
+  kind: query
+  operations:
+  - bss:operation/tmlu-negotiation/read-negotiation-status
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/tmlu-negotiation/record-negotiation-opened
+  capability: bss:capability/tmlu-negotiation
+  kind: command
+  operations:
+  - bss:operation/tmlu-negotiation/record-negotiation-opened
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/tmlu-negotiation/record-negotiation-concluded
+  capability: bss:capability/tmlu-negotiation
+  kind: command
+  operations:
+  - bss:operation/tmlu-negotiation/record-negotiation-concluded
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/vacancy-definition/propose-role-description
   capability: bss:capability/vacancy-definition
   kind: command

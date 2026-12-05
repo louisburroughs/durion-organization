@@ -184,6 +184,17 @@ access_capabilities:
   roles:
   - pt:role/product-marketer
   - pt:role/pricing-steward
+- id: pt:access/member-departure-handling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/member-departure-handling/record-resignation
+  - pt:permission/member-departure-handling/hand-over-resignation
+  - pt:permission/member-departure-handling/read-departure
+  basis: owned_by
+  roles:
+  - pt:role/membership-coordinator
 - id: pt:access/member-exchange-arrangement
   label: Arranging a member exchange
   description: Recording a proposed exchange of members with another team and its outcome once each team has decided, and reading the agreed exchange. People only; no AI agent.

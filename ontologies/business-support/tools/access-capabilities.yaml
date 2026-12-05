@@ -133,6 +133,17 @@ access_capabilities:
   - bss:role/service-catalog-owner
   - bss:role/bss-work-coordinator
   - bss:role/bss-membership-coordinator
+- id: bss:access/expense-advice
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/expense-advice/issue-expense-advice
+  - bss:permission/expense-advice/hand-over-team-budget
+  - bss:permission/expense-advice/list-expense-advice
+  basis: owned_by
+  roles:
+  - bss:role/pricing-and-budget-advisor
 - id: bss:access/funding-and-phasing-advice
   label: Advise a team whose plan does not fit its budget
   description: Work out funding, phasing or lower-cost alternatives for a team that has asked, and give them to the team as advice.
@@ -152,6 +163,17 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/product-economics-analyst
+- id: bss:access/identity-lifecycle-management
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/identity-lifecycle-management/issue-identity
+  - bss:permission/identity-lifecycle-management/withdraw-identity
+  - bss:permission/identity-lifecycle-management/check-identity
+  basis: owned_by
+  roles:
+  - bss:role/access-administrator
 - id: bss:access/legal-constraint-explaining
   label: Explaining legal constraints to a team
   description: Putting a team's question to the outside legal expert service, recording what comes back, preparing the explanation and approving it before the team is told.
@@ -486,6 +508,27 @@ access_capabilities:
   - bss:role/regulatory-advisor
   - bss:role/people-practice-trainer
   - bss:role/candidate-screener
+- id: bss:access/privileged-access-register
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/privileged-access-register/record-privileged-access
+  - bss:permission/privileged-access-register/read-privileged-access
+  - bss:permission/privileged-access-register/list-single-holder-access
+  basis: owned_by
+  roles:
+  - bss:role/access-administrator
+- id: bss:access/product-p-l-reporting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/product-p-l-reporting/record-product-p-l-view
+  - bss:permission/product-p-l-reporting/read-product-p-l-view
+  basis: owned_by
+  roles:
+  - bss:role/product-economics-analyst
 - id: bss:access/recruiting-partner-results-tracking
   label: Track how engaged recruiting partners perform
   description: Collect each engaged partner's results, keep its performance summary up to date, and look over the summaries in the periodic review.
@@ -545,6 +588,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/bss-membership-coordinator
+- id: bss:access/retention-schedule-management
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/retention-schedule-management/propose-retention-period
+  - bss:permission/retention-schedule-management/approve-retention-period
+  - bss:permission/retention-schedule-management/read-retention-period
+  basis: owned_by
+  roles:
+  - bss:role/records-manager
 - id: bss:access/satisfaction-prompting-at-request-close
   label: Ask a team at the close of its request
   description: Putting the satisfaction question to a team when its request has been handled.
@@ -735,6 +789,17 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/membership-coordinator
+- id: bss:access/tmlu-negotiation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/tmlu-negotiation/read-negotiation-status
+  - bss:permission/tmlu-negotiation/record-negotiation-opened
+  - bss:permission/tmlu-negotiation/record-negotiation-concluded
+  basis: owned_by
+  roles:
+  - bss:role/bss-tmlu-record-keeper
 - id: bss:access/tmlu-negotiation-facilitation
   label: Facilitate a TMLU negotiation
   description: 'The work of facilitating a negotiation of TMLU commitments a team asked to have facilitated: offering wording options, recording that the facilitation has ended and seeing where a facilitation stands.'

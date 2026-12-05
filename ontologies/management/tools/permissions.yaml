@@ -116,6 +116,56 @@ permissions:
   ai_agent: unattended
   description: Lets the holder read which benefit plans are on offer under the approved programme; it shows nothing about any employee.
   described: true
+- id: mgmt:permission/board-reporting/read-board-decision
+  capability: mgmt:capability/board-reporting
+  kind: query
+  operations:
+  - mgmt:operation/board-reporting/read-board-decision
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/board-reporting/propose-board-pack
+  capability: mgmt:capability/board-reporting
+  kind: command
+  operations:
+  - mgmt:operation/board-reporting/propose-board-pack
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/board-reporting/approve-board-pack
+  capability: mgmt:capability/board-reporting
+  kind: command
+  operations:
+  - mgmt:operation/board-reporting/approve-board-pack
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/board-reporting/issue-board-pack
+  capability: mgmt:capability/board-reporting
+  kind: command
+  operations:
+  - mgmt:operation/board-reporting/issue-board-pack
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/board-reporting/record-board-decision
+  capability: mgmt:capability/board-reporting
+  kind: command
+  operations:
+  - mgmt:operation/board-reporting/record-board-decision
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/bonus-payout/record-bonus-allocations
   capability: mgmt:capability/bonus-payout
   kind: command
@@ -186,6 +236,56 @@ permissions:
   ai_agent: with_person
   description: Pass the funding envelopes of a decided allocation to Product portfolio management.
   described: true
+- id: mgmt:permission/cash-flow-and-treasury-management/read-cash-forecast
+  capability: mgmt:capability/cash-flow-and-treasury-management
+  kind: query
+  operations:
+  - mgmt:operation/cash-flow-and-treasury-management/read-cash-forecast
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/cash-flow-and-treasury-management/propose-cash-forecast
+  capability: mgmt:capability/cash-flow-and-treasury-management
+  kind: command
+  operations:
+  - mgmt:operation/cash-flow-and-treasury-management/propose-cash-forecast
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/cash-flow-and-treasury-management/approve-cash-forecast
+  capability: mgmt:capability/cash-flow-and-treasury-management
+  kind: command
+  operations:
+  - mgmt:operation/cash-flow-and-treasury-management/approve-cash-forecast
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/cash-flow-and-treasury-management/decline-cash-forecast
+  capability: mgmt:capability/cash-flow-and-treasury-management
+  kind: command
+  operations:
+  - mgmt:operation/cash-flow-and-treasury-management/decline-cash-forecast
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/cash-flow-and-treasury-management/hand-over-financial-exposure
+  capability: mgmt:capability/cash-flow-and-treasury-management
+  kind: command
+  operations:
+  - mgmt:operation/cash-flow-and-treasury-management/hand-over-financial-exposure
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/collective-separation-measures/record-measure-plan
   capability: mgmt:capability/collective-separation-measures
   kind: command
@@ -366,6 +466,56 @@ permissions:
   ai_agent: with_person
   description: Record that a company-level restructuring or transaction is completed, or abandoned with the reasons.
   described: true
+- id: mgmt:permission/credit-facility-management/read-facilities
+  capability: mgmt:capability/credit-facility-management
+  kind: query
+  operations:
+  - mgmt:operation/credit-facility-management/read-facilities
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/credit-facility-management/record-facility
+  capability: mgmt:capability/credit-facility-management
+  kind: command
+  operations:
+  - mgmt:operation/credit-facility-management/record-facility
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/credit-facility-management/propose-covenant-report
+  capability: mgmt:capability/credit-facility-management
+  kind: command
+  operations:
+  - mgmt:operation/credit-facility-management/propose-covenant-report
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/credit-facility-management/approve-covenant-report
+  capability: mgmt:capability/credit-facility-management
+  kind: command
+  operations:
+  - mgmt:operation/credit-facility-management/approve-covenant-report
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/credit-facility-management/issue-covenant-report
+  capability: mgmt:capability/credit-facility-management
+  kind: command
+  operations:
+  - mgmt:operation/credit-facility-management/issue-covenant-report
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/decision-conflict-handling/record-personal-stake
   capability: mgmt:capability/decision-conflict-handling
   kind: command
@@ -526,6 +676,96 @@ permissions:
   ai_agent: with_person
   description: Lets the holder examine a person's evidence of the right to work and record whether the published condition is met; intake is told the answer only.
   described: true
+- id: mgmt:permission/exit-feedback-collection/request-exit-feedback
+  capability: mgmt:capability/exit-feedback-collection
+  kind: command
+  operations:
+  - mgmt:operation/exit-feedback-collection/request-exit-feedback
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/exit-feedback-collection/record-exit-feedback
+  capability: mgmt:capability/exit-feedback-collection
+  kind: command
+  operations:
+  - mgmt:operation/exit-feedback-collection/record-exit-feedback
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/exit-feedback-collection/hand-over-conversation
+  capability: mgmt:capability/exit-feedback-collection
+  kind: command
+  operations:
+  - mgmt:operation/exit-feedback-collection/hand-over-conversation
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/exit-feedback-collection/hand-over-aggregate-signal
+  capability: mgmt:capability/exit-feedback-collection
+  kind: command
+  operations:
+  - mgmt:operation/exit-feedback-collection/hand-over-aggregate-signal
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/exit-feedback-collection/read-exit-feedback
+  capability: mgmt:capability/exit-feedback-collection
+  kind: query
+  operations:
+  - mgmt:operation/exit-feedback-collection/read-exit-feedback
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/finance-system-configuration/check-envelope-configuration
+  capability: mgmt:capability/finance-system-configuration
+  kind: query
+  operations:
+  - mgmt:operation/finance-system-configuration/check-envelope-configuration
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/finance-system-configuration/propose-configuration-change
+  capability: mgmt:capability/finance-system-configuration
+  kind: command
+  operations:
+  - mgmt:operation/finance-system-configuration/propose-configuration-change
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/finance-system-configuration/approve-configuration-change
+  capability: mgmt:capability/finance-system-configuration
+  kind: command
+  operations:
+  - mgmt:operation/finance-system-configuration/approve-configuration-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/finance-system-configuration/decline-configuration-change
+  capability: mgmt:capability/finance-system-configuration
+  kind: command
+  operations:
+  - mgmt:operation/finance-system-configuration/decline-configuration-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/funding-envelope-accounting/record-funding-envelope
   capability: mgmt:capability/funding-envelope-accounting
   kind: command
@@ -806,6 +1046,116 @@ permissions:
   ai_agent: unattended
   description: May see how far the setup of a new employee has got and what it is waiting for.
   described: true
+- id: mgmt:permission/leave-administration/record-leave
+  capability: mgmt:capability/leave-administration
+  kind: command
+  operations:
+  - mgmt:operation/leave-administration/record-leave
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/leave-administration/check-leave-entitlement
+  capability: mgmt:capability/leave-administration
+  kind: query
+  operations:
+  - mgmt:operation/leave-administration/check-leave-entitlement
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/leave-administration/read-leave-record
+  capability: mgmt:capability/leave-administration
+  kind: query
+  operations:
+  - mgmt:operation/leave-administration/read-leave-record
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/leave-administration/hand-over-leave-balance-at-separation
+  capability: mgmt:capability/leave-administration
+  kind: command
+  operations:
+  - mgmt:operation/leave-administration/hand-over-leave-balance-at-separation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/leave-administration/record-long-absence
+  capability: mgmt:capability/leave-administration
+  kind: command
+  operations:
+  - mgmt:operation/leave-administration/record-long-absence
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/member-departure-handover/propose-handover-inventory
+  capability: mgmt:capability/member-departure-handover
+  kind: command
+  operations:
+  - mgmt:operation/member-departure-handover/propose-handover-inventory
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/member-departure-handover/record-handover
+  capability: mgmt:capability/member-departure-handover
+  kind: command
+  operations:
+  - mgmt:operation/member-departure-handover/record-handover
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/member-departure-handover/read-handover
+  capability: mgmt:capability/member-departure-handover
+  kind: query
+  operations:
+  - mgmt:operation/member-departure-handover/read-handover
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/member-resignation-intake/record-resignation
+  capability: mgmt:capability/member-resignation-intake
+  kind: command
+  operations:
+  - mgmt:operation/member-resignation-intake/record-resignation
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/member-resignation-intake/hand-over-resignation
+  capability: mgmt:capability/member-resignation-intake
+  kind: command
+  operations:
+  - mgmt:operation/member-resignation-intake/hand-over-resignation
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/member-resignation-intake/read-resignation
+  capability: mgmt:capability/member-resignation-intake
+  kind: query
+  operations:
+  - mgmt:operation/member-resignation-intake/read-resignation
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/new-hire-intake/record-selected-hire
   capability: mgmt:capability/new-hire-intake
   kind: command
@@ -1686,6 +2036,26 @@ permissions:
   ai_agent: with_person
   description: Pass the person the Management Team has selected, and the published role, to Talent acquisition to be employed. Passes on the selected person's identity.
   described: true
+- id: mgmt:permission/team-spend-reporting/issue-spend-report
+  capability: mgmt:capability/team-spend-reporting
+  kind: command
+  operations:
+  - mgmt:operation/team-spend-reporting/issue-spend-report
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/team-spend-reporting/read-spend-report
+  capability: mgmt:capability/team-spend-reporting
+  kind: query
+  operations:
+  - mgmt:operation/team-spend-reporting/read-spend-report
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/technical-team-placement/propose-placement-options
   capability: mgmt:capability/technical-team-placement
   kind: command

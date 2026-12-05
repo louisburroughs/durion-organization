@@ -6,6 +6,46 @@ status: draft
 generated_from:
 - operations/*.yaml
 permissions:
+- id: tech:permission/advancement-and-transfer-reporting/list-outcomes-to-report
+  capability: tech:capability/advancement-and-transfer-reporting
+  kind: query
+  operations:
+  - tech:operation/advancement-and-transfer-reporting/list-outcomes-to-report
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/advancement-and-transfer-reporting/propose-outcome-report
+  capability: tech:capability/advancement-and-transfer-reporting
+  kind: command
+  operations:
+  - tech:operation/advancement-and-transfer-reporting/propose-outcome-report
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/advancement-and-transfer-reporting/approve-outcome-report
+  capability: tech:capability/advancement-and-transfer-reporting
+  kind: command
+  operations:
+  - tech:operation/advancement-and-transfer-reporting/approve-outcome-report
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/advancement-and-transfer-reporting/read-outcome-report
+  capability: tech:capability/advancement-and-transfer-reporting
+  kind: query
+  operations:
+  - tech:operation/advancement-and-transfer-reporting/read-outcome-report
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/capability-assessment/check-assessment-readiness
   capability: tech:capability/capability-assessment
   kind: query
@@ -146,6 +186,86 @@ permissions:
   ai_agent: with_person
   description: Read a person's agreed development plan.
   described: true
+- id: tech:permission/escalation-to-management/propose-escalation
+  capability: tech:capability/escalation-to-management
+  kind: command
+  operations:
+  - tech:operation/escalation-to-management/propose-escalation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/escalation-to-management/hand-over-escalation
+  capability: tech:capability/escalation-to-management
+  kind: command
+  operations:
+  - tech:operation/escalation-to-management/hand-over-escalation
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/escalation-to-management/record-escalation-outcome
+  capability: tech:capability/escalation-to-management
+  kind: command
+  operations:
+  - tech:operation/escalation-to-management/record-escalation-outcome
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/escalation-to-management/read-escalation
+  capability: tech:capability/escalation-to-management
+  kind: query
+  operations:
+  - tech:operation/escalation-to-management/read-escalation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/graduate-intake/record-graduate-received
+  capability: tech:capability/graduate-intake
+  kind: command
+  operations:
+  - tech:operation/graduate-intake/record-graduate-received
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/graduate-intake/record-intake-arrangements
+  capability: tech:capability/graduate-intake
+  kind: command
+  operations:
+  - tech:operation/graduate-intake/record-intake-arrangements
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/graduate-intake/hand-over-to-onboarding
+  capability: tech:capability/graduate-intake
+  kind: command
+  operations:
+  - tech:operation/graduate-intake/hand-over-to-onboarding
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/graduate-intake/list-graduates-in-intake
+  capability: tech:capability/graduate-intake
+  kind: query
+  operations:
+  - tech:operation/graduate-intake/list-graduates-in-intake
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/hiring-within-corporate-procedures/check-hire-readiness
   capability: tech:capability/hiring-within-corporate-procedures
   kind: query
@@ -466,6 +586,46 @@ permissions:
   ai_agent: unattended
   description: See whether the sandbox for a stated need, or the lab environment for a person being onboarded, is ready or what it is waiting for; changes nothing.
   described: true
+- id: tech:permission/team-work-planning/read-work-plan
+  capability: tech:capability/team-work-planning
+  kind: query
+  operations:
+  - tech:operation/team-work-planning/read-work-plan
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/team-work-planning/check-fixed-dates
+  capability: tech:capability/team-work-planning
+  kind: query
+  operations:
+  - tech:operation/team-work-planning/check-fixed-dates
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/team-work-planning/propose-work-plan-draft
+  capability: tech:capability/team-work-planning
+  kind: command
+  operations:
+  - tech:operation/team-work-planning/propose-work-plan-draft
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/team-work-planning/record-work-plan
+  capability: tech:capability/team-work-planning
+  kind: command
+  operations:
+  - tech:operation/team-work-planning/record-work-plan
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/technical-skills-framework/read-skills-framework
   capability: tech:capability/technical-skills-framework
   kind: query
@@ -526,6 +686,66 @@ permissions:
   ai_agent: none
   description: Record that a member and the team have themselves reached negotiated commitments, so that the team can be asked to agree the TMLU. People only; does not agree or record the TMLU.
   described: true
+- id: tech:permission/tmlu-record-keeping/record-agreed-tmlu
+  capability: tech:capability/tmlu-record-keeping
+  kind: command
+  operations:
+  - tech:operation/tmlu-record-keeping/record-agreed-tmlu
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/tmlu-record-keeping/read-tmlu-record
+  capability: tech:capability/tmlu-record-keeping
+  kind: query
+  operations:
+  - tech:operation/tmlu-record-keeping/read-tmlu-record
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/tmlu-record-keeping/check-tmlu-record
+  capability: tech:capability/tmlu-record-keeping
+  kind: query
+  operations:
+  - tech:operation/tmlu-record-keeping/check-tmlu-record
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/tmlu-record-keeping/record-tmlu-record-closed
+  capability: tech:capability/tmlu-record-keeping
+  kind: command
+  operations:
+  - tech:operation/tmlu-record-keeping/record-tmlu-record-closed
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/tmlu-record-keeping/record-legal-hold
+  capability: tech:capability/tmlu-record-keeping
+  kind: command
+  operations:
+  - tech:operation/tmlu-record-keeping/record-legal-hold
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/tmlu-record-keeping/dispose-tmlu-record
+  capability: tech:capability/tmlu-record-keeping
+  kind: command
+  operations:
+  - tech:operation/tmlu-record-keeping/dispose-tmlu-record
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: tech:permission/transfer-candidate-availability/propose-availability-profile
   capability: tech:capability/transfer-candidate-availability
   kind: command

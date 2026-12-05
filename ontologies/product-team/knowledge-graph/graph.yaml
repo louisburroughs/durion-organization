@@ -1462,6 +1462,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Passing the resignation on is a fixed step; the conversation, handover and reallocation need members, with AI helping capture knowledge."
+    sources: ["pt:catalog/capability/member-departure-handling", "pt:catalog/contract/member-departure-handling"]
   - id: pt:capability/team-rebuild-cooperation
     type: Capability
     label: "Team rebuild cooperation"
@@ -1649,6 +1650,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Projections compute from prices, subscriptions and planned spend, but the assumptions behind them need a role holder's judgement and approval."
+    sources: ["pt:catalog/capability/revenue-and-cost-forecasting", "pt:catalog/contract/revenue-and-cost-forecasting"]
   - id: pt:capability/financial-risk-reporting
     type: Capability
     label: "Financial risk reporting"
@@ -6306,6 +6308,44 @@ nodes:
       status: draft
       glossary: pt:catalog/glossary
     sources: ["pt:catalog/glossary"]
+  - id: pt:specification/member-departure-handling
+    type: Document
+    label: "Member departure handling (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/member-departure-handling"]
+  - id: pt:specification/revenue-and-cost-forecasting
+    type: Document
+    label: "Revenue and cost forecasting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/revenue-and-cost-forecasting"]
+  - id: pt:contract/member-departure-handling
+    type: Document
+    label: "Member departure handling: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/member-departure-handling"]
+  - id: pt:contract/membership-hiring-to-employment-separation-team-members-resignation
+    type: Document
+    label: "Membership & hiring to Employment & separation, a team member's resignation: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/membership-hiring-to-employment-separation-team-members-resignation"]
+  - id: pt:contract/revenue-and-cost-forecasting
+    type: Document
+    label: "Revenue and cost forecasting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/revenue-and-cost-forecasting"]
 
 edges:
   - from: pt:domain/product-development
@@ -19601,3 +19641,36 @@ edges:
     props:
       basis: "ontologies/management/domain-models/journey-map.md; pt:catalog/contract/product-handover guarantee 5"
       note: "Stage 4 before stage 5; the handover sets no commitment. Mere order."
+  - from: pt:subdomain/team-budget-pl
+    to: mgmt:contract/payables-to-team-budget-pl-spend-against-budget
+    type: documented_by
+  - from: pt:capability/member-departure-handling
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: pt:capability/member-departure-handling
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: pt:capability/member-departure-handling
+    to: pt:policy/team-manages-its-own-key-person-dependency
+    type: governed_by
+  - from: pt:capability/member-departure-handling
+    to: pt:specification/member-departure-handling
+    type: documented_by
+  - from: pt:capability/revenue-and-cost-forecasting
+    to: bss:policy/financial-advice-is-advisory
+    type: governed_by
+  - from: pt:capability/revenue-and-cost-forecasting
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/revenue-and-cost-forecasting
+    to: pt:specification/revenue-and-cost-forecasting
+    type: documented_by
+  - from: pt:capability/member-departure-handling
+    to: pt:contract/member-departure-handling
+    type: documented_by
+  - from: pt:subdomain/membership-hiring
+    to: pt:contract/membership-hiring-to-employment-separation-team-members-resignation
+    type: documented_by
+  - from: pt:capability/revenue-and-cost-forecasting
+    to: pt:contract/revenue-and-cost-forecasting
+    type: documented_by

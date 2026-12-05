@@ -1,0 +1,160 @@
+# Tool design for the capability "Member departure handling". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/member-departure-handling, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here ends or settles an employment, passes a team's
+# removal of a member on as a resignation, removes access, recovers a device, or
+# changes or passes on a TMLU.
+
+id: "pt:tools/operations/member-departure-handling"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/member-departure-handling"
+contract: "pt:catalog/contract/member-departure-handling"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/member-departure-handling/record-resignation"
+    purpose: "Record that a Product Team member's resignation has been received in the team."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Membership coordinator role has received a member's resignation
+      from the member, so that it can be passed on for the employment side.
+    when_not_to_use: >-
+      It passes nothing to the Management Team and tells nobody. Do not use it for a person who is not a
+      member of the Product Team, for a team's removal of a member, or for a departure that is not the
+      member's own resignation. Never used with no person present.
+    inputs:
+      - fact: "That a Product Team member has told the team the member is resigning"
+        from: "pt:role/membership-coordinator"
+        personal_data: true
+        required: always
+        note: "Received from the member; no role in the graph stands for a member. What else it holds is open (contract open question 3)."
+      - fact: "Who the members of the Product Team are"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: "Where it is recorded is open (contract open question 6)."
+    outputs:
+      - fact: "That the member's resignation has been received in the team"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [5, 8]
+    errors:
+      - "pt.not-found.person-not-a-team-member"
+      - "pt.not-permitted.team-removal-not-a-resignation"
+      - "pt.undecided.departure-route-not-defined"
+    permission: "pt:permission/member-departure-handling/record-resignation"
+    callers:
+      roles:
+        - "pt:role/membership-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What a resignation holds, whether the member's reason is ever taken in, and a departure other than by resignation are open (contract open questions 3 and 4)."
+
+  - id: "pt:operation/member-departure-handling/hand-over-resignation"
+    purpose: "Pass a resignation received in the team to Employment & separation for the employment side, and tell the roles who handle the team's side."
+    kind: command
+    when_to_use: >-
+      Use it once a member's resignation has been received in the team, to pass it to Employment & separation
+      and to tell the TMLU steward and the Continuity steward that the member is leaving.
+    when_not_to_use: >-
+      It ends no employment and settles no pay or benefits: those are handled in the Management Team.
+      It removes no access and recovers no device, and passes on nothing of the member's TMLU.
+      Do not use it for a team's removal of a member. Never used with no person present.
+    inputs:
+      - fact: "That the member's resignation has been received in the team"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "That a Product Team member has resigned"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
+      - fact: "That the member's responsibilities need reallocating"
+        to: "pt:role/tmlu-steward"
+        personal_data: true
+      - fact: "That a departure may affect the product's continuity"
+        to: "pt:role/continuity-steward"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
+    errors:
+      - "pt.not-ready.resignation-not-received"
+      - "pt.not-permitted.employment-side-outside-the-team"
+      - "pt.not-permitted.team-removal-not-a-resignation"
+      - "pt.not-permitted.access-and-devices-outside-membership-hiring"
+      - "pt.not-permitted.tmlu-content-stays-in-team"
+      - "pt.withdrawn.resignation-withdrawn-by-member"
+      - "pt.undecided.team-leaver-signal-not-defined"
+    permission: "pt:permission/member-departure-handling/hand-over-resignation"
+    callers:
+      roles:
+        - "pt:role/membership-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Any time within which a resignation is passed on, a withdrawn resignation, the notice to Product succession & continuity (no context-map row) and any signal for the removal of access are open (contract open questions 1, 2, 3 and 5)."
+
+  - id: "pt:operation/member-departure-handling/read-departure"
+    purpose: "Read where a member's resignation stands in the team: received, passed on, roles told."
+    kind: query
+    when_to_use: >-
+      Use it to see whether a resignation has been passed to Employment & separation and whether the TMLU
+      steward and the Continuity steward have been told, before reallocating responsibilities or assessing
+      the effect on the product's continuity.
+    when_not_to_use: >-
+      It changes nothing. It does not show the employment side (whether or when the employment ends), nor
+      whether the member's access has been removed or devices recovered.
+    inputs:
+      - fact: "Who the members of the Product Team are"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "Where the member's resignation stands in the team"
+        to: "pt:role/membership-coordinator"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2, 6]
+    errors:
+      - "pt.not-found.person-not-a-team-member"
+    permission: "pt:permission/member-departure-handling/read-departure"
+    callers:
+      roles:
+        - "pt:role/membership-coordinator"
+        - "pt:role/tmlu-steward"
+        - "pt:role/continuity-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "pt:event/member-departure-handling/team-members-resignation"
+    direction: emits
+    fact: "A team member's resignation, passed on for the employment side"
+    personal_data: true
+    cross_domain_contract: "pt:catalog/contract/membership-hiring-to-employment-separation-team-members-resignation"
+    counterpart: "mgmt:subdomain/employment-separation"
+    operation: "pt:operation/member-departure-handling/hand-over-resignation"
+
+open_questions:
+  - "No event is written for the notice to Product succession & continuity, or for any signal to Identity & access management or Workplace technology & support that a member is leaving: no context-map row and no cross-domain contract carries either (contract open questions 1 and 2). They are named as facts or left out."
+  - "No operation handles a departure other than by resignation (termination, retirement, death): how the team learns of it is open (contract open question 4)."
+  - "No operation withdraws a resignation: the handling is open (contract open question 5)."
+  - "No operation records that the person is no longer a member of the team: where the team's membership is recorded, and whether this capability records it, are open (contract open question 6)."
+  - "The graph's secondary mode is deterministic ('Passing the resignation on is a fixed step'); no such rule is recorded, so no command is designed to run without a person."
+  - "Resignations are personal data held in the team; no review of the personal-data flags by Data Management & Security has been done."

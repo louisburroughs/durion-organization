@@ -261,6 +261,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "The P&L view is built by rule from the Management Team's books; a role owns the report definitions, not each run."
+    sources: ["bss:catalog/capability/product-p-l-reporting", "bss:catalog/contract/product-p-l-reporting"]
   - id: bss:capability/cost-allocation
     type: Capability
     label: "Cost allocation"
@@ -338,6 +339,7 @@ nodes:
       mode: ai-autonomous
       provider: in-house
       mode_reason: "Showing an expense's effect on product economics and budget is routine and low-risk, and the team makes the decision anyway."
+    sources: ["bss:catalog/capability/expense-advice", "bss:catalog/contract/expense-advice"]
   - id: bss:capability/funding-and-phasing-options
     type: Capability
     label: "Funding and phasing options"
@@ -1228,6 +1230,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft and maintain the schedule from legal and business needs; a role approves periods because they bind everything Durion holds."
+    sources: ["bss:catalog/capability/retention-schedule-management", "bss:catalog/contract/retention-schedule-management"]
   - id: bss:capability/restricted-repository-management
     type: Capability
     label: "Restricted repository management"
@@ -1455,6 +1458,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Identities for people, services and agents are created and retired by rules driven from membership and system events."
+    sources: ["bss:catalog/capability/identity-lifecycle-management", "bss:catalog/contract/identity-lifecycle-management"]
   - id: bss:capability/privileged-access-register
     type: Capability
     label: "Privileged access register"
@@ -1467,6 +1471,7 @@ nodes:
       mode_reason: "The register is generated from access systems, and single-holder flags follow a simple rule."
 
   # Capabilities of Consensus decisions & escalation
+    sources: ["bss:catalog/capability/privileged-access-register", "bss:catalog/contract/privileged-access-register"]
   - id: bss:capability/consensus-decision-making
     type: Capability
     label: "Consensus decision-making"
@@ -1572,6 +1577,7 @@ nodes:
       mode_reason: "A member receives a colleague's resignation in confidence; passing it on to Employment & separation is a fixed step."
 
   # Capabilities of Responsibilities & TMLUs
+    sources: ["bss:catalog/capability/resignation-receipt", "bss:catalog/contract/resignation-receipt"]
   - id: bss:capability/responsibility-allocation
     type: Capability
     label: "Responsibility allocation"
@@ -1593,6 +1599,7 @@ nodes:
       mode: human-only
       provider: in-house
       mode_reason: "A TMLU is a personal commitment negotiated between members; trust and confidentiality need people on both sides."
+    sources: ["bss:catalog/capability/tmlu-negotiation", "bss:catalog/contract/tmlu-negotiation"]
   - id: bss:capability/tmlu-review
     type: Capability
     label: "TMLU review"
@@ -1624,6 +1631,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "AI can list open work and commitments; remaining members must agree who takes each and do the handover."
+    sources: ["bss:catalog/capability/member-departure-handover", "bss:catalog/contract/member-departure-handover"]
   - id: bss:capability/responsibility-cover-planning
     type: Capability
     label: "Responsibility cover planning"
@@ -6539,6 +6547,150 @@ nodes:
       status: draft
       glossary: bss:catalog/glossary
     sources: ["bss:catalog/glossary"]
+  - id: bss:specification/identity-lifecycle-management
+    type: Document
+    label: "Identity lifecycle management (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/identity-lifecycle-management"]
+  - id: bss:specification/member-departure-handover
+    type: Document
+    label: "Member departure handover (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/member-departure-handover"]
+  - id: bss:specification/product-p-l-reporting
+    type: Document
+    label: "Product P&L reporting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/product-p-l-reporting"]
+  - id: bss:specification/resignation-receipt
+    type: Document
+    label: "Resignation receipt (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/resignation-receipt"]
+  - id: bss:contract/identity-lifecycle-management
+    type: Document
+    label: "Identity lifecycle management: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/identity-lifecycle-management"]
+  - id: bss:contract/member-departure-handover
+    type: Document
+    label: "Member departure handover: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/member-departure-handover"]
+  - id: bss:contract/membership-hiring-to-employment-separation-team-members-resignation
+    type: Document
+    label: "Membership & hiring to Employment & separation, a team member's resignation: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/membership-hiring-to-employment-separation-team-members-resignation"]
+  - id: bss:contract/product-p-l-reporting
+    type: Document
+    label: "Product P&L reporting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/product-p-l-reporting"]
+  - id: bss:contract/resignation-receipt
+    type: Document
+    label: "Resignation receipt: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/resignation-receipt"]
+  - id: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: Rule
+    label: "The retention schedule and legal holds reach everything Durion holds"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything"]
+  - id: bss:specification/expense-advice
+    type: Document
+    label: "Expense advice (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/expense-advice"]
+  - id: bss:specification/privileged-access-register
+    type: Document
+    label: "Privileged access register (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/privileged-access-register"]
+  - id: bss:contract/pricing-budgeting-expense-advisory-to-sourcing-purchasing-team-budgets
+    type: Document
+    label: "Team budgets to Sourcing & purchasing advice: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/pricing-budgeting-expense-advisory-to-sourcing-purchasing-team-budgets"]
+  - id: bss:specification/tmlu-negotiation
+    type: Document
+    label: "TMLU negotiation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/tmlu-negotiation"]
+  - id: bss:contract/expense-advice
+    type: Document
+    label: "Expense advice: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/expense-advice"]
+  - id: bss:contract/privileged-access-register
+    type: Document
+    label: "Privileged access register: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/privileged-access-register"]
+  - id: bss:specification/retention-schedule-management
+    type: Document
+    label: "Retention schedule management (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/retention-schedule-management"]
+  - id: bss:contract/tmlu-negotiation
+    type: Document
+    label: "TMLU negotiation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/tmlu-negotiation"]
+  - id: bss:contract/retention-schedule-management
+    type: Document
+    label: "Retention schedule management: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/retention-schedule-management"]
 
 edges:
   - from: bss:domain/service-management
@@ -18559,3 +18711,123 @@ edges:
     props:
       basis: "ontologies/technical/domain-models/journey-map.md (Onboarding and assessing a new hire placed in the Technical Team, stages 2 and 3)"
       note: "Order only: equipment and access are stage 2, the lab environment stage 3. Whether the lab environment needs the access first is open."
+  - from: bss:capability/identity-lifecycle-management
+    to: bss:policy/access-follows-access-policy
+    type: governed_by
+  - from: bss:capability/identity-lifecycle-management
+    to: bss:policy/emergency-access-not-held-in-identity-access-management
+    type: governed_by
+  - from: bss:capability/identity-lifecycle-management
+    to: mgmt:policy/workplace-technology-within-security-and-access-policies
+    type: governed_by
+  - from: bss:capability/identity-lifecycle-management
+    to: bss:specification/identity-lifecycle-management
+    type: documented_by
+  - from: bss:capability/member-departure-handover
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: bss:capability/member-departure-handover
+    to: bss:policy/access-follows-access-policy
+    type: governed_by
+  - from: bss:capability/member-departure-handover
+    to: pt:policy/team-manages-its-own-key-person-dependency
+    type: governed_by
+  - from: bss:capability/member-departure-handover
+    to: bss:specification/member-departure-handover
+    type: documented_by
+  - from: bss:capability/product-p-l-reporting
+    to: bss:policy/financial-advice-is-advisory
+    type: governed_by
+  - from: bss:capability/product-p-l-reporting
+    to: bss:specification/product-p-l-reporting
+    type: documented_by
+  - from: bss:capability/resignation-receipt
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: bss:capability/resignation-receipt
+    to: bss:specification/resignation-receipt
+    type: documented_by
+  - from: bss:capability/identity-lifecycle-management
+    to: bss:contract/identity-lifecycle-management
+    type: documented_by
+  - from: bss:capability/member-departure-handover
+    to: bss:contract/member-departure-handover
+    type: documented_by
+  - from: bss:subdomain/membership-hiring
+    to: bss:contract/membership-hiring-to-employment-separation-team-members-resignation
+    type: documented_by
+  - from: bss:capability/product-p-l-reporting
+    to: bss:contract/product-p-l-reporting
+    type: documented_by
+  - from: bss:capability/resignation-receipt
+    to: bss:contract/resignation-receipt
+    type: documented_by
+  - from: bss:subdomain/records-management-retention
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: bss:capability/retention-schedule-management
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: bss:capability/expense-advice
+    to: bss:policy/financial-advice-is-advisory
+    type: governed_by
+  - from: bss:capability/expense-advice
+    to: bss:policy/alternatives-when-a-plan-does-not-fit
+    type: governed_by
+  - from: bss:capability/expense-advice
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: bss:capability/expense-advice
+    to: bss:specification/expense-advice
+    type: documented_by
+  - from: bss:capability/identity-lifecycle-management
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: bss:capability/privileged-access-register
+    to: bss:policy/access-follows-access-policy
+    type: governed_by
+  - from: bss:capability/privileged-access-register
+    to: bss:policy/emergency-access-not-held-in-identity-access-management
+    type: governed_by
+  - from: bss:capability/privileged-access-register
+    to: bss:specification/privileged-access-register
+    type: documented_by
+  - from: bss:subdomain/pricing-budgeting-expense-advisory
+    to: bss:contract/pricing-budgeting-expense-advisory-to-sourcing-purchasing-team-budgets
+    type: documented_by
+  - from: bss:subdomain/sourcing-purchasing
+    to: bss:contract/pricing-budgeting-expense-advisory-to-sourcing-purchasing-team-budgets
+    type: documented_by
+  - from: bss:capability/tmlu-negotiation
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: bss:capability/tmlu-negotiation
+    to: bss:policy/tmlu-facilitation-holds-no-tmlu-record
+    type: governed_by
+  - from: bss:capability/tmlu-negotiation
+    to: tech:policy/transfer-needs-selection-by-the-receiving-team
+    type: governed_by
+  - from: bss:capability/tmlu-negotiation
+    to: bss:specification/tmlu-negotiation
+    type: documented_by
+  - from: bss:capability/expense-advice
+    to: bss:contract/expense-advice
+    type: documented_by
+  - from: bss:capability/privileged-access-register
+    to: bss:contract/privileged-access-register
+    type: documented_by
+  - from: bss:capability/retention-schedule-management
+    to: mgmt:policy/employment-and-payroll-records-kept
+    type: governed_by
+  - from: bss:capability/retention-schedule-management
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: bss:capability/retention-schedule-management
+    to: bss:specification/retention-schedule-management
+    type: documented_by
+  - from: bss:capability/tmlu-negotiation
+    to: bss:contract/tmlu-negotiation
+    type: documented_by
+  - from: bss:capability/retention-schedule-management
+    to: bss:contract/retention-schedule-management
+    type: documented_by

@@ -6,6 +6,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 
 | Entry | Description | Status |
 | --- | --- | --- |
+| [Advancement and transfer reporting](advancement-and-transfer-reporting.feature) | 5 scenarios. | draft |
 | [Capability assessment](capability-assessment.feature) | 5 scenarios. | draft |
 | [Commitment matching](commitment-matching.feature) | 4 scenarios. | draft |
 | [Conduct and conflict-of-interest application](conduct-and-conflict-of-interest-application.feature) | 5 scenarios. | draft |
@@ -18,9 +19,12 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Mentor capacity monitoring](mentor-capacity-monitoring.feature) | 3 scenarios. | draft |
 | [Mentor matching](mentor-matching.feature) | 5 scenarios. | draft |
 | [New-hire onboarding](new-hire-onboarding.feature) | 5 scenarios. | draft |
+| [Readiness review](readiness-review.feature) | 4 scenarios. | draft |
 | [Responsibility allocation](responsibility-allocation.feature) | 4 scenarios. | draft |
 | [Responsibility cover planning](responsibility-cover-planning.feature) | 4 scenarios. | draft |
 | [Sandbox provisioning](sandbox-provisioning.feature) | 4 scenarios. | draft |
+| [Team work planning](team-work-planning.feature) | 5 scenarios. | draft |
 | [Technical skills framework](technical-skills-framework.feature) | 5 scenarios. | draft |
 | [TMLU negotiation](tmlu-negotiation.feature) | 3 scenarios. | draft |
+| [TMLU record keeping](tmlu-record-keeping.feature) | 5 scenarios. | draft |
 | [Transfer candidate availability](transfer-candidate-availability.feature) | 5 scenarios. | draft |

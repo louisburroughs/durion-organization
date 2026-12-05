@@ -300,6 +300,7 @@ nodes:
       mode_reason: "AI can gather and summarise leavers' reasons within set limits; a person should be available where a leaver prefers to talk."
 
   # Capabilities of Organizational well-being
+    sources: ["mgmt:catalog/capability/exit-feedback-collection", "mgmt:catalog/contract/exit-feedback-collection"]
   - id: mgmt:capability/benefits-programme-design
     type: Capability
     label: "Benefits programme design"
@@ -443,6 +444,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "Leave balances and their effect on pay are rule-based; a long absence needs a person handling the individual case."
+    sources: ["mgmt:catalog/capability/leave-administration", "mgmt:catalog/contract/leave-administration"]
   - id: mgmt:capability/hr-payroll-system-configuration
     type: Capability
     label: "HR/payroll system configuration"
@@ -757,6 +759,7 @@ nodes:
       mode_secondary: [human-only]
       provider: in-house
       mode_reason: "AI can assemble the board pack from measures and findings; a role holder approves it and deals with the board in person."
+    sources: ["mgmt:catalog/capability/board-reporting", "mgmt:catalog/contract/board-reporting"]
   - id: mgmt:capability/organization-ontology-stewardship
     type: Capability
     label: "Organization ontology stewardship"
@@ -1279,6 +1282,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI builds the forecast from receipts and actuals by rule; a role holder approves the forecast and any movement of cash."
+    sources: ["mgmt:catalog/capability/cash-flow-and-treasury-management", "mgmt:catalog/contract/cash-flow-and-treasury-management"]
   - id: mgmt:capability/credit-facility-management
     type: Capability
     label: "Credit facility management"
@@ -1290,6 +1294,7 @@ nodes:
       mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "Arranging facilities rests on trust with lenders and needs a person; AI can draft covenant reports for approval."
+    sources: ["mgmt:catalog/capability/credit-facility-management", "mgmt:catalog/contract/credit-facility-management"]
   - id: mgmt:capability/payment-run-planning
     type: Capability
     label: "Payment run planning"
@@ -1599,6 +1604,7 @@ nodes:
       mode_reason: "AI can prepare and test changes; a role holder approves each because configuration determines what the books record."
 
   # Capabilities of Payables
+    sources: ["mgmt:catalog/capability/finance-system-configuration", "mgmt:catalog/contract/finance-system-configuration"]
   - id: mgmt:capability/supplier-invoice-processing
     type: Capability
     label: "Supplier invoice processing"
@@ -1664,6 +1670,7 @@ nodes:
       mode_reason: "Reports of spend against budget are generated from the books and card data on a schedule."
 
   # Capabilities of Tax & statutory filings
+    sources: ["mgmt:catalog/capability/team-spend-reporting", "mgmt:catalog/contract/team-spend-reporting"]
   - id: mgmt:capability/tax-return-preparation
     type: Capability
     label: "Tax return preparation"
@@ -1913,6 +1920,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "The register can be kept by rule from device-management, purchasing and joiner-leaver records with no judgement."
+    sources: ["mgmt:catalog/capability/workplace-asset-register", "mgmt:catalog/contract/workplace-asset-register"]
   - id: mgmt:capability/workplace-technology-planning
     type: Capability
     label: "Workplace technology planning"
@@ -2138,6 +2146,7 @@ nodes:
       mode_reason: "A resignation is a confidential conversation between people; only the hand-off to Employment & separation is routine."
 
   # Capabilities of Responsibilities & TMLUs
+    sources: ["mgmt:catalog/capability/member-resignation-intake", "mgmt:catalog/contract/member-resignation-intake"]
   - id: mgmt:capability/responsibility-allocation
     type: Capability
     label: "Responsibility allocation"
@@ -2191,6 +2200,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "AI can inventory open commitments and documented knowledge, but tacit knowledge and relationships pass between people."
+    sources: ["mgmt:catalog/capability/member-departure-handover", "mgmt:catalog/contract/member-departure-handover"]
   - id: mgmt:capability/key-person-dependency-management
     type: Capability
     label: "Key-person dependency management"
@@ -8587,6 +8597,188 @@ nodes:
       status: draft
       glossary: mgmt:catalog/glossary
     sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:policy/spend-reported-back-to-each-team
+    type: Rule
+    label: "Spend is reported back to each team against its budget"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/spend-reported-back-to-each-team"]
+  - id: mgmt:specification/board-reporting
+    type: Document
+    label: "Board reporting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/board-reporting"]
+  - id: mgmt:specification/cash-flow-and-treasury-management
+    type: Document
+    label: "Cash flow and treasury management (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/cash-flow-and-treasury-management"]
+  - id: mgmt:specification/exit-feedback-collection
+    type: Document
+    label: "Exit feedback collection (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/exit-feedback-collection"]
+  - id: mgmt:specification/member-departure-handover
+    type: Document
+    label: "Member departure handover (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/member-departure-handover"]
+  - id: mgmt:specification/team-spend-reporting
+    type: Document
+    label: "Team spend reporting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/team-spend-reporting"]
+  - id: mgmt:specification/workplace-asset-register
+    type: Document
+    label: "Workplace asset register (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/workplace-asset-register"]
+  - id: mgmt:contract/board-reporting
+    type: Document
+    label: "Board reporting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/board-reporting"]
+  - id: mgmt:contract/capital-planning-to-enterprise-risk-financial-exposure
+    type: Document
+    label: "Financial exposure: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/capital-planning-to-enterprise-risk-financial-exposure"]
+  - id: mgmt:contract/cash-flow-and-treasury-management
+    type: Document
+    label: "Cash flow and treasury management: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/cash-flow-and-treasury-management"]
+  - id: mgmt:contract/exit-feedback-collection
+    type: Document
+    label: "Exit feedback collection: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/exit-feedback-collection"]
+  - id: mgmt:contract/member-departure-handover
+    type: Document
+    label: "Member departure handover: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/member-departure-handover"]
+  - id: mgmt:contract/payables-to-team-budget-pl-spend-against-budget
+    type: Document
+    label: "Spend against budget to a Product Team: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/payables-to-team-budget-pl-spend-against-budget"]
+  - id: mgmt:contract/team-spend-reporting
+    type: Document
+    label: "Team spend reporting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/team-spend-reporting"]
+  - id: mgmt:contract/workplace-asset-register
+    type: Document
+    label: "Workplace asset register: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/workplace-asset-register"]
+  - id: mgmt:specification/credit-facility-management
+    type: Document
+    label: "Credit facility management (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/credit-facility-management"]
+  - id: mgmt:specification/leave-administration
+    type: Document
+    label: "Leave administration (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/leave-administration"]
+  - id: mgmt:contract/credit-facility-management
+    type: Document
+    label: "Credit facility management: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/credit-facility-management"]
+  - id: mgmt:specification/member-resignation-intake
+    type: Document
+    label: "Member resignation intake (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/member-resignation-intake"]
+  - id: mgmt:contract/leave-administration
+    type: Document
+    label: "Leave administration: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/leave-administration"]
+  - id: mgmt:contract/member-resignation-intake
+    type: Document
+    label: "Member resignation intake: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/member-resignation-intake"]
+  - id: mgmt:specification/finance-system-configuration
+    type: Document
+    label: "Finance system configuration (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/finance-system-configuration"]
+  - id: mgmt:contract/membership-hiring-to-employment-separation-management-team-members-resignation
+    type: Document
+    label: "Membership & hiring to Employment & separation, a Management Team member's resignation: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/membership-hiring-to-employment-separation-management-team-members-resignation"]
+  - id: mgmt:contract/finance-system-configuration
+    type: Document
+    label: "Finance system configuration: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/finance-system-configuration"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -25246,3 +25438,144 @@ edges:
     type: relates_to
     props:
       role: "shared-meaning"
+  - from: mgmt:capability/team-spend-reporting
+    to: mgmt:policy/spend-reported-back-to-each-team
+    type: governed_by
+  - from: mgmt:subdomain/payables
+    to: mgmt:policy/spend-reported-back-to-each-team
+    type: governed_by
+  - from: mgmt:capability/board-reporting
+    to: mgmt:policy/profit-participation-rules-set-by-management-applied-by-business-support
+    type: governed_by
+  - from: mgmt:capability/board-reporting
+    to: mgmt:policy/portfolio-capital-apart-from-corporate-own-spending
+    type: governed_by
+  - from: mgmt:capability/board-reporting
+    to: mgmt:specification/board-reporting
+    type: documented_by
+  - from: mgmt:capability/cash-flow-and-treasury-management
+    to: mgmt:policy/portfolio-capital-apart-from-corporate-own-spending
+    type: governed_by
+  - from: mgmt:capability/cash-flow-and-treasury-management
+    to: mgmt:specification/cash-flow-and-treasury-management
+    type: documented_by
+  - from: mgmt:capability/exit-feedback-collection
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/exit-feedback-collection
+    to: mgmt:specification/exit-feedback-collection
+    type: documented_by
+  - from: mgmt:capability/member-departure-handover
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/member-departure-handover
+    to: mgmt:policy/workplace-technology-within-security-and-access-policies
+    type: governed_by
+  - from: mgmt:capability/member-departure-handover
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/member-departure-handover
+    to: mgmt:specification/member-departure-handover
+    type: documented_by
+  - from: mgmt:capability/team-spend-reporting
+    to: mgmt:specification/team-spend-reporting
+    type: documented_by
+  - from: mgmt:capability/workplace-asset-register
+    to: mgmt:policy/workplace-technology-within-security-and-access-policies
+    type: governed_by
+  - from: mgmt:capability/workplace-asset-register
+    to: mgmt:specification/workplace-asset-register
+    type: documented_by
+  - from: mgmt:capability/board-reporting
+    to: mgmt:contract/board-reporting
+    type: documented_by
+  - from: mgmt:subdomain/capital-planning
+    to: mgmt:contract/capital-planning-to-enterprise-risk-financial-exposure
+    type: documented_by
+  - from: mgmt:subdomain/enterprise-risk
+    to: mgmt:contract/capital-planning-to-enterprise-risk-financial-exposure
+    type: documented_by
+  - from: mgmt:capability/cash-flow-and-treasury-management
+    to: mgmt:contract/cash-flow-and-treasury-management
+    type: documented_by
+  - from: mgmt:capability/exit-feedback-collection
+    to: mgmt:contract/exit-feedback-collection
+    type: documented_by
+  - from: mgmt:capability/member-departure-handover
+    to: mgmt:contract/member-departure-handover
+    type: documented_by
+  - from: mgmt:subdomain/payables
+    to: mgmt:contract/payables-to-team-budget-pl-spend-against-budget
+    type: documented_by
+  - from: mgmt:capability/team-spend-reporting
+    to: mgmt:contract/team-spend-reporting
+    type: documented_by
+  - from: mgmt:capability/workplace-asset-register
+    to: mgmt:contract/workplace-asset-register
+    type: documented_by
+  - from: mgmt:subdomain/employment-separation
+    to: bss:contract/membership-hiring-to-employment-separation-team-members-resignation
+    type: documented_by
+  - from: mgmt:subdomain/employment-separation
+    to: pt:contract/membership-hiring-to-employment-separation-team-members-resignation
+    type: documented_by
+  - from: mgmt:subdomain/governance
+    to: tech:contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated
+    type: documented_by
+  - from: mgmt:capability/credit-facility-management
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/credit-facility-management
+    to: mgmt:specification/credit-facility-management
+    type: documented_by
+  - from: mgmt:capability/leave-administration
+    to: mgmt:policy/employment-and-payroll-records-kept
+    type: governed_by
+  - from: mgmt:capability/leave-administration
+    to: mgmt:policy/benefits-notices-to-a-new-employee
+    type: governed_by
+  - from: mgmt:capability/leave-administration
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/leave-administration
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/leave-administration
+    to: mgmt:specification/leave-administration
+    type: documented_by
+  - from: mgmt:capability/credit-facility-management
+    to: mgmt:contract/credit-facility-management
+    type: documented_by
+  - from: mgmt:capability/member-resignation-intake
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/member-resignation-intake
+    to: mgmt:specification/member-resignation-intake
+    type: documented_by
+  - from: mgmt:capability/leave-administration
+    to: mgmt:contract/leave-administration
+    type: documented_by
+  - from: mgmt:capability/member-resignation-intake
+    to: mgmt:contract/member-resignation-intake
+    type: documented_by
+  - from: mgmt:capability/finance-system-configuration
+    to: mgmt:policy/portfolio-capital-apart-from-corporate-own-spending
+    type: governed_by
+  - from: mgmt:capability/finance-system-configuration
+    to: mgmt:policy/workplace-technology-within-security-and-access-policies
+    type: governed_by
+  - from: mgmt:capability/finance-system-configuration
+    to: mgmt:specification/finance-system-configuration
+    type: documented_by
+  - from: mgmt:subdomain/membership-hiring
+    to: mgmt:contract/membership-hiring-to-employment-separation-management-team-members-resignation
+    type: documented_by
+  - from: mgmt:subdomain/employment-separation
+    to: mgmt:contract/membership-hiring-to-employment-separation-management-team-members-resignation
+    type: documented_by
+  - from: mgmt:subdomain/talent-retention
+    to: tech:contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes
+    type: documented_by
+  - from: mgmt:capability/finance-system-configuration
+    to: mgmt:contract/finance-system-configuration
+    type: documented_by

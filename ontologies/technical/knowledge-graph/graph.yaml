@@ -1453,6 +1453,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Relationships with universities and incoming graduates need a person; intake records and scheduling can follow fixed rules."
+    sources: ["tech:catalog/capability/graduate-intake", "tech:catalog/contract/graduate-intake"]
   - id: tech:capability/technical-skills-framework
     type: Capability
     label: "Technical skills framework"
@@ -1564,6 +1565,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Outcome figures and long-unselected members can be compiled automatically; a role approves the report because it concerns individuals."
+    sources: ["tech:catalog/capability/advancement-and-transfer-reporting", "tech:catalog/contract/advancement-and-transfer-reporting"]
   - id: tech:capability/member-transfer-handover
     type: Capability
     label: "Member transfer handover"
@@ -1598,6 +1600,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Members judge that consensus has failed and own the case; AI can assemble the steps already taken and draft the referral."
+    sources: ["tech:catalog/capability/escalation-to-management", "tech:catalog/contract/escalation-to-management"]
   - id: tech:capability/team-decision-record-keeping
     type: Capability
     label: "Team decision record keeping"
@@ -1712,6 +1715,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Storing, versioning, access control, retention and legal hold on confidential records are rule-driven and need no case-by-case judgement."
+    sources: ["tech:catalog/capability/tmlu-record-keeping", "tech:catalog/contract/tmlu-record-keeping"]
   - id: tech:capability/tmlu-review
     type: Capability
     label: "TMLU review"
@@ -1746,6 +1750,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Choosing and ordering experiments and tooling work is the team's judgement; AI can draft plans and check fixed dates."
+    sources: ["tech:catalog/capability/team-work-planning", "tech:catalog/contract/team-work-planning"]
   - id: tech:capability/commitment-matching
     type: Capability
     label: "Commitment matching"
@@ -1756,6 +1761,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "Comparing planned work with recorded commitments is analysis AI can do; members confirm each match since commitments are theirs."
+    sources: ["tech:catalog/capability/commitment-matching", "tech:catalog/contract/commitment-matching"]
   - id: tech:capability/progress-tracking
     type: Capability
     label: "Progress tracking"
@@ -5619,6 +5625,112 @@ nodes:
       status: draft
       glossary: tech:catalog/glossary
     sources: ["tech:catalog/glossary"]
+  - id: tech:specification/commitment-matching
+    type: Document
+    label: "Commitment matching (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/commitment-matching"]
+  - id: tech:specification/escalation-to-management
+    type: Document
+    label: "Escalation to Management (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/escalation-to-management"]
+  - id: tech:specification/graduate-intake
+    type: Document
+    label: "Graduate intake (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/graduate-intake"]
+  - id: tech:contract/commitment-matching
+    type: Document
+    label: "Commitment matching: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/commitment-matching"]
+  - id: tech:specification/team-work-planning
+    type: Document
+    label: "Team work planning (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/team-work-planning"]
+  - id: tech:contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated
+    type: Document
+    label: "Consensus decisions & escalation to Governance, hiring decisions escalated: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated"]
+  - id: tech:contract/escalation-to-management
+    type: Document
+    label: "Escalation to Management: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/escalation-to-management"]
+  - id: tech:contract/graduate-intake
+    type: Document
+    label: "Graduate intake: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/graduate-intake"]
+  - id: tech:contract/team-work-planning
+    type: Document
+    label: "Team work planning: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/team-work-planning"]
+  - id: tech:specification/advancement-and-transfer-reporting
+    type: Document
+    label: "Advancement and transfer reporting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/advancement-and-transfer-reporting"]
+  - id: tech:specification/tmlu-record-keeping
+    type: Document
+    label: "TMLU record keeping (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/tmlu-record-keeping"]
+  - id: tech:contract/advancement-and-transfer-reporting
+    type: Document
+    label: "Advancement and transfer reporting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/advancement-and-transfer-reporting"]
+  - id: tech:contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes
+    type: Document
+    label: "Advancement & transfer pathways to Talent retention, advancement and transfer outcomes: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes"]
+  - id: tech:contract/tmlu-record-keeping
+    type: Document
+    label: "TMLU record keeping: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/tmlu-record-keeping"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -15600,3 +15712,69 @@ edges:
     props:
       basis: "ontologies/technical/knowledge-graph/graph.yaml (relates_to edge and uses edges)"
       note: "Same stage (7), and same stage 2 of first-tmlu-agreement; the graph relates TMLU negotiation to TMLU facilitation, 'facilitation of TMLU conversations on request'. Only where the team asks."
+  - from: tech:capability/commitment-matching
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: tech:capability/commitment-matching
+    to: tech:specification/commitment-matching
+    type: documented_by
+  - from: tech:capability/escalation-to-management
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: tech:capability/escalation-to-management
+    to: tech:specification/escalation-to-management
+    type: documented_by
+  - from: tech:capability/graduate-intake
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: tech:capability/graduate-intake
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: tech:capability/graduate-intake
+    to: tech:specification/graduate-intake
+    type: documented_by
+  - from: tech:capability/commitment-matching
+    to: tech:contract/commitment-matching
+    type: documented_by
+  - from: tech:capability/team-work-planning
+    to: tech:specification/team-work-planning
+    type: documented_by
+  - from: tech:subdomain/consensus-decisions-escalation
+    to: tech:contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated
+    type: documented_by
+  - from: tech:capability/escalation-to-management
+    to: tech:contract/escalation-to-management
+    type: documented_by
+  - from: tech:capability/graduate-intake
+    to: tech:contract/graduate-intake
+    type: documented_by
+  - from: tech:capability/team-work-planning
+    to: tech:contract/team-work-planning
+    type: documented_by
+  - from: tech:capability/advancement-and-transfer-reporting
+    to: tech:policy/transfer-needs-selection-by-the-receiving-team
+    type: governed_by
+  - from: tech:capability/advancement-and-transfer-reporting
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: tech:capability/advancement-and-transfer-reporting
+    to: tech:specification/advancement-and-transfer-reporting
+    type: documented_by
+  - from: tech:capability/tmlu-record-keeping
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: tech:capability/tmlu-record-keeping
+    to: bss:policy/tmlu-facilitation-holds-no-tmlu-record
+    type: governed_by
+  - from: tech:capability/tmlu-record-keeping
+    to: tech:specification/tmlu-record-keeping
+    type: documented_by
+  - from: tech:capability/advancement-and-transfer-reporting
+    to: tech:contract/advancement-and-transfer-reporting
+    type: documented_by
+  - from: tech:subdomain/advancement-transfer-pathways
+    to: tech:contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes
+    type: documented_by
+  - from: tech:capability/tmlu-record-keeping
+    to: tech:contract/tmlu-record-keeping
+    type: documented_by

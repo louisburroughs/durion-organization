@@ -1,0 +1,230 @@
+# Tool design for the capability "Advancement and transfer reporting". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/advancement-and-transfer-reporting, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here decides an advancement, a transfer or pay, or has a member selected.
+
+id: "tech:tools/operations/advancement-and-transfer-reporting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/advancement-and-transfer-reporting"
+contract: "tech:catalog/contract/advancement-and-transfer-reporting"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/advancement-and-transfer-reporting/list-outcomes-to-report"
+    purpose: "List the advancement and transfer outcomes not yet reported and the ready members still available and unselected."
+    kind: query
+    when_to_use: >-
+      Use it before compiling a report, to see what there is to report.
+    when_not_to_use: >-
+      It changes nothing and reports nothing to the Management Team. It does not say who has been
+      unselected for a long time until a measure of a long time has been set.
+    inputs:
+      - fact: "That a member has advanced"
+        from: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: true
+        required: conditional
+        note: "Open: who decides an advancement (contract open question 4)."
+      - fact: "That a member has transferred"
+        from: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: true
+        required: conditional
+        note: "The receiving team's selection, as Member transfer handover takes it."
+      - fact: "Ready members still available"
+        from: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: true
+        required: conditional
+        note: "From Transfer candidate availability, in the same subdomain."
+    outputs:
+      - fact: "The outcomes and unselected ready members there are to report"
+        to: "tech:role/talent-pathway-steward"
+        personal_data: true
+    preconditions: []
+    guarantees: [3]
+    errors:
+      - "tech.not-found.nothing-to-report"
+      - "tech.undecided.long-unselected-not-defined"
+    permission: "tech:permission/advancement-and-transfer-reporting/list-outcomes-to-report"
+    callers:
+      roles:
+        - "tech:role/talent-pathway-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What counts as a long time unselected is not set (contract open question 2)."
+
+  - id: "tech:operation/advancement-and-transfer-reporting/propose-outcome-report"
+    purpose: "Compile a report of advancement and transfer outcomes and of ready members long unselected, for the Talent pathway steward to approve."
+    kind: command
+    when_to_use: >-
+      Use it when there is an outcome to report, or a reporting point is reached. The compiled report
+      reports nothing: nothing reaches the Management Team until it is approved.
+    when_not_to_use: >-
+      Do not use it to report a transfer no receiving team has selected, or a persistent mentor
+      shortfall. It decides no advancement, no transfer and no pay.
+    inputs:
+      - fact: "That a member has advanced"
+        from: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: true
+        required: conditional
+        note: "When an advancement is reported. Open: who decides it."
+      - fact: "That a member has transferred"
+        from: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: true
+        required: conditional
+        note: "When a transfer is reported."
+      - fact: "That the hand-over has been made"
+        from: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: true
+        required: conditional
+        note: "When a transfer is reported."
+      - fact: "Ready members still available"
+        from: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: true
+        required: conditional
+        note: "When long-unselected members are reported."
+      - fact: "What counts as a long time unselected"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: no source sets it (contract open question 2)."
+      - fact: "A reporting point"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: when reporting happens (contract open question 5)."
+    outputs:
+      - fact: "A compiled report, awaiting approval"
+        to: "tech:role/talent-pathway-steward"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 3, 5]
+    errors:
+      - "tech.not-ready.outcome-not-reached"
+      - "tech.not-found.nothing-to-report"
+      - "tech.undecided.advancement-decision-not-defined"
+      - "tech.undecided.long-unselected-not-defined"
+      - "tech.undecided.outcome-report-individual-or-aggregate"
+      - "tech.undecided.mentor-shortfall-report-not-defined"
+    permission: "tech:permission/advancement-and-transfer-reporting/propose-outcome-report"
+    callers:
+      roles:
+        - "tech:role/talent-pathway-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/talent-pathway-steward"
+      moment: before_effect
+      what_is_approved: "The compiled report, before anything in it reaches the Management Team."
+    open: true
+    open_note: "Individual or aggregate, the measure of a long time, who decides an advancement and whether a mentor shortfall is reported here are open (contract open questions 1 to 4)."
+
+  - id: "tech:operation/advancement-and-transfer-reporting/approve-outcome-report"
+    purpose: "Approve a compiled report, so that the advancement and transfer outcomes in it are reported to the Management Team."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Talent pathway steward role has read the compiled report and
+      agrees it goes to the Management Team. Declining leaves the report without effect.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves no advancement, no transfer and no pay, and obliges no
+      team to select a member. Do not use it to escalate a matter to the Management Team.
+    inputs:
+      - fact: "A compiled report, awaiting approval"
+        from: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "An advancement or transfer outcome"
+        to: "mgmt:subdomain/talent-retention"
+        personal_data: true
+      - fact: "Ready members long unselected"
+        to: "mgmt:subdomain/talent-retention"
+        personal_data: true
+      - fact: "The approved report, back into the team's talent practices"
+        to: "tech:role/talent-pathway-steward"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "tech.not-ready.outcome-report-not-compiled"
+      - "tech.declined.outcome-report-not-accepted"
+      - "tech.undecided.outcome-report-individual-or-aggregate"
+      - "tech.declined.outside-advancement-and-transfer-reporting"
+    permission: "tech:permission/advancement-and-transfer-reporting/approve-outcome-report"
+    callers:
+      roles:
+        - "tech:role/talent-pathway-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/talent-pathway-steward"
+      moment: before_effect
+      what_is_approved: "That the compiled report is reported to the Management Team as it stands."
+    open: true
+    open_note: "Whether what crosses names a member or is an aggregate is open (contract open question 1); the personal-data flags on the outputs are set to true until it is decided."
+
+  - id: "tech:operation/advancement-and-transfer-reporting/read-outcome-report"
+    purpose: "Read an approved report of advancement and transfer outcomes."
+    kind: query
+    when_to_use: >-
+      Use it when the Management Team takes a reported outcome in, or when the Technical Team feeds a
+      report back into its talent practices.
+    when_not_to_use: >-
+      It never returns a compiled report that has not been approved. It gives no pay, no assessment
+      and no development plan.
+    inputs:
+      - fact: "Which report is asked for"
+        from: "mgmt:subdomain/talent-retention"
+        personal_data: false
+        required: always
+        note: "An input fact, not a request to approve."
+    outputs:
+      - fact: "An advancement or transfer outcome"
+        to: "mgmt:subdomain/talent-retention"
+        personal_data: true
+      - fact: "The approved report, back into the team's talent practices"
+        to: "tech:role/capability-assessor"
+        personal_data: true
+    preconditions: [4]
+    guarantees: [1]
+    errors:
+      - "tech.not-ready.outcome-report-not-approved"
+      - "tech.undecided.outcome-report-individual-or-aggregate"
+    permission: "tech:permission/advancement-and-transfer-reporting/read-outcome-report"
+    callers:
+      roles:
+        - "tech:role/talent-pathway-steward"
+        - "tech:role/capability-assessor"
+        - "mgmt:role/reward-and-retention-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who on the Management side may read a report that names a member, and whether Organizational well-being reads it too, is open (contract open questions 1 and 7)."
+
+events:
+  - id: "tech:event/advancement-and-transfer-reporting/advancement-or-transfer-outcome-reported"
+    direction: emits
+    fact: "An advancement or transfer outcome"
+    personal_data: true
+    cross_domain_contract: "tech:catalog/contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes"
+    counterpart: "mgmt:subdomain/talent-retention"
+    operation: "tech:operation/advancement-and-transfer-reporting/approve-outcome-report"
+
+open_questions:
+  - "tech:journey/mentor-capacity, stage 5 (report of a persistent shortfall to the Management Team): no operation reports a mentor shortfall, because the capability's description and the context-map row do not carry one; propose-outcome-report stops on tech.undecided.mentor-shortfall-report-not-defined (contract open question 3)."
+  - "Individual or aggregate is undecided (contract open question 1); the event's personal-data flag is true until it is."
+  - "No operation records that an advancement was recognised: who decides an advancement is not recorded (contract open question 4)."
+  - "No operation sets the measure of a long time unselected; no source says who sets it (contract open question 2)."
+  - "The Management side's intake (mgmt:capability/advancement-outcome-intake) may name the consumed event differently; the two sides' ids are to be aligned by the main session."
+  - "No review of the personal-data flags by Data Management & Security has been done."

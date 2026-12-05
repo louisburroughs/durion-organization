@@ -1,0 +1,163 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/retention-schedule-management, for one journey only:
+# the close-out of a resignation or retirement
+# (mgmt:journey/voluntary-separation, stage 7).
+
+id: "bss:tools/operations/retention-schedule-management"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/retention-schedule-management"
+contract: "bss:catalog/contract/retention-schedule-management"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/retention-schedule-management/propose-retention-period"
+    purpose: "Draft a new or changed retention period for a kind of record from the legal requirements and the retention rules for personal data."
+    kind: command
+    when_to_use: >-
+      Use it when a kind of record has no published period, such as the employee records of
+      former employees, or when the requirements behind a period have changed. Nothing is
+      published and nothing binds a holder until a person approves the draft.
+    when_not_to_use: >-
+      Do not use it to state a period no recorded requirement supports, to go below a
+      recorded legal minimum, or to choose a US state or Canadian province that is not
+      recorded: name it as an open point. It keeps and disposes of no record.
+    inputs:
+      - fact: "The kind of record"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: false
+        required: always
+        note: "An input fact, not a request to be approved. No context-map row carries it (contract open question 2)."
+      - fact: "The legal requirements for retention"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Held for employment and payroll records at US federal and Canada federal level only; no context-map row carries them here (contract open question 3)."
+      - fact: "Retention rules for personal data"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: conditional
+        note: "When the kind of record holds personal data. Not written (contract precondition 3)."
+      - fact: "The jurisdictions in scope"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "The US states and Canadian provinces in scope are not recorded."
+    outputs:
+      - fact: "The proposed retention period"
+        to: "bss:role/records-manager"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [3, 4, 5, 6]
+    errors:
+      - "bss.declined.retention-period-below-legal-minimum"
+      - "bss.undecided.employee-record-retention-period"
+      - "bss.undecided.retention-jurisdictions-in-scope"
+      - "bss.undecided.retention-rule-against-legal-minimum"
+    permission: "bss:permission/retention-schedule-management/propose-retention-period"
+    callers:
+      roles:
+        - "bss:role/records-manager"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/records-manager"
+      moment: before_effect
+      what_is_approved: "The retention period, before it is published and binds whoever holds records of that kind."
+    open: true
+    open_note: "Where the legal requirements come from, the jurisdictions in scope and the retention rules for personal data are open (contract open questions 3, 4 and 5). Precondition 3 applies only where the kind of record holds personal data."
+
+  - id: "bss:operation/retention-schedule-management/approve-retention-period"
+    purpose: "Approve a proposed retention period so that it is published in the retention schedule."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has reviewed the proposed period
+      against the legal requirements and retention rules behind it.
+    when_not_to_use: >-
+      An AI agent never calls it. It closes, keeps and disposes of no record, and it lifts
+      no legal hold.
+    inputs:
+      - fact: "The proposed retention period"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: always
+      - fact: "The Records manager's approval"
+        from: "bss:role/records-manager"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The published retention period"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: false
+      - fact: "The record of the approval"
+        to: "bss:subdomain/records-management-retention"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 5, 6]
+    errors:
+      - "bss.declined.retention-period-not-accepted"
+      - "bss.declined.retention-period-below-legal-minimum"
+      - "bss.undecided.retention-schedule-handover-message"
+    permission: "bss:permission/retention-schedule-management/approve-retention-period"
+    callers:
+      roles:
+        - "bss:role/records-manager"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/records-manager"
+      moment: before_effect
+      what_is_approved: "The retention period, before it is published and binds whoever holds records of that kind."
+    open: true
+    open_note: "No context-map row carries the published period to Employment & separation; the receiving subdomain is the one this journey names (contract open question 2). Whether more than this role's approval is needed, and how the schedule is published, are open (contract open questions 6 and 7)."
+
+  - id: "bss:operation/retention-schedule-management/read-retention-period"
+    purpose: "Read the published retention period for a kind of record, with the jurisdiction of each requirement behind it."
+    kind: query
+    when_to_use: >-
+      Use it when a record is closed and its holder needs the period to carry out; in this
+      journey, when the employee record of a person whose employment has ended is closed.
+    when_not_to_use: >-
+      It never returns a draft, and it says nothing about a legal hold on a particular
+      record. It is not evidence that a record was kept or disposed of.
+    inputs:
+      - fact: "The kind of record"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The published retention period"
+        to: "mgmt:role/employment-and-separation-officer"
+        personal_data: false
+    preconditions: [1, 4]
+    guarantees: [2, 6, 7]
+    errors:
+      - "bss.not-ready.retention-period-not-approved"
+      - "bss.not-found.no-retention-period-published"
+      - "bss.undecided.employee-record-retention-period"
+    permission: "bss:permission/retention-schedule-management/read-retention-period"
+    callers:
+      roles:
+        - "bss:role/records-manager"
+        - "bss:role/privacy-officer"
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The schedule reaches everything Durion holds, so every role that holds records would read it; only this journey's roles and the contributing role are listed. Whether stage 7 is this look-up or the setting of a period is open (contract open question 1)."
+
+open_questions:
+  - "No event is defined: no context-map row and no cross-domain contract carries the retention schedule to Employment & separation or to any other holder (contract open question 2)."
+  - "No decline or withdraw operation is designed: what follows a declined draft beyond a new draft, and how a published period is withdrawn or replaced, are not recorded."
+  - "No operation receives a holder's report that a period was carried out (contract open question 7)."
+  - "The inputs and outputs name Employment & separation because the design was written for the voluntary-separation journey; the capability is used by other journeys whose holders are not listed here."
+  - "Every fact is marked as holding no personal data because the schedule is a rule about kinds of record; the records themselves never enter these operations."

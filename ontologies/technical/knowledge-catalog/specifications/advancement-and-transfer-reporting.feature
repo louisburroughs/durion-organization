@@ -1,0 +1,52 @@
+# id: tech:catalog/specification/advancement-and-transfer-reporting
+# status: draft
+# steward: TBD
+# capability: tech:capability/advancement-and-transfer-reporting
+# sources: ontologies/technical/domain-models/domain-map.md (Talent Development; Decisions from review,
+#          "Who decides a transfer?"),
+#          ontologies/technical/domain-models/context-map.md (Management Team, "advancement & transfer outcomes"),
+#          ontologies/technical/domain-models/journey-map.md (Transferring a member to a Product Team;
+#          Advancing a member within the Technical Team; Responding to a ready member who stays unselected),
+#          ontologies/management/domain-models/context-map.md (Technical Team, Talent retention)
+# rules: tech:catalog/policy/transfer-needs-selection-by-the-receiving-team, mgmt:catalog/policy/published-roles-and-base-pay
+# Not covered, because undecided: whether an outcome is reported about a named member or in aggregate;
+# what counts as a long time unselected (the third scenario holds only once it has been set); who decides
+# an advancement; whether a persistent mentor shortfall is reported here (tech:journey/mentor-capacity,
+# stage 5); when reporting happens; whether a transfer outcome says anything about role and pay; the
+# member's say in being reported.
+# See Open questions in capabilities/advancement-and-transfer-reporting.md.
+Feature: Advancement and transfer reporting
+
+  Scenario: A transfer outcome is reported to the Management Team once the report is approved
+    Given a Product Team has selected a ready member
+    And the member has moved to the Product Team with a transfer hand-over
+    And a report of the transfer outcome has been compiled
+    When the Talent pathway steward approves the report
+    Then the transfer outcome is reported to the Management Team
+    And the Reward and retention specialist can take the advancement or transfer outcome in
+
+  Scenario: An advancement outcome is reported once the report is approved
+    Given a member's advancement has been recognised
+    And a report of the advancement outcome has been compiled
+    When the Talent pathway steward approves the report
+    Then the advancement outcome is reported to the Management Team
+
+  Scenario: Ready members who have stayed unselected for a long time are not left out of the report
+    Given what counts as a long time unselected has been set
+    And a ready member has been available for selection and unselected for that long
+    And a report has been compiled
+    When the Talent pathway steward approves the report
+    Then the report tells the Management Team that a ready member has remained unselected for a long time
+
+  Scenario: A compiled report reports nothing until the Talent pathway steward has approved it
+    Given a report of advancement and transfer outcomes has been compiled
+    When the Talent pathway steward has not approved the report
+    Then nothing is reported to the Management Team
+    And no outcome is taken into pay and reward decisions on the compiled report
+
+  Scenario: Reporting decides nothing
+    Given a report has been approved and the Management Team has it
+    When the report shows a ready member who remains unselected
+    Then the member remains a member of the Technical Team
+    And no team is required to select the member
+    And no advancement, no transfer and no pay is decided by the report

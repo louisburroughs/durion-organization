@@ -1,0 +1,213 @@
+# Tool design for the capability "Team work planning" (Technical Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/team-work-planning, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here matches work to a commitment, allocates a
+# responsibility, changes a TMLU, states a staffing need, or runs or tracks a
+# mandatory cross-team change. What an AI agent drafts is not the team's work plan.
+
+id: "tech:tools/operations/team-work-planning"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/team-work-planning"
+contract: "tech:catalog/contract/team-work-planning"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/team-work-planning/read-work-plan"
+    purpose: "Read the Technical Team's work plan, the planned work for matching and the workload view from it."
+    kind: query
+    when_to_use: >-
+      Use it when planned work is to be matched to members' commitments, when the staffing need is worked out
+      from the workload, or when a member needs to see what the team has planned.
+    when_not_to_use: >-
+      It shows no draft as the plan and reads no TMLU. Do not use it to see progress of the work
+      or how work is matched to commitments: those are other capabilities.
+    inputs:
+      - fact: "The work already planned"
+        from: "tech:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: "Whether the plan names members is not decided (contract open question 5)."
+    outputs:
+      - fact: "The team's own work across experiments, methods and tooling, chosen and ordered"
+        to: "tech:subdomain/project-management"
+        personal_data: false
+      - fact: "The work to set against members' commitments"
+        to: "tech:role/work-coordinator"
+        personal_data: false
+      - fact: "What the planned work asks of the team"
+        to: "tech:role/membership-coordinator"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2, 3]
+    errors:
+      - "tech.not-found.no-work-plan-yet"
+    permission: "tech:permission/team-work-planning/read-work-plan"
+    callers:
+      roles:
+        - "tech:role/work-coordinator"
+        - "tech:role/membership-coordinator"
+        - "tech:role/talent-pathway-steward"
+        - "tech:role/tmlu-steward"
+        - "tech:role/consensus-facilitator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 5 and 6: whether the plan and the workload view name members, and where the plan is recorded, are not stated."
+
+  - id: "tech:operation/team-work-planning/check-fixed-dates"
+    purpose: "Check whether the method and tooling work planned for a declared mandatory cross-team change is planned to be ready in time for its fixed date."
+    kind: query
+    when_to_use: >-
+      Use it when a mandatory change has been declared with a fixed date, and whenever the plan changes,
+      to see whether the team's method and tooling work is still planned in time.
+    when_not_to_use: >-
+      It changes nothing and reports nothing to the Management Team: tracking the change sits in Shared
+      services management. It does not check any other team's progress on the change.
+    inputs:
+      - fact: "That Shared services management has declared a cross-team change mandatory, and the date"
+        from: "mgmt:subdomain/shared-services-management"
+        personal_data: false
+        required: always
+        note: "No context-map row carries it into Project management (contract open question 4)."
+      - fact: "The work already planned"
+        from: "tech:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Whether the method and tooling work is planned to be ready in time for the fixed date"
+        to: "tech:role/work-coordinator"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [4]
+    errors:
+      - "tech.not-found.no-work-plan-yet"
+      - "tech.not-ready.mandatory-change-not-declared"
+      - "tech.undecided.fixed-date-cannot-be-met"
+    permission: "tech:permission/team-work-planning/check-fixed-dates"
+    callers:
+      roles:
+        - "tech:role/work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 2: what follows when the work cannot be ready in time is not decided."
+
+  - id: "tech:operation/team-work-planning/propose-work-plan-draft"
+    purpose: "Draft a work plan, or a change to it, from the priorities and from what has changed, for the Work coordinator."
+    kind: command
+    when_to_use: >-
+      Use it when a planning period starts, priorities change, a mandatory change is declared, or a member is
+      leaving the membership and the work has to be replanned.
+    when_not_to_use: >-
+      A draft is not the team's work plan and changes nothing in it. It chooses and orders nothing for the
+      team, and it holds no work to run or track a mandatory cross-team change.
+    inputs:
+      - fact: "Technical priorities and the experiment, method and tooling work to plan"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+        required: conditional
+        note: "When priorities start the planning. Priorities also come from the team's other domains; no context-map row carries them (contract open question 4)."
+      - fact: "That Shared services management has declared a cross-team change mandatory, and the date"
+        from: "mgmt:subdomain/shared-services-management"
+        personal_data: false
+        required: conditional
+        note: "When a mandatory change starts the planning."
+      - fact: "The work the team needs to do to supply the method and the tooling"
+        from: "tech:subdomain/technology-portability-migration-methods"
+        personal_data: false
+        required: conditional
+        note: "When a mandatory change starts the planning; the tooling work comes from CI/CD practices & pipeline tooling."
+      - fact: "That the plan can no longer count on a member, and which member has taken which responsibility"
+        from: "tech:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: conditional
+        note: "When a membership change starts the replanning; the notice that the member is leaving is held in Membership & hiring."
+      - fact: "The work already planned"
+        from: "tech:subdomain/project-management"
+        personal_data: false
+        required: conditional
+        note: "When replanning."
+    outputs:
+      - fact: "A draft, by an AI agent or a member; not the plan"
+        to: "tech:role/work-coordinator"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [5, 6, 7]
+    errors:
+      - "tech.not-ready.nothing-to-plan-from"
+      - "tech.not-ready.mandatory-change-not-declared"
+      - "tech.declined.running-or-tracking-a-mandatory-change"
+    permission: "tech:permission/team-work-planning/propose-work-plan-draft"
+    callers:
+      roles:
+        - "tech:role/work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 5: what an AI agent may read to draft a plan, and whether a draft names members, are not decided."
+
+  - id: "tech:operation/team-work-planning/record-work-plan"
+    purpose: "Record the team's work plan, or a change to it, as a person holding the Work coordinator role has taken it up."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Work coordinator role takes up a plan or a draft, so that the planned
+      work is available for matching to members' commitments and the workload view for staffing needs planning.
+    when_not_to_use: >-
+      Never with no person present. It matches no work to a commitment, allocates no responsibility, changes
+      no TMLU and states no staffing need. Not for work to run or track a mandatory cross-team change.
+    inputs:
+      - fact: "A draft, by an AI agent or a member; not the plan"
+        from: "tech:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the plan can no longer count on a member, and which member has taken which responsibility"
+        from: "tech:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: conditional
+        note: "When a membership change starts the replanning."
+    outputs:
+      - fact: "The team's own work across experiments, methods and tooling, chosen and ordered"
+        to: "tech:subdomain/project-management"
+        personal_data: false
+      - fact: "The work to set against members' commitments"
+        to: "tech:role/work-coordinator"
+        personal_data: false
+      - fact: "What the planned work asks of the team"
+        to: "tech:role/membership-coordinator"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5, 6, 7]
+    errors:
+      - "tech.not-ready.nothing-to-plan-from"
+      - "tech.not-ready.mandatory-change-not-declared"
+      - "tech.declined.running-or-tracking-a-mandatory-change"
+      - "tech.not-ready.work-plan-draft-not-taken-up"
+      - "tech.undecided.work-plan-agreement-not-defined"
+      - "tech.undecided.fixed-date-cannot-be-met"
+    permission: "tech:permission/team-work-planning/record-work-plan"
+    callers:
+      roles:
+        - "tech:role/work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: whether a plan or a change to it needs the team's consensus before it stands. No approval block is written until that is decided."
+
+open_questions:
+  - "No event is written: no context-map row or cross-domain contract carries the priorities, the declared mandatory change and its date, or the method and tooling work into Project management (contract open question 4); the hand-offs to Commitment matching and Staffing needs planning stay inside the Team Management domain."
+  - "No operation takes the plan to the team's consensus decision: whether one is needed is open (contract open question 1). The caller gets tech.undecided.work-plan-agreement-not-defined."
+  - "No operation reports to Shared services management that the fixed date cannot be met: what follows is open (contract open question 2), and tracking the change is not the Technical Team's."
+  - "No operation replans mentor capacity: stage 5 of the membership-adjustment journey names it and uses no capability for it (contract open question 3)."
+  - "Personal-data flags on the plan, the planned work and the workload view are set to false as a proposal; whether they name members is open (contract open question 5)."

@@ -1,0 +1,212 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/exit-feedback-collection"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/exit-feedback-collection"
+contract: "mgmt:catalog/contract/exit-feedback-collection"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/exit-feedback-collection/request-exit-feedback"
+    purpose: "Ask a person whose departure has been signalled why they are leaving."
+    kind: command
+    when_to_use: >-
+      Use it when offboarding has signalled the departure of a person who is resigning or
+      retiring. The person may give reasons or not.
+    when_not_to_use: >-
+      Do not use it on a team's removal of a member, or before a departure is signalled.
+      Do not use it after a termination, a collective separation or a death until it is decided
+      whether exit feedback covers them. It never makes an answer a condition of anything.
+    inputs:
+      - fact: "The signal of a departure"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+        note: "Open: which further facts it carries, and when it is given."
+    outputs:
+      - fact: "The question to the person who leaves"
+        to: "open"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [6]
+    errors:
+      - "mgmt.not-ready.departure-not-signalled-for-exit-feedback"
+      - "mgmt.not-ready.departure-not-established"
+      - "mgmt.undecided.exit-feedback-for-other-departures"
+      - "mgmt.undecided.exit-feedback-timing"
+      - "mgmt.undecided.exit-feedback-limits-not-set"
+    permission: "mgmt:permission/exit-feedback-collection/request-exit-feedback"
+    callers:
+      roles:
+        - "mgmt:role/reward-and-retention-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/reward-and-retention-specialist"
+      moment: after_effect
+      what_is_approved: "Afterwards, that the people asked were people whose departure had been signalled, and that the asking stayed within the set limits."
+    open: true
+    open_note: "When the person is asked, how a person is reached once access is removed, and the limits AI works within are open (contract error behaviour; entry open questions 2 and 3). The destination is the person who leaves, who holds no role."
+
+  - id: "mgmt:operation/exit-feedback-collection/record-exit-feedback"
+    purpose: "Record the reasons a person gave for leaving."
+    kind: command
+    when_to_use: >-
+      Use it when a person who was asked gives reasons, in writing or in a conversation with
+      a person. It records what the person gave and nothing else.
+    when_not_to_use: >-
+      Never use it to record a reason the person did not give, or a summary that adds one.
+      Do not use it to receive a complaint about conduct or pay; that is received in
+      Employment & separation.
+    inputs:
+      - fact: "The reasons the person gives for leaving"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "From the person who leaves. Open: what may be asked and kept."
+    outputs:
+      - fact: "The exit feedback"
+        to: "mgmt:subdomain/talent-retention"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 2, 5]
+    errors:
+      - "mgmt.not-ready.departure-not-signalled-for-exit-feedback"
+      - "mgmt.declined.exit-feedback-not-given"
+      - "mgmt.undecided.exit-feedback-limits-not-set"
+      - "mgmt.undecided.complaint-raised-in-exit-feedback"
+    permission: "mgmt:permission/exit-feedback-collection/record-exit-feedback"
+    callers:
+      roles:
+        - "mgmt:role/reward-and-retention-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/reward-and-retention-specialist"
+      moment: after_effect
+      what_is_approved: "Afterwards, that what is recorded is what people gave as their reasons, with nothing added."
+    open: true
+    open_note: "What may be kept, how long, and what happens when the feedback holds a complaint are open (entry open questions 3, 9 and 10)."
+
+  - id: "mgmt:operation/exit-feedback-collection/hand-over-conversation"
+    purpose: "Pass a person who prefers to talk to a person in Human Resources."
+    kind: command
+    when_to_use: >-
+      Use it as soon as a person who is leaving says they would rather talk to a person than
+      answer an AI agent.
+    when_not_to_use: >-
+      Do not use it to pass the person to their own team or to anyone outside Human Resources.
+      It records no reasons itself.
+    inputs:
+      - fact: "That the person prefers to talk to a person"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "From the person who leaves."
+    outputs:
+      - fact: "That a person who is leaving prefers to talk"
+        to: "mgmt:role/reward-and-retention-specialist"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [3, 5]
+    errors:
+      - "mgmt.not-ready.departure-not-signalled-for-exit-feedback"
+    permission: "mgmt:permission/exit-feedback-collection/hand-over-conversation"
+    callers:
+      roles:
+        - "mgmt:role/reward-and-retention-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/reward-and-retention-specialist"
+      moment: after_effect
+      what_is_approved: "Afterwards, that every person who preferred to talk was passed to a person."
+    open: true
+    open_note: "Which role is the person available is a parked role question (contract open question 3); the accountable role is used as the destination."
+
+  - id: "mgmt:operation/exit-feedback-collection/hand-over-aggregate-signal"
+    purpose: "Pass exit feedback to Organizational well-being as an aggregate engagement signal."
+    kind: command
+    when_to_use: >-
+      Use it when exit feedback has been recorded and is to inform engagement and retention
+      work in aggregate.
+    when_not_to_use: >-
+      Never use it to pass what one person said, or an aggregate that still points to one
+      person. Do not use it to tell a team why a member left.
+    inputs:
+      - fact: "The exit feedback"
+        from: "mgmt:subdomain/talent-retention"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "Exit feedback as an engagement signal"
+        to: "mgmt:subdomain/organizational-well-being"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [4, 5]
+    errors:
+      - "mgmt.not-found.exit-feedback-not-recorded"
+      - "mgmt.undecided.exit-feedback-aggregation"
+      - "mgmt.undecided.exit-feedback-to-a-team"
+    permission: "mgmt:permission/exit-feedback-collection/hand-over-aggregate-signal"
+    callers:
+      roles:
+        - "mgmt:role/reward-and-retention-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/reward-and-retention-specialist"
+      moment: after_effect
+      what_is_approved: "Afterwards, that what was passed on was aggregate and pointed to no one person."
+    open: true
+    open_note: "How feedback is made aggregate, and what happens when few people leave, are open (entry open question 6)."
+
+  - id: "mgmt:operation/exit-feedback-collection/read-exit-feedback"
+    purpose: "Read the reasons people gave for leaving, for retention work."
+    kind: query
+    when_to_use: >-
+      Use it inside Talent retention when retention work needs the reasons people gave for
+      leaving.
+    when_not_to_use: >-
+      It is not a way for another domain or a team to learn what a person said. Outside Human
+      Resources only the aggregate signal is available, from Organizational well-being.
+    inputs:
+      - fact: "Which departure, or which period"
+        from: "mgmt:subdomain/talent-retention"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The exit feedback"
+        to: "mgmt:subdomain/talent-retention"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 5]
+    errors:
+      - "mgmt.not-found.exit-feedback-not-recorded"
+      - "mgmt.not-permitted.individual-exit-feedback-requested"
+    permission: "mgmt:permission/exit-feedback-collection/read-exit-feedback"
+    callers:
+      roles:
+        - "mgmt:role/reward-and-retention-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What retention work takes from the feedback is open (contract open question 5)."
+
+open_questions:
+  - "Every hand-over here stays inside Human Resources (one domain, shared model); no event is defined and no cross-domain contract exists."
+  - "The signal of a departure is an input fact from offboarding; offboarding's contract names no such output yet (contract open question 1)."
+  - "The Technical Team's journey uses this capability to learn from a departure; no operation serves a team, because no context-map row carries anything from Talent retention to a team (contract open question 4)."
+  - "The mode's rule makes every command unattended with review afterwards; the limits the AI agent works within are not recorded, so the review has nothing yet to test against (entry open question 3)."
+  - "The AI-agent and personal-data flags are drafts, not reviewed by Data Management & Security."

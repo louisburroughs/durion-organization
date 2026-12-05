@@ -10,8 +10,8 @@ contract: "tech:catalog/contract/development-planning"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a talent development workspace Durion builds."
 
 operations:
   - id: "tech:operation/development-planning/propose-development-plan"

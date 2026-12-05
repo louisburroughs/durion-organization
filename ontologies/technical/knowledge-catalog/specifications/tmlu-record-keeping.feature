@@ -1,0 +1,47 @@
+# id: tech:catalog/specification/tmlu-record-keeping
+# status: draft
+# steward: TBD
+# capability: tech:capability/tmlu-record-keeping
+# rules: pt:catalog/policy/team-keeps-its-own-tmlu-records; bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record
+# sources: ontologies/technical/domain-models/domain-map.md (Team Management, Responsibilities & TMLUs;
+#          Decisions from review, "How far do legal holds and the retention schedule reach?"),
+#          ontologies/technical/knowledge-graph/graph.yaml (description, mode and relations of the capability),
+#          ontologies/technical/domain-models/journey-map.md (first-tmlu-agreement stage 4;
+#          transfer-to-product-team stage 5; team-records-retention-and-hold),
+#          tech:catalog/contract/tmlu-negotiation (guarantee 2)
+# Not specified because undecided: whether the TMLU record moves with a member who transfers or stays closed
+# in the Technical Team; when custody of an original passes to Governance; how long a TMLU record is kept;
+# who in the team may see the content of another member's TMLU; how a hold or a disposal is confirmed to
+# Records management. See Open questions in capabilities/tmlu-record-keeping.md.
+Feature: TMLU record keeping
+  Keeping the Technical Team's own TMLU records current and accessible to the team, and carrying out the
+  retention schedule and any legal hold on them.
+
+  Scenario: An agreed TMLU is held in the team's own TMLU records
+    Given the Technical Team has agreed a member's TMLU
+    When the TMLU is recorded
+    Then it is held in the Technical Team's own TMLU records as the member's current TMLU
+    And Business Support holds no TMLU record
+
+  Scenario: Nothing is recorded as a member's TMLU before the team has agreed it
+    Given a member and the team have negotiated the member's commitments
+    And the team has not agreed the TMLU
+    When the negotiated commitments are to be recorded as the member's TMLU
+    Then nothing is recorded as the member's TMLU
+    And the member's current TMLU, if there is one, stands
+
+  Scenario: The content of a TMLU stays in the team's own records
+    Given a member has a current TMLU in the Technical Team's own TMLU records
+    When another capability needs to know about the member's TMLU
+    Then it learns only a fact about the record
+    And it does not receive the content of the TMLU
+
+  Scenario: A legal hold suspends the disposal of TMLU records
+    Given Records management & retention has told the team that a legal hold covers TMLU records it keeps
+    When one of those records would otherwise be disposed of
+    Then the record is kept while the hold applies
+
+  Scenario: A TMLU record is not disposed of before the retention schedule allows it
+    Given the period the retention schedule sets for a TMLU record has not passed
+    When disposal of the record is asked for
+    Then the record is kept

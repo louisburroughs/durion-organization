@@ -1,0 +1,137 @@
+# Tool design for the capability "Product P&L reporting". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from bss:catalog/contract/product-p-l-reporting, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: bss:journey/budget-planning-advice, stage 2, and the capability contract only.
+# Kept visible: the view is read from the Management Team's books and changes nothing there.
+# No operation here records a finance transaction or decides anything for a team.
+
+id: "bss:tools/operations/product-p-l-reporting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/product-p-l-reporting"
+contract: "bss:catalog/contract/product-p-l-reporting"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/product-p-l-reporting/record-product-p-l-view"
+    purpose: "Build a team's product-level P&L view by rule from the team books and actuals, and hold it as the team's product results."
+    kind: command
+    when_to_use: >-
+      Use it when a team's actual product results are needed and the team books and actuals
+      have been received; in this journey, when a team's request for budget advice has been
+      taken in. The view is built by the report definitions, with no judgement on the case.
+    when_not_to_use: >-
+      Do not use it to change, correct or add to the books: they stay as the Management Team
+      keeps them. It never calculates profit participation, explains the results to a team or
+      gives advice; those are other capabilities. Where the period is not closed, or the cost
+      allocation method or the report definitions are not defined, stop and raise the question.
+    inputs:
+      - fact: "Team books and actuals"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+        note: "Whether what is handed over shows one person's pay is not recorded (contract open question 5); if it does, this flag changes."
+      - fact: "Cost allocation method"
+        from: "bss:subdomain/product-economics-profit-participation"
+        personal_data: false
+        required: always
+        note: "Its content is not defined (contract open question 2)."
+      - fact: "Reporting standards"
+        from: "bss:subdomain/business-analytics-methods-training"
+        personal_data: false
+        required: open
+        note: "No content yet (contract open question 3)."
+      - fact: "Report definitions"
+        from: "bss:role/product-economics-analyst"
+        personal_data: false
+        required: always
+        note: "Their content is not recorded (contract open question 4)."
+      - fact: "The period the view covers"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Contract open question 1."
+    outputs:
+      - fact: "Product-level P&L view"
+        to: "bss:subdomain/product-economics-profit-participation"
+        personal_data: false
+      - fact: "Product results"
+        to: "bss:subdomain/pricing-budgeting-expense-advisory"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "bss.not-ready.team-books-and-actuals-not-received"
+      - "bss.undecided.p-l-view-from-open-period"
+      - "bss.undecided.cost-allocation-method-not-defined"
+      - "bss.undecided.p-l-report-definitions-not-defined"
+      - "bss.undecided.p-l-view-for-team-without-product"
+    permission: "bss:permission/product-p-l-reporting/record-product-p-l-view"
+    callers:
+      roles:
+        - "bss:role/product-economics-analyst"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 to 4: when the view is built and for which period, the cost allocation method, the reporting standards and the report definitions are not decided, so the rule the mode rests on cannot be configured yet."
+
+  - id: "bss:operation/product-p-l-reporting/read-product-p-l-view"
+    purpose: "Read a team's product-level P&L view as the product results that advice is grounded in."
+    kind: query
+    when_to_use: >-
+      Use it inside Financial Advisory when a team's actual product results are needed: to
+      review a draft budget, to show the effect of an expense, or to reconcile the P&L with the
+      profit participation base.
+    when_not_to_use: >-
+      It changes nothing. It is not the explanation of the results to a team; that is Product
+      results explanation. It returns nothing about a named person. Do not use it as an
+      approval or a refusal of anything a team plans.
+    inputs:
+      - fact: "Product-level P&L view"
+        from: "bss:subdomain/product-economics-profit-participation"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Product results"
+        to: "bss:role/pricing-and-budget-advisor"
+        personal_data: false
+      - fact: "Product-level P&L view"
+        to: "bss:role/product-economics-analyst"
+        personal_data: false
+      - fact: "Product-level P&L view"
+        to: "bss:role/profit-participation-calculator"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 4, 5]
+    errors:
+      - "bss.not-found.no-p-l-view-built"
+      - "bss.undecided.p-l-view-readers"
+    permission: "bss:permission/product-p-l-reporting/read-product-p-l-view"
+    callers:
+      roles:
+        - "bss:role/pricing-and-budget-advisor"
+        - "bss:role/product-economics-analyst"
+        - "bss:role/profit-participation-calculator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Who may read the view outside Financial Advisory, a team included, is not decided (contract open question 6). Unattended reading is listed because Expense advice (ai-autonomous, candidate) rests on the product results."
+
+events: []
+
+open_questions:
+  - "No event is written: the product results pass inside the Financial Advisory domain, and no cross-domain contract exists for the row 'team books & actuals', which the Management Team would own (contract open question 7)."
+  - "The view cannot be configured until the report definitions, the cost allocation method and the reporting standards have content (contract open questions 2 to 4)."
+  - "Whether the view is built once for each closed period or on each request is not decided (contract open question 1); a builder cannot tell whether the record operation is scheduled or called."
+  - "No operation hands the view to a team: in the graph that is Product results explanation's hand-over, and the Product Team subdomain it arrives in is disputed between the graph and the Product Team context map (contract open question 6)."
+  - "Other journeys use this capability (period close, profit participation, pricing advice, portfolio review); those uses are outside this design."
