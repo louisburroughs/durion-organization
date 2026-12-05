@@ -32,7 +32,6 @@ Promises the team (any of the four) that a vacancy is opened for it only on its 
 | The need for a new member | Which skills and role the team lacks | The team's Membership & hiring subdomain (the filler of `mgmt:capability/common-need-identification`) | no | always |
 | The published role and its base pay | A role in the published role and pay frameworks | Talent acquisition, Management Team (Role and pay frameworks) | no | always |
 | The hiring procedures | The corporate procedures a team hires within; content Open | Talent acquisition, Management Team (Hiring procedures) | no | always; Open while none is published |
-| The budget confirmation | That the budget for the vacancy is confirmed. Open: what "confirmed" means, and whether the check at stage 2 gives one | The team's budget subdomain; the team's budget role (bound per team) | no | before the vacancy is asked to be opened (Open: entry, Differences, 2) |
 | The approval of the role description | That the drafted role description is approved. Open: whether one role's or the team's | Bound per team | no | always, before the vacancy is asked to be opened (rests on the one filler; entry, Differences, 3) |
 
 ## Outputs
@@ -49,7 +48,7 @@ Promises the team (any of the four) that a vacancy is opened for it only on its 
 2. The team has identified a need for a new member (specification, Background; made true by `mgmt:capability/common-need-identification`).
 3. The hiring procedures are published (specification, Background; made true by `mgmt:capability/hiring-procedures`).
 4. The role the team needs to fill is in the published role and pay frameworks (first scenario; made true by `mgmt:capability/role-and-pay-frameworks`).
-5. The team's budget role has confirmed the budget for the vacancy (first scenario; made true by `mgmt:capability/common-operating-budget-planning`). Needed for asking for the vacancy to be opened only. It rests on the one filler's candidates; that slot's contract states a result, not a confirmation (Open questions, 2).
+5. Removed by the decision of 5 December 2026 (no budget confirmation). The team weighs the result of its own budget check in the consensus to open the vacancy (precondition 1; Management domain map, Decisions from review).
 
 ## Guarantees
 
@@ -70,7 +69,6 @@ New codes are proposed in the run's notes for `contracts/errors.md`. The Busines
 | No hiring procedures are published yet | `mgmt.undecided.hiring-procedures-not-defined` | Open | Stop and raise the open question |
 | The vacancy is asked to be opened and the role description is not approved | `mgmt.not-ready.role-description-not-approved` | The vacancy is not asked to be opened (guarantee 3) | Take the draft to approval |
 | The role description is declined at approval | `mgmt.declined.role-description-not-accepted` | The draft does not stand | Change the draft and propose it again |
-| The vacancy is asked to be opened and the budget for it is not confirmed | `mgmt.not-ready.vacancy-budget-not-confirmed` | The vacancy is not asked to be opened | Ask the team's budget role for the confirmation |
 | The vacancy does not fit corporate personnel and budget procedures | `mgmt.undecided.vacancy-outside-corporate-procedures` | Open: the procedures are not defined | Stop and raise the open question |
 | It is not decided whether opening the vacancy needs a Management Team step, or of whom the opening is asked | `mgmt.undecided.vacancy-opening-step` | Open | Stop and raise the open question (Open questions, 1) |
 | A vacancy is looked for and none has been opened for the team | `mgmt.not-ready.vacancy-not-opened` | Nothing is returned as an opened vacancy | Define the vacancy and ask for it to be opened |
@@ -83,7 +81,7 @@ New codes are proposed in the run's notes for `contracts/errors.md`. The Busines
 - `pt:catalog/invariant/consensus-not-voting` (as each team's domain map and the operating model extend it to that team): precondition 1 and guarantee 2.
 - `bss:catalog/policy/screening-is-advisory`: the role's requirements go to Candidate screening support only at the team's request; screening decides nothing.
 
-No policy or invariant in a catalog states the approval (guarantee 3) or the budget confirmation (precondition 5); both rest on the one filler's graph candidates.
+No policy or invariant in a catalog states the approval (guarantee 3); it rests on the one filler's graph candidates.
 
 ## Related capabilities
 
@@ -95,7 +93,6 @@ Only edges between capabilities of `mgmt:journey/common-member-hiring`, and only
 | `mgmt:capability/common-vacancy-definition` | requires | `mgmt:capability/common-need-identification` | Precondition 2: the role description is drafted from the identified need (stage 1) |
 | `mgmt:capability/common-vacancy-definition` | requires | `mgmt:capability/hiring-procedures` | Precondition 3: the vacancy is opened within the published procedures (stage 3) |
 | `mgmt:capability/common-vacancy-definition` | requires | `mgmt:capability/role-and-pay-frameworks` | Precondition 4: the vacancy is for a published role (stage 3) |
-| `mgmt:capability/common-vacancy-definition` | requires | `mgmt:capability/common-operating-budget-planning` | Precondition 5: the budget for the vacancy is confirmed there (stage 2 in the shape). Rests on candidates only; the Business Support budget contract reports the pair as `parallel_with` instead |
 | `mgmt:capability/common-hiring-within-corporate-procedures` | requires | `mgmt:capability/common-vacancy-definition` | The hand-over's precondition that the person was selected for a vacancy opened within corporate hiring procedures (Business Support contracts) |
 | `mgmt:capability/common-vacancy-definition` | precedes | `mgmt:capability/common-member-selection` | Stage 3 before stage 6; mere order |
 | `mgmt:capability/common-vacancy-definition` | precedes | `bss:capability/screening-criteria-definition` | Destination of the role's requirements when screening is requested; on request, so not required (stage 5) |
@@ -112,7 +109,7 @@ Only edges between capabilities of `mgmt:journey/common-member-hiring`, and only
 ## Open questions
 
 1. **Whether opening a vacancy needs any Management Team step** beyond following the corporate procedures, and of whom the opening is asked. Guarantee 1 says only that the vacancy is opened within the procedures. Would change stage 3 of the shape.
-2. **Whether the budget confirmation is a condition of opening the vacancy** (precondition 5), what "confirmed" means, and whether it is the fact the hand-over at stage 7 needs. Would change the first scenario's outcome.
+2. Settled; no longer open: no budget confirmation is a condition of opening the vacancy (decision of 5 December 2026, Management domain map, Decisions from review; entry, Differences, 2). The row in which this capability `requires` `mgmt:capability/common-operating-budget-planning` and the error row for an unconfirmed budget were removed with precondition 5. The number is kept so that references to the questions below still hold.
 3. **Three teams have no filler.** Whether each gets one, and which role is accountable, is not decided.
 4. Corporate personnel and budget procedures are not defined, so a vacancy that does not fit them has no outcome.
 5. What a role description holds beyond the published role, and whether its approval is one role's or the team's by consensus.

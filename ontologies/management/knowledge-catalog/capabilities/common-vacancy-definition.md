@@ -40,7 +40,7 @@ In each team's **Team Management** domain (in the Product Team, the **Management
 A slot names no team's role. The roles are bound per team (candidates, none agreed):
 
 - **Accountable:** the team's membership role, for the vacancy being defined. That the team opens the vacancy, and later whom it chooses, are the team's decisions by consensus.
-- **Contributing:** the team's budget role, for the budget for the vacancy (see Differences, 2).
+- **Contributing:** none in the common version. The team's budget role does not contribute here: there is no budget confirmation (decision of 5 December 2026; see Differences, 2).
 - **From the Management Team:** the role that keeps the hiring procedures and the role and pay frameworks the vacancy follows (Talent acquisition).
 
 ## How it is done
@@ -68,7 +68,6 @@ Settled by the sources:
 Not settled; each is an open question:
 
 - Whether opening a vacancy needs any Management Team step beyond following the corporate procedures, and so of whom the opening is "asked".
-- The budget for the vacancy is not confirmed.
 - The vacancy does not fit the corporate personnel and budget procedures, which are not defined.
 - The team withdraws or changes the vacancy, or a framework changes while it is open.
 
@@ -100,10 +99,10 @@ None. A vacancy describes a role, not a person. Nothing about a candidate or a m
 
 ## Differences between the teams' versions
 
-There is one version, the Business Support Team's. These points are specific to it, or cannot be assumed for the three teams with no filler. Listed, not decided.
+There is one version, the Business Support Team's. These points are specific to it, or cannot be assumed for the three teams with no filler. Listed, not decided, except item 2.
 
 1. **Three teams have no capability for this.** The Product, Technical and Management Teams' hiring journeys record the slot as unfilled. Whether each gets a filler, or opens its vacancy through another capability, is not decided.
-2. **The budget confirmation as a condition.** The Business Support version requires its budget role's confirmation of the budget for the vacancy before the vacancy is asked to be opened, at the same stage. In the common shape the budget check is stage 2, and the Product Team's budget contract gives a result (fits / does not fit), not a confirmation. Kept here as the filler states it, marked open.
+2. **The budget confirmation as a condition.** Settled by the decision of 5 December 2026 (Management domain map, Decisions from review): the budget check is the hiring team's own check at stage 2, not an approval; the team weighs its result in the consensus to open the vacancy, nobody confirms or approves the budget for a hire, and no budget confirmation is a condition of opening the vacancy. The common files have no budget condition. The Business Support version (the one filler) still requires its budget role's confirmation before the vacancy is asked to be opened; it, and the Technical and Management versions of the budget and hand-over capabilities that carry a budget confirmation, are to be brought into line.
 3. **The approval of the role description.** It rests on the Business Support filler's candidate mode (AI-led and human-approved: "AI drafts the role description from the identified need; the team approves it before asking for the vacancy to be opened"). A slot has no mode; whether the approval is one role's or the team's is open.
 4. **"Staffing need".** The Business Support and Technical glossaries say "staffing need"; the Product Team says "membership need". The common files say "a need for a new member", as the shape does.
 5. **Cross-team links.** For a Product Team, a cross-domain contract carries the hiring procedures and hires (`talent-acquisition-to-membership-hiring-procedures-and-hires`) and a context-map row carries screened candidates. For the Business Support Team's own vacancy neither exists, so its version leaves both hand-overs open. The Technical and Management Teams were not examined.
@@ -113,7 +112,7 @@ There is one version, the Business Support Team's. These points are specific to 
 ## Open questions
 
 1. Does opening a vacancy need a Management Team step? The filler's graph description says the team is "asking for the vacancy to be opened"; the Hiring procedures contract says the procedures are "used, not started: the team reads what is published".
-2. Whether the budget confirmation is a condition of opening the vacancy, what "confirmed" means, and whether it is the fact the hand-over at stage 7 needs (Differences, 2).
+2. Settled; no longer open (Differences, 2). The number is kept so that references to the questions below still hold.
 3. Corporate personnel and budget procedures are not defined, so what a vacancy must contain to follow them is not known.
 4. What a role description holds beyond the published role, and who approves it.
 5. Where and to whom a vacancy is made known; the shape records at stage 4 that no capability for posting the vacancy is in any team's graph. What a vacancy notice may lawfully say, including any duty to state pay, is not covered by the RAG: US federal law first, then the states involved, which are not listed; Canada differs by province.

@@ -11,7 +11,8 @@
 # (see "Differences between the teams' versions" in capabilities/common-operating-budget-planning.md).
 # No amounts, periods or thresholds are stated because none is recorded.
 # Not specified because undecided: a hire that does not fit and for which no alternative is taken; how a planned hire is costed;
-#          fit with corporate personnel and budget procedures (not defined); whether the check gives a budget confirmation.
+#          fit with corporate personnel and budget procedures (not defined).
+# Decided 5 December 2026: the check is the team's own and gives a result only; there is no budget confirmation.
 Feature: Operating budget planning (common)
   The team plans and keeps its operating budget and checks a planned cost against it.
 

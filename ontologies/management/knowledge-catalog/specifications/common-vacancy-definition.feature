@@ -10,8 +10,10 @@
 # Generalized from the one filler's specification (Business Support Team); what is specific to that team is listed in
 # "Differences between the teams' versions" in capabilities/common-vacancy-definition.md.
 # Not specified because undecided: whether opening a vacancy needs a Management Team step beyond following the procedures;
-#          a vacancy whose budget is not confirmed; a vacancy that does not fit corporate personnel and budget procedures
+#          a vacancy that does not fit corporate personnel and budget procedures
 #          (not defined); what follows when the role is not published; a vacancy that is withdrawn or changed.
+# Decided 5 December 2026: no budget confirmation is a condition of opening the vacancy; the team weighs the result of
+#          its own budget check in the consensus to open.
 Feature: Vacancy definition (common)
   The team describes the vacancy it opens: the role and what it needs, within the corporate hiring procedures.
 
@@ -19,11 +21,10 @@ Feature: Vacancy definition (common)
     Given the Management Team has published the hiring procedures
     And the team has identified a need for a new member
 
-  # The budget step and the approval step rest on the Business Support filler only (entry, Differences, 2 and 3).
+  # The approval step rests on the Business Support filler only (entry, Differences, 3).
   Scenario: The team's vacancy is opened for a published role within the hiring procedures
     Given the team has agreed by consensus to open a vacancy
     And the role the team needs to fill is in the published role and pay frameworks
-    And the team's budget role has confirmed the budget for the vacancy
     And the role description has been approved
     When the team's membership role asks for the vacancy to be opened
     Then the vacancy is opened within corporate hiring procedures for that published role

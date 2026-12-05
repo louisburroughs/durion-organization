@@ -22474,12 +22474,6 @@ edges:
     props:
       basis: "bss:catalog/contract/vacancy-definition"
       note: "Precondition 4: the vacancy is for a published role."
-  - from: mgmt:capability/common-vacancy-definition
-    to: mgmt:capability/common-operating-budget-planning
-    type: requires
-    props:
-      basis: "bss:catalog/contract/vacancy-definition"
-      note: "Precondition 5: the budget for the vacancy is confirmed there. Candidates only; Business Support's budget contract reports parallel_with instead."
   - from: mgmt:capability/common-hiring-within-corporate-procedures
     to: mgmt:capability/common-vacancy-definition
     type: requires
