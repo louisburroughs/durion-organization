@@ -164,8 +164,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See a proposed or recorded change to the board's membership, including who is nominated, and where it stands.
+  described: true
 - id: mgmt:permission/board-membership-changes/propose-board-change
   capability: mgmt:capability/board-membership-changes
   kind: command
@@ -174,8 +174,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Take up a board nomination or proposal and have the resolution and the register update prepared as drafts.
+  described: true
 - id: mgmt:permission/board-membership-changes/approve-board-change
   capability: mgmt:capability/board-membership-changes
   kind: command
@@ -184,8 +184,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve the prepared papers of a decided board change so that it is recorded in the register of directors.
+  described: true
 - id: mgmt:permission/board-membership-changes/decline-board-change
   capability: mgmt:capability/board-membership-changes
   kind: command
@@ -194,8 +194,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline prepared board-change papers that are wrong or not backed by a decision.
+  described: true
 - id: mgmt:permission/board-reporting/read-board-decision
   capability: mgmt:capability/board-reporting
   kind: query
@@ -414,8 +414,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft the code of conduct or a change to it for people to decide; the draft applies to nobody.
+  described: true
 - id: mgmt:permission/code-of-conduct-stewardship/publish-code
   capability: mgmt:capability/code-of-conduct-stewardship
   kind: command
@@ -424,8 +424,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Bring a decided code of conduct into force and make it known to every team and to investigations.
+  described: true
 - id: mgmt:permission/code-of-conduct-stewardship/read-code
   capability: mgmt:capability/code-of-conduct-stewardship
   kind: query
@@ -434,8 +434,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read the code of conduct in force.
+  described: true
 - id: mgmt:permission/collective-separation-measures/record-measure-plan
   capability: mgmt:capability/collective-separation-measures
   kind: command
@@ -494,8 +494,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: May prepare the issue of a company card to a named employee; issues nothing.
+  described: true
 - id: mgmt:permission/company-card-administration/approve-card-issue
   capability: mgmt:capability/company-card-administration
   kind: command
@@ -504,8 +504,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: May approve the issue of a company card to a named employee. A person only.
+  described: true
 - id: mgmt:permission/company-card-administration/decline-card-issue
   capability: mgmt:capability/company-card-administration
   kind: command
@@ -514,8 +514,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: May decline the issue of a company card. A person only.
+  described: true
 - id: mgmt:permission/company-card-administration/withdraw-company-card
   capability: mgmt:capability/company-card-administration
   kind: command
@@ -524,8 +524,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: May withdraw a named employee's company card so that it can no longer be used.
+  described: true
 - id: mgmt:permission/company-card-administration/record-card-spend-settlement
   capability: mgmt:capability/company-card-administration
   kind: command
@@ -534,8 +534,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: May record the settlement and reconciliation of what a card holder spent and pass it to the books of the team it belongs to.
+  described: true
 - id: mgmt:permission/company-software-administration/propose-software-setup
   capability: mgmt:capability/company-software-administration
   kind: command
@@ -624,8 +624,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft the conflict-of-interest rule or a change to it for people to decide; the draft applies to nobody.
+  described: true
 - id: mgmt:permission/conflict-of-interest-rule-setting/publish-rule
   capability: mgmt:capability/conflict-of-interest-rule-setting
   kind: command
@@ -634,8 +634,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Bring a decided conflict-of-interest rule into force and make it known to every team.
+  described: true
 - id: mgmt:permission/conflict-of-interest-rule-setting/read-rule
   capability: mgmt:capability/conflict-of-interest-rule-setting
   kind: query
@@ -644,8 +644,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read the conflict-of-interest rule in force.
+  described: true
 - id: mgmt:permission/corporate-communications/propose-communication
   capability: mgmt:capability/corporate-communications
   kind: command
@@ -854,8 +854,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: May record that a vendor of the corporation is managed in Procurement.
+  described: true
 - id: mgmt:permission/corporate-vendor-management/record-vendor-experience
   capability: mgmt:capability/corporate-vendor-management
   kind: command
@@ -864,8 +864,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: May report how a managed vendor's service runs day to day, with no fact about an employee.
+  described: true
 - id: mgmt:permission/corporate-vendor-management/record-vendor-review
   capability: mgmt:capability/corporate-vendor-management
   kind: command
@@ -874,8 +874,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: May record a vendor's performance review after a person has discussed it with the vendor.
+  described: true
 - id: mgmt:permission/corporate-vendor-management/read-vendor-record
   capability: mgmt:capability/corporate-vendor-management
   kind: query
@@ -884,8 +884,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: May see whether a vendor is managed in Procurement and its relationship and performance record.
+  described: true
 - id: mgmt:permission/corrective-outcome-decisions/record-corrective-outcome
   capability: mgmt:capability/corrective-outcome-decisions
   kind: command
@@ -1144,8 +1144,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: May record an employee's expense claim and the team it belongs to; the claim shows what a named employee spent.
+  described: true
 - id: mgmt:permission/employee-expense-reimbursement/check-expense-claim
   capability: mgmt:capability/employee-expense-reimbursement
   kind: query
@@ -1154,8 +1154,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: May check an employee's claim against the expense rules and hold it for a person where it is outside them.
+  described: true
 - id: mgmt:permission/employee-expense-reimbursement/issue-expense-reimbursement
   capability: mgmt:capability/employee-expense-reimbursement
   kind: command
@@ -1164,8 +1164,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: May pay an employee's claim that is within the expense rules without a person present, and charge it to the employee's team.
+  described: true
 - id: mgmt:permission/employee-hr-enquiries/record-enquiry
   capability: mgmt:capability/employee-hr-enquiries
   kind: command
@@ -1314,8 +1314,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Start a round of gathering engagement signals across the workforce, within the set privacy limits.
+  described: true
 - id: mgmt:permission/engagement-measurement/record-engagement-signals
   capability: mgmt:capability/engagement-measurement
   kind: command
@@ -1324,8 +1324,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Record the engagement signals gathered in Organizational well-being; what is recorded may be tied to a person until it is decided otherwise.
+  described: true
 - id: mgmt:permission/engagement-measurement/hand-over-engagement-signals
   capability: mgmt:capability/engagement-measurement
   kind: command
@@ -1334,8 +1334,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Share gathered engagement signals with Talent retention, inside Human Resources and in aggregate.
+  described: true
 - id: mgmt:permission/engagement-measurement/read-engagement-signals
   capability: mgmt:capability/engagement-measurement
   kind: query
@@ -1344,8 +1344,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read engagement signals in aggregate, with nothing about one person, for benefits, well-being and retention work inside Human Resources.
+  described: true
 - id: mgmt:permission/exit-feedback-collection/request-exit-feedback
   capability: mgmt:capability/exit-feedback-collection
   kind: command
@@ -1444,8 +1444,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: May have the financial statements of a closed period drafted from the books and put to the Financial controller; the draft stands for nothing.
+  described: true
 - id: mgmt:permission/financial-statement-preparation/approve-financial-statements
   capability: mgmt:capability/financial-statement-preparation
   kind: command
@@ -1454,8 +1454,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: May approve drafted statements as the company's financial statements for a period. A person only.
+  described: true
 - id: mgmt:permission/financial-statement-preparation/decline-financial-statements
   capability: mgmt:capability/financial-statement-preparation
   kind: command
@@ -1464,8 +1464,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: May decline drafted financial statements so that they do not stand. A person only.
+  described: true
 - id: mgmt:permission/financial-statement-preparation/read-financial-statements
   capability: mgmt:capability/financial-statement-preparation
   kind: query
@@ -1474,8 +1474,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: May read the company's approved financial statements inside Finance & Investor Relations; reading releases nothing outside the company.
+  described: true
 - id: mgmt:permission/financial-statement-preparation/record-audit-answer
   capability: mgmt:capability/financial-statement-preparation
   kind: command
@@ -1484,8 +1484,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: May record what was given to the outside auditor in answer to a request; may show accounting records that name persons.
+  described: true
 - id: mgmt:permission/funding-envelope-accounting/record-funding-envelope
   capability: mgmt:capability/funding-envelope-accounting
   kind: command
@@ -1724,8 +1724,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: May prepare or revise the case for investment, sized to the funding need; presents and clears nothing.
+  described: true
 - id: mgmt:permission/investor-pitching/check-pitch-material-clearance
   capability: mgmt:capability/investor-pitching
   kind: query
@@ -1734,8 +1734,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: May see whether pitch material has passed the disclosure gate.
+  described: true
 - id: mgmt:permission/investor-pitching/record-pitch-presented
   capability: mgmt:capability/investor-pitching
   kind: command
@@ -1744,8 +1744,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: May record that a person presented the case to a prospective investor, which puts the investor's identity in the investor record. A person only.
+  described: true
 - id: mgmt:permission/investor-reporting/propose-investor-report
   capability: mgmt:capability/investor-reporting
   kind: command
@@ -2004,8 +2004,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See whether a Management Team member's TMLU is not yet agreed, under negotiation or agreed, without seeing anything it says.
+  described: true
 - id: mgmt:permission/member-tmlu-agreement/propose-tmlu-draft
   capability: mgmt:capability/member-tmlu-agreement
   kind: command
@@ -2014,8 +2014,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Prepare a draft of a Management Team member's commitments, or flag a term as stale, for the member and the team to work from; the draft binds nobody.
+  described: true
 - id: mgmt:permission/member-tmlu-agreement/record-tmlu-agreed
   capability: mgmt:capability/member-tmlu-agreement
   kind: command
@@ -2024,8 +2024,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record that a Management Team member and the rest of the team have agreed the member's TMLU and keep it in the team's own TMLU records.
+  described: true
 - id: mgmt:permission/new-hire-intake/record-selected-hire
   capability: mgmt:capability/new-hire-intake
   kind: command
@@ -2294,8 +2294,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: May instruct the outside legal service to prepare an offering filing and give it the information for it, which may identify investors.
+  described: true
 - id: mgmt:permission/offering-filings/record-prepared-filing
   capability: mgmt:capability/offering-filings
   kind: command
@@ -2304,8 +2304,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: May record the prepared filing the outside legal service hands back, for review.
+  described: true
 - id: mgmt:permission/offering-filings/approve-offering-filing
   capability: mgmt:capability/offering-filings
   kind: command
@@ -2314,8 +2314,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: May approve a prepared offering filing for submission to securities regulators. A person only.
+  described: true
 - id: mgmt:permission/offering-filings/decline-offering-filing
   capability: mgmt:capability/offering-filings
   kind: command
@@ -2324,8 +2324,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: May decline a prepared offering filing. A person only.
+  described: true
 - id: mgmt:permission/offering-filings/issue-offering-filing
   capability: mgmt:capability/offering-filings
   kind: command
@@ -2334,8 +2334,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: May submit an approved offering filing to the securities regulators.
+  described: true
 - id: mgmt:permission/offering-filings/hand-over-committed-investor
   capability: mgmt:capability/offering-filings
   kind: command
@@ -2344,8 +2344,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: May hand a committed investor and the investor record over to Existing investor relations.
+  described: true
 - id: mgmt:permission/operating-procedure-documentation/read-operating-rule
   capability: mgmt:capability/operating-procedure-documentation
   kind: query
@@ -2354,8 +2354,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read a published operating rule or procedure and see who owns it.
+  described: true
 - id: mgmt:permission/operating-procedure-documentation/propose-rule-text
   capability: mgmt:capability/operating-procedure-documentation
   kind: command
@@ -2364,8 +2364,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Have the catalog text of a decided operating rule written from the recorded decision, as a text awaiting approval.
+  described: true
 - id: mgmt:permission/operating-procedure-documentation/approve-rule-text
   capability: mgmt:capability/operating-procedure-documentation
   kind: command
@@ -2374,8 +2374,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve, as the rule's named owner, that a written text states the decided rule.
+  described: true
 - id: mgmt:permission/operating-procedure-documentation/decline-rule-text
   capability: mgmt:capability/operating-procedure-documentation
   kind: command
@@ -2384,8 +2384,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a written rule text that does not state the decided rule.
+  described: true
 - id: mgmt:permission/operating-procedure-documentation/publish-operating-rule
   capability: mgmt:capability/operating-procedure-documentation
   kind: command
@@ -2394,8 +2394,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Publish an approved operating rule or procedure in the knowledge catalog with its named owner.
+  described: true
 - id: mgmt:permission/outbound-disclosure-compliance-check/propose-check-result
   capability: mgmt:capability/outbound-disclosure-compliance-check
   kind: command
@@ -2404,8 +2404,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent acting for the holder, check material bound for an outside audience against the published obligations and prepare a result; the result clears nothing until a person approves it.
+  described: true
 - id: mgmt:permission/outbound-disclosure-compliance-check/approve-clearance
   capability: mgmt:capability/outbound-disclosure-compliance-check
   kind: command
@@ -2414,8 +2414,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person confirm that material meets the published legal and regulatory obligations, which passes Compliance's half of the disclosure gate; never held by an AI agent.
+  described: true
 - id: mgmt:permission/outbound-disclosure-compliance-check/decline-clearance
   capability: mgmt:capability/outbound-disclosure-compliance-check
   kind: command
@@ -2424,8 +2424,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person return material for change or stop it because a published obligation is not met, naming that obligation; never held by an AI agent.
+  described: true
 - id: mgmt:permission/outbound-disclosure-compliance-check/read-check-outcome
   capability: mgmt:capability/outbound-disclosure-compliance-check
   kind: query
@@ -2434,8 +2434,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder see whether a piece of material has passed Compliance's half of the disclosure gate and, if not, which obligation the outcome rests on.
+  described: true
 - id: mgmt:permission/outplacement-support/propose-outplacement-arrangement
   capability: mgmt:capability/outplacement-support
   kind: command
@@ -2894,8 +2894,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: See whether the Management Team's profit-share allocation for a period is not decided, awaiting the board, approved or not approved, without seeing who is allocated what.
+  described: true
 - id: mgmt:permission/profit-share-allocation/record-allocation-decision
   capability: mgmt:capability/profit-share-allocation
   kind: command
@@ -2904,8 +2904,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record how the Management Team's members decided to use their share of corporate profits and put that allocation forward for the board's approval.
+  described: true
 - id: mgmt:permission/profit-share-allocation/record-board-decision
   capability: mgmt:capability/profit-share-allocation
   kind: command
@@ -2914,8 +2914,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record whether the board approved the Management Team's profit-share allocation.
+  described: true
 - id: mgmt:permission/profit-share-allocation/hand-over-approved-allocation
   capability: mgmt:capability/profit-share-allocation
   kind: command
@@ -2924,8 +2924,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Pass the bonuses of a board-approved Management Team allocation to Payroll & benefits to be paid, and the rest on to be applied.
+  described: true
 - id: mgmt:permission/regulatory-filings-and-inspections/propose-filing
   capability: mgmt:capability/regulatory-filings-and-inspections
   kind: command
@@ -2934,8 +2934,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent acting for the holder, prepare a routine compliance filing from the content the owning subdomains supplied; it may see that content, which can include personal data, and submits nothing.
+  described: true
 - id: mgmt:permission/regulatory-filings-and-inspections/approve-filing
   capability: mgmt:capability/regulatory-filings-and-inspections
   kind: command
@@ -2944,8 +2944,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person approve a prepared routine compliance filing, which sends it to the regulator or government agency for the corporation; never held by an AI agent.
+  described: true
 - id: mgmt:permission/regulatory-filings-and-inspections/record-notice-triage
   capability: mgmt:capability/regulatory-filings-and-inspections
   kind: command
@@ -2954,8 +2954,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record a regulator's notice or announced inspection and whether it is routine or opens an inquiry or audit, with a person approving that judgement.
+  described: true
 - id: mgmt:permission/regulatory-filings-and-inspections/record-inspection-outcome
   capability: mgmt:capability/regulatory-filings-and-inspections
   kind: command
@@ -2964,8 +2964,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record a routine inspection and its findings and pass the findings on for follow-up, with a person approving the record.
+  described: true
 - id: mgmt:permission/regulatory-filings-and-inspections/read-filing-status
   capability: mgmt:capability/regulatory-filings-and-inspections
   kind: query
@@ -2974,8 +2974,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder see where a routine compliance filing, notice or inspection stands, without seeing the filing's content.
+  described: true
 - id: mgmt:permission/renewal-and-licence-tracking/check-licence-availability
   capability: mgmt:capability/renewal-and-licence-tracking
   kind: query
@@ -3014,8 +3014,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft which decisions are reserved to the Management Team and which are delegated, for people to agree.
+  described: true
 - id: mgmt:permission/reserved-authority-definition/publish-definition
   capability: mgmt:capability/reserved-authority-definition
   kind: command
@@ -3024,8 +3024,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Bring an agreed definition of reserved and delegated decision rights into force.
+  described: true
 - id: mgmt:permission/reserved-authority-definition/read-definition
   capability: mgmt:capability/reserved-authority-definition
   kind: query
@@ -3034,8 +3034,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read which decisions are reserved to the Management Team and which are delegated to teams.
+  described: true
 - id: mgmt:permission/reserved-authority-definition/check-matter
   capability: mgmt:capability/reserved-authority-definition
   kind: query
@@ -3044,8 +3044,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Ask whether a kind of decision is reserved to the Management Team or is the team's own to decide.
+  described: true
 - id: mgmt:permission/responsibility-coverage-review/propose-coverage-findings
   capability: mgmt:capability/responsibility-coverage-review
   kind: command
@@ -3204,8 +3204,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: May record that the signed contract with a vendor every product depends on is held in Procurement; may see the signed contract, which can name a signatory.
+  described: true
 - id: mgmt:permission/shared-vendor-contract-ownership/publish-shared-vendor-contract
   capability: mgmt:capability/shared-vendor-contract-ownership
   kind: command
@@ -3214,8 +3214,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: May make a held shared vendor contract known to the Product Teams that depend on the vendor.
+  described: true
 - id: mgmt:permission/shared-vendor-contract-ownership/read-shared-vendor-contract
   capability: mgmt:capability/shared-vendor-contract-ownership
   kind: query
@@ -3224,8 +3224,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: May see whether a signed contract with a shared vendor is held in Procurement and where the work around that vendor sits.
+  described: true
 - id: mgmt:permission/shareholder-vote-administration/propose-voting-materials
   capability: mgmt:capability/shareholder-vote-administration
   kind: command
@@ -3464,8 +3464,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Watch a product's results and risk signals and see whether they suggest its team is failing; nothing is decided or recorded.
+  described: true
 - id: mgmt:permission/team-failure-determination/propose-determination
   capability: mgmt:capability/team-failure-determination
   kind: command
@@ -3474,8 +3474,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Have the results and signals for a team set out for the people who determine whether it is failing.
+  described: true
 - id: mgmt:permission/team-failure-determination/record-determination
   capability: mgmt:capability/team-failure-determination
   kind: command
@@ -3484,8 +3484,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record the determination people of the Management Team have made that a Product Team is failing, or is not.
+  described: true
 - id: mgmt:permission/team-failure-determination/read-determination
   capability: mgmt:capability/team-failure-determination
   kind: query
@@ -3494,8 +3494,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See whether a determination is recorded for a Product Team and what it rests on.
+  described: true
 - id: mgmt:permission/team-hiring-within-procedures/check-hire-readiness
   capability: mgmt:capability/team-hiring-within-procedures
   kind: query
@@ -3524,8 +3524,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: May record a purchase a team has made and passed on, so that the supplier can be paid; may show a supplier who is an individual.
+  described: true
 - id: mgmt:permission/team-purchase-payment/check-team-purchase-payment
   capability: mgmt:capability/team-purchase-payment
   kind: query
@@ -3534,8 +3534,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: May see whether a team's purchase is waiting, paid or stopped.
+  described: true
 - id: mgmt:permission/team-purchase-payment/issue-supplier-payment
   capability: mgmt:capability/team-purchase-payment
   kind: command
@@ -3544,8 +3544,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: May pay a supplier for a team's purchase in an approved payment run and pass the payment on to the books.
+  described: true
 - id: mgmt:permission/team-spend-reporting/issue-spend-report
   capability: mgmt:capability/team-spend-reporting
   kind: command
@@ -3574,8 +3574,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See whether the Management Team has decided to spend on a stated item from its own operating budget.
+  described: true
 - id: mgmt:permission/team-spending-decisions/propose-spending-case
   capability: mgmt:capability/team-spending-decisions
   kind: command
@@ -3584,8 +3584,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Set out the case for a Management Team spending item (the need, its cost, the options and the room in the budget) for the team to decide on; the case commits no money.
+  described: true
 - id: mgmt:permission/team-spending-decisions/record-spending-decision
   capability: mgmt:capability/team-spending-decisions
   kind: command
@@ -3594,8 +3594,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record what the Management Team has decided on a spending item and pass what it decided to buy on to Procurement.
+  described: true
 - id: mgmt:permission/technical-team-placement/propose-placement-options
   capability: mgmt:capability/technical-team-placement
   kind: command
@@ -3644,8 +3644,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: May model the terms a prospective investor offers and compare options; agrees nothing.
+  described: true
 - id: mgmt:permission/term-sheet-negotiation/record-term-assessment
   capability: mgmt:capability/term-sheet-negotiation
   kind: command
@@ -3654,8 +3654,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: May record the assessment of offered terms against the capital plan.
+  described: true
 - id: mgmt:permission/term-sheet-negotiation/record-term-sheet-agreed
   capability: mgmt:capability/term-sheet-negotiation
   kind: command
@@ -3664,8 +3664,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: May record that a person who may bind the company agreed a term sheet with a prospective investor. A person only.
+  described: true
 - id: mgmt:permission/term-sheet-negotiation/record-negotiation-ended
   capability: mgmt:capability/term-sheet-negotiation
   kind: command
@@ -3674,8 +3674,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: May record that a negotiation with a prospective investor ended without a term sheet.
+  described: true
 - id: mgmt:permission/termination-decision/record-termination-case
   capability: mgmt:capability/termination-decision
   kind: command
@@ -3854,8 +3854,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: May compare the bank accounts and release controls with the signing authority and bank mandate Governance records; shows who may operate an account.
+  described: true
 - id: mgmt:permission/treasury-controls-administration/propose-control-change
   capability: mgmt:capability/treasury-controls-administration
   kind: command
@@ -3864,8 +3864,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: May prepare a change to a treasury procedure, a bank account or a release control; changes nothing.
+  described: true
 - id: mgmt:permission/treasury-controls-administration/record-control-change
   capability: mgmt:capability/treasury-controls-administration
   kind: command
@@ -3874,8 +3874,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: May record that an authorised person opened, changed or closed a bank account or a release control, and instruct the bank. A person only.
+  described: true
 - id: mgmt:permission/treasury-controls-administration/record-capital-receipt
   capability: mgmt:capability/treasury-controls-administration
   kind: command
@@ -3884,8 +3884,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: May record that capital from a named investor has arrived in the corporation's bank account.
+  described: true
 - id: mgmt:permission/vendor-sourcing-and-selection/request-supplier-offers
   capability: mgmt:capability/vendor-sourcing-and-selection
   kind: command
@@ -3894,8 +3894,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: May ask suppliers for quotes or proposals for a stated need of the corporation, once the Corporate buyer has agreed what they are told.
+  described: true
 - id: mgmt:permission/vendor-sourcing-and-selection/propose-supplier-choice
   capability: mgmt:capability/vendor-sourcing-and-selection
   kind: command
@@ -3904,8 +3904,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: May compare the quotes and proposals received and propose a supplier; may see a supplier's contact, who can be a person.
+  described: true
 - id: mgmt:permission/vendor-sourcing-and-selection/approve-supplier-choice
   capability: mgmt:capability/vendor-sourcing-and-selection
   kind: command
@@ -3914,8 +3914,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: May approve a proposed supplier so that it stands as chosen for the corporation's need. A person only.
+  described: true
 - id: mgmt:permission/vendor-sourcing-and-selection/decline-supplier-choice
   capability: mgmt:capability/vendor-sourcing-and-selection
   kind: command
@@ -3924,8 +3924,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: May decline a proposed supplier so that none is chosen. A person only.
+  described: true
 - id: mgmt:permission/vendor-sourcing-and-selection/check-supplier-choice
   capability: mgmt:capability/vendor-sourcing-and-selection
   kind: query
@@ -3934,8 +3934,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: May see whether a supplier has been chosen for a need of the corporation, or what the choice is waiting for.
+  described: true
 - id: mgmt:permission/venture-establishment/read-establishment-status
   capability: mgmt:capability/venture-establishment
   kind: query

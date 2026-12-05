@@ -125,7 +125,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/contract-support-to-governance-contracts-above-delegated-limits
   related: []
 - key: mgmt:term/background-check
   terms:
@@ -208,10 +209,28 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/board-membership-change
+  terms:
+    en:
+    - Board membership change
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/board-minutes-and-resolutions
   terms:
     en:
     - Board minutes and resolutions
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/board-nomination
+  terms:
+    en:
+    - Board nomination
   capabilities: []
   rules: []
   operations: []
@@ -298,10 +317,47 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/capacity-portfolio
+  terms:
+    en:
+    - Capacity (portfolio)
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/product-roadmap-improvement-to-product-portfolio-management-product-results
+  related: []
 - key: mgmt:term/capital-allocation
   terms:
     en:
     - Capital allocation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/capital-plan
+  terms:
+    en:
+    - Capital plan
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/card-issuer
+  terms:
+    en:
+    - Card issuer
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/card-spend
+  terms:
+    en:
+    - Card spend
   capabilities: []
   rules: []
   operations: []
@@ -353,10 +409,37 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/change-need
+  terms:
+    en:
+    - Change need
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/check-of-signing-authority
   terms:
     en:
     - Check of signing authority
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/chosen-supplier
+  terms:
+    en:
+    - Chosen supplier
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/cleared-against-obligations
+  terms:
+    en:
+    - Cleared against obligations
   capabilities: []
   rules: []
   operations: []
@@ -398,12 +481,34 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - mgmt:contract/governance-to-bss-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule
+  - mgmt:contract/governance-to-employment-separation-code-of-conduct
+  - mgmt:contract/governance-to-pt-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule
+  - mgmt:contract/governance-to-tech-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule
   related: []
 - key: mgmt:term/collective-separation-measure
   terms:
     en:
     - Collective separation measure
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/committed-investor
+  terms:
+    en:
+    - Committed investor
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/company-card
+  terms:
+    en:
+    - Company card
   capabilities: []
   rules: []
   operations: []
@@ -470,7 +575,10 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - mgmt:contract/governance-to-bss-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule
+  - mgmt:contract/governance-to-pt-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule
+  - mgmt:contract/governance-to-tech-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule
   related: []
 - key: mgmt:term/consensus-management-team
   terms:
@@ -530,6 +638,15 @@ entries:
   terms:
     en:
     - Corporate records
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/corporate-retained-funds
+  terms:
+    en:
+    - Corporate retained funds
   capabilities: []
   rules: []
   operations: []
@@ -646,6 +763,15 @@ entries:
   documents:
   - mgmt:contract/brand-corporate-communications-to-customer-support-emergency-messages
   related: []
+- key: mgmt:term/delegated-decision
+  terms:
+    en:
+    - Delegated decision
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/delegated-limits
   terms:
     en:
@@ -654,11 +780,13 @@ entries:
   rules: []
   operations: []
   documents:
+  - bss:contract/contract-support-to-governance-contracts-above-delegated-limits
   - bss:contract/contract-support-to-procurement-contract-drafting-for-shared-vendors
   - bss:contract/contract-support-to-sales-customer-contracts-contract-drafts-for-deals
   - bss:contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog
   - bss:contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
   - mgmt:contract/procurement-to-payables-purchases-for-payment
+  - mgmt:contract/procurement-to-purchasing-outside-services-contracts-with-shared-vendors
   related: []
 - key: mgmt:term/delegated-signature-limit
   terms:
@@ -667,7 +795,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/contract-support-to-governance-contracts-above-delegated-limits
   related: []
 - key: mgmt:term/departing-employee
   terms:
@@ -869,10 +998,37 @@ entries:
   documents:
   - bss:contract/intellectual-property-support-to-product-portfolio-management-ip-assignments-for-approval
   related: []
+- key: mgmt:term/executive-decision-list
+  terms:
+    en:
+    - Executive decision list
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/exit-feedback
   terms:
     en:
     - Exit feedback
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/expense-claim
+  terms:
+    en:
+    - Expense claim
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/expense-rules
+  terms:
+    en:
+    - Expense rules
   capabilities: []
   rules: []
   operations: []
@@ -896,6 +1052,15 @@ entries:
   operations: []
   documents:
   - mgmt:contract/capital-planning-to-enterprise-risk-financial-exposure
+  related: []
+- key: mgmt:term/financial-statements
+  terms:
+    en:
+    - Financial statements
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: mgmt:term/first-members
   terms:
@@ -925,6 +1090,7 @@ entries:
   documents:
   - mgmt:contract/capital-planning-to-product-portfolio-management-funding-envelopes
   - mgmt:contract/product-portfolio-management-to-capital-planning-investment-cases
+  - pt:contract/product-roadmap-improvement-to-product-portfolio-management-product-results
   related: []
 - key: mgmt:term/funding-gap
   terms:
@@ -935,6 +1101,15 @@ entries:
   operations: []
   documents:
   - mgmt:contract/capital-planning-to-enterprise-risk-financial-exposure
+  related: []
+- key: mgmt:term/funding-need
+  terms:
+    en:
+    - Funding need
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: mgmt:term/gap-left-by-a-departure
   terms:
@@ -1096,6 +1271,15 @@ entries:
   - mgmt:contract/capital-planning-to-product-portfolio-management-funding-envelopes
   - mgmt:contract/product-portfolio-management-to-capital-planning-investment-cases
   related: []
+- key: mgmt:term/investor-handover
+  terms:
+    en:
+    - Investor handover
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/investor-record
   terms:
     en:
@@ -1232,10 +1416,28 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/management-team-s-share-of-corporate-profits
+  terms:
+    en:
+    - Management Team's share of corporate profits
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/mandate-of-a-venture
   terms:
     en:
     - Mandate (of a venture)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/material-for-an-outside-audience
+  terms:
+    en:
+    - Material for an outside audience
   capabilities: []
   rules: []
   operations: []
@@ -1268,10 +1470,28 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/member-tmlu-management-team
+  terms:
+    en:
+    - Member TMLU (Management Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/membership-need
   terms:
     en:
     - Membership need
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/named-owner-of-an-operating-rule
+  terms:
+    en:
+    - Named owner (of an operating rule)
   capabilities: []
   rules: []
   operations: []
@@ -1394,6 +1614,15 @@ entries:
   - mgmt:operation/offer-of-employment/record-offer-answer
   documents: []
   related: []
+- key: mgmt:term/offering-filing
+  terms:
+    en:
+    - Offering filing
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/official-mail
   terms:
     en:
@@ -1425,6 +1654,15 @@ entries:
   terms:
     en:
     - Operating budget (of a team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/operating-rule
+  terms:
+    en:
+    - Operating rule
   capabilities: []
   rules: []
   operations: []
@@ -1504,6 +1742,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/payment-release-control
+  terms:
+    en:
+    - Payment-release control
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/payment-run
   terms:
     en:
@@ -1567,10 +1814,31 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/performance-review-vendor
+  terms:
+    en:
+    - Performance review (vendor)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/personal-stake
   terms:
     en:
     - Personal stake
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/governance-to-bss-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule
+  - mgmt:contract/governance-to-pt-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule
+  - mgmt:contract/governance-to-tech-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule
+  related: []
+- key: mgmt:term/pitch-material
+  terms:
+    en:
+    - Pitch material
   capabilities: []
   rules: []
   operations: []
@@ -1646,10 +1914,21 @@ entries:
   documents:
   - mgmt:contract/governance-to-existing-investor-relations-disclosure-policy
   - mgmt:contract/product-portfolio-management-to-capital-planning-investment-cases
+  - mgmt:contract/product-portfolio-management-to-enterprise-risk-product-and-delivery-risk
   - mgmt:contract/product-portfolio-management-to-new-product-ontology-proposals-venture-decisions
   - mgmt:contract/product-portfolio-management-to-talent-acquisition-team-capacity-needs
   - mgmt:contract/strategy-to-capital-planning-strategic-priorities
   - mgmt:contract/strategy-to-product-roadmap-improvement-strategic-themes
+  related: []
+- key: mgmt:term/portfolio-decision
+  terms:
+    en:
+    - Portfolio decision
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/product-roadmap-improvement-to-product-portfolio-management-product-results
   related: []
 - key: mgmt:term/portfolio-progress
   terms:
@@ -1678,6 +1957,25 @@ entries:
   operations: []
   documents:
   - bss:contract/intellectual-property-support-to-product-portfolio-management-ip-assignments-for-approval
+  related: []
+- key: mgmt:term/privacy-limits-of-engagement-measurement
+  terms:
+    en:
+    - Privacy limits (of engagement measurement)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/product-and-delivery-risk
+  terms:
+    en:
+    - Product and delivery risk
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/product-portfolio-management-to-enterprise-risk-product-and-delivery-risk
   related: []
 - key: mgmt:term/product-brand
   terms:
@@ -1715,7 +2013,9 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - mgmt:contract/product-portfolio-management-to-enterprise-risk-product-and-delivery-risk
+  - pt:contract/product-roadmap-improvement-to-product-portfolio-management-product-results
   related: []
 - key: mgmt:term/profit-participation-rules
   terms:
@@ -1725,7 +2025,17 @@ entries:
   rules: []
   operations: []
   documents:
+  - bss:contract/product-economics-profit-participation-to-profit-participation-allocation-profit-participation
   - mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules
+  related: []
+- key: mgmt:term/profit-share-allocation-management-team
+  terms:
+    en:
+    - Profit-share allocation (Management Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: mgmt:term/profit-share-eligibility
   terms:
@@ -1816,6 +2126,15 @@ entries:
   documents:
   - mgmt:contract/procurement-to-payables-purchases-for-payment
   related: []
+- key: mgmt:term/quotes-and-proposals
+  terms:
+    en:
+    - Quotes and proposals
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/rate-load
   terms:
     en:
@@ -1838,6 +2157,15 @@ entries:
   terms:
     en:
     - Rebuilding (of a Product Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/receipt-of-capital
+  terms:
+    en:
+    - Receipt of capital
   capabilities: []
   rules: []
   operations: []
@@ -1888,6 +2216,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/regulator-history
+  terms:
+    en:
+    - Regulator history
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/reimbursement
+  terms:
+    en:
+    - Reimbursement
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/remaining-leave-balance
   terms:
     en:
@@ -1916,6 +2262,15 @@ entries:
   documents:
   - mgmt:contract/compliance-to-regulatory-compliance-advisory-legal-obligations
   related: []
+- key: mgmt:term/reserved-decision
+  terms:
+    en:
+    - Reserved decision
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/resignation-of-a-team-member
   terms:
     en:
@@ -1938,6 +2293,15 @@ entries:
   terms:
     en:
     - Return with reasons
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/risk-signals
+  terms:
+    en:
+    - Risk signals
   capabilities: []
   rules: []
   operations: []
@@ -1981,6 +2345,24 @@ entries:
   terms:
     en:
     - Role frameworks
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/routine-compliance-filing
+  terms:
+    en:
+    - Routine compliance filing
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/routine-inspection-or-notice
+  terms:
+    en:
+    - Routine inspection or notice
   capabilities: []
   rules: []
   operations: []
@@ -2038,10 +2420,29 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/shared-vendor
+  terms:
+    en:
+    - Shared vendor
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/procurement-to-purchasing-outside-services-contracts-with-shared-vendors
+  related: []
 - key: mgmt:term/shareholder-or-investor-vote
   terms:
     en:
     - Shareholder or investor vote
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/signed-contract-shared-vendor
+  terms:
+    en:
+    - Signed contract (shared vendor)
   capabilities: []
   rules: []
   operations: []
@@ -2094,6 +2495,15 @@ entries:
   documents:
   - mgmt:contract/payables-to-team-budget-pl-spend-against-budget
   related: []
+- key: mgmt:term/spending-need
+  terms:
+    en:
+    - Spending need
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/spin-off
   terms:
     en:
@@ -2107,6 +2517,15 @@ entries:
   terms:
     en:
     - Staffing intention
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/stale-term
+  terms:
+    en:
+    - Stale term
   capabilities: []
   rules: []
   operations: []
@@ -2158,6 +2577,7 @@ entries:
   operations: []
   documents:
   - mgmt:contract/procurement-to-payables-purchases-for-payment
+  - mgmt:contract/procurement-to-purchasing-outside-services-contracts-with-shared-vendors
   related: []
 - key: mgmt:term/support-request
   terms:
@@ -2215,6 +2635,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/team-failure-determination
+  terms:
+    en:
+    - Team failure determination
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/team-purchase
+  terms:
+    en:
+    - Team purchase
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/team-s-selection
   terms:
     en:
@@ -2228,6 +2666,24 @@ entries:
   terms:
     en:
     - Team's side (of a resignation)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/team-spending-decision
+  terms:
+    en:
+    - Team spending decision
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/term-sheet
+  terms:
+    en:
+    - Term sheet
   capabilities: []
   rules: []
   operations: []
@@ -2299,6 +2755,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/treasury-procedures
+  terms:
+    en:
+    - Treasury procedures
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/uncovered-subdomain
   terms:
     en:
@@ -2329,6 +2794,24 @@ entries:
   - mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
   related:
   - pt:journey/member-hiring
+- key: mgmt:term/vendor
+  terms:
+    en:
+    - Vendor
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/vendor-record
+  terms:
+    en:
+    - Vendor record
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/venture
   terms:
     en:

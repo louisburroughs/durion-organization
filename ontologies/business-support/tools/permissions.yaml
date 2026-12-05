@@ -204,8 +204,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: May set the spend reported back to the Business Support Team against its operating budget and keep the comparison; it changes no budget, plan or spending.
+  described: true
 - id: bss:permission/budget-to-actuals-tracking/read-budget-comparison
   capability: bss:capability/budget-to-actuals-tracking
   kind: query
@@ -214,8 +214,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: May read how the Business Support Team's reported spend stands against its operating budget.
+  described: true
 - id: bss:permission/budget-to-actuals-tracking/record-spend-divergence
   capability: bss:capability/budget-to-actuals-tracking
   kind: command
@@ -224,8 +224,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: May record that the team's spending diverges from its budget and pass that on to work planning; it revises no plan and changes no budget.
+  described: true
 - id: bss:permission/consensus-decision-making/request-team-decision
   capability: bss:capability/consensus-decision-making
   kind: command
@@ -264,8 +264,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets a team's role ask Business Support to facilitate the team's discussion of a decision it must reach by consensus.
+  described: true
 - id: bss:permission/consensus-facilitation/propose-discussion-plan
   capability: bss:capability/consensus-facilitation
   kind: command
@@ -274,8 +274,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Consensus facilitator, with AI help, prepare an agenda and a summary of the options for a facilitated discussion; it decides and recommends nothing.
+  described: true
 - id: bss:permission/consensus-facilitation/record-facilitation-given
   capability: bss:capability/consensus-facilitation
   kind: command
@@ -284,8 +284,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the Consensus facilitator record that a facilitated discussion took place for a team, without anything that was said and without the team's decision.
+  described: true
 - id: bss:permission/consensus-facilitation/read-facilitation-status
   capability: bss:capability/consensus-facilitation
   kind: query
@@ -294,8 +294,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Consensus facilitator and the team that asked see whether a requested facilitation was received or has taken place; it shows nothing that was said.
+  described: true
 - id: bss:permission/contract-drafting/hand-over-drafting-instruction
   capability: bss:capability/contract-drafting
   kind: command
@@ -444,8 +444,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the current standard contract template or clause for a kind of contract, as last approved by the Contract counsel.
+  described: true
 - id: bss:permission/contract-template-maintenance/hand-over-template-drafting-instruction
   capability: bss:capability/contract-template-maintenance
   kind: command
@@ -454,8 +454,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Send an instruction to the outside legal service to draft or change a standard contract template or clause, once the Contract counsel has approved the instruction.
+  described: true
 - id: bss:permission/contract-template-maintenance/record-service-template-wording
   capability: bss:capability/contract-template-maintenance
   kind: command
@@ -464,8 +464,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the template or clause wording the outside legal service returned; this changes nothing teams start from.
+  described: true
 - id: bss:permission/contract-template-maintenance/propose-template-change
   capability: bss:capability/contract-template-maintenance
   kind: command
@@ -474,8 +474,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Prepare a change to a standard template or clause and put it before the Contract counsel; nothing changes until it is approved.
+  described: true
 - id: bss:permission/contract-template-maintenance/approve-template-change
   capability: bss:capability/contract-template-maintenance
   kind: command
@@ -484,8 +484,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a change to a standard contract template or clause so that teams start from the new wording. A person only.
+  described: true
 - id: bss:permission/cost-allocation/record-cost-allocation
   capability: bss:capability/cost-allocation
   kind: command
@@ -514,8 +514,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder put a limit the Management Team has set (outside buying, delegated contract signature or team pricing) into the service catalog exactly as it was set; it does not let anyone set, change or waive a limit.
+  described: true
 - id: bss:permission/delegated-limits-publication/read-published-limits
   capability: bss:capability/delegated-limits-publication
   kind: query
@@ -524,8 +524,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder read the delegated limits as they stand in the service catalog, for example to check a contract against the delegated signature limit; it shows no personal data and approves nothing.
+  described: true
 - id: bss:permission/demand-and-capacity-planning/propose-demand-view
   capability: bss:capability/demand-and-capacity-planning
   kind: command
@@ -594,8 +594,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Self-management coach, with AI help on paperwork, record a coaching need that in-house coaching cannot meet as scoped for an outside provider.
+  described: true
 - id: bss:permission/external-coach-engagement/hand-over-coaching-need
   capability: bss:capability/external-coach-engagement
   kind: command
@@ -604,8 +604,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Self-management coach hand a scoped coaching need to an outside coaching provider that is already under contract; it buys and signs nothing.
+  described: true
 - id: bss:permission/external-coach-engagement/record-translated-terms
   capability: bss:capability/external-coach-engagement
   kind: command
@@ -614,8 +614,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Self-management coach record an outside provider's terms as put into Business Support's own terms.
+  described: true
 - id: bss:permission/external-coach-engagement/record-outside-coaching-given
   capability: bss:capability/external-coach-engagement
   kind: command
@@ -624,8 +624,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the Self-management coach record that an outside provider gave the coaching, without anything that was said.
+  described: true
 - id: bss:permission/external-coach-engagement/read-engagement-status
   capability: bss:capability/external-coach-engagement
   kind: query
@@ -634,8 +634,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Self-management coach and the Business Support work coordinator see whether a need was handed to an outside provider and whether coaching was given; it shows nothing that was said.
+  described: true
 - id: bss:permission/funding-and-phasing-options/propose-alternatives
   capability: bss:capability/funding-and-phasing-options
   kind: command
@@ -1114,8 +1114,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Give an external law firm a brief for specialist advice or drafting, as a person holding the Regulatory advisor role. The brief may identify a person. Not for disputes or litigation.
+  described: true
 - id: bss:permission/outside-counsel-engagement/record-counsel-advice
   capability: bss:capability/outside-counsel-engagement
   kind: command
@@ -1124,8 +1124,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the advice or drafting an external law firm returned for a brief. It may identify a person.
+  described: true
 - id: bss:permission/outside-counsel-engagement/issue-translated-advice
   capability: bss:capability/outside-counsel-engagement
   kind: command
@@ -1134,8 +1134,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Give the Legal role that raised a need the law firm's advice put into Durion's own terms.
+  described: true
 - id: bss:permission/outside-counsel-engagement/read-translated-advice
   capability: bss:capability/outside-counsel-engagement
   kind: query
@@ -1144,8 +1144,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the law firm's advice, in Durion's own terms, for a need that was briefed.
+  described: true
 - id: bss:permission/preliminary-candidate-screening/propose-screening-result
   capability: bss:capability/preliminary-candidate-screening
   kind: command
@@ -1184,8 +1184,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent acting for the holder, prepare pricing options within the published team pricing limit for those who asked; nothing prepared reaches them until a person approves it.
+  described: true
 - id: bss:permission/pricing-advice/approve-pricing-options
   capability: bss:capability/pricing-advice
   kind: command
@@ -1194,8 +1194,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person confirm proposed pricing options so that they are given as advice; it sets no price and authorizes no product.
+  described: true
 - id: bss:permission/privacy-requirements-publication/propose-privacy-requirements
   capability: bss:capability/privacy-requirements-publication
   kind: command
@@ -1304,8 +1304,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent acting for the holder, calculate a team's profit participation under the Management Team's rules in force; the result goes nowhere until a person approves it.
+  described: true
 - id: bss:permission/profit-participation-calculation/approve-profit-participation
   capability: bss:capability/profit-participation-calculation
   kind: command
@@ -1314,8 +1314,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person confirm a calculated profit participation so that it is issued to the team and returned to Accounting & financial reporting; the figure feeds people's pay, so no AI agent may hold it.
+  described: true
 - id: bss:permission/profit-participation-calculation/read-profit-participation
   capability: bss:capability/profit-participation-calculation
   kind: query
@@ -1324,8 +1324,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder see the profit participation that was issued to a team; a team's own role sees only its own team's figure.
+  described: true
 - id: bss:permission/profit-share-allocation/propose-allocation
   capability: bss:capability/profit-share-allocation
   kind: command
@@ -1334,8 +1334,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: May put a proposed division of the Business Support Team's profit share among its members to the team for its consensus decision; a proposal allocates nothing. Shows what each member would receive.
+  described: true
 - id: bss:permission/profit-share-allocation/record-agreed-allocation
   capability: bss:capability/profit-share-allocation
   kind: command
@@ -1344,8 +1344,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: May record the allocation of the team's profit share that the team agreed by consensus; it decides nothing and pays nothing. Holds what each member is allocated.
+  described: true
 - id: bss:permission/profit-share-allocation/read-agreed-allocation
   capability: bss:capability/profit-share-allocation
   kind: query
@@ -1354,8 +1354,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: May read what each member of the Business Support Team was allocated from the team's profit share for a period.
+  described: true
 - id: bss:permission/purchase-requirements-definition/issue-purchase-requirements-drafts
   capability: bss:capability/purchase-requirements-definition
   kind: command
@@ -1364,8 +1364,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder give a team draft purchase requirements and a draft request to vendors for a need the team stated; it sends nothing to a vendor and approves nothing.
+  described: true
 - id: bss:permission/purchase-requirements-definition/hand-over-vendor-contract-facts
   capability: bss:capability/purchase-requirements-definition
   kind: command
@@ -1374,8 +1374,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder make known to Contract support what a team's purchase requirements establish, for the drafting of a vendor contract; the hand-over itself is not yet decided.
+  described: true
 - id: bss:permission/purchase-requirements-definition/list-purchase-requirements-drafts
   capability: bss:capability/purchase-requirements-definition
   kind: query
@@ -1384,8 +1384,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder see the draft requirements and draft requests handed to teams, to review them afterwards or to improve the self-service templates; it changes nothing.
+  described: true
 - id: bss:permission/recruiting-partner-engagement-support/request-engagement-support
   capability: bss:capability/recruiting-partner-engagement-support
   kind: command
@@ -1784,8 +1784,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder produce the report of how a Business Support service performed against its published service level, from recorded requests and responses; it changes no service level and reports on no named person.
+  described: true
 - id: bss:permission/service-level-performance-reporting/read-performance-report
   capability: bss:capability/service-level-performance-reporting
   kind: query
@@ -1794,8 +1794,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder read an issued report of how a service performed against its published service level; it is written as holding no personal data and no coaching content.
+  described: true
 - id: bss:permission/service-request-intake/record-service-request
   capability: bss:capability/service-request-intake
   kind: command
@@ -1904,8 +1904,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Check whether a final contract is within the published delegated signature limit or above it; changes nothing.
+  described: true
 - id: bss:permission/signature-routing/record-routing-result
   capability: bss:capability/signature-routing
   kind: command
@@ -1914,8 +1914,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Record the result of the signature-limit check for a contract and tell the team that asked. The contract may name people.
+  described: true
 - id: bss:permission/signature-routing/hand-over-contract-for-management-signature
   capability: bss:capability/signature-routing
   kind: command
@@ -1924,8 +1924,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Send a contract found above the delegated signature limit to the Management Team's Governance for signature. The contract may name people. Signs nothing.
+  described: true
 - id: bss:permission/signature-routing/record-signature-outcome
   capability: bss:capability/signature-routing
   kind: command
@@ -1934,8 +1934,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Record that Governance signed or returned a contract that was sent on, and tell the team that asked. Does not record who signed.
+  described: true
 - id: bss:permission/signature-routing/read-routing-result
   capability: bss:capability/signature-routing
   kind: query
@@ -1944,8 +1944,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read which way a contract went (within or above the limit) and, where there is one, whether it was signed or returned.
+  described: true
 - id: bss:permission/staffing-needs-identification/check-staffing-need-inputs
   capability: bss:capability/staffing-needs-identification
   kind: query
@@ -2364,8 +2364,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Send a sanctions or export-control question to the outside legal service, once the Regulatory advisor has approved its wording. The question may name a customer or counterparty.
+  described: true
 - id: bss:permission/trade-compliance-advice/record-service-trade-advice
   capability: bss:capability/trade-compliance-advice
   kind: command
@@ -2374,8 +2374,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the advice the outside legal service returned on a trade question; it reaches nobody until approved. May name a customer or counterparty.
+  described: true
 - id: bss:permission/trade-compliance-advice/propose-trade-advice
   capability: bss:capability/trade-compliance-advice
   kind: command
@@ -2384,8 +2384,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Prepare trade-compliance advice from the outside service's advice and put it before the Regulatory advisor; nothing is passed on until approved.
+  described: true
 - id: bss:permission/trade-compliance-advice/approve-trade-advice
   capability: bss:capability/trade-compliance-advice
   kind: command
@@ -2394,8 +2394,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve trade-compliance advice so that it is passed to the team or to Compliance, and its contract terms to Contract support. A person only.
+  described: true
 - id: bss:permission/trade-compliance-advice/read-trade-advice
   capability: bss:capability/trade-compliance-advice
   kind: query
@@ -2404,8 +2404,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read approved trade-compliance advice for a question that was asked.
+  described: true
 - id: bss:permission/vacancy-definition/propose-role-description
   capability: bss:capability/vacancy-definition
   kind: command
@@ -2454,8 +2454,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder draft new or changed security requirements for vendors; nothing drafted is published or applied until the Security risk architect approves it.
+  described: true
 - id: bss:permission/vendor-security-requirements/approve-vendor-security-requirements
   capability: bss:capability/vendor-security-requirements
   kind: command
@@ -2464,8 +2464,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder approve drafted vendor security requirements so that they are published; a person only, never an AI agent.
+  described: true
 - id: bss:permission/vendor-security-requirements/propose-vendor-assessment-result
   capability: bss:capability/vendor-security-requirements
   kind: command
@@ -2474,8 +2474,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder assess a vendor's evidence against the published requirements and prepare a result; the result reaches nobody until it is approved.
+  described: true
 - id: bss:permission/vendor-security-requirements/approve-vendor-assessment-result
   capability: bss:capability/vendor-security-requirements
   kind: command
@@ -2484,8 +2484,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder approve an assessment result so that the team that asked receives it; a person only, and it approves no purchase.
+  described: true
 - id: bss:permission/vendor-security-requirements/read-vendor-security-requirements
   capability: bss:capability/vendor-security-requirements
   kind: query
@@ -2494,8 +2494,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder read the published vendor security requirements, the ones that bear on a vendor contract, and approved assessment results; never a draft.
+  described: true
 - id: bss:permission/work-to-commitment-matching/list-unmatched-work
   capability: bss:capability/work-to-commitment-matching
   kind: query

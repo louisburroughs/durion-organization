@@ -63,6 +63,16 @@ access_capabilities:
   roles:
   - bss:role/records-manager
   - bss:role/privacy-officer
+- id: bss:access/ask-for-consensus-facilitation
+  label: Ask for consensus facilitation
+  description: Ask Business Support to facilitate the team's discussion and see whether the facilitation has taken place.
+  described: true
+  permissions:
+  - bss:permission/consensus-facilitation/request-consensus-facilitation
+  - bss:permission/consensus-facilitation/read-facilitation-status
+  basis: cross-team-caller
+  roles:
+  - pt:role/consensus-facilitator
 - id: bss:access/ask-for-team-coaching
   label: Ask for team coaching
   description: Ask for coaching of the Business Support Team, for example as a new member is introduced, and see where the request stands.
@@ -122,17 +132,6 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/procurement-guidance-curator
-- id: bss:access/budget-to-actuals-tracking
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - bss:permission/budget-to-actuals-tracking/record-budget-comparison
-  - bss:permission/budget-to-actuals-tracking/read-budget-comparison
-  - bss:permission/budget-to-actuals-tracking/record-spend-divergence
-  basis: owned_by
-  roles:
-  - bss:role/bss-budget-steward
 - id: bss:access/candidate-intake-and-records
   label: Receive applications and keep the applicant record
   description: Receives and files applications and partner shortlists for a team's open role, keeps the record of screening steps and outcomes, and can look up what is held.
@@ -191,18 +190,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/self-management-coach
-- id: bss:access/consensus-facilitation
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - bss:permission/consensus-facilitation/request-consensus-facilitation
-  - bss:permission/consensus-facilitation/propose-discussion-plan
-  - bss:permission/consensus-facilitation/record-facilitation-given
-  - bss:permission/consensus-facilitation/read-facilitation-status
-  basis: owned_by
-  roles:
-  - bss:role/consensus-facilitator
 - id: bss:access/contract-draft-contribution
   label: Contributing terms to a draft contract
   description: Help prepare a draft for approval by supplying the regulatory terms, the IP ownership clauses or the vendor contract facts it must reflect.
@@ -292,10 +279,21 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/contract-counsel
-- id: bss:access/contract-template-maintenance
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/contract-template-contribution
+  label: Contributing standard clauses
+  description: Read the standard templates and prepare changes to the standard regulatory and IP ownership clauses for the Contract counsel to approve.
+  described: true
+  permissions:
+  - bss:permission/contract-template-maintenance/read-standard-template
+  - bss:permission/contract-template-maintenance/propose-template-change
+  basis: contributes
+  roles:
+  - bss:role/regulatory-advisor
+  - bss:role/ip-recorder
+- id: bss:access/contract-template-upkeep
+  label: Keeping standard contract templates
+  description: Instruct the outside legal service on template and clause wording, record what it returns, propose changes and approve them.
+  described: true
   permissions:
   - bss:permission/contract-template-maintenance/read-standard-template
   - bss:permission/contract-template-maintenance/hand-over-template-drafting-instruction
@@ -315,16 +313,35 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/product-economics-analyst
-- id: bss:access/delegated-limits-publication
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/delegated-limits-publishing
+  label: Publishing the delegated limits
+  description: Keeping the service catalog's delegated limits identical to what the Management Team has set.
+  described: true
   permissions:
   - bss:permission/delegated-limits-publication/publish-limits
   - bss:permission/delegated-limits-publication/read-published-limits
   basis: owned_by
   roles:
   - bss:role/service-catalog-owner
+- id: bss:access/delegated-limits-reading-for-contracts
+  label: Reading the delegated limits for a contract
+  description: Looking up the published delegated signature limit when a contract is checked before signature.
+  described: true
+  permissions:
+  - bss:permission/delegated-limits-publication/read-published-limits
+  basis: contributes
+  roles:
+  - bss:role/delegated-contract-signatory
+  - bss:role/contract-counsel
+- id: bss:access/delegated-limits-reading-for-teams
+  label: Reading the delegated limits as a team
+  description: Looking up the published limits a team buys within, read from the service catalog.
+  described: true
+  permissions:
+  - bss:permission/delegated-limits-publication/read-published-limits
+  basis: cross-team-caller
+  roles:
+  - pt:role/team-purchasing-coordinator
 - id: bss:access/demand-view-preparation-and-approval
   label: Prepare and approve the demand view
   description: Turning recorded service usage into a demand view and answering for it before Business Support plans its capacity from it.
@@ -380,6 +397,19 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/bss-work-coordinator
+- id: bss:access/engage-an-outside-coach
+  label: Engage an outside coach
+  description: Scope a coaching need for an outside provider, hand it over, translate the provider's terms and record that the coaching was given.
+  described: true
+  permissions:
+  - bss:permission/external-coach-engagement/record-need-scope
+  - bss:permission/external-coach-engagement/hand-over-coaching-need
+  - bss:permission/external-coach-engagement/record-translated-terms
+  - bss:permission/external-coach-engagement/record-outside-coaching-given
+  - bss:permission/external-coach-engagement/read-engagement-status
+  basis: owned_by
+  roles:
+  - bss:role/self-management-coach
 - id: bss:access/expense-advice-review-support
   label: Supporting the review of expense advice
   description: See the expense advice given, to check the effect on product economics it stated.
@@ -412,19 +442,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/tmlu-facilitator
-- id: bss:access/external-coach-engagement
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/facilitate-a-teams-consensus-discussion
+  label: Facilitate a team's consensus discussion
+  description: Prepare a facilitated discussion, record that it took place and see where a requested facilitation stands.
+  described: true
   permissions:
-  - bss:permission/external-coach-engagement/record-need-scope
-  - bss:permission/external-coach-engagement/hand-over-coaching-need
-  - bss:permission/external-coach-engagement/record-translated-terms
-  - bss:permission/external-coach-engagement/record-outside-coaching-given
-  - bss:permission/external-coach-engagement/read-engagement-status
+  - bss:permission/consensus-facilitation/propose-discussion-plan
+  - bss:permission/consensus-facilitation/record-facilitation-given
+  - bss:permission/consensus-facilitation/read-facilitation-status
   basis: owned_by
   roles:
-  - bss:role/self-management-coach
+  - bss:role/consensus-facilitator
 - id: bss:access/first-day-security-guidance
   label: Security guidance in first-day support
   description: Obtain security guidance and approved awareness material for a new joiner during first-day support.
@@ -435,6 +463,15 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - mgmt:role/workplace-support-agent
+- id: bss:access/follow-an-outside-coaching-remedy
+  label: Follow an outside coaching remedy
+  description: See whether the outside help the Business Support Team chose for a coaching shortfall has been handed over and given.
+  described: true
+  permissions:
+  - bss:permission/external-coach-engagement/read-engagement-status
+  basis: contributes
+  roles:
+  - bss:role/bss-work-coordinator
 - id: bss:access/funding-and-phasing-advice
   label: Advise a team whose plan does not fit its budget
   description: Work out funding, phasing or lower-cost alternatives for a team that has asked, and give them to the team as advice.
@@ -636,9 +673,9 @@ access_capabilities:
   - pt:role/membership-coordinator
   - bss:role/self-management-coach
 - id: bss:access/outside-counsel-engagement
-  label: TODO
-  description: TODO
-  described: false
+  label: Engaging outside counsel
+  description: Brief an external law firm on a specialist need, record what it returns, put it into Durion's own terms and read it.
+  described: true
   permissions:
   - bss:permission/outside-counsel-engagement/hand-over-counsel-brief
   - bss:permission/outside-counsel-engagement/record-counsel-advice
@@ -647,6 +684,38 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/regulatory-advisor
+- id: bss:access/outside-counsel-specialist-work
+  label: Working with outside counsel's specialist drafting and IP advice
+  description: Record an external law firm's specialist drafting or IP advice, put it into Durion's own terms and read it. Does not include briefing the firm.
+  described: true
+  permissions:
+  - bss:permission/outside-counsel-engagement/record-counsel-advice
+  - bss:permission/outside-counsel-engagement/issue-translated-advice
+  - bss:permission/outside-counsel-engagement/read-translated-advice
+  basis: contributes
+  roles:
+  - bss:role/contract-counsel
+  - bss:role/ip-recorder
+- id: bss:access/own-budget-comparison-reading
+  label: Reading the team's spend against its budget
+  description: Having the team's spend against its budget to hand when the work plan is revised or the team's risks are identified.
+  described: true
+  permissions:
+  - bss:permission/budget-to-actuals-tracking/read-budget-comparison
+  basis: contributes
+  roles:
+  - bss:role/bss-work-coordinator
+- id: bss:access/own-budget-tracking
+  label: Tracking the team's spend against its budget
+  description: Comparing the spend reported back to the Business Support Team with its operating budget, and passing a divergence on for the adjustment of plans.
+  described: true
+  permissions:
+  - bss:permission/budget-to-actuals-tracking/record-budget-comparison
+  - bss:permission/budget-to-actuals-tracking/read-budget-comparison
+  - bss:permission/budget-to-actuals-tracking/record-spend-divergence
+  basis: owned_by
+  roles:
+  - bss:role/bss-budget-steward
 - id: bss:access/own-consensus-convening
   label: Convening the team's consensus decisions
   description: Bringing matters to the Business Support Team, recording whether the team reached consensus, and seeing the outcome; never deciding for the team.
@@ -701,6 +770,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/bss-membership-coordinator
+- id: bss:access/own-profit-share-allocation-keeping
+  label: Preparing and keeping the team's profit-share allocation
+  description: Preparing the proposal for dividing the Business Support Team's profit share among its members, putting it to the team, and keeping the allocation the team agreed.
+  described: true
+  permissions:
+  - bss:permission/profit-share-allocation/propose-allocation
+  - bss:permission/profit-share-allocation/record-agreed-allocation
+  - bss:permission/profit-share-allocation/read-agreed-allocation
+  basis: owned_by
+  roles:
+  - bss:role/bss-budget-steward
 - id: bss:access/own-responsibility-allocation-keeping
   label: Keep the Business Support Team's allocation of responsibilities
   description: See who carries which of the team's responsibilities and record or withdraw an allocation the members have agreed.
@@ -765,6 +845,15 @@ access_capabilities:
   - bss:role/bss-budget-steward
   - bss:role/bss-work-coordinator
   - bss:role/bss-tmlu-record-keeper
+- id: bss:access/own-team-profit-participation-reading
+  label: Reading the team's own profit participation
+  description: Seeing the profit participation issued to one's own Product Team, to allocate it.
+  described: true
+  permissions:
+  - bss:permission/profit-participation-calculation/read-profit-participation
+  basis: cross-team-caller
+  roles:
+  - pt:role/profit-participation-steward
 - id: bss:access/own-team-usage-report-reading
   label: Read your own team's usage report
   description: Read the usage report Business Support issued about your own team, beside the team's budget and P&L.
@@ -975,16 +1064,26 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - mgmt:role/portfolio-steward
-- id: bss:access/pricing-advice
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/pricing-advice-giving
+  label: Giving pricing advice
+  description: Reviewing proposed pricing options and giving them as advice to those who asked.
+  described: true
   permissions:
   - bss:permission/pricing-advice/propose-pricing-options
   - bss:permission/pricing-advice/approve-pricing-options
   basis: owned_by
   roles:
   - bss:role/pricing-and-budget-advisor
+- id: bss:access/pricing-advice-preparation
+  label: Preparing pricing advice
+  description: Modelling pricing options within the published limit from a product's results, for the accountable role to review.
+  described: true
+  permissions:
+  - bss:permission/pricing-advice/propose-pricing-options
+  basis: contributes
+  roles:
+  - bss:role/pricing-and-budget-advisor
+  - bss:role/product-economics-analyst
 - id: bss:access/privacy-requirements-reading-by-teams
   label: Reading the privacy requirements a team must meet
   description: Reading the published privacy requirements and the explanation a team asked for. Only the role on the one context-map row is listed; the requirements apply to every team.
@@ -1060,10 +1159,10 @@ access_capabilities:
   roles:
   - bss:role/pricing-and-budget-advisor
   - bss:role/profit-participation-calculator
-- id: bss:access/profit-participation-calculation
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/profit-participation-calculating
+  label: Calculating and issuing profit participation
+  description: Calculating each team's profit participation under the rules in force, approving the result and issuing it.
+  described: true
   permissions:
   - bss:permission/profit-participation-calculation/propose-profit-participation
   - bss:permission/profit-participation-calculation/approve-profit-participation
@@ -1071,21 +1170,20 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/profit-participation-calculator
-- id: bss:access/profit-share-allocation
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/profit-participation-calculation-support
+  label: Supporting the profit participation calculation
+  description: Supplying the product-level P&L the calculation starts from, running the calculation for review and reading issued figures.
+  described: true
   permissions:
-  - bss:permission/profit-share-allocation/propose-allocation
-  - bss:permission/profit-share-allocation/record-agreed-allocation
-  - bss:permission/profit-share-allocation/read-agreed-allocation
-  basis: owned_by
+  - bss:permission/profit-participation-calculation/propose-profit-participation
+  - bss:permission/profit-participation-calculation/read-profit-participation
+  basis: contributes
   roles:
-  - bss:role/bss-budget-steward
-- id: bss:access/purchase-requirements-definition
-  label: TODO
-  description: TODO
-  described: false
+  - bss:role/product-economics-analyst
+- id: bss:access/purchase-requirements-drafting
+  label: Drafting purchase requirements for a team
+  description: Prepare draft requirements and a draft request to vendors for a team that asked, make the resulting facts known for a vendor contract, and review the drafts afterwards.
+  described: true
   permissions:
   - bss:permission/purchase-requirements-definition/issue-purchase-requirements-drafts
   - bss:permission/purchase-requirements-definition/hand-over-vendor-contract-facts
@@ -1093,6 +1191,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/sourcing-advisor
+- id: bss:access/purchase-requirements-template-upkeep
+  label: Seeing drafts to keep the templates useful
+  description: Look at the drafts handed to teams in order to keep the request and requirements templates current.
+  described: true
+  permissions:
+  - bss:permission/purchase-requirements-definition/list-purchase-requirements-drafts
+  basis: contributes
+  roles:
+  - bss:role/procurement-guidance-curator
 - id: bss:access/read-tmlu-procedure-guidance
   label: Read guidance on the TMLU procedures
   description: See whether the procedures have been received and read the explanations given to one's own team.
@@ -1282,15 +1389,24 @@ access_capabilities:
   roles:
   - bss:role/service-catalog-owner
 - id: bss:access/service-level-performance-reporting
-  label: TODO
-  description: TODO
-  described: false
+  label: Reporting service level performance
+  description: Measuring how each Business Support service performs against its published service level and having the result to hand when demand and capacity are compared.
+  described: true
   permissions:
   - bss:permission/service-level-performance-reporting/issue-performance-report
   - bss:permission/service-level-performance-reporting/read-performance-report
   basis: owned_by
   roles:
   - bss:role/service-demand-analyst
+- id: bss:access/service-level-performance-review
+  label: Reading service level performance for the service levels
+  description: Reading how services performed when the published service levels are reviewed.
+  described: true
+  permissions:
+  - bss:permission/service-level-performance-reporting/read-performance-report
+  basis: contributes
+  roles:
+  - bss:role/service-catalog-owner
 - id: bss:access/service-request-handling
   label: Handling teams' service requests
   description: Record each team's request for a Business Support service, route it to the domain that provides it, and review recordings and routings afterwards; never approve or refuse a request.
@@ -1335,9 +1451,9 @@ access_capabilities:
   roles:
   - bss:role/service-request-coordinator
 - id: bss:access/signature-routing
-  label: TODO
-  description: TODO
-  described: false
+  label: Routing contracts for signature
+  description: Check a final contract against the delegated signature limit, record the result, send a contract above the limit to Governance and record what comes back.
+  described: true
   permissions:
   - bss:permission/signature-routing/check-contract-against-signature-limit
   - bss:permission/signature-routing/record-routing-result
@@ -1347,6 +1463,30 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/delegated-contract-signatory
+- id: bss:access/signature-routing-preparation
+  label: Preparing a final contract for signature routing
+  description: Put a final contract forward for the signature-limit check, record the result, send it on and follow what comes back.
+  described: true
+  permissions:
+  - bss:permission/signature-routing/check-contract-against-signature-limit
+  - bss:permission/signature-routing/record-routing-result
+  - bss:permission/signature-routing/hand-over-contract-for-management-signature
+  - bss:permission/signature-routing/record-signature-outcome
+  - bss:permission/signature-routing/read-routing-result
+  basis: contributes
+  roles:
+  - bss:role/contract-counsel
+- id: bss:access/signature-routing-result-reading
+  label: Following a contract's signature routing
+  description: See which way one's own contract went and whether it was signed or returned.
+  described: true
+  permissions:
+  - bss:permission/signature-routing/read-routing-result
+  basis: cross-team-caller
+  roles:
+  - pt:role/account-executive
+  - pt:role/team-purchasing-coordinator
+  - mgmt:role/corporate-buyer
 - id: bss:access/support-tmlu-needs-identification
   label: Support a team's TMLU needs identification
   description: Offer a team structure, prompts and a draft list of needs, record that the support has ended and see where a request stands.
@@ -1456,10 +1596,21 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/tmlu-steward
-- id: bss:access/trade-compliance-advice
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/trade-compliance-advice-reading
+  label: Reading trade-compliance advice one asked for
+  description: Read the approved advice on a trade question one's own team or Compliance asked.
+  described: true
+  permissions:
+  - bss:permission/trade-compliance-advice/read-trade-advice
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/compliance-officer
+  - pt:role/account-executive
+  - pt:role/product-engineer
+- id: bss:access/trade-compliance-advising
+  label: Giving trade-compliance advice
+  description: Put trade questions to the outside legal service, record its advice, prepare it for the one who asked and approve it.
+  described: true
   permissions:
   - bss:permission/trade-compliance-advice/hand-over-trade-question
   - bss:permission/trade-compliance-advice/record-service-trade-advice
@@ -1469,6 +1620,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/regulatory-advisor
+- id: bss:access/trade-compliance-terms-for-contracts
+  label: Carrying trade-compliance terms into contracts
+  description: Read approved trade-compliance advice and help prepare it, so that the terms a contract must carry are known.
+  described: true
+  permissions:
+  - bss:permission/trade-compliance-advice/propose-trade-advice
+  - bss:permission/trade-compliance-advice/read-trade-advice
+  basis: contributes
+  roles:
+  - bss:role/contract-counsel
 - id: bss:access/usage-report-issuing
   label: Issue and review teams' usage reports
   description: Issue each team's usage report from recorded service usage and have the issued reports to hand when Business Support compares demand with its capacity.
@@ -1479,10 +1640,21 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/service-demand-analyst
-- id: bss:access/vendor-security-requirements
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/vendor-security-assessment-preparation
+  label: Preparing vendor requirements and assessments
+  description: The work of drafting vendor security requirements, reviewing a vendor's evidence against the published ones and identifying those that bear on a vendor contract, without approving anything.
+  described: true
+  permissions:
+  - bss:permission/vendor-security-requirements/propose-vendor-security-requirements
+  - bss:permission/vendor-security-requirements/propose-vendor-assessment-result
+  - bss:permission/vendor-security-requirements/read-vendor-security-requirements
+  basis: contributes
+  roles:
+  - bss:role/vendor-security-liaison
+- id: bss:access/vendor-security-requirements-ownership
+  label: Setting vendor security requirements and approving assessments
+  description: The work of drafting and approving the security requirements vendors must meet and of approving each vendor assessment result.
+  described: true
   permissions:
   - bss:permission/vendor-security-requirements/propose-vendor-security-requirements
   - bss:permission/vendor-security-requirements/approve-vendor-security-requirements
@@ -1492,3 +1664,14 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/security-risk-architect
+- id: bss:access/vendor-security-requirements-reading
+  label: Reading the vendor security requirements
+  description: The work of using the published vendor security requirements in privacy input, vendor advice or contract drafting.
+  described: true
+  permissions:
+  - bss:permission/vendor-security-requirements/read-vendor-security-requirements
+  basis: contributes
+  roles:
+  - bss:role/privacy-officer
+  - bss:role/vendor-relationship-advisor
+  - bss:role/contract-counsel

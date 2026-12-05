@@ -6103,6 +6103,27 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["tech:catalog/contract/profit-share-allocation"]
+  - id: tech:term/profit-share-technical-team
+    type: Concept
+    label: "Profit share (Technical Team)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/allocation-proposal
+    type: Concept
+    label: "Allocation proposal"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/agreed-allocation-of-the-profit-share
+    type: Concept
+    label: "Agreed allocation (of the profit share)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -16348,3 +16369,15 @@ edges:
   - from: tech:subdomain/consensus-decisions-escalation
     to: mgmt:contract/governance-to-tech-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule
     type: documented_by
+  - from: tech:capability/profit-share-allocation
+    to: bss:capability/profit-participation-calculation
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/profit-share-allocation.md; graph relates_to edge to bss:subdomain/product-economics-profit-participation; trigger of tech:journey/profit-share-allocation-cycle"
+      note: "The share the team allocates is the one calculated for it (contract precondition 1)."
+  - from: tech:capability/profit-share-allocation
+    to: mgmt:capability/bonus-payout
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; mgmt:catalog/contract/bonus-payout"
+      note: "Stage 2 before stages 3 and 4 of mgmt:journey/profit-share-bonus-payout; the bonus payout contract covers a Product Team's allocations only, so it is order and not yet a precondition."

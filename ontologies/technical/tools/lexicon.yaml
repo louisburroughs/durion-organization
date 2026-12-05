@@ -14,6 +14,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/agreed-allocation-of-the-profit-share
+  terms:
+    en:
+    - Agreed allocation (of the profit share)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/agreed-tmlu
   terms:
     en:
@@ -36,6 +45,15 @@ entries:
   terms:
     en:
     - Allocation of responsibilities
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/allocation-proposal
+  terms:
+    en:
+    - Allocation proposal
   capabilities: []
   rules: []
   operations: []
@@ -483,6 +501,15 @@ entries:
   terms:
     en:
     - Prepared evidence
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/profit-share-technical-team
+  terms:
+    en:
+    - Profit share (Technical Team)
   capabilities: []
   rules: []
   operations: []

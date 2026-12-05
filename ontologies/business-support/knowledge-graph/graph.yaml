@@ -7815,6 +7815,265 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["bss:catalog/contract/outside-counsel-engagement"]
+  - id: bss:term/outside-coaching-provider
+    type: Concept
+    label: "Outside coaching provider"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/scoped-need
+    type: Concept
+    label: "Scoped need"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/translated-at-the-edge
+    type: Concept
+    label: "Translated at the edge"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/external-law-firm
+    type: Concept
+    label: "External law firm"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/specialist-need
+    type: Concept
+    label: "Specialist need"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/counsel-brief
+    type: Concept
+    label: "Counsel brief"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/translated-advice
+    type: Concept
+    label: "Translated advice"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/service-level-performance-report
+    type: Concept
+    label: "Service level performance report"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/request-and-response-records
+    type: Concept
+    label: "Request and response records"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/budget-comparison
+    type: Concept
+    label: "Budget comparison"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/divergence-of-spending-from-the-budget
+    type: Concept
+    label: "Divergence (of spending from the budget)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/profit-share-business-support-team
+    type: Concept
+    label: "Profit share (Business Support Team)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/allocation-proposal
+    type: Concept
+    label: "Allocation proposal"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/agreed-allocation
+    type: Concept
+    label: "Agreed allocation"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/pricing-option
+    type: Concept
+    label: "Pricing option"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/team-pricing-limit
+    type: Concept
+    label: "Team pricing limit"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/pricing-question
+    type: Concept
+    label: "Pricing question"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/profit-participation-statement
+    type: Concept
+    label: "Profit participation statement"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/vendor-security-requirements
+    type: Concept
+    label: "Vendor security requirements"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/vendor-assessment-result
+    type: Concept
+    label: "Vendor assessment result"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/vendor-s-evidence
+    type: Concept
+    label: "Vendor's evidence"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/vendor
+    type: Concept
+    label: "Vendor"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/standard-template-contract
+    type: Concept
+    label: "Standard template (contract)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/standard-clause
+    type: Concept
+    label: "Standard clause"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/final-contract
+    type: Concept
+    label: "Final contract"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/routing-result
+    type: Concept
+    label: "Routing result"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/signature-routing
+    type: Concept
+    label: "Signature routing"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/trade-question
+    type: Concept
+    label: "Trade question"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/trade-compliance-advice
+    type: Concept
+    label: "Trade-compliance advice"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/trade-compliance-terms
+    type: Concept
+    label: "Trade-compliance terms"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/purchase-requirements
+    type: Concept
+    label: "Purchase requirements"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/request-to-vendors
+    type: Concept
+    label: "Request to vendors"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/need-for-a-purchase
+    type: Concept
+    label: "Need (for a purchase)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/vendor-contract-facts
+    type: Concept
+    label: "Vendor contract facts"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/published-limits
+    type: Concept
+    label: "Published limits"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/facilitated-discussion
+    type: Concept
+    label: "Facilitated discussion"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/steps-already-taken
+    type: Concept
+    label: "Steps already taken"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
 
 edges:
   - from: bss:domain/service-management
@@ -20879,3 +21138,341 @@ edges:
   - from: bss:capability/outside-counsel-engagement
     to: bss:contract/outside-counsel-engagement
     type: documented_by
+  - from: bss:capability/consensus-decision-making
+    to: bss:capability/external-coach-engagement
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, Responding to a capacity shortfall"
+      note: "Choice of remedy (stage 3) comes before outside help (stage 4); what the choice hands over is not recorded, so mere order."
+  - from: bss:capability/team-capacity-planning
+    to: bss:capability/external-coach-engagement
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md; bss:catalog/contract/team-capacity-planning"
+      note: "The capacity balance of stage 3 shows the shortfall the remedy of stage 4 answers; mere order."
+  - from: bss:capability/external-coach-engagement
+    to: bss:capability/responsibility-allocation
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Both in stage 4, remedies beside each other; neither produces a precondition of the other."
+  - from: bss:capability/external-coach-engagement
+    to: bss:capability/outside-counsel-engagement
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Both in stage 4, outside help for different services; neither produces a precondition of the other."
+  - from: bss:capability/consensus-decision-making
+    to: bss:capability/outside-counsel-engagement
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, Responding to a capacity shortfall; bss:catalog/contract/outside-counsel-engagement precondition 4"
+      note: "Stage 3 (choice of remedy) before stage 4 (reallocation or outside help). Not requires: the precondition holds only in this journey; five other journeys use the capability with no choice of remedy."
+  - from: bss:capability/team-capacity-planning
+    to: bss:capability/outside-counsel-engagement
+    type: precedes
+    props:
+      basis: "journey-map.md, Responding to a capacity shortfall, stages 3 and 4"
+      note: "Stage 3 before stage 4. Order only."
+  - from: bss:capability/service-level-performance-reporting
+    to: bss:capability/demand-and-capacity-planning
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (stage 1); bss:catalog/contract/demand-and-capacity-planning"
+      note: "Both are used in stage 1 and read side by side; neither contract takes the other's result as a precondition."
+  - from: bss:capability/service-level-performance-reporting
+    to: bss:capability/service-catalog-publication
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (stages 1 and 2)"
+      note: "Stage 1 comes before stage 2; no precondition of Service catalog publication rests on a report."
+  - from: bss:capability/budget-to-actuals-tracking
+    to: mgmt:capability/team-spend-reporting
+    type: requires
+    props:
+      basis: "ontologies/business-support/domain-models/context-map.md (Management Team, Team budget & profit-share allocation row); mgmt:catalog/contract/team-spend-reporting, guarantees 1 and 3"
+      note: "The spend compared is the spend that capability reported back to the team (precondition 2)."
+  - from: bss:capability/budget-to-actuals-tracking
+    to: bss:capability/operating-budget-management
+    type: requires
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, operating budget cycle, stages 1, 2 and 4"
+      note: "The budget the spend is compared with is set there (precondition 1)."
+  - from: bss:capability/budget-to-actuals-tracking
+    to: bss:capability/team-work-planning
+    type: triggers
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, operating budget cycle, stage 5 'Adjustment of plans where spending diverges'"
+      note: "A divergence is the occasion for a revision of the team's plan (stage 5)."
+  - from: bss:capability/profit-share-allocation
+    to: bss:capability/profit-participation-calculation
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, 'Paying the bonuses a team allocates', stages 1 and 2; graph relates_to Product economics & profit participation"
+      note: "The share allocated is the one that capability calculated (precondition 1)."
+  - from: bss:capability/profit-share-allocation
+    to: mgmt:capability/bonus-payout
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, stages 2 and 3; graph relates_to Payroll & benefits"
+      note: "Stage 2 before stage 3; the payout is of what the team allocates. Order only: no context-map row carries the Business Support Team's allocation and the Bonus payout contract covers Product Teams only."
+  - from: bss:capability/tmlu-needs-identification
+    to: mgmt:capability/member-tmlu-agreement
+    type: precedes
+    props:
+      basis: "bss:journey/tmlu-establishment-for-new-member (Business Support journey map)"
+      note: "Stage 1 before stage 3; order only."
+  - from: bss:capability/tmlu-procedure-guidance
+    to: mgmt:capability/member-tmlu-agreement
+    type: precedes
+    props:
+      basis: "bss:journey/tmlu-establishment-for-new-member"
+      note: "Stage 2 before stage 3; order only."
+  - from: bss:capability/pricing-advice
+    to: bss:capability/budget-planning-advice
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/contracts/pricing-advice.md"
+      note: "Same stage 1 of bss:journey/new-product-economics; neither is named as the other's input."
+  - from: bss:capability/pricing-advice
+    to: pt:capability/product-business-model-outline
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/contracts/pricing-advice.md"
+      note: "Same stage 1; no source says the outline is handed over as the pricing question."
+  - from: bss:capability/pricing-advice
+    to: pt:capability/new-venture-proposal
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/contracts/pricing-advice.md"
+      note: "Same stage 1; neither is named as the other's input."
+  - from: bss:capability/pricing-advice
+    to: mgmt:capability/investment-case-management
+    type: precedes
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/contracts/pricing-advice.md"
+      note: "Stage 1 before stage 2; nothing says an investment case cannot be made without the advice."
+  - from: bss:capability/profit-participation-calculation
+    to: bss:capability/product-p-l-reporting
+    type: requires
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/contracts/profit-participation-calculation.md; graph role edge 'Supply of the product-level P&L the calculation starts from'"
+      note: "The product-level P&L view the calculation starts from (precondition 2) exists only because Product P&L reporting built it."
+  - from: bss:capability/profit-participation-calculation
+    to: bss:capability/cost-allocation
+    type: requires
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/contracts/profit-participation-calculation.md; cost-allocation contract, Outputs"
+      note: "The costs in the view are assigned by the one cost allocation method (precondition 3) only because Cost allocation applied it."
+  - from: bss:capability/profit-participation-calculation
+    to: bss:capability/budget-planning-advice
+    type: precedes
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/contracts/profit-participation-calculation.md"
+      note: "Stage 5 before stage 6 (the capability's second use in the journey); no precondition of the budget advice rests on a calculated participation. Note: budget-planning-advice is also used at stage 1, so this edge holds only for its stage 6 use."
+  - from: bss:contract/product-economics-profit-participation-to-profit-participation-allocation-profit-participation
+    to: pt:term/profit-participation
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/product-economics-profit-participation-to-profit-participation-allocation-profit-participation
+    to: bss:term/calculated-allocation
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/product-economics-profit-participation-to-profit-participation-allocation-profit-participation
+    to: bss:term/product-level-p-l-view
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/product-economics-profit-participation-to-profit-participation-allocation-profit-participation
+    to: bss:term/profit-participation-statement
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/product-economics-profit-participation-to-profit-participation-allocation-profit-participation
+    to: mgmt:term/profit-participation-rules
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:capability/service-request-intake
+    to: bss:capability/vendor-security-requirements
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, Contract from request to signature"
+      note: "Stage 1 (intake of the contract request) before stage 3."
+  - from: bss:capability/contract-template-maintenance
+    to: bss:capability/vendor-security-requirements
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, Contract from request to signature"
+      note: "Stage 2 (choice of a starting template) before stage 3."
+  - from: bss:capability/vendor-security-requirements
+    to: bss:capability/legal-constraint-explanation
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, Contract from request to signature"
+      note: "Both at stage 3; no source orders them."
+  - from: bss:capability/vendor-security-requirements
+    to: bss:capability/trade-compliance-advice
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, Contract from request to signature"
+      note: "Both at stage 3; no source orders them."
+  - from: bss:capability/vendor-security-requirements
+    to: bss:capability/privacy-requirements-publication
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, Contract from request to signature"
+      note: "Both at stage 3; no source orders them."
+  - from: bss:capability/vendor-security-requirements
+    to: bss:capability/contract-drafting
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, Contract from request to signature"
+      note: "Stage 3 before stage 4. Not requires: no context-map row carries the requirements to Contract support."
+  - from: bss:capability/vendor-security-requirements
+    to: bss:capability/purchase-requirements-definition
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, Contract from request to signature"
+      note: "Stage 3 before stage 4."
+  - from: bss:capability/service-request-intake
+    to: bss:capability/contract-template-maintenance
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, Contract from request to signature"
+      note: "Stage 1 (intake of the contract request) before stage 2 (choice of a starting template). Order only."
+  - from: bss:capability/contract-template-maintenance
+    to: bss:capability/contract-drafting
+    type: precedes
+    props:
+      basis: "journey-map.md stages 2 and 4; bss:catalog/capability/contract-drafting"
+      note: "Stage 2 before stage 4. Not requires: whether a draft starts from a template is open (contract drafting entry, open question 8)."
+  - from: bss:capability/trade-compliance-advice
+    to: bss:capability/contract-drafting
+    type: precedes
+    props:
+      basis: "journey-map.md stages 3 and 4; bss:catalog/contract/contract-drafting precondition 4"
+      note: "Stage 3 (terms the contract must carry) before stage 4. Not requires: contract drafting's precondition 4 is conditional and names the subdomain, not this capability alone."
+  - from: bss:capability/signature-routing
+    to: bss:capability/delegated-limits-publication
+    type: requires
+    props:
+      basis: "bss:catalog/contract/signature-routing precondition 2; bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team point 4; graph relates_to edge to Service catalog & service levels"
+      note: "The check's precondition 2 (the delegated signature limit is published in the service catalog) holds only because the limit was published."
+  - from: bss:capability/contract-negotiation-support
+    to: bss:capability/signature-routing
+    type: precedes
+    props:
+      basis: "journey-map.md stages 5 and 6"
+      note: "Stage 5 before stage 6. Order only."
+  - from: bss:capability/signature-routing
+    to: mgmt:capability/above-limit-contract-signature
+    type: triggers
+    props:
+      basis: "bss:catalog/contract/signature-routing guarantee 1; context-map row 'contracts above delegated limits' (both maps)"
+      note: "A contract found above the limit is sent to the Management Team for signature. Only for contracts above the limit; a contract also reaches that capability from a Product Team."
+  - from: bss:capability/signature-routing
+    to: pt:capability/customer-contract-register
+    type: precedes
+    props:
+      basis: "journey-map.md stages 7 and 8"
+      note: "Stages 6 and 7 before stage 8 (filing of the signed contract). Order only."
+  - from: bss:capability/signature-routing
+    to: pt:capability/team-vendor-management
+    type: precedes
+    props:
+      basis: "journey-map.md stages 7 and 8"
+      note: "Stages 6 and 7 before stage 8. Order only."
+  - from: bss:capability/signature-routing
+    to: mgmt:capability/shared-vendor-contract-ownership
+    type: precedes
+    props:
+      basis: "journey-map.md stages 7 and 8"
+      note: "Stages 6 and 7 before stage 8. Order only."
+  - from: bss:capability/signature-routing
+    to: mgmt:capability/corporate-records-keeping
+    type: precedes
+    props:
+      basis: "journey-map.md stages 7 and 8"
+      note: "Stages 6 and 7 before stage 8. Order only."
+  - from: bss:capability/purchase-requirements-definition
+    to: bss:capability/contract-drafting
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md; bss:catalog/contract/contract-drafting"
+      note: "Same stage 4; Contract drafting names the vendor contract facts as an input but not as a numbered precondition, and the hand-over is open."
+  - from: bss:capability/delegated-limits-publication
+    to: mgmt:capability/signing-authority-register
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (stage 6); bss:catalog/contract/delegated-limits-publication"
+      note: "Both are read in stage 6; neither contract takes the other's result as a precondition."
+  - from: bss:capability/delegated-limits-publication
+    to: mgmt:capability/above-limit-contract-signature
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (stages 6 and 7); mgmt:catalog/contract/above-limit-contract-signature"
+      note: "Stage 6 comes before stage 7; that contract's precondition 1 rests on Delegated limit setting, not on publication."
+  - from: bss:contract/security-policy-risk-to-vendor-management-vendor-security-requirements
+    to: bss:term/vendor-security-requirements
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/security-policy-risk-to-vendor-management-vendor-security-requirements
+    to: bss:term/vendor
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/contract-support-to-governance-contracts-above-delegated-limits
+    to: mgmt:term/delegated-signature-limit
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/contract-support-to-governance-contracts-above-delegated-limits
+    to: mgmt:term/delegated-limits
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/contract-support-to-governance-contracts-above-delegated-limits
+    to: mgmt:term/authorized-signatory
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/contract-support-to-governance-contracts-above-delegated-limits
+    to: bss:term/final-contract
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/contract-support-to-governance-contracts-above-delegated-limits
+    to: bss:term/routing-result
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/sourcing-purchasing-to-contract-support-vendor-contracts
+    to: bss:term/advice-as-opposed-to-approval
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/sourcing-purchasing-to-contract-support-vendor-contracts
+    to: bss:term/vendor-contract-facts
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/sourcing-purchasing-to-contract-support-vendor-contracts
+    to: bss:term/purchase-requirements
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/sourcing-purchasing-to-contract-support-vendor-contracts
+    to: bss:term/vendor
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:capability/consensus-facilitation
+    to: pt:capability/consensus-decision-making
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md; bss:catalog/contract/consensus-facilitation guarantee 6"
+      note: "Both are in stage 5 of bss:journey/new-team-self-management-start; the facilitated discussion is the team's own decision-making and neither produces a precondition of the other."

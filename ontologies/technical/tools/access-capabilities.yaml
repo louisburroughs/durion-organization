@@ -329,10 +329,20 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/work-coordinator
-- id: tech:access/profit-share-allocation
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/profit-share-allocation-consensus-facilitation
+  label: Facilitating the team's consensus on the allocation
+  description: 'The work of the role that facilitates the team''s consensus on the allocation: seeing where the allocation stands and recording that the members have agreed it.'
+  described: true
+  permissions:
+  - tech:permission/profit-share-allocation/read-allocation-status
+  - tech:permission/profit-share-allocation/record-agreed-allocation
+  basis: contributes
+  roles:
+  - tech:role/consensus-facilitator
+- id: tech:access/profit-share-allocation-preparation
+  label: Preparing and passing on the team's profit-share allocation
+  description: The work of the role that prepares the allocation proposal for the team's members, records the allocation they agree and passes it on for payout. It sees every member's proposed and agreed share.
+  described: true
   permissions:
   - tech:permission/profit-share-allocation/read-allocation-status
   - tech:permission/profit-share-allocation/record-allocation-proposal

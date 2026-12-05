@@ -4,6 +4,17 @@
 id: pt:tools/access-capabilities
 status: draft
 access_capabilities:
+- id: pt:access/above-limit-signature-request-liaison
+  label: Carrying above-limit signature requests to the Management Team
+  description: Check a contract against the limit, pass an above-limit contract to the Management Team through the team's governance channel and record what comes back. Rests on the journey map (Getting an above-limit contract signed, stage 2); the graph gives the role no edge to the capability.
+  described: true
+  permissions:
+  - pt:permission/contract-signature-routing/check-contract-against-signature-limit
+  - pt:permission/contract-signature-routing/request-above-limit-signature
+  - pt:permission/contract-signature-routing/record-signature-result
+  basis: contributes
+  roles:
+  - pt:role/team-governance-liaison
 - id: pt:access/bonus-allocation-submission
   label: Working out and sending bonus allocations
   description: Working out the allocations under the agreed structure, putting them to the team and sending the agreed ones to Payroll & benefits. Touches every covered member's bonus.
@@ -44,18 +55,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/profit-participation-steward
-- id: pt:access/budget-tracking-and-variance
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - pt:permission/budget-tracking-and-variance/record-budget-comparison
-  - pt:permission/budget-tracking-and-variance/read-budget-comparison
-  - pt:permission/budget-tracking-and-variance/record-unplanned-need
-  - pt:permission/budget-tracking-and-variance/check-need-against-budget
-  basis: owned_by
-  roles:
-  - pt:role/team-finance-steward
 - id: pt:access/capacity-cost-forecast-reading
   label: Reading the production cost forecast for the budget
   description: Reading the approved capacity plan and its production and infrastructure cost forecast to gather the planned spend for the budget and the forecast. The Team finance steward has no graph edge to the capability; the basis is the journey stage 'Input to the budget and forecast' (pt:journey/capacity-and-cost-cycle, stage 3), so 'contributes' is the nearest value.
@@ -87,6 +86,25 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/site-reliability-engineer
+- id: pt:access/check-a-planned-hire-against-the-remaining-budget
+  label: Check a planned hire against the remaining budget
+  description: Read the budget comparison and check a need against what remains of the budget.
+  described: true
+  permissions:
+  - pt:permission/budget-tracking-and-variance/read-budget-comparison
+  - pt:permission/budget-tracking-and-variance/check-need-against-budget
+  basis: contributes
+  roles:
+  - pt:role/membership-coordinator
+- id: pt:access/check-a-vendor-contract-against-the-limit
+  label: Check a vendor contract against the limit
+  description: See whether an agreed vendor contract is within or above the delegated signature limit, to judge its budget effect.
+  described: true
+  permissions:
+  - pt:permission/outside-service-contracting/check-signature-limit
+  basis: contributes
+  roles:
+  - pt:role/team-finance-steward
 - id: pt:access/commitment-match-consultation
   label: Consulting the matches of work to commitments
   description: See which planned work is matched to which member's commitment, to keep the map of who holds which responsibility current.
@@ -97,9 +115,9 @@ access_capabilities:
   roles:
   - pt:role/tmlu-steward
 - id: pt:access/conflict-of-interest-handling
-  label: TODO
-  description: TODO
-  described: false
+  label: Handling conflicts of interest in a team decision
+  description: Checking a matter for members' stakes, recording what members declare and how Governance's rule was applied, before the team decides.
+  described: true
   permissions:
   - pt:permission/conflict-of-interest-handling/check-known-stakes
   - pt:permission/conflict-of-interest-handling/record-declared-interest
@@ -133,22 +151,44 @@ access_capabilities:
   - pt:role/team-finance-steward
   - pt:role/tmlu-steward
   - pt:role/membership-coordinator
-- id: pt:access/contract-signature-routing
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/contract-an-outside-service
+  label: Contract an outside service
+  description: Ask for a vendor contract, record the terms agreed with the provider, check them against the delegated signature limit and pass the contract on for signature or withdraw it.
+  described: true
   permissions:
-  - pt:permission/contract-signature-routing/check-contract-against-signature-limit
-  - pt:permission/contract-signature-routing/request-delegated-signature
-  - pt:permission/contract-signature-routing/request-above-limit-signature
-  - pt:permission/contract-signature-routing/record-signature-result
+  - pt:permission/outside-service-contracting/request-contract
+  - pt:permission/outside-service-contracting/record-agreed-terms
+  - pt:permission/outside-service-contracting/check-signature-limit
+  - pt:permission/outside-service-contracting/hand-over-contract-for-signature
+  - pt:permission/outside-service-contracting/withdraw-contract
   basis: owned_by
   roles:
-  - pt:role/account-executive
-- id: pt:access/customer-contract-register
-  label: TODO
-  description: TODO
-  described: false
+  - pt:role/team-purchasing-coordinator
+- id: pt:access/contract-endings-on-retirement
+  label: Marking contracts ended on product retirement
+  description: Read the signed contracts of a product being retired and prepare their marking as ended, for the Account executive to confirm.
+  described: true
+  permissions:
+  - pt:permission/customer-contract-register/propose-register-entry
+  - pt:permission/customer-contract-register/read-register-entry
+  basis: contributes
+  roles:
+  - pt:role/retirement-coordinator
+- id: pt:access/contribute-to-the-profit-share-split
+  label: Contribute to the profit share split
+  description: Add budget and P&L context or marketing proposals to a proposed split, and read the split.
+  described: true
+  permissions:
+  - pt:permission/profit-share-allocation/propose-split
+  - pt:permission/profit-share-allocation/read-split
+  basis: contributes
+  roles:
+  - pt:role/team-finance-steward
+  - pt:role/product-marketer
+- id: pt:access/customer-contract-register-keeping
+  label: Keeping the customer contract register
+  description: Prepare, confirm or reject register entries for signed customer contracts, read entries and promised service levels, and check whether a contract record may be disposed of.
+  described: true
   permissions:
   - pt:permission/customer-contract-register/propose-register-entry
   - pt:permission/customer-contract-register/approve-register-entry
@@ -156,6 +196,18 @@ access_capabilities:
   - pt:permission/customer-contract-register/read-promised-service-levels
   - pt:permission/customer-contract-register/read-register-entry
   - pt:permission/customer-contract-register/check-contract-record-disposal
+  basis: owned_by
+  roles:
+  - pt:role/account-executive
+- id: pt:access/customer-contract-signature-routing
+  label: Getting customer contracts signed
+  description: Check a customer contract against the delegated signature limit, send it for signature the way the limit requires and record the result; signs nothing.
+  described: true
+  permissions:
+  - pt:permission/contract-signature-routing/check-contract-against-signature-limit
+  - pt:permission/contract-signature-routing/request-delegated-signature
+  - pt:permission/contract-signature-routing/request-above-limit-signature
+  - pt:permission/contract-signature-routing/record-signature-result
   basis: owned_by
   roles:
   - pt:role/account-executive
@@ -189,10 +241,10 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/product-designer
-- id: pt:access/customer-terms-negotiation
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/customer-terms-agreement
+  label: Agreeing terms with customers
+  description: Check proposed terms against the team's plans and prices, record the terms agreed with a customer or that a negotiation ended without agreement, and read agreed terms.
+  described: true
   permissions:
   - pt:permission/customer-terms-negotiation/check-terms-against-plans-and-prices
   - pt:permission/customer-terms-negotiation/record-agreed-terms
@@ -232,6 +284,19 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/membership-coordinator
+- id: pt:access/keep-the-team-vendor-record
+  label: Keep the team vendor record
+  description: File signed vendor contracts, approve or decline drafted entries, read the team's vendors and dispose of records under the retention rules.
+  described: true
+  permissions:
+  - pt:permission/team-vendor-management/propose-vendor-record-entry
+  - pt:permission/team-vendor-management/approve-vendor-record-entry
+  - pt:permission/team-vendor-management/decline-vendor-record-entry
+  - pt:permission/team-vendor-management/list-team-vendors
+  - pt:permission/team-vendor-management/dispose-vendor-records
+  basis: owned_by
+  roles:
+  - pt:role/team-purchasing-coordinator
 - id: pt:access/key-dependency-contribution
   label: Contribute to key dependency findings
   description: Point out single-holder production access and operational knowledge, see the agreed findings, and report that a remedy has been carried out.
@@ -339,10 +404,10 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/tmlu-steward
-- id: pt:access/member-removal-from-team
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/member-removal-coordination
+  label: Coordinating a member's removal from the team
+  description: Recording that a removal has been raised and, once the team has decided by consensus, that the person is no longer a member.
+  described: true
   permissions:
   - pt:permission/member-removal-from-team/record-removal-raised
   - pt:permission/member-removal-from-team/record-member-removed
@@ -350,6 +415,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/membership-coordinator
+- id: pt:access/member-removal-follow-up
+  label: Following up a removal in the team
+  description: Seeing that a removal is before the team or decided, to facilitate the decision or reallocate the responsibilities the person held.
+  described: true
+  permissions:
+  - pt:permission/member-removal-from-team/check-removal
+  basis: contributes
+  roles:
+  - pt:role/consensus-facilitator
+  - pt:role/tmlu-steward
 - id: pt:access/member-resignation-handling
   label: Handle a member's resignation for the team
   description: Receiving a member's resignation in the team, passing it to Employment & separation for the employment side and telling the roles who handle the team's side of the departure.
@@ -382,6 +457,16 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/consensus-facilitator
+- id: pt:access/negotiated-terms-pricing-reference
+  label: Following negotiated terms against plans and prices
+  description: See how the terms customers ask for and agree relate to the plans and prices the team has set; records nothing.
+  described: true
+  permissions:
+  - pt:permission/customer-terms-negotiation/check-terms-against-plans-and-prices
+  - pt:permission/customer-terms-negotiation/read-agreed-terms
+  basis: contributes
+  roles:
+  - pt:role/pricing-steward
 - id: pt:access/new-member-first-tmlu-scheduling
   label: Schedule a new member's first TMLU negotiation
   description: See that a new member has joined and take them on for the scheduling of their first TMLU negotiation; no access to the content of any TMLU through this bundle.
@@ -424,31 +509,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/innovation-liaison
-- id: pt:access/opportunity-management
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - pt:permission/opportunity-management/record-lead-qualification
-  - pt:permission/opportunity-management/record-opportunity-outcome
-  - pt:permission/opportunity-management/request-contract-for-deal
-  - pt:permission/opportunity-management/read-opportunity
-  basis: owned_by
-  roles:
-  - pt:role/account-executive
-- id: pt:access/outside-service-contracting
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - pt:permission/outside-service-contracting/request-contract
-  - pt:permission/outside-service-contracting/record-agreed-terms
-  - pt:permission/outside-service-contracting/check-signature-limit
-  - pt:permission/outside-service-contracting/hand-over-contract-for-signature
-  - pt:permission/outside-service-contracting/withdraw-contract
-  basis: owned_by
-  roles:
-  - pt:role/team-purchasing-coordinator
 - id: pt:access/product-handover-contribution
   label: Contribute knowledge to a product handover
   description: Add operational knowledge and running procedures, or the domain model and context map, to what is handed over and take part in passing it on.
@@ -491,10 +551,31 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - mgmt:role/portfolio-steward
-- id: pt:access/product-results-reporting
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/product-results-exchange-with-management-team
+  label: Carry the product results exchange with the Management Team
+  description: Hand the approved report to Product portfolio management, record the portfolio decisions, funding and capacity received, and read both. The role has no graph edge to the capability; journey stages name it.
+  described: true
+  permissions:
+  - pt:permission/product-results-reporting/hand-over-product-results-report
+  - pt:permission/product-results-reporting/record-portfolio-decisions-received
+  - pt:permission/product-results-reporting/read-product-results-exchange
+  basis: contributes
+  roles:
+  - pt:role/team-governance-liaison
+- id: pt:access/product-results-report-drafting
+  label: Prepare the analysis for the product results report
+  description: Draft the product results report from usage and results analysis and read where it stands; no approval and no hand-over.
+  described: true
+  permissions:
+  - pt:permission/product-results-reporting/propose-product-results-report
+  - pt:permission/product-results-reporting/read-product-results-exchange
+  basis: contributes
+  roles:
+  - pt:role/business-analyst
+- id: pt:access/product-results-report-stewardship
+  label: Answer for the product results report
+  description: Draft, approve or decline the product results report, hand the approved report to the Management Team, and record what comes back.
+  described: true
   permissions:
   - pt:permission/product-results-reporting/propose-product-results-report
   - pt:permission/product-results-reporting/approve-product-results-report
@@ -505,17 +586,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/roadmap-steward
-- id: pt:access/profit-share-allocation
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/promised-service-level-reading
+  label: Reading promised service levels
+  description: Read the service levels promised to each customer, to monitor reliability against them or to design plans. Rests on the context-map rows to SRE and Pricing & subscriptions; the graph's edges are to those subdomains, not to the roles.
+  described: true
   permissions:
-  - pt:permission/profit-share-allocation/propose-split
-  - pt:permission/profit-share-allocation/record-agreed-split
-  - pt:permission/profit-share-allocation/read-split
-  basis: owned_by
+  - pt:permission/customer-contract-register/read-promised-service-levels
+  basis: contributes
   roles:
-  - pt:role/profit-participation-steward
+  - pt:role/site-reliability-engineer
+  - pt:role/pricing-steward
 - id: pt:access/proposed-ontology-approval
   label: Draft and approve a proposed ontology
   description: Put an outline of a new product's starting ontology forward, review it, approve it as the proposed ontology or return it for change, and read the approved one.
@@ -538,6 +618,27 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/domain-modeler
+- id: pt:access/read-the-team-vendors
+  label: Read the team's vendors
+  description: See the team's vendors and their signed contracts, for the budget effect of commitments and renewals.
+  described: true
+  permissions:
+  - pt:permission/team-vendor-management/list-team-vendors
+  basis: contributes
+  roles:
+  - pt:role/team-finance-steward
+- id: pt:access/renewal-and-expansion-register-entries
+  label: Bringing renewals and expansions to the register
+  description: Prepare register entries for renewed or expanded contracts for the Account executive to confirm, read entries and promised service levels for account reviews, and read the terms agreed for a renewal.
+  described: true
+  permissions:
+  - pt:permission/customer-contract-register/propose-register-entry
+  - pt:permission/customer-contract-register/read-register-entry
+  - pt:permission/customer-contract-register/read-promised-service-levels
+  - pt:permission/customer-terms-negotiation/read-agreed-terms
+  basis: contributes
+  roles:
+  - pt:role/customer-success-partner
 - id: pt:access/responsibility-allocation-continuity-watch
   label: Watching for responsibilities held by one member only
   description: Checking the allocation for single-holder responsibilities and passing them on for key dependency tracking.
@@ -647,6 +748,52 @@ access_capabilities:
   - pt:role/business-analyst
   - pt:role/profit-participation-steward
   - pt:role/consensus-facilitator
+- id: pt:access/sales-opportunity-working
+  label: Working sales opportunities
+  description: Qualify leads, close opportunities as won or lost and ask Business Support for a contract for a deal.
+  described: true
+  permissions:
+  - pt:permission/opportunity-management/record-lead-qualification
+  - pt:permission/opportunity-management/record-opportunity-outcome
+  - pt:permission/opportunity-management/request-contract-for-deal
+  - pt:permission/opportunity-management/read-opportunity
+  basis: owned_by
+  roles:
+  - pt:role/account-executive
+- id: pt:access/set-a-purchase-need-against-the-budget
+  label: Set a purchase need against the budget
+  description: Read the budget comparison, state a need for a purchase the budget may not cover and check it against what remains.
+  described: true
+  permissions:
+  - pt:permission/budget-tracking-and-variance/read-budget-comparison
+  - pt:permission/budget-tracking-and-variance/record-unplanned-need
+  - pt:permission/budget-tracking-and-variance/check-need-against-budget
+  basis: contributes
+  roles:
+  - pt:role/team-purchasing-coordinator
+- id: pt:access/stake-identification
+  label: Identifying stakes in a removal, a TMLU review or a bonus allocation
+  description: Checking a matter of the role's own kind for members' stakes and seeing the interests declared in it.
+  described: true
+  permissions:
+  - pt:permission/conflict-of-interest-handling/check-known-stakes
+  - pt:permission/conflict-of-interest-handling/read-declared-interests
+  basis: contributes
+  roles:
+  - pt:role/membership-coordinator
+  - pt:role/tmlu-steward
+  - pt:role/profit-participation-steward
+- id: pt:access/steward-the-profit-share-split
+  label: Steward the profit share split
+  description: Draft the proposed split for the team's decision, record the split the team agreed by consensus and read it.
+  described: true
+  permissions:
+  - pt:permission/profit-share-allocation/propose-split
+  - pt:permission/profit-share-allocation/record-agreed-split
+  - pt:permission/profit-share-allocation/read-split
+  basis: owned_by
+  roles:
+  - pt:role/profit-participation-steward
 - id: pt:access/successor-member-introduction
   label: Bring a successor member up to speed
   description: See a successor's onboarding progress and record their introduction to a responsibility held by one member only.
@@ -742,19 +889,6 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/tmlu-steward
-- id: pt:access/team-vendor-management
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - pt:permission/team-vendor-management/propose-vendor-record-entry
-  - pt:permission/team-vendor-management/approve-vendor-record-entry
-  - pt:permission/team-vendor-management/decline-vendor-record-entry
-  - pt:permission/team-vendor-management/list-team-vendors
-  - pt:permission/team-vendor-management/dispose-vendor-records
-  basis: owned_by
-  roles:
-  - pt:role/team-purchasing-coordinator
 - id: pt:access/technical-team-member-selection
   label: Carrying a selection from the Technical Team through
   description: See who the Technical Team has made available, record the team's consensus selection (or that nobody was selected) and tell the Technical Team of it.
@@ -806,10 +940,21 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/tmlu-steward
-- id: pt:access/tmlu-record-keeping
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/tmlu-record-fact-check
+  label: Checking that a member has a recorded TMLU
+  description: Seeing whether a member has a current TMLU and when it was last recorded, never its content, for planning work, membership and the team's decisions.
+  described: true
+  permissions:
+  - pt:permission/tmlu-record-keeping/check-tmlu-record
+  basis: contributes
+  roles:
+  - pt:role/work-coordinator
+  - pt:role/membership-coordinator
+  - pt:role/consensus-facilitator
+- id: pt:access/tmlu-record-stewardship
+  label: Keeping the team's TMLU records
+  description: Recording, reading, holding and disposing of the team's own TMLU records under the retention schedule and any legal hold.
+  described: true
   permissions:
   - pt:permission/tmlu-record-keeping/record-negotiated-tmlu
   - pt:permission/tmlu-record-keeping/read-tmlu-record
@@ -819,10 +964,41 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/tmlu-steward
+- id: pt:access/track-the-team-budget
+  label: Track the team budget
+  description: Have actuals compared with the agreed budget, read the comparison, state an unplanned need and check it against what remains.
+  described: true
+  permissions:
+  - pt:permission/budget-tracking-and-variance/record-budget-comparison
+  - pt:permission/budget-tracking-and-variance/read-budget-comparison
+  - pt:permission/budget-tracking-and-variance/record-unplanned-need
+  - pt:permission/budget-tracking-and-variance/check-need-against-budget
+  basis: owned_by
+  roles:
+  - pt:role/team-finance-steward
+- id: pt:access/trade-off-agenda
+  label: Placing a trade-off on the team's decision agenda
+  description: Reading the approved trade-off report to bring it to the team's consensus decision.
+  described: true
+  permissions:
+  - pt:permission/trade-off-reporting/read-trade-off-report
+  basis: contributes
+  roles:
+  - pt:role/consensus-facilitator
+- id: pt:access/trade-off-budget-effect
+  label: Supplying the budget effect of a trade-off
+  description: Contributing what each option would mean for the team's budget to a drafted report, and reading the approved report.
+  described: true
+  permissions:
+  - pt:permission/trade-off-reporting/propose-trade-off-report
+  - pt:permission/trade-off-reporting/read-trade-off-report
+  basis: contributes
+  roles:
+  - pt:role/team-finance-steward
 - id: pt:access/trade-off-reporting
-  label: TODO
-  description: TODO
-  described: false
+  label: Reporting trade-offs to the team
+  description: Drafting, checking and approving the report that sets out a trade-off in scope, time and capacity for the team's consensus decision.
+  described: true
   permissions:
   - pt:permission/trade-off-reporting/propose-trade-off-report
   - pt:permission/trade-off-reporting/approve-trade-off-report

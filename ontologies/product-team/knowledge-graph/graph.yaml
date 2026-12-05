@@ -6884,6 +6884,293 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["pt:catalog/contract/profit-share-allocation"]
+  - id: pt:term/budget-comparison
+    type: Concept
+    label: "Budget comparison"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/variance
+    type: Concept
+    label: "Variance"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/unplanned-need
+    type: Concept
+    label: "Unplanned need"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/spend-report-as-the-team-uses-it
+    type: Concept
+    label: "Spend report (as the team uses it)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/trade-off
+    type: Concept
+    label: "Trade-off"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/trade-off-report
+    type: Concept
+    label: "Trade-off report"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/budget-effect
+    type: Concept
+    label: "Budget effect"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/product-results-report
+    type: Concept
+    label: "Product results report"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/portfolio-decisions-funding-and-capacity-received
+    type: Concept
+    label: "Portfolio decisions, funding and capacity received"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/split-of-the-profit-share
+    type: Concept
+    label: "Split (of the profit share)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/proposed-split
+    type: Concept
+    label: "Proposed split"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/calculated-profit-participation
+    type: Concept
+    label: "Calculated profit participation"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/marketing-portion-marketing-fund
+    type: Concept
+    label: "Marketing portion (marketing fund)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/team-s-own-tmlu-records
+    type: Concept
+    label: "Team's own TMLU records"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/current-tmlu
+    type: Concept
+    label: "Current TMLU"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/fact-about-a-tmlu-record
+    type: Concept
+    label: "Fact about a TMLU record"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/outside-service-provider
+    type: Concept
+    label: "Outside service provider"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/deal-facts-for-a-vendor-contract
+    type: Concept
+    label: "Deal facts (for a vendor contract)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/agreed-terms
+    type: Concept
+    label: "Agreed terms"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/team-vendor
+    type: Concept
+    label: "Team vendor"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/team-vendor-record
+    type: Concept
+    label: "Team vendor record"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/delegated-signature-limit-as-the-team-uses-it
+    type: Concept
+    label: "Delegated signature limit (as the team uses it)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/lead
+    type: Concept
+    label: "Lead"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/sales-opportunity
+    type: Concept
+    label: "Sales opportunity"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/opportunity-outcome-won-or-lost
+    type: Concept
+    label: "Opportunity outcome (won or lost)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/plans-and-prices
+    type: Concept
+    label: "Plans and prices"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/agreed-commercial-terms
+    type: Concept
+    label: "Agreed commercial terms"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/customer-contract
+    type: Concept
+    label: "Customer contract"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/signature-route
+    type: Concept
+    label: "Signature route"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/above-limit-signature-request
+    type: Concept
+    label: "Above-limit signature request"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/delegated-signature-authority
+    type: Concept
+    label: "Delegated signature authority"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/customer-contract-register
+    type: Concept
+    label: "Customer contract register"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/register-entry-customer-contract
+    type: Concept
+    label: "Register entry (customer contract)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/proposed-entry-customer-contract
+    type: Concept
+    label: "Proposed entry (customer contract)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/promised-service-level
+    type: Concept
+    label: "Promised service level"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/removal-from-the-team
+    type: Concept
+    label: "Removal from the team"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/member-concerned
+    type: Concept
+    label: "Member concerned"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/personal-stake
+    type: Concept
+    label: "Personal stake"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/declared-interest
+    type: Concept
+    label: "Declared interest"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/possible-stake
+    type: Concept
+    label: "Possible stake"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/conflict-of-interest-rule
+    type: Concept
+    label: "Conflict-of-interest rule"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
 
 edges:
   - from: pt:domain/product-development
@@ -20679,3 +20966,223 @@ edges:
   - from: pt:capability/profit-share-allocation
     to: pt:contract/profit-share-allocation
     type: documented_by
+  - from: pt:capability/budget-tracking-and-variance
+    to: pt:capability/revenue-and-cost-forecasting
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md, 'Revising the budget for an unplanned need', stage 1"
+      note: "Both in stage 1, 'Statement of the unplanned need and its cost'; no source shows either using the other's output."
+  - from: pt:capability/budget-tracking-and-variance
+    to: bss:capability/funding-and-phasing-options
+    type: precedes
+    props:
+      basis: "same journey, stages 1 and 2"
+      note: "Stage 1 before stage 2; mere order, nothing requires the team to ask for advice."
+  - from: pt:capability/budget-tracking-and-variance
+    to: bss:capability/budget-and-limit-guidance
+    type: precedes
+    props:
+      basis: "same journey, stages 1 and 2"
+      note: "Stage 1 before stage 2; mere order."
+  - from: pt:capability/trade-off-reporting
+    to: pt:capability/consensus-decision-making
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/trade-off-reporting; ontologies/product-team/domain-models/context-map.md (progress & trade-offs)"
+      note: "The approved report is put to the team, which then decides (contract guarantee 4). Not requires: the consensus contract has no precondition on a report."
+  - from: pt:capability/operating-budget-planning
+    to: pt:capability/product-results-reporting
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 3 before stage 4 of pt:journey/budget-revision; mere order."
+  - from: pt:capability/consensus-decision-making
+    to: pt:capability/product-results-reporting
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 3 before stage 4; mere order."
+  - from: pt:capability/trade-off-reporting
+    to: pt:capability/product-results-reporting
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 3 before stage 4; mere order."
+  - from: pt:capability/product-results-reporting
+    to: mgmt:capability/capital-allocation
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Both in stage 4; the stage's gap says which Management capability decides is not stated, so no source shows either using the other's output."
+  - from: pt:capability/product-results-reporting
+    to: mgmt:capability/team-spending-decisions
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Both in stage 4; whether that capability applies to Product Teams is unconfirmed."
+  - from: pt:capability/product-results-reporting
+    to: pt:capability/team-decision-record
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 4 before stage 5; mere order."
+  - from: pt:contract/product-roadmap-improvement-to-product-portfolio-management-product-results
+    to: mgmt:term/product-results
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/product-roadmap-improvement-to-product-portfolio-management-product-results
+    to: pt:term/product-results-report
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/product-roadmap-improvement-to-product-portfolio-management-product-results
+    to: mgmt:term/portfolio-decision
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/product-roadmap-improvement-to-product-portfolio-management-product-results
+    to: mgmt:term/funding-envelope
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/product-roadmap-improvement-to-product-portfolio-management-product-results
+    to: mgmt:term/capacity-portfolio
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:capability/profit-share-allocation
+    to: bss:capability/profit-participation-calculation
+    type: requires
+    props:
+      basis: "pt:catalog/contract/profit-share-allocation precondition 1; ontologies/management/domain-models/journey-map.md, 'Paying the bonuses a team allocates', stages 1 and 2"
+      note: "The team splits the profit participation the calculation at stage 1 produced (precondition 1)."
+  - from: pt:capability/bonus-structure-design
+    to: pt:capability/profit-share-allocation
+    type: requires
+    props:
+      basis: "pt:catalog/contract/bonus-structure-design precondition 4; parked point in ontologies/product-team/domain-models/reviews/bonus-structure-and-payout.md"
+      note: "The agreed bonus portion (precondition 4 of the bonus structure contract) holds only because Profit share allocation produced it; both in stage 2."
+  - from: pt:capability/profit-share-allocation
+    to: mgmt:capability/bonus-payout
+    type: precedes
+    props:
+      basis: "same journey, stages 2 and 3"
+      note: "Stage 2 before stage 3; the payout receives bonus allocations from Bonus structure design, not the split, so not requires."
+  - from: pt:capability/tmlu-negotiation
+    to: pt:capability/tmlu-record-keeping
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/tmlu-record-keeping; bss:journey/tmlu-establishment-for-new-member stages 3 and 4"
+      note: "Negotiated commitments are passed on to be recorded (contract precondition 1); recording only, so not requires."
+  - from: pt:capability/outside-service-contracting
+    to: bss:capability/purchase-requirements-definition
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Stage 1 before stage 4; no output of it is named as a precondition."
+  - from: pt:capability/outside-service-contracting
+    to: bss:capability/service-request-intake
+    type: triggers
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, 'Contract from request to signature', trigger and stage 1"
+      note: "The journey's trigger is a Product Team asking for a contract; the team's request is what intake receives at stage 1."
+  - from: pt:capability/outside-service-contracting
+    to: bss:capability/contract-template-maintenance
+    type: precedes
+    props:
+      basis: "same journey, stages 1 and 2"
+      note: "Stage 1 before stage 2; mere order."
+  - from: pt:capability/team-vendor-management
+    to: mgmt:capability/corporate-records-keeping
+    type: parallel_with
+    props:
+      basis: "journey stage 8; Product Team journey map"
+      note: "Both in stage 8 (and in stage 5 of pt:journey/outside-service-contracting); no source shows either using the other's output."
+  - from: pt:capability/opportunity-management
+    to: bss:capability/service-request-intake
+    type: triggers
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (Contract from request to signature: trigger, 'Comes from', stage 1)"
+      note: "The journey starts when a Product Team asks for a contract for a deal; for a customer contract that request comes from an opportunity reaching the contract stage."
+  - from: pt:capability/opportunity-management
+    to: bss:capability/contract-drafting
+    type: precedes
+    props:
+      basis: "bss:journey/contract-request-to-signature stages 1 and 4; bss:catalog/contract/contract-drafting precondition 1"
+      note: "Stage 1 before stage 4; drafting is also requested by others, so not requires."
+  - from: pt:capability/opportunity-management
+    to: pt:capability/customer-terms-negotiation
+    type: precedes
+    props:
+      basis: "bss:journey/contract-request-to-signature stages 1 and 5; Product Team journey map, 'Winning a customer' stages 1 and 3"
+      note: "Stage 1 before stage 5; a renewal is negotiated with no new opportunity, so not requires."
+  - from: pt:capability/customer-terms-negotiation
+    to: bss:capability/contract-negotiation-support
+    type: parallel_with
+    props:
+      basis: "bss:journey/contract-request-to-signature stage 5; bss:catalog/contract/contract-negotiation-support precondition 1"
+      note: "Both are stage 5; the support runs while the team negotiates."
+  - from: pt:capability/contract-signature-routing
+    to: pt:capability/customer-terms-negotiation
+    type: requires
+    props:
+      basis: "pt:catalog/contract/contract-signature-routing precondition 1"
+      note: "A customer contract goes to signature only with terms the customer and the team have agreed."
+  - from: pt:capability/contract-signature-routing
+    to: bss:capability/delegated-limits-publication
+    type: requires
+    props:
+      basis: "pt:catalog/contract/contract-signature-routing precondition 2; bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team point 4"
+      note: "The limit a contract is tested against is the published one."
+  - from: pt:capability/contract-signature-routing
+    to: bss:capability/signature-routing
+    type: parallel_with
+    props:
+      basis: "bss:journey/contract-request-to-signature stage 6"
+      note: "Both are in stage 6 and both check a contract against the limit; which does what for a customer contract is open."
+  - from: pt:capability/contract-signature-routing
+    to: mgmt:capability/above-limit-contract-signature
+    type: precedes
+    props:
+      basis: "bss:journey/contract-request-to-signature stages 6 and 7; mgmt:catalog/contract/above-limit-contract-signature precondition 2"
+      note: "Stage 6 before stage 7; a contract also reaches the Management Team from Contract support, so not requires."
+  - from: pt:capability/contract-signature-routing
+    to: pt:capability/customer-contract-register
+    type: precedes
+    props:
+      basis: "bss:journey/contract-request-to-signature stages 6 and 8"
+      note: "Stage 6 before stage 8; a self-service customer is recorded with no routing, so not requires."
+  - from: pt:contract/sales-customer-contracts-to-sre-service-levels-promised-to-each-customer
+    to: pt:term/promised-service-level
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/sales-customer-contracts-to-sre-service-levels-promised-to-each-customer
+    to: pt:term/customer-contract-register
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/sales-customer-contracts-to-sre-service-levels-promised-to-each-customer
+    to: bss:term/service-level
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:capability/member-removal-from-team
+    to: mgmt:capability/termination-decision
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Terminating employment); mgmt:catalog/contract/termination-decision guarantee 2"
+      note: "A team's removal of a member is one of the cases that raises termination (journey trigger; stage 1 before stage 4). Mere order: the termination decision never treats a removal as a decision, and whether a removal leads there is not decided. Proposed."
+  - from: pt:capability/conflict-of-interest-handling
+    to: pt:capability/consensus-decision-making
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/conflict-of-interest-handling; pt:journey/consensus-decision stages 2 and 3; pt:journey/tmlu-agreement stage 3"
+      note: "Declared stakes are known to the team before it decides (contract guarantee 1). Not requires: the consensus contract has no precondition on it and the rule's content is open."
+  - from: pt:capability/consensus-decision-making
+    to: pt:capability/tmlu-record-keeping
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/tmlu-record-keeping; ontologies/product-team/domain-models/journey-map.md (Agreeing a member's TMLU)"
+      note: "Stage 3 before stage 4 of pt:journey/tmlu-agreement. Mere order: whether the team's agreement is a condition of recording is open."

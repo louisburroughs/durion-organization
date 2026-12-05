@@ -494,8 +494,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: See where the Technical Team's profit-share allocation for a period stands (share received, proposal prepared, allocation agreed), without seeing any member's share.
+  described: true
 - id: tech:permission/profit-share-allocation/record-allocation-proposal
   capability: tech:capability/profit-share-allocation
   kind: command
@@ -504,8 +504,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record the proposal for how the Technical Team's profit share would be allocated among its members, which includes each member's proposed share.
+  described: true
 - id: tech:permission/profit-share-allocation/record-agreed-allocation
   capability: tech:capability/profit-share-allocation
   kind: command
@@ -514,8 +514,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record that the Technical Team's members have agreed by consensus how their profit share is allocated, which makes it the team's allocation.
+  described: true
 - id: tech:permission/profit-share-allocation/hand-over-agreed-allocation
   capability: tech:capability/profit-share-allocation
   kind: command
@@ -524,8 +524,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Pass the Technical Team's agreed allocation, with each member's amount, on to Payroll & benefits to be paid.
+  described: true
 - id: tech:permission/readiness-review/record-mentoring-evidence
   capability: tech:capability/readiness-review
   kind: command

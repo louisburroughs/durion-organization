@@ -5,6 +5,24 @@ id: pt:tools/lexicon
 status: draft
 language_default: en
 entries:
+- key: pt:term/above-limit-signature-request
+  terms:
+    en:
+    - Above-limit signature request
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/agreed-commercial-terms
+  terms:
+    en:
+    - Agreed commercial terms
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/agreed-exchange
   terms:
     en:
@@ -18,6 +36,15 @@ entries:
   terms:
     en:
     - Agreed model
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/agreed-terms
+  terms:
+    en:
+    - Agreed terms
   capabilities: []
   rules: []
   operations: []
@@ -53,10 +80,37 @@ entries:
   - pt:contract/profit-participation-allocation-to-payroll-benefits-bonus-allocations
   - pt:contract/profit-participation-allocation-to-responsibilities-tmlus-bonus-structure
   related: []
+- key: pt:term/budget-comparison
+  terms:
+    en:
+    - Budget comparison
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/budget-effect
+  terms:
+    en:
+    - Budget effect
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/business-model-outline
   terms:
     en:
     - Business model outline
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/calculated-profit-participation
+  terms:
+    en:
+    - Calculated profit participation
   capabilities: []
   rules: []
   operations: []
@@ -94,6 +148,15 @@ entries:
   terms:
     en:
     - Commitment match
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/conflict-of-interest-rule
+  terms:
+    en:
+    - Conflict-of-interest rule
   capabilities: []
   rules: []
   operations: []
@@ -146,6 +209,43 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/current-tmlu
+  terms:
+    en:
+    - Current TMLU
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/customer-contract
+  terms:
+    en:
+    - Customer contract
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/customer-contract-register
+  terms:
+    en:
+    - Customer contract register
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/sales-customer-contracts-to-sre-service-levels-promised-to-each-customer
+  related: []
+- key: pt:term/deal-facts-for-a-vendor-contract
+  terms:
+    en:
+    - Deal facts (for a vendor contract)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/decision-entry
   terms:
     en:
@@ -155,10 +255,37 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/declared-interest
+  terms:
+    en:
+    - Declared interest
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/delegated-authority-of-a-member
   terms:
     en:
     - Delegated authority (of a member)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/delegated-signature-authority
+  terms:
+    en:
+    - Delegated signature authority
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/delegated-signature-limit-as-the-team-uses-it
+  terms:
+    en:
+    - Delegated signature limit (as the team uses it)
   capabilities: []
   rules: []
   operations: []
@@ -240,6 +367,15 @@ entries:
   terms:
     en:
     - Existing product scope
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/fact-about-a-tmlu-record
+  terms:
+    en:
+    - Fact about a TMLU record
   capabilities: []
   rules: []
   operations: []
@@ -364,6 +500,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/lead
+  terms:
+    en:
+    - Lead
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/load-forecast
   terms:
     en:
@@ -400,10 +545,28 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/marketing-portion-marketing-fund
+  terms:
+    en:
+    - Marketing portion (marketing fund)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/member-available-for-selection
   terms:
     en:
     - Member available for selection
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/member-concerned
+  terms:
+    en:
+    - Member concerned
   capabilities: []
   rules: []
   operations: []
@@ -497,10 +660,37 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/opportunity-outcome-won-or-lost
+  terms:
+    en:
+    - Opportunity outcome (won or lost)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/outgoing-member
   terms:
     en:
     - Outgoing member
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/outside-service-provider
+  terms:
+    en:
+    - Outside service provider
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/personal-stake
+  terms:
+    en:
+    - Personal stake
   capabilities: []
   rules: []
   operations: []
@@ -519,6 +709,33 @@ entries:
   terms:
     en:
     - Planned work
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/plans-and-prices
+  terms:
+    en:
+    - Plans and prices
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/portfolio-decisions-funding-and-capacity-received
+  terms:
+    en:
+    - Portfolio decisions, funding and capacity received
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/possible-stake
+  terms:
+    en:
+    - Possible stake
   capabilities: []
   rules: []
   operations: []
@@ -552,6 +769,16 @@ entries:
   documents:
   - pt:contract/new-product-ontology-proposals-to-domain-modeling-context-mapping-proposed-ontology
   related: []
+- key: pt:term/product-results-report
+  terms:
+    en:
+    - Product results report
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/product-roadmap-improvement-to-product-portfolio-management-product-results
+  related: []
 - key: pt:term/product-team
   terms:
     en:
@@ -578,8 +805,28 @@ entries:
   rules: []
   operations: []
   documents:
+  - bss:contract/product-economics-profit-participation-to-profit-participation-allocation-profit-participation
   - mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules
   - pt:contract/profit-participation-allocation-to-payroll-benefits-bonus-allocations
+  related: []
+- key: pt:term/promised-service-level
+  terms:
+    en:
+    - Promised service level
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/sales-customer-contracts-to-sre-service-levels-promised-to-each-customer
+  related: []
+- key: pt:term/proposed-entry-customer-contract
+  terms:
+    en:
+    - Proposed entry (customer contract)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: pt:term/proposed-match
   terms:
@@ -600,6 +847,15 @@ entries:
   documents:
   - pt:contract/new-product-ontology-proposals-to-domain-modeling-context-mapping-proposed-ontology
   - pt:contract/new-product-ontology-proposals-to-product-portfolio-management-proposals
+  related: []
+- key: pt:term/proposed-split
+  terms:
+    en:
+    - Proposed split
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: pt:term/r-d-fund
   terms:
@@ -628,10 +884,28 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/register-entry-customer-contract
+  terms:
+    en:
+    - Register entry (customer contract)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/remedy-for-a-key-dependency
   terms:
     en:
     - Remedy (for a key dependency)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/removal-from-the-team
+  terms:
+    en:
+    - Removal from the team
   capabilities: []
   rules: []
   operations: []
@@ -735,6 +1009,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/sales-opportunity
+  terms:
+    en:
+    - Sales opportunity
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/selection-of-a-member
   terms:
     en:
@@ -748,6 +1031,33 @@ entries:
   - bss:contract/people-practice-training-materials-to-membership-hiring-training
   - mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
   - tech:contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection
+  related: []
+- key: pt:term/signature-route
+  terms:
+    en:
+    - Signature route
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/spend-report-as-the-team-uses-it
+  terms:
+    en:
+    - Spend report (as the team uses it)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/split-of-the-profit-share
+  terms:
+    en:
+    - Split (of the profit share)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: pt:term/stated-need
   terms:
@@ -804,10 +1114,37 @@ entries:
   documents:
   - pt:contract/membership-hiring-to-employment-separation-team-members-resignation
   related: []
+- key: pt:term/team-s-own-tmlu-records
+  terms:
+    en:
+    - Team's own TMLU records
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/team-s-side-of-a-departure
   terms:
     en:
     - Team's side (of a departure)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/team-vendor
+  terms:
+    en:
+    - Team vendor
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/team-vendor-record
+  terms:
+    en:
+    - Team vendor record
   capabilities: []
   rules: []
   operations: []
@@ -844,6 +1181,24 @@ entries:
   - mgmt:contract/governance-to-tmlu-facilitation-tmlu-procedures
   - pt:contract/profit-participation-allocation-to-responsibilities-tmlus-bonus-structure
   related: []
+- key: pt:term/trade-off
+  terms:
+    en:
+    - Trade-off
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/trade-off-report
+  terms:
+    en:
+    - Trade-off report
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/transfer-of-a-member
   terms:
     en:
@@ -871,10 +1226,28 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/unplanned-need
+  terms:
+    en:
+    - Unplanned need
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/usage-insights
   terms:
     en:
     - Usage insights
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/variance
+  terms:
+    en:
+    - Variance
   capabilities: []
   rules: []
   operations: []
