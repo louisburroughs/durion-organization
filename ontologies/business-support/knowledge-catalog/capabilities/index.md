@@ -12,6 +12,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Application intake](application-intake.md) | Receives applications from candidates and shortlists from recruiting partners for a team's open role. | draft |
 | [Budget and limit guidance](budget-and-limit-guidance.md) | Advises a team on how to buy within its budget and the outside-buying limits the Management Team sets. | draft |
 | [Budget planning advice](budget-planning-advice.md) | Helps a team draft and review its budget against its actual product results. | draft |
+| [Budget-to-actuals tracking](budget-to-actuals-tracking.md) | Comparing the Business Support Team's spending with its operating budget and adjusting plans when they diverge. | draft |
 | [Consensus decision-making](consensus-decision-making.md) | Making the Business Support Team's own collective decisions by consensus of its members. | draft |
 | [Contract drafting](contract-drafting.md) | Drafts customer, partner and vendor contracts for a team's deals and purchases, and the contracts with vendors every product depends on that are held in the Management Team's Procurement. | draft |
 | [Contract ending and transfer support](contract-ending-and-transfer-support.md) | Prepares the notices, terminations and assignments of customer and vendor contracts when a product is retired, sold or spun off, for the Product Team or the Management Team to carry out. | draft |
@@ -36,6 +37,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Privacy requirements publication](privacy-requirements-publication.md) | Turns privacy law into published requirements that every team must meet, with explanation and help to meet them. | draft |
 | [Privileged access register](privileged-access-register.md) | Keeps a record of who holds administrative access to Durion's critical systems, accounts and shared secrets, and flags any held by a single person or team. | draft |
 | [Product P&L reporting](product-p-l-reporting.md) | Builds each team's product-level profit-and-loss view from the books and actuals the Management Team keeps. | draft |
+| [Purchase requirements definition](purchase-requirements-definition.md) | Helps a team turn a need into clear requirements and a request it can send to vendors. | draft |
 | [Recruiting partner engagement support](recruiting-partner-engagement-support.md) | Helps a team engage a chosen recruiting partner, including getting terms and a contract in place. | draft |
 | [Recruiting partner performance review](recruiting-partner-performance-review.md) | Tracks how engaged recruiting partners perform, so that later recommendations to teams are grounded in results. | draft |
 | [Recruiting partner search](recruiting-partner-search.md) | Finds outside recruiting partners and agencies that fit a team's hiring need, so the team can choose one. | draft |
@@ -62,4 +64,5 @@ What the business can do. Back to the [catalog index](../index.md).
 | [TMLU procedure guidance](tmlu-procedure-guidance.md) | Explains the Management Team's TMLU procedures to teams and helps them apply them. | draft |
 | [TMLU record keeping](tmlu-record-keeping.md) | Keeping the Business Support Team's own TMLU records, outside this repository, and carrying out the retention rules and legal holds that apply to them. | draft |
 | [Vacancy definition](vacancy-definition.md) | Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. | draft |
+| [Vendor security requirements](vendor-security-requirements.md) | Defines the security requirements vendors must meet and helps assess vendors against them. | draft |
 | [Work-to-commitment matching](work-to-commitment-matching.md) | Matching the Business Support Team's planned work to what members have committed to in their TMLUs. | draft |

@@ -12,6 +12,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Application intake](application-intake.feature) | 3 scenarios. | draft |
 | [Budget and limit guidance](budget-and-limit-guidance.feature) | 4 scenarios. | draft |
 | [Budget planning advice](budget-planning-advice.feature) | 4 scenarios. | draft |
+| [Budget-to-actuals tracking](budget-to-actuals-tracking.feature) | 4 scenarios. | draft |
 | [Consensus decision-making](consensus-decision-making.feature) | 8 scenarios. | draft |
 | [Contract drafting](contract-drafting.feature) | 5 scenarios. | draft |
 | [Contract ending and transfer support](contract-ending-and-transfer-support.feature) | 5 scenarios. | draft |
@@ -36,6 +37,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Privacy requirements publication](privacy-requirements-publication.feature) | 5 scenarios. | draft |
 | [Privileged access register](privileged-access-register.feature) | 5 scenarios. | draft |
 | [Product P&L reporting](product-p-l-reporting.feature) | 4 scenarios. | draft |
+| [Purchase requirements definition](purchase-requirements-definition.feature) | 4 scenarios. | draft |
 | [Recruiting partner engagement support](recruiting-partner-engagement-support.feature) | 4 scenarios. | draft |
 | [Recruiting partner performance review](recruiting-partner-performance-review.feature) | 5 scenarios. | draft |
 | [Recruiting partner search](recruiting-partner-search.feature) | 3 scenarios. | draft |

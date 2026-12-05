@@ -36,4 +36,5 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Team rebuild cooperation](team-rebuild-cooperation.md) | Cooperating with the Management Team when the team's first members are formed, or a team that has lost most of its people is rebuilt, from its Product portfolio management, and taking membership back into the team's own hands afterwards. | draft |
 | [Technical Team member selection](technical-team-member-selection.md) | Selecting members from those the Technical Team makes available for transfer. | draft |
 | [TMLU negotiation](tmlu-negotiation.md) | Negotiating each member's TMLU with the team, including new members' first commitments. | draft |
+| [TMLU record keeping](tmlu-record-keeping.md) | Keeping the team's own TMLU records within the team and carrying out the retention rules and legal holds that apply to them. | draft |
 | [Vacancy definition](vacancy-definition.md) | Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. | draft |

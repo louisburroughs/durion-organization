@@ -1,0 +1,104 @@
+---
+id: mgmt:catalog/capability/shared-vendor-contract-ownership
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/shared-vendor-contract-ownership]
+sources:
+  - ontologies/management/domain-models/domain-map.md (Shared Operations, Procurement; Decisions from review, "Who holds the contract and owns the relationship with a vendor every product depends on, such as the billing provider?"; "Is the standard billing service part of the finance system?"; "Who runs workplace technology and buys for the corporation?")
+  - ontologies/management/domain-models/context-map.md (Product Teams and Procurement; Business Support Team and Procurement; Technical Team and Procurement; Suppliers and Procurement)
+  - ontologies/management/domain-models/journey-map.md (Contracting a vendor every product depends on; Exiting or replacing a critical vendor; Resolving a vendor performance issue)
+  - ontologies/business-support/domain-models/journey-map.md (Contract from request to signature, stage 8)
+  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - mgmt:catalog/policy/corporate-buying-sits-in-procurement
+  - bss:catalog/contract/contract-support-to-procurement-contract-drafting-for-shared-vendors
+---
+
+# Shared vendor contract ownership
+
+Holds the contract and owns the relationship with each vendor that every product depends on, such as the billing provider.
+
+## Where it sits
+
+Procurement subdomain, Shared Operations domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) Recorded decision: Procurement holds the contract and owns the relationship with a vendor every product depends on, including supplier risk and exit planning; the Technical Team keeps selecting the vendor and Business Support's Legal drafts (Management domain map, Decisions from review).
+
+What sits elsewhere, by the graph edges of the capability and the same decisions:
+
+- Selection of the vendor: Component sourcing (build or buy), Technical Team.
+- Drafting of the vendor contract: Contract support, Business Support Team.
+- For the billing provider: the configuration and data of the standard billing service, and day-to-day work with the provider, sit in Revenue collection & billing operations; staff accounts and access to the provider's console sit in Workplace technology & support (decision "Is the standard billing service part of the finance system?").
+- Running of the vendor's service inside a product: the Product Team's DevOps.
+- A claim against a shared vendor: Disputes & claims, with the contract facts supplied from here.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Corporate buyer (`mgmt:role/corporate-buyer`).
+- Contributing: Chief technology officer (`mgmt:role/chief-technology-officer`; technical judgement on the shared vendor's fit for every product); Workplace technology administrator (`mgmt:role/workplace-technology-administrator`; staff accounts and access to the billing provider's console).
+
+## How it is done
+
+Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: every product depends on these vendors, so a person must hold the relationship and answer for the contract, with AI support.
+
+## Starts when
+
+A contract with a vendor every product depends on has been signed by whoever holds the authority to sign it, and the signed copy is to be filed (`bss:journey/contract-request-to-signature`, stage 8, "Filing of the signed contract"; *Contracting a vendor every product depends on*, stage 5, after the signature in stage 4).
+
+## Ends when
+
+Open as a whole. For the filing: the signed contract is held in Procurement and the relationship with the vendor is owned there (outcome of *Contracting a vendor every product depends on*: "A signed contract held by Procurement, with relationship, billing-console access and day-to-day work assigned"). The relationship itself continues until the vendor is exited (*Exiting or replacing a critical vendor*, stage 6, "Contract termination and data return"); what ends the holding of a closed contract is not recorded.
+
+## Exceptions
+
+Settled by a recorded decision:
+
+- The vendor is a Product Team's own. Its contract is not held here: Product Teams manage their own vendors within their limits ([buying for the corporation sits in Procurement](../policies/corporate-buying-sits-in-procurement.md), point 2).
+- The capability is asked to select the vendor or to draft the contract. Neither is done here: the Technical Team selects and Business Support's Legal drafts.
+- The capability is asked to configure the standard billing service, to hold its data, or to give staff access to the provider's console. None is done here (decision on the standard billing service).
+
+Following from the journey's outcome (not a decision of its own):
+
+- The contract is not signed by the authorised signer. It is not held as a signed contract.
+
+Not settled; each is an open question:
+
+- What makes a vendor one "every product depends on".
+- The vendor fails to perform, or a matter becomes a claim.
+- The vendor is to be exited: who decides is a recorded gap.
+- A contract with a vendor the corporation itself uses (not every product): it sits with corporate vendor management, and where its signed copy is held is not recorded.
+
+## Rules it depends on
+
+- [Buying for the corporation sits in Procurement and is paid through Payables](../policies/corporate-buying-sits-in-procurement.md) (Management Team, draft): points 1 and 2.
+- [Contracts above the delegated limits are signed in Governance](../policies/contracts-above-delegated-limits-signed-in-governance.md) and [signing authority is kept in Governance](../policies/signing-authority-kept-in-governance.md) (Management Team, draft): who may sign the contract that is then held here.
+- [Contract signature by delegated authority or the Management Team](../../../business-support/knowledge-catalog/policies/contract-signature-by-delegated-authority-or-the-management-team.md) (Business Support Team, draft).
+- The decision that Procurement holds the contract and owns the relationship with a vendor every product depends on (Management domain map, Decisions from review). Recorded there, with no catalog entry of its own: see open question 1.
+- The limits for delegated contract signature (Governance; Management glossary, "Delegated limits"). Not yet defined, so no rule can be linked.
+
+## Used by
+
+- `bss:journey/contract-request-to-signature`, stage 8, "Filing of the signed contract".
+- Management journey map: *Contracting a vendor every product depends on*, stage 5, "Contract ownership and relationship"; *Exiting or replacing a critical vendor*, stage 6, "Contract termination and data return"; *Resolving a vendor performance issue*, stage 3, "Escalation with the vendor".
+- Also, per the other teams' graphs: `bss:journey/purchase-advice` (4), `bss:journey/vendor-dependency-preparation` (2), `pt:journey/outside-service-contracting` (1), `tech:journey/billing-service-sourcing-and-integration` (4), `tech:journey/shared-vendor-reselection` (3), `tech:journey/mandatory-change-method-supply` (2).
+
+## Specification
+
+[`../specifications/shared-vendor-contract-ownership.feature`](../specifications/shared-vendor-contract-ownership.feature)
+
+## Contract
+
+[`../contracts/shared-vendor-contract-ownership.md`](../contracts/shared-vendor-contract-ownership.md) (draft). Cross-domain: [`../contracts/procurement-to-purchasing-outside-services-contracts-with-shared-vendors.md`](../contracts/procurement-to-purchasing-outside-services-contracts-with-shared-vendors.md) (draft); Business Support's [`contract-support-to-procurement-contract-drafting-for-shared-vendors`](../../../business-support/knowledge-catalog/contracts/contract-support-to-procurement-contract-drafting-for-shared-vendors.md) (draft).
+
+## Open questions
+
+1. The decision that Procurement holds these contracts has no policy entry in the catalog. *Proposed:* a policy "Contracts with vendors every product depends on are held in Procurement", from the two decisions cited above; not written in this run because the decision is clear on where things sit and silent on everything else a policy would need (questions 2 to 6).
+2. What makes a vendor one "every product depends on". The only example recorded is the billing provider. Nothing says who determines it, or what happens when a vendor becomes shared after a Product Team contracted it alone.
+3. Which register holds the signed copy. Stage 8 of *Contract from request to signature* names this capability beside Corporate records keeping (Governance), Customer contract register and Team vendor management (Product Team); whether a shared vendor contract is also a corporate record, and which copy is the one relied on, is not recorded.
+4. Who signs a contract Procurement holds, and whether the delegated signature limits apply to it. The limits are not defined (the same question as `mgmt.undecided.purchase-contract-and-signature`).
+5. What the Product Teams receive on the context-map row "Contracts with vendors every product depends on" (out to the team): the whole contract, its terms of use, or only that it is in force. The Product Team map receives it in Purchasing & outside services; the graph relates this capability to the Product Team's DevOps instead.
+6. No context-map row carries the contract facts from Procurement to Disputes & claims, or the split of work to Revenue collection & billing operations; the graph has both as edges. The point at which a vendor issue becomes a claim is a recorded gap.
+7. Who decides to exit a shared vendor is a recorded gap (*Exiting or replacing a critical vendor*, stage 4); getting Durion's data back or destroyed at exit has no Procurement-side capability (gap, *Managing a corporate vendor from selection to exit*, stage 5).
+8. How this capability, corporate vendor management and supplier risk and exit planning divide the work on one shared vendor: *Resolving a vendor performance issue* uses the first two in the same stage.
+9. Whether a signed contract names a person as signatory, so that the contract held carries personal data. Business Support's cross-domain contract leaves the same point open.
+10. "Supplier" and "vendor" are used for the same parties; only "Supplier" is in the Management glossary, as an open point.
