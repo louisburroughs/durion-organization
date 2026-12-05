@@ -204,8 +204,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read the approved technical skills and levels that assessments, development plans and advancement criteria are measured against; holds no fact about any person.
+  described: true
 - id: tech:permission/technical-skills-framework/propose-framework-revision
   capability: tech:capability/technical-skills-framework
   kind: command
@@ -214,8 +214,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a change to the technical skill and level descriptions and put it forward for approval; nothing changes until it is approved.
+  described: true
 - id: tech:permission/technical-skills-framework/approve-framework-revision
   capability: tech:capability/technical-skills-framework
   kind: command
@@ -224,8 +224,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve or decline a drafted change so that it becomes, or does not become, the technical skills framework; a person only, never an AI agent.
+  described: true
 - id: tech:permission/transfer-candidate-availability/propose-availability-profile
   capability: tech:capability/transfer-candidate-availability
   kind: command
@@ -234,8 +234,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Prepare, for confirmation, what a receiving team would be shown about a member found ready to transfer; it lists nobody.
+  described: true
 - id: tech:permission/transfer-candidate-availability/approve-listing
   capability: tech:capability/transfer-candidate-availability
   kind: command
@@ -244,8 +244,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve that a ready member, who has confirmed the profile, is shown as available for selection by a Product Team or the Business Support Team.
+  described: true
 - id: tech:permission/transfer-candidate-availability/list-available-members
   capability: tech:capability/transfer-candidate-availability
   kind: query
@@ -254,8 +254,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which Technical Team members are available for selection, with the profile each member confirmed.
+  described: true
 - id: tech:permission/transfer-candidate-availability/withdraw-listing
   capability: tech:capability/transfer-candidate-availability
   kind: command
@@ -264,5 +264,5 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: End a member's listing so that the member is no longer shown as available for selection.
+  described: true

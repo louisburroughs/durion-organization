@@ -5861,6 +5861,111 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["pt:catalog/contract/authorized-venture-handover"]
+  - id: pt:term/formation-of-a-team-s-first-members
+    type: Concept
+    label: "Formation (of a team's first members)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/team-rebuild
+    type: Concept
+    label: "Team rebuild"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/formed-member
+    type: Concept
+    label: "Formed member"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/return-of-membership
+    type: Concept
+    label: "Return of membership"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/member-available-for-selection
+    type: Concept
+    label: "Member available for selection"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/transfer-of-a-member
+    type: Concept
+    label: "Transfer (of a member)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/new-product-idea
+    type: Concept
+    label: "New product idea"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/opportunity-assessment
+    type: Concept
+    label: "Opportunity assessment"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/business-model-outline
+    type: Concept
+    label: "Business model outline"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/venture-proposal
+    type: Concept
+    label: "Venture proposal"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/proposed-ontology
+    type: Concept
+    label: "Proposed ontology"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/venture-handover
+    type: Concept
+    label: "Venture handover"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/existing-product-scope
+    type: Concept
+    label: "Existing product scope"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/ontology-outline
+    type: Concept
+    label: "Ontology outline"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/product-ontology-guidelines
+    type: Concept
+    label: "Product ontology guidelines"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
 
 edges:
   - from: pt:domain/product-development
@@ -18730,3 +18835,147 @@ edges:
   - from: pt:capability/authorized-venture-handover
     to: pt:contract/authorized-venture-handover
     type: documented_by
+  - from: pt:capability/team-rebuild-cooperation
+    to: pt:capability/member-selection-and-hiring
+    type: precedes
+    props:
+      basis: "mgmt:journey/product-team-rebuild stage 6; bss:journey/new-team-hiring-readiness stages 1 and 5"
+      note: "The team's own selection and hiring resume after membership returns (guarantee 4). Not requires: whether hiring also runs during the rebuild is open."
+  - from: pt:capability/team-rebuild-cooperation
+    to: pt:capability/technical-team-member-selection
+    type: precedes
+    props:
+      basis: "bss:journey/new-team-hiring-readiness stages 1 and 5"
+      note: "Stage 1 before stage 5 of the journey; mere order."
+  - from: pt:capability/team-rebuild-cooperation
+    to: pt:capability/new-member-onboarding
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Forming or rebuilding a team's membership, stages 1 and 2)"
+      note: "Formed members are passed on to onboarding (guarantee 3). Outside this journey; from pt:journey/team-rebuild."
+  - from: pt:capability/technical-team-member-selection
+    to: tech:capability/transfer-candidate-availability
+    type: requires
+    props:
+      basis: "context maps (members available for selection); pt:journey/technical-team-member-selection stage 1"
+      note: "Precondition 1: the people selected from are those that capability made available. Outside this journey."
+  - from: pt:capability/technical-team-member-selection
+    to: pt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "pt:journey/technical-team-member-selection stage 2; pt:catalog/invariant/consensus-not-voting"
+      note: "Precondition 2 and guarantee 1: the selection is that capability's decision. Outside this journey."
+  - from: pt:capability/technical-team-member-selection
+    to: tech:capability/member-transfer-handover
+    type: precedes
+    props:
+      basis: "pt:journey/technical-team-member-selection stage 3; tech:journey/transfer-to-product-team stages 3 and 4"
+      note: "The hand-over follows the selection (guarantee 5). Outside this journey."
+  - from: pt:capability/technical-team-member-selection
+    to: pt:capability/new-member-onboarding
+    type: precedes
+    props:
+      basis: "tech:journey/transfer-to-product-team stage 6; pt:journey/technical-team-member-selection (leads to new-member-integration)"
+      note: "The transferred person is brought into the team after the selection (guarantee 5). Outside this journey."
+  - from: pt:capability/new-venture-proposal
+    to: pt:capability/opportunity-assessment
+    type: requires
+    props:
+      basis: "pt:catalog/contract/new-venture-proposal; pt:journey/new-product-proposal stages 2 and 6"
+      note: "The proposal carries the approved opportunity assessment (proposal contract, precondition 1)."
+  - from: pt:capability/new-venture-proposal
+    to: pt:capability/product-business-model-outline
+    type: requires
+    props:
+      basis: "ontologies/product-team/knowledge-graph/graph.yaml; pt:catalog/contract/new-venture-proposal"
+      note: "The outline is set out 'as part of a new product proposal' (graph description); proposal contract, precondition 1."
+  - from: pt:capability/new-venture-proposal
+    to: pt:capability/proposed-ontology-drafting
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/context-map.md; pt:catalog/contract/new-venture-proposal"
+      note: "'A new product starts with a proposed ontology' (context map); proposal contract, precondition 1."
+  - from: pt:capability/opportunity-assessment
+    to: pt:capability/proposed-ontology-drafting
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 2 before stage 3 of pt:journey/new-product-proposal; mere order."
+  - from: pt:capability/opportunity-assessment
+    to: pt:capability/product-business-model-outline
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 2 before stage 4 of pt:journey/new-product-proposal; mere order."
+  - from: pt:capability/new-venture-proposal
+    to: mgmt:capability/investment-case-management
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Stage 1 before stage 2 of mgmt:journey/new-venture-to-running-team; mere order."
+  - from: pt:capability/product-business-model-outline
+    to: mgmt:capability/investment-case-management
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Stage 1 before stage 2; no source says the case is drawn from the outline."
+  - from: pt:capability/authorized-venture-handover
+    to: mgmt:capability/new-venture-authorization
+    type: requires
+    props:
+      basis: "ontologies/product-team/knowledge-graph/graph.yaml; pt:catalog/contract/authorized-venture-handover"
+      note: "The hand-over starts 'once the Management Team has authorized it' (graph description); hand-over contract, precondition 1."
+  - from: pt:capability/authorized-venture-handover
+    to: pt:capability/new-venture-proposal
+    type: requires
+    props:
+      basis: "pt:catalog/contract/authorized-venture-handover"
+      note: "The hand-over passes on the submitted proposal (hand-over contract, precondition 2)."
+  - from: pt:capability/authorized-venture-handover
+    to: mgmt:capability/venture-establishment
+    type: requires
+    props:
+      basis: "ontologies/product-team/knowledge-graph/graph.yaml; Product Team domain map, Decisions from review"
+      note: "The first members who take the venture up are formed there (stage 5; graph edge 'formation of the first members who take it up'); precondition 3. Venture establishment is also used at stage 7, after the hand-over: if the Management agent reports the reverse edge, the pair would form a cycle and one must become 'precedes'."
+  - from: pt:capability/authorized-venture-handover
+    to: mgmt:capability/ip-ownership-and-assignment-approval
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 3 before stage 4 of pt:journey/authorized-venture-handover; mere order. The Management journey places both in stage 6."
+  - from: pt:capability/proposed-ontology-drafting
+    to: pt:capability/product-business-model-outline
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (pt:journey/new-product-proposal, stages 3 and 4)"
+      note: "The drafting comes before the outline of the business model; order only."
+  - from: pt:contract/new-product-ontology-proposals-to-product-portfolio-management-proposals
+    to: pt:term/venture-proposal
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/new-product-ontology-proposals-to-product-portfolio-management-proposals
+    to: mgmt:term/venture-decision
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/new-product-ontology-proposals-to-product-portfolio-management-proposals
+    to: mgmt:term/new-venture
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/new-product-ontology-proposals-to-product-portfolio-management-proposals
+    to: pt:term/proposed-ontology
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/new-product-ontology-proposals-to-domain-modeling-context-mapping-proposed-ontology
+    to: pt:term/proposed-ontology
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/new-product-ontology-proposals-to-domain-modeling-context-mapping-proposed-ontology
+    to: pt:term/product-ontology-guidelines
+    type: relates_to
+    props:
+      role: "shared-meaning"

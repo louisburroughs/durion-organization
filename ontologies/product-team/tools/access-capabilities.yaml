@@ -4,17 +4,6 @@
 id: pt:tools/access-capabilities
 status: draft
 access_capabilities:
-- id: pt:access/authorized-venture-handover
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - pt:permission/authorized-venture-handover/propose-venture-handover-material
-  - pt:permission/authorized-venture-handover/hand-over-authorized-venture
-  - pt:permission/authorized-venture-handover/read-venture-handover
-  basis: owned_by
-  roles:
-  - pt:role/venture-proposer
 - id: pt:access/bonus-allocation-submission
   label: Working out and sending bonus allocations
   description: Working out the allocations under the agreed structure, putting them to the team and sending the agreed ones to Payroll & benefits. Touches every covered member's bonus.
@@ -132,44 +121,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/membership-coordinator
-- id: pt:access/new-venture-proposal
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - pt:permission/new-venture-proposal/propose-venture-proposal
-  - pt:permission/new-venture-proposal/hand-over-venture-proposal
-  - pt:permission/new-venture-proposal/record-venture-decision
-  - pt:permission/new-venture-proposal/read-venture-proposal
-  basis: owned_by
-  roles:
-  - pt:role/venture-proposer
-- id: pt:access/opportunity-assessment
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - pt:permission/opportunity-assessment/propose-opportunity-assessment
-  - pt:permission/opportunity-assessment/approve-opportunity-assessment
-  - pt:permission/opportunity-assessment/read-opportunity-assessment
-  basis: owned_by
-  roles:
-  - pt:role/venture-proposer
-- id: pt:access/product-business-model-outline
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - pt:permission/product-business-model-outline/propose-business-model-outline
-  - pt:permission/product-business-model-outline/approve-business-model-outline
-  - pt:permission/product-business-model-outline/read-business-model-outline
-  basis: owned_by
-  roles:
-  - pt:role/venture-proposer
-- id: pt:access/proposed-ontology-drafting
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/proposed-ontology-approval
+  label: Draft and approve a proposed ontology
+  description: Put an outline of a new product's starting ontology forward, review it, approve it as the proposed ontology or return it for change, and read the approved one.
+  described: true
   permissions:
   - pt:permission/proposed-ontology-drafting/propose-ontology-outline
   - pt:permission/proposed-ontology-drafting/approve-ontology-outline
@@ -178,6 +133,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/venture-proposer
+- id: pt:access/proposed-ontology-modelling
+  label: Model a proposed ontology
+  description: Contribute the modelling of a proposed ontology's subdomains and contexts by putting an outline forward for the Venture proposer's review, and read the approved proposed ontology.
+  described: true
+  permissions:
+  - pt:permission/proposed-ontology-drafting/propose-ontology-outline
+  - pt:permission/proposed-ontology-drafting/read-proposed-ontology
+  basis: contributes
+  roles:
+  - pt:role/domain-modeler
 - id: pt:access/responsibility-allocation-continuity-watch
   label: Watching for responsibilities held by one member only
   description: Checking the allocation for single-holder responsibilities and passing them on for key dependency tracking.
@@ -264,10 +229,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/consensus-facilitator
+- id: pt:access/team-rebuild-continuity-needs
+  label: Stating the product's continuity needs in a rebuild
+  description: Add what the product needs to stay supported to the team's account for the Portfolio steward during a rebuild.
+  described: true
+  permissions:
+  - pt:permission/team-rebuild-cooperation/record-team-account
+  basis: contributes
+  roles:
+  - pt:role/continuity-steward
 - id: pt:access/team-rebuild-cooperation
-  label: TODO
-  description: TODO
-  described: false
+  label: Cooperating in a formation or rebuild of the team
+  description: 'Carry the team''s side while Product portfolio management forms or rebuilds the team''s membership: see where membership decisions sit, give the team''s account, pass formed members on and record the return of membership.'
+  described: true
   permissions:
   - pt:permission/team-rebuild-cooperation/check-formation-or-rebuild
   - pt:permission/team-rebuild-cooperation/record-team-account
@@ -276,10 +250,30 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/membership-coordinator
+- id: pt:access/team-rebuild-liaison
+  label: Acting as contact point with Product portfolio management in a rebuild
+  description: See where the team's membership decisions sit, give the team's account to the Portfolio steward and record the return of membership, as the team's contact point with the Management Team.
+  described: true
+  permissions:
+  - pt:permission/team-rebuild-cooperation/check-formation-or-rebuild
+  - pt:permission/team-rebuild-cooperation/record-team-account
+  - pt:permission/team-rebuild-cooperation/record-membership-return
+  basis: contributes
+  roles:
+  - pt:role/team-governance-liaison
+- id: pt:access/team-rebuild-tmlu-scheduling
+  label: Passing formed members on to TMLU negotiation
+  description: Pass a formed member who has joined the team on to Responsibilities & TMLUs so the member's TMLU negotiation can be scheduled.
+  described: true
+  permissions:
+  - pt:permission/team-rebuild-cooperation/hand-over-formed-member
+  basis: contributes
+  roles:
+  - pt:role/tmlu-steward
 - id: pt:access/technical-team-member-selection
-  label: TODO
-  description: TODO
-  described: false
+  label: Carrying a selection from the Technical Team through
+  description: See who the Technical Team has made available, record the team's consensus selection (or that nobody was selected) and tell the Technical Team of it.
+  described: true
   permissions:
   - pt:permission/technical-team-member-selection/list-members-available
   - pt:permission/technical-team-member-selection/record-team-selection
@@ -287,3 +281,106 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/membership-coordinator
+- id: pt:access/technical-team-selection-facilitation
+  label: Facilitating the team's selection from the Technical Team
+  description: See who the Technical Team has made available, to facilitate the team's consensus decision on them.
+  described: true
+  permissions:
+  - pt:permission/technical-team-member-selection/list-members-available
+  basis: contributes
+  roles:
+  - pt:role/consensus-facilitator
+- id: pt:access/venture-handover
+  label: Handing over an authorized venture
+  description: Gather what passes with an authorized venture, hand it to those who take the venture up and see where the hand-over stands.
+  described: true
+  permissions:
+  - pt:permission/authorized-venture-handover/propose-venture-handover-material
+  - pt:permission/authorized-venture-handover/hand-over-authorized-venture
+  - pt:permission/authorized-venture-handover/read-venture-handover
+  basis: owned_by
+  roles:
+  - pt:role/venture-proposer
+- id: pt:access/venture-handover-follow-up
+  label: Following the hand-over of an authorized venture from the portfolio
+  description: See whether an authorized venture has been handed over to those who take it up.
+  described: true
+  permissions:
+  - pt:permission/authorized-venture-handover/read-venture-handover
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/portfolio-steward
+- id: pt:access/venture-outline-for-first-budget
+  label: Reading a venture's business model outline for a first budget
+  description: Read the approved business model outline when a newly authorized product's first budget is drafted.
+  described: true
+  permissions:
+  - pt:permission/product-business-model-outline/read-business-model-outline
+  basis: contributes
+  roles:
+  - pt:role/team-finance-steward
+- id: pt:access/venture-proposal-analysis-contribution
+  label: Contributing analysis and customer insight to a venture proposal
+  description: Draft and read the opportunity assessment and the business model outline as a contributor of analysis or customer insight; no approval and no submission.
+  described: true
+  permissions:
+  - pt:permission/opportunity-assessment/propose-opportunity-assessment
+  - pt:permission/opportunity-assessment/read-opportunity-assessment
+  - pt:permission/product-business-model-outline/propose-business-model-outline
+  - pt:permission/product-business-model-outline/read-business-model-outline
+  basis: contributes
+  roles:
+  - pt:role/business-analyst
+  - pt:role/customer-insight-steward
+- id: pt:access/venture-proposal-idea-follow-up
+  label: Following a referred idea into a venture proposal
+  description: Help assemble the proposal for an idea the role referred, and read where it stands.
+  described: true
+  permissions:
+  - pt:permission/new-venture-proposal/propose-venture-proposal
+  - pt:permission/new-venture-proposal/read-venture-proposal
+  basis: contributes
+  roles:
+  - pt:role/innovation-liaison
+- id: pt:access/venture-proposal-liaison
+  label: Liaison on a venture proposal with the Management Team
+  description: Submit the proposal the team agreed, record the decision that comes back and read where the proposal stands.
+  described: true
+  permissions:
+  - pt:permission/new-venture-proposal/hand-over-venture-proposal
+  - pt:permission/new-venture-proposal/record-venture-decision
+  - pt:permission/new-venture-proposal/read-venture-proposal
+  basis: contributes
+  roles:
+  - pt:role/team-governance-liaison
+- id: pt:access/venture-proposal-ontology-contribution
+  label: Contributing the proposed ontology to a venture proposal and its hand-over
+  description: Help assemble and read the venture proposal, and gather and hand over the modelled proposed ontology once the venture is authorized.
+  described: true
+  permissions:
+  - pt:permission/new-venture-proposal/propose-venture-proposal
+  - pt:permission/new-venture-proposal/read-venture-proposal
+  - pt:permission/authorized-venture-handover/propose-venture-handover-material
+  - pt:permission/authorized-venture-handover/hand-over-authorized-venture
+  - pt:permission/authorized-venture-handover/read-venture-handover
+  basis: contributes
+  roles:
+  - pt:role/domain-modeler
+- id: pt:access/venture-proposal-preparation
+  label: Preparing and submitting a venture proposal
+  description: 'Everything the accountable role needs to take a new product idea to a submitted proposal: draft and approve the opportunity assessment and the business model outline, assemble the proposal, submit it on the team''s consensus and record the decision that comes back.'
+  described: true
+  permissions:
+  - pt:permission/opportunity-assessment/propose-opportunity-assessment
+  - pt:permission/opportunity-assessment/approve-opportunity-assessment
+  - pt:permission/opportunity-assessment/read-opportunity-assessment
+  - pt:permission/product-business-model-outline/propose-business-model-outline
+  - pt:permission/product-business-model-outline/approve-business-model-outline
+  - pt:permission/product-business-model-outline/read-business-model-outline
+  - pt:permission/new-venture-proposal/propose-venture-proposal
+  - pt:permission/new-venture-proposal/hand-over-venture-proposal
+  - pt:permission/new-venture-proposal/record-venture-decision
+  - pt:permission/new-venture-proposal/read-venture-proposal
+  basis: owned_by
+  roles:
+  - pt:role/venture-proposer

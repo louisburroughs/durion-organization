@@ -82,10 +82,21 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/onboarding-guide
-- id: tech:access/technical-skills-framework
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/technical-skills-framework-contribution
+  label: Contributing to the technical skills framework
+  description: Read the framework and draft changes to its skills and levels from mentoring practice or from the advancement and transfer criteria, for the accountable role to approve.
+  described: true
+  permissions:
+  - tech:permission/technical-skills-framework/read-skills-framework
+  - tech:permission/technical-skills-framework/propose-framework-revision
+  basis: contributes
+  roles:
+  - tech:role/talent-pathway-steward
+  - tech:role/mentor
+- id: tech:access/technical-skills-framework-keeping
+  label: Keeping the technical skills framework
+  description: Read the framework, draft revisions of its skills and levels, and approve or decline them so that assessments and advancement rest on approved descriptions.
+  described: true
   permissions:
   - tech:permission/technical-skills-framework/read-skills-framework
   - tech:permission/technical-skills-framework/propose-framework-revision
@@ -93,10 +104,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/capability-assessor
-- id: tech:access/transfer-candidate-availability
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/technical-skills-framework-reading-for-role-competencies
+  label: Reading the technical skills framework for role competencies
+  description: Read the approved technical skills and levels when the competencies of a technical role are defined.
+  described: true
+  permissions:
+  - tech:permission/technical-skills-framework/read-skills-framework
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/people-and-pay-framework-steward
+- id: tech:access/transfer-availability-stewardship
+  label: Making ready members available for selection
+  description: Prepare and approve the listing of members found ready to transfer, see who is still available, and end a listing. Never selects or moves a member.
+  described: true
   permissions:
   - tech:permission/transfer-candidate-availability/propose-availability-profile
   - tech:permission/transfer-candidate-availability/approve-listing
@@ -105,3 +125,23 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/talent-pathway-steward
+- id: tech:access/transfer-candidates-view-for-receiving-team
+  label: Seeing members available for selection
+  description: A receiving team's view of the Technical Team members available for it to select, with the profile each member confirmed. The Business Support caller rests on the Technical context map's row alone.
+  described: true
+  permissions:
+  - tech:permission/transfer-candidate-availability/list-available-members
+  basis: cross-team-caller
+  roles:
+  - pt:role/membership-coordinator
+  - bss:role/bss-membership-coordinator
+- id: tech:access/transfer-readiness-evidence
+  label: Supplying readiness evidence for a listing
+  description: Prepare a ready member's profile from the readiness evidence and see who is available; cannot approve or end a listing.
+  described: true
+  permissions:
+  - tech:permission/transfer-candidate-availability/propose-availability-profile
+  - tech:permission/transfer-candidate-availability/list-available-members
+  basis: contributes
+  roles:
+  - tech:role/capability-assessor

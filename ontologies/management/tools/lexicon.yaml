@@ -5,10 +5,28 @@ id: mgmt:tools/lexicon
 status: draft
 language_default: en
 entries:
+- key: mgmt:term/actuals
+  terms:
+    en:
+    - Actuals
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/agreed-people-strategy
   terms:
     en:
     - Agreed people strategy
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/all-teams-audience-of-an-announcement
+  terms:
+    en:
+    - All teams (audience of an announcement)
   capabilities: []
   rules: []
   operations: []
@@ -129,6 +147,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/closed-period
+  terms:
+    en:
+    - Closed period
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/code-of-conduct
   terms:
     en:
@@ -147,10 +174,28 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/company-intranet
+  terms:
+    en:
+    - Company intranet
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/company-software
   terms:
     en:
     - Company software
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/configuration-change-hr-payroll-system
+  terms:
+    en:
+    - Configuration change (HR/payroll system)
   capabilities: []
   rules: []
   operations: []
@@ -236,7 +281,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog
   related: []
 - key: mgmt:term/described-need-for-a-role
   terms:
@@ -300,6 +346,33 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/executed-ip-assignment
+  terms:
+    en:
+    - Executed IP assignment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/first-members
+  terms:
+    en:
+    - First members
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/first-members-of-a-new-product-team
+  terms:
+    en:
+    - First members (of a new Product Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/funding-envelope
   terms:
     en:
@@ -342,6 +415,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/internal-corporate-announcement
+  terms:
+    en:
+    - Internal corporate announcement
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/investment-case
   terms:
     en:
@@ -352,6 +434,15 @@ entries:
   documents:
   - mgmt:contract/capital-planning-to-product-portfolio-management-funding-envelopes
   - mgmt:contract/product-portfolio-management-to-capital-planning-investment-cases
+  related: []
+- key: mgmt:term/ip-assignment
+  terms:
+    en:
+    - IP assignment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: mgmt:term/joiner-setup
   terms:
@@ -366,6 +457,24 @@ entries:
   terms:
     en:
     - Joiner signal
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/mandate-of-a-venture
+  terms:
+    en:
+    - Mandate (of a venture)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/member-chosen-for-a-team
+  terms:
+    en:
+    - Member chosen (for a team)
   capabilities: []
   rules: []
   operations: []
@@ -415,6 +524,16 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: mgmt:term/new-venture
+  terms:
+    en:
+    - New venture
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/new-product-ontology-proposals-to-product-portfolio-management-proposals
   related: []
 - key: mgmt:term/notice-and-reporting-obligations-collective-separation
   terms:
@@ -559,6 +678,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/platform-administration-hr-payroll-system
+  terms:
+    en:
+    - Platform administration (HR/payroll system)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/portfolio
   terms:
     en:
@@ -568,8 +696,19 @@ entries:
   operations: []
   documents:
   - mgmt:contract/product-portfolio-management-to-capital-planning-investment-cases
+  - mgmt:contract/product-portfolio-management-to-new-product-ontology-proposals-venture-decisions
+  - mgmt:contract/product-portfolio-management-to-talent-acquisition-team-capacity-needs
   - mgmt:contract/strategy-to-capital-planning-strategic-priorities
   - mgmt:contract/strategy-to-product-roadmap-improvement-strategic-themes
+  related: []
+- key: mgmt:term/prepared-ip-assignment
+  terms:
+    en:
+    - Prepared IP assignment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: mgmt:term/product-portfolio-management
   terms:
@@ -580,6 +719,7 @@ entries:
   operations: []
   documents:
   - mgmt:contract/product-portfolio-management-to-capital-planning-investment-cases
+  - mgmt:contract/product-portfolio-management-to-new-product-ontology-proposals-venture-decisions
   related: []
 - key: mgmt:term/product-results
   terms:
@@ -627,6 +767,7 @@ entries:
   operations: []
   documents:
   - bss:contract/people-practice-training-materials-to-membership-hiring-training
+  - mgmt:contract/product-portfolio-management-to-talent-acquisition-team-capacity-needs
   - mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
   - mgmt:contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks
   related: []
@@ -640,10 +781,28 @@ entries:
   documents:
   - mgmt:contract/compliance-to-regulatory-compliance-advisory-legal-obligations
   related: []
+- key: mgmt:term/rate-load
+  terms:
+    en:
+    - Rate load
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/reasoning-behind-a-decision
   terms:
     en:
     - Reasoning (behind a decision)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/rebuilding-of-a-product-team
+  terms:
+    en:
+    - Rebuilding (of a Product Team)
   capabilities: []
   rules: []
   operations: []
@@ -667,6 +826,15 @@ entries:
   operations: []
   documents:
   - mgmt:contract/compliance-to-regulatory-compliance-advisory-legal-obligations
+  related: []
+- key: mgmt:term/return-of-hiring-to-a-team
+  terms:
+    en:
+    - Return of hiring (to a team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: mgmt:term/role-and-pay-frameworks
   terms:
@@ -706,6 +874,15 @@ entries:
   terms:
     en:
     - Role frameworks
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/runs-itself-a-team
+  terms:
+    en:
+    - Runs itself (a team)
   capabilities: []
   rules: []
   operations: []
@@ -771,7 +948,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - mgmt:contract/product-portfolio-management-to-talent-acquisition-team-capacity-needs
   related: []
 - key: mgmt:term/team-decision-record-management-team
   terms:
@@ -791,10 +969,28 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/the-books
+  terms:
+    en:
+    - The books
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/uncovered-subdomain
   terms:
     en:
     - Uncovered subdomain
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/use-of-capital
+  terms:
+    en:
+    - Use of capital
   capabilities: []
   rules: []
   operations: []
@@ -812,6 +1008,37 @@ entries:
   - mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
   related:
   - pt:journey/member-hiring
+- key: mgmt:term/venture
+  terms:
+    en:
+    - Venture
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/product-portfolio-management-to-new-product-ontology-proposals-venture-decisions
+  related: []
+- key: mgmt:term/venture-decision
+  terms:
+    en:
+    - Venture decision
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/product-portfolio-management-to-new-product-ontology-proposals-venture-decisions
+  - pt:contract/new-product-ontology-proposals-to-product-portfolio-management-proposals
+  related: []
+- key: mgmt:term/venture-proposal
+  terms:
+    en:
+    - Venture proposal
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/product-portfolio-management-to-new-product-ontology-proposals-venture-decisions
+  related: []
 - key: mgmt:term/work-location
   terms:
     en:
@@ -828,7 +1055,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - mgmt:contract/product-portfolio-management-to-talent-acquisition-team-capacity-needs
   related: []
 - key: mgmt:term/workplace-device
   terms:

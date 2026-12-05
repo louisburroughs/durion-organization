@@ -121,6 +121,36 @@ access_capabilities:
   roles:
   - mgmt:role/enterprise-risk-officer
   - mgmt:role/compliance-officer
+- id: mgmt:access/corporate-announcement-approval
+  label: Approving corporate announcements
+  description: Decide whether a drafted announcement is communicated to all teams.
+  described: true
+  permissions:
+  - mgmt:permission/internal-corporate-announcements/approve-announcement
+  - mgmt:permission/internal-corporate-announcements/decline-announcement
+  basis: owned_by
+  roles:
+  - mgmt:role/brand-communications-steward
+- id: mgmt:access/corporate-announcement-content
+  label: Supplying the content of corporate announcements
+  description: Put forward the content of a corporate decision or news to be announced and see what has been announced.
+  described: true
+  permissions:
+  - mgmt:permission/internal-corporate-announcements/propose-announcement
+  - mgmt:permission/internal-corporate-announcements/list-announcements
+  basis: contributes
+  roles:
+  - mgmt:role/chief-executive-officer
+- id: mgmt:access/corporate-announcement-drafting
+  label: Drafting corporate announcements
+  description: Prepare announcements of corporate decisions and news for all teams and follow what has been drafted and communicated.
+  described: true
+  permissions:
+  - mgmt:permission/internal-corporate-announcements/propose-announcement
+  - mgmt:permission/internal-corporate-announcements/list-announcements
+  basis: owned_by
+  roles:
+  - mgmt:role/brand-communications-steward
 - id: mgmt:access/corporate-strategy-contribution
   label: Contributing to the corporate themes and goals
   description: Read the themes and goals that are set and put drafts and input before the Management Team, without recording or publishing them.
@@ -197,10 +227,20 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/workplace-technology-administrator
-- id: mgmt:access/funding-envelope-accounting
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/executed-ip-assignment-recording
+  label: Record executed IP assignments
+  description: Keep the corporation's record of approved IP assignments that have been executed, and read the decisions they rest on.
+  described: true
+  permissions:
+  - mgmt:permission/ip-ownership-and-assignment-approval/read-ip-assignment-decision
+  - mgmt:permission/ip-ownership-and-assignment-approval/record-executed-ip-assignment
+  basis: contributes
+  roles:
+  - mgmt:role/corporate-secretary
+- id: mgmt:access/funding-envelope-bookkeeping
+  label: Keep funding envelopes in the books
+  description: Record decided funding envelopes in the books and, after each close, set each product's and team's spending and results against its envelope.
+  described: true
   permissions:
   - mgmt:permission/funding-envelope-accounting/record-funding-envelope
   - mgmt:permission/funding-envelope-accounting/record-spend-against-envelopes
@@ -307,30 +347,27 @@ access_capabilities:
   - mgmt:role/management-membership-steward
   - bss:role/people-practice-trainer
   - bss:role/candidate-screener
-- id: mgmt:access/hr-payroll-system-configuration
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/hr-payroll-rate-load-approval
+  label: Approving a load of published rates
+  description: Reading a prepared load against the published base pay rates and approving or declining it before anything in the HR/payroll system changes.
+  described: true
   permissions:
   - mgmt:permission/hr-payroll-system-configuration/check-loaded-rates
-  - mgmt:permission/hr-payroll-system-configuration/propose-rate-load
   - mgmt:permission/hr-payroll-system-configuration/approve-rate-load
   - mgmt:permission/hr-payroll-system-configuration/decline-rate-load
   basis: owned_by
   roles:
   - mgmt:role/payroll-and-benefits-administrator
-- id: mgmt:access/internal-corporate-announcements
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/hr-payroll-rate-load-preparation
+  label: Preparing a load of published rates
+  description: Checking what the HR/payroll system holds against the published base pay rates and preparing the change that loads them, for a role holder to approve.
+  described: true
   permissions:
-  - mgmt:permission/internal-corporate-announcements/propose-announcement
-  - mgmt:permission/internal-corporate-announcements/approve-announcement
-  - mgmt:permission/internal-corporate-announcements/decline-announcement
-  - mgmt:permission/internal-corporate-announcements/list-announcements
+  - mgmt:permission/hr-payroll-system-configuration/check-loaded-rates
+  - mgmt:permission/hr-payroll-system-configuration/propose-rate-load
   basis: owned_by
   roles:
-  - mgmt:role/brand-communications-steward
+  - mgmt:role/payroll-and-benefits-administrator
 - id: mgmt:access/investment-case-reading
   label: Reading the investment cases
   description: Read the current approved investment cases, to check them against the corporate strategy or to allocate capital on them.
@@ -354,10 +391,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/portfolio-steward
-- id: mgmt:access/ip-ownership-and-assignment-approval
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/ip-assignment-approval
+  label: Approve IP assignments
+  description: Check, approve or decline the IP assignments Business Support prepares, and confirm the record of those executed.
+  described: true
   permissions:
   - mgmt:permission/ip-ownership-and-assignment-approval/read-ip-assignment-decision
   - mgmt:permission/ip-ownership-and-assignment-approval/propose-ip-assignment-check
@@ -367,6 +404,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/portfolio-steward
+- id: mgmt:access/ip-assignment-decision-reading
+  label: Read an IP assignment decision
+  description: See whether a prepared IP assignment was approved or declined, to identify the assets covered or to update the IP record afterwards.
+  described: true
+  permissions:
+  - mgmt:permission/ip-ownership-and-assignment-approval/read-ip-assignment-decision
+  basis: contributes
+  roles:
+  - mgmt:role/chief-technology-officer
+  - bss:role/ip-recorder
 - id: mgmt:access/management-decision-record-keeping
   label: Keeping the Management Team's decision record
   description: Drafting the record of each decision the team reaches by consensus, having the members confirm it, reading it, and disposing of it under the retention schedule and any legal hold.
@@ -448,18 +495,6 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/people-and-pay-framework-steward
-- id: mgmt:access/new-venture-authorization
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - mgmt:permission/new-venture-authorization/read-venture-decision
-  - mgmt:permission/new-venture-authorization/propose-proposal-evaluation
-  - mgmt:permission/new-venture-authorization/record-venture-decision
-  - mgmt:permission/new-venture-authorization/hand-over-venture-decision
-  basis: owned_by
-  roles:
-  - mgmt:role/portfolio-steward
 - id: mgmt:access/obligations-register-contributing
   label: Bringing trade-compliance obligations to the register
   description: Putting a sanctions or export-control question to outside counsel and drafting the register entries that follow, for the Compliance officer's approval, and reading what is published.
@@ -587,10 +622,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/employment-and-separation-officer
-- id: mgmt:access/product-team-rebuilding
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/product-team-rebuilding-stewardship
+  label: Rebuilding a Product Team
+  description: Take up the rebuilding of a Product Team that has lost most of its people, record the members chosen, hand them over and record the return of hiring to the team.
+  described: true
   permissions:
   - mgmt:permission/product-team-rebuilding/read-rebuilding-status
   - mgmt:permission/product-team-rebuilding/record-rebuilding-start
@@ -690,10 +725,75 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/people-and-pay-framework-steward
-- id: mgmt:access/venture-establishment
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/team-formation-status-reading
+  label: Seeing whether a team's membership is in its own hands
+  description: A Product Team's own roles see whether the team is being formed or rebuilt in Product portfolio management or selects and hires for itself.
+  described: true
+  permissions:
+  - mgmt:permission/product-team-rebuilding/read-rebuilding-status
+  - mgmt:permission/venture-establishment/read-establishment-status
+  basis: cross-team-caller
+  roles:
+  - pt:role/membership-coordinator
+  - pt:role/team-governance-liaison
+  - pt:role/venture-proposer
+- id: mgmt:access/team-formation-technical-choice
+  label: Choosing members with the technical skills a product needs
+  description: Contribute to the choice of first members and of members for a team being rebuilt where technical skills are needed, and see where a team's formation or rebuilding stands.
+  described: true
+  permissions:
+  - mgmt:permission/product-team-rebuilding/read-rebuilding-status
+  - mgmt:permission/product-team-rebuilding/record-member-choice
+  - mgmt:permission/venture-establishment/read-establishment-status
+  - mgmt:permission/venture-establishment/record-first-member-choice
+  basis: contributes
+  roles:
+  - mgmt:role/chief-technology-officer
+- id: mgmt:access/use-of-capital-reading
+  label: Read the use of capital
+  description: See the use of capital and returns against each funding envelope, to track the capital plan against actuals or to assemble investor reporting.
+  described: true
+  permissions:
+  - mgmt:permission/funding-envelope-accounting/read-use-of-capital
+  basis: contributes
+  roles:
+  - mgmt:role/treasurer
+  - mgmt:role/investor-relations-officer
+- id: mgmt:access/venture-decision-reading
+  label: Read a venture decision
+  description: See whether a venture proposal was authorized or declined, as a contributor to the decision.
+  described: true
+  permissions:
+  - mgmt:permission/new-venture-authorization/read-venture-decision
+  basis: contributes
+  roles:
+  - mgmt:role/chief-executive-officer
+  - mgmt:role/chief-technology-officer
+- id: mgmt:access/venture-decision-reading-by-proposer
+  label: Read the decision on one's own proposal
+  description: See the Management Team's decision on a proposal the team submitted, and the reasons for a decline.
+  described: true
+  permissions:
+  - mgmt:permission/new-venture-authorization/read-venture-decision
+  basis: cross-team-caller
+  roles:
+  - pt:role/venture-proposer
+- id: mgmt:access/venture-decision-stewardship
+  label: Steward a venture decision
+  description: 'Take a venture proposal to the Management Team''s decision: prepare the evaluation, record what the team decided and return it to the proposing team.'
+  described: true
+  permissions:
+  - mgmt:permission/new-venture-authorization/read-venture-decision
+  - mgmt:permission/new-venture-authorization/propose-proposal-evaluation
+  - mgmt:permission/new-venture-authorization/record-venture-decision
+  - mgmt:permission/new-venture-authorization/hand-over-venture-decision
+  basis: owned_by
+  roles:
+  - mgmt:role/portfolio-steward
+- id: mgmt:access/venture-establishment-stewardship
+  label: Establishing a venture
+  description: Stand up an authorized venture with its mandate and funding envelope, state its capacity needs, record and hand over its first members and record the end of its establishment.
+  described: true
   permissions:
   - mgmt:permission/venture-establishment/read-establishment-status
   - mgmt:permission/venture-establishment/propose-venture-mandate

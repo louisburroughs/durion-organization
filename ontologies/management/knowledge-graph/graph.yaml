@@ -7869,6 +7869,174 @@ nodes:
       kind: contract
       contract_kind: cross-domain
     sources: ["mgmt:catalog/contract/product-portfolio-management-to-talent-acquisition-team-capacity-needs"]
+  - id: mgmt:term/rate-load
+    type: Concept
+    label: "Rate load"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/configuration-change-hr-payroll-system
+    type: Concept
+    label: "Configuration change (HR/payroll system)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/platform-administration-hr-payroll-system
+    type: Concept
+    label: "Platform administration (HR/payroll system)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/internal-corporate-announcement
+    type: Concept
+    label: "Internal corporate announcement"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/company-intranet
+    type: Concept
+    label: "Company intranet"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/all-teams-audience-of-an-announcement
+    type: Concept
+    label: "All teams (audience of an announcement)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/venture
+    type: Concept
+    label: "Venture"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/mandate-of-a-venture
+    type: Concept
+    label: "Mandate (of a venture)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/first-members
+    type: Concept
+    label: "First members"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/rebuilding-of-a-product-team
+    type: Concept
+    label: "Rebuilding (of a Product Team)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/member-chosen-for-a-team
+    type: Concept
+    label: "Member chosen (for a team)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/runs-itself-a-team
+    type: Concept
+    label: "Runs itself (a team)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/return-of-hiring-to-a-team
+    type: Concept
+    label: "Return of hiring (to a team)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/the-books
+    type: Concept
+    label: "The books"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/actuals
+    type: Concept
+    label: "Actuals"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/closed-period
+    type: Concept
+    label: "Closed period"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/use-of-capital
+    type: Concept
+    label: "Use of capital"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/venture-proposal
+    type: Concept
+    label: "Venture proposal"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/venture-decision
+    type: Concept
+    label: "Venture decision"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/ip-assignment
+    type: Concept
+    label: "IP assignment"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/prepared-ip-assignment
+    type: Concept
+    label: "Prepared IP assignment"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/executed-ip-assignment
+    type: Concept
+    label: "Executed IP assignment"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/new-venture
+    type: Concept
+    label: "New venture"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/first-members-of-a-new-product-team
+    type: Concept
+    label: "First members (of a new Product Team)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -23906,3 +24074,198 @@ edges:
   - from: mgmt:subdomain/talent-acquisition
     to: mgmt:contract/product-portfolio-management-to-talent-acquisition-team-capacity-needs
     type: documented_by
+  - from: mgmt:capability/hr-payroll-system-configuration
+    to: mgmt:capability/role-and-pay-frameworks
+    type: requires
+    props:
+      basis: "ontologies/management/knowledge-catalog/contracts/hr-payroll-system-configuration.md precondition 1; journey map stages 6 and 7"
+      note: "Only published rates are loaded; the load's first precondition holds only because the frameworks were published."
+  - from: mgmt:capability/hr-payroll-system-configuration
+    to: bss:capability/role-and-pay-framework-alignment
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Defining and publishing roles and base pay, stage 7"
+      note: "Both follow publication in stage 7 and neither is produced from the other."
+  - from: mgmt:capability/internal-corporate-announcements
+    to: mgmt:capability/hr-payroll-system-configuration
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, stages 6 and 7"
+      note: "Stage 6 comes before stage 7; mere order, nothing is handed over. Weak: drop it if the announcement's own contract shows no order."
+  - from: mgmt:capability/internal-corporate-announcements
+    to: mgmt:capability/team-decision-recording
+    type: requires
+    props:
+      basis: "graph mode reason of mgmt:capability/internal-corporate-announcements (candidate); mgmt:catalog/contract/internal-corporate-announcements precondition 1; journey stages 5 and 6"
+      note: "An announcement of a decision is drafted from the recorded decision; the agreement of the frameworks is recorded at stage 5."
+  - from: mgmt:capability/internal-corporate-announcements
+    to: mgmt:capability/role-and-pay-frameworks
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/internal-corporate-announcements precondition 2; journey outcome; mgmt:catalog/policy/published-roles-and-base-pay point 2"
+      note: "Teams are told that the frameworks are published, which holds only once Talent acquisition has published them. Weakly sourced: both are in stage 6 and their order is open (contract open question 1); downgrade to parallel_with if the steward decides they are one act."
+  - from: mgmt:capability/internal-corporate-announcements
+    to: bss:capability/role-and-pay-framework-alignment
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (mgmt:journey/role-and-pay-framework-publication)"
+      note: "Stage 6 before stage 7; mere order."
+  - from: mgmt:capability/hiring-procedures
+    to: bss:capability/privacy-requirements-publication
+    type: precedes
+    props:
+      basis: "bss:journey/people-practice-materials-upkeep stage order (graph)"
+      note: "Stage 2 before stage 3"
+  - from: mgmt:capability/role-and-pay-frameworks
+    to: bss:capability/privacy-requirements-publication
+    type: precedes
+    props:
+      basis: "bss:journey/people-practice-materials-upkeep stage order (graph)"
+      note: "Stage 2 before stage 3"
+  - from: mgmt:capability/product-team-rebuilding
+    to: pt:capability/team-rebuild-cooperation
+    type: parallel_with
+    props:
+      basis: "bss:journey/new-team-hiring-readiness stage 1; mgmt:journey/product-team-rebuild stage 2; pt:journey/team-rebuild stage 1"
+      note: "The team cooperates while it is rebuilt."
+  - from: mgmt:capability/product-team-rebuilding
+    to: bss:capability/hiring-and-interviewing-training
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (Equipping a new or rebuilding team to hire)"
+      note: "Journey stages 1 and 2; order only, since no agreed message tells Business Support."
+  - from: mgmt:capability/product-team-rebuilding
+    to: bss:capability/onboarding-and-feedback-materials
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (Equipping a new or rebuilding team to hire)"
+      note: "Journey stages 1 and 2; order only."
+  - from: mgmt:capability/product-team-rebuilding
+    to: pt:capability/member-selection-and-hiring
+    type: precedes
+    props:
+      basis: "Management graph edge product-team-rebuilding to pt:subdomain/membership-hiring; journey stage 5"
+      note: "The team's own selection and hiring is resumed once rebuilt."
+  - from: mgmt:capability/venture-establishment
+    to: pt:capability/team-rebuild-cooperation
+    type: parallel_with
+    props:
+      basis: "Product Team graph, description of pt:capability/team-rebuild-cooperation; bss:journey/new-team-hiring-readiness stage 1"
+      note: "The Product Team capability covers cooperating when the team's first members are formed."
+  - from: mgmt:capability/venture-establishment
+    to: bss:capability/hiring-and-interviewing-training
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (Equipping a new or rebuilding team to hire)"
+      note: "Journey stages 1 and 2: the founding members are trained; order only."
+  - from: mgmt:capability/venture-establishment
+    to: bss:capability/onboarding-and-feedback-materials
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (Equipping a new or rebuilding team to hire)"
+      note: "Journey stages 1 and 2; order only."
+  - from: mgmt:capability/venture-establishment
+    to: pt:capability/member-selection-and-hiring
+    type: precedes
+    props:
+      basis: "Management graph edge venture-establishment to pt:subdomain/membership-hiring; journey stage 5"
+      note: "The team's own selection and hiring is taken over once the first members are formed."
+  - from: mgmt:contract/product-portfolio-management-to-talent-acquisition-team-capacity-needs
+    to: mgmt:term/team-capacity-needs
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/product-portfolio-management-to-talent-acquisition-team-capacity-needs
+    to: mgmt:term/portfolio
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/product-portfolio-management-to-talent-acquisition-team-capacity-needs
+    to: mgmt:term/published-role
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/product-portfolio-management-to-talent-acquisition-team-capacity-needs
+    to: mgmt:term/workforce-plan
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/funding-envelope-accounting
+    to: mgmt:capability/capital-allocation
+    type: requires
+    props:
+      basis: "ontologies/management/knowledge-catalog/contracts/capital-allocation.md (guarantees 1 and 5; output to the books); Management glossary, Funding envelope"
+      note: "An envelope can be recorded and tracked only because capital allocation has decided the allocation and set it."
+  - from: mgmt:capability/funding-envelope-accounting
+    to: mgmt:capability/venture-establishment
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Authorizing and establishing a new venture)"
+      note: "Order only: the funding envelope is stage 4 and the forming of the first members stage 5."
+  - from: mgmt:capability/new-venture-authorization
+    to: pt:capability/new-venture-proposal
+    type: requires
+    props:
+      basis: "Management context map, Product Teams and Product portfolio management; graph edge 'source of proposals; destination of decisions'"
+      note: "The submitted proposal is what is decided (contract precondition 1)."
+  - from: mgmt:capability/new-venture-authorization
+    to: mgmt:capability/strategic-theme-setting
+    type: requires
+    props:
+      basis: "Management context map, Strategy to Product portfolio management; graph role edge of the CEO"
+      note: "Strategic fit is judged against the corporate themes and goals (contract precondition 2)."
+  - from: mgmt:capability/new-venture-authorization
+    to: mgmt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "mgmt:journey/new-venture-to-running-team stage 3; Management domain map, Decisions from review, 'How do the executives fit a Management Team that decides by consensus?'"
+      note: "The decision recorded is the Management Team's consensus (contract precondition 3). Rests on the reading put to the steward."
+  - from: mgmt:capability/investment-case-management
+    to: mgmt:capability/new-venture-authorization
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Order only: stage 2 before stage 3; whether the case is a condition is open."
+  - from: mgmt:capability/new-venture-authorization
+    to: mgmt:capability/capital-allocation
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Order only: stage 3 before stage 4; the capital allocation contract requires an investment case, not an authorization."
+  - from: mgmt:capability/venture-establishment
+    to: mgmt:capability/new-venture-authorization
+    type: requires
+    props:
+      basis: "graph description of mgmt:capability/venture-establishment; mgmt:catalog/contract/new-venture-authorization guarantee 1"
+      note: "Venture establishment stands up 'an authorized venture'; none exists without the recorded decision."
+  - from: mgmt:capability/new-venture-authorization
+    to: mgmt:capability/ip-ownership-and-assignment-approval
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Order only: stage 3 before stage 6."
+  - from: mgmt:contract/product-portfolio-management-to-new-product-ontology-proposals-venture-decisions
+    to: mgmt:term/product-portfolio-management
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/product-portfolio-management-to-new-product-ontology-proposals-venture-decisions
+    to: mgmt:term/portfolio
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/product-portfolio-management-to-new-product-ontology-proposals-venture-decisions
+    to: mgmt:term/venture
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/product-portfolio-management-to-new-product-ontology-proposals-venture-decisions
+    to: mgmt:term/venture-proposal
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/product-portfolio-management-to-new-product-ontology-proposals-venture-decisions
+    to: mgmt:term/venture-decision
+    type: relates_to
+    props:
+      role: "shared-meaning"

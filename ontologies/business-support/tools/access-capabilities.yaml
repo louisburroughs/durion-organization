@@ -81,6 +81,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/bss-membership-coordinator
+- id: bss:access/catalog-change-drafting
+  label: Draft catalog changes for approval
+  description: Drafting a change to a catalog listing, for example its request route, for the Service catalog owner to approve; and reading the published catalog.
+  described: true
+  permissions:
+  - bss:permission/service-catalog-publication/propose-catalog-change
+  - bss:permission/service-catalog-publication/read-service-catalog
+  basis: contributes
+  roles:
+  - bss:role/service-request-coordinator
 - id: bss:access/demand-view-preparation-and-approval
   label: Prepare and approve the demand view
   description: Turning recorded service usage into a demand view and answering for it before Business Support plans its capacity from it.
@@ -232,6 +242,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/bss-membership-coordinator
+- id: bss:access/own-service-request-follow-up
+  label: Following up a team's own service request
+  description: See whether the team's own request for a Business Support service was recorded and where it was routed.
+  described: true
+  permissions:
+  - bss:permission/service-request-intake/read-service-request
+  basis: cross-team-caller
+  roles:
+  - pt:role/membership-coordinator
 - id: bss:access/own-staffing-need-drafting
   label: Contributing to the team's staffing need
   description: Checking the views a staffing need rests on and drafting the need from where the team's work exceeds members' commitments, without approving it.
@@ -267,6 +286,15 @@ access_capabilities:
   - bss:role/bss-budget-steward
   - bss:role/bss-work-coordinator
   - bss:role/bss-tmlu-record-keeper
+- id: bss:access/own-team-usage-report-reading
+  label: Read your own team's usage report
+  description: Read the usage report Business Support issued about your own team, beside the team's budget and P&L.
+  described: true
+  permissions:
+  - bss:permission/team-usage-reporting/read-usage-report
+  basis: cross-team-caller
+  roles:
+  - pt:role/team-finance-steward
 - id: bss:access/own-vacancy-budget-confirming
   label: Checking a planned vacancy against the team budget
   description: Setting the cost of a planned vacancy against the Business Support Team's operating budget (the team's own check, which nobody confirms or approves), and proposing and recording a budget change the team agrees.
@@ -310,6 +338,34 @@ access_capabilities:
   - bss:role/bss-budget-steward
   - bss:role/bss-consensus-steward
   - bss:role/candidate-screener
+- id: bss:access/partner-performance-reading
+  label: Read recruiting partners' performance summaries
+  description: Read the summaries of how engaged recruiting partners performed, when reviewing the people-practice materials or advising a team on a partner's renewal or exit. Shows no candidate's screening outcome.
+  described: true
+  permissions:
+  - bss:permission/recruiting-partner-performance-review/read-partner-performance-summary
+  - bss:permission/recruiting-partner-performance-review/list-partner-performance-summaries
+  basis: cross-team-caller
+  roles:
+  - bss:role/people-practice-trainer
+- id: bss:access/partner-performance-reading-for-vendor-advice
+  label: Read a recruiting partner's performance summary for vendor advice
+  description: Read the summary of an engaged recruiting partner's results in order to advise the team on the partner's performance, renewal or exit.
+  described: true
+  permissions:
+  - bss:permission/recruiting-partner-performance-review/read-partner-performance-summary
+  basis: cross-team-caller
+  roles:
+  - bss:role/vendor-relationship-advisor
+- id: bss:access/partner-screening-evidence-contribution
+  label: Contribute screening outcomes as partner performance evidence
+  description: Pass the screening outcomes of candidates a recruiting partner put forward into the collection of that partner's results.
+  described: true
+  permissions:
+  - bss:permission/recruiting-partner-performance-review/record-partner-results
+  basis: contributes
+  roles:
+  - bss:role/candidate-screener
 - id: bss:access/partner-shortlist-filing
   label: File recruiting partners' shortlists
   description: Files the shortlists engaged recruiting partners send, sees what has been received for a role, and records partner-sourced candidates and their origin in the applicant record.
@@ -345,10 +401,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/people-practice-trainer
-- id: bss:access/privacy-requirements-publication
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/privacy-requirements-reading-by-teams
+  label: Reading the privacy requirements a team must meet
+  description: Reading the published privacy requirements and the explanation a team asked for. Only the role on the one context-map row is listed; the requirements apply to every team.
+  described: true
+  permissions:
+  - bss:permission/privacy-requirements-publication/read-privacy-requirements
+  basis: cross-team-caller
+  roles:
+  - pt:role/practitioner-researcher
+- id: bss:access/privacy-requirements-setting
+  label: Setting and explaining privacy requirements
+  description: Drafting privacy requirements from the legal requirements, approving them for publication to every team, and drafting and approving explanations for teams that ask.
+  described: true
   permissions:
   - bss:permission/privacy-requirements-publication/propose-privacy-requirements
   - bss:permission/privacy-requirements-publication/approve-privacy-requirements
@@ -358,10 +423,22 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/privacy-officer
-- id: bss:access/recruiting-partner-performance-review
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/privacy-requirements-use-in-business-support
+  label: Using the published privacy requirements in Business Support's own services
+  description: Reading the published privacy requirements and approved explanations in order to carry them into vendor requirements, legal explanations, people-practice materials and screening guides.
+  described: true
+  permissions:
+  - bss:permission/privacy-requirements-publication/read-privacy-requirements
+  basis: contributes
+  roles:
+  - bss:role/vendor-security-liaison
+  - bss:role/regulatory-advisor
+  - bss:role/people-practice-trainer
+  - bss:role/candidate-screener
+- id: bss:access/recruiting-partner-results-tracking
+  label: Track how engaged recruiting partners perform
+  description: Collect each engaged partner's results, keep its performance summary up to date, and look over the summaries in the periodic review.
+  described: true
   permissions:
   - bss:permission/recruiting-partner-performance-review/record-partner-results
   - bss:permission/recruiting-partner-performance-review/record-partner-performance-summary
@@ -386,6 +463,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/recruiting-partner-liaison
+- id: bss:access/request-route-upkeep-review
+  label: Checking request routes against routings
+  description: See which requests were routed to which domain, to keep the published request routes right.
+  described: true
+  permissions:
+  - bss:permission/service-request-intake/list-routed-service-requests
+  basis: contributes
+  roles:
+  - bss:role/service-catalog-owner
 - id: bss:access/requesting-team-screening-view
   label: See the screening done for the team's own role
   description: Lets the coordinator of the team that asked for screening see the criteria, the approved shortlist with reasons and the applicant record for its own role only.
@@ -397,6 +483,25 @@ access_capabilities:
   roles:
   - bss:role/bss-membership-coordinator
   - pt:role/membership-coordinator
+- id: bss:access/satisfaction-prompting-at-request-close
+  label: Ask a team at the close of its request
+  description: Putting the satisfaction question to a team when its request has been handled.
+  described: true
+  permissions:
+  - bss:permission/service-satisfaction-measurement/request-satisfaction-answer
+  basis: contributes
+  roles:
+  - bss:role/service-request-coordinator
+- id: bss:access/satisfaction-result-reading
+  label: Read satisfaction results for a review
+  description: Reading the reported satisfaction result for a service, to review the catalog and service levels or the people-practice materials. The People-practice trainer's reading rests on the journey map only; no context-map row carries the result to People Enablement.
+  described: true
+  permissions:
+  - bss:permission/service-satisfaction-measurement/read-satisfaction-result
+  basis: contributes
+  roles:
+  - bss:role/service-catalog-owner
+  - bss:role/people-practice-trainer
 - id: bss:access/screening-criteria-and-shortlist
   label: Agree screening criteria and hand over the shortlist
   description: Draws up screening criteria with the requesting team, records the team's agreement, and prepares and approves the shortlist with reasons that the team receives.
@@ -417,10 +522,30 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/people-practice-trainer
-- id: bss:access/service-catalog-publication
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/service-catalog-reading-by-teams
+  label: Find a Business Support service
+  description: Reading the published service catalog to find a service and how to ask for it. Needs no approval and carries no charge.
+  described: true
+  permissions:
+  - bss:permission/service-catalog-publication/read-service-catalog
+  basis: cross-team-caller
+  roles:
+  - pt:role/team-purchasing-coordinator
+  - pt:role/membership-coordinator
+- id: bss:access/service-catalog-reading-in-business-support
+  label: Read the service catalog inside Business Support
+  description: Reading the published catalog to see how a service is listed, for example when a revised set of people-practice materials has been released or when usage is set against what is listed.
+  described: true
+  permissions:
+  - bss:permission/service-catalog-publication/read-service-catalog
+  basis: contributes
+  roles:
+  - bss:role/service-demand-analyst
+  - bss:role/people-practice-trainer
+- id: bss:access/service-catalog-upkeep
+  label: Keep the service catalog current
+  description: Drafting changes to catalog listings, approving them for publication and reading the published catalog, as the role that answers for the catalog as a published commitment to teams.
+  described: true
   permissions:
   - bss:permission/service-catalog-publication/propose-catalog-change
   - bss:permission/service-catalog-publication/approve-catalog-change
@@ -428,10 +553,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/service-catalog-owner
-- id: bss:access/service-request-intake
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/service-request-handling
+  label: Handling teams' service requests
+  description: Record each team's request for a Business Support service, route it to the domain that provides it, and review recordings and routings afterwards; never approve or refuse a request.
+  described: true
   permissions:
   - bss:permission/service-request-intake/record-service-request
   - bss:permission/service-request-intake/hand-over-service-request
@@ -440,10 +565,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/service-request-coordinator
-- id: bss:access/service-satisfaction-measurement
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/service-satisfaction-measuring
+  label: Measure teams' satisfaction with services
+  description: Asking teams that used a service how their request was handled, recording their answers, reporting the result alongside usage and service level performance, and reviewing it afterwards.
+  described: true
   permissions:
   - bss:permission/service-satisfaction-measurement/request-satisfaction-answer
   - bss:permission/service-satisfaction-measurement/record-satisfaction-answer
@@ -516,16 +641,6 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/team-purchasing-coordinator
-- id: bss:access/team-usage-reporting
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - bss:permission/team-usage-reporting/issue-usage-report
-  - bss:permission/team-usage-reporting/read-usage-report
-  basis: owned_by
-  roles:
-  - bss:role/service-demand-analyst
 - id: bss:access/team-use-of-people-enablement
   label: Use People Enablement's hiring services as a team
   description: 'As the team running its own hiring: pick up the current materials, read the screening result and the partner recommendation it asked for, ask for help engaging a chosen partner, and tell Business Support that the hiring has ended.'
@@ -539,3 +654,13 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/membership-coordinator
+- id: bss:access/usage-report-issuing
+  label: Issue and review teams' usage reports
+  description: Issue each team's usage report from recorded service usage and have the issued reports to hand when Business Support compares demand with its capacity.
+  described: true
+  permissions:
+  - bss:permission/team-usage-reporting/issue-usage-report
+  - bss:permission/team-usage-reporting/read-usage-report
+  basis: owned_by
+  roles:
+  - bss:role/service-demand-analyst

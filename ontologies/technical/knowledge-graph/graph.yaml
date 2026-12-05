@@ -5258,6 +5258,62 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["tech:catalog/contract/transfer-candidate-availability"]
+  - id: tech:term/technical-skills-framework
+    type: Concept
+    label: "Technical skills framework"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/skill-and-level-description
+    type: Concept
+    label: "Skill and level description"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/revision-of-the-skills-framework
+    type: Concept
+    label: "Revision of the skills framework"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/member-available-for-selection
+    type: Concept
+    label: "Member available for selection"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/ready-member
+    type: Concept
+    label: "Ready member"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/availability-profile
+    type: Concept
+    label: "Availability profile"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/listing-for-selection
+    type: Concept
+    label: "Listing (for selection)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/receiving-team
+    type: Concept
+    label: "Receiving team"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -14996,3 +15052,35 @@ edges:
   - from: tech:capability/transfer-candidate-availability
     to: tech:contract/transfer-candidate-availability
     type: documented_by
+  - from: tech:capability/technical-skills-framework
+    to: mgmt:capability/role-competency-definition
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (mgmt:journey/role-and-pay-framework-publication stage 2); mgmt:catalog/contract/role-competency-definition Inputs"
+      note: "Both are used in stage 2, 'Definition of role competencies'. Not requires in either direction: the Management contract takes the framework as an input only when the role is a technical one and no precondition names it; the Technical upkeep journey takes the competencies in turn, and which follows which is undecided."
+  - from: tech:capability/transfer-candidate-availability
+    to: mgmt:capability/venture-establishment
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (stage 5); Management graph relates_to edge"
+      note: "Both are used in stage 5 (Forming of the first members); the Management graph relates Venture establishment to Advancement & transfer pathways as 'source of members available for transfer'. Not requires: first members can also come through New-hire intake, and what is given to the forming roles is open."
+  - from: tech:contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection
+    to: tech:term/member-available-for-selection
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection
+    to: tech:term/ready-member
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection
+    to: tech:term/availability-profile
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection
+    to: pt:term/selection-of-a-member
+    type: relates_to
+    props:
+      role: "shared-meaning"

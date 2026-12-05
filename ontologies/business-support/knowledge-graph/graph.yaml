@@ -6234,6 +6234,132 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["bss:catalog/contract/service-satisfaction-measurement"]
+  - id: bss:term/privacy-requirements
+    type: Concept
+    label: "Privacy requirements"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/legal-requirements-for-privacy
+    type: Concept
+    label: "Legal requirements (for privacy)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/engaged-recruiting-partner
+    type: Concept
+    label: "Engaged recruiting partner"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/partner-results
+    type: Concept
+    label: "Partner results"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/partner-performance-summary
+    type: Concept
+    label: "Partner performance summary"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/service-catalog
+    type: Concept
+    label: "Service catalog"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/catalog-listing
+    type: Concept
+    label: "Catalog listing"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/request-route
+    type: Concept
+    label: "Request route"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/catalog-change
+    type: Concept
+    label: "Catalog change"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/service-level
+    type: Concept
+    label: "Service level"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/satisfaction-question
+    type: Concept
+    label: "Satisfaction question"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/satisfaction-answer
+    type: Concept
+    label: "Satisfaction answer"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/satisfaction-result
+    type: Concept
+    label: "Satisfaction result"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/service-request
+    type: Concept
+    label: "Service request"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/providing-domain
+    type: Concept
+    label: "Providing domain"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/misroute
+    type: Concept
+    label: "Misroute"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/usage-report
+    type: Concept
+    label: "Usage report"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/reporting-period
+    type: Concept
+    label: "Reporting period"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
 
 edges:
   - from: bss:domain/service-management
@@ -17987,3 +18113,132 @@ edges:
   - from: bss:capability/service-satisfaction-measurement
     to: bss:contract/service-satisfaction-measurement
     type: documented_by
+  - from: bss:capability/role-and-pay-framework-alignment
+    to: bss:capability/privacy-requirements-publication
+    type: precedes
+    props:
+      basis: "bss:journey/people-practice-materials-upkeep stage order (graph); bss:catalog/contract/privacy-requirements-publication"
+      note: "Stage 2 (review against procedures and frameworks) before stage 3 (legal and privacy check)"
+  - from: bss:capability/privacy-requirements-publication
+    to: bss:capability/legal-constraint-explanation
+    type: parallel_with
+    props:
+      basis: "bss:journey/people-practice-materials-upkeep stage 3 (graph)"
+      note: "Both at stage 3, 'Legal and privacy check of the revised materials'; no source orders them"
+  - from: bss:capability/privacy-requirements-publication
+    to: bss:capability/hiring-and-interviewing-training
+    type: precedes
+    props:
+      basis: "bss:journey/people-practice-materials-upkeep stage order (graph)"
+      note: "Stage 3 before stage 4 (revision). Not requires: no context-map row carries the requirements to People-practice training & materials"
+  - from: bss:capability/privacy-requirements-publication
+    to: bss:capability/onboarding-and-feedback-materials
+    type: precedes
+    props:
+      basis: "bss:journey/people-practice-materials-upkeep stage order (graph)"
+      note: "Stage 3 before stage 4"
+  - from: bss:capability/privacy-requirements-publication
+    to: bss:capability/screening-criteria-definition
+    type: precedes
+    props:
+      basis: "bss:journey/people-practice-materials-upkeep stage order (graph)"
+      note: "Stage 3 before stage 4"
+  - from: bss:capability/recruiting-partner-performance-review
+    to: bss:capability/service-satisfaction-measurement
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Both at stage 1 of bss:journey/people-practice-materials-upkeep; neither needs the other's output."
+  - from: bss:capability/recruiting-partner-performance-review
+    to: bss:capability/role-and-pay-framework-alignment
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Stage 1 comes before stage 2; mere order, no source says the alignment needs partner results."
+  - from: bss:capability/service-catalog-publication
+    to: bss:capability/hiring-and-interviewing-training
+    type: requires
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/contracts/service-catalog-publication.md; journey map stages 4 and 5; bss:catalog/contract/hiring-and-interviewing-training guarantee 3"
+      note: "The listing is brought up to date for a revised release only once that release has been approved there (contract precondition 2)."
+  - from: bss:capability/service-catalog-publication
+    to: bss:capability/onboarding-and-feedback-materials
+    type: requires
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/contracts/service-catalog-publication.md; journey map stages 4 and 5; Business Support glossary, 'Release (of people-practice materials)'"
+      note: "The listing is brought up to date for a revised release only once that release has been approved there (contract precondition 2)."
+  - from: bss:capability/screening-criteria-definition
+    to: bss:capability/service-catalog-publication
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (Keeping people-practice materials current)"
+      note: "Stage 4 comes before stage 5; no precondition of the publication rests on it."
+  - from: bss:capability/service-satisfaction-measurement
+    to: bss:capability/recruiting-partner-performance-review
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (Keeping people-practice materials current, stage 1)"
+      note: "Both are used in stage 1, Collection of feedback from teams and screeners; neither needs the other's result."
+  - from: bss:capability/service-satisfaction-measurement
+    to: bss:capability/role-and-pay-framework-alignment
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (Keeping people-practice materials current)"
+      note: "Stage 1 comes before stage 2; no precondition of the alignment rests on a satisfaction result."
+  - from: bss:contract/privacy-data-protection-to-knowledge-acquisition-practitioner-research-privacy-requirements
+    to: bss:term/privacy-requirements
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog
+    to: bss:term/service-catalog
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog
+    to: bss:term/catalog-listing
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog
+    to: bss:term/request-route
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog
+    to: bss:term/service-level
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog
+    to: mgmt:term/delegated-limits
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:capability/service-request-intake
+    to: bss:capability/screening-criteria-definition
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (Preliminary screening of candidates for a team, stages 1 and 2); bss:catalog/contract/screening-criteria-definition precondition 2"
+      note: "Stage 1 (intake of the screening request) comes before stage 2 (agreement of screening criteria). Not reported as requires: the criteria contract takes the screening request from the requesting team directly, and whether it holds only because intake recorded it is open."
+  - from: bss:capability/team-usage-reporting
+    to: bss:capability/demand-and-capacity-planning
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (Reviewing team capacity against demand, stage 1); precondition 1 of both contracts"
+      note: "Both are used in stage 1 of the capacity review and both rest on the same recorded service usage; neither contract takes the other's result as a precondition."
+  - from: bss:contract/service-usage-demand-reporting-to-team-budget-pl-usage-reports
+    to: bss:term/service-usage
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/service-usage-demand-reporting-to-team-budget-pl-usage-reports
+    to: bss:term/usage-report
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/service-usage-demand-reporting-to-team-budget-pl-usage-reports
+    to: pt:term/operating-budget
+    type: relates_to
+    props:
+      role: "shared-meaning"

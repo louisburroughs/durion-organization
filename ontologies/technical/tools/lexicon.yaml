@@ -5,6 +5,16 @@ id: tech:tools/lexicon
 status: draft
 language_default: en
 entries:
+- key: tech:term/availability-profile
+  terms:
+    en:
+    - Availability profile
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection
+  related: []
 - key: tech:term/confirmation-of-budget-for-the-hire
   terms:
     en:
@@ -69,6 +79,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/listing-for-selection
+  terms:
+    en:
+    - Listing (for selection)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/long-absence
   terms:
     en:
@@ -86,6 +105,16 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: tech:term/member-available-for-selection
+  terms:
+    en:
+    - Member available for selection
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection
   related: []
 - key: tech:term/mentor-capacity
   terms:
@@ -138,10 +167,47 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/ready-member
+  terms:
+    en:
+    - Ready member
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection
+  related: []
+- key: tech:term/receiving-team
+  terms:
+    en:
+    - Receiving team
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/revision-of-the-skills-framework
+  terms:
+    en:
+    - Revision of the skills framework
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/single-holder-dependency
   terms:
     en:
     - Single-holder dependency
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/skill-and-level-description
+  terms:
+    en:
+    - Skill and level description
   capabilities: []
   rules: []
   operations: []
@@ -160,6 +226,15 @@ entries:
   terms:
     en:
     - Standing aside
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/technical-skills-framework
+  terms:
+    en:
+    - Technical skills framework
   capabilities: []
   rules: []
   operations: []

@@ -514,8 +514,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft new or changed privacy requirements from the legal requirements handed over by Legal; the draft binds nobody until the Privacy officer approves it.
+  described: true
 - id: bss:permission/privacy-requirements-publication/approve-privacy-requirements
   capability: bss:capability/privacy-requirements-publication
   kind: command
@@ -524,8 +524,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve drafted privacy requirements so that they are published and bind every team. A person only; never an AI agent.
+  described: true
 - id: bss:permission/privacy-requirements-publication/propose-requirement-explanation
   capability: bss:capability/privacy-requirements-publication
   kind: command
@@ -534,8 +534,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft, for a team or role that asked, which published privacy requirements bear on its question and why; nothing is passed on until the Privacy officer approves it.
+  described: true
 - id: bss:permission/privacy-requirements-publication/approve-requirement-explanation
   capability: bss:capability/privacy-requirements-publication
   kind: command
@@ -544,8 +544,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted explanation of privacy requirements so that it is passed to the team or role that asked. A person only; never an AI agent.
+  described: true
 - id: bss:permission/privacy-requirements-publication/read-privacy-requirements
   capability: bss:capability/privacy-requirements-publication
   kind: query
@@ -554,8 +554,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the published privacy requirements and an approved explanation of them. Holds no personal data.
+  described: true
 - id: bss:permission/recruiting-partner-engagement-support/request-engagement-support
   capability: bss:capability/recruiting-partner-engagement-support
   kind: command
@@ -614,8 +614,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Collect what an engaged recruiting partner's work produced, from the team that engaged it and from the screening of the candidates it put forward; touches candidates' screening outcomes.
+  described: true
 - id: bss:permission/recruiting-partner-performance-review/record-partner-performance-summary
   capability: bss:capability/recruiting-partner-performance-review
   kind: command
@@ -624,8 +624,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Make and keep up to date the summary of an engaged recruiting partner's results, which a person reviews periodically afterwards.
+  described: true
 - id: bss:permission/recruiting-partner-performance-review/read-partner-performance-summary
   capability: bss:capability/recruiting-partner-performance-review
   kind: query
@@ -634,8 +634,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the performance summary held for a recruiting partner, to ground a recommendation, advice on renewal or exit, or a review of the people-practice materials.
+  described: true
 - id: bss:permission/recruiting-partner-performance-review/list-partner-performance-summaries
   capability: bss:capability/recruiting-partner-performance-review
   kind: query
@@ -644,8 +644,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See all the partner performance summaries held, for the periodic review of them.
+  described: true
 - id: bss:permission/recruiting-partner-search/propose-partner-recommendation
   capability: bss:capability/recruiting-partner-search
   kind: command
@@ -764,8 +764,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a change to a listing in the service catalog; nothing teams see changes until the Service catalog owner approves it.
+  described: true
 - id: bss:permission/service-catalog-publication/approve-catalog-change
   capability: bss:capability/service-catalog-publication
   kind: command
@@ -774,8 +774,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted change so that it is published in the service catalog every team reads; held by a person, never an AI agent.
+  described: true
 - id: bss:permission/service-catalog-publication/read-service-catalog
   capability: bss:capability/service-catalog-publication
   kind: query
@@ -784,8 +784,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: 'Read the published service catalog: which Business Support services exist and how to ask for each. Holds no personal data.'
+  described: true
 - id: bss:permission/service-request-intake/record-service-request
   capability: bss:capability/service-request-intake
   kind: command
@@ -794,8 +794,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Record a team's request for a Business Support service as the team worded it, without approving or refusing it.
+  described: true
 - id: bss:permission/service-request-intake/hand-over-service-request
   capability: bss:capability/service-request-intake
   kind: command
@@ -804,8 +804,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Route a recorded service request to the Business Support domain that provides the service, or re-route one that was sent to the wrong domain.
+  described: true
 - id: bss:permission/service-request-intake/read-service-request
   capability: bss:capability/service-request-intake
   kind: query
@@ -814,8 +814,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See whether a team's service request has been recorded and to which domain it was routed.
+  described: true
 - id: bss:permission/service-request-intake/list-routed-service-requests
   capability: bss:capability/service-request-intake
   kind: query
@@ -824,8 +824,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the list of which service requests were routed to which domain, in order to review the routing afterwards.
+  described: true
 - id: bss:permission/service-satisfaction-measurement/request-satisfaction-answer
   capability: bss:capability/service-satisfaction-measurement
   kind: command
@@ -834,8 +834,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Ask a team that used a Business Support service how well its request was handled; the team may answer or not.
+  described: true
 - id: bss:permission/service-satisfaction-measurement/record-satisfaction-answer
   capability: bss:capability/service-satisfaction-measurement
   kind: command
@@ -844,8 +844,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Record what a team said about how its request was handled. Free-text answers may hold personal data.
+  described: true
 - id: bss:permission/service-satisfaction-measurement/publish-satisfaction-result
   capability: bss:capability/service-satisfaction-measurement
   kind: command
@@ -854,8 +854,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Report the satisfaction result for a service, summarised from teams' answers, alongside usage and service level performance; reviewed afterwards by the Service demand analyst.
+  described: true
 - id: bss:permission/service-satisfaction-measurement/read-satisfaction-result
   capability: bss:capability/service-satisfaction-measurement
   kind: query
@@ -864,8 +864,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the reported satisfaction result for a service; it is a summary, never a basis for charging a team.
+  described: true
 - id: bss:permission/staffing-needs-identification/check-staffing-need-inputs
   capability: bss:capability/staffing-needs-identification
   kind: query
@@ -984,8 +984,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Allows issuing a team's usage report for a reporting period from its recorded use of Business Support services; it never creates a charge.
+  described: true
 - id: bss:permission/team-usage-reporting/read-usage-report
   capability: bss:capability/team-usage-reporting
   kind: query
@@ -994,8 +994,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: 'Allows reading an issued usage report: a team reads its own, and the Service demand analyst reads the reports it has issued.'
+  described: true
 - id: bss:permission/vacancy-definition/propose-role-description
   capability: bss:capability/vacancy-definition
   kind: command

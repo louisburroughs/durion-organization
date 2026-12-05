@@ -14,8 +14,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Gather the proposal, the drafted ontology and the proposing team's written findings for an authorized venture, for the team to check before anything passes.
+  described: true
 - id: pt:permission/authorized-venture-handover/hand-over-authorized-venture
   capability: pt:capability/authorized-venture-handover
   kind: command
@@ -24,8 +24,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Pass the venture material to those who take up an authorized venture; this uses the identity of the first members, which is personal data.
+  described: true
 - id: pt:permission/authorized-venture-handover/read-venture-handover
   capability: pt:capability/authorized-venture-handover
   kind: query
@@ -34,8 +34,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See whether an authorized venture has been handed over and what kinds of material passed, without seeing who the first members are.
+  described: true
 - id: pt:permission/bonus-structure-design/check-corporate-rule-fit
   capability: pt:capability/bonus-structure-design
   kind: query
@@ -204,8 +204,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Assemble or revise a venture proposal from its approved parts for the team to consider; nothing is submitted.
+  described: true
 - id: pt:permission/new-venture-proposal/hand-over-venture-proposal
   capability: pt:capability/new-venture-proposal
   kind: command
@@ -214,8 +214,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Submit to Product portfolio management a venture proposal the team has agreed by consensus to make.
+  described: true
 - id: pt:permission/new-venture-proposal/record-venture-decision
   capability: pt:capability/new-venture-proposal
   kind: command
@@ -224,8 +224,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the Management Team's decision on the team's venture proposal as received (authorized, or declined with reasons), without changing it.
+  described: true
 - id: pt:permission/new-venture-proposal/read-venture-proposal
   capability: pt:capability/new-venture-proposal
   kind: query
@@ -234,8 +234,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read a venture proposal, whether it has been submitted and the decision on it.
+  described: true
 - id: pt:permission/operating-budget-planning/check-hire-budget-fit
   capability: pt:capability/operating-budget-planning
   kind: query
@@ -284,8 +284,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft or revise the case for a new product idea (who it would serve, why it is outside the existing product's scope); the draft supports nothing until approved.
+  described: true
 - id: pt:permission/opportunity-assessment/approve-opportunity-assessment
   capability: pt:capability/opportunity-assessment
   kind: command
@@ -294,8 +294,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve or decline a drafted opportunity assessment, including its claims about who the product would serve, so that it can support a venture proposal.
+  described: true
 - id: pt:permission/opportunity-assessment/read-opportunity-assessment
   capability: pt:capability/opportunity-assessment
   kind: query
@@ -304,8 +304,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read the opportunity assessment for a new product idea and see whether it is approved.
+  described: true
 - id: pt:permission/product-business-model-outline/propose-business-model-outline
   capability: pt:capability/product-business-model-outline
   kind: command
@@ -314,8 +314,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft or revise how a proposed product would earn and what it would need before it pays for itself, from assumptions the accountable role has stated.
+  described: true
 - id: pt:permission/product-business-model-outline/approve-business-model-outline
   capability: pt:capability/product-business-model-outline
   kind: command
@@ -324,8 +324,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve or decline a drafted business model outline and its assumptions, so that it becomes part of a venture proposal.
+  described: true
 - id: pt:permission/product-business-model-outline/read-business-model-outline
   capability: pt:capability/product-business-model-outline
   kind: query
@@ -334,8 +334,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read the business model outline of a proposed product, its assumptions and whether it is approved.
+  described: true
 - id: pt:permission/proposed-ontology-drafting/propose-ontology-outline
   capability: pt:capability/proposed-ontology-drafting
   kind: command
@@ -344,8 +344,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent acting for them, put a drafted outline of a new product's starting ontology to the Venture proposer for review; nothing becomes the proposed ontology by it.
+  described: true
 - id: pt:permission/proposed-ontology-drafting/approve-ontology-outline
   capability: pt:capability/proposed-ontology-drafting
   kind: command
@@ -354,8 +354,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person holding the Venture proposer role approve an outline as the proposed ontology a new product would start from; it authorizes no venture and is never used by an AI agent.
+  described: true
 - id: pt:permission/proposed-ontology-drafting/decline-ontology-outline
   capability: pt:capability/proposed-ontology-drafting
   kind: command
@@ -364,8 +364,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person holding the Venture proposer role return an outline that is not approved, saying what is to change; never used by an AI agent.
+  described: true
 - id: pt:permission/proposed-ontology-drafting/read-proposed-ontology
   capability: pt:capability/proposed-ontology-drafting
   kind: query
@@ -374,8 +374,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder read the proposed ontology the Venture proposer has approved, to model the new product from it or to attach it to a proposal; no personal data.
+  described: true
 - id: pt:permission/responsibility-allocation/read-allocation
   capability: pt:capability/responsibility-allocation
   kind: query
@@ -464,8 +464,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: See whether the team's membership is currently being formed or rebuilt by the Management Team's Product portfolio management, or is in the team's own hands. Shows no person.
+  described: true
 - id: pt:permission/team-rebuild-cooperation/record-team-account
   capability: pt:capability/team-rebuild-cooperation
   kind: command
@@ -474,8 +474,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record for the Portfolio steward what the team knows of who remains, which responsibilities are uncovered and what the product needs during a rebuild. Touches personal data about remaining members; never names a person to join.
+  described: true
 - id: pt:permission/team-rebuild-cooperation/hand-over-formed-member
   capability: pt:capability/team-rebuild-cooperation
   kind: command
@@ -484,8 +484,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Pass a person chosen in a formation or rebuild, once they have joined the team, on to onboarding and TMLU negotiation. Touches personal data (who has joined).
+  described: true
 - id: pt:permission/team-rebuild-cooperation/record-membership-return
   capability: pt:capability/team-rebuild-cooperation
   kind: command
@@ -494,8 +494,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record that membership decisions have passed back from Product portfolio management to the team, so the team selects its own members again.
+  described: true
 - id: pt:permission/technical-team-member-selection/list-members-available
   capability: pt:capability/technical-team-member-selection
   kind: query
@@ -504,8 +504,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See who the Technical Team has made available for transfer, for the team's own deliberation. Touches personal data; ranks and recommends nobody.
+  described: true
 - id: pt:permission/technical-team-member-selection/record-team-selection
   capability: pt:capability/technical-team-member-selection
   kind: command
@@ -514,8 +514,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record the person the team reached consensus on from those the Technical Team made available, or that nobody was selected. Touches personal data; a person only, never an AI agent.
+  described: true
 - id: pt:permission/technical-team-member-selection/hand-over-team-selection
   capability: pt:capability/technical-team-member-selection
   kind: command
@@ -524,5 +524,5 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Tell the Technical Team which person the team has selected so the transfer hand-over can start. Touches personal data; sends the selection outside the team.
+  described: true

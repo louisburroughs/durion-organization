@@ -121,6 +121,25 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/catalog-change
+  terms:
+    en:
+    - Catalog change
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/catalog-listing
+  terms:
+    en:
+    - Catalog listing
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog
+  related: []
 - key: bss:term/compliant-path-design
   terms:
     en:
@@ -184,6 +203,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/engaged-recruiting-partner
+  terms:
+    en:
+    - Engaged recruiting partner
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/explanation-of-legal-constraints
   terms:
     en:
@@ -242,6 +270,24 @@ entries:
   terms:
     en:
     - Legal hold
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/legal-requirements-for-privacy
+  terms:
+    en:
+    - Legal requirements (for privacy)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/misroute
+  terms:
+    en:
+    - Misroute
   capabilities: []
   rules: []
   operations: []
@@ -324,6 +370,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/partner-performance-summary
+  terms:
+    en:
+    - Partner performance summary
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/partner-results
+  terms:
+    en:
+    - Partner results
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/people-practice-materials
   terms:
     en:
@@ -358,6 +422,16 @@ entries:
   documents:
   - bss:contract/candidate-screening-support-to-membership-hiring-screened-candidates
   related: []
+- key: bss:term/privacy-requirements
+  terms:
+    en:
+    - Privacy requirements
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/privacy-data-protection-to-knowledge-acquisition-practitioner-research-privacy-requirements
+  related: []
 - key: bss:term/privileged-access
   terms:
     en:
@@ -376,6 +450,15 @@ entries:
   operations: []
   documents:
   - bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
+  related: []
+- key: bss:term/providing-domain
+  terms:
+    en:
+    - Providing domain
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: bss:term/reasons-a-candidate-passed
   terms:
@@ -404,6 +487,25 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/reporting-period
+  terms:
+    en:
+    - Reporting period
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/request-route
+  terms:
+    en:
+    - Request route
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog
+  related: []
 - key: bss:term/requesting-team
   terms:
     en:
@@ -426,6 +528,33 @@ entries:
   terms:
     en:
     - Role description
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/satisfaction-answer
+  terms:
+    en:
+    - Satisfaction answer
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/satisfaction-question
+  terms:
+    en:
+    - Satisfaction question
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/satisfaction-result
+  terms:
+    en:
+    - Satisfaction result
   capabilities: []
   rules: []
   operations: []
@@ -486,6 +615,35 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/service-catalog
+  terms:
+    en:
+    - Service catalog
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog
+  related: []
+- key: bss:term/service-level
+  terms:
+    en:
+    - Service level
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog
+  related: []
+- key: bss:term/service-request
+  terms:
+    en:
+    - Service request
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/service-usage
   terms:
     en:
@@ -493,7 +651,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/service-usage-demand-reporting-to-team-budget-pl-usage-reports
   related: []
 - key: bss:term/staffing-need
   terms:
@@ -539,6 +698,16 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: bss:term/usage-report
+  terms:
+    en:
+    - Usage report
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/service-usage-demand-reporting-to-team-budget-pl-usage-reports
   related: []
 - key: bss:term/view-of-expected-demand
   terms:
