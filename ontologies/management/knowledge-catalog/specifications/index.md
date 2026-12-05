@@ -11,7 +11,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Hiring within corporate procedures (common)](common-hiring-within-corporate-procedures.feature) | 4 scenarios. | draft |
 | [Member selection (common)](common-member-selection.feature) | 4 scenarios. | draft |
 | [Need identification (common)](common-need-identification.feature) | 3 scenarios. | draft |
-| [Operating budget planning (common)](common-operating-budget-planning.feature) | 5 scenarios. | draft |
+| [Operating budget planning (common)](common-operating-budget-planning.feature) | 8 scenarios. | draft |
 | [Vacancy definition (common)](common-vacancy-definition.feature) | 4 scenarios. | draft |
 | [Conditions of employment publication](conditions-of-employment-publication.feature) | 3 scenarios. | draft |
 | [Device provisioning and lifecycle](device-provisioning-and-lifecycle.feature) | 3 scenarios. | draft |
