@@ -141,6 +141,18 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/profit-participation-steward
+- id: mgmt:access/break-glass-access-custody
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/break-glass-access-custody/record-critical-account-registration
+  - mgmt:permission/break-glass-access-custody/record-emergency-access-use
+  - mgmt:permission/break-glass-access-custody/record-emergency-access-reset
+  - mgmt:permission/break-glass-access-custody/check-emergency-access-custody
+  basis: owned_by
+  roles:
+  - mgmt:role/workplace-technology-administrator
 - id: mgmt:access/capital-allocation-deciding
   label: Deciding the portfolio's capital allocation
   description: Prepare, decide and record the capital allocation across the product portfolio and pass the funding envelopes on to Product portfolio management.
@@ -636,6 +648,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/payroll-and-benefits-administrator
+- id: mgmt:access/internal-capability-assessment
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/internal-capability-assessment/read-capability-assessment
+  - mgmt:permission/internal-capability-assessment/propose-capability-assessment
+  - mgmt:permission/internal-capability-assessment/approve-capability-assessment
+  - mgmt:permission/internal-capability-assessment/decline-capability-assessment
+  basis: owned_by
+  roles:
+  - mgmt:role/chief-executive-officer
 - id: mgmt:access/investment-case-reading
   label: Reading the investment cases
   description: Read the current approved investment cases, to check them against the corporate strategy or to allocate capital on them.

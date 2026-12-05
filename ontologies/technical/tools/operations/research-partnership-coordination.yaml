@@ -1,0 +1,211 @@
+# Tool design for the capability "Research partnership coordination". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/research-partnership-coordination, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the capability is human-only. No AI agent may call any operation here; the
+# operations record what a person has done so that others can rely on it. No operation
+# drafts, negotiates or signs a contract, sends anything to a partner, or tells a partner
+# anything about a person.
+
+id: "tech:tools/operations/research-partnership-coordination"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/research-partnership-coordination"
+contract: "tech:catalog/contract/research-partnership-coordination"
+
+mode: "human-only"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/research-partnership-coordination/record-research-partnership"
+    purpose: "Record that Durion works with a university or member of the research community on a shared research question."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Technology researcher role has taken up a shared research
+      question with a research partner, whether Durion or the partner made the first approach.
+      What the partner brought is recorded in Durion's own terms.
+    when_not_to_use: >-
+      Do not use it for a vendor or an open-source community, which belong to technology scouting
+      and component sourcing. It makes no agreement with the partner and commits Durion to nothing.
+    inputs:
+      - fact: "A research question that would benefit from an outside partner"
+        from: "tech:role/technology-researcher"
+        personal_data: false
+        required: conditional
+        note: "When Durion starts the partnership."
+      - fact: "A research partner's approach"
+        from: "external party: universities & research community"
+        personal_data: false
+        required: conditional
+        note: "When the partner starts it; through an anti-corruption layer."
+      - fact: "Who at the partner the work is done with"
+        from: "external party: universities & research community"
+        personal_data: true
+        required: always
+      - fact: "Alignment with strategic partnerships"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: whether a research partnership needs the Management Team's agreement (contract open question 2)."
+    outputs:
+      - fact: "The recorded research partnership"
+        to: "tech:subdomain/technology-research-experiments"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2]
+    errors:
+      - "tech.not-ready.no-research-question-or-partner-approach"
+      - "tech.declined.not-a-research-partner"
+      - "tech.declined.outside-research-partnership-coordination"
+      - "tech.undecided.research-partnership-strategic-alignment"
+    permission: "tech:permission/research-partnership-coordination/record-research-partnership"
+    callers:
+      roles:
+        - "tech:role/technology-researcher"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Whether a research partnership counts as a strategic partnership needing Management Team agreement is not decided (contract open question 2); what a partnership record holds is open."
+
+  - id: "tech:operation/research-partnership-coordination/record-partner-exchange"
+    purpose: "Record what a person has shared with a research partner, or received from one, in the course of the joint work."
+    kind: command
+    when_to_use: >-
+      Use it after a person holding the Technology researcher role has sent questions, experiment
+      material or follow-ups to the partner, or has received something from the partner, so that
+      the team can rely on what has passed.
+    when_not_to_use: >-
+      It sends nothing: only a person sends. Do not use it for a contract or its terms, which sit
+      in Contract support, or for anything about a named graduate or any other person.
+    inputs:
+      - fact: "The recorded research partnership"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: true
+        required: always
+      - fact: "What is shared with the partner"
+        from: "tech:role/technology-researcher"
+        personal_data: false
+        required: always
+      - fact: "The research agreement"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: whether an agreement must exist first and what it must settle (contract precondition 3)."
+      - fact: "How graduates from a partner have fared"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "Open: nothing recorded lets this cross; nothing is taken in or told (contract open question 1)."
+    outputs:
+      - fact: "What is shared with the partner"
+        to: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+      - fact: "Feedback to the partner about graduates"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [2, 3, 4]
+    errors:
+      - "tech.not-found.research-partnership-not-found"
+      - "tech.undecided.research-agreement-terms-not-defined"
+      - "tech.undecided.graduate-source-exchange-not-defined"
+      - "tech.declined.outside-research-partnership-coordination"
+      - "tech.withdrawn.research-partner-withdrew"
+    permission: "tech:permission/research-partnership-coordination/record-partner-exchange"
+    callers:
+      roles:
+        - "tech:role/technology-researcher"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "What may be shared with a partner, and whether a research agreement is needed first, is not defined (contract open question 3); feedback about graduates is undecided and nothing is recorded or sent (contract open question 1)."
+
+  - id: "tech:operation/research-partnership-coordination/record-shared-results"
+    purpose: "Record the shared results of the joint research when it is completed."
+    kind: command
+    when_to_use: >-
+      Use it when joint experiments with the partner have produced results and the joint research
+      is completed, so that promising results are available for generalization and validation.
+    when_not_to_use: >-
+      Do not use it before the experiments have produced results. It publishes nothing, and it
+      does not generalize or validate a result.
+    inputs:
+      - fact: "The recorded research partnership"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: true
+        required: always
+      - fact: "Results of joint experiments"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The recorded shared results"
+        to: "tech:subdomain/generalization-validation"
+        personal_data: false
+      - fact: "That the partnership is closed or renewed"
+        to: "open"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [3, 5]
+    errors:
+      - "tech.not-found.research-partnership-not-found"
+      - "tech.not-ready.no-joint-results-to-record"
+      - "tech.undecided.shared-results-publication-not-defined"
+      - "tech.withdrawn.research-partner-withdrew"
+    permission: "tech:permission/research-partnership-coordination/record-shared-results"
+    callers:
+      roles:
+        - "tech:role/technology-researcher"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Publication of results and their review, and what closes or renews a partnership, are not covered (contract open question 5)."
+
+  - id: "tech:operation/research-partnership-coordination/list-research-partnerships"
+    purpose: "List the recorded research partnerships with their shared research questions and whether shared results are recorded."
+    kind: query
+    when_to_use: >-
+      Use it to see which research partnerships the team has, on which questions, and which still
+      await shared results.
+    when_not_to_use: >-
+      It changes nothing. It shows no contract and nothing about a graduate or any other employee.
+    inputs:
+      - fact: "The recorded research partnership"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The recorded research partnership"
+        to: "tech:role/technology-researcher"
+        personal_data: true
+      - fact: "The recorded shared results"
+        to: "tech:role/technology-researcher"
+        personal_data: false
+    preconditions: []
+    guarantees: [1]
+    errors:
+      - "tech.not-found.research-partnership-not-found"
+    permission: "tech:permission/research-partnership-coordination/list-research-partnerships"
+    callers:
+      roles:
+        - "tech:role/technology-researcher"
+      ai_agent: none
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is defined: no cross-domain contract exists for the external-party row 'research partnerships', and everything it carries is open (contract open question 4)."
+  - "The mode is human-only, so no AI agent may call an operation; the graph's secondary mode (AI-assisted preparation of material and follow-ups) has no operation here, and where that preparation happens is not recorded."
+  - "No operation asks Contract support for a research agreement or the Management Team for strategic alignment: no context-map row carries either (contract open questions 2 and 3)."
+  - "No operation tells a university or research partner anything about graduates: whether to do so is undecided (contract open question 1)."
+  - "No operation closes or renews a partnership or handles a partner's withdrawal: nothing is recorded (contract open question 5)."
+  - "No review of the personal-data flags by Data Management & Security has been done."

@@ -360,6 +360,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/capability-assessor
+- id: tech:access/research-partnership-coordination
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/research-partnership-coordination/record-research-partnership
+  - tech:permission/research-partnership-coordination/record-partner-exchange
+  - tech:permission/research-partnership-coordination/record-shared-results
+  - tech:permission/research-partnership-coordination/list-research-partnerships
+  basis: owned_by
+  roles:
+  - tech:role/technology-researcher
 - id: tech:access/retaining-and-holding-tmlu-records
   label: Retaining and holding TMLU records
   description: 'Carrying out the retention schedule and any legal hold on the team''s TMLU records: recording a hold and disposing of a record when the schedule allows.'
@@ -488,6 +500,17 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - mgmt:role/people-and-pay-framework-steward
+- id: tech:access/tmlu-review
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/tmlu-review/check-commitment-evidence
+  - tech:permission/tmlu-review/record-review-result
+  - tech:permission/tmlu-review/read-review-status
+  basis: owned_by
+  roles:
+  - tech:role/tmlu-steward
 - id: tech:access/transfer-availability-stewardship
   label: Making ready members available for selection
   description: Prepare and approve the listing of members found ready to transfer, see who is still available, and end a listing. Never selects or moves a member.

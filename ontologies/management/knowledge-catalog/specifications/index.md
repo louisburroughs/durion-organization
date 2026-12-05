@@ -72,6 +72,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Technical Team placement](technical-team-placement.feature) | 5 scenarios. | draft |
 | [Termination decision](termination-decision.feature) | 4 scenarios. | draft |
 | [Termination execution](termination-execution.feature) | 4 scenarios. | draft |
+| [Time recording](time-recording.feature) | 5 scenarios. | draft |
 | [Venture establishment](venture-establishment.feature) | 5 scenarios. | draft |
 | [Well-being programmes](well-being-programmes.feature) | 4 scenarios. | draft |
 | [Workforce planning](workforce-planning.feature) | 5 scenarios. | draft |

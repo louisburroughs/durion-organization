@@ -76,6 +76,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Technical Team placement](technical-team-placement.md) | Places new hires and developing employees in the Technical Team, so that it can develop them. | draft |
 | [Termination decision](termination-decision.md) | Makes the decision to terminate employment, which is reserved to the Management Team. | draft |
 | [Termination execution](termination-execution.md) | Carries out a termination once it has been decided. | draft |
+| [Time recording](time-recording.md) | Records the time employees work and supplies it to payroll. | draft |
 | [Vacancy definition](vacancy-definition.md) | Describing the role the Management Team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. | draft |
 | [Venture establishment](venture-establishment.md) | Stands up an authorized venture as a product with its mandate and funding envelope, forms the first members of its Product Team, and follows it until the team runs itself. | draft |
 | [Well-being programmes](well-being-programmes.md) | Runs well-being programmes for a remote workforce. | draft |

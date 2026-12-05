@@ -526,6 +526,46 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read whether a member has been found ready or not ready; it shows a judgement about a named member.
   described: true
+- id: tech:permission/research-partnership-coordination/record-research-partnership
+  capability: tech:capability/research-partnership-coordination
+  kind: command
+  operations:
+  - tech:operation/research-partnership-coordination/record-research-partnership
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/research-partnership-coordination/record-partner-exchange
+  capability: tech:capability/research-partnership-coordination
+  kind: command
+  operations:
+  - tech:operation/research-partnership-coordination/record-partner-exchange
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/research-partnership-coordination/record-shared-results
+  capability: tech:capability/research-partnership-coordination
+  kind: command
+  operations:
+  - tech:operation/research-partnership-coordination/record-shared-results
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/research-partnership-coordination/list-research-partnerships
+  capability: tech:capability/research-partnership-coordination
+  kind: query
+  operations:
+  - tech:operation/research-partnership-coordination/list-research-partnerships
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: tech:permission/responsibility-allocation/read-allocation
   capability: tech:capability/responsibility-allocation
   kind: query
@@ -786,6 +826,36 @@ permissions:
   ai_agent: none
   description: Lets the holder dispose of a TMLU record once the retention schedule allows it and no legal hold covers it; disposal cannot be undone.
   described: true
+- id: tech:permission/tmlu-review/check-commitment-evidence
+  capability: tech:capability/tmlu-review
+  kind: query
+  operations:
+  - tech:operation/tmlu-review/check-commitment-evidence
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/tmlu-review/record-review-result
+  capability: tech:capability/tmlu-review
+  kind: command
+  operations:
+  - tech:operation/tmlu-review/record-review-result
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/tmlu-review/read-review-status
+  capability: tech:capability/tmlu-review
+  kind: query
+  operations:
+  - tech:operation/tmlu-review/read-review-status
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/transfer-candidate-availability/propose-availability-profile
   capability: tech:capability/transfer-candidate-availability
   kind: command

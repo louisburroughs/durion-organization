@@ -196,6 +196,46 @@ permissions:
   ai_agent: with_person
   description: Lets the holder see whether a team's bonus allocations have been received and paid, for the team as a whole and without any person's pay.
   described: true
+- id: mgmt:permission/break-glass-access-custody/record-critical-account-registration
+  capability: mgmt:capability/break-glass-access-custody
+  kind: command
+  operations:
+  - mgmt:operation/break-glass-access-custody/record-critical-account-registration
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/break-glass-access-custody/record-emergency-access-use
+  capability: mgmt:capability/break-glass-access-custody
+  kind: command
+  operations:
+  - mgmt:operation/break-glass-access-custody/record-emergency-access-use
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/break-glass-access-custody/record-emergency-access-reset
+  capability: mgmt:capability/break-glass-access-custody
+  kind: command
+  operations:
+  - mgmt:operation/break-glass-access-custody/record-emergency-access-reset
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/break-glass-access-custody/check-emergency-access-custody
+  capability: mgmt:capability/break-glass-access-custody
+  kind: query
+  operations:
+  - mgmt:operation/break-glass-access-custody/check-emergency-access-custody
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/capital-allocation/read-funding-envelopes
   capability: mgmt:capability/capital-allocation
   kind: query
@@ -916,6 +956,46 @@ permissions:
   ai_agent: none
   description: Lets a person decline a prepared load, so that the HR/payroll system keeps the rates it held. Never given to an AI agent.
   described: true
+- id: mgmt:permission/internal-capability-assessment/read-capability-assessment
+  capability: mgmt:capability/internal-capability-assessment
+  kind: query
+  operations:
+  - mgmt:operation/internal-capability-assessment/read-capability-assessment
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/internal-capability-assessment/propose-capability-assessment
+  capability: mgmt:capability/internal-capability-assessment
+  kind: command
+  operations:
+  - mgmt:operation/internal-capability-assessment/propose-capability-assessment
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/internal-capability-assessment/approve-capability-assessment
+  capability: mgmt:capability/internal-capability-assessment
+  kind: command
+  operations:
+  - mgmt:operation/internal-capability-assessment/approve-capability-assessment
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/internal-capability-assessment/decline-capability-assessment
+  capability: mgmt:capability/internal-capability-assessment
+  kind: command
+  operations:
+  - mgmt:operation/internal-capability-assessment/decline-capability-assessment
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/internal-corporate-announcements/propose-announcement
   capability: mgmt:capability/internal-corporate-announcements
   kind: command
