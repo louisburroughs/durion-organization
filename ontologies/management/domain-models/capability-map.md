@@ -9,7 +9,7 @@ sources: [mgmt:model/domain-map]
 
 # Management Team capability map
 
-A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 206 capabilities, of which 60 are proposals, with 502 links to other subdomains and domains (168 of them in other teams).
+A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 207 capabilities, of which 61 are proposals, with 502 links to other subdomains and domains (168 of them in other teams).
 
 The domain agents proposed these in December 2026 for breadth, not depth. **None is agreed.** A capability belongs to one subdomain and may span others, in this team or another.
 
@@ -23,7 +23,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | --- | --- | --- |
 | Deterministic | 28 | 0 |
 | AI-autonomous | 16 | 0 |
-| AI-led, human-approved | 76 | 8 |
+| AI-led, human-approved | 77 | 8 |
 | AI-assisted | 69 | 7 |
 | Human-only | 17 | 0 |
 
@@ -353,6 +353,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Membership needs assessment** | Working out which roles and skills the Management Team lacks before it opens a search for a new member. | proposal | **AI-assisted**<br>*AI can map responsibilities against skills held, but members judge what the team actually lacks and can afford.* | **Responsibilities & TMLUs**: view of which responsibilities are uncovered | **Management Team membership steward**, Management Team responsibilities steward |
 | **New member onboarding** | Bringing a newly hired Management Team member into the team's own work, decisions and ways of working until they can carry their responsibilities. | proposal | **AI-assisted**<br>*AI can supply records, context and answers, but joining a consensus team means building working relationships with its members.* | **Responsibilities & TMLUs**: source of the responsibilities the new member takes on<br>**Workplace technology & support**: set-up of the joiner's devices and accounts<br>**People-practice training & materials, Business Support Team**: onboarding materials | **Management Team membership steward**, Management Team responsibilities steward, Management Team work coordinator |
 | **Member resignation intake** | Receiving a Management Team member's resignation and passing it to Employment & separation, where the employment side is handled. | map | **Human-only** (also deterministic)<br>*A resignation is a confidential conversation between people; only the hand-off to Employment & separation is routine.* | **Employment & separation**: destination of the resignation from the team; handling of the employment side<br>**Responsibilities & TMLUs**: reallocation of the resigning member's responsibilities | **Management Team membership steward**, Management Team responsibilities steward |
+| **Vacancy definition** | Describing the role the Management Team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. | proposal | **AI-led, human-approved**<br>*AI drafts the role description from the identified need; the team approves it before asking for the vacancy to be opened. Mirrors Business Support's filler of the same slot (decision of 5 December 2026 that every team fills every slot); not yet reviewed by the team's domain agent.* | – | **Management Team membership steward** |
 
 ### Responsibilities & TMLUs
 

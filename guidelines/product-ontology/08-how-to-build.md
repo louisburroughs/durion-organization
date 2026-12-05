@@ -413,7 +413,7 @@ Before writing specifications, find out what the business has to be able to do. 
 
 A candidate is not yet a catalog concept; step 15 turns agreed candidates into capability concepts.
 
-> **Reference: this repository.** The 29 domain agents proposed the first candidates in one batch; later rounds brought the total to 680, and one was later folded into another (679). None is agreed yet.
+> **Reference: this repository.** The 29 domain agents proposed the first candidates in one batch; later rounds brought the total to 680, one was later folded into another (679), and four were added so that every team fills every slot of the common hiring shape (683). None is agreed yet.
 
 ### Step 12. Review the gaps
 
@@ -467,7 +467,7 @@ Knowing how each capability would be done shows how much of people's time the pr
 
 Bought software is not a provider value. Build or buy is a separate question for when applications are chosen.
 
-> **Reference: this repository.** The attributes and the primary-mode rule are decisions in the Management Team's domain map. Of 679 capabilities, 39 were proposed as human-only and 33 as third-party.
+> **Reference: this repository.** The attributes and the primary-mode rule are decisions in the Management Team's domain map. Of 683 capabilities, 39 were proposed as human-only and 33 as third-party.
 
 ---
 

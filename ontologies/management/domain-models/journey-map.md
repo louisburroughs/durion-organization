@@ -2395,7 +2395,7 @@ Takes the Management Team from a gap in its own membership to a new member who i
 | --- | --- | --- | --- | --- |
 | 1 | Identification of the membership need | Membership needs assessment, Responsibility coverage review | Management Team membership steward, Management Team responsibilities steward | adds Responsibility coverage review (*proposed*): In the journey as first proposed; not yet confirmed as a deliberate difference. |
 | 2 | Confirmation that the hire fits the team budget | Operating budget planning | Management Team budget steward, Management Team membership steward | – |
-| 3 | Consensus to open, and opening of the search within corporate hiring procedures<br>*Gap:* Where a C-level role is being filled, the board sets the C-level roles; how a board-level search joins the team's own selection is not modelled. | Consensus decision-making, Hiring procedures, Role and pay frameworks, Conditions of employment publication | Management Team membership steward, Management Team consensus facilitator, People and pay framework steward | no capability for Vacancy definition (common) (*gap*): The team has no capability for this in its graph. |
+| 3 | Consensus to open, and opening of the search within corporate hiring procedures<br>*Gap:* Where a C-level role is being filled, the board sets the C-level roles; how a board-level search joins the team's own selection is not modelled. | Consensus decision-making, Hiring procedures, Role and pay frameworks, Conditions of employment publication, Vacancy definition | Management Team membership steward, Management Team consensus facilitator, People and pay framework steward | – |
 | 4 | Sourcing of candidates and application intake | Recruiting partner search (Business Support Team), Application intake (Business Support Team), Applicant record keeping (Business Support Team) | Management Team membership steward, Recruiting partner liaison (Business Support Team), Candidate screener (Business Support Team) | – |
 | 5 | Preliminary screening of candidates | Screening criteria definition (Business Support Team), Preliminary candidate screening (Business Support Team) | Candidate screener (Business Support Team), Management Team membership steward | – |
 | 6 | Selection of the new member by consensus | Member selection, Consensus decision-making, Decision conflict handling | Management Team membership steward, Management Team consensus facilitator | adds Decision conflict handling (*proposed*): In the journey as first proposed; not yet confirmed as a deliberate difference. |
@@ -2689,17 +2689,17 @@ The one shape of hiring a team member for every team: from a need for a new memb
 
 | Stage | Business Support Team | Management Team | Product Team | Technical Team |
 | --- | --- | --- | --- | --- |
-| 1 `need` | Staffing needs identification<br>adds Team capacity planning *(proposed)*<br>adds Demand and capacity planning *(proposed)* | Membership needs assessment<br>adds Responsibility coverage review *(proposed)* | *gap: no Need identification (common)*<br>adds Responsibility allocation *(proposed)* | Staffing needs planning<br>adds Mentor capacity monitoring *(proposed)*<br>adds Responsibility cover planning *(proposed)* |
+| 1 `need` | Staffing needs identification<br>adds Team capacity planning *(proposed)*<br>adds Demand and capacity planning *(proposed)* | Membership needs assessment<br>adds Responsibility coverage review *(proposed)* | Membership need identification<br>adds Responsibility allocation *(proposed)* | Staffing needs planning<br>adds Mentor capacity monitoring *(proposed)*<br>adds Responsibility cover planning *(proposed)* |
 | 2 `budget` | Operating budget management | Operating budget planning | Operating budget planning | Operating budget planning |
-| 3 `open` | Consensus decision-making<br>Vacancy definition<br>adds Team decision log *(proposed)* | Consensus decision-making<br>*gap: no Vacancy definition (common)* | Consensus decision-making<br>*gap: no Vacancy definition (common)* | Consensus decision-making<br>*gap: no Vacancy definition (common)* |
+| 3 `open` | Consensus decision-making<br>Vacancy definition<br>adds Team decision log *(proposed)* | Consensus decision-making<br>Vacancy definition | Consensus decision-making<br>Vacancy definition | Consensus decision-making<br>Vacancy definition |
 | 4 `sourcing` | as the shape | as the shape | as the shape | as the shape |
 | 5 `screening` | as the shape | as the shape | as the shape | as the shape |
 | 6 `selection` | Member selection<br>Consensus decision-making | Member selection<br>Consensus decision-making<br>adds Decision conflict handling *(proposed)* | Member selection and hiring<br>Consensus decision-making | Member selection<br>Consensus decision-making<br>adds Conduct and conflict-of-interest application *(proposed)* |
 | 7 `employment` | Hiring under corporate procedures | Team hiring within procedures | Member selection and hiring | Hiring within corporate procedures |
 | 8 `close` | as the shape | as the shape | as the shape | as the shape |
 | Added stages | – | Onboarding into the team's work and ways of working *(proposed)*<br>Allocation of responsibilities to the new member *(proposed)* | – | Placement in the team and workplace set-up *(proposed)* |
-| Differences | 0 decided, 3 proposed, 0 gaps | 0 decided, 4 proposed, 1 gaps | 0 decided, 1 proposed, 2 gaps | 0 decided, 4 proposed, 1 gaps |
+| Differences | 0 decided, 3 proposed, 0 gaps | 0 decided, 4 proposed, 0 gaps | 0 decided, 1 proposed, 0 gaps | 0 decided, 4 proposed, 0 gaps |
 
 ## Capabilities in no journey
 
-Every one of this team's 206 capabilities is used by at least one journey.
+Every one of this team's 207 capabilities is used by at least one journey.

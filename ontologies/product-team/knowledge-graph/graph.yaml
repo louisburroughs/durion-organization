@@ -3400,19 +3400,11 @@ nodes:
       outcome: "The selected person is employed by Durion and is a member of the team"
       hands_to: ["new-member-integration (this file)", "Employment agreement and new-hire intake (Management Team, Human Resources)"]
       deviations:
-        - kind: slot-unfilled
-          stage: need
-          capability: mgmt:capability/common-need-identification
-          reason: "The team has no capability for this in its graph."
         - kind: add-capability
           stage: need
           capability: pt:capability/responsibility-allocation
           reason: "In the journey as first proposed; not yet confirmed as a deliberate difference."
           decision: ""
-        - kind: slot-unfilled
-          stage: open
-          capability: mgmt:capability/common-vacancy-definition
-          reason: "The team has no capability for this in its graph."
       stages:
         - name: "Identification of the membership need"
           of: need
@@ -5612,6 +5604,27 @@ nodes:
       status: draft
       glossary: pt:catalog/glossary
     sources: ["pt:catalog/glossary"]
+
+  - id: pt:capability/membership-need-identification
+    type: Capability
+    label: "Membership need identification"
+    description: "Working out which skills and roles the team lacks, from its work and its members' commitments, and stating the need for a new member."
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can derive skill gaps from work and commitment data; the team states the need. Mirrors Business Support's filler of the same slot (decision of 5 December 2026 that every team fills every slot); not yet reviewed by the team's domain agent."
+  - id: pt:capability/vacancy-definition
+    type: Capability
+    label: "Vacancy definition"
+    description: "Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures."
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI drafts the role description from the identified need; the team approves it before asking for the vacancy to be opened. Mirrors Business Support's filler of the same slot (decision of 5 December 2026 that every team fills every slot); not yet reviewed by the team's domain agent."
 
 edges:
   - from: pt:domain/product-development
@@ -18230,3 +18243,31 @@ edges:
   - from: pt:capability/member-selection-and-hiring
     to: mgmt:capability/common-hiring-within-corporate-procedures
     type: is_a
+  - from: pt:capability/membership-need-identification
+    to: pt:subdomain/membership-hiring
+    type: part_of
+  - from: pt:capability/membership-need-identification
+    to: pt:role/membership-coordinator
+    type: owned_by
+  - from: pt:capability/membership-need-identification
+    to: mgmt:capability/common-need-identification
+    type: is_a
+  - from: pt:journey/member-hiring
+    to: pt:capability/membership-need-identification
+    type: uses
+    props:
+      stage: 1
+  - from: pt:capability/vacancy-definition
+    to: pt:subdomain/membership-hiring
+    type: part_of
+  - from: pt:capability/vacancy-definition
+    to: pt:role/membership-coordinator
+    type: owned_by
+  - from: pt:capability/vacancy-definition
+    to: mgmt:capability/common-vacancy-definition
+    type: is_a
+  - from: pt:journey/member-hiring
+    to: pt:capability/vacancy-definition
+    type: uses
+    props:
+      stage: 3

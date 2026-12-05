@@ -1532,9 +1532,9 @@ Takes a Product Team from a gap in its membership to a newly hired member placed
 
 | # | Stage | Capabilities | Roles | Differences from the shape |
 | --- | --- | --- | --- | --- |
-| 1 | Identification of the membership need | Responsibility allocation | TMLU steward, Membership coordinator | no capability for Need identification (common) (*gap*): The team has no capability for this in its graph.<br>adds Responsibility allocation (*proposed*): In the journey as first proposed; not yet confirmed as a deliberate difference. |
+| 1 | Identification of the membership need | Responsibility allocation, Membership need identification | TMLU steward, Membership coordinator | adds Responsibility allocation (*proposed*): In the journey as first proposed; not yet confirmed as a deliberate difference. |
 | 2 | Check of the hire against the team budget<br>*Gap:* The corporate personnel and budget procedures a hire must fit are not yet defined (domain map open question 3). | Operating budget planning, Budget planning advice (Business Support Team) | Team finance steward, Pricing and budget advisor (Business Support Team) | – |
-| 3 | Consensus to open, and opening of the vacancy within corporate hiring procedures | Consensus decision-making, Hiring procedures (Management Team), Role and pay frameworks (Management Team), Conditions of employment publication (Management Team), Role and pay framework alignment (Business Support Team) | Consensus facilitator, Membership coordinator, People and pay framework steward (Management Team) | no capability for Vacancy definition (common) (*gap*): The team has no capability for this in its graph. |
+| 3 | Consensus to open, and opening of the vacancy within corporate hiring procedures | Consensus decision-making, Hiring procedures (Management Team), Role and pay frameworks (Management Team), Conditions of employment publication (Management Team), Role and pay framework alignment (Business Support Team), Vacancy definition | Consensus facilitator, Membership coordinator, People and pay framework steward (Management Team) | – |
 | 4 | Sourcing of candidates and application intake | Recruiting partner search (Business Support Team), Recruiting partner engagement support (Business Support Team), Application intake (Business Support Team), Applicant record keeping (Business Support Team) | Recruiting partner liaison (Business Support Team), Candidate screener (Business Support Team), Membership coordinator | – |
 | 5 | Preliminary screening of candidates (on request) | Preliminary candidate screening (Business Support Team) | Candidate screener (Business Support Team), Membership coordinator | – |
 | 6 | Interviewing and selection of the candidate by the team | Member selection and hiring, Consensus decision-making, Hiring and interviewing training and materials (Business Support Team) | Membership coordinator, Consensus facilitator, People-practice trainer (Business Support Team) | – |
@@ -2371,4 +2371,4 @@ Carries out a retirement the Management Team has decided, so customers are notif
 
 ## Capabilities in no journey
 
-Every one of this team's 171 capabilities is used by at least one journey.
+Every one of this team's 173 capabilities is used by at least one journey.

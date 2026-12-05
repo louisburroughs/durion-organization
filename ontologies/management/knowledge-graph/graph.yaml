@@ -5856,10 +5856,6 @@ nodes:
           capability: mgmt:capability/responsibility-coverage-review
           reason: "In the journey as first proposed; not yet confirmed as a deliberate difference."
           decision: ""
-        - kind: slot-unfilled
-          stage: open
-          capability: mgmt:capability/common-vacancy-definition
-          reason: "The team has no capability for this in its graph."
         - kind: add-capability
           stage: selection
           capability: mgmt:capability/decision-conflict-handling
@@ -7104,6 +7100,17 @@ nodes:
       status: draft
       glossary: mgmt:catalog/glossary
     sources: ["mgmt:catalog/glossary"]
+
+  - id: mgmt:capability/vacancy-definition
+    type: Capability
+    label: "Vacancy definition"
+    description: "Describing the role the Management Team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures."
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI drafts the role description from the identified need; the team approves it before asking for the vacancy to be opened. Mirrors Business Support's filler of the same slot (decision of 5 December 2026 that every team fills every slot); not yet reviewed by the team's domain agent."
 
 edges:
   - from: mgmt:domain/human-resources
@@ -22510,3 +22517,17 @@ edges:
     props:
       basis: "Management domain map, decision of 5 December 2026; contracts/common-consensus-decision-making.md guarantee 8"
       note: "A hiring decision the team cannot reach by consensus goes first to Business Support's consensus facilitation. On failure only. Not for the Management Team's own hires."
+  - from: mgmt:capability/vacancy-definition
+    to: mgmt:subdomain/membership-hiring
+    type: part_of
+  - from: mgmt:capability/vacancy-definition
+    to: mgmt:role/management-membership-steward
+    type: owned_by
+  - from: mgmt:capability/vacancy-definition
+    to: mgmt:capability/common-vacancy-definition
+    type: is_a
+  - from: mgmt:journey/mgmt-member-hiring
+    to: mgmt:capability/vacancy-definition
+    type: uses
+    props:
+      stage: 3

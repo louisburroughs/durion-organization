@@ -9,7 +9,7 @@ sources: [tech:model/domain-map]
 
 # Technical Team capability map
 
-A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 157 capabilities, of which 63 are proposals, with 257 links to other subdomains and domains (153 of them in other teams).
+A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 158 capabilities, of which 64 are proposals, with 257 links to other subdomains and domains (153 of them in other teams).
 
 The domain agents proposed these in December 2026 for breadth, not depth. **None is agreed.** A capability belongs to one subdomain and may span others, in this team or another.
 
@@ -23,7 +23,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | --- | --- | --- |
 | Deterministic | 23 | 0 |
 | AI-autonomous | 12 | 0 |
-| AI-led, human-approved | 66 | 0 |
+| AI-led, human-approved | 67 | 0 |
 | AI-assisted | 51 | 0 |
 | Human-only | 5 | 0 |
 
@@ -317,6 +317,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Hiring within corporate procedures** | Hiring selected members in line with corporate personnel and budget procedures. | map | **AI-led, human-approved** (also deterministic)<br>*Procedure and budget checks are largely rule-following paperwork AI can prepare; a role holder approves each hire before it proceeds.* | **Talent acquisition, Management Team**: the corporate hiring procedures<br>**Recruiting partner sourcing, Business Support Team**: sourcing of recruiting partners<br>**Team budget & profit-share allocation**: confirmation of budget for the hire | **Membership coordinator**, Team budget steward |
 | **Staffing needs planning** | Working out which skills and how many members the team needs, including enough experienced mentors. | proposal | **AI-assisted**<br>*AI can analyse workload and skill gaps, but judging needed skills and mentor capacity depends on members' knowledge of the team.* | **Talent Development (domain)**: statement of mentor and capability needs<br>**Talent acquisition, Management Team**: people strategy and workforce planning | **Membership coordinator**, Talent pathway steward, Work coordinator, Team budget steward |
 | **Membership change handling** | Receiving a member's resignation and passing it to Employment & separation, and adjusting the team's membership when a member leaves or is selected by another team. | map | **AI-assisted** (also deterministic)<br>*Receiving a resignation is a conversation between people; the hand-off to Employment & separation and membership updates can follow rules.* | **Advancement & transfer pathways**: source of transfer outcomes<br>**Employment & separation, Management Team**: destination of the resignation from the team; handling of the employment side | **Membership coordinator**, TMLU steward, Talent pathway steward |
+| **Vacancy definition** | Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. | proposal | **AI-led, human-approved**<br>*AI drafts the role description from the identified need; the team approves it before asking for the vacancy to be opened. Mirrors Business Support's filler of the same slot (decision of 5 December 2026 that every team fills every slot); not yet reviewed by the team's domain agent.* | – | **Membership coordinator** |
 
 ### Responsibilities & TMLUs
 

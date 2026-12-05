@@ -4504,10 +4504,6 @@ nodes:
           capability: tech:capability/responsibility-cover-planning
           reason: "In the journey as first proposed; not yet confirmed as a deliberate difference."
           decision: ""
-        - kind: slot-unfilled
-          stage: open
-          capability: mgmt:capability/common-vacancy-definition
-          reason: "The team has no capability for this in its graph."
         - kind: add-capability
           stage: selection
           capability: tech:capability/conduct-and-conflict-of-interest-application
@@ -5080,6 +5076,17 @@ nodes:
       status: draft
       glossary: tech:catalog/glossary
     sources: ["tech:catalog/glossary"]
+
+  - id: tech:capability/vacancy-definition
+    type: Capability
+    label: "Vacancy definition"
+    description: "Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures."
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI drafts the role description from the identified need; the team approves it before asking for the vacancy to be opened. Mirrors Business Support's filler of the same slot (decision of 5 December 2026 that every team fills every slot); not yet reviewed by the team's domain agent."
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -14758,3 +14765,17 @@ edges:
   - from: tech:capability/hiring-within-corporate-procedures
     to: mgmt:capability/common-hiring-within-corporate-procedures
     type: is_a
+  - from: tech:capability/vacancy-definition
+    to: tech:subdomain/membership-hiring
+    type: part_of
+  - from: tech:capability/vacancy-definition
+    to: tech:role/membership-coordinator
+    type: owned_by
+  - from: tech:capability/vacancy-definition
+    to: mgmt:capability/common-vacancy-definition
+    type: is_a
+  - from: tech:journey/member-hiring
+    to: tech:capability/vacancy-definition
+    type: uses
+    props:
+      stage: 3

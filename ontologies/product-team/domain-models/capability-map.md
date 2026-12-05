@@ -9,7 +9,7 @@ sources: [pt:model/domain-map]
 
 # Product Team capability map
 
-A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 171 capabilities, of which 78 are proposals, with 396 links to other subdomains and domains (171 of them in other teams).
+A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 173 capabilities, of which 80 are proposals, with 396 links to other subdomains and domains (171 of them in other teams).
 
 The domain agents proposed these in December 2026 for breadth, not depth. **None is agreed.** A capability belongs to one subdomain and may span others, in this team or another.
 
@@ -23,7 +23,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | --- | --- | --- |
 | Deterministic | 22 | 0 |
 | AI-autonomous | 19 | 0 |
-| AI-led, human-approved | 61 | 0 |
+| AI-led, human-approved | 63 | 0 |
 | AI-assisted | 63 | 0 |
 | Human-only | 6 | 0 |
 
@@ -251,6 +251,8 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **New member onboarding** | Bringing a new or successor member into the team and preparing them to build, operate and support its product. | proposal | **AI-assisted** (also AI-autonomous)<br>*AI can deliver product and process learning on demand, but joining a team and earning its trust takes members' time.* | **People-practice training & materials, Business Support Team**: source of onboarding materials and training<br>**Workplace technology & support, Management Team**: set-up of the joiner's devices and accounts<br>**Responsibilities & TMLUs**: negotiation of the new member's first commitments<br>**Product succession & continuity**: reliance on successors being brought up to speed | **Membership coordinator**, TMLU steward, Continuity steward |
 | **Member departure handling** | Receiving a member's resignation and passing it to Employment & separation, and handling the team's side of the departure. | map | **AI-assisted** (also deterministic)<br>*Passing the resignation on is a fixed step; the conversation, handover and reallocation need members, with AI helping capture knowledge.* | **Employment & separation, Management Team**: destination of the resignation from the team; handling of the employment side<br>**Responsibilities & TMLUs**: reallocation of the departing member's responsibilities<br>**Product succession & continuity**: destination of the effect on the product's continuity | **Membership coordinator**, TMLU steward, Continuity steward |
 | **Team rebuild cooperation** | Cooperating with the Management Team when the team's first members are formed, or a team that has lost most of its people is rebuilt, from its Product portfolio management, and taking membership back into the team's own hands afterwards. | proposal | **Human-only**<br>*A rare, high-trust negotiation with the Management Team about who forms the team; too few cases and too sensitive for AI.* | **Product portfolio management, Management Team**: formation of the first members and rebuilding of the team<br>**Responsibilities & TMLUs**: negotiation of the formed or rebuilt members' TMLUs<br>**Product succession & continuity**: reliance on the rebuilt team to keep the product supported | **Membership coordinator**, Team governance liaison, TMLU steward, Continuity steward |
+| **Membership need identification** | Working out which skills and roles the team lacks, from its work and its members' commitments, and stating the need for a new member. | proposal | **AI-led, human-approved**<br>*AI can derive skill gaps from work and commitment data; the team states the need. Mirrors Business Support's filler of the same slot (decision of 5 December 2026 that every team fills every slot); not yet reviewed by the team's domain agent.* | – | **Membership coordinator** |
+| **Vacancy definition** | Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. | proposal | **AI-led, human-approved**<br>*AI drafts the role description from the identified need; the team approves it before asking for the vacancy to be opened. Mirrors Business Support's filler of the same slot (decision of 5 December 2026 that every team fills every slot); not yet reviewed by the team's domain agent.* | – | **Membership coordinator** |
 
 ### Responsibilities & TMLUs
 
