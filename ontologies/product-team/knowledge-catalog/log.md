@@ -4,6 +4,7 @@ Structural changes to this catalog, newest first: entries added, moved, retired 
 
 ## 2026-12-05
 
+- Journey *Hiring a team member* (`pt:journey/member-hiring`): binding entries added for *Membership need identification* and *Vacancy definition*, which fill slots of the common shape; the slots' specifications and contracts in the Management catalog govern.
 - The team's hiring capabilities brought into line with the decisions of 5 December 2026 (no budget confirmation; the budget check binds; one consensus, after it): no entry added or removed; error codes and tool operations for a budget confirmation removed. See [the consolidation note](../../management/domain-models/reviews/hiring-consolidation.md).
 
 ## 2026-12-04

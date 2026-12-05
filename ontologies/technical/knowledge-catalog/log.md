@@ -4,6 +4,7 @@ Structural changes to this catalog, newest first: entries added, moved, retired 
 
 ## 2026-12-05
 
+- Journey *Hiring a Technical Team member* (`tech:journey/member-hiring`): 8 capabilities added, 5 as binding entries for slots of the common shape and 3 with entry, specification, contract and tool design (*Mentor capacity monitoring*, *Responsibility cover planning*, *Conduct and conflict-of-interest application*); error codes and glossary terms added. All draft.
 - The team's hiring capabilities brought into line with the decisions of 5 December 2026 (no budget confirmation; the budget check binds; one consensus, after it): no entry added or removed; error codes and tool operations for a budget confirmation removed. See [the consolidation note](../../management/domain-models/reviews/hiring-consolidation.md).
 
 ## 2026-12-04
