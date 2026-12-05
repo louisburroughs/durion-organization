@@ -22498,3 +22498,9 @@ edges:
     props:
       basis: "Management domain map, decision of 5 December 2026; contracts/common-operating-budget-planning.md"
       note: ""
+  - from: mgmt:capability/common-vacancy-definition
+    to: mgmt:capability/common-operating-budget-planning
+    type: requires
+    props:
+      basis: "Management domain map, decision of 5 December 2026; contracts/common-vacancy-definition.md precondition 5"
+      note: "The vacancy cannot be opened until the team's own check gives \"fits\" against the existing budget. It depends on the result of the check, not on a confirmation."
