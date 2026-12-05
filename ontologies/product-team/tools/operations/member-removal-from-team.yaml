@@ -1,0 +1,146 @@
+# Tool design for the capability "Member removal from team". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/member-removal-from-team, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the team decides a removal by consensus, and a removal ends no
+# employment. No operation here decides anything, records a member's position
+# or the reasons, or tells the Management Team anything. The mode is
+# human-only: no AI agent may call any operation, and none has an approval.
+
+id: "pt:tools/operations/member-removal-from-team"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/member-removal-from-team"
+contract: "pt:catalog/contract/member-removal-from-team"
+
+mode: "human-only"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/member-removal-from-team/record-removal-raised"
+    purpose: "Record that members have raised that a member should leave the team, so the matter can go to the team's consensus decision."
+    kind: command
+    when_to_use: >-
+      Use it when members raise that a member should leave the team and the matter is to be brought to the
+      team.
+    when_not_to_use: >-
+      It removes nobody and records no reasons and no member's position. Never use it for a person who is
+      not a member of the team, or for a member who resigns: that is Member departure handling.
+    inputs:
+      - fact: "That members have raised that a member should leave the team; never the reasons"
+        from: "pt:role/membership-coordinator"
+        personal_data: true
+        required: always
+        note: "Held in the team's own records, in Membership & hiring (proposed)."
+      - fact: "That resolution was attempted"
+        from: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: open
+        note: "Whether resolution must be attempted before a removal is not defined (contract open question 2)."
+    outputs:
+      - fact: "That a removal is before the team for its consensus decision"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 4]
+    errors:
+      - "pt.not-found.removal-person-not-a-team-member"
+      - "pt.undecided.resolution-before-removal"
+    permission: "pt:permission/member-removal-from-team/record-removal-raised"
+    callers:
+      roles:
+        - "pt:role/membership-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 2: whether an attempt at resolution is a condition of raising a removal."
+
+  - id: "pt:operation/member-removal-from-team/record-member-removed"
+    purpose: "Record that the team has decided by consensus that the member leaves the team, so the person is no longer a member."
+    kind: command
+    when_to_use: >-
+      Use it once the team has reached consensus that the member leaves the team.
+    when_not_to_use: >-
+      Never without the team's consensus, and never on a vote, a majority or the outcome of an escalation
+      alone. It ends no employment, starts no offboarding and passes nothing to the Management Team; it is
+      not a resignation.
+    inputs:
+      - fact: "That the team has reached consensus that the member leaves the team"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: "From Consensus decision-making. Whether the member concerned takes part is open (contract open question 3)."
+    outputs:
+      - fact: "That the person is no longer a member of the team, and from when"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: true
+      - fact: "That the person is no longer a member of the team, for reallocation of the responsibilities the person held"
+        to: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "pt.not-found.removal-person-not-a-team-member"
+      - "pt.not-ready.removal-not-decided-by-consensus"
+      - "pt.not-permitted.removal-does-not-end-employment"
+      - "pt.not-permitted.team-removal-not-a-resignation"
+      - "pt.undecided.personal-stake-in-decision"
+      - "pt.undecided.persistent-deadlock-criteria"
+      - "pt.undecided.removal-referral-not-agreed"
+      - "pt.undecided.tmlu-record-on-member-leaving"
+    permission: "pt:permission/member-removal-from-team/record-member-removed"
+    callers:
+      roles:
+        - "pt:role/membership-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 3 (the member concerned and the conflict-of-interest rule), 4 (what a removal leads to) and 6 (the TMLU record)."
+
+  - id: "pt:operation/member-removal-from-team/check-removal"
+    purpose: "Tell whether a removal is before the team or has been decided for a member."
+    kind: query
+    when_to_use: >-
+      Use it inside the team to see whether a removal has been raised or recorded, for example before
+      reallocating the responsibilities the person held.
+    when_not_to_use: >-
+      It gives no reasons and no member's position, and it says nothing about the person's employment.
+      Never from outside the team.
+    inputs:
+      - fact: "Which member is asked about"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "That a removal is raised, or that the person is no longer a member of the team and from when"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: true
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "pt.not-found.removal-not-found"
+    permission: "pt:permission/member-removal-from-team/check-removal"
+    callers:
+      roles:
+        - "pt:role/membership-coordinator"
+        - "pt:role/consensus-facilitator"
+        - "pt:role/tmlu-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event and no operation passes a removal, or an employment question that follows one, to Employment & separation (Management Team): no context-map row and no cross-domain contract carries it, and whether a removal leads to termination or redeployment is not decided (contract open questions 1 and 4). The contract stops on pt.undecided.removal-referral-not-agreed."
+  - "mgmt:journey/termination uses this capability at stage 1 (Referral of the case); until the link is agreed, nothing in this design refers a case."
+  - "The graph has no role id for a team member as such or for the member concerned, so who may raise a removal cannot be expressed beyond the Membership coordinator."
+  - "The facts here are personal data about the member concerned; no review of the personal-data flags by Data Management & Security has been done."

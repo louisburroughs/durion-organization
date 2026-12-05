@@ -1,0 +1,176 @@
+# Tool design for the capability "Customer terms negotiation". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/customer-terms-negotiation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a person agrees terms for the team; AI prepares positions and
+# checks them against the set plans and prices. Agreed terms bind nobody until
+# the contract is signed.
+
+id: "pt:tools/operations/customer-terms-negotiation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/customer-terms-negotiation"
+contract: "pt:catalog/contract/customer-terms-negotiation"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/customer-terms-negotiation/check-terms-against-plans-and-prices"
+    purpose: "Check proposed commercial terms against the plans and prices the team has set."
+    kind: query
+    when_to_use: >-
+      Use it while preparing a position, to see whether the terms a customer asks for are on the team's plans and prices.
+    when_not_to_use: >-
+      It changes nothing and agrees nothing.
+      It cannot say whether a discount is within the team pricing limit: the limit has no value and no rule says what counts against it.
+    inputs:
+      - fact: "What the customer proposes"
+        from: "external party: customers"
+        personal_data: true
+        required: always
+        note: "Personal data where the customer is a person or a contact is named (contract Inputs, open)."
+      - fact: "The plans and prices"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Whether the proposed terms are on the plans and prices the team has set"
+        to: "pt:role/account-executive"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1]
+    errors:
+      - "pt.not-ready.prices-and-plans-not-set"
+      - "pt.undecided.negotiated-term-against-pricing-limit"
+      - "bss.undecided.delegated-limit-values"
+    permission: "pt:permission/customer-terms-negotiation/check-terms-against-plans-and-prices"
+    callers:
+      roles:
+        - "pt:role/account-executive"
+        - "pt:role/pricing-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Discounts and non-standard terms against the team pricing limit are open (contract open question 2)."
+
+  - id: "pt:operation/customer-terms-negotiation/record-agreed-terms"
+    purpose: "Record the commercial terms the Account executive and the customer have agreed."
+    kind: command
+    when_to_use: >-
+      Use it when the Account executive and the customer have agreed the commercial terms of a new deal, a renewal, an expansion or a change of terms.
+    when_not_to_use: >-
+      Never use it for a prepared position the customer has not agreed, and never with no person present.
+      It signs nothing: agreed terms bind nobody until the contract is signed.
+      Do not record customer credit; payment is by card on file or prepayment.
+    inputs:
+      - fact: "The terms to agree"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: always
+        note: "A renewal or expansion comes from Customer success & accounts; no context-map row carries it (contract open question 4)."
+      - fact: "The decision on each term"
+        from: "pt:role/account-executive"
+        personal_data: false
+        required: always
+      - fact: "The position on the terms in question"
+        from: "bss:subdomain/contract-support"
+        personal_data: false
+        required: conditional
+        note: "When the team asked for negotiation support; advice only."
+    outputs:
+      - fact: "The agreed commercial terms"
+        to: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "pt.not-ready.prices-and-plans-not-set"
+      - "pt.not-ready.no-terms-to-negotiate"
+      - "pt.declined.customer-credit-not-agreed"
+      - "pt.undecided.negotiated-term-against-pricing-limit"
+      - "pt.undecided.terms-before-screening-result"
+      - "pt.not-permitted.agreed-terms-not-a-signed-contract"
+    permission: "pt:permission/customer-terms-negotiation/record-agreed-terms"
+    callers:
+      roles:
+        - "pt:role/account-executive"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether terms outside the set plans and prices need the team's consensus, and whether screening must come first, are open (contract open questions 3 and 6)."
+
+  - id: "pt:operation/customer-terms-negotiation/record-negotiation-ended-without-agreement"
+    purpose: "Record that a negotiation ended without agreed terms."
+    kind: command
+    when_to_use: >-
+      Use it when the customer and the team do not agree, or the customer withdraws.
+    when_not_to_use: >-
+      Do not use it to close the sales opportunity as lost: that is Opportunity management.
+    inputs:
+      - fact: "That the negotiation ended without agreement"
+        from: "pt:role/account-executive"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That the negotiation ended without agreement"
+        to: "pt:subdomain/sales-customer-contracts"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [2]
+    errors:
+      - "pt.not-ready.no-terms-to-negotiate"
+      - "pt.withdrawn.customer-withdrew-from-negotiation"
+    permission: "pt:permission/customer-terms-negotiation/record-negotiation-ended-without-agreement"
+    callers:
+      roles:
+        - "pt:role/account-executive"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What follows a withdrawal or a failure to agree is not recorded (contract Error behaviour)."
+
+  - id: "pt:operation/customer-terms-negotiation/read-agreed-terms"
+    purpose: "Read the commercial terms agreed with a customer."
+    kind: query
+    when_to_use: >-
+      Use it to see what was agreed, for the draft contract, the signature routing or the register entry.
+    when_not_to_use: >-
+      It changes nothing. What it returns is not a signed contract.
+    inputs:
+      - fact: "The customer and negotiation asked about"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The agreed commercial terms"
+        to: "pt:role/account-executive"
+        personal_data: true
+    preconditions: []
+    guarantees: [3]
+    errors:
+      - "pt.not-found.agreed-terms-not-found"
+      - "pt.not-permitted.agreed-terms-not-a-signed-contract"
+    permission: "pt:permission/customer-terms-negotiation/read-agreed-terms"
+    callers:
+      roles:
+        - "pt:role/account-executive"
+        - "pt:role/pricing-steward"
+        - "pt:role/customer-success-partner"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: no cross-domain contract carries a negotiation-support request or a position (no context-map row), and the drafting link is used by Opportunity management's request."
+  - "The Customer success partner reads agreed terms for renewals on the journeys' evidence; the graph gives that role no edge to this capability."
+  - "The personal-data flags have not been reviewed by Data Management & Security."

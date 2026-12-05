@@ -1234,6 +1234,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/service-catalog-owner
+- id: bss:access/service-level-performance-reporting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/service-level-performance-reporting/issue-performance-report
+  - bss:permission/service-level-performance-reporting/read-performance-report
+  basis: owned_by
+  roles:
+  - bss:role/service-demand-analyst
 - id: bss:access/service-request-handling
   label: Handling teams' service requests
   description: Record each team's request for a Business Support service, route it to the domain that provides it, and review recordings and routings afterwards; never approve or refuse a request.

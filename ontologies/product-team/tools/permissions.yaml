@@ -396,6 +396,36 @@ permissions:
   ai_agent: none
   description: Lets a person see whether an exchange of members has been agreed and which member leaves and which joins.
   described: true
+- id: pt:permission/member-removal-from-team/record-removal-raised
+  capability: pt:capability/member-removal-from-team
+  kind: command
+  operations:
+  - pt:operation/member-removal-from-team/record-removal-raised
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/member-removal-from-team/record-member-removed
+  capability: pt:capability/member-removal-from-team
+  kind: command
+  operations:
+  - pt:operation/member-removal-from-team/record-member-removed
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/member-removal-from-team/check-removal
+  capability: pt:capability/member-removal-from-team
+  kind: query
+  operations:
+  - pt:operation/member-removal-from-team/check-removal
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: pt:permission/member-selection-and-hiring/check-selection-readiness
   capability: pt:capability/member-selection-and-hiring
   kind: query

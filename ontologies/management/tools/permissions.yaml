@@ -156,6 +156,46 @@ permissions:
   ai_agent: unattended
   description: Lets the holder read which benefit plans are on offer under the approved programme; it shows nothing about any employee.
   described: true
+- id: mgmt:permission/board-membership-changes/read-board-change
+  capability: mgmt:capability/board-membership-changes
+  kind: query
+  operations:
+  - mgmt:operation/board-membership-changes/read-board-change
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/board-membership-changes/propose-board-change
+  capability: mgmt:capability/board-membership-changes
+  kind: command
+  operations:
+  - mgmt:operation/board-membership-changes/propose-board-change
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/board-membership-changes/approve-board-change
+  capability: mgmt:capability/board-membership-changes
+  kind: command
+  operations:
+  - mgmt:operation/board-membership-changes/approve-board-change
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/board-membership-changes/decline-board-change
+  capability: mgmt:capability/board-membership-changes
+  kind: command
+  operations:
+  - mgmt:operation/board-membership-changes/decline-board-change
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/board-reporting/read-board-decision
   capability: mgmt:capability/board-reporting
   kind: query
@@ -1496,6 +1536,36 @@ permissions:
   ai_agent: with_person
   description: May send an approved investment case to Capital planning as the portfolio's single message.
   described: true
+- id: mgmt:permission/investor-pitching/propose-pitch-material
+  capability: mgmt:capability/investor-pitching
+  kind: command
+  operations:
+  - mgmt:operation/investor-pitching/propose-pitch-material
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/investor-pitching/check-pitch-material-clearance
+  capability: mgmt:capability/investor-pitching
+  kind: query
+  operations:
+  - mgmt:operation/investor-pitching/check-pitch-material-clearance
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/investor-pitching/record-pitch-presented
+  capability: mgmt:capability/investor-pitching
+  kind: command
+  operations:
+  - mgmt:operation/investor-pitching/record-pitch-presented
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/investor-reporting/propose-investor-report
   capability: mgmt:capability/investor-reporting
   kind: command
@@ -2526,6 +2596,56 @@ permissions:
   ai_agent: with_person
   description: Send the profit participation rules in force, or a change to them, to Business Support to apply in its calculations.
   described: true
+- id: mgmt:permission/regulatory-filings-and-inspections/propose-filing
+  capability: mgmt:capability/regulatory-filings-and-inspections
+  kind: command
+  operations:
+  - mgmt:operation/regulatory-filings-and-inspections/propose-filing
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/regulatory-filings-and-inspections/approve-filing
+  capability: mgmt:capability/regulatory-filings-and-inspections
+  kind: command
+  operations:
+  - mgmt:operation/regulatory-filings-and-inspections/approve-filing
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/regulatory-filings-and-inspections/record-notice-triage
+  capability: mgmt:capability/regulatory-filings-and-inspections
+  kind: command
+  operations:
+  - mgmt:operation/regulatory-filings-and-inspections/record-notice-triage
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/regulatory-filings-and-inspections/record-inspection-outcome
+  capability: mgmt:capability/regulatory-filings-and-inspections
+  kind: command
+  operations:
+  - mgmt:operation/regulatory-filings-and-inspections/record-inspection-outcome
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/regulatory-filings-and-inspections/read-filing-status
+  capability: mgmt:capability/regulatory-filings-and-inspections
+  kind: query
+  operations:
+  - mgmt:operation/regulatory-filings-and-inspections/read-filing-status
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/renewal-and-licence-tracking/check-licence-availability
   capability: mgmt:capability/renewal-and-licence-tracking
   kind: query

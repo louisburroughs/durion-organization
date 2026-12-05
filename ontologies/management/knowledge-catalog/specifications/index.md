@@ -89,6 +89,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Team decision recording](team-decision-recording.feature) | 4 scenarios. | draft |
 | [Team hiring within procedures](team-hiring-within-procedures.feature) | 5 scenarios. | draft |
 | [Team spend reporting](team-spend-reporting.feature) | 5 scenarios. | draft |
+| [Team spending decisions](team-spending-decisions.feature) | 5 scenarios. | draft |
 | [Technical Team placement](technical-team-placement.feature) | 5 scenarios. | draft |
 | [Termination decision](termination-decision.feature) | 4 scenarios. | draft |
 | [Termination execution](termination-execution.feature) | 4 scenarios. | draft |

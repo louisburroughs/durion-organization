@@ -23,6 +23,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Delegated limits publication](delegated-limits-publication.md) | Publishing in the service catalog the limits the Management Team sets for outside buying, delegated contract signature and team pricing, the last of which also covers service credits and refunds. | draft |
 | [Demand and capacity planning](demand-and-capacity-planning.md) | Turning usage into a view of demand so Business Support can plan where its capacity is needed. | draft |
 | [Expense advice](expense-advice.md) | Advises a team on planned and recurring expenses and how they affect its product economics and budget. | draft |
+| [External coach engagement](external-coach-engagement.md) | Brings in an outside coaching provider when a need exceeds in-house coaching, translating the provider's terms at the edge. | draft |
 | [Funding and phasing options](funding-and-phasing-options.md) | Works out funding, phasing or lower-cost alternatives when a team's plan does not fit its budget, so the team has a viable path forward. | draft |
 | [Hiring and interviewing training and materials](hiring-and-interviewing-training.md) | Trains teams in how to hire and interview, and publishes the materials they use, so they can run their own hiring. | draft |
 | [Hiring under corporate procedures](hiring-under-corporate-procedures.md) | Carrying a selected candidate through hiring within corporate personnel and budget procedures. | draft |
@@ -59,6 +60,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Service request intake](service-request-intake.md) | Receiving a team's request for a service, recording it and routing it to the Business Support domain that provides it. | draft |
 | [Service satisfaction measurement](service-satisfaction-measurement.md) | Asking the teams that used a Business Support service how well their request was handled, and reporting the result alongside usage and service level performance. | draft |
 | [Service usage recording](service-usage-recording.md) | Recording what each team requests and uses from Business Support, as a record of use and never as a basis for charging. | draft |
+| [Signature routing](signature-routing.md) | Checks a contract against the delegated signature limits and sends those above them to the Management Team for signature. | draft |
 | [Staffing needs identification](staffing-needs-identification.md) | Working out which skills and roles the team lacks, from service demand and members' commitments. | draft |
 | [Team capacity planning](team-capacity-planning.md) | Balancing the team's available capacity against expected demand for its services. | draft |
 | [Team coaching](team-coaching.md) | Coaches a whole team on working without managers, helping it build its own sustainable ways of working. | draft |

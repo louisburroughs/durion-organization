@@ -39,6 +39,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Strategic domain modeling](strategic-domain-modeling.md) | Modelling the product's domain and dividing it into subdomains, using the Technical Team's ontology methods and coaching. | draft |
 | [Team decision record](team-decision-record.md) | Keeping a record of the team's decisions, including those taken within limits set by the Management Team, so members can find and revisit them. | draft |
 | [Team rebuild cooperation](team-rebuild-cooperation.md) | Cooperating with the Management Team when the team's first members are formed, or a team that has lost most of its people is rebuilt, from its Product portfolio management, and taking membership back into the team's own hands afterwards. | draft |
+| [Team vendor management](team-vendor-management.md) | Managing the team's own vendors and outside service providers, including their performance and renewals. | draft |
 | [Technical Team member selection](technical-team-member-selection.md) | Selecting members from those the Technical Team makes available for transfer. | draft |
 | [TMLU negotiation](tmlu-negotiation.md) | Negotiating each member's TMLU with the team, including new members' first commitments. | draft |
 | [TMLU record keeping](tmlu-record-keeping.md) | Keeping the team's own TMLU records within the team and carrying out the retention rules and legal holds that apply to them. | draft |

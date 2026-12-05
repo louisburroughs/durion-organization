@@ -1,0 +1,107 @@
+---
+id: bss:catalog/contract/signature-routing
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: bss:capability/signature-routing
+graph_nodes: [bss:capability/signature-routing]
+sources: [bss:catalog/capability/signature-routing, bss:catalog/specification/signature-routing, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance, mgmt:catalog/contract/above-limit-contract-signature, bss:catalog/contract/contract-support-to-governance-contracts-above-delegated-limits, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/context-map.md]
+---
+
+# Signature routing: capability contract
+
+Promises a team whose final contract is ready for signature a plain answer to one question, whether the contract is within the published delegated signature limit or above it, and promises that a contract above the limit is sent to the Management Team for signature. Promises everyone that the check judges nothing else and binds nobody. It sits in Contract support. It states no law. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The final contract | The contract as prepared and negotiated, ready for signature | Contract counsel (graph, "Preparation of the final contract for signature"); the team that asked | Open: yes where the counterparty or a named signatory is a person (entry, open question 9) | always |
+| The contract's value and type | The facts the limit is compared with | Open: who states them, and what they are (entry, open question 3) | no | always |
+| The delegated signature limit | The limit as published in the service catalog | Service catalog & service levels (`bss:capability/delegated-limits-publication`); set in Governance (Management Team) | no | always. Open: it has no value |
+| The signature decision | That the contract was signed for the corporation, or returned with reasons | Governance (Management Team; [Above-limit contract signature](../../../management/knowledge-catalog/contracts/above-limit-contract-signature.md), outputs) | yes: who signed. Held in Governance | for a contract that was sent on |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The routing result | Whether the contract is within the delegated signature limit or above it | The team that asked; the Contract counsel | no |
+| The contract for signature | The final contract, with the fact that it exceeds the delegated signature limit | Governance (Management Team); context-map row "contracts above delegated limits" | Open, as the final contract |
+| The record of the routing | The result, and that the contract was or was not sent on | Contract support. Open: whether and how long it is kept (entry, open question 8) | no |
+| The signature outcome | Signed, or returned with reasons | The team that asked | no (who signed stays in Governance) |
+
+## Preconditions
+
+1. A final contract has been prepared for signature, and its value and type are stated (entry, "Starts when"; scenarios, Given "a final contract has been prepared for signature").
+2. The delegated signature limit has been set by the Management Team and published in the service catalog (`bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team`, point 4; `bss:capability/delegated-limits-publication`; specification, Background). Open: the limit has no value.
+3. For sending a contract on: the check found it above the limit (scenario "A contract above the delegated signature limit goes to the Management Team for signature").
+
+## Guarantees
+
+1. A contract found above the delegated signature limit is sent to the Management Team for signature, and the team that asked is told (scenario "A contract above the delegated signature limit goes to the Management Team for signature").
+2. A contract found within the limit is not sent to the Management Team, and the team that asked is told that it is signed under the delegated authority (scenario "A contract within the delegated signature limit is not sent to the Management Team"). Open: who signs it.
+3. The result says only whether the contract is within the limit or above it. The check gives no legal advice and decides nothing about the deal (scenario "The check compares the contract with the published limit and judges nothing else").
+4. The check and the sending sign nothing and bind nobody (scenario "The check and the sending bind nobody").
+5. No limit is assumed: where no value is published for the limit, no result is given (entry, "How it is done"; no scenario, because the case is undecided).
+6. What comes back from Governance for a contract that was sent on, signed or returned with reasons, is recorded and made known to the team that asked (entry, "Ends when"; rests on the Management contract's guarantee 1; no scenario of its own).
+
+## Error behaviour
+
+Codes marked *new* are proposed in this run and are not in `errors.md` yet.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| The contract cannot be tested because the delegated signature limit has no value | `bss.undecided.delegated-limit-values` | No result is given and nothing is assumed about the limit (guarantee 5) | Stops and raises the open question |
+| No final contract has been prepared, or its value and type are not stated | `bss.not-ready.contract-not-ready-for-signature-routing` (*new*) | Nothing is checked or sent on. *Proposed shape:* no scenario covers it | Has the final contract prepared and its value and type stated, then asks again |
+| A contract found within the limit is to be sent to the Management Team | `bss.declined.within-limit-contract-not-sent-for-management-signature` (*new*) | Nothing is sent on (guarantee 2). The Management Team's own contract answers the same case with `mgmt.declined.contract-within-delegated-limit` | Has it signed under the delegated authority |
+| A contract found within the limit is to be signed and no source says which subdomain and role hold the delegated authority | `bss.undecided.delegated-signature-authority-holder` (*new*) | Nothing is signed on an assumption | Stops and raises the open question (entry, open question 1) |
+| The contract is a renewal, an amendment, a notice, a termination or an assignment, and no source says whether the same limits apply | `bss.undecided.signature-limit-for-contract-change-or-ending` (*new*) | Nothing is assumed | Stops and raises the open question (entry, open question 4) |
+| The result of the check is to be treated as a signature, or this capability is asked to bind the corporation | `bss.not-permitted.signing-outside-signature-authority` | Nobody is bound (guarantee 4) | Takes the contract to a person who may sign it |
+| A routing result is asked for and none is recorded for the contract | `bss.not-found.no-signature-routing-result` (*new*) | Nothing is returned | Checks whether the contract was put forward for routing |
+| The contract comes from, or the result is to pass to, a subdomain no context-map row links to Contract support for it | `bss.undecided.contract-support-handover-message` | Open | Stops and raises the open question (open question 3) |
+
+What follows in Governance (who signs, a return with reasons, a withdrawn counterparty) is the Management contract's and carries its codes.
+
+## Rules enforced
+
+- `bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team`: precondition 2 (point 4), guarantees 1 and 2 (points 2 and 3), guarantee 4 (point 1) and the not-permitted error.
+- `mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance`: guarantee 1 (point 2) and the destination of the contract.
+- Context map, design principles ("Product Teams are customers"; "Enable, don't gate"): guarantee 3. Not a catalog rule.
+- Guarantee 5 rests on the graph's mode reason ("once the limits are defined"), not on a catalog rule.
+
+## Related capabilities
+
+Only edges to capabilities of `bss:journey/contract-request-to-signature`.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `bss:capability/signature-routing` | requires | `bss:capability/delegated-limits-publication` | Precondition 2 holds only because the limit has been published in the service catalog |
+| `bss:capability/contract-negotiation-support` | precedes | `bss:capability/signature-routing` | Stage 5, "Negotiation of terms with the counterparty", before stage 6. Order only: a contract may reach routing with no negotiation support |
+| `bss:capability/signature-routing` | triggers | `mgmt:capability/above-limit-contract-signature` | A contract found above the limit is sent to the Management Team for signature (guarantee 1). The Management contract reports no `requires` the other way, because a contract also reaches it from a Product Team |
+| `bss:capability/signature-routing` | precedes | `pt:capability/customer-contract-register` | Stages 6 and 7 before stage 8, "Filing of the signed contract". Order only |
+| `bss:capability/signature-routing` | precedes | `pt:capability/team-vendor-management` | As above |
+| `bss:capability/signature-routing` | precedes | `mgmt:capability/shared-vendor-contract-ownership` | As above |
+| `bss:capability/signature-routing` | precedes | `mgmt:capability/corporate-records-keeping` | As above |
+
+No edge is reported to `pt:capability/contract-signature-routing` or `mgmt:capability/signing-authority-register`, which share stage 6: whether the Product Team's routing and this one are the same check, two checks or alternatives is open (entry, open questions 1 and 2), and no source says this capability reads the list of who may sign.
+
+## Links
+
+- Capability entry: [`../capabilities/signature-routing.md`](../capabilities/signature-routing.md)
+- Specification: [`../specifications/signature-routing.feature`](../specifications/signature-routing.feature)
+- Rules: [`../policies/contract-signature-by-delegated-authority-or-the-management-team.md`](../policies/contract-signature-by-delegated-authority-or-the-management-team.md); [`../../../management/knowledge-catalog/policies/contracts-above-delegated-limits-signed-in-governance.md`](../../../management/knowledge-catalog/policies/contracts-above-delegated-limits-signed-in-governance.md)
+- Decisions: Business Support domain map, Scope decisions, "Contract signature"; Decisions from review, "Who sets the limits for outside buying, delegated signature and team pricing?"
+- Cross-domain contracts it relies on: [`contract-support-to-governance-contracts-above-delegated-limits.md`](contract-support-to-governance-contracts-above-delegated-limits.md) (written with this contract). Not written: the published limit reaching Contract support from Service catalog & service levels (both in Business Support; no context-map row in section 1).
+
+## Open questions
+
+1. Where the delegated authority within the limits sits, and so whether signing within the limits is part of this capability (entry, open question 1). Guarantee 2 stops at telling the team.
+2. Two routes carry a contract above the limits to Governance, this one and the Product Team's own (entry, open question 2).
+3. Requests arrive from subdomains with no row to Contract support for them: the Product Team's Purchasing & outside services, the Management Team's Procurement (its row names drafting only), other Business Support domains (People Enablement, Marketing & Analytics Enablement) and the Technical Team.
+4. The limit has no value, and "value and type" are not defined (entry, open question 3).
+5. Whether renewals, amendments and endings follow the same limits (entry, open question 4).
+6. No context-map row in section 1 carries the published limit from Service catalog & service levels to Contract support; the `requires` edge rests on the graph's `relates_to` edge and the policy.
+7. Guarantees 5 and 6 have no scenario; guarantee 6 rests on another team's contract.
+8. Personal data in a final contract, and whether the routing record is kept (entry, open questions 8 and 9).

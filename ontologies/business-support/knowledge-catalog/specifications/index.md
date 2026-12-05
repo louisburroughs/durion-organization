@@ -23,6 +23,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Delegated limits publication](delegated-limits-publication.feature) | 4 scenarios. | draft |
 | [Demand and capacity planning](demand-and-capacity-planning.feature) | 5 scenarios. | draft |
 | [Expense advice](expense-advice.feature) | 4 scenarios. | draft |
+| [External coach engagement](external-coach-engagement.feature) | 4 scenarios. | draft |
 | [Funding and phasing options](funding-and-phasing-options.feature) | 4 scenarios. | draft |
 | [Hiring and interviewing training and materials](hiring-and-interviewing-training.feature) | 4 scenarios. | draft |
 | [Hiring under corporate procedures](hiring-under-corporate-procedures.feature) | 6 scenarios. | draft |
@@ -59,6 +60,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Service request intake](service-request-intake.feature) | 5 scenarios. | draft |
 | [Service satisfaction measurement](service-satisfaction-measurement.feature) | 5 scenarios. | draft |
 | [Service usage recording](service-usage-recording.feature) | 5 scenarios. | draft |
+| [Signature routing](signature-routing.feature) | 4 scenarios. | draft |
 | [Staffing needs identification](staffing-needs-identification.feature) | 4 scenarios. | draft |
 | [Team capacity planning](team-capacity-planning.feature) | 4 scenarios. | draft |
 | [Team coaching](team-coaching.feature) | 4 scenarios. | draft |

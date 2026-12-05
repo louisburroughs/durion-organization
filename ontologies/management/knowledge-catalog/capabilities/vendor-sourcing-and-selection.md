@@ -1,0 +1,98 @@
+---
+id: mgmt:catalog/capability/vendor-sourcing-and-selection
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/vendor-sourcing-and-selection]
+sources:
+  - ontologies/management/domain-models/domain-map.md (Shared Operations, Procurement; Decisions from review, "Who runs workplace technology and buys for the corporation?"; "Who holds the contract and owns the relationship with a vendor every product depends on, such as the billing provider?")
+  - ontologies/management/domain-models/context-map.md (Suppliers and Procurement; Technical Team and Procurement; Benefits & wellness providers and Organizational well-being)
+  - ontologies/management/domain-models/journey-map.md (Choosing and renewing the benefits programme, stage 3; Buying for the corporation, stage 2; Managing a corporate vendor from selection to exit, stage 1; Screening a party against sanctions and export restrictions, stage 1)
+  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, basis "proposal"; roles and journeys; none agreed)
+  - mgmt:catalog/policy/corporate-buying-sits-in-procurement
+  - mgmt:catalog/contract/corporate-purchasing
+  - mgmt:catalog/contract/benefits-programme-design
+---
+
+# Vendor sourcing and selection
+
+Finds, compares and chooses suppliers for the corporation's needs from quotes and proposals.
+
+## Where it sits
+
+Procurement subdomain, Shared Operations domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The graph records the capability on the basis of a proposal, not of the domain map's wording. The graph relates it to Compliance (Risk & Compliance) for "screening of the vendors under the trade-compliance programme". Placing the order with the chosen supplier is corporate purchasing; managing the vendor afterwards is corporate vendor management.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Corporate buyer (`mgmt:role/corporate-buyer`).
+- Contributing: Workplace technology planner (`mgmt:role/workplace-technology-planner`; requirements for the workplace technology being sourced); Chief technology officer (`mgmt:role/chief-technology-officer`; technical judgement on candidate suppliers of technology).
+- In *Choosing and renewing the benefits programme*, stage 3, the Corporate buyer works beside the Well-being and safety coordinator (journey map).
+
+## How it is done
+
+Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can find suppliers and compare quotes and proposals; a role holder makes each choice because it commits the corporation.
+
+## Starts when
+
+A need of the corporation calls for a supplier to be chosen (*Buying for the corporation*, stage 2, after the confirmation of need and budget; trigger of *Managing a corporate vendor from selection to exit*: "A corporate need calls for a new vendor"). In `mgmt:journey/benefits-programme-renewal`, stage 3: providers are to be selected for the benefit plans, after the review of the current plans and the check of benefits obligations.
+
+## Ends when
+
+A supplier has been chosen for the need (graph description). The contract, the order and the vendor relationship are other capabilities (*Buying for the corporation*, stages 3 and 4; `mgmt:journey/benefits-programme-renewal`, stage 4).
+
+## Exceptions
+
+Settled by a recorded decision:
+
+- The purchase is a Product Team's own. Its supplier is not chosen here: Product Teams place their own orders and manage their own vendors within their limits ([buying for the corporation sits in Procurement](../policies/corporate-buying-sits-in-procurement.md), point 2).
+- The vendor is one every product depends on. It is not selected here: the Technical Team keeps selecting the vendor (Management domain map, Decisions from review; context map, "Selection of vendors every product depends on").
+
+Following from the capability's candidate mode (not a decision):
+
+- The Corporate buyer has not approved the choice, or declines it: no supplier stands as chosen.
+
+Not settled; each is an open question:
+
+- Whether a supplier must be screened under the trade-compliance programme, or meet Business Support's vendor security requirements, before it can be chosen.
+- No supplier answers, or no quote or proposal meets the need.
+- Who chooses when the need is another domain's outside expert provider: in the benefits journey the choice of plans sits in benefits programme design and the context map connects benefits providers to Organizational well-being directly.
+- The need is withdrawn while suppliers are being compared.
+- What a choice is measured against: no selection criteria are recorded.
+
+## Rules it depends on
+
+- [Buying for the corporation sits in Procurement and is paid through Payables](../policies/corporate-buying-sits-in-procurement.md) (Management Team, draft): points 1 and 2, and its open question on outside expert services of other domains.
+- [Workplace technology stays within Business Support's security and access policies](../policies/workplace-technology-within-security-and-access-policies.md) (Management Team, draft): what is sourced for workplace technology stays within those policies.
+- [Benefit plans under federal law](../policies/benefit-plans-under-federal-law.md) (Management Team, draft; external constraint; US federal and Canada federal only). Linked for the benefits journey only: this capability states none of it, and whether choosing a benefits provider carries duties of its own is listed as evidence needed.
+- "Personal data stays inside this domain" (Management context map, section 2, Human Resources). Recorded there, with no catalog entry: a need that comes from Human Resources reaches Procurement without facts about any person.
+- The decision that the Technical Team selects vendors every product depends on (Management domain map, Decisions from review; no catalog entry).
+- The limits for outside buying (Governance; Management glossary, "Delegated limits"). Not yet defined, so no rule can be linked.
+
+## Used by
+
+- `mgmt:journey/benefits-programme-renewal`, stage 3, "Selection of providers and plans".
+- Management journey map: *Buying for the corporation* (2), *Managing a corporate vendor from selection to exit* (1), *Running well-being programmes* (3), *Arranging the outside audit* (1), *Placing and renewing the corporation's insurance* (2), *Screening a party against sanctions and export restrictions* (1), *Gaining and keeping a certification* (2), *Introducing, running and retiring an internal system* (2), *Spending the Management Team's operating budget* (2).
+- Per the other teams' graphs: `bss:journey/vendor-security-assessment` (5), `tech:journey/build-or-buy-decision` (4).
+
+## Specification
+
+[`../specifications/vendor-sourcing-and-selection.feature`](../specifications/vendor-sourcing-and-selection.feature)
+
+## Contract
+
+[`../contracts/vendor-sourcing-and-selection.md`](../contracts/vendor-sourcing-and-selection.md) (draft). No cross-domain contract: no context-map row carries a need into Procurement or a supplier to Compliance for screening.
+
+## Open questions
+
+1. Who chooses a benefits provider. Stage 3 names this capability and benefits programme design together; the benefits programme design contract has a role holder in Organizational well-being choose the programme from an adviser's options, and the context map connects "Benefits & wellness providers" to Organizational well-being, not to Procurement. Whether the Corporate buyer chooses the provider, the Well-being and safety coordinator chooses the plans, or one choice covers both is not recorded.
+2. Whether every outside expert service another Management domain uses is sourced here (policy, open question 4). The journey maps propose it case by case; for insurers and brokers it is a recorded gap.
+3. Whether screening under the trade-compliance programme is a condition of a choice. *Buying for the corporation* places Sanctions and export screening in the same stage; the benefits journey does not name it. No context-map row links Procurement and Compliance, and the law behind the screening is not in the RAG.
+4. Whether Business Support's vendor security requirements are a condition of a choice (*Managing a corporate vendor from selection to exit*, stage 2, places them after sourcing).
+5. What a choice is measured against, how many quotes or proposals are needed, and whether a choice may be made from one supplier: nothing is recorded.
+6. Whether the confirmation of need and budget (*Buying for the corporation*, stage 1) is required before sourcing starts, and whether the approval of the choice and the approval of the order (corporate purchasing) are one approval or two.
+7. No context-map row carries a need from another Management domain into Procurement (the same gap as corporate purchasing, open question 4).
+8. A supplier's contact is often a person. Whether quotes and proposals held here carry personal data is not recorded.
+9. The Technical Team's journey *build or buy decision* uses this capability at stage 4, while the decision gives the selection of vendors every product depends on to the Technical Team: where a bought technical component that is not shared is sourced is not recorded.
+10. "Supplier" and "vendor" are used for the same parties.

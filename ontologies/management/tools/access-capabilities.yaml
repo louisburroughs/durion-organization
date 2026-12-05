@@ -137,6 +137,18 @@ access_capabilities:
   - mgmt:role/management-budget-steward
   - mgmt:role/financial-controller
   - mgmt:role/treasurer
+- id: mgmt:access/board-membership-changes
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/board-membership-changes/read-board-change
+  - mgmt:permission/board-membership-changes/propose-board-change
+  - mgmt:permission/board-membership-changes/approve-board-change
+  - mgmt:permission/board-membership-changes/decline-board-change
+  basis: owned_by
+  roles:
+  - mgmt:role/corporate-secretary
 - id: mgmt:access/board-reporting-contribute-technology
   label: Contributing technology reporting to the board pack
   description: Putting technology reporting into the board pack and seeing what the board decided.
@@ -987,6 +999,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/portfolio-steward
+- id: mgmt:access/investor-pitching
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/investor-pitching/propose-pitch-material
+  - mgmt:permission/investor-pitching/check-pitch-material-clearance
+  - mgmt:permission/investor-pitching/record-pitch-presented
+  basis: owned_by
+  roles:
+  - mgmt:role/investor-relations-officer
 - id: mgmt:access/ip-assignment-approval
   label: Approve IP assignments
   description: Check, approve or decline the IP assignments Business Support prepares, and confirm the record of those executed.
@@ -1570,6 +1593,19 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/chief-executive-officer
+- id: mgmt:access/regulatory-filings-and-inspections
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/regulatory-filings-and-inspections/propose-filing
+  - mgmt:permission/regulatory-filings-and-inspections/approve-filing
+  - mgmt:permission/regulatory-filings-and-inspections/record-notice-triage
+  - mgmt:permission/regulatory-filings-and-inspections/record-inspection-outcome
+  - mgmt:permission/regulatory-filings-and-inspections/read-filing-status
+  basis: owned_by
+  roles:
+  - mgmt:role/compliance-officer
 - id: mgmt:access/report-to-investors
   label: Report to investors and shareholders
   description: Draft reports to investors and shareholders, approve or decline them, deliver what was approved and read what was delivered.

@@ -1,0 +1,44 @@
+# id: mgmt:catalog/specification/team-spending-decisions
+# status: draft
+# steward: TBD
+# capability: mgmt:capability/team-spending-decisions
+# sources: ontologies/management/domain-models/domain-map.md (Team Management, Team budget & profit-share
+#          allocation; Capital planning; Procurement; Consensus decisions & escalation),
+#          ontologies/management/knowledge-graph/graph.yaml (description, mode reason and edges, candidates)
+# rules: mgmt:catalog/policy/corporate-buying-sits-in-procurement, mgmt:catalog/policy/portfolio-capital-apart-from-corporate-own-spending
+# Not covered, because undecided: which items are routine and need no collective decision; an item that
+# does not fit the operating budget; a member's personal stake in an item; whether a confirmation of need
+# and budget is required before an order. See Open questions in capabilities/team-spending-decisions.md.
+Feature: Team spending decisions
+
+  Background:
+    Given the Management Team has its own operating budget
+
+  Scenario: The team decides an item of its own operating spending
+    Given a member has stated something the Management Team needs to buy or pay for from its own budget
+    When the team reaches consensus to spend on it
+    Then the spending is decided from the Management Team's own operating budget
+    And what the team has decided to purchase is passed on to be bought for the corporation in Procurement
+
+  Scenario: An item the team has not agreed is not decided
+    Given a member has stated something the Management Team needs to buy or pay for from its own budget
+    When the team does not reach consensus to spend on it
+    Then no spending is decided
+    And nothing is passed on to be bought
+
+  Scenario: Corporate retained funds are not spent by a team spending decision
+    Given a request to spend corporate retained funds
+    When it is put forward as a spending decision of the Management Team
+    Then it is not decided as team spending
+    And it is taken to Capital planning
+
+  Scenario: Another team's funding is not a team spending decision
+    Given a Product Team asks for funding beyond its own budget
+    When the request is put forward as a spending decision of the Management Team
+    Then it is not decided from the Management Team's own operating budget
+    And it is taken to Capital planning, where funding envelopes for the portfolio sit
+
+  Scenario: An AI agent prepares the case and does not decide
+    Given a case for a spending item has been prepared with the help of AI
+    When the case is put to the team
+    Then the choice of what to spend on remains the team's

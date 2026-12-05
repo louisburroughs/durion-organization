@@ -66,7 +66,7 @@ Not settled; each is an open question:
 ## Used by
 
 - `mgmt:journey/capital-raise`, stage 3, "Preparation of the pitch and materials cleared for release".
-- Also, per the graph, one other use in the Management Team's journeys; not examined for this entry.
+- No other journey uses it in the graph.
 
 ## Specification
 

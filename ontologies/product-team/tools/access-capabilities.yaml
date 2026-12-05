@@ -277,6 +277,17 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/tmlu-steward
+- id: pt:access/member-removal-from-team
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/member-removal-from-team/record-removal-raised
+  - pt:permission/member-removal-from-team/record-member-removed
+  - pt:permission/member-removal-from-team/check-removal
+  basis: owned_by
+  roles:
+  - pt:role/membership-coordinator
 - id: pt:access/member-resignation-handling
   label: Handle a member's resignation for the team
   description: Receiving a member's resignation in the team, passing it to Employment & separation for the employment side and telling the roles who handle the team's side of the departure.

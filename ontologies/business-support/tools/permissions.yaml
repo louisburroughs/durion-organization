@@ -1626,6 +1626,26 @@ permissions:
   ai_agent: unattended
   description: 'Read the published service catalog: which Business Support services exist and how to ask for each. Holds no personal data.'
   described: true
+- id: bss:permission/service-level-performance-reporting/issue-performance-report
+  capability: bss:capability/service-level-performance-reporting
+  kind: command
+  operations:
+  - bss:operation/service-level-performance-reporting/issue-performance-report
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/service-level-performance-reporting/read-performance-report
+  capability: bss:capability/service-level-performance-reporting
+  kind: query
+  operations:
+  - bss:operation/service-level-performance-reporting/read-performance-report
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/service-request-intake/record-service-request
   capability: bss:capability/service-request-intake
   kind: command
