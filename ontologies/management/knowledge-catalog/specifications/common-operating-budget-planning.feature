@@ -23,7 +23,7 @@ Feature: Operating budget planning (common)
 
   # Journey: mgmt:journey/common-member-hiring, stage 2
   Scenario: The cost of a planned hire is set against the team's operating budget
-    Given the team has identified, by consensus, a need for a new member
+    Given a need for a new member has been stated
     And the team's membership role has supplied the cost of the planned hire
     When the team's budget role sets that cost against the team's operating budget
     Then the team knows whether the planned hire fits its operating budget

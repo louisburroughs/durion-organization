@@ -53,12 +53,12 @@ A slot has no mode and no provider. Each filler carries its own (candidates); th
 ## Starts when
 
 - A new budget period approaches, or the current budget no longer fits the team's plans (Product Team entry; Business Support entry, "a budget period begins, or the team's funding changes").
-- A need arises that the agreed budget does not cover. In "Hiring a team member (common shape)": the team has identified a need for a new member (stage 1), and the cost of the planned hire is then checked against the team budget (stage 2).
+- A need arises that the agreed budget does not cover. In "Hiring a team member (common shape)": a need for a new member has been stated (stage 1), and the cost of the planned hire is then checked against the team budget (stage 2). The need is not agreed by a consensus decision of its own before the check.
 
 ## Ends when
 
 - The team has agreed the operating budget, or a revised budget, by consensus, and the team records the decision.
-- In the hiring journey: the team knows whether the planned hire fits its operating budget, and the journey moves to the consensus to open, and the opening of, the vacancy within corporate hiring procedures (stage 3).
+- In the hiring journey: the team knows whether the planned hire fits its operating budget, and the journey moves to the consensus to open, and the opening of, the vacancy within corporate hiring procedures (stage 3), where the team decides knowing the need and the result of the check.
 
 ## Exceptions
 
@@ -97,7 +97,7 @@ None. The cost set against the budget is the cost of a planned position, never o
 
 Listed, not decided. Unless stated, the common files keep the Product Team's wording. The Technical and Management fillers have no entry, so nothing is known of their versions beyond the graph descriptions ("Preparing and agreeing the Technical Team's operating budget"; "Setting the Management Team's own operating budget").
 
-1. **Where the check falls in the hiring journey, and so its first precondition.** Product Team: stage 2, after the membership need is identified by consensus and before the vacancy is opened. Business Support: stage 3, after the team has agreed by consensus to open a vacancy, alongside the definition of the vacancy. The common shape puts the check at stage 2.
+1. **Where the check falls in the hiring journey, and so its first precondition.** Settled by the decision of 5 December 2026 (Management domain map, Decisions from review): the need is stated at stage 1, the planned hire is checked against the budget at stage 2, and the only consensus before selection is the consensus to open the vacancy, at stage 3. The need is not agreed by a consensus decision of its own, so the first precondition of the check is that a membership need has been stated. The two fillers' versions were written before the decision and still differ from it (Product Team: the need is identified by consensus before the check; Business Support: the check comes at stage 3, after the consensus to open a vacancy).
 2. **What the check hands on.** Product Team: a result (fits / does not fit) known to the team. Business Support: the result and also a **budget confirmation** given by the team's budget role to Membership & hiring, for a vacancy that fits, which Vacancy definition and Hiring under corporate procedures then take as a precondition. The Management Team's own hand-over contract also expects a confirmation (`mgmt.not-ready.team-budget-fit-not-confirmed`). The common files state the result only.
 3. **What is costed.** Product Team: "the cost of the planned hire" (a planned position). Business Support: "the cost of the planned vacancy" for a published role, supplied from Vacancy definition, which in the common shape comes a stage later.
 4. **A hire that does not fit.** Product Team: an outcome, not a failure; Business Support sets out alternatives and the team decides. Business Support: open; whether the Business Support Team takes budget advice from its own Financial Advisory domain for its own budget is not recorded, and no rule says whether the vacancy stops, waits or goes to a change of budget.
@@ -113,7 +113,7 @@ Listed, not decided. Unless stated, the common files keep the Product Team's wor
 2. What happens to a hire that does not fit and for which no alternative is taken.
 3. How a planned hire is costed (published base pay only, or with benefits, employer payroll taxes and equipment) and where the figures come from. Needs agreement from `mgmt-human-resources` and `mgmt-finance-investor-relations`. The answer depends on US federal law and the state the hire works in (not known), and differs in Canada; no source is in the RAG.
 4. Whether the check needs its own consensus decision when the hire changes the agreed budget; stage 2 of the shape lists no consensus capability.
-5. Whether the membership need is agreed by consensus at stage 1; the shape lists no consensus capability there, yet both fillers make a consensus decision their first precondition (Differences, 1).
+5. Settled; no longer open (Differences, 1). The number is kept so that references to the questions below still hold.
 6. Whether the check produces a budget confirmation, what "confirmed" means, and whether it is the same fact the hand-over at stage 7 needs (Differences, 2).
 7. The budget period, and whether the budget must be the agreed one for the current period.
 8. Who holds the team's budget role in each team is a role question, parked in the Management domain map's open questions.

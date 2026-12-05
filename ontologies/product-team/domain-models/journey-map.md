@@ -1525,7 +1525,7 @@ Confirms before a release, and on a schedule, that the bundle's indexes are curr
 Takes a Product Team from a gap in its membership to a newly hired member placed in the team, within corporate personnel and budget procedures.
 
 - **Kind:** lifecycle
-- **Trigger:** The team identifies, by consensus, a need for a new member
+- **Trigger:** The team identifies a need for a new member
 - **Outcome:** The selected person is employed by Durion and is a member of the team
 - **Leads to:** new-member-integration (this file); Employment agreement and new-hire intake (Management Team, Human Resources)
 - **Shape:** Hiring a team member (common shape) (`mgmt:journey/common-member-hiring`). Differences from the shape are listed per stage: *decided* or *proposed* (no decision yet).
