@@ -175,6 +175,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/corporate-buyer
+- id: mgmt:access/corporate-restructuring-and-transactions
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/corporate-restructuring-and-transactions/read-corporate-transaction
+  - mgmt:permission/corporate-restructuring-and-transactions/propose-corporate-transaction-plan
+  - mgmt:permission/corporate-restructuring-and-transactions/record-corporate-transaction-decision
+  - mgmt:permission/corporate-restructuring-and-transactions/issue-departure-signal
+  - mgmt:permission/corporate-restructuring-and-transactions/record-corporate-transaction-outcome
+  basis: owned_by
+  roles:
+  - mgmt:role/chief-executive-officer
 - id: mgmt:access/corporate-strategy-contribution
   label: Contributing to the corporate themes and goals
   description: Read the themes and goals that are set and put drafts and input before the Management Team, without recording or publishing them.
@@ -543,6 +556,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/compliance-officer
+- id: mgmt:access/outplacement-support
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/outplacement-support/propose-outplacement-arrangement
+  - mgmt:permission/outplacement-support/approve-outplacement-arrangement
+  - mgmt:permission/outplacement-support/decline-outplacement-arrangement
+  - mgmt:permission/outplacement-support/hand-over-departing-employee-to-provider
+  - mgmt:permission/outplacement-support/record-provider-outcome
+  basis: owned_by
+  roles:
+  - mgmt:role/employment-and-separation-officer
 - id: mgmt:access/own-team-hire-hand-over
   label: Hand over the Management Team's own hire
   description: 'Carry the team''s side of hiring a member the Management Team has selected: check that the hire is ready and hand the selected person over to be employed.'

@@ -1,0 +1,217 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/outplacement-support"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/outplacement-support"
+contract: "mgmt:catalog/contract/outplacement-support"
+
+mode: "ai-led-human-approved"
+provider: "third-party"
+
+realization: provider_handover
+realization_note: "The help is given by an outside outplacement provider; the operations describe the hand-over and what comes back, not the provider's work."
+
+operations:
+  - id: "mgmt:operation/outplacement-support/propose-outplacement-arrangement"
+    purpose: "Prepare the arrangement of outplacement help for one departing employee."
+    kind: command
+    when_to_use: >-
+      Use it when a person's departure is established and an outplacement provider is under contract.
+      The proposal goes to the accountable role for approval.
+    when_not_to_use: >-
+      Do not use it to decide who is offered the help or with what scope: neither is recorded.
+      It contracts no provider and hands nobody over.
+    inputs:
+      - fact: "The departing employee"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+      - fact: "The contracted outplacement provider"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: always
+        note: "Open: no context-map row links Procurement and Employment & separation."
+    outputs:
+      - fact: "The proposed arrangement"
+        to: "mgmt:role/employment-and-separation-officer"
+        personal_data: true
+      - fact: "The request to contract a provider"
+        to: "mgmt:subdomain/procurement"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 3]
+    errors:
+      - "mgmt.not-ready.departure-not-established"
+      - "mgmt.not-ready.no-outplacement-provider-contracted"
+      - "mgmt.undecided.outplacement-eligibility-and-scope"
+    permission: "mgmt:permission/outplacement-support/propose-outplacement-arrangement"
+    callers:
+      roles:
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/employment-and-separation-officer"
+      moment: before_effect
+      what_is_approved: "The arrangement of outplacement help for this departure."
+    open: true
+    open_note: "Who is offered the help, with what scope and at whose cost are open (contract error behaviour; entry, open questions 1 and 5)."
+
+  - id: "mgmt:operation/outplacement-support/approve-outplacement-arrangement"
+    purpose: "Approve the arrangement of outplacement help for one departure."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role agrees to the proposed arrangement for that departure.
+    when_not_to_use: >-
+      Never called by an AI agent. It is not a decision about the separation and changes no termination decision.
+    inputs:
+      - fact: "The proposed arrangement"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The approved arrangement"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 3]
+    errors:
+      - "mgmt.not-ready.no-outplacement-provider-contracted"
+      - "mgmt.undecided.outplacement-eligibility-and-scope"
+    permission: "mgmt:permission/outplacement-support/approve-outplacement-arrangement"
+    callers:
+      roles:
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/employment-and-separation-officer"
+      moment: before_effect
+      what_is_approved: "That outplacement help is arranged for this departing employee with the contracted provider."
+    open: false
+
+  - id: "mgmt:operation/outplacement-support/decline-outplacement-arrangement"
+    purpose: "Decline a proposed arrangement, so that it does not stand."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role does not agree to the proposed arrangement.
+    when_not_to_use: >-
+      Never called by an AI agent. Do not use it to record that the departing employee did not take up the help.
+    inputs:
+      - fact: "The proposed arrangement"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "That the arrangement does not stand"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1]
+    errors:
+      - "mgmt.declined.outplacement-arrangement-not-approved"
+    permission: "mgmt:permission/outplacement-support/decline-outplacement-arrangement"
+    callers:
+      roles:
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/employment-and-separation-officer"
+      moment: before_effect
+      what_is_approved: "That the proposed arrangement is declined."
+    open: true
+    open_note: "On what grounds an arrangement may be declined is not recorded (entry, open question 1)."
+
+  - id: "mgmt:operation/outplacement-support/hand-over-departing-employee-to-provider"
+    purpose: "Hand a departing employee over to the contracted outplacement provider under an approved arrangement."
+    kind: command
+    when_to_use: >-
+      Use it when the arrangement for the departure is approved and the departing employee takes up the help.
+    when_not_to_use: >-
+      Do not use it without an approved arrangement or against the person's choice. It hands over
+      nothing about the termination case or what it rests on.
+    inputs:
+      - fact: "The approved arrangement"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+      - fact: "Whether the person takes up the help"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "Open: how the departing employee is asked (contract Inputs)."
+    outputs:
+      - fact: "The departing employee, handed over to the provider"
+        to: "external party: outplacement provider"
+        personal_data: true
+      - fact: "That a person is in transition support"
+        to: "mgmt:subdomain/organizational-well-being"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 5]
+    errors:
+      - "mgmt.not-ready.outplacement-arrangement-not-approved"
+      - "mgmt.not-ready.no-outplacement-provider-contracted"
+      - "mgmt.withdrawn.outplacement-not-taken-up"
+      - "mgmt.undecided.personal-data-to-outplacement-provider"
+    permission: "mgmt:permission/outplacement-support/hand-over-departing-employee-to-provider"
+    callers:
+      roles:
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/employment-and-separation-officer"
+      moment: before_effect
+      what_is_approved: "That this departing employee is handed over to the contracted provider under the approved arrangement."
+    open: true
+    open_note: "No outplacement provider is an external party in the context map, and which facts may be handed over is open (contract open question 1; entry, open question 3)."
+
+  - id: "mgmt:operation/outplacement-support/record-provider-outcome"
+    purpose: "Record what comes back from the outplacement provider for one departing employee."
+    kind: command
+    when_to_use: >-
+      Use it when the provider reports that the help has started or that it could not be given.
+    when_not_to_use: >-
+      Do not use it to record how the person fares in finding work: whether the provider reports
+      anything of the kind is not recorded.
+    inputs:
+      - fact: "What comes back from the provider"
+        from: "external party: outplacement provider"
+        personal_data: true
+        required: always
+        note: "Open: its content (contract Outputs)."
+    outputs:
+      - fact: "What comes back from the provider"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
+    preconditions: [2]
+    guarantees: [4]
+    errors:
+      - "mgmt.provider-unavailable.outplacement-support-not-delivered"
+    permission: "mgmt:permission/outplacement-support/record-provider-outcome"
+    callers:
+      roles:
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/employment-and-separation-officer"
+      moment: before_effect
+      what_is_approved: "That what is recorded is what the provider reported."
+    open: true
+    open_note: "What the provider reports back is a proposed shape (contract open question 3)."
+
+open_questions:
+  - "No event is defined: the hand-overs to Procurement and to the outplacement provider cross a boundary with no context-map row and no cross-domain contract (contract open question 1)."
+  - "The mode's rule puts an approval block on the hand-over and on recording what comes back as well as on the arrangement; the graph's reason asks only that a role holder approves the arrangement for each departure. Whether the two later steps need their own approval is for the Technical Team's method and the steward."
+  - "The proposing role and the approving role are the same candidate role; whether one person may do both is a role question and is not recorded."
+  - "The hand-over to Organizational well-being stays inside Human Resources; no cross-domain contract is needed."

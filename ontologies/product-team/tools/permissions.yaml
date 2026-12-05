@@ -496,6 +496,46 @@ permissions:
   ai_agent: unattended
   description: Read the business model outline of a proposed product, its assumptions and whether it is approved.
   described: true
+- id: pt:permission/product-handover/propose-product-handover-material
+  capability: pt:capability/product-handover
+  kind: command
+  operations:
+  - pt:operation/product-handover/propose-product-handover-material
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/product-handover/hand-over-product
+  capability: pt:capability/product-handover
+  kind: command
+  operations:
+  - pt:operation/product-handover/hand-over-product
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/product-handover/record-receivers-ready
+  capability: pt:capability/product-handover
+  kind: command
+  operations:
+  - pt:operation/product-handover/record-receivers-ready
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/product-handover/read-product-handover
+  capability: pt:capability/product-handover
+  kind: query
+  operations:
+  - pt:operation/product-handover/read-product-handover
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/proposed-ontology-drafting/propose-ontology-outline
   capability: pt:capability/proposed-ontology-drafting
   kind: command

@@ -316,6 +316,56 @@ permissions:
   ai_agent: unattended
   description: TODO
   described: false
+- id: mgmt:permission/corporate-restructuring-and-transactions/read-corporate-transaction
+  capability: mgmt:capability/corporate-restructuring-and-transactions
+  kind: query
+  operations:
+  - mgmt:operation/corporate-restructuring-and-transactions/read-corporate-transaction
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/corporate-restructuring-and-transactions/propose-corporate-transaction-plan
+  capability: mgmt:capability/corporate-restructuring-and-transactions
+  kind: command
+  operations:
+  - mgmt:operation/corporate-restructuring-and-transactions/propose-corporate-transaction-plan
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/corporate-restructuring-and-transactions/record-corporate-transaction-decision
+  capability: mgmt:capability/corporate-restructuring-and-transactions
+  kind: command
+  operations:
+  - mgmt:operation/corporate-restructuring-and-transactions/record-corporate-transaction-decision
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/corporate-restructuring-and-transactions/issue-departure-signal
+  capability: mgmt:capability/corporate-restructuring-and-transactions
+  kind: command
+  operations:
+  - mgmt:operation/corporate-restructuring-and-transactions/issue-departure-signal
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/corporate-restructuring-and-transactions/record-corporate-transaction-outcome
+  capability: mgmt:capability/corporate-restructuring-and-transactions
+  kind: command
+  operations:
+  - mgmt:operation/corporate-restructuring-and-transactions/record-corporate-transaction-outcome
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/decision-conflict-handling/record-personal-stake
   capability: mgmt:capability/decision-conflict-handling
   kind: command
@@ -956,6 +1006,56 @@ permissions:
   ai_agent: with_person
   description: Lets the holder record that the selected person accepted or declined the offer and tell intake.
   described: true
+- id: mgmt:permission/outplacement-support/propose-outplacement-arrangement
+  capability: mgmt:capability/outplacement-support
+  kind: command
+  operations:
+  - mgmt:operation/outplacement-support/propose-outplacement-arrangement
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/outplacement-support/approve-outplacement-arrangement
+  capability: mgmt:capability/outplacement-support
+  kind: command
+  operations:
+  - mgmt:operation/outplacement-support/approve-outplacement-arrangement
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/outplacement-support/decline-outplacement-arrangement
+  capability: mgmt:capability/outplacement-support
+  kind: command
+  operations:
+  - mgmt:operation/outplacement-support/decline-outplacement-arrangement
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/outplacement-support/hand-over-departing-employee-to-provider
+  capability: mgmt:capability/outplacement-support
+  kind: command
+  operations:
+  - mgmt:operation/outplacement-support/hand-over-departing-employee-to-provider
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/outplacement-support/record-provider-outcome
+  capability: mgmt:capability/outplacement-support
+  kind: command
+  operations:
+  - mgmt:operation/outplacement-support/record-provider-outcome
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/pay-and-reward-decisions/check-pay-within-published-rates
   capability: mgmt:capability/pay-and-reward-decisions
   kind: query

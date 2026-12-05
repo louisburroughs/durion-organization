@@ -177,6 +177,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/innovation-liaison
+- id: pt:access/product-handover
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/product-handover/propose-product-handover-material
+  - pt:permission/product-handover/hand-over-product
+  - pt:permission/product-handover/record-receivers-ready
+  - pt:permission/product-handover/read-product-handover
+  basis: owned_by
+  roles:
+  - pt:role/continuity-steward
 - id: pt:access/proposed-ontology-approval
   label: Draft and approve a proposed ontology
   description: Put an outline of a new product's starting ontology forward, review it, approve it as the proposed ontology or return it for change, and read the approved one.
