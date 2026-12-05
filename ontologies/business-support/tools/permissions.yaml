@@ -506,6 +506,56 @@ permissions:
   ai_agent: with_person
   description: Read the approved screening result for the team's own role; this shows candidates' personal data.
   described: true
+- id: bss:permission/privacy-requirements-publication/propose-privacy-requirements
+  capability: bss:capability/privacy-requirements-publication
+  kind: command
+  operations:
+  - bss:operation/privacy-requirements-publication/propose-privacy-requirements
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/privacy-requirements-publication/approve-privacy-requirements
+  capability: bss:capability/privacy-requirements-publication
+  kind: command
+  operations:
+  - bss:operation/privacy-requirements-publication/approve-privacy-requirements
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/privacy-requirements-publication/propose-requirement-explanation
+  capability: bss:capability/privacy-requirements-publication
+  kind: command
+  operations:
+  - bss:operation/privacy-requirements-publication/propose-requirement-explanation
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/privacy-requirements-publication/approve-requirement-explanation
+  capability: bss:capability/privacy-requirements-publication
+  kind: command
+  operations:
+  - bss:operation/privacy-requirements-publication/approve-requirement-explanation
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/privacy-requirements-publication/read-privacy-requirements
+  capability: bss:capability/privacy-requirements-publication
+  kind: query
+  operations:
+  - bss:operation/privacy-requirements-publication/read-privacy-requirements
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/recruiting-partner-engagement-support/request-engagement-support
   capability: bss:capability/recruiting-partner-engagement-support
   kind: command
@@ -706,6 +756,36 @@ permissions:
   ai_agent: with_person
   description: See the screening criteria for a role and whether the requesting team has agreed them. No personal data.
   described: true
+- id: bss:permission/service-catalog-publication/propose-catalog-change
+  capability: bss:capability/service-catalog-publication
+  kind: command
+  operations:
+  - bss:operation/service-catalog-publication/propose-catalog-change
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/service-catalog-publication/approve-catalog-change
+  capability: bss:capability/service-catalog-publication
+  kind: command
+  operations:
+  - bss:operation/service-catalog-publication/approve-catalog-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/service-catalog-publication/read-service-catalog
+  capability: bss:capability/service-catalog-publication
+  kind: query
+  operations:
+  - bss:operation/service-catalog-publication/read-service-catalog
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: bss:permission/service-request-intake/record-service-request
   capability: bss:capability/service-request-intake
   kind: command
@@ -741,6 +821,46 @@ permissions:
   kind: query
   operations:
   - bss:operation/service-request-intake/list-routed-service-requests
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/service-satisfaction-measurement/request-satisfaction-answer
+  capability: bss:capability/service-satisfaction-measurement
+  kind: command
+  operations:
+  - bss:operation/service-satisfaction-measurement/request-satisfaction-answer
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/service-satisfaction-measurement/record-satisfaction-answer
+  capability: bss:capability/service-satisfaction-measurement
+  kind: command
+  operations:
+  - bss:operation/service-satisfaction-measurement/record-satisfaction-answer
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/service-satisfaction-measurement/publish-satisfaction-result
+  capability: bss:capability/service-satisfaction-measurement
+  kind: command
+  operations:
+  - bss:operation/service-satisfaction-measurement/publish-satisfaction-result
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/service-satisfaction-measurement/read-satisfaction-result
+  capability: bss:capability/service-satisfaction-measurement
+  kind: query
+  operations:
+  - bss:operation/service-satisfaction-measurement/read-satisfaction-result
   personal_data: false
   approval: false
   ai_agent: with_person

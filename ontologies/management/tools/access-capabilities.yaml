@@ -354,6 +354,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/portfolio-steward
+- id: mgmt:access/ip-ownership-and-assignment-approval
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/ip-ownership-and-assignment-approval/read-ip-assignment-decision
+  - mgmt:permission/ip-ownership-and-assignment-approval/propose-ip-assignment-check
+  - mgmt:permission/ip-ownership-and-assignment-approval/approve-ip-assignment
+  - mgmt:permission/ip-ownership-and-assignment-approval/decline-ip-assignment
+  - mgmt:permission/ip-ownership-and-assignment-approval/record-executed-ip-assignment
+  basis: owned_by
+  roles:
+  - mgmt:role/portfolio-steward
 - id: mgmt:access/management-decision-record-keeping
   label: Keeping the Management Team's decision record
   description: Drafting the record of each decision the team reaches by consensus, having the members confirm it, reading it, and disposing of it under the retention schedule and any legal hold.
@@ -435,6 +448,18 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/people-and-pay-framework-steward
+- id: mgmt:access/new-venture-authorization
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/new-venture-authorization/read-venture-decision
+  - mgmt:permission/new-venture-authorization/propose-proposal-evaluation
+  - mgmt:permission/new-venture-authorization/record-venture-decision
+  - mgmt:permission/new-venture-authorization/hand-over-venture-decision
+  basis: owned_by
+  roles:
+  - mgmt:role/portfolio-steward
 - id: mgmt:access/obligations-register-contributing
   label: Bringing trade-compliance obligations to the register
   description: Putting a sanctions or export-control question to outside counsel and drafting the register entries that follow, for the Compliance officer's approval, and reading what is published.
@@ -562,6 +587,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/employment-and-separation-officer
+- id: mgmt:access/product-team-rebuilding
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/product-team-rebuilding/read-rebuilding-status
+  - mgmt:permission/product-team-rebuilding/record-rebuilding-start
+  - mgmt:permission/product-team-rebuilding/record-member-choice
+  - mgmt:permission/product-team-rebuilding/hand-over-chosen-member
+  - mgmt:permission/product-team-rebuilding/record-return-of-hiring
+  basis: owned_by
+  roles:
+  - mgmt:role/portfolio-steward
 - id: mgmt:access/published-obligations-reading
   label: Reading the published obligations
   description: Reading the obligations and required controls that apply to one's own work, as published, in the Management Team's domains.
@@ -652,6 +690,21 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/people-and-pay-framework-steward
+- id: mgmt:access/venture-establishment
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/venture-establishment/read-establishment-status
+  - mgmt:permission/venture-establishment/propose-venture-mandate
+  - mgmt:permission/venture-establishment/record-venture-established
+  - mgmt:permission/venture-establishment/hand-over-team-capacity-needs
+  - mgmt:permission/venture-establishment/record-first-member-choice
+  - mgmt:permission/venture-establishment/hand-over-first-member
+  - mgmt:permission/venture-establishment/record-establishment-end
+  basis: owned_by
+  roles:
+  - mgmt:role/portfolio-steward
 - id: mgmt:access/workforce-plan-contribution
   label: Workforce plan contribution
   description: Contributing to the draft workforce plan (the Management Team's own hiring needs; the separation side) and reading the agreed plan.

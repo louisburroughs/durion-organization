@@ -1,0 +1,261 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/privacy-requirements-publication.
+
+id: "bss:tools/operations/privacy-requirements-publication"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/privacy-requirements-publication"
+contract: "bss:catalog/contract/privacy-requirements-publication"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/privacy-requirements-publication/propose-privacy-requirements"
+    purpose: "Draft new or changed privacy requirements from the legal requirements that privacy law places on Durion."
+    kind: command
+    when_to_use: >-
+      Use it when Regulatory & compliance advisory has handed over new or changed legal
+      requirements and the privacy requirements are to be drafted or revised. Nothing is
+      published and nothing binds a team until a person approves the draft.
+    when_not_to_use: >-
+      Do not use it to state a requirement the legal requirements do not support, or to
+      choose a US state or Canadian province that is not recorded: name it as an open point.
+      Do not use it to check a team's plan, which is a data protection impact check.
+    inputs:
+      - fact: "The legal requirements"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+        required: always
+        note: "Which capability hands them over is open (contract open question 4)."
+      - fact: "Privacy obligations"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: open
+        note: "Two-way in both context maps; which side publishes what is open."
+      - fact: "The data inventory"
+        from: "bss:subdomain/data-governance-stewardship"
+        personal_data: false
+        required: open
+        note: "Whether publication waits on it is open."
+      - fact: "The jurisdictions in scope"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "The US states and Canadian provinces in scope are not recorded."
+    outputs:
+      - fact: "The proposed privacy requirements, awaiting approval"
+        to: "bss:role/privacy-officer"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "bss.not-ready.privacy-legal-requirements-not-received"
+      - "bss.undecided.privacy-jurisdictions-in-scope"
+    permission: "bss:permission/privacy-requirements-publication/propose-privacy-requirements"
+    callers:
+      roles:
+        - "bss:role/privacy-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/privacy-officer"
+      moment: before_effect
+      what_is_approved: "The privacy requirements, before they are published and bind every team."
+    open: true
+    open_note: "Which capability hands over the legal requirements and how this fits with the Management Team's obligations register are open (contract open question 4); no privacy requirement is written yet (open question 3)."
+
+  - id: "bss:operation/privacy-requirements-publication/approve-privacy-requirements"
+    purpose: "Approve proposed privacy requirements so that they are published once, for every team."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has reviewed the proposed
+      requirements against the legal requirements handed over.
+    when_not_to_use: >-
+      An AI agent never calls it. It approves or refuses no team's plan or materials, and it
+      changes no materials, methods, retention schedule or contract.
+    inputs:
+      - fact: "The proposed privacy requirements, awaiting approval"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The published privacy requirements"
+        to: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: false
+      - fact: "Retention rules"
+        to: "bss:subdomain/records-management-retention"
+        personal_data: false
+      - fact: "The record of the approval"
+        to: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 3, 6]
+    errors:
+      - "bss.declined.privacy-requirements-draft-not-accepted"
+      - "bss.undecided.privacy-jurisdictions-in-scope"
+      - "bss.undecided.privacy-requirements-handover-message"
+    permission: "bss:permission/privacy-requirements-publication/approve-privacy-requirements"
+    callers:
+      roles:
+        - "bss:role/privacy-officer"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/privacy-officer"
+      moment: before_effect
+      what_is_approved: "The privacy requirements, before they are published and bind every team."
+    open: true
+    open_note: "A context-map row carries the requirements to one Product Team subdomain only; every other destination is open (contract open question 2). What the approval covers, and whether more than this role's approval is needed, is open (open question 5)."
+
+  - id: "bss:operation/privacy-requirements-publication/propose-requirement-explanation"
+    purpose: "Prepare, for a team or role that asked, which published privacy requirements bear on its question and why, with the offer of help to meet them."
+    kind: command
+    when_to_use: >-
+      Use it when a team or role has asked what a published requirement means for its work.
+      In the materials-upkeep journey, use it when the People-practice trainer asks which
+      published requirements bear on the people-practice materials and screening guides.
+    when_not_to_use: >-
+      Do not use it to state a requirement that has not been published, or to give a result
+      on a team's plan or materials. A team's question is an input fact here, never something
+      this operation approves.
+    inputs:
+      - fact: "A question about a requirement"
+        from: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+        required: always
+        note: "The subdomain of the team that asks; People-practice training & materials in the materials-upkeep journey. No context-map row carries it there."
+      - fact: "The published privacy requirements"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The proposed explanation, awaiting approval"
+        to: "bss:role/privacy-officer"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [2, 5]
+    errors:
+      - "bss.not-found.no-privacy-requirement-published"
+      - "bss.undecided.candidate-privacy-requirements"
+      - "bss.declined.privacy-publication-is-not-a-check"
+      - "bss.undecided.privacy-check-of-materials"
+      - "bss.undecided.privacy-requirement-exception"
+    permission: "bss:permission/privacy-requirements-publication/propose-requirement-explanation"
+    callers:
+      roles:
+        - "bss:role/privacy-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/privacy-officer"
+      moment: before_effect
+      what_is_approved: "The explanation, before it is passed to the team or role that asked."
+    open: true
+    open_note: "Whether the journey's privacy step is this explanation or a check of the materials by the Privacy officer is open (contract open question 1); no privacy requirement is written yet (open question 3)."
+
+  - id: "bss:operation/privacy-requirements-publication/approve-requirement-explanation"
+    purpose: "Approve a proposed explanation so that it is passed to the team or role that asked, with the offer of help to meet the requirements."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has reviewed the proposed explanation
+      against the published requirements and the question asked.
+    when_not_to_use: >-
+      An AI agent never calls it. It does not approve or refuse the team's plan or
+      materials, and it changes no requirement.
+    inputs:
+      - fact: "The proposed explanation, awaiting approval"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved explanation"
+        to: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+      - fact: "The record of the approval"
+        to: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [2, 4, 5, 6]
+    errors:
+      - "bss.declined.privacy-requirements-draft-not-accepted"
+      - "bss.undecided.privacy-requirements-handover-message"
+    permission: "bss:permission/privacy-requirements-publication/approve-requirement-explanation"
+    callers:
+      roles:
+        - "bss:role/privacy-officer"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/privacy-officer"
+      moment: before_effect
+      what_is_approved: "The explanation, before it is passed to the team or role that asked."
+    open: true
+    open_note: "No context-map row carries an explanation to People Enablement (contract open question 2); the receiving subdomain is the one the materials-upkeep journey names."
+
+  - id: "bss:operation/privacy-requirements-publication/read-privacy-requirements"
+    purpose: "Read the published privacy requirements, or the approved explanation given for a question."
+    kind: query
+    when_to_use: >-
+      Use it when a team or role needs the requirements it must meet, each with its
+      jurisdiction and open points, or the approved explanation it asked for.
+    when_not_to_use: >-
+      It never returns a draft, and it is not a statement that a plan or materials meet the
+      requirements.
+    inputs:
+      - fact: "A question about a requirement"
+        from: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+        required: conditional
+        note: "When an explanation is read; the published requirements need no request."
+    outputs:
+      - fact: "The published privacy requirements"
+        to: "bss:role/people-practice-trainer"
+        personal_data: false
+      - fact: "The approved explanation"
+        to: "bss:role/people-practice-trainer"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1, 2, 3]
+    errors:
+      - "bss.not-ready.privacy-requirements-not-approved"
+      - "bss.not-found.no-privacy-requirement-published"
+    permission: "bss:permission/privacy-requirements-publication/read-privacy-requirements"
+    callers:
+      roles:
+        - "bss:role/privacy-officer"
+        - "bss:role/vendor-security-liaison"
+        - "bss:role/regulatory-advisor"
+        - "bss:role/people-practice-trainer"
+        - "bss:role/candidate-screener"
+        - "pt:role/practitioner-researcher"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The requirements apply to every team, so every role would read them; only this journey's roles, the contributing role and the role on the one context-map row are listed (contract open question 2)."
+
+events:
+  - id: "bss:event/privacy-requirements-publication/privacy-requirements-published"
+    direction: emits
+    fact: "That new or changed privacy requirements have been approved and published"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/privacy-data-protection-to-knowledge-acquisition-practitioner-research-privacy-requirements"
+    counterpart: "pt:subdomain/knowledge-acquisition-practitioner-research"
+    operation: "bss:operation/privacy-requirements-publication/approve-privacy-requirements"
+
+open_questions:
+  - "No context-map row and no cross-domain contract carries the requirements or an explanation to People Enablement, the Technical Team or the Management Team (contract open question 2), so no event is defined for them."
+  - "Whether the Privacy officer checks revised people-practice materials is open (contract open question 1); no check, approve-materials or decline-materials operation is designed."
+  - "Where the requirements are published, how a change is versioned and how teams are told are open (contract open question 7); no notify operation is designed."
+  - "What happens when a draft is declined beyond a new draft, and whether an exception to a requirement can be asked for, are open; no decline or withdraw operation is designed."
+  - "The inputs and outputs name People-practice training & materials because the design was written for the materials-upkeep journey; the capability is used by 21 other journeys whose asking teams are not listed here."
+  - "Every fact is marked as holding no personal data because the requirements are rules, not records; a team's question that describes people (for example research participants) is not covered and is to be reviewed."

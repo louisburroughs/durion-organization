@@ -226,3 +226,43 @@ permissions:
   ai_agent: none
   description: TODO
   described: false
+- id: tech:permission/transfer-candidate-availability/propose-availability-profile
+  capability: tech:capability/transfer-candidate-availability
+  kind: command
+  operations:
+  - tech:operation/transfer-candidate-availability/propose-availability-profile
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/transfer-candidate-availability/approve-listing
+  capability: tech:capability/transfer-candidate-availability
+  kind: command
+  operations:
+  - tech:operation/transfer-candidate-availability/approve-listing
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/transfer-candidate-availability/list-available-members
+  capability: tech:capability/transfer-candidate-availability
+  kind: query
+  operations:
+  - tech:operation/transfer-candidate-availability/list-available-members
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/transfer-candidate-availability/withdraw-listing
+  capability: tech:capability/transfer-candidate-availability
+  kind: command
+  operations:
+  - tech:operation/transfer-candidate-availability/withdraw-listing
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false

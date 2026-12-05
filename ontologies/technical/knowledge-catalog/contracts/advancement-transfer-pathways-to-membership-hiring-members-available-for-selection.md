@@ -1,0 +1,86 @@
+---
+id: tech:catalog/contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: cross-domain
+context_map_link:
+  from: tech:subdomain/advancement-transfer-pathways
+  to: pt:subdomain/membership-hiring
+  carries: members available for selection
+  maps: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
+graph_nodes: [tech:subdomain/advancement-transfer-pathways, pt:subdomain/membership-hiring]
+sources: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, tech:catalog/capability/transfer-candidate-availability, tech:catalog/specification/transfer-candidate-availability, tech:catalog/policy/transfer-needs-selection-by-the-receiving-team, pt:catalog/policy/team-selects-its-own-members]
+---
+
+# Advancement & transfer pathways to Membership & hiring, members available for selection: cross-domain contract
+
+Promises a Product Team a view of the Technical Team members who are ready and available for it to select, and leaves the selection to the team.
+
+## Context-map link realized
+
+- Technical Team context map, section 4, Product Teams: "Advancement & transfer pathways | members available for selection | Out to the team" (`ontologies/technical/domain-models/context-map.md`).
+- Product Team context map, Technical Team: "Membership & hiring | members available for selection | Into the Product Team" (`ontologies/product-team/domain-models/context-map.md`).
+
+The two maps word it the same.
+
+The Technical context map has the same row out to the Business Support Team; the Business Support context map does not mirror it, so this contract does not cover that side (open question 1).
+
+## Owner
+
+Advancement & transfer pathways (Technical Team, Talent Development) owns the meaning of "members available for selection". Membership & hiring (Product Team) is its customer. (A subdomain says where the responsibility lives; the accountable role is a separate question.)
+
+## Exposed
+
+| What | Kind of fact | Personal data | When it is available |
+| --- | --- | --- | --- |
+| Members available for selection | Which Technical Team members have been found ready and are available, each with the profile the member and the Talent pathway steward confirmed | yes; held in Advancement & transfer pathways, and by the team once shown | Once a ready member's listing is approved |
+| That none is ready | That no available member matches the need the team asked about | no | In answer to the team's need |
+
+## Required
+
+| What | Kind of fact | Personal data | When it is needed |
+| --- | --- | --- | --- |
+| The team's need | Which need the team is looking to meet (`tech:journey/candidate-request-from-receiving-team`, stage 1) | no | When the team asks for matching members; not needed to see who is available |
+| That the team has selected a member | That the team's selection has fallen on an available member (`tech:journey/membership-adjustment-after-transfer`, stage 1, "Notice of the selection") | yes | Open: no source says how it is told or what it ends |
+
+## Permitted interactions
+
+This is a **service the Product Team uses as it sees fit**. It is never a routine approval gate (context-map design rules).
+
+| Who (subdomain or role) | May | May not |
+| --- | --- | --- |
+| Membership & hiring (Product Team) | See who is available; ask which members match a need; select a member, or none | Be required to select a member (Technical journey map: "no team can be required to select a member") |
+| Advancement & transfer pathways | Make ready members available; say that none is ready | Select, assign or place a member, or decide a transfer (`tech:catalog/policy/transfer-needs-selection-by-the-receiving-team`); show what the member has not confirmed |
+
+## Shared meaning
+
+| Term | Glossary | Note |
+| --- | --- | --- |
+| Member available for selection | Technical Team | Proposed term; not yet in the glossary |
+| Ready member | Technical Team | Proposed term; not yet in the glossary |
+| Availability profile | Technical Team | Proposed term; what it holds is open |
+| Selection (of a member) | Product Team | The team's consensus choice; how a team selects from the Technical Team is not yet defined |
+
+## Error behaviour
+
+| When | Code | What the other side does next |
+| --- | --- | --- |
+| No available member matches the team's need | `tech.not-found.no-ready-member-available` | Its own choice: hire within corporate procedures, or ask again later |
+| The team asks to have a member assigned or placed | `tech.declined.transfer-decided-by-receiving-team` | Selects the member itself |
+| A member the team is considering is no longer available | `tech.withdrawn.member-no-longer-available` | Chooses among the members still available |
+
+## Links
+
+- Capability contracts on each side: [`transfer-candidate-availability.md`](transfer-candidate-availability.md); Product Team side: `pt:capability/technical-team-member-selection` has no contract yet.
+- Specifications: [`../specifications/transfer-candidate-availability.feature`](../specifications/transfer-candidate-availability.feature)
+- Rules: [`../policies/transfer-needs-selection-by-the-receiving-team.md`](../policies/transfer-needs-selection-by-the-receiving-team.md); [`../../../product-team/knowledge-catalog/policies/team-selects-its-own-members.md`](../../../product-team/knowledge-catalog/policies/team-selects-its-own-members.md)
+- Decisions: Technical domain map, Decisions from review, "Who decides a transfer?"
+
+## Open questions
+
+1. The Business Support side of the same row is on the Technical context map only; the Business Support context map does not show it and names no subdomain.
+2. No row carries members available for selection to Product portfolio management (Management Team), which forms the first members of a new Product Team; a team that does not exist yet has no Membership & hiring to be this contract's customer.
+3. How a Product Team selects a member from the Technical Team is not yet defined (Product Team journey map, gap), nor how its selection is told to the Technical Team.
+4. What a profile holds, and what a team may keep about a member it does not select. No law is stated; no source in the RAG.

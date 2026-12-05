@@ -4,6 +4,17 @@
 id: pt:tools/access-capabilities
 status: draft
 access_capabilities:
+- id: pt:access/authorized-venture-handover
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/authorized-venture-handover/propose-venture-handover-material
+  - pt:permission/authorized-venture-handover/hand-over-authorized-venture
+  - pt:permission/authorized-venture-handover/read-venture-handover
+  basis: owned_by
+  roles:
+  - pt:role/venture-proposer
 - id: pt:access/bonus-allocation-submission
   label: Working out and sending bonus allocations
   description: Working out the allocations under the agreed structure, putting them to the team and sending the agreed ones to Payroll & benefits. Touches every covered member's bonus.
@@ -121,6 +132,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/membership-coordinator
+- id: pt:access/new-venture-proposal
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/new-venture-proposal/propose-venture-proposal
+  - pt:permission/new-venture-proposal/hand-over-venture-proposal
+  - pt:permission/new-venture-proposal/record-venture-decision
+  - pt:permission/new-venture-proposal/read-venture-proposal
+  basis: owned_by
+  roles:
+  - pt:role/venture-proposer
 - id: pt:access/opportunity-assessment
   label: TODO
   description: TODO
@@ -129,6 +152,29 @@ access_capabilities:
   - pt:permission/opportunity-assessment/propose-opportunity-assessment
   - pt:permission/opportunity-assessment/approve-opportunity-assessment
   - pt:permission/opportunity-assessment/read-opportunity-assessment
+  basis: owned_by
+  roles:
+  - pt:role/venture-proposer
+- id: pt:access/product-business-model-outline
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/product-business-model-outline/propose-business-model-outline
+  - pt:permission/product-business-model-outline/approve-business-model-outline
+  - pt:permission/product-business-model-outline/read-business-model-outline
+  basis: owned_by
+  roles:
+  - pt:role/venture-proposer
+- id: pt:access/proposed-ontology-drafting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/proposed-ontology-drafting/propose-ontology-outline
+  - pt:permission/proposed-ontology-drafting/approve-ontology-outline
+  - pt:permission/proposed-ontology-drafting/decline-ontology-outline
+  - pt:permission/proposed-ontology-drafting/read-proposed-ontology
   basis: owned_by
   roles:
   - pt:role/venture-proposer
@@ -218,3 +264,26 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/consensus-facilitator
+- id: pt:access/team-rebuild-cooperation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/team-rebuild-cooperation/check-formation-or-rebuild
+  - pt:permission/team-rebuild-cooperation/record-team-account
+  - pt:permission/team-rebuild-cooperation/hand-over-formed-member
+  - pt:permission/team-rebuild-cooperation/record-membership-return
+  basis: owned_by
+  roles:
+  - pt:role/membership-coordinator
+- id: pt:access/technical-team-member-selection
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/technical-team-member-selection/list-members-available
+  - pt:permission/technical-team-member-selection/record-team-selection
+  - pt:permission/technical-team-member-selection/hand-over-team-selection
+  basis: owned_by
+  roles:
+  - pt:role/membership-coordinator

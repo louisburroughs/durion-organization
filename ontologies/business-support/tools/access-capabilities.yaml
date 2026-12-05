@@ -345,6 +345,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/people-practice-trainer
+- id: bss:access/privacy-requirements-publication
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/privacy-requirements-publication/propose-privacy-requirements
+  - bss:permission/privacy-requirements-publication/approve-privacy-requirements
+  - bss:permission/privacy-requirements-publication/propose-requirement-explanation
+  - bss:permission/privacy-requirements-publication/approve-requirement-explanation
+  - bss:permission/privacy-requirements-publication/read-privacy-requirements
+  basis: owned_by
+  roles:
+  - bss:role/privacy-officer
 - id: bss:access/recruiting-partner-performance-review
   label: TODO
   description: TODO
@@ -404,6 +417,17 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/people-practice-trainer
+- id: bss:access/service-catalog-publication
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/service-catalog-publication/propose-catalog-change
+  - bss:permission/service-catalog-publication/approve-catalog-change
+  - bss:permission/service-catalog-publication/read-service-catalog
+  basis: owned_by
+  roles:
+  - bss:role/service-catalog-owner
 - id: bss:access/service-request-intake
   label: TODO
   description: TODO
@@ -416,6 +440,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/service-request-coordinator
+- id: bss:access/service-satisfaction-measurement
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/service-satisfaction-measurement/request-satisfaction-answer
+  - bss:permission/service-satisfaction-measurement/record-satisfaction-answer
+  - bss:permission/service-satisfaction-measurement/publish-satisfaction-result
+  - bss:permission/service-satisfaction-measurement/read-satisfaction-result
+  basis: owned_by
+  roles:
+  - bss:role/service-demand-analyst
 - id: bss:access/take-up-new-member-first-tmlu
   label: Take up a new member's first TMLU
   description: Pass a new member on, or pick the member up, for the negotiation and recording of the first TMLU in the team's own records.

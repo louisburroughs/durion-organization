@@ -29,6 +29,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [HR/payroll system configuration](hr-payroll-system-configuration.md) | Owns the configuration and the data of the corporation's HR/payroll system, on the platform administered in Workplace technology & support. | draft |
 | [Internal corporate announcements](internal-corporate-announcements.md) | Communicates corporate decisions and news to all teams. | draft |
 | [Investment case management](investment-case-management.md) | Prepares and maintains the investment case for each product and Product Team as the single message sent to capital planning. | draft |
+| [IP ownership and assignment approval](ip-ownership-and-assignment-approval.md) | Holds Durion's intellectual property and approves the IP assignments Business Support prepares. | draft |
 | [Joiner and leaver setup](joiner-and-leaver-setup.md) | Equipping new people with devices and software when they join, and recovering devices and closing accounts when they leave. | draft |
 | [Member selection](member-selection.md) | Selecting who joins the Management Team as one of its own members. | draft |
 | [Membership needs assessment](membership-needs-assessment.md) | Working out which roles and skills the Management Team lacks before it opens a search for a new member. | draft |
@@ -43,6 +44,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Payroll tax withholding](payroll-tax-withholding.md) | **Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
 | [People strategy](people-strategy.md) | Sets the people strategy for the company as a whole, in line with the corporate strategy. | draft |
 | [Pre-employment background check](pre-employment-background-check.md) | **Proposal.** This capability is proposed by the Human Resources domain agent to close a gap; it is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
+| [Product Team rebuilding](product-team-rebuilding.md) | Rebuilds a Product Team that has lost most of its people, choosing members until the team can select and hire for itself again. | draft |
 | [Responsibility coverage review](responsibility-coverage-review.md) | Checking periodically that every Management Team subdomain has a member responsible for it and that no member is overcommitted. | draft |
 | [Role and pay frameworks](role-and-pay-frameworks.md) | Determines the roles and their base pay rates, based on the South Carolina market in the US and the corporate headquarters' market in each other country or region, and publishes them on the company intranet for teams to hire within. | draft |
 | [Role competency definition](role-competency-definition.md) | Defines the competencies each published role requires, as part of the role frameworks teams hire within. | draft |
@@ -50,4 +52,5 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Team decision recording](team-decision-recording.md) | Keeping a record of the Management Team's own decisions and the reasoning behind them so members and later work can rely on them. | draft |
 | [Team hiring within procedures](team-hiring-within-procedures.md) | Hiring the Management Team's selected members within corporate personnel and budget procedures. | draft |
 | [Vacancy definition](vacancy-definition.md) | Describing the role the Management Team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. | draft |
+| [Venture establishment](venture-establishment.md) | Stands up an authorized venture as a product with its mandate and funding envelope, forms the first members of its Product Team, and follows it until the team runs itself. | draft |
 | [Workforce planning](workforce-planning.md) | Plans the numbers and kinds of roles the company as a whole will need, and adjusts the role frameworks and hiring procedures to match. | draft |

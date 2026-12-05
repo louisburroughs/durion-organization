@@ -27,7 +27,9 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Recruiting partner search](recruiting-partner-search.md) | Finds outside recruiting partners and agencies that fit a team's hiring need, so the team can choose one. | draft |
 | [Role and pay framework alignment](role-and-pay-framework-alignment.md) | Keeps training and materials consistent with the Management Team's role and pay frameworks, so that what a team reads about roles and pay when it hires matches what the Management Team has published. | draft |
 | [Screening criteria definition](screening-criteria-definition.md) | Agrees with the requesting team the criteria candidates are filtered against before screening starts. | draft |
+| [Service catalog publication](service-catalog-publication.md) | Publishing and maintaining the single list of Business Support services that every team can find and use in its own terms. | draft |
 | [Service request intake](service-request-intake.md) | Receiving a team's request for a service, recording it and routing it to the Business Support domain that provides it. | draft |
+| [Service satisfaction measurement](service-satisfaction-measurement.md) | Asking the teams that used a Business Support service how well their request was handled, and reporting the result alongside usage and service level performance. | draft |
 | [Staffing needs identification](staffing-needs-identification.md) | Working out which skills and roles the team lacks, from service demand and members' commitments. | draft |
 | [Team capacity planning](team-capacity-planning.md) | Balancing the team's available capacity against expected demand for its services. | draft |
 | [Team decision log](team-decision-log.md) | Recording the team's collective decisions and their status so members can find and revisit them. | draft |

@@ -9,3 +9,4 @@ Rules Durion has chosen. Back to the [catalog index](../index.md).
 | [The team sets its own bonus structure, within corporate rules](bonus-structure-within-corporate-rules.md) | Deciding a Product Team's bonus structure is delegated to that team, within corporate rules. | draft |
 | [The team keeps its own TMLU records](team-keeps-its-own-tmlu-records.md) | Each member's Team Member Letter of Understanding (TMLU) is a record of the member's own team. | draft |
 | [The team selects its own members](team-selects-its-own-members.md) | Selecting and hiring a Product Team's members is delegated to that team, within corporate personnel and budget procedures. | draft |
+| [The team selects members from the Technical Team](team-selects-members-from-the-technical-team.md) | A Product Team may take a member from those the Technical Team makes available, and a Technical Team member moves to a Product Team only when that team selects them. | draft |

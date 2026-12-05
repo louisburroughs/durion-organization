@@ -1,0 +1,179 @@
+# Tool design for the capability "Team rebuild cooperation". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/team-rebuild-cooperation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: during a formation or a rebuild the members are chosen in
+# Product portfolio management (Management Team). No operation here selects,
+# ranks or proposes a person. The mode is human-only: no AI agent may call
+# any operation, and no operation has an approval block.
+
+id: "pt:tools/operations/team-rebuild-cooperation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/team-rebuild-cooperation"
+contract: "pt:catalog/contract/team-rebuild-cooperation"
+
+mode: "human-only"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/team-rebuild-cooperation/check-formation-or-rebuild"
+    purpose: "Check whether Product portfolio management is forming or rebuilding the team's membership, or membership is in the team's own hands."
+    kind: query
+    when_to_use: >-
+      Use it before any other operation here, and before the team starts its own selection of a member, to see where the team's membership decisions currently sit.
+    when_not_to_use: >-
+      It does not say when membership will return to the team: that point is not defined.
+      It shows no person.
+    inputs:
+      - fact: "That Product portfolio management is forming the team's first members or rebuilding the team"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: always
+        note: "No context-map row carries it (contract open question 1)."
+      - fact: "That membership decisions have passed back to the team"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: open
+        note: "What shows it is not defined (contract open question 3)."
+    outputs:
+      - fact: "That Product portfolio management is forming the team's first members or rebuilding the team"
+        to: "pt:role/membership-coordinator"
+        personal_data: false
+      - fact: "That the team holds its own membership again"
+        to: "pt:role/membership-coordinator"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 4]
+    errors:
+      - "pt.not-ready.team-formation-or-rebuild-not-under-way"
+      - "pt.undecided.membership-return-point"
+    permission: "pt:permission/team-rebuild-cooperation/check-formation-or-rebuild"
+    callers:
+      roles:
+        - "pt:role/membership-coordinator"
+        - "pt:role/team-governance-liaison"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 and 3: no agreed message carries the notice, and the point of return is not defined."
+
+  - id: "pt:operation/team-rebuild-cooperation/record-team-account"
+    purpose: "Record, for the Portfolio steward, what the team knows of its remaining membership and the product's continuity needs during the rebuild."
+    kind: command
+    when_to_use: >-
+      Use it when a team is being rebuilt, so that Product portfolio management chooses new members knowing what remains and what the product needs.
+    when_not_to_use: >-
+      Never use it to name, rank or propose a person to join: the choice is made in Product portfolio management.
+      Do not use it to record a member's TMLU or commitments.
+    inputs:
+      - fact: "Who remains in the team and which responsibilities are held or left uncovered"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: true
+        required: conditional
+        note: "When a team is rebuilt. Held in the team's own records; with Responsibilities & TMLUs."
+      - fact: "What the product needs to stay supported during the rebuild"
+        from: "pt:subdomain/product-succession-continuity"
+        personal_data: false
+        required: conditional
+        note: "When a team is rebuilt. From the Continuity steward."
+    outputs:
+      - fact: "The team's remaining membership and the product's continuity needs"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-ready.team-formation-or-rebuild-not-under-way"
+      - "pt.not-permitted.member-choice-in-portfolio-management"
+      - "pt.undecided.team-side-without-members"
+    permission: "pt:permission/team-rebuild-cooperation/record-team-account"
+    callers:
+      roles:
+        - "pt:role/membership-coordinator"
+        - "pt:role/team-governance-liaison"
+        - "pt:role/continuity-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 (no context-map row carries the account), 2 (whether the remaining members have a say), 4 (who holds the team's side) and 6 (what the account holds about named members)."
+
+  - id: "pt:operation/team-rebuild-cooperation/hand-over-formed-member"
+    purpose: "Pass a formed member who has joined the team on to New member onboarding and to Responsibilities & TMLUs."
+    kind: command
+    when_to_use: >-
+      Use it once a person chosen in Product portfolio management has joined the team and the joining is recorded.
+    when_not_to_use: >-
+      Do not use it for a person who has not yet joined.
+      It sets no commitment and holds no TMLU: those are negotiated in Responsibilities & TMLUs and kept in the team's own TMLU records.
+    inputs:
+      - fact: "The identity of each person chosen, once the person has joined the team"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: true
+        required: always
+        note: "How it reaches the team is open (contract open question 1)."
+    outputs:
+      - fact: "That a formed member has joined the team"
+        to: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+      - fact: "That a formed member has joined the team"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [3]
+    errors:
+      - "pt.not-ready.team-formation-or-rebuild-not-under-way"
+      - "pt.not-ready.member-arrival-not-recorded"
+    permission: "pt:permission/team-rebuild-cooperation/hand-over-formed-member"
+    callers:
+      roles:
+        - "pt:role/membership-coordinator"
+        - "pt:role/tmlu-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1 (how the formed members reach the team) and open question 7 (a person chosen who does not join)."
+
+  - id: "pt:operation/team-rebuild-cooperation/record-membership-return"
+    purpose: "Record that membership decisions have passed back to the team, so the team's own selection and hiring apply again."
+    kind: command
+    when_to_use: >-
+      Use it when Product portfolio management has returned membership decisions to the team.
+    when_not_to_use: >-
+      Never use it for the team to take membership back by itself: no rule says what shows the team can decide its membership again, so stop and raise the open question.
+    inputs:
+      - fact: "That membership decisions have passed back to the team"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: always
+        note: "What shows it is not defined (contract open question 3)."
+    outputs:
+      - fact: "That the team holds its own membership again"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [4]
+    errors:
+      - "pt.undecided.membership-return-point"
+      - "pt.undecided.team-side-without-members"
+    permission: "pt:permission/team-rebuild-cooperation/record-membership-return"
+    callers:
+      roles:
+        - "pt:role/membership-coordinator"
+        - "pt:role/team-governance-liaison"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 3: the point at which membership decisions pass back, and what shows it, are not defined."
+
+open_questions:
+  - "No event is written: no cross-domain contract exists between Membership & hiring and Product portfolio management, because no context-map row links them (contract open question 1)."
+  - "The notice of a formation or rebuild, the formed members and the return of membership are facts the Management Team emits; their ids are its to define."
+  - "No operation tells Business Support that a team is being established or rebuilt: no agreed message exists (gap on stage 1 of bss:journey/new-team-hiring-readiness)."
+  - "Contract open question 5: whether the team's own selection and hiring run while a formation or a rebuild is under way is not decided, so no operation here blocks or allows them."

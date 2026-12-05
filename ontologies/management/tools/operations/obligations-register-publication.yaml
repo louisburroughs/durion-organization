@@ -11,7 +11,7 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "Outside counsel identifies which obligations bind the corporation; the operations describe the hand-over, the hand-back and the publication, not counsel's work."
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: publishing application."
 
 operations:
   - id: "mgmt:operation/obligations-register-publication/hand-over-identification-request"

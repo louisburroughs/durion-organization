@@ -1462,6 +1462,7 @@ nodes:
       mode_reason: "AI can draft and maintain skill and level descriptions; a role must approve them because assessments and advancement depend on them."
 
   # Capabilities of Mentoring & skill growth
+    sources: ["tech:catalog/capability/technical-skills-framework", "tech:catalog/contract/technical-skills-framework"]
   - id: tech:capability/mentor-matching
     type: Capability
     label: "Mentor matching"
@@ -1547,6 +1548,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI can prepare the profile of a ready member; the member and a role confirm it before it is listed for selection."
+    sources: ["tech:catalog/capability/transfer-candidate-availability", "tech:catalog/contract/transfer-candidate-availability"]
   - id: tech:capability/advancement-and-transfer-reporting
     type: Capability
     label: "Advancement and transfer reporting"
@@ -5210,6 +5212,52 @@ nodes:
       status: draft
       glossary: tech:catalog/glossary
     sources: ["tech:catalog/glossary"]
+  - id: tech:policy/transfer-needs-selection-by-the-receiving-team
+    type: Rule
+    label: "A transfer needs selection by the receiving team"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["tech:catalog/policy/transfer-needs-selection-by-the-receiving-team"]
+  - id: tech:specification/technical-skills-framework
+    type: Document
+    label: "Technical skills framework (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/technical-skills-framework"]
+  - id: tech:specification/transfer-candidate-availability
+    type: Document
+    label: "Transfer candidate availability (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/transfer-candidate-availability"]
+  - id: tech:contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection
+    type: Document
+    label: "Advancement & transfer pathways to Membership & hiring, members available for selection: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection"]
+  - id: tech:contract/technical-skills-framework
+    type: Document
+    label: "Technical skills framework: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/technical-skills-framework"]
+  - id: tech:contract/transfer-candidate-availability
+    type: Document
+    label: "Transfer candidate availability: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/transfer-candidate-availability"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -14921,3 +14969,30 @@ edges:
     props:
       basis: "ontologies/management/domain-models/journey-map.md"
       note: "Journey stage 2 before stage 4; how intentions are gathered is open."
+  - from: tech:capability/transfer-candidate-availability
+    to: tech:policy/transfer-needs-selection-by-the-receiving-team
+    type: governed_by
+  - from: tech:subdomain/advancement-transfer-pathways
+    to: tech:policy/transfer-needs-selection-by-the-receiving-team
+    type: governed_by
+  - from: tech:capability/technical-skills-framework
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: tech:capability/technical-skills-framework
+    to: tech:specification/technical-skills-framework
+    type: documented_by
+  - from: tech:capability/transfer-candidate-availability
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: tech:capability/transfer-candidate-availability
+    to: tech:specification/transfer-candidate-availability
+    type: documented_by
+  - from: tech:subdomain/advancement-transfer-pathways
+    to: tech:contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection
+    type: documented_by
+  - from: tech:capability/technical-skills-framework
+    to: tech:contract/technical-skills-framework
+    type: documented_by
+  - from: tech:capability/transfer-candidate-availability
+    to: tech:contract/transfer-candidate-availability
+    type: documented_by

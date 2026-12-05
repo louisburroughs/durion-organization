@@ -93,3 +93,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/capability-assessor
+- id: tech:access/transfer-candidate-availability
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/transfer-candidate-availability/propose-availability-profile
+  - tech:permission/transfer-candidate-availability/approve-listing
+  - tech:permission/transfer-candidate-availability/list-available-members
+  - tech:permission/transfer-candidate-availability/withdraw-listing
+  basis: owned_by
+  roles:
+  - tech:role/talent-pathway-steward

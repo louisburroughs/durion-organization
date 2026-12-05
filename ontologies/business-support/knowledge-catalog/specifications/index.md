@@ -27,7 +27,9 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Recruiting partner search](recruiting-partner-search.feature) | 3 scenarios. | draft |
 | [Role and pay framework alignment](role-and-pay-framework-alignment.feature) | 3 scenarios. | draft |
 | [Screening criteria definition](screening-criteria-definition.feature) | 4 scenarios. | draft |
+| [Service catalog publication](service-catalog-publication.feature) | 4 scenarios. | draft |
 | [Service request intake](service-request-intake.feature) | 5 scenarios. | draft |
+| [Service satisfaction measurement](service-satisfaction-measurement.feature) | 5 scenarios. | draft |
 | [Staffing needs identification](staffing-needs-identification.feature) | 4 scenarios. | draft |
 | [Team capacity planning](team-capacity-planning.feature) | 4 scenarios. | draft |
 | [Team decision log](team-decision-log.feature) | 4 scenarios. | draft |

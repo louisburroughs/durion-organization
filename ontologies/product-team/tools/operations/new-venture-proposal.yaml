@@ -1,0 +1,190 @@
+# Tool design for the capability "New venture proposal". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/new-venture-proposal, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the team proposes and the Management Team decides. No operation
+# here authorizes or starts a venture, and none makes the team's consensus for it.
+
+id: "pt:tools/operations/new-venture-proposal"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/new-venture-proposal"
+contract: "pt:catalog/contract/new-venture-proposal"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/new-venture-proposal/propose-venture-proposal"
+    purpose: "Assemble the venture proposal from the approved opportunity assessment, the proposed ontology and the business model outline."
+    kind: command
+    when_to_use: >-
+      Use it when the parts of a proposal exist and the proposal is to be put together or revised for the team to consider.
+      The assembled proposal is a draft for the team: nothing is submitted by this operation.
+    when_not_to_use: >-
+      Do not use it to submit: submission is a separate operation that needs the team's consensus.
+      It names no person and adds no claim that is not in the approved parts.
+    inputs:
+      - fact: "The approved opportunity assessment"
+        from: "pt:subdomain/new-product-ontology-proposals"
+        personal_data: false
+        required: always
+        note: "Open: whether each part is a condition of submission (contract open question 2)."
+      - fact: "The reviewed proposed ontology"
+        from: "pt:subdomain/new-product-ontology-proposals"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The approved business model outline"
+        from: "pt:subdomain/new-product-ontology-proposals"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The assembled venture proposal, for the team to consider"
+        to: "pt:role/venture-proposer"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3]
+    errors:
+      - "pt.not-ready.venture-proposal-parts-not-approved"
+      - "pt.undecided.incubation-criteria-undefined"
+    permission: "pt:permission/new-venture-proposal/propose-venture-proposal"
+    callers:
+      roles:
+        - "pt:role/venture-proposer"
+        - "pt:role/domain-modeler"
+        - "pt:role/innovation-liaison"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2 and 3: whether each part is a condition, and what a proposal must contain."
+
+  - id: "pt:operation/new-venture-proposal/hand-over-venture-proposal"
+    purpose: "Submit the venture proposal the team agreed by consensus to make to Product portfolio management for the Management Team's decision."
+    kind: command
+    when_to_use: >-
+      Use it when the team has agreed by consensus to propose the new product and the proposal carries its approved parts.
+    when_not_to_use: >-
+      Never use it without the team's consensus to propose; consensus is reached in Consensus decision-making, not here.
+      It authorizes nothing and starts no venture.
+      Do not use it to withdraw a proposal or to send a declined one again: no rule covers either.
+    inputs:
+      - fact: "The assembled venture proposal"
+        from: "pt:subdomain/new-product-ontology-proposals"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the team has agreed by consensus to propose the new product"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The venture proposal, with its three parts"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3]
+    errors:
+      - "pt.not-ready.venture-proposal-parts-not-approved"
+      - "pt.not-ready.no-consensus-to-propose-venture"
+      - "pt.not-permitted.matter-reserved-outside-team"
+      - "pt.undecided.venture-proposal-withdrawal-or-resubmission"
+    permission: "pt:permission/new-venture-proposal/hand-over-venture-proposal"
+    callers:
+      roles:
+        - "pt:role/venture-proposer"
+        - "pt:role/team-governance-liaison"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2 and 4: whether each part is a condition of submission; withdrawal and resubmission."
+
+  - id: "pt:operation/new-venture-proposal/record-venture-decision"
+    purpose: "Record the Management Team's decision on the venture as received by the proposing team: authorized, or declined with reasons."
+    kind: command
+    when_to_use: >-
+      Use it when the decision on a submitted proposal has come back from Product portfolio management.
+    when_not_to_use: >-
+      It records the decision as made: it never makes, changes or interprets it.
+      Do not record a decision for a proposal that was not submitted.
+    inputs:
+      - fact: "The venture decision: authorized, or declined with reasons"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: always
+        note: "An input fact from the Management Team, not a command of this capability."
+    outputs:
+      - fact: "The venture decision as held by the proposing team"
+        to: "pt:subdomain/new-product-ontology-proposals"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [4]
+    errors:
+      - "pt.not-ready.venture-proposal-not-submitted"
+      - "pt.not-found.venture-proposal-not-found"
+    permission: "pt:permission/new-venture-proposal/record-venture-decision"
+    callers:
+      roles:
+        - "pt:role/venture-proposer"
+        - "pt:role/team-governance-liaison"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 7: whether the decision received is also entered in the team decision record."
+
+  - id: "pt:operation/new-venture-proposal/read-venture-proposal"
+    purpose: "Read a venture proposal, whether it has been submitted, and the decision on it if one has come back."
+    kind: query
+    when_to_use: >-
+      Use it to see where a proposal stands, or to find the proposal when an authorized venture is handed over.
+    when_not_to_use: >-
+      It changes nothing.
+      A submitted proposal without a decision is not shown as authorized.
+    inputs:
+      - fact: "The new product idea or proposal asked about"
+        from: "pt:subdomain/new-product-ontology-proposals"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The venture proposal, whether it is submitted, and the venture decision if held"
+        to: "pt:subdomain/new-product-ontology-proposals"
+        personal_data: false
+    preconditions: []
+    guarantees: [3, 4]
+    errors:
+      - "pt.not-found.venture-proposal-not-found"
+    permission: "pt:permission/new-venture-proposal/read-venture-proposal"
+    callers:
+      roles:
+        - "pt:role/venture-proposer"
+        - "pt:role/domain-modeler"
+        - "pt:role/innovation-liaison"
+        - "pt:role/team-governance-liaison"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "pt:event/new-venture-proposal/venture-proposal-submitted"
+    direction: emits
+    fact: "The venture proposal: a proposal for a new ontology or application, with its opportunity assessment, proposed ontology and business model outline"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/new-product-ontology-proposals-to-product-portfolio-management-proposals"
+    counterpart: "mgmt:subdomain/product-portfolio-management"
+    operation: "pt:operation/new-venture-proposal/hand-over-venture-proposal"
+
+open_questions:
+  - "No command carries an approval block: the mode is AI-assisted and the decision to propose is the team's consensus, which no single role approves."
+  - "The venture decision is named as an input fact; its event belongs to the Management Team's side of the cross-domain contract."
+  - "No operation withdraws or resubmits a proposal: no rule covers either (contract open question 4)."
+  - "No operation serves a proposal from the Technical Team or the Management Team, which the journey's trigger also names (contract open question 1)."

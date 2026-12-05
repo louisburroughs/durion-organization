@@ -1,0 +1,214 @@
+# Tool design for the capability "Service satisfaction measurement". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from bss:catalog/contract/service-satisfaction-measurement, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a team is asked, never required to answer. No operation here withholds
+# a service, charges a team, decides anything about the people-practice materials or
+# carries the content of any coaching.
+
+id: "bss:tools/operations/service-satisfaction-measurement"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/service-satisfaction-measurement"
+contract: "bss:catalog/contract/service-satisfaction-measurement"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/service-satisfaction-measurement/request-satisfaction-answer"
+    purpose: "Put the satisfaction question to a team about a request it made and that has been handled."
+    kind: command
+    when_to_use: >-
+      Use it when a team's request for a service has been recorded and handled, to ask the
+      team how well it was handled.
+      The team may answer or not.
+    when_not_to_use: >-
+      Do not ask a team about a service it did not use.
+      Do not use it for a coaching or conflict coaching service until it is decided how those
+      are asked about, and never make the answer a condition of anything.
+    inputs:
+      - fact: "The recorded request to ask about"
+        from: "bss:subdomain/service-usage-demand-reporting"
+        personal_data: false
+        required: always
+        note: "Open: whether a usage record names the person who asked."
+      - fact: "That the request has been handled"
+        from: "bss:role/service-request-coordinator"
+        personal_data: false
+        required: open
+        note: "No capability covers closing a request with the requesting team (contract open question 4)."
+    outputs:
+      - fact: "The satisfaction question"
+        to: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 5, 7]
+    errors:
+      - "bss.not-ready.no-recorded-request-to-ask-about"
+      - "bss.undecided.request-closure-not-defined"
+      - "bss.undecided.satisfaction-about-coaching-services"
+      - "bss.undecided.satisfaction-handover-message"
+    permission: "bss:permission/service-satisfaction-measurement/request-satisfaction-answer"
+    callers:
+      roles:
+        - "bss:role/service-demand-analyst"
+        - "bss:role/service-request-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/service-demand-analyst"
+      moment: after_effect
+      what_is_approved: "Afterwards, that the teams asked were teams that used the service and were asked about their own requests."
+    open: true
+    open_note: "Contract open questions 2, 4 and 7: no context-map row carries the question to a team (the graph's subdomain is used as the destination); when a request counts as handled, and how often and what teams are asked, are not defined."
+
+  - id: "bss:operation/service-satisfaction-measurement/record-satisfaction-answer"
+    purpose: "Record what a team said about how well its request was handled."
+    kind: command
+    when_to_use: >-
+      Use it when a team that was asked gives its answer.
+      The answer is a fact the team supplies, not a request that anything be approved.
+    when_not_to_use: >-
+      Do not record anything of the content of a coaching.
+      It records no answer for a team that was not asked, and it does not take in a complaint
+      or feedback from screeners.
+    inputs:
+      - fact: "The satisfaction answer"
+        from: "pt:subdomain/purchasing-outside-services"
+        personal_data: true
+        required: always
+        note: "Flagged: a person gives it and free text may be about a person; held in Service usage & demand reporting. Open: no context-map row carries it (contract open questions 2 and 6)."
+      - fact: "The recorded request to ask about"
+        from: "bss:subdomain/service-usage-demand-reporting"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The satisfaction answer, recorded against the service"
+        to: "bss:subdomain/service-usage-demand-reporting"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 7]
+    errors:
+      - "bss.not-ready.no-recorded-request-to-ask-about"
+      - "bss.undecided.satisfaction-about-coaching-services"
+      - "bss.undecided.screener-feedback-collection"
+      - "bss.undecided.satisfaction-handover-message"
+    permission: "bss:permission/service-satisfaction-measurement/record-satisfaction-answer"
+    callers:
+      roles:
+        - "bss:role/service-demand-analyst"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/service-demand-analyst"
+      moment: after_effect
+      what_is_approved: "Afterwards, that what was recorded is what the team said and holds nothing of the content of a coaching."
+    open: true
+    open_note: "Contract open questions 3 and 6: screeners' feedback has no capability; whether an answer holds personal data, how long it is kept and what law limits its collection are not recorded."
+
+  - id: "bss:operation/service-satisfaction-measurement/publish-satisfaction-result"
+    purpose: "Report the satisfaction result for a service, summarised from teams' answers, alongside usage and service level performance."
+    kind: command
+    when_to_use: >-
+      Use it when teams have answered for a service and a result is wanted, for example when a
+      scheduled review of the people-practice materials falls due.
+      The result is reported at once and reviewed afterwards.
+    when_not_to_use: >-
+      Do not use it to work out a charge to a team.
+      It decides nothing about the materials or the service, and it names no follow-up on a
+      poor result: none is defined.
+    inputs:
+      - fact: "The satisfaction answer, recorded against the service"
+        from: "bss:subdomain/service-usage-demand-reporting"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "Service usage and service level performance"
+        from: "bss:subdomain/service-usage-demand-reporting"
+        personal_data: false
+        required: open
+        note: "Team usage reporting and Service level performance reporting have no catalog entry yet."
+    outputs:
+      - fact: "The satisfaction result"
+        to: "bss:role/service-demand-analyst"
+        personal_data: false
+      - fact: "The satisfaction result"
+        to: "bss:subdomain/service-catalog-service-levels"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [2, 3, 6, 7]
+    errors:
+      - "bss.not-ready.no-satisfaction-answers"
+      - "bss.declined.usage-not-a-basis-for-charging"
+      - "bss.undecided.poor-satisfaction-result-follow-up"
+    permission: "bss:permission/service-satisfaction-measurement/publish-satisfaction-result"
+    callers:
+      roles:
+        - "bss:role/service-demand-analyst"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/service-demand-analyst"
+      moment: after_effect
+      what_is_approved: "Afterwards, that the reported result rests on the answers teams gave."
+    open: true
+    open_note: "Contract open questions 5 and 6: what the review afterwards covers, what counts as a poor result and what the follow-up is are not recorded; the result is written as holding no personal data until Privacy & data protection has reviewed it."
+
+  - id: "bss:operation/service-satisfaction-measurement/read-satisfaction-result"
+    purpose: "Read the reported satisfaction result for a service."
+    kind: query
+    when_to_use: >-
+      Use it to see what the teams that used a service said about it, for example when
+      collecting feedback for the review of the people-practice materials.
+    when_not_to_use: >-
+      Do not use it as a basis for charging a team.
+      It returns no single team's answer and nothing of the content of a coaching.
+    inputs:
+      - fact: "The satisfaction result"
+        from: "bss:subdomain/service-usage-demand-reporting"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The satisfaction result"
+        to: "bss:subdomain/service-catalog-service-levels"
+        personal_data: false
+      - fact: "The satisfaction result"
+        to: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [2, 4, 6, 7]
+    errors:
+      - "bss.not-ready.no-satisfaction-answers"
+      - "bss.declined.usage-not-a-basis-for-charging"
+      - "bss.undecided.satisfaction-handover-message"
+    permission: "bss:permission/service-satisfaction-measurement/read-satisfaction-result"
+    callers:
+      roles:
+        - "bss:role/service-demand-analyst"
+        - "bss:role/service-catalog-owner"
+        - "bss:role/people-practice-trainer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: no context-map row carries the result to People-practice training & materials, so the People-practice trainer's reading rests on the journey map only. The Management Team's Shared services management is not listed as a caller."
+
+events: []
+
+open_questions:
+  - "No event is written: no context-map row and no cross-domain contract carries the question, the answer or the result across a domain boundary (contract open questions 1 and 2)."
+  - "The review afterwards has no operation of its own: it is the after-effect approval on each command. What it covers, and what follows a poor result, are not recorded (contract open question 5)."
+  - "The satisfaction answer is flagged as personal data on a cautious reading; Privacy & data protection has not reviewed the flags (contract open question 6)."
+  - "'It returns no single team's answer' in read-satisfaction-result is proposed shape: no source says at what level a result is reported."
+  - "Other journeys use this capability at the close of every request and for the Management Team's service performance review; those uses are outside this design."

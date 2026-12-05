@@ -28,6 +28,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [HR/payroll system configuration](hr-payroll-system-configuration.feature) | 5 scenarios. | draft |
 | [Internal corporate announcements](internal-corporate-announcements.feature) | 4 scenarios. | draft |
 | [Investment case management](investment-case-management.feature) | 5 scenarios. | draft |
+| [IP ownership and assignment approval](ip-ownership-and-assignment-approval.feature) | 5 scenarios. | draft |
 | [Joiner and leaver setup](joiner-and-leaver-setup.feature) | 3 scenarios. | draft |
 | [New-hire intake](new-hire-intake.feature) | 8 scenarios. | draft |
 | [New member onboarding](new-member-onboarding.feature) | 4 scenarios. | draft |
@@ -39,10 +40,12 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Payroll tax withholding](payroll-tax-withholding.feature) | 3 scenarios. | draft |
 | [People strategy](people-strategy.feature) | 4 scenarios. | draft |
 | [Pre-employment background check](pre-employment-background-check.feature) | 3 scenarios. | draft |
+| [Product Team rebuilding](product-team-rebuilding.feature) | 4 scenarios. | draft |
 | [Responsibility coverage review](responsibility-coverage-review.feature) | 4 scenarios. | draft |
 | [Role and pay frameworks](role-and-pay-frameworks.feature) | 5 scenarios. | draft |
 | [Role competency definition](role-competency-definition.feature) | 4 scenarios. | draft |
 | [Strategic theme setting](strategic-theme-setting.feature) | 4 scenarios. | draft |
 | [Team decision recording](team-decision-recording.feature) | 4 scenarios. | draft |
 | [Team hiring within procedures](team-hiring-within-procedures.feature) | 5 scenarios. | draft |
+| [Venture establishment](venture-establishment.feature) | 5 scenarios. | draft |
 | [Workforce planning](workforce-planning.feature) | 5 scenarios. | draft |

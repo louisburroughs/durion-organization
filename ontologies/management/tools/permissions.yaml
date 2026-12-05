@@ -586,6 +586,56 @@ permissions:
   ai_agent: with_person
   description: May send an approved investment case to Capital planning as the portfolio's single message.
   described: true
+- id: mgmt:permission/ip-ownership-and-assignment-approval/read-ip-assignment-decision
+  capability: mgmt:capability/ip-ownership-and-assignment-approval
+  kind: query
+  operations:
+  - mgmt:operation/ip-ownership-and-assignment-approval/read-ip-assignment-decision
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/ip-ownership-and-assignment-approval/propose-ip-assignment-check
+  capability: mgmt:capability/ip-ownership-and-assignment-approval
+  kind: command
+  operations:
+  - mgmt:operation/ip-ownership-and-assignment-approval/propose-ip-assignment-check
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/ip-ownership-and-assignment-approval/approve-ip-assignment
+  capability: mgmt:capability/ip-ownership-and-assignment-approval
+  kind: command
+  operations:
+  - mgmt:operation/ip-ownership-and-assignment-approval/approve-ip-assignment
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/ip-ownership-and-assignment-approval/decline-ip-assignment
+  capability: mgmt:capability/ip-ownership-and-assignment-approval
+  kind: command
+  operations:
+  - mgmt:operation/ip-ownership-and-assignment-approval/decline-ip-assignment
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/ip-ownership-and-assignment-approval/record-executed-ip-assignment
+  capability: mgmt:capability/ip-ownership-and-assignment-approval
+  kind: command
+  operations:
+  - mgmt:operation/ip-ownership-and-assignment-approval/record-executed-ip-assignment
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/joiner-and-leaver-setup/record-joiner-signal
   capability: mgmt:capability/joiner-and-leaver-setup
   kind: command
@@ -706,6 +756,46 @@ permissions:
   ai_agent: none
   description: Record that a new Management Team member can carry their responsibilities and onboarding is complete. Only a person may do this; it says nothing about the member's employment.
   described: true
+- id: mgmt:permission/new-venture-authorization/read-venture-decision
+  capability: mgmt:capability/new-venture-authorization
+  kind: query
+  operations:
+  - mgmt:operation/new-venture-authorization/read-venture-decision
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/new-venture-authorization/propose-proposal-evaluation
+  capability: mgmt:capability/new-venture-authorization
+  kind: command
+  operations:
+  - mgmt:operation/new-venture-authorization/propose-proposal-evaluation
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/new-venture-authorization/record-venture-decision
+  capability: mgmt:capability/new-venture-authorization
+  kind: command
+  operations:
+  - mgmt:operation/new-venture-authorization/record-venture-decision
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/new-venture-authorization/hand-over-venture-decision
+  capability: mgmt:capability/new-venture-authorization
+  kind: command
+  operations:
+  - mgmt:operation/new-venture-authorization/hand-over-venture-decision
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/obligations-register-publication/hand-over-identification-request
   capability: mgmt:capability/obligations-register-publication
   kind: command
@@ -946,6 +1036,56 @@ permissions:
   ai_agent: none
   description: Lets a person confirm whether the published condition is met and report that answer, without the findings, to intake.
   described: true
+- id: mgmt:permission/product-team-rebuilding/read-rebuilding-status
+  capability: mgmt:capability/product-team-rebuilding
+  kind: query
+  operations:
+  - mgmt:operation/product-team-rebuilding/read-rebuilding-status
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/product-team-rebuilding/record-rebuilding-start
+  capability: mgmt:capability/product-team-rebuilding
+  kind: command
+  operations:
+  - mgmt:operation/product-team-rebuilding/record-rebuilding-start
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/product-team-rebuilding/record-member-choice
+  capability: mgmt:capability/product-team-rebuilding
+  kind: command
+  operations:
+  - mgmt:operation/product-team-rebuilding/record-member-choice
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/product-team-rebuilding/hand-over-chosen-member
+  capability: mgmt:capability/product-team-rebuilding
+  kind: command
+  operations:
+  - mgmt:operation/product-team-rebuilding/hand-over-chosen-member
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/product-team-rebuilding/record-return-of-hiring
+  capability: mgmt:capability/product-team-rebuilding
+  kind: command
+  operations:
+  - mgmt:operation/product-team-rebuilding/record-return-of-hiring
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/responsibility-coverage-review/propose-coverage-findings
   capability: mgmt:capability/responsibility-coverage-review
   kind: command
@@ -1156,6 +1296,76 @@ permissions:
   ai_agent: with_person
   description: Pass the person the Management Team has selected, and the published role, to Talent acquisition to be employed. Passes on the selected person's identity.
   described: true
+- id: mgmt:permission/venture-establishment/read-establishment-status
+  capability: mgmt:capability/venture-establishment
+  kind: query
+  operations:
+  - mgmt:operation/venture-establishment/read-establishment-status
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/venture-establishment/propose-venture-mandate
+  capability: mgmt:capability/venture-establishment
+  kind: command
+  operations:
+  - mgmt:operation/venture-establishment/propose-venture-mandate
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/venture-establishment/record-venture-established
+  capability: mgmt:capability/venture-establishment
+  kind: command
+  operations:
+  - mgmt:operation/venture-establishment/record-venture-established
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/venture-establishment/hand-over-team-capacity-needs
+  capability: mgmt:capability/venture-establishment
+  kind: command
+  operations:
+  - mgmt:operation/venture-establishment/hand-over-team-capacity-needs
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/venture-establishment/record-first-member-choice
+  capability: mgmt:capability/venture-establishment
+  kind: command
+  operations:
+  - mgmt:operation/venture-establishment/record-first-member-choice
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/venture-establishment/hand-over-first-member
+  capability: mgmt:capability/venture-establishment
+  kind: command
+  operations:
+  - mgmt:operation/venture-establishment/hand-over-first-member
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/venture-establishment/record-establishment-end
+  capability: mgmt:capability/venture-establishment
+  kind: command
+  operations:
+  - mgmt:operation/venture-establishment/record-establishment-end
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/workforce-planning/read-workforce-plan
   capability: mgmt:capability/workforce-planning
   kind: query

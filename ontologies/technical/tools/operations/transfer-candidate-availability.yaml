@@ -1,0 +1,214 @@
+# Tool design for the capability "Transfer candidate availability". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/transfer-candidate-availability, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here selects, assigns, places or moves a member, or decides a transfer.
+
+id: "tech:tools/operations/transfer-candidate-availability"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/transfer-candidate-availability"
+contract: "tech:catalog/contract/transfer-candidate-availability"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/transfer-candidate-availability/propose-availability-profile"
+    purpose: "Prepare the profile of a member found ready to transfer, from the readiness evidence, for the member and the Talent pathway steward to confirm."
+    kind: command
+    when_to_use: >-
+      Use it when a readiness review has found a member ready to transfer, to prepare what a receiving team
+      would be shown about the member.
+    when_not_to_use: >-
+      It lists nobody: nothing is shown to any team until the member has confirmed the profile and the
+      Talent pathway steward has approved the listing. Never use it to judge readiness; that sits in
+      Readiness review.
+    inputs:
+      - fact: "The readiness finding"
+        from: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: true
+        required: always
+        note: "From Readiness review, in the same subdomain."
+      - fact: "Readiness evidence for the selecting team"
+        from: "tech:role/capability-assessor"
+        personal_data: true
+        required: always
+        note: "Open: what a profile holds (contract open question 2)."
+    outputs:
+      - fact: "The proposed profile of the member"
+        to: "tech:role/talent-pathway-steward"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 5]
+    errors:
+      - "tech.not-ready.member-not-found-ready"
+    permission: "tech:permission/transfer-candidate-availability/propose-availability-profile"
+    callers:
+      roles:
+        - "tech:role/talent-pathway-steward"
+        - "tech:role/capability-assessor"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/talent-pathway-steward"
+      moment: before_effect
+      what_is_approved: "The profile as it would be listed, once the member concerned has confirmed it."
+    open: true
+    open_note: "What a profile holds and who may see it are open (contract open question 2)."
+
+  - id: "tech:operation/transfer-candidate-availability/approve-listing"
+    purpose: "Approve the listing of a ready member whose profile the member has confirmed, so that the member is available for selection."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Talent pathway steward role confirms a proposed profile that the
+      member concerned has confirmed.
+    when_not_to_use: >-
+      Never called by an AI agent, and never without the member's own confirmation. It selects nobody and
+      moves nobody: the receiving team decides the transfer.
+    inputs:
+      - fact: "The proposed profile of the member"
+        from: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "The member's confirmation"
+        from: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: true
+        required: always
+        note: "The member's own confirmation; no role in the graph stands for a member. Open: whether the member may decline to be put forward (contract open question 4)."
+    outputs:
+      - fact: "Members available for selection"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: true
+      - fact: "Ready members still available"
+        to: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 5]
+    errors:
+      - "tech.not-ready.member-not-found-ready"
+      - "tech.not-ready.profile-not-confirmed-by-member"
+      - "tech.withdrawn.member-no-longer-available"
+    permission: "tech:permission/transfer-candidate-availability/approve-listing"
+    callers:
+      roles:
+        - "tech:role/talent-pathway-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/talent-pathway-steward"
+      moment: before_effect
+      what_is_approved: "That the ready member is listed as available for selection with the profile the member confirmed."
+    open: true
+    open_note: "Whether the member's confirmation and the steward's approval are one step or two, and in which order, is open (contract open question 6). The Business Support side of the link is open (contract open question 3)."
+
+  - id: "tech:operation/transfer-candidate-availability/list-available-members"
+    purpose: "List the members available for selection, or those that match a need a receiving team has."
+    kind: query
+    when_to_use: >-
+      Use it when a Product Team or the Business Support Team looks for members, or when the Talent pathway
+      steward reviews who is still available and unselected.
+    when_not_to_use: >-
+      It changes nothing and selects nobody. It never shows a member who has not been found ready or what a
+      member has not confirmed. Do not use it to have a member assigned, placed or moved.
+    inputs:
+      - fact: "A receiving team's need"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: false
+        required: conditional
+        note: "When a team asks for matching members. An input fact, not a request to approve."
+      - fact: "That first members are being formed"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: no context-map row carries it, and who selects for a team that does not exist yet is undecided (contract open question 1)."
+    outputs:
+      - fact: "Members available for selection"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: true
+      - fact: "That none is ready"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: false
+      - fact: "Ready members still available"
+        to: "tech:role/talent-pathway-steward"
+        personal_data: true
+    preconditions: []
+    guarantees: [2, 3, 4, 5]
+    errors:
+      - "tech.not-found.no-ready-member-available"
+      - "tech.declined.transfer-decided-by-receiving-team"
+      - "tech.undecided.availability-outside-receiving-teams"
+    permission: "tech:permission/transfer-candidate-availability/list-available-members"
+    callers:
+      roles:
+        - "tech:role/talent-pathway-steward"
+        - "tech:role/capability-assessor"
+        - "pt:role/membership-coordinator"
+        - "bss:role/bss-membership-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether the roles forming a new Product Team's first members may call it, and what they are shown, is undecided (contract open question 1); the Business Support caller rests on the Technical context map's row alone (contract open question 3)."
+
+  - id: "tech:operation/transfer-candidate-availability/withdraw-listing"
+    purpose: "End a member's listing, so that the member is no longer shown as available for selection."
+    kind: command
+    when_to_use: >-
+      Use it when a listed member has been selected by a receiving team, has withdrawn, or has left the
+      Technical Team.
+    when_not_to_use: >-
+      It records no transfer and hands nothing over: the hand-over of a selected member sits in Member
+      transfer handover. Do not use it to judge that a member is no longer ready.
+    inputs:
+      - fact: "That a listing has ended"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "Open: which facts end a listing, and where each comes from (contract open question 5)."
+    outputs:
+      - fact: "Ready members still available"
+        to: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: true
+    preconditions: [3]
+    guarantees: [1, 3]
+    errors:
+      - "tech.withdrawn.member-no-longer-available"
+    permission: "tech:permission/transfer-candidate-availability/withdraw-listing"
+    callers:
+      roles:
+        - "tech:role/talent-pathway-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/talent-pathway-steward"
+      moment: before_effect
+      what_is_approved: "That the member's listing ends."
+    open: true
+    open_note: "When a listing ends and which role ends it are open (contract open question 5)."
+
+events:
+  - id: "tech:event/transfer-candidate-availability/members-available-for-selection"
+    direction: emits
+    fact: "Members available for selection"
+    personal_data: true
+    cross_domain_contract: "tech:catalog/contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection"
+    counterpart: "pt:subdomain/membership-hiring"
+    operation: "tech:operation/transfer-candidate-availability/approve-listing"
+
+open_questions:
+  - "Forming the first members of a new Product Team (mgmt:journey/new-venture-to-running-team, stage 5): no operation shows members available to Product portfolio management, because no context-map row carries it and who selects for a team that does not exist yet is undecided; list-available-members stops on tech.undecided.availability-outside-receiving-teams (contract open question 1)."
+  - "No event is written for the Business Support Team: its context map does not mirror the row, so no cross-domain contract exists for that side (contract open question 3)."
+  - "No operation records the member's own confirmation: no role in the graph stands for a member, and whether a member may decline to be put forward is open (contract open question 4). It is named as an input fact of approve-listing."
+  - "tech.not-ready.listing-not-approved is in the contract and no operation raises it: listing is the effect of approve-listing itself."
+  - "A receiving team's selection is named as an input fact of withdraw-listing only; how it is told is open, and the Product Team's capability has no contract yet."
+  - "No review of the personal-data flags by Data Management & Security has been done."

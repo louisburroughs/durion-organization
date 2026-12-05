@@ -452,6 +452,7 @@ nodes:
       mode_reason: "AI can prepare configuration and data changes; a role holder approves each because errors affect pay and personal data."
 
   # Capabilities of Employment & separation
+    sources: ["mgmt:catalog/capability/hr-payroll-system-configuration", "mgmt:catalog/contract/hr-payroll-system-configuration"]
   - id: mgmt:capability/employment-agreements
     type: Capability
     label: "Employment agreements"
@@ -886,6 +887,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Committing capital and people to a new venture is an accountable decision; AI evaluates the proposal and its assumptions."
+    sources: ["mgmt:catalog/capability/new-venture-authorization", "mgmt:catalog/contract/new-venture-authorization"]
   - id: mgmt:capability/product-succession-and-retirement
     type: Capability
     label: "Product succession and retirement"
@@ -918,6 +920,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Assignments arrive prepared and AI can check them; an authorized person approves each, and the IP register is kept by rule."
+    sources: ["mgmt:catalog/capability/ip-ownership-and-assignment-approval", "mgmt:catalog/contract/ip-ownership-and-assignment-approval"]
   - id: mgmt:capability/venture-establishment
     type: Capability
     label: "Venture establishment"
@@ -929,6 +932,7 @@ nodes:
       mode_secondary: [human-only]
       provider: in-house
       mode_reason: "AI can prepare the mandate and funding envelope; choosing founding members and guiding the new team is work between people."
+    sources: ["mgmt:catalog/capability/venture-establishment", "mgmt:catalog/contract/venture-establishment"]
   - id: mgmt:capability/product-cover-arrangement
     type: Capability
     label: "Product cover arrangement"
@@ -950,6 +954,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "Choosing members for a broken team rests on trust and judgement about people; AI only helps with candidate search."
+    sources: ["mgmt:catalog/capability/product-team-rebuilding", "mgmt:catalog/contract/product-team-rebuilding"]
   - id: mgmt:capability/product-sale-and-spin-off
     type: Capability
     label: "Product sale and spin-off"
@@ -1003,6 +1008,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft announcements from recorded decisions; a role holder approves each so teams receive an accountable message."
+    sources: ["mgmt:catalog/capability/internal-corporate-announcements", "mgmt:catalog/contract/internal-corporate-announcements"]
   - id: mgmt:capability/emergency-communications-coordination
     type: Capability
     label: "Emergency communications coordination"
@@ -1538,6 +1544,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Tracking spend and results against each envelope is a calculation from the books with no judgement."
+    sources: ["mgmt:catalog/capability/funding-envelope-accounting", "mgmt:catalog/contract/funding-envelope-accounting"]
   - id: mgmt:capability/provision-and-liability-accounting
     type: Capability
     label: "Provision and liability accounting"
@@ -7685,6 +7692,183 @@ nodes:
       status: draft
       glossary: mgmt:catalog/glossary
     sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:policy/advance-notice-of-a-collective-separation
+    type: Rule
+    label: "Advance notice of a collective separation (US federal; Canada federal)"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: external-constraint
+    sources: ["mgmt:catalog/policy/advance-notice-of-a-collective-separation"]
+  - id: mgmt:policy/benefit-plans-under-federal-law
+    type: Rule
+    label: "What federal law requires of a benefit plan an employer sets up (US federal; Canada federal)"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: external-constraint
+    sources: ["mgmt:catalog/policy/benefit-plans-under-federal-law"]
+  - id: mgmt:policy/bonus-and-the-regular-rate-of-pay
+    type: Rule
+    label: "A bonus and the regular rate of pay for overtime (US federal)"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: external-constraint
+    sources: ["mgmt:catalog/policy/bonus-and-the-regular-rate-of-pay"]
+  - id: mgmt:policy/first-members-and-rebuilding-in-portfolio
+    type: Rule
+    label: "First members and rebuilding sit in Product portfolio management"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/first-members-and-rebuilding-in-portfolio"]
+  - id: mgmt:policy/ip-assignment-reserved-to-the-management-team
+    type: Rule
+    label: "Assigning intellectual property is reserved to the Management Team"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team"]
+  - id: mgmt:policy/tax-withholding-on-a-bonus
+    type: Rule
+    label: "Tax withholding on a bonus (US federal; Canada federal)"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: external-constraint
+    sources: ["mgmt:catalog/policy/tax-withholding-on-a-bonus"]
+  - id: mgmt:policy/venture-authorization-reserved-to-the-management-team
+    type: Rule
+    label: "Authorizing a new venture is reserved to the Management Team"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/venture-authorization-reserved-to-the-management-team"]
+  - id: mgmt:specification/funding-envelope-accounting
+    type: Document
+    label: "Funding envelope accounting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/funding-envelope-accounting"]
+  - id: mgmt:specification/hr-payroll-system-configuration
+    type: Document
+    label: "HR/payroll system configuration (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/hr-payroll-system-configuration"]
+  - id: mgmt:specification/internal-corporate-announcements
+    type: Document
+    label: "Internal corporate announcements (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/internal-corporate-announcements"]
+  - id: mgmt:specification/new-venture-authorization
+    type: Document
+    label: "New venture authorization (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/new-venture-authorization"]
+  - id: mgmt:specification/product-team-rebuilding
+    type: Document
+    label: "Product Team rebuilding (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/product-team-rebuilding"]
+  - id: mgmt:contract/funding-envelope-accounting
+    type: Document
+    label: "Funding envelope accounting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/funding-envelope-accounting"]
+  - id: mgmt:contract/hr-payroll-system-configuration
+    type: Document
+    label: "HR/payroll system configuration: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/hr-payroll-system-configuration"]
+  - id: mgmt:contract/internal-corporate-announcements
+    type: Document
+    label: "Internal corporate announcements: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/internal-corporate-announcements"]
+  - id: mgmt:contract/new-venture-authorization
+    type: Document
+    label: "New venture authorization: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/new-venture-authorization"]
+  - id: mgmt:contract/product-portfolio-management-to-new-product-ontology-proposals-venture-decisions
+    type: Document
+    label: "Product portfolio management to New product & ontology proposals, venture decisions: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/product-portfolio-management-to-new-product-ontology-proposals-venture-decisions"]
+  - id: mgmt:contract/product-team-rebuilding
+    type: Document
+    label: "Product Team rebuilding: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/product-team-rebuilding"]
+  - id: mgmt:specification/ip-ownership-and-assignment-approval
+    type: Document
+    label: "IP ownership and assignment approval (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/ip-ownership-and-assignment-approval"]
+  - id: mgmt:specification/venture-establishment
+    type: Document
+    label: "Venture establishment (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/venture-establishment"]
+  - id: mgmt:contract/ip-ownership-and-assignment-approval
+    type: Document
+    label: "IP ownership and assignment approval: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/ip-ownership-and-assignment-approval"]
+  - id: mgmt:contract/venture-establishment
+    type: Document
+    label: "Venture establishment: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/venture-establishment"]
+  - id: mgmt:contract/product-portfolio-management-to-talent-acquisition-team-capacity-needs
+    type: Document
+    label: "Team capacity needs: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/product-portfolio-management-to-talent-acquisition-team-capacity-needs"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -23599,3 +23783,126 @@ edges:
     props:
       basis: "pt:journey/bonus-structure-and-payout stages 1 and 2"
       note: "Stage 1 before stage 2. Not requires: no source shows the frameworks hold the corporate rules for bonuses."
+  - from: mgmt:capability/collective-separation-measures
+    to: mgmt:policy/advance-notice-of-a-collective-separation
+    type: governed_by
+  - from: mgmt:capability/benefits-programme-design
+    to: mgmt:policy/benefit-plans-under-federal-law
+    type: governed_by
+  - from: mgmt:capability/bonus-payout
+    to: mgmt:policy/bonus-and-the-regular-rate-of-pay
+    type: governed_by
+  - from: mgmt:capability/venture-establishment
+    to: mgmt:policy/first-members-and-rebuilding-in-portfolio
+    type: governed_by
+  - from: mgmt:capability/product-team-rebuilding
+    to: mgmt:policy/first-members-and-rebuilding-in-portfolio
+    type: governed_by
+  - from: mgmt:subdomain/product-portfolio-management
+    to: mgmt:policy/first-members-and-rebuilding-in-portfolio
+    type: governed_by
+  - from: mgmt:capability/ip-ownership-and-assignment-approval
+    to: mgmt:policy/ip-assignment-reserved-to-the-management-team
+    type: governed_by
+  - from: mgmt:subdomain/product-portfolio-management
+    to: mgmt:policy/ip-assignment-reserved-to-the-management-team
+    type: governed_by
+  - from: mgmt:capability/bonus-payout
+    to: mgmt:policy/tax-withholding-on-a-bonus
+    type: governed_by
+  - from: mgmt:capability/new-venture-authorization
+    to: mgmt:policy/venture-authorization-reserved-to-the-management-team
+    type: governed_by
+  - from: mgmt:subdomain/product-portfolio-management
+    to: mgmt:policy/venture-authorization-reserved-to-the-management-team
+    type: governed_by
+  - from: mgmt:capability/funding-envelope-accounting
+    to: mgmt:policy/portfolio-capital-apart-from-corporate-own-spending
+    type: governed_by
+  - from: mgmt:capability/funding-envelope-accounting
+    to: mgmt:specification/funding-envelope-accounting
+    type: documented_by
+  - from: mgmt:capability/hr-payroll-system-configuration
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/hr-payroll-system-configuration
+    to: mgmt:policy/employment-and-payroll-records-kept
+    type: governed_by
+  - from: mgmt:capability/hr-payroll-system-configuration
+    to: mgmt:specification/hr-payroll-system-configuration
+    type: documented_by
+  - from: mgmt:capability/internal-corporate-announcements
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/internal-corporate-announcements
+    to: mgmt:specification/internal-corporate-announcements
+    type: documented_by
+  - from: mgmt:capability/new-venture-authorization
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/new-venture-authorization
+    to: mgmt:specification/new-venture-authorization
+    type: documented_by
+  - from: mgmt:capability/product-team-rebuilding
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: mgmt:capability/product-team-rebuilding
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/product-team-rebuilding
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/product-team-rebuilding
+    to: mgmt:specification/product-team-rebuilding
+    type: documented_by
+  - from: mgmt:capability/funding-envelope-accounting
+    to: mgmt:contract/funding-envelope-accounting
+    type: documented_by
+  - from: mgmt:capability/hr-payroll-system-configuration
+    to: mgmt:contract/hr-payroll-system-configuration
+    type: documented_by
+  - from: mgmt:capability/internal-corporate-announcements
+    to: mgmt:contract/internal-corporate-announcements
+    type: documented_by
+  - from: mgmt:capability/new-venture-authorization
+    to: mgmt:contract/new-venture-authorization
+    type: documented_by
+  - from: mgmt:capability/new-venture-authorization
+    to: mgmt:policy/portfolio-capital-apart-from-corporate-own-spending
+    type: governed_by
+  - from: mgmt:subdomain/product-portfolio-management
+    to: mgmt:contract/product-portfolio-management-to-new-product-ontology-proposals-venture-decisions
+    type: documented_by
+  - from: mgmt:capability/product-team-rebuilding
+    to: mgmt:contract/product-team-rebuilding
+    type: documented_by
+  - from: mgmt:capability/ip-ownership-and-assignment-approval
+    to: mgmt:specification/ip-ownership-and-assignment-approval
+    type: documented_by
+  - from: mgmt:subdomain/product-portfolio-management
+    to: pt:contract/new-product-ontology-proposals-to-product-portfolio-management-proposals
+    type: documented_by
+  - from: mgmt:capability/venture-establishment
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: mgmt:capability/venture-establishment
+    to: mgmt:policy/portfolio-capital-apart-from-corporate-own-spending
+    type: governed_by
+  - from: mgmt:capability/venture-establishment
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/venture-establishment
+    to: mgmt:specification/venture-establishment
+    type: documented_by
+  - from: mgmt:capability/ip-ownership-and-assignment-approval
+    to: mgmt:contract/ip-ownership-and-assignment-approval
+    type: documented_by
+  - from: mgmt:capability/venture-establishment
+    to: mgmt:contract/venture-establishment
+    type: documented_by
+  - from: mgmt:subdomain/product-portfolio-management
+    to: mgmt:contract/product-portfolio-management-to-talent-acquisition-team-capacity-needs
+    type: documented_by
+  - from: mgmt:subdomain/talent-acquisition
+    to: mgmt:contract/product-portfolio-management-to-talent-acquisition-team-capacity-needs
+    type: documented_by

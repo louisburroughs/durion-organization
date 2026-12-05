@@ -1414,6 +1414,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Choosing a colleague from available transfers is a judgement of fit by members; AI can summarize skills and needs."
+    sources: ["pt:catalog/capability/technical-team-member-selection", "pt:catalog/contract/technical-team-member-selection"]
   - id: pt:capability/member-exchange
     type: Capability
     label: "Member exchange"
@@ -1469,6 +1470,7 @@ nodes:
       mode_reason: "A rare, high-trust negotiation with the Management Team about who forms the team; too few cases and too sensitive for AI."
 
   # Capabilities of Responsibilities & TMLUs
+    sources: ["pt:catalog/capability/team-rebuild-cooperation", "pt:catalog/contract/team-rebuild-cooperation"]
   - id: pt:capability/responsibility-allocation
     type: Capability
     label: "Responsibility allocation"
@@ -1860,6 +1862,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "The team puts its own judgement and credibility behind a proposal to the Management Team; AI helps assemble and write it."
+    sources: ["pt:catalog/capability/new-venture-proposal", "pt:catalog/contract/new-venture-proposal"]
   - id: pt:capability/proposed-ontology-drafting
     type: Capability
     label: "Proposed ontology drafting"
@@ -1870,6 +1873,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can outline a starting ontology from the idea and the guidelines; a role holder reviews it before it supports a proposal."
+    sources: ["pt:catalog/capability/proposed-ontology-drafting", "pt:catalog/contract/proposed-ontology-drafting"]
   - id: pt:capability/opportunity-assessment
     type: Capability
     label: "Opportunity assessment"
@@ -1881,6 +1885,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "AI can research and assemble the case; a person supplies customer insight and approves the claims about who it serves."
+    sources: ["pt:catalog/capability/opportunity-assessment", "pt:catalog/contract/opportunity-assessment"]
   - id: pt:capability/product-business-model-outline
     type: Capability
     label: "Product business model outline"
@@ -1891,6 +1896,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can model earnings and funding needs from stated assumptions; a role holder must own the assumptions and approve the outline."
+    sources: ["pt:catalog/capability/product-business-model-outline", "pt:catalog/contract/product-business-model-outline"]
   - id: pt:capability/authorized-venture-handover
     type: Capability
     label: "Authorized venture handover"
@@ -1903,6 +1909,7 @@ nodes:
       mode_reason: "AI can package the documents, but passing on what was learned and forming first members depends on trust between people."
 
   # Capabilities of Product succession & continuity
+    sources: ["pt:catalog/capability/authorized-venture-handover", "pt:catalog/contract/authorized-venture-handover"]
   - id: pt:capability/product-continuity-planning
     type: Capability
     label: "Product continuity planning"
@@ -5725,6 +5732,135 @@ nodes:
       status: draft
       glossary: pt:catalog/glossary
     sources: ["pt:catalog/glossary"]
+  - id: pt:policy/team-selects-members-from-the-technical-team
+    type: Rule
+    label: "The team selects members from the Technical Team"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["pt:catalog/policy/team-selects-members-from-the-technical-team"]
+  - id: pt:specification/new-venture-proposal
+    type: Document
+    label: "New venture proposal (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/new-venture-proposal"]
+  - id: pt:specification/opportunity-assessment
+    type: Document
+    label: "Opportunity assessment (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/opportunity-assessment"]
+  - id: pt:specification/product-business-model-outline
+    type: Document
+    label: "Product business model outline (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/product-business-model-outline"]
+  - id: pt:specification/proposed-ontology-drafting
+    type: Document
+    label: "Proposed ontology drafting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/proposed-ontology-drafting"]
+  - id: pt:specification/team-rebuild-cooperation
+    type: Document
+    label: "Team rebuild cooperation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/team-rebuild-cooperation"]
+  - id: pt:contract/new-product-ontology-proposals-to-domain-modeling-context-mapping-proposed-ontology
+    type: Document
+    label: "New product & ontology proposals to Domain modeling & context mapping, proposed ontology: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/new-product-ontology-proposals-to-domain-modeling-context-mapping-proposed-ontology"]
+  - id: pt:contract/opportunity-assessment
+    type: Document
+    label: "Opportunity assessment: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/opportunity-assessment"]
+  - id: pt:contract/product-business-model-outline
+    type: Document
+    label: "Product business model outline: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/product-business-model-outline"]
+  - id: pt:contract/proposed-ontology-drafting
+    type: Document
+    label: "Proposed ontology drafting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/proposed-ontology-drafting"]
+  - id: pt:contract/team-rebuild-cooperation
+    type: Document
+    label: "Team rebuild cooperation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/team-rebuild-cooperation"]
+  - id: pt:specification/technical-team-member-selection
+    type: Document
+    label: "Technical Team member selection (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/technical-team-member-selection"]
+  - id: pt:contract/new-product-ontology-proposals-to-product-portfolio-management-proposals
+    type: Document
+    label: "New product & ontology proposals to Product portfolio management, proposals: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/new-product-ontology-proposals-to-product-portfolio-management-proposals"]
+  - id: pt:contract/new-venture-proposal
+    type: Document
+    label: "New venture proposal: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/new-venture-proposal"]
+  - id: pt:contract/technical-team-member-selection
+    type: Document
+    label: "Technical Team member selection: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/technical-team-member-selection"]
+  - id: pt:specification/authorized-venture-handover
+    type: Document
+    label: "Authorized venture handover (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/authorized-venture-handover"]
+  - id: pt:contract/authorized-venture-handover
+    type: Document
+    label: "Authorized venture handover: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/authorized-venture-handover"]
 
 edges:
   - from: pt:domain/product-development
@@ -18492,3 +18628,105 @@ edges:
     type: relates_to
     props:
       role: "shared-meaning"
+  - from: pt:subdomain/new-product-ontology-proposals
+    to: mgmt:policy/venture-authorization-reserved-to-the-management-team
+    type: governed_by
+  - from: pt:capability/technical-team-member-selection
+    to: pt:policy/team-selects-members-from-the-technical-team
+    type: governed_by
+  - from: pt:subdomain/membership-hiring
+    to: pt:policy/team-selects-members-from-the-technical-team
+    type: governed_by
+  - from: pt:subdomain/new-product-ontology-proposals
+    to: mgmt:contract/product-portfolio-management-to-new-product-ontology-proposals-venture-decisions
+    type: documented_by
+  - from: pt:subdomain/knowledge-acquisition-practitioner-research
+    to: bss:contract/privacy-data-protection-to-knowledge-acquisition-practitioner-research-privacy-requirements
+    type: documented_by
+  - from: pt:subdomain/team-budget-pl
+    to: bss:contract/service-usage-demand-reporting-to-team-budget-pl-usage-reports
+    type: documented_by
+  - from: pt:subdomain/membership-hiring
+    to: tech:contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection
+    type: documented_by
+  - from: pt:capability/new-venture-proposal
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/new-venture-proposal
+    to: pt:specification/new-venture-proposal
+    type: documented_by
+  - from: pt:capability/opportunity-assessment
+    to: pt:specification/opportunity-assessment
+    type: documented_by
+  - from: pt:capability/product-business-model-outline
+    to: pt:specification/product-business-model-outline
+    type: documented_by
+  - from: pt:capability/proposed-ontology-drafting
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/proposed-ontology-drafting
+    to: pt:specification/proposed-ontology-drafting
+    type: documented_by
+  - from: pt:capability/team-rebuild-cooperation
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: pt:capability/team-rebuild-cooperation
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/team-rebuild-cooperation
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: pt:capability/team-rebuild-cooperation
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: pt:capability/team-rebuild-cooperation
+    to: pt:specification/team-rebuild-cooperation
+    type: documented_by
+  - from: pt:subdomain/new-product-ontology-proposals
+    to: pt:contract/new-product-ontology-proposals-to-domain-modeling-context-mapping-proposed-ontology
+    type: documented_by
+  - from: pt:subdomain/domain-modeling-context-mapping
+    to: pt:contract/new-product-ontology-proposals-to-domain-modeling-context-mapping-proposed-ontology
+    type: documented_by
+  - from: pt:capability/opportunity-assessment
+    to: pt:contract/opportunity-assessment
+    type: documented_by
+  - from: pt:capability/product-business-model-outline
+    to: pt:contract/product-business-model-outline
+    type: documented_by
+  - from: pt:capability/proposed-ontology-drafting
+    to: pt:contract/proposed-ontology-drafting
+    type: documented_by
+  - from: pt:capability/team-rebuild-cooperation
+    to: pt:contract/team-rebuild-cooperation
+    type: documented_by
+  - from: pt:subdomain/purchasing-outside-services
+    to: bss:contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog
+    type: documented_by
+  - from: pt:capability/technical-team-member-selection
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/technical-team-member-selection
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: pt:capability/technical-team-member-selection
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: pt:capability/technical-team-member-selection
+    to: pt:specification/technical-team-member-selection
+    type: documented_by
+  - from: pt:subdomain/new-product-ontology-proposals
+    to: pt:contract/new-product-ontology-proposals-to-product-portfolio-management-proposals
+    type: documented_by
+  - from: pt:capability/new-venture-proposal
+    to: pt:contract/new-venture-proposal
+    type: documented_by
+  - from: pt:capability/technical-team-member-selection
+    to: pt:contract/technical-team-member-selection
+    type: documented_by
+  - from: pt:capability/authorized-venture-handover
+    to: pt:specification/authorized-venture-handover
+    type: documented_by
+  - from: pt:capability/authorized-venture-handover
+    to: pt:contract/authorized-venture-handover
+    type: documented_by

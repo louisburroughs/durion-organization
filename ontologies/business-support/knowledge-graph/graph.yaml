@@ -156,6 +156,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI drafts and keeps entries consistent; a role holder approves each change because the catalog is a published commitment to teams."
+    sources: ["bss:catalog/capability/service-catalog-publication", "bss:catalog/contract/service-catalog-publication"]
   - id: bss:capability/service-request-intake
     type: Capability
     label: "Service request intake"
@@ -167,6 +168,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI reads a request in the team's own terms and routes it; recording is rule-based, and misroutes are reviewed afterwards."
+    sources: ["bss:catalog/capability/service-request-intake", "bss:catalog/contract/service-request-intake"]
   - id: bss:capability/service-level-definition
     type: Capability
     label: "Service level definition"
@@ -211,6 +213,7 @@ nodes:
       mode_secondary: [ai-autonomous]
       provider: in-house
       mode_reason: "Reports are generated from usage records by rule; AI may add a plain-language summary that needs no approval per report."
+    sources: ["bss:catalog/capability/team-usage-reporting", "bss:catalog/contract/team-usage-reporting"]
   - id: bss:capability/demand-and-capacity-planning
     type: Capability
     label: "Demand and capacity planning"
@@ -246,6 +249,7 @@ nodes:
       mode_reason: "Surveys are sent by rule and AI summarises free-text answers; a role reviews results afterwards and follows up on poor ones."
 
   # Capabilities of Product economics & profit participation
+    sources: ["bss:catalog/capability/service-satisfaction-measurement", "bss:catalog/contract/service-satisfaction-measurement"]
   - id: bss:capability/product-p-l-reporting
     type: Capability
     label: "Product P&L reporting"
@@ -892,6 +896,7 @@ nodes:
       mode_reason: "Results per partner are collected by rule and summarised by AI within set measures; a role reviews the summaries periodically, not each case."
 
   # Capabilities of Marketing methods & training
+    sources: ["bss:catalog/capability/recruiting-partner-performance-review", "bss:catalog/contract/recruiting-partner-performance-review"]
   - id: bss:capability/marketing-method-library
     type: Capability
     label: "Marketing method library"
@@ -1164,6 +1169,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft requirements from privacy law and answer questions, but a role approves what binds every team."
+    sources: ["bss:catalog/capability/privacy-requirements-publication", "bss:catalog/contract/privacy-requirements-publication"]
   - id: bss:capability/data-protection-impact-checks
     type: Capability
     label: "Data protection impact checks"
@@ -6106,6 +6112,128 @@ nodes:
       status: draft
       glossary: bss:catalog/glossary
     sources: ["bss:catalog/glossary"]
+  - id: bss:policy/privacy-requirements-published-once-for-every-team
+    type: Rule
+    label: "Privacy requirements are published once, for every team, with help to meet them"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["bss:catalog/policy/privacy-requirements-published-once-for-every-team"]
+  - id: bss:specification/privacy-requirements-publication
+    type: Document
+    label: "Privacy requirements publication (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/privacy-requirements-publication"]
+  - id: bss:specification/recruiting-partner-performance-review
+    type: Document
+    label: "Recruiting partner performance review (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/recruiting-partner-performance-review"]
+  - id: bss:specification/service-catalog-publication
+    type: Document
+    label: "Service catalog publication (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/service-catalog-publication"]
+  - id: bss:specification/service-request-intake
+    type: Document
+    label: "Service request intake (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/service-request-intake"]
+  - id: bss:specification/team-usage-reporting
+    type: Document
+    label: "Team usage reporting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/team-usage-reporting"]
+  - id: bss:contract/privacy-data-protection-to-knowledge-acquisition-practitioner-research-privacy-requirements
+    type: Document
+    label: "Privacy & data protection to Knowledge acquisition & practitioner research, privacy requirements: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/privacy-data-protection-to-knowledge-acquisition-practitioner-research-privacy-requirements"]
+  - id: bss:contract/privacy-requirements-publication
+    type: Document
+    label: "Privacy requirements publication: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/privacy-requirements-publication"]
+  - id: bss:contract/recruiting-partner-performance-review
+    type: Document
+    label: "Recruiting partner performance review: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/recruiting-partner-performance-review"]
+  - id: bss:contract/service-request-intake
+    type: Document
+    label: "Service request intake: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/service-request-intake"]
+  - id: bss:contract/service-usage-demand-reporting-to-team-budget-pl-usage-reports
+    type: Document
+    label: "Usage reports to a Product Team: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/service-usage-demand-reporting-to-team-budget-pl-usage-reports"]
+  - id: bss:contract/team-usage-reporting
+    type: Document
+    label: "Team usage reporting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/team-usage-reporting"]
+  - id: bss:contract/service-catalog-publication
+    type: Document
+    label: "Service catalog publication: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/service-catalog-publication"]
+  - id: bss:contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog
+    type: Document
+    label: "Service catalog & service levels to Purchasing & outside services, service catalog and service levels: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog"]
+  - id: bss:specification/service-satisfaction-measurement
+    type: Document
+    label: "Service satisfaction measurement (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/service-satisfaction-measurement"]
+  - id: bss:contract/service-satisfaction-measurement
+    type: Document
+    label: "Service satisfaction measurement: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/service-satisfaction-measurement"]
 
 edges:
   - from: bss:domain/service-management
@@ -17778,3 +17906,84 @@ edges:
     props:
       basis: "pt:journey/bonus-structure-and-payout stages 1 and 2"
       note: "Stage 1 before stage 2."
+  - from: bss:subdomain/intellectual-property-support
+    to: mgmt:policy/ip-assignment-reserved-to-the-management-team
+    type: governed_by
+  - from: bss:subdomain/privacy-data-protection
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: bss:capability/privacy-requirements-publication
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: bss:capability/privacy-requirements-publication
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: bss:capability/privacy-requirements-publication
+    to: bss:specification/privacy-requirements-publication
+    type: documented_by
+  - from: bss:capability/recruiting-partner-performance-review
+    to: bss:policy/screening-is-advisory
+    type: governed_by
+  - from: bss:capability/recruiting-partner-performance-review
+    to: bss:specification/recruiting-partner-performance-review
+    type: documented_by
+  - from: bss:capability/service-catalog-publication
+    to: bss:policy/usage-is-not-a-basis-for-charging
+    type: governed_by
+  - from: bss:capability/service-catalog-publication
+    to: bss:policy/people-practice-materials-follow-management-frameworks
+    type: governed_by
+  - from: bss:capability/service-catalog-publication
+    to: bss:specification/service-catalog-publication
+    type: documented_by
+  - from: bss:capability/service-request-intake
+    to: bss:policy/usage-is-not-a-basis-for-charging
+    type: governed_by
+  - from: bss:capability/service-request-intake
+    to: bss:policy/screening-is-advisory
+    type: governed_by
+  - from: bss:capability/service-request-intake
+    to: bss:specification/service-request-intake
+    type: documented_by
+  - from: bss:capability/team-usage-reporting
+    to: bss:policy/usage-is-not-a-basis-for-charging
+    type: governed_by
+  - from: bss:capability/team-usage-reporting
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: bss:capability/team-usage-reporting
+    to: bss:specification/team-usage-reporting
+    type: documented_by
+  - from: bss:subdomain/privacy-data-protection
+    to: bss:contract/privacy-data-protection-to-knowledge-acquisition-practitioner-research-privacy-requirements
+    type: documented_by
+  - from: bss:capability/privacy-requirements-publication
+    to: bss:contract/privacy-requirements-publication
+    type: documented_by
+  - from: bss:capability/recruiting-partner-performance-review
+    to: bss:contract/recruiting-partner-performance-review
+    type: documented_by
+  - from: bss:capability/service-request-intake
+    to: bss:contract/service-request-intake
+    type: documented_by
+  - from: bss:subdomain/service-usage-demand-reporting
+    to: bss:contract/service-usage-demand-reporting-to-team-budget-pl-usage-reports
+    type: documented_by
+  - from: bss:capability/team-usage-reporting
+    to: bss:contract/team-usage-reporting
+    type: documented_by
+  - from: bss:capability/service-catalog-publication
+    to: bss:contract/service-catalog-publication
+    type: documented_by
+  - from: bss:subdomain/service-catalog-service-levels
+    to: bss:contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog
+    type: documented_by
+  - from: bss:capability/service-satisfaction-measurement
+    to: bss:policy/usage-is-not-a-basis-for-charging
+    type: governed_by
+  - from: bss:capability/service-satisfaction-measurement
+    to: bss:specification/service-satisfaction-measurement
+    type: documented_by
+  - from: bss:capability/service-satisfaction-measurement
+    to: bss:contract/service-satisfaction-measurement
+    type: documented_by

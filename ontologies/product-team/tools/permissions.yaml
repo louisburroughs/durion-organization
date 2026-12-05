@@ -6,6 +6,36 @@ status: draft
 generated_from:
 - operations/*.yaml
 permissions:
+- id: pt:permission/authorized-venture-handover/propose-venture-handover-material
+  capability: pt:capability/authorized-venture-handover
+  kind: command
+  operations:
+  - pt:operation/authorized-venture-handover/propose-venture-handover-material
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/authorized-venture-handover/hand-over-authorized-venture
+  capability: pt:capability/authorized-venture-handover
+  kind: command
+  operations:
+  - pt:operation/authorized-venture-handover/hand-over-authorized-venture
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/authorized-venture-handover/read-venture-handover
+  capability: pt:capability/authorized-venture-handover
+  kind: query
+  operations:
+  - pt:operation/authorized-venture-handover/read-venture-handover
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/bonus-structure-design/check-corporate-rule-fit
   capability: pt:capability/bonus-structure-design
   kind: query
@@ -166,6 +196,46 @@ permissions:
   ai_agent: with_person
   description: Lets the holder pass a new member on to Responsibilities & TMLUs so that their first TMLU negotiation is scheduled. Carries only the fact that the member has joined; touches personal data.
   described: true
+- id: pt:permission/new-venture-proposal/propose-venture-proposal
+  capability: pt:capability/new-venture-proposal
+  kind: command
+  operations:
+  - pt:operation/new-venture-proposal/propose-venture-proposal
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/new-venture-proposal/hand-over-venture-proposal
+  capability: pt:capability/new-venture-proposal
+  kind: command
+  operations:
+  - pt:operation/new-venture-proposal/hand-over-venture-proposal
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/new-venture-proposal/record-venture-decision
+  capability: pt:capability/new-venture-proposal
+  kind: command
+  operations:
+  - pt:operation/new-venture-proposal/record-venture-decision
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/new-venture-proposal/read-venture-proposal
+  capability: pt:capability/new-venture-proposal
+  kind: query
+  operations:
+  - pt:operation/new-venture-proposal/read-venture-proposal
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/operating-budget-planning/check-hire-budget-fit
   capability: pt:capability/operating-budget-planning
   kind: query
@@ -234,6 +304,76 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/product-business-model-outline/propose-business-model-outline
+  capability: pt:capability/product-business-model-outline
+  kind: command
+  operations:
+  - pt:operation/product-business-model-outline/propose-business-model-outline
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/product-business-model-outline/approve-business-model-outline
+  capability: pt:capability/product-business-model-outline
+  kind: command
+  operations:
+  - pt:operation/product-business-model-outline/approve-business-model-outline
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/product-business-model-outline/read-business-model-outline
+  capability: pt:capability/product-business-model-outline
+  kind: query
+  operations:
+  - pt:operation/product-business-model-outline/read-business-model-outline
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/proposed-ontology-drafting/propose-ontology-outline
+  capability: pt:capability/proposed-ontology-drafting
+  kind: command
+  operations:
+  - pt:operation/proposed-ontology-drafting/propose-ontology-outline
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/proposed-ontology-drafting/approve-ontology-outline
+  capability: pt:capability/proposed-ontology-drafting
+  kind: command
+  operations:
+  - pt:operation/proposed-ontology-drafting/approve-ontology-outline
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/proposed-ontology-drafting/decline-ontology-outline
+  capability: pt:capability/proposed-ontology-drafting
+  kind: command
+  operations:
+  - pt:operation/proposed-ontology-drafting/decline-ontology-outline
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/proposed-ontology-drafting/read-proposed-ontology
+  capability: pt:capability/proposed-ontology-drafting
+  kind: query
+  operations:
+  - pt:operation/proposed-ontology-drafting/read-proposed-ontology
+  personal_data: false
+  approval: false
+  ai_agent: with_person
   description: TODO
   described: false
 - id: pt:permission/responsibility-allocation/read-allocation
@@ -316,3 +456,73 @@ permissions:
   ai_agent: with_person
   description: Lets the holder dispose of the part of the team's decision record that the retention schedule no longer requires, never while a legal hold covers it.
   described: true
+- id: pt:permission/team-rebuild-cooperation/check-formation-or-rebuild
+  capability: pt:capability/team-rebuild-cooperation
+  kind: query
+  operations:
+  - pt:operation/team-rebuild-cooperation/check-formation-or-rebuild
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/team-rebuild-cooperation/record-team-account
+  capability: pt:capability/team-rebuild-cooperation
+  kind: command
+  operations:
+  - pt:operation/team-rebuild-cooperation/record-team-account
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/team-rebuild-cooperation/hand-over-formed-member
+  capability: pt:capability/team-rebuild-cooperation
+  kind: command
+  operations:
+  - pt:operation/team-rebuild-cooperation/hand-over-formed-member
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/team-rebuild-cooperation/record-membership-return
+  capability: pt:capability/team-rebuild-cooperation
+  kind: command
+  operations:
+  - pt:operation/team-rebuild-cooperation/record-membership-return
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/technical-team-member-selection/list-members-available
+  capability: pt:capability/technical-team-member-selection
+  kind: query
+  operations:
+  - pt:operation/technical-team-member-selection/list-members-available
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/technical-team-member-selection/record-team-selection
+  capability: pt:capability/technical-team-member-selection
+  kind: command
+  operations:
+  - pt:operation/technical-team-member-selection/record-team-selection
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/technical-team-member-selection/hand-over-team-selection
+  capability: pt:capability/technical-team-member-selection
+  kind: command
+  operations:
+  - pt:operation/technical-team-member-selection/hand-over-team-selection
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false

@@ -1,0 +1,189 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/new-venture-authorization"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/new-venture-authorization"
+contract: "mgmt:catalog/contract/new-venture-authorization"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/new-venture-authorization/read-venture-decision"
+    purpose: "Read the recorded decision on a venture proposal: authorized, or declined with reasons."
+    kind: query
+    when_to_use: >-
+      Use it when something has to rest on whether a proposal is an authorized venture,
+      for example before its funding, its establishment or its hand-over.
+    when_not_to_use: >-
+      Do not use it to read an evaluation: only a decision of the Management Team is returned.
+      It changes nothing.
+    inputs:
+      - fact: "Which venture proposal"
+        from: open
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The venture decision"
+        to: open
+        personal_data: false
+    preconditions: []
+    guarantees: [3, 4]
+    errors:
+      - "mgmt.not-found.venture-decision-not-found"
+      - "mgmt.not-ready.venture-decision-not-made"
+      - "mgmt.declined.venture-not-authorized"
+    permission: "mgmt:permission/new-venture-authorization/read-venture-decision"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+        - "pt:role/venture-proposer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Which roles in Finance & Investor Relations and in the Technical Team read the decision is open: no context-map row carries it to them (contract open questions 4 and 5), so they are not callers."
+
+  - id: "mgmt:operation/new-venture-authorization/propose-proposal-evaluation"
+    purpose: "Prepare an evaluation of a venture proposal and its assumptions for the members who decide."
+    kind: command
+    when_to_use: >-
+      Use it when a proposal for a new product or ontology has been submitted and the Management Team
+      is to consider it.
+    when_not_to_use: >-
+      Do not use it to decide anything: an evaluation never authorizes or declines a proposal,
+      and it never changes the proposal, which is the proposing team's.
+    inputs:
+      - fact: "The venture proposal"
+        from: "pt:subdomain/new-product-ontology-proposals"
+        personal_data: false
+        required: always
+      - fact: "Strategic themes and goals"
+        from: "mgmt:subdomain/strategy"
+        personal_data: false
+        required: always
+      - fact: "The view on strategic fit"
+        from: "mgmt:role/chief-executive-officer"
+        personal_data: false
+        required: open
+        note: "Open: how it weighs."
+      - fact: "The view on technical feasibility"
+        from: "mgmt:role/chief-technology-officer"
+        personal_data: false
+        required: open
+        note: "Open: how it weighs."
+      - fact: "The investment case for the proposed venture"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: open
+        note: "Open: whether it is a condition of the decision."
+    outputs:
+      - fact: "The evaluation of the proposal"
+        to: "mgmt:role/portfolio-steward"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [4]
+    errors:
+      - "mgmt.not-ready.venture-proposal-not-submitted"
+      - "mgmt.not-found.themes-and-goals-not-set"
+      - "mgmt.undecided.venture-authorization-criteria"
+      - "mgmt.undecided.venture-proposal-from-other-team"
+    permission: "mgmt:permission/new-venture-authorization/propose-proposal-evaluation"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No criteria for judging a proposal are recorded (entry open question 2)."
+
+  - id: "mgmt:operation/new-venture-authorization/record-venture-decision"
+    purpose: "Record the Management Team's decision on a venture proposal: authorized, or declined with the reasons."
+    kind: command
+    when_to_use: >-
+      Use it when the Management Team has decided, by consensus, to authorize a proposal or not to.
+    when_not_to_use: >-
+      Do not use it while the team has not decided, or to record an evaluation, a majority view
+      or one member's view as the decision. It sets no funding envelope and selects no person.
+    inputs:
+      - fact: "The Management Team's decision"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+      - fact: "The venture proposal"
+        from: "pt:subdomain/new-product-ontology-proposals"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The record of the venture decision"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [1, 2, 3, 5, 6]
+    errors:
+      - "mgmt.not-ready.venture-proposal-not-submitted"
+      - "mgmt.not-ready.venture-decision-not-made"
+      - "mgmt.not-permitted.venture-authorization-outside-management-team"
+      - "mgmt.undecided.venture-decision-authority"
+      - "mgmt.undecided.venture-decision-other-than-authorized-or-declined"
+      - "mgmt.undecided.personal-stake-in-decision"
+    permission: "mgmt:permission/new-venture-authorization/record-venture-decision"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Whose decision the authorization is (contract open question 1), and how this record sits beside the Management Team's own decision record (contract open question 6)."
+
+  - id: "mgmt:operation/new-venture-authorization/hand-over-venture-decision"
+    purpose: "Return the recorded venture decision, with the reasons for a decline, to the proposing team."
+    kind: command
+    when_to_use: >-
+      Use it when the Management Team's decision on a proposal has been recorded.
+    when_not_to_use: >-
+      Do not use it for an evaluation or while the proposal is undecided.
+      It never returns anything about the proposing team's existing product.
+    inputs:
+      - fact: "The record of the venture decision"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The venture decision"
+        to: "pt:subdomain/new-product-ontology-proposals"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1, 2, 4]
+    errors:
+      - "mgmt.not-ready.venture-decision-not-made"
+      - "mgmt.not-found.venture-decision-not-found"
+    permission: "mgmt:permission/new-venture-authorization/hand-over-venture-decision"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "mgmt:event/new-venture-authorization/venture-decision-returned"
+    direction: emits
+    fact: "The venture decision"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/product-portfolio-management-to-new-product-ontology-proposals-venture-decisions"
+    counterpart: "pt:subdomain/new-product-ontology-proposals"
+    operation: "mgmt:operation/new-venture-authorization/hand-over-venture-decision"
+
+open_questions:
+  - "Whose decision the authorization is (the Management Team's consensus, the CEO or the CTO, or the board) is open; the record operation assumes the team's consensus."
+  - "The venture proposal is an input fact from the Product Team; no operation here receives or changes it."
+  - "No operation hands team capacity needs to Talent acquisition, or the decision to Finance & Investor Relations or the Technical Team: whether this capability does so is open."
+  - "No operation revisits or withdraws a recorded decision; nothing records whether that can happen."

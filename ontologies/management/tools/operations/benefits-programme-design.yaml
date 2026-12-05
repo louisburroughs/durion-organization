@@ -11,7 +11,7 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "A benefits adviser prepares the options; the operations describe the hand-over and the hand-back, not the adviser's work."
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: hiring and employment application."
 
 operations:
   - id: "mgmt:operation/benefits-programme-design/hand-over-design-brief"
