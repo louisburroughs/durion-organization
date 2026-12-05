@@ -7,6 +7,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | Entry | Description | Status |
 | --- | --- | --- |
 | [Capability assessment](capability-assessment.feature) | 5 scenarios. | draft |
+| [Commitment matching](commitment-matching.feature) | 4 scenarios. | draft |
 | [Conduct and conflict-of-interest application](conduct-and-conflict-of-interest-application.feature) | 5 scenarios. | draft |
 | [Development planning](development-planning.feature) | 5 scenarios. | draft |
 | [Hiring within corporate procedures](hiring-within-corporate-procedures.feature) | 5 scenarios. | draft |

@@ -12,6 +12,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Customer discovery research](customer-discovery-research.feature) | 4 scenarios. | draft |
 | [Key dependency tracking](key-dependency-tracking.feature) | 5 scenarios. | draft |
 | [Market and competitor analysis](market-and-competitor-analysis.feature) | 4 scenarios. | draft |
+| [Member departure handling](member-departure-handling.feature) | 4 scenarios. | draft |
 | [Member exchange](member-exchange.feature) | 5 scenarios. | draft |
 | [Member selection and hiring](member-selection-and-hiring.feature) | 6 scenarios. | draft |
 | [New member onboarding](new-member-onboarding.feature) | 4 scenarios. | draft |
@@ -23,6 +24,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Product handover](product-handover.feature) | 4 scenarios. | draft |
 | [Proposed ontology drafting](proposed-ontology-drafting.feature) | 4 scenarios. | draft |
 | [Responsibility allocation](responsibility-allocation.feature) | 4 scenarios. | draft |
+| [Revenue and cost forecasting](revenue-and-cost-forecasting.feature) | 5 scenarios. | draft |
 | [Strategic domain modeling](strategic-domain-modeling.feature) | 5 scenarios. | draft |
 | [Team decision record](team-decision-record.feature) | 4 scenarios. | draft |
 | [Team rebuild cooperation](team-rebuild-cooperation.feature) | 4 scenarios. | draft |

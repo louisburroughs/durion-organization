@@ -522,6 +522,17 @@ access_capabilities:
   roles:
   - bss:role/bss-membership-coordinator
   - pt:role/membership-coordinator
+- id: bss:access/resignation-receipt
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/resignation-receipt/record-resignation
+  - bss:permission/resignation-receipt/hand-over-resignation
+  - bss:permission/resignation-receipt/read-resignation-status
+  basis: owned_by
+  roles:
+  - bss:role/bss-membership-coordinator
 - id: bss:access/satisfaction-prompting-at-request-close
   label: Ask a team at the close of its request
   description: Putting the satisfaction question to a team when its request has been handled.

@@ -9,6 +9,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Advancement outcome intake](advancement-outcome-intake.feature) | 4 scenarios. | draft |
 | [Benefits administration](benefits-administration.feature) | 3 scenarios. | draft |
 | [Benefits programme design](benefits-programme-design.feature) | 4 scenarios. | draft |
+| [Board reporting](board-reporting.feature) | 5 scenarios. | draft |
 | [Bonus payout](bonus-payout.feature) | 4 scenarios. | draft |
 | [Capital allocation](capital-allocation.feature) | 5 scenarios. | draft |
 | [Collective separation measures](collective-separation-measures.feature) | 5 scenarios. | draft |
@@ -55,6 +56,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Strategic theme setting](strategic-theme-setting.feature) | 4 scenarios. | draft |
 | [Team decision recording](team-decision-recording.feature) | 4 scenarios. | draft |
 | [Team hiring within procedures](team-hiring-within-procedures.feature) | 5 scenarios. | draft |
+| [Team spend reporting](team-spend-reporting.feature) | 5 scenarios. | draft |
 | [Technical Team placement](technical-team-placement.feature) | 5 scenarios. | draft |
 | [Termination decision](termination-decision.feature) | 4 scenarios. | draft |
 | [Termination execution](termination-execution.feature) | 4 scenarios. | draft |

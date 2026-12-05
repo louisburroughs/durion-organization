@@ -9,8 +9,10 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Advancement outcome intake](advancement-outcome-intake.md) | Takes the Technical Team's advancement and transfer outcomes into pay and reward decisions. | draft |
 | [Benefits administration](benefits-administration.md) | Administers the benefit plans on offer, including enrolment and employees' claims, with the benefits providers. | draft |
 | [Benefits programme design](benefits-programme-design.md) | Chooses and shapes the benefits programmes offered to employees, with benefits providers. | draft |
+| [Board reporting](board-reporting.md) | Reports to the board of directors and advisors, including the corporate measures and audit and control findings, and brings back their oversight and approvals. | draft |
 | [Bonus payout](bonus-payout.md) | Pays the bonuses teams allocate from their profit participation. | draft |
 | [Capital allocation](capital-allocation.md) | Allocates capital across the product portfolio and sets the funding envelope for each product and team. | draft |
+| [Cash flow and treasury management](cash-flow-and-treasury-management.md) | Forecasts and manages the corporation's cash position, tracking the plan against receipts and actuals. | draft |
 | [Collective separation measures](collective-separation-measures.md) | Plans and carries out the measures needed when many people leave at once, including the notices and consultation that apply. | draft |
 | [Consensus decision-making (common)](common-consensus-decision-making.md) | The team reaches a decision by consensus, never by voting. | draft |
 | [Hiring within corporate procedures (common)](common-hiring-within-corporate-procedures.md) | The team hands its selected hire over for employment and follows the corporate hiring procedures. | draft |
@@ -59,6 +61,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Strategic theme setting](strategic-theme-setting.md) | Sets the corporate themes and goals that the product portfolio and capital follow. | draft |
 | [Team decision recording](team-decision-recording.md) | Keeping a record of the Management Team's own decisions and the reasoning behind them so members and later work can rely on them. | draft |
 | [Team hiring within procedures](team-hiring-within-procedures.md) | Hiring the Management Team's selected members within corporate personnel and budget procedures. | draft |
+| [Team spend reporting](team-spend-reporting.md) | Reports expense, card and supplier spend back to each team against its budget. | draft |
 | [Technical Team placement](technical-team-placement.md) | Places new hires and developing employees in the Technical Team, so that it can develop them. | draft |
 | [Termination decision](termination-decision.md) | Makes the decision to terminate employment, which is reserved to the Management Team. | draft |
 | [Termination execution](termination-execution.md) | Carries out a termination once it has been decided. | draft |

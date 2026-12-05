@@ -736,6 +736,36 @@ permissions:
   ai_agent: with_person
   description: Read the approved partner recommendation, or the notice that none fits, for the team's own request.
   described: true
+- id: bss:permission/resignation-receipt/record-resignation
+  capability: bss:capability/resignation-receipt
+  kind: command
+  operations:
+  - bss:operation/resignation-receipt/record-resignation
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/resignation-receipt/hand-over-resignation
+  capability: bss:capability/resignation-receipt
+  kind: command
+  operations:
+  - bss:operation/resignation-receipt/hand-over-resignation
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/resignation-receipt/read-resignation-status
+  capability: bss:capability/resignation-receipt
+  kind: query
+  operations:
+  - bss:operation/resignation-receipt/read-resignation-status
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/role-and-pay-framework-alignment/check-materials-alignment
   capability: bss:capability/role-and-pay-framework-alignment
   kind: query

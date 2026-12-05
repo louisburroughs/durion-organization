@@ -12,6 +12,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Customer discovery research](customer-discovery-research.md) | Actively explores customer problems through interviews, surveys and observation, beyond what arrives as feedback. | draft |
 | [Key dependency tracking](key-dependency-tracking.md) | Managing the team's own key-person dependency: identifying where the product's operation, knowledge or critical access rests with a single holder, and reducing those dependencies before they threaten support of the product. | draft |
 | [Market and competitor analysis](market-and-competitor-analysis.md) | Studies the product's market, its size and competing or substitute products to inform positioning and pricing. | draft |
+| [Member departure handling](member-departure-handling.md) | Receiving a member's resignation and passing it to Employment & separation, and handling the team's side of the departure. | draft |
 | [Member exchange](member-exchange.md) | Arranging exchanges of members with other teams. | draft |
 | [Member selection and hiring](member-selection-and-hiring.md) | Selecting and hiring new members within corporate personnel and budget procedures. | draft |
 | [Membership need identification](membership-need-identification.md) | Working out which skills and roles the team lacks, from its work and its members' commitments, and stating the need for a new member. | draft |
