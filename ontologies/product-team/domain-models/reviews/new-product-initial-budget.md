@@ -7,7 +7,7 @@ version: 0.1.0
 
 # Review notes: Funding and first budget for a newly authorized product
 
-Written by `scripts/journey.py apply` from the notes of the agents that took the journey `pt:journey/new-product-initial-budget` through phases 5 to 8 of the [how-to](../../../../guidelines/product-ontology/08-how-to-build.md). Everything here is an agent's report or Proposal, not a decision. Runs: `bss-financial-advisory-1`.
+Written by `scripts/journey.py apply` from the notes of the agents that took the journey `pt:journey/new-product-initial-budget` through phases 5 to 8 of the [how-to](../../../../guidelines/product-ontology/08-how-to-build.md). Everything here is an agent's report or Proposal, not a decision. Runs: `bss-financial-advisory-1`, `bss-financial-advisory-pass2-bss`.
 
 ## For the steward
 
@@ -64,13 +64,19 @@ Nothing.
 | `bss-financial-advisory-1` | The capability's secondary mode (ai-led-human-approved) would add an approval before alternatives reach the team; nothing decides when it applies. The mode and role names are candidates. | ontologies/business-support/domain-models/domain-map.md |
 | `bss-financial-advisory-1` | The event bss:event/funding-and-phasing-options/alternatives-set-out is emitted over the existing cross-domain contract; the Product Team side does not mirror it yet. Needs agreement from pt-finance. | ontologies/product-team/domain-models/domain-map.md |
 | `bss-financial-advisory-1` | The other eight journeys that use the capability were not examined (bss:journey/plan-does-not-fit is its home journey). | ontologies/business-support/domain-models/domain-map.md |
+| `bss-financial-advisory-pass2-bss` | The contract bss:catalog/contract/funding-and-phasing-options says the team 'is told' when no alternative fits (error behaviour, bss.undecided.no-fitting-alternative), but no operation in tools/operations/funding-and-phasing-options.yaml tells it: issue-alternatives only gives alternatives that were worked out. Found by bss-initial-budget-03. | ontologies/business-support/domain-models/domain-map.md |
+| `bss-financial-advisory-pass2-bss` | No capability of pt:journey/new-product-initial-budget makes any of the three preconditions of bss:capability/funding-and-phasing-options true, and no operation or guarantee of the capability reads or clarifies a funding envelope, though the stage is named for that. This is the consequence of the first steward question already in the review notes, not a new one. Found by bss-initial-budget-01. | ontologies/business-support/domain-models/domain-map.md |
+| `bss-financial-advisory-pass2-bss` | The roles of stage 2 are listed for the stage, not per capability, so the journey node cannot say that mgmt:role/portfolio-steward and mgmt:role/financial-controller act only in the Management capabilities; only the capability entry says so. Needs agreement from pt-finance. | ontologies/product-team/domain-models/domain-map.md |
+| `bss-financial-advisory-pass2-bss` | No state model names the states of a request for alternatives (asked, proposed, issued, stopped on an undecided code). Found by bss-initial-budget-03. | ontologies/business-support/domain-models/domain-map.md |
+| `bss-financial-advisory-pass2-bss` | What the first operating budget is drafted against when a new product's needs do not fit its funding envelope is not recorded: the team's own check in pt:capability/operating-budget-planning is defined against an existing budget. Needs agreement from pt-finance. | ontologies/product-team/domain-models/domain-map.md |
+| `bss-financial-advisory-pass2-bss` | Not checked in this pass: the Management contracts capital-allocation and funding-envelope-accounting were only searched for an output to Financial Advisory or a team's budget (none found), not read in full; the capability's other eight journeys were not tested. | ontologies/business-support/domain-models/domain-map.md |
 
 ## Checks at the last apply
 
 - `validate_graphs`: passed
 - `generate_agents --check`: passed
 - `generate_capability_maps --check`: passed
-- `validate_catalog`: FAILED
+- `validate_catalog`: passed
 - `generate_catalog_index --check`: passed
-- `validate_tools`: FAILED
+- `validate_tools`: passed
 - `generate_tools --check`: passed

@@ -162,7 +162,7 @@ None reported.
 - `validate_graphs`: passed
 - `generate_agents --check`: passed
 - `generate_capability_maps --check`: passed
-- `validate_catalog`: FAILED
+- `validate_catalog`: passed
 - `generate_catalog_index --check`: passed
-- `validate_tools`: FAILED
+- `validate_tools`: passed
 - `generate_tools --check`: passed
