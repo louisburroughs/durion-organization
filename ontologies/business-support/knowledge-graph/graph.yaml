@@ -17609,3 +17609,15 @@ edges:
   - from: bss:capability/hiring-under-corporate-procedures
     to: mgmt:capability/common-hiring-within-corporate-procedures
     type: is_a
+  - from: bss:capability/preliminary-candidate-screening
+    to: mgmt:capability/common-member-selection
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/member-selection-and-hiring; bss:catalog/contract/member-selection"
+      note: "Stage 5 before stage 6; not required"
+  - from: bss:capability/hiring-and-interviewing-training
+    to: mgmt:capability/common-member-selection
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/member-selection-and-hiring"
+      note: "Offered when the team is about to interview; not a condition. Business Support's contract says parallel_with (see conflicts)"
