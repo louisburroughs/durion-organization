@@ -17,8 +17,8 @@ contract: "pt:catalog/contract/new-venture-proposal"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a venture proposal workspace Durion builds."
 
 operations:
   - id: "pt:operation/new-venture-proposal/propose-venture-proposal"

@@ -19,8 +19,8 @@ contract: "bss:catalog/contract/service-request-intake"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
 
 operations:
   - id: "bss:operation/service-request-intake/record-service-request"
