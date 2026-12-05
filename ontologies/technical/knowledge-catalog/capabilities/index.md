@@ -11,6 +11,8 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Conduct and conflict-of-interest application](conduct-and-conflict-of-interest-application.md) | Applying the code of conduct and the conflict-of-interest rule in the Technical Team's own consensus decisions, including a member declaring an interest and standing aside. | draft |
 | [Consensus decision-making](consensus-decision-making.md) | Making the Technical Team's own collective decisions by consensus among its members. | draft |
 | [Development planning](development-planning.md) | Turns an assessment into a development plan that mentoring then works from. | draft |
+| [Escalation to Management](escalation-to-management.md) | Taking issues the Technical Team cannot resolve by consensus to the Management Team for resolution. | draft |
+| [Graduate intake](graduate-intake.md) | Receives graduate hires coming from universities and the research community into onboarding. | draft |
 | [Hiring within corporate procedures](hiring-within-corporate-procedures.md) | Hiring selected members in line with corporate personnel and budget procedures. | draft |
 | [Member selection](member-selection.md) | Choosing who joins the Technical Team as one of its own members. | draft |
 | [Member transfer handover](member-transfer-handover.md) | Supports a selected member's move out of the Technical Team by handing over, with the member, what the receiving team needs to know about the member's skills and remaining development needs. | draft |

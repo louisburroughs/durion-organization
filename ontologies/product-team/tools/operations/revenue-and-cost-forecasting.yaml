@@ -1,0 +1,218 @@
+# Tool design for the capability "Revenue and cost forecasting". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/revenue-and-cost-forecasting, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a forecast is a projection. No operation here agrees or changes
+# the operating budget, sets a price or writes to the books.
+
+id: "pt:tools/operations/revenue-and-cost-forecasting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/revenue-and-cost-forecasting"
+contract: "pt:catalog/contract/revenue-and-cost-forecasting"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/revenue-and-cost-forecasting/propose-forecast"
+    purpose: "Draft the product's projected revenue and costs for the coming periods, with the assumptions the projection rests on."
+    kind: command
+    when_to_use: >-
+      Use it when budget planning begins, when the team is about to ask for
+      budget advice, or when prices, plans, usage or infrastructure costs have
+      changed materially. The draft is not the forecast until it is approved.
+    when_not_to_use: >-
+      Do not use it to draft or change the operating budget, to set a price or
+      to compare actual spend with the budget; those sit in other capabilities.
+      Never use it without revenue expectations and planned spend to project
+      from.
+    inputs:
+      - fact: "Revenue expectations: what the product is expected to earn, from prices, plans and subscriptions"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Planned spend, with the expected cost of outside goods and services"
+        from: "pt:role/team-purchasing-coordinator"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Production and infrastructure cost forecast"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: always
+        note: "No context-map row carries it (contract open question 4)."
+      - fact: "Usage and customer analysis"
+        from: "pt:subdomain/business-analytics"
+        personal_data: false
+        required: open
+        note: "No context-map row carries it; whether it can identify a customer or a person is not recorded (contract open question 4)."
+      - fact: "Advice on the forecast"
+        from: "bss:subdomain/pricing-budgeting-expense-advisory"
+        personal_data: false
+        required: conditional
+        note: "Only when the team asked for it; it is advice and never an approval."
+    outputs:
+      - fact: "The drafted forecast with its assumptions, awaiting approval"
+        to: "pt:role/team-finance-steward"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 3, 4]
+    errors:
+      - "pt.not-ready.revenue-expectations-not-available"
+      - "pt.not-ready.planned-spend-not-available"
+      - "pt.undecided.forecast-periods-undefined"
+    permission: "pt:permission/revenue-and-cost-forecasting/propose-forecast"
+    callers:
+      roles:
+        - "pt:role/team-finance-steward"
+        - "pt:role/pricing-steward"
+        - "pt:role/team-purchasing-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/team-finance-steward"
+      moment: before_effect
+      what_is_approved: "The drafted forecast and the assumptions it rests on, before it is the forecast."
+    open: true
+    open_note: "Contract open questions 2, 3 and 4: the periods a forecast covers, what it must contain, and the inputs no context-map row carries."
+
+  - id: "pt:operation/revenue-and-cost-forecasting/approve-forecast"
+    purpose: "Approve the drafted forecast and its assumptions so that it is the product's forecast."
+    kind: command
+    when_to_use: >-
+      Use it when the accountable role has read the draft and owns the
+      assumptions behind it.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves the forecast only: it agrees no
+      budget for the team, sets no price and commits no spend.
+    inputs:
+      - fact: "The drafted forecast with its assumptions"
+        from: "pt:subdomain/team-budget-pl"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the accountable role approves the drafted forecast and its assumptions"
+        from: "pt:role/team-finance-steward"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The forecast: the product's projected revenue and costs for the coming periods, including the cost of running it in production, with its assumptions"
+        to: "pt:subdomain/team-budget-pl"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3]
+    errors:
+      - "pt.not-found.forecast-not-found"
+    permission: "pt:permission/revenue-and-cost-forecasting/approve-forecast"
+    callers:
+      roles:
+        - "pt:role/team-finance-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/team-finance-steward"
+      moment: before_effect
+      what_is_approved: "The drafted forecast and the assumptions it rests on, before it is the forecast."
+    open: true
+    open_note: "Contract open question 1: whether the forecast also needs the team's consensus before it stands. Contract open question 6: what happens to the earlier approved forecast."
+
+  - id: "pt:operation/revenue-and-cost-forecasting/decline-forecast"
+    purpose: "Decline the drafted forecast so that it does not stand."
+    kind: command
+    when_to_use: >-
+      Use it when the accountable role does not accept the draft or the
+      assumptions behind it.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not withdraw an approved forecast:
+      an earlier approved forecast stays as it is.
+    inputs:
+      - fact: "The drafted forecast with its assumptions"
+        from: "pt:subdomain/team-budget-pl"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the accountable role declines the drafted forecast"
+        from: "pt:role/team-finance-steward"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the draft does not stand as the forecast"
+        to: "pt:subdomain/team-budget-pl"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2]
+    errors:
+      - "pt.declined.forecast-not-accepted"
+      - "pt.not-found.forecast-not-found"
+    permission: "pt:permission/revenue-and-cost-forecasting/decline-forecast"
+    callers:
+      roles:
+        - "pt:role/team-finance-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/team-finance-steward"
+      moment: before_effect
+      what_is_approved: "That the drafted forecast is declined and does not stand."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/revenue-and-cost-forecasting/read-forecast"
+    purpose: "Read the product's forecast of revenue and costs, its assumptions and whether it is approved."
+    kind: query
+    when_to_use: >-
+      Use it when the operating budget is drafted, when the forecast is
+      assembled with the product's results and recorded spend for budget
+      advice, or to revisit the assumptions.
+    when_not_to_use: >-
+      It changes nothing. A draft that is not approved is not returned as the
+      forecast. It is not a source of the agreed budget, of actual results or
+      of anything in the books.
+    inputs:
+      - fact: "The product asked about"
+        from: "pt:subdomain/team-budget-pl"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The forecast with its assumptions, and whether it is approved"
+        to: "pt:subdomain/team-budget-pl"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-found.forecast-not-found"
+      - "pt.not-ready.forecast-not-approved"
+      - "pt.undecided.forecast-periods-undefined"
+      - "pt.undecided.forecast-handover-not-agreed"
+    permission: "pt:permission/revenue-and-cost-forecasting/read-forecast"
+    callers:
+      roles:
+        - "pt:role/team-finance-steward"
+        - "pt:role/pricing-steward"
+        - "pt:role/team-purchasing-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 4 and 5: no context-map row carries the forecast outside Team budget & P&L except with a request for budget advice, and Business Support's cross-domain contract does not yet name it; only Product Team roles are callers."
+
+events: []
+
+open_questions:
+  - "No event is written: the cross-domain contract for the advice row (Business Support's) does not name the forecast among what the team hands over (contract open question 5), and no cross-domain contract exists for the row that carries revenue expectations in from Pricing & subscriptions."
+  - "The approver is the capability's owning role. Whether the team must also agree the forecast by consensus is for the steward (contract open question 1); a builder cannot fix when a forecast stands until it is answered."
+  - "The periods a forecast covers and what it must contain are not recorded (contract open questions 2 and 3); a builder cannot fix the projection's shape until they are."
+  - "If a forecast includes people costs in a form that shows a member's own pay, its outputs are personal data and the flags above change (contract open question 3)."

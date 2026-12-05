@@ -16,6 +16,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Funding and phasing options](funding-and-phasing-options.feature) | 4 scenarios. | draft |
 | [Hiring and interviewing training and materials](hiring-and-interviewing-training.feature) | 4 scenarios. | draft |
 | [Hiring under corporate procedures](hiring-under-corporate-procedures.feature) | 6 scenarios. | draft |
+| [Identity lifecycle management](identity-lifecycle-management.feature) | 5 scenarios. | draft |
 | [Legal constraint explanation](legal-constraint-explanation.feature) | 5 scenarios. | draft |
 | [Member departure handover](member-departure-handover.feature) | 4 scenarios. | draft |
 | [Member selection](member-selection.feature) | 6 scenarios. | draft |
@@ -25,6 +26,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Operating budget management](operating-budget-management.feature) | 6 scenarios. | draft |
 | [Preliminary candidate screening](preliminary-candidate-screening.feature) | 7 scenarios. | draft |
 | [Privacy requirements publication](privacy-requirements-publication.feature) | 5 scenarios. | draft |
+| [Product P&L reporting](product-p-l-reporting.feature) | 4 scenarios. | draft |
 | [Recruiting partner engagement support](recruiting-partner-engagement-support.feature) | 4 scenarios. | draft |
 | [Recruiting partner performance review](recruiting-partner-performance-review.feature) | 5 scenarios. | draft |
 | [Recruiting partner search](recruiting-partner-search.feature) | 3 scenarios. | draft |

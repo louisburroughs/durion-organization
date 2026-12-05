@@ -27,6 +27,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/capability-assessor
+- id: tech:access/commitment-matching
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/commitment-matching/read-commitment-matches
+  - tech:permission/commitment-matching/propose-commitment-match
+  - tech:permission/commitment-matching/approve-commitment-match
+  basis: owned_by
+  roles:
+  - tech:role/work-coordinator
 - id: tech:access/conduct-and-conflict-of-interest-recording
   label: Record declared interests in a team decision
   description: Read the code and the rule Governance sets, record that a member has declared an interest or stood aside in a matter the Technical Team is deciding, and see the declarations for that matter. Touches personal data about members and, in hiring, may bear on a candidate. No AI agent may hold it.

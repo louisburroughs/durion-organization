@@ -616,6 +616,46 @@ permissions:
   ai_agent: with_person
   description: Bring a gap or an overlap to the team's collective decision, or pass a responsibility held by one member only to key dependency tracking; it decides nothing.
   described: true
+- id: pt:permission/revenue-and-cost-forecasting/propose-forecast
+  capability: pt:capability/revenue-and-cost-forecasting
+  kind: command
+  operations:
+  - pt:operation/revenue-and-cost-forecasting/propose-forecast
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/revenue-and-cost-forecasting/approve-forecast
+  capability: pt:capability/revenue-and-cost-forecasting
+  kind: command
+  operations:
+  - pt:operation/revenue-and-cost-forecasting/approve-forecast
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/revenue-and-cost-forecasting/decline-forecast
+  capability: pt:capability/revenue-and-cost-forecasting
+  kind: command
+  operations:
+  - pt:operation/revenue-and-cost-forecasting/decline-forecast
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/revenue-and-cost-forecasting/read-forecast
+  capability: pt:capability/revenue-and-cost-forecasting
+  kind: query
+  operations:
+  - pt:operation/revenue-and-cost-forecasting/read-forecast
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/strategic-domain-modeling/propose-domain-model-draft
   capability: pt:capability/strategic-domain-modeling
   kind: command

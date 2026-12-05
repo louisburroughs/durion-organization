@@ -46,6 +46,36 @@ permissions:
   ai_agent: with_person
   description: Read a person's recorded capability assessment.
   described: true
+- id: tech:permission/commitment-matching/read-commitment-matches
+  capability: tech:capability/commitment-matching
+  kind: query
+  operations:
+  - tech:operation/commitment-matching/read-commitment-matches
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/commitment-matching/propose-commitment-match
+  capability: tech:capability/commitment-matching
+  kind: command
+  operations:
+  - tech:operation/commitment-matching/propose-commitment-match
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/commitment-matching/approve-commitment-match
+  capability: tech:capability/commitment-matching
+  kind: command
+  operations:
+  - tech:operation/commitment-matching/approve-commitment-match
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: tech:permission/conduct-and-conflict-of-interest-application/read-conduct-code-and-rule
   capability: tech:capability/conduct-and-conflict-of-interest-application
   kind: query

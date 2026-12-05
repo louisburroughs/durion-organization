@@ -175,6 +175,18 @@ access_capabilities:
   roles:
   - bss:role/people-practice-trainer
   - bss:role/candidate-screener
+- id: bss:access/member-departure-handover
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/member-departure-handover/list-open-responsibilities-and-work
+  - bss:permission/member-departure-handover/record-responsibility-reallocation
+  - bss:permission/member-departure-handover/record-work-in-progress-handover
+  - bss:permission/member-departure-handover/read-handover-status
+  basis: owned_by
+  roles:
+  - bss:role/bss-tmlu-record-keeper
 - id: bss:access/new-employee-access-granting
   label: Granting a new employee's access
   description: Check what the access policy sets for a role, take in the request for a new employee and grant the access the policy sets or a person has approved.

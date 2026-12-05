@@ -12,6 +12,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Board reporting](board-reporting.feature) | 5 scenarios. | draft |
 | [Bonus payout](bonus-payout.feature) | 4 scenarios. | draft |
 | [Capital allocation](capital-allocation.feature) | 5 scenarios. | draft |
+| [Cash flow and treasury management](cash-flow-and-treasury-management.feature) | 5 scenarios. | draft |
 | [Collective separation measures](collective-separation-measures.feature) | 5 scenarios. | draft |
 | [Consensus decision-making (common)](common-consensus-decision-making.feature) | 9 scenarios. | draft |
 | [Hiring within corporate procedures (common)](common-hiring-within-corporate-procedures.feature) | 5 scenarios. | draft |
@@ -27,6 +28,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Employee record keeping](employee-record-keeping.feature) | 3 scenarios. | draft |
 | [Employment agreements](employment-agreements.feature) | 6 scenarios. | draft |
 | [Employment eligibility verification](employment-eligibility-verification.feature) | 4 scenarios. | draft |
+| [Exit feedback collection](exit-feedback-collection.feature) | 5 scenarios. | draft |
 | [Funding envelope accounting](funding-envelope-accounting.feature) | 5 scenarios. | draft |
 | [Hiring procedures](hiring-procedures.feature) | 4 scenarios. | draft |
 | [HR/payroll system configuration](hr-payroll-system-configuration.feature) | 5 scenarios. | draft |
@@ -34,6 +36,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Investment case management](investment-case-management.feature) | 5 scenarios. | draft |
 | [IP ownership and assignment approval](ip-ownership-and-assignment-approval.feature) | 5 scenarios. | draft |
 | [Joiner and leaver setup](joiner-and-leaver-setup.feature) | 3 scenarios. | draft |
+| [Member departure handover](member-departure-handover.feature) | 5 scenarios. | draft |
 | [New-hire intake](new-hire-intake.feature) | 8 scenarios. | draft |
 | [New member onboarding](new-member-onboarding.feature) | 4 scenarios. | draft |
 | [New venture authorization](new-venture-authorization.feature) | 5 scenarios. | draft |

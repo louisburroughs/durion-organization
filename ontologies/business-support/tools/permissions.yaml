@@ -366,6 +366,46 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read an approved explanation of the legal constraints on a question their team asked.
   described: true
+- id: bss:permission/member-departure-handover/list-open-responsibilities-and-work
+  capability: bss:capability/member-departure-handover
+  kind: query
+  operations:
+  - bss:operation/member-departure-handover/list-open-responsibilities-and-work
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/member-departure-handover/record-responsibility-reallocation
+  capability: bss:capability/member-departure-handover
+  kind: command
+  operations:
+  - bss:operation/member-departure-handover/record-responsibility-reallocation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/member-departure-handover/record-work-in-progress-handover
+  capability: bss:capability/member-departure-handover
+  kind: command
+  operations:
+  - bss:operation/member-departure-handover/record-work-in-progress-handover
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/member-departure-handover/read-handover-status
+  capability: bss:capability/member-departure-handover
+  kind: query
+  operations:
+  - bss:operation/member-departure-handover/read-handover-status
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/member-selection/check-selection-readiness
   capability: bss:capability/member-selection
   kind: query

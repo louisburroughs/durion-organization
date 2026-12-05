@@ -1,0 +1,110 @@
+---
+id: mgmt:catalog/contract/board-reporting
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/board-reporting
+graph_nodes: [mgmt:capability/board-reporting]
+sources:
+  - mgmt:catalog/capability/board-reporting
+  - mgmt:catalog/specification/board-reporting
+  - mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support
+  - mgmt:catalog/contract/capital-allocation
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/knowledge-graph/graph.yaml
+---
+
+# Board reporting: capability contract
+
+Promises the board that what it receives as its reporting has been approved by the accountable role holder and carries the corporate measures, the risk appetite reporting and the audit and control findings; and promises the subdomain that puts a matter to the board that the board's oversight and approval come back as the board gave them, and never as an approval the board has not given. The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The corporate performance measures | The corporate measures for the reporting cycle (graph: "source of the corporate performance measures") | Strategy (same domain) | no | for the board's reporting |
+| The risk appetite reporting | Reporting against the risk appetite (context map: "Risk appetite reporting") | Enterprise risk | no | for the board's reporting |
+| The audit and control findings | Findings on controls (graph: "source of audit and control findings"). Open: no context-map row carries them to Governance | Compliance | no | for the board's reporting |
+| The outside auditor's findings | Audit findings and management letters (context map, External auditors and Governance; "findings reported to the board") | Outside auditor (external party, through an anti-corruption layer) | no | when the auditor has reported |
+| Technology reporting | Open: what it covers (graph, candidate role edge only) | Chief technology officer | no | Open |
+| A matter for the board's approval | What the board is asked to approve, and where the matter sits. Open: which matters (entry, open question 2) and how they reach Governance (open question 3) | The subdomain where the matter sits: Team budget & profit-share allocation (larger items of the corporation's own capital spending; the team's profit share), Accounting & financial reporting (the profit rules the Management Team is paid under). Capital planning for the capital allocation: Open (entry, open question 1) | no for these; yes for a matter about a person (a complaint about a C-level executive, a C-level role), held in Governance | when a matter is put |
+| The approval of the board pack | That the accountable role holder has approved the assembled pack | Corporate secretary | no | always, before anything passes to the board |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The board pack | The board's reporting and the matters put for approval, as approved by the accountable role holder | Board of directors & advisors (external party, through an anti-corruption layer; context map: "board reporting") | depends on the matters; none in the capital allocation journey |
+| The board's oversight and approvals, brought back | What the board decided on a matter, as the board gave it (graph description; context map: "Oversight, approvals") | The subdomain where the matter sits. Team budget & profit-share allocation is on the map; for the others no context-map row carries it (Open) | depends on the matter |
+| The board's decisions, for the corporate record | What is to be minuted and recorded as resolutions (`mgmt:journey/board-reporting-cycle`, stage 5) | Governance (Corporate records keeping; same subdomain) | depends on the matter |
+
+## Preconditions
+
+1. A board meeting is due, or a matter needs the board's approval between meetings (trigger of `mgmt:journey/board-reporting-cycle`; entry, Starts when).
+2. For the board's reporting: the corporate performance measures, the risk appetite reporting and the audit and control findings have been supplied by Strategy, Enterprise risk and Compliance (graph edges of this capability; `mgmt:journey/board-reporting-cycle`, stage 1; specification, "The board receives its reporting").
+3. For a matter for approval: the matter has been put by the subdomain where it sits, and it is one that goes to the board (domain map, Decisions from review, for the matters named in the entry's Exceptions; for any other matter, Open).
+
+## Guarantees
+
+1. The board receives the corporate performance measures, the risk appetite reporting and the audit and control findings as its reporting ("The board receives its reporting").
+2. Nothing passes to the board as the board pack until the accountable role holder has approved it; an assembled pack decides and reports nothing by itself ("A board pack is not passed to the board until a role holder has approved it"; rests on the capability's candidate mode).
+3. The board's oversight and approval of a matter are brought back to where the matter sits, as the board gave them ("The board's approval of a matter reserved to it is brought back").
+4. A matter the board has not approved is never brought back as approved ("A matter the board has not approved is not brought back as approved").
+5. The outside auditor's findings reach the board ("The outside auditor's findings reach the board"; domain map, Decisions from review, "an outside auditor who reports to the board").
+6. Board reporting decides nothing: it does not take the board's decision, and it does not take or change the decision of the subdomain that puts the matter (graph description, "reports ... and brings back"; entry, How it is done; no scenario).
+
+## Error behaviour
+
+Codes marked *new* are proposed in this contract's notes and are not in `errors.md` yet.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| The board pack is to be passed to the board and the accountable role holder has not approved it | `mgmt.not-ready.board-pack-not-approved` (*new*) | Nothing passes to the board (guarantee 2) | Take the pack to approval |
+| The accountable role holder declines the assembled pack | `mgmt.declined.board-pack-not-approved` (*new*) | The pack does not stand and nothing passes to the board | Change the pack and propose it again |
+| The pack is due and measures or findings for the cycle have not been supplied | `mgmt.undecided.board-pack-with-reporting-missing` (*new*) | Open: no rule says whether a pack may go to the board without them | Stops and raises the open question (entry, Exceptions) |
+| The outcome of a matter is asked for and the board has not decided it | `mgmt.not-ready.board-decision-not-given` (*new*) | Nothing is brought back as approved (guarantee 4) | Wait for the board's decision. Open: a matter between meetings (entry, open question 5) |
+| The board does not approve a matter put to it | `mgmt.declined.board-approval-not-given` (*new*) | The matter is brought back as not approved (guarantees 3 and 4). Open: what the subdomain may then do | Open (entry, open question 4) |
+| The outcome is asked for a matter that was never put to the board | `mgmt.not-found.board-decision-not-found` (*new*) | Nothing is returned as a decision of the board | Check with the subdomain where the matter sits whether it was put |
+| A matter is put for the board's approval and no recorded decision says the board decides it | `mgmt.undecided.matter-for-board-not-defined` (*new*) | Open: there is no consolidated list of matters for the board | Stops and raises the open question (entry, open question 2) |
+| The capital allocation is to be approved and no rule says where approval sits | `mgmt.undecided.capital-allocation-approval-not-defined` | Open; no funding envelope is set meanwhile (capital allocation contract, guarantee 5) | Stops and raises the open question (entry, open question 1) |
+| The pack is to be passed and no rule says whether it passes the disclosure gate, or what the gate tests | `mgmt.undecided.board-pack-disclosure-gate` (*new*) | Open | Stops and raises the open question (entry, open question 6) |
+
+Other journeys' own codes for the same kind of gap (for example `mgmt.undecided.strategy-board-approval`, `mgmt.undecided.corporate-transaction-approval`, `mgmt.undecided.product-sale-decision-authority`) stay with the contracts that raise them.
+
+## Rules enforced
+
+- `mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support` (point 3): precondition 3 and guarantees 3 and 4 for the profit rules the Management Team is paid under.
+- Management domain map, Decisions from review (no catalog entry yet): the board's approval of larger items of the corporation's own capital spending and of the Management Team's profit share; the board setting the C-level roles; the outside auditor reporting to the board (guarantee 5).
+- Management context map, External parties (no catalog entry yet): the board connects through an anti-corruption layer; the disclosure gate (open).
+
+## Related capabilities
+
+Edges to other capabilities of the journey *Allocating capital and funding envelopes across the product portfolio*.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Capital allocation (`mgmt:capability/capital-allocation`) | precedes | Board reporting | Order only: the allocation and envelopes are drafted at stage 4 and their approval is at stage 5 (journey map). Not `requires`: whether the allocation goes to the board is not decided |
+| Board reporting | precedes | Funding envelope accounting (`mgmt:capability/funding-envelope-accounting`) | Order only: approval at stage 5, recording of the envelopes in the books at stage 6 (journey map) |
+
+No edge is reported between Board reporting and Consensus decision-making (`mgmt:capability/consensus-decision-making`), which share stage 5: the stage's gap leaves open whether one, the other or both apply, so neither `parallel_with` nor an order is shown by the sources.
+
+## Links
+
+- Capability entry: [`../capabilities/board-reporting.md`](../capabilities/board-reporting.md)
+- Specification: [`../specifications/board-reporting.feature`](../specifications/board-reporting.feature)
+- Rules: [`../policies/profit-participation-rules-set-by-management-applied-by-business-support.md`](../policies/profit-participation-rules-set-by-management-applied-by-business-support.md), [`../policies/portfolio-capital-apart-from-corporate-own-spending.md`](../policies/portfolio-capital-apart-from-corporate-own-spending.md)
+- Decisions: Management domain map, Decisions from review: "The Management Team sets the profit rules it is paid under. Is there a check?"; "Where does approval of the corporation's own capital spending sit?"; "Who sets the C-level roles?"; "Is there an independent audit of Durion's books and controls?"; "Are the board member, the outside auditor and the registered agent roles?"
+- Cross-domain contracts it relies on: none written. The row "Enterprise risk to Governance, Risk appetite reporting" is for Enterprise risk to write, as the owner of what is exposed. The board is an external party, not a domain; no cross-domain contract was written for it (open question 2).
+
+## Open questions
+
+1. Whether the capital allocation goes to the board (entry, open question 1). In this journey every operation on the allocation stops on `mgmt.undecided.capital-allocation-approval-not-defined` until it is decided.
+2. Whether the link with the Board of directors & advisors (an external party) should have a contract of its own, and of which kind: the template allows an external party as one end of a cross-domain contract, but the standing brief covers hand-overs to another domain only.
+3. No context-map row carries a matter for approval to Governance from Capital planning, Accounting & financial reporting or Team budget & profit-share allocation, or the board's decision back; and the map connects the board straight to Team budget & profit-share allocation as well as to Governance (entry, open question 3). The inputs and outputs for those matters are Open.
+4. No context-map row carries audit and control findings from Compliance to Governance; the graph edge is the only source.
+5. Corporate performance measures come from Strategy, in the same domain (shared kernel), so no cross-domain contract is needed for them; the term is in no glossary.
+6. What the board must be given and what must be minuted depends on Delaware law and the corporate documents, which are not in the RAG (entry, open question 8). No guarantee here rests on a legal rule.

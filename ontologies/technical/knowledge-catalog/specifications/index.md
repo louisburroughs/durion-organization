@@ -10,6 +10,8 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Commitment matching](commitment-matching.feature) | 4 scenarios. | draft |
 | [Conduct and conflict-of-interest application](conduct-and-conflict-of-interest-application.feature) | 5 scenarios. | draft |
 | [Development planning](development-planning.feature) | 5 scenarios. | draft |
+| [Escalation to Management](escalation-to-management.feature) | 4 scenarios. | draft |
+| [Graduate intake](graduate-intake.feature) | 4 scenarios. | draft |
 | [Hiring within corporate procedures](hiring-within-corporate-procedures.feature) | 5 scenarios. | draft |
 | [Member transfer handover](member-transfer-handover.feature) | 4 scenarios. | draft |
 | [Membership change handling](membership-change-handling.feature) | 4 scenarios. | draft |
