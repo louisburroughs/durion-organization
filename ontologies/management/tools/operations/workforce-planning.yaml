@@ -1,0 +1,190 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/workforce-planning"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/workforce-planning"
+contract: "mgmt:catalog/contract/workforce-planning"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: portfolio and workforce planning workspace Durion builds."
+
+operations:
+  - id: "mgmt:operation/workforce-planning/read-workforce-plan"
+    purpose: "Read the workforce plan the Management Team has agreed: the numbers and kinds of roles the company as a whole will need."
+    kind: query
+    when_to_use: >-
+      Use it when later work needs to rely on the agreed plan, for example when roles are
+      identified for the frameworks or a team sets its own staffing view beside the company's.
+    when_not_to_use: >-
+      Do not use it to learn about a person: the plan names nobody. It never returns a draft as
+      the agreed plan, and what it returns does not approve or decline a team's hiring.
+    inputs: []
+    outputs:
+      - fact: "The agreed workforce plan, to be read"
+        to: "open"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [1, 2, 5]
+    errors:
+      - "mgmt.not-found.workforce-plan-not-made"
+    permission: "mgmt:permission/workforce-planning/read-workforce-plan"
+    callers:
+      roles:
+        - "mgmt:role/people-and-pay-framework-steward"
+        - "mgmt:role/management-membership-steward"
+        - "mgmt:role/employment-and-separation-officer"
+        - "bss:role/bss-membership-coordinator"
+        - "tech:role/membership-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who may read the plan is open (contract open question 5); the callers listed are the roles the journey maps put beside this capability. No context-map row carries the plan to another team (open question 1)."
+
+  - id: "mgmt:operation/workforce-planning/propose-workforce-plan"
+    purpose: "Draft the workforce plan from the team capacity needs, the funding envelopes and the people strategy."
+    kind: command
+    when_to_use: >-
+      Use it when the corporate strategy, the product portfolio plan or the funding envelopes
+      change, or the planning cycle comes round, and the inputs have been supplied.
+    when_not_to_use: >-
+      Do not use it to plan for a named person, to open a vacancy or to rule on a team's hiring
+      intention. A draft is not the plan: it stands only once approved, and is carried forward
+      only once the Management Team has agreed it.
+    inputs:
+      - fact: "Team capacity needs"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: always
+      - fact: "The funding envelopes"
+        from: "mgmt:subdomain/capital-planning"
+        personal_data: false
+        required: always
+        note: "No context-map row carries it (contract open question 1)."
+      - fact: "The people strategy"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: open
+        note: "Open: how the plan is drawn from the strategy."
+      - fact: "The teams' own staffing intentions"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "An input fact, never a request for approval. Open: how it is gathered and in what form (entry, open question 1)."
+    outputs:
+      - fact: "The draft workforce plan"
+        to: "mgmt:role/people-and-pay-framework-steward"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 5]
+    errors:
+      - "mgmt.not-ready.workforce-plan-inputs-missing"
+      - "mgmt.undecided.workforce-needs-exceed-funding-envelopes"
+      - "mgmt.undecided.staffing-intentions-collection"
+      - "mgmt.undecided.membership-need-and-workforce-planning"
+    permission: "mgmt:permission/workforce-planning/propose-workforce-plan"
+    callers:
+      roles:
+        - "mgmt:role/people-and-pay-framework-steward"
+        - "mgmt:role/management-membership-steward"
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/people-and-pay-framework-steward"
+      moment: before_effect
+      what_is_approved: "That the draft stands as the workforce plan to be put to the Management Team."
+    open: true
+    open_note: "How the teams' staffing intentions are gathered, how the plan is drawn from the people strategy and what gives way when the needs do not fit the funding envelopes are open (entry, open questions 1 and 3)."
+
+  - id: "mgmt:operation/workforce-planning/approve-workforce-plan"
+    purpose: "Approve the draft workforce plan and put it to the Management Team for its agreement."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role confirms that the draft states the roles
+      the company needs and fits the funding envelopes.
+    when_not_to_use: >-
+      Never called by an AI agent. It is not the Management Team's agreement, which the team
+      reaches by consensus, and it approves no team's hiring.
+    inputs:
+      - fact: "The draft workforce plan"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The draft workforce plan, approved by the accountable role"
+        to: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [3, 4]
+    errors:
+      - "mgmt.declined.workforce-plan-not-accepted"
+      - "mgmt.undecided.workforce-needs-exceed-funding-envelopes"
+    permission: "mgmt:permission/workforce-planning/approve-workforce-plan"
+    callers:
+      roles:
+        - "mgmt:role/people-and-pay-framework-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/people-and-pay-framework-steward"
+      moment: before_effect
+      what_is_approved: "The draft workforce plan, as fit to be put to the Management Team."
+    open: true
+    open_note: "Whether the role holder's approval and the Management Team's agreement are two steps or one is not stated (entry, open question 4)."
+
+  - id: "mgmt:operation/workforce-planning/hand-over-plan-changes"
+    purpose: "Pass on what the agreed plan calls for: changes to the role frameworks and hiring procedures and, where it leads to them, collective measures."
+    kind: command
+    when_to_use: >-
+      Use it once the Management Team has agreed the plan and the plan calls for roles or
+      procedures to be set or revised, or leads to collective measures.
+    when_not_to_use: >-
+      Do not use it for a draft or for a plan the team has not agreed. It changes no framework
+      and no procedure itself, starts no separation and passes on nothing about a named person.
+    inputs:
+      - fact: "That the Management Team has agreed the plan"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The changes the agreed plan calls for in roles and procedures"
+        to: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+      - fact: "The part of the agreed plan that leads to collective measures"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [2, 5, 6, 7]
+    errors:
+      - "mgmt.not-ready.workforce-plan-not-agreed"
+      - "mgmt.declined.consensus-not-reached"
+    permission: "mgmt:permission/workforce-planning/hand-over-plan-changes"
+    callers:
+      roles:
+        - "mgmt:role/people-and-pay-framework-steward"
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/people-and-pay-framework-steward"
+      moment: before_effect
+      what_is_approved: "The framework and procedure changes, and any collective measures, that are passed on from the agreed plan."
+    open: true
+    open_note: "Whether carrying the plan into the frameworks and procedures belongs to this capability or to the two framework capabilities is open (entry, open question 5), as is whether identifying who is affected by collective measures sits here (contract open question 6)."
+
+events: []
+
+open_questions:
+  - "No event is defined: the hand-overs to Role and pay frameworks, Hiring procedures and Employment & separation stay inside Human Resources, and no cross-domain contract exists for anything that crosses a domain (contract open question 1)."
+  - "The team capacity needs arrive on a context-map row (Product portfolio management to Talent acquisition) that has no cross-domain contract yet; it is named as an input fact."
+  - "The Management Team's agreement of the plan is reached and recorded in Consensus decisions & escalation, not here; this design takes it as an input fact."
+  - "There is no operation to record a team's staffing intention: how intentions are gathered without becoming an approval gate is not decided (journey stage 2, gap)."
+  - "What the handling is when the needs do not fit the funding envelopes is open; the code is listed where it can surface, with no operation to reopen an envelope."

@@ -4,6 +4,7 @@ Structural changes to this catalog, newest first: entries added, moved, retired 
 
 ## 2026-12-05
 
+- Seventeen further journeys taken through phases 5 to 8 in three batches (the batch tooling of `run-journey`; `python3 scripts/journey.py next` lists what is written): this team's capabilities on them each have an entry, a specification, a contract and a tool design; policies, error codes and glossary terms added. All draft. Review notes per journey are in the teams' `domain-models/reviews/`.
 - The team's hiring capabilities brought into line with the decisions of 5 December 2026 (no budget confirmation; the budget check binds; one consensus, after it): no entry added or removed; error codes and tool operations for a budget confirmation removed. See [the consolidation note](../../management/domain-models/reviews/hiring-consolidation.md).
 
 ## 2026-12-04

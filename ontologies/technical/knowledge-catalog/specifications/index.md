@@ -6,5 +6,18 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 
 | Entry | Description | Status |
 | --- | --- | --- |
+| [Capability assessment](capability-assessment.feature) | 5 scenarios. | draft |
+| [Conduct and conflict-of-interest application](conduct-and-conflict-of-interest-application.feature) | 5 scenarios. | draft |
+| [Development planning](development-planning.feature) | 5 scenarios. | draft |
 | [Hiring within corporate procedures](hiring-within-corporate-procedures.feature) | 5 scenarios. | draft |
+| [Member transfer handover](member-transfer-handover.feature) | 4 scenarios. | draft |
+| [Membership change handling](membership-change-handling.feature) | 4 scenarios. | draft |
+| [Mentor capacity monitoring](mentor-capacity-monitoring.feature) | 3 scenarios. | draft |
+| [Mentor matching](mentor-matching.feature) | 5 scenarios. | draft |
 | [New-hire onboarding](new-hire-onboarding.feature) | 5 scenarios. | draft |
+| [Responsibility allocation](responsibility-allocation.feature) | 4 scenarios. | draft |
+| [Responsibility cover planning](responsibility-cover-planning.feature) | 4 scenarios. | draft |
+| [Sandbox provisioning](sandbox-provisioning.feature) | 4 scenarios. | draft |
+| [Technical skills framework](technical-skills-framework.feature) | 5 scenarios. | draft |
+| [TMLU negotiation](tmlu-negotiation.feature) | 3 scenarios. | draft |
+| [Transfer candidate availability](transfer-candidate-availability.feature) | 5 scenarios. | draft |

@@ -1,0 +1,79 @@
+---
+id: tech:catalog/capability/member-selection
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/member-selection]
+sources:
+  - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/management/domain-models/domain-map.md
+  - mgmt:catalog/capability/common-member-selection
+  - mgmt:catalog/specification/common-member-selection
+  - mgmt:catalog/contract/common-member-selection
+---
+
+# Member selection
+
+Choosing who joins the Technical Team as one of its own members.
+
+This is a **binding entry**: the capability fills a slot of the common shape *Hiring a team member*, and the slot's files govern. Only what is particular to the Technical Team is written here.
+
+## Where it sits
+
+Subdomain **Membership & hiring**, in the Technical Team's **Team Management** domain ("Selecting and hiring the team's own members within corporate personnel and budget procedures", Technical domain map). The subdomain says where the responsibility sits; it does not act.
+
+The graph relates the capability to Business Support's Candidate screening support ("preliminary candidate screening").
+
+## Roles
+
+All candidates from the graph; none is agreed.
+
+- **Accountable:** Membership coordinator (`tech:role/membership-coordinator`).
+- **Contributing:** Talent pathway steward (`tech:role/talent-pathway-steward`), "Input on mentor and capability needs for the selection"; Consensus facilitator (`tech:role/consensus-facilitator`), "Facilitation of the team's consensus on whom to select".
+- **Deciding:** the Technical Team's members.
+
+## How it is done
+
+Candidate, from the graph: mode **human-only**; provider **in-house**. Reason given there: "The team chooses whom it will work with by consensus; trust, fit and accountability for a selection decision rest with people."
+
+## Fills the slot
+
+`tech:capability/member-selection` `is_a` `mgmt:capability/common-member-selection` (graph). The slot's entry, specification and contract are written once, in the Management catalog, and **they govern**; this entry adds no rule and has no specification, contract or tool design of its own:
+
+- Entry: [Member selection (common)](../../../management/knowledge-catalog/capabilities/common-member-selection.md)
+- Specification: [`common-member-selection.feature`](../../../management/knowledge-catalog/specifications/common-member-selection.feature)
+- Contract: [`common-member-selection`](../../../management/knowledge-catalog/contracts/common-member-selection.md)
+
+## This team's bindings
+
+- **"The team"** is the Technical Team; the selected person becomes one of its own members.
+- **The team's membership role** (accountable) is the Membership coordinator (`tech:role/membership-coordinator`).
+- **The team's consensus role** (contributing: the team's selection decision) is the Consensus facilitator (`tech:role/consensus-facilitator`).
+- **A contributing role the slot does not name:** the Talent pathway steward (`tech:role/talent-pathway-steward`), for mentor and capability needs. It is a role edge in the graph, not a recorded difference of the journey.
+- **Capabilities it meets in `tech:journey/member-hiring`** (graph):
+  - stage 6 (`selection`), used with it: [Consensus decision-making](consensus-decision-making.md), which fills Consensus decision-making (common), and the team's own addition [Conduct and conflict-of-interest application](conduct-and-conflict-of-interest-application.md);
+  - stage 7 (`employment`): [Hiring within corporate procedures](hiring-within-corporate-procedures.md) `requires` this capability (typed edge in the graph: the hand-over carries the team's selection). Unlike the Product Team, where one capability fills both slots, the Technical Team has two.
+- **Not bound here:** the capabilities of stages 4, 5, 7 and 8 that the shape shares (Business Support's and the Management Team's) are used as the shape lists them.
+
+## Recorded differences
+
+One touches the stage this capability is used in; none changes the capability itself. In the `props.deviations` of `tech:journey/member-hiring`:
+
+- `add-capability`, stage `selection`: `tech:capability/conduct-and-conflict-of-interest-application`. Reason: "The team's own capability, used in this stage alongside the shape's." Decision: "Deliberate difference: Management domain map, Decisions from review, 5 December 2026."
+
+## Used by
+
+- `tech:journey/member-hiring`, "Hiring a Technical Team member", stage 6, Selection of the new member.
+- `tech:journey/mentor-capacity`, stage 4, and `tech:journey/graduate-and-developing-employee-placement` (journey map; neither taken through phase 5 yet).
+
+## Open questions
+
+1. The slot's open questions hold for this team as written there (who interviews and what record is kept, whether the team may keep looking, lawful selection criteria, who tells the candidates not selected, what happens if the team still cannot reach consensus after an escalation has returned the matter to it).
+2. **How candidates and the screened shortlist reach the team.** The graph relates this capability to Business Support's Candidate screening support, and the journey uses Business Support's sourcing, intake and screening at stages 4 and 5; the Technical Team's context map has no row between Membership & hiring and those subdomains. The journey records as a gap whether the team posts and sources candidates itself (`tech:journey/member-hiring`, stage 4).
+3. **Mode.** The slot has no mode. This filler is human-only, as Business Support's is, and the Product Team's is AI-assisted (the slot's difference 5). Business Support's version carries a guarantee that no AI agent selects, ranks or rejects a candidate; the common contract carries none, so nothing in a catalog states it for this team. Whether it should is for the steward.
+4. **A member with a personal stake in a candidate.** The slot stops on it (`mgmt.undecided.personal-stake-in-decision`); see [Conduct and conflict-of-interest application](conduct-and-conflict-of-interest-application.md), open questions 1 and 5.
+5. **Selection or placement.** `tech:journey/graduate-and-developing-employee-placement` uses this capability for a person the Management Team places with the team; whether such a person is also selected by the team is recorded as open in New-hire onboarding (`tech.undecided.placement-or-own-selection`).
+6. **Role question, parked:** who holds the Membership coordinator role is for the Management domain map's open questions.

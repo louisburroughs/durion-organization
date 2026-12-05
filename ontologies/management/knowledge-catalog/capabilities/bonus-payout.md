@@ -1,0 +1,94 @@
+---
+id: mgmt:catalog/capability/bonus-payout
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/bonus-payout]
+sources:
+  - ontologies/management/domain-models/domain-map.md (Human Resources; Payroll & benefits; Decisions from review, earning more than base pay, profit sharing)
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/domain-map.md (Profit participation allocation; what a Product Team may decide)
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - mgmt:catalog/policy/published-roles-and-base-pay
+  - mgmt:rag/organizational-operating-model
+---
+
+# Bonus payout
+
+Pays the bonuses teams allocate from their profit participation. This entry covers only what the journey *Setting the bonus structure and sending bonuses for payout* (`pt:journey/bonus-structure-and-payout`) needs: paying, through payroll, the bonus allocations a Product Team has agreed and passed on. Allocations from the Business Support, Technical and Management Teams are not covered here.
+
+## Where it sits
+
+Payroll & benefits subdomain, Human Resources domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The Management domain map gives Payroll & benefits "paying the bonuses teams allocate from their profit participation".
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Payroll and benefits administrator (`mgmt:role/payroll-and-benefits-administrator`).
+- Contributing: none in the graph. The journey's stage 4 also names the Product Team's Profit participation steward (`pt:role/profit-participation-steward`), who submits the allocations.
+
+## How it is done
+
+Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: the teams decide the allocation; paying it through payroll is a rule-based step.
+
+## Starts when
+
+A Product Team's bonus allocations from its profit participation, agreed by the team's consensus (journey stage 3), reach Payroll & benefits (Management context map: Product Teams to Payroll & benefits, "Bonus allocations from the team's profit participation", into the Management Team).
+
+## Ends when
+
+The allocated bonuses are paid through payroll (journey outcome: "Bonus allocations are paid through payroll under a structure that fits corporate rules"). The Management Team's own candidate journey for the same work (`mgmt:journey/profit-share-bonus-payout`) adds "with tax withheld and the cost charged to the team".
+
+## Exceptions
+
+None is settled by a recorded decision; each is an open question.
+
+- What Payroll & benefits checks before paying, for example that the people named are current employees (`mgmt:journey/profit-share-bonus-payout`, stage 3 gap).
+- An allocation names a person who is not on payroll, or who has left since the team decided.
+- The allocations add up to more than the bonus portion of the team's profit participation.
+- An allocation does not fit the corporate rules a bonus structure must fit; those rules are not defined anywhere in the repository.
+- The team withdraws or changes an allocation after passing it on.
+- An allocation does not state a fact the payout needs.
+
+## Rules it depends on
+
+- [Published roles and base pay](../policies/published-roles-and-base-pay.md) (Management Team, draft), point 6: base pay stays the published rate for the role; team members add to their earnings through profit sharing, team and corporate.
+- "Product Team members share in their own product's profits only" (Management domain map, Decisions from review, "Do Product Team members share in corporate profits?"). Recorded; no catalog entry.
+- A Product Team may "allocate its profit participation to marketing, bonuses and R&D; decide its bonus structure within corporate rules" (Product Team domain map; operating model, evidence only). No catalog entry; the corporate rules are not defined.
+- "Interfaces to Product Teams are services or published constraints with help to meet them, never routine approval gates" (`CLAUDE.md`, context-map design rules). The payout is not an approval of the team's allocation.
+- "Pay must be lawful" (Management context map, Compliance to Payroll & benefits: payroll tax and employment rules). No catalog entry; the rules themselves are not in the RAG, and nothing in the RAG covers a bonus.
+- "Payroll is recorded in each team's books" (Management context map, Payroll & benefits to Accounting & financial reporting). No catalog entry.
+- "Personal data stays inside this domain" (Management domain map, Human Resources). Recorded; no catalog entry.
+- [Employment and payroll records an employer must keep](../policies/employment-and-payroll-records-kept.md) (external constraint, draft; US federal and Canada federal only): the pay and payment records kept. Whether and how it reaches a bonus payment is not stated in the note behind it; see Open questions.
+- [Tax withholding on a bonus](../policies/tax-withholding-on-a-bonus.md) (`mgmt:catalog/policy/tax-withholding-on-a-bonus`; external constraint, draft; US federal and Canada federal only, no state or provincial law): a bonus is supplemental wages with withholding rules of its own. The Canadian income tax method is not verified. Added on 5 December 2026; the rest of this entry was written before it and has not been brought into line.
+- [A bonus and the regular rate of pay for overtime](../policies/bonus-and-the-regular-rate-of-pay.md) (`mgmt:catalog/policy/bonus-and-the-regular-rate-of-pay`; external constraint, draft; US federal only): a bonus can change what is owed for overtime hours already worked. Whether it applies is not known: which roles are overtime-exempt is not recorded, and whether a team's bonus from its profit participation is excluded as a bona fide profit-sharing plan was not read. Added on 5 December 2026.
+
+## Used by
+
+- `pt:journey/bonus-structure-and-payout`, stage 4, "Submission of bonus allocations for payout".
+- Also, per the graphs (not covered by this entry): `mgmt:journey/profit-share-bonus-payout` (stages 3 and 4), `mgmt:journey/payroll-run` (stage 2), `mgmt:journey/mgmt-profit-share-allocation` (stage 4), `bss:journey/profit-share-allocation` (stage 5), `tech:journey/profit-share-allocation-cycle` (stage 4). The generated journey maps hold the full list.
+
+## Specification
+
+[`../specifications/bonus-payout.feature`](../specifications/bonus-payout.feature)
+
+## Contract
+
+[`../contracts/bonus-payout.md`](../contracts/bonus-payout.md) (draft)
+
+## Open questions
+
+1. What Payroll & benefits checks before paying, and what happens when a check fails: that each person is a current employee, that each is a member of the allocating team, that the total is within the bonus portion of the team's profit participation. Nothing is decided (`mgmt:journey/profit-share-bonus-payout`, stage 3 gap). A check that could stop a team's allocation must not become a routine approval gate.
+2. The "corporate rules" a bonus structure must fit are not defined, nor where they are kept (the journey's stage 1 reads them through role and pay frameworks), nor whether the payout tests an allocation against them or relies on the team.
+3. Which capability hands the allocations over. Stage 4 of the journey names the Profit participation steward but uses only Management capabilities; the context-map row has no cross-domain contract, and the Product Team (Profit participation allocation) owns what is exposed.
+4. Whether bonuses are paid in the ordinary pay run or separately, in which pay cycle, and where the approval before money moves sits (payroll processing's secondary mode puts it with the pay run, which no entry covers yet).
+5. Whether the payout needs the bonus portion of the team's profit participation as an input, and from where: Business Support calculates the profit participation under rules Accounting & financial reporting owns; no context-map row carries the figure to Payroll & benefits.
+6. Whether the team is told that the bonuses have been paid. The context-map row runs one way, into the Management Team.
+7. Every legal point is unsourced: how a bonus is taxed and withheld, whether a bonus changes what is owed for hours worked, and when an allocated bonus must be paid, including to a person who has left (US federal and the states where people work, which are not listed; then Canada). Nothing here states it.
+8. How "personal data stays inside this domain" fits a bonus allocation, which names people and amounts and is decided in the team before it reaches Human Resources.
+9. How the cost reaches the team's books: the context map carries payroll costs to Accounting & financial reporting; the Management journey's last stage also names a Payables role.
+10. The rest of the capability (allocations from the Business Support, Technical and Management Teams, the last with the board's approval) is not specified here, and no context-map row carries those allocations.

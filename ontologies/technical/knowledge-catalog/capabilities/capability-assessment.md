@@ -1,0 +1,104 @@
+---
+id: tech:catalog/capability/capability-assessment
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/capability-assessment]
+sources:
+  - ontologies/technical/domain-models/domain-map.md (Talent Development; purpose)
+  - ontologies/technical/domain-models/context-map.md (Onboarding & capability assessment to Mentoring & skill growth; Management Team, "new hires placed")
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/management/domain-models/domain-map.md (Human Resources; Decisions from review, "How are roles and base pay set?")
+  - ontologies/management/domain-models/journey-map.md
+  - tech:catalog/contract/new-hire-onboarding
+  - tech:catalog/contract/technical-skills-framework
+  - mgmt:catalog/policy/published-roles-and-base-pay
+  - mgmt:catalog/invariant/only-management-ends-employment
+---
+
+# Capability assessment
+
+Assesses what a new hire or developing employee can already do and where they need to grow.
+
+## Where it sits
+
+Onboarding & capability assessment subdomain, Talent Development domain, Technical Team. (A subdomain says where the responsibility lives; it does not act.) The skills and levels the assessment is measured against sit in the same subdomain, in [Technical skills framework](technical-skills-framework.md). Turning the assessment into a development plan sits in Development planning (`tech:capability/development-planning`), also in this subdomain. The person's employment, placement, published role and base pay sit with the Management Team (Human Resources).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Capability assessor (`tech:role/capability-assessor`).
+- Contributing: Mentor (`tech:role/mentor`; "observations of the member's work for periodic assessments").
+- The person assessed takes part. No role for the person in development is in any graph: see Open questions, 8.
+
+## How it is done
+
+Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: judging what a person can do needs an experienced person's judgement and the member's trust; AI can prepare exercises and summarise evidence.
+
+## Starts when
+
+- Initial assessment: an onboarded person passes on from New-hire onboarding (`tech:catalog/contract/new-hire-onboarding`, guarantee 5; `tech:journey/new-hire-onboarding-and-assessment`, stage 4, "Initial capability assessment").
+- Reassessment of a developing employee placed in the team (`tech:journey/developing-employee-placement`, stage 3), and a check of progress against the plan in the mentoring cycle (`tech:journey/mentoring-and-skill-growth`, stage 4). Both are candidate journeys not yet taken through this run; the specification covers the initial assessment.
+
+## Ends when
+
+The person has an assessment, measured against the approved technical skills framework, of what the person can already do and where the person needs to grow (graph description; journey outcome "an assessed capability profile"), and it passes on to Development planning (journey stage 5).
+
+## Exceptions
+
+Settled by the catalog:
+
+- No technical skills framework has been approved: nothing is given as the framework and no draft stands in its place (`tech:catalog/contract/technical-skills-framework`, guarantee 1 and `tech.not-found.technical-skills-framework-not-approved-yet`), so no assessment is measured.
+- The assessment changes nothing about the person's employment, placement, published role or base pay ([Only the Management Team ends employment](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md); [Published roles and base pay](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md), point 1).
+
+Settled only by the graph's candidate mode:
+
+- Evidence an AI agent has prepared or summarised is not an assessment until a person holding the Capability assessor role has made the judgement.
+
+Not settled; each is an open question:
+
+- The person disagrees with the assessment.
+- The framework is revised while an assessment rests on the earlier version (`tech:catalog/contract/technical-skills-framework`, open question 5).
+- The person leaves, or the placement ends, before the assessment is made.
+- The assessment finds the person does not fit the Technical Team at all.
+
+## Rules it depends on
+
+- [Only the Management Team ends employment](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md) (Management Team, draft): an assessment ends, changes or decides nothing about employment.
+- [Published roles and base pay](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md) (Management Team, draft): point 1; an assessment sets no role and no base pay.
+- "Personal data stays inside this domain" (Management domain map, Human Resources). Recorded, with no catalog entry. An assessment is a fact about an identifiable employee; how far the rule reaches over what the Technical Team may hold is unclear. See Open questions, 2.
+- No rule on capability assessment itself is stated in a domain map, a "Decisions from review" row or the operating model beyond the subdomain's responsibility ("assessing their capabilities"), so no policy or invariant was written.
+
+## Used by
+
+- `tech:journey/new-hire-onboarding-and-assessment`, stage 4, "Initial capability assessment".
+- `tech:journey/developing-employee-placement`, stage 3, "Reassessment of capabilities".
+- `tech:journey/mentoring-and-skill-growth`, stage 4, "Check of progress against the plan".
+- `mgmt:journey/technical-team-placement`, stage 4, "Onboarding and capability assessment in the Technical Team".
+
+Only the first has been taken through phases 5 to 8.
+
+## Specification
+
+[`../specifications/capability-assessment.feature`](../specifications/capability-assessment.feature)
+
+## Contract
+
+[`../contracts/capability-assessment.md`](../contracts/capability-assessment.md) (draft)
+
+## Personal data
+
+An assessment, the evidence behind it and a Mentor's observations are facts about an identifiable employee. They are held where the work sits, in Onboarding & capability assessment, and never in this repository.
+
+## Open questions
+
+1. What an assessment consists of: what is assessed, by which exercises or evidence, in what form the result is stated, and how long it takes. Nothing is recorded; the journey map's outcome calls it "an assessed capability profile".
+2. How far "Personal data stays inside this domain" (Human Resources) reaches: whether the Technical Team may hold an assessment of a placed person, where, who may read it (the person, the Mentor, a receiving team, the Management Team), and for how long. The retention schedule reaches the records each team keeps itself (Technical domain map, Decisions from review); what it sets here is not recorded.
+3. What happens when the person disagrees with the assessment. No source says.
+4. Whether anything from the assessment is reported to the Management Team, which placed the person (`mgmt:journey/technical-team-placement`, stage 4, uses this capability; the context maps carry only "new hires placed" in and "advancement & transfer outcomes" out).
+5. What follows when an assessment finds that the person does not fit the Technical Team. Linked to the open question whether a placed person also needs the team's own selection (`tech:catalog/capability/new-hire-onboarding`, open question 1).
+6. When a periodic assessment is due, and how a Mentor's observations enter it. The graph gives the Mentor that contribution; no interval or trigger is recorded.
+7. Whether the initial assessment must be complete before the first responsibilities and TMLU (journey stage 7), and whether Team Management reads it. No context-map row links the two domains.
+8. Role question, parked: no role exists in any graph for the person in development, so the person's part cannot be named as a role.
+9. No outside evidence has been gathered. Whether any law bears on assessing an employee's capabilities and keeping the result (US federal law and the states involved, which are not listed; then Canada, federal and provincial) is not in the RAG. See the run notes, `evidence_needed`.

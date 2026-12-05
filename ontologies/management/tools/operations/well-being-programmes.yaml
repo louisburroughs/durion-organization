@@ -1,0 +1,170 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/well-being-programmes"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/well-being-programmes"
+contract: "mgmt:catalog/contract/well-being-programmes"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/well-being-programmes/record-programme"
+    purpose: "Record a well-being programme as designed and as running for the remote workforce."
+    kind: command
+    when_to_use: >-
+      Use it when the person holding the accountable role has designed a well-being programme,
+      or when a designed programme starts to run. An AI agent may help with scheduling, content
+      and follow-up in that person's session.
+    when_not_to_use: >-
+      Do not use it to carry a people strategy the Management Team has not agreed into a
+      programme. It records nothing about any individual and enrols nobody in a benefit plan.
+    inputs:
+      - fact: "What the programme is to achieve"
+        from: "mgmt:role/well-being-and-safety-coordinator"
+        personal_data: false
+        required: always
+        note: "Open: what a programme holds (contract Inputs)."
+      - fact: "The agreed people strategy"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: conditional
+        note: "When the programme follows a people strategy."
+      - fact: "Engagement and people-risk signals"
+        from: "mgmt:subdomain/organizational-well-being"
+        personal_data: false
+        required: conditional
+        note: "In aggregate; when the programme follows them."
+    outputs:
+      - fact: "The well-being programme, running"
+        to: "open"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 6]
+    errors:
+      - "mgmt.not-ready.people-strategy-not-agreed"
+    permission: "mgmt:permission/well-being-programmes/record-programme"
+    callers:
+      roles:
+        - "mgmt:role/well-being-and-safety-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What a programme holds, whether it needs any agreement beyond the accountable role's, and how it is announced are open (contract open questions 2 and 4; entry open question 9)."
+
+  - id: "mgmt:operation/well-being-programmes/read-programme"
+    purpose: "Read a well-being programme that is recorded, and whether it is running."
+    kind: query
+    when_to_use: >-
+      Use it to learn which well-being programme is running before support is made available
+      or a retention action is decided.
+    when_not_to_use: >-
+      Do not use it to learn anything about a person's take-up. It returns no personal data.
+    inputs:
+      - fact: "Which programme is asked for"
+        from: "open"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The well-being programme, running"
+        to: "open"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1]
+    errors:
+      - "mgmt.not-found.well-being-programme-not-recorded"
+    permission: "mgmt:permission/well-being-programmes/read-programme"
+    callers:
+      roles:
+        - "mgmt:role/well-being-and-safety-coordinator"
+        - "mgmt:role/employment-and-separation-officer"
+        - "mgmt:role/reward-and-retention-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/well-being-programmes/record-support-made-available"
+    purpose: "Record that well-being support has been made available to the people an event concerns."
+    kind: command
+    when_to_use: >-
+      Use it in a collective separation, once a measure has recorded the people affected and a
+      person holding the accountable role has made well-being support available to them.
+    when_not_to_use: >-
+      Do not use it to settle who is affected, and never as a step in ending anyone's employment.
+      Do not use it to pass facts about a person to an outside provider. Never called by an AI
+      agent without the person who leads the support.
+    inputs:
+      - fact: "The people affected by a collective separation"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+        note: "Open: which facts pass (contract Inputs)."
+      - fact: "What a wellness provider offers"
+        from: "external party: benefits and wellness provider"
+        personal_data: false
+        required: open
+        note: "Open: how a provider is engaged; no context-map row links Organizational well-being and Procurement."
+    outputs:
+      - fact: "Well-being support, available to the people an event concerns"
+        to: "mgmt:subdomain/organizational-well-being"
+        personal_data: true
+    preconditions: [2]
+    guarantees: [3, 4, 5, 7]
+    errors:
+      - "mgmt.not-ready.people-affected-not-recorded"
+      - "mgmt.undecided.well-being-support-recipients-and-content"
+      - "mgmt.undecided.personal-data-to-well-being-provider"
+    permission: "mgmt:permission/well-being-programmes/record-support-made-available"
+    callers:
+      roles:
+        - "mgmt:role/well-being-and-safety-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who may receive support (people whose employment has ended, colleagues who stay, a family), what it holds and when it starts are open (contract open questions 2 and 3). Support in a long absence or after a death is not designed here."
+
+  - id: "mgmt:operation/well-being-programmes/read-take-up-in-aggregate"
+    purpose: "Read the take-up and effect of a programme or of support, in aggregate."
+    kind: query
+    when_to_use: >-
+      Use it to review a programme or to pass take-up and effect on as engagement signals.
+    when_not_to_use: >-
+      Never use it to learn whether a particular person used a programme or support. It returns
+      nothing for a group too small to keep a person unidentifiable.
+    inputs:
+      - fact: "Which programme or support is asked about"
+        from: "open"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Take-up and effect, in aggregate"
+        to: "mgmt:subdomain/organizational-well-being"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [2, 3]
+    errors:
+      - "mgmt.not-found.well-being-programme-not-recorded"
+      - "mgmt.not-permitted.individual-well-being-take-up-requested"
+      - "mgmt.undecided.well-being-aggregation-level"
+    permission: "mgmt:permission/well-being-programmes/read-take-up-in-aggregate"
+    callers:
+      roles:
+        - "mgmt:role/well-being-and-safety-coordinator"
+        - "mgmt:role/reward-and-retention-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The level of aggregation that keeps a person unidentifiable is not decided (contract open question 6)."
+
+open_questions:
+  - "No event is defined: the hand-over of the people affected from Employment & separation stays inside Human Resources (one domain, shared model), and no cross-domain contract exists for anything that leaves the domain."
+  - "No operation hands anything to a wellness provider: the capability's provider is in-house, how a provider is engaged has no context-map row, and what may be given to one is open."
+  - "No operation announces a programme: the announcement sits in Brand & corporate communications and no context-map row carries the request."
+  - "Support in a long absence, after an employee's death and as a retention action uses the same capability in other journeys and is not designed here."
+  - "The law on an employer's well-being programmes and on the confidentiality of their use has no source in the RAG; no operation carries a time limit or a retention period."

@@ -1,0 +1,100 @@
+---
+id: bss:catalog/contract/tmlu-commitment-negotiation-support
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: bss:capability/tmlu-commitment-negotiation-support
+graph_nodes: [bss:capability/tmlu-commitment-negotiation-support]
+sources: [bss:catalog/capability/tmlu-commitment-negotiation-support, bss:catalog/specification/tmlu-commitment-negotiation-support, bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record, pt:catalog/policy/team-keeps-its-own-tmlu-records, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md]
+---
+
+# TMLU commitment negotiation support: capability contract
+
+Promises a team that asks for it a facilitator for the negotiation of TMLU commitments between one of its members and the team, and promises every team that the facilitation decides no commitment, holds no TMLU record and is never a condition of a TMLU. It sits in TMLU facilitation.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| Request for facilitation | That the team wants a TMLU negotiation between a member and the team facilitated | Responsibilities & TMLUs (Product Team); `pt:role/tmlu-steward` (candidate). How the request arrives is open (open question 1) | no | always |
+| The member whose TMLU is negotiated | Which member's commitments are to be negotiated | Responsibilities & TMLUs (Product Team), which holds it | yes | always |
+| What the member and the team say in the negotiation | The proposals and expectations put forward in the negotiation | The member and the team; it stays in the negotiation and in Responsibilities & TMLUs (Product Team). What TMLU facilitation may note of it is open (open question 4) | yes | always |
+| TMLU procedures | The procedures a TMLU negotiation follows; content not recorded | Governance (Management Team) | no | always |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| Facilitation of the negotiation | The facilitated discussion itself | Responsibilities & TMLUs (Product Team): the member and the team | no |
+| Wording options | Options for how a commitment could be worded, for the member and the team to choose from or leave | Responsibilities & TMLUs (Product Team), which holds what is chosen | yes |
+| That the facilitation has ended | A fact about the facilitation (that it took place and has ended), never a commitment or anything said | Responsibilities & TMLUs (Product Team); held in TMLU facilitation | yes: it is about a named member's negotiation |
+
+The agreed commitments and the TMLU are **not** outputs of this capability. They are the team's, recorded by the team (`pt:capability/tmlu-negotiation` and the team's own TMLU records).
+
+## Preconditions
+
+1. A team has asked for facilitation of a TMLU negotiation (scenario "A rebuilt team's member and the team agree commitments with a facilitator"; entry, "Starts when").
+2. The negotiation is the team's own: it is between one of its members and the team, in the team's Responsibilities & TMLUs (same scenario; `pt:capability/tmlu-negotiation`).
+3. The TMLU procedures have reached TMLU facilitation from Governance (entry, "Rules it depends on"; context map, section 4, Management Team, "TMLU procedures | Into Business Support").
+
+## Guarantees
+
+1. The negotiation is facilitated, and the commitments are those the member and the team agreed (scenario "A rebuilt team's member and the team agree commitments with a facilitator").
+2. Neither the facilitator nor AI sets, agrees or decides a commitment; wording options are offered and the member and the team choose the wording, or none of it (scenario "The facilitator supports the process and decides no commitment").
+3. The team keeps the record in its own TMLU records; Business Support holds no TMLU record (scenario "Business Support holds no TMLU record").
+4. What was said in the negotiation stays behind the confidentiality wall (scenario "Business Support holds no TMLU record").
+5. Facilitation is never a condition of a TMLU: a team that does not ask negotiates in the team, and no approval from Business Support is needed (scenario "A team negotiates a TMLU without asking for facilitation").
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| No team has asked for facilitation | `bss.not-ready.tmlu-facilitation-not-requested` | Nothing is facilitated; the team's own negotiation is unaffected | The team asks, or negotiates without facilitation |
+| The TMLU procedures have not reached TMLU facilitation | `bss.not-ready.tmlu-procedures-not-received` | No facilitation starts on assumed procedures | Takes it to Governance (Management Team) |
+| The facilitator, or AI, is asked to set, agree or decide a commitment | `bss.declined.tmlu-commitments-stay-with-member-and-team` | No commitment is set by Business Support | The member and the team agree it themselves |
+| Business Support is asked to keep, hold or supply a TMLU or its content | `bss.not-permitted.tmlu-record-not-held-in-business-support` | No TMLU record is held in Business Support | Goes to the team's own TMLU records, in the team's Responsibilities & TMLUs |
+| Another team, or the Management Team, asks what was said in the negotiation | `bss.not-permitted.negotiation-content-behind-confidentiality-wall` | Nothing said is passed on | On escalation, asks for the steps already taken (`bss:capability/escalation-process-history`) |
+| The member and the team do not reach agreement | `bss.undecided.tmlu-negotiation-without-agreement` | Nothing is decided for them; no commitment is recorded by Business Support | Raises the open question (open question 2) |
+| Something of the negotiation is to be noted in TMLU facilitation and it cannot be told whether the note would be a TMLU record | `bss.undecided.tmlu-facilitation-note-content` | Nothing of what was said is noted | Raises the open question (open question 4) |
+| The request is to be recorded at intake as a request for a confidential service | `bss.undecided.confidential-request-record` (exists) | As that code states | Raises the open question |
+| The team withdraws or changes its request | `bss.undecided.service-request-withdrawn-or-changed` (exists) | As that code states | Raises the open question |
+| The request comes from the Management Team for one of its own members | `mgmt.undecided.management-tmlu-not-ratified` (exists) | No facilitation starts on an unratified TMLU | Raises the open question (Management domain map, open question 2) |
+| The request comes from the Technical Team, for which no context-map row carries TMLU facilitation | `bss.undecided.tmlu-facilitation-for-team-without-link` | Open | Raises the open question (open question 6) |
+| The request is for a TMLU negotiation inside the Business Support Team itself | `bss.undecided.tmlu-facilitation-of-own-team` | Open | Raises the open question (open question 6) |
+
+## Rules enforced
+
+- `bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record`: guarantees 2, 3 and 4; errors `bss.declined.tmlu-commitments-stay-with-member-and-team`, `bss.not-permitted.tmlu-record-not-held-in-business-support` and `bss.not-permitted.negotiation-content-behind-confidentiality-wall`.
+- `pt:catalog/policy/team-keeps-its-own-tmlu-records`: guarantee 3.
+- The TMLU procedures (Governance, Management Team): precondition 3. Not yet a catalog entry.
+- Context-map design rule "Product Teams are customers ... never routine approval gates" (`CLAUDE.md`; context map, design principle 2): guarantee 5. Not a catalog entry of its own.
+
+## Related capabilities
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `bss:capability/tmlu-commitment-negotiation-support` | parallel_with | `pt:capability/tmlu-negotiation` | The facilitation runs alongside the team's own negotiation, in the same stage (Management journey map, *Rebuilding a Product Team*, stage 5); neither produces a precondition of the other, since a team may negotiate without facilitation (guarantee 5) |
+
+No edge to the capabilities of stages 3, 4 or 6 is reported: only the order of the journey's stages links them, and no source makes any of them a precondition of facilitation.
+
+## Links
+
+- Capability entry: [`../capabilities/tmlu-commitment-negotiation-support.md`](../capabilities/tmlu-commitment-negotiation-support.md)
+- Specification: [`../specifications/tmlu-commitment-negotiation-support.feature`](../specifications/tmlu-commitment-negotiation-support.feature)
+- Rules: [`../policies/tmlu-facilitation-holds-no-tmlu-record.md`](../policies/tmlu-facilitation-holds-no-tmlu-record.md); [`../../../product-team/knowledge-catalog/policies/team-keeps-its-own-tmlu-records.md`](../../../product-team/knowledge-catalog/policies/team-keeps-its-own-tmlu-records.md)
+- Decisions: Business Support domain map, Decisions from review, "Who keeps TMLU records?", "What is shared on escalation?" and "Does Business Support act as a neutral go-between (a mediator) inside a team?"; Management domain map, Decisions from review, "Who owns the TMLU procedures?" and "Who forms the first members of a new Product Team, or rebuilds a team that has lost most of its people?".
+- Cross-domain contracts it relies on: [`tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews.md`](tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews.md). None exists for "TMLU procedures" from Governance; it is Governance's to write.
+
+## Open questions
+
+1. How a request for TMLU facilitation arrives, and what may be recorded of it at intake (entry, open question 1).
+2. What happens when the member and the team do not reach agreement (entry, open question 2).
+3. What the TMLU procedures require (entry, open question 3). Precondition 3 can be checked only as "received", not for content.
+4. What an engagement note of a facilitated negotiation may hold (entry, open question 4; policy, open question 1).
+5. A rebuilt team: who "the team" is, the order of the negotiations and whether needs are identified first (entry, open question 5).
+6. Requests from the Technical Team, the Management Team and the Business Support Team itself: no context-map row, an unratified TMLU, and Business Support facilitating its own negotiation (entry, open question 6).
+7. Whether the agreed commitments are an "agreed outcome" that may cross the wall (entry, open question 7).
+8. AI in the negotiation: the operating model's proposals are not decisions, and no law is in the RAG (entry, open question 8).
+9. Whether "Business Support is never a neutral go-between within a team" (domain map, Conflict coaching & advice) bears on a facilitator placed between a member and the team in a negotiation. The decision was taken for conflict; the graph's mode reason calls this role "a trusted facilitator". No source says how the two fit.

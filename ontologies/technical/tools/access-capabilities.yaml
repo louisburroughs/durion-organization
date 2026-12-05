@@ -4,6 +4,94 @@
 id: tech:tools/access-capabilities
 status: draft
 access_capabilities:
+- id: tech:access/allocate-team-responsibilities
+  label: Allocate the team's responsibilities
+  description: 'Keep the Technical Team''s allocation of responsibilities: see who holds what, see load, skills and gaps, and record a responsibility a member has agreed to take.'
+  described: true
+  permissions:
+  - tech:permission/responsibility-allocation/read-allocation
+  - tech:permission/responsibility-allocation/check-allocation-load-and-gaps
+  - tech:permission/responsibility-allocation/record-allocation
+  basis: owned_by
+  roles:
+  - tech:role/tmlu-steward
+- id: tech:access/assess-a-persons-capabilities
+  label: Assess a person's capabilities
+  description: Check that a person can be assessed, record prepared evidence, record the assessment and read it.
+  described: true
+  permissions:
+  - tech:permission/capability-assessment/check-assessment-readiness
+  - tech:permission/capability-assessment/record-prepared-evidence
+  - tech:permission/capability-assessment/record-assessment
+  - tech:permission/capability-assessment/read-assessment
+  basis: owned_by
+  roles:
+  - tech:role/capability-assessor
+- id: tech:access/conduct-and-conflict-of-interest-recording
+  label: Record declared interests in a team decision
+  description: Read the code and the rule Governance sets, record that a member has declared an interest or stood aside in a matter the Technical Team is deciding, and see the declarations for that matter. Touches personal data about members and, in hiring, may bear on a candidate. No AI agent may hold it.
+  described: true
+  permissions:
+  - tech:permission/conduct-and-conflict-of-interest-application/read-conduct-code-and-rule
+  - tech:permission/conduct-and-conflict-of-interest-application/record-interest-declaration
+  - tech:permission/conduct-and-conflict-of-interest-application/record-standing-aside
+  - tech:permission/conduct-and-conflict-of-interest-application/list-declared-interests
+  basis: owned_by
+  roles:
+  - tech:role/consensus-facilitator
+- id: tech:access/contribute-observations-to-an-assessment
+  label: Contribute observations to an assessment
+  description: Record what a Mentor has observed of a person's work, for the Capability assessor to judge.
+  described: true
+  permissions:
+  - tech:permission/capability-assessment/record-prepared-evidence
+  basis: contributes
+  roles:
+  - tech:role/mentor
+- id: tech:access/cover-planning
+  label: Plan cover for the team's responsibilities
+  description: Find what only one member holds, propose and approve who covers it, and pass on the gaps nobody can cover.
+  described: true
+  permissions:
+  - tech:permission/responsibility-cover-planning/list-single-holder-dependencies
+  - tech:permission/responsibility-cover-planning/propose-cover-arrangement
+  - tech:permission/responsibility-cover-planning/approve-cover-arrangement
+  - tech:permission/responsibility-cover-planning/record-cover-gap
+  basis: owned_by
+  roles:
+  - tech:role/tmlu-steward
+- id: tech:access/cover-planning-work-view
+  label: See and propose cover when planning work
+  description: See single-holder dependencies and propose cover so that planned work can be adjusted, for example in a long absence; approves nothing.
+  described: true
+  permissions:
+  - tech:permission/responsibility-cover-planning/list-single-holder-dependencies
+  - tech:permission/responsibility-cover-planning/propose-cover-arrangement
+  basis: contributes
+  roles:
+  - tech:role/work-coordinator
+- id: tech:access/draft-and-approve-development-plans
+  label: Draft and approve development plans
+  description: Draft a person's development plan from the assessment, approve it once the person and a Mentor have agreed, and read it.
+  described: true
+  permissions:
+  - tech:permission/development-planning/propose-development-plan
+  - tech:permission/development-planning/approve-development-plan
+  - tech:permission/development-planning/read-development-plan
+  basis: owned_by
+  roles:
+  - tech:role/capability-assessor
+- id: tech:access/facilitate-the-teams-side-of-allocation-and-tmlus
+  label: Facilitate the team's side of allocations and TMLU negotiations
+  description: See the allocation, its load and gaps, and whether a member's TMLU negotiation is open or concluded, to facilitate the team's consensus on an allocation and the team's side of a negotiation. No change to either.
+  described: true
+  permissions:
+  - tech:permission/responsibility-allocation/read-allocation
+  - tech:permission/responsibility-allocation/check-allocation-load-and-gaps
+  - tech:permission/tmlu-negotiation/read-negotiation-status
+  basis: contributes
+  roles:
+  - tech:role/consensus-facilitator
 - id: tech:access/hire-coordination
   label: Coordinating a Technical Team hire
   description: 'Carry a hire the Technical Team has selected through the team''s side of the corporate procedures: check what it lacks, prepare and approve the hand-over, and hand the selected hire to the Management Team.'
@@ -16,6 +104,101 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/membership-coordinator
+- id: tech:access/match-mentors
+  label: Match mentors to people in development
+  description: See suited mentors, propose and approve pairings, read who has a mentor, and read the development plan a match is made from.
+  described: true
+  permissions:
+  - tech:permission/mentor-matching/list-suited-mentors
+  - tech:permission/mentor-matching/propose-pairing
+  - tech:permission/mentor-matching/approve-pairing
+  - tech:permission/mentor-matching/read-pairing
+  - tech:permission/development-planning/read-development-plan
+  basis: owned_by
+  roles:
+  - tech:role/talent-pathway-steward
+- id: tech:access/member-transfer-hand-over
+  label: Hand a selected member's skills and development needs over to the receiving team
+  description: Prepare the summary of a selected member's skills and remaining development needs, make the hand-over to the team that selected the member with the member taking part, and read what was handed over. Decides no transfer and changes no membership, role or pay.
+  described: true
+  permissions:
+  - tech:permission/member-transfer-handover/propose-hand-over-summary
+  - tech:permission/member-transfer-handover/hand-over-skills-and-development-needs
+  - tech:permission/member-transfer-handover/read-hand-over
+  basis: owned_by
+  roles:
+  - tech:role/mentor
+- id: tech:access/member-transfer-hand-over-coordination-view
+  label: See a transfer hand-over when coordinating with the selecting team
+  description: Read that a selected member's hand-over has been made and what was handed over, in order to coordinate the move with the team that selected the member; drafts and hands over nothing.
+  described: true
+  permissions:
+  - tech:permission/member-transfer-handover/read-hand-over
+  basis: contributes
+  roles:
+  - tech:role/talent-pathway-steward
+- id: tech:access/member-transfer-hand-over-receiving-team-view
+  label: Read what the Technical Team handed over about a member the team selected
+  description: Read what the receiving team was handed about the skills and remaining development needs of a member it selected; nothing about a member it has not selected and nothing before the hand-over is made.
+  described: true
+  permissions:
+  - tech:permission/member-transfer-handover/read-hand-over
+  basis: cross-team-caller
+  roles:
+  - pt:role/membership-coordinator
+  - bss:role/bss-membership-coordinator
+- id: tech:access/member-transfer-hand-over-summary-preparation
+  label: Prepare the summary for a transfer hand-over
+  description: Draft the summary of a selected member's assessed skills and remaining development needs from the assessments, and read the hand-over once made; hands nothing over.
+  described: true
+  permissions:
+  - tech:permission/member-transfer-handover/propose-hand-over-summary
+  - tech:permission/member-transfer-handover/read-hand-over
+  basis: contributes
+  roles:
+  - tech:role/capability-assessor
+- id: tech:access/membership-change-follow-up
+  label: Follow a membership change to act on it
+  description: See where a member's resignation or move stands, in order to reallocate the member's responsibilities or to report a transfer outcome.
+  described: true
+  permissions:
+  - tech:permission/membership-change-handling/read-membership-change
+  basis: contributes
+  roles:
+  - tech:role/tmlu-steward
+  - tech:role/talent-pathway-steward
+- id: tech:access/membership-change-handling
+  label: Handle a member's resignation or move out of the Technical Team
+  description: Receive a member's resignation, pass it to Employment & separation, and adjust the Technical Team's membership when a member leaves or is selected by another team.
+  described: true
+  permissions:
+  - tech:permission/membership-change-handling/record-resignation
+  - tech:permission/membership-change-handling/hand-over-resignation
+  - tech:permission/membership-change-handling/record-membership-change
+  - tech:permission/membership-change-handling/read-membership-change
+  basis: owned_by
+  roles:
+  - tech:role/membership-coordinator
+- id: tech:access/mentor-availability-notice
+  label: Giving notice of mentoring load and availability
+  description: A mentor telling the team how much mentoring they carry and whether they can take on more.
+  described: true
+  permissions:
+  - tech:permission/mentor-capacity-monitoring/record-mentor-availability
+  basis: contributes
+  roles:
+  - tech:role/mentor
+- id: tech:access/mentor-capacity-watch
+  label: Watching mentor capacity
+  description: Keeping the picture of mentor load and availability current, checking whether the team has enough experienced mentors for the people it is developing, and raising a shortfall to where the staffing need is worked out.
+  described: true
+  permissions:
+  - tech:permission/mentor-capacity-monitoring/record-mentor-availability
+  - tech:permission/mentor-capacity-monitoring/check-mentor-capacity
+  - tech:permission/mentor-capacity-monitoring/record-mentor-shortfall
+  basis: owned_by
+  roles:
+  - tech:role/talent-pathway-steward
 - id: tech:access/new-hire-onboarding-guide
   label: Onboard a person placed in the Technical Team
   description: Receive a person handed to the team, check that the lab environment is ready, record the welcome and pass the person on to capability assessment.
@@ -28,3 +211,137 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/onboarding-guide
+- id: tech:access/plan-work-against-the-allocation
+  label: Plan work against the allocation
+  description: See which member has taken which responsibility, to plan and coordinate the team's work. No change to the allocation.
+  described: true
+  permissions:
+  - tech:permission/responsibility-allocation/read-allocation
+  basis: contributes
+  roles:
+  - tech:role/work-coordinator
+- id: tech:access/review-and-work-from-development-plans
+  label: Review and work from development plans
+  description: Help draft a plan by reviewing its fit with available experiments and mentoring, and read the agreed plan to mentor from it.
+  described: true
+  permissions:
+  - tech:permission/development-planning/propose-development-plan
+  - tech:permission/development-planning/read-development-plan
+  basis: contributes
+  roles:
+  - tech:role/mentor
+- id: tech:access/sandbox-readiness-view
+  label: See whether a sandbox is ready
+  description: A member who needs a sandbox for tool development or trials, or who is onboarding a person, checking whether the sandbox or lab environment is ready before starting; sets nothing up.
+  described: true
+  permissions:
+  - tech:permission/sandbox-provisioning/check-sandbox-ready
+  basis: contributes
+  roles:
+  - tech:role/agent-tooling-engineer
+  - tech:role/ontology-quality-toolsmith
+  - tech:role/onboarding-guide
+- id: tech:access/sandbox-set-up
+  label: Set up tools-development sandboxes
+  description: Set up the Technical Team's non-production sandboxes from their definitions, record that a lab environment is ready for a person being onboarded, and see what is ready.
+  described: true
+  permissions:
+  - tech:permission/sandbox-provisioning/issue-sandbox
+  - tech:permission/sandbox-provisioning/record-lab-environment-ready
+  - tech:permission/sandbox-provisioning/check-sandbox-ready
+  basis: owned_by
+  roles:
+  - tech:role/sandbox-steward
+- id: tech:access/see-and-suggest-pairings
+  label: See and suggest mentor pairings
+  description: Read who mentors whom; the Capability assessor may also suggest a pairing from the development plan.
+  described: true
+  permissions:
+  - tech:permission/mentor-matching/read-pairing
+  - tech:permission/mentor-matching/propose-pairing
+  basis: contributes
+  roles:
+  - tech:role/capability-assessor
+- id: tech:access/see-own-pairings
+  label: See own mentor pairings
+  description: A Mentor reads the pairings the Mentor is part of.
+  described: true
+  permissions:
+  - tech:permission/mentor-matching/read-pairing
+  basis: contributes
+  roles:
+  - tech:role/mentor
+- id: tech:access/steward-tmlu-negotiations
+  label: Steward TMLU negotiations
+  description: Record that a member's TMLU negotiation with the team has been opened or has concluded, and see its status. Never the content of a TMLU outside the team's own records; no AI agent.
+  described: true
+  permissions:
+  - tech:permission/tmlu-negotiation/read-negotiation-status
+  - tech:permission/tmlu-negotiation/record-negotiation-opened
+  - tech:permission/tmlu-negotiation/record-negotiation-concluded
+  basis: owned_by
+  roles:
+  - tech:role/tmlu-steward
+- id: tech:access/technical-skills-framework-contribution
+  label: Contributing to the technical skills framework
+  description: Read the framework and draft changes to its skills and levels from mentoring practice or from the advancement and transfer criteria, for the accountable role to approve.
+  described: true
+  permissions:
+  - tech:permission/technical-skills-framework/read-skills-framework
+  - tech:permission/technical-skills-framework/propose-framework-revision
+  basis: contributes
+  roles:
+  - tech:role/talent-pathway-steward
+  - tech:role/mentor
+- id: tech:access/technical-skills-framework-keeping
+  label: Keeping the technical skills framework
+  description: Read the framework, draft revisions of its skills and levels, and approve or decline them so that assessments and advancement rest on approved descriptions.
+  described: true
+  permissions:
+  - tech:permission/technical-skills-framework/read-skills-framework
+  - tech:permission/technical-skills-framework/propose-framework-revision
+  - tech:permission/technical-skills-framework/approve-framework-revision
+  basis: owned_by
+  roles:
+  - tech:role/capability-assessor
+- id: tech:access/technical-skills-framework-reading-for-role-competencies
+  label: Reading the technical skills framework for role competencies
+  description: Read the approved technical skills and levels when the competencies of a technical role are defined.
+  described: true
+  permissions:
+  - tech:permission/technical-skills-framework/read-skills-framework
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/people-and-pay-framework-steward
+- id: tech:access/transfer-availability-stewardship
+  label: Making ready members available for selection
+  description: Prepare and approve the listing of members found ready to transfer, see who is still available, and end a listing. Never selects or moves a member.
+  described: true
+  permissions:
+  - tech:permission/transfer-candidate-availability/propose-availability-profile
+  - tech:permission/transfer-candidate-availability/approve-listing
+  - tech:permission/transfer-candidate-availability/list-available-members
+  - tech:permission/transfer-candidate-availability/withdraw-listing
+  basis: owned_by
+  roles:
+  - tech:role/talent-pathway-steward
+- id: tech:access/transfer-candidates-view-for-receiving-team
+  label: Seeing members available for selection
+  description: A receiving team's view of the Technical Team members available for it to select, with the profile each member confirmed. The Business Support caller rests on the Technical context map's row alone.
+  described: true
+  permissions:
+  - tech:permission/transfer-candidate-availability/list-available-members
+  basis: cross-team-caller
+  roles:
+  - pt:role/membership-coordinator
+  - bss:role/bss-membership-coordinator
+- id: tech:access/transfer-readiness-evidence
+  label: Supplying readiness evidence for a listing
+  description: Prepare a ready member's profile from the readiness evidence and see who is available; cannot approve or end a listing.
+  described: true
+  permissions:
+  - tech:permission/transfer-candidate-availability/propose-availability-profile
+  - tech:permission/transfer-candidate-availability/list-available-members
+  basis: contributes
+  roles:
+  - tech:role/capability-assessor

@@ -4,6 +4,46 @@
 id: pt:tools/access-capabilities
 status: draft
 access_capabilities:
+- id: pt:access/bonus-allocation-submission
+  label: Working out and sending bonus allocations
+  description: Working out the allocations under the agreed structure, putting them to the team and sending the agreed ones to Payroll & benefits. Touches every covered member's bonus.
+  described: true
+  permissions:
+  - pt:permission/bonus-structure-design/propose-bonus-allocations
+  - pt:permission/bonus-structure-design/hand-over-bonus-allocations
+  basis: owned_by
+  roles:
+  - pt:role/profit-participation-steward
+- id: pt:access/bonus-structure-contribution
+  label: Contributing to the draft bonus structure
+  description: Bringing membership changes and the allocation of responsibilities into a draft bonus structure put to the team.
+  described: true
+  permissions:
+  - pt:permission/bonus-structure-design/propose-bonus-structure
+  basis: contributes
+  roles:
+  - pt:role/membership-coordinator
+  - pt:role/tmlu-steward
+- id: pt:access/bonus-structure-decision-recording
+  label: Recording the team's decision on its bonus structure
+  description: Recording the bonus structure once the team has reached consensus on it.
+  described: true
+  permissions:
+  - pt:permission/bonus-structure-design/record-bonus-structure
+  basis: contributes
+  roles:
+  - pt:role/consensus-facilitator
+- id: pt:access/bonus-structure-preparation
+  label: Preparing the team's bonus structure
+  description: Drafting the bonus structure with the members, checking it against corporate rules, putting it to the team and recording what the team agreed.
+  described: true
+  permissions:
+  - pt:permission/bonus-structure-design/check-corporate-rule-fit
+  - pt:permission/bonus-structure-design/propose-bonus-structure
+  - pt:permission/bonus-structure-design/record-bonus-structure
+  basis: owned_by
+  roles:
+  - pt:role/profit-participation-steward
 - id: pt:access/consensus-facilitation
   label: Carrying the team's consensus decisions
   description: Taking in collective matters, seeing that the decision is reached properly and recording whether the team reached consensus or the matter stays undecided. Never decides the content.
@@ -29,6 +69,58 @@ access_capabilities:
   - pt:role/team-finance-steward
   - pt:role/tmlu-steward
   - pt:role/membership-coordinator
+- id: pt:access/customer-discovery-research-conduct
+  label: Carry out customer discovery research
+  description: Frame a research question, record what research with customers found, and read the findings. Involves research material that is personal data.
+  described: true
+  permissions:
+  - pt:permission/customer-discovery-research/record-research-question
+  - pt:permission/customer-discovery-research/record-discovery-findings
+  - pt:permission/customer-discovery-research/read-discovery-findings
+  basis: owned_by
+  roles:
+  - pt:role/customer-insight-steward
+- id: pt:access/customer-discovery-research-findings-use
+  label: Use customer research findings as ontology evidence
+  description: Read the findings of customer research in order to turn them into ontology evidence.
+  described: true
+  permissions:
+  - pt:permission/customer-discovery-research/read-discovery-findings
+  basis: contributes
+  roles:
+  - pt:role/practitioner-researcher
+- id: pt:access/customer-discovery-research-question-framing
+  label: Help frame a customer research question and use the findings in design
+  description: Record a research question with the Customer insight steward and read the findings as design input.
+  described: true
+  permissions:
+  - pt:permission/customer-discovery-research/record-research-question
+  - pt:permission/customer-discovery-research/read-discovery-findings
+  basis: contributes
+  roles:
+  - pt:role/product-designer
+- id: pt:access/domain-model-drafting-and-agreement-recording
+  label: Draft the domain model and record the team's agreement
+  description: 'The work of modelling the product''s domain: drafting and putting forward a division into subdomains, recording that the team has agreed it by consensus, and reading the model.'
+  described: true
+  permissions:
+  - pt:permission/strategic-domain-modeling/propose-domain-model-draft
+  - pt:permission/strategic-domain-modeling/record-domain-model-agreed
+  - pt:permission/strategic-domain-modeling/read-domain-model
+  basis: owned_by
+  roles:
+  - pt:role/domain-modeler
+- id: pt:access/domain-model-reading
+  label: Read the domain model
+  description: 'Seeing the model of the domain and whether it is agreed or a draft: to take the agreed model into the catalog, to bring practitioner evidence to its boundaries, or to take a draft division into the outline of a proposed ontology.'
+  described: true
+  permissions:
+  - pt:permission/strategic-domain-modeling/read-domain-model
+  basis: contributes
+  roles:
+  - pt:role/catalog-steward
+  - pt:role/practitioner-researcher
+  - pt:role/venture-proposer
 - id: pt:access/hire-budget-check
   label: Checking a planned hire against the team budget
   description: Asking whether the cost of a planned position fits the team's operating budget, before the vacancy is opened.
@@ -38,6 +130,80 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/membership-coordinator
+- id: pt:access/key-dependency-contribution
+  label: Contribute to key dependency findings
+  description: Point out single-holder production access and operational knowledge, see the agreed findings, and report that a remedy has been carried out.
+  described: true
+  permissions:
+  - pt:permission/key-dependency-tracking/propose-key-dependency-findings
+  - pt:permission/key-dependency-tracking/record-dependency-reduced
+  - pt:permission/key-dependency-tracking/read-key-dependencies
+  basis: contributes
+  roles:
+  - pt:role/site-reliability-engineer
+- id: pt:access/key-dependency-stewardship
+  label: Steward the team's key dependencies
+  description: Find where the product depends on a single member, agree the findings and remedies, and record when a dependency has been reduced.
+  described: true
+  permissions:
+  - pt:permission/key-dependency-tracking/propose-key-dependency-findings
+  - pt:permission/key-dependency-tracking/approve-key-dependency-findings
+  - pt:permission/key-dependency-tracking/record-dependency-reduced
+  - pt:permission/key-dependency-tracking/read-key-dependencies
+  basis: owned_by
+  roles:
+  - pt:role/continuity-steward
+- id: pt:access/key-dependency-view-for-reallocation
+  label: See key dependencies when reallocating responsibilities
+  description: See which responsibilities rest with a single member so they can be shared or reallocated.
+  described: true
+  permissions:
+  - pt:permission/key-dependency-tracking/read-key-dependencies
+  basis: contributes
+  roles:
+  - pt:role/tmlu-steward
+- id: pt:access/market-study-preparation-and-check
+  label: Prepare and check market studies
+  description: Preparing a study of the product's market and competitors, checking it and approving or declining it before it informs positioning and pricing.
+  described: true
+  permissions:
+  - pt:permission/market-and-competitor-analysis/propose-market-study
+  - pt:permission/market-and-competitor-analysis/approve-market-study
+  - pt:permission/market-and-competitor-analysis/read-market-study
+  basis: owned_by
+  roles:
+  - pt:role/business-analyst
+- id: pt:access/market-study-question-and-use
+  label: Ask for and use market studies
+  description: Putting a market question, having a study prepared and reading the approved study when drafting positioning or setting prices and plans.
+  described: true
+  permissions:
+  - pt:permission/market-and-competitor-analysis/propose-market-study
+  - pt:permission/market-and-competitor-analysis/read-market-study
+  basis: contributes
+  roles:
+  - pt:role/product-marketer
+  - pt:role/pricing-steward
+- id: pt:access/member-exchange-arrangement
+  label: Arranging a member exchange
+  description: Recording a proposed exchange of members with another team and its outcome once each team has decided, and reading the agreed exchange. People only; no AI agent.
+  described: true
+  permissions:
+  - pt:permission/member-exchange/record-exchange-proposal
+  - pt:permission/member-exchange/record-exchange-outcome
+  - pt:permission/member-exchange/read-agreed-exchange
+  basis: owned_by
+  roles:
+  - pt:role/membership-coordinator
+- id: pt:access/member-exchange-reading
+  label: Reading an agreed member exchange
+  description: Seeing which member leaves and which joins in an agreed exchange, in order to reallocate responsibilities and schedule the negotiation of first commitments.
+  described: true
+  permissions:
+  - pt:permission/member-exchange/read-agreed-exchange
+  basis: contributes
+  roles:
+  - pt:role/tmlu-steward
 - id: pt:access/member-selection-coordination
   label: Coordinating the team's selection of a new member
   description: Checking that selection may start, gathering the candidates for the team's deliberation, recording the team's selection by consensus and handing the selected hire over for employment.
@@ -81,6 +247,90 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/membership-coordinator
+- id: pt:access/new-product-idea-intake
+  label: Take in referred new product ideas
+  description: Seeing which innovations have been referred as new product ideas, so that work on a proposal can start from them.
+  described: true
+  permissions:
+  - pt:permission/new-product-idea-referral/read-new-product-idea-referral
+  basis: contributes
+  roles:
+  - pt:role/venture-proposer
+- id: pt:access/new-product-idea-referral
+  label: Refer innovations as new product ideas
+  description: Drafting referrals of innovations that point beyond the existing product's scope, deciding which are passed on, and seeing what has been referred.
+  described: true
+  permissions:
+  - pt:permission/new-product-idea-referral/propose-new-product-idea-referral
+  - pt:permission/new-product-idea-referral/approve-new-product-idea-referral
+  - pt:permission/new-product-idea-referral/read-new-product-idea-referral
+  basis: owned_by
+  roles:
+  - pt:role/innovation-liaison
+- id: pt:access/product-handover-contribution
+  label: Contribute knowledge to a product handover
+  description: Add operational knowledge and running procedures, or the domain model and context map, to what is handed over and take part in passing it on.
+  described: true
+  permissions:
+  - pt:permission/product-handover/propose-product-handover-material
+  - pt:permission/product-handover/hand-over-product
+  - pt:permission/product-handover/read-product-handover
+  basis: contributes
+  roles:
+  - pt:role/site-reliability-engineer
+  - pt:role/domain-modeler
+- id: pt:access/product-handover-stewardship
+  label: Hand a product over
+  description: Gather what is to pass with the product, hand it to the receivers the Management Team decided on or arranged, and record that they are ready.
+  described: true
+  permissions:
+  - pt:permission/product-handover/propose-product-handover-material
+  - pt:permission/product-handover/hand-over-product
+  - pt:permission/product-handover/record-receivers-ready
+  - pt:permission/product-handover/read-product-handover
+  basis: owned_by
+  roles:
+  - pt:role/continuity-steward
+- id: pt:access/product-handover-vendor-contribution
+  label: Contribute vendor arrangements to a product handover
+  description: Add the team's vendor arrangements to the material gathered for a handover.
+  described: true
+  permissions:
+  - pt:permission/product-handover/propose-product-handover-material
+  basis: contributes
+  roles:
+  - pt:role/team-purchasing-coordinator
+- id: pt:access/product-handover-view-for-portfolio
+  label: Follow a product handover from the portfolio
+  description: See whether a product has been handed over and whether the handover is confirmed.
+  described: true
+  permissions:
+  - pt:permission/product-handover/read-product-handover
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/portfolio-steward
+- id: pt:access/proposed-ontology-approval
+  label: Draft and approve a proposed ontology
+  description: Put an outline of a new product's starting ontology forward, review it, approve it as the proposed ontology or return it for change, and read the approved one.
+  described: true
+  permissions:
+  - pt:permission/proposed-ontology-drafting/propose-ontology-outline
+  - pt:permission/proposed-ontology-drafting/approve-ontology-outline
+  - pt:permission/proposed-ontology-drafting/decline-ontology-outline
+  - pt:permission/proposed-ontology-drafting/read-proposed-ontology
+  basis: owned_by
+  roles:
+  - pt:role/venture-proposer
+- id: pt:access/proposed-ontology-modelling
+  label: Model a proposed ontology
+  description: Contribute the modelling of a proposed ontology's subdomains and contexts by putting an outline forward for the Venture proposer's review, and read the approved proposed ontology.
+  described: true
+  permissions:
+  - pt:permission/proposed-ontology-drafting/propose-ontology-outline
+  - pt:permission/proposed-ontology-drafting/read-proposed-ontology
+  basis: contributes
+  roles:
+  - pt:role/domain-modeler
 - id: pt:access/responsibility-allocation-continuity-watch
   label: Watching for responsibilities held by one member only
   description: Checking the allocation for single-holder responsibilities and passing them on for key dependency tracking.
@@ -135,3 +385,221 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/team-finance-steward
+- id: pt:access/team-decision-drafting-and-lookup
+  label: Drafting and looking up the team's decisions
+  description: Drafting the entry for a decision in one's own area once the team has agreed it, and reading what the team has decided; the entry stands only when the Consensus facilitator role has confirmed its wording.
+  described: true
+  permissions:
+  - pt:permission/team-decision-record/propose-decision-entry
+  - pt:permission/team-decision-record/read-team-decision
+  basis: contributes
+  roles:
+  - pt:role/profit-participation-steward
+  - pt:role/catalog-steward
+- id: pt:access/team-decision-lookup
+  label: Looking up the team's decisions
+  description: Reading what the team has decided, to work from it.
+  described: true
+  permissions:
+  - pt:permission/team-decision-record/read-team-decision
+  basis: contributes
+  roles:
+  - pt:role/team-finance-steward
+- id: pt:access/team-decision-record-keeping
+  label: Keeping the team's decision record
+  description: Drafting entries for decisions the team reached by consensus, confirming their wording, reading the record, and disposing of it under the retention schedule and legal holds.
+  described: true
+  permissions:
+  - pt:permission/team-decision-record/propose-decision-entry
+  - pt:permission/team-decision-record/approve-decision-entry
+  - pt:permission/team-decision-record/read-team-decision
+  - pt:permission/team-decision-record/dispose-decision-record
+  basis: owned_by
+  roles:
+  - pt:role/consensus-facilitator
+- id: pt:access/team-rebuild-continuity-needs
+  label: Stating the product's continuity needs in a rebuild
+  description: Add what the product needs to stay supported to the team's account for the Portfolio steward during a rebuild.
+  described: true
+  permissions:
+  - pt:permission/team-rebuild-cooperation/record-team-account
+  basis: contributes
+  roles:
+  - pt:role/continuity-steward
+- id: pt:access/team-rebuild-cooperation
+  label: Cooperating in a formation or rebuild of the team
+  description: 'Carry the team''s side while Product portfolio management forms or rebuilds the team''s membership: see where membership decisions sit, give the team''s account, pass formed members on and record the return of membership.'
+  described: true
+  permissions:
+  - pt:permission/team-rebuild-cooperation/check-formation-or-rebuild
+  - pt:permission/team-rebuild-cooperation/record-team-account
+  - pt:permission/team-rebuild-cooperation/hand-over-formed-member
+  - pt:permission/team-rebuild-cooperation/record-membership-return
+  basis: owned_by
+  roles:
+  - pt:role/membership-coordinator
+- id: pt:access/team-rebuild-liaison
+  label: Acting as contact point with Product portfolio management in a rebuild
+  description: See where the team's membership decisions sit, give the team's account to the Portfolio steward and record the return of membership, as the team's contact point with the Management Team.
+  described: true
+  permissions:
+  - pt:permission/team-rebuild-cooperation/check-formation-or-rebuild
+  - pt:permission/team-rebuild-cooperation/record-team-account
+  - pt:permission/team-rebuild-cooperation/record-membership-return
+  basis: contributes
+  roles:
+  - pt:role/team-governance-liaison
+- id: pt:access/team-rebuild-tmlu-scheduling
+  label: Passing formed members on to TMLU negotiation
+  description: Pass a formed member who has joined the team on to Responsibilities & TMLUs so the member's TMLU negotiation can be scheduled.
+  described: true
+  permissions:
+  - pt:permission/team-rebuild-cooperation/hand-over-formed-member
+  basis: contributes
+  roles:
+  - pt:role/tmlu-steward
+- id: pt:access/technical-team-member-selection
+  label: Carrying a selection from the Technical Team through
+  description: See who the Technical Team has made available, record the team's consensus selection (or that nobody was selected) and tell the Technical Team of it.
+  described: true
+  permissions:
+  - pt:permission/technical-team-member-selection/list-members-available
+  - pt:permission/technical-team-member-selection/record-team-selection
+  - pt:permission/technical-team-member-selection/hand-over-team-selection
+  basis: owned_by
+  roles:
+  - pt:role/membership-coordinator
+- id: pt:access/technical-team-selection-facilitation
+  label: Facilitating the team's selection from the Technical Team
+  description: See who the Technical Team has made available, to facilitate the team's consensus decision on them.
+  described: true
+  permissions:
+  - pt:permission/technical-team-member-selection/list-members-available
+  basis: contributes
+  roles:
+  - pt:role/consensus-facilitator
+- id: pt:access/tmlu-negotiation-due-view
+  label: Seeing whether a new member's negotiation is due
+  description: Seeing that a new or formed member passed on by Membership & hiring has a TMLU negotiation due or open; no content.
+  described: true
+  permissions:
+  - pt:permission/tmlu-negotiation/check-negotiation-due
+  basis: contributes
+  roles:
+  - pt:role/membership-coordinator
+- id: pt:access/tmlu-negotiation-facilitation-in-team
+  label: Helping the team reach agreement on a TMLU
+  description: Seeing that a negotiation is due or open and asking Business Support to facilitate it; no access to the content of a TMLU.
+  described: true
+  permissions:
+  - pt:permission/tmlu-negotiation/check-negotiation-due
+  - pt:permission/tmlu-negotiation/request-facilitation
+  basis: contributes
+  roles:
+  - pt:role/consensus-facilitator
+- id: pt:access/tmlu-negotiation-stewardship
+  label: Running a member's TMLU negotiation
+  description: Opening a member's TMLU negotiation, asking for facilitation and recording what the member and the team negotiated, in the team's own TMLU records.
+  described: true
+  permissions:
+  - pt:permission/tmlu-negotiation/check-negotiation-due
+  - pt:permission/tmlu-negotiation/record-negotiation-opened
+  - pt:permission/tmlu-negotiation/request-facilitation
+  - pt:permission/tmlu-negotiation/record-negotiated-commitments
+  basis: owned_by
+  roles:
+  - pt:role/tmlu-steward
+- id: pt:access/venture-handover
+  label: Handing over an authorized venture
+  description: Gather what passes with an authorized venture, hand it to those who take the venture up and see where the hand-over stands.
+  described: true
+  permissions:
+  - pt:permission/authorized-venture-handover/propose-venture-handover-material
+  - pt:permission/authorized-venture-handover/hand-over-authorized-venture
+  - pt:permission/authorized-venture-handover/read-venture-handover
+  basis: owned_by
+  roles:
+  - pt:role/venture-proposer
+- id: pt:access/venture-handover-follow-up
+  label: Following the hand-over of an authorized venture from the portfolio
+  description: See whether an authorized venture has been handed over to those who take it up.
+  described: true
+  permissions:
+  - pt:permission/authorized-venture-handover/read-venture-handover
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/portfolio-steward
+- id: pt:access/venture-outline-for-first-budget
+  label: Reading a venture's business model outline for a first budget
+  description: Read the approved business model outline when a newly authorized product's first budget is drafted.
+  described: true
+  permissions:
+  - pt:permission/product-business-model-outline/read-business-model-outline
+  basis: contributes
+  roles:
+  - pt:role/team-finance-steward
+- id: pt:access/venture-proposal-analysis-contribution
+  label: Contributing analysis and customer insight to a venture proposal
+  description: Draft and read the opportunity assessment and the business model outline as a contributor of analysis or customer insight; no approval and no submission.
+  described: true
+  permissions:
+  - pt:permission/opportunity-assessment/propose-opportunity-assessment
+  - pt:permission/opportunity-assessment/read-opportunity-assessment
+  - pt:permission/product-business-model-outline/propose-business-model-outline
+  - pt:permission/product-business-model-outline/read-business-model-outline
+  basis: contributes
+  roles:
+  - pt:role/business-analyst
+  - pt:role/customer-insight-steward
+- id: pt:access/venture-proposal-idea-follow-up
+  label: Following a referred idea into a venture proposal
+  description: Help assemble the proposal for an idea the role referred, and read where it stands.
+  described: true
+  permissions:
+  - pt:permission/new-venture-proposal/propose-venture-proposal
+  - pt:permission/new-venture-proposal/read-venture-proposal
+  basis: contributes
+  roles:
+  - pt:role/innovation-liaison
+- id: pt:access/venture-proposal-liaison
+  label: Liaison on a venture proposal with the Management Team
+  description: Submit the proposal the team agreed, record the decision that comes back and read where the proposal stands.
+  described: true
+  permissions:
+  - pt:permission/new-venture-proposal/hand-over-venture-proposal
+  - pt:permission/new-venture-proposal/record-venture-decision
+  - pt:permission/new-venture-proposal/read-venture-proposal
+  basis: contributes
+  roles:
+  - pt:role/team-governance-liaison
+- id: pt:access/venture-proposal-ontology-contribution
+  label: Contributing the proposed ontology to a venture proposal and its hand-over
+  description: Help assemble and read the venture proposal, and gather and hand over the modelled proposed ontology once the venture is authorized.
+  described: true
+  permissions:
+  - pt:permission/new-venture-proposal/propose-venture-proposal
+  - pt:permission/new-venture-proposal/read-venture-proposal
+  - pt:permission/authorized-venture-handover/propose-venture-handover-material
+  - pt:permission/authorized-venture-handover/hand-over-authorized-venture
+  - pt:permission/authorized-venture-handover/read-venture-handover
+  basis: contributes
+  roles:
+  - pt:role/domain-modeler
+- id: pt:access/venture-proposal-preparation
+  label: Preparing and submitting a venture proposal
+  description: 'Everything the accountable role needs to take a new product idea to a submitted proposal: draft and approve the opportunity assessment and the business model outline, assemble the proposal, submit it on the team''s consensus and record the decision that comes back.'
+  described: true
+  permissions:
+  - pt:permission/opportunity-assessment/propose-opportunity-assessment
+  - pt:permission/opportunity-assessment/approve-opportunity-assessment
+  - pt:permission/opportunity-assessment/read-opportunity-assessment
+  - pt:permission/product-business-model-outline/propose-business-model-outline
+  - pt:permission/product-business-model-outline/approve-business-model-outline
+  - pt:permission/product-business-model-outline/read-business-model-outline
+  - pt:permission/new-venture-proposal/propose-venture-proposal
+  - pt:permission/new-venture-proposal/hand-over-venture-proposal
+  - pt:permission/new-venture-proposal/record-venture-decision
+  - pt:permission/new-venture-proposal/read-venture-proposal
+  basis: owned_by
+  roles:
+  - pt:role/venture-proposer

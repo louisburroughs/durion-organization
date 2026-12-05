@@ -5,6 +5,15 @@ id: bss:tools/lexicon
 status: draft
 language_default: en
 entries:
+- key: bss:term/access-held
+  terms:
+    en:
+    - Access held
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/access-policy
   terms:
     en:
@@ -23,6 +32,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/access-revocation
+  terms:
+    en:
+    - Access revocation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/advice-as-opposed-to-approval
   terms:
     en:
@@ -34,6 +52,15 @@ entries:
   operations: []
   documents:
   - bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
+  related: []
+- key: bss:term/alternatives-funding-phasing-or-lower-cost
+  terms:
+    en:
+    - Alternatives (funding, phasing or lower-cost)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: bss:term/applicant-record
   terms:
@@ -93,6 +120,16 @@ entries:
   documents:
   - bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
   related: []
+- key: bss:term/calculated-allocation
+  terms:
+    en:
+    - Calculated allocation
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules
+  related: []
 - key: bss:term/candidate-shortlist
   terms:
     en:
@@ -120,6 +157,44 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: bss:term/catalog-change
+  terms:
+    en:
+    - Catalog change
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/catalog-listing
+  terms:
+    en:
+    - Catalog listing
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog
+  related: []
+- key: bss:term/compliant-path-design
+  terms:
+    en:
+    - Compliant-path design
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/confidentiality-wall
+  terms:
+    en:
+    - Confidentiality wall
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews
   related: []
 - key: bss:term/cost-of-a-planned-vacancy
   terms:
@@ -175,6 +250,43 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/engaged-recruiting-partner
+  terms:
+    en:
+    - Engaged recruiting partner
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/explanation-of-legal-constraints
+  terms:
+    en:
+    - Explanation (of legal constraints)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/facilitation-of-a-tmlu-negotiation
+  terms:
+    en:
+    - Facilitation (of a TMLU negotiation)
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews
+  related: []
+- key: bss:term/feedback-between-team-members
+  terms:
+    en:
+    - Feedback (between team members)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/filed-applications
   terms:
     en:
@@ -202,10 +314,37 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/legal-constraint
+  terms:
+    en:
+    - Legal constraint
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/legal-hold
   terms:
     en:
     - Legal hold
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/legal-requirements-for-privacy
+  terms:
+    en:
+    - Legal requirements (for privacy)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/misroute
+  terms:
+    en:
+    - Misroute
   capabilities: []
   rules: []
   operations: []
@@ -243,10 +382,28 @@ entries:
   documents:
   - bss:contract/candidate-screening-support-to-membership-hiring-screened-candidates
   related: []
+- key: bss:term/onboarding-and-feedback-materials
+  terms:
+    en:
+    - Onboarding and feedback materials
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/onboarding-of-a-new-member
   terms:
     en:
     - Onboarding (of a new member)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/open-point-in-an-explanation
+  terms:
+    en:
+    - Open point (in an explanation)
   capabilities: []
   rules: []
   operations: []
@@ -270,6 +427,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/partner-performance-summary
+  terms:
+    en:
+    - Partner performance summary
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/partner-results
+  terms:
+    en:
+    - Partner results
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/people-practice-materials
   terms:
     en:
@@ -281,10 +456,28 @@ entries:
   - bss:contract/people-practice-training-materials-to-membership-hiring-training
   - mgmt:contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks
   related: []
+- key: bss:term/phasing
+  terms:
+    en:
+    - Phasing
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/placement-in-the-team
   terms:
     en:
     - Placement in the team
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/plan-that-does-not-fit
+  terms:
+    en:
+    - Plan that does not fit
   capabilities: []
   rules: []
   operations: []
@@ -303,6 +496,16 @@ entries:
   - bss:operation/preliminary-candidate-screening/read-screening-result
   documents:
   - bss:contract/candidate-screening-support-to-membership-hiring-screened-candidates
+  related: []
+- key: bss:term/privacy-requirements
+  terms:
+    en:
+    - Privacy requirements
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/privacy-data-protection-to-knowledge-acquisition-practitioner-research-privacy-requirements
   related: []
 - key: bss:term/privileged-access
   terms:
@@ -323,6 +526,15 @@ entries:
   documents:
   - bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
   related: []
+- key: bss:term/providing-domain
+  terms:
+    en:
+    - Providing domain
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/reasons-a-candidate-passed
   terms:
     en:
@@ -340,6 +552,34 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: bss:term/release-of-people-practice-materials
+  terms:
+    en:
+    - Release (of people-practice materials)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/reporting-period
+  terms:
+    en:
+    - Reporting period
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/request-route
+  terms:
+    en:
+    - Request route
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog
   related: []
 - key: bss:term/requesting-team
   terms:
@@ -363,6 +603,33 @@ entries:
   terms:
     en:
     - Role description
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/satisfaction-answer
+  terms:
+    en:
+    - Satisfaction answer
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/satisfaction-question
+  terms:
+    en:
+    - Satisfaction question
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/satisfaction-result
+  terms:
+    en:
+    - Satisfaction result
   capabilities: []
   rules: []
   operations: []
@@ -423,10 +690,49 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/service-catalog
+  terms:
+    en:
+    - Service catalog
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog
+  related: []
+- key: bss:term/service-level
+  terms:
+    en:
+    - Service level
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog
+  related: []
+- key: bss:term/service-request
+  terms:
+    en:
+    - Service request
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/service-usage
   terms:
     en:
     - Service usage
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/service-usage-demand-reporting-to-team-budget-pl-usage-reports
+  related: []
+- key: bss:term/shortfall
+  terms:
+    en:
+    - Shortfall
   capabilities: []
   rules: []
   operations: []
@@ -457,7 +763,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews
   related: []
 - key: bss:term/team-s-selection-business-support-team
   terms:
@@ -468,10 +775,66 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/third-party-expert-service-legal
+  terms:
+    en:
+    - Third-party expert service (legal)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/tmlu-commitment
+  terms:
+    en:
+    - TMLU commitment
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews
+  related: []
+- key: bss:term/tmlu-procedures
+  terms:
+    en:
+    - TMLU procedures
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/usage-record
+  terms:
+    en:
+    - Usage record
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/usage-report
+  terms:
+    en:
+    - Usage report
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/service-usage-demand-reporting-to-team-budget-pl-usage-reports
+  related: []
 - key: bss:term/view-of-expected-demand
   terms:
     en:
     - View of expected demand
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/wording-options
+  terms:
+    en:
+    - Wording options
   capabilities: []
   rules: []
   operations: []

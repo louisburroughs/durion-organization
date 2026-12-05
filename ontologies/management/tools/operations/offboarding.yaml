@@ -1,0 +1,258 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/offboarding"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/offboarding"
+contract: "mgmt:catalog/contract/offboarding"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/offboarding/record-departure"
+    purpose: "Record that a person is leaving, and by which way of leaving, so that offboarding starts."
+    kind: command
+    when_to_use: >-
+      Use it when a resignation has been passed on by the member's team, when a termination has been
+      carried out, or when a person retires or has died.
+    when_not_to_use: >-
+      Do not use it on a team's removal of a member alone: that is not a departure from the company.
+      It ends nobody's employment by decision and does not weigh a resignation.
+    inputs:
+      - fact: "A team member's resignation, passed on for the employment side"
+        from: "open"
+        personal_data: true
+        required: conditional
+        note: "From Membership & hiring of the member's own team (pt, bss, tech or mgmt); an input fact, not a request to be approved."
+      - fact: "The person, passed on from termination execution"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: conditional
+        note: "When the person leaves by termination."
+      - fact: "That the person retires, or has died"
+        from: "open"
+        personal_data: true
+        required: conditional
+        note: "Open: from whom (contract Inputs)."
+      - fact: "The employment record"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The departure, recorded"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [4, 5, 7]
+    errors:
+      - "mgmt.not-ready.departure-not-established"
+      - "mgmt.not-permitted.team-removal-not-a-departure"
+      - "mgmt.not-found.employee-record-not-opened"
+    permission: "mgmt:permission/offboarding/record-departure"
+    callers:
+      roles:
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/employment-and-separation-officer"
+      moment: before_effect
+      what_is_approved: "That the departure is established by one of the recorded ways of leaving; never the resignation itself."
+    open: true
+    open_note: "From whom a retirement or a death reaches offboarding is open (contract Inputs), and the rows that carry a resignation have no cross-domain contract."
+
+  - id: "mgmt:operation/offboarding/hand-over-ending-of-pay-and-benefits"
+    purpose: "Pass the ending of a leaving person's pay and benefits to Payroll & benefits."
+    kind: command
+    when_to_use: >-
+      Use it when a departure is recorded and the ending of the person's pay and benefits has not
+      already been passed on.
+    when_not_to_use: >-
+      Do not use it to calculate or pay anything. Do not use it where termination execution has
+      already passed the settlement on, until it is decided which of the two does so.
+    inputs:
+      - fact: "The departure, recorded"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The ending of the person's pay and benefits"
+        to: "mgmt:subdomain/payroll-benefits"
+        personal_data: true
+    preconditions: [1, 3]
+    guarantees: [2, 7]
+    errors:
+      - "mgmt.not-ready.departure-not-established"
+      - "mgmt.undecided.separation-obligations-by-work-location"
+    permission: "mgmt:permission/offboarding/hand-over-ending-of-pay-and-benefits"
+    callers:
+      roles:
+        - "mgmt:role/employment-and-separation-officer"
+        - "mgmt:role/payroll-and-benefits-administrator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/employment-and-separation-officer"
+      moment: before_effect
+      what_is_approved: "That the ending of this person's pay and benefits is passed to Payroll & benefits."
+    open: true
+    open_note: "Overlap with termination execution on final pay (contract open question 1); the date and what is owed are open."
+
+  - id: "mgmt:operation/offboarding/request-leaver-recovery"
+    purpose: "Give the leaver signal, asking Workplace technology & support to recover devices and close accounts."
+    kind: command
+    when_to_use: >-
+      Use it when a departure is recorded and the person's devices are to be recovered and accounts closed.
+    when_not_to_use: >-
+      Do not use it to revoke access or recover a device directly: neither sits here. It carries
+      nothing about why the person is leaving.
+    inputs:
+      - fact: "The departure, recorded"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The leaver signal"
+        to: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [3, 7]
+    errors:
+      - "mgmt.not-ready.departure-not-established"
+      - "mgmt.undecided.leaver-signal-not-defined"
+    permission: "mgmt:permission/offboarding/request-leaver-recovery"
+    callers:
+      roles:
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/employment-and-separation-officer"
+      moment: before_effect
+      what_is_approved: "That the leaver signal is given for this person, and when."
+    open: true
+    open_note: "No context-map row carries the leaver signal, and its content and timing are open, including whether it is given before a terminated person is told (contract open question 2)."
+
+  - id: "mgmt:operation/offboarding/propose-close-out"
+    purpose: "Prepare the close-out of a leaving person's employment for approval."
+    kind: command
+    when_to_use: >-
+      Use it when the ending of pay and benefits has been passed on and the recovery of equipment has been asked for.
+    when_not_to_use: >-
+      Do not use it to dispose of the employment record or any part of it. It closes nothing out until approved.
+    inputs:
+      - fact: "The departure, recorded"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+      - fact: "That pay and benefits are ended, and that devices are recovered and accounts closed"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "Reported back from Payroll & benefits and Workplace technology & support. Open: whether the close-out waits for them."
+    outputs:
+      - fact: "The proposed close-out"
+        to: "mgmt:role/employment-and-separation-officer"
+        personal_data: true
+    preconditions: [1, 3]
+    guarantees: [1, 6]
+    errors:
+      - "mgmt.not-ready.departure-not-established"
+      - "mgmt.undecided.close-out-with-items-outstanding"
+    permission: "mgmt:permission/offboarding/propose-close-out"
+    callers:
+      roles:
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/employment-and-separation-officer"
+      moment: before_effect
+      what_is_approved: "The close-out of this person's employment."
+    open: true
+    open_note: "Whether a close-out can be proposed with pay, benefits or equipment outstanding is open (contract open question 4)."
+
+  - id: "mgmt:operation/offboarding/approve-close-out"
+    purpose: "Approve the close-out of a leaving person's employment."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the accountable role confirms that the employment is closed out.
+    when_not_to_use: >-
+      Never called by an AI agent. It is not a termination decision and disposes of no record.
+    inputs:
+      - fact: "The proposed close-out"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The approved close-out"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 4, 6]
+    errors:
+      - "mgmt.not-ready.close-out-not-approved"
+      - "mgmt.undecided.close-out-with-items-outstanding"
+      - "mgmt.undecided.team-notification-of-departure"
+    permission: "mgmt:permission/offboarding/approve-close-out"
+    callers:
+      roles:
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/employment-and-separation-officer"
+      moment: before_effect
+      what_is_approved: "That this person's employment is closed out."
+    open: true
+    open_note: "What closing means for the employment record, and what the team is told, are open (contract open question 5; entry, open question 5)."
+
+  - id: "mgmt:operation/offboarding/decline-close-out"
+    purpose: "Decline a proposed close-out, so that it does not stand."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the accountable role finds that the close-out cannot yet be approved.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not undo a departure and keeps nobody in employment.
+    inputs:
+      - fact: "The proposed close-out"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "That the close-out does not stand"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1]
+    errors:
+      - "mgmt.declined.close-out-not-approved"
+    permission: "mgmt:permission/offboarding/decline-close-out"
+    callers:
+      roles:
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/employment-and-separation-officer"
+      moment: before_effect
+      what_is_approved: "That the proposed close-out is declined."
+    open: false
+
+open_questions:
+  - "No event is defined. The rows that carry a resignation into Employment & separation have no cross-domain contract (the member's team owns what is exposed), and the leaver signal and the signals to Governance and Payables have no context-map row (contract open question 2)."
+  - "The mode's rule puts an approval block on record-departure. A resignation passed on by a team is an input fact; the approval must not become a gate on it. Whether this step is better treated under the capability's secondary mode (deterministic) is for the Technical Team's method and the steward."
+  - "Which of offboarding and termination execution hands over final pay and gives the leaver signal is open (contract open question 1); both designs carry a hand-over to Payroll & benefits until it is decided."
+  - "No operation tells the person's team, Governance or Payables of the departure: each is open."
+  - "No operation records sensitive handling; the graph says sensitive cases need human contact and nothing records what counts as one."

@@ -1,0 +1,163 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "tech:tools/operations/technical-skills-framework"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/technical-skills-framework"
+contract: "tech:catalog/contract/technical-skills-framework"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+
+operations:
+  - id: "tech:operation/technical-skills-framework/read-skills-framework"
+    purpose: "Read the approved technical skills and levels."
+    kind: query
+    when_to_use: >-
+      Use it to see the skills and levels a capability assessment, a development plan or the
+      advancement criteria are measured against, to match ready members to a team's need, and
+      when the competencies of a technical role are defined.
+    when_not_to_use: >-
+      Do not use it to assess, advance or select a person; the framework describes skills and
+      levels only. It returns no draft, and it says nothing about roles or base pay.
+    inputs:
+      - fact: "What is asked about"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Whoever reads the framework; no context-map row carries the reading from the Management Team (contract open question 2)."
+    outputs:
+      - fact: "The technical skills framework, as approved"
+        to: "tech:subdomain/onboarding-capability-assessment"
+        personal_data: false
+      - fact: "The technical skills framework, as approved"
+        to: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: false
+      - fact: "The technical skills framework, as approved"
+        to: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "tech.not-found.technical-skills-framework-not-approved-yet"
+      - "tech.not-ready.skills-framework-revision-not-approved"
+    permission: "tech:permission/technical-skills-framework/read-skills-framework"
+    callers:
+      roles:
+        - "tech:role/capability-assessor"
+        - "tech:role/talent-pathway-steward"
+        - "tech:role/mentor"
+        - "mgmt:role/people-and-pay-framework-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 2: no context-map row carries the framework to Talent acquisition. Who else may read it is not recorded (entry, open question 9)."
+
+  - id: "tech:operation/technical-skills-framework/propose-framework-revision"
+    purpose: "Draft or revise the skill and level descriptions, for approval."
+    kind: command
+    when_to_use: >-
+      Use it when the Management Team's role frameworks or competencies change, or new technical
+      practices from the lab call for the skills and levels to be revised. Nothing stands as the
+      framework until the draft is approved.
+    when_not_to_use: >-
+      Do not use it to define a role, a role's competencies or a base pay rate; those are the
+      Management Team's. Do not use it to describe or assess a person.
+    inputs:
+      - fact: "The role frameworks and role competencies"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: conditional
+        note: "When a revision is drafted. Open: no context-map row carries them, and how the two are kept in line is not decided."
+      - fact: "New technical practices"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "When available; from Packaging & dissemination and Technical standards. No context-map row carries them to this subdomain."
+      - fact: "Practitioner input on skills and levels"
+        from: "tech:role/mentor"
+        personal_data: false
+        required: conditional
+        note: "When available."
+      - fact: "Alignment with the advancement and transfer criteria"
+        from: "tech:role/talent-pathway-steward"
+        personal_data: false
+        required: conditional
+        note: "When available."
+    outputs:
+      - fact: "A drafted revision, awaiting approval"
+        to: "tech:role/capability-assessor"
+        personal_data: false
+    preconditions: []
+    guarantees: [4, 5]
+    errors:
+      - "mgmt.undecided.competencies-and-technical-skills-framework"
+    permission: "tech:permission/technical-skills-framework/propose-framework-revision"
+    callers:
+      roles:
+        - "tech:role/capability-assessor"
+        - "tech:role/talent-pathway-steward"
+        - "tech:role/mentor"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/capability-assessor"
+      moment: before_effect
+      what_is_approved: "The skill and level descriptions, before they stand as the technical skills framework."
+    open: true
+    open_note: "No precondition for drafting is recorded; whether the definition of role competencies starts a revision is open (contract open question 4), as is how the framework and the competencies are kept in line (contract open question 1)."
+
+  - id: "tech:operation/technical-skills-framework/approve-framework-revision"
+    purpose: "Approve a drafted revision so that it stands as the technical skills framework."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has read the drafted skills and levels and
+      accepts them. Declining leaves the draft without effect and the framework as last approved.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves no assessment, no advancement, no role, no
+      competency of a published role and no pay rate.
+    inputs:
+      - fact: "A drafted revision, awaiting approval"
+        from: "tech:subdomain/onboarding-capability-assessment"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The technical skills framework, as approved"
+        to: "tech:subdomain/onboarding-capability-assessment"
+        personal_data: false
+      - fact: "The technical skills framework, as approved"
+        to: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1, 2]
+    errors:
+      - "tech.not-ready.skills-framework-revision-not-drafted"
+      - "tech.declined.skills-framework-revision-not-accepted"
+      - "tech.undecided.skills-framework-agreement-not-defined"
+      - "mgmt.undecided.competencies-and-technical-skills-framework"
+    permission: "tech:permission/technical-skills-framework/approve-framework-revision"
+    callers:
+      roles:
+        - "tech:role/capability-assessor"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/capability-assessor"
+      moment: before_effect
+      what_is_approved: "The skill and level descriptions, before they stand as the technical skills framework."
+    open: true
+    open_note: "Contract open questions 1 and 3: whether the team's consensus is needed first, and whether the Management Team must agree the framework or only be informed. This operation is what makes precondition 1 true for the query."
+
+events: []
+
+open_questions:
+  - "No event is defined: no cross-domain contract and no context-map row carries the framework to Talent acquisition, or the role frameworks and competencies in (contract open question 2)."
+  - "The read by the People and pay framework steward is a cross-team call named as an output only; whether the definition of role competencies only reads the framework or starts a revision is open (contract open question 4)."
+  - "The passes to Advancement & transfer pathways and Mentoring & skill growth stay inside Talent Development, whose subdomains may share a model; no cross-domain contract is needed for them."
+  - "What happens to assessments, plans and criteria resting on an earlier version is not recorded, so no operation keeps or retires versions (contract open question 5)."

@@ -1,0 +1,214 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/investment-case-management"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/investment-case-management"
+contract: "mgmt:catalog/contract/investment-case-management"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: portfolio and workforce planning workspace Durion builds."
+
+operations:
+  - id: "mgmt:operation/investment-case-management/read-investment-case"
+    purpose: "Read the current approved investment case for a product and its Product Team."
+    kind: query
+    when_to_use: >-
+      Use it when a decision has to rest on a product's current investment case,
+      for example when capital is allocated or the portfolio is reviewed.
+    when_not_to_use: >-
+      Do not use it to read a draft: only an approved case is returned. It changes nothing.
+    inputs:
+      - fact: "Which product and Product Team"
+        from: open
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The investment case for a product and its Product Team"
+        to: "mgmt:subdomain/capital-planning"
+        personal_data: false
+    preconditions: []
+    guarantees: [2, 4, 6]
+    errors:
+      - "mgmt.not-found.investment-case-not-found"
+      - "mgmt.not-ready.investment-case-not-approved"
+    permission: "mgmt:permission/investment-case-management/read-investment-case"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/treasurer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Whether the people and pay framework steward reads the cases for workforce planning is open (contract open question 1), so that role is not a caller. Whether a Product Team reads the case about its own product is open (entry open question 3)."
+
+  - id: "mgmt:operation/investment-case-management/propose-investment-case"
+    purpose: "Draft or refresh the investment case for a product and its Product Team from the product's results, the themes and goals and the funding envelope."
+    kind: command
+    when_to_use: >-
+      Use it when a product has no case, or when product results, the strategic themes and goals
+      or the funding envelopes have changed.
+    when_not_to_use: >-
+      Do not use it to send anything to Capital planning: a draft is never sent.
+      It never names a person and never states the case in financial terms that are not the portfolio's own.
+    inputs:
+      - fact: "Strategic themes and goals"
+        from: "mgmt:subdomain/strategy"
+        personal_data: false
+        required: always
+      - fact: "Product results"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: always
+        note: "Open: which results, and how often."
+      - fact: "Funding envelopes"
+        from: "mgmt:subdomain/capital-planning"
+        personal_data: false
+        required: conditional
+        note: "When an envelope has been set."
+    outputs:
+      - fact: "The drafted investment case"
+        to: "mgmt:role/portfolio-steward"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 4, 5, 6]
+    errors:
+      - "mgmt.not-ready.product-results-missing"
+      - "mgmt.not-found.themes-and-goals-not-set"
+      - "mgmt.undecided.investment-case-outside-funding-envelope"
+      - "mgmt.undecided.investment-case-not-aligned-with-themes"
+    permission: "mgmt:permission/investment-case-management/propose-investment-case"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/portfolio-steward"
+      moment: before_effect
+      what_is_approved: "The drafted case, before it stands as the product's investment case."
+    open: true
+    open_note: "What a case that does not fit its envelope or does not follow the themes becomes is open (contract error behaviour)."
+
+  - id: "mgmt:operation/investment-case-management/approve-investment-case"
+    purpose: "Approve a drafted investment case so that it becomes the current case for the product and its Product Team."
+    kind: command
+    when_to_use: >-
+      Use it when the holder of the approving role accepts the drafted case as stating the product,
+      outcome, capacity, cost and timing.
+    when_not_to_use: >-
+      Never called by an AI agent. It allocates no capital and decides nothing a Product Team decides.
+    inputs:
+      - fact: "The drafted investment case"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The investment case for a product and its Product Team"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 4, 6]
+    errors:
+      - "mgmt.undecided.investment-case-contested-by-team"
+      - "mgmt.undecided.investment-case-not-aligned-with-themes"
+    permission: "mgmt:permission/investment-case-management/approve-investment-case"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/portfolio-steward"
+      moment: before_effect
+      what_is_approved: "That the drafted case is the investment case for the product and its Product Team."
+    open: true
+    open_note: "The Chief executive officer contributes alignment with the corporate strategy (graph); whether that is a second approval is not recorded. How a Product Team takes part is open (entry open question 3)."
+
+  - id: "mgmt:operation/investment-case-management/decline-investment-case"
+    purpose: "Decline a drafted investment case so that it does not stand and is not sent."
+    kind: command
+    when_to_use: >-
+      Use it when the holder of the approving role does not accept the drafted case.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not withdraw a case already approved and sent.
+    inputs:
+      - fact: "The drafted investment case"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That the draft does not stand"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "mgmt.declined.investment-case-not-accepted"
+    permission: "mgmt:permission/investment-case-management/decline-investment-case"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/portfolio-steward"
+      moment: before_effect
+      what_is_approved: "That the drafted case is declined."
+
+  - id: "mgmt:operation/investment-case-management/hand-over-investment-case"
+    purpose: "Send the approved investment case to Capital planning as the single message from the portfolio."
+    kind: command
+    when_to_use: >-
+      Use it when a case has been approved, or a refreshed case has been approved again.
+    when_not_to_use: >-
+      Do not use it for a draft or a declined case, and never to send anything else from the portfolio model.
+    inputs:
+      - fact: "The investment case for a product and its Product Team"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The investment case for a product and its Product Team"
+        to: "mgmt:subdomain/capital-planning"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1, 2, 3]
+    errors:
+      - "mgmt.not-ready.investment-case-not-approved"
+      - "mgmt.not-found.investment-case-not-found"
+    permission: "mgmt:permission/investment-case-management/hand-over-investment-case"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/portfolio-steward"
+      moment: before_effect
+      what_is_approved: "That the case sent is the approved one and that nothing else is sent with it."
+    open: true
+    open_note: "Whether a case may be sent while an earlier approved case is under revision is open (contract open question 5). The mode's rule puts an approval on the sending as well as on the case; whether the two are one approval is for the Technical Team's method and the steward."
+
+events:
+  - id: "mgmt:event/investment-case-management/investment-case-sent"
+    direction: emits
+    fact: "The investment case for a product and its Product Team"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/product-portfolio-management-to-capital-planning-investment-cases"
+    counterpart: "mgmt:subdomain/capital-planning"
+    operation: "mgmt:operation/investment-case-management/hand-over-investment-case"
+
+open_questions:
+  - "What workforce planning takes from the portfolio (the cases, their capacity element or a separate capacity request) is open; no operation or event hands anything to Talent acquisition."
+  - "Product results come from a Product Team and funding envelopes from Capital planning; both are named as input facts, and no cross-domain contract on those rows exists yet."
+  - "No operation withdraws or retires a case (for example when a product is retired); nothing records what then happens to it."

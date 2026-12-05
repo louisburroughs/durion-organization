@@ -530,6 +530,7 @@ nodes:
       mode_reason: "AI can gather and synthesize market evidence; a role checks each study before it informs positioning and pricing."
 
   # Capabilities of Sales & customer contracts
+    sources: ["pt:catalog/capability/market-and-competitor-analysis", "pt:catalog/contract/market-and-competitor-analysis"]
   - id: pt:capability/opportunity-management
     type: Capability
     label: "Opportunity management"
@@ -945,6 +946,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Interviews and observation depend on rapport and on probing what customers leave unsaid; AI helps plan, run surveys and analyse."
+    sources: ["pt:catalog/capability/customer-discovery-research", "pt:catalog/contract/customer-discovery-research"]
   - id: pt:capability/feedback-loop-closure
     type: Capability
     label: "Feedback loop closure"
@@ -1011,6 +1013,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Dividing the domain is a strategic judgement the team makes by consensus; AI can draft and challenge options but not own the choice."
+    sources: ["pt:catalog/capability/strategic-domain-modeling", "pt:catalog/contract/strategic-domain-modeling"]
   - id: pt:capability/bounded-context-mapping
     type: Capability
     label: "Bounded context mapping"
@@ -1369,6 +1372,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI can draft and index each decision record, but members must confirm it states what they actually agreed."
+    sources: ["pt:catalog/capability/team-decision-record", "pt:catalog/contract/team-decision-record"]
   - id: pt:capability/emergency-referral-and-response
     type: Capability
     label: "Emergency referral and response"
@@ -1413,6 +1417,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Choosing a colleague from available transfers is a judgement of fit by members; AI can summarize skills and needs."
+    sources: ["pt:catalog/capability/technical-team-member-selection", "pt:catalog/contract/technical-team-member-selection"]
   - id: pt:capability/member-exchange
     type: Capability
     label: "Member exchange"
@@ -1423,6 +1428,7 @@ nodes:
       mode: human-only
       provider: in-house
       mode_reason: "Exchanges are infrequent agreements between teams and the members concerned, resting on personal consent and trust."
+    sources: ["pt:catalog/capability/member-exchange", "pt:catalog/contract/member-exchange"]
   - id: pt:capability/member-removal-from-team
     type: Capability
     label: "Member removal from team"
@@ -1468,6 +1474,7 @@ nodes:
       mode_reason: "A rare, high-trust negotiation with the Management Team about who forms the team; too few cases and too sensitive for AI."
 
   # Capabilities of Responsibilities & TMLUs
+    sources: ["pt:catalog/capability/team-rebuild-cooperation", "pt:catalog/contract/team-rebuild-cooperation"]
   - id: pt:capability/responsibility-allocation
     type: Capability
     label: "Responsibility allocation"
@@ -1491,6 +1498,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "A TMLU is a personal commitment negotiated between members; AI may draft wording but the agreement and its content stay human and confidential."
+    sources: ["pt:catalog/capability/tmlu-negotiation", "pt:catalog/contract/tmlu-negotiation"]
   - id: pt:capability/tmlu-review
     type: Capability
     label: "TMLU review"
@@ -1674,6 +1682,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Fairness and trust between members need people to set the structure; calculating and sending allocations is then rule-based."
+    sources: ["pt:catalog/capability/bonus-structure-design", "pt:catalog/contract/bonus-structure-design"]
   - id: pt:capability/marketing-fund-allocation
     type: Capability
     label: "Marketing fund allocation"
@@ -1848,6 +1857,7 @@ nodes:
       mode_reason: "AI can spot ideas beyond the product's scope and draft the referral; a role holder decides whether to pass each one on."
 
   # Capabilities of New product & ontology proposals
+    sources: ["pt:catalog/capability/new-product-idea-referral", "pt:catalog/contract/new-product-idea-referral"]
   - id: pt:capability/new-venture-proposal
     type: Capability
     label: "New venture proposal"
@@ -1858,6 +1868,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "The team puts its own judgement and credibility behind a proposal to the Management Team; AI helps assemble and write it."
+    sources: ["pt:catalog/capability/new-venture-proposal", "pt:catalog/contract/new-venture-proposal"]
   - id: pt:capability/proposed-ontology-drafting
     type: Capability
     label: "Proposed ontology drafting"
@@ -1868,6 +1879,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can outline a starting ontology from the idea and the guidelines; a role holder reviews it before it supports a proposal."
+    sources: ["pt:catalog/capability/proposed-ontology-drafting", "pt:catalog/contract/proposed-ontology-drafting"]
   - id: pt:capability/opportunity-assessment
     type: Capability
     label: "Opportunity assessment"
@@ -1879,6 +1891,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "AI can research and assemble the case; a person supplies customer insight and approves the claims about who it serves."
+    sources: ["pt:catalog/capability/opportunity-assessment", "pt:catalog/contract/opportunity-assessment"]
   - id: pt:capability/product-business-model-outline
     type: Capability
     label: "Product business model outline"
@@ -1889,6 +1902,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can model earnings and funding needs from stated assumptions; a role holder must own the assumptions and approve the outline."
+    sources: ["pt:catalog/capability/product-business-model-outline", "pt:catalog/contract/product-business-model-outline"]
   - id: pt:capability/authorized-venture-handover
     type: Capability
     label: "Authorized venture handover"
@@ -1901,6 +1915,7 @@ nodes:
       mode_reason: "AI can package the documents, but passing on what was learned and forming first members depends on trust between people."
 
   # Capabilities of Product succession & continuity
+    sources: ["pt:catalog/capability/authorized-venture-handover", "pt:catalog/contract/authorized-venture-handover"]
   - id: pt:capability/product-continuity-planning
     type: Capability
     label: "Product continuity planning"
@@ -1942,6 +1957,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "AI can prepare knowledge and access transfers; people must pass on tacit knowledge and customer relationships and confirm the receivers are ready."
+    sources: ["pt:catalog/capability/product-handover", "pt:catalog/contract/product-handover"]
   - id: pt:capability/key-dependency-tracking
     type: Capability
     label: "Key dependency tracking"
@@ -1953,6 +1969,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Single-holder access can be listed by rule and knowledge gaps found by AI; a role holder agrees the findings and the remedies."
+    sources: ["pt:catalog/capability/key-dependency-tracking", "pt:catalog/contract/key-dependency-tracking"]
   - id: pt:capability/product-retirement-execution
     type: Capability
     label: "Product retirement execution"
@@ -5615,6 +5632,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can derive skill gaps from work and commitment data; the team states the need. Mirrors Business Support's filler of the same slot (decision of 5 December 2026 that every team fills every slot); not yet reviewed by the team's domain agent."
+    sources: ["pt:catalog/capability/membership-need-identification"]
   - id: pt:capability/vacancy-definition
     type: Capability
     label: "Vacancy definition"
@@ -5625,6 +5643,669 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI drafts the role description from the identified need; the team approves it before asking for the vacancy to be opened. Mirrors Business Support's filler of the same slot (decision of 5 December 2026 that every team fills every slot); not yet reviewed by the team's domain agent."
+    sources: ["pt:catalog/capability/vacancy-definition"]
+  - id: pt:policy/bonus-structure-within-corporate-rules
+    type: Rule
+    label: "The team sets its own bonus structure, within corporate rules"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["pt:catalog/policy/bonus-structure-within-corporate-rules"]
+  - id: pt:specification/bonus-structure-design
+    type: Document
+    label: "Bonus structure design (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/bonus-structure-design"]
+  - id: pt:specification/team-decision-record
+    type: Document
+    label: "Team decision record (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/team-decision-record"]
+  - id: pt:contract/bonus-structure-design
+    type: Document
+    label: "Bonus structure design: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/bonus-structure-design"]
+  - id: pt:contract/profit-participation-allocation-to-payroll-benefits-bonus-allocations
+    type: Document
+    label: "Profit participation allocation to Payroll & benefits, bonus allocations: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/profit-participation-allocation-to-payroll-benefits-bonus-allocations"]
+  - id: pt:contract/profit-participation-allocation-to-responsibilities-tmlus-bonus-structure
+    type: Document
+    label: "Profit participation allocation to Responsibilities & TMLUs, bonus structure: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/profit-participation-allocation-to-responsibilities-tmlus-bonus-structure"]
+  - id: pt:contract/team-decision-record
+    type: Document
+    label: "Team decision record: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/team-decision-record"]
+  - id: pt:term/bonus-structure
+    type: Concept
+    label: "Bonus structure"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/bonus-allocation
+    type: Concept
+    label: "Bonus allocation"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/bonus-portion-of-the-profit-share
+    type: Concept
+    label: "Bonus portion (of the profit share)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/corporate-rules-for-a-bonus-structure
+    type: Concept
+    label: "Corporate rules (for a bonus structure)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/team-decision-record
+    type: Concept
+    label: "Team decision record"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/decision-entry
+    type: Concept
+    label: "Decision entry"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:policy/team-selects-members-from-the-technical-team
+    type: Rule
+    label: "The team selects members from the Technical Team"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["pt:catalog/policy/team-selects-members-from-the-technical-team"]
+  - id: pt:specification/new-venture-proposal
+    type: Document
+    label: "New venture proposal (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/new-venture-proposal"]
+  - id: pt:specification/opportunity-assessment
+    type: Document
+    label: "Opportunity assessment (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/opportunity-assessment"]
+  - id: pt:specification/product-business-model-outline
+    type: Document
+    label: "Product business model outline (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/product-business-model-outline"]
+  - id: pt:specification/proposed-ontology-drafting
+    type: Document
+    label: "Proposed ontology drafting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/proposed-ontology-drafting"]
+  - id: pt:specification/team-rebuild-cooperation
+    type: Document
+    label: "Team rebuild cooperation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/team-rebuild-cooperation"]
+  - id: pt:contract/new-product-ontology-proposals-to-domain-modeling-context-mapping-proposed-ontology
+    type: Document
+    label: "New product & ontology proposals to Domain modeling & context mapping, proposed ontology: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/new-product-ontology-proposals-to-domain-modeling-context-mapping-proposed-ontology"]
+  - id: pt:contract/opportunity-assessment
+    type: Document
+    label: "Opportunity assessment: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/opportunity-assessment"]
+  - id: pt:contract/product-business-model-outline
+    type: Document
+    label: "Product business model outline: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/product-business-model-outline"]
+  - id: pt:contract/proposed-ontology-drafting
+    type: Document
+    label: "Proposed ontology drafting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/proposed-ontology-drafting"]
+  - id: pt:contract/team-rebuild-cooperation
+    type: Document
+    label: "Team rebuild cooperation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/team-rebuild-cooperation"]
+  - id: pt:specification/technical-team-member-selection
+    type: Document
+    label: "Technical Team member selection (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/technical-team-member-selection"]
+  - id: pt:contract/new-product-ontology-proposals-to-product-portfolio-management-proposals
+    type: Document
+    label: "New product & ontology proposals to Product portfolio management, proposals: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/new-product-ontology-proposals-to-product-portfolio-management-proposals"]
+  - id: pt:contract/new-venture-proposal
+    type: Document
+    label: "New venture proposal: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/new-venture-proposal"]
+  - id: pt:contract/technical-team-member-selection
+    type: Document
+    label: "Technical Team member selection: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/technical-team-member-selection"]
+  - id: pt:specification/authorized-venture-handover
+    type: Document
+    label: "Authorized venture handover (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/authorized-venture-handover"]
+  - id: pt:contract/authorized-venture-handover
+    type: Document
+    label: "Authorized venture handover: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/authorized-venture-handover"]
+  - id: pt:term/formation-of-a-team-s-first-members
+    type: Concept
+    label: "Formation (of a team's first members)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/team-rebuild
+    type: Concept
+    label: "Team rebuild"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/formed-member
+    type: Concept
+    label: "Formed member"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/return-of-membership
+    type: Concept
+    label: "Return of membership"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/member-available-for-selection
+    type: Concept
+    label: "Member available for selection"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/transfer-of-a-member
+    type: Concept
+    label: "Transfer (of a member)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/new-product-idea
+    type: Concept
+    label: "New product idea"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/opportunity-assessment
+    type: Concept
+    label: "Opportunity assessment"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/business-model-outline
+    type: Concept
+    label: "Business model outline"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/venture-proposal
+    type: Concept
+    label: "Venture proposal"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/proposed-ontology
+    type: Concept
+    label: "Proposed ontology"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/venture-handover
+    type: Concept
+    label: "Venture handover"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/existing-product-scope
+    type: Concept
+    label: "Existing product scope"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/ontology-outline
+    type: Concept
+    label: "Ontology outline"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/product-ontology-guidelines
+    type: Concept
+    label: "Product ontology guidelines"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:policy/team-arranges-member-exchanges
+    type: Rule
+    label: "The team arranges exchanges of members"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["pt:catalog/policy/team-arranges-member-exchanges"]
+  - id: pt:specification/market-and-competitor-analysis
+    type: Document
+    label: "Market and competitor analysis (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/market-and-competitor-analysis"]
+  - id: pt:specification/new-product-idea-referral
+    type: Document
+    label: "New product idea referral (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/new-product-idea-referral"]
+  - id: pt:contract/new-product-idea-referral
+    type: Document
+    label: "New product idea referral: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/new-product-idea-referral"]
+  - id: pt:policy/team-manages-its-own-key-person-dependency
+    type: Rule
+    label: "The team manages its own key-person dependency"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["pt:catalog/policy/team-manages-its-own-key-person-dependency"]
+  - id: pt:specification/customer-discovery-research
+    type: Document
+    label: "Customer discovery research (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/customer-discovery-research"]
+  - id: pt:specification/member-exchange
+    type: Document
+    label: "Member exchange (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/member-exchange"]
+  - id: pt:specification/tmlu-negotiation
+    type: Document
+    label: "TMLU negotiation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/tmlu-negotiation"]
+  - id: pt:contract/customer-discovery-research
+    type: Document
+    label: "Customer discovery research: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/customer-discovery-research"]
+  - id: pt:contract/market-and-competitor-analysis
+    type: Document
+    label: "Market and competitor analysis: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/market-and-competitor-analysis"]
+  - id: pt:specification/key-dependency-tracking
+    type: Document
+    label: "Key dependency tracking (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/key-dependency-tracking"]
+  - id: pt:specification/strategic-domain-modeling
+    type: Document
+    label: "Strategic domain modeling (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/strategic-domain-modeling"]
+  - id: pt:contract/member-exchange
+    type: Document
+    label: "Member exchange: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/member-exchange"]
+  - id: pt:contract/tmlu-negotiation
+    type: Document
+    label: "TMLU negotiation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/tmlu-negotiation"]
+  - id: pt:contract/key-dependency-tracking
+    type: Document
+    label: "Key dependency tracking: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/key-dependency-tracking"]
+  - id: pt:contract/strategic-domain-modeling
+    type: Document
+    label: "Strategic domain modeling: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/strategic-domain-modeling"]
+  - id: pt:specification/product-handover
+    type: Document
+    label: "Product handover (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/product-handover"]
+  - id: pt:contract/product-handover
+    type: Document
+    label: "Product handover: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/product-handover"]
+  - id: pt:term/discovery-findings
+    type: Concept
+    label: "Discovery findings"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/research-question-customer-discovery
+    type: Concept
+    label: "Research question (customer discovery)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/research-material
+    type: Concept
+    label: "Research material"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/research-participant
+    type: Concept
+    label: "Research participant"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/market-study
+    type: Concept
+    label: "Market study"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/market-question
+    type: Concept
+    label: "Market question"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/innovation
+    type: Concept
+    label: "Innovation"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/new-product-idea-referral
+    type: Concept
+    label: "New product idea referral"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/agreed-model
+    type: Concept
+    label: "Agreed model"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/drafted-division-of-a-domain
+    type: Concept
+    label: "Drafted division (of a domain)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/draft-division-for-a-new-product-idea
+    type: Concept
+    label: "Draft division for a new product idea"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/ontology-methods-and-coaching
+    type: Concept
+    label: "Ontology methods and coaching"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/exchange-of-members
+    type: Concept
+    label: "Exchange (of members)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/agreed-exchange
+    type: Concept
+    label: "Agreed exchange"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/outgoing-member
+    type: Concept
+    label: "Outgoing member"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/incoming-member
+    type: Concept
+    label: "Incoming member"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/exchanged-member
+    type: Concept
+    label: "Exchanged member"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/tmlu-negotiation
+    type: Concept
+    label: "TMLU negotiation"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/negotiated-commitments-negotiated-tmlu
+    type: Concept
+    label: "Negotiated commitments (negotiated TMLU)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/tmlu-facilitation-as-the-team-uses-it
+    type: Concept
+    label: "TMLU facilitation (as the team uses it)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/key-person-dependency
+    type: Concept
+    label: "Key-person dependency"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/key-dependency-finding
+    type: Concept
+    label: "Key dependency finding"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/remedy-for-a-key-dependency
+    type: Concept
+    label: "Remedy (for a key dependency)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/reduced-of-a-key-dependency
+    type: Concept
+    label: "Reduced (of a key dependency)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/critical-account
+    type: Concept
+    label: "Critical account"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/product-handover
+    type: Concept
+    label: "Product handover"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/receivers-of-a-product
+    type: Concept
+    label: "Receivers (of a product)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/handover-confirmation
+    type: Concept
+    label: "Handover confirmation"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
 
 edges:
   - from: pt:domain/product-development
@@ -18284,3 +18965,639 @@ edges:
     props:
       basis: "Management domain map, decisions of 5 December 2026"
       note: "The candidates are for a vacancy opened within corporate hiring procedures."
+  - from: pt:capability/bonus-structure-design
+    to: pt:policy/bonus-structure-within-corporate-rules
+    type: governed_by
+  - from: pt:subdomain/profit-participation-allocation
+    to: pt:policy/bonus-structure-within-corporate-rules
+    type: governed_by
+  - from: pt:subdomain/product-roadmap-improvement
+    to: mgmt:contract/strategy-to-product-roadmap-improvement-strategic-themes
+    type: documented_by
+  - from: pt:capability/bonus-structure-design
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/bonus-structure-design
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: pt:capability/bonus-structure-design
+    to: pt:specification/bonus-structure-design
+    type: documented_by
+  - from: pt:capability/team-decision-record
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/team-decision-record
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: pt:capability/team-decision-record
+    to: pt:specification/team-decision-record
+    type: documented_by
+  - from: pt:capability/bonus-structure-design
+    to: pt:contract/bonus-structure-design
+    type: documented_by
+  - from: pt:subdomain/profit-participation-allocation
+    to: pt:contract/profit-participation-allocation-to-payroll-benefits-bonus-allocations
+    type: documented_by
+  - from: pt:subdomain/profit-participation-allocation
+    to: pt:contract/profit-participation-allocation-to-responsibilities-tmlus-bonus-structure
+    type: documented_by
+  - from: pt:subdomain/responsibilities-tmlus
+    to: pt:contract/profit-participation-allocation-to-responsibilities-tmlus-bonus-structure
+    type: documented_by
+  - from: pt:capability/team-decision-record
+    to: pt:contract/team-decision-record
+    type: documented_by
+  - from: pt:capability/member-selection-and-hiring
+    to: mgmt:capability/workforce-planning
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Journey stage 2 before stage 4; how intentions are gathered is open."
+  - from: pt:capability/team-decision-record
+    to: mgmt:capability/bonus-payout
+    type: precedes
+    props:
+      basis: "pt:journey/bonus-structure-and-payout stages"
+      note: "Stage 3 before stage 4; no source makes the record a precondition of the payout."
+  - from: pt:capability/bonus-structure-design
+    to: mgmt:capability/bonus-payout
+    type: precedes
+    props:
+      basis: "pt:journey/bonus-structure-and-payout stages"
+      note: "Stage 2 before stage 4; the payout does not test the structure."
+  - from: pt:capability/bonus-structure-design
+    to: pt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/bonus-structure-design.md; pt:catalog/invariant/consensus-not-voting"
+      note: "A structure is the team's, and allocations are sent, only on the team's consensus decision (preconditions 3 and 5). The draft itself is written before the consensus."
+  - from: pt:capability/bonus-structure-design
+    to: pt:capability/team-decision-record
+    type: precedes
+    props:
+      basis: "pt:journey/bonus-structure-and-payout stages 2 and 3"
+      note: "Stage 2 before stage 3; no source shows this capability uses the record."
+  - from: pt:capability/team-decision-record
+    to: pt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/team-decision-record.md; pt:catalog/invariant/consensus-not-voting"
+      note: "Precondition 1: only a decision the team reached by consensus is recorded; both at stage 3."
+  - from: pt:contract/profit-participation-allocation-to-payroll-benefits-bonus-allocations
+    to: pt:term/bonus-allocation
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/profit-participation-allocation-to-payroll-benefits-bonus-allocations
+    to: pt:term/bonus-structure
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/profit-participation-allocation-to-payroll-benefits-bonus-allocations
+    to: pt:term/profit-participation
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/profit-participation-allocation-to-responsibilities-tmlus-bonus-structure
+    to: pt:term/bonus-structure
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/profit-participation-allocation-to-responsibilities-tmlus-bonus-structure
+    to: pt:term/responsibility
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/profit-participation-allocation-to-responsibilities-tmlus-bonus-structure
+    to: pt:term/tmlu-team-member-letter-of-understanding
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:subdomain/new-product-ontology-proposals
+    to: mgmt:policy/venture-authorization-reserved-to-the-management-team
+    type: governed_by
+  - from: pt:capability/technical-team-member-selection
+    to: pt:policy/team-selects-members-from-the-technical-team
+    type: governed_by
+  - from: pt:subdomain/membership-hiring
+    to: pt:policy/team-selects-members-from-the-technical-team
+    type: governed_by
+  - from: pt:subdomain/new-product-ontology-proposals
+    to: mgmt:contract/product-portfolio-management-to-new-product-ontology-proposals-venture-decisions
+    type: documented_by
+  - from: pt:subdomain/knowledge-acquisition-practitioner-research
+    to: bss:contract/privacy-data-protection-to-knowledge-acquisition-practitioner-research-privacy-requirements
+    type: documented_by
+  - from: pt:subdomain/team-budget-pl
+    to: bss:contract/service-usage-demand-reporting-to-team-budget-pl-usage-reports
+    type: documented_by
+  - from: pt:subdomain/membership-hiring
+    to: tech:contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection
+    type: documented_by
+  - from: pt:capability/new-venture-proposal
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/new-venture-proposal
+    to: pt:specification/new-venture-proposal
+    type: documented_by
+  - from: pt:capability/opportunity-assessment
+    to: pt:specification/opportunity-assessment
+    type: documented_by
+  - from: pt:capability/product-business-model-outline
+    to: pt:specification/product-business-model-outline
+    type: documented_by
+  - from: pt:capability/proposed-ontology-drafting
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/proposed-ontology-drafting
+    to: pt:specification/proposed-ontology-drafting
+    type: documented_by
+  - from: pt:capability/team-rebuild-cooperation
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: pt:capability/team-rebuild-cooperation
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/team-rebuild-cooperation
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: pt:capability/team-rebuild-cooperation
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: pt:capability/team-rebuild-cooperation
+    to: pt:specification/team-rebuild-cooperation
+    type: documented_by
+  - from: pt:subdomain/new-product-ontology-proposals
+    to: pt:contract/new-product-ontology-proposals-to-domain-modeling-context-mapping-proposed-ontology
+    type: documented_by
+  - from: pt:subdomain/domain-modeling-context-mapping
+    to: pt:contract/new-product-ontology-proposals-to-domain-modeling-context-mapping-proposed-ontology
+    type: documented_by
+  - from: pt:capability/opportunity-assessment
+    to: pt:contract/opportunity-assessment
+    type: documented_by
+  - from: pt:capability/product-business-model-outline
+    to: pt:contract/product-business-model-outline
+    type: documented_by
+  - from: pt:capability/proposed-ontology-drafting
+    to: pt:contract/proposed-ontology-drafting
+    type: documented_by
+  - from: pt:capability/team-rebuild-cooperation
+    to: pt:contract/team-rebuild-cooperation
+    type: documented_by
+  - from: pt:subdomain/purchasing-outside-services
+    to: bss:contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog
+    type: documented_by
+  - from: pt:capability/technical-team-member-selection
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/technical-team-member-selection
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: pt:capability/technical-team-member-selection
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: pt:capability/technical-team-member-selection
+    to: pt:specification/technical-team-member-selection
+    type: documented_by
+  - from: pt:subdomain/new-product-ontology-proposals
+    to: pt:contract/new-product-ontology-proposals-to-product-portfolio-management-proposals
+    type: documented_by
+  - from: pt:capability/new-venture-proposal
+    to: pt:contract/new-venture-proposal
+    type: documented_by
+  - from: pt:capability/technical-team-member-selection
+    to: pt:contract/technical-team-member-selection
+    type: documented_by
+  - from: pt:capability/authorized-venture-handover
+    to: pt:specification/authorized-venture-handover
+    type: documented_by
+  - from: pt:capability/authorized-venture-handover
+    to: pt:contract/authorized-venture-handover
+    type: documented_by
+  - from: pt:capability/team-rebuild-cooperation
+    to: pt:capability/member-selection-and-hiring
+    type: precedes
+    props:
+      basis: "mgmt:journey/product-team-rebuild stage 6; bss:journey/new-team-hiring-readiness stages 1 and 5"
+      note: "The team's own selection and hiring resume after membership returns (guarantee 4). Not requires: whether hiring also runs during the rebuild is open."
+  - from: pt:capability/team-rebuild-cooperation
+    to: pt:capability/technical-team-member-selection
+    type: precedes
+    props:
+      basis: "bss:journey/new-team-hiring-readiness stages 1 and 5"
+      note: "Stage 1 before stage 5 of the journey; mere order."
+  - from: pt:capability/team-rebuild-cooperation
+    to: pt:capability/new-member-onboarding
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Forming or rebuilding a team's membership, stages 1 and 2)"
+      note: "Formed members are passed on to onboarding (guarantee 3). Outside this journey; from pt:journey/team-rebuild."
+  - from: pt:capability/technical-team-member-selection
+    to: tech:capability/transfer-candidate-availability
+    type: requires
+    props:
+      basis: "context maps (members available for selection); pt:journey/technical-team-member-selection stage 1"
+      note: "Precondition 1: the people selected from are those that capability made available. Outside this journey."
+  - from: pt:capability/technical-team-member-selection
+    to: pt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "pt:journey/technical-team-member-selection stage 2; pt:catalog/invariant/consensus-not-voting"
+      note: "Precondition 2 and guarantee 1: the selection is that capability's decision. Outside this journey."
+  - from: pt:capability/technical-team-member-selection
+    to: tech:capability/member-transfer-handover
+    type: precedes
+    props:
+      basis: "pt:journey/technical-team-member-selection stage 3; tech:journey/transfer-to-product-team stages 3 and 4"
+      note: "The hand-over follows the selection (guarantee 5). Outside this journey."
+  - from: pt:capability/technical-team-member-selection
+    to: pt:capability/new-member-onboarding
+    type: precedes
+    props:
+      basis: "tech:journey/transfer-to-product-team stage 6; pt:journey/technical-team-member-selection (leads to new-member-integration)"
+      note: "The transferred person is brought into the team after the selection (guarantee 5). Outside this journey."
+  - from: pt:capability/new-venture-proposal
+    to: pt:capability/opportunity-assessment
+    type: requires
+    props:
+      basis: "pt:catalog/contract/new-venture-proposal; pt:journey/new-product-proposal stages 2 and 6"
+      note: "The proposal carries the approved opportunity assessment (proposal contract, precondition 1)."
+  - from: pt:capability/new-venture-proposal
+    to: pt:capability/product-business-model-outline
+    type: requires
+    props:
+      basis: "ontologies/product-team/knowledge-graph/graph.yaml; pt:catalog/contract/new-venture-proposal"
+      note: "The outline is set out 'as part of a new product proposal' (graph description); proposal contract, precondition 1."
+  - from: pt:capability/new-venture-proposal
+    to: pt:capability/proposed-ontology-drafting
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/context-map.md; pt:catalog/contract/new-venture-proposal"
+      note: "'A new product starts with a proposed ontology' (context map); proposal contract, precondition 1."
+  - from: pt:capability/opportunity-assessment
+    to: pt:capability/proposed-ontology-drafting
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 2 before stage 3 of pt:journey/new-product-proposal; mere order."
+  - from: pt:capability/opportunity-assessment
+    to: pt:capability/product-business-model-outline
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 2 before stage 4 of pt:journey/new-product-proposal; mere order."
+  - from: pt:capability/new-venture-proposal
+    to: mgmt:capability/investment-case-management
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Stage 1 before stage 2 of mgmt:journey/new-venture-to-running-team; mere order."
+  - from: pt:capability/product-business-model-outline
+    to: mgmt:capability/investment-case-management
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Stage 1 before stage 2; no source says the case is drawn from the outline."
+  - from: pt:capability/authorized-venture-handover
+    to: mgmt:capability/new-venture-authorization
+    type: requires
+    props:
+      basis: "ontologies/product-team/knowledge-graph/graph.yaml; pt:catalog/contract/authorized-venture-handover"
+      note: "The hand-over starts 'once the Management Team has authorized it' (graph description); hand-over contract, precondition 1."
+  - from: pt:capability/authorized-venture-handover
+    to: pt:capability/new-venture-proposal
+    type: requires
+    props:
+      basis: "pt:catalog/contract/authorized-venture-handover"
+      note: "The hand-over passes on the submitted proposal (hand-over contract, precondition 2)."
+  - from: pt:capability/authorized-venture-handover
+    to: mgmt:capability/venture-establishment
+    type: requires
+    props:
+      basis: "ontologies/product-team/knowledge-graph/graph.yaml; Product Team domain map, Decisions from review"
+      note: "The first members who take the venture up are formed there (stage 5; graph edge 'formation of the first members who take it up'); precondition 3. Venture establishment is also used at stage 7, after the hand-over: if the Management agent reports the reverse edge, the pair would form a cycle and one must become 'precedes'."
+  - from: pt:capability/authorized-venture-handover
+    to: mgmt:capability/ip-ownership-and-assignment-approval
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 3 before stage 4 of pt:journey/authorized-venture-handover; mere order. The Management journey places both in stage 6."
+  - from: pt:capability/proposed-ontology-drafting
+    to: pt:capability/product-business-model-outline
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (pt:journey/new-product-proposal, stages 3 and 4)"
+      note: "The drafting comes before the outline of the business model; order only."
+  - from: pt:contract/new-product-ontology-proposals-to-product-portfolio-management-proposals
+    to: pt:term/venture-proposal
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/new-product-ontology-proposals-to-product-portfolio-management-proposals
+    to: mgmt:term/venture-decision
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/new-product-ontology-proposals-to-product-portfolio-management-proposals
+    to: mgmt:term/new-venture
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/new-product-ontology-proposals-to-product-portfolio-management-proposals
+    to: pt:term/proposed-ontology
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/new-product-ontology-proposals-to-domain-modeling-context-mapping-proposed-ontology
+    to: pt:term/proposed-ontology
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/new-product-ontology-proposals-to-domain-modeling-context-mapping-proposed-ontology
+    to: pt:term/product-ontology-guidelines
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:capability/member-exchange
+    to: pt:policy/team-arranges-member-exchanges
+    type: governed_by
+  - from: pt:subdomain/membership-hiring
+    to: pt:policy/team-arranges-member-exchanges
+    type: governed_by
+  - from: pt:capability/customer-discovery-research
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: pt:capability/market-and-competitor-analysis
+    to: pt:specification/market-and-competitor-analysis
+    type: documented_by
+  - from: pt:capability/new-product-idea-referral
+    to: pt:specification/new-product-idea-referral
+    type: documented_by
+  - from: pt:capability/new-product-idea-referral
+    to: pt:contract/new-product-idea-referral
+    type: documented_by
+  - from: pt:subdomain/product-succession-continuity
+    to: mgmt:policy/product-succession-and-retirement-reserved-to-the-management-team
+    type: governed_by
+  - from: pt:capability/key-dependency-tracking
+    to: pt:policy/team-manages-its-own-key-person-dependency
+    type: governed_by
+  - from: pt:subdomain/product-succession-continuity
+    to: pt:policy/team-manages-its-own-key-person-dependency
+    type: governed_by
+  - from: pt:capability/customer-discovery-research
+    to: pt:specification/customer-discovery-research
+    type: documented_by
+  - from: pt:capability/member-exchange
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/member-exchange
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: pt:capability/member-exchange
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: pt:capability/member-exchange
+    to: pt:specification/member-exchange
+    type: documented_by
+  - from: pt:capability/tmlu-negotiation
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: pt:capability/tmlu-negotiation
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/tmlu-negotiation
+    to: pt:policy/bonus-structure-within-corporate-rules
+    type: governed_by
+  - from: pt:capability/tmlu-negotiation
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: pt:capability/tmlu-negotiation
+    to: pt:specification/tmlu-negotiation
+    type: documented_by
+  - from: pt:capability/customer-discovery-research
+    to: pt:contract/customer-discovery-research
+    type: documented_by
+  - from: pt:capability/market-and-competitor-analysis
+    to: pt:contract/market-and-competitor-analysis
+    type: documented_by
+  - from: pt:capability/key-dependency-tracking
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: pt:capability/key-dependency-tracking
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/key-dependency-tracking
+    to: pt:specification/key-dependency-tracking
+    type: documented_by
+  - from: pt:capability/strategic-domain-modeling
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/strategic-domain-modeling
+    to: pt:specification/strategic-domain-modeling
+    type: documented_by
+  - from: pt:capability/member-exchange
+    to: pt:contract/member-exchange
+    type: documented_by
+  - from: pt:capability/tmlu-negotiation
+    to: pt:contract/tmlu-negotiation
+    type: documented_by
+  - from: pt:subdomain/responsibilities-tmlus
+    to: bss:contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews
+    type: documented_by
+  - from: pt:capability/key-dependency-tracking
+    to: pt:contract/key-dependency-tracking
+    type: documented_by
+  - from: pt:capability/strategic-domain-modeling
+    to: pt:contract/strategic-domain-modeling
+    type: documented_by
+  - from: pt:capability/product-handover
+    to: mgmt:policy/first-members-and-rebuilding-in-portfolio
+    type: governed_by
+  - from: pt:capability/product-handover
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: pt:capability/product-handover
+    to: mgmt:policy/ip-assignment-reserved-to-the-management-team
+    type: governed_by
+  - from: pt:capability/product-handover
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: pt:capability/product-handover
+    to: pt:policy/team-manages-its-own-key-person-dependency
+    type: governed_by
+  - from: pt:capability/product-handover
+    to: pt:specification/product-handover
+    type: documented_by
+  - from: pt:capability/product-handover
+    to: pt:contract/product-handover
+    type: documented_by
+  - from: pt:capability/product-business-model-outline
+    to: bss:capability/funding-and-phasing-options
+    type: precedes
+    props:
+      basis: "ontologies/product-team/knowledge-graph/graph.yaml (journey stages); bss:catalog/contract/funding-and-phasing-options"
+      note: "Stage 1 before stage 2 of pt:journey/new-product-initial-budget; no source says the outline is this capability's input."
+  - from: pt:capability/customer-discovery-research
+    to: pt:capability/opportunity-assessment
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (pt:journey/new-product-proposal, stage 2)"
+      note: "Both are used at stage 2, 'Assessment of the opportunity'. The assessment takes evidence of customer needs from the Customer insight steward, but no source says it must come from discovery research, so not 'requires'."
+  - from: pt:capability/customer-discovery-research
+    to: pt:capability/market-and-competitor-analysis
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (pt:journey/new-product-proposal, stage 2)"
+      note: "Both are used at stage 2; no source orders them."
+  - from: pt:capability/customer-discovery-research
+    to: pt:capability/proposed-ontology-drafting
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (pt:journey/new-product-proposal, stages 2 and 3)"
+      note: "Stage 2 before stage 3; mere order."
+  - from: pt:capability/market-and-competitor-analysis
+    to: pt:capability/opportunity-assessment
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/opportunity-assessment (inputs name no market study)"
+      note: "Same stage (2) of the journey; no source makes the study a condition of the assessment."
+  - from: pt:capability/market-and-competitor-analysis
+    to: pt:capability/customer-discovery-research
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Same stage (2) of the journey; no source orders the two."
+  - from: pt:capability/market-and-competitor-analysis
+    to: pt:capability/proposed-ontology-drafting
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 2 before stage 3; mere order."
+  - from: pt:capability/market-and-competitor-analysis
+    to: pt:capability/product-business-model-outline
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 2 before stage 4; mere order."
+  - from: pt:capability/opportunity-assessment
+    to: pt:capability/new-product-idea-referral
+    type: requires
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/opportunity-assessment.md, precondition 1; contracts/new-product-idea-referral.md, guarantee 1"
+      note: "Opportunity assessment's precondition 1 (a new product idea has been referred) holds only because the referral was approved."
+  - from: pt:capability/proposed-ontology-drafting
+    to: pt:capability/new-product-idea-referral
+    type: requires
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/proposed-ontology-drafting.md, precondition 1"
+      note: "Proposed ontology drafting's precondition 1 names this capability as what makes it true."
+  - from: pt:capability/new-product-idea-referral
+    to: pt:capability/market-and-competitor-analysis
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md, 'Proposing a new product or ontology'"
+      note: "Journey stage 1 before stage 2; mere order."
+  - from: pt:capability/new-product-idea-referral
+    to: pt:capability/customer-discovery-research
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md, 'Proposing a new product or ontology'"
+      note: "Journey stage 1 before stage 2; mere order."
+  - from: pt:capability/strategic-domain-modeling
+    to: pt:capability/proposed-ontology-drafting
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (pt:journey/new-product-proposal, stage 3); pt:catalog/contract/proposed-ontology-drafting (Inputs)"
+      note: "Both are used at stage 3 with no order given; the drafting takes the Domain modeler's modelling as an input whose need is Open, so not requires."
+  - from: pt:capability/opportunity-assessment
+    to: pt:capability/strategic-domain-modeling
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (pt:journey/new-product-proposal, stages 2 and 3)"
+      note: "Stage 2 before stage 3; mere order."
+  - from: pt:capability/strategic-domain-modeling
+    to: pt:capability/product-business-model-outline
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (pt:journey/new-product-proposal, stages 3 and 4)"
+      note: "Stage 3 before stage 4; mere order."
+  - from: pt:capability/technical-team-member-selection
+    to: mgmt:capability/advancement-outcome-intake
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (transfer to a Product Team, stages 3 and 7); tech:catalog/policy/transfer-needs-selection-by-the-receiving-team"
+      note: "The receiving team's selection comes before the transfer outcome is reported and taken in; mere order (intake does not test the selection)."
+  - from: pt:capability/member-exchange
+    to: mgmt:capability/advancement-outcome-intake
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (mgmt:journey/employee-transfer-between-teams)"
+      note: "Stage 1 before stage 2 of mgmt:journey/employee-transfer-between-teams; mere order. The journey records that no Human Resources capability receives the move explicitly."
+  - from: pt:capability/member-exchange
+    to: pt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "pt:catalog/contract/member-exchange; ontologies/product-team/domain-models/journey-map.md"
+      note: "Precondition 2: the team's agreement to the exchange is that capability's decision. The other capability is not in this journey (pt:journey/member-exchange, stage 1)."
+  - from: pt:capability/member-exchange
+    to: pt:capability/responsibility-allocation
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Reallocation of the outgoing member's responsibilities follows the agreed exchange. Not in this journey (pt:journey/member-exchange, stage 2)."
+  - from: pt:capability/member-exchange
+    to: pt:capability/new-member-onboarding
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "The incoming member is brought in after the exchange is agreed. Not in this journey (pt:journey/member-exchange, stage 3)."
+  - from: pt:capability/member-exchange
+    to: pt:capability/tmlu-negotiation
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; ontologies/product-team/domain-models/context-map.md"
+      note: "First commitments are negotiated after the exchange is agreed. Not in this journey (pt:journey/member-exchange, stage 3; context map 'new members')."
+  - from: pt:capability/team-rebuild-cooperation
+    to: pt:capability/tmlu-negotiation
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/team-rebuild-cooperation guarantee 3; pt:journey/team-rebuild stages 1 and 3; mgmt:journey/product-team-rebuild stages 2 and 5"
+      note: "A formed member who has joined is passed on to Responsibilities & TMLUs to negotiate commitments."
+  - from: pt:capability/tmlu-negotiation
+    to: bss:capability/tmlu-commitment-negotiation-support
+    type: parallel_with
+    props:
+      basis: "mgmt:journey/product-team-rebuild stage 5; both context maps, 'TMLU negotiation & reviews'"
+      note: "Same stage; the facilitation supports the negotiation while it is open."
+  - from: pt:capability/tmlu-negotiation
+    to: pt:capability/member-selection-and-hiring
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Rebuilding a Product Team)"
+      note: "Stage 5 before stage 6; mere order. No source makes agreed TMLUs a condition of the return of hiring."
+  - from: pt:capability/key-dependency-tracking
+    to: mgmt:capability/product-team-rebuilding
+    type: precedes
+    props:
+      basis: "mgmt:catalog/contract/product-team-rebuilding (Inputs); ontologies/management/domain-models/journey-map.md"
+      note: "What remains covered is an input of rebuilding (stage 1); an input, not a precondition, and no context-map row carries it, so not requires. Both sit at stage 1; parallel_with would also fit the journey map."
+  - from: pt:capability/key-dependency-tracking
+    to: pt:capability/product-handover
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; pt:journey/ontology-handover-readiness stages 1 and 4"
+      note: "Stage 1 before stage 4; the single holders identified show what knowledge must be handed over. Mere order."
+  - from: pt:capability/product-handover
+    to: pt:capability/new-member-onboarding
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Both at stage 4, Transfer of product knowledge."
+  - from: pt:capability/product-handover
+    to: pt:capability/tmlu-negotiation
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; pt:catalog/contract/product-handover guarantee 5"
+      note: "Stage 4 before stage 5; the handover sets no commitment. Mere order."

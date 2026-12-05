@@ -1,0 +1,81 @@
+---
+id: pt:catalog/capability/product-business-model-outline
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [pt:capability/product-business-model-outline]
+sources:
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - mgmt:rag/organizational-operating-model
+---
+
+# Product business model outline
+
+Sets out, as part of a new product proposal, how the proposed product would earn and what it would need before it pays for itself. The outline goes with the proposal to the Management Team, which weighs it in the venture decision; it asks for no funding and sets none.
+
+## Where it sits
+
+New product & ontology proposals subdomain, Product Evolution domain, Product Team. (A subdomain says where the responsibility lives; it does not act.)
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Venture proposer (`pt:role/venture-proposer`).
+- Contributing: Business analyst (`pt:role/business-analyst`: commercial analysis drawn from the existing product).
+- The journey `pt:journey/new-product-proposal` names Business Support's Pricing and budget advisor (`bss:role/pricing-and-budget-advisor`) at this stage; the graph links the capability to Business Support's Product economics & profit participation ("explanation of product economics for the outline").
+
+## How it is done
+
+Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can model earnings and funding needs from stated assumptions; a role holder must own the assumptions and approve the outline.
+
+## Starts when
+
+A venture proposal is being prepared for a new product idea (`pt:journey/new-product-proposal`, stage 4, "Outline of the business model", after the assessment of the opportunity).
+
+## Ends when
+
+The outline is approved by the accountable role, with the assumptions it rests on stated, and is part of the venture proposal.
+
+## Exceptions
+
+None is settled by a recorded decision; each is an open question.
+
+- The proposed product would not pay for itself, or not within any period the outline can state. How a product that is not yet profitable is funded is open (domain map, open question 4), and the operating model's line that corporate retained funds pay for new-product incubation is marked *Proposed* there.
+- The assumptions rest on prices, plans or subscriptions of the existing product that do not carry over to the new one.
+- Business Support's explanation of product economics is not available when the outline is due.
+
+## Rules it depends on
+
+- No catalog policy or invariant governs this capability yet.
+- Product Team domain map, Product Evolution: "The Management Team decides whether to authorize a new venture." The outline informs that decision and never stands in for it.
+- Management context map, section 2: the investment case is the one published message from Product portfolio management to Capital planning. The outline is not an investment case and is not sent to Capital planning.
+- Product Team domain map, open question 4 (profit definitions, funding for products that aren't yet profitable) and open question 1 (pricing limits): neither is defined, so the outline states assumptions, not commitments.
+
+## Used by
+
+- `mgmt:journey/new-venture-to-running-team`, stage 1, "Preparation of the proposal".
+- Also, in the graphs, not taken through phase 5: `pt:journey/new-product-proposal` (stage 4), `pt:journey/new-product-initial-budget` (stage 1, "Receipt of the authorized venture and its business model outline") and `bss:journey/new-product-economics` (stage 1).
+
+## Specification
+
+[`../specifications/product-business-model-outline.feature`](../specifications/product-business-model-outline.feature)
+
+## Contract
+
+[`../contracts/product-business-model-outline.md`](../contracts/product-business-model-outline.md) (draft)
+
+## Open questions
+
+1. What an outline must contain beyond how the product would earn and what it would need before it pays for itself; the incubation criteria are open (domain map, open question 5).
+2. How a product that is not yet profitable is funded (domain map, open question 4). The outline can state a need; it cannot state where the funding comes from.
+3. No context-map row carries Pricing & subscriptions' experience, or Business Support's explanation of product economics, into New product & ontology proposals. The graph implies both; the nearest rows end in Team budget & P&L and Profit participation allocation.
+4. How the outline relates to the investment case that Product portfolio management prepares at stage 2 of the journey: whether the case is drawn from the outline is not recorded.
+5. No row carries the outline to Team budget & P&L of the new or receiving team, although `pt:journey/new-product-initial-budget` starts from it.
+6. Whether pricing assumptions in the outline must fit the team pricing limit, which belongs to the existing product and whose value is not defined.

@@ -1,0 +1,188 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/hr-payroll-system-configuration"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/hr-payroll-system-configuration"
+contract: "mgmt:catalog/contract/hr-payroll-system-configuration"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a hiring and employment application."
+
+operations:
+  - id: "mgmt:operation/hr-payroll-system-configuration/check-loaded-rates"
+    purpose: "Check whether the base pay rates the HR/payroll system holds are the published ones, role by role."
+    kind: query
+    when_to_use: >-
+      Use it before preparing a load, to see which published roles need their rate loaded, and
+      after an approved load, to confirm the system holds the published rates.
+    when_not_to_use: >-
+      Do not use it to learn what a named person is paid; the rate belongs to the role. It changes
+      nothing and does not compare the rates with any market.
+    inputs:
+      - fact: "The published roles and their base pay rates"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Whether the loaded rates are the published ones"
+        to: "mgmt:role/payroll-and-benefits-administrator"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1]
+    errors:
+      - "mgmt.not-ready.published-rates-not-available"
+      - "mgmt.undecided.published-rate-form"
+    permission: "mgmt:permission/hr-payroll-system-configuration/check-loaded-rates"
+    callers:
+      roles:
+        - "mgmt:role/payroll-and-benefits-administrator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "The form of a rate (a figure or a range; yearly or hourly) is open (contract Inputs; entry open question 3)."
+
+  - id: "mgmt:operation/hr-payroll-system-configuration/propose-rate-load"
+    purpose: "Prepare a change that loads the published base pay rates into the HR/payroll system."
+    kind: command
+    when_to_use: >-
+      Use it when the roles and their base pay rates have been published and the system does not
+      yet hold them. Nothing takes effect until the change is approved.
+    when_not_to_use: >-
+      Do not use it for a draft that is not published, to set or alter a rate, or to change the pay
+      of a person. Do not use it for accounts, integrations or vendor contact; those sit in
+      Workplace technology & support.
+    inputs:
+      - fact: "The published roles and their base pay rates"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: always
+      - fact: "That the platform work a load needs is done"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: false
+        required: conditional
+        note: "When a load needs platform work. Open: how the need reaches Workplace technology & support."
+    outputs:
+      - fact: "The prepared change, awaiting approval"
+        to: "mgmt:role/payroll-and-benefits-administrator"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [2, 3, 4, 5, 6]
+    errors:
+      - "mgmt.not-ready.published-rates-not-available"
+      - "mgmt.declined.rate-differs-from-published"
+      - "mgmt.not-permitted.platform-work-not-configuration"
+      - "mgmt.not-ready.platform-work-not-done"
+      - "mgmt.undecided.published-rate-form"
+      - "mgmt.undecided.loaded-rate-and-current-employees-pay"
+      - "mgmt.undecided.high-wage-area-adjustment"
+    permission: "mgmt:permission/hr-payroll-system-configuration/propose-rate-load"
+    callers:
+      roles:
+        - "mgmt:role/payroll-and-benefits-administrator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/payroll-and-benefits-administrator"
+      moment: before_effect
+      what_is_approved: "That the change loads the published rate for each published role and nothing else, before it takes effect."
+    open: true
+    open_note: "Whether a current employee's pay moves when a changed rate is loaded, and the form of a rate, are open (contract open question 1; entry open question 3)."
+
+  - id: "mgmt:operation/hr-payroll-system-configuration/approve-rate-load"
+    purpose: "Approve a prepared change so that the HR/payroll system holds the published base pay rates."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has read the prepared change against the
+      published rates and finds them the same.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not determine a rate, and it makes no pay and reward
+      decision for any person.
+    inputs:
+      - fact: "The prepared change"
+        from: "mgmt:subdomain/payroll-benefits"
+        personal_data: false
+        required: always
+      - fact: "The approval of a prepared change"
+        from: "mgmt:role/payroll-and-benefits-administrator"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The rates the HR/payroll system holds"
+        to: "mgmt:subdomain/payroll-benefits"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 6]
+    errors:
+      - "mgmt.declined.rate-differs-from-published"
+      - "mgmt.not-ready.configuration-change-not-approved"
+      - "mgmt.not-ready.platform-work-not-done"
+      - "mgmt.undecided.configuration-change-testing"
+    permission: "mgmt:permission/hr-payroll-system-configuration/approve-rate-load"
+    callers:
+      roles:
+        - "mgmt:role/payroll-and-benefits-administrator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/payroll-and-benefits-administrator"
+      moment: before_effect
+      what_is_approved: "That the HR/payroll system is to hold the published rate for each published role."
+    open: true
+    open_note: "Whether a change must be tested before it takes effect, and who may approve, are open (contract open questions 2 and 3)."
+
+  - id: "mgmt:operation/hr-payroll-system-configuration/decline-rate-load"
+    purpose: "Decline a prepared change, so that the HR/payroll system keeps the rates it held."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role finds that the prepared change is not the
+      published rates, or is not to be loaded as prepared.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not change a published rate; a change to a rate is a
+      change to the role and pay frameworks.
+    inputs:
+      - fact: "The prepared change"
+        from: "mgmt:subdomain/payroll-benefits"
+        personal_data: false
+        required: always
+      - fact: "The decline of a prepared change"
+        from: "mgmt:role/payroll-and-benefits-administrator"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The rates the HR/payroll system holds"
+        to: "mgmt:subdomain/payroll-benefits"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [2, 3]
+    errors:
+      - "mgmt.declined.configuration-change-not-accepted"
+      - "mgmt.declined.rate-differs-from-published"
+    permission: "mgmt:permission/hr-payroll-system-configuration/decline-rate-load"
+    callers:
+      roles:
+        - "mgmt:role/payroll-and-benefits-administrator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/payroll-and-benefits-administrator"
+      moment: before_effect
+      what_is_approved: "That the prepared change does not stand and nothing is loaded from it."
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "Only the loading of published rates is designed. The capability's other changes (plans, payroll tax and leave set-up, profit-share eligibility, a system brought into use) touch personal data and have no contract yet."
+  - "The published rates reach Payroll & benefits from Talent acquisition inside Human Resources (one domain, shared model); no event is defined for them."
+  - "The context-map row Workplace technology & support to Payroll & benefits has no cross-domain contract, so no event carries platform work; that contract belongs to Workplace technology & support."
+  - "No capability covers testing a payroll change before it pays anyone (gap in mgmt:journey/hr-payroll-system-change stage 4); no test operation is designed."
+  - "The same candidate role prepares, approves and declines. Whether the approver may be the role holder the change was prepared for is a role question and is not recorded."

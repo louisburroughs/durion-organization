@@ -1,0 +1,109 @@
+---
+id: mgmt:catalog/capability/team-decision-recording
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/team-decision-recording]
+sources:
+  - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/domain-map.md (Team Management; Decisions from review: how the Management Team's own deadlocks are resolved; how the executives fit a team that decides by consensus; how far legal holds and the retention schedule reach; who may request a legal hold)
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - mgmt:catalog/capability/consensus-decision-making
+  - mgmt:catalog/contract/common-consensus-decision-making
+  - bss:catalog/capability/team-decision-log
+---
+
+# Team decision recording
+
+Keeping a record of the Management Team's own decisions and the reasoning behind them so members and later work can rely on them. In setting the people strategy and workforce plan, it is how the team's agreement of the strategy and the plan becomes something the frameworks, reward, benefits and separation measures can be carried out from.
+
+Nothing here is agreed until its steward approves it.
+
+## Where it sits
+
+Subdomain **Consensus decisions & escalation**, in the Management Team's **Team Management** domain: "Making the Management Team's own collective decisions by consensus" (domain map). The subdomain says where the responsibility sits; it does not act.
+
+The graph relates the capability to two other subdomains:
+
+- **Project management** (Team Management, Management Team): "destination of decisions as work to plan".
+- **Records management & retention** (Data Management & Security, Business Support Team): "the retention and legal-hold rules the team carries out for the records it keeps itself".
+
+It is not the corporation's own records. Board minutes and resolutions sit in Governance (Corporate records keeping, `mgmt:capability/corporate-records-keeping`).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** Management Team consensus facilitator (`mgmt:role/management-consensus-facilitator`), described there as running the team's consensus process "without authority over members", including "recording the outcome".
+- **Contributing:** Management Team work coordinator (`mgmt:role/management-work-coordinator`): "Conversion of recorded decisions into planned work".
+
+The facilitator is accountable for the record being kept, not for the content of any decision. The decisions belong to the members.
+
+## How it is done
+
+Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI can draft the decision and its reasoning from the discussion; members confirm each record says what they decided."
+
+## Starts when
+
+The Management Team has reached a decision of its own by consensus (Consensus decision-making, `mgmt:capability/consensus-decision-making`). In `mgmt:journey/people-strategy-and-workforce-planning` this is stage 5, "Agreement of the strategy and plan by the Management Team".
+
+## Ends when
+
+The decision and its reasoning are in the team's record, in wording the members have confirmed says what they decided, and members and later work can rely on it. The record is then kept under the retention schedule until it may be disposed of.
+
+## Exceptions
+
+Settled by the sources:
+
+- **No consensus.** A matter the team has not reached consensus on is not recorded as a decision the team reached (domain map, Consensus decisions & escalation; common consensus contract, guarantees 1 and 3).
+- **Wording not confirmed.** A drafted record does not stand as the team's record until the members have confirmed it says what they decided (graph, mode reason; candidate).
+- **Legal hold.** The retention schedule and legal holds reach "the records each team keeps itself", and "whoever holds the record carries them out" (domain map, Decisions from review). The decision record is not disposed of while a hold covers it.
+
+Not settled; each is an open question:
+
+- How the outcome of a deadlock is recorded when the CEO or the CTO decides it, and how a decision on Governance's list of CEO and CTO decisions is recorded.
+- Whether a decision that names a person, or that concerns people's employment, is recorded here, and with what.
+- How a recorded decision is revisited, changed or replaced.
+- How long the decision record is kept.
+
+## Rules it depends on
+
+No new rule is written for this capability.
+
+- [Consensus, never voting](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md) (Product Team, draft). That entry is worded for a Product Team; for the Management Team the rule that its collective decisions are made by consensus rests on the domain map (Consensus decisions & escalation) and on the glossary term *Consensus (Management Team)*.
+- Management domain map, Decisions from review, "How far do legal holds and the retention schedule reach?" and "Who may request a legal hold?". No catalog entry states these yet; they belong to Records management & retention (Business Support Team). See the Business Support glossary terms *Retention schedule* and *Legal hold*.
+- Management domain map, Decisions from review, "How are the Management Team's own deadlocks resolved?" and "How do the executives fit a Management Team that decides by consensus?". They say who decides; neither says how the outcome is recorded (open question 1).
+
+## Used by
+
+- `mgmt:journey/people-strategy-and-workforce-planning`, "Setting the people strategy and workforce plan", stage 5, Agreement of the strategy and plan by the Management Team.
+- Also, in the graph, not taken through phase 5: `mgmt:journey/role-and-pay-framework-publication` (stage 5), `mgmt:journey/mgmt-consensus-decision` (stage 4, Recording of the decision and its reasoning), `mgmt:journey/mgmt-own-deadlock` (stage 5, Recording of the outcome), `mgmt:journey/escalated-deadlock-resolution` (stage 7, Recording, return and carrying out of the decision) and `mgmt:journey/mgmt-work-planning-cycle` (stage 1, Collection of the work to plan).
+
+## Specification
+
+[`../specifications/team-decision-recording.feature`](../specifications/team-decision-recording.feature)
+
+## Contract
+
+[`../contracts/team-decision-recording.md`](../contracts/team-decision-recording.md) (draft)
+
+## Personal data
+
+Whether a record holds personal data depends on the decision. The agreement of a people strategy and a workforce plan need name no person, but the journey can lead to collective separation measures, which concern people's employment (open question 2). The record is the team's own, held in Consensus decisions & escalation; nothing from it is stored in this repository. A member's position on a matter is not part of the record: it records what the team decided and why.
+
+## Open questions
+
+1. **A deadlock's outcome, and executive decisions.** Two journeys use this capability to record an outcome the CEO or the CTO decided after a deadlock, and Governance keeps a list of decisions that belong to the CEO or the CTO. No source says whether such an outcome is kept in the same record, how it is marked apart from a decision the team reached by consensus, or who confirms its wording. For a hiring decision the outcome is direction to the team, not the team's decision (decision of 5 December 2026); whether direction is recorded is not stated either.
+2. **Decisions that name a person or concern employment.** Human Resources' rule is "personal data stays inside this domain", and a gap in the Management journey map (a stage "Recording of the outcome") notes that "only that a decision was made belongs in corporate records, if at all". Whether and how the team's own record holds a decision that names a person is not recorded.
+3. **Who confirms.** The graph's reason says "members confirm each record"; the accountable candidate role is the consensus facilitator. Whether every member must confirm, or one may for all, is not recorded. Business Support's log says "a member confirms".
+4. **What "reasoning" covers.** The graph asks for "the reasoning behind" a decision. No source says what it must include (for example the options weighed), or how it is kept apart from members' individual positions.
+5. **Revisiting.** No source says how a recorded decision is revisited, changed or replaced, whether that needs a new consensus decision, or which statuses a decision has. The graph description names no status (Business Support's log does).
+6. **Retention period.** The retention schedule reaches the team's decision record, but no period for it is recorded, and the schedule's content is not in the repository.
+7. **No context-map row carries the retention schedule or a legal hold** from Records management & retention (Business Support Team) to Consensus decisions & escalation. The rows for legal holds run from Disputes & claims and Compliance out to the Business Support Team, as requests.
+8. **No context-map row carries the recorded decision** from Consensus decisions & escalation to the domain whose matter was decided. In this journey that is Human Resources (Talent acquisition, where the people strategy and the workforce plan sit).
+9. **One recording or two.** The consensus facilitator role is described as "recording the outcome"; whether the outcome of Consensus decision-making and the record here are one act or two is not settled (the same question is open for the Product Team and Business Support).
+10. **Decisions as work to plan.** The graph names Project management as "destination of decisions as work to plan", in the same domain. What passes (the whole record or the work it implies) is not recorded; `mgmt:journey/mgmt-work-planning-cycle` only lists both capabilities in its first stage.
+11. **Matters left undecided.** Whether the record also shows that a matter is undecided, or has gone to coaching or to the CEO or the CTO, is not recorded.
+12. **Three names for one thing.** The Product Team has *Team decision record*, Business Support *Team decision log* and the Management Team *Team decision recording*; whether they are one slot of a common shape is for the method, not decided here.
+13. **Role question, parked:** who holds the Management Team consensus facilitator role, and whether it rotates (Management domain map, open question 7).

@@ -1,0 +1,116 @@
+---
+id: mgmt:catalog/contract/new-venture-authorization
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/new-venture-authorization
+graph_nodes: [mgmt:capability/new-venture-authorization]
+sources:
+  - mgmt:catalog/capability/new-venture-authorization
+  - mgmt:catalog/specification/new-venture-authorization
+  - mgmt:catalog/policy/venture-authorization-reserved-to-the-management-team
+  - mgmt:catalog/contract/common-consensus-decision-making
+  - mgmt:catalog/contract/strategic-theme-setting
+  - mgmt:catalog/contract/investment-case-management
+  - mgmt:catalog/contract/capital-allocation
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/context-map.md
+---
+
+# New venture authorization: capability contract
+
+Promises a team that proposes a new product or ontology that its proposal ends in one of two recorded decisions of the Management Team, authorized or declined with reasons, and that the decision comes back to it. Promises the rest of the company that nothing is a venture until the Management Team has decided so.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The venture proposal | A proposal for a new product or ontology. Open: what it must contain (entry, open question 9) | New product & ontology proposals (Product Team); Venture proposer (candidate role) | no | always |
+| Strategic themes and goals | The corporate themes and goals the portfolio follows | Strategy | no | always (strategic fit is judged against them) |
+| The view on strategic fit | Whether the proposed venture fits the corporate strategy | Chief executive officer (candidate contributing role) | no | Open: how it weighs (entry, open question 2) |
+| The view on technical feasibility | Whether the proposed product or ontology is technically feasible | Chief technology officer (candidate contributing role) | no | Open: how it weighs |
+| The investment case for the proposed venture | Product, outcome, capacity, cost and timing | Product portfolio management (Investment case management; same subdomain) | no | Open: whether it is a condition of the decision (entry, open question 3) |
+| The Management Team's decision | That the team has decided, by consensus, to authorize the proposal or not to, and its reasons | Consensus decisions & escalation (Management Team) | no | always, before anything is recorded as a venture decision |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The venture decision | Authorized, or declined with reasons | New product & ontology proposals (Product Team), under the cross-domain contract below | no |
+| The record of the venture decision | The same, held as the portfolio's record of the proposal | Product portfolio management (held there) | no |
+| The evaluation of the proposal | An assessment of the proposal and its assumptions, prepared for the deciding members | The Management Team's members, through the Portfolio steward | no |
+
+The graph also relates this capability to Talent acquisition ("destination of team capacity needs"). Whether the authorization itself sends capacity needs is Open; it is not an output here (entry, open question 5).
+
+## Preconditions
+
+1. A proposal for a new product or ontology has been submitted to Product portfolio management (context map, section 3, "Proposals for new products or ontologies"; specification, "A proposal is authorized as a venture"; made true by `pt:capability/new-venture-proposal`).
+2. The corporate themes and goals are set (`mgmt:capability/strategic-theme-setting`, guarantee 1; context map, Strategy to Product portfolio management; graph, the CEO's contribution "Strategic fit of the proposed venture").
+3. Before a decision is recorded or returned: the Management Team has decided the matter by consensus (`mgmt:capability/consensus-decision-making`, which fills `mgmt:capability/common-consensus-decision-making`, guarantee 1; specification, "A proposal is authorized as a venture" and "A proposal is declined with reasons"). Rests on the entry's reading of whose decision it is (entry, open question 1).
+
+## Guarantees
+
+1. A proposal the Management Team has decided to authorize is recorded as an authorized venture, and the decision is returned to the proposing team ("A proposal is authorized as a venture").
+2. A proposal the Management Team has decided not to authorize is recorded as declined with the reasons, the decision and its reasons are returned to the proposing team, and no venture is established from it ("A proposal is declined with reasons").
+3. Nothing is a venture by a proposing team's own agreement: a proposal becomes a venture only by the Management Team's decision ("A proposing team does not authorize its own venture"; `mgmt:catalog/policy/venture-authorization-reserved-to-the-management-team`).
+4. An evaluation decides nothing: while the Management Team has not decided, the proposal is neither authorized nor declined and nothing is returned as a decision ("An evaluation does not decide"; graph, mode reason).
+5. Without consensus the proposal stays undecided; no vote or tie-breaker settles it ("Without consensus the proposal stays undecided"; common consensus contract, guarantees 2 and 3).
+6. It sets no funding envelope and allocates no capital, and it selects no person: funding sits in Capital planning and the forming of first members in Venture establishment (Management domain map; entry, Exceptions; no scenario).
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A decision is asked for and no proposal has been submitted | `mgmt.not-ready.venture-proposal-not-submitted` | Nothing is evaluated or decided | Submit the proposal (Product Team, New product & ontology proposals) |
+| No corporate themes and goals have been set | `mgmt.not-found.themes-and-goals-not-set` | No strategic fit is stated against themes that do not exist | Wait, or ask that themes and goals be set (strategic theme setting contract) |
+| A venture decision is asked for, or is to be recorded or returned, and the Management Team has not decided | `mgmt.not-ready.venture-decision-not-made` | The proposal is neither authorized nor declined; nothing is returned as a decision (guarantees 4 and 5) | Wait for the decision. If the team cannot reach consensus, its own deadlock route applies (Business Support's coaching, then the CEO or the CTO; Management domain map) |
+| A venture decision is asked for a proposal the portfolio's record does not hold | `mgmt.not-found.venture-decision-not-found` | Nothing is returned as a decision | Check whether the proposal was submitted |
+| Something that needs an authorized venture (its funding, its establishment, its hand-over) is asked for a proposal that was declined | `mgmt.declined.venture-not-authorized` | No venture exists for that proposal (guarantee 2) | Read the reasons. Open: whether the proposal may be submitted again (entry, open question 8) |
+| A team, or anyone outside the Management Team's decision, treats a proposal as authorized | `mgmt.not-permitted.venture-authorization-outside-management-team` | The proposal is not a venture (guarantee 3) | Submit the proposal for the Management Team's decision |
+| What a proposal is judged on is needed and no criteria exist | `mgmt.undecided.venture-authorization-criteria` | Open | Stops and raises the open question (entry, open question 2) |
+| Whether the decision belongs to the team's consensus, to the CEO or the CTO, or needs the board is disputed | `mgmt.undecided.venture-decision-authority` | Open: nothing is recorded as a decision | Stops and raises the open question with Governance (entry, open question 1) |
+| The proposal comes from the Technical Team or the Management Team | `mgmt.undecided.venture-proposal-from-other-team` | Open: no context-map row carries it | Stops and raises the open question (entry, open question 4) |
+| The proposal is to be authorized in part, with conditions, or sent back for more work | `mgmt.undecided.venture-decision-other-than-authorized-or-declined` | Open | Stops and raises the open question (entry, open question 6) |
+| A member of the Management Team has a personal stake in the proposal | `mgmt.undecided.personal-stake-in-decision` | Open: no source says how this changes the decision | Stops and raises the open question with Governance, which sets the conflict-of-interest rule |
+
+## Rules enforced
+
+- `mgmt:catalog/policy/venture-authorization-reserved-to-the-management-team`: guarantee 3 and the error `mgmt.not-permitted.venture-authorization-outside-management-team`.
+- `pt:catalog/invariant/consensus-not-voting`, through the common consensus slot: precondition 3 and guarantee 5.
+- Management domain map, Capital planning row (no catalog entry beyond `mgmt:catalog/policy/portfolio-capital-apart-from-corporate-own-spending`): guarantee 6.
+
+## Related capabilities
+
+Edges inside `mgmt:journey/new-venture-to-running-team` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| New venture authorization | requires | New venture proposal (`pt:capability/new-venture-proposal`) | Precondition 1: the proposal is what is decided (context-map row; graph edge "source of proposals; destination of decisions") |
+| New venture authorization | requires | Strategic theme setting (`mgmt:capability/strategic-theme-setting`) | Precondition 2: strategic fit is judged against the themes and goals (context map, Strategy to Product portfolio management) |
+| New venture authorization | requires | Consensus decision-making (`mgmt:capability/consensus-decision-making`) | Precondition 3: the decision recorded is the Management Team's consensus (journey stage 3; rests on entry, open question 1) |
+| Investment case management (`mgmt:capability/investment-case-management`) | precedes | New venture authorization | Order only: journey stage 2 before stage 3. Whether the case is a condition is open |
+| New venture authorization | precedes | Capital allocation (`mgmt:capability/capital-allocation`) | Order only: journey stage 3 before stage 4. The capital allocation contract requires an investment case, not an authorization |
+| Venture establishment (`mgmt:capability/venture-establishment`) | requires | New venture authorization | The graph describes it as standing up "an authorized venture"; no venture exists without guarantee 1 |
+
+Not reported: an edge to the other three Product Team capabilities of stage 1 (they feed the proposal, not this capability), and to Authorized venture handover (the Product Team's to state).
+
+## Links
+
+- Capability entry: [`../capabilities/new-venture-authorization.md`](../capabilities/new-venture-authorization.md)
+- Specification: [`../specifications/new-venture-authorization.feature`](../specifications/new-venture-authorization.feature)
+- Rules: [`../policies/venture-authorization-reserved-to-the-management-team.md`](../policies/venture-authorization-reserved-to-the-management-team.md)
+- Decisions: Management domain map, Decisions from review, "Where does product portfolio management sit?", "How do the executives fit a Management Team that decides by consensus?", "How are the Management Team's own deadlocks resolved?"
+- Cross-domain contracts it relies on: [`product-portfolio-management-to-new-product-ontology-proposals-venture-decisions`](product-portfolio-management-to-new-product-ontology-proposals-venture-decisions.md) (draft)
+
+## Open questions
+
+1. Whose decision the authorization is (entry, open question 1). Precondition 3, guarantee 5 and three scenarios rest on the answer.
+2. Whether an approved investment case is a precondition, and whether the decision waits on a funding envelope (entry, open question 3).
+3. Whether the authorization hands team capacity needs to Talent acquisition (entry, open question 5). The row exists in the context map; no cross-domain contract is written for it here.
+4. `mgmt:journey/venture-financial-setup` starts from "Receipt of the authorized venture" in Finance & Investor Relations. No context-map row carries a venture decision from Product portfolio management to Capital planning or Accounting & financial reporting; the rows carry investment cases and funding envelopes only.
+5. `tech:journey/new-product-ontology-start` uses this capability at its stage 1. No context-map row carries a venture decision to the Technical Team.
+6. How the decision is recorded beside the Management Team's own decision record (`mgmt:capability/team-decision-recording`): one record or two is not stated.

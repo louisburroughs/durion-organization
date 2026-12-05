@@ -1,0 +1,100 @@
+---
+id: pt:catalog/contract/product-business-model-outline
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/product-business-model-outline
+graph_nodes: [pt:capability/product-business-model-outline]
+sources:
+  - pt:catalog/capability/product-business-model-outline
+  - pt:catalog/specification/product-business-model-outline
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+---
+
+# Product business model outline: capability contract
+
+Promises whoever prepares a venture proposal, and Product portfolio management which weighs it, that a business model outline in a proposal has been approved by the accountable role on assumptions that role has stated, and that it sets out how the proposed product would earn and what it would need before it pays for itself. It sits in **New product & ontology proposals** (Product Team, Product Evolution). `mgmt:journey/new-venture-to-running-team` uses it at stage 1. The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The proposed product | The new product idea the proposal is for | New product & ontology proposals | no | always |
+| The assumptions | What the earnings and funding needs are modelled from | Venture proposer (candidate role), who must own them (graph, mode reason) | no | always |
+| Commercial analysis from the existing product | Analysis drawn from the existing product | Business analyst (candidate role) | no | Open |
+| Experience of plans, prices and subscriptions | What the existing product has shown | Pricing & subscriptions (graph edge). Open: no context-map row carries it | no | Open |
+| Explanation of product economics | How product economics work, for the outline | Product economics & profit participation (Business Support Team; graph edge). Open: no context-map row carries it into this subdomain | no | Open |
+| The approval of the outline | That the accountable role approves or declines the drafted outline | Venture proposer (candidate role) | no | always, before the outline is part of a proposal |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The business model outline | How the proposed product would earn, what it would need before it pays for itself, and the assumptions behind both | New product & ontology proposals (`pt:capability/new-venture-proposal`); with the proposal, Product portfolio management (Management Team) | no |
+
+`pt:journey/new-product-initial-budget` also has the outline received in Team budget & P&L of the new or receiving team; no context-map row carries it there (open question 4).
+
+## Preconditions
+
+1. A venture proposal is being prepared for a new product idea (scenario "An approved outline becomes part of the venture proposal", Given).
+2. The accountable role has stated the assumptions the outline rests on (same scenario; "An outline without owned assumptions is not approved"; graph, mode reason).
+3. Before the outline is part of a proposal: the accountable role has approved it ("An outline that is not approved is not part of a proposal"; rests on the candidate mode).
+
+## Guarantees
+
+1. An approved outline states how the proposed product would earn and what it would need before it pays for itself, with its assumptions ("An approved outline becomes part of the venture proposal"; graph description).
+2. An outline is never approved on assumptions the accountable role has not stated ("An outline without owned assumptions is not approved").
+3. An outline that is not approved is never part of a venture proposal ("An outline that is not approved is not part of a proposal").
+4. The outline requests no funding and is not an investment case: it reaches Product portfolio management only as part of the proposal and nothing is sent to Capital planning ("The outline asks for no funding"; Management context map, section 2).
+5. The outline names no person and holds no personal data (Inputs and Outputs; no scenario).
+
+It promises nothing about whether the product will be funded, how a product that is not yet profitable is funded, or whether its pricing fits any limit (open questions 2 and 5).
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| Approval is asked for and the assumptions have not been stated | `pt.not-ready.business-model-assumptions-not-stated` | The outline is not approved (guarantee 2) | Have the accountable role state the assumptions |
+| The outline is asked for as part of a proposal and has not been approved | `pt.not-ready.business-model-outline-not-approved` | It is not part of the proposal (guarantee 3) | Take the draft to approval |
+| The drafted outline is declined at approval | `pt.declined.business-model-outline-not-accepted` | The draft does not stand | Change the draft and propose it again |
+| An outline is looked for and none exists for the proposed product | `pt.not-found.business-model-outline-not-found` | Nothing is returned as an outline | Have one prepared |
+| The outline is to state how the product is funded before it pays for itself | `pt.undecided.funding-of-unprofitable-product` | Open: the outline states the need only | Stops and raises the open question (domain map, open question 4) |
+| The caller asks whether the outline meets the incubation criteria | `pt.undecided.incubation-criteria-undefined` | Open: no criteria exist | Stops and raises the open question (domain map, open question 5) |
+
+## Rules enforced
+
+No catalog policy or invariant exists for this capability. It upholds two statements that have no catalog entry: the Management Team decides whether to authorize a new venture (Product Team domain map; guarantee 4), and the investment case is the one published message to Capital planning (Management context map, section 2; guarantee 4).
+
+## Related capabilities
+
+Edges to capabilities of `mgmt:journey/new-venture-to-running-team` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| New venture proposal (`pt:capability/new-venture-proposal`) | requires | Product business model outline | The outline is set out "as part of a new product proposal" (graph description); the proposal's precondition 1 |
+| Product business model outline | precedes | Investment case management (`mgmt:capability/investment-case-management`) | Stage 1 before stage 2. Mere order: no source says the case is drawn from the outline (open question 3) |
+
+Not reported: an edge from Opportunity assessment (reported in that contract as `precedes`).
+
+## Links
+
+- Capability entry: [`../capabilities/product-business-model-outline.md`](../capabilities/product-business-model-outline.md)
+- Specification: [`../specifications/product-business-model-outline.feature`](../specifications/product-business-model-outline.feature)
+- Rules: none in the catalog
+- Decisions: none recorded for this capability.
+- Cross-domain contracts it relies on: [`new-product-ontology-proposals-to-product-portfolio-management-proposals`](new-product-ontology-proposals-to-product-portfolio-management-proposals.md) carries the outline as part of the proposal.
+
+## Open questions
+
+1. What an outline must contain; the incubation criteria are not defined.
+2. How a product that is not yet profitable is funded; the operating model's line on corporate retained funds and new-product incubation is marked proposed there.
+3. How the outline relates to the investment case prepared at stage 2.
+4. No context-map row carries Pricing & subscriptions' experience or Business Support's explanation of product economics into this subdomain, or the outline to Team budget & P&L of the new or receiving team.
+5. Whether pricing assumptions must fit the team pricing limit of the existing product.

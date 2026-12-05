@@ -1,0 +1,78 @@
+---
+id: pt:catalog/contract/new-product-ontology-proposals-to-domain-modeling-context-mapping-proposed-ontology
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: cross-domain
+context_map_link:
+  from: pt:subdomain/new-product-ontology-proposals
+  to: pt:subdomain/domain-modeling-context-mapping
+  carries: proposed ontology
+  maps: [ontologies/product-team/domain-models/context-map.md]
+graph_nodes: [pt:subdomain/new-product-ontology-proposals, pt:subdomain/domain-modeling-context-mapping]
+sources: [ontologies/product-team/domain-models/context-map.md, ontologies/product-team/domain-models/domain-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/product-team/knowledge-graph/graph.yaml, pt:catalog/capability/proposed-ontology-drafting, pt:catalog/specification/proposed-ontology-drafting, pt:catalog/contract/proposed-ontology-drafting]
+---
+
+# New product & ontology proposals to Domain modeling & context mapping, proposed ontology: cross-domain contract
+
+Promises Domain modeling & context mapping (Product Team, Product Ontology domain) that the proposed ontology it is given is an outline the Venture proposer has approved, and that it is a proposal only. The link is inside one team but between two of its domains (Product Evolution and Product Ontology), so only an agreed message crosses.
+
+## Context-map link realized
+
+- Product Team context map, section 1, Subdomain connections: "New product & ontology proposals | Domain modeling & context mapping | proposed ontology | A new product starts with a proposed ontology" (`ontologies/product-team/domain-models/context-map.md`).
+- The same map, section 2, between domains: "Product Evolution → Product Ontology | Customer–supplier | Scope changes and new proposals start with the model."
+
+The graph gives the same link as the capability's relation to Domain modeling & context mapping: "destination and modeling of the proposed ontology". The word "modeling" there points to something coming back from Domain modeling & context mapping; the context-map row runs one way only (question 2).
+
+## Owner
+
+New product & ontology proposals (Product Team, Product Evolution) owns the meaning of "proposed ontology". Domain modeling & context mapping is its customer. (A subdomain says where the responsibility lives; the accountable role is a separate question.)
+
+## Exposed
+
+| What | Kind of fact | Personal data | When it is available |
+| --- | --- | --- | --- |
+| The proposed ontology | The approved outline of the ontology a new product would start from. Open: what it contains (capability entry, open question 1) | no | When the Venture proposer has approved the outline (`pt:catalog/contract/proposed-ontology-drafting`, guarantees 1 and 3) |
+
+## Required
+
+| What | Kind of fact | Personal data | When it is needed |
+| --- | --- | --- | --- |
+| Open | The map shows nothing flowing this way. The graph names the Domain modeler's "Modelling of the proposed ontology's subdomains and contexts" as a contribution to the drafting (question 2) | no | Open |
+
+## Permitted interactions
+
+An **agreed message** between two domains of one team.
+
+| Who (subdomain or role) | May | May not |
+| --- | --- | --- |
+| New product & ontology proposals | Make the approved proposed ontology available | Present a draft outline as the proposed ontology; present the proposed ontology as an authorized venture or as approved meaning (capability contract, guarantees 2 and 4) |
+| Domain modeling & context mapping | Start the modelling of a new product from the proposed ontology. What it does with it before a venture is authorized is Open (question 1) | Treat the proposed ontology as an agreed model or as approved meaning; agreed models are recorded only through Catalog stewardship & change control (context map, "agreed model") |
+
+## Shared meaning
+
+| Term | Glossary | Note |
+| --- | --- | --- |
+| Proposed ontology | Product Team | Proposed term; not yet in a glossary (reported in the run's notes) |
+| Product ontology guidelines | Product Team | Proposed term; not yet in a glossary. The guidelines themselves are in `guidelines/product-ontology/` |
+
+## Error behaviour
+
+| When | Code | What the other side does next |
+| --- | --- | --- |
+| No outline has been approved by the Venture proposer | `pt.not-ready.proposed-ontology-not-approved` | Waits; a draft outline is not the proposed ontology |
+
+## Links
+
+- Capability contracts on each side: [`proposed-ontology-drafting.md`](proposed-ontology-drafting.md). No capability contract exists yet on the receiving side (Strategic domain modeling, `pt:capability/strategic-domain-modeling`, is used at the same journey stage and has no catalog entry).
+- Specifications: [`../specifications/proposed-ontology-drafting.feature`](../specifications/proposed-ontology-drafting.feature)
+- Rules: none in a catalog.
+- Decisions: none.
+
+## Open questions
+
+1. Which Domain modeling & context mapping is meant, and when: the proposing team's, while the proposal is prepared (`pt:journey/new-product-proposal`, stage 3), the new team's, after authorization (`pt:journey/initial-ontology-establishment`, stage 1), or both. If the new team's, the same proposed ontology also travels by Authorized venture handover, and the two must not become two versions.
+2. Whether anything flows back. The graph has the Domain modeler contribute modelling to the drafting; the context map shows one direction only.
+3. Which capability in Domain modeling & context mapping receives the proposed ontology is not named by the map; Strategic domain modeling is used at the same stage of `pt:journey/new-product-proposal`.
+4. The Technical Team's journey `tech:journey/new-product-ontology-start` takes the proposed ontology in at stage 1. No context-map row carries a proposed ontology to the Technical Team; this contract does not cover it.

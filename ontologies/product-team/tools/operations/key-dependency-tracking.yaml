@@ -1,0 +1,211 @@
+# Tool design for the capability "Key dependency tracking". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/key-dependency-tracking, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the team manages its own key-person dependency. No operation
+# here gives a company-wide view, holds or uses emergency access, reallocates
+# a responsibility, changes a TMLU, changes access or hires anyone.
+
+id: "pt:tools/operations/key-dependency-tracking"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/key-dependency-tracking"
+contract: "pt:catalog/contract/key-dependency-tracking"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/key-dependency-tracking/propose-key-dependency-findings"
+    purpose: "Prepare the list of places where the product's operation, knowledge or critical access rests with a single holder, each with a proposed remedy."
+    kind: command
+    when_to_use: >-
+      Use it when the team reviews its key dependencies, or when a change in the team, its responsibilities or its production access may have left something with one holder.
+      Nothing stands until the Continuity steward has agreed it.
+    when_not_to_use: >-
+      Do not use it to get a view across teams: each team manages its own and there is no company-wide view.
+      It starts no remedy, and it never reallocates a responsibility, changes a TMLU or changes access.
+    inputs:
+      - fact: "Who holds which responsibility"
+        from: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "No context-map row carries it (contract open question 1)."
+      - fact: "The product's production accounts and provider access"
+        from: "pt:subdomain/devops"
+        personal_data: true
+        required: always
+        note: "No context-map row carries it (contract open question 1)."
+      - fact: "Single-holder operational knowledge"
+        from: "pt:role/site-reliability-engineer"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "The proposed key dependency findings, each with a proposed remedy, awaiting agreement"
+        to: "pt:role/continuity-steward"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 2, 3, 6]
+    errors:
+      - "pt.not-ready.dependency-sources-not-available"
+      - "pt.undecided.key-dependency-criteria"
+      - "pt.undecided.team-side-without-members"
+    permission: "pt:permission/key-dependency-tracking/propose-key-dependency-findings"
+    callers:
+      roles:
+        - "pt:role/continuity-steward"
+        - "pt:role/site-reliability-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/continuity-steward"
+      moment: before_effect
+      what_is_approved: "Each finding that something rests with a single holder, and its remedy, before either stands."
+    open: true
+    open_note: "Contract open questions 1, 3 and 6: no agreed message carries the sources; what makes an account critical or a dependency a threat is not defined; whether vendor dependencies are tracked here."
+
+  - id: "pt:operation/key-dependency-tracking/approve-key-dependency-findings"
+    purpose: "Agree the findings and their remedies so that they stand as the team's key dependencies."
+    kind: command
+    when_to_use: >-
+      Use it when the holder of the accountable role has read the proposed findings and agrees, finding by finding, that each is a key dependency and that its remedy is the one to pursue.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      A finding that is not agreed does not stand and no remedy is started on it.
+      It carries out no remedy.
+    inputs:
+      - fact: "The proposed key dependency findings, each with a proposed remedy"
+        from: "pt:subdomain/product-succession-continuity"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "The Continuity steward's agreement"
+        from: "pt:role/continuity-steward"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The agreed key dependency findings"
+        to: "pt:subdomain/product-succession-continuity"
+        personal_data: true
+      - fact: "The agreed key dependency findings"
+        to: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3]
+    errors:
+      - "pt.declined.key-dependency-finding-not-agreed"
+      - "pt.undecided.team-side-without-members"
+    permission: "pt:permission/key-dependency-tracking/approve-key-dependency-findings"
+    callers:
+      roles:
+        - "pt:role/continuity-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/continuity-steward"
+      moment: before_effect
+      what_is_approved: "Each finding that something rests with a single holder, and its remedy."
+    open: true
+    open_note: "Contract open questions 4 and 5: who agrees when nobody holds the accountable role; whether the team agrees findings by consensus."
+
+  - id: "pt:operation/key-dependency-tracking/record-dependency-reduced"
+    purpose: "Record that a listed dependency is shared or documented and that cover is in place."
+    kind: command
+    when_to_use: >-
+      Use it when the agreed remedy has been carried out where it sits and the Continuity steward agrees that it has.
+    when_not_to_use: >-
+      Do not use it to carry a remedy out: reallocation sits in Responsibilities & TMLUs, access requests go from DevOps, and hiring sits in Membership & hiring.
+      Do not use it while no cover is in place.
+    inputs:
+      - fact: "The agreed key dependency findings"
+        from: "pt:subdomain/product-succession-continuity"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "That a remedy has been carried out"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "From Responsibilities & TMLUs, SRE or Catalog stewardship & change control; for spread access the source is open (gap on stage 4 of pt:journey/key-person-dependency-reduction)."
+    outputs:
+      - fact: "That a dependency is reduced"
+        to: "pt:subdomain/product-succession-continuity"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [5, 6]
+    errors:
+      - "pt.not-ready.key-dependency-finding-not-agreed"
+      - "pt.not-ready.dependency-remedy-not-carried-out"
+      - "pt.not-permitted.dependency-remedy-sits-elsewhere"
+      - "pt.not-found.key-dependency-not-found"
+    permission: "pt:permission/key-dependency-tracking/record-dependency-reduced"
+    callers:
+      roles:
+        - "pt:role/continuity-steward"
+        - "pt:role/site-reliability-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/continuity-steward"
+      moment: before_effect
+      what_is_approved: "That the remedy has been carried out: the dependency is shared or documented and cover is in place."
+    open: true
+    open_note: "Contract open question 1 and the journey gap on spreading critical access: no agreed message says a remedy has been carried out."
+
+  - id: "pt:operation/key-dependency-tracking/read-key-dependencies"
+    purpose: "Read the team's agreed key dependencies, their remedies and which are reduced."
+    kind: query
+    when_to_use: >-
+      Use it inside the team to see what rests with a single holder, for example in a continuity review, a reallocation of responsibilities, or the assessment of what remains when the team is rebuilt.
+    when_not_to_use: >-
+      It changes nothing.
+      It gives no emergency access: break-glass access is held by the Management Team, in Workplace technology & support.
+      It is the team's own view, not a company-wide one.
+    inputs:
+      - fact: "The product or the dependency asked about"
+        from: "pt:subdomain/product-succession-continuity"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The agreed key dependency findings"
+        to: "pt:subdomain/product-succession-continuity"
+        personal_data: true
+      - fact: "What remains covered"
+        to: "mgmt:role/portfolio-steward"
+        personal_data: true
+    preconditions: []
+    guarantees: [3, 4]
+    errors:
+      - "pt.not-found.key-dependency-not-found"
+      - "pt.not-permitted.break-glass-access-held-by-management-team"
+      - "pt.undecided.key-dependency-report-not-agreed"
+    permission: "pt:permission/key-dependency-tracking/read-key-dependencies"
+    callers:
+      roles:
+        - "pt:role/continuity-steward"
+        - "pt:role/site-reliability-engineer"
+        - "pt:role/tmlu-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1, 2 and 7: whether and how the Portfolio steward, Workplace technology & support or Enterprise risk read or are sent these facts is not agreed, so no caller outside the team is listed."
+
+events: []
+
+open_questions:
+  - "No event is written: no context-map row and no cross-domain contract carries the critical accounts to Workplace technology & support, the continuity risk to Enterprise risk, or what remains covered to Product portfolio management (contract open question 1)."
+  - "The Management contract for Product Team rebuilding takes 'what remains of the team' as an input from Product succession & continuity; read-key-dependencies names the Portfolio steward as a destination only, not as a caller, until a message is agreed (contract open question 2)."
+  - "Every operation but one touches personal data (which member alone holds a responsibility, knowledge or access); the flags have not been reviewed by Data Management & Security."
+  - "The mode's rule puts an approval block on record-dependency-reduced; whether the listing of single-holder access is better treated under the secondary mode (deterministic) is for the Technical Team's method and the steward."

@@ -1,0 +1,146 @@
+# Tool design for the capability "Member exchange". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/member-exchange, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible (pt:catalog/invariant/consensus-not-voting;
+# pt:catalog/policy/team-arranges-member-exchanges): an exchange is the
+# team's own agreement by consensus, with the other team's agreement. The
+# capability is human-only: no AI agent may call any operation here. Nobody
+# approves the team's agreement: no approval block.
+
+id: "pt:tools/operations/member-exchange"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/member-exchange"
+contract: "pt:catalog/contract/member-exchange"
+
+mode: "human-only"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/member-exchange/record-exchange-proposal"
+    purpose: "Record that an exchange of members with another team has been proposed, by the team or by the other team."
+    kind: command
+    when_to_use: >-
+      Use it when the team, or another team, proposes an exchange of members, so that the proposal can be brought to the team's consensus decision.
+    when_not_to_use: >-
+      It agrees nothing and moves nobody.
+      Do not use it for a member taken from those the Technical Team makes available, for a hire from outside Durion, or for removing a member with nobody coming in return.
+    inputs:
+      - fact: "Which teams, and which member would leave and which would join"
+        from: "pt:role/membership-coordinator"
+        personal_data: true
+        required: always
+        note: "Where in the other team a proposal comes from is open (contract open question 2)."
+    outputs:
+      - fact: "Which teams, and which member would leave and which would join"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+    preconditions: []
+    guarantees: [6]
+    errors:
+      - "pt.undecided.member-exchange-procedure"
+    permission: "pt:permission/member-exchange/record-exchange-proposal"
+    callers:
+      roles:
+        - "pt:role/membership-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 2 (which teams an exchange may be made with, and where the other team's proposal comes from) and open question 8 (a move the Management Team decides in a product transfer)."
+
+  - id: "pt:operation/member-exchange/record-exchange-outcome"
+    purpose: "Record the exchange as agreed, once the team has reached consensus and the other team has agreed, or record that no exchange was agreed."
+    kind: command
+    when_to_use: >-
+      Use it once the team's consensus decision on a proposed exchange has ended and the other team's own decision is known.
+    when_not_to_use: >-
+      Never use it to record an exchange agreed by vote, by one member alone or by one team alone: without both agreements the only record is that no exchange was agreed.
+      It changes nobody's employment, role, pay or access, sets no commitment and holds no TMLU.
+    inputs:
+      - fact: "Which teams, and which member would leave and which would join"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: "The recorded proposal."
+      - fact: "That the team agrees to the exchange, or that the matter is undecided"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: "The team's consensus decision."
+      - fact: "That the other team has agreed to the exchange, by its own decision"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "No context-map row carries it; how it is recorded is not defined (contract open question 2)."
+      - fact: "That the member agrees to move"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "Contract open question 1: no rule says it is a condition."
+    outputs:
+      - fact: "Which teams, which member leaves and which joins"
+        to: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+      - fact: "That no exchange was agreed"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5, 6]
+    errors:
+      - "pt.not-ready.exchange-not-proposed"
+      - "pt.declined.consensus-not-reached"
+      - "pt.not-ready.other-team-agreement-not-received"
+      - "pt.not-permitted.tmlu-content-not-held-here"
+      - "pt.undecided.member-exchange-procedure"
+    permission: "pt:permission/member-exchange/record-exchange-outcome"
+    callers:
+      roles:
+        - "pt:role/membership-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 (the members' own agreement), 2 (how the other team's agreement is shown), 3 (who outside the team is told), 4 (conditions of an exchange) and 5 (where a failed consensus on an exchange goes)."
+
+  - id: "pt:operation/member-exchange/read-agreed-exchange"
+    purpose: "Read whether an exchange has been agreed, and which member leaves and which joins."
+    kind: query
+    when_to_use: >-
+      Use it when reallocating the outgoing member's responsibilities or preparing to bring the incoming member into the team, to rely on the recorded agreed exchange.
+    when_not_to_use: >-
+      It shows no commitment, no TMLU and nothing about a member's role, pay or employment record.
+    inputs:
+      - fact: "Which teams, which member leaves and which joins"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "Which teams, which member leaves and which joins"
+        to: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 5, 6]
+    errors:
+      - "pt.not-found.agreed-exchange-not-found"
+    permission: "pt:permission/member-exchange/read-agreed-exchange"
+    callers:
+      roles:
+        - "pt:role/membership-coordinator"
+        - "pt:role/tmlu-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 9: what the team may keep about the member coming to it, and for how long, is not recorded."
+
+open_questions:
+  - "No event is written: no cross-domain contract exists, and no context-map row carries an agreed exchange to the other team, to the Management Team or to Business Support (contract open question 3)."
+  - "Nothing here tells the Management Team of the agreed move; mgmt:journey/employee-transfer-between-teams records that no Human Resources capability receives a transfer explicitly."
+  - "Nothing here asks for a change of access; bss:journey/person-access-lifecycle records that no signal from a team to Identity & access management is described."
+  - "The other team's agreement is an input fact with no source: the other team's side of an exchange has no capability in any graph."

@@ -1,0 +1,205 @@
+# Tool design for the capability "Product Team rebuilding". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/product-team-rebuilding, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+# No AI agent may call any operation here (mode human-only). No operation chooses a person:
+# each records what the holder of a role has decided.
+
+id: "mgmt:tools/operations/product-team-rebuilding"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/product-team-rebuilding"
+contract: "mgmt:catalog/contract/product-team-rebuilding"
+
+mode: "human-only"
+provider: "in-house"
+
+realization: manual
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a portfolio and workforce planning workspace Durion builds."
+
+operations:
+  - id: "mgmt:operation/product-team-rebuilding/read-rebuilding-status"
+    purpose: "Read whether a Product Team is being rebuilt or selects and hires for itself."
+    kind: query
+    when_to_use: >-
+      Use it before a member is chosen for a team, or when the team needs to know whether
+      the choice of its members is its own again.
+    when_not_to_use: >-
+      Do not use it to learn who was chosen or who remains: it names no person. It changes nothing.
+    inputs:
+      - fact: "Which Product Team"
+        from: open
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Whether a team is being rebuilt or selects for itself"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: false
+      - fact: "Whether a team is being rebuilt or selects for itself"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+    preconditions: []
+    guarantees: [3]
+    errors: []
+    permission: "mgmt:permission/product-team-rebuilding/read-rebuilding-status"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+        - "mgmt:role/chief-technology-officer"
+        - "pt:role/membership-coordinator"
+        - "pt:role/team-governance-liaison"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Whether Business Support reads this to learn that a team is being rebuilt is open: no agreed message tells it (entry open question 5), so no Business Support role is a caller."
+
+  - id: "mgmt:operation/product-team-rebuilding/record-rebuilding-start"
+    purpose: "Record that a Product Team has lost most of its people and is being rebuilt, with what remains and what the product needs."
+    kind: command
+    when_to_use: >-
+      Use it when the holder of the accountable role has established that a Product Team has lost
+      most of its people and takes up its rebuilding.
+    when_not_to_use: >-
+      Do not use it for a team that selects and hires for itself, or to determine that a team is failing.
+      It chooses nobody.
+    inputs:
+      - fact: "That a Product Team has lost most of its people"
+        from: open
+        personal_data: false
+        required: always
+        note: "Open: what 'most' means and who reports it (contract Inputs)."
+      - fact: "What remains of the team"
+        from: "pt:subdomain/product-succession-continuity"
+        personal_data: true
+        required: always
+      - fact: "The technical skills the product needs"
+        from: "mgmt:role/chief-technology-officer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Whether a team is being rebuilt or selects for itself"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1]
+    errors:
+      - "mgmt.undecided.team-loss-not-defined"
+      - "mgmt.not-permitted.team-selects-for-itself"
+    permission: "mgmt:permission/product-team-rebuilding/record-rebuilding-start"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "What 'lost most of its people' means, and whether a decision to rebuild is taken as such, are open (contract open question 2; entry open question 3)."
+
+  - id: "mgmt:operation/product-team-rebuilding/record-member-choice"
+    purpose: "Record the person the holder of the accountable role has chosen as a member of the team being rebuilt."
+    kind: command
+    when_to_use: >-
+      Use it when a person has been chosen for a team that is being rebuilt, for a published role.
+    when_not_to_use: >-
+      Never use it for a team that selects and hires for itself. It does not employ the person,
+      and it does not compare or rank people.
+    inputs:
+      - fact: "The member chosen for the team"
+        from: "mgmt:role/portfolio-steward"
+        personal_data: true
+        required: always
+      - fact: "Members available for transfer"
+        from: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: true
+        required: conditional
+        note: "When a member is sought by transfer. Open: no context-map row carries it to the Management Team."
+    outputs:
+      - fact: "The member chosen for the team"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 5]
+    errors:
+      - "mgmt.not-permitted.team-selects-for-itself"
+      - "mgmt.not-found.no-person-available-for-team"
+      - "mgmt.withdrawn.chosen-person-declined"
+      - "mgmt.undecided.remaining-members-object-to-choice"
+    permission: "mgmt:permission/product-team-rebuilding/record-member-choice"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+        - "mgmt:role/chief-technology-officer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Whether the remaining members take part in the choice is open (contract open question 3). Where the record of a person chosen is held is open: Human Resources holds personal data about people, and the portfolio is said never to ask for named people (contract open question 1)."
+
+  - id: "mgmt:operation/product-team-rebuilding/hand-over-chosen-member"
+    purpose: "Hand a person chosen to Talent acquisition to be taken on, when not yet an employee, and to the team."
+    kind: command
+    when_to_use: >-
+      Use it when a choice has been recorded and the person is to join the team.
+    when_not_to_use: >-
+      Do not use it to approve, offer or employ: that is new-hire intake and the offer of employment.
+      Do not use it while no agreed message carries a named person across the boundary.
+    inputs:
+      - fact: "The member chosen for the team"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The member chosen for the team"
+        to: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+      - fact: "The member chosen for the team"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [4]
+    errors:
+      - "mgmt.undecided.chosen-person-handover-not-agreed"
+      - "mgmt.withdrawn.chosen-person-declined"
+    permission: "mgmt:permission/product-team-rebuilding/hand-over-chosen-member"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries a named person from Product portfolio management to Talent acquisition or to the team (contract open question 1). Whether the hire approval, the offer and the checks apply is open (open question 4)."
+
+  - id: "mgmt:operation/product-team-rebuilding/record-return-of-hiring"
+    purpose: "Record that the team has enough members to run its product and has resumed its own selection and hiring."
+    kind: command
+    when_to_use: >-
+      Use it when rebuilding ends. From then on no member is chosen for the team here.
+    when_not_to_use: >-
+      Do not use it while members are still being chosen for the team.
+    inputs:
+      - fact: "That the team can select and hire for itself again"
+        from: open
+        personal_data: false
+        required: always
+        note: "Open: what shows it, and who says so."
+    outputs:
+      - fact: "That the team has resumed its own selection and hiring"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [2, 3]
+    errors:
+      - "mgmt.undecided.team-able-to-hire-again-not-defined"
+    permission: "mgmt:permission/product-team-rebuilding/record-return-of-hiring"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "What shows that the team can hire for itself again is not defined (contract open question 2; gaps in mgmt:journey/product-team-rebuild stage 6 and pt:journey/team-rebuild stage 4)."
+
+open_questions:
+  - "No event is defined: no cross-domain contract and no context-map row carries a person chosen, the return of hiring to the team, or a notice to Business Support that a team is being rebuilt."
+  - "The capability's secondary mode is AI-assisted (candidate search). No search operation is designed: where candidates come from other than Technical Team transfers is not recorded, and the primary mode allows no AI agent."
+  - "Members available for transfer are named as an input fact; the Technical context map sends them to Product Teams and Business Support only."

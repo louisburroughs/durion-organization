@@ -1,0 +1,224 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/ip-ownership-and-assignment-approval"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/ip-ownership-and-assignment-approval"
+contract: "mgmt:catalog/contract/ip-ownership-and-assignment-approval"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: not grouped."
+
+operations:
+  - id: "mgmt:operation/ip-ownership-and-assignment-approval/read-ip-assignment-decision"
+    purpose: "Read the Management Team's decision on a prepared IP assignment: approved, or declined."
+    kind: query
+    when_to_use: >-
+      Use it when something has to rest on whether an IP assignment was approved,
+      for example before it is executed or before a venture's hand-over is treated as complete.
+    when_not_to_use: >-
+      Do not use it to read Durion's IP record or the assignment itself: it returns the decision only.
+      It changes nothing.
+    inputs:
+      - fact: "Which prepared IP assignment"
+        from: open
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The decision on the assignment"
+        to: open
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "mgmt.not-found.ip-assignment-not-found"
+      - "mgmt.not-ready.ip-assignment-not-approved"
+      - "mgmt.undecided.ip-record-holder"
+    permission: "mgmt:permission/ip-ownership-and-assignment-approval/read-ip-assignment-decision"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+        - "mgmt:role/corporate-secretary"
+        - "mgmt:role/chief-technology-officer"
+        - "bss:role/ip-recorder"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries the decision back to Intellectual property support (contract open question 1); the IP recorder is named as a caller because the Business Support journeys update the IP record after the approval."
+
+  - id: "mgmt:operation/ip-ownership-and-assignment-approval/propose-ip-assignment-check"
+    purpose: "Check a prepared IP assignment and put the result to the approver."
+    kind: command
+    when_to_use: >-
+      Use it when Intellectual property support has handed over a prepared assignment for approval.
+    when_not_to_use: >-
+      Do not use it to approve, change or redraft an assignment: a check is never an approval,
+      and preparing stays with Intellectual property support. Not for licences or registrations.
+    inputs:
+      - fact: "The prepared IP assignment"
+        from: "bss:subdomain/intellectual-property-support"
+        personal_data: true
+        required: always
+        note: "Personal data where the other party is a person."
+      - fact: "The technical assets the assignment covers"
+        from: "mgmt:role/chief-technology-officer"
+        personal_data: false
+        required: open
+        note: "Open: when it is needed."
+    outputs:
+      - fact: "The result of the check"
+        to: "mgmt:role/portfolio-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 5]
+    errors:
+      - "mgmt.not-ready.ip-assignment-not-prepared"
+      - "mgmt.not-permitted.ip-licensing-out-of-scope"
+      - "mgmt.undecided.ip-registration-approval"
+      - "mgmt.undecided.ip-assignment-approval-criteria"
+    permission: "mgmt:permission/ip-ownership-and-assignment-approval/propose-ip-assignment-check"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/portfolio-steward"
+      moment: before_effect
+      what_is_approved: "The result of the check, before it stands as the basis for a decision on the assignment."
+    open: true
+    open_note: "What is checked is not recorded (entry open question 7), and nothing on the law is in the RAG (entry open question 8)."
+
+  - id: "mgmt:operation/ip-ownership-and-assignment-approval/approve-ip-assignment"
+    purpose: "Approve a prepared IP assignment for the Management Team."
+    kind: command
+    when_to_use: >-
+      Use it when the holder of the approving role accepts the prepared assignment.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not sign or execute the assignment, register anything
+      or approve a licence.
+    inputs:
+      - fact: "The prepared IP assignment"
+        from: "bss:subdomain/intellectual-property-support"
+        personal_data: true
+        required: always
+        note: "Personal data where the other party is a person."
+      - fact: "The result of the check"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The decision on the assignment"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 4, 5]
+    errors:
+      - "mgmt.not-ready.ip-assignment-not-prepared"
+      - "mgmt.not-permitted.ip-licensing-out-of-scope"
+      - "mgmt.undecided.ip-approver-personal-stake"
+      - "mgmt.undecided.ip-registration-approval"
+    permission: "mgmt:permission/ip-ownership-and-assignment-approval/approve-ip-assignment"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/portfolio-steward"
+      moment: before_effect
+      what_is_approved: "That the prepared assignment is approved for the Management Team."
+    open: true
+    open_note: "Whether an assignment out of Durion needs more than this approval is open (entry open question 6)."
+
+  - id: "mgmt:operation/ip-ownership-and-assignment-approval/decline-ip-assignment"
+    purpose: "Decline a prepared IP assignment so that it does not stand."
+    kind: command
+    when_to_use: >-
+      Use it when the holder of the approving role does not accept the prepared assignment.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not redraft the assignment and does not undo one already approved.
+    inputs:
+      - fact: "The prepared IP assignment"
+        from: "bss:subdomain/intellectual-property-support"
+        personal_data: true
+        required: always
+        note: "Personal data where the other party is a person."
+    outputs:
+      - fact: "The decision on the assignment"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3]
+    errors:
+      - "mgmt.declined.ip-assignment-not-approved"
+      - "mgmt.not-ready.ip-assignment-not-prepared"
+    permission: "mgmt:permission/ip-ownership-and-assignment-approval/decline-ip-assignment"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/portfolio-steward"
+      moment: before_effect
+      what_is_approved: "That the prepared assignment is declined."
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/ip-ownership-and-assignment-approval/record-executed-ip-assignment"
+    purpose: "Record that an approved IP assignment has been executed."
+    kind: command
+    when_to_use: >-
+      Use it when an assignment the Management Team approved has been executed.
+    when_not_to_use: >-
+      Do not use it for an assignment that was not approved, and not to update Business Support's
+      record of IP assets. It does not sign anything.
+    inputs:
+      - fact: "That an approved assignment has been executed"
+        from: open
+        personal_data: false
+        required: always
+        note: "Open: which role signs."
+      - fact: "The decision on the assignment"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The record of an executed IP assignment"
+        to: "mgmt:role/corporate-secretary"
+        personal_data: true
+    preconditions: [3]
+    guarantees: [2]
+    errors:
+      - "mgmt.not-ready.ip-assignment-not-approved"
+      - "mgmt.not-found.ip-assignment-not-found"
+      - "mgmt.undecided.ip-assignment-signatory"
+      - "mgmt.undecided.ip-record-holder"
+    permission: "mgmt:permission/ip-ownership-and-assignment-approval/record-executed-ip-assignment"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+        - "mgmt:role/portfolio-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/portfolio-steward"
+      moment: before_effect
+      what_is_approved: "That the assignment recorded as executed is the one that was approved."
+    open: true
+    open_note: "Who signs, and where the record of executed assignments and Durion's IP record are kept, are open (contract open questions 2 and 3). The mode's rule puts an approval on this recording; whether a second approval is wanted is for the steward."
+
+open_questions:
+  - "No event is written: no cross-domain contract carries the decision back to Intellectual property support, and the row 'IP assignments for approval' is Business Support's to expose."
+  - "The prepared assignment is an input fact from Business Support; no operation here receives, changes or redrafts it."
+  - "No operation signs an assignment, keeps an IP register or approves a registration: each is an open question in the contract."
+  - "The personal-data flags (the other party to an assignment may be a person) have not been reviewed by Data Management & Security."

@@ -4,7 +4,7 @@
 Errors: front matter that does not parse or lacks id, status or steward; an id that does not
 match the file's path; an unknown status or rule kind; an accepted entry with no steward; a
 graph node, catalog id or RAG id that does not exist; a relative link that does not resolve;
-a capability entry without its specification; a contract for a capability with no entry; an
+a capability entry without its specification (its own, or that of the slot it fills); a contract for a capability with no entry; an
 external constraint or invariant with no source; an error code used but not defined; a rule a
 capability contract enforces with no governed_by edge in the graph; a graph
 node whose `sources` name a catalog entry that does not exist.
@@ -125,7 +125,10 @@ for path, (kind, meta, text, p, slug) in files.items():
     if kind == "capability":
         if f"{p}:capability/{slug}" not in graph_ids:
             err(path, f"no graph node {p}:capability/{slug}")
-        if not (cat / "specifications" / f"{slug}.feature").exists():
+        slot_specs = [ONT / "management" / "knowledge-catalog" / "specifications" / f"{t.split('/')[-1]}.feature"
+                      for f, ty, t in graph_edges if f == f"{p}:capability/{slug}" and ty == "is_a"]
+        # a capability that fills a slot needs only its own entry: the slot's specification covers it
+        if not (cat / "specifications" / f"{slug}.feature").exists() and not any(x.exists() for x in slot_specs):
             err(path, "capability entry has no specification")
     if kind in ("policy", "invariant"):
         rk = meta.get("rule_kind")

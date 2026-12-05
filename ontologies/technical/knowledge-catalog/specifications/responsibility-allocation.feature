@@ -1,0 +1,42 @@
+# id: tech:catalog/specification/responsibility-allocation
+# status: draft
+# steward: TBD
+# capability: tech:capability/responsibility-allocation
+# sources: ontologies/technical/domain-models/domain-map.md (Team Management, Responsibilities & TMLUs),
+#          ontologies/technical/knowledge-graph/graph.yaml (mode reason, relation to Project management and
+#          role edges of the capability), ontologies/technical/domain-models/journey-map.md
+#          (new-hire-onboarding-and-assessment stage 7; first-tmlu-agreement stages 1 and 2)
+# rules: none in the Technical Team's catalog; consensus follows mgmt:catalog/capability/common-consensus-decision-making
+# Not specified because undecided: whether a placed new hire is a member on placement alone; how the
+# development plan and the first responsibilities relate; whether every allocation needs the team's consensus;
+# which capability sets the responsibilities out; where the allocation is recorded.
+# See Open questions in capabilities/responsibility-allocation.md.
+Feature: Responsibility allocation
+  Allocating the Technical Team's responsibilities among its members.
+
+  Background:
+    Given the Technical Team's responsibilities have been set out
+
+  Scenario: A new member's first responsibilities are allocated by agreement
+    Given a person has joined the Technical Team as a member
+    When the member and the team agree which responsibilities the member takes
+    Then each of those responsibilities is held by the member
+    And the allocated commitments are available to the Work coordinator for planning the team's work
+
+  Scenario: No responsibility is allocated to a member who has not agreed to take it
+    Given a responsibility has been proposed for a member
+    And the member has not agreed to take it
+    When the allocation is recorded
+    Then that responsibility is not held by the member
+    And the responsibilities already allocated stand
+
+  Scenario: A disagreement over who takes a responsibility goes to the team's consensus decision
+    Given the members do not agree who takes a responsibility
+    When the allocation is taken up
+    Then the matter is brought to the team's consensus decision, facilitated by the Consensus facilitator
+    And the responsibility is not allocated until the team has decided
+
+  Scenario: What an AI agent shows is not an allocation
+    Given an AI agent has shown the members' load, skills and the gaps in the allocation
+    When no member has agreed to take a responsibility
+    Then nothing is allocated on what the AI agent has shown

@@ -1,0 +1,45 @@
+# id: pt:catalog/specification/customer-discovery-research
+# status: draft
+# steward: TBD
+# capability: pt:capability/customer-discovery-research
+# sources: ontologies/product-team/knowledge-graph/graph.yaml (the capability, its mode, its edges to Product design & UX
+#          and to the Product designer and Practitioner researcher roles);
+#          ontologies/product-team/domain-models/journey-map.md ("Researching customer problems", stages 1 to 4;
+#          "Proposing a new product or ontology", stage 2);
+#          ontologies/product-team/domain-models/context-map.md ("Customer feedback & discovery | Product roadmap & improvement | feedback & needs");
+#          ontologies/product-team/domain-models/domain-map.md (Product Evolution, "The Management Team decides whether to authorize a new venture");
+#          bss:catalog/policy/privacy-requirements-published-once-for-every-team (points 2 and 4)
+# Not specified because undecided: which privacy safeguards apply to customer research (journey-map gap); how findings
+#          cross to Product design & UX, New product & ontology proposals or Knowledge acquisition & practitioner research
+#          (no context-map row); whether findings may identify a customer or a person; what happens when too few
+#          customers take part or a participant withdraws; who may be researched for a new product idea.
+#          See Open questions in capabilities/customer-discovery-research.md.
+Feature: Customer discovery research
+  Actively exploring customer problems through interviews, surveys and observation,
+  beyond what arrives as feedback.
+
+  Scenario: Findings on a customer problem are available to product design
+    Given the team needs to understand a customer problem that feedback alone does not explain
+    And a research question has been framed
+    When the Customer insight steward explores the problem with customers through interviews, surveys or observation
+    Then findings on the customer problem are recorded against the research question
+    And the findings are available to product design
+
+  Scenario: Findings are not a need for the roadmap
+    Given findings on a customer problem have been recorded
+    When the findings are asked for as a need for the roadmap
+    Then the findings are not given as a stated need
+    And a need reaches the roadmap only once it is stated in Customer need synthesis
+
+  Scenario: Customer research is done within the published privacy requirements
+    Given Business Support has published privacy requirements
+    When the Customer insight steward recruits customers for research
+    Then the research is done within the published privacy requirements
+    And no draft or unpublished requirement is treated as a requirement
+
+  Scenario: Findings are evidence for an opportunity assessment and decide nothing
+    Given a new product idea is being assessed
+    And findings on the problems of the customers it would serve have been recorded
+    When the Customer insight steward supplies the findings as evidence of customer needs for the opportunity assessment
+    Then the findings support the claims about who the product would serve
+    And the findings decide nothing about the venture

@@ -1,0 +1,42 @@
+# id: tech:catalog/specification/sandbox-provisioning
+# status: draft
+# steward: TBD
+# capability: tech:capability/sandbox-provisioning
+# sources: ontologies/technical/domain-models/domain-map.md (Experimentation & Innovation; scope decision
+#          "Production operations"; Decisions from review, "Lab environments"),
+#          ontologies/technical/domain-models/context-map.md (Tools-development sandboxes to Technology
+#          research & experiments), ontologies/technical/domain-models/journey-map.md (Providing a
+#          tools-development sandbox; Onboarding and assessing a new hire placed in the Technical Team, stage 3),
+#          tech:catalog/contract/new-hire-onboarding (precondition 3)
+# rules: tech:catalog/policy/tools-development-sandboxes-are-non-production
+# Not covered, because undecided: how a need for a sandbox reaches the capability; where giving a person
+# access to a sandbox sits (here, or Business Support's Access provisioning); which data may enter a sandbox;
+# where sandbox infrastructure comes from; what a sandbox definition holds; joint experiments with a
+# Product Team or a research partner.
+# See Open questions in capabilities/sandbox-provisioning.md.
+Feature: Sandbox provisioning
+
+  Scenario: A sandbox is set up from its definition for the Technical Team's tools development
+    Given an experiment, a validation or the development of a tool in the Technical Team needs a sandbox
+    And a definition for the sandbox exists
+    When the sandbox is provisioned
+    Then a sandbox is set up from its definition
+    And the sandbox is ready for use
+
+  Scenario: A lab environment is ready for a person being onboarded
+    Given a person placed in the Technical Team is to be introduced to the lab environment
+    When the lab environment is provisioned for the person
+    Then a lab environment is ready for the person
+    And the Onboarding guide can learn that it is ready
+
+  Scenario: Nothing that is provisioned is production
+    Given a sandbox is needed in the Technical Team
+    When the sandbox is provisioned
+    Then the sandbox is a non-production environment
+    And nothing is set up or run in production
+
+  Scenario: No sandbox is set up here for a Product Team's product development
+    Given a Product Team needs an environment for its own product development
+    When a tools-development sandbox is asked for to meet that need
+    Then no sandbox is set up
+    And the Product Team keeps its own sandboxes for product development

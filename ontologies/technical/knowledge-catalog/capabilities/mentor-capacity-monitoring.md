@@ -1,0 +1,113 @@
+---
+id: tech:catalog/capability/mentor-capacity-monitoring
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/mentor-capacity-monitoring]
+sources:
+  - ontologies/technical/domain-models/domain-map.md (Talent Development; Decisions from review, 5 December 2026)
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/technical/domain-models/role-map.md
+  - ontologies/management/domain-models/domain-map.md (Decisions from review, 5 December 2026)
+  - mgmt:catalog/capability/common-need-identification
+  - mgmt:catalog/contract/common-need-identification
+  - mgmt:rag/organizational-operating-model
+---
+
+# Mentor capacity monitoring
+
+Tracks whether the team has enough experienced mentors for the people it is developing and raises shortfalls. In hiring, a mentor shortfall it raises is one of the things the Technical Team's staffing need is worked out from; it states no need, opens no vacancy and decides no hire.
+
+It is the Technical Team's own addition to stage 1 of *Hiring a Technical Team member*, used alongside the slot [Need identification (common)](../../../management/knowledge-catalog/capabilities/common-need-identification.md), which the team fills with Staffing needs planning (`tech:capability/staffing-needs-planning`).
+
+## Where it sits
+
+Subdomain **Mentoring & skill growth**, in the Technical Team's **Talent Development** domain. The subdomain says where the responsibility sits; it does not act.
+
+The graph relates the capability to **Membership & hiring** in the team's Team Management domain ("action on mentor shortfalls"). The Technical Team context map has **no row** between Mentoring & skill growth and Membership & hiring: it records that the five Team Management subdomains have no links inside the team yet. See Open questions 4.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** Talent pathway steward (`tech:role/talent-pathway-steward`).
+- **Contributing:** Mentor (`tech:role/mentor`): "notice of mentor load and availability".
+- **In `tech:journey/member-hiring`, stage 1:** the Membership coordinator (`tech:role/membership-coordinator`), accountable for Staffing needs planning, receives a raised shortfall; the Talent pathway steward contributes to Staffing needs planning (role map: "input on mentor and capability needs to the team's membership and hiring decisions").
+
+## How it is done
+
+Candidate, from the graph: mode **deterministic**; provider **in-house**. Reason given there: "Comparing mentor numbers with people in development is a count against a set threshold, with shortfalls raised automatically."
+
+No threshold is set in any source (Open questions 1). Until one is, the comparison cannot say "enough" or "shortfall".
+
+## Starts when
+
+- A review of mentor load, or new placements that raise the number of people in development (`tech:journey/mentor-capacity`, trigger).
+- In hiring: the team is identifying its staffing need (`tech:journey/member-hiring`, stage 1, "Identification of the staffing need"; `tech:journey/staffing-plan-review`, stage 1).
+
+Whether it also runs on a schedule is not recorded (Open questions 3).
+
+## Ends when
+
+The comparison of mentor capacity with people in development is made, and either it shows enough experienced mentors and nothing is raised, or a mentor shortfall is raised to Membership & hiring (`tech:journey/mentor-capacity`, outcome: "a shortfall has been raised to Membership & hiring and acted on").
+
+Acting on the shortfall is outside this capability: stating the staffing need (Staffing needs planning), the team's own budget check, the consensus to open a vacancy, and any other way of closing the shortfall.
+
+## Exceptions
+
+Settled by a recorded decision:
+
+- **A shortfall is raised.** It goes into the working-out of the staffing need and nothing more: the need is not agreed by a consensus of its own, the team's own budget check comes next, and the vacancy cannot be opened until the hire fits the existing budget (Management domain map, Decisions from review, 5 December 2026). A shortfall does not override that order.
+
+Not settled; each is an open question:
+
+- What counts as enough experienced mentors is not set.
+- Mentor load and availability are not noted, or are out of date.
+- The shortfall could be closed without a hire (`tech:journey/mentor-capacity`, stage 3, "Team decision on how to close the shortfall"; `tech:journey/mentor-development`). The choice is the team's, not this capability's.
+- A shortfall that persists (`tech:journey/mentor-capacity`, stage 5, report to the Management Team). Not part of the hiring journey; when a shortfall counts as persistent is not recorded.
+
+## Rules it depends on
+
+No rule in any catalog governs this capability directly, and none was written.
+
+- The safeguard it serves, "enough experienced mentors, and clear advancement and transfer criteria, so the Technical Team is neither a second-class team nor a permanent holding area" (Technical domain map, Talent Development), is called a *proposed* safeguard in the operating model (`mgmt:rag/organizational-operating-model`), which is evidence and not policy. It has no catalog entry and no measure (Open questions 1 and 2).
+- [Need identification (common)](../../../management/knowledge-catalog/capabilities/common-need-identification.md) and its [contract](../../../management/knowledge-catalog/contracts/common-need-identification.md) govern what happens to a shortfall once it is raised into the staffing need.
+- [Hiring within corporate procedures](../../../management/knowledge-catalog/policies/hiring-within-corporate-procedures.md) (Management Team, draft): the reason a hire that closes a shortfall runs within those procedures; it sets nothing for this capability directly.
+
+## Used by
+
+- `tech:journey/member-hiring`, "Hiring a Technical Team member", stage 1, Identification of the staffing need. A recorded difference from the common shape (`add-capability`, stage `need`): "The team's own capability, used in this stage alongside the shape's." Decision: "Deliberate difference: Management domain map, Decisions from review, 5 December 2026."
+- `tech:journey/mentor-capacity`, "Keeping enough experienced mentors", stage 1.
+- `tech:journey/staffing-plan-review`, stage 1, Gathering of mentor, capability and cover needs.
+- `tech:journey/graduate-and-developing-employee-placement`, stage 2, Check of mentor capacity and staffing fit.
+- `tech:journey/mentor-development`, stage 3, Entry into mentor matching.
+- `tech:journey/advancement-and-transfer-reporting`, stage 1, Gathering of outcomes.
+
+Only the first has been taken through phases 5 to 8; the specification and contract are written for it.
+
+## Specification
+
+[`../specifications/mentor-capacity-monitoring.feature`](../specifications/mentor-capacity-monitoring.feature)
+
+## Contract
+
+[`../contracts/mentor-capacity-monitoring.md`](../contracts/mentor-capacity-monitoring.md) (draft)
+
+## Personal data
+
+Mentor load and availability, and who is in development and whether they have a mentor, are facts about identifiable members. They are held where the work sits, in Mentoring & skill growth, and never in this repository. A member's commitment to mentor comes from that member's TMLU (`tech:journey/mentor-development`, stage 1); the team keeps its own TMLU records. A raised shortfall states that mentor capacity falls short, and by how much once a measure exists; it names no member.
+
+The retention schedule and legal holds reach the records each team keeps itself (Technical domain map, Decisions from review); what that sets for these records is not recorded. No law is stated here: which rules apply to a team's records about its own members (US federal law first, then the states involved, which are not listed; Canada differs by province) has no source in the RAG.
+
+## Open questions
+
+1. **What counts as enough experienced mentors.** The graph's mode reason rests on "a set threshold"; no source sets one, says who sets it (the team by consensus, the Talent pathway steward, or the Management Team as part of the safeguard), or says who counts as an experienced mentor and who counts as a person in development (new hires and developing employees are named in the domain map; a placed graduate, a member between levels and a member awaiting transfer are not addressed). The specification assumes a measure exists and says nothing about its value.
+2. **Whether the safeguard becomes a catalog rule.** The operating model calls it proposed; the domain map repeats it as the purpose of Talent Development. No policy was written.
+3. **When the comparison is made:** on each change in mentors or people in development, on a schedule, or only when asked. Not recorded.
+4. **No context-map row carries a raised shortfall** from Mentoring & skill growth (Talent Development) to Membership & hiring (Team Management). The graph and the journey maps show it; the link is not on the map, so no cross-domain contract was written.
+5. **Whether a person looks at a shortfall before it is raised.** The candidate mode is deterministic ("raised automatically") and the Talent pathway steward is accountable. No source says the steward confirms it first.
+6. **What happens to a raised shortfall that is closed** by a hire, a member prepared to mentor, or fewer people in development: whether it is withdrawn, and by which role, is not recorded.
+7. **Whether a hire may be made to close a shortfall when the comparison shows enough**, or the other way round. Not this capability's: the staffing need is the team's to state.
+8. **Mentor capacity and a placement by the Management Team.** `tech:journey/graduate-and-developing-employee-placement`, stage 2, records as a gap whether the team selects the people placed with it or accepts every placement; what a shortfall means for a placement is therefore open and not specified here.
+9. **Role question, parked:** who holds the Talent pathway steward and Mentor roles is a role question for the Management domain map's open questions.

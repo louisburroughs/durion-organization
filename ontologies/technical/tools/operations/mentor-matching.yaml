@@ -1,0 +1,197 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "tech:tools/operations/mentor-matching"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/mentor-matching"
+contract: "tech:catalog/contract/mentor-matching"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/mentor-matching/list-suited-mentors"
+    purpose: "List the experienced mentors with availability who could suit a person's development plan."
+    kind: query
+    when_to_use: >-
+      Use it before a pairing is proposed, to see which Mentors could take the person on.
+    when_not_to_use: >-
+      Do not use it to judge whether the team has enough mentors; that is Mentor capacity
+      monitoring. It pairs nobody and changes nothing.
+    inputs:
+      - fact: "The development plan"
+        from: "tech:subdomain/onboarding-capability-assessment"
+        personal_data: true
+        required: always
+      - fact: "Mentors' skills and availability"
+        from: "tech:subdomain/mentoring-skill-growth"
+        personal_data: true
+        required: always
+        note: "Open: what makes a mentor experienced or suited."
+    outputs:
+      - fact: "Mentors' skills and availability"
+        to: "tech:role/talent-pathway-steward"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [4]
+    errors:
+      - "tech.not-ready.development-plan-not-agreed"
+      - "tech.not-ready.mentor-capacity-facts-not-noted"
+      - "tech.not-found.no-mentor-available"
+      - "tech.undecided.mentoring-for-directly-hired-members"
+    permission: "tech:permission/mentor-matching/list-suited-mentors"
+    callers:
+      roles:
+        - "tech:role/talent-pathway-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "No measure of experienced or suited is recorded (contract open question 1); what happens when nobody is available is open (contract open question 2)."
+
+  - id: "tech:operation/mentor-matching/propose-pairing"
+    purpose: "Propose a pairing of a person in development with a Mentor, for their acceptance and for approval."
+    kind: command
+    when_to_use: >-
+      Use it when a person has an agreed development plan and a suited Mentor has availability.
+      Nothing stands until the Mentor and the person have accepted and the pairing is approved.
+    when_not_to_use: >-
+      Do not use it for a person with no agreed plan, or to assign a Mentor who has not been
+      asked. It changes no TMLU and nothing about employment.
+    inputs:
+      - fact: "The development plan"
+        from: "tech:subdomain/onboarding-capability-assessment"
+        personal_data: true
+        required: always
+      - fact: "Mentors' skills and availability"
+        from: "tech:subdomain/mentoring-skill-growth"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "A proposed pairing, awaiting acceptance"
+        to: "tech:role/talent-pathway-steward"
+        personal_data: true
+      - fact: "A proposed pairing, awaiting acceptance"
+        to: "tech:role/mentor"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 4, 6]
+    errors:
+      - "tech.not-ready.development-plan-not-agreed"
+      - "tech.not-ready.mentor-capacity-facts-not-noted"
+      - "tech.not-found.no-mentor-available"
+      - "tech.undecided.mentoring-for-directly-hired-members"
+      - "tech.withdrawn.person-left-during-development"
+    permission: "tech:permission/mentor-matching/propose-pairing"
+    callers:
+      roles:
+        - "tech:role/talent-pathway-steward"
+        - "tech:role/capability-assessor"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/talent-pathway-steward"
+      moment: before_effect
+      what_is_approved: "The pairing, accepted by the Mentor and the person, before the person is shown as having a mentor."
+    open: true
+    open_note: "Whether the Talent pathway steward is the approving role, beside the two acceptances, is open (contract open question 3)."
+
+  - id: "tech:operation/mentor-matching/approve-pairing"
+    purpose: "Approve a pairing that the Mentor and the person have accepted, so that it stands."
+    kind: command
+    when_to_use: >-
+      Use it when the Mentor and the person in development have both accepted the proposed
+      pairing. Declining leaves the pairing without effect.
+    when_not_to_use: >-
+      Never called by an AI agent. Do not use it before both have accepted. It approves no
+      development plan, no TMLU and no change of employment or placement.
+    inputs:
+      - fact: "A proposed pairing, awaiting acceptance"
+        from: "tech:subdomain/mentoring-skill-growth"
+        personal_data: true
+        required: always
+      - fact: "The Mentor's acceptance of the pairing"
+        from: "tech:role/mentor"
+        personal_data: true
+        required: always
+      - fact: "The person's acceptance of the pairing"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "From the person in development; no role for the person is in a graph."
+    outputs:
+      - fact: "The pairing"
+        to: "tech:subdomain/mentoring-skill-growth"
+        personal_data: true
+      - fact: "Whether each person in development has a mentor"
+        to: "tech:subdomain/mentoring-skill-growth"
+        personal_data: true
+    preconditions: [1, 3]
+    guarantees: [2, 3, 5, 6]
+    errors:
+      - "tech.not-ready.pairing-not-proposed"
+      - "tech.not-ready.pairing-not-accepted"
+      - "tech.declined.pairing-declined"
+      - "tech.withdrawn.person-left-during-development"
+    permission: "tech:permission/mentor-matching/approve-pairing"
+    callers:
+      roles:
+        - "tech:role/talent-pathway-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/talent-pathway-steward"
+      moment: before_effect
+      what_is_approved: "The pairing, accepted by the Mentor and the person, before the person is shown as having a mentor."
+    open: true
+    open_note: "Contract open question 3. How the two acceptances are given and recorded is not designed; whether the pairing is recorded in the Mentor's TMLU is open (contract open question 5)."
+
+  - id: "tech:operation/mentor-matching/read-pairing"
+    purpose: "Read whether a person in development has a mentor, and which Mentor."
+    kind: query
+    when_to_use: >-
+      Use it when mentor capacity is compared with the people in development, or to see who
+      mentors a person.
+    when_not_to_use: >-
+      Do not use it to read a proposed pairing as a standing one; an unaccepted pairing is not
+      returned as the person's mentor.
+    inputs:
+      - fact: "Who is asked about"
+        from: "tech:subdomain/mentoring-skill-growth"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "Whether each person in development has a mentor"
+        to: "tech:subdomain/mentoring-skill-growth"
+        personal_data: true
+      - fact: "The pairing"
+        to: "tech:role/talent-pathway-steward"
+        personal_data: true
+    preconditions: []
+    guarantees: [2, 5]
+    errors:
+      - "tech.not-ready.pairing-not-accepted"
+    permission: "tech:permission/mentor-matching/read-pairing"
+    callers:
+      roles:
+        - "tech:role/talent-pathway-steward"
+        - "tech:role/mentor"
+        - "tech:role/capability-assessor"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Who else may read a pairing, and for how long it is kept, is not recorded (entry, Personal data)."
+
+events: []
+
+open_questions:
+  - "No event is defined: the development plan arrives by a context-map row inside Talent Development, whose subdomains may share a model, and Mentor capacity monitoring is in the same subdomain."
+  - "No operation ends or changes a pairing or releases a mentor: only the first match is specified (contract open question 6)."
+  - "No request for a mentor from a Product Team is designed: no context-map row carries one and whether mentoring applies to directly hired members is not stated (contract open question 4)."
+  - "No role exists in a graph for the person in development, so the person's acceptance is an input fact with no caller."
+  - "No review of the personal-data flags by Data Management & Security has been done."

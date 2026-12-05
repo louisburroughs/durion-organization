@@ -1,0 +1,175 @@
+# Tool design for the capability "Strategic domain modeling". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/strategic-domain-modeling, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the team agrees the model by consensus. No operation here
+# makes that consensus, records anything in the catalog, approves meaning or
+# authorizes a venture.
+
+id: "pt:tools/operations/strategic-domain-modeling"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/strategic-domain-modeling"
+contract: "pt:catalog/contract/strategic-domain-modeling"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/strategic-domain-modeling/propose-domain-model-draft"
+    purpose: "Puts a drafted model of the domain and its division into subdomains forward, for the team to consider or, for a new product idea, for the outline of the proposed ontology."
+    kind: command
+    when_to_use: >-
+      Use it when a division of the product's domain has been drafted or
+      changed and is to be put to the team. Use it also when an idea for a new
+      product has been taken up and a draft division of its domain is wanted
+      for the outline of the proposed ontology.
+    when_not_to_use: >-
+      A draft agrees nothing: it is not the agreed model, changes nothing in
+      the catalog and authorizes no venture. Do not use it to record the
+      team's agreement; that is a separate operation. Do not use it to define
+      bounded contexts or to record the reasons for a choice; those are other
+      capabilities.
+    inputs:
+      - fact: "What is to be modelled"
+        from: "pt:role/domain-modeler"
+        personal_data: false
+        required: always
+        note: "The product, or the new product idea taken up in New product & ontology proposals."
+      - fact: "Ontology methods and coaching"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: open
+        note: "Adopted by demonstrated value; no source makes them a condition (contract Inputs)."
+      - fact: "The product ontology guidelines"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Published in the organization ontology; no context-map row brings them into Domain modeling & context mapping (contract Inputs)."
+      - fact: "Practitioner evidence behind the subdomain boundaries"
+        from: "pt:role/practitioner-researcher"
+        personal_data: false
+        required: conditional
+        note: "When evidence exists. Findings only; the research records stay in Knowledge acquisition & practitioner research."
+    outputs:
+      - fact: "A drafted division"
+        to: "pt:role/domain-modeler"
+        personal_data: false
+      - fact: "A draft division for a new product idea"
+        to: "pt:role/venture-proposer"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 5, 6]
+    errors:
+      - "pt.not-ready.new-product-idea-not-taken-up"
+      - "pt.undecided.proposal-model-agreement"
+      - "pt.undecided.domain-model-content"
+    permission: "pt:permission/strategic-domain-modeling/propose-domain-model-draft"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1, 2 and 4: whether this capability or Scope change modeling models a proposed ontology, whether a draft division for a new product idea needs the team's consensus, and that no context-map row carries the draft to New product & ontology proposals."
+
+  - id: "pt:operation/strategic-domain-modeling/record-domain-model-agreed"
+    purpose: "Records that the team has agreed a division of the domain by consensus, which makes it the agreed model and makes it available to Catalog stewardship & change control."
+    kind: command
+    when_to_use: >-
+      Use it when the team has reached consensus on a drafted division of the
+      product's domain, to record that the division is now the agreed model.
+    when_not_to_use: >-
+      It does not make the consensus: that is reached in Consensus
+      decision-making. Never use it on a vote, a tie-breaker or one member's
+      view. It records nothing in the catalog and approves no meaning;
+      recording the agreed model there sits in Catalog stewardship & change
+      control.
+    inputs:
+      - fact: "A drafted division"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The team's agreement"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "That the team has agreed the division by consensus. No context-map row runs this way (contract open question 5)."
+    outputs:
+      - fact: "The agreed model"
+        to: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "pt.not-found.domain-model-not-found"
+      - "pt.declined.consensus-not-reached"
+      - "pt.declined.vote-or-tie-breaker"
+      - "pt.not-permitted.catalog-record-outside-change-control"
+      - "pt.undecided.domain-model-content"
+    permission: "pt:permission/strategic-domain-modeling/record-domain-model-agreed"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 3 and 5: what a model must contain and what consensus on it requires are not recorded, and no context-map row carries the team's agreement into Domain modeling & context mapping."
+
+  - id: "pt:operation/strategic-domain-modeling/read-domain-model"
+    purpose: "Gives the model of a product's or a new product idea's domain, and says whether it is the agreed model or a draft."
+    kind: query
+    when_to_use: >-
+      Use it to take the agreed model into the catalog's change control, to
+      work from the current division, or to take a draft division into the
+      outline of a proposed ontology.
+    when_not_to_use: >-
+      It changes nothing. It never presents a draft as the agreed model, and
+      what it returns is not approved meaning: only the catalog is
+      authoritative.
+    inputs:
+      - fact: "What is to be modelled"
+        from: "pt:role/domain-modeler"
+        personal_data: false
+        required: always
+        note: "Which product or new product idea the model is for."
+    outputs:
+      - fact: "The agreed model"
+        to: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+      - fact: "A drafted division"
+        to: "pt:role/domain-modeler"
+        personal_data: false
+      - fact: "A draft division for a new product idea"
+        to: "pt:role/venture-proposer"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 4]
+    errors:
+      - "pt.not-found.domain-model-not-found"
+      - "pt.not-ready.domain-model-not-agreed"
+    permission: "pt:permission/strategic-domain-modeling/read-domain-model"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+        - "pt:role/catalog-steward"
+        - "pt:role/practitioner-researcher"
+        - "pt:role/venture-proposer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 4: the Venture proposer reads a draft division across a domain boundary that no context-map row carries. Whether roles of the Technical Team read the model while coaching is not recorded."
+
+open_questions:
+  - "Whether stage 3 of pt:journey/new-product-proposal uses this capability or Scope change modeling (contract open question 1); if the latter, the new-product-idea parts of these operations move there."
+  - "Whether a draft division for a new product idea needs the team's consensus before it supports the outline (contract open question 2)."
+  - "The team's consensus is not a role's approval, so record-domain-model-agreed carries no approval block: it records a decision made in Consensus decision-making."
+  - "No event is declared: the hand-over of the agreed model stays inside the Product Ontology domain, and no cross-domain contract exists for which this capability is the emitting side."
+  - "No operation covers a model whose proposal is declined or withdrawn: nothing is recorded about it (contract open question 7)."

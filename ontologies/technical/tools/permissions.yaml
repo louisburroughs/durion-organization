@@ -6,6 +6,116 @@ status: draft
 generated_from:
 - operations/*.yaml
 permissions:
+- id: tech:permission/capability-assessment/check-assessment-readiness
+  capability: tech:capability/capability-assessment
+  kind: query
+  operations:
+  - tech:operation/capability-assessment/check-assessment-readiness
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: 'See whether a person placed in the Technical Team can be assessed yet: onboarded and passed on, with an approved skills framework to measure against.'
+  described: true
+- id: tech:permission/capability-assessment/record-prepared-evidence
+  capability: tech:capability/capability-assessment
+  kind: command
+  operations:
+  - tech:operation/capability-assessment/record-prepared-evidence
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Record exercises and summaries of a person's work, or a Mentor's observations, for the Capability assessor to judge; this is not the assessment.
+  described: true
+- id: tech:permission/capability-assessment/record-assessment
+  capability: tech:capability/capability-assessment
+  kind: command
+  operations:
+  - tech:operation/capability-assessment/record-assessment
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Record the Capability assessor's judgement of what a person can already do and where the person needs to grow.
+  described: true
+- id: tech:permission/capability-assessment/read-assessment
+  capability: tech:capability/capability-assessment
+  kind: query
+  operations:
+  - tech:operation/capability-assessment/read-assessment
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Read a person's recorded capability assessment.
+  described: true
+- id: tech:permission/conduct-and-conflict-of-interest-application/read-conduct-code-and-rule
+  capability: tech:capability/conduct-and-conflict-of-interest-application
+  kind: query
+  operations:
+  - tech:operation/conduct-and-conflict-of-interest-application/read-conduct-code-and-rule
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: See the code of conduct and the conflict-of-interest rule that Governance sets, as they have reached the Technical Team. No personal data. Closed to AI agents.
+  described: true
+- id: tech:permission/conduct-and-conflict-of-interest-application/record-interest-declaration
+  capability: tech:capability/conduct-and-conflict-of-interest-application
+  kind: command
+  operations:
+  - tech:operation/conduct-and-conflict-of-interest-application/record-interest-declaration
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Record that a named member has personally declared an interest in a matter the team is deciding, a candidate for membership included. Personal data. Closed to AI agents; never used to declare for a member.
+  described: true
+- id: tech:permission/conduct-and-conflict-of-interest-application/record-standing-aside
+  capability: tech:capability/conduct-and-conflict-of-interest-application
+  kind: command
+  operations:
+  - tech:operation/conduct-and-conflict-of-interest-application/record-standing-aside
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Record that a named member who declared an interest has personally stood aside from the team's decision. Personal data. Closed to AI agents; never used to stand a member aside.
+  described: true
+- id: tech:permission/conduct-and-conflict-of-interest-application/list-declared-interests
+  capability: tech:capability/conduct-and-conflict-of-interest-application
+  kind: query
+  operations:
+  - tech:operation/conduct-and-conflict-of-interest-application/list-declared-interests
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: See, for one matter the team is deciding, which members have declared an interest and which have stood aside. Personal data. Closed to AI agents.
+  described: true
+- id: tech:permission/development-planning/propose-development-plan
+  capability: tech:capability/development-planning
+  kind: command
+  operations:
+  - tech:operation/development-planning/propose-development-plan
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Draft a development plan for a person from the person's assessment, to be agreed before it counts.
+  described: true
+- id: tech:permission/development-planning/approve-development-plan
+  capability: tech:capability/development-planning
+  kind: command
+  operations:
+  - tech:operation/development-planning/approve-development-plan
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Approve a drafted development plan that the person and a Mentor have agreed, so that mentoring works from it.
+  described: true
+- id: tech:permission/development-planning/read-development-plan
+  capability: tech:capability/development-planning
+  kind: query
+  operations:
+  - tech:operation/development-planning/read-development-plan
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Read a person's agreed development plan.
+  described: true
 - id: tech:permission/hiring-within-corporate-procedures/check-hire-readiness
   capability: tech:capability/hiring-within-corporate-procedures
   kind: query
@@ -46,6 +156,146 @@ permissions:
   ai_agent: with_person
   description: Pass the selected person's identity and published role to the Management Team's new-hire intake for employment. Sends personal data to Human Resources.
   described: true
+- id: tech:permission/member-transfer-handover/propose-hand-over-summary
+  capability: tech:capability/member-transfer-handover
+  kind: command
+  operations:
+  - tech:operation/member-transfer-handover/propose-hand-over-summary
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Draft the summary of a selected member's assessed skills and remaining development needs for the Mentor; the draft is shown to no other team. Touches confidential personal data about a member.
+  described: true
+- id: tech:permission/member-transfer-handover/hand-over-skills-and-development-needs
+  capability: tech:capability/member-transfer-handover
+  kind: command
+  operations:
+  - tech:operation/member-transfer-handover/hand-over-skills-and-development-needs
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Hand the team that selected a member what it needs to know about the member's skills and remaining development needs, with the member taking part. Touches confidential personal data about a member; no AI agent may hold it.
+  described: true
+- id: tech:permission/member-transfer-handover/read-hand-over
+  capability: tech:capability/member-transfer-handover
+  kind: query
+  operations:
+  - tech:operation/member-transfer-handover/read-hand-over
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Read what was handed over about a selected member, or that the hand-over has been made. Touches confidential personal data about a member.
+  described: true
+- id: tech:permission/membership-change-handling/record-resignation
+  capability: tech:capability/membership-change-handling
+  kind: command
+  operations:
+  - tech:operation/membership-change-handling/record-resignation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder record that a Technical Team member's resignation has been received in the team. It reveals that a named member has resigned.
+  described: true
+- id: tech:permission/membership-change-handling/hand-over-resignation
+  capability: tech:capability/membership-change-handling
+  kind: command
+  operations:
+  - tech:operation/membership-change-handling/hand-over-resignation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder pass a Technical Team member's resignation to the Management Team's Employment & separation for the employment side, and tell the TMLU steward that the member is leaving.
+  described: true
+- id: tech:permission/membership-change-handling/record-membership-change
+  capability: tech:capability/membership-change-handling
+  kind: command
+  operations:
+  - tech:operation/membership-change-handling/record-membership-change
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder record that a person is no longer a member of the Technical Team, after a resignation or another team's selection. It changes the team's membership only, never employment, pay or access.
+  described: true
+- id: tech:permission/membership-change-handling/read-membership-change
+  capability: tech:capability/membership-change-handling
+  kind: query
+  operations:
+  - tech:operation/membership-change-handling/read-membership-change
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: 'Lets the holder see where a member''s resignation or move to another team stands in the Technical Team: received, passed on, membership adjusted. It reveals that a named member is leaving.'
+  described: true
+- id: tech:permission/mentor-capacity-monitoring/record-mentor-availability
+  capability: tech:capability/mentor-capacity-monitoring
+  kind: command
+  operations:
+  - tech:operation/mentor-capacity-monitoring/record-mentor-availability
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder record how much mentoring a member carries and whether that member is available to mentor more; this is information about a named member.
+  described: true
+- id: tech:permission/mentor-capacity-monitoring/check-mentor-capacity
+  capability: tech:capability/mentor-capacity-monitoring
+  kind: query
+  operations:
+  - tech:operation/mentor-capacity-monitoring/check-mentor-capacity
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: Lets the holder see whether the Technical Team has enough experienced mentors for the people it is developing; the result names no member, but the check reads members' mentoring load and who is in development.
+  described: true
+- id: tech:permission/mentor-capacity-monitoring/record-mentor-shortfall
+  capability: tech:capability/mentor-capacity-monitoring
+  kind: command
+  operations:
+  - tech:operation/mentor-capacity-monitoring/record-mentor-shortfall
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Lets the holder record a mentor shortfall the comparison shows and raise it to the Membership coordinator as input to the staffing need; it opens no vacancy and names no member.
+  described: true
+- id: tech:permission/mentor-matching/list-suited-mentors
+  capability: tech:capability/mentor-matching
+  kind: query
+  operations:
+  - tech:operation/mentor-matching/list-suited-mentors
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: See which experienced mentors have availability and could suit a person's development plan.
+  described: true
+- id: tech:permission/mentor-matching/propose-pairing
+  capability: tech:capability/mentor-matching
+  kind: command
+  operations:
+  - tech:operation/mentor-matching/propose-pairing
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Propose pairing a person in development with a Mentor, for both to accept.
+  described: true
+- id: tech:permission/mentor-matching/approve-pairing
+  capability: tech:capability/mentor-matching
+  kind: command
+  operations:
+  - tech:operation/mentor-matching/approve-pairing
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Approve a pairing that the Mentor and the person have both accepted, so that the person has a mentor.
+  described: true
+- id: tech:permission/mentor-matching/read-pairing
+  capability: tech:capability/mentor-matching
+  kind: query
+  operations:
+  - tech:operation/mentor-matching/read-pairing
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: Read whether a person in development has a mentor, and which Mentor.
+  described: true
 - id: tech:permission/new-hire-onboarding/record-handover-received
   capability: tech:capability/new-hire-onboarding
   kind: command
@@ -85,4 +335,204 @@ permissions:
   approval: false
   ai_agent: with_person
   description: Lets the holder pass an onboarded person on to capability assessment and tell the Talent pathway steward that onboarding has ended.
+  described: true
+- id: tech:permission/responsibility-allocation/read-allocation
+  capability: tech:capability/responsibility-allocation
+  kind: query
+  operations:
+  - tech:operation/responsibility-allocation/read-allocation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: See which Technical Team member holds which responsibility, to plan work, prepare a TMLU negotiation or plan cover. Does not show any TMLU.
+  described: true
+- id: tech:permission/responsibility-allocation/check-allocation-load-and-gaps
+  capability: tech:capability/responsibility-allocation
+  kind: query
+  operations:
+  - tech:operation/responsibility-allocation/check-allocation-load-and-gaps
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: See the members' load and skills and where the allocation has gaps, to help members agree who takes what. Changes nothing.
+  described: true
+- id: tech:permission/responsibility-allocation/record-allocation
+  capability: tech:capability/responsibility-allocation
+  kind: command
+  operations:
+  - tech:operation/responsibility-allocation/record-allocation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Record that a member holds a responsibility the member has personally agreed to take. Cannot settle a disagreement or change a TMLU.
+  described: true
+- id: tech:permission/responsibility-cover-planning/list-single-holder-dependencies
+  capability: tech:capability/responsibility-cover-planning
+  kind: query
+  operations:
+  - tech:operation/responsibility-cover-planning/list-single-holder-dependencies
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: See which responsibilities, knowledge and tool or sandbox access of the Technical Team are held by only one member, including which member holds each.
+  described: true
+- id: tech:permission/responsibility-cover-planning/propose-cover-arrangement
+  capability: tech:capability/responsibility-cover-planning
+  kind: command
+  operations:
+  - tech:operation/responsibility-cover-planning/propose-cover-arrangement
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Prepare a proposal for which member could cover a single-holder dependency or an absent member's responsibilities; nothing takes effect until the member agrees and the TMLU steward approves.
+  described: true
+- id: tech:permission/responsibility-cover-planning/approve-cover-arrangement
+  capability: tech:capability/responsibility-cover-planning
+  kind: command
+  operations:
+  - tech:operation/responsibility-cover-planning/approve-cover-arrangement
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Approve, as a person holding the TMLU steward role, a cover arrangement the covering member has agreed to, so that it is recorded.
+  described: true
+- id: tech:permission/responsibility-cover-planning/record-cover-gap
+  capability: tech:capability/responsibility-cover-planning
+  kind: command
+  operations:
+  - tech:operation/responsibility-cover-planning/record-cover-gap
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Record that no present member can cover a responsibility and pass it to Membership & hiring as a cover gap that needs a new member; this opens no vacancy.
+  described: true
+- id: tech:permission/sandbox-provisioning/issue-sandbox
+  capability: tech:capability/sandbox-provisioning
+  kind: command
+  operations:
+  - tech:operation/sandbox-provisioning/issue-sandbox
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Set up a non-production tools-development sandbox from its definition for a stated need of the Technical Team; it gives nobody access and puts no data in the sandbox.
+  described: true
+- id: tech:permission/sandbox-provisioning/record-lab-environment-ready
+  capability: tech:capability/sandbox-provisioning
+  kind: command
+  operations:
+  - tech:operation/sandbox-provisioning/record-lab-environment-ready
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: Record that a lab environment is ready for a person being onboarded into the Technical Team, so onboarding can rely on it; it names whom the environment is for and nothing else about the person.
+  described: true
+- id: tech:permission/sandbox-provisioning/check-sandbox-ready
+  capability: tech:capability/sandbox-provisioning
+  kind: query
+  operations:
+  - tech:operation/sandbox-provisioning/check-sandbox-ready
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: See whether the sandbox for a stated need, or the lab environment for a person being onboarded, is ready or what it is waiting for; changes nothing.
+  described: true
+- id: tech:permission/technical-skills-framework/read-skills-framework
+  capability: tech:capability/technical-skills-framework
+  kind: query
+  operations:
+  - tech:operation/technical-skills-framework/read-skills-framework
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Read the approved technical skills and levels that assessments, development plans and advancement criteria are measured against; holds no fact about any person.
+  described: true
+- id: tech:permission/technical-skills-framework/propose-framework-revision
+  capability: tech:capability/technical-skills-framework
+  kind: command
+  operations:
+  - tech:operation/technical-skills-framework/propose-framework-revision
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Draft a change to the technical skill and level descriptions and put it forward for approval; nothing changes until it is approved.
+  described: true
+- id: tech:permission/technical-skills-framework/approve-framework-revision
+  capability: tech:capability/technical-skills-framework
+  kind: command
+  operations:
+  - tech:operation/technical-skills-framework/approve-framework-revision
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Approve or decline a drafted change so that it becomes, or does not become, the technical skills framework; a person only, never an AI agent.
+  described: true
+- id: tech:permission/tmlu-negotiation/read-negotiation-status
+  capability: tech:capability/tmlu-negotiation
+  kind: query
+  operations:
+  - tech:operation/tmlu-negotiation/read-negotiation-status
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: See whether a member's TMLU negotiation is not yet opened, open or concluded. Shows no commitments and nothing said in the negotiation. People only.
+  described: true
+- id: tech:permission/tmlu-negotiation/record-negotiation-opened
+  capability: tech:capability/tmlu-negotiation
+  kind: command
+  operations:
+  - tech:operation/tmlu-negotiation/record-negotiation-opened
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Record that a member and the team have started negotiating the member's TMLU. People only; records no commitment.
+  described: true
+- id: tech:permission/tmlu-negotiation/record-negotiation-concluded
+  capability: tech:capability/tmlu-negotiation
+  kind: command
+  operations:
+  - tech:operation/tmlu-negotiation/record-negotiation-concluded
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Record that a member and the team have themselves reached negotiated commitments, so that the team can be asked to agree the TMLU. People only; does not agree or record the TMLU.
+  described: true
+- id: tech:permission/transfer-candidate-availability/propose-availability-profile
+  capability: tech:capability/transfer-candidate-availability
+  kind: command
+  operations:
+  - tech:operation/transfer-candidate-availability/propose-availability-profile
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Prepare, for confirmation, what a receiving team would be shown about a member found ready to transfer; it lists nobody.
+  described: true
+- id: tech:permission/transfer-candidate-availability/approve-listing
+  capability: tech:capability/transfer-candidate-availability
+  kind: command
+  operations:
+  - tech:operation/transfer-candidate-availability/approve-listing
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Approve that a ready member, who has confirmed the profile, is shown as available for selection by a Product Team or the Business Support Team.
+  described: true
+- id: tech:permission/transfer-candidate-availability/list-available-members
+  capability: tech:capability/transfer-candidate-availability
+  kind: query
+  operations:
+  - tech:operation/transfer-candidate-availability/list-available-members
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: See which Technical Team members are available for selection, with the profile each member confirmed.
+  described: true
+- id: tech:permission/transfer-candidate-availability/withdraw-listing
+  capability: tech:capability/transfer-candidate-availability
+  kind: command
+  operations:
+  - tech:operation/transfer-candidate-availability/withdraw-listing
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: End a member's listing so that the member is no longer shown as available for selection.
   described: true

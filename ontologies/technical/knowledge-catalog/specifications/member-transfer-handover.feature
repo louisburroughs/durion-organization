@@ -1,0 +1,46 @@
+# id: tech:catalog/specification/member-transfer-handover
+# status: draft
+# steward: TBD
+# capability: tech:capability/member-transfer-handover
+# sources: ontologies/technical/domain-models/domain-map.md (Talent Development; Decisions from review,
+#          "Who decides a transfer?"),
+#          ontologies/technical/domain-models/journey-map.md (Transferring a member to a Product Team;
+#          Adjusting membership after a member is selected by another team),
+#          ontologies/management/domain-models/journey-map.md (Moving an employee between teams, stage 1),
+#          graph description and mode reason of tech:capability/member-transfer-handover (candidate)
+# rules: tech:catalog/policy/transfer-needs-selection-by-the-receiving-team,
+#        mgmt:catalog/invariant/only-management-ends-employment
+# Not covered, because undecided: whether the hand-over tells the Management Team of the agreed move;
+# whether the member may object to what is handed over or decline the move; a member exchange, a team
+# rebuilt by Product portfolio management or a move to the Management Team; what the receiving team
+# needs to know and may keep; a selection withdrawn before the hand-over; the order against the
+# adjustment of the Technical Team's membership.
+# See Open questions in capabilities/member-transfer-handover.md.
+Feature: Member transfer handover
+
+  Scenario: A selected member's skills and remaining development needs are handed over with the member
+    Given a Product Team has selected a member of the Technical Team
+    And the Capability assessor's summary of the member's assessed skills and remaining development needs is available
+    When the Mentor hands the summary over to the receiving team with the member taking part
+    Then the receiving team's Membership coordinator has what the team needs to know about the member's skills and remaining development needs
+    And the member knows what the receiving team has been handed
+
+  Scenario: Nothing is handed over about a member no receiving team has selected
+    Given no Product Team and not the Business Support Team has selected a member
+    When a hand-over about the member is asked for
+    Then nothing about the member's skills or development needs is handed over
+    And the member remains a member of the Technical Team
+
+  Scenario: A drafted summary is not the hand-over
+    Given a receiving team has selected a member
+    And a hand-over summary has been drafted for the Mentor
+    When the member has not taken part in the hand-over
+    Then the receiving team is handed nothing about the member
+    And the draft stays in the Technical Team
+
+  Scenario: The hand-over leaves the member's employment and membership as they are
+    Given a receiving team has selected a member
+    When the Mentor hands the summary over to the receiving team with the member taking part
+    Then the member's employment is not ended or changed by the hand-over
+    And the adjustment of the Technical Team's membership is left to Membership change handling
+    And the member's role, pay and employment record are left to the Management Team

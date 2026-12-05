@@ -1,0 +1,200 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/strategic-theme-setting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/strategic-theme-setting"
+contract: "mgmt:catalog/contract/strategic-theme-setting"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: publishing application."
+
+operations:
+  - id: "mgmt:operation/strategic-theme-setting/read-themes-and-goals"
+    purpose: "Read the corporate themes and goals currently set."
+    kind: query
+    when_to_use: >-
+      Use it when a case, an allocation or a plan has to follow the corporate themes and goals,
+      for example at the intake stage of the people strategy and workforce plan.
+    when_not_to_use: >-
+      Do not use it to read a draft: a draft is never returned as the themes and goals.
+      It changes nothing.
+    inputs: []
+    outputs:
+      - fact: "Strategic themes and goals"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+      - fact: "Strategic priorities"
+        to: "mgmt:subdomain/capital-planning"
+        personal_data: false
+      - fact: "Strategic themes"
+        to: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "mgmt.not-found.themes-and-goals-not-set"
+    permission: "mgmt:permission/strategic-theme-setting/read-themes-and-goals"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+        - "mgmt:role/portfolio-steward"
+        - "mgmt:role/board-member"
+        - "mgmt:role/treasurer"
+        - "mgmt:role/people-and-pay-framework-steward"
+        - "pt:role/roadmap-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries the themes and goals to Talent acquisition, so the people and pay framework steward's read has no agreed message behind it (contract open question 2). Which Product Team role reads the themes is a candidate (cross-domain contract, open question 1)."
+
+  - id: "mgmt:operation/strategic-theme-setting/propose-themes-and-goals"
+    purpose: "Put a draft of the corporate themes and goals, with the evidence it draws on, before the Management Team."
+    kind: command
+    when_to_use: >-
+      Use it when the strategy is due for renewal or a material change calls it into question,
+      to bring analysis, options or a draft to the team.
+    when_not_to_use: >-
+      Do not use it to set the themes and goals: a draft changes nothing that others follow.
+      It does not take the team's decision.
+    inputs:
+      - fact: "Decision rights and approvals"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+        note: "Open: their content is not recorded."
+      - fact: "Investor feedback"
+        from: "mgmt:subdomain/existing-investor-relations"
+        personal_data: false
+        required: conditional
+        note: "When there is any."
+      - fact: "Strategic account input"
+        from: "external party: large clients and key accounts"
+        personal_data: false
+        required: conditional
+        note: "When there is any; through an anti-corruption layer."
+      - fact: "Alliances and joint plans"
+        from: "external party: strategic partners"
+        personal_data: false
+        required: conditional
+        note: "When there is any; through an anti-corruption layer."
+      - fact: "Market intelligence"
+        from: "external party: industry analysts and associations"
+        personal_data: false
+        required: conditional
+        note: "When there is any; through an anti-corruption layer."
+    outputs:
+      - fact: "A draft of the corporate themes and goals"
+        to: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 4]
+    errors:
+      - "mgmt.undecided.strategy-decision-rights-not-defined"
+    permission: "mgmt:permission/strategic-theme-setting/propose-themes-and-goals"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+        - "mgmt:role/portfolio-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Which decision rights Governance grants for strategy is not recorded (contract precondition 1)."
+
+  - id: "mgmt:operation/strategic-theme-setting/record-themes-and-goals"
+    purpose: "Record the themes and goals the Management Team has agreed as the corporate themes and goals."
+    kind: command
+    when_to_use: >-
+      Use it once the Management Team has agreed the themes and goals by consensus.
+    when_not_to_use: >-
+      Do not use it on a draft, on one member's view or while the team has not agreed.
+      It is not the record of the team's decision itself, which sits in Consensus decisions and escalation.
+    inputs:
+      - fact: "The Management Team's agreement"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The corporate themes and goals, as set"
+        to: "mgmt:subdomain/strategy"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 3]
+    errors:
+      - "mgmt.not-ready.themes-and-goals-not-agreed"
+      - "mgmt.declined.consensus-not-reached"
+      - "mgmt.undecided.strategy-decision-rights-not-defined"
+      - "mgmt.undecided.strategy-board-approval"
+    permission: "mgmt:permission/strategic-theme-setting/record-themes-and-goals"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether the decision is the team's consensus or belongs to the CEO or the CTO, and whether the board approves or only oversees, are open (contract open question 1)."
+
+  - id: "mgmt:operation/strategic-theme-setting/publish-themes-and-goals"
+    purpose: "Pass the themes and goals that are set to Product portfolio management, Capital planning and the Product Teams."
+    kind: command
+    when_to_use: >-
+      Use it when themes and goals have been recorded as set, or a set theme or goal has changed.
+    when_not_to_use: >-
+      Do not use it for a draft. It approves nothing a Product Team decides and allocates no capital.
+    inputs:
+      - fact: "The corporate themes and goals, as set"
+        from: "mgmt:subdomain/strategy"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Strategic themes and goals"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+      - fact: "Strategic priorities"
+        to: "mgmt:subdomain/capital-planning"
+        personal_data: false
+      - fact: "Strategic themes"
+        to: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.not-ready.themes-and-goals-not-agreed"
+      - "mgmt.not-found.themes-and-goals-not-set"
+      - "mgmt.undecided.themes-changed-while-relied-on"
+    permission: "mgmt:permission/strategic-theme-setting/publish-themes-and-goals"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether the three outputs are one fact, whether goals go out to the Product Teams with the themes, and whether the other teams receive them are open (entry open question 5; contract open question 5)."
+
+events:
+  - id: "mgmt:event/strategic-theme-setting/strategic-priorities-published"
+    direction: emits
+    fact: "The strategic priorities"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/strategy-to-capital-planning-strategic-priorities"
+    counterpart: "mgmt:subdomain/capital-planning"
+    operation: "mgmt:operation/strategic-theme-setting/publish-themes-and-goals"
+  - id: "mgmt:event/strategic-theme-setting/strategic-themes-published"
+    direction: emits
+    fact: "The strategic themes"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/strategy-to-product-roadmap-improvement-strategic-themes"
+    counterpart: "pt:subdomain/product-roadmap-improvement"
+    operation: "mgmt:operation/strategic-theme-setting/publish-themes-and-goals"
+
+open_questions:
+  - "The hand-over to Product portfolio management stays inside Strategy & Governance (shared kernel), so no event is defined for it."
+  - "People strategy follows the themes and goals and no context-map row runs from Strategy to Talent acquisition; no event is defined for it."
+  - "The capability is AI-assisted, so no approval block is set; the human decision is the Management Team's consensus, taken in Consensus decisions and escalation, not an approval inside this tool design."
+  - "The candidate journey 'Setting and renewing the corporate strategy' has the Brand communications steward and the Treasurer take part in publication; no publishing role beyond the accountable role is named here."

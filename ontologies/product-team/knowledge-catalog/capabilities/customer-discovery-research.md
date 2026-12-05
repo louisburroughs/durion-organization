@@ -1,0 +1,99 @@
+---
+id: pt:catalog/capability/customer-discovery-research
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [pt:capability/customer-discovery-research]
+sources:
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/context-map.md
+  - bss:catalog/policy/privacy-requirements-published-once-for-every-team
+  - pt:catalog/capability/opportunity-assessment
+---
+
+# Customer discovery research
+
+Actively explores customer problems through interviews, surveys and observation, beyond what arrives as feedback. It produces findings on a customer problem; it states no need for the roadmap and decides nothing.
+
+## Where it sits
+
+Customer feedback & discovery subdomain, Customer Experience domain, Product Team. (A subdomain says where the responsibility lives; it does not act.) The graph marks the capability `basis: proposal`: the domain map describes the subdomain as "Turning questions, complaints and signals into needs for the roadmap" and does not mention research the team starts itself (open question 1).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Customer insight steward (`pt:role/customer-insight-steward`).
+- Contributing: Product designer (`pt:role/product-designer`: use of discovery findings as design input); Practitioner researcher (`pt:role/practitioner-researcher`: turning of discovery findings into ontology evidence).
+- In `pt:journey/new-product-proposal`, stage 2, the Customer insight steward works beside the Venture proposer and the Product marketer; the graph gives neither of those two roles an edge to this capability.
+- In `pt:journey/customer-discovery-research`, stage 2, Business Support's Privacy officer (`bss:role/privacy-officer`) is named; the graph gives that role no edge to this capability.
+
+## How it is done
+
+Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: interviews and observation depend on rapport and on probing what customers leave unsaid; AI helps plan, run surveys and analyse.
+
+## Starts when
+
+Either of these, both from the journey map:
+
+- The team needs to understand a customer problem that feedback alone does not explain (trigger of `pt:journey/customer-discovery-research`), and a research question is framed (its stage 1).
+- A new product idea is being assessed and the problems of the customers it would serve are to be explored (`pt:journey/new-product-proposal`, stage 2, "Assessment of the opportunity"). How the question reaches Customer feedback & discovery from New product & ontology proposals is open: no context-map row carries it (open question 3).
+
+## Ends when
+
+Findings on the customer problem are recorded against the research question and are available to product design (outcome of `pt:journey/customer-discovery-research`; graph edge to Product design & UX, "use of discovery findings in product design"). Stating the findings as needs for the roadmap is not part of this capability: it is Customer need synthesis (`pt:capability/customer-need-synthesis`, same subdomain; stage 4 of the same journey).
+
+In `pt:journey/new-product-proposal` the findings are available to the Customer insight steward as evidence of customer needs for the [opportunity assessment](opportunity-assessment.md), which names that role as contributing "evidenced customer needs beyond the existing product's scope".
+
+## Exceptions
+
+Settled by the sources:
+
+- Findings are asked for as a need for the roadmap. They are not one: "feedback & needs" reach Product roadmap & improvement from this subdomain (context map), and needs are stated in Customer need synthesis.
+- Findings are treated as deciding a venture. They decide nothing: "The Management Team decides whether to authorize a new venture" (domain map, Product Evolution).
+
+Not settled; each is an open question:
+
+- No customer agrees to take part, or too few to answer the research question.
+- A participant withdraws, or asks that what they said not be used.
+- What a customer says reveals a support matter, an incident or a complaint (whether and how it passes to Customer support).
+- The research would reach people who are not customers (prospects, or the customers a new product would serve who are not customers of the existing product). The context map connects Prospects to Marketing only, and Domain practitioners to Knowledge acquisition & practitioner research only.
+- The privacy safeguards for customer research: the journey map records the gap "No capability covers privacy safeguards for customer research; Research privacy safeguards covers practitioner research only."
+
+## Rules it depends on
+
+- [Privacy requirements are published once, for every team, with help to meet them](../../../business-support/knowledge-catalog/policies/privacy-requirements-published-once-for-every-team.md) (Business Support Team, draft): the requirements apply to every team and are accepted as given. The policy states no requirement and no law, and neither does this entry.
+- No Product Team policy or invariant governs this capability yet.
+- Product Team context map, design principle 5 ("What is personal stays in the team") is about TMLU records and coaching; it is not a rule about customers' personal data and is not relied on here.
+
+Jurisdiction: research with customers handles personal data of the people who take part. Which law applies (US federal law and the law of the US states involved, which are not listed; then Canada) is not stated here, because the RAG holds no source for it. See Open questions and the run's notes (`evidence_needed`).
+
+## Used by
+
+- `pt:journey/new-product-proposal`, stage 2, "Assessment of the opportunity".
+- `pt:journey/customer-discovery-research`, stages 1 ("Framing of the research question"), 2 ("Recruitment of customers and privacy safeguards") and 3 ("Interviews, surveys and observation"). Not taken through phase 5.
+- `pt:journey/feature-delivery`, stage 3, "Design of the user experience". Not taken through phase 5.
+- The journey map also names it as where a practitioner-research question goes "where the question is about customer needs rather than domain meaning" (Product Ontology journeys, "Leads to").
+
+## Specification
+
+[`../specifications/customer-discovery-research.feature`](../specifications/customer-discovery-research.feature)
+
+## Contract
+
+[`../contracts/customer-discovery-research.md`](../contracts/customer-discovery-research.md) (draft)
+
+## Open questions
+
+1. Whether research the team starts itself sits in Customer feedback & discovery. The capability is a proposal; the domain map's wording for the subdomain covers only questions, complaints and signals that arrive. Knowledge acquisition & practitioner research holds "AI-assisted interviews and observation of practitioners, with the privacy safeguards" (domain map), and the two could be read as one kind of work in two places.
+2. Privacy safeguards for customer research: no capability covers them (journey-map gap). The context map lands "privacy requirements" from Business Support in Knowledge acquisition & practitioner research only; no row carries them to Customer feedback & discovery. Which safeguards apply (for example what a participant is told and agrees to, whether a conversation is recorded, how long what was said is kept) is not recorded, and no law is stated because the RAG holds no source.
+3. No context-map row carries the findings out of the subdomain: not to Product design & UX (the graph edge exists, the row does not), not to New product & ontology proposals, not to Knowledge acquisition & practitioner research. Only "feedback & needs" to Product roadmap & improvement exists, and that is the output of Customer need synthesis.
+4. No external-party row connects Customers to Customer feedback & discovery. Customers reach Customer support ("support requests") and Customer success & accounts ("renewals, reviews"); whether research participants are approached through one of those, or a row is missing, is not recorded.
+5. Whether the findings may identify a customer or a person. *Proposed* (as in the opportunity assessment entry, open question 4): findings state problems by kind and name no person; what participants said stays where it is held.
+6. Who may be researched for a new product idea, when the customers it would serve are not customers of the existing product.
+7. Whether findings are confirmed by anyone other than the Customer insight steward before they are used, and whether the Product designer's part in framing the question (journey stage 1) is a contribution or a shared accountability.
+8. What happens when no or too few customers take part, when a participant withdraws, and when research reveals a support matter.
+9. How long research material is kept. The retention schedule reaches "the records each team keeps itself" (domain map, Decisions from review, legal holds and retention); no period for research material is recorded.

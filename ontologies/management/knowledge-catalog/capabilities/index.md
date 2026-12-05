@@ -6,7 +6,12 @@ What the business can do. Back to the [catalog index](../index.md).
 
 | Entry | Description | Status |
 | --- | --- | --- |
+| [Advancement outcome intake](advancement-outcome-intake.md) | Takes the Technical Team's advancement and transfer outcomes into pay and reward decisions. | draft |
 | [Benefits administration](benefits-administration.md) | Administers the benefit plans on offer, including enrolment and employees' claims, with the benefits providers. | draft |
+| [Benefits programme design](benefits-programme-design.md) | Chooses and shapes the benefits programmes offered to employees, with benefits providers. | draft |
+| [Bonus payout](bonus-payout.md) | Pays the bonuses teams allocate from their profit participation. | draft |
+| [Capital allocation](capital-allocation.md) | Allocates capital across the product portfolio and sets the funding envelope for each product and team. | draft |
+| [Collective separation measures](collective-separation-measures.md) | Plans and carries out the measures needed when many people leave at once, including the notices and consultation that apply. | draft |
 | [Consensus decision-making (common)](common-consensus-decision-making.md) | The team reaches a decision by consensus, never by voting. | draft |
 | [Hiring within corporate procedures (common)](common-hiring-within-corporate-procedures.md) | The team hands its selected hire over for employment and follows the corporate hiring procedures. | draft |
 | [Member selection (common)](common-member-selection.md) | The team interviews and selects its new member itself. | draft |
@@ -14,17 +19,50 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Operating budget planning (common)](common-operating-budget-planning.md) | The team plans and keeps its operating budget and checks a planned cost against it. | draft |
 | [Vacancy definition (common)](common-vacancy-definition.md) | The team describes the vacancy it opens: the role and what it needs, within the corporate hiring procedures. | draft |
 | [Conditions of employment publication](conditions-of-employment-publication.md) | **Proposal.** This capability is proposed by the Human Resources domain agent to close a gap; it is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
+| [Consensus decision-making](consensus-decision-making.md) | Making the Management Team's own collective decisions by consensus among its members, apart from the decisions listed in Governance as belonging to the CEO or the CTO. | draft |
+| [Corporate purchasing](corporate-purchasing.md) | Places the corporation's own orders, for example workplace devices and company software, and passes them on for payment. | draft |
+| [Corporate restructuring and transactions](corporate-restructuring-and-transactions.md) | Plans and leads company-level restructuring, mergers, acquisitions and exit. | draft |
+| [Decision conflict handling](decision-conflict-handling.md) | Recognizing when a Management Team member has a personal stake in one of the team's own decisions and handling that member's part in the decision under the conflict-of-interest rule set in Governance. | draft |
 | [Device provisioning and lifecycle](device-provisioning-and-lifecycle.md) | Issuing, maintaining, replacing and recovering the workplace devices of a remote workforce. | draft |
 | [Employee record keeping](employee-record-keeping.md) | **Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
 | [Employment agreements](employment-agreements.md) | Prepares, issues and maintains the employment agreements between the corporation and its employees. | draft |
 | [Employment eligibility verification](employment-eligibility-verification.md) | **Proposal.** This capability is proposed by the Human Resources domain agent to close a gap; it is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
+| [Funding envelope accounting](funding-envelope-accounting.md) | Tracks each product's and team's spending and results against its funding envelope in the books, giving capital planning and investor reporting the use of capital and returns. | draft |
 | [Hiring procedures](hiring-procedures.md) | Defines and publishes the hiring procedures every team follows when it selects and hires its own members. | draft |
+| [HR/payroll system configuration](hr-payroll-system-configuration.md) | Owns the configuration and the data of the corporation's HR/payroll system, on the platform administered in Workplace technology & support. | draft |
+| [Internal corporate announcements](internal-corporate-announcements.md) | Communicates corporate decisions and news to all teams. | draft |
+| [Investment case management](investment-case-management.md) | Prepares and maintains the investment case for each product and Product Team as the single message sent to capital planning. | draft |
+| [IP ownership and assignment approval](ip-ownership-and-assignment-approval.md) | Holds Durion's intellectual property and approves the IP assignments Business Support prepares. | draft |
 | [Joiner and leaver setup](joiner-and-leaver-setup.md) | Equipping new people with devices and software when they join, and recovering devices and closing accounts when they leave. | draft |
+| [Member selection](member-selection.md) | Selecting who joins the Management Team as one of its own members. | draft |
+| [Membership needs assessment](membership-needs-assessment.md) | Working out which roles and skills the Management Team lacks before it opens a search for a new member. | draft |
 | [New-hire intake](new-hire-intake.md) | Takes on the people a team has selected and hands them over as employees. | draft |
 | [New member onboarding](new-member-onboarding.md) | Bringing a newly hired Management Team member into the team's own work, decisions and ways of working until they can carry their responsibilities. | draft |
+| [New venture authorization](new-venture-authorization.md) | Decides whether a proposed new product or ontology becomes a funded venture with its own Product Team. | draft |
+| [Obligations register publication](obligations-register-publication.md) | Identifies the legal and regulatory obligations that bind the corporation and publishes them, with their required controls, once in a stable versioned form for every domain. | draft |
+| [Offboarding](offboarding.md) | Closes out the employment of anyone who leaves, whether by resignation passed on by the member's team, retirement, termination or death, including pay, benefits and company equipment. | draft |
 | [Offer of employment](offer-of-employment.md) | **Proposal.** This capability is proposed by the Human Resources domain agent to carry a recorded decision; it is a candidate in the graph (`basis: proposal`) and is not agreed. | draft |
+| [Operating budget planning](operating-budget-planning.md) | Setting the Management Team's own operating budget. | draft |
+| [Outplacement support](outplacement-support.md) | Arranges help for departing employees to find their next work. | draft |
+| [Pay and reward decisions](pay-and-reward-decisions.md) | Decides pay and rewards for employees within the published pay rates, including the yearly inflation adjustment. | draft |
 | [Payroll processing](payroll-processing.md) | Calculates and pays employees' pay each cycle and passes the payroll costs to the books. | draft |
 | [Payroll tax withholding](payroll-tax-withholding.md) | **Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
+| [People strategy](people-strategy.md) | Sets the people strategy for the company as a whole, in line with the corporate strategy. | draft |
 | [Pre-employment background check](pre-employment-background-check.md) | **Proposal.** This capability is proposed by the Human Resources domain agent to close a gap; it is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
+| [Product sale and spin-off](product-sale-and-spin-off.md) | Decides and leads the sale or spin-off of a product from the portfolio. | draft |
+| [Product succession and retirement](product-succession-and-retirement.md) | Decides the succession, transfer and retirement of products in the portfolio. | draft |
+| [Product Team rebuilding](product-team-rebuilding.md) | Rebuilds a Product Team that has lost most of its people, choosing members until the team can select and hire for itself again. | draft |
+| [Profit participation rule-setting](profit-participation-rule-setting.md) | Defines and maintains the profit participation rules that Business Support applies when it calculates each team's share. | draft |
+| [Responsibility coverage review](responsibility-coverage-review.md) | Checking periodically that every Management Team subdomain has a member responsible for it and that no member is overcommitted. | draft |
 | [Role and pay frameworks](role-and-pay-frameworks.md) | Determines the roles and their base pay rates, based on the South Carolina market in the US and the corporate headquarters' market in each other country or region, and publishes them on the company intranet for teams to hire within. | draft |
+| [Role competency definition](role-competency-definition.md) | Defines the competencies each published role requires, as part of the role frameworks teams hire within. | draft |
+| [Strategic theme setting](strategic-theme-setting.md) | Sets the corporate themes and goals that the product portfolio and capital follow. | draft |
+| [Team decision recording](team-decision-recording.md) | Keeping a record of the Management Team's own decisions and the reasoning behind them so members and later work can rely on them. | draft |
 | [Team hiring within procedures](team-hiring-within-procedures.md) | Hiring the Management Team's selected members within corporate personnel and budget procedures. | draft |
+| [Technical Team placement](technical-team-placement.md) | Places new hires and developing employees in the Technical Team, so that it can develop them. | draft |
+| [Termination decision](termination-decision.md) | Makes the decision to terminate employment, which is reserved to the Management Team. | draft |
+| [Termination execution](termination-execution.md) | Carries out a termination once it has been decided. | draft |
+| [Vacancy definition](vacancy-definition.md) | Describing the role the Management Team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. | draft |
+| [Venture establishment](venture-establishment.md) | Stands up an authorized venture as a product with its mandate and funding envelope, forms the first members of its Product Team, and follows it until the team runs itself. | draft |
+| [Well-being programmes](well-being-programmes.md) | Runs well-being programmes for a remote workforce. | draft |
+| [Workforce planning](workforce-planning.md) | Plans the numbers and kinds of roles the company as a whole will need, and adjusts the role frameworks and hiring procedures to match. | draft |

@@ -1,0 +1,91 @@
+---
+id: mgmt:catalog/capability/investment-case-management
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/investment-case-management]
+sources:
+  - ontologies/management/domain-models/domain-map.md (Strategy & Governance, Product portfolio management; Finance & Investor Relations, Capital planning; Decisions from review, "Where does product portfolio management sit?")
+  - ontologies/management/domain-models/context-map.md (section 1, rows between Strategy, Product portfolio management and Capital planning; section 2, Strategy & Governance to Finance & Investor Relations and to Human Resources; section 3, Product Teams; Next steps)
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - mgmt:catalog/capability/strategic-theme-setting
+---
+
+# Investment case management
+
+Prepares and maintains the investment case for each product and Product Team as the single message sent to capital planning.
+
+## Where it sits
+
+Product portfolio management subdomain, Strategy & Governance domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) "Portfolio" here always means the product portfolio (Management glossary).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Portfolio steward (`mgmt:role/portfolio-steward`).
+- Contributing: Chief executive officer (alignment of the cases with the corporate strategy).
+
+## How it is done
+
+Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can build and refresh each case from product results; a role holder approves it before it goes to capital planning.
+
+## What an investment case is
+
+One published message per product and Product Team, stating **product, outcome, capacity, cost and timing** (Management context map, section 2). Product portfolio management and Capital planning work closely, but only through it: Finance translates the case into its own capital-allocation terms behind an anti-corruption layer, which "stops 'portfolio' in its product sense from bleeding into financial language, and stops financial models from shaping product decisions". The five elements are named in the context map; none is defined further.
+
+## Starts when
+
+A product or Product Team needs a case or its case needs refreshing: product results come back from a Product Team, the strategic themes and goals change, or the funding envelopes change. In the candidate journeys: a portfolio review is due or the strategy changes (`mgmt:journey/portfolio-review-cycle`), or a capital planning round opens (`mgmt:journey/portfolio-capital-allocation`). In `mgmt:journey/people-strategy-and-workforce-planning` the capability is not started: the current cases are what stage 1 takes in as "portfolio plans" (see open question 1).
+
+## Ends when
+
+Each product and Product Team has a current, approved investment case, and the approved case has been sent to Capital planning.
+
+## Exceptions
+
+Settled by the maps or by the candidate mode:
+
+- A drafted case that is not approved is not sent to Capital planning (graph, mode reason).
+- Nothing else from the portfolio model is sent to Capital planning in place of the case: the case is the single message (graph description; context map, section 2).
+
+Not settled; each is an open question:
+
+- A case does not fit the funding envelope Capital planning sets. The map says only that "the portfolio is shaped within the money available".
+- A case does not follow the corporate themes and goals.
+- A Product Team disagrees with the case written about its product.
+- Product results are late or missing when a case is due.
+
+## Rules it depends on
+
+No catalog policy or invariant covers this capability yet. It rests on statements in the maps, none of which has a catalog entry:
+
+- The investment case is the one published message between Product portfolio management and Capital planning (Management context map, section 2).
+- "The portfolio asks for capacity (roles, skills, timing), never for named people" (Management context map, section 2, Strategy & Governance to Human Resources).
+- The corporate themes and goals the case follows: [Strategic theme setting](strategic-theme-setting.md) (draft).
+
+## Used by
+
+- `mgmt:journey/people-strategy-and-workforce-planning`, stage 1, "Intake of corporate themes, portfolio plans and funding envelopes".
+- Also, in the graph, not taken through phase 5: `mgmt:journey/portfolio-capital-allocation` (stage 1), `mgmt:journey/investor-reporting-cycle` (stage 2), `mgmt:journey/portfolio-review-cycle` (stage 3), `mgmt:journey/new-venture-to-running-team` (stage 2) and `mgmt:journey/product-succession-or-retirement` (stage 2).
+
+## Specification
+
+[`../specifications/investment-case-management.feature`](../specifications/investment-case-management.feature)
+
+## Contract
+
+[`../contracts/investment-case-management.md`](../contracts/investment-case-management.md) (draft)
+
+## Open questions
+
+1. **What the people strategy and workforce plan takes from the portfolio.** The journey uses this capability at stage 1 as the source of "portfolio plans", and workforce planning's graph edge names Product portfolio management as the "source of the product and Product Team plans that drive staffing needs". But the investment case is "the single message sent to capital planning", the only context-map row from Product portfolio management to Talent acquisition carries "Team capacity needs", the graph gives that row to other capabilities (`mgmt:capability/new-venture-authorization`, `mgmt:capability/venture-establishment`), and the context map's next steps list the "capacity request" as a published message separate from the investment case. Whether workforce planning reads the investment cases, their capacity element only, or a separate capacity request that no candidate capability yet produces for existing products is not recorded. For the steward: it changes stage 1 of the journey.
+2. What happens when a case does not fit its funding envelope, and how funding envelopes come back into the case (the rows run both ways between Product portfolio management and Capital planning).
+3. How a Product Team takes part in its own case: the map has "product results back" and "portfolio decisions, funding, capacity" out, and nothing on whether the team sees, contributes to or contests the case. Product Teams approximate autonomous enterprises; the case must not become a routine approval gate on them.
+4. Whether the case is per product, per Product Team or both: the graph says "for each product and Product Team"; the context map says "funding is requested per product".
+5. Whether the Business Support and Technical Teams have investment cases. Nothing records one; their funding is not described through the product portfolio.
+6. What "outcome", "capacity", "cost" and "timing" mean in a case, and which period a case covers. "Investment case" is in no glossary.
+7. Investor reporting uses the cases for "portfolio progress" (`mgmt:journey/investor-reporting-cycle`); what of a case may leave the company is governed by the disclosure policy and is not covered here.
+8. Who approves a case when the holder of the approving role is unavailable or has a personal stake: a role question (Management domain map, open question 7) and a conflict-of-interest question for Governance's rule, which is not recorded.

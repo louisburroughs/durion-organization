@@ -218,6 +218,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Placing a person depends on judgement about their development and on agreement with the Technical Team; AI can prepare the options."
+    sources: ["mgmt:catalog/capability/technical-team-placement", "mgmt:catalog/contract/technical-team-placement"]
   - id: mgmt:capability/role-competency-definition
     type: Capability
     label: "Role competency definition"
@@ -228,6 +229,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft competencies for each published role; a role holder approves them because teams hire against them."
+    sources: ["mgmt:catalog/capability/role-competency-definition", "mgmt:catalog/contract/role-competency-definition"]
   - id: mgmt:capability/people-strategy
     type: Capability
     label: "People strategy"
@@ -238,6 +240,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Strategy is a judgement the Management Team is accountable for; AI helps with analysis and drafting only."
+    sources: ["mgmt:catalog/capability/people-strategy", "mgmt:catalog/contract/people-strategy"]
   - id: mgmt:capability/workforce-planning
     type: Capability
     label: "Workforce planning"
@@ -250,6 +253,7 @@ nodes:
       mode_reason: "AI can model the numbers and kinds of roles needed; a role holder approves the plan and any framework changes."
 
   # Capabilities of Talent retention
+    sources: ["mgmt:catalog/capability/workforce-planning", "mgmt:catalog/contract/workforce-planning"]
   - id: mgmt:capability/pay-and-reward-decisions
     type: Capability
     label: "Pay and reward decisions"
@@ -261,6 +265,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Published rates and the inflation adjustment are rule-based; each individual pay or reward decision still needs an accountable person's approval."
+    sources: ["mgmt:catalog/capability/pay-and-reward-decisions", "mgmt:catalog/contract/pay-and-reward-decisions"]
   - id: mgmt:capability/retention-risk-review
     type: Capability
     label: "Retention risk review"
@@ -281,6 +286,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Receiving agreed advancement and transfer outcomes and passing them into pay decisions is a rule-based hand-over."
+    sources: ["mgmt:catalog/capability/advancement-outcome-intake", "mgmt:catalog/contract/advancement-outcome-intake"]
   - id: mgmt:capability/exit-feedback-collection
     type: Capability
     label: "Exit feedback collection"
@@ -304,6 +310,7 @@ nodes:
       mode: ai-led-human-approved
       provider: third-party
       mode_reason: "A benefits broker or adviser brings market and plan expertise and prepares options; a Durion role holder chooses and approves."
+    sources: ["mgmt:catalog/capability/benefits-programme-design", "mgmt:catalog/contract/benefits-programme-design"]
   - id: mgmt:capability/well-being-programmes
     type: Capability
     label: "Well-being programmes"
@@ -314,6 +321,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Programmes for a remote workforce depend on trust and human contact; AI helps with scheduling, content and follow-up."
+    sources: ["mgmt:catalog/capability/well-being-programmes", "mgmt:catalog/contract/well-being-programmes"]
   - id: mgmt:capability/engagement-measurement
     type: Capability
     label: "Engagement measurement"
@@ -391,6 +399,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "The teams decide the allocation; paying it through payroll is a rule-based step."
+    sources: ["mgmt:catalog/capability/bonus-payout", "mgmt:catalog/contract/bonus-payout"]
   - id: mgmt:capability/payroll-tax-withholding
     type: Capability
     label: "Payroll tax withholding"
@@ -446,6 +455,7 @@ nodes:
       mode_reason: "AI can prepare configuration and data changes; a role holder approves each because errors affect pay and personal data."
 
   # Capabilities of Employment & separation
+    sources: ["mgmt:catalog/capability/hr-payroll-system-configuration", "mgmt:catalog/contract/hr-payroll-system-configuration"]
   - id: mgmt:capability/employment-agreements
     type: Capability
     label: "Employment agreements"
@@ -467,6 +477,7 @@ nodes:
       mode: human-only
       provider: in-house
       mode_reason: "The decision is reserved to the Management Team and carries accountability that cannot be delegated to AI."
+    sources: ["mgmt:catalog/capability/termination-decision", "mgmt:catalog/contract/termination-decision"]
   - id: mgmt:capability/termination-execution
     type: Capability
     label: "Termination execution"
@@ -477,6 +488,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "A person must tell the employee and answer for the process; AI prepares the documents and checklist."
+    sources: ["mgmt:catalog/capability/termination-execution", "mgmt:catalog/contract/termination-execution"]
   - id: mgmt:capability/offboarding
     type: Capability
     label: "Offboarding"
@@ -488,6 +500,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Final pay, benefits and equipment steps are largely programmable; a person approves each close-out, and sensitive cases need human contact."
+    sources: ["mgmt:catalog/capability/offboarding", "mgmt:catalog/contract/offboarding"]
   - id: mgmt:capability/complaint-intake
     type: Capability
     label: "Complaint intake"
@@ -540,6 +553,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Rare, high-stakes work with notices and consultation that may be required by law (jurisdiction to check); people lead, AI helps plan."
+    sources: ["mgmt:catalog/capability/collective-separation-measures", "mgmt:catalog/contract/collective-separation-measures"]
   - id: mgmt:capability/outplacement-support
     type: Capability
     label: "Outplacement support"
@@ -550,6 +564,7 @@ nodes:
       mode: ai-led-human-approved
       provider: third-party
       mode_reason: "An outplacement provider brings job-search expertise Durion does not hold; a role holder approves the arrangement for each departure."
+    sources: ["mgmt:catalog/capability/outplacement-support", "mgmt:catalog/contract/outplacement-support"]
   - id: mgmt:capability/governance-report-handling
     type: Capability
     label: "Governance report handling"
@@ -572,6 +587,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Choosing the corporate themes and goals is accountable judgement by people; AI supplies analysis, options and drafts."
+    sources: ["mgmt:catalog/capability/strategic-theme-setting", "mgmt:catalog/contract/strategic-theme-setting"]
   - id: mgmt:capability/market-intelligence-gathering
     type: Capability
     label: "Market intelligence gathering"
@@ -677,6 +693,7 @@ nodes:
       mode_reason: "Leading a merger, acquisition or exit needs accountable people negotiating in confidence, working with outside advisers; AI supports analysis and documents."
 
   # Capabilities of Governance
+    sources: ["mgmt:catalog/capability/corporate-restructuring-and-transactions", "mgmt:catalog/contract/corporate-restructuring-and-transactions"]
   - id: mgmt:capability/delegated-limit-setting
     type: Capability
     label: "Delegated limit setting"
@@ -867,6 +884,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can build and refresh each case from product results; a role holder approves it before it goes to capital planning."
+    sources: ["mgmt:catalog/capability/investment-case-management", "mgmt:catalog/contract/investment-case-management"]
   - id: mgmt:capability/new-venture-authorization
     type: Capability
     label: "New venture authorization"
@@ -877,6 +895,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Committing capital and people to a new venture is an accountable decision; AI evaluates the proposal and its assumptions."
+    sources: ["mgmt:catalog/capability/new-venture-authorization", "mgmt:catalog/contract/new-venture-authorization"]
   - id: mgmt:capability/product-succession-and-retirement
     type: Capability
     label: "Product succession and retirement"
@@ -887,6 +906,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "These decisions affect customers and team members' livelihoods, so people decide; AI supplies the analysis and transition plans."
+    sources: ["mgmt:catalog/capability/product-succession-and-retirement", "mgmt:catalog/contract/product-succession-and-retirement"]
   - id: mgmt:capability/team-failure-determination
     type: Capability
     label: "Team failure determination"
@@ -909,6 +929,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Assignments arrive prepared and AI can check them; an authorized person approves each, and the IP register is kept by rule."
+    sources: ["mgmt:catalog/capability/ip-ownership-and-assignment-approval", "mgmt:catalog/contract/ip-ownership-and-assignment-approval"]
   - id: mgmt:capability/venture-establishment
     type: Capability
     label: "Venture establishment"
@@ -920,6 +941,7 @@ nodes:
       mode_secondary: [human-only]
       provider: in-house
       mode_reason: "AI can prepare the mandate and funding envelope; choosing founding members and guiding the new team is work between people."
+    sources: ["mgmt:catalog/capability/venture-establishment", "mgmt:catalog/contract/venture-establishment"]
   - id: mgmt:capability/product-cover-arrangement
     type: Capability
     label: "Product cover arrangement"
@@ -941,6 +963,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "Choosing members for a broken team rests on trust and judgement about people; AI only helps with candidate search."
+    sources: ["mgmt:catalog/capability/product-team-rebuilding", "mgmt:catalog/contract/product-team-rebuilding"]
   - id: mgmt:capability/product-sale-and-spin-off
     type: Capability
     label: "Product sale and spin-off"
@@ -953,6 +976,7 @@ nodes:
       mode_reason: "Selling or spinning off a product needs accountable people negotiating in confidence with outside advisers; AI supports valuation and documents."
 
   # Capabilities of Brand & corporate communications
+    sources: ["mgmt:catalog/capability/product-sale-and-spin-off", "mgmt:catalog/contract/product-sale-and-spin-off"]
   - id: mgmt:capability/corporate-brand-stewardship
     type: Capability
     label: "Corporate brand stewardship"
@@ -994,6 +1018,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft announcements from recorded decisions; a role holder approves each so teams receive an accountable message."
+    sources: ["mgmt:catalog/capability/internal-corporate-announcements", "mgmt:catalog/contract/internal-corporate-announcements"]
   - id: mgmt:capability/emergency-communications-coordination
     type: Capability
     label: "Emergency communications coordination"
@@ -1123,6 +1148,7 @@ nodes:
       mode: ai-led-human-approved
       provider: third-party
       mode_reason: "Identifying which legal obligations bind the corporation is legal judgement from outside counsel; a role holder approves each published version."
+    sources: ["mgmt:catalog/capability/obligations-register-publication", "mgmt:catalog/contract/obligations-register-publication"]
   - id: mgmt:capability/control-testing
     type: Capability
     label: "Control testing"
@@ -1241,6 +1267,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Deciding where capital goes is a judgement a role holder is accountable for; AI supplies the scenarios and figures."
+    sources: ["mgmt:catalog/capability/capital-allocation", "mgmt:catalog/contract/capital-allocation"]
   - id: mgmt:capability/cash-flow-and-treasury-management
     type: Capability
     label: "Cash flow and treasury management"
@@ -1496,6 +1523,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "The rules decide what members earn, so people must set and stand behind them; AI models their effects."
+    sources: ["mgmt:catalog/capability/profit-participation-rule-setting", "mgmt:catalog/contract/profit-participation-rule-setting"]
   - id: mgmt:capability/accounting-policy-maintenance
     type: Capability
     label: "Accounting policy maintenance"
@@ -1527,6 +1555,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Tracking spend and results against each envelope is a calculation from the books with no judgement."
+    sources: ["mgmt:catalog/capability/funding-envelope-accounting", "mgmt:catalog/contract/funding-envelope-accounting"]
   - id: mgmt:capability/provision-and-liability-accounting
     type: Capability
     label: "Provision and liability accounting"
@@ -1929,6 +1958,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI can prepare and place orders, but committing the corporation's money needs a role holder's approval until buying limits are defined."
+    sources: ["mgmt:catalog/capability/corporate-purchasing", "mgmt:catalog/contract/corporate-purchasing"]
   - id: mgmt:capability/corporate-vendor-management
     type: Capability
     label: "Corporate vendor management"
@@ -2004,6 +2034,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "Consensus is members giving their own consent and carrying accountability; AI can only prepare options and background."
+    sources: ["mgmt:catalog/capability/consensus-decision-making"]
   - id: mgmt:capability/team-decision-recording
     type: Capability
     label: "Team decision recording"
@@ -2014,6 +2045,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft the decision and its reasoning from the discussion; members confirm each record says what they decided."
+    sources: ["mgmt:catalog/capability/team-decision-recording", "mgmt:catalog/contract/team-decision-recording"]
   - id: mgmt:capability/own-deadlock-handling
     type: Capability
     label: "Own-deadlock handling"
@@ -2035,6 +2067,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "Judging a colleague's personal stake is confidential and accountable; AI can flag declared interests against agenda items."
+    sources: ["mgmt:catalog/capability/decision-conflict-handling", "mgmt:catalog/contract/decision-conflict-handling"]
   - id: mgmt:capability/code-of-conduct-application
     type: Capability
     label: "Code of conduct application"
@@ -2057,6 +2090,7 @@ nodes:
       mode: human-only
       provider: in-house
       mode_reason: "Choosing a peer who will share consensus authority is a trust judgement; automated selection may also be restricted by law (jurisdiction to check)."
+    sources: ["mgmt:catalog/capability/member-selection"]
   - id: mgmt:capability/team-hiring-within-procedures
     type: Capability
     label: "Team hiring within procedures"
@@ -2079,6 +2113,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "AI can map responsibilities against skills held, but members judge what the team actually lacks and can afford."
+    sources: ["mgmt:catalog/capability/membership-needs-assessment"]
   - id: mgmt:capability/new-member-onboarding
     type: Capability
     label: "New member onboarding"
@@ -2134,6 +2169,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Coverage gaps are checkable from the allocation record and overcommitment can be estimated; members confirm the findings."
+    sources: ["mgmt:catalog/capability/responsibility-coverage-review", "mgmt:catalog/contract/responsibility-coverage-review"]
   - id: mgmt:capability/responsibility-deputy-cover
     type: Capability
     label: "Responsibility deputy cover"
@@ -2232,6 +2268,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can build the budget from the plan and past spending; the team approves it because it is accountable."
+    sources: ["mgmt:catalog/capability/operating-budget-planning"]
   - id: mgmt:capability/budget-spend-tracking
     type: Capability
     label: "Budget spend tracking"
@@ -7113,6 +7150,1443 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI drafts the role description from the identified need; the team approves it before asking for the vacancy to be opened. Mirrors Business Support's filler of the same slot (decision of 5 December 2026 that every team fills every slot); not yet reviewed by the team's domain agent."
+    sources: ["mgmt:catalog/capability/vacancy-definition"]
+  - id: mgmt:specification/decision-conflict-handling
+    type: Document
+    label: "Decision conflict handling (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/decision-conflict-handling"]
+  - id: mgmt:specification/responsibility-coverage-review
+    type: Document
+    label: "Responsibility coverage review (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/responsibility-coverage-review"]
+  - id: mgmt:contract/decision-conflict-handling
+    type: Document
+    label: "Decision conflict handling: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/decision-conflict-handling"]
+  - id: mgmt:contract/responsibility-coverage-review
+    type: Document
+    label: "Responsibility coverage review: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/responsibility-coverage-review"]
+  - id: mgmt:term/personal-stake
+    type: Concept
+    label: "Personal stake"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/conflict-of-interest-rule
+    type: Concept
+    label: "Conflict-of-interest rule"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/coverage-finding
+    type: Concept
+    label: "Coverage finding"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/allocation-of-responsibilities
+    type: Concept
+    label: "Allocation of responsibilities"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/uncovered-subdomain
+    type: Concept
+    label: "Uncovered subdomain"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/overcommitted-member
+    type: Concept
+    label: "Overcommitted (member)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/code-of-conduct
+    type: Concept
+    label: "Code of conduct"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:policy/obligations-published-once-for-every-domain
+    type: Rule
+    label: "Obligations are published once, for every domain"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/obligations-published-once-for-every-domain"]
+  - id: mgmt:policy/portfolio-capital-apart-from-corporate-own-spending
+    type: Rule
+    label: "Portfolio capital is planned apart from the corporation's own capital spending"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/portfolio-capital-apart-from-corporate-own-spending"]
+  - id: mgmt:specification/benefits-programme-design
+    type: Document
+    label: "Benefits programme design (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/benefits-programme-design"]
+  - id: mgmt:specification/bonus-payout
+    type: Document
+    label: "Bonus payout (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/bonus-payout"]
+  - id: mgmt:specification/capital-allocation
+    type: Document
+    label: "Capital allocation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/capital-allocation"]
+  - id: mgmt:specification/collective-separation-measures
+    type: Document
+    label: "Collective separation measures (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/collective-separation-measures"]
+  - id: mgmt:specification/investment-case-management
+    type: Document
+    label: "Investment case management (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/investment-case-management"]
+  - id: mgmt:specification/obligations-register-publication
+    type: Document
+    label: "Obligations register publication (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/obligations-register-publication"]
+  - id: mgmt:specification/pay-and-reward-decisions
+    type: Document
+    label: "Pay and reward decisions (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/pay-and-reward-decisions"]
+  - id: mgmt:specification/people-strategy
+    type: Document
+    label: "People strategy (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/people-strategy"]
+  - id: mgmt:specification/role-competency-definition
+    type: Document
+    label: "Role competency definition (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/role-competency-definition"]
+  - id: mgmt:specification/strategic-theme-setting
+    type: Document
+    label: "Strategic theme setting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/strategic-theme-setting"]
+  - id: mgmt:specification/team-decision-recording
+    type: Document
+    label: "Team decision recording (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/team-decision-recording"]
+  - id: mgmt:specification/workforce-planning
+    type: Document
+    label: "Workforce planning (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/workforce-planning"]
+  - id: mgmt:contract/benefits-programme-design
+    type: Document
+    label: "Benefits programme design: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/benefits-programme-design"]
+  - id: mgmt:contract/bonus-payout
+    type: Document
+    label: "Bonus payout: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/bonus-payout"]
+  - id: mgmt:contract/capital-allocation
+    type: Document
+    label: "Capital allocation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/capital-allocation"]
+  - id: mgmt:contract/capital-planning-to-product-portfolio-management-funding-envelopes
+    type: Document
+    label: "Funding envelopes: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/capital-planning-to-product-portfolio-management-funding-envelopes"]
+  - id: mgmt:contract/collective-separation-measures
+    type: Document
+    label: "Collective separation measures: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/collective-separation-measures"]
+  - id: mgmt:contract/compliance-to-regulatory-compliance-advisory-legal-obligations
+    type: Document
+    label: "Compliance to Regulatory & compliance advisory, legal obligations: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/compliance-to-regulatory-compliance-advisory-legal-obligations"]
+  - id: mgmt:contract/investment-case-management
+    type: Document
+    label: "Investment case management: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/investment-case-management"]
+  - id: mgmt:contract/obligations-register-publication
+    type: Document
+    label: "Obligations register publication: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/obligations-register-publication"]
+  - id: mgmt:contract/pay-and-reward-decisions
+    type: Document
+    label: "Pay and reward decisions: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/pay-and-reward-decisions"]
+  - id: mgmt:contract/people-strategy
+    type: Document
+    label: "People strategy: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/people-strategy"]
+  - id: mgmt:contract/product-portfolio-management-to-capital-planning-investment-cases
+    type: Document
+    label: "Investment cases for products and teams: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/product-portfolio-management-to-capital-planning-investment-cases"]
+  - id: mgmt:contract/role-competency-definition
+    type: Document
+    label: "Role competency definition: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/role-competency-definition"]
+  - id: mgmt:contract/strategic-theme-setting
+    type: Document
+    label: "Strategic theme setting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/strategic-theme-setting"]
+  - id: mgmt:contract/strategy-to-capital-planning-strategic-priorities
+    type: Document
+    label: "Strategic priorities: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/strategy-to-capital-planning-strategic-priorities"]
+  - id: mgmt:contract/strategy-to-product-roadmap-improvement-strategic-themes
+    type: Document
+    label: "Strategic themes to the Product Teams: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/strategy-to-product-roadmap-improvement-strategic-themes"]
+  - id: mgmt:contract/team-decision-recording
+    type: Document
+    label: "Team decision recording: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/team-decision-recording"]
+  - id: mgmt:contract/workforce-planning
+    type: Document
+    label: "Workforce planning: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/workforce-planning"]
+  - id: mgmt:term/funding-envelope
+    type: Concept
+    label: "Funding envelope"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/capital-allocation
+    type: Concept
+    label: "Capital allocation"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/investment-case
+    type: Concept
+    label: "Investment case"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/corporation-s-own-capital-spending
+    type: Concept
+    label: "Corporation's own capital spending"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/strategic-priorities
+    type: Concept
+    label: "Strategic priorities"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/people-strategy
+    type: Concept
+    label: "People strategy"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/agreed-people-strategy
+    type: Concept
+    label: "Agreed people strategy"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/yearly-inflation-adjustment
+    type: Concept
+    label: "Yearly inflation adjustment"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/benefits-programme
+    type: Concept
+    label: "Benefits programme"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/benefits-adviser
+    type: Concept
+    label: "Benefits adviser"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/collective-separation-measure
+    type: Concept
+    label: "Collective separation measure"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/people-affected-by-a-collective-measure
+    type: Concept
+    label: "People affected (by a collective measure)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/notice-and-reporting-obligations-collective-separation
+    type: Concept
+    label: "Notice and reporting obligations (collective separation)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/engagement-signals
+    type: Concept
+    label: "Engagement signals"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/workforce-plan
+    type: Concept
+    label: "Workforce plan"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/team-capacity-needs
+    type: Concept
+    label: "Team capacity needs"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/staffing-intention
+    type: Concept
+    label: "Staffing intention"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/corporate-themes-and-goals
+    type: Concept
+    label: "Corporate themes and goals"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/product-results
+    type: Concept
+    label: "Product results"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/team-decision-record-management-team
+    type: Concept
+    label: "Team decision record (Management Team)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/recorded-decision
+    type: Concept
+    label: "Recorded decision"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/reasoning-behind-a-decision
+    type: Concept
+    label: "Reasoning (behind a decision)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/role-competencies
+    type: Concept
+    label: "Role competencies"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/role-frameworks
+    type: Concept
+    label: "Role frameworks"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/described-need-for-a-role
+    type: Concept
+    label: "Described need (for a role)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/obligations-register
+    type: Concept
+    label: "Obligations register"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/obligation
+    type: Concept
+    label: "Obligation"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/required-control
+    type: Concept
+    label: "Required control"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/published-version-of-the-obligations-register
+    type: Concept
+    label: "Published version (of the obligations register)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/counsel-s-identification
+    type: Concept
+    label: "Counsel's identification"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/bonus-allocation
+    type: Concept
+    label: "Bonus allocation"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/bonus-payout
+    type: Concept
+    label: "Bonus payout"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/bonus-portion-of-a-team-s-profit-participation
+    type: Concept
+    label: "Bonus portion (of a team's profit participation)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/corporate-bonus-rules
+    type: Concept
+    label: "Corporate bonus rules"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:policy/advance-notice-of-a-collective-separation
+    type: Rule
+    label: "Advance notice of a collective separation (US federal; Canada federal)"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: external-constraint
+    sources: ["mgmt:catalog/policy/advance-notice-of-a-collective-separation"]
+  - id: mgmt:policy/benefit-plans-under-federal-law
+    type: Rule
+    label: "What federal law requires of a benefit plan an employer sets up (US federal; Canada federal)"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: external-constraint
+    sources: ["mgmt:catalog/policy/benefit-plans-under-federal-law"]
+  - id: mgmt:policy/bonus-and-the-regular-rate-of-pay
+    type: Rule
+    label: "A bonus and the regular rate of pay for overtime (US federal)"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: external-constraint
+    sources: ["mgmt:catalog/policy/bonus-and-the-regular-rate-of-pay"]
+  - id: mgmt:policy/first-members-and-rebuilding-in-portfolio
+    type: Rule
+    label: "First members and rebuilding sit in Product portfolio management"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/first-members-and-rebuilding-in-portfolio"]
+  - id: mgmt:policy/ip-assignment-reserved-to-the-management-team
+    type: Rule
+    label: "Assigning intellectual property is reserved to the Management Team"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team"]
+  - id: mgmt:policy/tax-withholding-on-a-bonus
+    type: Rule
+    label: "Tax withholding on a bonus (US federal; Canada federal)"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: external-constraint
+    sources: ["mgmt:catalog/policy/tax-withholding-on-a-bonus"]
+  - id: mgmt:policy/venture-authorization-reserved-to-the-management-team
+    type: Rule
+    label: "Authorizing a new venture is reserved to the Management Team"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/venture-authorization-reserved-to-the-management-team"]
+  - id: mgmt:specification/funding-envelope-accounting
+    type: Document
+    label: "Funding envelope accounting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/funding-envelope-accounting"]
+  - id: mgmt:specification/hr-payroll-system-configuration
+    type: Document
+    label: "HR/payroll system configuration (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/hr-payroll-system-configuration"]
+  - id: mgmt:specification/internal-corporate-announcements
+    type: Document
+    label: "Internal corporate announcements (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/internal-corporate-announcements"]
+  - id: mgmt:specification/new-venture-authorization
+    type: Document
+    label: "New venture authorization (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/new-venture-authorization"]
+  - id: mgmt:specification/product-team-rebuilding
+    type: Document
+    label: "Product Team rebuilding (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/product-team-rebuilding"]
+  - id: mgmt:contract/funding-envelope-accounting
+    type: Document
+    label: "Funding envelope accounting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/funding-envelope-accounting"]
+  - id: mgmt:contract/hr-payroll-system-configuration
+    type: Document
+    label: "HR/payroll system configuration: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/hr-payroll-system-configuration"]
+  - id: mgmt:contract/internal-corporate-announcements
+    type: Document
+    label: "Internal corporate announcements: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/internal-corporate-announcements"]
+  - id: mgmt:contract/new-venture-authorization
+    type: Document
+    label: "New venture authorization: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/new-venture-authorization"]
+  - id: mgmt:contract/product-portfolio-management-to-new-product-ontology-proposals-venture-decisions
+    type: Document
+    label: "Product portfolio management to New product & ontology proposals, venture decisions: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/product-portfolio-management-to-new-product-ontology-proposals-venture-decisions"]
+  - id: mgmt:contract/product-team-rebuilding
+    type: Document
+    label: "Product Team rebuilding: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/product-team-rebuilding"]
+  - id: mgmt:specification/ip-ownership-and-assignment-approval
+    type: Document
+    label: "IP ownership and assignment approval (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/ip-ownership-and-assignment-approval"]
+  - id: mgmt:specification/venture-establishment
+    type: Document
+    label: "Venture establishment (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/venture-establishment"]
+  - id: mgmt:contract/ip-ownership-and-assignment-approval
+    type: Document
+    label: "IP ownership and assignment approval: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/ip-ownership-and-assignment-approval"]
+  - id: mgmt:contract/venture-establishment
+    type: Document
+    label: "Venture establishment: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/venture-establishment"]
+  - id: mgmt:contract/product-portfolio-management-to-talent-acquisition-team-capacity-needs
+    type: Document
+    label: "Team capacity needs: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/product-portfolio-management-to-talent-acquisition-team-capacity-needs"]
+  - id: mgmt:term/rate-load
+    type: Concept
+    label: "Rate load"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/configuration-change-hr-payroll-system
+    type: Concept
+    label: "Configuration change (HR/payroll system)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/platform-administration-hr-payroll-system
+    type: Concept
+    label: "Platform administration (HR/payroll system)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/internal-corporate-announcement
+    type: Concept
+    label: "Internal corporate announcement"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/company-intranet
+    type: Concept
+    label: "Company intranet"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/all-teams-audience-of-an-announcement
+    type: Concept
+    label: "All teams (audience of an announcement)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/venture
+    type: Concept
+    label: "Venture"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/mandate-of-a-venture
+    type: Concept
+    label: "Mandate (of a venture)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/first-members
+    type: Concept
+    label: "First members"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/rebuilding-of-a-product-team
+    type: Concept
+    label: "Rebuilding (of a Product Team)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/member-chosen-for-a-team
+    type: Concept
+    label: "Member chosen (for a team)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/runs-itself-a-team
+    type: Concept
+    label: "Runs itself (a team)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/return-of-hiring-to-a-team
+    type: Concept
+    label: "Return of hiring (to a team)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/the-books
+    type: Concept
+    label: "The books"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/actuals
+    type: Concept
+    label: "Actuals"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/closed-period
+    type: Concept
+    label: "Closed period"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/use-of-capital
+    type: Concept
+    label: "Use of capital"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/venture-proposal
+    type: Concept
+    label: "Venture proposal"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/venture-decision
+    type: Concept
+    label: "Venture decision"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/ip-assignment
+    type: Concept
+    label: "IP assignment"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/prepared-ip-assignment
+    type: Concept
+    label: "Prepared IP assignment"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/executed-ip-assignment
+    type: Concept
+    label: "Executed IP assignment"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/new-venture
+    type: Concept
+    label: "New venture"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/first-members-of-a-new-product-team
+    type: Concept
+    label: "First members (of a new Product Team)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:policy/corporate-buying-sits-in-procurement
+    type: Rule
+    label: "Buying for the corporation sits in Procurement and is paid through Payables"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/corporate-buying-sits-in-procurement"]
+  - id: mgmt:policy/product-level-and-company-level-moves
+    type: Rule
+    label: "Product-level moves sit in Product portfolio management, company-level ones in Strategy"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/product-level-and-company-level-moves"]
+  - id: mgmt:policy/product-succession-and-retirement-reserved-to-the-management-team
+    type: Rule
+    label: "The succession, transfer and retirement of a product are reserved to the Management Team"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team"]
+  - id: mgmt:policy/profit-participation-rules-set-by-management-applied-by-business-support
+    type: Rule
+    label: "Profit participation rules are set by the Management Team and applied by Business Support"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support"]
+  - id: mgmt:policy/profit-sharing-follows-team-membership
+    type: Rule
+    label: "Which profits a member shares in follows the team the member belongs to"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/profit-sharing-follows-team-membership"]
+  - id: mgmt:specification/advancement-outcome-intake
+    type: Document
+    label: "Advancement outcome intake (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/advancement-outcome-intake"]
+  - id: mgmt:specification/technical-team-placement
+    type: Document
+    label: "Technical Team placement (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/technical-team-placement"]
+  - id: mgmt:specification/well-being-programmes
+    type: Document
+    label: "Well-being programmes (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/well-being-programmes"]
+  - id: mgmt:contract/advancement-outcome-intake
+    type: Document
+    label: "Advancement outcome intake: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/advancement-outcome-intake"]
+  - id: mgmt:contract/well-being-programmes
+    type: Document
+    label: "Well-being programmes: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/well-being-programmes"]
+  - id: mgmt:specification/corporate-purchasing
+    type: Document
+    label: "Corporate purchasing (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/corporate-purchasing"]
+  - id: mgmt:specification/product-succession-and-retirement
+    type: Document
+    label: "Product succession and retirement (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/product-succession-and-retirement"]
+  - id: mgmt:specification/profit-participation-rule-setting
+    type: Document
+    label: "Profit participation rule-setting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/profit-participation-rule-setting"]
+  - id: mgmt:specification/termination-decision
+    type: Document
+    label: "Termination decision (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/termination-decision"]
+  - id: mgmt:contract/corporate-purchasing
+    type: Document
+    label: "Corporate purchasing: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/corporate-purchasing"]
+  - id: mgmt:contract/talent-acquisition-to-onboarding-capability-assessment-placed-people
+    type: Document
+    label: "Talent acquisition to Onboarding & capability assessment, placed people: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/talent-acquisition-to-onboarding-capability-assessment-placed-people"]
+  - id: mgmt:contract/technical-team-placement
+    type: Document
+    label: "Technical Team placement: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/technical-team-placement"]
+  - id: mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules
+    type: Document
+    label: "Profit participation rules: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules"]
+  - id: mgmt:contract/procurement-to-payables-purchases-for-payment
+    type: Document
+    label: "Purchases for payment: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/procurement-to-payables-purchases-for-payment"]
+  - id: mgmt:contract/product-succession-and-retirement
+    type: Document
+    label: "Product succession and retirement: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/product-succession-and-retirement"]
+  - id: mgmt:contract/profit-participation-rule-setting
+    type: Document
+    label: "Profit participation rule-setting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/profit-participation-rule-setting"]
+  - id: mgmt:contract/termination-decision
+    type: Document
+    label: "Termination decision: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/termination-decision"]
+  - id: mgmt:specification/product-sale-and-spin-off
+    type: Document
+    label: "Product sale and spin-off (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/product-sale-and-spin-off"]
+  - id: mgmt:specification/termination-execution
+    type: Document
+    label: "Termination execution (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/termination-execution"]
+  - id: mgmt:contract/product-sale-and-spin-off
+    type: Document
+    label: "Product sale and spin-off: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/product-sale-and-spin-off"]
+  - id: mgmt:specification/corporate-restructuring-and-transactions
+    type: Document
+    label: "Corporate restructuring and transactions (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/corporate-restructuring-and-transactions"]
+  - id: mgmt:specification/offboarding
+    type: Document
+    label: "Offboarding (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/offboarding"]
+  - id: mgmt:specification/outplacement-support
+    type: Document
+    label: "Outplacement support (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/outplacement-support"]
+  - id: mgmt:contract/corporate-restructuring-and-transactions
+    type: Document
+    label: "Corporate restructuring and transactions: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/corporate-restructuring-and-transactions"]
+  - id: mgmt:contract/offboarding
+    type: Document
+    label: "Offboarding: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/offboarding"]
+  - id: mgmt:contract/outplacement-support
+    type: Document
+    label: "Outplacement support: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/outplacement-support"]
+  - id: mgmt:contract/termination-execution
+    type: Document
+    label: "Termination execution: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/termination-execution"]
+  - id: mgmt:term/agreed-move-between-teams
+    type: Concept
+    label: "Agreed move (between teams)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/profit-participation-rules
+    type: Concept
+    label: "Profit participation rules"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/rules-in-force
+    type: Concept
+    label: "Rules in force"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/profit-share-eligibility
+    type: Concept
+    label: "Profit-share eligibility"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/kind-of-move
+    type: Concept
+    label: "Kind of move"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/advancement-or-transfer-outcome
+    type: Concept
+    label: "Advancement or transfer outcome"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/intake-of-an-outcome
+    type: Concept
+    label: "Intake (of an outcome)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/agreed-move
+    type: Concept
+    label: "Agreed move"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/employment-side
+    type: Concept
+    label: "Employment side"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/termination-decision
+    type: Concept
+    label: "Termination decision"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/termination-case
+    type: Concept
+    label: "Termination case"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/termination-execution
+    type: Concept
+    label: "Termination execution"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/offboarding
+    type: Concept
+    label: "Offboarding"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/close-out-of-employment
+    type: Concept
+    label: "Close-out (of employment)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/departure
+    type: Concept
+    label: "Departure"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/leaver-signal
+    type: Concept
+    label: "Leaver signal"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/outplacement-support
+    type: Concept
+    label: "Outplacement support"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/outplacement-arrangement
+    type: Concept
+    label: "Outplacement arrangement"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/departing-employee
+    type: Concept
+    label: "Departing employee"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/original-tmlu
+    type: Concept
+    label: "Original TMLU"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/well-being-programme
+    type: Concept
+    label: "Well-being programme"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/well-being-support
+    type: Concept
+    label: "Well-being support"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/people-affected-by-a-collective-separation
+    type: Concept
+    label: "People affected (by a collective separation)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/take-up-of-a-well-being-programme
+    type: Concept
+    label: "Take-up (of a well-being programme)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/corporate-purchase
+    type: Concept
+    label: "Corporate purchase"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/need-for-a-purchase
+    type: Concept
+    label: "Need for a purchase"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/order-for-the-corporation
+    type: Concept
+    label: "Order (for the corporation)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/purchase-for-payment
+    type: Concept
+    label: "Purchase for payment"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/supplier
+    type: Concept
+    label: "Supplier"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/succession-decision
+    type: Concept
+    label: "Succession decision"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/succession-case
+    type: Concept
+    label: "Succession case"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/product-level-move
+    type: Concept
+    label: "Product-level move"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/company-level-move
+    type: Concept
+    label: "Company-level move"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/departure-signal
+    type: Concept
+    label: "Departure signal"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/spin-off
+    type: Concept
+    label: "Spin-off"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/tmlu-procedures
+    type: Concept
+    label: "TMLU procedures"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/break-glass-access
+    type: Concept
+    label: "Break-glass access"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/cover-for-a-product
+    type: Concept
+    label: "Cover (for a product)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/placement-options
+    type: Concept
+    label: "Placement options"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/placed-person
+    type: Concept
+    label: "Placed person"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/new-hire
+    type: Concept
+    label: "New hire"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/kind-of-placement
+    type: Concept
+    label: "Kind of placement"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -22528,3 +24002,1247 @@ edges:
     type: uses
     props:
       stage: 3
+  - from: mgmt:capability/decision-conflict-handling
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/decision-conflict-handling
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: mgmt:capability/decision-conflict-handling
+    to: mgmt:specification/decision-conflict-handling
+    type: documented_by
+  - from: mgmt:capability/responsibility-coverage-review
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/responsibility-coverage-review
+    to: mgmt:specification/responsibility-coverage-review
+    type: documented_by
+  - from: mgmt:capability/decision-conflict-handling
+    to: mgmt:contract/decision-conflict-handling
+    type: documented_by
+  - from: mgmt:capability/responsibility-coverage-review
+    to: mgmt:contract/responsibility-coverage-review
+    type: documented_by
+  - from: mgmt:capability/decision-conflict-handling
+    to: mgmt:capability/consensus-decision-making
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, mgmt:journey/mgmt-consensus-decision stages 2 and 3; mgmt:catalog/contract/decision-conflict-handling"
+      note: "Declaration and handling of conflicts comes before the facilitated discussion and consensus. Mere order: how a stake changes the decision is open, so no precondition rests on it. In the hiring journey both are in stage 6 and no order is recorded there."
+  - from: mgmt:capability/decision-conflict-handling
+    to: mgmt:capability/member-selection
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, mgmt:journey/mgmt-member-hiring stage 6; mgmt:catalog/contract/decision-conflict-handling"
+      note: "Same stage 6 of mgmt:journey/mgmt-member-hiring; a stake in a candidate is recognized once the candidates are known to the team, and no order is recorded."
+  - from: mgmt:capability/responsibility-coverage-review
+    to: mgmt:capability/membership-needs-assessment
+    type: precedes
+    props:
+      basis: "ontologies/management/knowledge-catalog/contracts/responsibility-coverage-review.md guarantee 3; graph relation 'destination of gaps that need a new member'; mgmt:journey/mgmt-responsibility-coverage-cycle stages 1 and 5"
+      note: "A confirmed gap is passed to Membership & hiring, where the membership need is worked out. Mere order: no source says the need can be worked out only from this review, and both sit in stage 1 of the hiring journey."
+  - from: mgmt:subdomain/compliance
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/obligations-register-publication
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/capital-allocation
+    to: mgmt:policy/portfolio-capital-apart-from-corporate-own-spending
+    type: governed_by
+  - from: mgmt:capability/corporate-capital-spending-planning
+    to: mgmt:policy/portfolio-capital-apart-from-corporate-own-spending
+    type: governed_by
+  - from: mgmt:subdomain/capital-planning
+    to: mgmt:policy/portfolio-capital-apart-from-corporate-own-spending
+    type: governed_by
+  - from: mgmt:subdomain/team-budget
+    to: mgmt:policy/portfolio-capital-apart-from-corporate-own-spending
+    type: governed_by
+  - from: mgmt:capability/benefits-programme-design
+    to: mgmt:policy/benefits-notices-to-a-new-employee
+    type: governed_by
+  - from: mgmt:capability/benefits-programme-design
+    to: mgmt:specification/benefits-programme-design
+    type: documented_by
+  - from: mgmt:capability/bonus-payout
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/bonus-payout
+    to: mgmt:policy/employment-and-payroll-records-kept
+    type: governed_by
+  - from: mgmt:capability/bonus-payout
+    to: mgmt:specification/bonus-payout
+    type: documented_by
+  - from: mgmt:capability/capital-allocation
+    to: mgmt:specification/capital-allocation
+    type: documented_by
+  - from: mgmt:capability/collective-separation-measures
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/collective-separation-measures
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/collective-separation-measures
+    to: mgmt:policy/employment-and-payroll-records-kept
+    type: governed_by
+  - from: mgmt:capability/collective-separation-measures
+    to: mgmt:specification/collective-separation-measures
+    type: documented_by
+  - from: mgmt:capability/investment-case-management
+    to: mgmt:specification/investment-case-management
+    type: documented_by
+  - from: mgmt:capability/obligations-register-publication
+    to: mgmt:specification/obligations-register-publication
+    type: documented_by
+  - from: mgmt:capability/pay-and-reward-decisions
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/pay-and-reward-decisions
+    to: mgmt:policy/employment-and-payroll-records-kept
+    type: governed_by
+  - from: mgmt:capability/pay-and-reward-decisions
+    to: mgmt:specification/pay-and-reward-decisions
+    type: documented_by
+  - from: mgmt:capability/people-strategy
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/people-strategy
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: mgmt:capability/people-strategy
+    to: mgmt:specification/people-strategy
+    type: documented_by
+  - from: mgmt:capability/role-competency-definition
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/role-competency-definition
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: mgmt:capability/role-competency-definition
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: mgmt:capability/role-competency-definition
+    to: bss:policy/screening-is-advisory
+    type: governed_by
+  - from: mgmt:capability/role-competency-definition
+    to: bss:policy/people-practice-materials-follow-management-frameworks
+    type: governed_by
+  - from: mgmt:capability/role-competency-definition
+    to: mgmt:specification/role-competency-definition
+    type: documented_by
+  - from: mgmt:capability/strategic-theme-setting
+    to: mgmt:specification/strategic-theme-setting
+    type: documented_by
+  - from: mgmt:capability/team-decision-recording
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/team-decision-recording
+    to: mgmt:specification/team-decision-recording
+    type: documented_by
+  - from: mgmt:capability/workforce-planning
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: mgmt:capability/workforce-planning
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/workforce-planning
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: mgmt:capability/workforce-planning
+    to: mgmt:specification/workforce-planning
+    type: documented_by
+  - from: mgmt:capability/benefits-programme-design
+    to: mgmt:contract/benefits-programme-design
+    type: documented_by
+  - from: mgmt:capability/bonus-payout
+    to: mgmt:contract/bonus-payout
+    type: documented_by
+  - from: mgmt:capability/capital-allocation
+    to: mgmt:contract/capital-allocation
+    type: documented_by
+  - from: mgmt:subdomain/capital-planning
+    to: mgmt:contract/capital-planning-to-product-portfolio-management-funding-envelopes
+    type: documented_by
+  - from: mgmt:subdomain/product-portfolio-management
+    to: mgmt:contract/capital-planning-to-product-portfolio-management-funding-envelopes
+    type: documented_by
+  - from: mgmt:capability/collective-separation-measures
+    to: mgmt:contract/collective-separation-measures
+    type: documented_by
+  - from: mgmt:subdomain/compliance
+    to: mgmt:contract/compliance-to-regulatory-compliance-advisory-legal-obligations
+    type: documented_by
+  - from: mgmt:capability/investment-case-management
+    to: mgmt:contract/investment-case-management
+    type: documented_by
+  - from: mgmt:capability/obligations-register-publication
+    to: mgmt:contract/obligations-register-publication
+    type: documented_by
+  - from: mgmt:capability/pay-and-reward-decisions
+    to: mgmt:contract/pay-and-reward-decisions
+    type: documented_by
+  - from: mgmt:capability/people-strategy
+    to: mgmt:contract/people-strategy
+    type: documented_by
+  - from: mgmt:subdomain/product-portfolio-management
+    to: mgmt:contract/product-portfolio-management-to-capital-planning-investment-cases
+    type: documented_by
+  - from: mgmt:subdomain/capital-planning
+    to: mgmt:contract/product-portfolio-management-to-capital-planning-investment-cases
+    type: documented_by
+  - from: mgmt:capability/role-competency-definition
+    to: mgmt:contract/role-competency-definition
+    type: documented_by
+  - from: mgmt:capability/strategic-theme-setting
+    to: mgmt:contract/strategic-theme-setting
+    type: documented_by
+  - from: mgmt:subdomain/strategy
+    to: mgmt:contract/strategy-to-capital-planning-strategic-priorities
+    type: documented_by
+  - from: mgmt:subdomain/capital-planning
+    to: mgmt:contract/strategy-to-capital-planning-strategic-priorities
+    type: documented_by
+  - from: mgmt:subdomain/strategy
+    to: mgmt:contract/strategy-to-product-roadmap-improvement-strategic-themes
+    type: documented_by
+  - from: mgmt:capability/team-decision-recording
+    to: mgmt:contract/team-decision-recording
+    type: documented_by
+  - from: mgmt:capability/workforce-planning
+    to: mgmt:contract/workforce-planning
+    type: documented_by
+  - from: mgmt:subdomain/payroll-benefits
+    to: pt:contract/profit-participation-allocation-to-payroll-benefits-bonus-allocations
+    type: documented_by
+  - from: mgmt:capability/capital-allocation
+    to: mgmt:capability/strategic-theme-setting
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/context-map.md, section 1, Strategy to Capital planning; mgmt:catalog/contract/capital-allocation precondition 1"
+      note: "The allocation's first precondition (strategic priorities are set) holds only because Strategy has set them; capital follows the priorities."
+  - from: mgmt:capability/capital-allocation
+    to: mgmt:capability/investment-case-management
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/context-map.md, section 1 (Product portfolio management to Capital planning) and section 2; mgmt:catalog/contract/capital-allocation precondition 2"
+      note: "An envelope is set only for a product and team whose investment case has been sent as the single message to capital planning."
+  - from: mgmt:capability/capital-allocation
+    to: mgmt:capability/people-strategy
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Setting the people strategy and workforce plan, stages 1 and 3"
+      note: "Order only: funding envelopes are taken in at stage 1 and the people strategy is drafted at stage 3. No context-map row makes it a requirement."
+  - from: mgmt:capability/people-strategy
+    to: mgmt:capability/strategic-theme-setting
+    type: requires
+    props:
+      basis: "ontologies/management/knowledge-catalog/contracts/people-strategy.md precondition 1; graph relates_to edge to mgmt:subdomain/strategy"
+      note: "The people strategy follows the corporate themes and goals, which exist only because strategic theme setting set them."
+  - from: mgmt:capability/people-strategy
+    to: mgmt:capability/workforce-planning
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Setting the people strategy and workforce plan)"
+      note: "The strategy is drafted at stage 3 and the workforce plan at stage 4; no source says the plan depends on the strategy."
+  - from: mgmt:capability/people-strategy
+    to: mgmt:capability/consensus-decision-making
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (stages 3 and 5)"
+      note: "The drafted strategy goes to the Management Team's agreement at stage 5."
+  - from: mgmt:capability/people-strategy
+    to: mgmt:capability/pay-and-reward-decisions
+    type: precedes
+    props:
+      basis: "graph relates_to edge to mgmt:subdomain/talent-retention; journey stage 6"
+      note: "The agreed strategy is carried into pay and reward decisions (stage 6); the decisions do not depend on a strategy existing."
+  - from: mgmt:capability/people-strategy
+    to: mgmt:capability/benefits-programme-design
+    type: precedes
+    props:
+      basis: "graph relates_to edge to mgmt:subdomain/organizational-well-being; journey stage 6"
+      note: "The agreed strategy is carried into benefits and well-being programmes (stage 6)."
+  - from: mgmt:capability/pay-and-reward-decisions
+    to: mgmt:capability/role-and-pay-frameworks
+    type: requires
+    props:
+      basis: "ontologies/management/knowledge-catalog/contracts/pay-and-reward-decisions.md precondition 1; mgmt:catalog/policy/published-roles-and-base-pay"
+      note: "A decision stays within the published pay rates, which exist only because the frameworks publish them."
+  - from: mgmt:capability/workforce-planning
+    to: mgmt:capability/collective-separation-measures
+    type: precedes
+    props:
+      basis: "graph relates_to edge to mgmt:subdomain/talent-acquisition ('source of the workforce plan behind the measure'); contracts/collective-separation-measures.md precondition 1"
+      note: "The workforce plan is the cause behind a measure in this journey (stages 4 and 6); not requires, because a signal from Product portfolio management or Strategy can also be the cause. Inbound edge: workforce-planning is written by run mgmt-human-resources-2, which may report it too."
+  - from: mgmt:capability/consensus-decision-making
+    to: mgmt:capability/pay-and-reward-decisions
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (stages 5 and 6)"
+      note: "The Management Team's agreement (stage 5) comes before the carrying into reward (stage 6). Mere order."
+  - from: mgmt:capability/consensus-decision-making
+    to: mgmt:capability/benefits-programme-design
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (stages 5 and 6)"
+      note: "The Management Team's agreement (stage 5) comes before the carrying into benefits (stage 6). Mere order."
+  - from: mgmt:capability/consensus-decision-making
+    to: mgmt:capability/collective-separation-measures
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (stages 5 and 6)"
+      note: "The Management Team's agreement of the plan (stage 5) comes before any collective measure it calls for (stage 6). Mere order."
+  - from: mgmt:capability/workforce-planning
+    to: mgmt:capability/capital-allocation
+    type: requires
+    props:
+      basis: "ontologies/management/knowledge-graph/graph.yaml (workforce-planning relates_to capital-planning; capital-allocation description); contract precondition 2"
+      note: "The plan must fit the funding envelopes, which capital allocation sets."
+  - from: mgmt:capability/investment-case-management
+    to: mgmt:capability/workforce-planning
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Journey stage 1 before stage 4; which Product portfolio management capability supplies team capacity needs is not stated."
+  - from: mgmt:capability/strategic-theme-setting
+    to: mgmt:capability/workforce-planning
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Journey stage 1 before stage 4."
+  - from: mgmt:capability/membership-needs-assessment
+    to: mgmt:capability/workforce-planning
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Journey stage 2 before stage 4; how intentions are gathered is open."
+  - from: mgmt:capability/workforce-planning
+    to: mgmt:capability/consensus-decision-making
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (stage 5)"
+      note: "The approved draft is put to the Management Team for its agreement."
+  - from: mgmt:capability/workforce-planning
+    to: mgmt:capability/team-decision-recording
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Journey stage 4 before stage 5."
+  - from: mgmt:capability/workforce-planning
+    to: mgmt:capability/role-and-pay-frameworks
+    type: triggers
+    props:
+      basis: "mgmt:journey/role-and-pay-framework-publication trigger; mgmt:catalog/contract/role-and-pay-frameworks Inputs"
+      note: "A workforce plan calls for roles or rates to be set or revised."
+  - from: mgmt:capability/workforce-planning
+    to: mgmt:capability/hiring-procedures
+    type: triggers
+    props:
+      basis: "ontologies/management/knowledge-graph/graph.yaml (workforce-planning description)"
+      note: "The capability adjusts the role frameworks and hiring procedures to match the plan."
+  - from: mgmt:capability/workforce-planning
+    to: mgmt:capability/pay-and-reward-decisions
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Journey stage 4 before stage 6."
+  - from: mgmt:capability/workforce-planning
+    to: mgmt:capability/benefits-programme-design
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Journey stage 4 before stage 6."
+  - from: mgmt:capability/investment-case-management
+    to: mgmt:capability/strategic-theme-setting
+    type: requires
+    props:
+      basis: "graph relates_to edge (role 'source of themes and goals'); Management context map section 1, Strategy to Product portfolio management; mgmt:catalog/contract/investment-case-management precondition 1"
+      note: "The portfolio carries out the strategy; Strategy is the source of the themes and goals the cases follow."
+  - from: mgmt:capability/team-decision-recording
+    to: mgmt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "ontologies/management/knowledge-catalog/contracts/team-decision-recording.md; mgmt:catalog/contract/common-consensus-decision-making guarantee 1"
+      note: "Only a decision the team reached by consensus is recorded (contract precondition 1; stage 5)."
+  - from: mgmt:capability/team-decision-recording
+    to: mgmt:capability/role-and-pay-frameworks
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Setting the people strategy and workforce plan)"
+      note: "Stage 5 before stage 6. Mere order: no source says the carrying of the plan waits for the record and not just the consensus."
+  - from: mgmt:capability/team-decision-recording
+    to: mgmt:capability/hiring-procedures
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Setting the people strategy and workforce plan)"
+      note: "Stage 5 before stage 6. Mere order."
+  - from: mgmt:capability/team-decision-recording
+    to: mgmt:capability/pay-and-reward-decisions
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Setting the people strategy and workforce plan)"
+      note: "Stage 5 before stage 6. Mere order."
+  - from: mgmt:capability/team-decision-recording
+    to: mgmt:capability/benefits-programme-design
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Setting the people strategy and workforce plan)"
+      note: "Stage 5 before stage 6. Mere order."
+  - from: mgmt:capability/team-decision-recording
+    to: mgmt:capability/collective-separation-measures
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Setting the people strategy and workforce plan)"
+      note: "Stage 5 before stage 6. Mere order."
+  - from: mgmt:contract/capital-planning-to-product-portfolio-management-funding-envelopes
+    to: mgmt:term/funding-envelope
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/capital-planning-to-product-portfolio-management-funding-envelopes
+    to: mgmt:term/investment-case
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/strategy-to-capital-planning-strategic-priorities
+    to: mgmt:term/strategic-priorities
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/strategy-to-capital-planning-strategic-priorities
+    to: mgmt:term/corporate-themes-and-goals
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/strategy-to-capital-planning-strategic-priorities
+    to: mgmt:term/portfolio
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/strategy-to-product-roadmap-improvement-strategic-themes
+    to: mgmt:term/portfolio
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/product-portfolio-management-to-capital-planning-investment-cases
+    to: mgmt:term/investment-case
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/product-portfolio-management-to-capital-planning-investment-cases
+    to: mgmt:term/funding-envelope
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/product-portfolio-management-to-capital-planning-investment-cases
+    to: mgmt:term/portfolio
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/product-portfolio-management-to-capital-planning-investment-cases
+    to: mgmt:term/product-portfolio-management
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/role-competency-definition
+    to: mgmt:capability/role-and-pay-frameworks
+    type: precedes
+    props:
+      basis: "mgmt:journey/role-and-pay-framework-publication stage 2 before stages 3 and 6; mgmt:journey/new-role-request stages 2 and 3 before stage 4"
+      note: "Competencies are defined before the role is priced and published; no precondition of the frameworks contract names the competencies, so not requires."
+  - from: mgmt:capability/obligations-register-publication
+    to: bss:capability/legal-constraint-explanation
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, Realigning people-practice materials after an outside change"
+      note: "Stage 1 (receipt of the change) comes before stage 2 (assessment). Not requires: the precondition holds only for a question that arises from a changed obligation, and the capability is used in journeys with none."
+  - from: mgmt:contract/compliance-to-regulatory-compliance-advisory-legal-obligations
+    to: mgmt:term/obligations-register
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/compliance-to-regulatory-compliance-advisory-legal-obligations
+    to: mgmt:term/obligation
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/compliance-to-regulatory-compliance-advisory-legal-obligations
+    to: mgmt:term/required-control
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/compliance-to-regulatory-compliance-advisory-legal-obligations
+    to: mgmt:term/published-version-of-the-obligations-register
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/bonus-payout
+    to: pt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (bonus-structure-and-payout, stage 3); mgmt:catalog/contract/bonus-payout"
+      note: "The allocations paid are those the team agreed by consensus at stage 3 (contract precondition 1)."
+  - from: mgmt:capability/bonus-payout
+    to: mgmt:capability/payroll-processing
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/bonus-payout; mgmt:catalog/contract/payroll-processing"
+      note: "Each person named must be on payroll for the bonus to be paid through payroll (contract precondition 2; payroll processing guarantee 1)."
+  - from: mgmt:capability/bonus-payout
+    to: mgmt:capability/payroll-tax-withholding
+    type: parallel_with
+    props:
+      basis: "pt:journey/bonus-structure-and-payout stage 4"
+      note: "Both are in stage 4; no source orders them."
+  - from: mgmt:capability/role-and-pay-frameworks
+    to: pt:capability/bonus-structure-design
+    type: precedes
+    props:
+      basis: "pt:journey/bonus-structure-and-payout stages 1 and 2"
+      note: "Stage 1 before stage 2. Not requires: no source shows the frameworks hold the corporate rules for bonuses."
+  - from: mgmt:capability/collective-separation-measures
+    to: mgmt:policy/advance-notice-of-a-collective-separation
+    type: governed_by
+  - from: mgmt:capability/benefits-programme-design
+    to: mgmt:policy/benefit-plans-under-federal-law
+    type: governed_by
+  - from: mgmt:capability/bonus-payout
+    to: mgmt:policy/bonus-and-the-regular-rate-of-pay
+    type: governed_by
+  - from: mgmt:capability/venture-establishment
+    to: mgmt:policy/first-members-and-rebuilding-in-portfolio
+    type: governed_by
+  - from: mgmt:capability/product-team-rebuilding
+    to: mgmt:policy/first-members-and-rebuilding-in-portfolio
+    type: governed_by
+  - from: mgmt:subdomain/product-portfolio-management
+    to: mgmt:policy/first-members-and-rebuilding-in-portfolio
+    type: governed_by
+  - from: mgmt:capability/ip-ownership-and-assignment-approval
+    to: mgmt:policy/ip-assignment-reserved-to-the-management-team
+    type: governed_by
+  - from: mgmt:subdomain/product-portfolio-management
+    to: mgmt:policy/ip-assignment-reserved-to-the-management-team
+    type: governed_by
+  - from: mgmt:capability/bonus-payout
+    to: mgmt:policy/tax-withholding-on-a-bonus
+    type: governed_by
+  - from: mgmt:capability/new-venture-authorization
+    to: mgmt:policy/venture-authorization-reserved-to-the-management-team
+    type: governed_by
+  - from: mgmt:subdomain/product-portfolio-management
+    to: mgmt:policy/venture-authorization-reserved-to-the-management-team
+    type: governed_by
+  - from: mgmt:capability/funding-envelope-accounting
+    to: mgmt:policy/portfolio-capital-apart-from-corporate-own-spending
+    type: governed_by
+  - from: mgmt:capability/funding-envelope-accounting
+    to: mgmt:specification/funding-envelope-accounting
+    type: documented_by
+  - from: mgmt:capability/hr-payroll-system-configuration
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/hr-payroll-system-configuration
+    to: mgmt:policy/employment-and-payroll-records-kept
+    type: governed_by
+  - from: mgmt:capability/hr-payroll-system-configuration
+    to: mgmt:specification/hr-payroll-system-configuration
+    type: documented_by
+  - from: mgmt:capability/internal-corporate-announcements
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/internal-corporate-announcements
+    to: mgmt:specification/internal-corporate-announcements
+    type: documented_by
+  - from: mgmt:capability/new-venture-authorization
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/new-venture-authorization
+    to: mgmt:specification/new-venture-authorization
+    type: documented_by
+  - from: mgmt:capability/product-team-rebuilding
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: mgmt:capability/product-team-rebuilding
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/product-team-rebuilding
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/product-team-rebuilding
+    to: mgmt:specification/product-team-rebuilding
+    type: documented_by
+  - from: mgmt:capability/funding-envelope-accounting
+    to: mgmt:contract/funding-envelope-accounting
+    type: documented_by
+  - from: mgmt:capability/hr-payroll-system-configuration
+    to: mgmt:contract/hr-payroll-system-configuration
+    type: documented_by
+  - from: mgmt:capability/internal-corporate-announcements
+    to: mgmt:contract/internal-corporate-announcements
+    type: documented_by
+  - from: mgmt:capability/new-venture-authorization
+    to: mgmt:contract/new-venture-authorization
+    type: documented_by
+  - from: mgmt:capability/new-venture-authorization
+    to: mgmt:policy/portfolio-capital-apart-from-corporate-own-spending
+    type: governed_by
+  - from: mgmt:subdomain/product-portfolio-management
+    to: mgmt:contract/product-portfolio-management-to-new-product-ontology-proposals-venture-decisions
+    type: documented_by
+  - from: mgmt:capability/product-team-rebuilding
+    to: mgmt:contract/product-team-rebuilding
+    type: documented_by
+  - from: mgmt:capability/ip-ownership-and-assignment-approval
+    to: mgmt:specification/ip-ownership-and-assignment-approval
+    type: documented_by
+  - from: mgmt:subdomain/product-portfolio-management
+    to: pt:contract/new-product-ontology-proposals-to-product-portfolio-management-proposals
+    type: documented_by
+  - from: mgmt:capability/venture-establishment
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: mgmt:capability/venture-establishment
+    to: mgmt:policy/portfolio-capital-apart-from-corporate-own-spending
+    type: governed_by
+  - from: mgmt:capability/venture-establishment
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/venture-establishment
+    to: mgmt:specification/venture-establishment
+    type: documented_by
+  - from: mgmt:capability/ip-ownership-and-assignment-approval
+    to: mgmt:contract/ip-ownership-and-assignment-approval
+    type: documented_by
+  - from: mgmt:capability/venture-establishment
+    to: mgmt:contract/venture-establishment
+    type: documented_by
+  - from: mgmt:subdomain/product-portfolio-management
+    to: mgmt:contract/product-portfolio-management-to-talent-acquisition-team-capacity-needs
+    type: documented_by
+  - from: mgmt:subdomain/talent-acquisition
+    to: mgmt:contract/product-portfolio-management-to-talent-acquisition-team-capacity-needs
+    type: documented_by
+  - from: mgmt:capability/hr-payroll-system-configuration
+    to: mgmt:capability/role-and-pay-frameworks
+    type: requires
+    props:
+      basis: "ontologies/management/knowledge-catalog/contracts/hr-payroll-system-configuration.md precondition 1; journey map stages 6 and 7"
+      note: "Only published rates are loaded; the load's first precondition holds only because the frameworks were published."
+  - from: mgmt:capability/hr-payroll-system-configuration
+    to: bss:capability/role-and-pay-framework-alignment
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Defining and publishing roles and base pay, stage 7"
+      note: "Both follow publication in stage 7 and neither is produced from the other."
+  - from: mgmt:capability/internal-corporate-announcements
+    to: mgmt:capability/hr-payroll-system-configuration
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, stages 6 and 7"
+      note: "Stage 6 comes before stage 7; mere order, nothing is handed over. Weak: drop it if the announcement's own contract shows no order."
+  - from: mgmt:capability/internal-corporate-announcements
+    to: mgmt:capability/team-decision-recording
+    type: requires
+    props:
+      basis: "graph mode reason of mgmt:capability/internal-corporate-announcements (candidate); mgmt:catalog/contract/internal-corporate-announcements precondition 1; journey stages 5 and 6"
+      note: "An announcement of a decision is drafted from the recorded decision; the agreement of the frameworks is recorded at stage 5."
+  - from: mgmt:capability/internal-corporate-announcements
+    to: mgmt:capability/role-and-pay-frameworks
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/internal-corporate-announcements precondition 2; journey outcome; mgmt:catalog/policy/published-roles-and-base-pay point 2"
+      note: "Teams are told that the frameworks are published, which holds only once Talent acquisition has published them. Weakly sourced: both are in stage 6 and their order is open (contract open question 1); downgrade to parallel_with if the steward decides they are one act."
+  - from: mgmt:capability/internal-corporate-announcements
+    to: bss:capability/role-and-pay-framework-alignment
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (mgmt:journey/role-and-pay-framework-publication)"
+      note: "Stage 6 before stage 7; mere order."
+  - from: mgmt:capability/hiring-procedures
+    to: bss:capability/privacy-requirements-publication
+    type: precedes
+    props:
+      basis: "bss:journey/people-practice-materials-upkeep stage order (graph)"
+      note: "Stage 2 before stage 3"
+  - from: mgmt:capability/role-and-pay-frameworks
+    to: bss:capability/privacy-requirements-publication
+    type: precedes
+    props:
+      basis: "bss:journey/people-practice-materials-upkeep stage order (graph)"
+      note: "Stage 2 before stage 3"
+  - from: mgmt:capability/product-team-rebuilding
+    to: pt:capability/team-rebuild-cooperation
+    type: parallel_with
+    props:
+      basis: "bss:journey/new-team-hiring-readiness stage 1; mgmt:journey/product-team-rebuild stage 2; pt:journey/team-rebuild stage 1"
+      note: "The team cooperates while it is rebuilt."
+  - from: mgmt:capability/product-team-rebuilding
+    to: bss:capability/hiring-and-interviewing-training
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (Equipping a new or rebuilding team to hire)"
+      note: "Journey stages 1 and 2; order only, since no agreed message tells Business Support."
+  - from: mgmt:capability/product-team-rebuilding
+    to: bss:capability/onboarding-and-feedback-materials
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (Equipping a new or rebuilding team to hire)"
+      note: "Journey stages 1 and 2; order only."
+  - from: mgmt:capability/product-team-rebuilding
+    to: pt:capability/member-selection-and-hiring
+    type: precedes
+    props:
+      basis: "Management graph edge product-team-rebuilding to pt:subdomain/membership-hiring; journey stage 5"
+      note: "The team's own selection and hiring is resumed once rebuilt."
+  - from: mgmt:capability/venture-establishment
+    to: pt:capability/team-rebuild-cooperation
+    type: parallel_with
+    props:
+      basis: "Product Team graph, description of pt:capability/team-rebuild-cooperation; bss:journey/new-team-hiring-readiness stage 1"
+      note: "The Product Team capability covers cooperating when the team's first members are formed."
+  - from: mgmt:capability/venture-establishment
+    to: bss:capability/hiring-and-interviewing-training
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (Equipping a new or rebuilding team to hire)"
+      note: "Journey stages 1 and 2: the founding members are trained; order only."
+  - from: mgmt:capability/venture-establishment
+    to: bss:capability/onboarding-and-feedback-materials
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (Equipping a new or rebuilding team to hire)"
+      note: "Journey stages 1 and 2; order only."
+  - from: mgmt:capability/venture-establishment
+    to: pt:capability/member-selection-and-hiring
+    type: precedes
+    props:
+      basis: "Management graph edge venture-establishment to pt:subdomain/membership-hiring; journey stage 5"
+      note: "The team's own selection and hiring is taken over once the first members are formed."
+  - from: mgmt:contract/product-portfolio-management-to-talent-acquisition-team-capacity-needs
+    to: mgmt:term/team-capacity-needs
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/product-portfolio-management-to-talent-acquisition-team-capacity-needs
+    to: mgmt:term/portfolio
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/product-portfolio-management-to-talent-acquisition-team-capacity-needs
+    to: mgmt:term/published-role
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/product-portfolio-management-to-talent-acquisition-team-capacity-needs
+    to: mgmt:term/workforce-plan
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/funding-envelope-accounting
+    to: mgmt:capability/capital-allocation
+    type: requires
+    props:
+      basis: "ontologies/management/knowledge-catalog/contracts/capital-allocation.md (guarantees 1 and 5; output to the books); Management glossary, Funding envelope"
+      note: "An envelope can be recorded and tracked only because capital allocation has decided the allocation and set it."
+  - from: mgmt:capability/funding-envelope-accounting
+    to: mgmt:capability/venture-establishment
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Authorizing and establishing a new venture)"
+      note: "Order only: the funding envelope is stage 4 and the forming of the first members stage 5."
+  - from: mgmt:capability/new-venture-authorization
+    to: pt:capability/new-venture-proposal
+    type: requires
+    props:
+      basis: "Management context map, Product Teams and Product portfolio management; graph edge 'source of proposals; destination of decisions'"
+      note: "The submitted proposal is what is decided (contract precondition 1)."
+  - from: mgmt:capability/new-venture-authorization
+    to: mgmt:capability/strategic-theme-setting
+    type: requires
+    props:
+      basis: "Management context map, Strategy to Product portfolio management; graph role edge of the CEO"
+      note: "Strategic fit is judged against the corporate themes and goals (contract precondition 2)."
+  - from: mgmt:capability/new-venture-authorization
+    to: mgmt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "mgmt:journey/new-venture-to-running-team stage 3; Management domain map, Decisions from review, 'How do the executives fit a Management Team that decides by consensus?'"
+      note: "The decision recorded is the Management Team's consensus (contract precondition 3). Rests on the reading put to the steward."
+  - from: mgmt:capability/investment-case-management
+    to: mgmt:capability/new-venture-authorization
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Order only: stage 2 before stage 3; whether the case is a condition is open."
+  - from: mgmt:capability/new-venture-authorization
+    to: mgmt:capability/capital-allocation
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Order only: stage 3 before stage 4; the capital allocation contract requires an investment case, not an authorization."
+  - from: mgmt:capability/venture-establishment
+    to: mgmt:capability/new-venture-authorization
+    type: requires
+    props:
+      basis: "graph description of mgmt:capability/venture-establishment; mgmt:catalog/contract/new-venture-authorization guarantee 1"
+      note: "Venture establishment stands up 'an authorized venture'; none exists without the recorded decision."
+  - from: mgmt:capability/new-venture-authorization
+    to: mgmt:capability/ip-ownership-and-assignment-approval
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Order only: stage 3 before stage 6."
+  - from: mgmt:contract/product-portfolio-management-to-new-product-ontology-proposals-venture-decisions
+    to: mgmt:term/product-portfolio-management
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/product-portfolio-management-to-new-product-ontology-proposals-venture-decisions
+    to: mgmt:term/portfolio
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/product-portfolio-management-to-new-product-ontology-proposals-venture-decisions
+    to: mgmt:term/venture
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/product-portfolio-management-to-new-product-ontology-proposals-venture-decisions
+    to: mgmt:term/venture-proposal
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/product-portfolio-management-to-new-product-ontology-proposals-venture-decisions
+    to: mgmt:term/venture-decision
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/well-being-programmes
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:subdomain/procurement
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: mgmt:capability/corporate-purchasing
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: mgmt:capability/product-sale-and-spin-off
+    to: mgmt:policy/product-level-and-company-level-moves
+    type: governed_by
+  - from: mgmt:capability/corporate-restructuring-and-transactions
+    to: mgmt:policy/product-level-and-company-level-moves
+    type: governed_by
+  - from: mgmt:subdomain/product-portfolio-management
+    to: mgmt:policy/product-level-and-company-level-moves
+    type: governed_by
+  - from: mgmt:subdomain/strategy
+    to: mgmt:policy/product-level-and-company-level-moves
+    type: governed_by
+  - from: mgmt:capability/product-succession-and-retirement
+    to: mgmt:policy/product-succession-and-retirement-reserved-to-the-management-team
+    type: governed_by
+  - from: mgmt:subdomain/product-portfolio-management
+    to: mgmt:policy/product-succession-and-retirement-reserved-to-the-management-team
+    type: governed_by
+  - from: mgmt:capability/profit-participation-rule-setting
+    to: mgmt:policy/profit-participation-rules-set-by-management-applied-by-business-support
+    type: governed_by
+  - from: mgmt:subdomain/accounting-financial-reporting
+    to: mgmt:policy/profit-participation-rules-set-by-management-applied-by-business-support
+    type: governed_by
+  - from: mgmt:capability/profit-participation-rule-setting
+    to: mgmt:policy/profit-sharing-follows-team-membership
+    type: governed_by
+  - from: mgmt:subdomain/accounting-financial-reporting
+    to: mgmt:policy/profit-sharing-follows-team-membership
+    type: governed_by
+  - from: mgmt:capability/advancement-outcome-intake
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/advancement-outcome-intake
+    to: tech:policy/transfer-needs-selection-by-the-receiving-team
+    type: governed_by
+  - from: mgmt:capability/advancement-outcome-intake
+    to: mgmt:specification/advancement-outcome-intake
+    type: documented_by
+  - from: mgmt:capability/profit-participation-rule-setting
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/profit-participation-rule-setting
+    to: pt:policy/bonus-structure-within-corporate-rules
+    type: governed_by
+  - from: mgmt:capability/technical-team-placement
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/technical-team-placement
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/technical-team-placement
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: mgmt:capability/technical-team-placement
+    to: tech:policy/transfer-needs-selection-by-the-receiving-team
+    type: governed_by
+  - from: mgmt:capability/technical-team-placement
+    to: mgmt:specification/technical-team-placement
+    type: documented_by
+  - from: mgmt:capability/well-being-programmes
+    to: mgmt:specification/well-being-programmes
+    type: documented_by
+  - from: mgmt:capability/advancement-outcome-intake
+    to: mgmt:contract/advancement-outcome-intake
+    type: documented_by
+  - from: mgmt:capability/well-being-programmes
+    to: mgmt:contract/well-being-programmes
+    type: documented_by
+  - from: mgmt:capability/corporate-purchasing
+    to: mgmt:policy/workplace-technology-within-security-and-access-policies
+    type: governed_by
+  - from: mgmt:capability/corporate-purchasing
+    to: mgmt:policy/portfolio-capital-apart-from-corporate-own-spending
+    type: governed_by
+  - from: mgmt:capability/corporate-purchasing
+    to: mgmt:specification/corporate-purchasing
+    type: documented_by
+  - from: mgmt:capability/product-succession-and-retirement
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/product-succession-and-retirement
+    to: mgmt:policy/product-level-and-company-level-moves
+    type: governed_by
+  - from: mgmt:capability/product-succession-and-retirement
+    to: mgmt:specification/product-succession-and-retirement
+    type: documented_by
+  - from: mgmt:capability/profit-participation-rule-setting
+    to: mgmt:specification/profit-participation-rule-setting
+    type: documented_by
+  - from: mgmt:capability/termination-decision
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/termination-decision
+    to: mgmt:policy/advance-notice-of-a-collective-separation
+    type: governed_by
+  - from: mgmt:capability/termination-decision
+    to: mgmt:specification/termination-decision
+    type: documented_by
+  - from: mgmt:capability/corporate-purchasing
+    to: mgmt:contract/corporate-purchasing
+    type: documented_by
+  - from: mgmt:subdomain/talent-acquisition
+    to: mgmt:contract/talent-acquisition-to-onboarding-capability-assessment-placed-people
+    type: documented_by
+  - from: mgmt:capability/technical-team-placement
+    to: mgmt:contract/technical-team-placement
+    type: documented_by
+  - from: mgmt:subdomain/employment-separation
+    to: tech:contract/membership-hiring-to-employment-separation-team-members-resignation
+    type: documented_by
+  - from: mgmt:subdomain/accounting-financial-reporting
+    to: mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules
+    type: documented_by
+  - from: mgmt:subdomain/procurement
+    to: mgmt:contract/procurement-to-payables-purchases-for-payment
+    type: documented_by
+  - from: mgmt:subdomain/payables
+    to: mgmt:contract/procurement-to-payables-purchases-for-payment
+    type: documented_by
+  - from: mgmt:capability/product-succession-and-retirement
+    to: mgmt:contract/product-succession-and-retirement
+    type: documented_by
+  - from: mgmt:capability/profit-participation-rule-setting
+    to: mgmt:contract/profit-participation-rule-setting
+    type: documented_by
+  - from: mgmt:capability/termination-decision
+    to: mgmt:contract/termination-decision
+    type: documented_by
+  - from: mgmt:capability/product-sale-and-spin-off
+    to: mgmt:policy/ip-assignment-reserved-to-the-management-team
+    type: governed_by
+  - from: mgmt:capability/product-sale-and-spin-off
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/product-sale-and-spin-off
+    to: mgmt:policy/advance-notice-of-a-collective-separation
+    type: governed_by
+  - from: mgmt:capability/product-sale-and-spin-off
+    to: mgmt:specification/product-sale-and-spin-off
+    type: documented_by
+  - from: mgmt:capability/termination-execution
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/termination-execution
+    to: mgmt:policy/employment-and-payroll-records-kept
+    type: governed_by
+  - from: mgmt:capability/termination-execution
+    to: mgmt:policy/advance-notice-of-a-collective-separation
+    type: governed_by
+  - from: mgmt:capability/termination-execution
+    to: mgmt:specification/termination-execution
+    type: documented_by
+  - from: mgmt:capability/product-sale-and-spin-off
+    to: mgmt:contract/product-sale-and-spin-off
+    type: documented_by
+  - from: mgmt:capability/corporate-restructuring-and-transactions
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/corporate-restructuring-and-transactions
+    to: mgmt:policy/advance-notice-of-a-collective-separation
+    type: governed_by
+  - from: mgmt:capability/corporate-restructuring-and-transactions
+    to: mgmt:specification/corporate-restructuring-and-transactions
+    type: documented_by
+  - from: mgmt:capability/offboarding
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/offboarding
+    to: mgmt:policy/employment-and-payroll-records-kept
+    type: governed_by
+  - from: mgmt:capability/offboarding
+    to: mgmt:policy/workplace-technology-within-security-and-access-policies
+    type: governed_by
+  - from: mgmt:capability/offboarding
+    to: mgmt:specification/offboarding
+    type: documented_by
+  - from: mgmt:capability/outplacement-support
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/outplacement-support
+    to: mgmt:specification/outplacement-support
+    type: documented_by
+  - from: mgmt:capability/corporate-restructuring-and-transactions
+    to: mgmt:contract/corporate-restructuring-and-transactions
+    type: documented_by
+  - from: mgmt:capability/offboarding
+    to: mgmt:contract/offboarding
+    type: documented_by
+  - from: mgmt:capability/outplacement-support
+    to: mgmt:contract/outplacement-support
+    type: documented_by
+  - from: mgmt:capability/termination-execution
+    to: mgmt:contract/termination-execution
+    type: documented_by
+  - from: mgmt:capability/employee-record-keeping
+    to: bss:capability/access-revocation
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Moving an employee between teams, stages 4 and 5)"
+      note: "Order of the journey only: the record is updated at stage 4, access is changed at stage 5."
+  - from: mgmt:capability/payroll-processing
+    to: bss:capability/access-revocation
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Moving an employee between teams, stages 4 and 5)"
+      note: "Order of the journey only: payroll is updated at stage 4, access is changed at stage 5."
+  - from: mgmt:capability/pay-and-reward-decisions
+    to: mgmt:capability/profit-participation-rule-setting
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Moving an employee between teams, stages 2 and 3"
+      note: "Role and pay are updated (stage 2) before the change of profit-share eligibility (stage 3). Stage order only; nothing stronger is sourced."
+  - from: mgmt:capability/profit-participation-rule-setting
+    to: mgmt:capability/payroll-processing
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Moving an employee between teams, stages 3 and 4"
+      note: "The change of profit-share eligibility (stage 3) comes before the update of the record and payroll (stage 4). Stage order only."
+  - from: mgmt:capability/advancement-outcome-intake
+    to: mgmt:capability/pay-and-reward-decisions
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (pay-change-after-advancement, trigger and stages 1 and 2; employee-transfer-between-teams, stage 2); graph description of mgmt:capability/advancement-outcome-intake"
+      note: "Receipt of an advancement or transfer outcome starts the pay and reward decision that follows it."
+  - from: mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules
+    to: pt:term/profit-participation
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules
+    to: mgmt:term/profit-participation-rules
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules
+    to: bss:term/calculated-allocation
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules
+    to: mgmt:term/closed-period
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/collective-separation-measures
+    to: mgmt:capability/termination-decision
+    type: precedes
+    props:
+      basis: "mgmt:catalog/contract/termination-decision precondition 2; mgmt:catalog/contract/collective-separation-measures guarantee 4"
+      note: "The measure passes the people affected on for the termination decision once the notices and consultation are done (stages 4 and 5). Not requires: outside a collective separation a decision needs no measure."
+  - from: mgmt:capability/termination-execution
+    to: mgmt:capability/termination-decision
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/termination-execution precondition 1; mgmt:catalog/invariant/only-management-ends-employment"
+      note: "A termination is carried out only on a recorded decision of the Management Team."
+  - from: mgmt:capability/termination-execution
+    to: mgmt:capability/payroll-processing
+    type: triggers
+    props:
+      basis: "graph edge termination-execution to mgmt:subdomain/payroll-benefits (settlement of final pay and benefits); mgmt:catalog/contract/termination-execution guarantee 3"
+      note: "Carrying out a termination passes the settlement of final pay to Payroll & benefits (stage 6)."
+  - from: mgmt:capability/termination-execution
+    to: mgmt:capability/benefits-administration
+    type: triggers
+    props:
+      basis: "same graph edge; mgmt:catalog/contract/termination-execution guarantee 3"
+      note: "Carrying out a termination passes the settlement of benefits to Payroll & benefits (stage 6)."
+  - from: mgmt:capability/termination-execution
+    to: mgmt:capability/outplacement-support
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, collective-separation"
+      note: "Order of the journey only (stages 5 and 7)."
+  - from: mgmt:capability/termination-execution
+    to: mgmt:capability/offboarding
+    type: precedes
+    props:
+      basis: "mgmt:catalog/contract/termination-execution guarantee 4; journey map (termination stages 5 and 6; collective-separation stages 5 and 8)"
+      note: "A person whose termination is carried out is passed on to offboarding (stages 5 and 8); offboarding also starts from other departures, so not requires."
+  - from: mgmt:capability/outplacement-support
+    to: mgmt:capability/corporate-purchasing
+    type: requires
+    props:
+      basis: "graph edge outplacement-support to mgmt:subdomain/procurement; mgmt:catalog/contract/outplacement-support precondition 2"
+      note: "Nobody is handed over unless a provider has been contracted through Procurement (stage 7)."
+  - from: mgmt:capability/outplacement-support
+    to: mgmt:capability/well-being-programmes
+    type: parallel_with
+    props:
+      basis: "graph edge outplacement-support to mgmt:subdomain/organizational-well-being; journey map"
+      note: "Same stage 7; Organizational well-being supports the people affected during the transition."
+  - from: mgmt:capability/outplacement-support
+    to: mgmt:capability/offboarding
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, collective-separation"
+      note: "Order of the journey only (stages 7 and 8)."
+  - from: mgmt:capability/payroll-processing
+    to: mgmt:capability/offboarding
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, collective-separation"
+      note: "Order of the journey only (stages 6 and 8). Offboarding's own graph edge has it pass the ending of pay and benefits to Payroll & benefits, which points the other way: see for_steward."
+  - from: mgmt:capability/benefits-administration
+    to: mgmt:capability/offboarding
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, collective-separation"
+      note: "Order of the journey only (stages 6 and 8); same caveat."
+  - from: mgmt:capability/well-being-programmes
+    to: mgmt:capability/collective-separation-measures
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Carrying out a collective separation, stages 2 and 7; mgmt:catalog/capability/collective-separation-measures (Well-being and safety coordinator contributes support for the people affected). Rests on a candidate journey; which facts pass is open."
+      note: "Well-being support in a collective separation is for the people affected, and only the measure records who they are (contract precondition 2)."
+  - from: mgmt:capability/well-being-programmes
+    to: mgmt:capability/outplacement-support
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Carrying out a collective separation, stage 7 (candidate journey; the stage only)"
+      note: "Both are in the same stage, 'Outplacement and well-being support'."
+  - from: mgmt:capability/product-succession-and-retirement
+    to: mgmt:capability/collective-separation-measures
+    type: triggers
+    props:
+      basis: "mgmt:journey/collective-separation trigger, hands_from and stages 1 to 2; mgmt:catalog/contract/collective-separation-measures precondition 1"
+      note: "A decided retirement or transfer that means many people leave is one of the causes the measure is planned from. Conditional: only when people leave. Not requires, because an agreed workforce plan or another signal can also be the cause."
+  - from: mgmt:capability/product-sale-and-spin-off
+    to: mgmt:capability/collective-separation-measures
+    type: triggers
+    props:
+      basis: "mgmt:journey/collective-separation trigger, hands_from and stages 1 to 2; mgmt:catalog/contract/collective-separation-measures precondition 1"
+      note: "A decided sale or spin-off that means many people leave is one of the causes the measure is planned from. Conditional; not requires."
+  - from: mgmt:capability/corporate-restructuring-and-transactions
+    to: mgmt:capability/collective-separation-measures
+    type: triggers
+    props:
+      basis: "mgmt:journey/collective-separation trigger and hands_from; graph edge from the capability to mgmt:subdomain/employment-separation ('collective measures when a restructuring affects many people')"
+      note: "A decided company restructuring that means many people leave is one of the causes the measure is planned from. Conditional; not requires."
+  - from: mgmt:capability/product-succession-and-retirement
+    to: mgmt:capability/internal-corporate-announcements
+    type: precedes
+    props:
+      basis: "mgmt:journey/collective-separation stages 1 and 4"
+      note: "The change is signalled in stage 1 and communicated to the company in stage 4. Order only."
+  - from: mgmt:capability/product-sale-and-spin-off
+    to: mgmt:capability/internal-corporate-announcements
+    type: precedes
+    props:
+      basis: "mgmt:journey/collective-separation stages 1 and 4"
+      note: "The change is signalled in stage 1 and communicated to the company in stage 4. Order only."
+  - from: mgmt:capability/corporate-restructuring-and-transactions
+    to: mgmt:capability/internal-corporate-announcements
+    type: precedes
+    props:
+      basis: "mgmt:journey/collective-separation stages 1 and 4"
+      note: "The change is signalled in stage 1 and communicated to the company in stage 4. Order only."
+  - from: mgmt:contract/procurement-to-payables-purchases-for-payment
+    to: mgmt:term/purchase-for-payment
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/procurement-to-payables-purchases-for-payment
+    to: mgmt:term/supplier
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/procurement-to-payables-purchases-for-payment
+    to: mgmt:term/delegated-limits
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/new-hire-intake
+    to: pt:capability/product-handover
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; pt:catalog/contract/product-handover precondition 1"
+      note: "Stage 3 before stage 4; a formed member has joined either by intake's hand-back or by transfer, so not requires."
+  - from: mgmt:capability/technical-team-placement
+    to: mgmt:capability/new-hire-intake
+    type: requires
+    props:
+      basis: "ontologies/management/knowledge-catalog/contracts/technical-team-placement.md; mgmt:journey/new-hire-employment (hands on to placement)"
+      note: "For a new hire, the person is an employee of Durion only because intake took the person on and handed the person back (placement contract precondition 1; intake contract guarantee 6). Both are in stage 1; the order within the stage is an open question."
+  - from: mgmt:capability/joiner-and-leaver-setup
+    to: tech:capability/sandbox-provisioning
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (same journey, stages 2 and 3)"
+      note: "Order only: stage 2 before stage 3."
+  - from: mgmt:capability/device-provisioning-and-lifecycle
+    to: tech:capability/sandbox-provisioning
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (same journey, stages 2 and 3)"
+      note: "Order only: stage 2 before stage 3."
+  - from: mgmt:contract/talent-acquisition-to-onboarding-capability-assessment-placed-people
+    to: mgmt:term/placement-in-the-technical-team
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/talent-acquisition-to-onboarding-capability-assessment-placed-people
+    to: mgmt:term/developing-employee
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/talent-acquisition-to-onboarding-capability-assessment-placed-people
+    to: mgmt:term/new-hire
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/talent-acquisition-to-onboarding-capability-assessment-placed-people
+    to: mgmt:term/employment-record
+    type: relates_to
+    props:
+      role: "shared-meaning"

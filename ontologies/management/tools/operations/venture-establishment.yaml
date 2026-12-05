@@ -1,0 +1,298 @@
+# Tool design for the capability "Venture establishment". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/venture-establishment, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+# Mode ai-assisted: no command is unattended. An AI agent may help prepare the mandate;
+# the operations that record a choice of person allow no AI agent (secondary mode human-only).
+
+id: "mgmt:tools/operations/venture-establishment"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/venture-establishment"
+contract: "mgmt:catalog/contract/venture-establishment"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a portfolio and workforce planning workspace Durion builds."
+
+operations:
+  - id: "mgmt:operation/venture-establishment/read-establishment-status"
+    purpose: "Read whether a venture is established, whether its first members are formed and whether its establishment has ended."
+    kind: query
+    when_to_use: >-
+      Use it before anything is done for a new venture, or when the new team needs to know whether
+      its selection and hiring is its own.
+    when_not_to_use: >-
+      Do not use it to learn who the first members are: it names no person. It changes nothing.
+    inputs:
+      - fact: "Which venture"
+        from: open
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The established venture"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+      - fact: "That the first members are formed"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2, 5]
+    errors:
+      - "mgmt.not-ready.venture-not-authorized"
+    permission: "mgmt:permission/venture-establishment/read-establishment-status"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+        - "mgmt:role/chief-technology-officer"
+        - "pt:role/membership-coordinator"
+        - "pt:role/venture-proposer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether Business Support reads this to learn that a team is being established is open: no agreed message tells it (entry open question 4), so no Business Support role is a caller."
+
+  - id: "mgmt:operation/venture-establishment/propose-venture-mandate"
+    purpose: "Prepare a venture's mandate from its authorization, the proposal it is built from and its funding envelope."
+    kind: command
+    when_to_use: >-
+      Use it when a venture has been authorized and its funding envelope is set, to prepare the
+      mandate for the holder of the accountable role.
+    when_not_to_use: >-
+      Do not use it for a proposal that has not been authorized. It sets no funding envelope
+      and names no person.
+    inputs:
+      - fact: "The authorization of the venture"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: always
+      - fact: "The proposal the venture is built from"
+        from: "pt:subdomain/new-product-ontology-proposals"
+        personal_data: false
+        required: always
+      - fact: "The funding envelope"
+        from: "mgmt:subdomain/capital-planning"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The prepared mandate"
+        to: "mgmt:role/portfolio-steward"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [6, 7]
+    errors:
+      - "mgmt.not-ready.venture-not-authorized"
+      - "mgmt.not-found.funding-envelope-not-set"
+      - "mgmt.undecided.venture-mandate-not-defined"
+    permission: "mgmt:permission/venture-establishment/propose-venture-mandate"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What a mandate holds is not recorded (contract open question 3)."
+
+  - id: "mgmt:operation/venture-establishment/record-venture-established"
+    purpose: "Record that an authorized venture stands as a product of the portfolio with its mandate and funding envelope."
+    kind: command
+    when_to_use: >-
+      Use it when the holder of the accountable role has settled the mandate of an authorized venture
+      whose funding envelope is set.
+    when_not_to_use: >-
+      Do not use it to authorize a venture or to allocate capital: those are other capabilities.
+    inputs:
+      - fact: "The prepared mandate"
+        from: "mgmt:role/portfolio-steward"
+        personal_data: false
+        required: always
+      - fact: "The funding envelope"
+        from: "mgmt:subdomain/capital-planning"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The established venture"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+      - fact: "The established venture"
+        to: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 6]
+    errors:
+      - "mgmt.not-ready.venture-not-authorized"
+      - "mgmt.not-found.funding-envelope-not-set"
+      - "mgmt.undecided.venture-mandate-not-defined"
+    permission: "mgmt:permission/venture-establishment/record-venture-established"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Which Product Team subdomain receives the established venture is open (contract open question 4); whether a venture can be stood up before its envelope is set is open (contract error behaviour)."
+
+  - id: "mgmt:operation/venture-establishment/hand-over-team-capacity-needs"
+    purpose: "Pass the venture's team capacity needs to Talent acquisition as roles, skills and timing."
+    kind: command
+    when_to_use: >-
+      Use it when an established venture needs capacity that Talent acquisition should plan for.
+    when_not_to_use: >-
+      Never use it to name a person or to ask for a named person. It opens no vacancy and
+      decides no team's hiring.
+    inputs:
+      - fact: "The established venture"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: always
+      - fact: "The technical skills the first members need"
+        from: "mgmt:role/chief-technology-officer"
+        personal_data: false
+        required: conditional
+        note: "When the need is for technical roles."
+    outputs:
+      - fact: "Team capacity needs"
+        to: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [4]
+    errors:
+      - "mgmt.not-permitted.named-person-in-capacity-needs"
+      - "mgmt.not-ready.venture-not-authorized"
+    permission: "mgmt:permission/venture-establishment/hand-over-team-capacity-needs"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+
+  - id: "mgmt:operation/venture-establishment/record-first-member-choice"
+    purpose: "Record the person the holder of the accountable role has chosen as a first member of the venture's Product Team."
+    kind: command
+    when_to_use: >-
+      Use it when a person has been chosen as a first member of a new Product Team, for a published role.
+    when_not_to_use: >-
+      Never called by an AI agent. Never use it once the first members are formed: the team then
+      selects and hires for itself. It does not employ the person.
+    inputs:
+      - fact: "The first member chosen"
+        from: "mgmt:role/portfolio-steward"
+        personal_data: true
+        required: always
+      - fact: "Members available for transfer"
+        from: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: true
+        required: conditional
+        note: "When a first member is sought by transfer. Open: no context-map row carries it to the Management Team."
+    outputs:
+      - fact: "The first member chosen"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: true
+    preconditions: [1, 3]
+    guarantees: [2, 7]
+    errors:
+      - "mgmt.not-ready.venture-not-authorized"
+      - "mgmt.not-permitted.team-selects-for-itself"
+      - "mgmt.not-found.no-person-available-for-team"
+      - "mgmt.withdrawn.chosen-person-declined"
+      - "mgmt.undecided.proposing-team-member-joining-venture"
+    permission: "mgmt:permission/venture-establishment/record-first-member-choice"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+        - "mgmt:role/chief-technology-officer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Where the record of a person chosen is held is open: the portfolio is said never to ask for named people (contract open question 1). Whether first members may be formed before the funding envelope is set is open."
+
+  - id: "mgmt:operation/venture-establishment/hand-over-first-member"
+    purpose: "Hand a first member chosen to Talent acquisition to be taken on, when not yet an employee, and to the new team."
+    kind: command
+    when_to_use: >-
+      Use it when a choice of first member has been recorded and the person is to join the team.
+    when_not_to_use: >-
+      Never called by an AI agent. Do not use it to approve, offer or employ: that is new-hire intake
+      and the offer of employment. Do not use it while no agreed message carries a named person
+      across the boundary.
+    inputs:
+      - fact: "The first member chosen"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The first member chosen"
+        to: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+      - fact: "The first member chosen"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: true
+    preconditions: [1, 3]
+    guarantees: [3]
+    errors:
+      - "mgmt.undecided.chosen-person-handover-not-agreed"
+      - "mgmt.withdrawn.chosen-person-declined"
+    permission: "mgmt:permission/venture-establishment/hand-over-first-member"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries a named person from Product portfolio management to Talent acquisition or to the team (contract open question 1). Whether the hire approval, the offer and the checks apply is open (open question 5)."
+
+  - id: "mgmt:operation/venture-establishment/record-establishment-end"
+    purpose: "Record that the first members are formed, or that the team runs itself and the establishment has ended."
+    kind: command
+    when_to_use: >-
+      Use it when the holder of the accountable role records that the first members are formed,
+      and again when the team runs itself. From the first record on, the team selects and hires for itself.
+    when_not_to_use: >-
+      Do not use it while first members are still being chosen.
+    inputs:
+      - fact: "That the team runs itself"
+        from: open
+        personal_data: false
+        required: conditional
+        note: "To end the establishment. Open: what shows it and who says so."
+    outputs:
+      - fact: "That the first members are formed"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: false
+      - fact: "That the establishment has ended"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+      - fact: "That the establishment has ended"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 5]
+    errors:
+      - "mgmt.undecided.team-runs-itself-not-defined"
+    permission: "mgmt:permission/venture-establishment/record-establishment-end"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How many members are 'first members' and what shows that a team runs itself are not defined (contract open question 2; gap in mgmt:journey/new-venture-to-running-team stage 7). Whether the two records are one moment or two is open."
+
+events:
+  - id: "mgmt:event/venture-establishment/team-capacity-needs-stated"
+    direction: emits
+    fact: "Team capacity needs"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/product-portfolio-management-to-talent-acquisition-team-capacity-needs"
+    counterpart: "mgmt:subdomain/talent-acquisition"
+    operation: "mgmt:operation/venture-establishment/hand-over-team-capacity-needs"
+
+open_questions:
+  - "No event is defined for a person chosen, for the formation of the first members or for a notice to Business Support: no cross-domain contract and no context-map row carries them."
+  - "The funding envelope is named as an input fact; the cross-domain contract for it is owned on the Capital planning side."
+  - "The proposal comes from a Product Team on the row 'Proposals for new products or ontologies; decisions on new ventures, succession and failure'; no cross-domain contract on that row exists yet."
+  - "Members available for transfer are named as an input fact; the Technical context map sends them to Product Teams and Business Support only."

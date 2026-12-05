@@ -1,0 +1,46 @@
+# id: bss:catalog/specification/team-usage-reporting
+# status: draft
+# steward: TBD
+# capability: bss:capability/team-usage-reporting
+# sources: ontologies/business-support/domain-models/domain-map.md (Service Management; Funding),
+#          ontologies/business-support/domain-models/context-map.md (design principles 1 and 3; rows
+#          "service usage" and "usage reports"),
+#          ontologies/product-team/domain-models/context-map.md (row "usage reports"),
+#          ontologies/business-support/domain-models/journey-map.md (Reporting service usage to teams;
+#          Reviewing team capacity against demand, stages 1 and 3)
+# rules: bss:catalog/policy/usage-is-not-a-basis-for-charging
+# Not covered, because undecided: who besides the team a report is about may read it; usage reports
+# for the Technical, Management and Business Support Teams; the reporting period; a team with no
+# usage in the period; how the use of a confidential service is shown; the plain-language summary.
+# See Open questions in capabilities/team-usage-reporting.md.
+Feature: Team usage reporting
+
+  Scenario: A team's usage report is drawn from its recorded service usage
+    Given a Product Team's requests for Business Support services have been recorded as service usage
+    When the team's usage report is issued
+    Then the usage report shows what the team requested and used of Business Support's services
+    And it rests on the recorded service usage only
+
+  Scenario: The usage report reaches the team it is about
+    Given a Product Team's usage report has been issued
+    When the Team finance steward of that team asks for the usage report
+    Then the usage report is available to read beside the team's own budget and P&L
+    And the team is asked to approve nothing
+
+  Scenario: A usage report is never a basis for charging a team
+    Given a usage report shows what a team used of Business Support's services
+    When the usage report is asked for as a basis for charging the team
+    Then it is not provided for that purpose
+    And no team is charged for its use of Business Support services
+
+  Scenario: Coaching and TMLU content does not appear in a usage report
+    Given a team has used coaching services
+    When the team's usage report is issued
+    Then the usage report carries no content of any coaching
+    And it carries no content of any TMLU
+
+  Scenario: Usage reports are to hand when Business Support compares demand with its capacity
+    Given usage reports have been issued
+    When the Business Support Team compares demand for its services with its capacity
+    Then the Service demand analyst has the usage reports to hand beside the demand view
+    And how to close any gap remains the team's decision by consensus

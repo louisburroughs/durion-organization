@@ -1,0 +1,148 @@
+# Tool design for the capability "Decision conflict handling". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/decision-conflict-handling, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the conflict-of-interest rule is Governance's and is not in a catalog.
+# No operation here says how a member's part in a decision changes, decides a matter,
+# selects a candidate or sets a rule. No AI agent may call any operation here (mode human-only).
+
+id: "mgmt:tools/operations/decision-conflict-handling"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/decision-conflict-handling"
+contract: "mgmt:catalog/contract/decision-conflict-handling"
+
+mode: "human-only"
+provider: "in-house"
+
+realization: manual
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+
+operations:
+  - id: "mgmt:operation/decision-conflict-handling/record-personal-stake"
+    purpose: "Record that a Management Team member has, or may have, a personal stake in a matter before the team for decision."
+    kind: command
+    when_to_use: >-
+      Use it when a personal stake in one of the team's own decisions comes to light,
+      for example a member's stake in a candidate for the team's vacancy.
+    when_not_to_use: >-
+      Do not use it for a matter that is not before the team for its collective decision.
+      It judges nothing and changes nobody's part in the decision.
+      It is not a complaint about a member; complaints are received in Governance.
+    inputs:
+      - fact: "The matter to decide"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: "Personal data depends on the matter; at stage 6 of hiring it involves the candidates, held in Membership & hiring."
+      - fact: "A member's personal stake in the matter"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "Open: how a stake comes to light, and whether the member declares it (contract open question 3). Confidential."
+    outputs:
+      - fact: "A member's personal stake in the matter, recorded for handling"
+        to: "mgmt:role/management-consensus-facilitator"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [5]
+    errors:
+      - "mgmt.not-ready.no-matter-before-team"
+      - "mgmt.undecided.personal-stake-disputed"
+      - "mgmt.undecided.personal-stake-found-after-decision"
+    permission: "mgmt:permission/decision-conflict-handling/record-personal-stake"
+    callers:
+      roles:
+        - "mgmt:role/management-consensus-facilitator"
+        - "mgmt:role/management-membership-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 3 and 4: how a stake comes to light and who settles a disputed one. No graph role stands for 'any member of the Management Team', so a member's own declaration has no caller role yet."
+
+  - id: "mgmt:operation/decision-conflict-handling/list-personal-stakes"
+    purpose: "List the personal stakes recorded against a matter before the team, for the person who handles them."
+    kind: query
+    when_to_use: >-
+      Use it when the team is about to take a matter, such as the selection of a new member,
+      to its consensus decision.
+    when_not_to_use: >-
+      It does not judge a stake and does not say whether a member takes part in the decision.
+      An empty list is not a finding that no member has a stake.
+    inputs:
+      - fact: "The matter to decide"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: "Personal data depends on the matter."
+    outputs:
+      - fact: "The personal stakes recorded against the matter, or that none is recorded"
+        to: "mgmt:role/management-consensus-facilitator"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [4, 5]
+    errors:
+      - "mgmt.not-ready.no-matter-before-team"
+    permission: "mgmt:permission/decision-conflict-handling/list-personal-stakes"
+    callers:
+      roles:
+        - "mgmt:role/management-consensus-facilitator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 7: the graph's secondary mode has AI flag declared interests against agenda items; under the primary mode this query is closed to AI agents."
+
+  - id: "mgmt:operation/decision-conflict-handling/record-stake-handling"
+    purpose: "Record that a member's part in a decision was handled under Governance's conflict-of-interest rule, or that no personal stake was found."
+    kind: command
+    when_to_use: >-
+      Use it once a person has judged the stake and the member's part in the decision
+      has been handled under the rule set in Governance, before the matter goes on to the team's consensus.
+    when_not_to_use: >-
+      Never use it to record the team's decision or a selection: the handling decides nothing.
+      Never use it to apply a rule of the team's own, or to change the rule.
+    inputs:
+      - fact: "A member's personal stake in the matter"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: conditional
+        note: "When a stake was recorded."
+      - fact: "The conflict-of-interest rule"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+        note: "Open: the rule's content is not in a catalog, and no context-map row carries it to this subdomain."
+    outputs:
+      - fact: "That the stake has been handled"
+        to: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+      - fact: "That no personal stake was found"
+        to: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5, 6]
+    errors:
+      - "mgmt.not-ready.no-matter-before-team"
+      - "mgmt.undecided.personal-stake-in-decision"
+      - "mgmt.undecided.personal-stake-disputed"
+      - "mgmt.undecided.personal-stake-of-consensus-facilitator"
+    permission: "mgmt:permission/decision-conflict-handling/record-stake-handling"
+    callers:
+      roles:
+        - "mgmt:role/management-consensus-facilitator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: what the rule requires (whether the member takes part in the discussion or the consensus, and what is recorded) is not in a catalog, so what this operation records as the handling is open."
+
+events: []
+
+open_questions:
+  - "No event is written: the outputs stay inside Team Management (Consensus decisions & escalation, and Membership & hiring at stage 6), where subdomains may share a model."
+  - "The conflict-of-interest rule comes from Governance, across a domain boundary, with no context-map row to the Management Team's own Consensus decisions & escalation and no cross-domain contract (contract open question 2). It is named as an input fact only."
+  - "Business Support's facilitation of the decision, on request, has no context-map row either; asking for it is not an operation here."
+  - "Mode human-only closes the query to AI agents as well; the graph's secondary mode (AI-assisted) would open it. A mode question for the graph."
+  - "The records are confidential personal data of members; who else may read them (Governance, an investigation) is not recorded."

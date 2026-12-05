@@ -1,0 +1,166 @@
+# Tool design for the capability "Market and competitor analysis". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/market-and-competitor-analysis, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a market study informs positioning and pricing and decides
+# nothing. No operation here sets a positioning or a price, or authorizes a venture.
+
+id: "pt:tools/operations/market-and-competitor-analysis"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/market-and-competitor-analysis"
+contract: "pt:catalog/contract/market-and-competitor-analysis"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/market-and-competitor-analysis/propose-market-study"
+    purpose: "Prepare a market study for a market question: the market, its size and the competing or substitute products."
+    kind: command
+    when_to_use: >-
+      Use it when a market question has been put and a study is to be prepared or revised from market evidence.
+      The draft informs no positioning and no pricing until the accountable role has checked and approved it.
+    when_not_to_use: >-
+      Do not use it to draft the positioning or to set a price or a plan: those are other capabilities.
+      Do not use it to ask Business Support for the study: Business Support provides methods and training, not the research.
+      It never presents a figure or a finding as checked, and it names no person.
+    inputs:
+      - fact: "The market question"
+        from: "pt:role/product-marketer"
+        personal_data: false
+        required: always
+        note: "Open: who puts it at the assessment of an opportunity (contract open question 2)."
+      - fact: "The research method"
+        from: "bss:subdomain/marketing-methods-training"
+        personal_data: false
+        required: open
+        note: "Whether a study must follow a published method is open (contract open question 3)."
+      - fact: "Market evidence"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Open: which sources may be used, and whether evidence may name a person (contract open questions 4 and 5)."
+      - fact: "Corporate-level market intelligence"
+        from: "mgmt:subdomain/strategy"
+        personal_data: false
+        required: open
+        note: "No context-map row carries it; its direction is not stated (contract open question 6)."
+    outputs:
+      - fact: "The prepared market study, awaiting the accountable role's check"
+        to: "pt:role/business-analyst"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3, 4]
+    errors:
+      - "pt.not-ready.market-question-not-stated"
+      - "pt.undecided.market-study-content-undefined"
+      - "pt.undecided.market-evidence-sources-undefined"
+      - "pt.undecided.market-study-for-new-product-idea"
+    permission: "pt:permission/market-and-competitor-analysis/propose-market-study"
+    callers:
+      roles:
+        - "pt:role/business-analyst"
+        - "pt:role/product-marketer"
+        - "pt:role/pricing-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/business-analyst"
+      moment: before_effect
+      what_is_approved: "The prepared market study and its findings, before it informs positioning or pricing."
+    open: true
+    open_note: "Contract open questions 1 to 6: use for a new product idea, who puts the question there, what a study must contain, which evidence may be used, and the link to Strategy."
+
+  - id: "pt:operation/market-and-competitor-analysis/approve-market-study"
+    purpose: "Approve a prepared market study, after checking it, so that it can inform positioning and pricing."
+    kind: command
+    when_to_use: >-
+      Use it when the prepared study has been checked and its findings are ones the accountable role stands behind.
+      Declining is recorded here too: a declined study does not stand.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      It approves the study only: it agrees no positioning and no price for the team and authorizes no venture.
+    inputs:
+      - fact: "The prepared market study"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the accountable role, having checked the study, approves or declines it"
+        from: "pt:role/business-analyst"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The market study: the market, its size and the competing or substitute products, for the question put"
+        to: "pt:subdomain/marketing"
+        personal_data: false
+      - fact: "The market study, for use when setting prices and plans"
+        to: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 4]
+    errors:
+      - "pt.declined.market-study-not-accepted"
+    permission: "pt:permission/market-and-competitor-analysis/approve-market-study"
+    callers:
+      roles:
+        - "pt:role/business-analyst"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/business-analyst"
+      moment: before_effect
+      what_is_approved: "The prepared market study and its findings, before it informs positioning or pricing."
+    open: true
+    open_note: "Contract open question 7: whether the team agrees a study by consensus, and when an approved study is too old to rely on."
+
+  - id: "pt:operation/market-and-competitor-analysis/read-market-study"
+    purpose: "Read the market study for a market question and whether it is approved."
+    kind: query
+    when_to_use: >-
+      Use it to find the study when positioning is drafted or prices and plans are set.
+    when_not_to_use: >-
+      It changes nothing.
+      A study that is not approved is not returned as one that can inform positioning or pricing.
+    inputs:
+      - fact: "The market question asked about"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The market study, and whether it is approved"
+        to: "pt:subdomain/marketing"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-found.market-study-not-found"
+      - "pt.not-ready.market-study-not-approved"
+    permission: "pt:permission/market-and-competitor-analysis/read-market-study"
+    callers:
+      roles:
+        - "pt:role/business-analyst"
+        - "pt:role/product-marketer"
+        - "pt:role/pricing-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: positioning and pricing are inside the Go-to-Market domain, and no context-map row carries a market study to New product & ontology proposals or market intelligence to or from Strategy (contract open questions 1 and 6)."
+  - "The Venture proposer is named at the journey's stage and has no graph edge to this capability; no permission was given to that role (contract open question 2)."
+  - "The personal-data flags assume the study names no person; this is a proposal and has not been reviewed by Data Management & Security."

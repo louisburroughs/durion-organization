@@ -1,0 +1,101 @@
+---
+id: pt:catalog/contract/new-product-idea-referral
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/new-product-idea-referral
+graph_nodes: [pt:capability/new-product-idea-referral]
+sources:
+  - pt:catalog/capability/new-product-idea-referral
+  - pt:catalog/specification/new-product-idea-referral
+  - pt:catalog/contract/opportunity-assessment
+  - pt:catalog/contract/proposed-ontology-drafting
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+---
+
+# New product idea referral: capability contract
+
+Promises whoever works on a new product proposal that a new product idea in New product & ontology proposals was passed on by decision of the accountable role, came from an innovation that points beyond the existing product's scope, and proposes and authorizes nothing. It sits in **Local innovation** (Product Team, Product Evolution). `pt:journey/new-product-proposal` uses it at stage 1. The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The innovation | An innovation discovered in the team and held in Local innovation | Local innovation (same subdomain; discoveries arrive from Product engineering, context map: "discoveries"). Open: other origins of an idea (open question 1) | no, as *Proposed* (the innovation is described; no person is named) | always |
+| The scope of the existing product | What the team's present product mandate covers | Product roadmap & improvement (same domain). Open: how the scope is stated (open question 3) | no | always |
+| The decision on the referral | That the accountable role approves or declines passing the drafted referral on | Innovation liaison (candidate role) | no | always, before anything is passed on |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The new product idea | The innovation, referred as a candidate new product. Open: what the referral must contain (open question 4) | New product & ontology proposals (context map: "new product ideas"); Venture proposer (candidate role: intake of referred ideas) | no |
+| That the innovation is within the existing scope | A finding that the innovation is not a new product idea | Open: no row carries it to Product roadmap & improvement (open question 5) | no |
+| A referral not passed on | That the accountable role declined the drafted referral | Local innovation (stays where the innovation is held) | no |
+
+No input or output is personal data as the sources describe them. That a referral names no person is *Proposed* and has not been reviewed by Data Management & Security.
+
+## Preconditions
+
+1. An innovation is held in Local innovation (scenario "An innovation the Innovation liaison decides to pass on becomes a new product idea", first Given; domain map, Local innovation: "Innovations discovered in the team"; `pt:capability/innovation-capture`, which no stage of this journey uses).
+2. Before anything is passed on: the Innovation liaison has approved the drafted referral (same scenario, When; rests on the candidate mode).
+
+## Guarantees
+
+1. A referral the Innovation liaison approves puts the new product idea with New product & ontology proposals, where the Venture proposer can take it in as a candidate new product proposal ("An innovation the Innovation liaison decides to pass on becomes a new product idea"; context map, "new product ideas").
+2. Nothing is passed on as a new product idea until the Innovation liaison has approved the referral ("A referral that is not approved passes nothing on").
+3. An innovation found to fall within the existing product's scope is not passed on as a new product idea ("An innovation within the existing product's scope is not referred as a new product idea"; domain map, Product roadmap & improvement).
+4. A referral makes no venture proposal and authorizes nothing: it starts no venture and commits no funding or people ("A referral proposes and authorizes nothing"; domain map, "The Management Team decides whether to authorize a new venture").
+
+It promises nothing about whether the Venture proposer takes the idea up (open question 2), nor about whether the idea meets incubation criteria, which are not defined (domain map, open question 5).
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A referral is asked for and no innovation is held in Local innovation for it | `pt.not-found.innovation-not-found` | Nothing is drafted or passed on | Have the innovation recorded in Local innovation first (Innovation capture) |
+| The new product idea is asked for and the drafted referral has not been approved | `pt.not-ready.new-product-idea-referral-not-approved` | No new product idea has been referred (guarantee 2) | Take the drafted referral to the Innovation liaison for approval |
+| The Innovation liaison declines the drafted referral | `pt.declined.new-product-idea-referral-not-accepted` | Nothing is passed on; the innovation stays in Local innovation | Change the referral and propose it again, or leave the innovation where it is |
+| The innovation falls within the existing product's scope | `pt.declined.idea-within-existing-product-scope` | It is not passed on as a new product idea (guarantee 3) | Treat it as an improvement of the existing product (Product roadmap & improvement). Open: how it gets there |
+| It cannot be said whether the innovation is inside or outside the existing product's scope | `pt.undecided.new-product-scope-boundary` | Open: where the line falls is not defined | Stops and raises the open question (open question 3) |
+| A referral is asked for an idea that comes from a customer need or a scope review, with no innovation behind it | `pt.undecided.new-product-idea-origin-undefined` | Open: no rule says how such an idea arrives | Stops and raises the open question (open question 1) |
+| A referral is looked for and none exists for the innovation | `pt.not-found.new-product-idea-referral-not-found` | Nothing is returned as a referral | Have one drafted |
+
+## Rules enforced
+
+No catalog policy or invariant exists for this capability. It upholds two statements of the Product Team domain map that have no catalog entry: improving the product within its existing scope sits in Product roadmap & improvement (guarantee 3), and the Management Team decides whether to authorize a new venture (guarantee 4).
+
+## Related capabilities
+
+Edges to capabilities of `pt:journey/new-product-proposal` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Opportunity assessment (`pt:capability/opportunity-assessment`) | requires | New product idea referral | Its precondition 1 ("a new product idea has been referred") holds only because the referral was approved (guarantee 1) |
+| Proposed ontology drafting (`pt:capability/proposed-ontology-drafting`) | requires | New product idea referral | Its precondition 1 names this capability. Open: "taken up" there, "referred" here (open question 2) |
+| New product idea referral | precedes | Market and competitor analysis (`pt:capability/market-and-competitor-analysis`) | Journey stage 1 before stage 2. Mere order |
+| New product idea referral | precedes | Customer discovery research (`pt:capability/customer-discovery-research`) | Journey stage 1 before stage 2. Mere order |
+
+## Links
+
+- Capability entry: [`../capabilities/new-product-idea-referral.md`](../capabilities/new-product-idea-referral.md)
+- Specification: [`../specifications/new-product-idea-referral.feature`](../specifications/new-product-idea-referral.feature)
+- Rules: none in the catalog
+- Decisions: none recorded for this capability. Domain map, Product Evolution rows "Product roadmap & improvement", "Local innovation" and "New product & ontology proposals".
+- Cross-domain contracts it relies on: none. The row to New product & ontology proposals is inside the Product Evolution domain (partnership; shared model: roadmap item, innovation, proposal).
+
+## Open questions
+
+1. How an idea from a customer need or a scope review, with no innovation behind it, reaches New product & ontology proposals: through this capability or another way.
+2. Whether the referral ends when the idea is passed on or when the Venture proposer takes it up, and whether the Venture proposer may decline it. Opportunity assessment's precondition says "referred"; Proposed ontology drafting's says "taken up".
+3. Where the line of the existing product's scope falls, and how the scope is stated.
+4. What a referral must contain, and whether it may name the member who made the discovery. *Proposed:* it names no person.
+5. What happens to an innovation within the existing scope, or within another team's product.
+6. Whether a referred innovation is also shared with the Technical Team, and in which order.
+7. Whether the team agrees a referral by consensus, or only the proposal that may follow.
+8. Whether a local trial must come before a referral.

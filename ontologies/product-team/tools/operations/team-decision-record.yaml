@@ -1,0 +1,201 @@
+# Tool design for the capability "Team decision record". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/team-decision-record, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the record holds what the team decided by consensus. No operation
+# here decides anything, takes or counts a vote, or records a member's position.
+# No operation checks a decision against corporate rules.
+
+id: "pt:tools/operations/team-decision-record"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/team-decision-record"
+contract: "pt:catalog/contract/team-decision-record"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: team register Durion builds."
+
+operations:
+  - id: "pt:operation/team-decision-record/propose-decision-entry"
+    purpose: "Draft the entry for a decision the team has reached by consensus."
+    kind: command
+    when_to_use: >-
+      Use it when the team has reached consensus on a matter and the decision is to be recorded: in the bonus journey, the agreement of the bonus structure and the resulting allocations.
+      The draft is not the team's record until its wording is confirmed.
+    when_not_to_use: >-
+      Never use it for a matter the team has not reached consensus on, or to record a vote, a majority or any member's position.
+      Do not put a named member's bonus allocation into a draft: whether the record holds it is not decided.
+      It decides nothing and does not check the decision against corporate rules.
+    inputs:
+      - fact: "What the team decided by consensus, and on which matter"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "Whether it holds personal data depends on the decision; none for a bonus structure."
+      - fact: "What the team agreed each member's bonus allocation to be"
+        from: "pt:subdomain/profit-participation-allocation"
+        personal_data: true
+        required: open
+        note: "Open: whether the decision record holds it at all (contract open question 5). Held in Profit participation allocation. No context-map row carries it."
+    outputs:
+      - fact: "The drafted decision entry, awaiting confirmation of its wording"
+        to: "pt:role/consensus-facilitator"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "pt.not-ready.no-consensus-decision-to-record"
+      - "pt.undecided.named-member-allocation-in-decision-entry"
+    permission: "pt:permission/team-decision-record/propose-decision-entry"
+    callers:
+      roles:
+        - "pt:role/consensus-facilitator"
+        - "pt:role/profit-participation-steward"
+        - "pt:role/catalog-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/consensus-facilitator"
+      moment: before_effect
+      what_is_approved: "The wording of the decision entry, before it stands as the team's record."
+    open: true
+    open_note: "Contract open question 3: who confirms the wording; the approver here is the capability's candidate owner. Open question 5: whether a named member's bonus allocation is recorded."
+
+  - id: "pt:operation/team-decision-record/approve-decision-entry"
+    purpose: "Confirm the wording of a drafted entry so that it stands in the record as the team's decision."
+    kind: command
+    when_to_use: >-
+      Use it when the drafted entry has been read and states what the members agreed.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      It confirms wording only: it does not make, change or approve the team's decision.
+    inputs:
+      - fact: "The drafted decision entry"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the drafted entry states what the members agreed"
+        from: "pt:role/consensus-facilitator"
+        personal_data: false
+        required: always
+        note: "Open: whether one member, the Consensus facilitator or every member confirms."
+    outputs:
+      - fact: "The decision, in confirmed wording"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+      - fact: "The decision, in confirmed wording"
+        to: "pt:subdomain/profit-participation-allocation"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3]
+    errors:
+      - "pt.not-ready.no-consensus-decision-to-record"
+      - "pt.declined.decision-entry-wording-not-accepted"
+      - "pt.undecided.named-member-allocation-in-decision-entry"
+    permission: "pt:permission/team-decision-record/approve-decision-entry"
+    callers:
+      roles:
+        - "pt:role/consensus-facilitator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/consensus-facilitator"
+      moment: before_effect
+      what_is_approved: "The wording of the decision entry, before it stands as the team's record."
+    open: true
+    open_note: "Contract open question 2: whether an entry carries a status. Open question 3: who confirms the wording. No context-map row carries the entry to Profit participation allocation (open question 1)."
+
+  - id: "pt:operation/team-decision-record/read-team-decision"
+    purpose: "Find a decision of the team in the record and read it."
+    kind: query
+    when_to_use: >-
+      Use it to find or revisit what the team decided: in the bonus journey, the agreed bonus structure.
+    when_not_to_use: >-
+      It changes nothing and shows no member's position.
+      A draft whose wording is not confirmed is not returned as a decision.
+      It is not the source of the bonus allocations sent for payout.
+    inputs:
+      - fact: "The matter asked about"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The decision, in confirmed wording"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3]
+    errors:
+      - "pt.not-found.team-decision-not-recorded"
+      - "pt.not-ready.decision-entry-not-confirmed"
+    permission: "pt:permission/team-decision-record/read-team-decision"
+    callers:
+      roles:
+        - "pt:role/consensus-facilitator"
+        - "pt:role/profit-participation-steward"
+        - "pt:role/team-finance-steward"
+        - "pt:role/catalog-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 5: who may read an entry that names a member's allocation, if the record holds one at all. No role id exists for a team member as such, so 'members can find it' cannot be expressed in callers.roles."
+
+  - id: "pt:operation/team-decision-record/dispose-decision-record"
+    purpose: "Dispose of the part of the decision record that the retention schedule no longer requires the team to keep, unless a legal hold covers it."
+    kind: command
+    when_to_use: >-
+      Use it when the retention schedule allows the team's decision record to be disposed of and no legal hold covers it.
+    when_not_to_use: >-
+      Never use it while a legal hold applies, and never assume a retention period the schedule does not set.
+      It is not the way to change or withdraw a decision.
+    inputs:
+      - fact: "How long the decision record is kept"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: always
+        note: "Open: no period is recorded and no context-map row carries the schedule."
+      - fact: "That a hold covers the decision record, or has been lifted"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: conditional
+        note: "When a hold is placed or lifted."
+    outputs:
+      - fact: "That the decision record was disposed of, or is kept under a hold"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+    preconditions: []
+    guarantees: [4]
+    errors:
+      - "pt.declined.records-under-legal-hold"
+      - "pt.undecided.decision-record-retention-period"
+    permission: "pt:permission/team-decision-record/dispose-decision-record"
+    callers:
+      roles:
+        - "pt:role/consensus-facilitator"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/consensus-facilitator"
+      moment: before_effect
+      what_is_approved: "That the named part of the decision record is disposed of."
+    open: true
+    open_note: "Contract open questions 1 and 4: no retention period is recorded for the decision record, and no agreed message carries the schedule or a hold. Open question 7: whether Records management & retention is told."
+
+events: []
+
+open_questions:
+  - "No event is written: no context-map row and no cross-domain contract carries the retention schedule or a legal hold from Records management & retention to Consensus decisions & escalation, or a recorded decision to Profit participation allocation (contract open question 1). They are named here as input and output facts."
+  - "No operation changes or replaces a recorded decision: how a decision is revisited is open (contract open question 2); pt.undecided.decision-revisiting is defined in the contract for that case and no operation raises it yet."
+  - "The graph's mode reason says members must confirm the wording; the graph has no role id for a team member as such, so the approver named is the capability's candidate owner."
+  - "Whether propose-decision-entry and record-consensus-outcome in Consensus decision-making are one recording or two is not settled (contract open question 6)."

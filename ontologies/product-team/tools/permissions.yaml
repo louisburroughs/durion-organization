@@ -6,6 +6,86 @@ status: draft
 generated_from:
 - operations/*.yaml
 permissions:
+- id: pt:permission/authorized-venture-handover/propose-venture-handover-material
+  capability: pt:capability/authorized-venture-handover
+  kind: command
+  operations:
+  - pt:operation/authorized-venture-handover/propose-venture-handover-material
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Gather the proposal, the drafted ontology and the proposing team's written findings for an authorized venture, for the team to check before anything passes.
+  described: true
+- id: pt:permission/authorized-venture-handover/hand-over-authorized-venture
+  capability: pt:capability/authorized-venture-handover
+  kind: command
+  operations:
+  - pt:operation/authorized-venture-handover/hand-over-authorized-venture
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Pass the venture material to those who take up an authorized venture; this uses the identity of the first members, which is personal data.
+  described: true
+- id: pt:permission/authorized-venture-handover/read-venture-handover
+  capability: pt:capability/authorized-venture-handover
+  kind: query
+  operations:
+  - pt:operation/authorized-venture-handover/read-venture-handover
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: See whether an authorized venture has been handed over and what kinds of material passed, without seeing who the first members are.
+  described: true
+- id: pt:permission/bonus-structure-design/check-corporate-rule-fit
+  capability: pt:capability/bonus-structure-design
+  kind: query
+  operations:
+  - pt:operation/bonus-structure-design/check-corporate-rule-fit
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder ask whether a draft bonus structure stays within the corporate rules; it changes nothing.
+  described: true
+- id: pt:permission/bonus-structure-design/propose-bonus-structure
+  capability: pt:capability/bonus-structure-design
+  kind: command
+  operations:
+  - pt:operation/bonus-structure-design/propose-bonus-structure
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder put a draft bonus structure, or a change to it, to the team for its consensus decision; the draft sets nothing.
+  described: true
+- id: pt:permission/bonus-structure-design/record-bonus-structure
+  capability: pt:capability/bonus-structure-design
+  kind: command
+  operations:
+  - pt:operation/bonus-structure-design/record-bonus-structure
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder record as the team's bonus structure the draft the team reached consensus on, and make it available to Responsibilities & TMLUs.
+  described: true
+- id: pt:permission/bonus-structure-design/propose-bonus-allocations
+  capability: pt:capability/bonus-structure-design
+  kind: command
+  operations:
+  - pt:operation/bonus-structure-design/propose-bonus-allocations
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder work out what each member would receive under the agreed structure and put it to the team; this shows every covered member's proposed bonus.
+  described: true
+- id: pt:permission/bonus-structure-design/hand-over-bonus-allocations
+  capability: pt:capability/bonus-structure-design
+  kind: command
+  operations:
+  - pt:operation/bonus-structure-design/hand-over-bonus-allocations
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder send the bonus allocations the team agreed to Payroll & benefits to be paid; this passes on every covered member's bonus.
+  described: true
 - id: pt:permission/consensus-decision-making/request-team-decision
   capability: pt:capability/consensus-decision-making
   kind: command
@@ -35,6 +115,136 @@ permissions:
   approval: false
   ai_agent: none
   description: See whether a matter is a decision of the team or still undecided, without seeing any member's position.
+  described: true
+- id: pt:permission/customer-discovery-research/record-research-question
+  capability: pt:capability/customer-discovery-research
+  kind: command
+  operations:
+  - pt:operation/customer-discovery-research/record-research-question
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder record which customer problem the team wants to understand and the question the research is to answer, before any customer is approached.
+  described: true
+- id: pt:permission/customer-discovery-research/record-discovery-findings
+  capability: pt:capability/customer-discovery-research
+  kind: command
+  operations:
+  - pt:operation/customer-discovery-research/record-discovery-findings
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder record what customer interviews, surveys or observation found, working from research material that is personal data of the people who took part.
+  described: true
+- id: pt:permission/customer-discovery-research/read-discovery-findings
+  capability: pt:capability/customer-discovery-research
+  kind: query
+  operations:
+  - pt:operation/customer-discovery-research/read-discovery-findings
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder read what customer research found about a problem, without the research material or who took part.
+  described: true
+- id: pt:permission/key-dependency-tracking/propose-key-dependency-findings
+  capability: pt:capability/key-dependency-tracking
+  kind: command
+  operations:
+  - pt:operation/key-dependency-tracking/propose-key-dependency-findings
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder prepare, or have an AI agent prepare, the list of places where the product depends on a single member, with a proposed remedy for each; it reads who holds which responsibility and production access. Nothing stands until the Continuity steward agrees.
+  described: true
+- id: pt:permission/key-dependency-tracking/approve-key-dependency-findings
+  capability: pt:capability/key-dependency-tracking
+  kind: command
+  operations:
+  - pt:operation/key-dependency-tracking/approve-key-dependency-findings
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Lets the holder agree, as the accountable person, which single-holder findings and remedies stand as the team's key dependencies. People only.
+  described: true
+- id: pt:permission/key-dependency-tracking/record-dependency-reduced
+  capability: pt:capability/key-dependency-tracking
+  kind: command
+  operations:
+  - pt:operation/key-dependency-tracking/record-dependency-reduced
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: Lets the holder record that a key dependency has been shared or documented and has cover, once the Continuity steward agrees the remedy was carried out.
+  described: true
+- id: pt:permission/key-dependency-tracking/read-key-dependencies
+  capability: pt:capability/key-dependency-tracking
+  kind: query
+  operations:
+  - pt:operation/key-dependency-tracking/read-key-dependencies
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder see the team's agreed key dependencies, including which member is the single holder of a responsibility, knowledge or access. The team's own view only.
+  described: true
+- id: pt:permission/market-and-competitor-analysis/propose-market-study
+  capability: pt:capability/market-and-competitor-analysis
+  kind: command
+  operations:
+  - pt:operation/market-and-competitor-analysis/propose-market-study
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder prepare or revise a study of the product's market, its size and competing or substitute products; the study informs nothing until the Business analyst approves it.
+  described: true
+- id: pt:permission/market-and-competitor-analysis/approve-market-study
+  capability: pt:capability/market-and-competitor-analysis
+  kind: command
+  operations:
+  - pt:operation/market-and-competitor-analysis/approve-market-study
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Lets the holder, after checking a prepared market study, approve or decline it so that it can or cannot inform positioning and pricing; never held by an AI agent.
+  described: true
+- id: pt:permission/market-and-competitor-analysis/read-market-study
+  capability: pt:capability/market-and-competitor-analysis
+  kind: query
+  operations:
+  - pt:operation/market-and-competitor-analysis/read-market-study
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Lets the holder read a market study and see whether it has been approved.
+  described: true
+- id: pt:permission/member-exchange/record-exchange-proposal
+  capability: pt:capability/member-exchange
+  kind: command
+  operations:
+  - pt:operation/member-exchange/record-exchange-proposal
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Lets a person record that an exchange of members with another team has been proposed, naming who would leave and who would join; it agrees nothing.
+  described: true
+- id: pt:permission/member-exchange/record-exchange-outcome
+  capability: pt:capability/member-exchange
+  kind: command
+  operations:
+  - pt:operation/member-exchange/record-exchange-outcome
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Lets a person record that the team and the other team have agreed an exchange of members, or that no exchange was agreed; it changes nobody's employment, pay or access.
+  described: true
+- id: pt:permission/member-exchange/read-agreed-exchange
+  capability: pt:capability/member-exchange
+  kind: query
+  operations:
+  - pt:operation/member-exchange/read-agreed-exchange
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Lets a person see whether an exchange of members has been agreed and which member leaves and which joins.
   described: true
 - id: pt:permission/member-selection-and-hiring/check-selection-readiness
   capability: pt:capability/member-selection-and-hiring
@@ -116,6 +326,76 @@ permissions:
   ai_agent: with_person
   description: Lets the holder pass a new member on to Responsibilities & TMLUs so that their first TMLU negotiation is scheduled. Carries only the fact that the member has joined; touches personal data.
   described: true
+- id: pt:permission/new-product-idea-referral/propose-new-product-idea-referral
+  capability: pt:capability/new-product-idea-referral
+  kind: command
+  operations:
+  - pt:operation/new-product-idea-referral/propose-new-product-idea-referral
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: May draft or revise the referral of an innovation as a new product idea; the draft passes nothing on until the Innovation liaison approves it.
+  described: true
+- id: pt:permission/new-product-idea-referral/approve-new-product-idea-referral
+  capability: pt:capability/new-product-idea-referral
+  kind: command
+  operations:
+  - pt:operation/new-product-idea-referral/approve-new-product-idea-referral
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: May decide whether a drafted referral is passed on to New product & ontology proposals as a new product idea. A person only; never an AI agent.
+  described: true
+- id: pt:permission/new-product-idea-referral/read-new-product-idea-referral
+  capability: pt:capability/new-product-idea-referral
+  kind: query
+  operations:
+  - pt:operation/new-product-idea-referral/read-new-product-idea-referral
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: May see the referral of an innovation as a new product idea and whether it has been approved.
+  described: true
+- id: pt:permission/new-venture-proposal/propose-venture-proposal
+  capability: pt:capability/new-venture-proposal
+  kind: command
+  operations:
+  - pt:operation/new-venture-proposal/propose-venture-proposal
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Assemble or revise a venture proposal from its approved parts for the team to consider; nothing is submitted.
+  described: true
+- id: pt:permission/new-venture-proposal/hand-over-venture-proposal
+  capability: pt:capability/new-venture-proposal
+  kind: command
+  operations:
+  - pt:operation/new-venture-proposal/hand-over-venture-proposal
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Submit to Product portfolio management a venture proposal the team has agreed by consensus to make.
+  described: true
+- id: pt:permission/new-venture-proposal/record-venture-decision
+  capability: pt:capability/new-venture-proposal
+  kind: command
+  operations:
+  - pt:operation/new-venture-proposal/record-venture-decision
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Record the Management Team's decision on the team's venture proposal as received (authorized, or declined with reasons), without changing it.
+  described: true
+- id: pt:permission/new-venture-proposal/read-venture-proposal
+  capability: pt:capability/new-venture-proposal
+  kind: query
+  operations:
+  - pt:operation/new-venture-proposal/read-venture-proposal
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Read a venture proposal, whether it has been submitted and the decision on it.
+  described: true
 - id: pt:permission/operating-budget-planning/check-hire-budget-fit
   capability: pt:capability/operating-budget-planning
   kind: query
@@ -156,6 +436,146 @@ permissions:
   ai_agent: none
   description: May confirm, as a person, that a prepared alternative decision or revised budget is what the team agreed by consensus, so that it goes on record.
   described: true
+- id: pt:permission/opportunity-assessment/propose-opportunity-assessment
+  capability: pt:capability/opportunity-assessment
+  kind: command
+  operations:
+  - pt:operation/opportunity-assessment/propose-opportunity-assessment
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Draft or revise the case for a new product idea (who it would serve, why it is outside the existing product's scope); the draft supports nothing until approved.
+  described: true
+- id: pt:permission/opportunity-assessment/approve-opportunity-assessment
+  capability: pt:capability/opportunity-assessment
+  kind: command
+  operations:
+  - pt:operation/opportunity-assessment/approve-opportunity-assessment
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Approve or decline a drafted opportunity assessment, including its claims about who the product would serve, so that it can support a venture proposal.
+  described: true
+- id: pt:permission/opportunity-assessment/read-opportunity-assessment
+  capability: pt:capability/opportunity-assessment
+  kind: query
+  operations:
+  - pt:operation/opportunity-assessment/read-opportunity-assessment
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Read the opportunity assessment for a new product idea and see whether it is approved.
+  described: true
+- id: pt:permission/product-business-model-outline/propose-business-model-outline
+  capability: pt:capability/product-business-model-outline
+  kind: command
+  operations:
+  - pt:operation/product-business-model-outline/propose-business-model-outline
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Draft or revise how a proposed product would earn and what it would need before it pays for itself, from assumptions the accountable role has stated.
+  described: true
+- id: pt:permission/product-business-model-outline/approve-business-model-outline
+  capability: pt:capability/product-business-model-outline
+  kind: command
+  operations:
+  - pt:operation/product-business-model-outline/approve-business-model-outline
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Approve or decline a drafted business model outline and its assumptions, so that it becomes part of a venture proposal.
+  described: true
+- id: pt:permission/product-business-model-outline/read-business-model-outline
+  capability: pt:capability/product-business-model-outline
+  kind: query
+  operations:
+  - pt:operation/product-business-model-outline/read-business-model-outline
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Read the business model outline of a proposed product, its assumptions and whether it is approved.
+  described: true
+- id: pt:permission/product-handover/propose-product-handover-material
+  capability: pt:capability/product-handover
+  kind: command
+  operations:
+  - pt:operation/product-handover/propose-product-handover-material
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder gather, with AI help, what is written down about the product so it can be checked and passed on once the Management Team has decided a transfer, arranged cover or begun a rebuild.
+  described: true
+- id: pt:permission/product-handover/hand-over-product
+  capability: pt:capability/product-handover
+  kind: command
+  operations:
+  - pt:operation/product-handover/hand-over-product
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder pass the product's ontology, knowledge and running procedures to the people or team named to receive it. It cannot choose who receives the product.
+  described: true
+- id: pt:permission/product-handover/record-receivers-ready
+  capability: pt:capability/product-handover
+  kind: command
+  operations:
+  - pt:operation/product-handover/record-receivers-ready
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: Lets the holder record a person's confirmation that those who received the product are ready to run it, which confirms the handover. People only.
+  described: true
+- id: pt:permission/product-handover/read-product-handover
+  capability: pt:capability/product-handover
+  kind: query
+  operations:
+  - pt:operation/product-handover/read-product-handover
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Lets the holder see whether a product has been handed over and whether the handover is confirmed. It does not show who the receivers are.
+  described: true
+- id: pt:permission/proposed-ontology-drafting/propose-ontology-outline
+  capability: pt:capability/proposed-ontology-drafting
+  kind: command
+  operations:
+  - pt:operation/proposed-ontology-drafting/propose-ontology-outline
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder, or an AI agent acting for them, put a drafted outline of a new product's starting ontology to the Venture proposer for review; nothing becomes the proposed ontology by it.
+  described: true
+- id: pt:permission/proposed-ontology-drafting/approve-ontology-outline
+  capability: pt:capability/proposed-ontology-drafting
+  kind: command
+  operations:
+  - pt:operation/proposed-ontology-drafting/approve-ontology-outline
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Lets a person holding the Venture proposer role approve an outline as the proposed ontology a new product would start from; it authorizes no venture and is never used by an AI agent.
+  described: true
+- id: pt:permission/proposed-ontology-drafting/decline-ontology-outline
+  capability: pt:capability/proposed-ontology-drafting
+  kind: command
+  operations:
+  - pt:operation/proposed-ontology-drafting/decline-ontology-outline
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Lets a person holding the Venture proposer role return an outline that is not approved, saying what is to change; never used by an AI agent.
+  described: true
+- id: pt:permission/proposed-ontology-drafting/read-proposed-ontology
+  capability: pt:capability/proposed-ontology-drafting
+  kind: query
+  operations:
+  - pt:operation/proposed-ontology-drafting/read-proposed-ontology
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder read the proposed ontology the Venture proposer has approved, to model the new product from it or to attach it to a proposal; no personal data.
+  described: true
 - id: pt:permission/responsibility-allocation/read-allocation
   capability: pt:capability/responsibility-allocation
   kind: query
@@ -195,4 +615,184 @@ permissions:
   approval: false
   ai_agent: with_person
   description: Bring a gap or an overlap to the team's collective decision, or pass a responsibility held by one member only to key dependency tracking; it decides nothing.
+  described: true
+- id: pt:permission/strategic-domain-modeling/propose-domain-model-draft
+  capability: pt:capability/strategic-domain-modeling
+  kind: command
+  operations:
+  - pt:operation/strategic-domain-modeling/propose-domain-model-draft
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder put a drafted division of the product's domain, or of a new product idea's domain, forward for the team or for the outline of a proposed ontology. A draft agrees nothing and changes nothing in the catalog.
+  described: true
+- id: pt:permission/strategic-domain-modeling/record-domain-model-agreed
+  capability: pt:capability/strategic-domain-modeling
+  kind: command
+  operations:
+  - pt:operation/strategic-domain-modeling/record-domain-model-agreed
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder record that the team has agreed a division of the domain by consensus, which makes it the agreed model available to Catalog stewardship & change control. It does not make the consensus and changes nothing in the catalog.
+  described: true
+- id: pt:permission/strategic-domain-modeling/read-domain-model
+  capability: pt:capability/strategic-domain-modeling
+  kind: query
+  operations:
+  - pt:operation/strategic-domain-modeling/read-domain-model
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder see the model of a product's or new product idea's domain and whether it is the agreed model or a draft. No personal data.
+  described: true
+- id: pt:permission/team-decision-record/propose-decision-entry
+  capability: pt:capability/team-decision-record
+  kind: command
+  operations:
+  - pt:operation/team-decision-record/propose-decision-entry
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder, or an AI agent acting for them, draft the entry for a decision the team has reached by consensus; the draft is not the team's record until its wording is confirmed.
+  described: true
+- id: pt:permission/team-decision-record/approve-decision-entry
+  capability: pt:capability/team-decision-record
+  kind: command
+  operations:
+  - pt:operation/team-decision-record/approve-decision-entry
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Lets a person confirm that a drafted entry states what the members agreed, so that it stands as the team's record; it does not make or change the decision.
+  described: true
+- id: pt:permission/team-decision-record/read-team-decision
+  capability: pt:capability/team-decision-record
+  kind: query
+  operations:
+  - pt:operation/team-decision-record/read-team-decision
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Lets the holder find and read the team's recorded decisions; an entry may hold personal data when the decision names a person.
+  described: true
+- id: pt:permission/team-decision-record/dispose-decision-record
+  capability: pt:capability/team-decision-record
+  kind: command
+  operations:
+  - pt:operation/team-decision-record/dispose-decision-record
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Lets the holder dispose of the part of the team's decision record that the retention schedule no longer requires, never while a legal hold covers it.
+  described: true
+- id: pt:permission/team-rebuild-cooperation/check-formation-or-rebuild
+  capability: pt:capability/team-rebuild-cooperation
+  kind: query
+  operations:
+  - pt:operation/team-rebuild-cooperation/check-formation-or-rebuild
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: See whether the team's membership is currently being formed or rebuilt by the Management Team's Product portfolio management, or is in the team's own hands. Shows no person.
+  described: true
+- id: pt:permission/team-rebuild-cooperation/record-team-account
+  capability: pt:capability/team-rebuild-cooperation
+  kind: command
+  operations:
+  - pt:operation/team-rebuild-cooperation/record-team-account
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Record for the Portfolio steward what the team knows of who remains, which responsibilities are uncovered and what the product needs during a rebuild. Touches personal data about remaining members; never names a person to join.
+  described: true
+- id: pt:permission/team-rebuild-cooperation/hand-over-formed-member
+  capability: pt:capability/team-rebuild-cooperation
+  kind: command
+  operations:
+  - pt:operation/team-rebuild-cooperation/hand-over-formed-member
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Pass a person chosen in a formation or rebuild, once they have joined the team, on to onboarding and TMLU negotiation. Touches personal data (who has joined).
+  described: true
+- id: pt:permission/team-rebuild-cooperation/record-membership-return
+  capability: pt:capability/team-rebuild-cooperation
+  kind: command
+  operations:
+  - pt:operation/team-rebuild-cooperation/record-membership-return
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: Record that membership decisions have passed back from Product portfolio management to the team, so the team selects its own members again.
+  described: true
+- id: pt:permission/technical-team-member-selection/list-members-available
+  capability: pt:capability/technical-team-member-selection
+  kind: query
+  operations:
+  - pt:operation/technical-team-member-selection/list-members-available
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: See who the Technical Team has made available for transfer, for the team's own deliberation. Touches personal data; ranks and recommends nobody.
+  described: true
+- id: pt:permission/technical-team-member-selection/record-team-selection
+  capability: pt:capability/technical-team-member-selection
+  kind: command
+  operations:
+  - pt:operation/technical-team-member-selection/record-team-selection
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Record the person the team reached consensus on from those the Technical Team made available, or that nobody was selected. Touches personal data; a person only, never an AI agent.
+  described: true
+- id: pt:permission/technical-team-member-selection/hand-over-team-selection
+  capability: pt:capability/technical-team-member-selection
+  kind: command
+  operations:
+  - pt:operation/technical-team-member-selection/hand-over-team-selection
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Tell the Technical Team which person the team has selected so the transfer hand-over can start. Touches personal data; sends the selection outside the team.
+  described: true
+- id: pt:permission/tmlu-negotiation/check-negotiation-due
+  capability: pt:capability/tmlu-negotiation
+  kind: query
+  operations:
+  - pt:operation/tmlu-negotiation/check-negotiation-due
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: See whether a TMLU negotiation is due or open for a member of the team, without seeing any content of a TMLU.
+  described: true
+- id: pt:permission/tmlu-negotiation/record-negotiation-opened
+  capability: pt:capability/tmlu-negotiation
+  kind: command
+  operations:
+  - pt:operation/tmlu-negotiation/record-negotiation-opened
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Record that a member's TMLU negotiation with the team has been opened.
+  described: true
+- id: pt:permission/tmlu-negotiation/request-facilitation
+  capability: pt:capability/tmlu-negotiation
+  kind: command
+  operations:
+  - pt:operation/tmlu-negotiation/request-facilitation
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Ask the Business Support Team to facilitate a member's open TMLU negotiation, without handing over the content of the TMLU.
+  described: true
+- id: pt:permission/tmlu-negotiation/record-negotiated-commitments
+  capability: pt:capability/tmlu-negotiation
+  kind: command
+  operations:
+  - pt:operation/tmlu-negotiation/record-negotiated-commitments
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Record the commitments a member and the team have negotiated, in the team's own TMLU records, and pass on that they await the team's agreement. Touches the content of a member's TMLU.
   described: true

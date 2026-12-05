@@ -56,6 +56,36 @@ permissions:
   ai_agent: none
   description: Decline a request outside the access policy's rules, naming the policy and offering a path within it; a person only.
   described: true
+- id: bss:permission/access-revocation/check-access-to-remove
+  capability: bss:capability/access-revocation
+  kind: query
+  operations:
+  - bss:operation/access-revocation/check-access-to-remove
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: See which of a moving employee's access the access policy would have removed and which it would leave, without changing anything.
+  described: true
+- id: bss:permission/access-revocation/withdraw-access
+  capability: bss:capability/access-revocation
+  kind: command
+  operations:
+  - bss:operation/access-revocation/withdraw-access
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: Remove from an employee who has moved to another team the access the access policy does not set for their role there.
+  described: true
+- id: bss:permission/access-revocation/read-access-removal
+  capability: bss:capability/access-revocation
+  kind: query
+  operations:
+  - bss:operation/access-revocation/read-access-removal
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: See what access was removed for an employee's move between teams and what was left in place.
+  described: true
 - id: bss:permission/applicant-record-keeping/record-screening-step
   capability: bss:capability/applicant-record-keeping
   kind: command
@@ -196,6 +226,26 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read the approved view of where demand for Business Support's services needs capacity.
   described: true
+- id: bss:permission/funding-and-phasing-options/propose-alternatives
+  capability: bss:capability/funding-and-phasing-options
+  kind: command
+  operations:
+  - bss:operation/funding-and-phasing-options/propose-alternatives
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder work out funding, phasing or lower-cost alternatives for a team's plan that does not fit its budget, using the plan the team stated and the product's results; nothing is given to the team by this.
+  described: true
+- id: bss:permission/funding-and-phasing-options/issue-alternatives
+  capability: bss:capability/funding-and-phasing-options
+  kind: command
+  operations:
+  - bss:operation/funding-and-phasing-options/issue-alternatives
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder give a team the alternatives that were worked out, as advice; it approves nothing and decides nothing for the team.
+  described: true
 - id: bss:permission/hiring-and-interviewing-training/propose-materials-release
   capability: bss:capability/hiring-and-interviewing-training
   kind: command
@@ -265,6 +315,56 @@ permissions:
   approval: false
   ai_agent: with_person
   description: 'Record how the Business Support Team''s own hire ended: the person employed and placed in the team, declined on a published condition, or withdrawn. Never the findings of a check.'
+  described: true
+- id: bss:permission/legal-constraint-explanation/hand-over-legal-question
+  capability: bss:capability/legal-constraint-explanation
+  kind: command
+  operations:
+  - bss:operation/legal-constraint-explanation/hand-over-legal-question
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Lets the holder send a team's question about legal constraints to the outside legal expert service, once the Regulatory advisor has approved its wording.
+  described: true
+- id: bss:permission/legal-constraint-explanation/record-service-advice
+  capability: bss:capability/legal-constraint-explanation
+  kind: command
+  operations:
+  - bss:operation/legal-constraint-explanation/record-service-advice
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Lets the holder record the advice the outside legal expert service returns on a question that was sent to it.
+  described: true
+- id: bss:permission/legal-constraint-explanation/propose-legal-explanation
+  capability: bss:capability/legal-constraint-explanation
+  kind: command
+  operations:
+  - bss:operation/legal-constraint-explanation/propose-legal-explanation
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder, or an AI agent acting for the holder, draft the explanation for a team from the service's advice; the draft reaches nobody until it is approved.
+  described: true
+- id: bss:permission/legal-constraint-explanation/approve-legal-explanation
+  capability: bss:capability/legal-constraint-explanation
+  kind: command
+  operations:
+  - bss:operation/legal-constraint-explanation/approve-legal-explanation
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Lets a person approve a drafted explanation of legal constraints so that it is passed to the team that asked; never held by an AI agent.
+  described: true
+- id: bss:permission/legal-constraint-explanation/read-legal-explanation
+  capability: bss:capability/legal-constraint-explanation
+  kind: query
+  operations:
+  - bss:operation/legal-constraint-explanation/read-legal-explanation
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder read an approved explanation of the legal constraints on a question their team asked.
   described: true
 - id: bss:permission/member-selection/check-selection-readiness
   capability: bss:capability/member-selection
@@ -356,6 +456,46 @@ permissions:
   ai_agent: none
   description: Dispose of the non-hire records Candidate screening support holds once the retention period has passed and no legal hold applies, with evidence; this destroys personal data.
   described: true
+- id: bss:permission/onboarding-and-feedback-materials/propose-materials-release
+  capability: bss:capability/onboarding-and-feedback-materials
+  kind: command
+  operations:
+  - bss:operation/onboarding-and-feedback-materials/propose-materials-release
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder, or an AI agent acting for them, draft a new or revised release of the onboarding and feedback materials; nothing reaches teams until a person approves it.
+  described: true
+- id: bss:permission/onboarding-and-feedback-materials/approve-materials-release
+  capability: bss:capability/onboarding-and-feedback-materials
+  kind: command
+  operations:
+  - bss:operation/onboarding-and-feedback-materials/approve-materials-release
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Lets a person approve or decline a drafted release of the onboarding and feedback materials, which makes it what every team picks up. No AI agent may hold it.
+  described: true
+- id: bss:permission/onboarding-and-feedback-materials/read-current-materials
+  capability: bss:capability/onboarding-and-feedback-materials
+  kind: query
+  operations:
+  - bss:operation/onboarding-and-feedback-materials/read-current-materials
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Lets the holder read the current approved onboarding and feedback materials. They contain no personal data.
+  described: true
+- id: bss:permission/onboarding-and-feedback-materials/record-training-delivered
+  capability: bss:capability/onboarding-and-feedback-materials
+  kind: command
+  operations:
+  - bss:operation/onboarding-and-feedback-materials/record-training-delivered
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Lets the holder record that a team that asked for onboarding or feedback training has been trained. The record names the team and nothing about any individual.
+  described: true
 - id: bss:permission/operating-budget-management/check-vacancy-budget-fit
   capability: bss:capability/operating-budget-management
   kind: query
@@ -416,6 +556,56 @@ permissions:
   ai_agent: with_person
   description: Read the approved screening result for the team's own role; this shows candidates' personal data.
   described: true
+- id: bss:permission/privacy-requirements-publication/propose-privacy-requirements
+  capability: bss:capability/privacy-requirements-publication
+  kind: command
+  operations:
+  - bss:operation/privacy-requirements-publication/propose-privacy-requirements
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Draft new or changed privacy requirements from the legal requirements handed over by Legal; the draft binds nobody until the Privacy officer approves it.
+  described: true
+- id: bss:permission/privacy-requirements-publication/approve-privacy-requirements
+  capability: bss:capability/privacy-requirements-publication
+  kind: command
+  operations:
+  - bss:operation/privacy-requirements-publication/approve-privacy-requirements
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Approve drafted privacy requirements so that they are published and bind every team. A person only; never an AI agent.
+  described: true
+- id: bss:permission/privacy-requirements-publication/propose-requirement-explanation
+  capability: bss:capability/privacy-requirements-publication
+  kind: command
+  operations:
+  - bss:operation/privacy-requirements-publication/propose-requirement-explanation
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Draft, for a team or role that asked, which published privacy requirements bear on its question and why; nothing is passed on until the Privacy officer approves it.
+  described: true
+- id: bss:permission/privacy-requirements-publication/approve-requirement-explanation
+  capability: bss:capability/privacy-requirements-publication
+  kind: command
+  operations:
+  - bss:operation/privacy-requirements-publication/approve-requirement-explanation
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Approve a drafted explanation of privacy requirements so that it is passed to the team or role that asked. A person only; never an AI agent.
+  described: true
+- id: bss:permission/privacy-requirements-publication/read-privacy-requirements
+  capability: bss:capability/privacy-requirements-publication
+  kind: query
+  operations:
+  - bss:operation/privacy-requirements-publication/read-privacy-requirements
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Read the published privacy requirements and an approved explanation of them. Holds no personal data.
+  described: true
 - id: bss:permission/recruiting-partner-engagement-support/request-engagement-support
   capability: bss:capability/recruiting-partner-engagement-support
   kind: command
@@ -465,6 +655,46 @@ permissions:
   approval: false
   ai_agent: with_person
   description: Send a partner contract above the delegated limits towards Management Team signature, by way of Contract support.
+  described: true
+- id: bss:permission/recruiting-partner-performance-review/record-partner-results
+  capability: bss:capability/recruiting-partner-performance-review
+  kind: command
+  operations:
+  - bss:operation/recruiting-partner-performance-review/record-partner-results
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Collect what an engaged recruiting partner's work produced, from the team that engaged it and from the screening of the candidates it put forward; touches candidates' screening outcomes.
+  described: true
+- id: bss:permission/recruiting-partner-performance-review/record-partner-performance-summary
+  capability: bss:capability/recruiting-partner-performance-review
+  kind: command
+  operations:
+  - bss:operation/recruiting-partner-performance-review/record-partner-performance-summary
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Make and keep up to date the summary of an engaged recruiting partner's results, which a person reviews periodically afterwards.
+  described: true
+- id: bss:permission/recruiting-partner-performance-review/read-partner-performance-summary
+  capability: bss:capability/recruiting-partner-performance-review
+  kind: query
+  operations:
+  - bss:operation/recruiting-partner-performance-review/read-partner-performance-summary
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Read the performance summary held for a recruiting partner, to ground a recommendation, advice on renewal or exit, or a review of the people-practice materials.
+  described: true
+- id: bss:permission/recruiting-partner-performance-review/list-partner-performance-summaries
+  capability: bss:capability/recruiting-partner-performance-review
+  kind: query
+  operations:
+  - bss:operation/recruiting-partner-performance-review/list-partner-performance-summaries
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: See all the partner performance summaries held, for the periodic review of them.
   described: true
 - id: bss:permission/recruiting-partner-search/propose-partner-recommendation
   capability: bss:capability/recruiting-partner-search
@@ -576,6 +806,136 @@ permissions:
   ai_agent: with_person
   description: See the screening criteria for a role and whether the requesting team has agreed them. No personal data.
   described: true
+- id: bss:permission/service-catalog-publication/propose-catalog-change
+  capability: bss:capability/service-catalog-publication
+  kind: command
+  operations:
+  - bss:operation/service-catalog-publication/propose-catalog-change
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Draft a change to a listing in the service catalog; nothing teams see changes until the Service catalog owner approves it.
+  described: true
+- id: bss:permission/service-catalog-publication/approve-catalog-change
+  capability: bss:capability/service-catalog-publication
+  kind: command
+  operations:
+  - bss:operation/service-catalog-publication/approve-catalog-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Approve a drafted change so that it is published in the service catalog every team reads; held by a person, never an AI agent.
+  described: true
+- id: bss:permission/service-catalog-publication/read-service-catalog
+  capability: bss:capability/service-catalog-publication
+  kind: query
+  operations:
+  - bss:operation/service-catalog-publication/read-service-catalog
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: 'Read the published service catalog: which Business Support services exist and how to ask for each. Holds no personal data.'
+  described: true
+- id: bss:permission/service-request-intake/record-service-request
+  capability: bss:capability/service-request-intake
+  kind: command
+  operations:
+  - bss:operation/service-request-intake/record-service-request
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Record a team's request for a Business Support service as the team worded it, without approving or refusing it.
+  described: true
+- id: bss:permission/service-request-intake/hand-over-service-request
+  capability: bss:capability/service-request-intake
+  kind: command
+  operations:
+  - bss:operation/service-request-intake/hand-over-service-request
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Route a recorded service request to the Business Support domain that provides the service, or re-route one that was sent to the wrong domain.
+  described: true
+- id: bss:permission/service-request-intake/read-service-request
+  capability: bss:capability/service-request-intake
+  kind: query
+  operations:
+  - bss:operation/service-request-intake/read-service-request
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: See whether a team's service request has been recorded and to which domain it was routed.
+  described: true
+- id: bss:permission/service-request-intake/list-routed-service-requests
+  capability: bss:capability/service-request-intake
+  kind: query
+  operations:
+  - bss:operation/service-request-intake/list-routed-service-requests
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: See the list of which service requests were routed to which domain, in order to review the routing afterwards.
+  described: true
+- id: bss:permission/service-satisfaction-measurement/request-satisfaction-answer
+  capability: bss:capability/service-satisfaction-measurement
+  kind: command
+  operations:
+  - bss:operation/service-satisfaction-measurement/request-satisfaction-answer
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Ask a team that used a Business Support service how well its request was handled; the team may answer or not.
+  described: true
+- id: bss:permission/service-satisfaction-measurement/record-satisfaction-answer
+  capability: bss:capability/service-satisfaction-measurement
+  kind: command
+  operations:
+  - bss:operation/service-satisfaction-measurement/record-satisfaction-answer
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Record what a team said about how its request was handled. Free-text answers may hold personal data.
+  described: true
+- id: bss:permission/service-satisfaction-measurement/publish-satisfaction-result
+  capability: bss:capability/service-satisfaction-measurement
+  kind: command
+  operations:
+  - bss:operation/service-satisfaction-measurement/publish-satisfaction-result
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Report the satisfaction result for a service, summarised from teams' answers, alongside usage and service level performance; reviewed afterwards by the Service demand analyst.
+  described: true
+- id: bss:permission/service-satisfaction-measurement/read-satisfaction-result
+  capability: bss:capability/service-satisfaction-measurement
+  kind: query
+  operations:
+  - bss:operation/service-satisfaction-measurement/read-satisfaction-result
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Read the reported satisfaction result for a service; it is a summary, never a basis for charging a team.
+  described: true
+- id: bss:permission/service-usage-recording/record-service-usage
+  capability: bss:capability/service-usage-recording
+  kind: command
+  operations:
+  - bss:operation/service-usage-recording/record-service-usage
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Lets the holder record a team's recorded service request as service usage, by rule; it approves nothing, charges nothing and asks nothing of the team.
+  described: true
+- id: bss:permission/service-usage-recording/read-service-usage
+  capability: bss:capability/service-usage-recording
+  kind: query
+  operations:
+  - bss:operation/service-usage-recording/read-service-usage
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder read which teams requested which Business Support services, for reporting, capacity planning and satisfaction measurement; never as a basis for charging.
+  described: true
 - id: bss:permission/staffing-needs-identification/check-staffing-need-inputs
   capability: bss:capability/staffing-needs-identification
   kind: query
@@ -685,6 +1045,66 @@ permissions:
   approval: true
   ai_agent: with_person
   description: Dispose of the part of the team's decision record that the retention schedule no longer requires to be kept, never while a legal hold applies.
+  described: true
+- id: bss:permission/team-usage-reporting/issue-usage-report
+  capability: bss:capability/team-usage-reporting
+  kind: command
+  operations:
+  - bss:operation/team-usage-reporting/issue-usage-report
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Allows issuing a team's usage report for a reporting period from its recorded use of Business Support services; it never creates a charge.
+  described: true
+- id: bss:permission/team-usage-reporting/read-usage-report
+  capability: bss:capability/team-usage-reporting
+  kind: query
+  operations:
+  - bss:operation/team-usage-reporting/read-usage-report
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: 'Allows reading an issued usage report: a team reads its own, and the Service demand analyst reads the reports it has issued.'
+  described: true
+- id: bss:permission/tmlu-commitment-negotiation-support/request-facilitation
+  capability: bss:capability/tmlu-commitment-negotiation-support
+  kind: command
+  operations:
+  - bss:operation/tmlu-commitment-negotiation-support/request-facilitation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets a team's TMLU steward ask Business Support to facilitate a TMLU negotiation between a named member and the team.
+  described: true
+- id: bss:permission/tmlu-commitment-negotiation-support/propose-wording-options
+  capability: bss:capability/tmlu-commitment-negotiation-support
+  kind: command
+  operations:
+  - bss:operation/tmlu-commitment-negotiation-support/propose-wording-options
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the TMLU facilitator, with AI help and in the session, offer the member and the team options for wording a commitment; it sees what is said in the negotiation and decides nothing.
+  described: true
+- id: bss:permission/tmlu-commitment-negotiation-support/record-facilitation-ended
+  capability: bss:capability/tmlu-commitment-negotiation-support
+  kind: command
+  operations:
+  - bss:operation/tmlu-commitment-negotiation-support/record-facilitation-ended
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Lets the TMLU facilitator record that a facilitated negotiation has ended, as a fact about it and nothing of the commitments or what was said.
+  described: true
+- id: bss:permission/tmlu-commitment-negotiation-support/read-facilitation-status
+  capability: bss:capability/tmlu-commitment-negotiation-support
+  kind: query
+  operations:
+  - bss:operation/tmlu-commitment-negotiation-support/read-facilitation-status
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the TMLU facilitator and the requesting team's TMLU steward see whether a requested facilitation has been received, is under way or has ended; never any content.
   described: true
 - id: bss:permission/vacancy-definition/propose-role-description
   capability: bss:capability/vacancy-definition

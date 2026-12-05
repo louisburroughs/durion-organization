@@ -1,0 +1,105 @@
+---
+id: mgmt:catalog/contract/talent-acquisition-to-onboarding-capability-assessment-placed-people
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: cross-domain
+context_map_link:
+  from: mgmt:subdomain/talent-acquisition
+  to: tech:subdomain/onboarding-capability-assessment
+  carries: "New hires and developing employees placed in the Technical Team"
+  maps:
+    - ontologies/management/domain-models/context-map.md
+    - ontologies/technical/domain-models/context-map.md
+graph_nodes:
+  - mgmt:subdomain/talent-acquisition
+  - tech:subdomain/onboarding-capability-assessment
+  - mgmt:capability/technical-team-placement
+sources:
+  - ontologies/management/domain-models/context-map.md (Other Durion teams, Technical Team and Talent acquisition)
+  - ontologies/technical/domain-models/context-map.md (Management Team, Onboarding & capability assessment)
+  - ontologies/management/domain-models/domain-map.md (Human Resources, Talent acquisition)
+  - ontologies/technical/domain-models/domain-map.md (Talent Development, Onboarding & capability assessment)
+  - mgmt:catalog/capability/technical-team-placement
+  - mgmt:catalog/specification/technical-team-placement
+  - mgmt:catalog/contract/technical-team-placement
+  - tech:catalog/contract/new-hire-onboarding
+---
+
+# Talent acquisition to Onboarding & capability assessment, placed people: cross-domain contract
+
+Promises the Technical Team that a person passed to it as placed has been placed by a role holder's decision in Talent acquisition, is an employee of Durion, and comes with whether the person is a new hire or a developing employee.
+
+## Context-map link realized
+
+The two maps word the link differently; both are quoted and neither is chosen (open question 1).
+
+- Management context map, "Other Durion teams" (`ontologies/management/domain-models/context-map.md`): Technical Team | Talent acquisition | "New hires and developing employees placed in the Technical Team" | Out to the team.
+- Technical context map, "Management Team" (`ontologies/technical/domain-models/context-map.md`): Onboarding & capability assessment | "new hires placed" | Into the Technical Team.
+
+The Management map names the Technical Team and no subdomain; the receiving subdomain is taken from the Technical map.
+
+## Owner
+
+Talent acquisition subdomain, Human Resources domain, Management Team. It owns the meaning of a placement in the Technical Team. Onboarding & capability assessment (Talent Development domain, Technical Team) is its customer and owns what follows: welcoming the placed person and assessing their capabilities (Technical domain map). A subdomain says where the responsibility lives; the accountable role is a separate question.
+
+Source capability: `mgmt:capability/technical-team-placement`. Receiving capability: `tech:capability/new-hire-onboarding` (its contract's input "The placement in the Technical Team" and precondition 2).
+
+## Exposed
+
+| What | Kind of fact | Personal data | When it is available |
+| --- | --- | --- | --- |
+| The placement | That the person is placed in the Technical Team; held in Talent acquisition | yes | When a role holder has decided the placement (placement contract, guarantees 3 and 4) |
+| The kind of placement | Whether the person is a new hire or a developing employee | yes | With the placement |
+| Further facts about the placed person | Open (placement entry, open question 3) | yes | Open |
+
+## Required
+
+| What | Kind of fact | Personal data | When it is needed |
+| --- | --- | --- | --- |
+| Nothing is recorded as flowing back on this row | The row is one-way, out to the team | no | Open: whether the Technical Team's selection of, or agreement to, the person is needed first (open question 2) |
+
+Advancement and transfer outcomes come back on a different row (Technical Team to Talent retention) and are not part of this contract.
+
+## Permitted interactions
+
+Kind of interface: an agreed message from the Management Team to the Technical Team. It is not an approval gate in either direction as written; whether the Technical Team decides on a placed person is open.
+
+| Who (subdomain or role) | May | May not |
+| --- | --- | --- |
+| Talent acquisition | Place a new hire or a developing employee in the Technical Team and pass the placed person on | Pass on a person on prepared options alone, with no role holder's decision; pass the employment record across: it stays inside Human Resources |
+| Onboarding & capability assessment (Technical Team) | Receive the placed person, welcome them and assess their capabilities | Make, change or end the person's employment or placement (new-hire onboarding contract, guarantee 6; [only the Management Team ends employment](../invariants/only-management-ends-employment.md)) |
+| Either side | | Treat the placement as a pay and reward decision: those sit in Talent retention |
+
+## Shared meaning
+
+| Term | Glossary | Note |
+| --- | --- | --- |
+| Placement in the Technical Team | Management | Whether the Technical Team's own selection is also needed is open |
+| Developing employee | Management | Used in both domain maps; not defined further |
+| New hire | none | Used in both maps and both journeys; the Management glossary has "New employee" and "Selected hire" only. Reported as a missing term |
+| Employment record | Management | Stays in Employment & separation; never crosses this link |
+
+## Error behaviour
+
+| When | Code | What the other side does next |
+| --- | --- | --- |
+| The Technical Team asks about a placement and none is recorded for the person | `mgmt.not-found.no-placement-recorded` | Onboarding does not start on a placement; the Technical Team asks whether one has been decided |
+| A person was to be passed on and no role holder has decided the placement | `mgmt.not-ready.placement-not-decided` | The Technical Team waits; nothing is passed on |
+| The person arrives by placement without the Technical Team's own selection, or by the team's selection without a placement | `tech.undecided.placement-or-own-selection` (the Technical Team's code) | Either side stops and raises the open question |
+| The placement is withdrawn, or the person leaves, before or after the person is passed on | `mgmt.withdrawn.placement-withdrawn` before the hand-over; `tech.withdrawn.person-left-during-onboarding` after it | Open on both sides |
+
+## Links
+
+- Capability contracts on each side: Talent acquisition: [`technical-team-placement`](technical-team-placement.md). Onboarding & capability assessment: [`new-hire-onboarding`](../../../technical/knowledge-catalog/contracts/new-hire-onboarding.md) (written by the Technical Team).
+- Specifications: [`../specifications/technical-team-placement.feature`](../specifications/technical-team-placement.feature)
+- Rules: [`../invariants/only-management-ends-employment.md`](../invariants/only-management-ends-employment.md)
+- Decisions: Management domain map, Decisions from review, 5 December 2026 (placement and onboarding are journeys separate from hiring). None recorded on what the link carries.
+
+## Open questions
+
+1. The Technical context map words the row "new hires placed" and leaves out developing employees; the Management context map and both domain maps include them. Both wordings are quoted; which stands is for the steward. This contract covers both kinds, as the Management row and the Technical new-hire onboarding contract do.
+2. Whether the Technical Team's own selection or agreement is needed for a placed person (placement entry, open question 1). The Technical domain map has the team selecting its own members in Membership & hiring; no row links Talent acquisition to that subdomain for a placement.
+3. Which facts about the placed person cross, given "personal data stays inside this domain" (Human Resources) and the Technical Team keeping no personnel records.
+4. Needs agreement from `tech-talent-development`: this contract states the Technical Team's side only as its context map and its new-hire onboarding contract state it.

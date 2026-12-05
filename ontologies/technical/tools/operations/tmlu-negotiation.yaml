@@ -1,0 +1,160 @@
+# Tool design for the capability "TMLU negotiation" (Technical Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/tmlu-negotiation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the mode is human-only. No AI agent may call any operation here.
+# The negotiation is a conversation between the member and the team; the operations
+# only record that it is open or concluded, so that others can rely on the fact.
+# No operation carries the content of a TMLU out of the team's own TMLU records,
+# and none agrees or records the TMLU itself.
+
+id: "tech:tools/operations/tmlu-negotiation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/tmlu-negotiation"
+contract: "tech:catalog/contract/tmlu-negotiation"
+
+mode: "human-only"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/tmlu-negotiation/read-negotiation-status"
+    purpose: "Read whether a member's TMLU negotiation is not yet opened, open or concluded."
+    kind: query
+    when_to_use: >-
+      Use it to see whether a new member's first TMLU negotiation can start, is under way or has concluded,
+      for example before the team is asked to agree the TMLU.
+    when_not_to_use: >-
+      It gives a fact about the negotiation only, never the commitments or anything said in it.
+      It does not say whether the team has agreed the TMLU or whether it is recorded.
+    inputs:
+      - fact: "That the person is a member of the Technical Team"
+        from: "tech:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the negotiation is not yet opened, open or concluded"
+        to: "tech:role/tmlu-steward"
+        personal_data: true
+      - fact: "That the negotiation is not yet opened, open or concluded"
+        to: "tech:role/consensus-facilitator"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [5]
+    errors:
+      - "tech.not-ready.person-not-a-team-member"
+    permission: "tech:permission/tmlu-negotiation/read-negotiation-status"
+    callers:
+      roles:
+        - "tech:role/tmlu-steward"
+        - "tech:role/consensus-facilitator"
+      ai_agent: none
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/tmlu-negotiation/record-negotiation-opened"
+    purpose: "Record that the negotiation of a member's TMLU has been opened between the member and the team."
+    kind: command
+    when_to_use: >-
+      Use it when a member of the Technical Team and the team start negotiating the member's commitments;
+      for a first TMLU, once the member's first responsibilities have been allocated.
+    when_not_to_use: >-
+      Never for a person who is not a member of the team, and never by or for an AI agent.
+      It asks nobody for facilitation and it records no commitment.
+    inputs:
+      - fact: "That the person is a member of the Technical Team"
+        from: "tech:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "In the onboarding journey the new member arrives from Onboarding & capability assessment; no context-map row carries it (contract open question 1)."
+      - fact: "Which responsibilities the member has agreed to take"
+        from: "tech:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: conditional
+        note: "When a first TMLU is negotiated."
+      - fact: "The development plan"
+        from: "tech:subdomain/onboarding-capability-assessment"
+        personal_data: true
+        required: open
+        note: "Whether and how it bears on the first TMLU is not decided (contract open question 2)."
+    outputs:
+      - fact: "That the negotiation is open"
+        to: "tech:subdomain/responsibilities-tmlus"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [4, 5]
+    errors:
+      - "tech.not-ready.person-not-a-team-member"
+      - "tech.undecided.placement-or-own-selection"
+      - "tech.not-ready.first-responsibilities-not-allocated"
+      - "tech.not-permitted.tmlu-negotiation-by-ai-agent"
+      - "tech.undecided.development-plan-and-first-tmlu-relation"
+    permission: "tech:permission/tmlu-negotiation/record-negotiation-opened"
+    callers:
+      roles:
+        - "tech:role/tmlu-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 and 2: whether a placed new hire is a member on placement alone, and how the development plan and the first TMLU relate."
+
+  - id: "tech:operation/tmlu-negotiation/record-negotiation-concluded"
+    purpose: "Record that the member and the team have negotiated the member's commitments, ready for the team's agreement."
+    kind: command
+    when_to_use: >-
+      Use it when the member and the team have themselves reached negotiated commitments, so that the team's
+      agreement of the TMLU can follow.
+    when_not_to_use: >-
+      It does not agree the TMLU for the team and it does not record the TMLU: those follow in Consensus
+      decision-making and TMLU record keeping. Never use it when the member and the team have not reached
+      negotiated commitments, and never by or for an AI agent.
+    inputs:
+      - fact: "What the member proposes to contribute"
+        from: "tech:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "From the member concerned, in person; the graph has no role for a team member as such. Stays in the team's own TMLU records."
+      - fact: "What the team's members expect of the commitments"
+        from: "tech:role/consensus-facilitator"
+        personal_data: true
+        required: always
+        note: "The team's side of the negotiation, which the Consensus facilitator facilitates."
+      - fact: "That a TMLU facilitator supports the negotiation"
+        from: "bss:subdomain/tmlu-facilitation"
+        personal_data: false
+        required: conditional
+        note: "When the team asks for it. No context-map row carries it (contract open question 3)."
+    outputs:
+      - fact: "What the member and the team have negotiated as the member's commitments"
+        to: "tech:subdomain/responsibilities-tmlus"
+        personal_data: true
+      - fact: "That the negotiation has concluded"
+        to: "tech:role/consensus-facilitator"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "tech.not-permitted.tmlu-negotiation-by-ai-agent"
+      - "tech.undecided.tmlu-negotiation-not-concluded"
+    permission: "tech:permission/tmlu-negotiation/record-negotiation-concluded"
+    callers:
+      roles:
+        - "tech:role/tmlu-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 4 to 6: what the TMLU procedures require of a negotiation, what happens when no negotiated commitments are reached, and who agrees the TMLU afterwards."
+
+open_questions:
+  - "No event is written and no operation asks Business Support for facilitation: no context-map row or cross-domain contract links Responsibilities & TMLUs (Technical Team) with TMLU facilitation (contract open question 3)."
+  - "No operation reads the TMLU procedures: they are not in a catalog and no context-map row brings them to the team (contract open question 4)."
+  - "The member's own proposals and acceptance must come from the member concerned, but the graph has no role id for a team member as such; callers are the candidate roles only."
+  - "Every operation is closed to AI agents because the mode is human-only; whether an agent may prepare wording options for the team's side is not recorded (Business Support's facilitation capability is AI-assisted)."

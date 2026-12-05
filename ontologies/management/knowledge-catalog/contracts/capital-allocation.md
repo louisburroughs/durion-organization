@@ -1,0 +1,102 @@
+---
+id: mgmt:catalog/contract/capital-allocation
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/capital-allocation
+graph_nodes: [mgmt:capability/capital-allocation]
+sources:
+  - mgmt:catalog/capability/capital-allocation
+  - mgmt:catalog/specification/capital-allocation
+  - mgmt:catalog/policy/portfolio-capital-apart-from-corporate-own-spending
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+---
+
+# Capital allocation: capability contract
+
+Promises Product portfolio management, and the rest of Finance & Investor Relations, that each product and team of the product portfolio has a funding envelope decided by a role holder from the strategic priorities and the published investment cases, and that the corporation's own capital spending is never allocated here.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The strategic priorities | The themes and goals capital follows (context map: "Strategic priorities") | Strategy | no | always |
+| The investment case for a product and team | The one published message: product, outcome, capacity, cost, timing (context map, section 2). Capacity is roles, skills and timing, never named people | Product portfolio management | no | always, one for each product and team to be funded |
+| The actuals | Spend and results from the books (context map: "Actuals") | Accounting & financial reporting | no | always |
+| The forecast of available cash and funding sources | A forecast (`mgmt:journey/portfolio-capital-allocation`, stage 2) | Capital planning (cash flow and treasury management; same subdomain) | no | always |
+| The corporation's own capital spending plan and retained funds | Open: what the liaison carries (graph, candidate role edge; no context-map row) | Team budget & profit-share allocation | no | Open |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The funding envelope for each product and team | Funding envelope. Open: what it contains (entry, open question 4) | Product portfolio management (context map: "Funding envelopes") | no |
+| The decided capital allocation | The allocation the envelopes come from | Capital planning (held there); Accounting & financial reporting for recording in the books (`mgmt:journey/portfolio-capital-allocation`, stage 6; same domain) | no |
+| Funding needs | What the plan cannot fund from available capital (context map: "Funding needs") | New investor relations (same domain) | no |
+| Use of capital | How capital is used (context map: "Use of capital, returns") | Existing investor relations (same domain; only disclosed figures leave the domain) | no |
+| The funding envelope, to a team or to Human Resources | Open: no context-map row carries it (entry, open questions 2 and 3) | Open | no |
+
+## Preconditions
+
+1. The strategic priorities are set (`mgmt:capability/strategic-theme-setting`; context map, Strategy to Capital planning; specification, "Each product and team in the portfolio has a funding envelope").
+2. An investment case has been received from Product portfolio management for each product and team to be funded, in its published form (`mgmt:capability/investment-case-management`; context map, section 2; specification, "Funding is asked for through the investment case and translated in Finance").
+3. Actuals from the books and a forecast of available cash and funding sources exist (context map, Accounting & financial reporting to Capital planning; `mgmt:journey/portfolio-capital-allocation`, stage 2; specification, "The allocation is drawn up against actuals from the books").
+
+## Guarantees
+
+1. Each product and team for which an investment case was received has a funding envelope when the allocation is decided ("Each product and team in the portfolio has a funding envelope").
+2. The funding envelopes have passed to Product portfolio management ("Each product and team in the portfolio has a funding envelope"; context map, Capital planning to Product portfolio management).
+3. The investment case is taken as published and translated into capital-allocation terms inside Capital planning; the allocation never changes the investment case ("Funding is asked for through the investment case and translated in Finance").
+4. No funding envelope is ever set for the corporation's own capital spending ("The corporation's own capital spending is not allocated here").
+5. No funding envelope is set until a role holder has decided the allocation; prepared scenarios and figures decide nothing ("Scenarios and figures do not decide the allocation"; rests on the capability's candidate mode).
+6. The allocation is set against the actuals supplied from the books ("The allocation is drawn up against actuals from the books").
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| The strategic priorities are not set | `mgmt.not-ready.strategic-priorities-not-set` | No allocation is drawn up | Wait for Strategy's priorities |
+| No investment case has been received for a product or team, or funding is asked for by another route | `mgmt.not-ready.investment-case-not-received` | No funding envelope is set for that product or team | Ask Product portfolio management for the investment case |
+| Actuals or the forecast of available cash are missing | `mgmt.not-ready.actuals-or-cash-forecast-missing` | No allocation is drawn up | Obtain the missing input, then start again |
+| The corporation's own capital spending is put forward for allocation | `mgmt.not-permitted.corporate-own-capital-spending` | No funding envelope is set for it (guarantee 4) | Take it to Team budget & profit-share allocation |
+| Funding envelopes are asked for or to be handed over and the allocation is not decided | `mgmt.not-ready.capital-allocation-not-decided` | Nothing is given out as a funding envelope (guarantee 5) | Wait for the decision |
+| A funding envelope is asked for a product or team that has none | `mgmt.not-found.funding-envelope-not-set` | Nothing is returned as an envelope | Ask Product portfolio management whether an investment case exists |
+| The allocation is to be approved and no rule says where approval sits | `mgmt.undecided.capital-allocation-approval-not-defined` | Open | Stops and raises the open question (entry, open question 1) |
+| The capital available does not cover the investment cases received | `mgmt.undecided.capital-short-of-investment-cases` | Open: no rule ranks the cases beyond "capital follows the priorities" | Stops and raises the open question (entry, open question 5) |
+| An envelope is to be changed, released or transferred between planning rounds | `mgmt.undecided.funding-envelope-change-between-rounds` | Open | Stops and raises the open question (entry, open question 6) |
+| A funding envelope is asked for from a subdomain or team that no context-map row names as receiving it | `mgmt.undecided.funding-envelope-recipient-not-agreed` | Nothing leaves the domain on an unrecorded link | Stops and raises the open question (entry, open questions 2 and 3) |
+
+## Rules enforced
+
+- `mgmt:catalog/policy/portfolio-capital-apart-from-corporate-own-spending`: guarantee 4 and the error `mgmt.not-permitted.corporate-own-capital-spending`.
+- Management context map, section 2 (Strategy & Governance to Finance & Investor Relations; no catalog entry yet): precondition 2 and guarantee 3.
+
+## Related capabilities
+
+Edges to other capabilities of the journey *Setting the people strategy and workforce plan*.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Capital allocation | requires | Strategic theme setting (`mgmt:capability/strategic-theme-setting`) | Precondition 1 holds only because Strategy has set the priorities capital follows (context map, Strategy to Capital planning) |
+| Capital allocation | requires | Investment case management (`mgmt:capability/investment-case-management`) | Precondition 2 holds only because the investment case has been sent (context map, Product portfolio management to Capital planning) |
+| Capital allocation | precedes | People strategy (`mgmt:capability/people-strategy`) | Order only: funding envelopes are taken in at stage 1 and the people strategy drafted at stage 3 (journey map). No context-map row makes it a requirement |
+
+## Links
+
+- Capability entry: [`../capabilities/capital-allocation.md`](../capabilities/capital-allocation.md)
+- Specification: [`../specifications/capital-allocation.feature`](../specifications/capital-allocation.feature)
+- Rules: [`../policies/portfolio-capital-apart-from-corporate-own-spending.md`](../policies/portfolio-capital-apart-from-corporate-own-spending.md)
+- Decisions: Management domain map, Decisions from review, "Where does product portfolio management sit?", "Who plans the corporation's own capital spending?" and "Where does approval of the corporation's own capital spending sit?"
+- Cross-domain contracts it relies on: [`capital-planning-to-product-portfolio-management-funding-envelopes`](capital-planning-to-product-portfolio-management-funding-envelopes.md). The contract for the opposite link (investment cases, owned by Product portfolio management) is for Strategy & Governance to write.
+
+## Open questions
+
+1. Where approval of the allocation sits (entry, open question 1). Guarantee 5 holds whichever is chosen; the error `mgmt.undecided.capital-allocation-approval-not-defined` marks it.
+2. No context-map row carries a funding envelope to Talent acquisition or to any team (entry, open questions 2 and 3). The outputs to them are Open.
+3. What a funding envelope contains, and whether the Business Support, Technical and Management Teams have one (entry, open question 4).
+4. The inputs from cash flow and treasury management and the outputs to the investor relations subdomains and to the books stay inside Finance & Investor Relations, which may share a model; no cross-domain contract is needed for them.
+5. Whether this capability reports financial exposure to Enterprise risk (entry, open question 10).

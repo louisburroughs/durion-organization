@@ -1,0 +1,180 @@
+# Tool design for the capability "Conduct and conflict-of-interest application". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/conduct-and-conflict-of-interest-application, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the mode is human-only. No AI agent may call any operation here.
+# Declaring an interest and standing aside are a member's own acts; the operations
+# only record that they happened, so that the team's decision can rely on it.
+# No operation here decides the matter, selects, ranks or rejects a candidate,
+# or investigates a conduct complaint.
+
+id: "tech:tools/operations/conduct-and-conflict-of-interest-application"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/conduct-and-conflict-of-interest-application"
+contract: "tech:catalog/contract/conduct-and-conflict-of-interest-application"
+
+mode: "human-only"
+provider: "in-house"
+
+realization: manual
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+
+operations:
+  - id: "tech:operation/conduct-and-conflict-of-interest-application/read-conduct-code-and-rule"
+    purpose: "Read the code of conduct and the conflict-of-interest rule that Governance sets, as they have reached the team."
+    kind: query
+    when_to_use: >-
+      Use it before the team decides a matter by consensus, the selection of a new member included,
+      to see the code and the rule the team applies.
+    when_not_to_use: >-
+      It does not interpret the rule for a member's case and it never supplies a rule of the team's own.
+      If the code or the rule has not reached the team, ask Governance.
+    inputs:
+      - fact: "The code and the rule the team applies"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+        note: "Context-map row 'Code of conduct and conflict-of-interest rule'. Content not in a catalog (contract open question 1); no cross-domain contract carries it (open question 2)."
+    outputs:
+      - fact: "The code and the rule the team applies"
+        to: "tech:role/consensus-facilitator"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1]
+    errors:
+      - "tech.not-found.conduct-code-or-rule-not-available"
+    permission: "tech:permission/conduct-and-conflict-of-interest-application/read-conduct-code-and-rule"
+    callers:
+      roles:
+        - "tech:role/consensus-facilitator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "The content of the code and the rule is not recorded (contract open question 1). The graph has no role for a member of the team, so only the Consensus facilitator is named as caller (entry, open question 9)."
+
+  - id: "tech:operation/conduct-and-conflict-of-interest-application/record-interest-declaration"
+    purpose: "Record that a member has personally declared an interest in a matter the team is deciding."
+    kind: command
+    when_to_use: >-
+      Use it when a member has declared an interest to the team in a matter before it for a consensus decision;
+      in hiring, an interest in a candidate while the team selects.
+    when_not_to_use: >-
+      Never use it to declare for a member, and never for an interest someone else has raised that the member
+      has not declared: what follows there is open. It does not say whether the member must stand aside,
+      and it never judges a candidate.
+    inputs:
+      - fact: "Which matter is before the team for a consensus decision"
+        from: "tech:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: "In hiring, the selection for a vacancy, from Membership & hiring; it names candidates."
+      - fact: "That a member has an interest in the matter, and of what kind"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "From the member, personally. The graph has no role for a member of the team (entry, open question 9)."
+    outputs:
+      - fact: "Which members have declared an interest in the matter"
+        to: "tech:role/consensus-facilitator"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [2, 4, 5]
+    errors:
+      - "tech.not-ready.no-matter-under-decision"
+      - "tech.not-found.conduct-code-or-rule-not-available"
+      - "tech.not-permitted.declaration-not-by-the-member"
+      - "tech.undecided.interest-identified-not-declared"
+      - "mgmt.undecided.personal-stake-in-decision"
+    permission: "tech:permission/conduct-and-conflict-of-interest-application/record-interest-declaration"
+    callers:
+      roles:
+        - "tech:role/consensus-facilitator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "What counts as an interest and what follows from a declaration are not recorded (contract open question 1); where the record is held and who may see it is proposed only (open question 4)."
+
+  - id: "tech:operation/conduct-and-conflict-of-interest-application/record-standing-aside"
+    purpose: "Record that a member who declared an interest has personally stood aside from the decision."
+    kind: command
+    when_to_use: >-
+      Use it when a member who has declared an interest stands aside, so that the decision is completed without that member.
+    when_not_to_use: >-
+      Never use it to stand a member aside against their will or on their behalf, and never before the member
+      has declared the interest. It does not decide the matter and it does not turn the decision into a vote.
+    inputs:
+      - fact: "Which members have declared an interest in the matter"
+        from: "tech:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "That the member takes no part in the decision"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "From the member, personally."
+    outputs:
+      - fact: "Which members take no part in the decision"
+        to: "tech:subdomain/consensus-decisions-escalation"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [3, 4, 5]
+    errors:
+      - "tech.not-ready.no-matter-under-decision"
+      - "tech.not-ready.interest-not-declared"
+      - "tech.not-permitted.declaration-not-by-the-member"
+      - "mgmt.undecided.personal-stake-in-decision"
+    permission: "tech:permission/conduct-and-conflict-of-interest-application/record-standing-aside"
+    callers:
+      roles:
+        - "tech:role/consensus-facilitator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "When the rule requires a member to stand aside, and what happens when too few members remain, are not recorded (contract open questions 1 and 5)."
+
+  - id: "tech:operation/conduct-and-conflict-of-interest-application/list-declared-interests"
+    purpose: "List, for one matter, which members have declared an interest and which have stood aside."
+    kind: query
+    when_to_use: >-
+      Use it before the team deliberates or selects, to see who has declared an interest and who takes no part.
+    when_not_to_use: >-
+      It is not a register of members' interests in general, and it says nothing about a candidate's suitability.
+    inputs:
+      - fact: "Which matter is before the team for a consensus decision"
+        from: "tech:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "Which members have declared an interest in the matter"
+        to: "tech:role/consensus-facilitator"
+        personal_data: true
+      - fact: "Which members take no part in the decision"
+        to: "tech:role/consensus-facilitator"
+        personal_data: true
+      - fact: "That no interest was declared"
+        to: "tech:role/consensus-facilitator"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "tech.not-ready.no-matter-under-decision"
+    permission: "tech:permission/conduct-and-conflict-of-interest-application/list-declared-interests"
+    callers:
+      roles:
+        - "tech:role/consensus-facilitator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Who beyond the Consensus facilitator may see the declarations is not recorded (contract open question 4)."
+
+open_questions:
+  - "No event is written: the code and the rule come in from Governance on a context-map row, but no cross-domain contract exists for it and this side does not emit (contract open question 2)."
+  - "No operation passes a conduct complaint to Employment & separation: no context-map row carries it and who decides that a concern has become a complaint is not recorded (contract open question 3; code tech.undecided.conduct-complaint-hand-over-not-defined is in the contract only)."
+  - "No operation withdraws or corrects a declaration, or handles an interest that comes to light after the decision: not recorded (contract open question 5)."
+  - "Every operation is closed to AI agents because the mode is human-only; whether an agent may remind members of the rule is not recorded (entry, open question 10)."

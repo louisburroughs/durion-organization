@@ -1,0 +1,110 @@
+---
+id: pt:catalog/contract/new-venture-proposal
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/new-venture-proposal
+graph_nodes: [pt:capability/new-venture-proposal]
+sources:
+  - pt:catalog/capability/new-venture-proposal
+  - pt:catalog/specification/new-venture-proposal
+  - pt:catalog/invariant/consensus-not-voting
+  - pt:catalog/contract/opportunity-assessment
+  - pt:catalog/contract/product-business-model-outline
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+---
+
+# New venture proposal: capability contract
+
+Promises Product portfolio management that a venture proposal it receives from a Product Team is one the team agreed by consensus to make, with its approved parts; and promises the team that its proposal starts nothing by itself and that the decision on it is held by the team when it comes back. It sits in **New product & ontology proposals** (Product Team, Product Evolution). `mgmt:journey/new-venture-to-running-team` uses it at stage 1. The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The opportunity assessment | The approved case for the idea | New product & ontology proposals (`pt:capability/opportunity-assessment`) | no | always (open question 2) |
+| The proposed ontology | The reviewed outline of the ontology the new product would start from | New product & ontology proposals (`pt:capability/proposed-ontology-drafting`) | no | always (open question 2) |
+| The business model outline | The approved outline | New product & ontology proposals (`pt:capability/product-business-model-outline`) | no | always (open question 2) |
+| The team's consensus to propose | That the team has agreed by consensus to propose the new product | Consensus decisions & escalation (graph edge; context map, section 2, "Management → Product Evolution: Consensus") | no | always, before submission |
+| The venture decision | Authorized, or declined with reasons | Product portfolio management (Management Team), per the cross-domain contract | no | to end the capability |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The venture proposal | The proposal for a new ontology or application, with its three parts | Product portfolio management (Management Team), per the cross-domain contract | no (*Proposed:* it names no person; open question 5) |
+| The venture decision as held by the team | Authorized, or declined with reasons | The proposing team; on authorization, `pt:capability/authorized-venture-handover` | no |
+
+## Preconditions
+
+1. The opportunity assessment and the business model outline are approved and the proposed ontology is reviewed (scenario "A proposal the team agreed by consensus is submitted for the venture decision", first Given; made true by `pt:capability/opportunity-assessment` guarantee 1, `pt:capability/product-business-model-outline` guarantee 1 and `pt:capability/proposed-ontology-drafting`). Whether each is a condition of submission is open (open question 2).
+2. Before submission: the team has agreed by consensus to propose (same scenario, second Given; "A proposal without the team's consensus is not submitted"; `pt:catalog/invariant/consensus-not-voting`, point 1; made true by `pt:capability/consensus-decision-making`).
+3. Before a decision is held: a proposal has been submitted ("The proposing team receives the venture decision", Given).
+
+## Guarantees
+
+1. A submitted proposal is held by Product portfolio management for the Management Team's decision and carries the opportunity assessment, the proposed ontology and the business model outline ("A proposal the team agreed by consensus is submitted for the venture decision").
+2. A proposal the team has not agreed by consensus is never submitted ("A proposal without the team's consensus is not submitted").
+3. A proposal authorizes nothing: no venture is started, no product mandate is replaced and no funding or people are committed on a proposal ("A submitted proposal starts no venture"; domain map, reserved column).
+4. The venture decision is held by the proposing team as the Management Team made it, a decline with its reasons; the capability neither makes nor changes the decision ("The proposing team receives the venture decision").
+
+It promises nothing about how or when the Management Team decides, or against which criteria (open question 3).
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| Submission is asked for and a part of the proposal is missing or not approved | `pt.not-ready.venture-proposal-parts-not-approved` | Nothing is submitted. Open: whether each part is a condition (open question 2) | Have the missing part prepared and approved |
+| Submission is asked for and the team has not agreed by consensus to propose | `pt.not-ready.no-consensus-to-propose-venture` | Nothing is submitted (guarantee 2) | Take the matter to the team's consensus decision (`pt:capability/consensus-decision-making`) |
+| The proposal is used as authority to start the venture or replace the product mandate | `pt.not-permitted.matter-reserved-outside-team` (existing code) | Nothing is started (guarantee 3) | Wait for the Management Team's decision |
+| A decision is to be recorded and no proposal has been submitted | `pt.not-ready.venture-proposal-not-submitted` | Nothing is held as a venture decision | Submit the proposal first |
+| A proposal is looked for and none exists | `pt.not-found.venture-proposal-not-found` | Nothing is returned as a proposal | Check whether one was prepared |
+| A submitted proposal is to be withdrawn, or a declined one submitted again | `pt.undecided.venture-proposal-withdrawal-or-resubmission` | Open: the submitted proposal and any decision stay as they are | Stops and raises the open question (open question 4) |
+| The caller asks whether the proposal meets the incubation criteria | `pt.undecided.incubation-criteria-undefined` | Open: no criteria exist | Stops and raises the open question (domain map, open question 5) |
+
+A decline by the Management Team is not an error of this capability: it is an outcome, held under guarantee 4. Its code, if any, belongs to the contract for `mgmt:capability/new-venture-authorization`.
+
+## Rules enforced
+
+- `pt:catalog/invariant/consensus-not-voting` (point 1): precondition 2 and guarantee 2.
+- Product Team domain map, Product Evolution row and reserved column (the Management Team decides whether to authorize a new venture; the team may not replace the product mandate with an entirely new product): guarantee 3. No catalog entry states this rule yet.
+
+## Related capabilities
+
+Edges to capabilities of `mgmt:journey/new-venture-to-running-team` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| New venture proposal | requires | Opportunity assessment (`pt:capability/opportunity-assessment`) | Precondition 1 |
+| New venture proposal | requires | Product business model outline (`pt:capability/product-business-model-outline`) | Precondition 1; the outline is "part of a new product proposal" (graph description) |
+| New venture proposal | requires | Proposed ontology drafting (`pt:capability/proposed-ontology-drafting`) | Precondition 1; "A new product starts with a proposed ontology" (context map) |
+| New venture authorization (`mgmt:capability/new-venture-authorization`) | requires | New venture proposal | It "decides whether a proposed new product or ontology becomes a funded venture" (Management graph); guarantee 1 gives it the proposal |
+| New venture proposal | precedes | Investment case management (`mgmt:capability/investment-case-management`) | Stage 1 before stage 2. Mere order |
+| Authorized venture handover (`pt:capability/authorized-venture-handover`) | requires | New venture proposal | The hand-over passes on the proposal (its contract, precondition 2) |
+
+Not reported: `requires` Consensus decision-making (Product Team). The journey uses the Management Team's consensus decision-making at stage 3, not the Product Team's; the team's own consensus is precondition 2 and has no stage in this journey (open question 6).
+
+## Links
+
+- Capability entry: [`../capabilities/new-venture-proposal.md`](../capabilities/new-venture-proposal.md)
+- Specification: [`../specifications/new-venture-proposal.feature`](../specifications/new-venture-proposal.feature)
+- Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)
+- Decisions: none recorded for this capability. Domain map, Product Evolution row "New product & ontology proposals" and "What the team decides, and what is reserved".
+- Cross-domain contracts it relies on: [`new-product-ontology-proposals-to-product-portfolio-management-proposals`](new-product-ontology-proposals-to-product-portfolio-management-proposals.md)
+
+## Open questions
+
+1. How a proposal from the Technical Team or the Management Team (named in the journey's trigger) is prepared: this capability belongs to a Product Team.
+2. Whether each part is a condition of submission.
+3. What a proposal must contain and what it is decided against; incubation criteria are not defined.
+4. Withdrawal, resubmission, and what the team may do while the decision is pending.
+5. Whether a proposal may name people.
+6. The Product Team's consensus to propose has no stage in `mgmt:journey/new-venture-to-running-team` (it is stage 5 of `pt:journey/new-product-proposal`).
+7. Whether the proposal and the decision received are entered in the team decision record.

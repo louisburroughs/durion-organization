@@ -1,0 +1,45 @@
+# id: mgmt:catalog/specification/product-succession-and-retirement
+# status: draft
+# steward: TBD
+# capability: mgmt:capability/product-succession-and-retirement
+# sources: ontologies/management/domain-models/domain-map.md (Product portfolio management; Decisions from review,
+#          "Who carries out a product retirement ...?", "Who owns employment termination?"),
+#          ontologies/management/domain-models/context-map.md (section 2, Strategy & Governance to Human Resources),
+#          mgmt:rag/organizational-operating-model ("Product evolution and succession")
+# rules: mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team, mgmt:catalog/invariant/only-management-ends-employment
+# Not covered, because undecided: how the Management Team reaches the decision (consensus, the CEO or the CTO,
+# the board); what the decision is judged on; where the members of a retired product's team go next;
+# a team that contests the decision. See Open questions in capabilities/product-succession-and-retirement.md.
+Feature: Product succession and retirement
+
+  Scenario: A retirement is decided by the Management Team and carried out by the Product Team
+    Given a succession case for a product is before the Management Team
+    When the Management Team decides that the product is retired
+    Then the decision is recorded in Product portfolio management
+    And the decision comes back to the product's team
+    And the product's team carries out the retirement
+
+  Scenario: A Product Team's own agreement is not the decision
+    Given a Product Team has agreed among its members that its product should be retired
+    And the Management Team has not decided the retirement
+    When the retirement is to be carried out
+    Then the product is not retired on the team's agreement
+    And the matter goes to the Management Team for decision
+
+  Scenario: Analysis and a transition plan are not the decision
+    Given analysis and a transition plan for a product have been prepared
+    And the Management Team has not decided
+    When the decision on the product is asked for
+    Then no succession, transfer or retirement is shown as decided
+
+  Scenario: The decision ends nobody's employment
+    Given the Management Team has decided that a product is retired
+    When members of the product's team will leave as a result
+    Then the decision itself ends nobody's employment
+    And each ending of employment is a termination decision in Employment & separation
+
+  Scenario: The signal of the change names no person
+    Given the Management Team has decided that a product is retired or transferred
+    When the change is signalled to Employment & separation
+    Then the signal says which product and which decision
+    And the signal names no person

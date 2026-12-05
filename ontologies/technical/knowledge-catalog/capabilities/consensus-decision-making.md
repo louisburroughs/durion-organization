@@ -1,0 +1,77 @@
+---
+id: tech:catalog/capability/consensus-decision-making
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/consensus-decision-making]
+sources:
+  - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/management/domain-models/domain-map.md
+  - mgmt:catalog/capability/common-consensus-decision-making
+  - mgmt:catalog/specification/common-consensus-decision-making
+  - mgmt:catalog/contract/common-consensus-decision-making
+---
+
+# Consensus decision-making
+
+Making the Technical Team's own collective decisions by consensus among its members.
+
+This is a **binding entry**: the capability fills a slot of the common shape *Hiring a team member*, and the slot's files govern. Only what is particular to the Technical Team is written here.
+
+## Where it sits
+
+Subdomain **Consensus decisions & escalation**, in the Technical Team's **Team Management** domain ("Making the team's own collective decisions by consensus. Unresolved issues go to the Management Team", Technical domain map). The subdomain says where the responsibility sits; it does not act.
+
+The graph relates the capability to Business Support's Consensus facilitation & escalation support ("facilitation of consensus on request").
+
+## Roles
+
+All candidates from the graph; none is agreed.
+
+- **Accountable:** Consensus facilitator (`tech:role/consensus-facilitator`), "without authority over members" (graph).
+- **Contributing:** none in the graph.
+- **Deciding:** the Technical Team's members.
+
+## How it is done
+
+Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "Members must reach consensus themselves; AI can prepare options, evidence and summaries but cannot consent on a member's behalf."
+
+## Fills the slot
+
+`tech:capability/consensus-decision-making` `is_a` `mgmt:capability/common-consensus-decision-making` (graph). The slot's entry, specification and contract are written once, in the Management catalog, and **they govern**; this entry adds no rule and has no specification, contract or tool design of its own:
+
+- Entry: [Consensus decision-making (common)](../../../management/knowledge-catalog/capabilities/common-consensus-decision-making.md)
+- Specification: [`common-consensus-decision-making.feature`](../../../management/knowledge-catalog/specifications/common-consensus-decision-making.feature)
+- Contract: [`common-consensus-decision-making`](../../../management/knowledge-catalog/contracts/common-consensus-decision-making.md)
+
+## This team's bindings
+
+- **"The team"** is the Technical Team; "the team's members" are its own members.
+- **The team's consensus role** (accountable) is the Consensus facilitator (`tech:role/consensus-facilitator`).
+- **The team's membership role** (contributing at stages 3 and 6 of the hiring shape) is the Membership coordinator (`tech:role/membership-coordinator`), named with the Consensus facilitator in stages 3 and 6 of `tech:journey/member-hiring`. The graph has no contributing-role edge from it to this capability.
+- **Capabilities it meets in `tech:journey/member-hiring`** (graph, `uses` edges):
+  - stage 3 (`open`): after [Operating budget planning](operating-budget-planning.md) at stage 2 (the slot's budget check), and with Vacancy definition (`tech:capability/vacancy-definition`), which fills Vacancy definition (common);
+  - stage 6 (`selection`): with [Member selection](member-selection.md), which fills Member selection (common), and with the team's own addition [Conduct and conflict-of-interest application](conduct-and-conflict-of-interest-application.md).
+- **Where a failed hiring consensus goes for this team:** the route of the slot, on two context-map rows of the Technical Team's map for Consensus decisions & escalation: "Consensus facilitation when the team's own hiring consensus fails" (Business Support Team, two-way) and "Hiring decisions escalated when consensus is still not reached after facilitation" (Management Team, out to the team); Technical domain map, Decisions from review, 5 December 2026. The team's own capability for escalating is Escalation to Management (`tech:capability/escalation-to-management`, no catalog entry yet).
+- **Recording the decision** (a separate capability in each team, per the slot): Team decision record keeping (`tech:capability/team-decision-record-keeping`, no catalog entry yet). It is not a stage of `tech:journey/member-hiring`.
+
+## Recorded differences
+
+None. The three differences in the `props.deviations` of `tech:journey/member-hiring` are capabilities the team adds to a stage; none changes this capability. One of them, Conduct and conflict-of-interest application, is added to the `selection` stage where this capability is used ("Deliberate difference: Management domain map, Decisions from review, 5 December 2026").
+
+## Used by
+
+- `tech:journey/member-hiring`, "Hiring a Technical Team member": stage 3, Consensus agreement to open the position, and opening of the vacancy within corporate hiring procedures; stage 6, Selection of the new member.
+- Many other Technical Team journeys (journey map), among them `tech:journey/team-consensus-decision`, `tech:journey/unresolved-issue-escalation`, `tech:journey/conflict-of-interest-declaration`, `tech:journey/operating-budget-cycle` and `tech:journey/profit-share-allocation-cycle`; none taken through phase 5 yet.
+
+## Open questions
+
+1. The slot's open questions hold for this team as written there (what counts as consensus, who must take part, time limits, what happens if the team still cannot reach consensus after an escalation has returned the matter to it).
+2. **The consensus method is not decided for the Technical Team** (`tech:journey/team-consensus-decision`, stage 3, gap: "The consensus method itself (for example consent-based) is not decided for the Technical Team").
+3. **What is reserved from the Technical Team's own decisions** is not set out in its domain map (the slot's difference 4).
+4. **A member with a personal stake.** The slot stops on it (`mgmt.undecided.personal-stake-in-decision`); this team's Conduct and conflict-of-interest application says a member declares the interest and stands aside where the rule requires it, and the rule's content is not recorded. The two are to be read together once Governance's rule is in a catalog.
+5. **The mode binds nothing in the slot.** The slot has no mode; whether "AI can prepare options, evidence and summaries" needs a team-level tool design is not decided, and none is written.
+6. **Role question, parked:** who holds the Consensus facilitator role, and whether it rotates, is for the Management domain map's open questions.

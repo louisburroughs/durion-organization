@@ -1,0 +1,98 @@
+---
+id: tech:catalog/contract/capability-assessment
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: tech:capability/capability-assessment
+graph_nodes: [tech:capability/capability-assessment]
+sources:
+  - tech:catalog/capability/capability-assessment
+  - tech:catalog/specification/capability-assessment
+  - tech:catalog/contract/new-hire-onboarding
+  - tech:catalog/contract/technical-skills-framework
+  - mgmt:catalog/invariant/only-management-ends-employment
+  - mgmt:catalog/policy/published-roles-and-base-pay
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+---
+
+# Capability assessment: capability contract
+
+Promises a person placed in the Technical Team, and development planning that works from the result, that the person's assessment states what the person can already do and where the person needs to grow, is measured against the approved technical skills framework, is the judgement of a person holding the Capability assessor role, and changes nothing about the person's employment, role or base pay.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The onboarded person | That the person has been welcomed, works in the lab environment and has passed on to capability assessment | Onboarding & capability assessment (New-hire onboarding; the Onboarding guide role); held there | yes | always, for an initial assessment |
+| The technical skills framework | The technical skills and levels, as approved | Onboarding & capability assessment (Technical skills framework) | no | always |
+| Evidence of the person's work | What the person did in exercises and in work in the lab environment. Open: what counts as evidence (entry, open question 1) | The person assessed; Capability assessor (role); held in Onboarding & capability assessment | yes | always |
+| Observations of the person's work | What a Mentor has observed of the person's work | Mentor (role); Mentoring & skill growth | yes | when the assessment is a periodic one. Open: when one is due (entry, open question 6) |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The assessment | What the person can already do and where the person needs to grow, against the approved framework | Onboarding & capability assessment (Development planning; the Capability assessor role); held in Onboarding & capability assessment. Open: what may be held and who else may read it (entry, open question 2) | yes |
+| Prepared evidence, awaiting the assessor's judgement | Exercises prepared and evidence summarised for the Capability assessor | Capability assessor (role) | yes |
+
+## Preconditions
+
+1. For an initial assessment: the person is placed in the Technical Team, has been onboarded and has passed on to capability assessment (`tech:capability/new-hire-onboarding`, its contract's guarantee 5; specification, "An onboarded person is assessed against the approved technical skills framework"). Open: what holds in its place for a reassessment or a periodic assessment (entry, Starts when).
+2. A technical skills framework has been approved (`tech:capability/technical-skills-framework`, its contract's precondition 1 and guarantee 1; specification, "No assessment is measured against a framework that is not approved").
+
+## Guarantees
+
+1. The assessment states what the person can already do and where the person needs to grow ("An onboarded person is assessed against the approved technical skills framework"; graph description).
+2. The assessment is measured against the approved technical skills framework, never against a draft of it (same scenario; "No assessment is measured against a framework that is not approved"; `tech:catalog/contract/technical-skills-framework`, guarantees 1 and 2).
+3. An assessment is the judgement of a person holding the Capability assessor role. Exercises an AI agent prepares and evidence it summarises are not given as the assessment ("Prepared evidence is not an assessment until the Capability assessor has judged it"). Rests on the capability's candidate mode.
+4. A recorded assessment passes on to development planning ("An assessment passes on to development planning"; journey stage 5).
+5. An assessment never makes, changes or ends the person's employment or placement, and sets no published role and no base pay ("An assessment leaves employment, role and base pay as the Management Team set them").
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| An initial assessment is asked for a person who has not been onboarded and passed on | `tech.not-ready.person-not-onboarded` | No assessment is recorded | Waits for onboarding to pass the person on (`tech:catalog/contract/new-hire-onboarding`, guarantee 5) |
+| No technical skills framework has been approved | `tech.not-found.technical-skills-framework-not-approved-yet` | No assessment is recorded and no draft is used in the framework's place (guarantee 2) | Asks for the framework to be drafted and approved |
+| Prepared evidence is to stand as the assessment and the Capability assessor has made no judgement | `tech.not-ready.assessment-not-judged-by-assessor` | Nothing is given as the assessment (guarantee 3) | Puts the prepared evidence to the Capability assessor |
+| The person disagrees with the assessment | `tech.undecided.assessment-disputed-by-person` | Open | Stops and raises the open question (entry, open question 3) |
+| The person leaves, or the placement ends, before the assessment is made | `tech.withdrawn.person-left-during-development` | Open; guarantee 5 still holds | Open (entry, Exceptions) |
+
+## Rules enforced
+
+- `mgmt:catalog/invariant/only-management-ends-employment`: guarantee 5.
+- `mgmt:catalog/policy/published-roles-and-base-pay`: point 1 (guarantee 5).
+- No policy or invariant on assessment itself exists (entry, Rules it depends on). Guarantee 3 rests on the candidate mode only.
+
+## Related capabilities
+
+Edges to other capabilities of `tech:journey/new-hire-onboarding-and-assessment` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Capability assessment | requires | New-hire onboarding (`tech:capability/new-hire-onboarding`) | Precondition 1 holds only because onboarding passes the person on (its guarantee 5; stages 3 and 4) |
+| Capability assessment | requires | Technical skills framework (`tech:capability/technical-skills-framework`) | Precondition 2 holds only because the framework has been approved there (its guarantees 1 and 2; both in stage 4) |
+| Development planning (`tech:capability/development-planning`) | requires | Capability assessment | Its precondition 1 holds only because an assessment was recorded (guarantee 4; stages 4 and 5). Reported from the other side as well |
+
+No edge is reported to the capabilities of stages 1 and 2: they reach this capability only through New-hire onboarding.
+
+## Links
+
+- Capability entry: [`../capabilities/capability-assessment.md`](../capabilities/capability-assessment.md)
+- Specification: [`../specifications/capability-assessment.feature`](../specifications/capability-assessment.feature)
+- Rules: [`only-management-ends-employment`](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md), [`published-roles-and-base-pay`](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md)
+- Decisions: none names capability assessment. The Technical domain map gives the subdomain's responsibility ("assessing their capabilities").
+- Cross-domain contracts it relies on: none. The passes from onboarding and to development planning stay inside one subdomain; the Mentor's observations stay inside Talent Development, whose subdomains may share a model.
+
+## Open questions
+
+1. What an assessment consists of (entry, open question 1). The contract names kinds of fact only.
+2. What the Technical Team may hold about the person's assessment, and who may read it (entry, open question 2). No output to the person, a receiving team or the Management Team is promised.
+3. A disputed assessment (entry, open question 3): `tech.undecided.assessment-disputed-by-person` stands in for the answer.
+4. Precondition 1 is written for the initial assessment only; a reassessment and a periodic assessment have no recorded precondition (entry, open question 6).
+5. Whether anything is reported to the Management Team, and whether Team Management reads the assessment before the first responsibilities and TMLU (entry, open questions 4 and 7). No context-map row carries either.
+6. Whether any law bears on the assessment or its record (entry, open question 9). No source is in the RAG, so no check is in this contract.

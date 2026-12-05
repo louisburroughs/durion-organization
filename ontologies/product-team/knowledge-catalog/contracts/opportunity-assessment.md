@@ -1,0 +1,94 @@
+---
+id: pt:catalog/contract/opportunity-assessment
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/opportunity-assessment
+graph_nodes: [pt:capability/opportunity-assessment]
+sources:
+  - pt:catalog/capability/opportunity-assessment
+  - pt:catalog/specification/opportunity-assessment
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+---
+
+# Opportunity assessment: capability contract
+
+Promises whoever prepares a venture proposal that an opportunity assessment it relies on has been approved by the accountable role, states who the product would serve and why the idea falls outside the existing product's scope, and authorizes nothing. It sits in **New product & ontology proposals** (Product Team, Product Evolution). `mgmt:journey/new-venture-to-running-team` uses it at stage 1. The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The new product idea | An idea referred as a candidate new product | Local innovation (context map: "new product ideas"). Open: other origins (open question 1) | no | always |
+| The scope of the existing product | What the team's present product mandate covers | Product roadmap & improvement (same domain) | no | always |
+| Evidence of customer needs | Needs beyond the existing product's scope, by kind | Customer insight steward (candidate role); held in Customer feedback & discovery. Open: no context-map row carries it | no, as *Proposed* (needs by kind, no named person); Open (open question 3) | always (graph, mode reason) |
+| Customer and usage analysis | Analysis for the opportunity case | Business analyst (candidate role); Business analytics. Open: no context-map row carries it | no | Open |
+| The approval of the assessment | That the accountable role approves or declines the assembled case and its claims about who it serves | Venture proposer (candidate role) | no | always, before the assessment supports a proposal |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The opportunity assessment | The case for the idea: who it serves and why it falls outside the existing product's scope | New product & ontology proposals (`pt:capability/new-venture-proposal`) | no |
+| That the idea is within the existing scope | A finding that the idea is not a new product idea | Open: no row carries it to Product roadmap & improvement (open question 4) | no |
+
+## Preconditions
+
+1. A new product idea has been referred to New product & ontology proposals (scenario "An approved opportunity assessment supports a proposal", Given; context-map row from Local innovation).
+2. Before the assessment supports a proposal: the accountable role has approved it, including the claims about who the product would serve (same scenario; rests on the candidate mode).
+
+## Guarantees
+
+1. An approved assessment states who the product would serve and why the idea falls outside the existing product's scope ("An approved opportunity assessment supports a proposal"; graph description).
+2. An assessment that is not approved never supports a proposal ("An assessment that is not approved supports no proposal").
+3. No assessment for a venture proposal is approved for an idea found to be within the existing product's scope ("An idea within the existing product's scope is not assessed as a new product").
+4. The assessment authorizes nothing: it starts no venture and commits no funding or people ("An opportunity assessment authorizes nothing"; domain map, "The Management Team decides whether to authorize a new venture").
+
+It promises nothing about whether the idea meets incubation criteria, which are not defined (domain map, open question 5).
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| An assessment is asked for and no new product idea has been referred | `pt.not-ready.new-product-idea-not-referred` | Nothing is assessed | Have the idea referred to New product & ontology proposals |
+| The assessment is asked for to support a proposal and has not been approved | `pt.not-ready.opportunity-assessment-not-approved` | It supports no proposal (guarantee 2) | Take the assembled case to approval |
+| The assembled case is declined at approval | `pt.declined.opportunity-assessment-not-accepted` | The draft does not stand | Change the case and propose it again |
+| The idea falls within the existing product's scope | `pt.declined.idea-within-existing-product-scope` | No assessment for a proposal is approved (guarantee 3) | Treat the idea as an improvement of the existing product (Product roadmap & improvement). Open: how it gets there |
+| An assessment is looked for and none exists for the idea | `pt.not-found.opportunity-assessment-not-found` | Nothing is returned as an assessment | Have one prepared |
+| The caller asks whether the idea meets the incubation criteria | `pt.undecided.incubation-criteria-undefined` | Open: no criteria exist | Stops and raises the open question (domain map, open question 5) |
+
+## Rules enforced
+
+No catalog policy or invariant exists for this capability. It upholds two statements of the Product Team domain map that have no catalog entry: improving the product within its existing scope sits in Product roadmap & improvement (guarantee 3), and the Management Team decides whether to authorize a new venture (guarantee 4).
+
+## Related capabilities
+
+Edges to capabilities of `mgmt:journey/new-venture-to-running-team` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| New venture proposal (`pt:capability/new-venture-proposal`) | requires | Opportunity assessment | The proposal rests on the approved case (its contract, precondition 1) |
+| Opportunity assessment | precedes | Proposed ontology drafting (`pt:capability/proposed-ontology-drafting`) | `pt:journey/new-product-proposal`, stage 2 before stage 3. Mere order |
+| Opportunity assessment | precedes | Product business model outline (`pt:capability/product-business-model-outline`) | Same journey, stage 2 before stage 4. Mere order: no source says the outline rests on the assessment |
+
+## Links
+
+- Capability entry: [`../capabilities/opportunity-assessment.md`](../capabilities/opportunity-assessment.md)
+- Specification: [`../specifications/opportunity-assessment.feature`](../specifications/opportunity-assessment.feature)
+- Rules: none in the catalog
+- Decisions: none recorded for this capability. Domain map, Product Evolution rows "Product roadmap & improvement" and "New product & ontology proposals".
+- Cross-domain contracts it relies on: none. The row from Local innovation is inside the Product Evolution domain (shared model: roadmap item, innovation, proposal).
+
+## Open questions
+
+1. How an idea that was not referred from Local innovation reaches this capability.
+2. What an assessment must contain; the incubation criteria are not defined.
+3. Whether evidence of customer needs may identify a customer or a person, and under which privacy requirements it may be used here. No context-map row carries customer needs or usage analysis into this subdomain.
+4. What happens to an idea within the existing scope, or within another team's product.
+5. Whether the team agrees the assessment by consensus, or only the proposal.

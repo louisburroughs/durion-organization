@@ -1,0 +1,44 @@
+# id: bss:catalog/specification/funding-and-phasing-options
+# status: draft
+# steward: TBD
+# capability: bss:capability/funding-and-phasing-options
+# sources: ontologies/business-support/domain-models/domain-map.md (Financial Advisory; scope decision "Funding"),
+#          ontologies/business-support/domain-models/context-map.md (Financial Advisory -> Product Teams),
+#          ontologies/business-support/knowledge-graph/graph.yaml (candidate capability and roles),
+#          mgmt:rag/organizational-operating-model (section 09; evidence, a working draft),
+#          mgmt:catalog/contract/capital-allocation (guarantee 5), mgmt:catalog/contract/funding-envelope-accounting (guarantee 5)
+# rules: bss:catalog/policy/alternatives-when-a-plan-does-not-fit, bss:catalog/policy/financial-advice-is-advisory,
+#        pt:catalog/invariant/consensus-not-voting
+# Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
+# No scenario is written for a newly authorized product's needs set against its funding envelope, for a product
+# with no product results, or for an alternative that needs more funding: see the capability entry's open
+# questions 1 to 6.
+Feature: Funding and phasing options
+  Works out funding, phasing or lower-cost alternatives when a team's plan does not fit its budget,
+  so the team has a viable path forward. The team chooses; the alternatives never become approval.
+
+  Background:
+    Given a Product Team with a plan that does not fit its budget
+    And the Team finance steward has stated the plan and the shortfall
+
+  Scenario: A plan that does not fit leads to alternatives, not a refusal
+    When the team asks the Business Support Team for a way forward
+    Then the Pricing and budget advisor sets out funding, phasing or lower-cost alternatives
+    And the alternatives are handed to the team as advice
+    And the choice among them stays with the team
+
+  Scenario: The team decides, whatever alternatives are set out
+    Given the team has received the alternatives
+    When the team decides by consensus to take one of them, to take none, or to do something else
+    Then the team's decision stands
+    And no approval from the Business Support Team is needed for the decision
+
+  Scenario: An alternative never sets or changes a funding envelope
+    Given the team's product has a funding envelope set in the Management Team's capital allocation
+    When the Pricing and budget advisor sets out the alternatives
+    Then the funding envelope stays as it was set
+    And no alternative is presented as a funding decision of the Management Team
+
+  Scenario: The team is not charged for the alternatives
+    When the team receives the alternatives
+    Then no charge for them is made to the team
