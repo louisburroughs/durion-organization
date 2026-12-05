@@ -103,6 +103,29 @@ access_capabilities:
   - bss:role/service-catalog-owner
   - bss:role/bss-work-coordinator
   - bss:role/bss-membership-coordinator
+- id: bss:access/legal-constraint-explaining
+  label: Explaining legal constraints to a team
+  description: Putting a team's question to the outside legal expert service, recording what comes back, preparing the explanation and approving it before the team is told.
+  described: true
+  permissions:
+  - bss:permission/legal-constraint-explanation/hand-over-legal-question
+  - bss:permission/legal-constraint-explanation/record-service-advice
+  - bss:permission/legal-constraint-explanation/propose-legal-explanation
+  - bss:permission/legal-constraint-explanation/approve-legal-explanation
+  - bss:permission/legal-constraint-explanation/read-legal-explanation
+  basis: owned_by
+  roles:
+  - bss:role/regulatory-advisor
+- id: bss:access/legal-explanation-reading
+  label: Reading the explanation a team asked for
+  description: Reading the approved explanation of the legal constraints on a question the holder's team asked, so that the team can assess and change its own materials and practice.
+  described: true
+  permissions:
+  - bss:permission/legal-constraint-explanation/read-legal-explanation
+  basis: cross-team-caller
+  roles:
+  - bss:role/people-practice-trainer
+  - bss:role/candidate-screener
 - id: bss:access/new-employee-access-granting
   label: Granting a new employee's access
   description: Check what the access policy sets for a role, take in the request for a new employee and grant the access the policy sets or a person has approved.
@@ -155,6 +178,28 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/bss-membership-coordinator
+- id: bss:access/onboarding-and-feedback-materials-upkeep
+  label: Keeping the onboarding and feedback materials and training
+  description: Draft, approve and release the onboarding and feedback materials, and record training given to teams that asked for it.
+  described: true
+  permissions:
+  - bss:permission/onboarding-and-feedback-materials/propose-materials-release
+  - bss:permission/onboarding-and-feedback-materials/approve-materials-release
+  - bss:permission/onboarding-and-feedback-materials/read-current-materials
+  - bss:permission/onboarding-and-feedback-materials/record-training-delivered
+  basis: owned_by
+  roles:
+  - bss:role/people-practice-trainer
+- id: bss:access/onboarding-and-feedback-materials-use
+  label: Using the onboarding and feedback materials
+  description: Pick up the current approved onboarding and feedback materials to onboard a team's own new members, give feedback, or reinforce the practices through coaching.
+  described: true
+  permissions:
+  - bss:permission/onboarding-and-feedback-materials/read-current-materials
+  basis: cross-team-caller
+  roles:
+  - pt:role/membership-coordinator
+  - bss:role/self-management-coach
 - id: bss:access/own-consensus-convening
   label: Convening the team's consensus decisions
   description: Bringing matters to the Business Support Team, recording whether the team reached consensus, and seeing the outcome; never deciding for the team.

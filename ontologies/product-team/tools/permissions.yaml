@@ -6,6 +6,56 @@ status: draft
 generated_from:
 - operations/*.yaml
 permissions:
+- id: pt:permission/bonus-structure-design/check-corporate-rule-fit
+  capability: pt:capability/bonus-structure-design
+  kind: query
+  operations:
+  - pt:operation/bonus-structure-design/check-corporate-rule-fit
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder ask whether a draft bonus structure stays within the corporate rules; it changes nothing.
+  described: true
+- id: pt:permission/bonus-structure-design/propose-bonus-structure
+  capability: pt:capability/bonus-structure-design
+  kind: command
+  operations:
+  - pt:operation/bonus-structure-design/propose-bonus-structure
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder put a draft bonus structure, or a change to it, to the team for its consensus decision; the draft sets nothing.
+  described: true
+- id: pt:permission/bonus-structure-design/record-bonus-structure
+  capability: pt:capability/bonus-structure-design
+  kind: command
+  operations:
+  - pt:operation/bonus-structure-design/record-bonus-structure
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder record as the team's bonus structure the draft the team reached consensus on, and make it available to Responsibilities & TMLUs.
+  described: true
+- id: pt:permission/bonus-structure-design/propose-bonus-allocations
+  capability: pt:capability/bonus-structure-design
+  kind: command
+  operations:
+  - pt:operation/bonus-structure-design/propose-bonus-allocations
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder work out what each member would receive under the agreed structure and put it to the team; this shows every covered member's proposed bonus.
+  described: true
+- id: pt:permission/bonus-structure-design/hand-over-bonus-allocations
+  capability: pt:capability/bonus-structure-design
+  kind: command
+  operations:
+  - pt:operation/bonus-structure-design/hand-over-bonus-allocations
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder send the bonus allocations the team agreed to Payroll & benefits to be paid; this passes on every covered member's bonus.
+  described: true
 - id: pt:permission/consensus-decision-making/request-team-decision
   capability: pt:capability/consensus-decision-making
   kind: command
@@ -195,4 +245,44 @@ permissions:
   approval: false
   ai_agent: with_person
   description: Bring a gap or an overlap to the team's collective decision, or pass a responsibility held by one member only to key dependency tracking; it decides nothing.
+  described: true
+- id: pt:permission/team-decision-record/propose-decision-entry
+  capability: pt:capability/team-decision-record
+  kind: command
+  operations:
+  - pt:operation/team-decision-record/propose-decision-entry
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder, or an AI agent acting for them, draft the entry for a decision the team has reached by consensus; the draft is not the team's record until its wording is confirmed.
+  described: true
+- id: pt:permission/team-decision-record/approve-decision-entry
+  capability: pt:capability/team-decision-record
+  kind: command
+  operations:
+  - pt:operation/team-decision-record/approve-decision-entry
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Lets a person confirm that a drafted entry states what the members agreed, so that it stands as the team's record; it does not make or change the decision.
+  described: true
+- id: pt:permission/team-decision-record/read-team-decision
+  capability: pt:capability/team-decision-record
+  kind: query
+  operations:
+  - pt:operation/team-decision-record/read-team-decision
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Lets the holder find and read the team's recorded decisions; an entry may hold personal data when the decision names a person.
+  described: true
+- id: pt:permission/team-decision-record/dispose-decision-record
+  capability: pt:capability/team-decision-record
+  kind: command
+  operations:
+  - pt:operation/team-decision-record/dispose-decision-record
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Lets the holder dispose of the part of the team's decision record that the retention schedule no longer requires, never while a legal hold covers it.
   described: true

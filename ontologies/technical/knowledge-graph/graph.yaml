@@ -14915,3 +14915,9 @@ edges:
     props:
       basis: "ontologies/technical/knowledge-graph/graph.yaml (relates_to 'destination of cover gaps that need a new member'; tech:role/membership-coordinator 'Intake of cover gaps that need a new member'); tech:journey/member-hiring trigger and hands_from; tech:journey/single-holder-cover-review stage 4"
       note: "A cover gap that needs a new member is passed to Membership & hiring, where the staffing need is worked out (contract guarantee 4). Only where a gap needs a new member; Staffing needs planning also starts without one."
+  - from: tech:capability/staffing-needs-planning
+    to: mgmt:capability/workforce-planning
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Journey stage 2 before stage 4; how intentions are gathered is open."

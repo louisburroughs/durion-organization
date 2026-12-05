@@ -1,0 +1,165 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/people-strategy"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/people-strategy"
+contract: "mgmt:catalog/contract/people-strategy"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/people-strategy/record-strategy-draft"
+    purpose: "Record a drafted people strategy for the company as a whole, in line with the corporate themes and goals."
+    kind: command
+    when_to_use: >-
+      Use it when the corporate themes and goals are set and a person holding the accountable role
+      drafts or revises the people strategy. An AI agent may help with analysis and drafting in a
+      session that person is driving.
+    when_not_to_use: >-
+      Do not use it to record a strategy as agreed; a draft is never the agreed strategy. Do not put
+      a named person or any personal data in it, and do not use it to decide a team's hiring.
+    inputs:
+      - fact: "The corporate themes and goals"
+        from: "mgmt:subdomain/strategy"
+        personal_data: false
+        required: always
+        note: "Open: no context-map row carries them to Talent acquisition (contract open question 1)."
+      - fact: "The portfolio plans and the funding envelopes"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: whether the strategy, or only the workforce plan, uses them (contract open question 4)."
+      - fact: "The teams' own staffing intentions"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: how they are gathered without becoming an approval gate (journey stage 2 gap)."
+    outputs:
+      - fact: "The drafted people strategy"
+        to: "mgmt:role/people-and-pay-framework-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 4, 5]
+    errors:
+      - "mgmt.not-ready.corporate-themes-not-set"
+      - "mgmt.undecided.people-strategy-content-not-defined"
+      - "mgmt.undecided.people-strategy-reach-over-teams"
+    permission: "mgmt:permission/people-strategy/record-strategy-draft"
+    callers:
+      roles:
+        - "mgmt:role/people-and-pay-framework-steward"
+        - "mgmt:role/reward-and-retention-specialist"
+        - "mgmt:role/well-being-and-safety-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What a people strategy holds is not recorded (contract open question 3), and two of the three inputs are open."
+
+  - id: "mgmt:operation/people-strategy/propose-strategy-for-agreement"
+    purpose: "Put the drafted people strategy to the Management Team for its consensus decision."
+    kind: command
+    when_to_use: >-
+      Use it when the draft is ready for the Management Team to decide on.
+    when_not_to_use: >-
+      Do not use it as the agreement itself: the decision is the Management Team's, reached by
+      consensus, and is not made here. Do not use it for the workforce plan.
+    inputs:
+      - fact: "The drafted people strategy"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The drafted people strategy"
+        to: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 4]
+    errors:
+      - "mgmt.not-found.people-strategy-not-set"
+      - "mgmt.undecided.people-strategy-reach-over-teams"
+    permission: "mgmt:permission/people-strategy/propose-strategy-for-agreement"
+    callers:
+      roles:
+        - "mgmt:role/people-and-pay-framework-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row or cross-domain contract carries the draft to Consensus decisions & escalation (contract open question 1), and that the strategy is a consensus decision rests on the candidate journey (open question 2)."
+
+  - id: "mgmt:operation/people-strategy/record-agreed-strategy"
+    purpose: "Record that the Management Team has agreed the people strategy, so that it stands and can be carried forward."
+    kind: command
+    when_to_use: >-
+      Use it only when the Management Team has agreed the drafted strategy by consensus.
+    when_not_to_use: >-
+      Do not use it on the outcome of anything other than the team's consensus decision, or while
+      the team has not reached consensus. It changes no pay, no benefit plan and no programme.
+    inputs:
+      - fact: "That the Management Team has agreed the drafted strategy"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The agreed people strategy"
+        to: "mgmt:subdomain/talent-retention"
+        personal_data: false
+      - fact: "The agreed people strategy"
+        to: "mgmt:subdomain/organizational-well-being"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 3, 4, 5]
+    errors:
+      - "mgmt.not-ready.people-strategy-not-agreed"
+      - "mgmt.declined.consensus-not-reached"
+    permission: "mgmt:permission/people-strategy/record-agreed-strategy"
+    callers:
+      roles:
+        - "mgmt:role/people-and-pay-framework-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether the agreed strategy also leaves Human Resources (to the teams or to Business Support) is open (contract open question 5)."
+
+  - id: "mgmt:operation/people-strategy/read-agreed-strategy"
+    purpose: "Read the people strategy the Management Team has agreed."
+    kind: query
+    when_to_use: >-
+      Use it when a pay and reward decision, a benefits programme or a well-being programme is to
+      be shaped in line with the agreed strategy.
+    when_not_to_use: >-
+      Do not use it to read a draft as if it were agreed. It returns nothing about any person.
+    inputs: []
+    outputs:
+      - fact: "The agreed people strategy"
+        to: "mgmt:role/reward-and-retention-specialist"
+        personal_data: false
+      - fact: "The agreed people strategy"
+        to: "mgmt:role/well-being-and-safety-coordinator"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [3, 4]
+    errors:
+      - "mgmt.not-ready.people-strategy-not-agreed"
+      - "mgmt.not-found.people-strategy-not-set"
+    permission: "mgmt:permission/people-strategy/read-agreed-strategy"
+    callers:
+      roles:
+        - "mgmt:role/people-and-pay-framework-steward"
+        - "mgmt:role/reward-and-retention-specialist"
+        - "mgmt:role/well-being-and-safety-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No event is defined: the hand-overs from Strategy and to Consensus decisions & escalation cross a domain boundary with no context-map row and no cross-domain contract (contract open question 1)."
+  - "The carrying into Talent retention and Organizational well-being stays inside Human Resources (one domain, shared model); no cross-domain contract is needed or referenced."
+  - "What a people strategy holds is not recorded, so no operation names its parts."
+  - "Whether the teams or Business Support may read the agreed strategy is open; no caller outside Human Resources is listed."

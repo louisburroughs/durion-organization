@@ -13,6 +13,103 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/well-being-and-safety-coordinator
+- id: mgmt:access/benefits-programme-contribution
+  label: Contribute to the benefits programme and read the plans on offer
+  description: Help put a proposed programme together (administrability of the plans, fit with the reward offer) and read which plans are on offer.
+  described: true
+  permissions:
+  - mgmt:permission/benefits-programme-design/propose-benefits-programme
+  - mgmt:permission/benefits-programme-design/read-plans-on-offer
+  basis: contributes
+  roles:
+  - mgmt:role/payroll-and-benefits-administrator
+  - mgmt:role/reward-and-retention-specialist
+- id: mgmt:access/benefits-programme-designing
+  label: Choose and shape the benefits programme
+  description: Brief the benefits adviser, record the options that come back, put a programme together and approve the one offered to employees.
+  described: true
+  permissions:
+  - mgmt:permission/benefits-programme-design/hand-over-design-brief
+  - mgmt:permission/benefits-programme-design/record-adviser-options
+  - mgmt:permission/benefits-programme-design/propose-benefits-programme
+  - mgmt:permission/benefits-programme-design/approve-benefits-programme
+  - mgmt:permission/benefits-programme-design/read-plans-on-offer
+  basis: owned_by
+  roles:
+  - mgmt:role/well-being-and-safety-coordinator
+- id: mgmt:access/bonus-payout-administration
+  label: Paying the bonuses a team allocates
+  description: Receive a team's bonus allocations, pass them to payroll for payment as allocated, and see whether they have been paid.
+  described: true
+  permissions:
+  - mgmt:permission/bonus-payout/record-bonus-allocations
+  - mgmt:permission/bonus-payout/issue-bonuses-for-payment
+  - mgmt:permission/bonus-payout/check-bonus-payout
+  basis: owned_by
+  roles:
+  - mgmt:role/payroll-and-benefits-administrator
+- id: mgmt:access/bonus-payout-status-for-a-team
+  label: Seeing whether a team's bonuses have been paid
+  description: 'See whether the bonus allocations the team passed on have been received and paid, for the team as a whole. To confirm: no context-map row carries this back to the team.'
+  described: true
+  permissions:
+  - mgmt:permission/bonus-payout/check-bonus-payout
+  basis: cross-team-caller
+  roles:
+  - pt:role/profit-participation-steward
+- id: mgmt:access/capital-allocation-deciding
+  label: Deciding the portfolio's capital allocation
+  description: Prepare, decide and record the capital allocation across the product portfolio and pass the funding envelopes on to Product portfolio management.
+  described: true
+  permissions:
+  - mgmt:permission/capital-allocation/read-funding-envelopes
+  - mgmt:permission/capital-allocation/propose-allocation
+  - mgmt:permission/capital-allocation/record-allocation-decision
+  - mgmt:permission/capital-allocation/hand-over-funding-envelopes
+  basis: owned_by
+  roles:
+  - mgmt:role/treasurer
+- id: mgmt:access/capital-allocation-portfolio-input
+  label: Bringing the portfolio's investment cases into the allocation
+  description: Work on allocation scenarios with the investment cases and see the funding envelopes the portfolio is shaped within.
+  described: true
+  permissions:
+  - mgmt:permission/capital-allocation/read-funding-envelopes
+  - mgmt:permission/capital-allocation/propose-allocation
+  basis: contributes
+  roles:
+  - mgmt:role/portfolio-steward
+- id: mgmt:access/collective-separation-leading
+  label: Plan and carry out a collective separation measure
+  description: Plan the measure from its cause, record who is affected, check and complete the notices and consultation that apply, and pass the people affected on for the termination decision and final pay.
+  described: true
+  permissions:
+  - mgmt:permission/collective-separation-measures/record-measure-plan
+  - mgmt:permission/collective-separation-measures/record-people-affected
+  - mgmt:permission/collective-separation-measures/check-notice-and-consultation-obligations
+  - mgmt:permission/collective-separation-measures/record-notices-and-consultation-done
+  - mgmt:permission/collective-separation-measures/hand-over-people-affected
+  basis: owned_by
+  roles:
+  - mgmt:role/employment-and-separation-officer
+- id: mgmt:access/collective-separation-obligations-checking
+  label: Check the obligations that apply to a collective measure
+  description: See which published notice and consultation obligations apply for each place an affected person works, to confirm the measure meets them.
+  described: true
+  permissions:
+  - mgmt:permission/collective-separation-measures/check-notice-and-consultation-obligations
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/compliance-officer
+- id: mgmt:access/collective-separation-planning-link
+  label: Link the workforce plan to a collective measure
+  description: Record the plan of a collective measure from the workforce plan that calls for it; no access to who is affected.
+  described: true
+  permissions:
+  - mgmt:permission/collective-separation-measures/record-measure-plan
+  basis: contributes
+  roles:
+  - mgmt:role/people-and-pay-framework-steward
 - id: mgmt:access/condition-sourcing
   label: Bringing a required condition to be published
   description: Proposing a condition of employment that an insurer, the risk position or a law requires, with its source, and reading the published list.
@@ -24,6 +121,41 @@ access_capabilities:
   roles:
   - mgmt:role/enterprise-risk-officer
   - mgmt:role/compliance-officer
+- id: mgmt:access/corporate-strategy-contribution
+  label: Contributing to the corporate themes and goals
+  description: Read the themes and goals that are set and put drafts and input before the Management Team, without recording or publishing them.
+  described: true
+  permissions:
+  - mgmt:permission/strategic-theme-setting/read-themes-and-goals
+  - mgmt:permission/strategic-theme-setting/propose-themes-and-goals
+  basis: contributes
+  roles:
+  - mgmt:role/chief-technology-officer
+  - mgmt:role/portfolio-steward
+- id: mgmt:access/corporate-strategy-reading
+  label: Following the corporate themes and goals
+  description: Read the corporate themes and goals that are set, in order to oversee them or to make a plan, an allocation or a roadmap follow them.
+  described: true
+  permissions:
+  - mgmt:permission/strategic-theme-setting/read-themes-and-goals
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/board-member
+  - mgmt:role/treasurer
+  - mgmt:role/people-and-pay-framework-steward
+  - pt:role/roadmap-steward
+- id: mgmt:access/corporate-strategy-setting
+  label: Setting the corporate themes and goals
+  description: Bring drafts of the corporate themes and goals to the Management Team, record what the team has agreed and pass it on to the portfolio, capital and the Product Teams.
+  described: true
+  permissions:
+  - mgmt:permission/strategic-theme-setting/read-themes-and-goals
+  - mgmt:permission/strategic-theme-setting/propose-themes-and-goals
+  - mgmt:permission/strategic-theme-setting/record-themes-and-goals
+  - mgmt:permission/strategic-theme-setting/publish-themes-and-goals
+  basis: owned_by
+  roles:
+  - mgmt:role/chief-executive-officer
 - id: mgmt:access/employee-record-opening
   label: Opening and keeping a new employee's record
   description: Opening the employment record of an approved hire with where the person works, reading it, and confirming the person is on payroll before the hand-over.
@@ -65,6 +197,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/workplace-technology-administrator
+- id: mgmt:access/funding-envelope-reading
+  label: Reading funding envelopes for the books and the Management Team's own budget
+  description: See the decided allocation and funding envelopes, to track spend against them in the books and to keep the corporation's own capital spending plan apart from them.
+  described: true
+  permissions:
+  - mgmt:permission/capital-allocation/read-funding-envelopes
+  basis: contributes
+  roles:
+  - mgmt:role/financial-controller
+  - mgmt:role/management-budget-steward
 - id: mgmt:access/handle-personal-stakes-in-team-decisions
   label: Handle personal stakes in the Management Team's decisions
   description: Record a member's personal stake in a matter before the team, see the stakes recorded against it, and record that the member's part in the decision was handled under Governance's conflict-of-interest rule. Confidential; no AI agent.
@@ -154,6 +296,53 @@ access_capabilities:
   - mgmt:role/management-membership-steward
   - bss:role/people-practice-trainer
   - bss:role/candidate-screener
+- id: mgmt:access/investment-case-reading
+  label: Reading the investment cases
+  description: Read the current approved investment cases, to check them against the corporate strategy or to allocate capital on them.
+  described: true
+  permissions:
+  - mgmt:permission/investment-case-management/read-investment-case
+  basis: contributes
+  roles:
+  - mgmt:role/chief-executive-officer
+  - mgmt:role/treasurer
+- id: mgmt:access/investment-case-stewardship
+  label: Keeping the investment cases
+  description: Draft, refresh, approve or decline the investment case of each product and Product Team and send the approved case to Capital planning.
+  described: true
+  permissions:
+  - mgmt:permission/investment-case-management/read-investment-case
+  - mgmt:permission/investment-case-management/propose-investment-case
+  - mgmt:permission/investment-case-management/approve-investment-case
+  - mgmt:permission/investment-case-management/decline-investment-case
+  - mgmt:permission/investment-case-management/hand-over-investment-case
+  basis: owned_by
+  roles:
+  - mgmt:role/portfolio-steward
+- id: mgmt:access/management-decision-record-keeping
+  label: Keeping the Management Team's decision record
+  description: Drafting the record of each decision the team reaches by consensus, having the members confirm it, reading it, and disposing of it under the retention schedule and any legal hold.
+  described: true
+  permissions:
+  - mgmt:permission/team-decision-recording/propose-decision-record
+  - mgmt:permission/team-decision-recording/approve-decision-record
+  - mgmt:permission/team-decision-recording/read-team-decision
+  - mgmt:permission/team-decision-recording/dispose-decision-record
+  basis: owned_by
+  roles:
+  - mgmt:role/management-consensus-facilitator
+- id: mgmt:access/management-decision-record-reading
+  label: Relying on the Management Team's recorded decisions
+  description: Reading the team's confirmed decisions and their reasoning in order to plan and carry out the work that follows from them.
+  described: true
+  permissions:
+  - mgmt:permission/team-decision-recording/read-team-decision
+  basis: contributes
+  roles:
+  - mgmt:role/management-work-coordinator
+  - mgmt:role/management-membership-steward
+  - mgmt:role/management-responsibilities-steward
+  - mgmt:role/management-budget-steward
 - id: mgmt:access/management-responsibility-coverage-drafting
   label: Supplying load evidence to a coverage review
   description: Having a draft of the coverage findings made with the work plan's evidence of members' load; confirming stays with the responsibilities steward.
@@ -211,6 +400,30 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/people-and-pay-framework-steward
+- id: mgmt:access/obligations-register-contributing
+  label: Bringing trade-compliance obligations to the register
+  description: Putting a sanctions or export-control question to outside counsel and drafting the register entries that follow, for the Compliance officer's approval, and reading what is published.
+  described: true
+  permissions:
+  - mgmt:permission/obligations-register-publication/hand-over-identification-request
+  - mgmt:permission/obligations-register-publication/propose-register-version
+  - mgmt:permission/obligations-register-publication/read-published-obligations
+  basis: contributes
+  roles:
+  - mgmt:role/trade-compliance-officer
+- id: mgmt:access/obligations-register-keeping
+  label: Keeping and publishing the obligations register
+  description: Putting a question to outside counsel, recording its answer, drafting a version of the register and approving it for publication to every domain.
+  described: true
+  permissions:
+  - mgmt:permission/obligations-register-publication/hand-over-identification-request
+  - mgmt:permission/obligations-register-publication/record-counsel-identification
+  - mgmt:permission/obligations-register-publication/propose-register-version
+  - mgmt:permission/obligations-register-publication/approve-register-version
+  - mgmt:permission/obligations-register-publication/read-published-obligations
+  basis: owned_by
+  roles:
+  - mgmt:role/compliance-officer
 - id: mgmt:access/own-team-hire-hand-over
   label: Hand over the Management Team's own hire
   description: 'Carry the team''s side of hiring a member the Management Team has selected: check that the hire is ready and hand the selected person over to be employed.'
@@ -242,6 +455,18 @@ access_capabilities:
   roles:
   - mgmt:role/management-responsibilities-steward
   - mgmt:role/management-work-coordinator
+- id: mgmt:access/pay-and-reward-deciding
+  label: Decide pay and reward within the published rates
+  description: Check a pay against the published rates, prepare a pay and reward decision for an employee, and approve or decline it so that payroll pays only what is decided.
+  described: true
+  permissions:
+  - mgmt:permission/pay-and-reward-decisions/check-pay-within-published-rates
+  - mgmt:permission/pay-and-reward-decisions/propose-pay-and-reward-decision
+  - mgmt:permission/pay-and-reward-decisions/approve-pay-and-reward-decision
+  - mgmt:permission/pay-and-reward-decisions/decline-pay-and-reward-decision
+  basis: owned_by
+  roles:
+  - mgmt:role/reward-and-retention-specialist
 - id: mgmt:access/pay-framework-input
   label: Feeding and using the pay frameworks
   description: Bringing the yearly adjustment into a proposed revision of the rates, and reading the published roles and rates for reward and payroll work.
@@ -254,6 +479,39 @@ access_capabilities:
   roles:
   - mgmt:role/reward-and-retention-specialist
   - mgmt:role/payroll-and-benefits-administrator
+- id: mgmt:access/pay-within-published-rates-checking
+  label: Check pay against the published rates
+  description: See whether a pay for a published role is the published rate, when keeping the frameworks or paying what was decided.
+  described: true
+  permissions:
+  - mgmt:permission/pay-and-reward-decisions/check-pay-within-published-rates
+  basis: contributes
+  roles:
+  - mgmt:role/people-and-pay-framework-steward
+  - mgmt:role/payroll-and-benefits-administrator
+- id: mgmt:access/people-strategy-contribution
+  label: Contribute to the people strategy and carry it forward
+  description: Help draft the people strategy from the pay and reward side or the benefits and well-being side, and read the agreed strategy to carry it into that work.
+  described: true
+  permissions:
+  - mgmt:permission/people-strategy/record-strategy-draft
+  - mgmt:permission/people-strategy/read-agreed-strategy
+  basis: contributes
+  roles:
+  - mgmt:role/reward-and-retention-specialist
+  - mgmt:role/well-being-and-safety-coordinator
+- id: mgmt:access/people-strategy-drafting
+  label: Draft the people strategy and take it to agreement
+  description: Draft and revise the company-wide people strategy, put it to the Management Team for its consensus decision and record it once agreed.
+  described: true
+  permissions:
+  - mgmt:permission/people-strategy/record-strategy-draft
+  - mgmt:permission/people-strategy/propose-strategy-for-agreement
+  - mgmt:permission/people-strategy/record-agreed-strategy
+  - mgmt:permission/people-strategy/read-agreed-strategy
+  basis: owned_by
+  roles:
+  - mgmt:role/people-and-pay-framework-steward
 - id: mgmt:access/pre-employment-checks
   label: Running the checks a published condition calls for
   description: Ordering a background check from the screening provider, examining evidence of the right to work, and reporting to intake only whether each published condition is met.
@@ -269,6 +527,30 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/employment-and-separation-officer
+- id: mgmt:access/published-obligations-reading
+  label: Reading the published obligations
+  description: Reading the obligations and required controls that apply to one's own work, as published, in the Management Team's domains.
+  described: true
+  permissions:
+  - mgmt:permission/obligations-register-publication/read-published-obligations
+  basis: contributes
+  roles:
+  - mgmt:role/standards-steward
+  - mgmt:role/enterprise-risk-officer
+  - mgmt:role/people-and-pay-framework-steward
+  - mgmt:role/payroll-and-benefits-administrator
+  - mgmt:role/well-being-and-safety-coordinator
+  - mgmt:role/financial-controller
+- id: mgmt:access/published-obligations-reading-for-advice
+  label: Reading the published obligations to advise teams
+  description: Reading the published obligations so that Business Support's legal and privacy advice rests on the same version every domain uses.
+  described: true
+  permissions:
+  - mgmt:permission/obligations-register-publication/read-published-obligations
+  basis: cross-team-caller
+  roles:
+  - bss:role/regulatory-advisor
+  - bss:role/privacy-officer
 - id: mgmt:access/raise-personal-stake-in-member-selection
   label: Raise a personal stake during the selection of a new member
   description: Record that a member has, or may have, a personal stake in a candidate while the team's selection is being carried through. Does not show or judge recorded stakes.
@@ -278,6 +560,43 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/management-membership-steward
+- id: mgmt:access/role-competency-drafting
+  label: Contribute to drafting role competencies
+  description: Read the competencies of published roles and draft new or revised ones in line with reward and advancement signals; cannot approve them.
+  described: true
+  permissions:
+  - mgmt:permission/role-competency-definition/read-role-competencies
+  - mgmt:permission/role-competency-definition/propose-role-competencies
+  basis: contributes
+  roles:
+  - mgmt:role/reward-and-retention-specialist
+- id: mgmt:access/role-competency-reading
+  label: Read what a published role requires
+  description: Read the approved competencies of a published role when hiring for it, agreeing screening criteria or keeping the technical skills framework and advancement criteria in line with the role frameworks.
+  described: true
+  permissions:
+  - mgmt:permission/role-competency-definition/read-role-competencies
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/management-membership-steward
+  - pt:role/membership-coordinator
+  - bss:role/bss-membership-coordinator
+  - bss:role/candidate-screener
+  - bss:role/people-practice-trainer
+  - tech:role/membership-coordinator
+  - tech:role/talent-pathway-steward
+- id: mgmt:access/role-competency-stewardship
+  label: Steward the competencies of published roles
+  description: Draft, match against, approve and read the competencies each published role requires, as the role accountable for the role frameworks.
+  described: true
+  permissions:
+  - mgmt:permission/role-competency-definition/read-role-competencies
+  - mgmt:permission/role-competency-definition/check-need-against-published-roles
+  - mgmt:permission/role-competency-definition/propose-role-competencies
+  - mgmt:permission/role-competency-definition/approve-role-competencies
+  basis: owned_by
+  roles:
+  - mgmt:role/people-and-pay-framework-steward
 - id: mgmt:access/selected-hire-hand-over
   label: Handing over the person a team has selected
   description: Passing the person a team has selected by consensus, and the published role, to the Management Team to be taken on as an employee.
@@ -296,5 +615,47 @@ access_capabilities:
   - mgmt:permission/joiner-and-leaver-setup/record-joiner-signal
   - mgmt:permission/joiner-and-leaver-setup/check-joiner-setup
   basis: contributes
+  roles:
+  - mgmt:role/people-and-pay-framework-steward
+- id: mgmt:access/workforce-plan-contribution
+  label: Workforce plan contribution
+  description: Contributing to the draft workforce plan (the Management Team's own hiring needs; the separation side) and reading the agreed plan.
+  described: true
+  permissions:
+  - mgmt:permission/workforce-planning/read-workforce-plan
+  - mgmt:permission/workforce-planning/propose-workforce-plan
+  basis: contributes
+  roles:
+  - mgmt:role/management-membership-steward
+  - mgmt:role/employment-and-separation-officer
+- id: mgmt:access/workforce-plan-reading-by-teams
+  label: Workforce plan reading by other teams
+  description: 'Reading the agreed workforce plan beside a team''s own staffing view. Open: whether the plan is published to the teams.'
+  described: true
+  permissions:
+  - mgmt:permission/workforce-planning/read-workforce-plan
+  basis: cross-team-caller
+  roles:
+  - bss:role/bss-membership-coordinator
+  - tech:role/membership-coordinator
+- id: mgmt:access/workforce-plan-separation-handover
+  label: Workforce plan hand-over to separation
+  description: Passing on the part of the agreed workforce plan that leads to collective measures.
+  described: true
+  permissions:
+  - mgmt:permission/workforce-planning/hand-over-plan-changes
+  basis: contributes
+  roles:
+  - mgmt:role/employment-and-separation-officer
+- id: mgmt:access/workforce-plan-stewardship
+  label: Workforce plan stewardship
+  description: Drafting the company's workforce plan, approving the draft to go to the Management Team, and passing on what the agreed plan calls for.
+  described: true
+  permissions:
+  - mgmt:permission/workforce-planning/read-workforce-plan
+  - mgmt:permission/workforce-planning/propose-workforce-plan
+  - mgmt:permission/workforce-planning/approve-workforce-plan
+  - mgmt:permission/workforce-planning/hand-over-plan-changes
+  basis: owned_by
   roles:
   - mgmt:role/people-and-pay-framework-steward

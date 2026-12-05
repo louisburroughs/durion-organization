@@ -1,0 +1,48 @@
+# id: mgmt:catalog/specification/collective-separation-measures
+# status: draft
+# steward: TBD
+# capability: mgmt:capability/collective-separation-measures
+# sources: ontologies/management/domain-models/domain-map.md (Human Resources, Employment &
+#          separation; Compliance; Decisions from review, the record of where people work),
+#          ontologies/management/domain-models/journey-map.md (Setting the people strategy and
+#          workforce plan; Carrying out a collective separation),
+#          ontologies/management/knowledge-graph/graph.yaml (the capability's description and
+#          relates_to edges)
+# rules: mgmt:catalog/invariant/only-management-ends-employment, mgmt:catalog/policy/published-roles-and-base-pay
+# Not covered, because undecided or without a source: which notices and consultation the law
+# requires (no source in the RAG; depends on where each affected person works); what counts as
+# many people at once; how who is affected is determined; redeployment into other teams first;
+# transfer of people to a buyer. See Open questions in capabilities/collective-separation-measures.md.
+Feature: Collective separation measures
+
+  Scenario: A collective measure is planned from a recorded cause
+    Given the Management Team has agreed a workforce plan that calls for a collective measure
+    When the Employment and separation officer plans the measure
+    Then the plan names the workforce plan as the cause of the measure
+    And the same holds where the cause is a signalled product retirement, sale, team change or company restructuring
+
+  Scenario: Notice and consultation obligations are taken for each place an affected person works
+    Given a collective measure is planned
+    And the employment record states where each affected person works
+    When the notices and consultation that apply are determined
+    Then the obligations are those Compliance has published for each of those places
+    And the notices and consultation are done before the people affected are separated
+
+  Scenario: A place of work is never assumed
+    Given a collective measure is planned
+    And the employment record does not state where an affected person works
+    When the notices and consultation that apply are determined
+    Then no place of work is assumed for that person
+    And the pay benchmark is not used as the place of work
+
+  Scenario: A collective measure does not itself end anyone's employment
+    Given a collective measure has been planned and its notices and consultation are done
+    When the people affected are to be separated
+    Then each termination is decided as a termination decision of the Management Team
+    And no team decides that a member's employment ends
+
+  Scenario: Final pay and benefits for the people affected are settled in Payroll & benefits
+    Given the people affected by a collective measure are being separated
+    When their final pay and benefits are due
+    Then the settlement is passed to Payroll & benefits
+    And the measure itself pays nothing

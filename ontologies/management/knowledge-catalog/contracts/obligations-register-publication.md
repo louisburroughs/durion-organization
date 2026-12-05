@@ -1,0 +1,113 @@
+---
+id: mgmt:catalog/contract/obligations-register-publication
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/obligations-register-publication
+graph_nodes: [mgmt:capability/obligations-register-publication]
+sources:
+  - mgmt:catalog/capability/obligations-register-publication
+  - mgmt:catalog/specification/obligations-register-publication
+  - mgmt:catalog/policy/obligations-published-once-for-every-domain
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+---
+
+# Obligations register publication: capability contract
+
+Promises every domain that the legal and regulatory obligations binding the corporation are published once, each with its required controls, in a stable versioned form that a role holder has approved, and that nothing unapproved is ever shown as published. It promises no advice on how to meet an obligation, and it states no law.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| A new or changed law, regulation or binding obligation | That something may bind the corporation, and where it comes from | Compliance (regulators' notices; Regulator relationship management); Regulatory & compliance advisory (Business Support, "Legal obligations", two-way); Privacy & data protection (Business Support, "Privacy obligations", two-way) | no | always |
+| An obligation or control a risk treatment creates | A requirement and the risk it answers | Enterprise risk ("Obligations; control status", both ways) | no | when a risk treatment creates one |
+| Sanctions and export-control obligations | Obligations of the trade-compliance programme | Compliance (Trade compliance officer, contributing role) | no | when the programme has one for the register |
+| Outside counsel's identification | Which obligations bind the corporation (regulatory advice) | External legal counsel (external party; through Compliance's anti-corruption layer) | no | always (graph mode reason, candidate) |
+| The required controls | The controls that meet an obligation. Open: who defines them and their owners (entry, open question 7) | Compliance | no | always |
+| Where the corporation's people and customers are | Which US states, and Canadian provinces, are involved | Open: not listed anywhere (entry, open question 4) | no | when an obligation depends on the place |
+
+No fact about a person is an input. Human Resources sends Risk & Compliance aggregates only (context map, section 2).
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The published version of the obligations register | Obligations and their required controls, in one stable versioned form | Every domain (context map, section 2, "Risk & Compliance → all domains") | no |
+| Regulatory requirements | The part of the version that becomes working standards | Standards | no |
+| Employment rules | The part that makes hiring lawful | Talent acquisition | no |
+| Payroll tax and employment rules | The part that makes pay lawful (Management glossary) | Payroll & benefits | no |
+| Securities and offering rules | The part that governs raising capital | New investor relations | no |
+| Tax rules | The part filings follow | Tax & statutory filings | no |
+| Health and safety obligations | The part Organizational well-being runs day to day | Organizational well-being | no |
+| Obligations | Obligations as they bear on the risk picture | Enterprise risk | no |
+| Legal obligations | The published version, exchanged with Business Support | Regulatory & compliance advisory (Business Support) | no |
+| Privacy obligations | The part that concerns privacy, exchanged with Business Support | Privacy & data protection (Business Support) | no |
+
+The named parts follow the context-map rows and the graph's `relates_to` edges; they are parts of one version, not separate publications (guarantee 2).
+
+## Preconditions
+
+1. Something that may bind the corporation has been identified or has changed (entry, "Starts when"; `mgmt:journey/obligation-adoption`, stage 1).
+2. Outside counsel has identified whether and how it binds the corporation (graph mode reason, candidate; context map, External legal counsel and Compliance, "Regulatory advice"; scenario "A binding obligation is published with its required controls").
+3. The controls that meet the obligation are defined (graph description, "with their required controls"; scenario "An obligation without required controls is not published").
+
+## Guarantees
+
+1. Every obligation in a published version stands with its required controls ("A binding obligation is published with its required controls"; "An obligation without required controls is not published").
+2. Obligations are published once: there is one register, every domain reads the same published version and none keeps its own ("Every domain uses the same published version"; policy, points 1 and 2).
+3. A change is published as a new version, and versions can be told apart ("A changed obligation is published as a new version"; policy, point 3).
+4. Nothing is published until the accountable role has approved the version; until then the last published version stands ("Nothing is published without approval"; graph mode, candidate).
+5. The publication never advises a team on how to meet an obligation and never approves or stops a team's work: explanation and help sit in Business Support (entry; policy, point 4; graph edge to Regulatory & compliance advisory, "advice to Product Teams on them").
+6. A published version holds no personal data (Inputs; context map, section 2, "HR sends aggregates only").
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A version is to be read or passed on as published and it is not approved | `mgmt.not-ready.obligations-version-not-approved` | The last published version stands (guarantee 4) | Take the draft to approval |
+| A draft version is declined at approval | `mgmt.declined.obligations-version-not-accepted` | Nothing is published; the last published version stands | Change the draft and propose it again |
+| An obligation is put forward with no required control | `mgmt.not-ready.required-controls-not-defined` | The obligation is not published in that version (guarantee 1) | Have the controls defined. Open: who defines them |
+| Outside counsel does not deliver its identification, or cannot say whether the obligation binds | `mgmt.provider-unavailable.counsel-identification-not-delivered` | Nothing rests on a missing identification; no version is drafted from it. Open: what domains do meanwhile | Ask counsel again; the handling beyond that is open |
+| A domain asks for the obligations on a subject and place and none is published | `mgmt.not-found.obligation-not-in-register` | Nothing is returned, and the absence is not a statement that no obligation exists | Ask Compliance to have the subject identified |
+| An obligation depends on a US state or a Canadian province and the places involved are not listed | `mgmt.undecided.jurisdictions-not-listed` | No state or province is assumed | Stop and raise the open question (entry, open question 4) |
+| An obligation has changed and no agreed message tells a domain that relies on it (People Enablement in `bss:journey/framework-or-law-change-realignment`) | `mgmt.undecided.obligation-change-notice` | The new version is published; nothing is guaranteed about who has been told beyond the context-map links | Stop and raise the open question (entry, open question 1) |
+| The form an obligation is to be published in is needed and not defined | `mgmt.undecided.published-form-of-obligations` | Open | Stop and raise the open question (entry, open question 2) |
+| The register and Business Support's view of the obligations differ | `mgmt.undecided.register-and-advisory-view-differ` | The published version stands until a new one is approved (guarantee 4). Open: which side is the source | Stop and raise the open question (entry, open question 5) |
+
+## Rules enforced
+
+- `mgmt:catalog/policy/obligations-published-once-for-every-domain`: guarantees 1 to 3 (points 1 to 3) and guarantee 5 (point 4).
+
+## Related capabilities
+
+Only capabilities of `bss:journey/framework-or-law-change-realignment`, and only what the sources show.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Obligations register publication | precedes | Legal constraint explanation (`bss:capability/legal-constraint-explanation`) | Stage 1 then stage 2 of the journey: the changed obligation is published before Business Support explains what it means for the materials. Whether the explanation *requires* a published version is for Business Support's contract to say |
+
+No edge is reported to Hiring procedures or Role and pay frameworks: in this journey the three are alternative triggers of stage 1, not steps in an order. (In `mgmt:journey/hiring-procedure-maintenance` the register comes before the procedures; that is another journey.)
+
+## Links
+
+- Capability entry: [`../capabilities/obligations-register-publication.md`](../capabilities/obligations-register-publication.md)
+- Specification: [`../specifications/obligations-register-publication.feature`](../specifications/obligations-register-publication.feature)
+- Rules: [`../policies/obligations-published-once-for-every-domain.md`](../policies/obligations-published-once-for-every-domain.md)
+- Decisions: none specific to this capability. Neighbouring: Management domain map, Decisions from review, "How do insurers' requirements reach the published conditions of employment?" ("Compliance supplies the conditions the law requires").
+- Cross-domain contracts it relies on: [`compliance-to-regulatory-compliance-advisory-legal-obligations`](compliance-to-regulatory-compliance-advisory-legal-obligations.md)
+
+## Open questions
+
+1. How a changed employment obligation reaches People Enablement: no context-map row carries it (entry, open question 1). For the steward: it decides whether stage 1 of the journey can be met.
+2. Precondition 2 and guarantee 4 (counsel's identification; a role holder's approval) rest on the graph's candidate mode and provider, not on a decision.
+3. What the approval covers (entry, open question 9), and who defines the required controls (entry, open question 7).
+4. Outputs to Organizational well-being and Enterprise risk have a context-map row and no `relates_to` edge from this capability in the graph; the outputs follow the context map.
+5. The existing code `mgmt.not-ready.payroll-rules-not-published-for-work-location` (payroll tax withholding) is the payroll-side view of `mgmt.not-found.obligation-not-in-register`; they are not merged here.
+6. Runs into parked point (Management domain map, open question 8, first item): the register and the published conditions of employment.

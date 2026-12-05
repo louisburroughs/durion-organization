@@ -1,0 +1,208 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/onboarding-and-feedback-materials.
+
+id: "bss:tools/operations/onboarding-and-feedback-materials"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/onboarding-and-feedback-materials"
+contract: "bss:catalog/contract/onboarding-and-feedback-materials"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/onboarding-and-feedback-materials/propose-materials-release"
+    purpose: "Prepare a new or revised release of the onboarding and feedback materials."
+    kind: command
+    when_to_use: >-
+      Use it when the materials are written or revised: at a scheduled review, when a role
+      and pay framework changes and the affected materials have been identified, or when an
+      outside programme is adapted. Nothing is released until a person approves it.
+    when_not_to_use: >-
+      It states no role or pay rate the published framework does not state. It does not
+      carry a changed employment obligation into the materials on a guess: where no source
+      says what the materials must state, stop and raise the open question. To correct role
+      or pay wording against a framework, use the alignment capability.
+    inputs:
+      - fact: "Published role and pay frameworks"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Materials affected by a change"
+        from: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+        required: conditional
+        note: "When a framework changes."
+      - fact: "Explanation of a changed employment obligation"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Held in Regulatory & compliance advisory; no context-map row carries it to this subdomain."
+      - fact: "Outside programmes and materials"
+        from: "external party: training provider"
+        personal_data: false
+        required: conditional
+        note: "When an outside programme is used."
+    outputs:
+      - fact: "A proposed release of the onboarding and feedback materials awaiting approval"
+        to: "bss:role/people-practice-trainer"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [3, 5]
+    errors:
+      - "bss.not-ready.frameworks-not-published"
+      - "bss.undecided.changed-obligation-content-for-materials"
+      - "bss.undecided.technical-onboarding-boundary"
+      - "bss.undecided.outside-training-programme-not-delivered"
+    permission: "bss:permission/onboarding-and-feedback-materials/propose-materials-release"
+    callers:
+      roles:
+        - "bss:role/people-practice-trainer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/people-practice-trainer"
+      moment: before_effect
+      what_is_approved: "The release of the onboarding and feedback materials, before any team can pick it up."
+    open: true
+    open_note: "What the materials must say after a change in employment law is open, as is how the explanation reaches this subdomain (contract open question 2); the boundary with the Technical Team's onboarding is not drawn (contract open question 3)."
+
+  - id: "bss:operation/onboarding-and-feedback-materials/approve-materials-release"
+    purpose: "Approve a proposed release so that it becomes the current onboarding and feedback materials."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has read the proposed release and
+      agrees that it matches the published frameworks. Declining leaves the last approved
+      release current.
+    when_not_to_use: >-
+      An AI agent never calls it. It approves materials only, never how a team onboards a
+      member or gives feedback. It tells no team that the materials changed: no capability
+      covers that notice yet.
+    inputs:
+      - fact: "A proposed release of the onboarding and feedback materials awaiting approval"
+        from: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Current onboarding and feedback materials"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: false
+      - fact: "Practices for coaching to reinforce"
+        to: "bss:subdomain/team-individual-coaching"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [3, 4, 5]
+    errors:
+      - "bss.not-ready.frameworks-not-published"
+      - "bss.declined.materials-release-not-accepted"
+      - "bss.undecided.materials-revised-during-use"
+    permission: "bss:permission/onboarding-and-feedback-materials/approve-materials-release"
+    callers:
+      roles:
+        - "bss:role/people-practice-trainer"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/people-practice-trainer"
+      moment: before_effect
+      what_is_approved: "The release of the onboarding and feedback materials, before any team can pick it up."
+    open: true
+    open_note: "Which release applies to a team that is mid-training or mid-onboarding when a revision is approved is not decided (contract open question 6). How teams are told is not covered (contract open question 4)."
+
+  - id: "bss:operation/onboarding-and-feedback-materials/read-current-materials"
+    purpose: "Pick up the current released onboarding and feedback materials."
+    kind: query
+    when_to_use: >-
+      Use it whenever a team wants the materials, for example when a new member is about to
+      join. The materials need no request and no approval to read.
+    when_not_to_use: >-
+      It shows no release that has not been approved. Reading the materials is not a
+      condition of onboarding a member.
+    inputs:
+      - fact: "Request for training or materials"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: false
+        required: conditional
+        note: "The materials need no request; a team simply picks them up."
+    outputs:
+      - fact: "Current onboarding and feedback materials"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1, 5]
+    errors:
+      - "bss.not-ready.materials-release-not-approved"
+    permission: "bss:permission/onboarding-and-feedback-materials/read-current-materials"
+    callers:
+      roles:
+        - "pt:role/membership-coordinator"
+        - "bss:role/people-practice-trainer"
+        - "bss:role/self-management-coach"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Roles of the Technical and Management Teams use the materials in their own journeys, and no context-map row carries people-practice training to either team (contract open question 7); they are not listed as callers."
+
+  - id: "bss:operation/onboarding-and-feedback-materials/record-training-delivered"
+    purpose: "Record that a team that asked for onboarding or feedback training has been trained."
+    kind: command
+    when_to_use: >-
+      Use it when a team has asked for the training and it has been given. Training is
+      offered, not required before a team onboards a member.
+    when_not_to_use: >-
+      It records nothing about individuals and nothing of what members say to each other in
+      feedback. Business Support onboards nobody for another team and gives no feedback on
+      a team's behalf.
+    inputs:
+      - fact: "Request for training or materials"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: false
+        required: always
+        note: "A fact the team supplies, not a command with an approval."
+      - fact: "Outside programmes and materials"
+        from: "external party: training provider"
+        personal_data: false
+        required: conditional
+        note: "When an outside programme is used."
+    outputs:
+      - fact: "Training delivered"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2]
+    errors:
+      - "bss.declined.onboarding-and-feedback-stay-with-team"
+      - "bss.undecided.technical-onboarding-boundary"
+      - "bss.undecided.outside-training-programme-not-delivered"
+      - "bss.undecided.materials-revised-during-use"
+    permission: "bss:permission/onboarding-and-feedback-materials/record-training-delivered"
+    callers:
+      roles:
+        - "bss:role/people-practice-trainer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/people-practice-trainer"
+      moment: before_effect
+      what_is_approved: "That the training asked for was delivered to the team, before it is recorded as delivered."
+    open: true
+    open_note: "Whether training is required or offered is treated as offered (contract open question 5). What happens when an outside training provider cannot deliver is open (contract error behaviour)."
+
+events: []
+
+open_questions:
+  - "No event is written: the cross-domain contract for the row 'people-practice training' (bss:catalog/contract/people-practice-training-materials-to-membership-hiring-training) exposes hiring and interviewing only; it is to be extended to onboarding and feedback before an event can refer to it."
+  - "The notice of a changed framework, procedure or obligation has no agreed message, so no operation receives it (contract open question 1)."
+  - "No operation tells teams that the materials changed: no capability covers it (contract open question 4)."
+  - "No cross-domain contract carries the published frameworks in from Talent acquisition (the Management Team's to write)."
+  - "The practices pass to Team & individual coaching, another domain, on the context-map row 'people-practice coaching' (both ways); no cross-domain contract exists for that row and no event is defined."

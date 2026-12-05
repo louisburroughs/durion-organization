@@ -1,0 +1,212 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/collective-separation-measures"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/collective-separation-measures"
+contract: "mgmt:catalog/contract/collective-separation-measures"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/collective-separation-measures/record-measure-plan"
+    purpose: "Record the plan of a collective separation measure, with the cause it rests on."
+    kind: command
+    when_to_use: >-
+      Use it when an agreed workforce plan calls for a collective measure, or when a product
+      retirement, sale, team change or company restructuring has been signalled and many people
+      will leave at once. A person leads; an AI agent may help plan in that person's session.
+    when_not_to_use: >-
+      Do not use it without a recorded cause, or for a single departure. The plan names no person,
+      ends nobody's employment and decides no team's membership.
+    inputs:
+      - fact: "The cause of the measure"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: always
+        note: "The agreed workforce plan; or a signal from Product portfolio management or Strategy, for which no context-map row exists (contract open question 2)."
+      - fact: "Redeployment options"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: whether redeployment is offered first and who decides (contract error behaviour)."
+    outputs:
+      - fact: "The plan of the measure"
+        to: "open"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 5, 7]
+    errors:
+      - "mgmt.not-ready.no-separation-cause-recorded"
+      - "mgmt.undecided.collective-measure-threshold"
+      - "mgmt.undecided.redeployment-before-separation"
+    permission: "mgmt:permission/collective-separation-measures/record-measure-plan"
+    callers:
+      roles:
+        - "mgmt:role/employment-and-separation-officer"
+        - "mgmt:role/people-and-pay-framework-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who must agree the plan is open (contract open question 5), as is what counts as many people at once."
+
+  - id: "mgmt:operation/collective-separation-measures/record-people-affected"
+    purpose: "Record who is affected by the measure, inside Employment & separation."
+    kind: command
+    when_to_use: >-
+      Use it when a measure is planned and who is affected has been settled by whoever settles it.
+    when_not_to_use: >-
+      Do not use it to choose who is affected on a criterion nobody has decided. Never called by an
+      AI agent without the person who leads the measure. It passes nobody's identity outside Human Resources.
+    inputs:
+      - fact: "Who is affected"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "Open: how this is determined and by whom (contract open question 4)."
+      - fact: "Where each affected person works"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "Who is affected, held in Employment & separation"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [3, 7]
+    errors:
+      - "mgmt.not-ready.no-separation-cause-recorded"
+      - "mgmt.not-ready.work-location-not-recorded"
+      - "mgmt.undecided.affected-people-criteria"
+    permission: "mgmt:permission/collective-separation-measures/record-people-affected"
+    callers:
+      roles:
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How who is affected is determined is open (contract open question 4)."
+
+  - id: "mgmt:operation/collective-separation-measures/check-notice-and-consultation-obligations"
+    purpose: "Check which notice and consultation obligations Compliance has published for each place an affected person works."
+    kind: query
+    when_to_use: >-
+      Use it once the people affected and where each of them works are recorded, before anyone is
+      told or separated.
+    when_not_to_use: >-
+      Do not use it to decide what the law requires: it returns only what Compliance has published.
+      It assumes no place of work and never uses the pay benchmark as one.
+    inputs:
+      - fact: "Where each affected person works"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+      - fact: "The notice and reporting obligations for each place people work"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+        note: "Open: no context-map row carries them to Employment & separation (contract open question 2)."
+    outputs:
+      - fact: "The obligations that apply, for each place an affected person works"
+        to: "mgmt:role/employment-and-separation-officer"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [2, 3]
+    errors:
+      - "mgmt.not-ready.work-location-not-recorded"
+      - "mgmt.not-ready.notice-obligations-not-published-for-work-location"
+      - "mgmt.undecided.collective-measure-threshold"
+    permission: "mgmt:permission/collective-separation-measures/check-notice-and-consultation-obligations"
+    callers:
+      roles:
+        - "mgmt:role/employment-and-separation-officer"
+        - "mgmt:role/compliance-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The law itself has no source in the RAG (contract open question 1); the check returns what Compliance has published and nothing else."
+
+  - id: "mgmt:operation/collective-separation-measures/record-notices-and-consultation-done"
+    purpose: "Record that the notices and consultation that apply have been done, for each place an affected person works."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the accountable role confirms that each notice and each
+      consultation the published obligations call for has been done.
+    when_not_to_use: >-
+      Do not use it for a place whose obligations Compliance has not published. It gives no notice
+      itself and ends nobody's employment.
+    inputs:
+      - fact: "The obligations that apply, for each place an affected person works"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That the notices and consultation that apply are done"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: false
+      - fact: "That the notices and consultation that apply are done"
+        to: "mgmt:subdomain/compliance"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [2, 4]
+    errors:
+      - "mgmt.not-ready.notice-obligations-not-published-for-work-location"
+      - "mgmt.undecided.consultation-and-notice-parties"
+    permission: "mgmt:permission/collective-separation-measures/record-notices-and-consultation-done"
+    callers:
+      roles:
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "With whom consultation is held and who gives a notice outside the company are open; the reporting back to Compliance has no context-map row (contract open question 2)."
+
+  - id: "mgmt:operation/collective-separation-measures/hand-over-people-affected"
+    purpose: "Pass the people affected on for the termination decision and for the settlement of final pay and benefits."
+    kind: command
+    when_to_use: >-
+      Use it when the notices and consultation that apply are recorded as done.
+    when_not_to_use: >-
+      Do not use it before the notices and consultation are done. It is not a termination: each
+      termination is decided as a termination decision of the Management Team, never by the measure
+      or by a team.
+    inputs:
+      - fact: "Who is affected"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+      - fact: "That the notices and consultation that apply are done"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The people affected, passed on for the termination decision"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
+      - fact: "The people affected, passed on for final pay and benefits"
+        to: "mgmt:subdomain/payroll-benefits"
+        personal_data: true
+    preconditions: [1, 4]
+    guarantees: [4, 5, 6, 7]
+    errors:
+      - "mgmt.not-ready.notices-and-consultation-not-done"
+      - "mgmt.not-permitted.termination-not-decided-in-measure"
+    permission: "mgmt:permission/collective-separation-measures/hand-over-people-affected"
+    callers:
+      roles:
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Whether the measure also covers people who leave by agreement or by transfer to a buyer is open (contract open question 6)."
+
+open_questions:
+  - "No event is defined: every hand-over that crosses a domain boundary (obligations from Compliance and reporting back; the signals from Product portfolio management and Strategy; the communication to Brand & corporate communications) has no context-map row and no cross-domain contract (contract open question 2)."
+  - "The hand-overs to the termination decision and to Payroll & benefits stay inside Human Resources (one domain, shared model); no cross-domain contract is needed or referenced."
+  - "No operation tells the company or the people affected: who communicates what, and with which content, is open, and the capability Internal corporate announcements sits in another domain."
+  - "The law on collective notice and consultation has no source in the RAG; no operation carries a time limit, a headcount or a recipient of a notice."

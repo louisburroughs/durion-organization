@@ -5,6 +5,36 @@ id: pt:tools/lexicon
 status: draft
 language_default: en
 entries:
+- key: pt:term/bonus-allocation
+  terms:
+    en:
+    - Bonus allocation
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/profit-participation-allocation-to-payroll-benefits-bonus-allocations
+  related: []
+- key: pt:term/bonus-portion-of-the-profit-share
+  terms:
+    en:
+    - Bonus portion (of the profit share)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/bonus-structure
+  terms:
+    en:
+    - Bonus structure
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/profit-participation-allocation-to-payroll-benefits-bonus-allocations
+  - pt:contract/profit-participation-allocation-to-responsibilities-tmlus-bonus-structure
+  related: []
 - key: pt:term/candidate-person
   terms:
     en:
@@ -34,6 +64,24 @@ entries:
   documents:
   - bss:contract/people-practice-training-materials-to-membership-hiring-training
   - bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
+  related: []
+- key: pt:term/corporate-rules-for-a-bonus-structure
+  terms:
+    en:
+    - Corporate rules (for a bonus structure)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/decision-entry
+  terms:
+    en:
+    - Decision entry
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: pt:term/delegated-authority-of-a-member
   terms:
@@ -107,7 +155,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - pt:contract/profit-participation-allocation-to-payroll-benefits-bonus-allocations
   related: []
 - key: pt:term/responsibility
   terms:
@@ -116,7 +165,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - pt:contract/profit-participation-allocation-to-responsibilities-tmlus-bonus-structure
   related: []
 - key: pt:term/responsibility-gap-overlap-single-holder
   terms:
@@ -154,6 +204,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/team-decision-record
+  terms:
+    en:
+    - Team decision record
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/team-removal
   terms:
     en:
@@ -170,5 +229,6 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - pt:contract/profit-participation-allocation-to-responsibilities-tmlus-bonus-structure
   related: []

@@ -7,6 +7,10 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | Entry | Description | Status |
 | --- | --- | --- |
 | [Benefits administration](benefits-administration.feature) | 3 scenarios. | draft |
+| [Benefits programme design](benefits-programme-design.feature) | 4 scenarios. | draft |
+| [Bonus payout](bonus-payout.feature) | 4 scenarios. | draft |
+| [Capital allocation](capital-allocation.feature) | 5 scenarios. | draft |
+| [Collective separation measures](collective-separation-measures.feature) | 5 scenarios. | draft |
 | [Consensus decision-making (common)](common-consensus-decision-making.feature) | 9 scenarios. | draft |
 | [Hiring within corporate procedures (common)](common-hiring-within-corporate-procedures.feature) | 5 scenarios. | draft |
 | [Member selection (common)](common-member-selection.feature) | 7 scenarios. | draft |
@@ -20,13 +24,21 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Employment agreements](employment-agreements.feature) | 6 scenarios. | draft |
 | [Employment eligibility verification](employment-eligibility-verification.feature) | 4 scenarios. | draft |
 | [Hiring procedures](hiring-procedures.feature) | 4 scenarios. | draft |
+| [Investment case management](investment-case-management.feature) | 5 scenarios. | draft |
 | [Joiner and leaver setup](joiner-and-leaver-setup.feature) | 3 scenarios. | draft |
 | [New-hire intake](new-hire-intake.feature) | 8 scenarios. | draft |
 | [New member onboarding](new-member-onboarding.feature) | 4 scenarios. | draft |
+| [Obligations register publication](obligations-register-publication.feature) | 5 scenarios. | draft |
 | [Offer of employment](offer-of-employment.feature) | 7 scenarios. | draft |
+| [Pay and reward decisions](pay-and-reward-decisions.feature) | 5 scenarios. | draft |
 | [Payroll processing](payroll-processing.feature) | 3 scenarios. | draft |
 | [Payroll tax withholding](payroll-tax-withholding.feature) | 3 scenarios. | draft |
+| [People strategy](people-strategy.feature) | 4 scenarios. | draft |
 | [Pre-employment background check](pre-employment-background-check.feature) | 3 scenarios. | draft |
 | [Responsibility coverage review](responsibility-coverage-review.feature) | 4 scenarios. | draft |
 | [Role and pay frameworks](role-and-pay-frameworks.feature) | 5 scenarios. | draft |
+| [Role competency definition](role-competency-definition.feature) | 4 scenarios. | draft |
+| [Strategic theme setting](strategic-theme-setting.feature) | 4 scenarios. | draft |
+| [Team decision recording](team-decision-recording.feature) | 4 scenarios. | draft |
 | [Team hiring within procedures](team-hiring-within-procedures.feature) | 5 scenarios. | draft |
+| [Workforce planning](workforce-planning.feature) | 5 scenarios. | draft |

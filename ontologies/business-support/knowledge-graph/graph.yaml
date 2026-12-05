@@ -440,6 +440,7 @@ nodes:
       mode: ai-led-human-approved
       provider: third-party
       mode_reason: "Saying which legal constraints apply is legal advice from the outside service; a role holder reviews and passes it to the team."
+    sources: ["bss:catalog/capability/legal-constraint-explanation", "bss:catalog/contract/legal-constraint-explanation"]
   - id: bss:capability/compliant-path-design
     type: Capability
     label: "Compliant-path design"
@@ -774,6 +775,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "AI drafts materials and self-serve training; a role approves each release, and feedback practice sessions need a person teams trust."
+    sources: ["bss:catalog/capability/onboarding-and-feedback-materials", "bss:catalog/contract/onboarding-and-feedback-materials"]
   - id: bss:capability/role-and-pay-framework-alignment
     type: Capability
     label: "Role and pay framework alignment"
@@ -6006,6 +6008,100 @@ nodes:
   - id: bss:term/budget-confirmation-for-a-vacancy
     type: Concept
     label: "Budget confirmation (for a vacancy)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:policy/legal-advice-from-third-party-expert-service
+    type: Rule
+    label: "Legal advice comes from a third-party expert service; a Business Support role instructs it and approves or works with the result"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["bss:catalog/policy/legal-advice-from-third-party-expert-service"]
+  - id: bss:specification/legal-constraint-explanation
+    type: Document
+    label: "Legal constraint explanation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/legal-constraint-explanation"]
+  - id: bss:specification/onboarding-and-feedback-materials
+    type: Document
+    label: "Onboarding and feedback training and materials (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/onboarding-and-feedback-materials"]
+  - id: bss:contract/legal-constraint-explanation
+    type: Document
+    label: "Legal constraint explanation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/legal-constraint-explanation"]
+  - id: bss:contract/onboarding-and-feedback-materials
+    type: Document
+    label: "Onboarding and feedback training and materials: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/onboarding-and-feedback-materials"]
+  - id: bss:term/legal-constraint
+    type: Concept
+    label: "Legal constraint"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/explanation-of-legal-constraints
+    type: Concept
+    label: "Explanation (of legal constraints)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/third-party-expert-service-legal
+    type: Concept
+    label: "Third-party expert service (legal)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/compliant-path-design
+    type: Concept
+    label: "Compliant-path design"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/open-point-in-an-explanation
+    type: Concept
+    label: "Open point (in an explanation)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/onboarding-and-feedback-materials
+    type: Concept
+    label: "Onboarding and feedback materials"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/release-of-people-practice-materials
+    type: Concept
+    label: "Release (of people-practice materials)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/feedback-between-team-members
+    type: Concept
+    label: "Feedback (between team members)"
     props:
       status: draft
       glossary: bss:catalog/glossary
@@ -17601,3 +17697,84 @@ edges:
     props:
       basis: "Management domain map, decisions of 5 December 2026"
       note: "The vacancy cannot be opened until the team's own check gives fits against the existing budget."
+  - from: bss:subdomain/regulatory-compliance-advisory
+    to: bss:policy/legal-advice-from-third-party-expert-service
+    type: governed_by
+  - from: bss:capability/legal-constraint-explanation
+    to: bss:policy/legal-advice-from-third-party-expert-service
+    type: governed_by
+  - from: bss:subdomain/regulatory-compliance-advisory
+    to: mgmt:contract/compliance-to-regulatory-compliance-advisory-legal-obligations
+    type: documented_by
+  - from: bss:capability/legal-constraint-explanation
+    to: bss:specification/legal-constraint-explanation
+    type: documented_by
+  - from: bss:capability/onboarding-and-feedback-materials
+    to: bss:policy/people-practice-materials-follow-management-frameworks
+    type: governed_by
+  - from: bss:capability/onboarding-and-feedback-materials
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: bss:capability/onboarding-and-feedback-materials
+    to: bss:specification/onboarding-and-feedback-materials
+    type: documented_by
+  - from: bss:capability/legal-constraint-explanation
+    to: bss:contract/legal-constraint-explanation
+    type: documented_by
+  - from: bss:capability/onboarding-and-feedback-materials
+    to: bss:contract/onboarding-and-feedback-materials
+    type: documented_by
+  - from: bss:capability/staffing-needs-identification
+    to: mgmt:capability/workforce-planning
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Journey stage 2 before stage 4; how intentions are gathered is open."
+  - from: bss:capability/legal-constraint-explanation
+    to: bss:capability/hiring-and-interviewing-training
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, same journey"
+      note: "Stage 2 (assessment) comes before stage 3 (update)."
+  - from: bss:capability/legal-constraint-explanation
+    to: bss:capability/onboarding-and-feedback-materials
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, same journey"
+      note: "Stage 2 (assessment) comes before stage 3 (update)."
+  - from: bss:capability/legal-constraint-explanation
+    to: bss:capability/screening-criteria-definition
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, same journey"
+      note: "Stage 2 (assessment) comes before stage 3 (update)."
+  - from: bss:capability/onboarding-and-feedback-materials
+    to: mgmt:capability/role-and-pay-frameworks
+    type: requires
+    props:
+      basis: "bss:catalog/policy/people-practice-materials-follow-management-frameworks; bss:catalog/contract/onboarding-and-feedback-materials"
+      note: "Materials can match the frameworks only once they are published (contract precondition 1)."
+  - from: bss:capability/role-and-pay-framework-alignment
+    to: bss:capability/onboarding-and-feedback-materials
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, bss:journey/framework-or-law-change-realignment"
+      note: "Stage 2 (assessment of the materials affected) before stage 3 (update)."
+  - from: bss:capability/onboarding-and-feedback-materials
+    to: bss:capability/hiring-and-interviewing-training
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, bss:journey/framework-or-law-change-realignment"
+      note: "Both at stage 3; no source orders them."
+  - from: bss:capability/onboarding-and-feedback-materials
+    to: bss:capability/screening-criteria-definition
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, bss:journey/framework-or-law-change-realignment"
+      note: "Both at stage 3; no source orders them."
+  - from: bss:capability/role-and-pay-framework-alignment
+    to: pt:capability/bonus-structure-design
+    type: precedes
+    props:
+      basis: "pt:journey/bonus-structure-and-payout stages 1 and 2"
+      note: "Stage 1 before stage 2."

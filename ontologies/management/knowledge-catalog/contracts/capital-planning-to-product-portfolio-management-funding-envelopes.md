@@ -1,0 +1,101 @@
+---
+id: mgmt:catalog/contract/capital-planning-to-product-portfolio-management-funding-envelopes
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: cross-domain
+context_map_link:
+  from: mgmt:subdomain/capital-planning
+  to: mgmt:subdomain/product-portfolio-management
+  carries: "Funding envelopes"
+  maps:
+    - ontologies/management/domain-models/context-map.md
+graph_nodes:
+  - mgmt:subdomain/capital-planning
+  - mgmt:subdomain/product-portfolio-management
+  - mgmt:capability/capital-allocation
+sources:
+  - ontologies/management/domain-models/context-map.md (section 1, Capital planning to Product portfolio management and the opposite row; section 2, Strategy & Governance to Finance & Investor Relations)
+  - ontologies/management/domain-models/domain-map.md (Capital planning row; Decisions from review, "Where does product portfolio management sit?")
+  - mgmt:catalog/capability/capital-allocation
+  - mgmt:catalog/specification/capital-allocation
+  - mgmt:catalog/policy/portfolio-capital-apart-from-corporate-own-spending
+---
+
+# Funding envelopes: cross-domain contract
+
+Capital planning makes known to Product portfolio management the funding envelope set for each product and team, so that the product portfolio is shaped within the money available. It promises nothing about any product decision.
+
+## Context-map link realized
+
+| From | To | What flows | Why |
+| --- | --- | --- | --- |
+| Capital planning | Product portfolio management | Funding envelopes | The portfolio is shaped within the money available |
+
+Shown in one map only, [`ontologies/management/domain-models/context-map.md`](../../domain-models/context-map.md) (section 1): both ends are in the Management Team. The opposite row (Product portfolio management to Capital planning, "Investment cases for products and teams") is a separate link, owned by Product portfolio management. Section 2 of the same map sets the pattern between the two domains: customer–supplier, with an anti-corruption layer in Finance.
+
+## Owner
+
+Capital planning subdomain, Finance & Investor Relations domain, Management Team. It owns the meaning of a funding envelope. Product portfolio management (Strategy & Governance domain) is its customer, and owns the investment case and every portfolio decision. A subdomain says where the responsibility lives; the accountable role is a separate question.
+
+Source capability: `mgmt:capability/capital-allocation`.
+
+## Exposed
+
+| What | Kind of fact | Personal data | When it is available |
+| --- | --- | --- | --- |
+| The funding envelope for each product and team | Funding envelope. Open: what it contains (open question 1) | no | When the capital allocation is decided (capability contract, guarantees 1, 2 and 5) |
+| *Proposed:* notice that an envelope has changed, been released or been transferred | A change to an envelope already made known | no | Open (open question 2) |
+
+## Required
+
+| What | Kind of fact | Personal data | When it is needed |
+| --- | --- | --- | --- |
+| The investment case for each product and team | The one published message: product, outcome, capacity, cost, timing | no | Before an envelope is set (capability contract, precondition 2). It travels on the opposite link |
+
+No fact about a person crosses this link: an investment case asks for capacity, never for named people.
+
+## Permitted interactions
+
+Kind of interface: an agreed, published message between two domains of one team (context map, section 2).
+
+| Who (subdomain or role) | May | May not |
+| --- | --- | --- |
+| Capital planning | Set and make known the funding envelope for each product and team | Change an investment case, or shape a product decision through its financial models (context map, section 2) |
+| Capital planning | | Set an envelope for the corporation's own capital spending (`mgmt:catalog/policy/portfolio-capital-apart-from-corporate-own-spending`) |
+| Product portfolio management | Shape the portfolio within the envelopes; ask for funding through an investment case | Ask for funding by any other route than the investment case (context map, section 2: "one published investment case") |
+| Product portfolio management | | Use "portfolio" in a financial sense on this link: it means the product portfolio (context map, section 2) |
+
+Whether Product portfolio management may question or return an envelope, and what then happens, is Open (open question 3).
+
+## Shared meaning
+
+| Term | Glossary | Note |
+| --- | --- | --- |
+| Funding envelope | none | Used in both maps and the graph; in no glossary (reported for the Management glossary) |
+| Investment case | none | Owned by Product portfolio management; in no glossary (reported for the Management glossary) |
+| Portfolio | CLAUDE.md conventions | Always the product portfolio; financial holdings are "investments" or "capital" |
+
+## Error behaviour
+
+| When | Code | What the other side does next |
+| --- | --- | --- |
+| No investment case has been received for a product or team | `mgmt.not-ready.investment-case-not-received` | Product portfolio management sends the investment case |
+| Envelopes are asked for before the allocation is decided | `mgmt.not-ready.capital-allocation-not-decided` | Wait for the decision |
+| An envelope is asked for a product or team that has none | `mgmt.not-found.funding-envelope-not-set` | Check whether an investment case exists for it |
+| An envelope has to change between planning rounds | `mgmt.undecided.funding-envelope-change-between-rounds` | Stop and raise the open question |
+
+## Links
+
+- Capability contracts on each side: Capital planning: [`capital-allocation`](capital-allocation.md). Product portfolio management: `mgmt:catalog/contract/investment-case-management` (for Strategy & Governance to write).
+- Specifications: [`../specifications/capital-allocation.feature`](../specifications/capital-allocation.feature)
+- Rules: [`../policies/portfolio-capital-apart-from-corporate-own-spending.md`](../policies/portfolio-capital-apart-from-corporate-own-spending.md)
+- Decisions: Management domain map, Decisions from review, "Where does product portfolio management sit?" ("Its link to capital planning is defined in the context map").
+
+## Open questions
+
+1. What a funding envelope contains (an amount, a period, conditions, phasing) is not recorded.
+2. How a changed, released or transferred envelope is made known. Several journeys adjust envelopes (wind-down, sale or spin-off, succession); no rule covers it.
+3. Whether Product portfolio management may return an envelope, and how a disagreement between the investment cases and the money available is settled. Tied to where approval of the allocation sits (capability entry, open question 1).
+4. How an envelope goes on from Product portfolio management to a Product Team ("Portfolio decisions, funding, capacity") is that subdomain's side. Whether Capital planning also tells teams directly is open (capability entry, open question 3).

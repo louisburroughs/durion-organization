@@ -5,6 +5,15 @@ id: mgmt:tools/lexicon
 status: draft
 language_default: en
 entries:
+- key: mgmt:term/agreed-people-strategy
+  terms:
+    en:
+    - Agreed people strategy
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/allocation-of-responsibilities
   terms:
     en:
@@ -48,10 +57,55 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/benefits-adviser
+  terms:
+    en:
+    - Benefits adviser
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/benefits-enrolment
   terms:
     en:
     - Benefits enrolment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/benefits-programme
+  terms:
+    en:
+    - Benefits programme
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/bonus-allocation
+  terms:
+    en:
+    - Bonus allocation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/bonus-payout
+  terms:
+    en:
+    - Bonus payout
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/bonus-portion-of-a-team-s-profit-participation
+  terms:
+    en:
+    - Bonus portion (of a team's profit participation)
   capabilities: []
   rules: []
   operations: []
@@ -66,10 +120,28 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/capital-allocation
+  terms:
+    en:
+    - Capital allocation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/code-of-conduct
   terms:
     en:
     - Code of conduct
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/collective-separation-measure
+  terms:
+    en:
+    - Collective separation measure
   capabilities: []
   rules: []
   operations: []
@@ -102,10 +174,47 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/corporate-bonus-rules
+  terms:
+    en:
+    - Corporate bonus rules
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/corporate-personnel-and-budget-procedures
   terms:
     en:
     - Corporate personnel and budget procedures
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/corporate-themes-and-goals
+  terms:
+    en:
+    - Corporate themes and goals
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/strategy-to-capital-planning-strategic-priorities
+  related: []
+- key: mgmt:term/corporation-s-own-capital-spending
+  terms:
+    en:
+    - Corporation's own capital spending
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/counsel-s-identification
+  terms:
+    en:
+    - Counsel's identification
   capabilities: []
   rules: []
   operations: []
@@ -124,6 +233,15 @@ entries:
   terms:
     en:
     - Delegated limits
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/described-need-for-a-role
+  terms:
+    en:
+    - Described need (for a role)
   capabilities: []
   rules: []
   operations: []
@@ -173,6 +291,26 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/engagement-signals
+  terms:
+    en:
+    - Engagement signals
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/funding-envelope
+  terms:
+    en:
+    - Funding envelope
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/capital-planning-to-product-portfolio-management-funding-envelopes
+  - mgmt:contract/product-portfolio-management-to-capital-planning-investment-cases
+  related: []
 - key: mgmt:term/hire-approval
   terms:
     en:
@@ -203,6 +341,17 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: mgmt:term/investment-case
+  terms:
+    en:
+    - Investment case
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/capital-planning-to-product-portfolio-management-funding-envelopes
+  - mgmt:contract/product-portfolio-management-to-capital-planning-investment-cases
   related: []
 - key: mgmt:term/joiner-setup
   terms:
@@ -266,6 +415,35 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: mgmt:term/notice-and-reporting-obligations-collective-separation
+  terms:
+    en:
+    - Notice and reporting obligations (collective separation)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/obligation
+  terms:
+    en:
+    - Obligation
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/compliance-to-regulatory-compliance-advisory-legal-obligations
+  related: []
+- key: mgmt:term/obligations-register
+  terms:
+    en:
+    - Obligations register
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/compliance-to-regulatory-compliance-advisory-legal-obligations
   related: []
 - key: mgmt:term/offer-of-employment
   terms:
@@ -335,6 +513,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/people-affected-by-a-collective-measure
+  terms:
+    en:
+    - People affected (by a collective measure)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/people-strategy
+  terms:
+    en:
+    - People strategy
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/personal-stake
   terms:
     en:
@@ -370,12 +566,25 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - mgmt:contract/product-portfolio-management-to-capital-planning-investment-cases
+  - mgmt:contract/strategy-to-capital-planning-strategic-priorities
+  - mgmt:contract/strategy-to-product-roadmap-improvement-strategic-themes
   related: []
 - key: mgmt:term/product-portfolio-management
   terms:
     en:
     - Product portfolio management
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/product-portfolio-management-to-capital-planning-investment-cases
+  related: []
+- key: mgmt:term/product-results
+  terms:
+    en:
+    - Product results
   capabilities: []
   rules: []
   operations: []
@@ -421,6 +630,44 @@ entries:
   - mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
   - mgmt:contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks
   related: []
+- key: mgmt:term/published-version-of-the-obligations-register
+  terms:
+    en:
+    - Published version (of the obligations register)
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/compliance-to-regulatory-compliance-advisory-legal-obligations
+  related: []
+- key: mgmt:term/reasoning-behind-a-decision
+  terms:
+    en:
+    - Reasoning (behind a decision)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/recorded-decision
+  terms:
+    en:
+    - Recorded decision
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/required-control
+  terms:
+    en:
+    - Required control
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/compliance-to-regulatory-compliance-advisory-legal-obligations
+  related: []
 - key: mgmt:term/role-and-pay-frameworks
   terms:
     en:
@@ -437,10 +684,28 @@ entries:
   - bss:contract/people-practice-training-materials-to-membership-hiring-training
   - mgmt:contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks
   related: []
+- key: mgmt:term/role-competencies
+  terms:
+    en:
+    - Role competencies
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/role-description
   terms:
     en:
     - Role description
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/role-frameworks
+  terms:
+    en:
+    - Role frameworks
   capabilities: []
   rules: []
   operations: []
@@ -471,10 +736,47 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/staffing-intention
+  terms:
+    en:
+    - Staffing intention
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/strategic-priorities
+  terms:
+    en:
+    - Strategic priorities
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/strategy-to-capital-planning-strategic-priorities
+  related: []
 - key: mgmt:term/tax-withholding-set-up
   terms:
     en:
     - Tax withholding set-up
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/team-capacity-needs
+  terms:
+    en:
+    - Team capacity needs
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/team-decision-record-management-team
+  terms:
+    en:
+    - Team decision record (Management Team)
   capabilities: []
   rules: []
   operations: []
@@ -519,10 +821,28 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/workforce-plan
+  terms:
+    en:
+    - Workforce plan
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/workplace-device
   terms:
     en:
     - Workplace device
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/yearly-inflation-adjustment
+  terms:
+    en:
+    - Yearly inflation adjustment
   capabilities: []
   rules: []
   operations: []

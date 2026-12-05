@@ -1,0 +1,197 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/role-competency-definition"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/role-competency-definition"
+contract: "mgmt:catalog/contract/role-competency-definition"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/role-competency-definition/read-role-competencies"
+    purpose: "Read the approved competencies a published role requires."
+    kind: query
+    when_to_use: >-
+      Use it to see what a published role requires: when a team hires for the role, when
+      screening criteria are agreed with a team, and when the technical skills framework or
+      advancement criteria are set against the role frameworks.
+    when_not_to_use: >-
+      Do not use it to assess, select or reject a person; the competencies belong to the role.
+      It returns no draft: competencies that are not approved are not the role's.
+    inputs:
+      - fact: "The role asked about"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Whoever reads the role frameworks; no context-map row carries the reading (contract open question 2)."
+    outputs:
+      - fact: "The competencies of the role, as approved"
+        to: "bss:subdomain/candidate-screening-support"
+        personal_data: false
+      - fact: "The competencies of the role, as approved"
+        to: "tech:subdomain/onboarding-capability-assessment"
+        personal_data: false
+      - fact: "The competencies of the role, as approved"
+        to: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: false
+      - fact: "The competencies of the role, as approved"
+        to: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1, 2, 3]
+    errors:
+      - "mgmt.not-found.role-not-published"
+      - "mgmt.not-found.role-competencies-not-defined"
+      - "mgmt.not-ready.role-competencies-not-approved"
+    permission: "mgmt:permission/role-competency-definition/read-role-competencies"
+    callers:
+      roles:
+        - "mgmt:role/people-and-pay-framework-steward"
+        - "mgmt:role/reward-and-retention-specialist"
+        - "mgmt:role/management-membership-steward"
+        - "pt:role/membership-coordinator"
+        - "bss:role/bss-membership-coordinator"
+        - "bss:role/candidate-screener"
+        - "bss:role/people-practice-trainer"
+        - "tech:role/membership-coordinator"
+        - "tech:role/talent-pathway-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1, 2 and 4: whether competencies are part of the role and pay frameworks, that no context-map row carries them to the other teams, and whether a role may be published without them."
+
+  - id: "mgmt:operation/role-competency-definition/check-need-against-published-roles"
+    purpose: "Compare a described need for a role with the competencies of the published roles, to find whether an existing role fits."
+    kind: query
+    when_to_use: >-
+      Use it in the journey "Adding a role a team needs", after a need has been described and
+      before any new role is defined. It changes nothing and defines no role.
+    when_not_to_use: >-
+      Do not use it to answer a team's request: whether a team may request a new role, and what
+      counts as a fit, are not decided. It never decides which role a team hires for.
+    inputs:
+      - fact: "A team's described need"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "No context-map row carries a team's request for a role to Talent acquisition; whether a team may ask is not decided."
+    outputs:
+      - fact: "The result of matching a described need: which published role fits, or that none fits"
+        to: "open"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [5]
+    errors:
+      - "mgmt.undecided.new-role-request"
+      - "mgmt.not-found.role-competencies-not-defined"
+    permission: "mgmt:permission/role-competency-definition/check-need-against-published-roles"
+    callers:
+      roles:
+        - "mgmt:role/people-and-pay-framework-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Guarantee 5 is open: contract open question 3 (whether a team may request a role that is not published, and how its need is matched)."
+
+  - id: "mgmt:operation/role-competency-definition/propose-role-competencies"
+    purpose: "Draft the competencies a role requires, for approval."
+    kind: command
+    when_to_use: >-
+      Use it when workforce planning has identified a role the company needs, or when a
+      published role's competencies are to be revised. Nothing stands as the role's
+      competencies until the draft is approved.
+    when_not_to_use: >-
+      Do not use it to set a base pay rate or to publish a role; both are done in Role and pay
+      frameworks. Do not use it to describe or assess a person.
+    inputs:
+      - fact: "The role to define"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: always
+      - fact: "The technical skills framework"
+        from: "tech:subdomain/onboarding-capability-assessment"
+        personal_data: false
+        required: conditional
+        note: "When the role is a technical one. Open: no context-map row carries it."
+      - fact: "Reward and advancement signals"
+        from: "mgmt:subdomain/talent-retention"
+        personal_data: false
+        required: conditional
+        note: "When available."
+      - fact: "A team's described need"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Only if it is decided that a team may request a new role."
+    outputs:
+      - fact: "The drafted competencies of the role, awaiting approval"
+        to: "mgmt:role/people-and-pay-framework-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3, 4]
+    errors:
+      - "mgmt.not-ready.role-not-identified"
+      - "mgmt.undecided.new-role-request"
+      - "mgmt.undecided.competencies-and-technical-skills-framework"
+    permission: "mgmt:permission/role-competency-definition/propose-role-competencies"
+    callers:
+      roles:
+        - "mgmt:role/people-and-pay-framework-steward"
+        - "mgmt:role/reward-and-retention-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/people-and-pay-framework-steward"
+      moment: before_effect
+      what_is_approved: "The competencies the role requires, before they stand as part of the role frameworks."
+    open: true
+    open_note: "Precondition 1 is open for a role a team asks for (contract open question 3); how the technical skills framework is kept in line is open."
+
+  - id: "mgmt:operation/role-competency-definition/approve-role-competencies"
+    purpose: "Approve drafted competencies so that they stand as the competencies of the role."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has read the drafted competencies and
+      accepts them for the role. Declining leaves the draft without effect.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves no hire, no pay rate and no publication of a role.
+    inputs:
+      - fact: "The drafted competencies of the role"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The competencies of the role, as approved"
+        to: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.declined.role-competencies-not-accepted"
+    permission: "mgmt:permission/role-competency-definition/approve-role-competencies"
+    callers:
+      roles:
+        - "mgmt:role/people-and-pay-framework-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/people-and-pay-framework-steward"
+      moment: before_effect
+      what_is_approved: "The competencies the role requires, before they stand as part of the role frameworks."
+    open: true
+    open_note: "Contract open question 5: whether the accountable role's approval is enough or the Management Team agrees the competencies by consensus. This operation is what makes precondition 2 true for the queries."
+
+events: []
+
+open_questions:
+  - "No event is defined: no cross-domain contract names the competencies. The contract for the row to Business Support exposes the published roles and their base pay rates only (contract open question 1)."
+  - "No context-map row carries the competencies to the Technical Team or to Candidate screening support, the technical skills framework in, or a team's request for a role in (contract open question 2)."
+  - "Whether a team may request a role that is not published is not decided, so no request operation is designed; the matching query is marked open."

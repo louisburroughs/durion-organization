@@ -1,0 +1,227 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/legal-constraint-explanation.
+
+id: "bss:tools/operations/legal-constraint-explanation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/legal-constraint-explanation"
+contract: "bss:catalog/contract/legal-constraint-explanation"
+
+mode: "ai-led-human-approved"
+provider: "third-party"
+
+realization: provider_handover
+realization_note: "A third-party expert service says which legal constraints apply; the operations describe the hand-over and the hand-back, not the service's work."
+
+operations:
+  - id: "bss:operation/legal-constraint-explanation/hand-over-legal-question"
+    purpose: "Put a team's question about the legal constraints on something it wants to do to the third-party expert service."
+    kind: command
+    when_to_use: >-
+      Use it when a team has asked which legal constraints apply to something it wants to do
+      and has said what that is. In the realignment journey, use it when the People-practice
+      trainer asks what a reported change places on training, materials and screening guides.
+    when_not_to_use: >-
+      Do not use it to have a team's plan approved or refused. Do not use it to design a
+      compliant alternative, which is compliant-path design. A team's request is an input
+      fact here, never something this operation approves.
+    inputs:
+      - fact: "The team's question"
+        from: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+        required: always
+        note: "The subdomain of the team that asks; People-practice training & materials in the realignment journey. Whether a question may hold personal data in other journeys is open (contract open question 5)."
+      - fact: "The changed obligation"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: conditional
+        note: "When the question arises from a changed obligation. Open: no agreed message carries it."
+      - fact: "The jurisdictions involved"
+        from: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+        required: open
+        note: "When known. The US states where people and customers are located are not listed."
+    outputs:
+      - fact: "The question as put to the outside service"
+        to: "external party: third-party legal expert service"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [3]
+    errors:
+      - "bss.not-ready.legal-question-not-stated"
+      - "bss.undecided.obligation-change-message"
+      - "bss.provider-unavailable.legal-expert-service-not-delivered"
+    permission: "bss:permission/legal-constraint-explanation/hand-over-legal-question"
+    callers:
+      roles:
+        - "bss:role/regulatory-advisor"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/regulatory-advisor"
+      moment: before_effect
+      what_is_approved: "That the question, as worded, goes to the third-party expert service."
+    open: true
+    open_note: "Whether the service is the context map's External law firms party, and which capability puts it in place, is open (contract open question 1); so is what may go to it when a question holds personal data (open question 5)."
+
+  - id: "bss:operation/legal-constraint-explanation/record-service-advice"
+    purpose: "Record the advice the third-party expert service returns for a question that was handed over."
+    kind: command
+    when_to_use: >-
+      Use it when the service delivers its advice on a question handed over to it.
+    when_not_to_use: >-
+      Do not use it to pass anything to the team: recorded advice is not an explanation
+      until it has been prepared and approved.
+    inputs:
+      - fact: "The outside service's advice"
+        from: "external party: third-party legal expert service"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The outside service's advice, held where the capability sits"
+        to: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [3]
+    errors:
+      - "bss.provider-unavailable.legal-expert-service-not-delivered"
+    permission: "bss:permission/legal-constraint-explanation/record-service-advice"
+    callers:
+      roles:
+        - "bss:role/regulatory-advisor"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/regulatory-advisor"
+      moment: before_effect
+      what_is_approved: "That what is recorded is the service's advice on this question."
+    open: true
+    open_note: "Whether the advice or the explanation is kept, and for how long, is open (contract open question 7)."
+
+  - id: "bss:operation/legal-constraint-explanation/propose-legal-explanation"
+    purpose: "Prepare, from the service's advice, the explanation for the team: which constraints apply, why, the jurisdiction of each and any point left open."
+    kind: command
+    when_to_use: >-
+      Use it when the service's advice is recorded and the explanation for the team is to be
+      prepared in Durion's terms. Nothing reaches the team until a person approves it.
+    when_not_to_use: >-
+      Do not use it to state a constraint the service did not give, or to choose a US state
+      that is not recorded: name it as an open point.
+    inputs:
+      - fact: "The outside service's advice"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+        required: always
+      - fact: "The team's question"
+        from: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The proposed explanation, awaiting approval"
+        to: "bss:role/regulatory-advisor"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "bss.provider-unavailable.legal-expert-service-not-delivered"
+    permission: "bss:permission/legal-constraint-explanation/propose-legal-explanation"
+    callers:
+      roles:
+        - "bss:role/regulatory-advisor"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/regulatory-advisor"
+      moment: before_effect
+      what_is_approved: "The explanation, before it is passed to the team."
+    open: false
+    open_note: ""
+
+  - id: "bss:operation/legal-constraint-explanation/approve-legal-explanation"
+    purpose: "Approve a proposed explanation so that it is passed to the team that asked, with the offer of compliant-path design where a path is blocked."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has reviewed the proposed explanation
+      against the service's advice and the team's question.
+    when_not_to_use: >-
+      An AI agent never calls it. It does not approve or refuse the team's plan, and it
+      changes no training, materials, screening guides, contract or policy.
+    inputs:
+      - fact: "The proposed explanation, awaiting approval"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved explanation"
+        to: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+      - fact: "The offer of compliant-path design"
+        to: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+      - fact: "The record of the approval"
+        to: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "bss.declined.legal-explanation-not-accepted"
+      - "bss.declined.legal-explanation-is-not-approval"
+      - "bss.undecided.legal-explanation-handover-message"
+    permission: "bss:permission/legal-constraint-explanation/approve-legal-explanation"
+    callers:
+      roles:
+        - "bss:role/regulatory-advisor"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/regulatory-advisor"
+      moment: before_effect
+      what_is_approved: "The explanation, before it is passed to the team."
+    open: true
+    open_note: "What the approval covers is open (contract open question 3), and no context-map row carries the explanation to People Enablement (open question 2); the receiving subdomain is the one the realignment journey names."
+
+  - id: "bss:operation/legal-constraint-explanation/read-legal-explanation"
+    purpose: "Read the approved explanation for a question the team asked."
+    kind: query
+    when_to_use: >-
+      Use it when the team that asked, or the Regulatory advisor, needs the approved
+      explanation: which constraints apply, why, each one's jurisdiction and the open points.
+    when_not_to_use: >-
+      It never returns an explanation that is not approved, and it is not a statement that
+      a plan is approved or refused.
+    inputs:
+      - fact: "The team's question"
+        from: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved explanation"
+        to: "bss:role/people-practice-trainer"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 3]
+    errors:
+      - "bss.not-ready.legal-explanation-not-approved"
+    permission: "bss:permission/legal-constraint-explanation/read-legal-explanation"
+    callers:
+      roles:
+        - "bss:role/regulatory-advisor"
+        - "bss:role/people-practice-trainer"
+        - "bss:role/candidate-screener"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Which roles of the other journeys' teams may read an explanation is not designed here; only this journey's roles are listed. Who may read an explanation that holds personal data is open (contract open question 5)."
+
+open_questions:
+  - "The third-party expert service is not named on the context map and no contract covers the link (contract open question 1), so no event is defined for the hand-over or the hand-back."
+  - "No context-map row and no cross-domain contract carries the explanation to People Enablement (contract open question 2), so no event is defined for it."
+  - "What happens when the service cannot deliver or the draft is not accepted is open; no decline or withdraw operation is designed."
+  - "The inputs and outputs name People-practice training & materials because the design was written for the realignment journey; the capability is used by 16 other journeys whose asking teams are not listed here."
+  - "A question about one person may hold personal data (contract open question 5); every fact here is marked false for the realignment journey only, to be reviewed by Data Management & Security."

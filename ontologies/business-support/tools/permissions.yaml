@@ -266,6 +266,56 @@ permissions:
   ai_agent: with_person
   description: 'Record how the Business Support Team''s own hire ended: the person employed and placed in the team, declined on a published condition, or withdrawn. Never the findings of a check.'
   described: true
+- id: bss:permission/legal-constraint-explanation/hand-over-legal-question
+  capability: bss:capability/legal-constraint-explanation
+  kind: command
+  operations:
+  - bss:operation/legal-constraint-explanation/hand-over-legal-question
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Lets the holder send a team's question about legal constraints to the outside legal expert service, once the Regulatory advisor has approved its wording.
+  described: true
+- id: bss:permission/legal-constraint-explanation/record-service-advice
+  capability: bss:capability/legal-constraint-explanation
+  kind: command
+  operations:
+  - bss:operation/legal-constraint-explanation/record-service-advice
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Lets the holder record the advice the outside legal expert service returns on a question that was sent to it.
+  described: true
+- id: bss:permission/legal-constraint-explanation/propose-legal-explanation
+  capability: bss:capability/legal-constraint-explanation
+  kind: command
+  operations:
+  - bss:operation/legal-constraint-explanation/propose-legal-explanation
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder, or an AI agent acting for the holder, draft the explanation for a team from the service's advice; the draft reaches nobody until it is approved.
+  described: true
+- id: bss:permission/legal-constraint-explanation/approve-legal-explanation
+  capability: bss:capability/legal-constraint-explanation
+  kind: command
+  operations:
+  - bss:operation/legal-constraint-explanation/approve-legal-explanation
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Lets a person approve a drafted explanation of legal constraints so that it is passed to the team that asked; never held by an AI agent.
+  described: true
+- id: bss:permission/legal-constraint-explanation/read-legal-explanation
+  capability: bss:capability/legal-constraint-explanation
+  kind: query
+  operations:
+  - bss:operation/legal-constraint-explanation/read-legal-explanation
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder read an approved explanation of the legal constraints on a question their team asked.
+  described: true
 - id: bss:permission/member-selection/check-selection-readiness
   capability: bss:capability/member-selection
   kind: query
@@ -355,6 +405,46 @@ permissions:
   approval: false
   ai_agent: none
   description: Dispose of the non-hire records Candidate screening support holds once the retention period has passed and no legal hold applies, with evidence; this destroys personal data.
+  described: true
+- id: bss:permission/onboarding-and-feedback-materials/propose-materials-release
+  capability: bss:capability/onboarding-and-feedback-materials
+  kind: command
+  operations:
+  - bss:operation/onboarding-and-feedback-materials/propose-materials-release
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder, or an AI agent acting for them, draft a new or revised release of the onboarding and feedback materials; nothing reaches teams until a person approves it.
+  described: true
+- id: bss:permission/onboarding-and-feedback-materials/approve-materials-release
+  capability: bss:capability/onboarding-and-feedback-materials
+  kind: command
+  operations:
+  - bss:operation/onboarding-and-feedback-materials/approve-materials-release
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Lets a person approve or decline a drafted release of the onboarding and feedback materials, which makes it what every team picks up. No AI agent may hold it.
+  described: true
+- id: bss:permission/onboarding-and-feedback-materials/read-current-materials
+  capability: bss:capability/onboarding-and-feedback-materials
+  kind: query
+  operations:
+  - bss:operation/onboarding-and-feedback-materials/read-current-materials
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Lets the holder read the current approved onboarding and feedback materials. They contain no personal data.
+  described: true
+- id: bss:permission/onboarding-and-feedback-materials/record-training-delivered
+  capability: bss:capability/onboarding-and-feedback-materials
+  kind: command
+  operations:
+  - bss:operation/onboarding-and-feedback-materials/record-training-delivered
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Lets the holder record that a team that asked for onboarding or feedback training has been trained. The record names the team and nothing about any individual.
   described: true
 - id: bss:permission/operating-budget-management/check-vacancy-budget-fit
   capability: bss:capability/operating-budget-management

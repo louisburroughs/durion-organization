@@ -4,6 +4,46 @@
 id: pt:tools/access-capabilities
 status: draft
 access_capabilities:
+- id: pt:access/bonus-allocation-submission
+  label: Working out and sending bonus allocations
+  description: Working out the allocations under the agreed structure, putting them to the team and sending the agreed ones to Payroll & benefits. Touches every covered member's bonus.
+  described: true
+  permissions:
+  - pt:permission/bonus-structure-design/propose-bonus-allocations
+  - pt:permission/bonus-structure-design/hand-over-bonus-allocations
+  basis: owned_by
+  roles:
+  - pt:role/profit-participation-steward
+- id: pt:access/bonus-structure-contribution
+  label: Contributing to the draft bonus structure
+  description: Bringing membership changes and the allocation of responsibilities into a draft bonus structure put to the team.
+  described: true
+  permissions:
+  - pt:permission/bonus-structure-design/propose-bonus-structure
+  basis: contributes
+  roles:
+  - pt:role/membership-coordinator
+  - pt:role/tmlu-steward
+- id: pt:access/bonus-structure-decision-recording
+  label: Recording the team's decision on its bonus structure
+  description: Recording the bonus structure once the team has reached consensus on it.
+  described: true
+  permissions:
+  - pt:permission/bonus-structure-design/record-bonus-structure
+  basis: contributes
+  roles:
+  - pt:role/consensus-facilitator
+- id: pt:access/bonus-structure-preparation
+  label: Preparing the team's bonus structure
+  description: Drafting the bonus structure with the members, checking it against corporate rules, putting it to the team and recording what the team agreed.
+  described: true
+  permissions:
+  - pt:permission/bonus-structure-design/check-corporate-rule-fit
+  - pt:permission/bonus-structure-design/propose-bonus-structure
+  - pt:permission/bonus-structure-design/record-bonus-structure
+  basis: owned_by
+  roles:
+  - pt:role/profit-participation-steward
 - id: pt:access/consensus-facilitation
   label: Carrying the team's consensus decisions
   description: Taking in collective matters, seeing that the decision is reached properly and recording whether the team reached consensus or the matter stays undecided. Never decides the content.
@@ -135,3 +175,35 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/team-finance-steward
+- id: pt:access/team-decision-drafting-and-lookup
+  label: Drafting and looking up the team's decisions
+  description: Drafting the entry for a decision in one's own area once the team has agreed it, and reading what the team has decided; the entry stands only when the Consensus facilitator role has confirmed its wording.
+  described: true
+  permissions:
+  - pt:permission/team-decision-record/propose-decision-entry
+  - pt:permission/team-decision-record/read-team-decision
+  basis: contributes
+  roles:
+  - pt:role/profit-participation-steward
+  - pt:role/catalog-steward
+- id: pt:access/team-decision-lookup
+  label: Looking up the team's decisions
+  description: Reading what the team has decided, to work from it.
+  described: true
+  permissions:
+  - pt:permission/team-decision-record/read-team-decision
+  basis: contributes
+  roles:
+  - pt:role/team-finance-steward
+- id: pt:access/team-decision-record-keeping
+  label: Keeping the team's decision record
+  description: Drafting entries for decisions the team reached by consensus, confirming their wording, reading the record, and disposing of it under the retention schedule and legal holds.
+  described: true
+  permissions:
+  - pt:permission/team-decision-record/propose-decision-entry
+  - pt:permission/team-decision-record/approve-decision-entry
+  - pt:permission/team-decision-record/read-team-decision
+  - pt:permission/team-decision-record/dispose-decision-record
+  basis: owned_by
+  roles:
+  - pt:role/consensus-facilitator

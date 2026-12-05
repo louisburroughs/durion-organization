@@ -1,0 +1,267 @@
+# Tool design for the capability "Bonus structure design". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/bonus-structure-design, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Invariant kept visible (pt:catalog/invariant/consensus-not-voting): no
+# operation here decides the bonus structure or an allocation. The team
+# decides by consensus; the operations draft, record and send what it decided.
+# No operation pays a bonus: Payroll & benefits (Management Team) pays.
+
+id: "pt:tools/operations/bonus-structure-design"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/bonus-structure-design"
+contract: "pt:catalog/contract/bonus-structure-design"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/bonus-structure-design/check-corporate-rule-fit"
+    purpose: "Says whether a draft bonus structure stays within the corporate rules."
+    kind: query
+    when_to_use: >-
+      Use it while a bonus structure is being drafted or changed, before the
+      draft goes to the team's consensus decision.
+    when_not_to_use: >-
+      It changes nothing and approves nothing: a result of fits is not the
+      team's agreement. Today it can give no result, because the corporate
+      rules for a bonus structure are not recorded (contract open question 1).
+    inputs:
+      - fact: "The corporate rules for a bonus structure"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Content and source subdomain are Open: Governance per the graph, Role and pay frameworks per the journey's stage 1 (contract open question 1)."
+      - fact: "A draft bonus structure"
+        from: "pt:role/profit-participation-steward"
+        personal_data: false
+        required: always
+        note: "Whether a structure names members, and so holds personal data, is Open (contract open question 5)."
+    outputs:
+      - fact: "Whether the draft stays within the corporate rules"
+        to: "pt:role/profit-participation-steward"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [2, 4]
+    errors:
+      - "pt.undecided.corporate-bonus-rules-undefined"
+      - "pt.declined.bonus-structure-outside-corporate-rules"
+    permission: "pt:permission/bonus-structure-design/check-corporate-rule-fit"
+    callers:
+      roles:
+        - "pt:role/profit-participation-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: the corporate rules are not recorded, so the check has nothing to check against."
+
+  - id: "pt:operation/bonus-structure-design/propose-bonus-structure"
+    purpose: "Puts a draft bonus structure, or a change to the present one, to the team for its consensus decision."
+    kind: command
+    when_to_use: >-
+      Use it when the team has agreed the bonus portion of its profit share or
+      has decided to change its bonus structure, and members of the team have
+      worked out a draft.
+    when_not_to_use: >-
+      A proposal sets nothing: the draft is not the team's structure until
+      the team reaches consensus on it. Do not use it for a draft that people
+      who are not members of the team took part in deciding, or to change
+      base pay, which stays the published rate for the role.
+    inputs:
+      - fact: "The team's membership: who is a member of the team, and membership changes affecting who the structure covers"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: "Held in the team's own records."
+      - fact: "The allocation of responsibilities: which member holds which responsibility"
+        from: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: open
+        note: "How responsibilities enter a structure is Open (contract open question 5). Never a member's TMLU."
+      - fact: "The corporate rules for a bonus structure"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Contract open question 1."
+    outputs:
+      - fact: "A draft bonus structure: a proposal for the team's consensus decision"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 4, 5]
+    errors:
+      - "pt.not-permitted.non-member-in-bonus-structure"
+      - "pt.declined.bonus-structure-outside-corporate-rules"
+      - "pt.undecided.corporate-bonus-rules-undefined"
+      - "pt.undecided.personal-stake-in-decision"
+    permission: "pt:permission/bonus-structure-design/propose-bonus-structure"
+    callers:
+      roles:
+        - "pt:role/profit-participation-steward"
+        - "pt:role/membership-coordinator"
+        - "pt:role/tmlu-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1, 2 and 5: the corporate rules, how a member's own interest is handled, and what a structure may be based on are not recorded."
+
+  - id: "pt:operation/bonus-structure-design/record-bonus-structure"
+    purpose: "Records as the team's bonus structure the draft the team reached consensus on, and makes it available to Responsibilities & TMLUs."
+    kind: command
+    when_to_use: >-
+      Use it after the team has reached consensus on a draft bonus structure.
+    when_not_to_use: >-
+      Never without the team's consensus, and never after a majority vote or a
+      tie-breaker. It records the team's decision; it does not take it. It
+      changes no member's TMLU and no base pay. Recording the decision itself
+      among the team's decisions is Team decision record, a separate capability.
+    inputs:
+      - fact: "The team's consensus decision on the structure"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "A draft bonus structure"
+        from: "pt:role/profit-participation-steward"
+        personal_data: false
+        required: always
+        note: "Whether a structure names members is Open (contract open question 5)."
+    outputs:
+      - fact: "The team's bonus structure: the structure the team agreed by consensus"
+        to: "pt:subdomain/responsibilities-tmlus"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "pt.declined.consensus-not-reached"
+      - "pt.declined.vote-or-tie-breaker"
+      - "pt.declined.bonus-structure-outside-corporate-rules"
+      - "pt.undecided.corporate-bonus-rules-undefined"
+    permission: "pt:permission/bonus-structure-design/record-bonus-structure"
+    callers:
+      roles:
+        - "pt:role/profit-participation-steward"
+        - "pt:role/consensus-facilitator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 and 7: the corporate rules are not recorded, and how long an agreed structure stands is not recorded. No approval block is written: the team's consensus is the decision, and no single role approves it."
+
+  - id: "pt:operation/bonus-structure-design/propose-bonus-allocations"
+    purpose: "Works out the bonus allocations that result from the agreed structure and the agreed bonus portion, and puts them to the team for its consensus decision."
+    kind: command
+    when_to_use: >-
+      Use it when the team has a bonus structure agreed by consensus and has
+      agreed the bonus portion of its profit share.
+    when_not_to_use: >-
+      A proposal sends nothing and pays nothing. Do not use it before the
+      bonus portion is agreed, or to set the bonus portion itself: that is
+      Profit share allocation.
+    inputs:
+      - fact: "The team's bonus structure: the structure the team agreed by consensus"
+        from: "pt:subdomain/profit-participation-allocation"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The bonus portion of the profit share"
+        from: "pt:subdomain/profit-participation-allocation"
+        personal_data: false
+        required: always
+        note: "Agreed in Profit share allocation."
+      - fact: "The team's membership: who is a member of the team, and membership changes affecting who the structure covers"
+        from: "pt:role/membership-coordinator"
+        personal_data: true
+        required: always
+        note: "Who is covered when membership changes within a period is Open (contract open question 6)."
+    outputs:
+      - fact: "Draft bonus allocations: what each member covered by the structure would receive from the bonus portion"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+    preconditions: [4]
+    guarantees: [6]
+    errors:
+      - "pt.not-ready.bonus-structure-not-agreed"
+      - "pt.not-ready.bonus-portion-not-agreed"
+      - "pt.undecided.bonus-coverage-on-membership-change"
+      - "pt.undecided.bonus-portion-remainder"
+      - "pt.undecided.personal-stake-in-decision"
+    permission: "pt:permission/bonus-structure-design/propose-bonus-allocations"
+    callers:
+      roles:
+        - "pt:role/profit-participation-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 3, 4 and 6: whether allocations need a consensus of their own each time, what they must add up to, and who is covered on a membership change. The candidate secondary mode (deterministic) would let the calculation run by rule; it is not unattended here."
+
+  - id: "pt:operation/bonus-structure-design/hand-over-bonus-allocations"
+    purpose: "Sends the bonus allocations the team agreed to Payroll & benefits to be paid."
+    kind: command
+    when_to_use: >-
+      Use it once the team has agreed the bonus allocations by consensus.
+    when_not_to_use: >-
+      Never for allocations the team has not agreed, and never to pay a bonus:
+      Payroll & benefits pays, with tax withheld. It is not a request for
+      approval; Payroll & benefits does not redecide who receives what.
+    inputs:
+      - fact: "The team's consensus decision on the allocations"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "Whether needed each time is Open (contract open question 3)."
+      - fact: "Draft bonus allocations: what each member covered by the structure would receive from the bonus portion"
+        from: "pt:subdomain/profit-participation-allocation"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "The agreed bonus allocations: the bonus each member is to be paid"
+        to: "mgmt:subdomain/payroll-benefits"
+        personal_data: true
+    preconditions: [4, 5]
+    guarantees: [6, 7]
+    errors:
+      - "pt.not-ready.bonus-allocations-not-agreed"
+      - "pt.not-ready.bonus-structure-not-agreed"
+      - "pt.not-ready.bonus-portion-not-agreed"
+      - "pt.undecided.bonus-coverage-on-membership-change"
+    permission: "pt:permission/bonus-structure-design/hand-over-bonus-allocations"
+    callers:
+      roles:
+        - "pt:role/profit-participation-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 7 and the cross-domain contract's questions 2 and 3: the period, the date by which allocations must arrive, and whether anything comes back from Payroll & benefits are not recorded."
+
+events:
+  - id: "pt:event/bonus-structure-design/bonus-allocations-agreed"
+    direction: emits
+    fact: "The agreed bonus allocations: the bonus each member is to be paid, with the team and the period they are for"
+    personal_data: true
+    cross_domain_contract: "pt:catalog/contract/profit-participation-allocation-to-payroll-benefits-bonus-allocations"
+    counterpart: "mgmt:subdomain/payroll-benefits"
+    operation: "pt:operation/bonus-structure-design/hand-over-bonus-allocations"
+  - id: "pt:event/bonus-structure-design/bonus-structure-agreed"
+    direction: emits
+    fact: "The team's bonus structure: the structure the team agreed by consensus"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/profit-participation-allocation-to-responsibilities-tmlus-bonus-structure"
+    counterpart: "pt:subdomain/responsibilities-tmlus"
+    operation: "pt:operation/bonus-structure-design/record-bonus-structure"
+
+open_questions:
+  - "The corporate rules for a bonus structure are not recorded and no context-map row brings them into Profit participation allocation, so their source is open in every operation (contract open question 1)."
+  - "No operation carries an approval block: the mode is AI-assisted and the decision is the team's consensus, which no single role approves. Whether the record and the hand-over need a person's confirmation that they match what the team agreed is a role question; no role is agreed yet."
+  - "A member's bonus is personal data in three operations and one event; the flags have not been reviewed by Data Management & Security, and privacy requirements for the hand-over to Payroll & benefits are not written."
+  - "Whether a bonus structure names members is Open (contract open question 5); it is marked as not personal data here and must be reviewed once that is answered."
+  - "Guarantees 3, 7 and 8 (never changes a TMLU; the team pays no bonus itself; promises nothing about payment) have no error code for an attempt to do otherwise."
+  - "No operation receives the outcome of the payout: both context maps show the link to Payroll & benefits one-way."
+  - "The graph has no role id for a team member as such, so the members who take part in the design appear only through the candidate roles."

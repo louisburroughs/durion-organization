@@ -121,6 +121,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/compliant-path-design
+  terms:
+    en:
+    - Compliant-path design
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/cost-of-a-planned-vacancy
   terms:
     en:
@@ -175,6 +184,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/explanation-of-legal-constraints
+  terms:
+    en:
+    - Explanation (of legal constraints)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/feedback-between-team-members
+  terms:
+    en:
+    - Feedback (between team members)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/filed-applications
   terms:
     en:
@@ -197,6 +224,15 @@ entries:
   terms:
     en:
     - Identity
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/legal-constraint
+  terms:
+    en:
+    - Legal constraint
   capabilities: []
   rules: []
   operations: []
@@ -243,10 +279,28 @@ entries:
   documents:
   - bss:contract/candidate-screening-support-to-membership-hiring-screened-candidates
   related: []
+- key: bss:term/onboarding-and-feedback-materials
+  terms:
+    en:
+    - Onboarding and feedback materials
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/onboarding-of-a-new-member
   terms:
     en:
     - Onboarding (of a new member)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/open-point-in-an-explanation
+  terms:
+    en:
+    - Open point (in an explanation)
   capabilities: []
   rules: []
   operations: []
@@ -336,6 +390,15 @@ entries:
   terms:
     en:
     - Recruiting partner
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/release-of-people-practice-materials
+  terms:
+    en:
+    - Release (of people-practice materials)
   capabilities: []
   rules: []
   operations: []
@@ -463,6 +526,15 @@ entries:
   terms:
     en:
     - Team's selection (Business Support Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/third-party-expert-service-legal
+  terms:
+    en:
+    - Third-party expert service (legal)
   capabilities: []
   rules: []
   operations: []

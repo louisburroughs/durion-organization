@@ -1,0 +1,274 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/obligations-register-publication"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/obligations-register-publication"
+contract: "mgmt:catalog/contract/obligations-register-publication"
+
+mode: "ai-led-human-approved"
+provider: "third-party"
+
+realization: provider_handover
+realization_note: "Outside counsel identifies which obligations bind the corporation; the operations describe the hand-over, the hand-back and the publication, not counsel's work."
+
+operations:
+  - id: "mgmt:operation/obligations-register-publication/hand-over-identification-request"
+    purpose: "Hand to outside counsel the question of whether and how a new or changed obligation binds the corporation."
+    kind: command
+    when_to_use: >-
+      Use it when a new or changed law, regulation or binding obligation has come to Compliance,
+      or a risk treatment has created one, and it is not yet known how it binds the corporation.
+    when_not_to_use: >-
+      Do not use it to ask how a team should meet an obligation; that advice sits in Business
+      Support's Regulatory & compliance advisory. It never carries a fact about a person.
+    inputs:
+      - fact: "A new or changed law, regulation or binding obligation"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+        note: "It may have reached Compliance from regulators, from Business Support (legal or privacy obligations) or from Enterprise risk."
+      - fact: "Where the corporation's people and customers are"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "The US states and Canadian provinces involved are not listed (contract Inputs)."
+    outputs:
+      - fact: "The question of which obligations bind the corporation"
+        to: "external party: external legal counsel"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [6]
+    errors:
+      - "mgmt.provider-unavailable.counsel-identification-not-delivered"
+      - "mgmt.undecided.jurisdictions-not-listed"
+    permission: "mgmt:permission/obligations-register-publication/hand-over-identification-request"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+        - "mgmt:role/trade-compliance-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/compliance-officer"
+      moment: before_effect
+      what_is_approved: "That the question goes to outside counsel."
+    open: true
+    open_note: "Who engages outside counsel for this work is not reconciled between the two teams' maps (entry, open question 6), and the places an obligation may depend on are not listed (open question 4)."
+
+  - id: "mgmt:operation/obligations-register-publication/record-counsel-identification"
+    purpose: "Record what outside counsel reports back: whether and how the obligation binds the corporation."
+    kind: command
+    when_to_use: >-
+      Use it when outside counsel delivers its identification for a question that was handed over.
+    when_not_to_use: >-
+      Do not use it to publish anything; recording is not publication. Do not record a view
+      that did not come from counsel as counsel's identification.
+    inputs:
+      - fact: "Outside counsel's identification"
+        from: "external party: external legal counsel"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Outside counsel's identification, held in Compliance"
+        to: "mgmt:subdomain/compliance"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [6]
+    errors:
+      - "mgmt.provider-unavailable.counsel-identification-not-delivered"
+    permission: "mgmt:permission/obligations-register-publication/record-counsel-identification"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/compliance-officer"
+      moment: before_effect
+      what_is_approved: "That what is recorded is counsel's identification for this question."
+    open: true
+    open_note: "What happens when counsel cannot say whether an obligation binds is open (contract, error behaviour)."
+
+  - id: "mgmt:operation/obligations-register-publication/propose-register-version"
+    purpose: "Draft a new version of the obligations register: each binding obligation with its required controls."
+    kind: command
+    when_to_use: >-
+      Use it when counsel's identification is recorded and the controls that meet the obligation
+      are defined, or when an obligation already published has changed.
+    when_not_to_use: >-
+      Do not use it for an obligation with no required control; that obligation is left out.
+      A draft is never shown to a domain as published.
+    inputs:
+      - fact: "Outside counsel's identification"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+      - fact: "The required controls"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+        note: "Open: who defines the controls and their owners."
+      - fact: "An obligation or control a risk treatment creates"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: conditional
+        note: "When a risk treatment creates one."
+      - fact: "Sanctions and export-control obligations"
+        from: "mgmt:role/trade-compliance-officer"
+        personal_data: false
+        required: conditional
+        note: "When the trade-compliance programme has one for the register."
+    outputs:
+      - fact: "The drafted version of the obligations register, awaiting approval"
+        to: "mgmt:role/compliance-officer"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 3, 6]
+    errors:
+      - "mgmt.not-ready.required-controls-not-defined"
+      - "mgmt.undecided.published-form-of-obligations"
+      - "mgmt.undecided.jurisdictions-not-listed"
+      - "mgmt.undecided.register-and-advisory-view-differ"
+    permission: "mgmt:permission/obligations-register-publication/propose-register-version"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+        - "mgmt:role/trade-compliance-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/compliance-officer"
+      moment: before_effect
+      what_is_approved: "The version of the register, before any domain can read it as published."
+    open: true
+    open_note: "The form an obligation is published in is not yet a catalog entry (entry, open question 2), and who defines the required controls is open (open question 7)."
+
+  - id: "mgmt:operation/obligations-register-publication/approve-register-version"
+    purpose: "Approve a drafted version of the obligations register, which publishes it for every domain."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has read the drafted version against
+      counsel's identification and the required controls.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not advise any team and approves no team's work.
+      A draft that is not accepted is changed and proposed again.
+    inputs:
+      - fact: "The drafted version of the obligations register"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The published version of the obligations register"
+        to: "mgmt:subdomain/compliance"
+        personal_data: false
+      - fact: "Regulatory requirements"
+        to: "mgmt:subdomain/standards"
+        personal_data: false
+      - fact: "Employment rules"
+        to: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+      - fact: "Payroll tax and employment rules"
+        to: "mgmt:subdomain/payroll-benefits"
+        personal_data: false
+      - fact: "Securities and offering rules"
+        to: "mgmt:subdomain/new-investor-relations"
+        personal_data: false
+      - fact: "Tax rules"
+        to: "mgmt:subdomain/tax-statutory-filings"
+        personal_data: false
+      - fact: "Health and safety obligations"
+        to: "mgmt:subdomain/organizational-well-being"
+        personal_data: false
+      - fact: "Obligations"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+      - fact: "Legal obligations"
+        to: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+      - fact: "Privacy obligations"
+        to: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [1, 2, 3, 4, 5, 6]
+    errors:
+      - "mgmt.declined.obligations-version-not-accepted"
+      - "mgmt.not-ready.required-controls-not-defined"
+      - "mgmt.undecided.obligation-change-notice"
+    permission: "mgmt:permission/obligations-register-publication/approve-register-version"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/compliance-officer"
+      moment: before_effect
+      what_is_approved: "That this version of the obligations and their required controls is the one every domain uses."
+    open: true
+    open_note: "What the approval covers (the match with counsel's identification, or the legal judgement itself) is open (entry, open question 9), as is how a changed obligation reaches a domain no context-map row covers, People Enablement among them (open question 1)."
+
+  - id: "mgmt:operation/obligations-register-publication/read-published-obligations"
+    purpose: "Read the obligations and required controls of the last published version that apply to a subject and place."
+    kind: query
+    when_to_use: >-
+      Use it when a domain needs the obligations that bind what it is doing, as published.
+      Every domain reads the same version.
+    when_not_to_use: >-
+      Do not use it for advice on how to meet an obligation; ask Regulatory & compliance advisory.
+      An empty answer is not a statement that no obligation exists.
+    inputs:
+      - fact: "The subject, and the place where it matters, the obligations are asked for"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Named by kind only (for example hiring in a US state); never a person."
+    outputs:
+      - fact: "The published version of the obligations register, for that subject and place"
+        to: "open"
+        personal_data: false
+    preconditions: []
+    guarantees: [2, 4, 6]
+    errors:
+      - "mgmt.not-found.obligation-not-in-register"
+      - "mgmt.not-ready.obligations-version-not-approved"
+      - "mgmt.undecided.jurisdictions-not-listed"
+    permission: "mgmt:permission/obligations-register-publication/read-published-obligations"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+        - "mgmt:role/trade-compliance-officer"
+        - "mgmt:role/standards-steward"
+        - "mgmt:role/enterprise-risk-officer"
+        - "mgmt:role/people-and-pay-framework-steward"
+        - "mgmt:role/payroll-and-benefits-administrator"
+        - "mgmt:role/well-being-and-safety-coordinator"
+        - "mgmt:role/financial-controller"
+        - "bss:role/regulatory-advisor"
+        - "bss:role/privacy-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "The callers listed are the roles on the links the context maps carry; the context map says every domain consumes the publication, so the list is not complete. Whether People Enablement's People-practice trainer reads the register directly is open (entry, open question 1)."
+
+events:
+  - id: "mgmt:event/obligations-register-publication/register-version-published"
+    direction: emits
+    fact: "That a new version of the obligations register has been published"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/compliance-to-regulatory-compliance-advisory-legal-obligations"
+    counterpart: "bss:subdomain/regulatory-compliance-advisory"
+    operation: "mgmt:operation/obligations-register-publication/approve-register-version"
+
+open_questions:
+  - "No context-map row and no cross-domain contract carries a changed employment obligation to Business Support's People-practice training & materials, so no event is defined for it (gap in bss:journey/framework-or-law-change-realignment, stage 1)."
+  - "Outside counsel is an external party on the Management context map (External legal counsel and Compliance, Regulatory advice), but no contract covers the link, so no event is defined for the hand-over or the hand-back."
+  - "The links to Standards, Talent acquisition, Payroll & benefits, New investor relations, Tax & statutory filings, Organizational well-being and Privacy & data protection have context-map rows and no cross-domain contract yet; only the link to Regulatory & compliance advisory has one, so only that event is defined."
+  - "No operation records a decline: a draft that is not accepted simply stays unpublished and is proposed again (mgmt.declined.obligations-version-not-accepted)."
+  - "No operation receives a new or changed obligation from Business Support or Enterprise risk; they are input facts held in Compliance, not commands."
+  - "Whether the register is the knowledge catalog itself or a record of its own is not stated (entry, open question 3); the design assumes neither."

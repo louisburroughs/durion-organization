@@ -1369,6 +1369,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI can draft and index each decision record, but members must confirm it states what they actually agreed."
+    sources: ["pt:catalog/capability/team-decision-record", "pt:catalog/contract/team-decision-record"]
   - id: pt:capability/emergency-referral-and-response
     type: Capability
     label: "Emergency referral and response"
@@ -1674,6 +1675,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Fairness and trust between members need people to set the structure; calculating and sending allocations is then rule-based."
+    sources: ["pt:catalog/capability/bonus-structure-design", "pt:catalog/contract/bonus-structure-design"]
   - id: pt:capability/marketing-fund-allocation
     type: Capability
     label: "Marketing fund allocation"
@@ -5627,6 +5629,102 @@ nodes:
       provider: in-house
       mode_reason: "AI drafts the role description from the identified need; the team approves it before asking for the vacancy to be opened. Mirrors Business Support's filler of the same slot (decision of 5 December 2026 that every team fills every slot); not yet reviewed by the team's domain agent."
     sources: ["pt:catalog/capability/vacancy-definition"]
+  - id: pt:policy/bonus-structure-within-corporate-rules
+    type: Rule
+    label: "The team sets its own bonus structure, within corporate rules"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["pt:catalog/policy/bonus-structure-within-corporate-rules"]
+  - id: pt:specification/bonus-structure-design
+    type: Document
+    label: "Bonus structure design (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/bonus-structure-design"]
+  - id: pt:specification/team-decision-record
+    type: Document
+    label: "Team decision record (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/team-decision-record"]
+  - id: pt:contract/bonus-structure-design
+    type: Document
+    label: "Bonus structure design: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/bonus-structure-design"]
+  - id: pt:contract/profit-participation-allocation-to-payroll-benefits-bonus-allocations
+    type: Document
+    label: "Profit participation allocation to Payroll & benefits, bonus allocations: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/profit-participation-allocation-to-payroll-benefits-bonus-allocations"]
+  - id: pt:contract/profit-participation-allocation-to-responsibilities-tmlus-bonus-structure
+    type: Document
+    label: "Profit participation allocation to Responsibilities & TMLUs, bonus structure: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/profit-participation-allocation-to-responsibilities-tmlus-bonus-structure"]
+  - id: pt:contract/team-decision-record
+    type: Document
+    label: "Team decision record: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/team-decision-record"]
+  - id: pt:term/bonus-structure
+    type: Concept
+    label: "Bonus structure"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/bonus-allocation
+    type: Concept
+    label: "Bonus allocation"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/bonus-portion-of-the-profit-share
+    type: Concept
+    label: "Bonus portion (of the profit share)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/corporate-rules-for-a-bonus-structure
+    type: Concept
+    label: "Corporate rules (for a bonus structure)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/team-decision-record
+    type: Concept
+    label: "Team decision record"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/decision-entry
+    type: Concept
+    label: "Decision entry"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
 
 edges:
   - from: pt:domain/product-development
@@ -18286,3 +18384,111 @@ edges:
     props:
       basis: "Management domain map, decisions of 5 December 2026"
       note: "The candidates are for a vacancy opened within corporate hiring procedures."
+  - from: pt:capability/bonus-structure-design
+    to: pt:policy/bonus-structure-within-corporate-rules
+    type: governed_by
+  - from: pt:subdomain/profit-participation-allocation
+    to: pt:policy/bonus-structure-within-corporate-rules
+    type: governed_by
+  - from: pt:subdomain/product-roadmap-improvement
+    to: mgmt:contract/strategy-to-product-roadmap-improvement-strategic-themes
+    type: documented_by
+  - from: pt:capability/bonus-structure-design
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/bonus-structure-design
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: pt:capability/bonus-structure-design
+    to: pt:specification/bonus-structure-design
+    type: documented_by
+  - from: pt:capability/team-decision-record
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/team-decision-record
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: pt:capability/team-decision-record
+    to: pt:specification/team-decision-record
+    type: documented_by
+  - from: pt:capability/bonus-structure-design
+    to: pt:contract/bonus-structure-design
+    type: documented_by
+  - from: pt:subdomain/profit-participation-allocation
+    to: pt:contract/profit-participation-allocation-to-payroll-benefits-bonus-allocations
+    type: documented_by
+  - from: pt:subdomain/profit-participation-allocation
+    to: pt:contract/profit-participation-allocation-to-responsibilities-tmlus-bonus-structure
+    type: documented_by
+  - from: pt:subdomain/responsibilities-tmlus
+    to: pt:contract/profit-participation-allocation-to-responsibilities-tmlus-bonus-structure
+    type: documented_by
+  - from: pt:capability/team-decision-record
+    to: pt:contract/team-decision-record
+    type: documented_by
+  - from: pt:capability/member-selection-and-hiring
+    to: mgmt:capability/workforce-planning
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Journey stage 2 before stage 4; how intentions are gathered is open."
+  - from: pt:capability/team-decision-record
+    to: mgmt:capability/bonus-payout
+    type: precedes
+    props:
+      basis: "pt:journey/bonus-structure-and-payout stages"
+      note: "Stage 3 before stage 4; no source makes the record a precondition of the payout."
+  - from: pt:capability/bonus-structure-design
+    to: mgmt:capability/bonus-payout
+    type: precedes
+    props:
+      basis: "pt:journey/bonus-structure-and-payout stages"
+      note: "Stage 2 before stage 4; the payout does not test the structure."
+  - from: pt:capability/bonus-structure-design
+    to: pt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/bonus-structure-design.md; pt:catalog/invariant/consensus-not-voting"
+      note: "A structure is the team's, and allocations are sent, only on the team's consensus decision (preconditions 3 and 5). The draft itself is written before the consensus."
+  - from: pt:capability/bonus-structure-design
+    to: pt:capability/team-decision-record
+    type: precedes
+    props:
+      basis: "pt:journey/bonus-structure-and-payout stages 2 and 3"
+      note: "Stage 2 before stage 3; no source shows this capability uses the record."
+  - from: pt:capability/team-decision-record
+    to: pt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/team-decision-record.md; pt:catalog/invariant/consensus-not-voting"
+      note: "Precondition 1: only a decision the team reached by consensus is recorded; both at stage 3."
+  - from: pt:contract/profit-participation-allocation-to-payroll-benefits-bonus-allocations
+    to: pt:term/bonus-allocation
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/profit-participation-allocation-to-payroll-benefits-bonus-allocations
+    to: pt:term/bonus-structure
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/profit-participation-allocation-to-payroll-benefits-bonus-allocations
+    to: pt:term/profit-participation
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/profit-participation-allocation-to-responsibilities-tmlus-bonus-structure
+    to: pt:term/bonus-structure
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/profit-participation-allocation-to-responsibilities-tmlus-bonus-structure
+    to: pt:term/responsibility
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/profit-participation-allocation-to-responsibilities-tmlus-bonus-structure
+    to: pt:term/tmlu-team-member-letter-of-understanding
+    type: relates_to
+    props:
+      role: "shared-meaning"

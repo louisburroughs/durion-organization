@@ -1,0 +1,222 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/benefits-programme-design"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/benefits-programme-design"
+contract: "mgmt:catalog/contract/benefits-programme-design"
+
+mode: "ai-led-human-approved"
+provider: "third-party"
+
+realization: provider_handover
+realization_note: "A benefits adviser prepares the options; the operations describe the hand-over and the hand-back, not the adviser's work."
+
+operations:
+  - id: "mgmt:operation/benefits-programme-design/hand-over-design-brief"
+    purpose: "Hand the design brief for the benefits programme to the benefits adviser, so that options can be prepared."
+    kind: command
+    when_to_use: >-
+      Use it when a benefits programme is to be chosen or reshaped: when the agreed people strategy
+      is carried into benefits, when a plan comes up for renewal, or when a retention review calls
+      for a change.
+    when_not_to_use: >-
+      Do not use it to hand over personal data about any employee: what may be given to an adviser
+      is open. Do not use it to engage or contract an adviser or a provider; buying sits in Procurement.
+    inputs:
+      - fact: "What the programme is to achieve"
+        from: "mgmt:role/well-being-and-safety-coordinator"
+        personal_data: false
+        required: always
+        note: "Open: what the brief holds."
+      - fact: "The agreed people strategy"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: conditional
+        note: "When the design follows a people strategy."
+      - fact: "The current plans, their take-up and engagement signals"
+        from: "mgmt:subdomain/payroll-benefits"
+        personal_data: false
+        required: conditional
+        note: "When a programme already exists; in aggregate. Engagement signals come from Organizational well-being itself."
+      - fact: "The benefits obligations that apply"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: no context-map row carries benefits obligations from Compliance (contract open question 5)."
+    outputs:
+      - fact: "The design brief, as needed to prepare options"
+        to: "external party: benefits and wellness provider"
+        personal_data: false
+    preconditions: []
+    guarantees: [5]
+    errors:
+      - "mgmt.undecided.benefits-adviser-not-defined"
+      - "mgmt.undecided.workforce-facts-for-benefits-design"
+      - "mgmt.undecided.benefits-obligations-by-work-location"
+      - "mgmt.provider-unavailable.benefits-options-not-delivered"
+    permission: "mgmt:permission/benefits-programme-design/hand-over-design-brief"
+    callers:
+      roles:
+        - "mgmt:role/well-being-and-safety-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/well-being-and-safety-coordinator"
+      moment: before_effect
+      what_is_approved: "What goes to the benefits adviser, and that it holds no personal data."
+    open: true
+    open_note: "Who the adviser is, how one is engaged and what may be given to one are open (contract open questions 4 and 5)."
+
+  - id: "mgmt:operation/benefits-programme-design/record-adviser-options"
+    purpose: "Record the options the benefits adviser hands back."
+    kind: command
+    when_to_use: >-
+      Use it when the adviser delivers options for a brief that was handed over.
+    when_not_to_use: >-
+      Do not use it to choose among the options or to put a plan on offer. The adviser's own terms
+      are translated at the edge and do not become Management Team terms.
+    inputs:
+      - fact: "The options the benefits adviser prepared"
+        from: "external party: benefits and wellness provider"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The options, held in Organizational well-being"
+        to: "mgmt:subdomain/organizational-well-being"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [5]
+    errors:
+      - "mgmt.provider-unavailable.benefits-options-not-delivered"
+    permission: "mgmt:permission/benefits-programme-design/record-adviser-options"
+    callers:
+      roles:
+        - "mgmt:role/well-being-and-safety-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/well-being-and-safety-coordinator"
+      moment: before_effect
+      what_is_approved: "That the options recorded are the adviser's options for this brief."
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/benefits-programme-design/propose-benefits-programme"
+    purpose: "Prepare a benefits programme from the adviser's options for a person to choose and approve."
+    kind: command
+    when_to_use: >-
+      Use it when the adviser's options are recorded and a programme is to be put forward, with
+      the views of the roles that contribute on administrability and on fit with the reward offer.
+    when_not_to_use: >-
+      Do not use it to put a plan on offer: a proposal is not a programme. It enrols nobody.
+    inputs:
+      - fact: "The options the benefits adviser prepared"
+        from: "mgmt:subdomain/organizational-well-being"
+        personal_data: false
+        required: always
+      - fact: "The agreed people strategy"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: conditional
+        note: "When the design follows a people strategy."
+    outputs:
+      - fact: "The proposed benefits programme, awaiting approval"
+        to: "mgmt:role/well-being-and-safety-coordinator"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 4]
+    errors:
+      - "mgmt.provider-unavailable.benefits-options-not-delivered"
+      - "mgmt.undecided.benefits-obligations-by-work-location"
+      - "mgmt.undecided.benefits-programme-change-with-enrolments"
+    permission: "mgmt:permission/benefits-programme-design/propose-benefits-programme"
+    callers:
+      roles:
+        - "mgmt:role/well-being-and-safety-coordinator"
+        - "mgmt:role/reward-and-retention-specialist"
+        - "mgmt:role/payroll-and-benefits-administrator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/well-being-and-safety-coordinator"
+      moment: before_effect
+      what_is_approved: "The benefits programme to be offered to employees, chosen among the adviser's options."
+    open: true
+    open_note: "Whether the Management Team's consensus decision or an approval of the cost is also needed is open (contract open question 3)."
+
+  - id: "mgmt:operation/benefits-programme-design/approve-benefits-programme"
+    purpose: "Approve a proposed benefits programme, so that its plans are the benefit plans on offer."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the accountable role has chosen among the options and accepts
+      the proposed programme.
+    when_not_to_use: >-
+      Never called by an AI agent. It contracts no provider, configures no plan and enrols nobody.
+    inputs:
+      - fact: "The proposed benefits programme"
+        from: "mgmt:subdomain/organizational-well-being"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved benefits programme: the benefit plans on offer"
+        to: "mgmt:subdomain/payroll-benefits"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "mgmt.not-ready.benefits-programme-not-approved"
+      - "mgmt.declined.benefits-programme-not-approved"
+      - "mgmt.undecided.benefits-programme-change-with-enrolments"
+    permission: "mgmt:permission/benefits-programme-design/approve-benefits-programme"
+    callers:
+      roles:
+        - "mgmt:role/well-being-and-safety-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/well-being-and-safety-coordinator"
+      moment: before_effect
+      what_is_approved: "That this programme is the one offered to employees."
+    open: true
+    open_note: "Whether a further agreement or cost approval is needed before a plan is on offer is open (contract open question 3). Declining is recorded by not approving; mgmt.declined.benefits-programme-not-approved is returned to the proposer."
+
+  - id: "mgmt:operation/benefits-programme-design/read-plans-on-offer"
+    purpose: "Read the benefit plans on offer under the approved programme."
+    kind: query
+    when_to_use: >-
+      Use it when benefits administration needs to know which plans an employee may choose among.
+    when_not_to_use: >-
+      Do not use it to read a proposed programme as if it were on offer. It returns nothing about
+      any employee.
+    inputs: []
+    outputs:
+      - fact: "The approved benefits programme: the benefit plans on offer"
+        to: "mgmt:subdomain/payroll-benefits"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [2, 3]
+    errors:
+      - "mgmt.not-ready.no-benefit-plan-on-offer"
+    permission: "mgmt:permission/benefits-programme-design/read-plans-on-offer"
+    callers:
+      roles:
+        - "mgmt:role/payroll-and-benefits-administrator"
+        - "mgmt:role/well-being-and-safety-coordinator"
+        - "mgmt:role/reward-and-retention-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "The benefits provider is an external party on the context map, but no contract covers an external-party row (contract open question 1), so no event is defined for the hand-over or the hand-back."
+  - "Whether a benefits adviser or broker is the context map's 'Benefits & wellness providers' or a further party is not recorded; the operations use that party's kind."
+  - "The plans on offer pass to Payroll & benefits inside Human Resources (one domain, shared model); no cross-domain contract is needed or referenced."
+  - "Engaging the adviser and contracting providers sit in Procurement, and no context-map row links it to Organizational well-being; no operation here buys anything."
+  - "No operation hands personal data to an adviser. If the steward decides that facts about individual employees may be given, hand-over-design-brief changes and its personal-data flag with it."

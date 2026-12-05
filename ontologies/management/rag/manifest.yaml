@@ -855,3 +855,219 @@ sources:
     licence: "Government of Canada; reuse terms not checked; linked only, not stored"
     reviewed: 2026-12-04
     notes: "Cited in research note mgmt:rag/research-note-employee-records-and-benefits."
+  - id: mgmt:rag/research-note-workforce-reduction-notice
+    title: "Research note: collective separations and notice duties (US federal, Canada federal)"
+    kind: research-note
+    path: sources/research-notes/workforce-reduction-notice.md
+    area: human-resources
+    owner: TBD
+    licence: "Internal Durion research note; paraphrases public sources, which are linked and not stored"
+    reviewed: 2026-12-05
+    notes: "Evidence gathered by the research librarian on 5 December 2026. Paraphrase of fetched pages, read through a fetch summary; verify wording against the source before relying on it. Not policy."
+  - id: mgmt:rag/law-29-2101
+    title: "29 U.S.C. \xA7 2101 (Cornell LII (US Code))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/uscode/text/29/2101"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-05
+    notes: "Cited in research note mgmt:rag/research-note-workforce-reduction-notice."
+  - id: mgmt:rag/law-29-2102
+    title: "29 U.S.C. \xA7 2102 (Cornell LII (US Code))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/uscode/text/29/2102"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-05
+    notes: "Cited in research note mgmt:rag/research-note-workforce-reduction-notice."
+  - id: mgmt:rag/law-29-2104
+    title: "29 U.S.C. \xA7 2104 (Cornell LII (US Code))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/uscode/text/29/2104"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-05
+    notes: "Cited in research note mgmt:rag/research-note-workforce-reduction-notice."
+  - id: mgmt:rag/law-20-639-3
+    title: "20 CFR \xA7 639.3 (Cornell LII (CFR))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/cfr/text/20/639.3"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-05
+    notes: "Cited in research note mgmt:rag/research-note-workforce-reduction-notice."
+  - id: mgmt:rag/canada-reports-termination-html
+    title: "Termination, layoff or dismissal (modified 2026-07-23) (ESDC)"
+    kind: other
+    url: "https://www.canada.ca/en/employment-social-development/services/labour-standards/reports/termination.html"
+    area: human-resources
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-05
+    notes: "Cited in research note mgmt:rag/research-note-workforce-reduction-notice."
+  - id: mgmt:rag/canada-workplace-federally-regulated-industries-html
+    title: "List of federally regulated industries and workplaces (2026-01-30) (Government of Canada)"
+    kind: other
+    url: "https://www.canada.ca/en/services/jobs/workplace/federally-regulated-industries.html"
+    area: human-resources
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-05
+    notes: "Cited in research note mgmt:rag/research-note-workforce-reduction-notice."
+  - id: mgmt:rag/research-note-bonus-pay-overtime-and-withholding
+    title: "Research note: bonus pay, the regular rate and withholding (US federal, Canada federal)"
+    kind: research-note
+    path: sources/research-notes/bonus-pay-overtime-withholding.md
+    area: human-resources
+    owner: TBD
+    licence: "Internal Durion research note; paraphrases public sources, which are linked and not stored"
+    reviewed: 2026-12-05
+    notes: "Evidence gathered by the research librarian on 5 December 2026. Paraphrase of fetched pages, read through a fetch summary; verify wording against the source before relying on it. Not policy."
+  - id: mgmt:rag/law-29-207
+    title: "29 U.S.C. \xA7 207 (Cornell LII (US Code))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/uscode/text/29/207"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-05
+    notes: "Cited in research note mgmt:rag/research-note-bonus-pay-overtime-and-withholding."
+  - id: mgmt:rag/law-29-778-211
+    title: "29 CFR \xA7 778.211 (Cornell LII (CFR))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/cfr/text/29/778.211"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-05
+    notes: "Cited in research note mgmt:rag/research-note-bonus-pay-overtime-and-withholding."
+  - id: mgmt:rag/dol-fact-sheets-56c-bonuses
+    title: "Fact Sheet #56C (revised December 2019) (US Department of Labor, Wage and Hour Division)"
+    kind: other
+    url: "https://www.dol.gov/agencies/whd/fact-sheets/56c-bonuses"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-05
+    notes: "Cited in research note mgmt:rag/research-note-bonus-pay-overtime-and-withholding."
+  - id: mgmt:rag/law-29-778-209
+    title: "29 CFR \xA7 778.209 (Cornell LII (CFR))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/cfr/text/29/778.209"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-05
+    notes: "Cited in research note mgmt:rag/research-note-bonus-pay-overtime-and-withholding."
+  - id: mgmt:rag/law-29-541-602
+    title: "29 CFR \xA7 541.602 (Cornell LII (CFR))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/cfr/text/29/541.602"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-05
+    notes: "Cited in research note mgmt:rag/research-note-bonus-pay-overtime-and-withholding."
+  - id: mgmt:rag/law-26-31-3402-g-1
+    title: "26 CFR \xA7 31.3402(g)-1 (Cornell LII (CFR))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/cfr/text/26/31.3402(g)-1"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-05
+    notes: "Cited in research note mgmt:rag/research-note-bonus-pay-overtime-and-withholding."
+  - id: mgmt:rag/canada-special-payments-special-payments-chart-html
+    title: "Special payments chart (modified 2026-05-05) (CRA)"
+    kind: other
+    url: "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/special-payments/special-payments-chart.html"
+    area: human-resources
+    owner: TBD
+    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    reviewed: 2026-12-05
+    notes: "Cited in research note mgmt:rag/research-note-bonus-pay-overtime-and-withholding."
+  - id: mgmt:rag/research-note-benefit-programme-federal-frame
+    title: "Research note: federal frame for a benefits programme, additions (US federal, Canada federal)"
+    kind: research-note
+    path: sources/research-notes/benefit-programme-federal-frame.md
+    area: human-resources
+    owner: TBD
+    licence: "Internal Durion research note; paraphrases public sources, which are linked and not stored"
+    reviewed: 2026-12-05
+    notes: "Evidence gathered by the research librarian on 5 December 2026. Paraphrase of fetched pages, read through a fetch summary; verify wording against the source before relying on it. Not policy."
+  - id: mgmt:rag/law-29-1002
+    title: "29 U.S.C. \xA7 1002 (Cornell LII (US Code))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/uscode/text/29/1002"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-05
+    notes: "Cited in research note mgmt:rag/research-note-benefit-programme-federal-frame."
+  - id: mgmt:rag/law-29-1003
+    title: "29 U.S.C. \xA7 1003 (Cornell LII (US Code))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/uscode/text/29/1003"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-05
+    notes: "Cited in research note mgmt:rag/research-note-benefit-programme-federal-frame."
+  - id: mgmt:rag/law-29-1102
+    title: "29 U.S.C. \xA7 1102 (Cornell LII (US Code))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/uscode/text/29/1102"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-05
+    notes: "Cited in research note mgmt:rag/research-note-benefit-programme-federal-frame."
+  - id: mgmt:rag/law-29-1104
+    title: "29 U.S.C. \xA7 1104 (Cornell LII (US Code))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/uscode/text/29/1104"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-05
+    notes: "Cited in research note mgmt:rag/research-note-benefit-programme-federal-frame."
+  - id: mgmt:rag/law-29-2510-3-1
+    title: "29 CFR \xA7 2510.3-1 (Cornell LII (CFR))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/cfr/text/29/2510.3-1"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-05
+    notes: "Cited in research note mgmt:rag/research-note-benefit-programme-federal-frame."
+  - id: mgmt:rag/law-29-2510-3-2
+    title: "29 CFR \xA7 2510.3-2 (Cornell LII (CFR))"
+    kind: regulation
+    url: "https://www.law.cornell.edu/cfr/text/29/2510.3-2"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-05
+    notes: "Cited in research note mgmt:rag/research-note-benefit-programme-federal-frame."
+  - id: mgmt:rag/irs-employers-determining-if-an-employer-is-an-applicable-la
+    title: "Determining if an employer is an applicable large employer (reviewed 08-Aug-2026) (IRS)"
+    kind: other
+    url: "https://www.irs.gov/affordable-care-act/employers/determining-if-an-employer-is-an-applicable-large-employer"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-05
+    notes: "Cited in research note mgmt:rag/research-note-benefit-programme-federal-frame."
+  - id: mgmt:rag/irs-employers-information-reporting-by-applicable-large-empl
+    title: "Information reporting by applicable large employers (reviewed 14-Sep-2026) (IRS)"
+    kind: other
+    url: "https://www.irs.gov/affordable-care-act/employers/information-reporting-by-applicable-large-employers"
+    area: human-resources
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-05
+    notes: "Cited in research note mgmt:rag/research-note-benefit-programme-federal-frame."

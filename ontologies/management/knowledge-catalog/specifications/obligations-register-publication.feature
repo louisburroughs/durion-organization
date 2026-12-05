@@ -1,0 +1,47 @@
+# id: mgmt:catalog/specification/obligations-register-publication
+# status: draft
+# steward: TBD
+# capability: mgmt:capability/obligations-register-publication
+# sources: ontologies/management/domain-models/domain-map.md (Risk & Compliance; Compliance),
+#          ontologies/management/domain-models/context-map.md (section 2, Risk & Compliance to all domains;
+#          section 3, External legal counsel and Compliance; Business Support Team and Compliance),
+#          ontologies/management/knowledge-graph/graph.yaml (candidate description and mode)
+# rules: mgmt:catalog/policy/obligations-published-once-for-every-domain
+# Not covered, because undecided: how a changed obligation reaches People Enablement; what happens when
+# outside counsel cannot say whether an obligation binds; obligations of US states and Canadian provinces
+# (the places are not listed); a difference between the register and Business Support's view of the
+# obligations; when a published version takes effect. No scenario states a law.
+# See Open questions in capabilities/obligations-register-publication.md.
+Feature: Obligations register publication
+
+  Scenario: A binding obligation is published with its required controls
+    Given outside counsel has identified an obligation that binds the corporation
+    And the controls that meet the obligation are defined
+    When the Compliance officer approves a version of the obligations register that holds the obligation
+    Then the obligation is published with its required controls
+    And the version is available to every domain
+
+  Scenario: Every domain uses the same published version
+    Given a version of the obligations register is published
+    When two domains read the obligations that apply to them
+    Then both read from the same published version
+    And neither keeps a version of its own
+
+  Scenario: A changed obligation is published as a new version
+    Given an obligation in the published obligations register has changed
+    When the Compliance officer approves the register with the change
+    Then the change is published as a new version of the register
+    And the earlier version can still be told apart from the new one
+
+  Scenario: Nothing is published without approval
+    Given a version of the obligations register has been drafted
+    And the Compliance officer has not approved it
+    When a domain reads the obligations register
+    Then the domain reads the last published version
+    And the drafted version is not shown as published
+
+  Scenario: An obligation without required controls is not published
+    Given an obligation has been identified as binding the corporation
+    And no control that meets it is defined
+    When a version of the obligations register is drafted
+    Then the obligation is not published in that version
