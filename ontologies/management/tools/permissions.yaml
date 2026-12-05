@@ -1216,6 +1216,56 @@ permissions:
   ai_agent: none
   description: Decline a prepared change to the finance system's configuration so that the system keeps what it held.
   described: true
+- id: mgmt:permission/financial-statement-preparation/propose-financial-statements
+  capability: mgmt:capability/financial-statement-preparation
+  kind: command
+  operations:
+  - mgmt:operation/financial-statement-preparation/propose-financial-statements
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/financial-statement-preparation/approve-financial-statements
+  capability: mgmt:capability/financial-statement-preparation
+  kind: command
+  operations:
+  - mgmt:operation/financial-statement-preparation/approve-financial-statements
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/financial-statement-preparation/decline-financial-statements
+  capability: mgmt:capability/financial-statement-preparation
+  kind: command
+  operations:
+  - mgmt:operation/financial-statement-preparation/decline-financial-statements
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/financial-statement-preparation/read-financial-statements
+  capability: mgmt:capability/financial-statement-preparation
+  kind: query
+  operations:
+  - mgmt:operation/financial-statement-preparation/read-financial-statements
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/financial-statement-preparation/record-audit-answer
+  capability: mgmt:capability/financial-statement-preparation
+  kind: command
+  operations:
+  - mgmt:operation/financial-statement-preparation/record-audit-answer
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/funding-envelope-accounting/record-funding-envelope
   capability: mgmt:capability/funding-envelope-accounting
   kind: command
@@ -1696,6 +1746,36 @@ permissions:
   ai_agent: none
   description: Lets the holder see whether a member's resignation has been received in the team and passed on. People only; no AI agent.
   described: true
+- id: mgmt:permission/member-tmlu-agreement/read-tmlu-status
+  capability: mgmt:capability/member-tmlu-agreement
+  kind: query
+  operations:
+  - mgmt:operation/member-tmlu-agreement/read-tmlu-status
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/member-tmlu-agreement/propose-tmlu-draft
+  capability: mgmt:capability/member-tmlu-agreement
+  kind: command
+  operations:
+  - mgmt:operation/member-tmlu-agreement/propose-tmlu-draft
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/member-tmlu-agreement/record-tmlu-agreed
+  capability: mgmt:capability/member-tmlu-agreement
+  kind: command
+  operations:
+  - mgmt:operation/member-tmlu-agreement/record-tmlu-agreed
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/new-hire-intake/record-selected-hire
   capability: mgmt:capability/new-hire-intake
   kind: command
@@ -1956,6 +2036,46 @@ permissions:
   ai_agent: with_person
   description: Lets the holder record that the selected person accepted or declined the offer and tell intake.
   described: true
+- id: mgmt:permission/outbound-disclosure-compliance-check/propose-check-result
+  capability: mgmt:capability/outbound-disclosure-compliance-check
+  kind: command
+  operations:
+  - mgmt:operation/outbound-disclosure-compliance-check/propose-check-result
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/outbound-disclosure-compliance-check/approve-clearance
+  capability: mgmt:capability/outbound-disclosure-compliance-check
+  kind: command
+  operations:
+  - mgmt:operation/outbound-disclosure-compliance-check/approve-clearance
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/outbound-disclosure-compliance-check/decline-clearance
+  capability: mgmt:capability/outbound-disclosure-compliance-check
+  kind: command
+  operations:
+  - mgmt:operation/outbound-disclosure-compliance-check/decline-clearance
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/outbound-disclosure-compliance-check/read-check-outcome
+  capability: mgmt:capability/outbound-disclosure-compliance-check
+  kind: query
+  operations:
+  - mgmt:operation/outbound-disclosure-compliance-check/read-check-outcome
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/outplacement-support/propose-outplacement-arrangement
   capability: mgmt:capability/outplacement-support
   kind: command
@@ -2586,6 +2706,36 @@ permissions:
   ai_agent: none
   description: May approve or decline drafted competencies, so that they stand as what the role requires. A person only; never an AI agent.
   described: true
+- id: mgmt:permission/shared-vendor-contract-ownership/record-shared-vendor-contract
+  capability: mgmt:capability/shared-vendor-contract-ownership
+  kind: command
+  operations:
+  - mgmt:operation/shared-vendor-contract-ownership/record-shared-vendor-contract
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/shared-vendor-contract-ownership/publish-shared-vendor-contract
+  capability: mgmt:capability/shared-vendor-contract-ownership
+  kind: command
+  operations:
+  - mgmt:operation/shared-vendor-contract-ownership/publish-shared-vendor-contract
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/shared-vendor-contract-ownership/read-shared-vendor-contract
+  capability: mgmt:capability/shared-vendor-contract-ownership
+  kind: query
+  operations:
+  - mgmt:operation/shared-vendor-contract-ownership/read-shared-vendor-contract
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/shareholder-vote-administration/propose-voting-materials
   capability: mgmt:capability/shareholder-vote-administration
   kind: command

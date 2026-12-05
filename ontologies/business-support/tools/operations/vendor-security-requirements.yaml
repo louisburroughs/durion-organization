@@ -1,0 +1,260 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/vendor-security-requirements.
+
+id: "bss:tools/operations/vendor-security-requirements"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/vendor-security-requirements"
+contract: "bss:catalog/contract/vendor-security-requirements"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/vendor-security-requirements/propose-vendor-security-requirements"
+    purpose: "Draft new or changed security requirements that vendors must meet, from the published security policies."
+    kind: command
+    when_to_use: >-
+      Use it when the vendor security requirements are to be written or revised. Nothing is
+      published and nothing is applied to a vendor or a contract until a person approves
+      the draft.
+    when_not_to_use: >-
+      Do not use it to state a requirement the published security policies do not support,
+      or to set a privacy requirement, which is published in Privacy & data protection.
+      Do not use it to assess a vendor.
+    inputs:
+      - fact: "The published security policies"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+        note: "None is in the repository yet (contract open question 7)."
+      - fact: "Privacy requirements for vendors"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: conditional
+        note: "When a requirement concerns a vendor handling personal data."
+    outputs:
+      - fact: "The proposed vendor security requirements, awaiting approval"
+        to: "bss:role/security-risk-architect"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "bss.not-ready.vendor-security-requirements-not-approved"
+    permission: "bss:permission/vendor-security-requirements/propose-vendor-security-requirements"
+    callers:
+      roles:
+        - "bss:role/security-risk-architect"
+        - "bss:role/vendor-security-liaison"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/security-risk-architect"
+      moment: before_effect
+      what_is_approved: "The vendor security requirements, before they are published."
+    open: true
+    open_note: "No security policy and no vendor security requirement is written yet (contract open question 7); what starts a change is not recorded."
+
+  - id: "bss:operation/vendor-security-requirements/approve-vendor-security-requirements"
+    purpose: "Approve proposed vendor security requirements so that they are published."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has reviewed the proposed
+      requirements against the published security policies.
+    when_not_to_use: >-
+      An AI agent never calls it. It approves no vendor, no purchase and no contract.
+    inputs:
+      - fact: "The proposed vendor security requirements, awaiting approval"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The published vendor security requirements"
+        to: "bss:subdomain/vendor-management"
+        personal_data: false
+      - fact: "The record of the approval"
+        to: "bss:subdomain/security-policy-risk"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "bss.declined.vendor-security-requirements-draft-not-accepted"
+      - "bss.undecided.vendor-security-requirements-handover-message"
+    permission: "bss:permission/vendor-security-requirements/approve-vendor-security-requirements"
+    callers:
+      roles:
+        - "bss:role/security-risk-architect"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/security-risk-architect"
+      moment: before_effect
+      what_is_approved: "The vendor security requirements, before they are published."
+    open: true
+    open_note: "A context-map row carries the requirements to Vendor management advice only; every other destination is open (contract open question 2)."
+
+  - id: "bss:operation/vendor-security-requirements/propose-vendor-assessment-result"
+    purpose: "Assess a vendor's evidence against the published requirements and prepare the result for approval."
+    kind: command
+    when_to_use: >-
+      Use it when a team has asked for a vendor to be assessed and has provided the
+      vendor's evidence. The team's request is an input fact here, never something this
+      operation approves.
+    when_not_to_use: >-
+      Do not use it to assess against a draft, to say whether the team may buy, or to say
+      what a vendor that does not meet a requirement must do, which is not decided. Do not
+      use it where it cannot be told whether the evidence may be relied on.
+    inputs:
+      - fact: "A request for an assessment"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "From the team that asks; no context-map row carries it (contract open question 2)."
+      - fact: "The vendor's evidence"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Provided through the team that asks. Which evidence is acceptable, and whether it holds personal data, are open (contract open question 4)."
+      - fact: "Privacy requirements for vendors"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: conditional
+        note: "When the vendor handles personal data."
+    outputs:
+      - fact: "The proposed assessment result, awaiting approval"
+        to: "bss:role/security-risk-architect"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [2, 4]
+    errors:
+      - "bss.not-ready.vendor-evidence-not-provided"
+      - "bss.not-found.no-vendor-security-requirement-published"
+      - "bss.undecided.vendor-evidence-acceptable"
+    permission: "bss:permission/vendor-security-requirements/propose-vendor-assessment-result"
+    callers:
+      roles:
+        - "bss:role/vendor-security-liaison"
+        - "bss:role/security-risk-architect"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/security-risk-architect"
+      moment: before_effect
+      what_is_approved: "The assessment result, before it is passed to the team that asked."
+    open: true
+    open_note: "Which of this capability and Vendor security requirements guidance holds the assessment is open (contract open question 6); which evidence is acceptable is open (open question 4)."
+
+  - id: "bss:operation/vendor-security-requirements/approve-vendor-assessment-result"
+    purpose: "Approve a proposed assessment result so that it is passed to the team that asked."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has reviewed the proposed result
+      against the vendor's evidence and the published requirements.
+    when_not_to_use: >-
+      An AI agent never calls it. It chooses no vendor and approves or refuses no
+      purchase; the team decides what to do with the result.
+    inputs:
+      - fact: "The proposed assessment result, awaiting approval"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved assessment result"
+        to: "open"
+        personal_data: false
+      - fact: "The record of the approval"
+        to: "bss:subdomain/security-policy-risk"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [2, 3, 4]
+    errors:
+      - "bss.declined.vendor-assessment-result-not-accepted"
+      - "bss.undecided.vendor-non-conformance-handling"
+      - "bss.undecided.vendor-security-requirements-handover-message"
+    permission: "bss:permission/vendor-security-requirements/approve-vendor-assessment-result"
+    callers:
+      roles:
+        - "bss:role/security-risk-architect"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/security-risk-architect"
+      moment: before_effect
+      what_is_approved: "The assessment result, before it is passed to the team that asked."
+    open: true
+    open_note: "No context-map row carries a result to the team that asked (contract open question 2); what follows a result of not met is open (open question 3)."
+
+  - id: "bss:operation/vendor-security-requirements/read-vendor-security-requirements"
+    purpose: "Read the published vendor security requirements, the ones that bear on a vendor contract, or an approved assessment result."
+    kind: query
+    when_to_use: >-
+      Use it when a role needs the requirements a vendor must meet. In the contract
+      journey, the Vendor security liaison uses it to identify the published requirements
+      that bear on a vendor contract before it is drafted.
+    when_not_to_use: >-
+      It never returns a draft or an unapproved result. It is not a statement that a
+      vendor meets the requirements, and it does not say whether a contract may be signed.
+      For a customer or partner contract, whether it applies is not decided.
+    inputs:
+      - fact: "The contract request"
+        from: "bss:subdomain/contract-support"
+        personal_data: false
+        required: conditional
+        note: "When the requirements that bear on a contract are identified. No context-map row carries it (contract open question 2)."
+    outputs:
+      - fact: "The published vendor security requirements"
+        to: "bss:role/vendor-security-liaison"
+        personal_data: false
+      - fact: "The requirements that bear on a contract"
+        to: "bss:role/vendor-security-liaison"
+        personal_data: false
+      - fact: "The approved assessment result"
+        to: "open"
+        personal_data: false
+    preconditions: [3, 4]
+    guarantees: [2, 5, 6]
+    errors:
+      - "bss.not-ready.vendor-security-requirements-not-approved"
+      - "bss.not-ready.vendor-assessment-result-not-approved"
+      - "bss.not-found.no-vendor-security-requirement-published"
+      - "bss.undecided.vendor-security-requirements-for-non-vendor-contract"
+      - "bss.undecided.vendor-assessment-required-before-signature"
+      - "bss.undecided.vendor-security-requirements-handover-message"
+    permission: "bss:permission/vendor-security-requirements/read-vendor-security-requirements"
+    callers:
+      roles:
+        - "bss:role/security-risk-architect"
+        - "bss:role/vendor-security-liaison"
+        - "bss:role/privacy-officer"
+        - "bss:role/vendor-relationship-advisor"
+        - "bss:role/contract-counsel"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Only the capability's own roles, the role on the one context-map row and the contract journey's drafting role are listed; the Contract counsel is listed although no row carries the requirements to Contract support (contract open question 2)."
+
+events:
+  - id: "bss:event/vendor-security-requirements/vendor-security-requirements-published"
+    direction: emits
+    fact: "That new or changed vendor security requirements have been approved and published"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/security-policy-risk-to-vendor-management-vendor-security-requirements"
+    counterpart: "bss:subdomain/vendor-management"
+    operation: "bss:operation/vendor-security-requirements/approve-vendor-security-requirements"
+
+open_questions:
+  - "No context-map row and no cross-domain contract carries the requirements, a request for an assessment or a result to Contract support, the Management Team's Procurement, the Technical Team or a Product Team (contract open question 2), so no event is defined for them and the asking team is 'open'."
+  - "What follows when a vendor does not meet a requirement is open (contract open question 3); no exception, decline or withdraw operation is designed."
+  - "Whether an assessment is required before a vendor contract is signed is open (contract open question 5); no check operation that a signature could depend on is designed."
+  - "Whether the capability applies to a customer or partner contract is open (contract open question 1)."
+  - "The vendor's evidence is marked as holding no personal data on an assumption that is to be reviewed (contract open question 4)."
+  - "The design was written for the contract journey; the capability is used by fourteen other journeys whose asking roles are not listed here."

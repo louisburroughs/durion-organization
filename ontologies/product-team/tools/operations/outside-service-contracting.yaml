@@ -1,0 +1,225 @@
+# Tool design for the capability "Outside service contracting". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/outside-service-contracting, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here signs a contract or binds the corporation.
+
+id: "pt:tools/operations/outside-service-contracting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/outside-service-contracting"
+contract: "pt:catalog/contract/outside-service-contracting"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/outside-service-contracting/request-contract"
+    purpose: "Ask the Business Support Team for a contract with an outside service provider, giving the deal facts."
+    kind: command
+    when_to_use: >-
+      Use it when the team has decided to engage an outside service provider
+      that needs a contract and wants contract support for it.
+    when_not_to_use: >-
+      Do not use it for a customer contract (Sales & customer contracts) or for
+      an order that needs no contract (Product purchasing). It decides nothing
+      about the deal and signs nothing.
+    inputs:
+      - fact: "That the team has decided to engage an outside service provider that needs a contract"
+        from: "pt:role/team-purchasing-coordinator"
+        personal_data: false
+        required: always
+        note: "Whether it is a collective decision is open (contract open question 5)."
+      - fact: "The deal facts: what the contract is for, with which provider, and the commercial terms the team wants"
+        from: "pt:role/team-purchasing-coordinator"
+        personal_data: true
+        required: always
+        note: "Personal data only where the provider, its signatory or its contact is a person (contract open question 6)."
+      - fact: "The budget effect of the contract's commitments"
+        from: "pt:role/team-finance-steward"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The request for a contract, with the deal facts"
+        to: "open"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 5]
+    errors:
+      - "pt.not-ready.outside-service-engagement-not-decided"
+      - "pt.undecided.vendor-contract-handover-not-agreed"
+      - "pt.undecided.separate-contract-with-shared-vendor"
+    permission: "pt:permission/outside-service-contracting/request-contract"
+    callers:
+      roles:
+        - "pt:role/team-purchasing-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 2: no context-map row names a vendor contract request to the Business Support Team, so the destination is open."
+
+  - id: "pt:operation/outside-service-contracting/record-agreed-terms"
+    purpose: "Record that terms are agreed with the outside service provider, and that nothing is signed."
+    kind: command
+    when_to_use: >-
+      Use it when the Team purchasing coordinator and the provider have agreed
+      the terms of the contract.
+    when_not_to_use: >-
+      It is not a signature and binds nobody. Do not use it to record a signed
+      contract or to make the provider a team vendor; that is Team vendor
+      management.
+    inputs:
+      - fact: "That the team and the provider have agreed the terms of the contract"
+        from: "pt:role/team-purchasing-coordinator"
+        personal_data: true
+        required: always
+        note: "Personal data only where the provider or its signatory is a person."
+      - fact: "The draft contract approved by the Contract counsel"
+        from: "bss:subdomain/contract-support"
+        personal_data: true
+        required: conditional
+        note: "When the team asked for one. No context-map row carries it to this subdomain (contract open question 2)."
+    outputs:
+      - fact: "The record of the agreed terms, not signed"
+        to: "pt:subdomain/purchasing-outside-services"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "pt.not-found.outside-service-contract-not-found"
+      - "pt.not-permitted.agreed-terms-are-not-a-signature"
+      - "pt.undecided.vendor-contract-handover-not-agreed"
+    permission: "pt:permission/outside-service-contracting/record-agreed-terms"
+    callers:
+      roles:
+        - "pt:role/team-purchasing-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 5: whether accepting the agreed terms needs the team's consensus."
+
+  - id: "pt:operation/outside-service-contracting/check-signature-limit"
+    purpose: "Check whether the agreed contract is within or above the published delegated signature limit."
+    kind: query
+    when_to_use: >-
+      Use it before a contract is passed on for signature, to know where it
+      goes.
+    when_not_to_use: >-
+      It changes nothing and approves nothing. Never answer from an assumed
+      limit: the limit has no value yet.
+    inputs:
+      - fact: "The record of the agreed terms"
+        from: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The published delegated signature limit"
+        from: "bss:subdomain/service-catalog-service-levels"
+        personal_data: false
+        required: always
+        note: "Set in Governance (Management Team); it has no value (contract open question 4)."
+    outputs:
+      - fact: "Whether the contract is within or above the delegated signature limit"
+        to: "pt:role/team-purchasing-coordinator"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [3, 4]
+    errors:
+      - "pt.not-ready.contract-terms-not-agreed"
+      - "bss.undecided.delegated-limit-values"
+    permission: "pt:permission/outside-service-contracting/check-signature-limit"
+    callers:
+      roles:
+        - "pt:role/team-purchasing-coordinator"
+        - "pt:role/team-finance-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 4: the limit has no value."
+
+  - id: "pt:operation/outside-service-contracting/hand-over-contract-for-signature"
+    purpose: "Pass the agreed contract on for signature: under the delegated authority within the limit, to the Management Team above it."
+    kind: command
+    when_to_use: >-
+      Use it when terms are agreed and the contract has been checked against
+      the delegated signature limit.
+    when_not_to_use: >-
+      Never use it to sign. Never send a contract above the limit to the
+      delegated authority, or one within it to the Management Team.
+    inputs:
+      - fact: "The record of the agreed terms"
+        from: "pt:subdomain/purchasing-outside-services"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "Whether the contract is within or above the delegated signature limit"
+        from: "pt:role/team-purchasing-coordinator"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The contract passed on for signature, with whether it is within or above the limit"
+        to: "open"
+        personal_data: true
+    preconditions: [2, 3]
+    guarantees: [2, 3, 4]
+    errors:
+      - "pt.not-ready.contract-terms-not-agreed"
+      - "bss.undecided.delegated-limit-values"
+      - "pt.undecided.delegated-signatory-not-named"
+      - "pt.undecided.vendor-contract-handover-not-agreed"
+    permission: "pt:permission/outside-service-contracting/hand-over-contract-for-signature"
+    callers:
+      roles:
+        - "pt:role/team-purchasing-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 and 3: which subdomain routes a vendor contract for signature, who signs within the limits, and the route above them."
+
+  - id: "pt:operation/outside-service-contracting/withdraw-contract"
+    purpose: "Record that the team or the provider has withdrawn before signature."
+    kind: command
+    when_to_use: >-
+      Use it when the team decides not to enter the deal, or the provider
+      withdraws, before the contract is signed.
+    when_not_to_use: >-
+      Do not use it to end a signed contract; that is a matter for Team vendor
+      management and contract support.
+    inputs:
+      - fact: "That the team or the provider has withdrawn before signature"
+        from: "pt:role/team-purchasing-coordinator"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the contract is withdrawn and nothing is signed"
+        to: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "pt.withdrawn.outside-service-contracting-withdrawn"
+      - "pt.not-found.outside-service-contract-not-found"
+    permission: "pt:permission/outside-service-contracting/withdraw-contract"
+    callers:
+      roles:
+        - "pt:role/team-purchasing-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: no cross-domain contract carries a vendor contract request, a draft or a contract for signature to or from Purchasing & outside services (contract open questions 2 and 3)."
+  - "A builder cannot fix where a contract goes for signature until the routing subdomain and the holder of the delegated authority are decided (contract open question 1)."
+  - "The personal-data flags are set true wherever a provider or signatory may be a person; Data Management & Security has not reviewed them."

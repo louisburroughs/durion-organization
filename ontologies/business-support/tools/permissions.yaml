@@ -256,6 +256,46 @@ permissions:
   ai_agent: none
   description: See whether a matter is a decision of the Business Support Team or still undecided, without seeing any member's position.
   described: true
+- id: bss:permission/consensus-facilitation/request-consensus-facilitation
+  capability: bss:capability/consensus-facilitation
+  kind: command
+  operations:
+  - bss:operation/consensus-facilitation/request-consensus-facilitation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/consensus-facilitation/propose-discussion-plan
+  capability: bss:capability/consensus-facilitation
+  kind: command
+  operations:
+  - bss:operation/consensus-facilitation/propose-discussion-plan
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/consensus-facilitation/record-facilitation-given
+  capability: bss:capability/consensus-facilitation
+  kind: command
+  operations:
+  - bss:operation/consensus-facilitation/record-facilitation-given
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/consensus-facilitation/read-facilitation-status
+  capability: bss:capability/consensus-facilitation
+  kind: query
+  operations:
+  - bss:operation/consensus-facilitation/read-facilitation-status
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/contract-drafting/hand-over-drafting-instruction
   capability: bss:capability/contract-drafting
   kind: command
@@ -416,6 +456,26 @@ permissions:
   ai_agent: unattended
   description: Lets the holder read the costs allocated to each product, as totals, to build a product P&L or check the figures behind profit participation.
   described: true
+- id: bss:permission/delegated-limits-publication/publish-limits
+  capability: bss:capability/delegated-limits-publication
+  kind: command
+  operations:
+  - bss:operation/delegated-limits-publication/publish-limits
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/delegated-limits-publication/read-published-limits
+  capability: bss:capability/delegated-limits-publication
+  kind: query
+  operations:
+  - bss:operation/delegated-limits-publication/read-published-limits
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/demand-and-capacity-planning/propose-demand-view
   capability: bss:capability/demand-and-capacity-planning
   kind: command
@@ -976,6 +1036,26 @@ permissions:
   ai_agent: with_person
   description: Read the approved screening result for the team's own role; this shows candidates' personal data.
   described: true
+- id: bss:permission/pricing-advice/propose-pricing-options
+  capability: bss:capability/pricing-advice
+  kind: command
+  operations:
+  - bss:operation/pricing-advice/propose-pricing-options
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/pricing-advice/approve-pricing-options
+  capability: bss:capability/pricing-advice
+  kind: command
+  operations:
+  - bss:operation/pricing-advice/approve-pricing-options
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/privacy-requirements-publication/propose-privacy-requirements
   capability: bss:capability/privacy-requirements-publication
   kind: command
@@ -1076,6 +1156,36 @@ permissions:
   ai_agent: unattended
   description: Lets the holder read a team's product-level P&L view as the product results that financial advice and profit participation work rest on.
   described: true
+- id: bss:permission/purchase-requirements-definition/issue-purchase-requirements-drafts
+  capability: bss:capability/purchase-requirements-definition
+  kind: command
+  operations:
+  - bss:operation/purchase-requirements-definition/issue-purchase-requirements-drafts
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/purchase-requirements-definition/hand-over-vendor-contract-facts
+  capability: bss:capability/purchase-requirements-definition
+  kind: command
+  operations:
+  - bss:operation/purchase-requirements-definition/hand-over-vendor-contract-facts
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/purchase-requirements-definition/list-purchase-requirements-drafts
+  capability: bss:capability/purchase-requirements-definition
+  kind: query
+  operations:
+  - bss:operation/purchase-requirements-definition/list-purchase-requirements-drafts
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/recruiting-partner-engagement-support/request-engagement-support
   capability: bss:capability/recruiting-partner-engagement-support
   kind: command
@@ -2016,6 +2126,56 @@ permissions:
   ai_agent: unattended
   description: 'See the Business Support Team''s vacancy: its published role, its approved role description and whether it is opened. Holds nothing about candidates.'
   described: true
+- id: bss:permission/vendor-security-requirements/propose-vendor-security-requirements
+  capability: bss:capability/vendor-security-requirements
+  kind: command
+  operations:
+  - bss:operation/vendor-security-requirements/propose-vendor-security-requirements
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/vendor-security-requirements/approve-vendor-security-requirements
+  capability: bss:capability/vendor-security-requirements
+  kind: command
+  operations:
+  - bss:operation/vendor-security-requirements/approve-vendor-security-requirements
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/vendor-security-requirements/propose-vendor-assessment-result
+  capability: bss:capability/vendor-security-requirements
+  kind: command
+  operations:
+  - bss:operation/vendor-security-requirements/propose-vendor-assessment-result
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/vendor-security-requirements/approve-vendor-assessment-result
+  capability: bss:capability/vendor-security-requirements
+  kind: command
+  operations:
+  - bss:operation/vendor-security-requirements/approve-vendor-assessment-result
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/vendor-security-requirements/read-vendor-security-requirements
+  capability: bss:capability/vendor-security-requirements
+  kind: query
+  operations:
+  - bss:operation/vendor-security-requirements/read-vendor-security-requirements
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/work-to-commitment-matching/list-unmatched-work
   capability: bss:capability/work-to-commitment-matching
   kind: query

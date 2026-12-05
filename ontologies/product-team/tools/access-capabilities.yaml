@@ -351,6 +351,31 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/innovation-liaison
+- id: pt:access/opportunity-management
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/opportunity-management/record-lead-qualification
+  - pt:permission/opportunity-management/record-opportunity-outcome
+  - pt:permission/opportunity-management/request-contract-for-deal
+  - pt:permission/opportunity-management/read-opportunity
+  basis: owned_by
+  roles:
+  - pt:role/account-executive
+- id: pt:access/outside-service-contracting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/outside-service-contracting/request-contract
+  - pt:permission/outside-service-contracting/record-agreed-terms
+  - pt:permission/outside-service-contracting/check-signature-limit
+  - pt:permission/outside-service-contracting/hand-over-contract-for-signature
+  - pt:permission/outside-service-contracting/withdraw-contract
+  basis: owned_by
+  roles:
+  - pt:role/team-purchasing-coordinator
 - id: pt:access/product-handover-contribution
   label: Contribute knowledge to a product handover
   description: Add operational knowledge and running procedures, or the domain model and context map, to what is handed over and take part in passing it on.

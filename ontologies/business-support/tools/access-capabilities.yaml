@@ -191,6 +191,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/self-management-coach
+- id: bss:access/consensus-facilitation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/consensus-facilitation/request-consensus-facilitation
+  - bss:permission/consensus-facilitation/propose-discussion-plan
+  - bss:permission/consensus-facilitation/record-facilitation-given
+  - bss:permission/consensus-facilitation/read-facilitation-status
+  basis: owned_by
+  roles:
+  - bss:role/consensus-facilitator
 - id: bss:access/contract-draft-contribution
   label: Contributing terms to a draft contract
   description: Help prepare a draft for approval by supplying the regulatory terms, the IP ownership clauses or the vendor contract facts it must reflect.
@@ -290,6 +302,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/product-economics-analyst
+- id: bss:access/delegated-limits-publication
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/delegated-limits-publication/publish-limits
+  - bss:permission/delegated-limits-publication/read-published-limits
+  basis: owned_by
+  roles:
+  - bss:role/service-catalog-owner
 - id: bss:access/demand-view-preparation-and-approval
   label: Prepare and approve the demand view
   description: Turning recorded service usage into a demand view and answering for it before Business Support plans its capacity from it.
@@ -915,6 +937,16 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - mgmt:role/portfolio-steward
+- id: bss:access/pricing-advice
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/pricing-advice/propose-pricing-options
+  - bss:permission/pricing-advice/approve-pricing-options
+  basis: owned_by
+  roles:
+  - bss:role/pricing-and-budget-advisor
 - id: bss:access/privacy-requirements-reading-by-teams
   label: Reading the privacy requirements a team must meet
   description: Reading the published privacy requirements and the explanation a team asked for. Only the role on the one context-map row is listed; the requirements apply to every team.
@@ -990,6 +1022,17 @@ access_capabilities:
   roles:
   - bss:role/pricing-and-budget-advisor
   - bss:role/profit-participation-calculator
+- id: bss:access/purchase-requirements-definition
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/purchase-requirements-definition/issue-purchase-requirements-drafts
+  - bss:permission/purchase-requirements-definition/hand-over-vendor-contract-facts
+  - bss:permission/purchase-requirements-definition/list-purchase-requirements-drafts
+  basis: owned_by
+  roles:
+  - bss:role/sourcing-advisor
 - id: bss:access/read-tmlu-procedure-guidance
   label: Read guidance on the TMLU procedures
   description: See whether the procedures have been received and read the explanations given to one's own team.
@@ -1340,3 +1383,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/service-demand-analyst
+- id: bss:access/vendor-security-requirements
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/vendor-security-requirements/propose-vendor-security-requirements
+  - bss:permission/vendor-security-requirements/approve-vendor-security-requirements
+  - bss:permission/vendor-security-requirements/propose-vendor-assessment-result
+  - bss:permission/vendor-security-requirements/approve-vendor-assessment-result
+  - bss:permission/vendor-security-requirements/read-vendor-security-requirements
+  basis: owned_by
+  roles:
+  - bss:role/security-risk-architect

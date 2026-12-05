@@ -329,6 +329,18 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/work-coordinator
+- id: tech:access/profit-share-allocation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/profit-share-allocation/read-allocation-status
+  - tech:permission/profit-share-allocation/record-allocation-proposal
+  - tech:permission/profit-share-allocation/record-agreed-allocation
+  - tech:permission/profit-share-allocation/hand-over-agreed-allocation
+  basis: owned_by
+  roles:
+  - tech:role/team-budget-steward
 - id: tech:access/readiness-evidence-giving
   label: Giving evidence of a member's growth
   description: A Mentor's work of giving the evidence of growth a readiness review rests on, seeing it against the criteria and reading the finding.

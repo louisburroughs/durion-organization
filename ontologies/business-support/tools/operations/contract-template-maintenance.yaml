@@ -1,0 +1,221 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/contract-template-maintenance.
+
+id: "bss:tools/operations/contract-template-maintenance"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/contract-template-maintenance"
+contract: "bss:catalog/contract/contract-template-maintenance"
+
+mode: "ai-led-human-approved"
+provider: "third-party"
+
+realization: provider_handover
+realization_note: "Template and clause wording is handed to the third-party expert service; the operations describe the hand-over, the hand-back, the Contract counsel's approval and reading the current template."
+
+operations:
+  - id: "bss:operation/contract-template-maintenance/read-standard-template"
+    purpose: "Read the current standard template or clause for a kind of contract."
+    kind: query
+    when_to_use: >-
+      Use it when a contract request has been taken in and a starting template is looked
+      for, or when the Contract counsel needs the wording as last approved.
+    when_not_to_use: >-
+      It never returns a change the Contract counsel has not approved. What it returns is
+      a starting point, never a draft contract for a deal and never a signed contract.
+    inputs:
+      - fact: "The kind of contract asked for"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "From the team that asks, through the contract request; no context-map row carries a template request (contract open question 2)."
+    outputs:
+      - fact: "The current standard template or clause"
+        to: "bss:role/contract-counsel"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 3]
+    errors:
+      - "bss.not-found.no-standard-template-for-contract-kind"
+      - "bss.undecided.standard-template-publication"
+    permission: "bss:permission/contract-template-maintenance/read-standard-template"
+    callers:
+      roles:
+        - "bss:role/contract-counsel"
+        - "bss:role/regulatory-advisor"
+        - "bss:role/ip-recorder"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Which roles of a Product Team may read a template, and whether a team may use one with no contract drafting, are open (contract open questions 2 and 4)."
+
+  - id: "bss:operation/contract-template-maintenance/hand-over-template-drafting-instruction"
+    purpose: "Instruct the third-party expert service to draft or change a standard template or clause."
+    kind: command
+    when_to_use: >-
+      Use it when a review falls due, the law or an obligation changes, or negotiations
+      show a clause no longer works, and wording is to be drafted.
+    when_not_to_use: >-
+      Do not use it for the contract of one deal: that is contract drafting. Do not put a
+      deal's facts or anything that identifies a person into the instruction.
+    inputs:
+      - fact: "The reason for a change"
+        from: "bss:subdomain/contract-support"
+        personal_data: false
+        required: always
+      - fact: "The regulatory terms"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+        required: conditional
+        note: "When a template must carry them."
+    outputs:
+      - fact: "The drafting instruction"
+        to: "external party: third-party legal expert service"
+        personal_data: false
+    preconditions: [2, 4]
+    guarantees: [4]
+    errors:
+      - "bss.provider-unavailable.legal-expert-service-not-delivered"
+    permission: "bss:permission/contract-template-maintenance/hand-over-template-drafting-instruction"
+    callers:
+      roles:
+        - "bss:role/contract-counsel"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/contract-counsel"
+      moment: before_effect
+      what_is_approved: "That the instruction, as worded, goes to the third-party expert service."
+    open: true
+    open_note: "Whether the service is the context map's External law firms party, and how this relates to Outside counsel engagement, is open (contract open question 6)."
+
+  - id: "bss:operation/contract-template-maintenance/record-service-template-wording"
+    purpose: "Record the template or clause wording the third-party expert service drafted for an instruction that was handed over."
+    kind: command
+    when_to_use: >-
+      Use it when the service returns its drafted wording.
+    when_not_to_use: >-
+      Do not use it to change what teams start from: recorded wording has no effect until
+      the Contract counsel has approved a change.
+    inputs:
+      - fact: "The outside service's drafted wording"
+        from: "external party: third-party legal expert service"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The drafted wording, held where the capability sits"
+        to: "bss:subdomain/contract-support"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [3, 4]
+    errors:
+      - "bss.provider-unavailable.legal-expert-service-not-delivered"
+    permission: "bss:permission/contract-template-maintenance/record-service-template-wording"
+    callers:
+      roles:
+        - "bss:role/contract-counsel"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/contract-counsel"
+      moment: before_effect
+      what_is_approved: "That what is recorded is the service's wording for this instruction."
+    open: false
+    open_note: ""
+
+  - id: "bss:operation/contract-template-maintenance/propose-template-change"
+    purpose: "Put a changed template or clause, in Durion's own terms and checked against the regulatory terms, before the Contract counsel."
+    kind: command
+    when_to_use: >-
+      Use it when the service's wording is recorded and is to be prepared as a change.
+      Nothing changes for teams until a person approves it.
+    when_not_to_use: >-
+      Do not use it to add legal wording the service did not draft.
+    inputs:
+      - fact: "The outside service's drafted wording"
+        from: "bss:subdomain/contract-support"
+        personal_data: false
+        required: always
+      - fact: "The regulatory terms"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+        required: conditional
+        note: "When a template must carry them."
+    outputs:
+      - fact: "The proposed change, awaiting the Contract counsel's approval"
+        to: "bss:role/contract-counsel"
+        personal_data: false
+    preconditions: [2, 4]
+    guarantees: [3, 4, 5]
+    errors:
+      - "bss.provider-unavailable.legal-expert-service-not-delivered"
+    permission: "bss:permission/contract-template-maintenance/propose-template-change"
+    callers:
+      roles:
+        - "bss:role/contract-counsel"
+        - "bss:role/regulatory-advisor"
+        - "bss:role/ip-recorder"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/contract-counsel"
+      moment: before_effect
+      what_is_approved: "The changed template or clause, before teams start from it."
+    open: false
+    open_note: ""
+
+  - id: "bss:operation/contract-template-maintenance/approve-template-change"
+    purpose: "Approve a proposed change so that it becomes the current standard template or clause, and its IP ownership clauses are made known to Intellectual property support."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Contract counsel role has reviewed the proposed
+      change against the service's wording.
+    when_not_to_use: >-
+      An AI agent never calls it. It signs nothing, binds nobody and changes no contract
+      already signed.
+    inputs:
+      - fact: "The proposed change, awaiting the Contract counsel's approval"
+        from: "bss:subdomain/contract-support"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The current standard template or clause"
+        to: "bss:subdomain/contract-support"
+        personal_data: false
+      - fact: "The standard IP ownership clauses"
+        to: "bss:subdomain/intellectual-property-support"
+        personal_data: false
+      - fact: "The record of the Contract counsel's approval"
+        to: "bss:subdomain/contract-support"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [2, 3, 4, 5, 6]
+    errors:
+      - "bss.declined.template-change-not-accepted"
+      - "bss.not-ready.template-change-not-approved"
+      - "bss.not-permitted.signing-outside-signature-authority"
+      - "bss.undecided.standard-template-publication"
+    permission: "bss:permission/contract-template-maintenance/approve-template-change"
+    callers:
+      roles:
+        - "bss:role/contract-counsel"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/contract-counsel"
+      moment: before_effect
+      what_is_approved: "The changed template or clause, before teams start from it."
+    open: true
+    open_note: "What the approval covers, and where the approved template is published, are open (contract open questions 4 and 5)."
+
+open_questions:
+  - "Whether keeping standard templates is an agreed responsibility of Contract support (contract open question 1); the capability is a graph proposal."
+  - "No cross-domain contract carries a template to a Product Team, so no event is defined."
+  - "The third-party expert service is not named on the context map and no contract covers the link, so no event is defined for the hand-over or the hand-back."
+  - "What happens when no template fits, the service cannot deliver or a change is not accepted is open; no decline or withdraw operation is designed."

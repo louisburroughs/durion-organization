@@ -616,6 +616,96 @@ permissions:
   ai_agent: unattended
   description: Read the opportunity assessment for a new product idea and see whether it is approved.
   described: true
+- id: pt:permission/opportunity-management/record-lead-qualification
+  capability: pt:capability/opportunity-management
+  kind: command
+  operations:
+  - pt:operation/opportunity-management/record-lead-qualification
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/opportunity-management/record-opportunity-outcome
+  capability: pt:capability/opportunity-management
+  kind: command
+  operations:
+  - pt:operation/opportunity-management/record-opportunity-outcome
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/opportunity-management/request-contract-for-deal
+  capability: pt:capability/opportunity-management
+  kind: command
+  operations:
+  - pt:operation/opportunity-management/request-contract-for-deal
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/opportunity-management/read-opportunity
+  capability: pt:capability/opportunity-management
+  kind: query
+  operations:
+  - pt:operation/opportunity-management/read-opportunity
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/outside-service-contracting/request-contract
+  capability: pt:capability/outside-service-contracting
+  kind: command
+  operations:
+  - pt:operation/outside-service-contracting/request-contract
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/outside-service-contracting/record-agreed-terms
+  capability: pt:capability/outside-service-contracting
+  kind: command
+  operations:
+  - pt:operation/outside-service-contracting/record-agreed-terms
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/outside-service-contracting/check-signature-limit
+  capability: pt:capability/outside-service-contracting
+  kind: query
+  operations:
+  - pt:operation/outside-service-contracting/check-signature-limit
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/outside-service-contracting/hand-over-contract-for-signature
+  capability: pt:capability/outside-service-contracting
+  kind: command
+  operations:
+  - pt:operation/outside-service-contracting/hand-over-contract-for-signature
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/outside-service-contracting/withdraw-contract
+  capability: pt:capability/outside-service-contracting
+  kind: command
+  operations:
+  - pt:operation/outside-service-contracting/withdraw-contract
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/product-business-model-outline/propose-business-model-outline
   capability: pt:capability/product-business-model-outline
   kind: command

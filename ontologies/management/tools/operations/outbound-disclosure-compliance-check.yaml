@@ -1,0 +1,189 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/outbound-disclosure-compliance-check"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/outbound-disclosure-compliance-check"
+contract: "mgmt:catalog/contract/outbound-disclosure-compliance-check"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/outbound-disclosure-compliance-check/propose-check-result"
+    purpose: "Check material for an outside audience against the published obligations and prepare the result for a role holder to approve."
+    kind: command
+    when_to_use: >-
+      Use it when a subdomain has brought material for an outside audience to the disclosure
+      gate, to prepare Compliance's half of the gate. It reads only the published version of
+      the obligations register.
+    when_not_to_use: >-
+      Do not use it for the check against the disclosure policy; that is Governance's half.
+      The prepared result clears nothing and is never shown to the one who brought the material
+      as the outcome. It gives no advice on how to meet an obligation.
+    inputs:
+      - fact: "The material for an outside audience"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "From the subdomain that prepared it (in the capital raise, New investor relations); whether it holds personal data depends on the material and is open."
+      - fact: "The published obligations that apply"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+      - fact: "Where the audience is"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "The US states and Canadian provinces involved are not listed (contract Inputs)."
+    outputs:
+      - fact: "The prepared result, for approval"
+        to: "mgmt:role/compliance-officer"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 3, 5]
+    errors:
+      - "mgmt.undecided.compliance-check-without-published-obligations"
+      - "mgmt.undecided.jurisdictions-not-listed"
+      - "mgmt.undecided.disclosure-gate-scope"
+    permission: "mgmt:permission/outbound-disclosure-compliance-check/propose-check-result"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/compliance-officer"
+      moment: before_effect
+      what_is_approved: "The result of the check, before anyone is told the material is cleared, returned or stopped."
+    open: true
+    open_note: "Which material must come to the gate, and what the check does when no obligation is published for the subject and place, are open (entry, open questions 2 and 3)."
+
+  - id: "mgmt:operation/outbound-disclosure-compliance-check/approve-clearance"
+    purpose: "Approve the result that the material meets the published obligations, which passes Compliance's half of the disclosure gate."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has read the prepared result and agrees
+      that the material meets the published obligations that apply.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not pass the disclosure gate as a whole and it
+      releases nothing; the subdomain that prepared the material releases it.
+    inputs:
+      - fact: "The prepared result, for approval"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The outcome of the check against obligations: cleared"
+        to: "open"
+        personal_data: false
+      - fact: "The outcome of the check against obligations: cleared"
+        to: "mgmt:subdomain/governance"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 3, 4, 5]
+    errors:
+      - "mgmt.undecided.disclosure-gate-two-halves"
+      - "mgmt.undecided.compliance-check-without-published-obligations"
+      - "mgmt.not-found.compliance-check-not-found"
+    permission: "mgmt:permission/outbound-disclosure-compliance-check/approve-clearance"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/compliance-officer"
+      moment: before_effect
+      what_is_approved: "That the material meets the published obligations that apply, and nothing else."
+    open: true
+    open_note: "How the two halves of the gate combine, and which of them tells the one who brought the material, are open (contract open question 2); no context-map row carries the outcome to Governance or back to the preparing subdomain (open question 1)."
+
+  - id: "mgmt:operation/outbound-disclosure-compliance-check/decline-clearance"
+    purpose: "Return the material for change, or stop it, naming the published obligation the result rests on."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role agrees that the material does not meet a
+      published obligation.
+    when_not_to_use: >-
+      Never called by an AI agent. Never use it on a ground that is not a published obligation,
+      and not for a concern under the disclosure policy, which is Governance's half.
+    inputs:
+      - fact: "The prepared result, for approval"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The outcome of the check against obligations: returned for change or stopped, with the obligation it rests on"
+        to: "open"
+        personal_data: false
+      - fact: "The outcome of the check against obligations: returned for change or stopped, with the obligation it rests on"
+        to: "mgmt:subdomain/governance"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 3, 5, 6]
+    errors:
+      - "mgmt.declined.material-not-cleared-against-obligations"
+      - "mgmt.not-found.compliance-check-not-found"
+    permission: "mgmt:permission/outbound-disclosure-compliance-check/decline-clearance"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/compliance-officer"
+      moment: before_effect
+      what_is_approved: "That a published obligation is not met, and that the material is returned for change or stopped on it."
+    open: true
+    open_note: "What tells returned for change from stopped, and whether stopped material may be brought again, are open (entry, open question 4)."
+
+  - id: "mgmt:operation/outbound-disclosure-compliance-check/read-check-outcome"
+    purpose: "Read the approved outcome of Compliance's half of the disclosure gate for a piece of material."
+    kind: query
+    when_to_use: >-
+      Use it before releasing material for an outside audience, to learn whether Compliance's
+      half of the gate is passed and, if not, which obligation the outcome rests on.
+    when_not_to_use: >-
+      Do not read it as the disclosure gate passed; Governance's half is separate. A prepared
+      result that nobody has approved is never returned as an outcome.
+    inputs:
+      - fact: "Which material the outcome is asked for"
+        from: "open"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The outcome of the check against obligations"
+        to: "open"
+        personal_data: false
+    preconditions: []
+    guarantees: [3, 4]
+    errors:
+      - "mgmt.not-ready.compliance-check-result-not-approved"
+      - "mgmt.not-found.compliance-check-not-found"
+      - "mgmt.undecided.material-changed-after-compliance-clearance"
+    permission: "mgmt:permission/outbound-disclosure-compliance-check/read-check-outcome"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+        - "mgmt:role/governance-rules-steward"
+        - "mgmt:role/investor-relations-officer"
+        - "mgmt:role/brand-communications-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "The callers are the roles the journeys name at the gate; which other roles, in the Management Team or outside it, bring material and read the outcome is not recorded (entry, open question 2)."
+
+open_questions:
+  - "Bringing material to the gate is an input fact, not a command: under this mode a command would carry an approval and read as a second gate on the preparing subdomain."
+  - "No context-map row and no cross-domain contract carries material to Compliance or the outcome back, and none links Governance and Compliance for the shared gate, so no event is defined (contract open question 1)."
+  - "How the two halves of the gate become one decision is not recorded; this design gives Compliance's half only and no operation reports the gate as passed (contract open question 2)."
+  - "mgmt.undecided.material-left-without-passing-gate is in the contract and on no operation: nothing here detects material that has already left."
+  - "Material that cannot wait (the emergency journeys use this capability) has no rule; no faster path is designed."

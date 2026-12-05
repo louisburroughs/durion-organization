@@ -10,6 +10,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Advancement outcome intake](advancement-outcome-intake.feature) | 4 scenarios. | draft |
 | [Benefits administration](benefits-administration.feature) | 3 scenarios. | draft |
 | [Benefits programme design](benefits-programme-design.feature) | 4 scenarios. | draft |
+| [Board membership changes](board-membership-changes.feature) | 4 scenarios. | draft |
 | [Board reporting](board-reporting.feature) | 5 scenarios. | draft |
 | [Bonus payout](bonus-payout.feature) | 4 scenarios. | draft |
 | [Break-glass access custody](break-glass-access-custody.feature) | 4 scenarios. | draft |
@@ -73,6 +74,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Product succession and retirement](product-succession-and-retirement.feature) | 5 scenarios. | draft |
 | [Product Team rebuilding](product-team-rebuilding.feature) | 4 scenarios. | draft |
 | [Profit participation rule-setting](profit-participation-rule-setting.feature) | 5 scenarios. | draft |
+| [Regulatory filings and inspections](regulatory-filings-and-inspections.feature) | 5 scenarios. | draft |
 | [Renewal and licence tracking](renewal-and-licence-tracking.feature) | 4 scenarios. | draft |
 | [Responsibility coverage review](responsibility-coverage-review.feature) | 4 scenarios. | draft |
 | [Responsibility deputy cover](responsibility-deputy-cover.feature) | 5 scenarios. | draft |

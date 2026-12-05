@@ -486,6 +486,46 @@ permissions:
   ai_agent: with_person
   description: Lets the holder pass an onboarded person on to capability assessment and tell the Talent pathway steward that onboarding has ended.
   described: true
+- id: tech:permission/profit-share-allocation/read-allocation-status
+  capability: tech:capability/profit-share-allocation
+  kind: query
+  operations:
+  - tech:operation/profit-share-allocation/read-allocation-status
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/profit-share-allocation/record-allocation-proposal
+  capability: tech:capability/profit-share-allocation
+  kind: command
+  operations:
+  - tech:operation/profit-share-allocation/record-allocation-proposal
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/profit-share-allocation/record-agreed-allocation
+  capability: tech:capability/profit-share-allocation
+  kind: command
+  operations:
+  - tech:operation/profit-share-allocation/record-agreed-allocation
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/profit-share-allocation/hand-over-agreed-allocation
+  capability: tech:capability/profit-share-allocation
+  kind: command
+  operations:
+  - tech:operation/profit-share-allocation/hand-over-agreed-allocation
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: tech:permission/readiness-review/record-mentoring-evidence
   capability: tech:capability/readiness-review
   kind: command

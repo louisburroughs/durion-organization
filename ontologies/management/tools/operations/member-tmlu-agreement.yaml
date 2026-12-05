@@ -1,0 +1,176 @@
+# Tool design for the capability "Member TMLU agreement" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/member-tmlu-agreement, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: whether Management Team members have TMLUs is NOT ratified. Every
+# operation is open until it is. No operation carries the content of a TMLU out of
+# the team's own TMLU records.
+
+id: "mgmt:tools/operations/member-tmlu-agreement"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/member-tmlu-agreement"
+contract: "mgmt:catalog/contract/member-tmlu-agreement"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/member-tmlu-agreement/read-tmlu-status"
+    purpose: "Read whether a Management Team member's TMLU is not yet agreed, under negotiation or agreed."
+    kind: query
+    when_to_use: >-
+      Use it to see whether a member's TMLU has been agreed, for example before the member's
+      commitments are matched to planned work.
+    when_not_to_use: >-
+      It gives a fact about the TMLU only, never the commitments or anything said in the negotiation.
+      It is not the way to obtain an original for a termination case; that is asked of Governance.
+    inputs:
+      - fact: "That the person is a member of the Management Team"
+        from: "mgmt:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the member's TMLU is not yet agreed, under negotiation, or agreed"
+        to: "mgmt:role/management-responsibilities-steward"
+        personal_data: true
+      - fact: "That the member's TMLU is not yet agreed, under negotiation, or agreed"
+        to: "mgmt:role/management-work-coordinator"
+        personal_data: true
+    preconditions: [2]
+    guarantees: [3]
+    errors:
+      - "mgmt.undecided.management-tmlu-not-ratified"
+      - "mgmt.not-ready.tmlu-person-not-a-management-team-member"
+      - "mgmt.not-permitted.member-tmlu-content-stays-in-team-records"
+    permission: "mgmt:permission/member-tmlu-agreement/read-tmlu-status"
+    callers:
+      roles:
+        - "mgmt:role/management-responsibilities-steward"
+        - "mgmt:role/management-work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether Management Team members have TMLUs is not ratified (contract precondition 1)."
+
+  - id: "mgmt:operation/member-tmlu-agreement/propose-tmlu-draft"
+    purpose: "Prepare a draft of a member's commitments, or flag a term that is stale, for the member and the team to work from."
+    kind: command
+    when_to_use: >-
+      Use it when a member joins the team, a member's responsibilities change or a review falls due,
+      and the member and the team want a draft to start from. An AI agent may prepare it in a session
+      a person is driving.
+    when_not_to_use: >-
+      A draft binds nobody and is never recorded as the member's TMLU. Do not use it to negotiate,
+      to accept a commitment or to decide what a member owes the team.
+    inputs:
+      - fact: "That Management Team members have TMLUs"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Not ratified; where the ratification is recorded is open (contract open question 6)."
+      - fact: "That the person is a member of the Management Team"
+        from: "mgmt:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+      - fact: "Which responsibilities the member holds"
+        from: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: open
+        note: "No source makes the allocation a condition (contract Inputs)."
+      - fact: "The needs the TMLU must cover"
+        from: "bss:subdomain/tmlu-facilitation"
+        personal_data: true
+        required: open
+        note: "No context-map row carries them to the Management Team (contract open question 2)."
+      - fact: "The TMLU procedures"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: open
+        note: "Content not recorded; no context-map row brings them to this subdomain (contract open question 3)."
+    outputs:
+      - fact: "A draft of commitments, or a flag that a term is stale, binding nobody"
+        to: "mgmt:role/management-responsibilities-steward"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 3, 4]
+    errors:
+      - "mgmt.undecided.management-tmlu-not-ratified"
+      - "mgmt.not-ready.tmlu-person-not-a-management-team-member"
+      - "mgmt.not-found.tmlu-procedures-not-in-force"
+      - "mgmt.not-permitted.member-tmlu-agreed-by-ai-agent"
+    permission: "mgmt:permission/member-tmlu-agreement/propose-tmlu-draft"
+    callers:
+      roles:
+        - "mgmt:role/management-responsibilities-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Not ratified (precondition 1); what counts as a stale term and how often a TMLU is reviewed are not recorded (entry open question 7)."
+
+  - id: "mgmt:operation/member-tmlu-agreement/record-tmlu-agreed"
+    purpose: "Record that the member and the rest of the team have agreed the member's TMLU, and keep it in the team's own TMLU records."
+    kind: command
+    when_to_use: >-
+      Use it when the member and the rest of the team have themselves agreed the member's commitments,
+      for a first TMLU or after a change or a review.
+    when_not_to_use: >-
+      Never by or for an AI agent, and never on a draft the member and the team have not agreed.
+      It asks nobody for facilitation, needs nobody's approval from outside the team, and passes no content outside the team's records.
+    inputs:
+      - fact: "What the member proposes to contribute"
+        from: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "From the member concerned, in person; the graph has no role for a team member as such."
+      - fact: "What the team's members expect of the commitments"
+        from: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "From the team's members, in person."
+      - fact: "That a TMLU facilitator supports the conversation"
+        from: "bss:subdomain/tmlu-facilitation"
+        personal_data: false
+        required: open
+        note: "Never a condition; no context-map row (contract open question 2)."
+    outputs:
+      - fact: "What the member and the rest of the team have agreed as the member's commitments"
+        to: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+      - fact: "That the member's TMLU is agreed"
+        to: "mgmt:role/management-work-coordinator"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "mgmt.undecided.management-tmlu-not-ratified"
+      - "mgmt.not-ready.tmlu-person-not-a-management-team-member"
+      - "mgmt.not-permitted.member-tmlu-agreed-by-ai-agent"
+      - "mgmt.undecided.tmlu-procedures-changed-mid-negotiation"
+      - "mgmt.undecided.tmlu-facilitation-for-management-team"
+      - "mgmt.undecided.member-tmlu-commitment-disputed"
+      - "mgmt.undecided.management-tmlu-record-keeping-not-modelled"
+    permission: "mgmt:permission/member-tmlu-agreement/record-tmlu-agreed"
+    callers:
+      roles:
+        - "mgmt:role/management-responsibilities-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1, 4 and 5: how the team keeps its TMLU records, whether the team agrees a TMLU by consensus, and what happens when no agreement is reached. Not ratified."
+
+events: []
+
+open_questions:
+  - "Nothing here can be used until it is ratified that Management Team members have TMLUs (Management domain map, open question 2)."
+  - "No operation keeps the record as a capability of its own: the Management Team has no TMLU record-keeping capability, unlike the other three teams (contract open question 1)."
+  - "No event is written and no operation asks TMLU facilitation for anything: no context-map row or cross-domain contract links it with the Management Team's Responsibilities & TMLUs."
+  - "No operation reads the TMLU procedures: their content is not in a catalog and no context-map row brings them to this subdomain."
+  - "The member's own proposals and agreement must come from the member concerned, but the graph has no role id for a team member as such; callers are the candidate roles only."

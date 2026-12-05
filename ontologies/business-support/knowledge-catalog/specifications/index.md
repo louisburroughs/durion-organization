@@ -18,6 +18,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Contract drafting](contract-drafting.feature) | 5 scenarios. | draft |
 | [Contract ending and transfer support](contract-ending-and-transfer-support.feature) | 5 scenarios. | draft |
 | [Contract negotiation support](contract-negotiation-support.feature) | 4 scenarios. | draft |
+| [Contract template maintenance](contract-template-maintenance.feature) | 4 scenarios. | draft |
 | [Cost allocation](cost-allocation.feature) | 4 scenarios. | draft |
 | [Delegated limits publication](delegated-limits-publication.feature) | 4 scenarios. | draft |
 | [Demand and capacity planning](demand-and-capacity-planning.feature) | 5 scenarios. | draft |

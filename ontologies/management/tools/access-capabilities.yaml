@@ -776,6 +776,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/financial-controller
+- id: mgmt:access/financial-statement-preparation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/financial-statement-preparation/propose-financial-statements
+  - mgmt:permission/financial-statement-preparation/approve-financial-statements
+  - mgmt:permission/financial-statement-preparation/decline-financial-statements
+  - mgmt:permission/financial-statement-preparation/read-financial-statements
+  - mgmt:permission/financial-statement-preparation/record-audit-answer
+  basis: owned_by
+  roles:
+  - mgmt:role/financial-controller
 - id: mgmt:access/funding-envelope-bookkeeping
   label: Keep funding envelopes in the books
   description: Record decided funding envelopes in the books and, after each close, set each product's and team's spending and results against its envelope.
@@ -1165,6 +1178,17 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/management-responsibilities-steward
+- id: mgmt:access/member-tmlu-agreement
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/member-tmlu-agreement/read-tmlu-status
+  - mgmt:permission/member-tmlu-agreement/propose-tmlu-draft
+  - mgmt:permission/member-tmlu-agreement/record-tmlu-agreed
+  basis: owned_by
+  roles:
+  - mgmt:role/management-responsibilities-steward
 - id: mgmt:access/new-employee-pay-tax-and-benefits-set-up
   label: Setting a new employee up on payroll, tax withholding and benefits
   description: Reading the employment record and the work location, setting the person up on payroll at the published rate, setting up tax withholding under Compliance's published rules, and enrolling the person with the benefits provider in the plans the person chose.
@@ -1236,6 +1260,18 @@ access_capabilities:
   roles:
   - mgmt:role/corporate-secretary
   - mgmt:role/governance-rules-steward
+- id: mgmt:access/outbound-disclosure-compliance-check
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/outbound-disclosure-compliance-check/propose-check-result
+  - mgmt:permission/outbound-disclosure-compliance-check/approve-clearance
+  - mgmt:permission/outbound-disclosure-compliance-check/decline-clearance
+  - mgmt:permission/outbound-disclosure-compliance-check/read-check-outcome
+  basis: owned_by
+  roles:
+  - mgmt:role/compliance-officer
 - id: mgmt:access/outplacement-arranging
   label: Arranging outplacement help
   description: Prepare, approve or decline the arrangement of outplacement help for a departing employee, hand the person over to the contracted provider and record what comes back.
@@ -1594,6 +1630,17 @@ access_capabilities:
   roles:
   - pt:role/membership-coordinator
   - mgmt:role/management-membership-steward
+- id: mgmt:access/shared-vendor-contract-ownership
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/shared-vendor-contract-ownership/record-shared-vendor-contract
+  - mgmt:permission/shared-vendor-contract-ownership/publish-shared-vendor-contract
+  - mgmt:permission/shared-vendor-contract-ownership/read-shared-vendor-contract
+  basis: owned_by
+  roles:
+  - mgmt:role/corporate-buyer
 - id: mgmt:access/signal-and-follow-a-new-employee-setup
   label: Signal and follow a new employee's setup
   description: Give the signal that a selected person has been taken on and is to be equipped, and see whether the person is equipped before the hand-over to the team.
