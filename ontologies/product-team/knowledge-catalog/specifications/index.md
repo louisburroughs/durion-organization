@@ -23,6 +23,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [New venture proposal](new-venture-proposal.feature) | 4 scenarios. | draft |
 | [Operating budget planning](operating-budget-planning.feature) | 7 scenarios. | draft |
 | [Opportunity assessment](opportunity-assessment.feature) | 4 scenarios. | draft |
+| [Outside service contracting](outside-service-contracting.feature) | 5 scenarios. | draft |
 | [Product business model outline](product-business-model-outline.feature) | 4 scenarios. | draft |
 | [Product handover](product-handover.feature) | 4 scenarios. | draft |
 | [Product results reporting](product-results-reporting.feature) | 5 scenarios. | draft |

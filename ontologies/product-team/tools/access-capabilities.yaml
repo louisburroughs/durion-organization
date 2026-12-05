@@ -670,6 +670,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/tmlu-steward
+- id: pt:access/tmlu-record-keeping
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/tmlu-record-keeping/record-negotiated-tmlu
+  - pt:permission/tmlu-record-keeping/read-tmlu-record
+  - pt:permission/tmlu-record-keeping/check-tmlu-record
+  - pt:permission/tmlu-record-keeping/record-legal-hold
+  - pt:permission/tmlu-record-keeping/dispose-tmlu-record
+  basis: owned_by
+  roles:
+  - pt:role/tmlu-steward
 - id: pt:access/venture-handover
   label: Handing over an authorized venture
   description: Gather what passes with an authorized venture, hand it to those who take the venture up and see where the hand-over stands.

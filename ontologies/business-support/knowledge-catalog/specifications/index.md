@@ -14,10 +14,12 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Budget planning advice](budget-planning-advice.feature) | 4 scenarios. | draft |
 | [Budget-to-actuals tracking](budget-to-actuals-tracking.feature) | 4 scenarios. | draft |
 | [Consensus decision-making](consensus-decision-making.feature) | 8 scenarios. | draft |
+| [Consensus facilitation](consensus-facilitation.feature) | 5 scenarios. | draft |
 | [Contract drafting](contract-drafting.feature) | 5 scenarios. | draft |
 | [Contract ending and transfer support](contract-ending-and-transfer-support.feature) | 5 scenarios. | draft |
 | [Contract negotiation support](contract-negotiation-support.feature) | 4 scenarios. | draft |
 | [Cost allocation](cost-allocation.feature) | 4 scenarios. | draft |
+| [Delegated limits publication](delegated-limits-publication.feature) | 4 scenarios. | draft |
 | [Demand and capacity planning](demand-and-capacity-planning.feature) | 5 scenarios. | draft |
 | [Expense advice](expense-advice.feature) | 4 scenarios. | draft |
 | [Funding and phasing options](funding-and-phasing-options.feature) | 4 scenarios. | draft |
@@ -34,6 +36,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Onboarding and feedback training and materials](onboarding-and-feedback-materials.feature) | 5 scenarios. | draft |
 | [Operating budget management](operating-budget-management.feature) | 6 scenarios. | draft |
 | [Preliminary candidate screening](preliminary-candidate-screening.feature) | 7 scenarios. | draft |
+| [Pricing advice](pricing-advice.feature) | 4 scenarios. | draft |
 | [Privacy requirements publication](privacy-requirements-publication.feature) | 5 scenarios. | draft |
 | [Privileged access register](privileged-access-register.feature) | 5 scenarios. | draft |
 | [Product P&L reporting](product-p-l-reporting.feature) | 4 scenarios. | draft |

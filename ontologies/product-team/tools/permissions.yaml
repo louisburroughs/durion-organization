@@ -1056,3 +1056,53 @@ permissions:
   ai_agent: none
   description: Record the commitments a member and the team have negotiated, in the team's own TMLU records, and pass on that they await the team's agreement. Touches the content of a member's TMLU.
   described: true
+- id: pt:permission/tmlu-record-keeping/record-negotiated-tmlu
+  capability: pt:capability/tmlu-record-keeping
+  kind: command
+  operations:
+  - pt:operation/tmlu-record-keeping/record-negotiated-tmlu
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/tmlu-record-keeping/read-tmlu-record
+  capability: pt:capability/tmlu-record-keeping
+  kind: query
+  operations:
+  - pt:operation/tmlu-record-keeping/read-tmlu-record
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/tmlu-record-keeping/check-tmlu-record
+  capability: pt:capability/tmlu-record-keeping
+  kind: query
+  operations:
+  - pt:operation/tmlu-record-keeping/check-tmlu-record
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/tmlu-record-keeping/record-legal-hold
+  capability: pt:capability/tmlu-record-keeping
+  kind: command
+  operations:
+  - pt:operation/tmlu-record-keeping/record-legal-hold
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/tmlu-record-keeping/dispose-tmlu-record
+  capability: pt:capability/tmlu-record-keeping
+  kind: command
+  operations:
+  - pt:operation/tmlu-record-keeping/dispose-tmlu-record
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false

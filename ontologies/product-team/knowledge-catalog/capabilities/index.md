@@ -24,6 +24,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [New venture proposal](new-venture-proposal.md) | Prepares and submits a proposal for a new ontology or application for the Management Team to decide whether to authorize. | draft |
 | [Operating budget planning](operating-budget-planning.md) | Drafting and agreeing the team's operating budget for the product, by consensus, with Business Support's budget advice. | draft |
 | [Opportunity assessment](opportunity-assessment.md) | Assembles the case for a new product idea, including who it serves and why it falls outside the existing product's scope. | draft |
+| [Outside service contracting](outside-service-contracting.md) | Agreeing terms with outside service providers, with contract support, and routing anything above the delegated limits for signature. | draft |
 | [Product business model outline](product-business-model-outline.md) | Sets out, as part of a new product proposal, how the proposed product would earn and what it would need before it pays for itself. | draft |
 | [Product handover](product-handover.md) | Passing the product and its knowledge to successors or a receiving team once the Management Team has decided on a transfer, or to whoever the Management Team arranges as cover when the team cannot run its product. | draft |
 | [Product results reporting](product-results-reporting.md) | Reporting product results to the Management Team and taking in its portfolio decisions, funding and capacity. | draft |

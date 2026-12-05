@@ -54,6 +54,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Leave administration](leave-administration.feature) | 5 scenarios. | draft |
 | [Member departure handover](member-departure-handover.feature) | 5 scenarios. | draft |
 | [Member resignation intake](member-resignation-intake.feature) | 4 scenarios. | draft |
+| [Member TMLU agreement](member-tmlu-agreement.feature) | 4 scenarios. | draft |
 | [New-hire intake](new-hire-intake.feature) | 8 scenarios. | draft |
 | [New member onboarding](new-member-onboarding.feature) | 4 scenarios. | draft |
 | [New venture authorization](new-venture-authorization.feature) | 5 scenarios. | draft |

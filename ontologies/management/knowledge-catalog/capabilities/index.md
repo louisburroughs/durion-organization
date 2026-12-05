@@ -56,6 +56,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Member departure handover](member-departure-handover.md) | Reallocating a departing or long-absent Management Team member's responsibilities, planning cover for a long absence, and handing over the knowledge and open commitments that go with them. | draft |
 | [Member resignation intake](member-resignation-intake.md) | Receiving a Management Team member's resignation and passing it to Employment & separation, where the employment side is handled. | draft |
 | [Member selection](member-selection.md) | Selecting who joins the Management Team as one of its own members. | draft |
+| [Member TMLU agreement](member-tmlu-agreement.md) | Agreeing and keeping current a TMLU for each Management Team member, if the operating model's proposal that members have TMLUs is ratified. | draft |
 | [Membership needs assessment](membership-needs-assessment.md) | Working out which roles and skills the Management Team lacks before it opens a search for a new member. | draft |
 | [New-hire intake](new-hire-intake.md) | Takes on the people a team has selected and hands them over as employees. | draft |
 | [New member onboarding](new-member-onboarding.md) | Bringing a newly hired Management Team member into the team's own work, decisions and ways of working until they can carry their responsibilities. | draft |
