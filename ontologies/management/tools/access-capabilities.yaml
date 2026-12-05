@@ -4,10 +4,21 @@
 id: mgmt:tools/access-capabilities
 status: draft
 access_capabilities:
-- id: mgmt:access/above-limit-contract-signature
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/above-limit-contract-review
+  label: Reviewing a contract above a delegated limit
+  description: Preparing the review of a contract passed on for signature above a team's limit and following its state.
+  described: true
+  permissions:
+  - mgmt:permission/above-limit-contract-signature/propose-contract-review
+  - mgmt:permission/above-limit-contract-signature/read-signature-decision
+  basis: contributes
+  roles:
+  - mgmt:role/chief-technology-officer
+  - mgmt:role/corporate-secretary
+- id: mgmt:access/above-limit-contract-signing
+  label: Signing or returning a contract above a delegated limit
+  description: Deciding to sign a contract for the corporation or to return it with reasons, after its review.
+  described: true
   permissions:
   - mgmt:permission/above-limit-contract-signature/propose-contract-review
   - mgmt:permission/above-limit-contract-signature/approve-signature
@@ -16,6 +27,21 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/chief-executive-officer
+- id: mgmt:access/administer-shareholder-votes
+  label: Administer shareholder and investor votes
+  description: Prepare, approve or decline and send the notice and voting materials, record the votes cast, certify the outcome and read it.
+  described: true
+  permissions:
+  - mgmt:permission/shareholder-vote-administration/propose-voting-materials
+  - mgmt:permission/shareholder-vote-administration/approve-voting-materials
+  - mgmt:permission/shareholder-vote-administration/decline-voting-materials
+  - mgmt:permission/shareholder-vote-administration/issue-vote-notice
+  - mgmt:permission/shareholder-vote-administration/record-vote-count
+  - mgmt:permission/shareholder-vote-administration/approve-vote-outcome
+  - mgmt:permission/shareholder-vote-administration/read-vote-outcome
+  basis: owned_by
+  roles:
+  - mgmt:role/investor-relations-officer
 - id: mgmt:access/advancement-outcome-handling
   label: Handle advancement and transfer outcomes
   description: Receive the Technical Team's advancement and transfer outcomes, read them and pass them into pay and reward decisions.
@@ -45,6 +71,18 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/people-and-pay-framework-steward
+- id: mgmt:access/answer-due-diligence-requests
+  label: Answer due diligence requests
+  description: Draft answers to prospective investors' due diligence requests, approve or decline their release, and release what was approved.
+  described: true
+  permissions:
+  - mgmt:permission/due-diligence-support/propose-due-diligence-answer
+  - mgmt:permission/due-diligence-support/approve-due-diligence-release
+  - mgmt:permission/due-diligence-support/decline-due-diligence-release
+  - mgmt:permission/due-diligence-support/issue-due-diligence-answer
+  basis: owned_by
+  roles:
+  - mgmt:role/investor-relations-officer
 - id: mgmt:access/benefit-plans-on-offer-reading
   label: Seeing the benefit plans on offer
   description: Reading the list of benefit plans being administered, for the role that designs the programmes.
@@ -153,18 +191,29 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/profit-participation-steward
-- id: mgmt:access/break-glass-access-custody
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/capability-assessment-approval
+  label: Approving the corporation's capability assessment
+  description: Read, put forward, approve or return the corporation's capability assessment before strategy relies on it.
+  described: true
   permissions:
-  - mgmt:permission/break-glass-access-custody/record-critical-account-registration
-  - mgmt:permission/break-glass-access-custody/record-emergency-access-use
-  - mgmt:permission/break-glass-access-custody/record-emergency-access-reset
-  - mgmt:permission/break-glass-access-custody/check-emergency-access-custody
+  - mgmt:permission/internal-capability-assessment/read-capability-assessment
+  - mgmt:permission/internal-capability-assessment/propose-capability-assessment
+  - mgmt:permission/internal-capability-assessment/approve-capability-assessment
+  - mgmt:permission/internal-capability-assessment/decline-capability-assessment
   basis: owned_by
   roles:
-  - mgmt:role/workplace-technology-administrator
+  - mgmt:role/chief-executive-officer
+- id: mgmt:access/capability-assessment-compiling
+  label: Compiling the corporation's capability assessment
+  description: Put together the assessment of the corporation's own operations, finances, risks and competencies, put it forward for approval and read the approved one.
+  described: true
+  permissions:
+  - mgmt:permission/internal-capability-assessment/read-capability-assessment
+  - mgmt:permission/internal-capability-assessment/propose-capability-assessment
+  basis: contributes
+  roles:
+  - mgmt:role/chief-technology-officer
+  - mgmt:role/portfolio-steward
 - id: mgmt:access/capital-allocation-deciding
   label: Deciding the portfolio's capital allocation
   description: Prepare, decide and record the capital allocation across the product portfolio and pass the funding envelopes on to Product portfolio management.
@@ -264,10 +313,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/chief-executive-officer
-- id: mgmt:access/company-software-administration
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/company-software-setup
+  label: Set up company software for a new employee
+  description: The work of preparing, approving or declining, carrying out and following the set-up of company software for a new employee, within the security and access policies. Includes the approval, which only a person gives.
+  described: true
   permissions:
   - mgmt:permission/company-software-administration/propose-software-setup
   - mgmt:permission/company-software-administration/approve-software-setup
@@ -277,6 +326,25 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/workplace-technology-administrator
+- id: mgmt:access/company-software-setup-first-line
+  label: Prepare and follow a software set-up
+  description: Lets first-line support prepare a set-up for approval and see where it stands, without approving or carrying it out.
+  described: true
+  permissions:
+  - mgmt:permission/company-software-administration/propose-software-setup
+  - mgmt:permission/company-software-administration/check-software-setup
+  basis: contributes
+  roles:
+  - mgmt:role/workplace-support-agent
+- id: mgmt:access/company-software-setup-view
+  label: See where a software set-up stands
+  description: Lets the Corporate buyer see whether a set-up is waiting for a licence that has to be bought.
+  described: true
+  permissions:
+  - mgmt:permission/company-software-administration/check-software-setup
+  basis: contributes
+  roles:
+  - mgmt:role/corporate-buyer
 - id: mgmt:access/condition-sourcing
   label: Bringing a required condition to be published
   description: Proposing a condition of employment that an insurer, the risk position or a law requires, with its source, and reading the published list.
@@ -288,6 +356,17 @@ access_capabilities:
   roles:
   - mgmt:role/enterprise-risk-officer
   - mgmt:role/compliance-officer
+- id: mgmt:access/contribute-to-investor-reports
+  label: Contribute to investor reports
+  description: Put the financial statements and the use of capital into a drafted investor report and read the reports that were delivered.
+  described: true
+  permissions:
+  - mgmt:permission/investor-reporting/propose-investor-report
+  - mgmt:permission/investor-reporting/read-investor-report
+  basis: contributes
+  roles:
+  - mgmt:role/financial-controller
+  - mgmt:role/treasurer
 - id: mgmt:access/corporate-announcement-approval
   label: Approving corporate announcements
   description: Decide whether a drafted announcement is communicated to all teams.
@@ -318,10 +397,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/brand-communications-steward
-- id: mgmt:access/corporate-communications
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/corporate-communication-release
+  label: Producing and releasing corporate communications
+  description: Drafting, approving or withholding, and releasing what is said in the corporation's name to outside audiences.
+  described: true
   permissions:
   - mgmt:permission/corporate-communications/propose-communication
   - mgmt:permission/corporate-communications/approve-communication
@@ -357,18 +436,40 @@ access_capabilities:
   - mgmt:role/employment-and-separation-officer
   - mgmt:role/payables-specialist
 - id: mgmt:access/corporate-records-keeping
-  label: TODO
-  description: TODO
-  described: false
+  label: Keep the corporate records
+  description: Draft, approve or set aside entries in the board minutes, resolutions and the register of directors and officers, and read them.
+  described: true
   permissions:
   - mgmt:permission/corporate-records-keeping/propose-record-entry
   - mgmt:permission/corporate-records-keeping/approve-record-entry
   - mgmt:permission/corporate-records-keeping/decline-record-entry
-  - mgmt:permission/corporate-records-keeping/record-official-mail-item
   - mgmt:permission/corporate-records-keeping/read-corporate-record
   basis: owned_by
   roles:
   - mgmt:role/corporate-secretary
+- id: mgmt:access/corporate-records-reading
+  label: Read the corporate records
+  description: Read what the board resolved and who holds office, for board work, filings and reporting. Who may read is not decided.
+  described: true
+  permissions:
+  - mgmt:permission/corporate-records-keeping/read-corporate-record
+  basis: contributes
+  roles:
+  - mgmt:role/board-member
+  - mgmt:role/chief-executive-officer
+  - mgmt:role/compliance-officer
+- id: mgmt:access/corporate-statement-approval
+  label: Approving statements in the corporation's name
+  description: Asking for a statement to be drafted, and approving or withholding it.
+  described: true
+  permissions:
+  - mgmt:permission/corporate-communications/propose-communication
+  - mgmt:permission/corporate-communications/approve-communication
+  - mgmt:permission/corporate-communications/decline-communication
+  - mgmt:permission/corporate-communications/list-communications
+  basis: contributes
+  roles:
+  - mgmt:role/chief-executive-officer
 - id: mgmt:access/corporate-strategy-contribution
   label: Contributing to the corporate themes and goals
   description: Read the themes and goals that are set and put drafts and input before the Management Team, without recording or publishing them.
@@ -404,10 +505,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/chief-executive-officer
-- id: mgmt:access/corrective-outcome-decisions
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/corrective-outcome-handling
+  label: Record and apply the outcome of a complaint
+  description: Record the outcome a person has decided on an investigated complaint, pass a correction of pay to payroll, refer a case for a termination decision and read recorded outcomes.
+  described: true
   permissions:
   - mgmt:permission/corrective-outcome-decisions/record-corrective-outcome
   - mgmt:permission/corrective-outcome-decisions/hand-over-pay-correction
@@ -416,6 +517,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/employee-relations-investigator
+- id: mgmt:access/corrective-outcome-reading
+  label: Read the outcome of a complaint
+  description: Read the outcome recorded for a complaint, inside Employment & separation, before it is applied or a termination case is prepared.
+  described: true
+  permissions:
+  - mgmt:permission/corrective-outcome-decisions/read-corrective-outcome
+  basis: contributes
+  roles:
+  - mgmt:role/employment-and-separation-officer
 - id: mgmt:access/covenant-figures-contribution
   label: Supplying figures for covenant reports
   description: Reading the facilities and drafting a covenant report from the financial figures of the books.
@@ -469,44 +579,93 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/management-responsibilities-steward
-- id: mgmt:access/disclosure-policy
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/deputy-cover-for-replanning
+  label: Seeing deputy cover to replan an absent member's work
+  description: Seeing which deputy holds which responsibility of an absent or unavailable member, so that member's work can be replanned.
+  described: true
+  permissions:
+  - mgmt:permission/responsibility-deputy-cover/read-deputy-cover
+  basis: contributes
+  roles:
+  - mgmt:role/management-work-coordinator
+- id: mgmt:access/deputy-cover-keeping
+  label: Keeping the Management Team's deputy cover
+  description: Naming deputies for members' responsibilities with their agreement, checking for responsibilities with no deputy, and recording that deputies have stepped in when a member is unavailable.
+  described: true
+  permissions:
+  - mgmt:permission/responsibility-deputy-cover/check-deputy-cover
+  - mgmt:permission/responsibility-deputy-cover/record-deputy
+  - mgmt:permission/responsibility-deputy-cover/read-deputy-cover
+  - mgmt:permission/responsibility-deputy-cover/record-deputy-activation
+  basis: owned_by
+  roles:
+  - mgmt:role/management-responsibilities-steward
+- id: mgmt:access/disclosure-policy-application
+  label: Applying the disclosure policy to one's own material
+  description: Reading the policy and checking one's own outside material against it before bringing it to the gate.
+  described: true
+  permissions:
+  - mgmt:permission/disclosure-policy/read-policy
+  - mgmt:permission/disclosure-policy/check-material
+  basis: contributes
+  roles:
+  - mgmt:role/corporate-secretary
+  - mgmt:role/brand-communications-steward
+- id: mgmt:access/disclosure-policy-drafting
+  label: Drafting changes to the disclosure policy
+  description: Drafting the disclosure policy or a change to it, for board-level disclosures and official notices, for people to decide.
+  described: true
+  permissions:
+  - mgmt:permission/disclosure-policy/propose-policy-change
+  basis: contributes
+  roles:
+  - mgmt:role/corporate-secretary
+- id: mgmt:access/disclosure-policy-keeping
+  label: Keeping the disclosure policy and Governance's half of the gate
+  description: Drafting and publishing the disclosure policy, checking material against it and recording the outcome.
+  described: true
   permissions:
   - mgmt:permission/disclosure-policy/propose-policy-change
   - mgmt:permission/disclosure-policy/publish-policy
   - mgmt:permission/disclosure-policy/read-policy
   - mgmt:permission/disclosure-policy/check-material
   - mgmt:permission/disclosure-policy/record-check-outcome
+  - mgmt:permission/corporate-communications/list-communications
   basis: owned_by
   roles:
   - mgmt:role/governance-rules-steward
-- id: mgmt:access/due-diligence-support
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/disclosure-policy-reading
+  label: Reading the disclosure policy
+  description: Reading what information may leave the company and to whom, to report or check under it.
+  described: true
   permissions:
-  - mgmt:permission/due-diligence-support/propose-due-diligence-answer
-  - mgmt:permission/due-diligence-support/approve-due-diligence-release
-  - mgmt:permission/due-diligence-support/decline-due-diligence-release
-  - mgmt:permission/due-diligence-support/issue-due-diligence-answer
-  basis: owned_by
+  - mgmt:permission/disclosure-policy/read-policy
+  basis: cross-team-caller
   roles:
   - mgmt:role/investor-relations-officer
-- id: mgmt:access/employee-hr-enquiries
-  label: TODO
-  description: TODO
-  described: false
+  - mgmt:role/compliance-officer
+  - mgmt:role/chief-executive-officer
+- id: mgmt:access/emergency-access-custody
+  label: Hold and use emergency access to critical accounts
+  description: The work of keeping emergency access to registered critical accounts, using it to recover an account whose holder is unavailable, and recording each use and reset. For people only; no AI agent.
+  described: true
   permissions:
-  - mgmt:permission/employee-hr-enquiries/record-enquiry
-  - mgmt:permission/employee-hr-enquiries/issue-answer
-  - mgmt:permission/employee-hr-enquiries/hand-over-enquiry
-  - mgmt:permission/employee-hr-enquiries/hand-over-complaint
-  - mgmt:permission/employee-hr-enquiries/read-enquiry
+  - mgmt:permission/break-glass-access-custody/record-critical-account-registration
+  - mgmt:permission/break-glass-access-custody/record-emergency-access-use
+  - mgmt:permission/break-glass-access-custody/record-emergency-access-reset
+  - mgmt:permission/break-glass-access-custody/check-emergency-access-custody
   basis: owned_by
   roles:
-  - mgmt:role/payroll-and-benefits-administrator
+  - mgmt:role/workplace-technology-administrator
+- id: mgmt:access/emergency-access-custody-check
+  label: Check that a team's critical accounts have emergency access held
+  description: Lets a team's role confirm, for example when a member resigns, that a critical account the member holds alone is registered and covered by emergency access. Shows no secret and gives no access.
+  described: true
+  permissions:
+  - mgmt:permission/break-glass-access-custody/check-emergency-access-custody
+  basis: cross-team-caller
+  roles:
+  - tech:role/tmlu-steward
 - id: mgmt:access/employee-record-opening
   label: Opening and keeping a new employee's record
   description: Opening the employment record of an approved hire with where the person works, reading it, and confirming the person is on payroll before the hand-over.
@@ -637,6 +796,27 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/management-consensus-facilitator
+- id: mgmt:access/health-and-safety-report-handling
+  label: Receive and follow up health and safety reports
+  description: Record reports of hazards, injuries and illness, record their follow-up and the follow-up of a return from a long absence, read the records and pass incident facts to Compliance.
+  described: true
+  permissions:
+  - mgmt:permission/workplace-health-and-safety/record-health-and-safety-report
+  - mgmt:permission/workplace-health-and-safety/record-follow-up
+  - mgmt:permission/workplace-health-and-safety/hand-over-incident-facts
+  - mgmt:permission/workplace-health-and-safety/read-health-and-safety-record
+  basis: owned_by
+  roles:
+  - mgmt:role/well-being-and-safety-coordinator
+- id: mgmt:access/health-and-safety-trend-reading
+  label: Read health and safety trends in aggregate
+  description: Read health and safety trends in aggregate when people-risk signals are compiled.
+  described: true
+  permissions:
+  - mgmt:permission/workplace-health-and-safety/read-trends-in-aggregate
+  basis: owned_by
+  roles:
+  - mgmt:role/well-being-and-safety-coordinator
 - id: mgmt:access/help-a-new-employee-with-first-setup
   label: Help a new employee with first setup
   description: Follow a new employee's setup, and record that the device has arrived and works and that the person is equipped.
@@ -715,6 +895,29 @@ access_capabilities:
   - mgmt:role/management-membership-steward
   - bss:role/people-practice-trainer
   - bss:role/candidate-screener
+- id: mgmt:access/hr-enquiry-answering
+  label: Answer employees' HR questions
+  description: Record employees' questions, answer them from their own records and the published rules, pass on what needs a person, a notice or a complaint, and read enquiries.
+  described: true
+  permissions:
+  - mgmt:permission/employee-hr-enquiries/record-enquiry
+  - mgmt:permission/employee-hr-enquiries/issue-answer
+  - mgmt:permission/employee-hr-enquiries/hand-over-enquiry
+  - mgmt:permission/employee-hr-enquiries/hand-over-complaint
+  - mgmt:permission/employee-hr-enquiries/read-enquiry
+  basis: owned_by
+  roles:
+  - mgmt:role/payroll-and-benefits-administrator
+- id: mgmt:access/hr-enquiry-taking-up
+  label: Take up an HR question passed to a person
+  description: Read an employee's enquiry that was passed on because it concerns the employment agreement, or benefits and well-being programmes.
+  described: true
+  permissions:
+  - mgmt:permission/employee-hr-enquiries/read-enquiry
+  basis: contributes
+  roles:
+  - mgmt:role/employment-and-separation-officer
+  - mgmt:role/well-being-and-safety-coordinator
 - id: mgmt:access/hr-payroll-rate-load-approval
   label: Approving a load of published rates
   description: Reading a prepared load against the published base pay rates and approving or declining it before anything in the HR/payroll system changes.
@@ -736,18 +939,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/payroll-and-benefits-administrator
-- id: mgmt:access/internal-capability-assessment
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - mgmt:permission/internal-capability-assessment/read-capability-assessment
-  - mgmt:permission/internal-capability-assessment/propose-capability-assessment
-  - mgmt:permission/internal-capability-assessment/approve-capability-assessment
-  - mgmt:permission/internal-capability-assessment/decline-capability-assessment
-  basis: owned_by
-  roles:
-  - mgmt:role/chief-executive-officer
 - id: mgmt:access/investment-case-reading
   label: Reading the investment cases
   description: Read the current approved investment cases, to check them against the corporate strategy or to allocate capital on them.
@@ -771,19 +962,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/portfolio-steward
-- id: mgmt:access/investor-reporting
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - mgmt:permission/investor-reporting/propose-investor-report
-  - mgmt:permission/investor-reporting/approve-investor-report
-  - mgmt:permission/investor-reporting/decline-investor-report
-  - mgmt:permission/investor-reporting/issue-investor-report
-  - mgmt:permission/investor-reporting/read-investor-report
-  basis: owned_by
-  roles:
-  - mgmt:role/investor-relations-officer
 - id: mgmt:access/ip-assignment-approval
   label: Approve IP assignments
   description: Check, approve or decline the IP assignments Business Support prepares, and confirm the record of those executed.
@@ -807,6 +985,17 @@ access_capabilities:
   roles:
   - mgmt:role/chief-technology-officer
   - bss:role/ip-recorder
+- id: mgmt:access/keep-the-books
+  label: Keep the books
+  description: Record items in the per-team and consolidated books, review at the close what was recorded without a rule, and read any team's books.
+  described: true
+  permissions:
+  - mgmt:permission/team-and-consolidated-bookkeeping/record-book-entry
+  - mgmt:permission/team-and-consolidated-bookkeeping/read-team-books
+  - mgmt:permission/team-and-consolidated-bookkeeping/check-team-accounts
+  basis: owned_by
+  roles:
+  - mgmt:role/financial-controller
 - id: mgmt:access/leave-administration
   label: Administer leave
   description: Record employees' leave and long absences, work out entitlement from the published rules, and read the leave record.
@@ -858,6 +1047,28 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/payroll-and-benefits-administrator
+- id: mgmt:access/licence-tracking
+  label: Keep track of the corporation's licences
+  description: The work of telling whether a licence is available, counting licences taken into use and showing a licence need for purchase. Places no order and decides no renewal.
+  described: true
+  permissions:
+  - mgmt:permission/renewal-and-licence-tracking/check-licence-availability
+  - mgmt:permission/renewal-and-licence-tracking/record-licence-use
+  - mgmt:permission/renewal-and-licence-tracking/record-licence-need
+  basis: owned_by
+  roles:
+  - mgmt:role/corporate-buyer
+- id: mgmt:access/licence-use-reporting
+  label: Report licence use and licence needs
+  description: Lets the role that sets up company software ask whether a licence is available, report a licence taken into use and report a need for one.
+  described: true
+  permissions:
+  - mgmt:permission/renewal-and-licence-tracking/check-licence-availability
+  - mgmt:permission/renewal-and-licence-tracking/record-licence-use
+  - mgmt:permission/renewal-and-licence-tracking/record-licence-need
+  basis: contributes
+  roles:
+  - mgmt:role/workplace-technology-administrator
 - id: mgmt:access/management-decision-record-keeping
   label: Keeping the Management Team's decision record
   description: Drafting the record of each decision the team reaches by consensus, having the members confirm it, reading it, and disposing of it under the retention schedule and any legal hold.
@@ -993,6 +1204,26 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/compliance-officer
+- id: mgmt:access/official-mail-receipt-and-routing
+  label: Receive and route official mail
+  description: Record what the registered agent or official mail hands over for the corporation and pass it to the subdomain that must act.
+  described: true
+  permissions:
+  - mgmt:permission/corporate-records-keeping/record-official-mail-item
+  basis: owned_by
+  roles:
+  - mgmt:role/corporate-secretary
+- id: mgmt:access/original-tmlu-custody
+  label: Holding and supplying original TMLUs for termination cases
+  description: Recording that an original TMLU is held in Governance for a termination case and supplying it to Employment & separation for that case.
+  described: true
+  permissions:
+  - mgmt:permission/tmlu-procedure-stewardship/record-original-custody
+  - mgmt:permission/tmlu-procedure-stewardship/hand-over-original
+  basis: contributes
+  roles:
+  - mgmt:role/corporate-secretary
+  - mgmt:role/governance-rules-steward
 - id: mgmt:access/outplacement-arranging
   label: Arranging outplacement help
   description: Prepare, approve or decline the arrangement of outplacement help for a departing employee, hand the person over to the contracted provider and record what comes back.
@@ -1083,10 +1314,19 @@ access_capabilities:
   roles:
   - mgmt:role/people-and-pay-framework-steward
   - mgmt:role/payroll-and-benefits-administrator
-- id: mgmt:access/payment-run-planning
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/payment-run-execution-view
+  label: Reading approved payment runs to execute
+  description: Read the payment runs that have been approved within the cash plan, in order to execute their payments in Payables.
+  described: true
+  permissions:
+  - mgmt:permission/payment-run-planning/read-payment-run
+  basis: contributes
+  roles:
+  - mgmt:role/payables-specialist
+- id: mgmt:access/payment-run-scheduling-and-approval
+  label: Scheduling and approving payment runs
+  description: Prepare payment runs against the cash plan, read them, and approve or decline each prepared run before it goes to Payables.
+  described: true
   permissions:
   - mgmt:permission/payment-run-planning/read-payment-run
   - mgmt:permission/payment-run-planning/propose-payment-run
@@ -1133,6 +1373,26 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/employment-and-separation-officer
+- id: mgmt:access/prepare-votes-and-read-outcomes
+  label: Prepare vote materials and read outcomes
+  description: Help prepare the notice and voting materials for a vote and read its certified outcome for the corporate records.
+  described: true
+  permissions:
+  - mgmt:permission/shareholder-vote-administration/propose-voting-materials
+  - mgmt:permission/shareholder-vote-administration/read-vote-outcome
+  basis: contributes
+  roles:
+  - mgmt:role/corporate-secretary
+- id: mgmt:access/present-investor-reports
+  label: Present investor reports
+  description: Deliver an approved report to investors and shareholders and read what was delivered, as the person who presents portfolio progress to them.
+  described: true
+  permissions:
+  - mgmt:permission/investor-reporting/issue-investor-report
+  - mgmt:permission/investor-reporting/read-investor-report
+  basis: contributes
+  roles:
+  - mgmt:role/chief-executive-officer
 - id: mgmt:access/product-and-company-change-reading
   label: Reading a decided product or company change
   description: Reading what was decided about a product or the company in order to plan a collective separation or close the money side.
@@ -1242,29 +1502,39 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/management-membership-steward
-- id: mgmt:access/renewal-and-licence-tracking
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/read-team-books-and-actuals
+  label: Read team books and actuals
+  description: Read a team's books and actuals to explain the team's numbers or to track plans against actuals.
+  described: true
   permissions:
-  - mgmt:permission/renewal-and-licence-tracking/check-licence-availability
-  - mgmt:permission/renewal-and-licence-tracking/record-licence-use
-  - mgmt:permission/renewal-and-licence-tracking/record-licence-need
+  - mgmt:permission/team-and-consolidated-bookkeeping/read-team-books
+  - mgmt:permission/team-and-consolidated-bookkeeping/check-team-accounts
+  basis: cross-team-caller
+  roles:
+  - bss:role/product-economics-analyst
+  - mgmt:role/treasurer
+- id: mgmt:access/read-vote-outcomes
+  label: Read vote outcomes
+  description: Read the certified outcome of a shareholder or investor vote on a matter the holder leads.
+  described: true
+  permissions:
+  - mgmt:permission/shareholder-vote-administration/read-vote-outcome
+  basis: contributes
+  roles:
+  - mgmt:role/chief-executive-officer
+- id: mgmt:access/report-to-investors
+  label: Report to investors and shareholders
+  description: Draft reports to investors and shareholders, approve or decline them, deliver what was approved and read what was delivered.
+  described: true
+  permissions:
+  - mgmt:permission/investor-reporting/propose-investor-report
+  - mgmt:permission/investor-reporting/approve-investor-report
+  - mgmt:permission/investor-reporting/decline-investor-report
+  - mgmt:permission/investor-reporting/issue-investor-report
+  - mgmt:permission/investor-reporting/read-investor-report
   basis: owned_by
   roles:
-  - mgmt:role/corporate-buyer
-- id: mgmt:access/responsibility-deputy-cover
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - mgmt:permission/responsibility-deputy-cover/check-deputy-cover
-  - mgmt:permission/responsibility-deputy-cover/record-deputy
-  - mgmt:permission/responsibility-deputy-cover/read-deputy-cover
-  - mgmt:permission/responsibility-deputy-cover/record-deputy-activation
-  basis: owned_by
-  roles:
-  - mgmt:role/management-responsibilities-steward
+  - mgmt:role/investor-relations-officer
 - id: mgmt:access/role-competency-drafting
   label: Contribute to drafting role competencies
   description: Read the competencies of published roles and draft new or revised ones in line with reward and advancement signals; cannot approve them.
@@ -1312,21 +1582,6 @@ access_capabilities:
   roles:
   - pt:role/membership-coordinator
   - mgmt:role/management-membership-steward
-- id: mgmt:access/shareholder-vote-administration
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - mgmt:permission/shareholder-vote-administration/propose-voting-materials
-  - mgmt:permission/shareholder-vote-administration/approve-voting-materials
-  - mgmt:permission/shareholder-vote-administration/decline-voting-materials
-  - mgmt:permission/shareholder-vote-administration/issue-vote-notice
-  - mgmt:permission/shareholder-vote-administration/record-vote-count
-  - mgmt:permission/shareholder-vote-administration/approve-vote-outcome
-  - mgmt:permission/shareholder-vote-administration/read-vote-outcome
-  basis: owned_by
-  roles:
-  - mgmt:role/investor-relations-officer
 - id: mgmt:access/signal-and-follow-a-new-employee-setup
   label: Signal and follow a new employee's setup
   description: Give the signal that a selected person has been taken on and is to be equipped, and see whether the person is equipped before the hand-over to the team.
@@ -1337,16 +1592,57 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/people-and-pay-framework-steward
-- id: mgmt:access/signing-authority-register
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/signature-decision-follow-up
+  label: Following a contract passed on for signature
+  description: Seeing whether a contract a team or Contract support passed on is signed, returned or awaiting a decision.
+  described: true
+  permissions:
+  - mgmt:permission/above-limit-contract-signature/read-signature-decision
+  basis: cross-team-caller
+  roles:
+  - bss:role/contract-counsel
+  - bss:role/delegated-contract-signatory
+  - mgmt:role/portfolio-steward
+- id: mgmt:access/signing-authority-change-approval
+  label: Approving changes to signing authority
+  description: Read the list, check a person against it, and approve or decline a change to who may sign for or bind the company and to the bank mandate.
+  described: true
+  permissions:
+  - mgmt:permission/signing-authority-register/check-signing-authority
+  - mgmt:permission/signing-authority-register/read-signing-authority-register
+  - mgmt:permission/signing-authority-register/approve-signing-authority-change
+  - mgmt:permission/signing-authority-register/decline-signing-authority-change
+  basis: contributes
+  roles:
+  - mgmt:role/chief-executive-officer
+- id: mgmt:access/signing-authority-check-for-contracts
+  label: Checking who may sign a contract
+  description: Ask, when a contract is prepared or routed for signature, whether a person may sign it for the company, and get a yes or no.
+  described: true
+  permissions:
+  - mgmt:permission/signing-authority-register/check-signing-authority
+  basis: cross-team-caller
+  roles:
+  - bss:role/contract-counsel
+  - bss:role/delegated-contract-signatory
+- id: mgmt:access/signing-authority-for-bank-controls
+  label: Reading signing authority to operate the bank controls
+  description: Read the signing authority and the bank mandate Governance records, and check a person against them, in order to operate the bank controls in Capital planning.
+  described: true
+  permissions:
+  - mgmt:permission/signing-authority-register/check-signing-authority
+  - mgmt:permission/signing-authority-register/read-signing-authority-register
+  basis: contributes
+  roles:
+  - mgmt:role/treasurer
+- id: mgmt:access/signing-authority-register-keeping
+  label: Keeping the signing authority register
+  description: 'Keep the list of who may sign for or bind the company and the bank mandate current: read it, check a person against it and put changes forward for approval.'
+  described: true
   permissions:
   - mgmt:permission/signing-authority-register/check-signing-authority
   - mgmt:permission/signing-authority-register/read-signing-authority-register
   - mgmt:permission/signing-authority-register/propose-signing-authority-change
-  - mgmt:permission/signing-authority-register/approve-signing-authority-change
-  - mgmt:permission/signing-authority-register/decline-signing-authority-change
   basis: owned_by
   roles:
   - mgmt:role/corporate-secretary
@@ -1370,17 +1666,28 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/chief-technology-officer
-- id: mgmt:access/team-and-consolidated-bookkeeping
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/supply-information-for-due-diligence
+  label: Supply information for due diligence
+  description: Put financial statements, accounting records, and cash, funding and credit facility information into a drafted answer to a due diligence request, without releasing anything.
+  described: true
   permissions:
-  - mgmt:permission/team-and-consolidated-bookkeeping/record-book-entry
-  - mgmt:permission/team-and-consolidated-bookkeeping/read-team-books
-  - mgmt:permission/team-and-consolidated-bookkeeping/check-team-accounts
-  basis: owned_by
+  - mgmt:permission/due-diligence-support/propose-due-diligence-answer
+  basis: contributes
   roles:
   - mgmt:role/financial-controller
+  - mgmt:role/treasurer
+- id: mgmt:access/supply-items-for-the-books
+  label: Supply items for the books
+  description: Supply revenue, payments or payroll costs for recording against the team they belong to, after checking that the team has accounts.
+  described: true
+  permissions:
+  - mgmt:permission/team-and-consolidated-bookkeeping/record-book-entry
+  - mgmt:permission/team-and-consolidated-bookkeeping/check-team-accounts
+  basis: contributes
+  roles:
+  - mgmt:role/billing-operations-specialist
+  - mgmt:role/payables-specialist
+  - mgmt:role/payroll-and-benefits-administrator
 - id: mgmt:access/team-formation-status-reading
   label: Seeing whether a team's membership is in its own hands
   description: A Product Team's own roles see whether the team is being formed or rebuilt in Product portfolio management or selects and hires for itself.
@@ -1469,10 +1776,19 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/employment-and-separation-officer
-- id: mgmt:access/time-recording
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/time-record-rule-check
+  label: Check time records against published rules
+  description: Check a time record against the wage and hour rules Compliance has published for the person's work location.
+  described: true
+  permissions:
+  - mgmt:permission/time-recording/check-time-record-against-rules
+  basis: contributes
+  roles:
+  - mgmt:role/compliance-officer
+- id: mgmt:access/time-recording-administration
+  label: Keep time records and supply them to the pay run
+  description: Record employees' time worked, check the records against the published wage and hour rules, read them and supply a closed pay period's time to payroll.
+  described: true
   permissions:
   - mgmt:permission/time-recording/record-time-worked
   - mgmt:permission/time-recording/check-time-record-against-rules
@@ -1481,19 +1797,38 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/payroll-and-benefits-administrator
-- id: mgmt:access/tmlu-procedure-stewardship
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/time-records-for-wage-complaint-investigation
+  label: Read time records in a wage-complaint investigation
+  description: Read the time records of the employee whose wage complaint is being investigated.
+  described: true
+  permissions:
+  - mgmt:permission/time-recording/read-time-record
+  basis: contributes
+  roles:
+  - mgmt:role/employee-relations-investigator
+- id: mgmt:access/tmlu-procedure-keeping
+  label: Keeping the TMLU procedures
+  description: Reading, drafting and approving changes to the TMLU procedures every team follows.
+  described: true
   permissions:
   - mgmt:permission/tmlu-procedure-stewardship/read-procedures
   - mgmt:permission/tmlu-procedure-stewardship/propose-procedure-change
   - mgmt:permission/tmlu-procedure-stewardship/approve-procedure-change
-  - mgmt:permission/tmlu-procedure-stewardship/record-original-custody
-  - mgmt:permission/tmlu-procedure-stewardship/hand-over-original
   basis: owned_by
   roles:
   - mgmt:role/governance-rules-steward
+- id: mgmt:access/tmlu-procedure-reading
+  label: Reading the TMLU procedures
+  description: Reading the TMLU procedures in force in order to facilitate, negotiate, record or review a TMLU under them.
+  described: true
+  permissions:
+  - mgmt:permission/tmlu-procedure-stewardship/read-procedures
+  basis: cross-team-caller
+  roles:
+  - bss:role/tmlu-facilitator
+  - tech:role/tmlu-steward
+  - pt:role/tmlu-steward
+  - mgmt:role/management-responsibilities-steward
 - id: mgmt:access/transaction-corporate-records
   label: Keeping the corporate record of a sale or transaction
   description: 'The Corporate secretary''s work on a product sale, spin-off or company-level transaction: reading it and recording the decision and the closing or outcome in the corporate records.'
@@ -1657,23 +1992,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/workplace-technology-administrator
-- id: mgmt:access/workplace-health-and-safety
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - mgmt:permission/workplace-health-and-safety/record-health-and-safety-report
-  - mgmt:permission/workplace-health-and-safety/record-follow-up
-  - mgmt:permission/workplace-health-and-safety/hand-over-incident-facts
-  - mgmt:permission/workplace-health-and-safety/read-health-and-safety-record
-  - mgmt:permission/workplace-health-and-safety/read-trends-in-aggregate
-  basis: owned_by
-  roles:
-  - mgmt:role/well-being-and-safety-coordinator
-- id: mgmt:access/workplace-user-support
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/workplace-support
+  label: Resolve workplace support requests
+  description: The work of taking up a person's support request, resolving it or passing it on, recording the resolution and reviewing afterwards what was resolved without a person.
+  described: true
   permissions:
   - mgmt:permission/workplace-user-support/record-support-request
   - mgmt:permission/workplace-user-support/record-support-resolution
@@ -1682,3 +2004,13 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/workplace-support-agent
+- id: mgmt:access/workplace-support-administrative-resolution
+  label: Resolve support requests that need administrative access
+  description: Lets the Workplace technology administrator see a request passed on for administrative access and record its resolution.
+  described: true
+  permissions:
+  - mgmt:permission/workplace-user-support/record-support-resolution
+  - mgmt:permission/workplace-user-support/check-support-request
+  basis: contributes
+  roles:
+  - mgmt:role/workplace-technology-administrator

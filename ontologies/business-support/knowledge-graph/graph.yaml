@@ -7229,6 +7229,328 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["bss:catalog/contract/responsibility-cover-planning"]
+  - id: bss:term/security-guidance
+    type: Concept
+    label: "Security guidance"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/awareness-material
+    type: Concept
+    label: "Awareness material"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/published-security-policy
+    type: Concept
+    label: "Published security policy"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/legal-hold-request
+    type: Concept
+    label: "Legal hold request"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/scope-of-a-hold
+    type: Concept
+    label: "Scope of a hold"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/notice-to-suspend-disposal
+    type: Concept
+    label: "Notice to suspend disposal"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/lifting-of-a-hold
+    type: Concept
+    label: "Lifting of a hold"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/matter
+    type: Concept
+    label: "Matter"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/single-member-dependency
+    type: Concept
+    label: "Single-member dependency"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/cover-arrangement
+    type: Concept
+    label: "Cover arrangement"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/covering-member
+    type: Concept
+    label: "Covering member"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/dependency-without-cover
+    type: Concept
+    label: "Dependency without cover"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/team-coaching
+    type: Concept
+    label: "Team coaching"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/coaching-engagement
+    type: Concept
+    label: "Coaching engagement"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/agreed-outcome
+    type: Concept
+    label: "Agreed outcome"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/tmlu-need
+    type: Concept
+    label: "TMLU need"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/list-of-needs
+    type: Concept
+    label: "List of needs"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/allocation-of-responsibilities
+    type: Concept
+    label: "Allocation (of responsibilities)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/spread-and-gaps
+    type: Concept
+    label: "Spread and gaps"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/current-tmlu
+    type: Concept
+    label: "Current TMLU"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/fact-about-a-tmlu-record
+    type: Concept
+    label: "Fact about a TMLU record"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/work-plan-business-support-team
+    type: Concept
+    label: "Work plan (Business Support Team)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/match-of-work-to-commitments
+    type: Concept
+    label: "Match (of work to commitments)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/unmatched-work
+    type: Concept
+    label: "Unmatched work"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/budget-and-limit-guidance
+    type: Concept
+    label: "Budget and limit guidance"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/planned-buying
+    type: Concept
+    label: "Planned buying"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/outside-buying-limit
+    type: Concept
+    label: "Outside-buying limit"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/sourcing-and-vendor-advice
+    type: Concept
+    label: "Sourcing and vendor advice"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/draft-contract
+    type: Concept
+    label: "Draft contract"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/deal-facts
+    type: Concept
+    label: "Deal facts"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/counterparty
+    type: Concept
+    label: "Counterparty"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/terms-in-question
+    type: Concept
+    label: "Terms in question"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/position-on-a-contract-term
+    type: Concept
+    label: "Position (on a contract term)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/affected-contracts
+    type: Concept
+    label: "Affected contracts"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/prepared-notice-termination-or-assignment
+    type: Concept
+    label: "Prepared notice, termination or assignment"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/assignment-of-a-contract
+    type: Concept
+    label: "Assignment of a contract"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/portfolio-decision-on-a-product-s-ending
+    type: Concept
+    label: "Portfolio decision (on a product's ending)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/ip-clauses
+    type: Concept
+    label: "IP clauses"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/regulatory-terms
+    type: Concept
+    label: "Regulatory terms"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/transaction-contracts
+    type: Concept
+    label: "Transaction contracts"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/allocated-costs
+    type: Concept
+    label: "Allocated costs"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/shared-and-direct-costs
+    type: Concept
+    label: "Shared and direct costs"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/planned-cost
+    type: Concept
+    label: "Planned cost"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/tmlu-procedure-guidance
+    type: Concept
+    label: "TMLU procedure guidance"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/explanation-of-the-tmlu-procedures
+    type: Concept
+    label: "Explanation (of the TMLU procedures)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/unusual-case
+    type: Concept
+    label: "Unusual case"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
 
 edges:
   - from: bss:domain/service-management
@@ -19790,3 +20112,302 @@ edges:
   - from: bss:capability/responsibility-cover-planning
     to: bss:policy/access-follows-access-policy
     type: governed_by
+  - from: bss:capability/security-awareness-guidance
+    to: mgmt:capability/workplace-user-support
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Equipping a new joiner, stage 6"
+      note: "Both are used at stage 6, First-day support; no source orders them."
+  - from: bss:capability/legal-hold-handling
+    to: bss:capability/retention-schedule-management
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Recovering technology from a leaver, stage 4"
+      note: "Both are used at stage 4, Preservation of mailbox and chat under retention rules or legal hold; no source orders them."
+  - from: bss:capability/legal-hold-handling
+    to: mgmt:capability/company-software-administration
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Recovering technology from a leaver, stage 4"
+      note: "Both are used at stage 4; no source orders them and no context-map row carries a hold notice to Workplace technology & support."
+  - from: bss:capability/team-coaching
+    to: bss:capability/new-member-onboarding
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md; bss:catalog/contract/team-coaching guarantee 4"
+      note: "Both are in stage 2; neither produces a precondition of the other (coaching is never a condition; the onboarding contract has no precondition on coaching)."
+  - from: bss:capability/team-coaching
+    to: bss:capability/onboarding-and-feedback-materials
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md; context-map.md section 1"
+      note: "Both are in stage 2; the context map links the two subdomains both ways (people-practice coaching)."
+  - from: bss:capability/tmlu-needs-identification
+    to: bss:capability/tmlu-commitment-negotiation-support
+    type: precedes
+    props:
+      basis: "Business Support domain map, TMLU facilitation (order of the three kinds of work); operating model (evidence, not a decision)"
+      note: "Identifying needs comes before negotiating commitments; mere order, both on request."
+  - from: bss:capability/tmlu-needs-identification
+    to: bss:capability/tmlu-negotiation
+    type: precedes
+    props:
+      basis: "Business Support domain map, TMLU facilitation; operating model (evidence, not a decision)"
+      note: "Same order; both in stage 4. Mere order, and only where the team asks for the support."
+  - from: bss:capability/new-member-onboarding
+    to: bss:capability/responsibility-allocation
+    type: precedes
+    props:
+      basis: "bss:catalog/contract/new-member-onboarding guarantee 1; bss:catalog/contract/responsibility-allocation"
+      note: "Onboarding passes the new member on for the allocation of first responsibilities; stage 2 before stage 3. Not requires: the precondition holds for first responsibilities only."
+  - from: bss:capability/responsibility-allocation
+    to: bss:capability/tmlu-negotiation
+    type: precedes
+    props:
+      basis: "bss:catalog/contract/tmlu-negotiation (note under Preconditions); bss:catalog/contract/responsibility-allocation"
+      note: "Stage 3 before stage 4; the allocation is an input of the negotiation, which declines to make it a precondition."
+  - from: bss:capability/responsibility-allocation
+    to: bss:capability/team-work-planning
+    type: precedes
+    props:
+      basis: "graph (contributing role of bss:capability/responsibility-allocation); bss:catalog/contract/responsibility-allocation"
+      note: "Stage 3 before stage 5; the work coordinator matches allocated responsibilities to the team's planned work."
+  - from: bss:capability/tmlu-negotiation
+    to: bss:capability/tmlu-record-keeping
+    type: precedes
+    props:
+      basis: "bss:catalog/contract/tmlu-negotiation guarantee 1; bss:catalog/contract/tmlu-record-keeping precondition 1"
+      note: "The negotiated commitments are passed on to be recorded; both in stage 4. Not requires: record keeping is also used for closing, holds and disposal without a negotiation."
+  - from: bss:capability/tmlu-negotiation
+    to: bss:capability/team-work-planning
+    type: precedes
+    props:
+      basis: "bss:catalog/contract/tmlu-negotiation (second output); bss:catalog/contract/team-work-planning"
+      note: "Stage 4 before stage 5; the fact that the negotiation has concluded goes to the work coordinator. Mere order."
+  - from: bss:capability/work-to-commitment-matching
+    to: bss:capability/tmlu-record-keeping
+    type: requires
+    props:
+      basis: "bss:catalog/contract/work-to-commitment-matching precondition 2; graph relation 'source of members' commitments'"
+      note: "The member's commitments are recorded in the team's own TMLU records only because record keeping recorded them."
+  - from: bss:capability/work-to-commitment-matching
+    to: bss:capability/team-work-planning
+    type: requires
+    props:
+      basis: "bss:catalog/contract/work-to-commitment-matching precondition 1; bss:journey/team-work-planning-cycle stages 2 and 3"
+      note: "The work to be matched is set out only because planning set it out. The onboarding journey puts both in stage 5; whether a draft plan is enough is open."
+  - from: bss:capability/budget-and-limit-guidance
+    to: bss:capability/budget-planning-advice
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Same stage 3 of pt:journey/operating-budget-setting; neither is named as the other's input."
+  - from: bss:capability/budget-and-limit-guidance
+    to: bss:capability/expense-advice
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; bss:catalog/contract/pricing-budgeting-expense-advisory-to-sourcing-purchasing-team-budgets"
+      note: "Same stage 3. The team-budget hand-over from expense advice is open, so not requires."
+  - from: bss:capability/budget-and-limit-guidance
+    to: bss:capability/funding-and-phasing-options
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Same stage 3. The guidance points to the alternatives; asking for them is the team's choice, so not triggers."
+  - from: bss:capability/budget-and-limit-guidance
+    to: pt:capability/operating-budget-planning
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 3 comes before stage 4; no source names the guidance as an input the draft needs."
+  - from: bss:capability/team-usage-reporting
+    to: bss:capability/budget-and-limit-guidance
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 2 comes before stage 3; no output of it is a precondition."
+  - from: bss:contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
+    to: bss:term/advice-as-opposed-to-approval
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
+    to: mgmt:term/delegated-limits
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
+    to: bss:term/service-catalog
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
+    to: pt:term/operating-budget
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
+    to: bss:term/plan-that-does-not-fit
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
+    to: bss:term/budget-and-limit-guidance
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
+    to: bss:term/planned-buying
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:capability/ip-assignment-preparation
+    to: bss:capability/contract-drafting
+    type: precedes
+    props:
+      basis: "mgmt:journey/product-sale-or-spin-off stages"
+      note: "Stage 2 before stage 3. Order only, and questioned (IP clauses of the contracts are an input to the assignment)."
+  - from: bss:capability/ip-assignment-preparation
+    to: bss:capability/contract-negotiation-support
+    type: precedes
+    props:
+      basis: "mgmt:journey/product-sale-or-spin-off stages"
+      note: "Stage 2 before stage 3. Order only."
+  - from: bss:capability/contract-drafting
+    to: mgmt:capability/above-limit-contract-signature
+    type: precedes
+    props:
+      basis: "mgmt:journey/product-sale-or-spin-off stages"
+      note: "Stage 3 before stage 4 (Board approval and signature). May be a requires once the signature contract is written."
+  - from: bss:capability/contract-negotiation-support
+    to: mgmt:capability/above-limit-contract-signature
+    type: precedes
+    props:
+      basis: "mgmt:journey/product-sale-or-spin-off stages"
+      note: "Stage 3 before stage 4."
+  - from: bss:capability/contract-ending-and-transfer-support
+    to: mgmt:capability/above-limit-contract-signature
+    type: precedes
+    props:
+      basis: "mgmt:journey/product-sale-or-spin-off stages; bss:journey/contract-ending-on-product-retirement-or-sale stages 4 and 5"
+      note: "Stage 3 before stage 4; in the Business Support journey, preparation before signature routing."
+  - from: bss:capability/contract-ending-and-transfer-support
+    to: pt:capability/product-handover
+    type: precedes
+    props:
+      basis: "mgmt:journey/product-sale-or-spin-off stages; bss:journey/contract-ending-on-product-retirement-or-sale stages 4 and 6"
+      note: "Stage 3 before stage 5; in the Business Support journey, preparation before carrying out of the retirement or transfer."
+  - from: bss:contract/intellectual-property-support-to-product-portfolio-management-ip-assignments-for-approval
+    to: mgmt:term/ip-assignment
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/intellectual-property-support-to-product-portfolio-management-ip-assignments-for-approval
+    to: mgmt:term/prepared-ip-assignment
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/intellectual-property-support-to-product-portfolio-management-ip-assignments-for-approval
+    to: mgmt:term/executed-ip-assignment
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/intellectual-property-support-to-product-portfolio-management-ip-assignments-for-approval
+    to: bss:term/third-party-expert-service-legal
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/contract-support-to-sales-customer-contracts-contract-drafts-for-deals
+    to: bss:term/draft-contract
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/contract-support-to-sales-customer-contracts-contract-drafts-for-deals
+    to: bss:term/deal-facts
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/contract-support-to-sales-customer-contracts-contract-drafts-for-deals
+    to: mgmt:term/delegated-limits
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/contract-support-to-sales-customer-contracts-contract-drafts-for-deals
+    to: bss:term/third-party-expert-service-legal
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/contract-support-to-procurement-contract-drafting-for-shared-vendors
+    to: bss:term/draft-contract
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/contract-support-to-procurement-contract-drafting-for-shared-vendors
+    to: bss:term/deal-facts
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/contract-support-to-procurement-contract-drafting-for-shared-vendors
+    to: mgmt:term/delegated-limits
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/contract-support-to-procurement-contract-drafting-for-shared-vendors
+    to: bss:term/third-party-expert-service-legal
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:capability/cost-allocation
+    to: mgmt:capability/cash-flow-and-treasury-management
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; mgmt:catalog/contract/cash-flow-and-treasury-management"
+      note: "Both are used in stage 2; neither is named as the other's input."
+  - from: bss:capability/cost-allocation
+    to: mgmt:capability/pay-and-reward-decisions
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; mgmt:catalog/contract/pay-and-reward-decisions"
+      note: "Stage 2 comes before stage 3; no precondition of the pay and reward decisions contract rests on an allocation."
+  - from: bss:capability/cost-allocation
+    to: mgmt:capability/consensus-decision-making
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Stage 2 comes before stage 3; order only."
+  - from: bss:capability/tmlu-procedure-guidance
+    to: mgmt:capability/tmlu-procedure-stewardship
+    type: requires
+    props:
+      basis: "context-map row 'TMLU procedures' (Business Support and Management maps); Management domain map, Decisions from review, 'Who owns the TMLU procedures?'"
+      note: "The guidance's precondition 1 (the procedures have reached TMLU facilitation) holds only because Governance maintains and passes on the procedures. The journey lists stewardship in stage 4, after guidance in stage 2; the edge is about the procedures existing, not that stage."
+  - from: bss:capability/tmlu-procedure-guidance
+    to: tech:capability/tmlu-negotiation
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md"
+      note: "Both are in stage 2; a team may negotiate without asking for guidance."
+  - from: bss:capability/tmlu-procedure-guidance
+    to: bss:capability/tmlu-commitment-negotiation-support
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md"
+      note: "Both are in stage 2, both on request; neither needs the other."
+  - from: bss:capability/tmlu-needs-identification
+    to: tech:capability/tmlu-negotiation
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md; bss:catalog/contract/tmlu-needs-identification"
+      note: "Stage 1 before stage 2; mere order, only where the team asks. (The capability's files were written in the run for bss:journey/new-member-onboarding; its contract lists this edge.)"
+  - from: bss:capability/tmlu-needs-identification
+    to: tech:capability/responsibility-allocation
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md; bss:catalog/contract/tmlu-needs-identification"
+      note: "Both are in stage 1, 'Identification of the responsibilities to offer'; no source makes either a precondition of the other."
+  - from: bss:capability/tmlu-commitment-negotiation-support
+    to: mgmt:capability/tmlu-procedure-stewardship
+    type: requires
+    props:
+      basis: "bss:catalog/contract/tmlu-commitment-negotiation-support precondition 3"
+      note: "Its precondition 3: the TMLU procedures have reached TMLU facilitation from Governance."

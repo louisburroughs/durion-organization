@@ -5996,6 +5996,97 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["tech:catalog/contract/tmlu-review"]
+  - id: tech:term/tmlu-review
+    type: Concept
+    label: "TMLU review"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/result-of-a-review
+    type: Concept
+    label: "Result of a review"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/review-conversation
+    type: Concept
+    label: "Review conversation"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/fact-about-a-review
+    type: Concept
+    label: "Fact about a review"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/evidence-of-delivered-work
+    type: Concept
+    label: "Evidence of delivered work"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/recognised-advancement
+    type: Concept
+    label: "Recognised advancement"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/research-partner
+    type: Concept
+    label: "Research partner"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/research-partnership
+    type: Concept
+    label: "Research partnership"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/shared-research-question
+    type: Concept
+    label: "Shared research question"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/joint-experiment
+    type: Concept
+    label: "Joint experiment"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/shared-results
+    type: Concept
+    label: "Shared results"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/research-agreement
+    type: Concept
+    label: "Research agreement"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/partner-exchange
+    type: Concept
+    label: "Partner exchange"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -16202,3 +16293,21 @@ edges:
   - from: tech:capability/tmlu-review
     to: tech:contract/tmlu-review
     type: documented_by
+  - from: tech:capability/responsibility-cover-planning
+    to: mgmt:capability/break-glass-access-custody
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Handling a member's resignation, stages 3 and 4); tech:catalog/contract/responsibility-cover-planning"
+      note: "Order of the journey only: cover is planned at stage 3 and the access hand-over is at stage 4; the cover-planning contract leaves what is passed about single-holder critical accounts open."
+  - from: tech:capability/responsibility-allocation
+    to: tech:capability/tmlu-review
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (member-advancement stage 5; tmlu-review-cycle); tech:catalog/contract/tmlu-review"
+      note: "Both in stage 5 'Update of responsibilities and TMLU'; the review is against the responsibilities the member now holds, and the graph says the TMLU is revised 'when responsibilities change'. Not requires: a scheduled review needs no new allocation."
+  - from: tech:capability/tmlu-review
+    to: tech:capability/development-planning
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (member-advancement stages 5 and 6)"
+      note: "Stage 5 before stage 6; order only, how the new development plan and the revised TMLU relate is not recorded."

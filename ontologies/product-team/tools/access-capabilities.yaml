@@ -44,10 +44,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/profit-participation-steward
-- id: pt:access/capacity-and-cost-planning
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/capacity-cost-forecast-reading
+  label: Reading the production cost forecast for the budget
+  description: Reading the approved capacity plan and its production and infrastructure cost forecast to gather the planned spend for the budget and the forecast. The Team finance steward has no graph edge to the capability; the basis is the journey stage 'Input to the budget and forecast' (pt:journey/capacity-and-cost-cycle, stage 3), so 'contributes' is the nearest value.
+  described: true
+  permissions:
+  - pt:permission/capacity-and-cost-planning/read-capacity-plan
+  basis: contributes
+  roles:
+  - pt:role/team-finance-steward
+- id: pt:access/capacity-plan-approval
+  label: Deciding the capacity plan
+  description: Drafting, reading, approving or declining the product's capacity plan and its cost forecast, as the role accountable for the plan.
+  described: true
   permissions:
   - pt:permission/capacity-and-cost-planning/propose-capacity-plan
   - pt:permission/capacity-and-cost-planning/approve-capacity-plan
@@ -56,17 +65,25 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/delivery-engineer
-- id: pt:access/commitment-and-capacity-matching
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/capacity-plan-preparation
+  label: Preparing the capacity plan
+  description: Supplying load and reliability measurements to a drafted capacity plan and reading the plan, without approving it.
+  described: true
+  permissions:
+  - pt:permission/capacity-and-cost-planning/propose-capacity-plan
+  - pt:permission/capacity-and-cost-planning/read-capacity-plan
+  basis: contributes
+  roles:
+  - pt:role/site-reliability-engineer
+- id: pt:access/commitment-match-consultation
+  label: Consulting the matches of work to commitments
+  description: See which planned work is matched to which member's commitment, to keep the map of who holds which responsibility current.
+  described: true
   permissions:
   - pt:permission/commitment-and-capacity-matching/read-commitment-matches
-  - pt:permission/commitment-and-capacity-matching/propose-commitment-match
-  - pt:permission/commitment-and-capacity-matching/approve-commitment-match
-  basis: owned_by
+  basis: contributes
   roles:
-  - pt:role/work-coordinator
+  - pt:role/tmlu-steward
 - id: pt:access/consensus-facilitation
   label: Carrying the team's consensus decisions
   description: Taking in collective matters, seeing that the decision is reached properly and recording whether the team reached consensus or the matter stays undecided. Never decides the content.
@@ -185,10 +202,20 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/tmlu-steward
-- id: pt:access/long-absence-cover
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/long-absence-cover-consultation
+  label: Consulting the cover for a long absence
+  description: See who covers an absent member's responsibilities, to replan the team's work or to check the effect on the product's continuity.
+  described: true
+  permissions:
+  - pt:permission/long-absence-cover/read-cover-plan
+  basis: contributes
+  roles:
+  - pt:role/work-coordinator
+  - pt:role/continuity-steward
+- id: pt:access/long-absence-cover-planning
+  label: Planning cover for a member's long absence
+  description: Propose and record who covers an absent member's responsibilities with the colleagues' agreement, bring what nobody covers to the team, and record the hand-back on return, without seeing anything about the leave itself.
+  described: true
   permissions:
   - pt:permission/long-absence-cover/read-cover-plan
   - pt:permission/long-absence-cover/propose-cover-plan
@@ -443,10 +470,20 @@ access_capabilities:
   roles:
   - pt:role/pricing-steward
   - pt:role/team-purchasing-coordinator
-- id: pt:access/revenue-expectation-forecasting
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/revenue-expectation-drafting
+  label: Preparing revenue expectations from subscription numbers
+  description: Supplying subscription numbers and trends, drafting revenue expectations from them and reading the result; no approval.
+  described: true
+  permissions:
+  - pt:permission/revenue-expectation-forecasting/propose-revenue-expectations
+  - pt:permission/revenue-expectation-forecasting/read-revenue-expectations
+  basis: contributes
+  roles:
+  - pt:role/business-analyst
+- id: pt:access/revenue-expectation-stewardship
+  label: Keeping the product's revenue expectations
+  description: Drafting what the product is expected to earn, and approving or declining the draft before it reaches the team's budget and forecast.
+  described: true
   permissions:
   - pt:permission/revenue-expectation-forecasting/propose-revenue-expectations
   - pt:permission/revenue-expectation-forecasting/approve-revenue-expectations
@@ -455,10 +492,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/pricing-steward
-- id: pt:access/roadmap-prioritization
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/revenue-expectation-use
+  label: Using revenue expectations in the budget and forecast
+  description: Reading the approved revenue expectations and their assumptions to prepare the forecast and draft the operating budget.
+  described: true
+  permissions:
+  - pt:permission/revenue-expectation-forecasting/read-revenue-expectations
+  basis: contributes
+  roles:
+  - pt:role/team-finance-steward
+- id: pt:access/roadmap-keeping
+  label: Keeping the product roadmap
+  description: Preparing the prioritization proposal for the team's consensus decision, recording the roadmap the team agreed and reading it.
+  described: true
   permissions:
   - pt:permission/roadmap-prioritization/record-prioritization-proposal
   - pt:permission/roadmap-prioritization/record-agreed-roadmap
@@ -466,6 +512,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/roadmap-steward
+- id: pt:access/roadmap-reading
+  label: Reading the product roadmap
+  description: Seeing the agreed roadmap and the proposal under discussion, to supply needs, analysis or the R&D fund to the prioritization and to prepare the team's decision.
+  described: true
+  permissions:
+  - pt:permission/roadmap-prioritization/read-roadmap
+  basis: contributes
+  roles:
+  - pt:role/customer-insight-steward
+  - pt:role/business-analyst
+  - pt:role/profit-participation-steward
+  - pt:role/consensus-facilitator
 - id: pt:access/successor-member-introduction
   label: Bring a successor member up to speed
   description: See a successor's onboarding progress and record their introduction to a responsibility held by one member only.
@@ -706,3 +764,14 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/venture-proposer
+- id: pt:access/work-to-commitment-matching
+  label: Matching the team's planned work to members' commitments
+  description: Prepare, confirm and consult the matches between the team's planned work and what members have committed to, without changing any TMLU or allocation.
+  described: true
+  permissions:
+  - pt:permission/commitment-and-capacity-matching/read-commitment-matches
+  - pt:permission/commitment-and-capacity-matching/propose-commitment-match
+  - pt:permission/commitment-and-capacity-matching/approve-commitment-match
+  basis: owned_by
+  roles:
+  - pt:role/work-coordinator

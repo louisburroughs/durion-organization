@@ -534,8 +534,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person record that the Technical Team works with a university or research body on a shared research question, including who at the partner the work is done with (personal data). No AI agent may use it.
+  described: true
 - id: tech:permission/research-partnership-coordination/record-partner-exchange
   capability: tech:capability/research-partnership-coordination
   kind: command
@@ -544,8 +544,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person record what they have sent to or received from a research partner in the joint work. It sends nothing and holds nothing about a graduate or other employee. No AI agent may use it.
+  described: true
 - id: tech:permission/research-partnership-coordination/record-shared-results
   capability: tech:capability/research-partnership-coordination
   kind: command
@@ -554,8 +554,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person record the results of completed joint research with a partner so that promising results can go on to generalization and validation. It publishes nothing. No AI agent may use it.
+  described: true
 - id: tech:permission/research-partnership-coordination/list-research-partnerships
   capability: tech:capability/research-partnership-coordination
   kind: query
@@ -564,8 +564,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person see the team's research partnerships, their shared research questions and whether results are recorded, including the counterpart at each partner (personal data). No AI agent may use it.
+  described: true
 - id: tech:permission/responsibility-allocation/read-allocation
   capability: tech:capability/responsibility-allocation
   kind: query
@@ -834,8 +834,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder gather, inside the Technical Team, what a member and the team agreed in the member's TMLU and what the member has delivered against it, to prepare a review; it shows confidential personal data and changes nothing.
+  described: true
 - id: tech:permission/tmlu-review/record-review-result
   capability: tech:capability/tmlu-review
   kind: command
@@ -844,8 +844,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder record in the team's own TMLU records that people have reviewed a member's TMLU and whether it was confirmed or needs revising; it revises no TMLU and cannot be used by an AI agent.
+  described: true
 - id: tech:permission/tmlu-review/read-review-status
   capability: tech:capability/tmlu-review
   kind: query
@@ -854,8 +854,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder see that a member's TMLU has been reviewed and which result the review had, without seeing the TMLU or what was said.
+  described: true
 - id: tech:permission/transfer-candidate-availability/propose-availability-profile
   capability: tech:capability/transfer-candidate-availability
   kind: command

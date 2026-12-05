@@ -62,6 +62,43 @@ entries:
   documents:
   - bss:contract/pricing-budgeting-expense-advisory-to-sourcing-purchasing-team-budgets
   - bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
+  - bss:contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
+  related: []
+- key: bss:term/affected-contracts
+  terms:
+    en:
+    - Affected contracts
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/agreed-outcome
+  terms:
+    en:
+    - Agreed outcome
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/allocated-costs
+  terms:
+    en:
+    - Allocated costs
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/allocation-of-responsibilities
+  terms:
+    en:
+    - Allocation (of responsibilities)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: bss:term/alternatives-funding-phasing-or-lower-cost
   terms:
@@ -90,6 +127,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/assignment-of-a-contract
+  terms:
+    en:
+    - Assignment of a contract
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/available-capacity
   terms:
     en:
@@ -98,6 +144,25 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: bss:term/awareness-material
+  terms:
+    en:
+    - Awareness material
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/budget-and-limit-guidance
+  terms:
+    en:
+    - Budget and limit guidance
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
   related: []
 - key: bss:term/budget-confirmation-for-a-hire
   terms:
@@ -187,6 +252,15 @@ entries:
   documents:
   - bss:contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog
   related: []
+- key: bss:term/coaching-engagement
+  terms:
+    en:
+    - Coaching engagement
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/compliant-path-design
   terms:
     en:
@@ -234,6 +308,33 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/counterparty
+  terms:
+    en:
+    - Counterparty
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/cover-arrangement
+  terms:
+    en:
+    - Cover arrangement
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/covering-member
+  terms:
+    en:
+    - Covering member
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/critical-system
   terms:
     en:
@@ -242,6 +343,26 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: bss:term/current-tmlu
+  terms:
+    en:
+    - Current TMLU
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/deal-facts
+  terms:
+    en:
+    - Deal facts
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/contract-support-to-procurement-contract-drafting-for-shared-vendors
+  - bss:contract/contract-support-to-sales-customer-contracts-contract-drafts-for-deals
   related: []
 - key: bss:term/decision-entry
   terms:
@@ -288,6 +409,26 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/dependency-without-cover
+  terms:
+    en:
+    - Dependency without cover
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/draft-contract
+  terms:
+    en:
+    - Draft contract
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/contract-support-to-procurement-contract-drafting-for-shared-vendors
+  - bss:contract/contract-support-to-sales-customer-contracts-contract-drafts-for-deals
+  related: []
 - key: bss:term/emergency-break-glass-access
   terms:
     en:
@@ -324,6 +465,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/explanation-of-the-tmlu-procedures
+  terms:
+    en:
+    - Explanation (of the TMLU procedures)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/facilitation-of-a-tmlu-negotiation
   terms:
     en:
@@ -333,6 +483,15 @@ entries:
   operations: []
   documents:
   - bss:contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews
+  related: []
+- key: bss:term/fact-about-a-tmlu-record
+  terms:
+    en:
+    - Fact about a TMLU record
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: bss:term/feedback-between-team-members
   terms:
@@ -388,6 +547,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/ip-clauses
+  terms:
+    en:
+    - IP clauses
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/kind-of-record
   terms:
     en:
@@ -415,6 +583,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/legal-hold-request
+  terms:
+    en:
+    - Legal hold request
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/legal-minimum-for-retention
   terms:
     en:
@@ -433,10 +610,46 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/lifting-of-a-hold
+  terms:
+    en:
+    - Lifting of a hold
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/list-of-needs
+  terms:
+    en:
+    - List of needs
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/long-absence
   terms:
     en:
     - Long absence
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/match-of-work-to-commitments
+  terms:
+    en:
+    - Match (of work to commitments)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/matter
+  terms:
+    en:
+    - Matter
   capabilities: []
   rules: []
   operations: []
@@ -501,6 +714,15 @@ entries:
   documents:
   - bss:contract/candidate-screening-support-to-membership-hiring-screened-candidates
   related: []
+- key: bss:term/notice-to-suspend-disposal
+  terms:
+    en:
+    - Notice to suspend disposal
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/onboarding-and-feedback-materials
   terms:
     en:
@@ -541,6 +763,15 @@ entries:
   terms:
     en:
     - Operating budget (Business Support Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/outside-buying-limit
+  terms:
+    en:
+    - Outside-buying limit
   capabilities: []
   rules: []
   operations: []
@@ -600,12 +831,50 @@ entries:
   capabilities: []
   rules: []
   operations: []
+  documents:
+  - bss:contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
+  related: []
+- key: bss:term/planned-buying
+  terms:
+    en:
+    - Planned buying
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
+  related: []
+- key: bss:term/planned-cost
+  terms:
+    en:
+    - Planned cost
+  capabilities: []
+  rules: []
+  operations: []
   documents: []
   related: []
 - key: bss:term/planned-or-recurring-expense
   terms:
     en:
     - Planned or recurring expense
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/portfolio-decision-on-a-product-s-ending
+  terms:
+    en:
+    - Portfolio decision (on a product's ending)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/position-on-a-contract-term
+  terms:
+    en:
+    - Position (on a contract term)
   capabilities: []
   rules: []
   operations: []
@@ -624,6 +893,15 @@ entries:
   - bss:operation/preliminary-candidate-screening/read-screening-result
   documents:
   - bss:contract/candidate-screening-support-to-membership-hiring-screened-candidates
+  related: []
+- key: bss:term/prepared-notice-termination-or-assignment
+  terms:
+    en:
+    - Prepared notice, termination or assignment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: bss:term/privacy-requirements
   terms:
@@ -681,6 +959,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/published-security-policy
+  terms:
+    en:
+    - Published security policy
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/reasons-a-candidate-passed
   terms:
     en:
@@ -694,6 +981,15 @@ entries:
   terms:
     en:
     - Recruiting partner
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/regulatory-terms
+  terms:
+    en:
+    - Regulatory terms
   capabilities: []
   rules: []
   operations: []
@@ -835,6 +1131,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/scope-of-a-hold
+  terms:
+    en:
+    - Scope of a hold
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/screened-candidates
   terms:
     en:
@@ -890,6 +1195,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/security-guidance
+  terms:
+    en:
+    - Security guidance
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/service-catalog
   terms:
     en:
@@ -899,6 +1213,7 @@ entries:
   operations: []
   documents:
   - bss:contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog
+  - bss:contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
   related: []
 - key: bss:term/service-level
   terms:
@@ -928,6 +1243,15 @@ entries:
   operations: []
   documents:
   - bss:contract/service-usage-demand-reporting-to-team-budget-pl-usage-reports
+  related: []
+- key: bss:term/shared-and-direct-costs
+  terms:
+    en:
+    - Shared and direct costs
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: bss:term/shared-secret
   terms:
@@ -965,6 +1289,33 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/single-member-dependency
+  terms:
+    en:
+    - Single-member dependency
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/sourcing-and-vendor-advice
+  terms:
+    en:
+    - Sourcing and vendor advice
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/spread-and-gaps
+  terms:
+    en:
+    - Spread and gaps
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/staffing-need
   terms:
     en:
@@ -996,6 +1347,15 @@ entries:
   terms:
     en:
     - Team budget (for sourcing advice)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/team-coaching
+  terms:
+    en:
+    - Team coaching
   capabilities: []
   rules: []
   operations: []
@@ -1038,6 +1398,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/terms-in-question
+  terms:
+    en:
+    - Terms in question
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/third-party-expert-service-legal
   terms:
     en:
@@ -1045,7 +1414,10 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/contract-support-to-procurement-contract-drafting-for-shared-vendors
+  - bss:contract/contract-support-to-sales-customer-contracts-contract-drafts-for-deals
+  - bss:contract/intellectual-property-support-to-product-portfolio-management-ip-assignments-for-approval
   related: []
 - key: bss:term/tmlu-commitment
   terms:
@@ -1057,10 +1429,56 @@ entries:
   documents:
   - bss:contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews
   related: []
+- key: bss:term/tmlu-need
+  terms:
+    en:
+    - TMLU need
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/tmlu-procedure-guidance
+  terms:
+    en:
+    - TMLU procedure guidance
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/tmlu-procedures
   terms:
     en:
     - TMLU procedures
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/governance-to-tmlu-facilitation-tmlu-procedures
+  related: []
+- key: bss:term/transaction-contracts
+  terms:
+    en:
+    - Transaction contracts
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/unmatched-work
+  terms:
+    en:
+    - Unmatched work
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/unusual-case
+  terms:
+    en:
+    - Unusual case
   capabilities: []
   rules: []
   operations: []
@@ -1107,6 +1525,15 @@ entries:
   terms:
     en:
     - Work in progress (of a member)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/work-plan-business-support-team
+  terms:
+    en:
+    - Work plan (Business Support Team)
   capabilities: []
   rules: []
   operations: []

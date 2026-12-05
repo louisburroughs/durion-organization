@@ -169,6 +169,15 @@ entries:
   documents:
   - tech:contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated
   related: []
+- key: tech:term/evidence-of-delivered-work
+  terms:
+    en:
+    - Evidence of delivered work
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/evidence-of-growth-through-mentoring
   terms:
     en:
@@ -182,6 +191,15 @@ entries:
   terms:
     en:
     - Experienced mentor
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/fact-about-a-review
+  terms:
+    en:
+    - Fact about a review
   capabilities: []
   rules: []
   operations: []
@@ -254,6 +272,15 @@ entries:
   terms:
     en:
     - Initial assessment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/joint-experiment
+  terms:
+    en:
+    - Joint experiment
   capabilities: []
   rules: []
   operations: []
@@ -425,6 +452,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/partner-exchange
+  terms:
+    en:
+    - Partner exchange
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/person-in-development
   terms:
     en:
@@ -517,6 +553,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/recognised-advancement
+  terms:
+    en:
+    - Recognised advancement
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/recorded-commitments
   terms:
     en:
@@ -553,6 +598,33 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/research-agreement
+  terms:
+    en:
+    - Research agreement
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/research-partner
+  terms:
+    en:
+    - Research partner
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/research-partnership
+  terms:
+    en:
+    - Research partnership
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/resignation-of-a-team-member
   terms:
     en:
@@ -564,6 +636,24 @@ entries:
   - bss:contract/membership-hiring-to-employment-separation-team-members-resignation
   - mgmt:contract/membership-hiring-to-employment-separation-management-team-members-resignation
   - tech:contract/membership-hiring-to-employment-separation-team-members-resignation
+  related: []
+- key: tech:term/result-of-a-review
+  terms:
+    en:
+    - Result of a review
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/review-conversation
+  terms:
+    en:
+    - Review conversation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: tech:term/revision-of-the-skills-framework
   terms:
@@ -596,6 +686,24 @@ entries:
   terms:
     en:
     - Selected member
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/shared-research-question
+  terms:
+    en:
+    - Shared research question
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/shared-results
+  terms:
+    en:
+    - Shared results
   capabilities: []
   rules: []
   operations: []
@@ -677,6 +785,15 @@ entries:
   terms:
     en:
     - TMLU record
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/tmlu-review
+  terms:
+    en:
+    - TMLU review
   capabilities: []
   rules: []
   operations: []

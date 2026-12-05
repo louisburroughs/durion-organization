@@ -744,7 +744,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI can draft procedure updates for approval; holding confidential originals is rule-based custody with restricted access."
-    sources: ["mgmt:catalog/capability/tmlu-procedure-stewardship"]
+    sources: ["mgmt:catalog/capability/tmlu-procedure-stewardship", "mgmt:catalog/contract/tmlu-procedure-stewardship"]
   - id: mgmt:capability/disclosure-policy
     type: Capability
     label: "Disclosure policy"
@@ -9455,6 +9455,504 @@ nodes:
       kind: contract
       contract_kind: cross-domain
     sources: ["mgmt:catalog/contract/governance-to-employment-separation-original-tmlus"]
+  - id: mgmt:contract/tmlu-procedure-stewardship
+    type: Document
+    label: "TMLU procedure stewardship: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/tmlu-procedure-stewardship"]
+  - id: mgmt:term/authorised-holder
+    type: Concept
+    label: "Authorised holder"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/critical-account-registration
+    type: Concept
+    label: "Critical account registration"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/emergency-access-reset
+    type: Concept
+    label: "Emergency access reset"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/software-set-up
+    type: Concept
+    label: "Software set-up"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/licence
+    type: Concept
+    label: "Licence"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/licence-need
+    type: Concept
+    label: "Licence need"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/renewal-point
+    type: Concept
+    label: "Renewal point"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/support-request
+    type: Concept
+    label: "Support request"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/administrative-access-workplace-technology
+    type: Concept
+    label: "Administrative access (workplace technology)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/limits-set-for-ai-workplace-support
+    type: Concept
+    label: "Limits set for AI (workplace support)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/payment-run
+    type: Concept
+    label: "Payment run"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/payments-due
+    type: Concept
+    label: "Payments due"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/payroll-due
+    type: Concept
+    label: "Payroll due"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/time-record
+    type: Concept
+    label: "Time record"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/pay-period
+    type: Concept
+    label: "Pay period"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/wage-and-hour-rules
+    type: Concept
+    label: "Wage and hour rules"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/wage-complaint
+    type: Concept
+    label: "Wage complaint"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/investigation-findings
+    type: Concept
+    label: "Investigation findings"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/corrective-outcome
+    type: Concept
+    label: "Corrective outcome"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/correction-of-pay
+    type: Concept
+    label: "Correction of pay"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/hr-enquiry
+    type: Concept
+    label: "HR enquiry"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/sensitive-or-disputed-question
+    type: Concept
+    label: "Sensitive or disputed question"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/published-rules
+    type: Concept
+    label: "Published rules"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/health-and-safety-report
+    type: Concept
+    label: "Health and safety report"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/health-and-safety-record
+    type: Concept
+    label: "Health and safety record"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/incident-facts
+    type: Concept
+    label: "Incident facts"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/health-and-safety-trends
+    type: Concept
+    label: "Health and safety trends"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/workplace-accommodation-request
+    type: Concept
+    label: "Workplace accommodation request"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/deputy
+    type: Concept
+    label: "Deputy"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/deputy-cover
+    type: Concept
+    label: "Deputy cover"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/deputy-activation
+    type: Concept
+    label: "Deputy activation"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/team-books
+    type: Concept
+    label: "Team books"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/book-entry
+    type: Concept
+    label: "Book entry"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/posting-rule
+    type: Concept
+    label: "Posting rule"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/strategic-themes
+    type: Concept
+    label: "Strategic themes"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/authorized-signatory
+    type: Concept
+    label: "Authorized signatory"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/delegated-signature-limit
+    type: Concept
+    label: "Delegated signature limit"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/return-with-reasons
+    type: Concept
+    label: "Return with reasons"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/disclosure-policy
+    type: Concept
+    label: "Disclosure policy"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/corporate-communication
+    type: Concept
+    label: "Corporate communication"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/product-brand
+    type: Concept
+    label: "Product brand"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/declared-emergency
+    type: Concept
+    label: "Declared emergency"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/approved-outside-message
+    type: Concept
+    label: "Approved outside message"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/prospective-investor
+    type: Concept
+    label: "Prospective investor"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/due-diligence-request
+    type: Concept
+    label: "Due diligence request"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/cleared-for-release
+    type: Concept
+    label: "Cleared for release"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/investor-report
+    type: Concept
+    label: "Investor report"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/portfolio-progress
+    type: Concept
+    label: "Portfolio progress"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/investor-record
+    type: Concept
+    label: "Investor record"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/shareholder-or-investor-vote
+    type: Concept
+    label: "Shareholder or investor vote"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/matter-needing-a-vote
+    type: Concept
+    label: "Matter needing a vote"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/voting-materials
+    type: Concept
+    label: "Voting materials"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/certified-outcome-of-a-vote
+    type: Concept
+    label: "Certified outcome (of a vote)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/share-register
+    type: Concept
+    label: "Share register"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/corporate-records
+    type: Concept
+    label: "Corporate records"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/register-of-directors-and-officers
+    type: Concept
+    label: "Register of directors and officers"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/board-minutes-and-resolutions
+    type: Concept
+    label: "Board minutes and resolutions"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/official-mail
+    type: Concept
+    label: "Official mail"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/registered-agent
+    type: Concept
+    label: "Registered agent"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/record-entry
+    type: Concept
+    label: "Record entry"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/internal-capability-assessment
+    type: Concept
+    label: "Internal capability assessment"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/compiled-assessment
+    type: Concept
+    label: "Compiled assessment"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/signing-authority
+    type: Concept
+    label: "Signing authority"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/signing-authority-register
+    type: Concept
+    label: "Signing authority register"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/bank-mandate
+    type: Concept
+    label: "Bank mandate"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/bank-controls
+    type: Concept
+    label: "Bank controls"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/check-of-signing-authority
+    type: Concept
+    label: "Check of signing authority"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/tmlu-procedures-in-force
+    type: Concept
+    label: "TMLU procedures in force"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/case-that-leads-to-termination
+    type: Concept
+    label: "Case that leads to termination"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/custody-of-an-original-tmlu
+    type: Concept
+    label: "Custody of an original TMLU"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -26775,3 +27273,396 @@ edges:
   - from: mgmt:subdomain/employment-separation
     to: mgmt:contract/governance-to-employment-separation-original-tmlus
     type: documented_by
+  - from: mgmt:capability/tmlu-procedure-stewardship
+    to: mgmt:contract/tmlu-procedure-stewardship
+    type: documented_by
+  - from: mgmt:capability/company-software-administration
+    to: mgmt:capability/joiner-and-leaver-setup
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Equipping a new joiner, stages 3 and 4); mgmt:catalog/contract/joiner-and-leaver-setup guarantee 1"
+      note: "The set-up starts only once the joiner setup has started for the new employee and created the accounts; no source gives software administration a signal of its own."
+  - from: mgmt:capability/company-software-administration
+    to: mgmt:capability/renewal-and-licence-tracking
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Equipping a new joiner, stage 4); ontologies/management/knowledge-graph/graph.yaml"
+      note: "Same stage, 'Set-up of company software and licences'; the graph relates the tracking to Workplace technology & support for 'use of the licences and reporting of the need'. Whether set-up waits for a licence is open, so not requires."
+  - from: mgmt:capability/company-software-administration
+    to: mgmt:capability/workplace-asset-register
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Equipping a new joiner, stages 4 and 5)"
+      note: "Order of the journey: software is set up at stage 4 and recorded in the register at stage 5."
+  - from: mgmt:capability/renewal-and-licence-tracking
+    to: mgmt:capability/workplace-asset-register
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Equipping a new joiner, stages 4 and 5)"
+      note: "Order of the journey only (stage 4, then stage 5); which of the two feeds the other is open."
+  - from: mgmt:capability/workplace-user-support
+    to: mgmt:capability/company-software-administration
+    type: triggers
+    props:
+      basis: "ontologies/management/knowledge-graph/graph.yaml (role relations); ontologies/management/domain-models/journey-map.md (Resolving a workplace support request, stage 2)"
+      note: "A support request that needs administrative access is passed to the Workplace technology administrator."
+  - from: mgmt:capability/workplace-asset-register
+    to: mgmt:capability/workplace-user-support
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Equipping a new joiner, stages 5 and 6)"
+      note: "Order of the journey only: recording at stage 5, first-day support at stage 6."
+  - from: mgmt:capability/payment-run-planning
+    to: mgmt:capability/cash-flow-and-treasury-management
+    type: requires
+    props:
+      basis: "ontologies/management/knowledge-catalog/contracts/payment-run-planning.md; Management context map, Capital planning to Payables"
+      note: "Its precondition 1 (an approved cash forecast exists as the cash plan) holds only because cash flow and treasury management produced the approved forecast (that contract's guarantees 1 and 2)."
+  - from: mgmt:capability/payroll-processing
+    to: mgmt:capability/payment-run-planning
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Running a payroll)"
+      note: "Order only: stage 3 (calculation of pay) comes before stage 4 (funding and payment) of mgmt:journey/payroll-run. The payroll processing contract covers no pay run, so no contract produces the payroll due yet."
+  - from: mgmt:capability/time-recording
+    to: mgmt:capability/payroll-processing
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (mgmt:journey/payroll-run); graph description of time-recording"
+      note: "Time worked in a closed pay period is supplied before pay is calculated (stages 1 and 3). Order only: payroll processing's contract has no input for time worked yet."
+  - from: mgmt:capability/time-recording
+    to: mgmt:capability/leave-administration
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (mgmt:journey/payroll-run stage 1)"
+      note: "Both are in stage 1 of the payroll run; no source orders them."
+  - from: mgmt:capability/time-recording
+    to: mgmt:capability/employee-record-keeping
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/time-recording; Decisions from review (time worked, leave and the record of where people work)"
+      note: "Contract precondition 1: the employment record is open and states where the person works. Not a capability of this journey."
+  - from: mgmt:capability/time-recording
+    to: mgmt:capability/obligations-register-publication
+    type: requires
+    props:
+      basis: "graph edge time-recording to Compliance; mgmt:catalog/policy/obligations-published-once-for-every-domain"
+      note: "Contract precondition 2: the wage and hour rules a record is checked against are the published ones. Not a capability of this journey (both are in mgmt:journey/wage-complaint stage 3)."
+  - from: mgmt:capability/corrective-outcome-decisions
+    to: mgmt:capability/payroll-processing
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (mgmt:journey/payroll-run; mgmt:journey/wage-complaint stage 5)"
+      note: "A correction of pay is collected before pay is calculated (stages 2 and 3). Order only: payroll processing's contract has no input for a correction yet."
+  - from: mgmt:capability/corrective-outcome-decisions
+    to: mgmt:capability/pay-and-reward-decisions
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (mgmt:journey/payroll-run stage 2)"
+      note: "Both are in stage 2 of the payroll run; no source orders them."
+  - from: mgmt:capability/corrective-outcome-decisions
+    to: mgmt:capability/bonus-payout
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (mgmt:journey/payroll-run stage 2)"
+      note: "Both are in stage 2 of the payroll run; no source orders them."
+  - from: mgmt:capability/corrective-outcome-decisions
+    to: mgmt:capability/complaint-investigation
+    type: requires
+    props:
+      basis: "graph description (the outcome of an investigated complaint); mgmt:journey/conduct-complaint stages 4 and 5"
+      note: "Contract precondition 1: an outcome is decided only on recorded findings. Not a capability of this journey."
+  - from: mgmt:capability/corrective-outcome-decisions
+    to: mgmt:capability/termination-decision
+    type: triggers
+    props:
+      basis: "mgmt:journey/termination stage 1; mgmt:journey/conduct-complaint (leads to termination); mgmt:catalog/invariant/only-management-ends-employment"
+      note: "A case whose findings may warrant ending employment is referred for a termination decision. Not a capability of this journey."
+  - from: mgmt:capability/leave-administration
+    to: bss:capability/responsibility-cover-planning
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (long-absence, stages 1 to 3); bss:journey/long-absence-cover 'Comes from'; bss:catalog/contract/responsibility-cover-planning"
+      note: "Notice of the absence and the leave rights (stages 1 and 2) come before cover in the team (stage 3). Not requires: the leave administration contract leaves any notice to the team open, and cover planning is also used with no absence."
+  - from: mgmt:capability/employee-hr-enquiries
+    to: mgmt:capability/leave-administration
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (mgmt:journey/long-absence stage 1)"
+      note: "Both are in stage 1, 'Notice of the absence'; no source says the notice must come through an enquiry."
+  - from: mgmt:capability/employee-hr-enquiries
+    to: mgmt:capability/employee-record-keeping
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/employee-hr-enquiries; mgmt:journey/employee-hr-enquiry stage 2"
+      note: "Contract precondition 1: the person asking has an open employment record. Not a capability of this journey."
+  - from: mgmt:capability/employee-hr-enquiries
+    to: mgmt:capability/complaint-intake
+    type: triggers
+    props:
+      basis: "graph edge 'passing on of complaints'; mgmt:journey/employee-hr-enquiry stage 3; Decisions from review (employee relations)"
+      note: "An enquiry that is really a complaint is passed to complaint intake. Not a capability of this journey."
+  - from: mgmt:capability/workplace-health-and-safety
+    to: mgmt:capability/leave-administration
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (mgmt:journey/long-absence stage 6)"
+      note: "Both are in stage 6, return to work; no source orders them."
+  - from: mgmt:capability/workplace-health-and-safety
+    to: mgmt:capability/device-provisioning-and-lifecycle
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (mgmt:journey/long-absence stage 6; mgmt:journey/health-and-safety-report stage 3)"
+      note: "Both are in stage 6; no source orders them and no context-map row carries a request between them."
+  - from: mgmt:capability/well-being-programmes
+    to: mgmt:capability/workplace-health-and-safety
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (mgmt:journey/long-absence stages 5 and 6)"
+      note: "Order of the journey only: well-being support during the absence (stage 5) comes before the return (stage 6)."
+  - from: mgmt:capability/workplace-health-and-safety
+    to: mgmt:capability/obligations-register-publication
+    type: requires
+    props:
+      basis: "context-map row 'Health and safety obligations; reporting back'; mgmt:catalog/policy/obligations-published-once-for-every-domain"
+      note: "Contract precondition 2: a health and safety obligation is applied only as Compliance has published it."
+  - from: mgmt:capability/leave-administration
+    to: mgmt:capability/responsibility-deputy-cover
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (mgmt:journey/long-absence stages 1 and 3; mgmt:journey/mgmt-member-long-absence-cover)"
+      note: "Notice of the absence (stage 1) comes before cover in the team (stage 3); mgmt-member-long-absence-cover 'Comes from: Leave administration'. Mere order: no context-map row carries the notice and what the team is told is undecided."
+  - from: mgmt:capability/leave-administration
+    to: pt:capability/long-absence-cover
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; mgmt:catalog/contract/leave-administration (guarantee 5)"
+      note: "Stages 1 and 2 of mgmt:journey/long-absence before stage 3. Order only: leave administration's contract promises no notice to the team, so the cover's precondition is not shown to rest on it."
+  - from: mgmt:capability/pay-and-reward-decisions
+    to: tech:capability/tmlu-review
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (member-advancement stages 4 and 5)"
+      note: "Stage 4 before stage 5; order only, no output of it is named as a precondition."
+  - from: mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-team-books-and-actuals
+    to: mgmt:term/the-books
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-team-books-and-actuals
+    to: mgmt:term/actuals
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-team-books-and-actuals
+    to: mgmt:term/closed-period
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-team-books-and-actuals
+    to: mgmt:term/team-books
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/ip-ownership-and-assignment-approval
+    to: bss:capability/ip-assignment-preparation
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/ip-ownership-and-assignment-approval precondition 1; bss:catalog/contract/ip-assignment-preparation guarantee 1"
+      note: "The approval's precondition 1 (a prepared assignment handed over for approval) holds only because preparation produced it. Both in stage 2."
+  - from: mgmt:capability/product-sale-and-spin-off
+    to: bss:capability/ip-assignment-preparation
+    type: precedes
+    props:
+      basis: "mgmt:journey/product-sale-or-spin-off stages"
+      note: "Stage 1 before stage 2. Order only: whether preparation waits for a recorded decision is open."
+  - from: mgmt:capability/product-sale-and-spin-off
+    to: bss:capability/contract-ending-and-transfer-support
+    type: triggers
+    props:
+      basis: "trigger and hands_from of bss:journey/contract-ending-on-product-retirement-or-sale; bss:catalog/contract/contract-ending-and-transfer-support precondition 1"
+      note: "The decision to sell or spin off starts the preparation of notices, terminations and assignments. Not requires: a decision to retire stands in its place."
+  - from: mgmt:capability/product-sale-and-spin-off
+    to: mgmt:capability/above-limit-contract-signature
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/product-sale-and-spin-off precondition 5"
+      note: "The closing is recorded only when the transaction contracts are signed by someone who may bind the company."
+  - from: mgmt:capability/product-sale-and-spin-off
+    to: mgmt:capability/ip-ownership-and-assignment-approval
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/product-sale-and-spin-off precondition 5 and Related capabilities note"
+      note: "The closing is recorded only when the IP assignment is approved; that contract left the edge to this journey's run."
+  - from: mgmt:capability/above-limit-contract-signature
+    to: pt:capability/product-handover
+    type: precedes
+    props:
+      basis: "mgmt:journey/product-sale-or-spin-off stages 4 and 5"
+      note: "Signature is stage 4, transfer of the product stage 5; mere order."
+  - from: mgmt:capability/above-limit-contract-signature
+    to: mgmt:capability/corporate-communications
+    type: precedes
+    props:
+      basis: "mgmt:journey/product-sale-or-spin-off stages 4 and 7"
+      note: "Signature is stage 4, the announcement stage 7; whether a sale may be announced earlier is open."
+  - from: mgmt:capability/corporate-communications
+    to: mgmt:capability/disclosure-policy
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/corporate-communications precondition 3; graph edge 'the disclosure policy communications must pass'"
+      note: "A communication is released only when it has passed the disclosure gate, whose Governance half is the check against the disclosure policy."
+  - from: mgmt:capability/product-sale-and-spin-off
+    to: mgmt:capability/corporate-communications
+    type: precedes
+    props:
+      basis: "mgmt:journey/product-sale-or-spin-off stages 1 and 7"
+      note: "The sale is decided from stage 1 and announced in stage 7; what the announcement rests on is open."
+  - from: mgmt:contract/governance-to-existing-investor-relations-disclosure-policy
+    to: mgmt:term/disclosure-gate
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/governance-to-existing-investor-relations-disclosure-policy
+    to: mgmt:term/disclosure-policy
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/governance-to-existing-investor-relations-disclosure-policy
+    to: mgmt:term/portfolio
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/brand-corporate-communications-to-customer-support-emergency-messages
+    to: mgmt:term/declared-emergency
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/brand-corporate-communications-to-customer-support-emergency-messages
+    to: mgmt:term/approved-outside-message
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/cash-flow-and-treasury-management
+    to: mgmt:capability/due-diligence-support
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Company-level restructuring, merger, acquisition or exit); mgmt:catalog/contract/due-diligence-support"
+      note: "Order only: review of the capital position at stage 2, due diligence at stage 3. The Treasurer's information is an input, but no source says it is the cash forecast."
+  - from: mgmt:capability/capital-allocation
+    to: mgmt:capability/due-diligence-support
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; mgmt:catalog/contract/due-diligence-support"
+      note: "Order only: stage 2 before stage 3."
+  - from: mgmt:capability/due-diligence-support
+    to: bss:capability/contract-drafting
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; mgmt:catalog/contract/due-diligence-support"
+      note: "Both are in stage 3; no source makes one wait for the other."
+  - from: mgmt:capability/due-diligence-support
+    to: mgmt:capability/board-reporting
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; mgmt:catalog/contract/due-diligence-support"
+      note: "Order only: stage 3 before the board approval at stage 4."
+  - from: mgmt:capability/board-reporting
+    to: mgmt:capability/shareholder-vote-administration
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; mgmt:catalog/contract/shareholder-vote-administration"
+      note: "Order only: board approval at stage 4, the vote at stage 5. Not requires: which transactions need the board, a vote or both is not recorded."
+  - from: mgmt:capability/corporate-records-keeping
+    to: mgmt:capability/shareholder-vote-administration
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; mgmt:catalog/contract/shareholder-vote-administration"
+      note: "Order only: stage 4 before stage 5."
+  - from: mgmt:capability/investor-reporting
+    to: mgmt:capability/shareholder-vote-administration
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/investor-reporting precondition 4; ontologies/management/domain-models/journey-map.md (Holding a shareholder or investor vote, stages 3 to 5)"
+      note: "For the report of a vote's outcome, the precondition that the vote has been held and its outcome certified holds only because vote administration produced it."
+  - from: mgmt:capability/corporate-records-keeping
+    to: mgmt:capability/board-reporting
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/board-reporting (Outputs, guarantee 3); mgmt:catalog/contract/corporate-records-keeping precondition 1; journey stage 4"
+      note: "A minute or resolution is kept only once Board reporting has brought the board's decision back for the corporate record."
+  - from: mgmt:capability/corporate-restructuring-and-transactions
+    to: mgmt:capability/corporate-records-keeping
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; mgmt:catalog/contract/corporate-restructuring-and-transactions (Outputs)"
+      note: "Order only: the move is planned at stage 1 and its decision reaches the corporate records at stage 4."
+  - from: mgmt:capability/internal-capability-assessment
+    to: mgmt:capability/corporate-restructuring-and-transactions
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (candidate journey mgmt:journey/company-restructuring-or-transaction, stage 1)"
+      note: "Both are used in stage 1, 'Assessment of the opportunity against strategy'; no source shows that the plan of a move requires an approved assessment."
+  - from: mgmt:capability/corporate-restructuring-and-transactions
+    to: mgmt:capability/signing-authority-register
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/corporate-restructuring-and-transactions precondition 5; mgmt:catalog/policy/signing-authority-kept-in-governance"
+      note: "Completion of a transaction is recorded only when the documents are signed by someone who may bind the company, and who may is answered from the register."
+  - from: mgmt:capability/above-limit-contract-signature
+    to: mgmt:capability/signing-authority-register
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (mgmt:journey/above-limit-contract-signature outcome and stage 3; mgmt:journey/company-restructuring-or-transaction stage 7); Management domain map, Governance row"
+      note: "The contract is signed for the corporation by an authorized signatory; who is authorized is answered from the register. The other capability's contract is written in run mgmt-strategy-governance-1 and may word the edge differently; keep one."
+  - from: mgmt:contract/governance-to-capital-planning-signing-authority-and-the-bank-mandate
+    to: mgmt:term/signing-authority
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/governance-to-capital-planning-signing-authority-and-the-bank-mandate
+    to: mgmt:term/bank-mandate
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/governance-to-capital-planning-signing-authority-and-the-bank-mandate
+    to: mgmt:term/bank-controls
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/governance-to-capital-planning-signing-authority-and-the-bank-mandate
+    to: mgmt:term/credit-facility
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/role-and-pay-frameworks
+    to: bss:capability/cost-allocation
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Adjusting published pay for inflation)"
+      note: "Stage 1 comes before stage 2; no source says what stage 1 hands over, so not requires."
+  - from: mgmt:contract/governance-to-tmlu-facilitation-tmlu-procedures
+    to: mgmt:term/tmlu-procedures
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/governance-to-tmlu-facilitation-tmlu-procedures
+    to: bss:term/tmlu-procedures
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/governance-to-tmlu-facilitation-tmlu-procedures
+    to: pt:term/tmlu-team-member-letter-of-understanding
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/governance-to-employment-separation-original-tmlus
+    to: mgmt:term/original-tmlu
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/governance-to-employment-separation-original-tmlus
+    to: pt:term/tmlu-team-member-letter-of-understanding
+    type: relates_to
+    props:
+      role: "shared-meaning"

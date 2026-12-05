@@ -94,8 +94,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder draft a forecast of production load, a capacity plan to meet it and a forecast of its cost; the draft changes nothing until the Delivery engineer approves it.
+  described: true
 - id: pt:permission/capacity-and-cost-planning/approve-capacity-plan
   capability: pt:capability/capacity-and-cost-planning
   kind: command
@@ -104,8 +104,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder approve a drafted capacity plan and its cost forecast so that they stand; it agrees no budget, buys nothing and changes no production capacity.
+  described: true
 - id: pt:permission/capacity-and-cost-planning/decline-capacity-plan
   capability: pt:capability/capacity-and-cost-planning
   kind: command
@@ -114,8 +114,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder decline a drafted capacity plan so that it does not stand; an earlier approved plan stays as it is.
+  described: true
 - id: pt:permission/capacity-and-cost-planning/read-capacity-plan
   capability: pt:capability/capacity-and-cost-planning
   kind: query
@@ -124,8 +124,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder read the product's capacity plan, load forecast and production cost forecast and whether they are approved; no personal data.
+  described: true
 - id: pt:permission/commitment-and-capacity-matching/read-commitment-matches
   capability: pt:capability/commitment-and-capacity-matching
   kind: query
@@ -134,8 +134,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which of the team's planned work is matched to which member's commitment and which planned work nobody's commitment covers; shows no TMLU content.
+  described: true
 - id: pt:permission/commitment-and-capacity-matching/propose-commitment-match
   capability: pt:capability/commitment-and-capacity-matching
   kind: command
@@ -144,8 +144,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Compare the team's planned work with members' recorded commitments and propose matches for the members and the Work coordinator; a proposal matches nothing by itself.
+  described: true
 - id: pt:permission/commitment-and-capacity-matching/approve-commitment-match
   capability: pt:capability/commitment-and-capacity-matching
   kind: command
@@ -154,8 +154,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Confirm, as a person, a proposed match that the member concerned has accepted, so that the planned work is matched to that member's commitment.
+  described: true
 - id: pt:permission/consensus-decision-making/request-team-decision
   capability: pt:capability/consensus-decision-making
   kind: command
@@ -264,8 +264,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which colleague is proposed for, or covers, each responsibility of a member who is on long absence; shows nothing about the leave or its reason.
+  described: true
 - id: pt:permission/long-absence-cover/propose-cover-plan
   capability: pt:capability/long-absence-cover
   kind: command
@@ -274,8 +274,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Prepare a proposal of which colleague could take on each responsibility of a member who is on long absence; a proposal covers nothing until the colleague agrees.
+  described: true
 - id: pt:permission/long-absence-cover/record-cover-arrangement
   capability: pt:capability/long-absence-cover
   kind: command
@@ -284,8 +284,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that a colleague covers a responsibility of an absent member, once that colleague has agreed to take it on.
+  described: true
 - id: pt:permission/long-absence-cover/hand-over-uncovered-responsibility
   capability: pt:capability/long-absence-cover
   kind: command
@@ -294,8 +294,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Bring a responsibility of an absent member that nobody present has agreed to cover to the team's consensus decision.
+  described: true
 - id: pt:permission/long-absence-cover/record-hand-back
   capability: pt:capability/long-absence-cover
   kind: command
@@ -304,8 +304,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that a member who has returned from a long absence has the responsibilities back and that the cover has ended.
+  described: true
 - id: pt:permission/market-and-competitor-analysis/propose-market-study
   capability: pt:capability/market-and-competitor-analysis
   kind: command
@@ -814,8 +814,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder draft what the product is expected to earn from the team's prices, plans and subscription numbers; the draft counts for nothing until the Pricing steward approves it.
+  described: true
 - id: pt:permission/revenue-expectation-forecasting/approve-revenue-expectations
   capability: pt:capability/revenue-expectation-forecasting
   kind: command
@@ -824,8 +824,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder approve drafted revenue expectations and their assumptions, so that they are passed to the team's budget and forecast. It sets no price and agrees no budget.
+  described: true
 - id: pt:permission/revenue-expectation-forecasting/decline-revenue-expectations
   capability: pt:capability/revenue-expectation-forecasting
   kind: command
@@ -834,8 +834,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder decline drafted revenue expectations so that they do not stand; earlier approved ones are untouched.
+  described: true
 - id: pt:permission/revenue-expectation-forecasting/read-revenue-expectations
   capability: pt:capability/revenue-expectation-forecasting
   kind: query
@@ -844,8 +844,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder read the product's revenue expectations, the assumptions behind them and whether they are approved. It changes nothing and shows no customer's or person's data.
+  described: true
 - id: pt:permission/roadmap-prioritization/record-prioritization-proposal
   capability: pt:capability/roadmap-prioritization
   kind: command
@@ -854,8 +854,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record a proposed order of improvements to the product for the team to decide on; it does not make the order the roadmap.
+  described: true
 - id: pt:permission/roadmap-prioritization/record-agreed-roadmap
   capability: pt:capability/roadmap-prioritization
   kind: command
@@ -864,8 +864,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record as the product's roadmap the order of improvements the team has already agreed by consensus; it gives no say over the order itself.
+  described: true
 - id: pt:permission/roadmap-prioritization/read-roadmap
   capability: pt:capability/roadmap-prioritization
   kind: query
@@ -874,8 +874,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder see the product's agreed roadmap and any prioritization proposal, with whether the team has agreed it; it changes nothing.
+  described: true
 - id: pt:permission/strategic-domain-modeling/propose-domain-model-draft
   capability: pt:capability/strategic-domain-modeling
   kind: command

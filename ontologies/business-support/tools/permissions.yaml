@@ -154,8 +154,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder compare what a team plans to buy with the team's budget and the published outside-buying limits; it changes nothing and approves nothing.
+  described: true
 - id: bss:permission/budget-and-limit-guidance/issue-budget-and-limit-guidance
   capability: bss:capability/budget-and-limit-guidance
   kind: command
@@ -164,8 +164,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder give a team guidance on how its planned buying fits within its budget and the published outside-buying limits; it never approves a purchase, places an order or changes a limit.
+  described: true
 - id: bss:permission/budget-and-limit-guidance/list-budget-and-limit-guidance
   capability: bss:capability/budget-and-limit-guidance
   kind: query
@@ -174,8 +174,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder see the budget and limit guidance already given to teams, to review it afterwards or to keep the buying guide useful; it changes nothing.
+  described: true
 - id: bss:permission/budget-planning-advice/propose-budget-advice
   capability: bss:capability/budget-planning-advice
   kind: command
@@ -234,8 +234,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Send the outside legal service a team's deal facts and the terms a contract must carry, so that it drafts the contract.
+  described: true
 - id: bss:permission/contract-drafting/record-service-draft
   capability: bss:capability/contract-drafting
   kind: command
@@ -244,8 +244,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the contract the outside legal service drafted.
+  described: true
 - id: bss:permission/contract-drafting/propose-contract-draft
   capability: bss:capability/contract-drafting
   kind: command
@@ -254,8 +254,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Put a drafted contract, checked against the deal facts and the regulatory terms, before the Contract counsel.
+  described: true
 - id: bss:permission/contract-drafting/approve-contract-draft
   capability: bss:capability/contract-drafting
   kind: command
@@ -264,8 +264,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: As Contract counsel, approve a draft contract so that it is handed to the team that asked. It signs nothing and does not approve the deal.
+  described: true
 - id: bss:permission/contract-drafting/read-contract-draft
   capability: bss:capability/contract-drafting
   kind: query
@@ -274,8 +274,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read an approved draft contract, which may name a counterparty or signatory.
+  described: true
 - id: bss:permission/contract-ending-and-transfer-support/hand-over-contract-ending-instruction
   capability: bss:capability/contract-ending-and-transfer-support
   kind: command
@@ -284,8 +284,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Send the outside legal service the list of contracts a product's retirement, sale or spin-off affects, so that it prepares a notice, termination or assignment for each. The list may name customers.
+  described: true
 - id: bss:permission/contract-ending-and-transfer-support/record-service-ending-documents
   capability: bss:capability/contract-ending-and-transfer-support
   kind: command
@@ -294,8 +294,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the notices, terminations and assignments the outside legal service prepared.
+  described: true
 - id: bss:permission/contract-ending-and-transfer-support/propose-contract-ending-documents
   capability: bss:capability/contract-ending-and-transfer-support
   kind: command
@@ -304,8 +304,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Put the prepared notices, terminations and assignments, checked against the lists of affected contracts, before the Contract counsel.
+  described: true
 - id: bss:permission/contract-ending-and-transfer-support/approve-contract-ending-documents
   capability: bss:capability/contract-ending-and-transfer-support
   kind: command
@@ -314,8 +314,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: As Contract counsel, approve prepared notices, terminations and assignments so that they are handed over to be signed and carried out. It gives no notice and signs nothing.
+  described: true
 - id: bss:permission/contract-ending-and-transfer-support/read-contract-ending-documents
   capability: bss:capability/contract-ending-and-transfer-support
   kind: query
@@ -324,8 +324,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the approved notices, terminations and assignments for a product's affected contracts, which may name customers.
+  described: true
 - id: bss:permission/contract-negotiation-support/hand-over-negotiation-question
   capability: bss:capability/contract-negotiation-support
   kind: command
@@ -334,8 +334,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Send the outside legal service the terms a team is negotiating, so that it gives its position.
+  described: true
 - id: bss:permission/contract-negotiation-support/record-service-position
   capability: bss:capability/contract-negotiation-support
   kind: command
@@ -344,8 +344,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the position the outside legal service gave on terms under negotiation.
+  described: true
 - id: bss:permission/contract-negotiation-support/issue-negotiation-position
   capability: bss:capability/contract-negotiation-support
   kind: command
@@ -354,8 +354,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Give a negotiating team the position on its terms in question. It decides no term and tells the counterparty nothing.
+  described: true
 - id: bss:permission/contract-negotiation-support/read-negotiation-positions
   capability: bss:capability/contract-negotiation-support
   kind: query
@@ -364,8 +364,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the positions given to a team in a negotiation.
+  described: true
 - id: bss:permission/cost-allocation/record-cost-allocation
   capability: bss:capability/cost-allocation
   kind: command
@@ -374,8 +374,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder have the agreed cost allocation method applied to costs from the books, so that the costs stand assigned to products; it does not let the holder change the method or the books.
+  described: true
 - id: bss:permission/cost-allocation/read-cost-allocation
   capability: bss:capability/cost-allocation
   kind: query
@@ -384,8 +384,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder read the costs allocated to each product, as totals, to build a product P&L or check the figures behind profit participation.
+  described: true
 - id: bss:permission/demand-and-capacity-planning/propose-demand-view
   capability: bss:capability/demand-and-capacity-planning
   kind: command
@@ -574,8 +574,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Send the outside legal service the instruction to draft an assignment of intellectual property, which may name the other party.
+  described: true
 - id: bss:permission/ip-assignment-preparation/record-drafted-ip-assignment
   capability: bss:capability/ip-assignment-preparation
   kind: command
@@ -584,8 +584,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the assignment the outside legal service drafted.
+  described: true
 - id: bss:permission/ip-assignment-preparation/propose-prepared-ip-assignment
   capability: bss:capability/ip-assignment-preparation
   kind: command
@@ -594,8 +594,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Put a drafted assignment, checked against the need and the recorded assets, before the IP recorder.
+  described: true
 - id: bss:permission/ip-assignment-preparation/approve-prepared-ip-assignment
   capability: bss:capability/ip-assignment-preparation
   kind: command
@@ -604,8 +604,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: As IP recorder, approve a prepared assignment so that it is handed to the Management Team for its approval. It does not approve or sign the assignment for the corporation.
+  described: true
 - id: bss:permission/ip-assignment-preparation/read-prepared-ip-assignment
   capability: bss:capability/ip-assignment-preparation
   kind: query
@@ -614,8 +614,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read a prepared assignment as it was handed over for approval, which may name the other party.
+  described: true
 - id: bss:permission/legal-constraint-explanation/hand-over-legal-question
   capability: bss:capability/legal-constraint-explanation
   kind: command
@@ -674,8 +674,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Find out whether a legal hold covers named records (for example a departing person's mailbox and chat), without seeing the matter behind the hold.
+  described: true
 - id: bss:permission/legal-hold-handling/propose-hold-scope
   capability: bss:capability/legal-hold-handling
   kind: command
@@ -684,8 +684,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft what a requested legal hold covers and which holders it reaches; nothing takes effect until the Records manager approves.
+  described: true
 - id: bss:permission/legal-hold-handling/approve-hold-scope
   capability: bss:capability/legal-hold-handling
   kind: command
@@ -694,8 +694,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve what a legal hold covers, which places the hold and tells each holder to suspend disposal.
+  described: true
 - id: bss:permission/legal-hold-handling/propose-hold-release
   capability: bss:capability/legal-hold-handling
   kind: command
@@ -704,8 +704,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft the lifting of a legal hold whose matter has ended; nothing is lifted until the Records manager approves.
+  described: true
 - id: bss:permission/legal-hold-handling/approve-hold-release
   capability: bss:capability/legal-hold-handling
   kind: command
@@ -714,8 +714,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve the lifting of a legal hold, which tells the holders that disposal is no longer suspended.
+  described: true
 - id: bss:permission/member-departure-handover/list-open-responsibilities-and-work
   capability: bss:capability/member-departure-handover
   kind: query
@@ -1214,8 +1214,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: See which Business Support Team member carries which of the team's responsibilities and which responsibilities nobody carries.
+  described: true
 - id: bss:permission/responsibility-allocation/record-responsibility-allocation
   capability: bss:capability/responsibility-allocation
   kind: command
@@ -1224,8 +1224,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record that a member has agreed to carry a responsibility of the Business Support Team.
+  described: true
 - id: bss:permission/responsibility-allocation/withdraw-responsibility-allocation
   capability: bss:capability/responsibility-allocation
   kind: command
@@ -1234,8 +1234,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record that a member no longer carries a responsibility, so that it shows as not allocated.
+  described: true
 - id: bss:permission/responsibility-cover-planning/list-single-member-dependencies
   capability: bss:capability/responsibility-cover-planning
   kind: query
@@ -1244,8 +1244,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See which responsibilities of the Business Support Team only one member can carry.
+  described: true
 - id: bss:permission/responsibility-cover-planning/propose-cover-arrangement
   capability: bss:capability/responsibility-cover-planning
   kind: command
@@ -1254,8 +1254,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Propose which member could cover a responsibility that only one member can carry, including during a member's long absence. Never sees the reason for an absence.
+  described: true
 - id: bss:permission/responsibility-cover-planning/approve-cover-arrangement
   capability: bss:capability/responsibility-cover-planning
   kind: command
@@ -1264,8 +1264,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a cover arrangement the covering member has agreed to, so that it is recorded.
+  described: true
 - id: bss:permission/responsibility-cover-planning/record-dependency-without-cover
   capability: bss:capability/responsibility-cover-planning
   kind: command
@@ -1274,8 +1274,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that a responsibility has no member able to cover it, so that it stays visible for the team's risk reporting.
+  described: true
 - id: bss:permission/retention-schedule-management/propose-retention-period
   capability: bss:capability/retention-schedule-management
   kind: command
@@ -1384,8 +1384,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Give a person an explanation of a published security policy, drawn from approved material only; changes no policy and grants no access.
+  described: true
 - id: bss:permission/security-awareness-guidance/read-awareness-material
   capability: bss:capability/security-awareness-guidance
   kind: query
@@ -1394,8 +1394,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the approved awareness material for a security policy.
+  described: true
 - id: bss:permission/security-awareness-guidance/list-guidance-given
   capability: bss:capability/security-awareness-guidance
   kind: query
@@ -1404,8 +1404,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See what security guidance was given and from which policy, without names, to review whether it matched the policies.
+  described: true
 - id: bss:permission/service-catalog-publication/propose-catalog-change
   capability: bss:capability/service-catalog-publication
   kind: command
@@ -1614,8 +1614,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets a team's role ask Business Support to coach the whole team on working without managers.
+  described: true
 - id: bss:permission/team-coaching/propose-session-plan
   capability: bss:capability/team-coaching
   kind: command
@@ -1624,8 +1624,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the coach, with AI help, prepare a plan and materials for a coaching session; it coaches nobody and decides nothing.
+  described: true
 - id: bss:permission/team-coaching/record-coaching-given
   capability: bss:capability/team-coaching
   kind: command
@@ -1634,8 +1634,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the coach record that coaching was given to a team, as a fact only, with nothing of what was said.
+  described: true
 - id: bss:permission/team-coaching/read-coaching-status
   capability: bss:capability/team-coaching
   kind: query
@@ -1644,8 +1644,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the coach and the team that asked see whether requested coaching was received or given; it shows nothing that was said.
+  described: true
 - id: bss:permission/team-decision-log/propose-decision-entry
   capability: bss:capability/team-decision-log
   kind: command
@@ -1714,8 +1714,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read the Business Support Team's current work plan, including which member is planned to do which work.
+  described: true
 - id: bss:permission/team-work-planning/propose-work-plan
   capability: bss:capability/team-work-planning
   kind: command
@@ -1724,8 +1724,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft the Business Support Team's work plan or a revision of it and put it forward for approval.
+  described: true
 - id: bss:permission/team-work-planning/approve-work-plan
   capability: bss:capability/team-work-planning
   kind: command
@@ -1734,8 +1734,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted or revised work plan so that it becomes the Business Support Team's current plan.
+  described: true
 - id: bss:permission/tmlu-commitment-negotiation-support/request-facilitation
   capability: bss:capability/tmlu-commitment-negotiation-support
   kind: command
@@ -1784,8 +1784,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets a team's role ask Business Support for support in identifying the needs its members' TMLUs must cover.
+  described: true
 - id: bss:permission/tmlu-needs-identification/propose-needs-list-draft
   capability: bss:capability/tmlu-needs-identification
   kind: command
@@ -1794,8 +1794,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the TMLU facilitator, with AI help, offer a team structure, prompts and a draft list of needs; the team decides what is on its list and keeps it.
+  described: true
 - id: bss:permission/tmlu-needs-identification/record-support-ended
   capability: bss:capability/tmlu-needs-identification
   kind: command
@@ -1804,8 +1804,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the TMLU facilitator record that support for a team's needs identification has ended, as a fact only, with no need and nothing said.
+  described: true
 - id: bss:permission/tmlu-needs-identification/read-support-status
   capability: bss:capability/tmlu-needs-identification
   kind: query
@@ -1814,8 +1814,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the TMLU facilitator and the team that asked see where requested support stands; it shows no need, no TMLU and nothing said.
+  described: true
 - id: bss:permission/tmlu-negotiation/read-negotiation-status
   capability: bss:capability/tmlu-negotiation
   kind: query
@@ -1854,8 +1854,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets a caller see whether the TMLU procedures have reached TMLU facilitation from Governance; it shows nothing of their content.
+  described: true
 - id: bss:permission/tmlu-procedure-guidance/issue-procedure-explanation
   capability: bss:capability/tmlu-procedure-guidance
   kind: command
@@ -1864,8 +1864,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets an AI agent, acting for the TMLU facilitator with no person present, give a team an explanation of what the TMLU procedures say; the facilitator reviews it afterwards.
+  described: true
 - id: bss:permission/tmlu-procedure-guidance/request-facilitator-help
   capability: bss:capability/tmlu-procedure-guidance
   kind: command
@@ -1874,8 +1874,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets an AI agent pass an unusual question about the TMLU procedures to the TMLU facilitator for a person's help.
+  described: true
 - id: bss:permission/tmlu-procedure-guidance/read-procedure-explanation
   capability: bss:capability/tmlu-procedure-guidance
   kind: query
@@ -1884,8 +1884,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the team that asked, and the TMLU facilitator reviewing afterwards, read an explanation that was given; it may describe a named member's case.
+  described: true
 - id: bss:permission/tmlu-record-keeping/record-negotiated-tmlu
   capability: bss:capability/tmlu-record-keeping
   kind: command
@@ -1894,8 +1894,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record a member's negotiated commitments as the member's current TMLU in the Business Support Team's own TMLU records.
+  described: true
 - id: bss:permission/tmlu-record-keeping/read-tmlu-record
   capability: bss:capability/tmlu-record-keeping
   kind: query
@@ -1904,8 +1904,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Read the content of a Business Support Team member's current TMLU. Personal and confidential to the team.
+  described: true
 - id: bss:permission/tmlu-record-keeping/check-tmlu-record
   capability: bss:capability/tmlu-record-keeping
   kind: query
@@ -1914,8 +1914,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See whether a member has a current TMLU and when it was last recorded, without seeing what it says.
+  described: true
 - id: bss:permission/tmlu-record-keeping/record-tmlu-record-closed
   capability: bss:capability/tmlu-record-keeping
   kind: command
@@ -1924,8 +1924,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Mark the TMLU record of a member who has left the Business Support Team as closed.
+  described: true
 - id: bss:permission/tmlu-record-keeping/record-legal-hold
   capability: bss:capability/tmlu-record-keeping
   kind: command
@@ -1934,8 +1934,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that a legal hold is applied to, or lifted from, TMLU records the Business Support Team keeps.
+  described: true
 - id: bss:permission/tmlu-record-keeping/dispose-tmlu-record
   capability: bss:capability/tmlu-record-keeping
   kind: command
@@ -1944,8 +1944,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Dispose of a TMLU record once the retention schedule allows it and no legal hold covers it.
+  described: true
 - id: bss:permission/vacancy-definition/propose-role-description
   capability: bss:capability/vacancy-definition
   kind: command
@@ -1994,8 +1994,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See which planned work no member's commitments cover or no member has confirmed.
+  described: true
 - id: bss:permission/work-to-commitment-matching/propose-work-match
   capability: bss:capability/work-to-commitment-matching
   kind: command
@@ -2004,8 +2004,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Propose which planned work matches which member's recorded commitments. May read members' commitments; what exactly is not yet decided.
+  described: true
 - id: bss:permission/work-to-commitment-matching/approve-work-match
   capability: bss:capability/work-to-commitment-matching
   kind: command
@@ -2014,5 +2014,5 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a match of planned work to a member who has confirmed it, so that it is recorded.
+  described: true

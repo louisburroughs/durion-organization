@@ -361,9 +361,9 @@ access_capabilities:
   roles:
   - tech:role/capability-assessor
 - id: tech:access/research-partnership-coordination
-  label: TODO
-  description: TODO
-  described: false
+  label: Coordinate research partnerships
+  description: 'Keep the Technical Team''s working relationships with universities and the research community: record a partnership and its shared research question, what has passed between the partner and the team, and the shared results. Work for people only; it makes no contract and tells a partner nothing about a person.'
+  described: true
   permissions:
   - tech:permission/research-partnership-coordination/record-research-partnership
   - tech:permission/research-partnership-coordination/record-partner-exchange
@@ -500,10 +500,20 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - mgmt:role/people-and-pay-framework-steward
-- id: tech:access/tmlu-review
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/tmlu-review-evidence-of-delivered-work
+  label: Giving evidence of delivered work to a TMLU review
+  description: Setting a member's delivered work against the member's commitments for a review, and seeing whether the review has been held and with which result, to plan work against it.
+  described: true
+  permissions:
+  - tech:permission/tmlu-review/check-commitment-evidence
+  - tech:permission/tmlu-review/read-review-status
+  basis: contributes
+  roles:
+  - tech:role/work-coordinator
+- id: tech:access/tmlu-review-holding
+  label: Holding TMLU reviews
+  description: Preparing a member's TMLU review from the evidence, recording that people held it and which result they reached, and seeing which members' TMLUs have been reviewed.
+  described: true
   permissions:
   - tech:permission/tmlu-review/check-commitment-evidence
   - tech:permission/tmlu-review/record-review-result
@@ -511,6 +521,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/tmlu-steward
+- id: tech:access/tmlu-review-status-for-team-agreement
+  label: Seeing whether a TMLU has been reviewed
+  description: Seeing that a member's TMLU has been reviewed and which result it had, without its content, when the team's agreement of a revised TMLU is being facilitated.
+  described: true
+  permissions:
+  - tech:permission/tmlu-review/read-review-status
+  basis: contributes
+  roles:
+  - tech:role/consensus-facilitator
 - id: tech:access/transfer-availability-stewardship
   label: Making ready members available for selection
   description: Prepare and approve the listing of members found ready to transfer, see who is still available, and end a listing. Never selects or moves a member.

@@ -72,10 +72,28 @@ entries:
   documents:
   - bss:contract/candidate-screening-support-to-membership-hiring-screened-candidates
   related: []
+- key: pt:term/capacity-plan
+  terms:
+    en:
+    - Capacity plan
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/collective-decision
   terms:
     en:
     - Collective decision
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/commitment-match
+  terms:
+    en:
+    - Commitment match
   capabilities: []
   rules: []
   operations: []
@@ -96,6 +114,24 @@ entries:
   terms:
     en:
     - Corporate rules (for a bonus structure)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/cover-arrangement-in-a-long-absence
+  terms:
+    en:
+    - Cover arrangement (in a long absence)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/cover-plan
+  terms:
+    en:
+    - Cover plan
   capabilities: []
   rules: []
   operations: []
@@ -173,6 +209,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/drafted-revenue-expectations
+  terms:
+    en:
+    - Drafted revenue expectations
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/exchange-of-members
   terms:
     en:
@@ -226,7 +271,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - pt:contract/pricing-subscriptions-to-team-budget-pl-revenue-expectations
   related: []
 - key: pt:term/formation-of-a-team-s-first-members
   terms:
@@ -255,10 +301,28 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/hand-back-of-responsibilities
+  terms:
+    en:
+    - Hand-back (of responsibilities)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/handover-confirmation
   terms:
     en:
     - Handover confirmation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/improvement-to-the-product
+  terms:
+    en:
+    - Improvement (to the product)
   capabilities: []
   rules: []
   operations: []
@@ -295,6 +359,24 @@ entries:
   terms:
     en:
     - Key-person dependency
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/load-forecast
+  terms:
+    en:
+    - Load forecast
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/long-absence
+  terms:
+    en:
+    - Long absence
   capabilities: []
   rules: []
   operations: []
@@ -402,7 +484,9 @@ entries:
   - bss:contract/pricing-budgeting-expense-advisory-to-sourcing-purchasing-team-budgets
   - bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
   - bss:contract/service-usage-demand-reporting-to-team-budget-pl-usage-reports
+  - bss:contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
   - mgmt:contract/payables-to-team-budget-pl-spend-against-budget
+  - pt:contract/pricing-subscriptions-to-team-budget-pl-revenue-expectations
   related: []
 - key: pt:term/opportunity-assessment
   terms:
@@ -426,6 +510,24 @@ entries:
   terms:
     en:
     - Planned spend
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/planned-work
+  terms:
+    en:
+    - Planned work
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/prioritization-proposal
+  terms:
+    en:
+    - Prioritization proposal
   capabilities: []
   rules: []
   operations: []
@@ -459,6 +561,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/production-and-infrastructure-cost-forecast
+  terms:
+    en:
+    - Production and infrastructure cost forecast
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/profit-participation
   terms:
     en:
@@ -470,6 +581,15 @@ entries:
   - mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules
   - pt:contract/profit-participation-allocation-to-payroll-benefits-bonus-allocations
   related: []
+- key: pt:term/proposed-match
+  terms:
+    en:
+    - Proposed match
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/proposed-ontology
   terms:
     en:
@@ -480,6 +600,15 @@ entries:
   documents:
   - pt:contract/new-product-ontology-proposals-to-domain-modeling-context-mapping-proposed-ontology
   - pt:contract/new-product-ontology-proposals-to-product-portfolio-management-proposals
+  related: []
+- key: pt:term/r-d-fund
+  terms:
+    en:
+    - R&D fund
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: pt:term/receivers-of-a-product
   terms:
@@ -578,10 +707,29 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/revenue-expectation-assumptions
+  terms:
+    en:
+    - Revenue expectation assumptions
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/revenue-expectations
   terms:
     en:
     - Revenue expectations
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/pricing-subscriptions-to-team-budget-pl-revenue-expectations
+  related: []
+- key: pt:term/roadmap-agreed-roadmap
+  terms:
+    en:
+    - Roadmap (agreed roadmap)
   capabilities: []
   rules: []
   operations: []
@@ -600,6 +748,24 @@ entries:
   - bss:contract/people-practice-training-materials-to-membership-hiring-training
   - mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
   - tech:contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection
+  related: []
+- key: pt:term/stated-need
+  terms:
+    en:
+    - Stated need
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/subscription-numbers
+  terms:
+    en:
+    - Subscription numbers
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: pt:term/successor-member
   terms:
@@ -674,12 +840,41 @@ entries:
   operations: []
   documents:
   - bss:contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews
+  - mgmt:contract/governance-to-employment-separation-original-tmlus
+  - mgmt:contract/governance-to-tmlu-facilitation-tmlu-procedures
   - pt:contract/profit-participation-allocation-to-responsibilities-tmlus-bonus-structure
   related: []
 - key: pt:term/transfer-of-a-member
   terms:
     en:
     - Transfer (of a member)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/uncovered-responsibility
+  terms:
+    en:
+    - Uncovered responsibility
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/unmatched-work
+  terms:
+    en:
+    - Unmatched work
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/usage-insights
+  terms:
+    en:
+    - Usage insights
   capabilities: []
   rules: []
   operations: []
@@ -703,4 +898,13 @@ entries:
   operations: []
   documents:
   - pt:contract/new-product-ontology-proposals-to-product-portfolio-management-proposals
+  related: []
+- key: pt:term/who-does-what
+  terms:
+    en:
+    - Who does what
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []

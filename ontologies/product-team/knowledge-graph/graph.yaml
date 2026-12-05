@@ -6490,6 +6490,160 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["pt:catalog/contract/long-absence-cover"]
+  - id: pt:term/long-absence
+    type: Concept
+    label: "Long absence"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/cover-plan
+    type: Concept
+    label: "Cover plan"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/cover-arrangement-in-a-long-absence
+    type: Concept
+    label: "Cover arrangement (in a long absence)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/uncovered-responsibility
+    type: Concept
+    label: "Uncovered responsibility"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/hand-back-of-responsibilities
+    type: Concept
+    label: "Hand-back (of responsibilities)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/drafted-revenue-expectations
+    type: Concept
+    label: "Drafted revenue expectations"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/revenue-expectation-assumptions
+    type: Concept
+    label: "Revenue expectation assumptions"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/subscription-numbers
+    type: Concept
+    label: "Subscription numbers"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/planned-work
+    type: Concept
+    label: "Planned work"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/commitment-match
+    type: Concept
+    label: "Commitment match"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/proposed-match
+    type: Concept
+    label: "Proposed match"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/unmatched-work
+    type: Concept
+    label: "Unmatched work"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/who-does-what
+    type: Concept
+    label: "Who does what"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/capacity-plan
+    type: Concept
+    label: "Capacity plan"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/load-forecast
+    type: Concept
+    label: "Load forecast"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/production-and-infrastructure-cost-forecast
+    type: Concept
+    label: "Production and infrastructure cost forecast"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/roadmap-agreed-roadmap
+    type: Concept
+    label: "Roadmap (agreed roadmap)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/prioritization-proposal
+    type: Concept
+    label: "Prioritization proposal"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/improvement-to-the-product
+    type: Concept
+    label: "Improvement (to the product)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/stated-need
+    type: Concept
+    label: "Stated need"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/usage-insights
+    type: Concept
+    label: "Usage insights"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/r-d-fund
+    type: Concept
+    label: "R&D fund"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
 
 edges:
   - from: pt:domain/product-development
@@ -19943,3 +20097,132 @@ edges:
   - from: pt:subdomain/customer-support
     to: mgmt:contract/brand-corporate-communications-to-customer-support-emergency-messages
     type: documented_by
+  - from: pt:capability/commitment-and-capacity-matching
+    to: bss:capability/budget-and-limit-guidance
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 2 comes before stage 3; no output of it is a precondition."
+  - from: pt:capability/consensus-decision-making
+    to: mgmt:capability/team-and-consolidated-bookkeeping
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Setting the team's operating budget, stages 5 and 6); mgmt:catalog/contract/team-and-consolidated-bookkeeping"
+      note: "Order only: the budget is agreed at stage 5 and its registration is stage 6. Not requires: no agreed message carries the budget, so no precondition of bookkeeping rests on the agreement."
+  - from: pt:capability/team-decision-record
+    to: mgmt:capability/team-and-consolidated-bookkeeping
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; mgmt:catalog/contract/team-and-consolidated-bookkeeping"
+      note: "Order only: stage 5 before stage 6, for the same reason."
+  - from: pt:capability/revenue-and-cost-forecasting
+    to: pt:capability/revenue-expectation-forecasting
+    type: requires
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/revenue-and-cost-forecasting.md precondition 1; context-map row 'revenue expectations'"
+      note: "The forecast's precondition 1 (revenue expectations are available) is made true by this capability; both are in stage 1."
+  - from: pt:capability/revenue-expectation-forecasting
+    to: pt:capability/capacity-and-cost-planning
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Setting the team's operating budget, stage 1)"
+      note: "Both in stage 1; no source shows either using the other's output."
+  - from: pt:capability/revenue-expectation-forecasting
+    to: pt:capability/roadmap-prioritization
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Setting the team's operating budget, stage 1)"
+      note: "Both in stage 1; no source shows either using the other's output."
+  - from: pt:capability/revenue-expectation-forecasting
+    to: pt:capability/operating-budget-planning
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; ontologies/product-team/knowledge-catalog/contracts/operating-budget-planning.md"
+      note: "Stage 1 before stage 4; the expectations are handed to the budget (pt:journey/revenue-expectation stage 3). Not requires: the budget contract names no revenue expectations among its preconditions."
+  - from: pt:capability/roadmap-prioritization
+    to: pt:capability/commitment-and-capacity-matching
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; ontologies/product-team/domain-models/context-map.md"
+      note: "Stage 1 before stage 2 of pt:journey/operating-budget-setting; roadmap items reach Project management over the context-map link 'roadmap items'. Order only."
+  - from: pt:capability/commitment-and-capacity-matching
+    to: bss:capability/team-usage-reporting
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Both are in stage 2; no source orders or relates them."
+  - from: pt:capability/commitment-and-capacity-matching
+    to: pt:capability/operating-budget-planning
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 2 before stage 4; no source shows the draft budget uses an output of the matching."
+  - from: pt:capability/revenue-and-cost-forecasting
+    to: pt:capability/capacity-and-cost-planning
+    type: requires
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/revenue-and-cost-forecasting.md, precondition 2"
+      note: "The forecast of revenue and costs needs the forecast of production and infrastructure costs, which this capability makes true."
+  - from: pt:capability/capacity-and-cost-planning
+    to: pt:capability/revenue-expectation-forecasting
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/knowledge-graph/graph.yaml (uses edges, stage 1)"
+      note: "Both in stage 1 of pt:journey/operating-budget-setting; no source shows either using the other's output."
+  - from: pt:capability/capacity-and-cost-planning
+    to: pt:capability/roadmap-prioritization
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/knowledge-graph/graph.yaml (uses edges, stage 1)"
+      note: "Both in stage 1 of pt:journey/operating-budget-setting; no source shows either using the other's output."
+  - from: pt:capability/capacity-and-cost-planning
+    to: pt:capability/commitment-and-capacity-matching
+    type: precedes
+    props:
+      basis: "ontologies/product-team/knowledge-graph/graph.yaml (uses edges, stages 1 and 2)"
+      note: "Stage 1 before stage 2; mere order."
+  - from: pt:capability/capacity-and-cost-planning
+    to: bss:capability/team-usage-reporting
+    type: precedes
+    props:
+      basis: "ontologies/product-team/knowledge-graph/graph.yaml (uses edges, stages 1 and 2)"
+      note: "Stage 1 before stage 2; mere order."
+  - from: pt:capability/roadmap-prioritization
+    to: pt:capability/revenue-expectation-forecasting
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Setting the team's operating budget, stage 1)"
+      note: "Both in stage 1 of pt:journey/operating-budget-setting; no source shows either using the other's output."
+  - from: pt:capability/roadmap-prioritization
+    to: pt:capability/revenue-and-cost-forecasting
+    type: parallel_with
+    props:
+      basis: "journey-map.md stage 1; pt:catalog/contract/revenue-and-cost-forecasting"
+      note: "Both in stage 1; the forecasting contract names no roadmap among its inputs."
+  - from: pt:capability/roadmap-prioritization
+    to: pt:capability/capacity-and-cost-planning
+    type: parallel_with
+    props:
+      basis: "journey-map.md stage 1"
+      note: "Both in stage 1; no source shows either using the other's output."
+  - from: pt:capability/roadmap-prioritization
+    to: bss:capability/team-usage-reporting
+    type: precedes
+    props:
+      basis: "journey-map.md stages 1 and 2"
+      note: "Stage 1 before stage 2; mere order."
+  - from: pt:contract/pricing-subscriptions-to-team-budget-pl-revenue-expectations
+    to: pt:term/revenue-expectations
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/pricing-subscriptions-to-team-budget-pl-revenue-expectations
+    to: pt:term/operating-budget
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/pricing-subscriptions-to-team-budget-pl-revenue-expectations
+    to: pt:term/forecast-of-revenue-and-costs
+    type: relates_to
+    props:
+      role: "shared-meaning"
