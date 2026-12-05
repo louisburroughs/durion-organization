@@ -66,3 +66,4 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Venture establishment](venture-establishment.md) | Stands up an authorized venture as a product with its mandate and funding envelope, forms the first members of its Product Team, and follows it until the team runs itself. | draft |
 | [Well-being programmes](well-being-programmes.md) | Runs well-being programmes for a remote workforce. | draft |
 | [Workforce planning](workforce-planning.md) | Plans the numbers and kinds of roles the company as a whole will need, and adjusts the role frameworks and hiring procedures to match. | draft |
+| [Workplace asset register](workplace-asset-register.md) | Keeping the record of the corporation's devices and company software: what exists, who holds it and what state it is in. | draft |

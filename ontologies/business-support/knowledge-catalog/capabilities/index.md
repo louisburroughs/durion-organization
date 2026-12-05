@@ -27,6 +27,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Recruiting partner engagement support](recruiting-partner-engagement-support.md) | Helps a team engage a chosen recruiting partner, including getting terms and a contract in place. | draft |
 | [Recruiting partner performance review](recruiting-partner-performance-review.md) | Tracks how engaged recruiting partners perform, so that later recommendations to teams are grounded in results. | draft |
 | [Recruiting partner search](recruiting-partner-search.md) | Finds outside recruiting partners and agencies that fit a team's hiring need, so the team can choose one. | draft |
+| [Resignation receipt](resignation-receipt.md) | Receiving a member's resignation on behalf of the team and passing it to Employment & separation. | draft |
 | [Role and pay framework alignment](role-and-pay-framework-alignment.md) | Keeps training and materials consistent with the Management Team's role and pay frameworks, so that what a team reads about roles and pay when it hires matches what the Management Team has published. | draft |
 | [Screening criteria definition](screening-criteria-definition.md) | Agrees with the requesting team the criteria candidates are filtered against before screening starts. | draft |
 | [Service catalog publication](service-catalog-publication.md) | Publishing and maintaining the single list of Business Support services that every team can find and use in its own terms. | draft |

@@ -61,3 +61,4 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Venture establishment](venture-establishment.feature) | 5 scenarios. | draft |
 | [Well-being programmes](well-being-programmes.feature) | 4 scenarios. | draft |
 | [Workforce planning](workforce-planning.feature) | 5 scenarios. | draft |
+| [Workplace asset register](workplace-asset-register.feature) | 4 scenarios. | draft |

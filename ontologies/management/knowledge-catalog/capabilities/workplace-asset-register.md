@@ -1,0 +1,86 @@
+---
+id: mgmt:catalog/capability/workplace-asset-register
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/workplace-asset-register]
+sources:
+  - ontologies/management/domain-models/domain-map.md (Shared Operations; Decisions from review, who runs workplace technology and buys for the corporation; where granting a new employee's access sits, 4 December 2026)
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md (Closing out a resignation or retirement, stage 5; Recovering technology from a leaver; Equipping a new joiner; Device from purchase to disposal)
+  - ontologies/management/knowledge-graph/graph.yaml
+  - mgmt:catalog/capability/joiner-and-leaver-setup
+  - mgmt:catalog/contract/offboarding
+  - mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
+---
+
+# Workplace asset register
+
+Keeping the record of the corporation's devices and company software: what exists, who holds it and what state it is in.
+
+**Scope of this draft.** Written for the journey *Closing out a resignation or retirement* (`mgmt:journey/voluntary-separation`), so it covers only the **leaver side: what the register tells about a departing employee's devices and company software, and how it is brought up to date when they are recovered and released**. Registering a device or software when it is bought, recording an issue to a joiner, a loss, a disposal, and the use of the register for planning and for the books belong to other journeys and are not described here.
+
+## Where it sits
+
+Workplace technology & support subdomain, Shared Operations domain, Management Team. (A subdomain says where the responsibility lives; it does not act.)
+
+The register records; it does nothing else. Recovering devices and closing accounts sit in [Joiner and leaver setup](joiner-and-leaver-setup.md), in the same subdomain. Revoking access under the access policy sits in Business Support, in Identity & access management (`bss:capability/access-revocation`; Management domain map, Decisions from review, 4 December 2026). The register holds devices and company software; it is not a record of what an account may reach.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Workplace technology administrator (`mgmt:role/workplace-technology-administrator`).
+- Contributing: Corporate buyer (`mgmt:role/corporate-buyer`; record of what was bought, with licences and renewals).
+- In this journey's stage 5, Business Support's Access administrator (`bss:role/access-administrator`) works beside them on removing access.
+
+## How it is done
+
+Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: the register can be kept by rule from device-management, purchasing and joiner-leaver records with no judgement.
+
+## Starts when
+
+In this journey: at stage 5, "Recovery of devices and removal of access", once Employment & separation has asked Workplace technology & support to recover a departing employee's devices and close the accounts (Offboarding contract, guarantee 3; the leaver signal, a proposed term). The register is first read for what the departing employee holds.
+
+## Ends when
+
+The register shows each device recovered from the departing employee, and each piece of company software released from them, as no longer held by that person, with the state it is now in. The journey's outcome names it: "equipment and access are recovered"; the outcome of *Recovering technology from a leaver* adds "the asset register is updated".
+
+## Exceptions
+
+None of these is settled by a recorded decision; each is an open question.
+
+- A device is not returned (recorded as a gap in *Recovering technology from a leaver*, stage 5: who decides, and whether a wipe is forced, is not set).
+- The departing employee holds something the register does not show, or the register shows something the person does not hold.
+- The departure does not go ahead after recovery has started (a resignation is withdrawn).
+
+## Rules it depends on
+
+- [Workplace technology stays within Business Support's security and access policies](../policies/workplace-technology-within-security-and-access-policies.md) (Management Team, draft). The register is part of the workplace technology run within those policies; their content is not in the repository.
+- "Personal data stays inside this domain" (Management domain map, Human Resources). Recorded, with no catalog entry. The register names who holds an asset, a fact about a person held in Workplace technology & support; the leaver signal carries a further fact about a person out of Human Resources. See Open questions.
+- No rule of its own is recorded for the register (what it must hold, which states an asset may be in, how long a past holder stays recorded). None is written here.
+
+## Used by
+
+- `mgmt:journey/voluntary-separation`, stage 5, "Recovery of devices and removal of access".
+- Also, per the graph, and not covered by this draft: `mgmt:journey/workplace-leaver-recovery` (stage 6), `mgmt:journey/workplace-joiner-equipping` (stage 5), `mgmt:journey/lost-or-stolen-device` (stage 5), `mgmt:journey/device-lifecycle-and-disposal` (stage 1), `mgmt:journey/workplace-technology-planning-cycle` (stage 2), and the purchasing, vendor-review and fixed-asset stages listed in the Management journey map.
+
+## Specification
+
+[`../specifications/workplace-asset-register.feature`](../specifications/workplace-asset-register.feature)
+
+## Contract
+
+[`../contracts/workplace-asset-register.md`](../contracts/workplace-asset-register.md) (draft)
+
+## Open questions
+
+1. **A device that is not returned.** What the register shows, who decides, and whether a wipe is forced are not set (gap in *Recovering technology from a leaver*, stage 5). Until then the register can only keep showing the device as held by the person. Whether Offboarding's close-out waits for equipment is open there too (Offboarding contract, open question 4).
+2. **What the register holds and which states an asset may be in.** The graph says "what exists, who holds it and what state it is in"; the journeys name recovered, wiped, reassigned, lost and disposed of, and licences released. No list of states is recorded.
+3. **Who reports a recovery to the register in this journey.** Stage 5 lists Joiner and leaver setup, whose leaver side has no specification or contract (its entry, open question 9). *Recovering technology from a leaver* places the recovery itself in Device provisioning and lifecycle and the release of licences in Renewal and licence tracking (Procurement), neither of which is listed in stage 5 of this journey.
+4. **The leaver signal.** When it is given and which facts about the person it carries are not decided, and no context-map row carries it from Employment & separation to Workplace technology & support (Offboarding contract, open question 2).
+5. **How long a past holder stays recorded.** The register links a person to assets. Whether that link is kept after the person has left, and for how long, is not stated; retention schedules sit in Business Support (Records management & retention).
+6. **Who is told that the register is up to date.** Offboarding lists "that devices are recovered and accounts closed" as reported back, with no context-map row; whether the register, or Joiner and leaver setup, reports it is open.
+7. **Company software and access.** "Company software ... who holds it" (graph) and the accounts a person has are close; where the line runs between a software licence recorded here and access recorded in Identity & access management is not stated.
+8. A withdrawn resignation after recovery has started: whether and how the register is put back is open.
+9. The other sides of this capability (registration on purchase, issue, loss, disposal, planning, the books) have no specification or contract yet.
