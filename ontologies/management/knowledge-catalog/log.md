@@ -2,6 +2,10 @@
 
 Structural changes to this catalog, newest first: entries added, moved, retired or renamed, and changes to the layout. One line per change. Changes of wording inside an entry are in version control, not here.
 
+## 2026-12-05
+
+- Common journey shape *Hiring a team member* (`mgmt:journey/common-member-hiring`): its six slots (`common-*`) added, each with one entry, specification and contract written for "the team" (25 scenarios); 28 error codes and 7 glossary terms added. No tool design: a slot has no mode. All draft.
+
 ## 2026-12-04
 
 - Journey *Employing a person a team has selected* (`mgmt:journey/new-hire-employment`) taken through phases 5 to 8 in one run: 8 capabilities (employee record, payroll, tax withholding, benefits, devices, joiner setup, the team's own hiring and onboarding) and 5 policies, 4 of them external constraints from two new research notes, each capability with entry, specification, contract and tool design; glossary terms and error codes added. All draft.

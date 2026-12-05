@@ -7,7 +7,7 @@ version: 0.1.0
 
 # Review notes: Hiring a team member (common shape)
 
-Written by `scripts/journey.py apply` from the notes of the agents that took the journey `mgmt:journey/common-member-hiring` through phases 5 to 8 of the [how-to](../../../../guidelines/product-ontology/08-how-to-build.md). Everything here is an agent's report or Proposal, not a decision. Runs: `pt-management-1`, `pt-management-2`.
+Written by `scripts/journey.py apply` from the notes of the agents that took the journey `mgmt:journey/common-member-hiring` through phases 5 to 8 of the [how-to](../../../../guidelines/product-ontology/08-how-to-build.md). Everything here is an agent's report or Proposal, not a decision. Runs: `pt-management-1`, `pt-management-2`, `pt-management-pass2`.
 
 ## For the steward
 
@@ -23,6 +23,8 @@ Only points whose answer would change a journey's stages, a capability's owner o
 | `pt-management-2` | Is the need for a new member agreed by consensus at stage 1? Both fillers' budget contracts make a consensus decision their first precondition, and the shape lists the consensus slot at stages 3 and 6 only. Linked: Business Support runs the budget check after the consensus to open, at stage 3, not at stage 2. | The shape's stages 1 to 3 (which stage uses consensus decision-making, and the order of the budget check and the consensus to open) |
 | `pt-management-2` | When a planned hire does not fit the budget, does the Product Team outcome (Business Support sets out alternatives, the team decides) hold for all four teams, including Business Support's own budget, where its filler leaves the case open? | The specification's fourth scenario and guarantee 3 |
 | `pt-management-2` | Three teams (Product, Technical, Management) have no vacancy-definition capability. Does each get a filler, and does opening a vacancy need a Management Team step? | Stage 3 of the shape and a capability's owner in three teams |
+| `pt-management-pass2` | Does a slot get one tool design (operations, permissions) that every team's filler binds, or does each filler keep its own? No operations file exists for any of the six slots. | No stage or owner; the outcome of phase 8 for the shape, and whether the teams' equivalent error codes and operations are merged. |
+| `pt-management-pass2` | The graph holds 'Hiring within corporate procedures (common) requires Vacancy definition (common)' and 'Member selection (common) requires Vacancy definition (common)', but three teams have no filler for that slot. Is the requirement meant for every team (so each needs a filler), or only where a filler exists? | Stage 3 of the shape and a capability's existence and owner in the Product, Technical and Management Teams; linked to the question on fillers already in the review notes. |
 
 ## Hand-overs with no context-map row
 
@@ -88,6 +90,13 @@ Nothing.
 | `pt-management-2` | Guarantee 6 of the budget slot's contract (nothing promised about corporate procedures) has no scenario. | ontologies/management/domain-models/domain-map.md |
 | `pt-management-2` | Edge not added to the graph, waiting on the steward's answer about the budget check and consensus: mgmt:capability/common-operating-budget-planning requires mgmt:capability/common-consensus-decision-making | Management domain map |
 | `pt-management-2` | Edge not added to the graph, waiting on the steward's answer about the budget check and consensus: mgmt:capability/common-hiring-within-corporate-procedures requires mgmt:capability/common-operating-budget-planning | Management domain map |
+| `pt-management-pass2` | The graph edge 'common-hiring-within-corporate-procedures requires common-vacancy-definition' is not in the 'Related capabilities' table of the slot's contract. | ontologies/management/domain-models/domain-map.md |
+| `pt-management-pass2` | Every proposed difference carries the same placeholder reason; a 'slot-unfilled' item has no 'decision' field, so an intended gap cannot be told apart from a missing filler. | ontologies/technical/domain-models/domain-map.md |
+| `pt-management-pass2` | Differences between the teams' versions of one slot (budget confirmation, approval of a drafted need) are in catalog text only, not in the journeys' props.deviations. | ontologies/management/domain-models/domain-map.md |
+| `pt-management-pass2` | The Product Team's member-selection-and-hiring fills two slots (selection and hand-over); whether it is split is not recorded. | ontologies/product-team/domain-models/domain-map.md |
+| `pt-management-pass2` | For the Management Team's own hire both sides of the hand-over (team and Talent acquisition) are in one team; the common contract does not say how the separation holds. | ontologies/management/domain-models/domain-map.md |
+| `pt-management-pass2` | Coaching and escalation after a failed consensus are not slots or shared capabilities of the shape; no edge leads from the consensus slot to them. | ontologies/management/domain-models/domain-map.md |
+| `pt-management-pass2` | The kinds 'conformance', 'accountability' and 'tooling' are used for three questions; the earlier questions use dependency, impact, placement, exception and hand-over only. | ontologies/management/domain-models/domain-map.md |
 
 ## Checks at the last apply
 
