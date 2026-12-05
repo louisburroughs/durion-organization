@@ -14,6 +14,9 @@
 #          (not defined); what follows when the role is not published; a vacancy that is withdrawn or changed.
 # Decided 5 December 2026: no budget confirmation is a condition of opening the vacancy; the team weighs the result of
 #          its own budget check in the consensus to open.
+# Decided 5 December 2026: the result of that check binds; the vacancy cannot be opened until the hire fits the existing
+#          budget. A condition on the result of the team's own check, not a confirmation. What the team does after a
+#          result of "does not fit" is not specified (undecided).
 Feature: Vacancy definition (common)
   The team describes the vacancy it opens: the role and what it needs, within the corporate hiring procedures.
 
@@ -23,12 +26,21 @@ Feature: Vacancy definition (common)
 
   # The approval step rests on the Business Support filler only (entry, Differences, 3).
   Scenario: The team's vacancy is opened for a published role within the hiring procedures
-    Given the team has agreed by consensus to open a vacancy
+    Given the result of the team's own check is that the planned hire fits the team's existing operating budget
+    And the team has agreed by consensus to open a vacancy
     And the role the team needs to fill is in the published role and pay frameworks
     And the role description has been approved
     When the team's membership role asks for the vacancy to be opened
     Then the vacancy is opened within corporate hiring procedures for that published role
     And the vacancy carries the published base pay for the role
+
+  # Decision of 5 December 2026 (Management domain map, Decisions from review).
+  Scenario: No vacancy is opened for a hire that does not fit the team's budget
+    Given the result of the team's own check is that the planned hire does not fit the team's existing operating budget
+    When a vacancy is to be defined or opened for the need
+    Then no vacancy is opened
+    And the vacancy cannot be opened until the hire fits the existing budget
+    And no role and no other team is asked to approve or confirm the budget for the hire
 
   Scenario: No vacancy is defined without the team's consensus
     Given the team has not agreed by consensus to open a vacancy

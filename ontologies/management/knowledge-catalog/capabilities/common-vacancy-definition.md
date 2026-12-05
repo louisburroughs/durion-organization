@@ -40,7 +40,7 @@ In each team's **Team Management** domain (in the Product Team, the **Management
 A slot names no team's role. The roles are bound per team (candidates, none agreed):
 
 - **Accountable:** the team's membership role, for the vacancy being defined. That the team opens the vacancy, and later whom it chooses, are the team's decisions by consensus.
-- **Contributing:** none in the common version. The team's budget role does not contribute here: there is no budget confirmation (decision of 5 December 2026; see Differences, 2).
+- **Contributing:** none in the common version. The team's budget role does not contribute here: there is no budget confirmation (decision of 5 December 2026; see Differences, 2). The result of the team's own budget check is a condition of opening the vacancy all the same (same place).
 - **From the Management Team:** the role that keeps the hiring procedures and the role and pay frameworks the vacancy follows (Talent acquisition).
 
 ## How it is done
@@ -49,11 +49,11 @@ A slot has no mode and no provider. The one filler's candidates are in its entry
 
 ## Starts when
 
-The team has agreed by consensus to open a vacancy for a need it has identified (`mgmt:journey/common-member-hiring`, stage 3, "Consensus to open, and opening of the vacancy within corporate hiring procedures"; the need is stage 1).
+The team has agreed by consensus to open a vacancy for a need it has identified (`mgmt:journey/common-member-hiring`, stage 3, "Consensus to open, and opening of the vacancy within corporate hiring procedures"; the need is stage 1). That consensus can only be taken on a result of "fits" from the team's own check of the planned hire against its budget (stage 2; decision of 5 December 2026).
 
 ## Ends when
 
-A vacancy of the team is opened within corporate hiring procedures, for a published role, and sourcing of candidates can start (stage 4); or no vacancy is opened because the role is not a published one.
+A vacancy of the team is opened within corporate hiring procedures, for a published role, and sourcing of candidates can start (stage 4); or no vacancy is opened because the role is not a published one, or because the result of the team's own budget check is "does not fit".
 
 Finding, screening and selecting candidates, and carrying the hire through, are outside this capability.
 
@@ -63,6 +63,7 @@ Settled by the sources:
 
 - **The role is not in the published role and pay frameworks.** No vacancy is opened for it ([Published roles and base pay](../policies/published-roles-and-base-pay.md); Hiring procedures contract, guarantee 1). The Management graph holds a candidate journey, `mgmt:journey/new-role-request`; whether a team may request a new role at all is not decided.
 - **No consensus to open a vacancy.** No vacancy is defined or put forward.
+- **The planned hire does not fit the team's budget.** The vacancy cannot be opened until the hire fits the existing budget: a result of "does not fit" from the team's own check stops the vacancy (decision of 5 December 2026, Management domain map, Decisions from review). This depends on the result of the check, not on a confirmation: nobody approves or confirms it. What the team does next is not recorded ([Operating budget planning (common)](common-operating-budget-planning.md), open questions 9 to 11).
 - **The role description is not approved.** It is not put forward (rests on the filler's candidate mode only; see Differences, 3).
 
 Not settled; each is an open question:
@@ -102,7 +103,7 @@ None. A vacancy describes a role, not a person. Nothing about a candidate or a m
 There is one version, the Business Support Team's. These points are specific to it, or cannot be assumed for the three teams with no filler. Listed, not decided, except item 2.
 
 1. **Three teams have no capability for this.** The Product, Technical and Management Teams' hiring journeys record the slot as unfilled. Whether each gets a filler, or opens its vacancy through another capability, is not decided.
-2. **The budget confirmation as a condition.** Settled by the decision of 5 December 2026 (Management domain map, Decisions from review): the budget check is the hiring team's own check at stage 2, not an approval; the team weighs its result in the consensus to open the vacancy, nobody confirms or approves the budget for a hire, and no budget confirmation is a condition of opening the vacancy. The common files have no budget condition. The Business Support version (the one filler) still requires its budget role's confirmation before the vacancy is asked to be opened; it, and the Technical and Management versions of the budget and hand-over capabilities that carry a budget confirmation, are to be brought into line.
+2. **The budget confirmation as a condition.** Settled by the decision of 5 December 2026 (Management domain map, Decisions from review): the budget check is the hiring team's own check at stage 2, not an approval; the team weighs its result in the consensus to open the vacancy, nobody confirms or approves the budget for a hire, and no budget confirmation is a condition of opening the vacancy. The common files have no budget confirmation as a condition. By a further decision of the same day (same table, "When a team's own check says a planned hire does not fit its operating budget, what can the team do?") the result of that check binds: the vacancy cannot be opened until the hire fits the existing budget, and a result of "does not fit" stops it. So the common files do have a condition on the *result* of the team's own check ("fits"), which nobody confirms or approves. The Business Support version (the one filler) still requires its budget role's confirmation before the vacancy is asked to be opened, and has no rule for a result of "does not fit" (its budget version leaves the case open); it, and the Technical and Management versions of the budget and hand-over capabilities that carry a budget confirmation, are to be brought into line. The Product Team has no filler here; its budget version (`operating-budget-planning`: Business Support sets out alternatives and the team decides) is also to be brought into line.
 3. **The approval of the role description.** It rests on the Business Support filler's candidate mode (AI-led and human-approved: "AI drafts the role description from the identified need; the team approves it before asking for the vacancy to be opened"). A slot has no mode; whether the approval is one role's or the team's is open.
 4. **"Staffing need".** The Business Support and Technical glossaries say "staffing need"; the Product Team says "membership need". The common files say "a need for a new member", as the shape does.
 5. **Cross-team links.** For a Product Team, a cross-domain contract carries the hiring procedures and hires (`talent-acquisition-to-membership-hiring-procedures-and-hires`) and a context-map row carries screened candidates. For the Business Support Team's own vacancy neither exists, so its version leaves both hand-overs open. The Technical and Management Teams were not examined.
@@ -118,3 +119,4 @@ There is one version, the Business Support Team's. These points are specific to 
 5. Where and to whom a vacancy is made known; the shape records at stage 4 that no capability for posting the vacancy is in any team's graph. What a vacancy notice may lawfully say, including any duty to state pay, is not covered by the RAG: US federal law first, then the states involved, which are not listed; Canada differs by province.
 6. Withdrawing or changing a vacancy, and a framework that changes while a vacancy is open, have no rule.
 7. Who holds the team's membership role in each team is a role question, parked in the Management domain map's open questions.
+8. How the result of the budget check reaches this capability is not recorded: where the result is held, and whether a result of "fits" must still stand when the vacancy is opened (Operating budget planning (common), open questions 10 and 11). Whether the condition also holds where the one filler is used outside the hiring journey (`bss:journey/capacity-shortfall-response`, `mgmt:journey/new-role-request`) was not examined.

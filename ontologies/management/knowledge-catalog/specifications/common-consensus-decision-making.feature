@@ -43,9 +43,18 @@ Feature: Consensus decision-making (common)
   Scenario: The team agrees by consensus to open a vacancy
     Given a membership need has been stated
     And the team knows the result of the check of the planned hire against its budget
+    And that result is that the planned hire fits the team's existing operating budget
     When the team reaches consensus on opening a vacancy for it
     Then opening the vacancy is a decision of the team
     And no vacancy is defined or opened while consensus is not reached
+
+  Scenario: The team cannot agree to open a vacancy for a hire that does not fit its budget
+    Given a membership need has been stated
+    And the result of the team's own check is that the planned hire does not fit the team's existing operating budget
+    When opening a vacancy for it is brought to the team
+    Then opening the vacancy is not a decision of the team
+    And the members' agreement to open it anyway does not make it one
+    And no vacancy is defined or opened
 
   Scenario: The team selects a candidate by consensus
     Given the team has interviewed the candidates for a vacancy
