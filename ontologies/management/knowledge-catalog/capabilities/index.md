@@ -40,6 +40,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [New member onboarding](new-member-onboarding.md) | Bringing a newly hired Management Team member into the team's own work, decisions and ways of working until they can carry their responsibilities. | draft |
 | [New venture authorization](new-venture-authorization.md) | Decides whether a proposed new product or ontology becomes a funded venture with its own Product Team. | draft |
 | [Obligations register publication](obligations-register-publication.md) | Identifies the legal and regulatory obligations that bind the corporation and publishes them, with their required controls, once in a stable versioned form for every domain. | draft |
+| [Offboarding](offboarding.md) | Closes out the employment of anyone who leaves, whether by resignation passed on by the member's team, retirement, termination or death, including pay, benefits and company equipment. | draft |
 | [Offer of employment](offer-of-employment.md) | **Proposal.** This capability is proposed by the Human Resources domain agent to carry a recorded decision; it is a candidate in the graph (`basis: proposal`) and is not agreed. | draft |
 | [Operating budget planning](operating-budget-planning.md) | Setting the Management Team's own operating budget. | draft |
 | [Outplacement support](outplacement-support.md) | Arranges help for departing employees to find their next work. | draft |

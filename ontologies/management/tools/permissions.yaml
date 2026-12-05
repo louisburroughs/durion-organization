@@ -976,6 +976,66 @@ permissions:
   ai_agent: unattended
   description: Reading the obligations and required controls of the last published version for a subject and place; it holds no personal data.
   described: true
+- id: mgmt:permission/offboarding/record-departure
+  capability: mgmt:capability/offboarding
+  kind: command
+  operations:
+  - mgmt:operation/offboarding/record-departure
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/offboarding/hand-over-ending-of-pay-and-benefits
+  capability: mgmt:capability/offboarding
+  kind: command
+  operations:
+  - mgmt:operation/offboarding/hand-over-ending-of-pay-and-benefits
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/offboarding/request-leaver-recovery
+  capability: mgmt:capability/offboarding
+  kind: command
+  operations:
+  - mgmt:operation/offboarding/request-leaver-recovery
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/offboarding/propose-close-out
+  capability: mgmt:capability/offboarding
+  kind: command
+  operations:
+  - mgmt:operation/offboarding/propose-close-out
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/offboarding/approve-close-out
+  capability: mgmt:capability/offboarding
+  kind: command
+  operations:
+  - mgmt:operation/offboarding/approve-close-out
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/offboarding/decline-close-out
+  capability: mgmt:capability/offboarding
+  kind: command
+  operations:
+  - mgmt:operation/offboarding/decline-close-out
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/offer-of-employment/propose-offer
   capability: mgmt:capability/offer-of-employment
   kind: command

@@ -37,6 +37,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [New member onboarding](new-member-onboarding.feature) | 4 scenarios. | draft |
 | [New venture authorization](new-venture-authorization.feature) | 5 scenarios. | draft |
 | [Obligations register publication](obligations-register-publication.feature) | 5 scenarios. | draft |
+| [Offboarding](offboarding.feature) | 5 scenarios. | draft |
 | [Offer of employment](offer-of-employment.feature) | 7 scenarios. | draft |
 | [Outplacement support](outplacement-support.feature) | 4 scenarios. | draft |
 | [Pay and reward decisions](pay-and-reward-decisions.feature) | 5 scenarios. | draft |

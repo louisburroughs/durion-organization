@@ -556,6 +556,20 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/compliance-officer
+- id: mgmt:access/offboarding
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/offboarding/record-departure
+  - mgmt:permission/offboarding/hand-over-ending-of-pay-and-benefits
+  - mgmt:permission/offboarding/request-leaver-recovery
+  - mgmt:permission/offboarding/propose-close-out
+  - mgmt:permission/offboarding/approve-close-out
+  - mgmt:permission/offboarding/decline-close-out
+  basis: owned_by
+  roles:
+  - mgmt:role/employment-and-separation-officer
 - id: mgmt:access/outplacement-support
   label: TODO
   description: TODO
